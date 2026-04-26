@@ -10,6 +10,7 @@ import PhysicsLogic.PaperLogic.Bridge
 import PhysicsLogic.PaperLogic.Conflict
 import PhysicsLogic.PaperLogic.Coverage
 import PhysicsLogic.PaperLogic.PaperFile
+import PhysicsLogic.PaperLogic.Frontier
 import PhysicsLogic.PaperLogic.Catalog.Frameworks
 import PhysicsLogic.PaperLogic.Catalog.Paradigms
 import PhysicsLogic.PaperLogic.Catalog.Misconceptions

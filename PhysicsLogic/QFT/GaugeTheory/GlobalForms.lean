@@ -16,7 +16,7 @@ namespace PhysicsLogic.QFT.GaugeTheory
 open PhysicsLogic.PaperLogic
 open PhysicsLogic.ClassicalFieldTheory.GaugeTheory
 
-universe u v w x y z s
+universe u v w x
 
 inductive TwistedSectorStatus where
   | absent
@@ -33,9 +33,9 @@ deriving Repr
 structure GaugeGlobalFormData where
   id : String
   gaugeGroup : GaugeGroupData.{u, v, w, x}
-  SimplyConnectedCover : Type y
+  SimplyConnectedCover : Type u
   [coverGroupStructure : Group SimplyConnectedCover]
-  QuotientCenter : Type z
+  QuotientCenter : Type x
   [quotientCenterGroupStructure : Group QuotientCenter]
   /-- The subgroup of the simply connected cover that is quotiented out. -/
   kernelEmbedding : QuotientCenter -> SimplyConnectedCover
@@ -96,9 +96,9 @@ structure GaugeGlobalFormData where
 attribute [instance] GaugeGlobalFormData.coverGroupStructure
 attribute [instance] GaugeGlobalFormData.quotientCenterGroupStructure
 
-structure CenterFluxData (FluxLabel : Type u) where
+structure CenterFluxData (FluxLabel : Type) where
   id : String
-  globalForm : GaugeGlobalFormData.{v, w, x, y, z}
+  globalForm : GaugeGlobalFormData.{u, v, w, x}
   fluxLabel : FluxLabel
   classificationSupport : SupportId
   notes : String := ""
@@ -121,8 +121,8 @@ structure TwistedTorusGaugeSector (G Z : Type u) [Group G] [Group Z] where
 
 structure GaugeSectorFamily where
   id : String
-  globalForm : GaugeGlobalFormData.{u, v, w, x, y, z}
-  Sector : Type s
+  globalForm : GaugeGlobalFormData.{u, v, w, x}
+  Sector : Type
   sectorSupport : Sector -> SupportId
   twistedSectorSupport : TwistedSectorSupport
   classificationSupport : SupportId

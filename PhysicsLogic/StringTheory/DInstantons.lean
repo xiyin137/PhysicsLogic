@@ -13,15 +13,14 @@ set_option autoImplicit false
 structure DInstantonTransseriesData where
   stringCoupling : DimensionlessCoupling
   instantonSectorScale : ActionScale
-  perturbativeAmplitudeSectorIncluded : Prop
-  dInstantonAmplitudeSectorIncluded : Prop
-  higherNonperturbativeSectorIncluded : Prop
-  moduliSpaceIntegralOverBoundaryConditionsIncluded : Prop
+  perturbativeAmplitudeSectorIncluded : SourceClaim
+  dInstantonAmplitudeSectorIncluded : SourceClaim
+  higherNonperturbativeSectorIncluded : SourceClaim
+  moduliSpaceIntegralOverBoundaryConditionsIncluded : SourceClaim
   disconnectedWorldsheetExponentiationRule : SourceClaim
-  openStringBoundaryDivergencesRequireNonperturbativePrescription : Prop
-  effectiveActionHandledAsFunctional : Prop
-  effectiveActionFunctionalAllowsComplexValues : Prop
-
+  openStringBoundaryDivergencesRequireNonperturbativePrescription : SourceClaim
+  effectiveActionHandledAsFunctional : SourceClaim
+  effectiveActionFunctionalAllowsComplexValues : SourceClaim
 /-- Section 16.1 package:
 non-perturbative D-instanton transseries, moduli-space integration, and
 disconnected-worldsheet exponentiation structure. -/
@@ -56,10 +55,9 @@ structure COneZzInstantonData where
   zzInstantonActionFunctional : QFT.PathIntegral.ComplexActionFunctional InstantonConfiguration
   zzActionFromBraneMassRelation : SourceClaim
   matrixModelBounceDictionary : SourceClaim
-  leadingOneToNAmplitudeFromDiscOnePointFunctions : Prop
-  normalizationMatchedToParticleHoleDualAmplitude : Prop
-  nonperturbativeUnitarityDeficitInterpretedAsClosedToNonclosedTransition : Prop
-
+  leadingOneToNAmplitudeFromDiscOnePointFunctions : SourceClaim
+  normalizationMatchedToParticleHoleDualAmplitude : SourceClaim
+  nonperturbativeUnitarityDeficitInterpretedAsClosedToNonclosedTransition : SourceClaim
 /-- Section 16.2 package:
 `c=1` ZZ-instanton action/normalization and dual matrix-model interpretation. -/
 def COneZzInstantonPackage (data : COneZzInstantonData) : Prop :=
@@ -92,12 +90,11 @@ structure TypeIIBDMinusOneInstantonData where
   axioDilatonField : InstantonConfiguration → ComplexDimensionless
   dMinusOneActionFunctional : QFT.PathIntegral.ComplexActionFunctional InstantonConfiguration
   antiDMinusOneActionFunctional : QFT.PathIntegral.ComplexActionFunctional InstantonConfiguration
-  antiInstantonActionUsesConjugateAxioDilaton : Prop
+  antiInstantonActionUsesConjugateAxioDilaton : SourceClaim
   nmInstantonAction : SourceClaim
-  axionShiftBrokenToIntegerSubgroup : Prop
+  axionShiftBrokenToIntegerSubgroup : SourceClaim
   leadingOneZeroSupermoduliIntegral : SourceClaim
-  fourGravitonR4CouplingGetsInstantonCorrections : Prop
-
+  fourGravitonR4CouplingGetsInstantonCorrections : SourceClaim
 /-- Section 16.3 package:
 type-IIB D(-1)-instanton/anti-instanton action dictionary and
 axio-dilaton-dependent non-perturbative amplitude structure. -/
@@ -132,14 +129,13 @@ structure DInstantonOpenClosedSftZeroModeData (ClosedField OpenField : Type*) wh
   coupledBvActionFunctional :
     QFT.PathIntegral.ComplexActionFunctional (ClosedField × OpenField)
   closedEffectiveActionFunctional : QFT.PathIntegral.ComplexActionFunctional ClosedField
-  lagrangianSubmanifoldInOpenFieldSpaceChosen : Prop
-  openCollectiveModesReparametrizeInstantonModuli : Prop
+  lagrangianSubmanifoldInOpenFieldSpaceChosen : SourceClaim
+  openCollectiveModesReparametrizeInstantonModuli : SourceClaim
   openFieldSpaceBackgroundIndependenceMap : SourceClaim
   relaxedSiegelGaugeForZeroWeightModes : SourceClaim
-  faddeevPopovGhostIntegralReplacedByGaugeOrbitVolumeFactor : Prop
-  wickRotationForWrongSignZeroModesIncluded : Prop
-  openTachyonContourChosenByLefschetzOrEquivalentPrescription : Prop
-
+  faddeevPopovGhostIntegralReplacedByGaugeOrbitVolumeFactor : SourceClaim
+  wickRotationForWrongSignZeroModesIncluded : SourceClaim
+  openTachyonContourChosenByLefschetzOrEquivalentPrescription : SourceClaim
 /-- Section 16.4 package:
 D-instanton open+closed SFT formulation with zero-mode gauge-fixing repair and
 non-Gaussian collective-mode treatment. -/
@@ -169,11 +165,10 @@ structure DInstantonNormalizationData where
   tau2 : Real
   alphaPrime : StringSlope
   singleInstantonNormalizationScale : Dimless
-  bosonicZzNormalizationMatchesDualMatrixModel : Prop
-  typeIibZeroModeMeasureFromOpenSftDetermined : Prop
-  uOneGaugeAngleNormalizationFixedFromSpectatorBraneCoupling : Prop
-  leadingRFourInstantonCoefficientRecovered : Prop
-
+  bosonicZzNormalizationMatchesDualMatrixModel : SourceClaim
+  typeIibZeroModeMeasureFromOpenSftDetermined : SourceClaim
+  uOneGaugeAngleNormalizationFixedFromSpectatorBraneCoupling : SourceClaim
+  leadingRFourInstantonCoefficientRecovered : SourceClaim
 /-- Section 16.5 package:
 normalization of D-instanton amplitudes from open-string zero-mode measures and
 gauge-volume factors. -/
@@ -201,12 +196,11 @@ structure MultipleDInstantonIkktData where
   tau2 : Real
   ikktMatrixIntegralValue : Real
   multiInstantonNormalizationScale : Dimless
-  chanPatonKToFourFactorIncluded : Prop
-  zeroModeMeasurePromotedToUKMatrices : Prop
+  chanPatonKToFourFactorIncluded : SourceClaim
+  zeroModeMeasurePromotedToUKMatrices : SourceClaim
   matrixModelActionFromTenDimensionalSymReduction : SourceClaim
   ikktLocalizationDivisorSumFormula : SourceClaim
-  leadingRFourCoefficientScalesWithSqrtKTimesZk : Prop
-
+  leadingRFourCoefficientScalesWithSqrtKTimesZk : SourceClaim
 /-- Section 16.6 package:
 multiple D-instantons with `U(k)` zero modes and IKKT matrix-integral
 normalization of the leading four-supergraviton correction. -/

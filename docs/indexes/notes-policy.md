@@ -34,6 +34,6 @@ the note is carrying queryable semantics.  If so, add typed fields first:
 
 After typed data exists, the note may remain only as explanatory text.
 
-Current audit count: 137 default `notes : String := ""` fields under
+Current audit count: 157 default `notes : String := ""` fields under
 `PhysicsLogic/` on 2026-04-26.  This is migration debt, not a license to put
 new semantics in strings.

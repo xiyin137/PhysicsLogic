@@ -15,15 +15,14 @@ structure OpenClosedBosonicPerturbationData where
   openStringNormalizationKo : ScalingDimension
   representativeAmplitude : ComplexAmplitude
   representativeReducedAmplitude : ComplexAmplitude
-  moduliIntegralAmplitudeFunctionalComplex : Prop
-  openClosedAmplitudeHasGenusBoundaryExpansion : Prop
-  moduliDimensionRuleApplied : Prop
-  boundaryOrientationConventionFixed : Prop
-  bpzStripConjugationDefined : Prop
+  moduliIntegralAmplitudeFunctionalComplex : SourceClaim
+  openClosedAmplitudeHasGenusBoundaryExpansion : SourceClaim
+  moduliDimensionRuleApplied : SourceClaim
+  boundaryOrientationConventionFixed : SourceClaim
+  bpzStripConjugationDefined : SourceClaim
   openPlumbingFixtureMap : SourceClaim
-  openChannelFactorizationPoleMatching : Prop
-  momentumDeltaFactorSeparated : Prop
-
+  openChannelFactorizationPoleMatching : SourceClaim
+  momentumDeltaFactorSeparated : SourceClaim
 /-- Section 13.1 package:
 open+closed amplitudes as moduli-space integrals with boundary orientation,
 open-channel factorization, and normalization recursion constraints. -/
@@ -54,11 +53,10 @@ structure DiscOpenTachyonAmplitudeData where
   alphaPrime : StringSlope
   openCoupling : DimensionlessCoupling
   reducedThreeTachyonAmplitude : ScalingDimension
-  discGhostMatterNormalizationFixed : Prop
-  tachyonCubicEffectiveInteractionMatchesThreePoint : Prop
-  fourTachyonVenezianoChannelDecomposition : Prop
-  tachyonCondensationInterpretationRetained : Prop
-
+  discGhostMatterNormalizationFixed : SourceClaim
+  tachyonCubicEffectiveInteractionMatchesThreePoint : SourceClaim
+  fourTachyonVenezianoChannelDecomposition : SourceClaim
+  tachyonCondensationInterpretationRetained : SourceClaim
 /-- Section 13.2 disc-amplitude package:
 3-point tachyon coupling and 4-point Veneziano channel structure on the disc. -/
 def DiscOpenTachyonAmplitudePackage (data : DiscOpenTachyonAmplitudeData) : Prop :=
@@ -82,9 +80,9 @@ theorem disc_open_tachyon_amplitude_package
 structure DiscChanPatonGaugeData where
   stackSize : Nat
   chanPatonFactorization : SourceClaim
-  threeTachyonAmplitudeHasTraceOrdering : Prop
-  gaugeBosonTwoTachyonAmplitudeCommutatorStructure : Prop
-  nonAbelianCovariantDerivativeInEffectiveAction : Prop
+  threeTachyonAmplitudeHasTraceOrdering : SourceClaim
+  gaugeBosonTwoTachyonAmplitudeCommutatorStructure : SourceClaim
+  nonAbelianCovariantDerivativeInEffectiveAction : SourceClaim
   adjointTachyonRepresentation : SourceClaim
 
 /-- Section 13.2 Chan-Paton package:
@@ -109,12 +107,12 @@ theorem disc_chan_paton_gauge_package
 
 /-- Cylinder-amplitude data for bosonic D-brane dynamics. -/
 structure CylinderBosonicDbraneAmplitudeData where
-  cylinderOpenTraceRepresentation : Prop
-  cylinderClosedBoundaryStateRepresentation : Prop
+  cylinderOpenTraceRepresentation : SourceClaim
+  cylinderClosedBoundaryStateRepresentation : SourceClaim
   openClosedChannelModularCrossing : SourceClaim
-  twoBoundaryInteractionPotentialInterpretation : Prop
-  tachyonExchangeIrDivergenceIdentified : Prop
-  masslessClosedExchangeTermExtracted : Prop
+  twoBoundaryInteractionPotentialInterpretation : SourceClaim
+  tachyonExchangeIrDivergenceIdentified : SourceClaim
+  masslessClosedExchangeTermExtracted : SourceClaim
   masslessClosedExchangeMultiplicity : Nat
 
 /-- Section 13.3 package:
@@ -144,12 +142,11 @@ structure DbraneNambuGotoTensionData where
   alphaPrime : StringSlope
   openCoupling : DimensionlessCoupling
   braneTension : TensionScale
-  worldvolumeReparameterizationGaugeRedundancy : Prop
-  inducedMetricFromEmbeddingFields : Prop
-  staticGaugeExpansionToQuarticDerivativeOrder : Prop
-  masslessNgBosonsMatchedToOpenStringModes : Prop
-  tensionMatchedFromLowEnergyDiscAmplitude : Prop
-
+  worldvolumeReparameterizationGaugeRedundancy : SourceClaim
+  inducedMetricFromEmbeddingFields : SourceClaim
+  staticGaugeExpansionToQuarticDerivativeOrder : SourceClaim
+  masslessNgBosonsMatchedToOpenStringModes : SourceClaim
+  tensionMatchedFromLowEnergyDiscAmplitude : SourceClaim
 /-- Section 13.4 package:
 Nambu-Goto worldvolume dynamics and low-energy matching of D-brane tension to
 open-string coupling data. -/
@@ -181,11 +178,10 @@ structure DbraneDilatonTDualityData where
   dualRadius : LengthScale
   stringCoupling : DimensionlessCoupling
   dualStringCoupling : DimensionlessCoupling
-  dilatonExponentialPrefactorInAction : Prop
-  leftRightReflectionInDualCoordinate : Prop
+  dilatonExponentialPrefactorInAction : SourceClaim
+  leftRightReflectionInDualCoordinate : SourceClaim
   tensionDimensionalReductionRelation : SourceClaim
-  energyDensityMatchUnderTDuality : Prop
-
+  energyDensityMatchUnderTDuality : SourceClaim
 /-- Section 13.4.1 package:
 dilaton prefactor and T-duality relations for radius/coupling and tension
 consistency across Dp <-> D(p-1) descriptions. -/
@@ -210,13 +206,12 @@ theorem dbrane_dilaton_t_duality_package
 
 /-- Gauge-field and Born-Infeld data for bosonic D-branes. -/
 structure DbraneBornInfeldGaugeData where
-  worldsheetBoundaryCouplingIncludesBandA : Prop
-  bFieldGaugeVariationCompensatedByWorldvolumeGaugeShift : Prop
-  gaugeInvariantCombinationBplusTwoPiAlphaPrimeF : Prop
-  tDualityDerivationOfFieldStrengthDependence : Prop
-  bornInfeldSqrtDetStructureForSlowlyVaryingFields : Prop
-  dbiActionIncludesDilatonAndPullbackBField : Prop
-
+  worldsheetBoundaryCouplingIncludesBandA : SourceClaim
+  bFieldGaugeVariationCompensatedByWorldvolumeGaugeShift : SourceClaim
+  gaugeInvariantCombinationBplusTwoPiAlphaPrimeF : SourceClaim
+  tDualityDerivationOfFieldStrengthDependence : SourceClaim
+  bornInfeldSqrtDetStructureForSlowlyVaryingFields : SourceClaim
+  dbiActionIncludesDilatonAndPullbackBField : SourceClaim
 /-- Section 13.4.2 package:
 gauge invariance and T-duality determine the DBI dependence on
 `G + B + 2 pi alpha' F` (up to derivative corrections). -/
@@ -243,12 +238,11 @@ structure DbraneGravitonDilatonExchangeData where
   kappa : CouplingScale
   braneTension : TensionScale
   einsteinFrameRescaling : SourceClaim
-  linearizedBraneCouplingsExtracted : Prop
+  linearizedBraneCouplingsExtracted : SourceClaim
   deDonderGaugeFixing : SourceClaim
   gravitonAndDilatonPropagators : SourceClaim
-  masslessExchangeMatchesCylinderConstantTerm : Prop
-  kappaTensionNormalizationConsistencyChecked : Prop
-
+  masslessExchangeMatchesCylinderConstantTerm : SourceClaim
+  kappaTensionNormalizationConsistencyChecked : SourceClaim
 /-- Section 13.5 package:
 effective-theory graviton/dilaton exchange between D-branes matches the
 massless term in the cylinder-channel expansion and reproduces tension/coupling
@@ -279,12 +273,11 @@ structure COneZzRollingTachyonData where
   alphaPrime : StringSlope
   stringCoupling : DimensionlessCoupling
   zzBraneMass : InvariantMass
-  zzBoundaryStateFromCylinderCrossing : Prop
-  zzOpenSpectrumContainsTachyon : Prop
-  zzMassMatchesMqmFermionThreshold : Prop
-  rollingTachyonBoundaryDeformationExactlyMarginal : Prop
-  rollingTachyonEnergyExpansionControlled : Prop
-
+  zzBoundaryStateFromCylinderCrossing : SourceClaim
+  zzOpenSpectrumContainsTachyon : SourceClaim
+  zzMassMatchesMqmFermionThreshold : SourceClaim
+  rollingTachyonBoundaryDeformationExactlyMarginal : SourceClaim
+  rollingTachyonEnergyExpansionControlled : SourceClaim
 /-- Section 13.6.1 package:
 ZZ-brane boundary-state normalization, open-string tachyon instability, and
 rolling-tachyon marginal deformation with MQM interpretation. -/
@@ -313,13 +306,12 @@ structure COneFzztLongStringData where
   alphaPrime : StringSlope
   sParameter : Real
   zzFzztOpenStringEnergy : Energy
-  fzztBoundaryWavefunctionFromCylinderCrossing : Prop
+  fzztBoundaryWavefunctionFromCylinderCrossing : SourceClaim
   fzztUnitaryRangeConstraint : SourceClaim
-  fzztStableRangeWithoutRelevantBoundaryDeformation : Prop
+  fzztStableRangeWithoutRelevantBoundaryDeformation : SourceClaim
   longStringDoubleScalingLimit : SourceClaim
-  longStringRenormalizedEnergyFinite : Prop
-  adjointMqmDualityForLongStringScattering : Prop
-
+  longStringRenormalizedEnergyFinite : SourceClaim
+  adjointMqmDualityForLongStringScattering : SourceClaim
 /-- Section 13.6.2 package:
 FZZT boundary data, stability range, ZZ-FZZT stretched-string energy relation,
 and long-string dual MQM interpretation. -/

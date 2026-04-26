@@ -6,6 +6,7 @@ import PhysicsLogic.QFT.RG.WilsonianRG
 import PhysicsLogic.QFT.RG.GellMannLow
 import PhysicsLogic.QFT.RG.EffectiveAction
 import PhysicsLogic.QFT.RG.TwoDimensionalFlows
+import PhysicsLogic.QFT.RG.WilsonianEffectiveAction
 
 namespace PhysicsLogic.QFT.RG
 
@@ -18,6 +19,8 @@ This module collects the renormalization group formalism:
 - `WilsonianRG`: Wilsonian effective action, exact RG, Polchinski equation
 - `GellMannLow`: Perturbative RG, Callan-Symanzik, running couplings
 - `EffectiveAction`: 1PI effective action, effective potential, Coleman-Weinberg
+- `WilsonianEffectiveAction`: nonperturbative Wilsonian effective actions
+  derived from microscopic theories by coarse graining
 -/
 
 end PhysicsLogic.QFT.RG

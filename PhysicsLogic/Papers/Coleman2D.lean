@@ -3,6 +3,7 @@
 -- Formulated purely in terms of Schwinger functions (Euclidean correlation functions)
 
 import PhysicsLogic.QFT.Euclidean.SchwingerFunctions
+import PhysicsLogic.PaperLogic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 namespace PhysicsLogic.Papers.Coleman2D
@@ -187,5 +188,108 @@ theorem coleman_no_goldstone_2d (setup : Coleman2DSetup) :
     (setup.continuum_suppression massless)
     (setup.massless_fluctuations_unbounded massless)
   exact no_lro has_lro
+
+namespace Meta
+
+open PhysicsLogic.PaperLogic
+
+def paperId : PaperId := mkPaperId "paper.coleman.1973.no_goldstone_2d"
+
+def paper : PaperRecord :=
+  { id := paperId
+    citationKey := { value := "Coleman1973NoGoldstone" }
+    title := "There are no Goldstone bosons in two dimensions"
+    authors := ["S. Coleman"]
+    year := 1973
+    summary :=
+      "Benchmark theorem-carrier file for the two-dimensional no-continuous-SSB argument." }
+
+def theoremLocator : SourceLocator :=
+  sourceSection paperId SourceRelation.normalizedFormalStatement
+    "no continuous symmetry breaking in two dimensions"
+    "The Lean benchmark proves the normalized implication from the supplied spectral/Goldstone setup to absence of SSB."
+
+def analyticSupport : SupportHeader :=
+  { id := mkSupportId "support.coleman_2d.massless_fluctuation_input"
+    origin := SupportOrigin.mathematicalSupport
+    status := SupportStatus.active
+    source := some theoremLocator
+    frameworks :=
+      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_euclidean_os,
+        PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_symmetry_breaking ]
+    paradigms :=
+      [ PhysicsLogic.PaperLogic.Catalog.Paradigms.infinite_volume_ssb,
+        PhysicsLogic.PaperLogic.Catalog.Paradigms.locality_microcausality ]
+    summary :=
+      "Coleman setup imports the spectral/Goldstone analytic input; the Lean theorem consumes it explicitly." }
+
+def noGoldstoneHeader : ClaimHeader :=
+  { id :=
+      mkAdhocClaimId
+        "claim.coleman_1973.no_continuous_ssb_2d"
+        "Coleman 2D benchmark claim not yet in the canonical claim-id enumeration."
+        "Papers.Coleman2D"
+    paper := paperId
+    source := theoremLocator
+    role := ClaimRole.noGo
+    status := ClaimStatus.formalized
+    faithfulness := FaithfulnessStatus.normalized
+    levels := [level_math, level_framework]
+    frameworks :=
+      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_euclidean_os,
+        PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_symmetry_breaking ]
+    paradigms :=
+      [ PhysicsLogic.PaperLogic.Catalog.Paradigms.infinite_volume_ssb,
+        PhysicsLogic.PaperLogic.Catalog.Paradigms.locality_microcausality ]
+    supports := [analyticSupport.id]
+    summary :=
+      "In the supplied two-dimensional Euclidean/spectral setup, continuous SSB is impossible." }
+
+def noGoldstoneClaim : FormalClaim (∀ setup : Coleman2DSetup, ¬ HasSSB setup.theory) :=
+  { header := noGoldstoneHeader
+    statementAnchor := ⟨`PhysicsLogic.Papers.Coleman2D.coleman_no_goldstone_2d, by decide⟩ }
+
+def coverage : PaperCoverage :=
+  { paper := paperId
+    maturity := Maturity.representationTest
+    sections :=
+      [ { locator := theoremLocator
+          representedClaims := [noGoldstoneHeader.id]
+          representedSupports := [analyticSupport.id]
+          maturity := Maturity.representationTest
+          notes :=
+            "The file is a normalized theorem carrier over explicit spectral/Goldstone setup fields." } ]
+    claims := [noGoldstoneHeader.id]
+    supports := [analyticSupport.id]
+    frameworks :=
+      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_euclidean_os,
+        PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_symmetry_breaking ]
+    paradigms :=
+      [ PhysicsLogic.PaperLogic.Catalog.Paradigms.infinite_volume_ssb,
+        PhysicsLogic.PaperLogic.Catalog.Paradigms.locality_microcausality ]
+    omittedMaterial :=
+      [ "Full source-faithfulness segmentation.",
+        "Derivation of the imported spectral/Goldstone analytic input from OS axioms." ]
+    notes :=
+      "Coleman2D is a theorem-carrier benchmark for the normalized no-SSB implication, not a full paper parse." }
+
+def manifest : PaperFileManifest :=
+  { paper := paper
+    maturity := PaperMaturity.theoremCarrier
+    declaredUniverseCount := 0
+    coverage := coverage
+    claims :=
+      [ { header := noGoldstoneHeader
+          statementAnchor :=
+            some `PhysicsLogic.Papers.Coleman2D.coleman_no_goldstone_2d } ]
+    graph := DependencyGraph.empty
+    reusableTypeDebt := []
+    theorems := [`PhysicsLogic.Papers.Coleman2D.coleman_no_goldstone_2d]
+    claims_listed_in_coverage := by rfl
+    declaredUniverseCount_within_maturity := by decide
+    theoremCarrier_claim_anchors_listed := by intro _h; rfl
+    theoremCarrier_no_reusableTypeDebt := by intro _h; rfl }
+
+end Meta
 
 end PhysicsLogic.Papers.Coleman2D

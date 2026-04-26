@@ -17,7 +17,7 @@ namespace PhysicsLogic.ClassicalFieldTheory.GaugeTheory
 
 open PhysicsLogic.PaperLogic
 
-universe u v w x y z
+universe u v w x
 
 structure GaugeGroupData where
   Carrier : Type u
@@ -78,7 +78,8 @@ attribute [instance] GaugeGroupData.centerGroupStructure
 
 structure GaugeGroupPropertySupport (G : GaugeGroupData.{u, v, w, x}) where
   propertyName : String
-  property : Prop
+  statement : Prop
+  evidence : statement
   support : SupportId
   notes : String := ""
 
@@ -90,8 +91,8 @@ structure GaugeGroupSupport (G : GaugeGroupData.{u, v, w, x}) where
   propertySupports : List (GaugeGroupPropertySupport G)
   notes : String := ""
 
-structure PrincipalBundleData (Base : Type u) (G : GaugeGroupData.{v, w, x, y}) where
-  TotalSpace : Type z
+structure PrincipalBundleData (Base : Type u) (G : GaugeGroupData.{v, w, x, v}) where
+  TotalSpace : Type u
   projection : TotalSpace -> Base
   rightAction : TotalSpace -> G.Carrier -> TotalSpace
   action_one :
@@ -107,7 +108,7 @@ structure PrincipalBundleData (Base : Type u) (G : GaugeGroupData.{v, w, x, y}) 
   notes : String := ""
 
 structure GaugeTransformationData
-    {Base : Type u} {G : GaugeGroupData.{v, w, x, y}}
+    {Base : Type u} {G : GaugeGroupData.{v, w, x, v}}
     (bundle : PrincipalBundleData Base G) where
   transform : bundle.TotalSpace -> bundle.TotalSpace
   coversIdentity :

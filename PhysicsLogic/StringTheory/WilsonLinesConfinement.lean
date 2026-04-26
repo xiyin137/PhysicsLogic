@@ -143,8 +143,7 @@ structure WittenCompactificationData where
   gaugeCoupling5d : CouplingScale
   gaugeCoupling4d : DimensionlessCoupling
   kkMass : InvariantMass
-  fermionsAreAntiperiodicOnCircle : Prop
-
+  fermionsAreAntiperiodicOnCircle : SourceClaim
 /-- Witten compactification package:
 `L=(4π/3) R^(3/2) r0^(-1/2)`, `g4=g5/sqrt(L)`, `M_KK=2π/L`,
 and anti-periodic fermions on the `y`-circle. -/
@@ -212,8 +211,7 @@ structure D8HolonomyChiralData (G : Type*) where
   leftBoundaryElement : G
   rightBoundaryElement : G
   transformedHolonomy : G
-  hasDiagonalUNfUnbrokenSubgroup : Prop
-
+  hasDiagonalUNfUnbrokenSubgroup : SourceClaim
 /-- Sakai-Sugimoto chiral package:
 `U -> g_+ U g_-^{-1}` and diagonal `U(N_f)` unbroken subgroup tag. -/
 def D8HolonomyChiralPackage {G : Type*} [Group G]
@@ -336,8 +334,7 @@ structure KlebanovWittenConifoldData where
   operatorScalingDimension : ScalingDimension
   superpotentialRCharge : ScalingDimension
   superpotentialScalingDimension : ScalingDimension
-  liesOnKlebanovWittenExactlyMarginalFamily : Prop
-
+  liesOnKlebanovWittenExactlyMarginalFamily : SourceClaim
 /-- Klebanov-Witten fixed-point package:
 `gamma_AB = -1/2`, quartic chiral operator dimension `3`, and exact marginality. -/
 def KlebanovWittenConifoldPackage
@@ -421,9 +418,8 @@ structure CascadeSeibergDualStepData where
   initialLargeRank : ℕ
   initialSmallRank : ℕ
   rankShift : ℕ
-  uvTheoryHasRankPairNplusMAndN : Prop
-  irTheoryHasRankPairNAndNminusM : Prop
-
+  uvTheoryHasRankPairNplusMAndN : SourceClaim
+  irTheoryHasRankPairNAndNminusM : SourceClaim
 /-- Cascade-step package:
 rank map `(N+M,N) -> (N,N-M)` with `N>M`, encoded at label/rank level. -/
 def CascadeSeibergDualStepPackage

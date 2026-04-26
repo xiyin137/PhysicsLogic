@@ -231,8 +231,7 @@ structure MatrixStringSymmetricOrbifoldData where
   maxCycleLength : ℕ
   cycleMultiplicity : ℕ → ℕ
   partitionTotal : ℕ
-  moduliSpaceIsSymmetricProductR8 : Prop
-
+  moduliSpaceIsSymmetricProductR8 : SourceClaim
 /-- Symmetric-product orbifold package:
 `M = Sym^N(R^8)` and cycle decomposition `N = Σ_K n_K K` up to a cutoff. -/
 def MatrixStringSymmetricOrbifoldPackage

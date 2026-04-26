@@ -39,9 +39,19 @@ def mkParadigmId := PhysicsLogic.Philosophy.mkParadigmId
 def mkBridgeId := PhysicsLogic.Philosophy.mkBridgeId
 def mkArgumentId := PhysicsLogic.Philosophy.mkArgumentId
 def mkPremiseId := PhysicsLogic.Philosophy.mkPremiseId
+def mkCanonicalParadigmId := PhysicsLogic.Philosophy.mkCanonicalParadigmId
+def mkCanonicalConceptId := PhysicsLogic.Philosophy.mkCanonicalConceptId
+def mkCanonicalFrameworkId := PhysicsLogic.Philosophy.mkCanonicalFrameworkId
 def mkCanonicalClaimId := PhysicsLogic.Philosophy.mkCanonicalClaimId
 def mkCanonicalBridgeId := PhysicsLogic.Philosophy.mkCanonicalBridgeId
 def mkCanonicalArgumentId := PhysicsLogic.Philosophy.mkCanonicalArgumentId
 def mkCanonicalPremiseId := PhysicsLogic.Philosophy.mkCanonicalPremiseId
+def mkAdhocParadigmId := PhysicsLogic.Philosophy.mkAdhocParadigmId
+def mkAdhocConceptId := PhysicsLogic.Philosophy.mkAdhocConceptId
+def mkAdhocFrameworkId := PhysicsLogic.Philosophy.mkAdhocFrameworkId
+def mkAdhocClaimId := PhysicsLogic.Philosophy.mkAdhocClaimId
+def mkAdhocBridgeId := PhysicsLogic.Philosophy.mkAdhocBridgeId
+def mkAdhocArgumentId := PhysicsLogic.Philosophy.mkAdhocArgumentId
+def mkAdhocPremiseId := PhysicsLogic.Philosophy.mkAdhocPremiseId
 
 end PhysicsLogic.Provenance

@@ -94,8 +94,8 @@ structure LocalityAxiom {d : ℕ} [NeZero d] (net : AlgebraNet d) where
     (_h : SpacelikeSeparatedD O₁ O₂)
     (A : net.Algebra O₁) (B : net.Algebra O₂)
     (O : Set (SpaceTimePointD d)) (h1 : O₁ ⊆ O) (h2 : O₂ ⊆ O),
-    net.mul (net.inclusion h1 A) (net.inclusion h2 B) =
-    net.mul (net.inclusion h2 B) (net.inclusion h1 A)
+    net.inclusion h1 A * net.inclusion h2 B =
+    net.inclusion h2 B * net.inclusion h1 A
 
 /-- AQFT Axiom A3: Poincaré covariance data for a single region and transformation.
 
@@ -110,16 +110,8 @@ structure LocalityAxiom {d : ℕ} [NeZero d] (net : AlgebraNet d) where
     in all inertial frames. -/
 structure PoincareCovarianceData {d : ℕ} [NeZero d] (net : AlgebraNet d)
     (O : Set (SpaceTimePointD d)) (g : PoincareTransformGen d) where
-  /-- The covariance map α_g : A(O) → A(g·O) -/
-  alpha : net.Algebra O → net.Algebra (poincareImageGen g O)
-  /-- α_g is a *-homomorphism: respects multiplication -/
-  respects_mul : ∀ (A B : net.Algebra O),
-    alpha (net.mul A B) = net.mul (alpha A) (alpha B)
-  /-- α_g respects adjoint -/
-  respects_adjoint : ∀ (A : net.Algebra O),
-    alpha (net.adjoint A) = net.adjoint (alpha A)
-  /-- α_g respects the unit -/
-  respects_unit : alpha net.one = net.one
+  /-- The covariance map α_g : A(O) → A(g·O), as a unital complex *-homomorphism. -/
+  alpha : net.Algebra O →⋆ₐ[ℂ] net.Algebra (poincareImageGen g O)
   /-- α_g is isometric: ‖α_g(A)‖ = ‖A‖ -/
   isometric : ∀ (A : net.Algebra O),
     net.norm (alpha A) = net.norm A
@@ -129,15 +121,7 @@ This is the standard physical covariance domain before adding discrete symmetrie
 structure RestrictedPoincareCovarianceData {d : ℕ} [NeZero d] (net : AlgebraNet d)
     (O : Set (SpaceTimePointD d)) (g : RestrictedPoincareTransformGen d) where
   /-- The covariance map α_g : A(O) → A(g·O) on the restricted group. -/
-  alpha : net.Algebra O → net.Algebra (restrictedPoincareImageGen g O)
-  /-- α_g is a *-homomorphism: respects multiplication -/
-  respects_mul : ∀ (A B : net.Algebra O),
-    alpha (net.mul A B) = net.mul (alpha A) (alpha B)
-  /-- α_g respects adjoint -/
-  respects_adjoint : ∀ (A : net.Algebra O),
-    alpha (net.adjoint A) = net.adjoint (alpha A)
-  /-- α_g respects the unit -/
-  respects_unit : alpha net.one = net.one
+  alpha : net.Algebra O →⋆ₐ[ℂ] net.Algebra (restrictedPoincareImageGen g O)
   /-- α_g is isometric: ‖α_g(A)‖ = ‖A‖ -/
   isometric : ∀ (A : net.Algebra O),
     net.norm (alpha A) = net.norm A
@@ -232,8 +216,8 @@ theorem HaagKastlerQFT.spacelike_commute (qft : HaagKastlerQFT d)
     (h : SpacelikeSeparatedD O₁ O₂)
     (A : qft.net.Algebra O₁) (B : qft.net.Algebra O₂)
     (O : Set (SpaceTimePointD d)) (h1 : O₁ ⊆ O) (h2 : O₂ ⊆ O) :
-    qft.net.mul (qft.net.inclusion h1 A) (qft.net.inclusion h2 B) =
-    qft.net.mul (qft.net.inclusion h2 B) (qft.net.inclusion h1 A) :=
+    qft.net.inclusion h1 A * qft.net.inclusion h2 B =
+    qft.net.inclusion h2 B * qft.net.inclusion h1 A :=
   qft.locality.locality O₁ O₂ h A B O h1 h2
 
 /-- Isotony expressed directly: inclusions compose -/
@@ -252,9 +236,6 @@ def HaagKastlerQFT.restrictedCovarianceData (qft : HaagKastlerQFT d)
   let full := qft.covariance O g.toPoincare
   exact
     { alpha := full.alpha
-      respects_mul := full.respects_mul
-      respects_adjoint := full.respects_adjoint
-      respects_unit := full.respects_unit
       isometric := full.isometric }
 
 /- ============= 4D CONVENIENCE ALIASES ============= -/

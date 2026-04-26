@@ -7,9 +7,12 @@ import Mathlib.Tactic
 This module instantiates the supersymmetry interfaces on a finite-dimensional
 two-mode fermionic Fock space.  The grading layer is substantive: fermion
 parity, its eigensectors, and the sector decomposition are all proved.  The
-supercharge, Hamiltonian, and Witten-index layers are intentionally trivial
-interface smoke tests; the machine-readable audit at the end records that this
-file is not the canonical nonzero SUSY-oscillator benchmark.
+file contains two SUSY-QM examples: the older zero-supercharge smoke test is
+kept only for regression coverage, while the paired-spectrum model is the
+substantive finite validation with a nonzero odd supercharge, Hamiltonian
+computed from the anticommutator, and Witten index computed from zero-mode
+imbalance.  The machine-readable audit at the end records that this file is
+still not the canonical infinite-dimensional SUSY oscillator benchmark.
 -/
 
 set_option autoImplicit false
@@ -707,5 +710,40 @@ theorem pairedSpectrumSUSYQM_missing_infinite_oscillator :
     SUSYQMValidationCapability.infiniteDimensionalOscillator ∈
       pairedSpectrumSUSYQMExampleAudit.missingCapabilities :=
   by simp [pairedSpectrumSUSYQMExampleAudit]
+
+/-- The audit entry for a nonzero odd supercharge is tied to the concrete
+supercharge proof, so the audit cannot remain valid if the supercharge is
+weakened to the zero map. -/
+theorem pairedSpectrumSUSYQM_nonzero_supercharge_sound :
+    SUSYQMValidationCapability.nonzeroOddSupercharge ∈
+        pairedSpectrumSUSYQMExampleAudit.validatedCapabilities ∧
+      ∃ state : TwoModeFockState, pairedOddSupercharge.action state ≠ 0 := by
+  exact ⟨pairedSpectrumSUSYQM_validates_nonzero_supercharge,
+    ⟨basisState idx0, pairedOddSupercharge_nonzero⟩⟩
+
+/-- The audit entry for a computed Hamiltonian is tied to the displayed
+anticommutator computation. -/
+theorem pairedSpectrumSUSYQM_computedHamiltonian_sound :
+    SUSYQMValidationCapability.computedHamiltonianFromSupercharges ∈
+        pairedSpectrumSUSYQMExampleAudit.validatedCapabilities ∧
+      ∀ state : TwoModeFockState,
+        pairedSpectrumSUSYAlgebra.anticommutator
+            pairedOddSupercharge pairedOddSupercharge state =
+          pairedSpectrumSUSYAlgebra.hamiltonian state := by
+  exact ⟨by simp [pairedSpectrumSUSYQMExampleAudit],
+    pairedSpectrumHamiltonian_computed⟩
+
+/-- The audit entry for a computed Witten-index trace is tied to the actual
+finite trace calculation and the resulting nonzero index theorem. -/
+theorem pairedSpectrumSUSYQM_computedIndex_sound :
+    SUSYQMValidationCapability.computedWittenIndexTrace ∈
+        pairedSpectrumSUSYQMExampleAudit.validatedCapabilities ∧
+      WittenIndexDefined pairedSpectrumWittenIndexData ∧
+      WittenIndexBetaIndependent pairedSpectrumWittenIndexData ∧
+      WittenIndexNonzero pairedSpectrumWittenIndexData := by
+  exact ⟨pairedSpectrumSUSYQM_validates_computed_index,
+    pairedSpectrumWittenIndex_defined,
+    pairedSpectrumWittenIndex_betaIndependent,
+    pairedSpectrumWittenIndex_nonzero⟩
 
 end PhysicsLogic.Examples.SUSYQuantumMechanics

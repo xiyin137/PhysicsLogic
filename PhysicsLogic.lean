@@ -1,6 +1,7 @@
 import PhysicsLogic.Philosophy
 import PhysicsLogic.MathSupport
 import PhysicsLogic.Core
+import PhysicsLogic.ParticlePhysics
 import PhysicsLogic.Examples
 import PhysicsLogic.Papers
 import PhysicsLogic.StringTheory

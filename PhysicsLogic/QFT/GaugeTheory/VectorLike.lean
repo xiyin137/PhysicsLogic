@@ -14,7 +14,7 @@ namespace PhysicsLogic.QFT.GaugeTheory
 
 open PhysicsLogic.PaperLogic
 
-universe u v w x y z a b
+universe u v w x
 
 structure FermionRepresentationPair where
   GaugeCarrier : Type u
@@ -62,7 +62,7 @@ fermion-representation carrier. A bare `Nonempty (G ≃ H)` is too weak: vector-
 positivity arguments need a chosen group-law-preserving identification. -/
 structure FermionGaugeCompatibility
     (gaugeGroup : PhysicsLogic.ClassicalFieldTheory.GaugeTheory.GaugeGroupData.{u, v, w, x})
-    (pair : FermionRepresentationPair.{u, a, b}) where
+    (pair : FermionRepresentationPair.{u, v, w}) where
   carrierEquiv : pair.GaugeCarrier ≃ gaugeGroup.Carrier
   carrierEquiv_one :
     letI := pair.gaugeGroupStructure
@@ -78,8 +78,8 @@ structure FermionGaugeCompatibility
 
 structure VectorLikeGaugeTheory where
   id : String
-  yangMills : YangMillsTheoryData.{u, v, w, x, y, z}
-  fermionPairs : List (FermionRepresentationPair.{u, a, b})
+  yangMills : YangMillsTheoryData.{u, v, w, x}
+  fermionPairs : List (FermionRepresentationPair.{u, v, w})
   fermionPairsNonempty : fermionPairs ≠ []
   gaugeCompatibility :
     ∀ pair ∈ fermionPairs,
@@ -92,7 +92,7 @@ structure VectorLikeGaugeTheory where
   notes : String := ""
 
 structure PositivityContext
-    (theory : VectorLikeGaugeTheory.{u, v, w, x, y, z, a, b}) where
+    (theory : VectorLikeGaugeTheory.{u, v, w, x}) where
   id : String
   MeasureWeight : Type u
   DiracDeterminant : Type v
@@ -107,7 +107,7 @@ structure PositivityContext
   notes : String := ""
 
 def PositivityContext.HasPositiveMeasure
-    {theory : VectorLikeGaugeTheory.{u, v, w, x, y, z, a, b}}
+    {theory : VectorLikeGaugeTheory.{u, v, w, x}}
     (context : PositivityContext theory) : Prop :=
   context.positiveMeasureWeight context.selectedMeasureWeight
 

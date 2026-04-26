@@ -17,19 +17,9 @@ needs polymorphism.
 ## Review Trigger
 
 A file with more than four explicit universe variables needs a justification in
-a docstring or a simplification plan. The current scan targets are:
+a docstring or a simplification plan. The current scan target is:
 
-- `PhysicsLogic/Papers/WittenConstraints.lean` -- 13 explicit universes.
-- `PhysicsLogic/QFT/Supersymmetry/SYM4d.lean` -- 11 explicit universes.
-- `PhysicsLogic/QFT/GaugeTheory/ThetaVacua.lean` -- 8 explicit universes.
-- `PhysicsLogic/QFT/GaugeTheory/VectorLike.lean` -- 8 explicit universes.
-- `PhysicsLogic/ClassicalFieldTheory/YangMills.lean` -- 8 explicit universes.
-- `PhysicsLogic/QFT/Renormalization.lean` -- 7 explicit universes.
-- `PhysicsLogic/QFT/GaugeTheory/Instantons.lean` -- 7 explicit universes.
-- `PhysicsLogic/QFT/GaugeTheory/GlobalForms.lean` -- 7 explicit universes.
-- `PhysicsLogic/ClassicalFieldTheory/GaugeTheory/FlatConnections.lean` -- 7 explicit universes.
-- `PhysicsLogic/QFT/GaugeTheory/YangMills.lean` -- 6 explicit universes.
-- `PhysicsLogic/ClassicalFieldTheory/GaugeTheory/Bundles.lean` -- 6 explicit universes.
+- `PhysicsLogic/Papers/WittenConstraints.lean` -- 7 explicit universes.
 
 When touching these files, prefer collapsing independent universe parameters
 into shared universes or moving witness-heavy support data behind domain records.
@@ -50,9 +40,16 @@ legacy high-universe surface.
   seven and points at the one-universe boundary-condition record. These were
   mechanical universe splits, not physics distinctions.
 - `PhysicsLogic/Papers/WittenConstraints.lean` still carries a high-universe
-  benchmark input surface. Its file docstring now identifies it as an
-  argument-map exception: the source theory, regulator, gauge data, spectra,
-  trace expression, and bridge carriers are deliberately independent so hidden
-  paper assumptions remain visible. Reusable library wrappers should not copy
-  this pattern by default; reduce it when the benchmark is rewritten around
-  lower-universe source input records.
+  benchmark input surface, but it is now within the argument-map budget. The
+  source theory and regulated-system records retain typed fields for gauge
+  data, spectra, trace expressions, and bridge carriers while sharing universe
+  levels that had no physics meaning. Its `PaperFileManifest` declares
+  `declaredUniverseCount := 7` and proves the argument-map budget obligation.
+- The former reusable outliers now declare four explicit universes or fewer:
+  `ClassicalFieldTheory/YangMills.lean`,
+  `ClassicalFieldTheory/GaugeTheory/Bundles.lean`,
+  `ClassicalFieldTheory/GaugeTheory/FlatConnections.lean`,
+  `QFT/Renormalization.lean`, `QFT/GaugeTheory/YangMills.lean`,
+  `QFT/GaugeTheory/GlobalForms.lean`, `QFT/GaugeTheory/Instantons.lean`,
+  `QFT/GaugeTheory/ThetaVacua.lean`, `QFT/GaugeTheory/VectorLike.lean`, and
+  `QFT/Supersymmetry/SYM4d.lean`.

@@ -1,5 +1,6 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
+import PhysicsLogic.PaperLogic
 
 /-!
 # The AMPS Firewall Paradox (Almheiri-Marolf-Polchinski-Sully 2012)
@@ -52,12 +53,20 @@ set_option autoImplicit false
 -- BLACK HOLE
 -- ========================================
 
-/-- An evaporating black hole. The AMPS argument only needs the predicate
-    `is_old`: whether the black hole has evaporated past the Page time
-    (when more than half its initial Bekenstein-Hawking entropy has been
-    radiated). -/
+/-- An evaporating black hole tracked by its initial and radiated entropy.
+    "Old" is derived from Page-time entropy comparison rather than carried as
+    an anonymous propositional flag. -/
 structure BlackHole where
-  is_old : Prop
+  initialEntropy : ℝ
+  radiatedEntropy : ℝ
+  initialEntropy_nonneg : initialEntropy ≥ 0
+  radiatedEntropy_nonneg : radiatedEntropy ≥ 0
+  radiatedEntropy_le_initial : radiatedEntropy ≤ initialEntropy
+
+/-- A black hole is old after at least half its initial entropy has been
+radiated. -/
+def BlackHole.is_old (bh : BlackHole) : Prop :=
+  2 * bh.radiatedEntropy ≥ bh.initialEntropy
 
 -- ========================================
 -- AMPS SETUP: FOUR-PARTITE SYSTEM E ⊗ L ⊗ Ã ⊗ B'
@@ -206,5 +215,117 @@ theorem conditional_entropy_equals_S_L {bh : BlackHole} (setup : AMPSSetup bh) :
     conditional_entropy_L_given_E setup = setup.S_L := by
   unfold conditional_entropy_L_given_E
   linarith [setup.product_from_purity setup.unitarity setup.eft]
+
+namespace Meta
+
+open PhysicsLogic.PaperLogic
+
+def paperId : PaperId := mkPaperId "paper.amps.2012.firewall"
+
+def paper : PaperRecord :=
+  { id := paperId
+    citationKey := { value := "AlmheiriMarolfPolchinskiSully2012" }
+    title := "Black holes: complementarity or firewalls?"
+    authors := ["A. Almheiri", "D. Marolf", "J. Polchinski", "J. Sully"]
+    year := 2012
+    summary :=
+      "Benchmark theorem-carrier file for the entropy-form AMPS inconsistency argument." }
+
+def entropySetupLocator : SourceLocator :=
+  sourceSection paperId SourceRelation.normalizedFormalStatement
+    "four-partite entropy setup"
+    "The Lean file uses the E, L, interior-partner, and remaining-interior entropy variables of the AMPS argument."
+
+def paradoxLocator : SourceLocator :=
+  sourceSection paperId SourceRelation.normalizedFormalStatement
+    "firewall contradiction"
+    "Unitarity, EFT/no-drama purity, and Page-time entanglement are inconsistent for an old black hole."
+
+def entropySupport : SupportHeader :=
+  { id := mkSupportId "support.amps.entropy_factorization_page_input"
+    origin := SupportOrigin.technicalFramework
+    status := SupportStatus.active
+    source := some entropySetupLocator
+    frameworks :=
+      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.quantum_gravity_locality,
+        PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_entanglement_entropy ]
+    paradigms :=
+      [ PhysicsLogic.PaperLogic.Catalog.Paradigms.locality_quantum_gravity,
+        PhysicsLogic.PaperLogic.Catalog.Paradigms.observables_operator ]
+    summary :=
+      "The setup exposes purity factorization, EFT pair purity, and Page-time entropy input as typed fields." }
+
+def firewallHeader : ClaimHeader :=
+  { id :=
+      mkAdhocClaimId
+        "claim.amps_2012.firewall_entropy_contradiction"
+        "AMPS firewall benchmark claim not yet in the canonical claim-id enumeration."
+        "Papers.AMPS"
+    paper := paperId
+    source := paradoxLocator
+    role := ClaimRole.noGo
+    status := ClaimStatus.formalized
+    faithfulness := FaithfulnessStatus.normalized
+    levels := [level_math, level_framework, level_paradigm]
+    frameworks :=
+      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.quantum_gravity_locality,
+        PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_entanglement_entropy ]
+    paradigms :=
+      [ PhysicsLogic.PaperLogic.Catalog.Paradigms.locality_quantum_gravity,
+        PhysicsLogic.PaperLogic.Catalog.Paradigms.observables_operator ]
+    supports := [entropySupport.id]
+    summary :=
+      "For an old black hole, AMPS unitarity, EFT/no-drama purity, and Page entanglement are inconsistent." }
+
+def firewallClaim :
+    FormalClaim
+      (∀ {bh : BlackHole} (_setup : AMPSSetup bh), bh.is_old → False) :=
+  { header := firewallHeader
+    statementAnchor := ⟨`AMPS.amps_firewall_paradox, by decide⟩ }
+
+def coverage : PaperCoverage :=
+  { paper := paperId
+    maturity := Maturity.representationTest
+    sections :=
+      [ { locator := entropySetupLocator
+          representedClaims := []
+          representedSupports := [entropySupport.id]
+          maturity := Maturity.representationTest },
+        { locator := paradoxLocator
+          representedClaims := [firewallHeader.id]
+          representedSupports := [entropySupport.id]
+          maturity := Maturity.representationTest } ]
+    claims := [firewallHeader.id]
+    supports := [entropySupport.id]
+    frameworks :=
+      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.quantum_gravity_locality,
+        PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_entanglement_entropy ]
+    paradigms :=
+      [ PhysicsLogic.PaperLogic.Catalog.Paradigms.locality_quantum_gravity,
+        PhysicsLogic.PaperLogic.Catalog.Paradigms.observables_operator ]
+    omittedMaterial :=
+      [ "Full source-faithfulness segmentation.",
+        "Hilbert-space construction of the entropy variables.",
+        "Detailed Page theorem derivation from black-hole microstate counting." ]
+    notes :=
+      "AMPS is a theorem-carrier benchmark for the normalized entropy contradiction." }
+
+def manifest : PaperFileManifest :=
+  { paper := paper
+    maturity := PaperMaturity.theoremCarrier
+    declaredUniverseCount := 0
+    coverage := coverage
+    claims :=
+      [ { header := firewallHeader
+          statementAnchor := some `AMPS.amps_firewall_paradox } ]
+    graph := DependencyGraph.empty
+    reusableTypeDebt := []
+    theorems := [`AMPS.amps_firewall_paradox]
+    claims_listed_in_coverage := by rfl
+    declaredUniverseCount_within_maturity := by decide
+    theoremCarrier_claim_anchors_listed := by intro _h; rfl
+    theoremCarrier_no_reusableTypeDebt := by intro _h; rfl }
+
+end Meta
 
 end AMPS

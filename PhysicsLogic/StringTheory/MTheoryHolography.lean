@@ -93,10 +93,9 @@ theorem d2_gauge_coupling_relation
 structure N8SymIrFixedPointData where
   /-- Scaling dimension `[gYM]` (equal to `1/2` in the 3D SYM package used here). -/
   gaugeCouplingScalingDimension : ScalingDimension
-  uvRSymmetryIsSo7 : Prop
-  irRSymmetryEnhancedToSo8 : Prop
-  hasOsp84SuperconformalAlgebra : Prop
-
+  uvRSymmetryIsSo7 : SourceClaim
+  irRSymmetryEnhancedToSo8 : SourceClaim
+  hasOsp84SuperconformalAlgebra : SourceClaim
 /-- IR fixed-point package:
 3D coupling dimension `1/2`, `so(7)->so(8)` enhancement, and `osp(8|4)`. -/
 def N8SymIrFixedPointPackage (data : N8SymIrFixedPointData) : Prop :=
@@ -119,8 +118,7 @@ structure N8SymCoulombBranchSU2Data (VacuumPoint : Type*) where
   yangMillsCouplingSq : CouplingScale
   sigmaPeriod : CouplingScale
   z2Action : VacuumPoint → VacuumPoint
-  moduliSpaceMatchesS1R7Quotient : Prop
-
+  moduliSpaceMatchesS1R7Quotient : SourceClaim
 /-- Coulomb-branch package for the `SU(2)` theory:
 periodicity `sigma ~ sigma + gYM^2` and a `Z2` quotient involution. -/
 def N8SymCoulombBranchSU2Package {VacuumPoint : Type*}
@@ -143,8 +141,7 @@ theorem n8_sym_coulomb_branch_su2_package
 /-- Coulomb-branch package for `U(N)` 3D N=8 SYM. -/
 structure N8SymCoulombBranchUNData where
   rankN : ℕ
-  moduliSpaceMatchesS1R7SymmetricQuotient : Prop
-
+  moduliSpaceMatchesS1R7SymmetricQuotient : SourceClaim
 /-- General-rank Coulomb-branch quotient relation. -/
 def N8SymCoulombBranchUNPackage (data : N8SymCoulombBranchUNData) : Prop :=
   data.rankN > 0 ∧
@@ -187,8 +184,7 @@ structure ABJMHolographicMapData where
   tHooftCoupling : DimensionlessCoupling
   stringCoupling : DimensionlessCoupling
   stringLength : StringLength
-  geometryIsAdS4TimesS7Orbifold : Prop
-
+  geometryIsAdS4TimesS7Orbifold : SourceClaim
 /-- ABJM holographic-map package:
 `AdS4 x S7/Z_k`, `R^6 M11^6 = 32 pi^2 kN`, `lambda = N/k`,
 and M-theory/IIA circle-coupling relations. -/
@@ -219,8 +215,7 @@ theorem abjm_holographic_map_package
 structure ABJMVacuumModuliData where
   rankN : ℕ
   levelK : ℕ
-  moduliSpaceMatchesC4ZkSymmetricQuotient : Prop
-
+  moduliSpaceMatchesC4ZkSymmetricQuotient : SourceClaim
 /-- ABJM vacuum moduli-space relation:
 `M = (C^4/Z_k)^N / S_N`. -/
 def ABJMVacuumModuliPackage (data : ABJMVacuumModuliData) : Prop :=
@@ -240,10 +235,9 @@ theorem abjm_vacuum_moduli_package
 /-- ABJM supersymmetry-enhancement data for low levels `k=1,2`. -/
 structure ABJMKOneTwoEnhancementData where
   levelK : ℕ
-  genericHasOsp64SuperconformalAlgebra : Prop
-  lowLevelEnhancedToOsp84 : Prop
-  hasTopologicalU1T : Prop
-
+  genericHasOsp64SuperconformalAlgebra : SourceClaim
+  lowLevelEnhancedToOsp84 : SourceClaim
+  hasTopologicalU1T : SourceClaim
 /-- ABJM enhancement package:
 generic `osp(6|4)`, and for `k=1,2` enhancement to `osp(8|4)`. -/
 def ABJMKOneTwoEnhancementPackage (data : ABJMKOneTwoEnhancementData) : Prop :=
@@ -264,9 +258,9 @@ theorem abjm_k_one_two_enhancement_package
 
 /-- 6D `(0,2)` superconformal representation data. -/
 structure SixDZeroTwoSuperconformalData where
-  hasOsp264SuperconformalAlgebra : Prop
-  hasStressTensorMultipletD02 : Prop
-  hasKkMultipletFamilyD0kForKGeTwo : Prop
+  hasOsp264SuperconformalAlgebra : SourceClaim
+  hasStressTensorMultipletD02 : SourceClaim
+  hasKkMultipletFamilyD0kForKGeTwo : SourceClaim
   primaryScalingDimension : ℕ → ScalingDimension
 
 /-- Scaling dimension of the stress-tensor-multiplet primary in a 6D `(0,2)` package.
@@ -332,8 +326,7 @@ theorem six_d_zero_two_to_five_d_package
 structure SixDZeroTwoVacuumModuliData where
   rankN : ℕ
   effectiveTensorMultipletCount : ℕ
-  moduliSpaceMatchesCenterOfMassQuotient : Prop
-
+  moduliSpaceMatchesCenterOfMassQuotient : SourceClaim
 /-- Vacuum-moduli package:
 center-of-mass quotient and `N-1` interacting tensor multiplets at generic vacua. -/
 def SixDZeroTwoVacuumModuliPackage (data : SixDZeroTwoVacuumModuliData) : Prop :=

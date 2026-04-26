@@ -17,9 +17,8 @@ structure Ns5TaubNutDualityData where
   smearedHarmonicProfile : SourceClaim
   buscherDualityAlongTransverseCircle : SourceClaim
   taubNutMetricWithMonopoleConnection : SourceClaim
-  decompactificationLimitGivesC2Quotient : Prop
-  normalizableMarginalDeformationsMatchBranePositions : Prop
-
+  decompactificationLimitGivesC2Quotient : SourceClaim
+  normalizableMarginalDeformationsMatchBranePositions : SourceClaim
 /-- Section 19.1 package:
 NS5 transverse-circle background, Buscher duality to Taub-NUT, and orbifold limit. -/
 def Ns5TaubNutDualityPackage (data : Ns5TaubNutDualityData) : Prop :=
@@ -45,9 +44,9 @@ theorem ns5_taub_nut_duality_package
 structure OrbifoldTwistMarginalData where
   orbifoldOrder : Nat
   freeFieldOrbifoldConstruction : SourceClaim
-  nFourSuperconformalCurrentsSurviveProjection : Prop
+  nFourSuperconformalCurrentsSurviveProjection : SourceClaim
   twistedSectorGroundWeightFormula : SourceClaim
-  twistedChiralPrimariesConstructed : Prop
+  twistedChiralPrimariesConstructed : SourceClaim
   marginalDescendantsFromNFourSupercharges : SourceClaim
   exactMarginalityFromBpsSelectionRules : SourceClaim
 
@@ -77,7 +76,7 @@ structure OrbifoldConformalManifoldData where
   exactlyMarginalDimensionFormula : SourceClaim
   zamolodchikovMetricDefinition : SourceClaim
   kTwoAleMetricAndBFieldPeriodDictionary : SourceClaim
-  singularAndRegularFixedPointsDistinguished : Prop
+  singularAndRegularFixedPointsDistinguished : SourceClaim
   ns5RelativeModuliQuotientByPermutation : SourceClaim
 
 /-- Section 19.2.2 package:
@@ -104,10 +103,9 @@ theorem orbifold_conformal_manifold_package
 structure OrbifoldWrappedBraneGaugeEnhancementData where
   typeIIAStringCoupling : DimensionlessCoupling
   wrappedD2BpsMassFormula : SourceClaim
-  wrappedD2MassVanishesAtSingularPoint : Prop
+  wrappedD2MassVanishesAtSingularPoint : SourceClaim
   sixDimensionalAbelianToSUkEnhancement : SourceClaim
-  wrappedD2IdentifiedWithWBoson : Prop
-
+  wrappedD2IdentifiedWithWBoson : SourceClaim
 /-- Section 19.2.3 package:
 wrapped D2 BPS states and non-abelian gauge enhancement at singular CFT points. -/
 def OrbifoldWrappedBraneGaugeEnhancementPackage
@@ -133,10 +131,9 @@ structure OrbifoldFractionalBraneData where
   defectLineEndpointConstruction : SourceClaim
   orbifoldBoundaryStatePhaseSumConstruction : SourceClaim
   openSpectrumFromOrbifoldEigenvalueSectors : SourceClaim
-  fractionalDzeroBranesLocalizedAtFixedPoint : Prop
-  fractionalMassOneOverKOfBulkDzero : Prop
-  aleDeformationMapsFractionalDzeroToWrappedDtwo : Prop
-
+  fractionalDzeroBranesLocalizedAtFixedPoint : SourceClaim
+  fractionalMassOneOverKOfBulkDzero : SourceClaim
+  aleDeformationMapsFractionalDzeroToWrappedDtwo : SourceClaim
 /-- Section 19.3 package:
 orbifold boundary-state construction and fractional-brane interpretation. -/
 def OrbifoldFractionalBranePackage (data : OrbifoldFractionalBraneData) : Prop :=
@@ -342,11 +339,10 @@ structure ConifoldTypeIibTransitionData where
   holomorphicThreeFormPeriods : SourceClaim
   specialKahlerMetricFromPeriods : SourceClaim
   logarithmicMetricBehaviorNearConifoldPoint : SourceClaim
-  wrappedD3HypermultipletBecomesMasslessAtVanishingPeriod : Prop
+  wrappedD3HypermultipletBecomesMasslessAtVanishingPeriod : SourceClaim
   wilsonianVectorPlusChargedHyperDescription : SourceClaim
-  oneLoopHyperContributionReproducesLogPrepotentialTerm : Prop
-  coulombAndHiggsBranchesMapToDeformedAndResolvedPhases : Prop
-
+  oneLoopHyperContributionReproducesLogPrepotentialTerm : SourceClaim
+  coulombAndHiggsBranchesMapToDeformedAndResolvedPhases : SourceClaim
 /-- Section 19.5.2 package:
 type-IIB conifold EFT with vector/hypermultiplet transition description. -/
 def ConifoldTypeIibTransitionPackage
@@ -376,10 +372,9 @@ structure ConifoldTypeIiaTransitionData where
   harmonicOneOneModeForKahlerVariation : SourceClaim
   complexifiedKahlerPeriodDefinition : SourceClaim
   perturbativeCubicPrepotentialFromPecceiQuinnSymmetry : SourceClaim
-  worldsheetInstantonsBreakContinuousShiftToIntegerLattice : Prop
+  worldsheetInstantonsBreakContinuousShiftToIntegerLattice : SourceClaim
   wrappedD2D0TowerRealization : SourceClaim
-  oneLoopHypermultipletShiftMatchesLogSingularity : Prop
-
+  oneLoopHypermultipletShiftMatchesLogSingularity : SourceClaim
 /-- Section 19.5.3 package:
 type-IIA conifold EFT and wrapped D2/D0 non-perturbative structure. -/
 def ConifoldTypeIiaTransitionPackage
@@ -414,8 +409,7 @@ structure ConifoldWorldsheetInstantonData where
   topologicalTwistLocalization : SourceClaim
   fermionZeroModeCountingAndCurvatureInsertion : SourceClaim
   degreeKContributionWeightExpTwoPiIKt : SourceClaim
-  instantonCoefficientAkEqualsInverseKCube : Prop
-
+  instantonCoefficientAkEqualsInverseKCube : SourceClaim
 /-- Section 19.5.4 package:
 worldsheet-instanton expansion of conifold Yukawa coupling/prepotential. -/
 def ConifoldWorldsheetInstantonPackage

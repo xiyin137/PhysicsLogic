@@ -2,12 +2,14 @@
 import PhysicsLogic.QFT.CFT.TwoDimensional.ModularInvariance
 import PhysicsLogic.QFT.CFT.TwoDimensional.Superconformal
 import PhysicsLogic.Assumptions
+import PhysicsLogic.PaperLogic.Support
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Complex.Basic
 
 namespace PhysicsLogic.QFT.CFT.TwoDimensional
 
 open CFT
+open PhysicsLogic.PaperLogic
 open scoped BigOperators
 
 
@@ -354,17 +356,27 @@ structure WZWModel (G : Type) (H : Type _) where
 noncomputable def wzw_c (level group_dim dual_coxeter : ℕ) : CentralCharge :=
   (level * group_dim : ℝ) / (level + dual_coxeter)
 
-/-- SU(2)_k WZW model data. The group carrier is a parameter, not `Unit`;
-the `su2Realization` field records the claim that this carrier has the intended
-compact `SU(2)` global form at the level of the surrounding formalization. -/
+/-- SU(2)_k WZW model data. The group carrier is a parameter, not `Unit`.
+The realization is not an anonymous proposition: the record carries enough
+group-level structure to distinguish the simply-connected compact global form
+used by the SU(2) WZW model, together with support IDs for the Lie/global-form
+identification. -/
 structure SU2WZWData (G H : Type _) where
+  [groupStructure : Group G]
   wzw : WZWModel G H
-  su2Realization : Prop
+  su2GlobalFormSupport : SupportId
+  su2LieAlgebraSupport : SupportId
+  centerInvolution : G
+  centerInvolution_squared_one : centerInvolution * centerInvolution = 1
+  centerInvolution_central : ∀ g : G, centerInvolution * g = g * centerInvolution
+  centerInvolution_nontrivial : centerInvolution ≠ 1
   level_val : wzw.level > 0
   group_dim_eq : wzw.group_dim = 3
   dual_coxeter_eq : wzw.dual_coxeter = 2
   /-- SU(2) primary weight formula: h_j = j(j+1)/(k+2) -/
-  su2_weight : ∀ (j : ℕ) (hj : 2 * j ≤ wzw.level),
+  su2_weight : ∀ (j : ℕ) (_hj : 2 * j ≤ wzw.level),
     (wzw.primary j).h = (j * (j + 1) : ScalingDimension) / (wzw.level + 2)
+
+attribute [instance] SU2WZWData.groupStructure
 
 end PhysicsLogic.QFT.CFT.TwoDimensional

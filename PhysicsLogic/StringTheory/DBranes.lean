@@ -15,12 +15,11 @@ structure BosonicDbraneBoundaryData where
   /-- Explicit anomaly-cancellation data for the ambient bosonic background. -/
   criticalityData : BosonicWeylCriticalityData spacetimeDimension
   braneSpatialDimension : Nat
-  conformalStressTensorBoundaryCondition : Prop
-  ghostBoundaryConditionsPreserveBrst : Prop
-  neumannDirichletSplitImplemented : Prop
-  doublingTrickAnalyticContinuation : Prop
-  worldsheetDiffeomorphismInvariantBoundary : Prop
-
+  conformalStressTensorBoundaryCondition : SourceClaim
+  ghostBoundaryConditionsPreserveBrst : SourceClaim
+  neumannDirichletSplitImplemented : SourceClaim
+  doublingTrickAnalyticContinuation : SourceClaim
+  worldsheetDiffeomorphismInvariantBoundary : SourceClaim
 /-- Bosonic D-brane boundary package:
 conformal/BRST-preserving boundary conditions with ND split and doubling-trick
 realization in a bosonic Weyl-anomaly-canceling background. -/
@@ -52,12 +51,11 @@ theorem bosonic_dbrane_boundary_package
 
 /-- Bosonic D-brane boundary-state data. -/
 structure BosonicDbraneBoundaryStateData where
-  boundaryStateExists : Prop
-  oscillatorGluingConditionsSatisfied : Prop
-  ghostGluingConditionsSatisfied : Prop
-  cylinderOpenClosedDualityFixesNormalization : Prop
-  momentumZeroModeLocalizationOnTransversePosition : Prop
-
+  boundaryStateExists : SourceClaim
+  oscillatorGluingConditionsSatisfied : SourceClaim
+  ghostGluingConditionsSatisfied : SourceClaim
+  cylinderOpenClosedDualityFixesNormalization : SourceClaim
+  momentumZeroModeLocalizationOnTransversePosition : SourceClaim
 /-- Bosonic D-brane boundary-state package:
 boundary-state gluing conditions and normalization fixed by cylinder
 open/closed channel duality. -/
@@ -86,10 +84,9 @@ structure OpenBosonicDbraneSpectrumData where
   massShellResidual : Dimless
   siegelConstraint : SourceClaim
   brstCohomology : SourceClaim
-  levelZeroTachyonPresent : Prop
-  levelOneVectorAndScalarsPresent : Prop
-  levelOneGaugeRedundancyPresent : Prop
-
+  levelZeroTachyonPresent : SourceClaim
+  levelOneVectorAndScalarsPresent : SourceClaim
+  levelOneGaugeRedundancyPresent : SourceClaim
 /-- Open bosonic D-brane spectrum package:
 mass-shell relation `alpha' k_parallel^2 + N - 1 = 0`, tachyon at level zero,
 and massless vector/scalar multiplet data at level one. -/
@@ -116,12 +113,11 @@ theorem open_bosonic_dbrane_spectrum_package
 
 /-- Boundary-marginal open-string deformation data on a D-brane worldvolume. -/
 structure DbraneWorldvolumeDeformationData where
-  gaugeBoundaryCouplingPresent : Prop
-  transverseScalarBoundaryCouplingPresent : Prop
+  gaugeBoundaryCouplingPresent : SourceClaim
+  transverseScalarBoundaryCouplingPresent : SourceClaim
   linearizedBoundaryMarginalityConstraints : SourceClaim
-  constantScalarBackgroundShiftsBranePosition : Prop
-  openStringEndpointCarriesOppositeCharges : Prop
-
+  constantScalarBackgroundShiftsBranePosition : SourceClaim
+  openStringEndpointCarriesOppositeCharges : SourceClaim
 /-- D-brane worldvolume deformation package:
 massless open-string modes induce gauge/scalar boundary deformations, with
 constant transverse scalar profile shifting D-brane position. -/
@@ -148,10 +144,9 @@ structure DbraneChanPatonData where
   alphaPrime : StringSlope
   transverseSeparationNorm : LengthScale
   wBosonMass : InvariantMass
-  chanPatonMatrixFactorization : Prop
-  stretchedStringsCarryBifundamentalCharges : Prop
-  coincidentLimitEnhancesGaugeGroupToUStackSize : Prop
-
+  chanPatonMatrixFactorization : SourceClaim
+  stretchedStringsCarryBifundamentalCharges : SourceClaim
+  coincidentLimitEnhancesGaugeGroupToUStackSize : SourceClaim
 /-- Chan-Paton package:
 `H_(B^n,B^n) ~ H_(B,B) tensor Mat(n)` and W-boson mass
 `m = |Delta x|/(2 pi alpha')` with `U(n)` enhancement at coincidence. -/
@@ -175,12 +170,11 @@ theorem dbrane_chan_paton_package
 /-- BPS type-II D-brane boundary-condition and supersymmetry data. -/
 structure TypeIIBpsDbraneBoundaryData where
   braneSpatialDimension : Nat
-  superconformalBoundaryConditionsSatisfied : Prop
-  worldsheetFermionGluingSatisfied : Prop
-  ramondSpinFieldBoundaryConditionChosen : Prop
-  iiaOrIibParityConstraintSatisfied : Prop
-  preservesHalfSpacetimeSupercharges : Prop
-
+  superconformalBoundaryConditionsSatisfied : SourceClaim
+  worldsheetFermionGluingSatisfied : SourceClaim
+  ramondSpinFieldBoundaryConditionChosen : SourceClaim
+  iiaOrIibParityConstraintSatisfied : SourceClaim
+  preservesHalfSpacetimeSupercharges : SourceClaim
 /-- Type-II BPS D-brane boundary package:
 superconformal gluing plus Ramond-sector boundary conditions preserving half of
 spacetime supersymmetry. -/
@@ -208,9 +202,9 @@ structure OpenSuperstringDbraneSpectrumData where
   momentumParallelSq : MomentumSquaredScale
   oscillatorWeight : Nat
   massShellResidual : Dimless
-  nsMasslessVectorAndTransverseScalarsPresent : Prop
-  rMasslessGoldstinoMultipletPresent : Prop
-  gsoProjectionRemovesNsTachyon : Prop
+  nsMasslessVectorAndTransverseScalarsPresent : SourceClaim
+  rMasslessGoldstinoMultipletPresent : SourceClaim
+  gsoProjectionRemovesNsTachyon : SourceClaim
   brstAndSiegelConstraints : SourceClaim
 
 /-- Open superstring D-brane spectrum package:
@@ -238,13 +232,12 @@ theorem open_superstring_dbrane_spectrum_package
 
 /-- Boundary-state and RR-charge data for BPS type-II D-branes. -/
 structure BpsDbraneBoundaryStateRrData where
-  nsnsBoundaryStateComponentPresent : Prop
-  rrBoundaryStateComponentPresent : Prop
-  spinStructureAverageImposesGso : Prop
-  rrChargeNonzeroForBpsDbrane : Prop
-  antiDbraneFlipsRrChargeSign : Prop
-  cylinderModularCrossingRelationsSatisfied : Prop
-
+  nsnsBoundaryStateComponentPresent : SourceClaim
+  rrBoundaryStateComponentPresent : SourceClaim
+  spinStructureAverageImposesGso : SourceClaim
+  rrChargeNonzeroForBpsDbrane : SourceClaim
+  antiDbraneFlipsRrChargeSign : SourceClaim
+  cylinderModularCrossingRelationsSatisfied : SourceClaim
 /-- BPS boundary-state RR package:
 BPS D-branes carry NSNS and RR boundary-state components, satisfy modular
 crossing consistency, and source RR gauge potentials with orientation sign. -/
@@ -268,13 +261,12 @@ theorem bps_dbrane_boundary_state_rr_package
 
 /-- Non-BPS D-brane construction data from brane-antibrane sectors. -/
 structure NonBpsDbraneConstructionData where
-  oppositeGsoProjectionInBraneAntibraneSector : Prop
-  braneAntibraneOpenStringTachyonPresent : Prop
-  projectedNonBpsBoundaryStatePureNsns : Prop
-  nonBpsDbraneRrChargeVanishes : Prop
-  allSpacetimeSupersymmetriesBroken : Prop
-  openStringTachyonSignalsClassicalInstability : Prop
-
+  oppositeGsoProjectionInBraneAntibraneSector : SourceClaim
+  braneAntibraneOpenStringTachyonPresent : SourceClaim
+  projectedNonBpsBoundaryStatePureNsns : SourceClaim
+  nonBpsDbraneRrChargeVanishes : SourceClaim
+  allSpacetimeSupersymmetriesBroken : SourceClaim
+  openStringTachyonSignalsClassicalInstability : SourceClaim
 /-- Non-BPS D-brane package:
 brane-antibrane projection yields non-BPS D-branes with no RR charge, full SUSY
 breaking, and open-string tachyon instability. -/
@@ -301,10 +293,9 @@ structure IntersectingDbraneNdData where
   alphaPrime : StringSlope
   ndDirectionCount : Nat
   nsIntersectionMassSq : MassSquaredScale
-  rIntersectionFermionsMassless : Prop
-  ndCongruentZeroModFourPreservesQuarterBps : Prop
-  ndCongruentTwoModFourBreaksSupersymmetry : Prop
-
+  rIntersectionFermionsMassless : SourceClaim
+  ndCongruentZeroModFourPreservesQuarterBps : SourceClaim
+  ndCongruentTwoModFourBreaksSupersymmetry : SourceClaim
 /-- Intersecting D-brane ND package:
 `m_NS^2 = ((d_ND/8)-1/2)/alpha'` with massless R fermions at intersections, and
 SUSY determined by `d_ND mod 4`. -/
@@ -335,9 +326,8 @@ structure DbranesAtAnglesData where
   d1d1PrimeLowestNsMassSq : MassSquaredScale
   d2d2PrimeModeOneMassSq : MassSquaredScale
   d2d2PrimeModeTwoMassSq : MassSquaredScale
-  equalAnglesImpliesNoTachyon : Prop
-  equalAnglesImpliesQuarterBps : Prop
-
+  equalAnglesImpliesNoTachyon : SourceClaim
+  equalAnglesImpliesQuarterBps : SourceClaim
 /-- D-branes-at-angles package:
 for D1-D1' the lowest NS mode has `m^2 = -theta/(2 pi alpha')`; for D2-D2'
 the two low NS modes have masses proportional to `theta_1-theta_2`, and

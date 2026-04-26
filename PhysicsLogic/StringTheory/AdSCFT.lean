@@ -70,8 +70,7 @@ The trace of the stress tensor is represented operatorially (not as a scalar). -
 structure NFourSYMConformalData (State : Type*) [Zero State] where
   betaFunctionValue : BetaFunctionValue
   traceStressTensorOperator : (Fin 4 → ℝ) → State → State
-  hasPsu224SuperconformalSymmetry : Prop
-
+  hasPsu224SuperconformalSymmetry : SourceClaim
 /-- `N=4` SYM conformal package:
 vanishing beta, operator-level tracelessness, and `psu(2,2|4)` label. -/
 def NFourSYMConformalPackage {State : Type*} [Zero State]
@@ -93,7 +92,7 @@ theorem n_four_sym_conformal_package
 /-- Coulomb-branch vacuum data for diagonalized scalar vevs. -/
 structure CoulombBranchVacuumData (N : ℕ) where
   scalarVEV : Fin N → Fin 6 → ℝ
-  moduliSpaceMatchesR6PowerNQuotient : Prop
+  moduliSpaceMatchesR6PowerNQuotient : SourceClaim
   wBosonMass : Fin N → Fin N → MassScale
 
 /-- Squared Euclidean distance in the six scalar-vev directions. -/
@@ -209,8 +208,7 @@ structure SupergravitonChiralPrimaryData where
   n : ℕ
   conformalWeight : ScalingDimension
   rSymmetryDynkin : ℕ × ℕ × ℕ
-  halfBpsProtected : Prop
-
+  halfBpsProtected : SourceClaim
 /-- Chiral-primary package:
 `[0,n,0]` with `Δ = n` and protected (`1/2-BPS`) label. -/
 def SupergravitonChiralPrimaryPackage (data : SupergravitonChiralPrimaryData) : Prop :=
@@ -280,9 +278,8 @@ structure GiantGravitonData where
   angularMomentum : ScalingDimension
   energy : ScalingDimension
   polarAngle : Angle
-  maximalGiantMatchesDeterminantOperator : Prop
-  submaximalGiantMatchesSubdeterminantOperator : Prop
-
+  maximalGiantMatchesDeterminantOperator : SourceClaim
+  submaximalGiantMatchesSubdeterminantOperator : SourceClaim
 /-- Giant-graviton package:
 `Δ = J = N sin^2 θ` with determinant/sub-determinant operator dual label. -/
 def GiantGravitonDualityPackage (data : GiantGravitonData) : Prop :=

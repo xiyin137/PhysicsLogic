@@ -620,6 +620,35 @@ def coverage : PaperCoverage :=
         "Precise comparison between Bell 1964, CHSH, and later textbook presentations." ]
     notes := "Bell is the first PaperLogic pilot; it tests metadata shape, not a completed Bell literature formalization." }
 
+def manifest : PaperFileManifest :=
+  { paper := paper
+    maturity := PaperMaturity.theoremCarrier
+    declaredUniverseCount := 0
+    coverage := coverage
+    claims :=
+      [ { header := chshHeader
+          statementAnchor := some `Bell.chsh_inequality },
+        { header := quantumChshHeader
+          statementAnchor := some `Bell.quantum_chsh_equals },
+        { header := bellNoGoHeader
+          statementAnchor := some `Bell.bell_theorem } ]
+    graph := bellDependencyGraph
+    reusableTypeDebt := []
+    theorems :=
+      [ `Bell.chsh_inequality,
+        `Bell.quantum_chsh_equals,
+        `Bell.bell_theorem ]
+    claims_listed_in_coverage := by
+      rfl
+    declaredUniverseCount_within_maturity := by
+      decide
+    theoremCarrier_claim_anchors_listed := by
+      intro _h
+      rfl
+    theoremCarrier_no_reusableTypeDebt := by
+      intro _h
+      rfl }
+
 /-!
 ## Philosophy-Spine Pilot
 

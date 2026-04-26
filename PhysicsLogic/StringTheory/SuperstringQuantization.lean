@@ -126,6 +126,12 @@ inductive TypeIIVariant where
   | iia
   | iib
 
+/-- Worldsheet fermion sector used by NS/R constraints. -/
+inductive WorldsheetFermionSector where
+  | neveuSchwarz
+  | ramond
+deriving DecidableEq, Repr
+
 /-- Chiral GSO projection data for holomorphic/anti-holomorphic sectors. -/
 structure TypeIIGsoProjectionData where
   holomorphicPhase : ℤ
@@ -261,8 +267,8 @@ structure SuperstringSiegelConstraintData (State : Type*) where
   state : State
   zeroState : State
   zeroState_eq_zero : zeroState = @Zero.zero State zero
-  inRamondLeftSector : Prop
-  inRamondRightSector : Prop
+  leftSector : WorldsheetFermionSector
+  rightSector : WorldsheetFermionSector
 
 attribute [instance] SuperstringSiegelConstraintData.zero
 
@@ -273,8 +279,10 @@ def SuperstringSiegelConstraintPackage {State : Type*}
   data.zeroState = @Zero.zero State data.zero ∧
   data.b0Left data.state = data.zeroState ∧
   data.b0Right data.state = data.zeroState ∧
-  (data.inRamondLeftSector → data.beta0Left data.state = data.zeroState) ∧
-  (data.inRamondRightSector → data.beta0Right data.state = data.zeroState)
+  (data.leftSector = WorldsheetFermionSector.ramond →
+    data.beta0Left data.state = data.zeroState) ∧
+  (data.rightSector = WorldsheetFermionSector.ramond →
+    data.beta0Right data.state = data.zeroState)
 
 /-- Assumed superstring Siegel-constraint package from Section 6.6. -/
 theorem superstring_siegel_constraint_package

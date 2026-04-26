@@ -9,9 +9,12 @@
 -- - Spontaneous symmetry breaking: action invariant, vacuum not
 -- - Anomalies: classical symmetry broken by quantum effects (measure)
 import PhysicsLogic.QFT.PathIntegral.PathIntegrals
+import PhysicsLogic.PaperLogic.Support
 import Mathlib.Algebra.Group.Basic
 
 namespace PhysicsLogic.QFT.PathIntegral
+
+open PhysicsLogic.PaperLogic
 
 
 /- ============= SYMMETRY TRANSFORMATIONS ============= -/
@@ -214,11 +217,20 @@ structure GoldstoneModeConclusion (F Mode : Type*) (S : ActionFunctional F) wher
   brokenGeneratorInFamily : ∃ t : ℝ, t ≠ 0 ∧
     (continuousSymmetry.family t).transform =
       brokenSymmetry.toSymmetryTransform.transform
-  technicalHypotheses : Prop
-  technicalHypotheses_hold : technicalHypotheses
   mode : Mode
   energyGap : Mode -> ℝ
   generatedByBrokenCurrent : Mode -> Prop
+  /-- Local current/operator hypothesis used by the imported Goldstone result. -/
+  currentLocalitySupport : SupportId
+  /-- Spectral positivity/Hilbert-space hypothesis used by the imported
+      Goldstone result. -/
+  spectralPositivitySupport : SupportId
+  /-- Support that the broken transformation is a genuine global symmetry, not
+      gauge redundancy. -/
+  globalSymmetryNotGaugeSupport : SupportId
+  /-- Spectral positivity is data-dependent: every candidate mode has
+      non-negative energy gap in the selected representation. -/
+  spectral_positivity : ∀ candidate : Mode, energyGap candidate ≥ 0
   mode_generatedByBrokenCurrent : generatedByBrokenCurrent mode
   gapless_mode : energyGap mode = 0
 

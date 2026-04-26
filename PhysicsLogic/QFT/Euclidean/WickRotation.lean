@@ -105,7 +105,7 @@ theorem os_reconstruction_theorem {d : ℕ} [NeZero d]
   (_os : OSAxioms theory)
   (wick : WickRotationData d)
   (h_phys :
-    PhysicsLogic.PhysicsAssumption
+    PhysicsLogic.MathSupportAssumption
       PhysicsLogic.AssumptionId.osReconstruction
       (∀ (n : ℕ), ∃ (W : AnalyticWightmanFunction d n),
         ∀ euclidean_points : Fin n → EuclideanPoint d,

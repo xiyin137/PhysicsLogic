@@ -13,13 +13,13 @@ namespace PhysicsLogic.ClassicalFieldTheory.GaugeTheory
 
 open PhysicsLogic.PaperLogic
 
-universe u v w x y z a
+universe u v w x
 
 structure ConnectionData
-    {Base : Type u} {G : GaugeGroupData.{v, w, x, y}}
-    (bundle : PrincipalBundleData.{u, v, w, x, y, z} Base G) where
-  Connection : Type a
-  Curvature : Type a
+    {Base : Type u} {G : GaugeGroupData.{v, w, x, v}}
+    (bundle : PrincipalBundleData.{u, v, w, x} Base G) where
+  Connection : Type u
+  Curvature : Type u
   curvature : Connection -> Curvature
   gaugeAction :
     GaugeTransformationData bundle -> Connection -> Connection
@@ -32,9 +32,9 @@ structure ConnectionData
   notes : String := ""
 
 structure FlatConnectionData
-    {Base : Type u} {G : GaugeGroupData.{v, w, x, y}}
-    {bundle : PrincipalBundleData.{u, v, w, x, y, z} Base G}
-    (connectionData : ConnectionData.{u, v, w, x, y, z, a} bundle) where
+    {Base : Type u} {G : GaugeGroupData.{v, w, x, v}}
+    {bundle : PrincipalBundleData.{u, v, w, x} Base G}
+    (connectionData : ConnectionData.{u, v, w, x} bundle) where
   connection : connectionData.Connection
   flatCurvature : connectionData.Curvature
   isFlat : connectionData.curvature connection = flatCurvature
@@ -43,9 +43,9 @@ structure FlatConnectionData
   notes : String := ""
 
 def FlatConnectionData.HasFlatConnection
-    {Base : Type u} {G : GaugeGroupData.{v, w, x, y}}
-    {bundle : PrincipalBundleData.{u, v, w, x, y, z} Base G}
-    {connectionData : ConnectionData.{u, v, w, x, y, z, a} bundle}
+    {Base : Type u} {G : GaugeGroupData.{v, w, x, v}}
+    {bundle : PrincipalBundleData.{u, v, w, x} Base G}
+    {connectionData : ConnectionData.{u, v, w, x} bundle}
     (data : FlatConnectionData connectionData) : Prop :=
   connectionData.curvature data.connection = data.flatCurvature
 

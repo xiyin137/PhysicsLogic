@@ -5,6 +5,7 @@ import PhysicsLogic.QFT.Wightman.WightmanFunctions
 import PhysicsLogic.QFT.Wightman.Operators
 import PhysicsLogic.Quantum
 import PhysicsLogic.SpaceTime.Basic
+import PhysicsLogic.PaperLogic
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -468,5 +469,145 @@ theorem irreversibility_theorem
   · exact flow.cFunctionContinuousOnUnitInterval
   · exact flow.cFunctionDifferentiableOnOpenUnitInterval
   · intro t _; exact zamolodchikov_c_theorem flow t
+
+namespace Meta
+
+open PhysicsLogic.PaperLogic
+
+def paperId : PaperId := mkPaperId "paper.zamolodchikov.1986.c_theorem"
+
+def paper : PaperRecord :=
+  { id := paperId
+    citationKey := { value := "Zamolodchikov1986CTheorem" }
+    title := "Irreversibility of the flux of the renormalization group in a 2D field theory"
+    authors := ["A. B. Zamolodchikov"]
+    year := 1986
+    summary :=
+      "Benchmark theorem-carrier file for the two-dimensional c-theorem and RG irreversibility." }
+
+def monotonicityLocator : SourceLocator :=
+  sourceSection paperId SourceRelation.normalizedFormalStatement
+    "c-function monotonicity"
+    "The Lean file proves monotonicity from the supplied spectral positivity, kernel, and chain-rule data."
+
+def irreversibilityLocator : SourceLocator :=
+  sourceSection paperId SourceRelation.normalizedFormalStatement
+    "UV central charge dominates IR central charge"
+    "The formalized theorem packages the monotone c-function result into a UV-to-IR central-charge inequality."
+
+def spectralSupport : SupportHeader :=
+  { id := mkSupportId "support.zamolodchikov_1986.spectral_positivity_kernel"
+    origin := SupportOrigin.mathematicalSupport
+    status := SupportStatus.active
+    source := some monotonicityLocator
+    frameworks :=
+      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_wightman,
+        PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_wilsonian_rg ]
+    paradigms :=
+      [ PhysicsLogic.PaperLogic.Catalog.Paradigms.emergence_effective,
+        PhysicsLogic.PaperLogic.Catalog.Paradigms.effective_description ]
+    summary :=
+      "The c-theorem setup exposes positivity, spectral representation, kernel, and chain-rule inputs as typed fields." }
+
+def monotonicityHeader : ClaimHeader :=
+  { id :=
+      mkAdhocClaimId
+        "claim.zamolodchikov_1986.c_function_monotone"
+        "Zamolodchikov c-theorem benchmark claim not yet in the canonical claim-id enumeration."
+        "Papers.cTheorem"
+    paper := paperId
+    source := monotonicityLocator
+    role := ClaimRole.mainTheorem
+    status := ClaimStatus.formalized
+    faithfulness := FaithfulnessStatus.normalized
+    levels := [level_math, level_framework]
+    frameworks :=
+      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_wightman,
+        PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_wilsonian_rg ]
+    paradigms :=
+      [ PhysicsLogic.PaperLogic.Catalog.Paradigms.emergence_effective,
+        PhysicsLogic.PaperLogic.Catalog.Paradigms.effective_description ]
+    supports := [spectralSupport.id]
+    summary := "The c-function has non-positive derivative along the supplied RG flow." }
+
+def irreversibilityHeader : ClaimHeader :=
+  { id :=
+      mkAdhocClaimId
+        "claim.zamolodchikov_1986.rg_irreversibility"
+        "Zamolodchikov irreversibility benchmark claim not yet in the canonical claim-id enumeration."
+        "Papers.cTheorem"
+    paper := paperId
+    source := irreversibilityLocator
+    role := ClaimRole.mainTheorem
+    status := ClaimStatus.formalized
+    faithfulness := FaithfulnessStatus.normalized
+    levels := [level_math, level_framework, level_paradigm]
+    frameworks :=
+      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_wightman,
+        PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_wilsonian_rg ]
+    paradigms :=
+      [ PhysicsLogic.PaperLogic.Catalog.Paradigms.emergence_effective,
+        PhysicsLogic.PaperLogic.Catalog.Paradigms.effective_description ]
+    supports := [spectralSupport.id]
+    dependencies := [monotonicityHeader.id]
+    summary := "Along a valid two-dimensional RG flow, the UV central charge is at least the IR central charge." }
+
+def monotonicityClaim :
+    FormalClaim
+      (∀ {H : Type _} [QuantumStateSpace H]
+        (flow : RGFlowSetup H) (t : ℝ),
+        deriv (fun s => (flow.path s).c_function) t ≤ 0) :=
+  { header := monotonicityHeader
+    statementAnchor := ⟨`PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem, by decide⟩ }
+
+def coverage : PaperCoverage :=
+  { paper := paperId
+    maturity := Maturity.representationTest
+    sections :=
+      [ { locator := monotonicityLocator
+          representedClaims := [monotonicityHeader.id]
+          representedSupports := [spectralSupport.id]
+          maturity := Maturity.representationTest },
+        { locator := irreversibilityLocator
+          representedClaims := [irreversibilityHeader.id]
+          representedSupports := [spectralSupport.id]
+          maturity := Maturity.representationTest } ]
+    claims := [monotonicityHeader.id, irreversibilityHeader.id]
+    supports := [spectralSupport.id]
+    frameworks :=
+      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_wightman,
+        PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_wilsonian_rg ]
+    paradigms :=
+      [ PhysicsLogic.PaperLogic.Catalog.Paradigms.emergence_effective,
+        PhysicsLogic.PaperLogic.Catalog.Paradigms.effective_description ]
+    omittedMaterial :=
+      [ "Full source-faithfulness segmentation.",
+        "Derivation of spectral positivity and Ward identities from a concrete QFT model." ]
+    notes :=
+      "cTheorem is a theorem-carrier benchmark for the normalized RG monotonicity/irreversibility chain." }
+
+def manifest : PaperFileManifest :=
+  { paper := paper
+    maturity := PaperMaturity.theoremCarrier
+    declaredUniverseCount := 0
+    coverage := coverage
+    claims :=
+      [ { header := monotonicityHeader
+          statementAnchor :=
+            some `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem },
+        { header := irreversibilityHeader
+          statementAnchor :=
+            some `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem } ]
+    graph := DependencyGraph.empty
+    reusableTypeDebt := []
+    theorems :=
+      [ `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem,
+        `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem ]
+    claims_listed_in_coverage := by rfl
+    declaredUniverseCount_within_maturity := by decide
+    theoremCarrier_claim_anchors_listed := by intro _h; rfl
+    theoremCarrier_no_reusableTypeDebt := by intro _h; rfl }
+
+end Meta
 
 end PhysicsLogic.Papers.Zamolodchikov1986

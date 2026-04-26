@@ -69,8 +69,7 @@ structure NsnsThreePointSupergravityData where
   gravitationalCoupling : CouplingScale
   worldsheetThreePointAmplitude : ComplexAmplitude
   einsteinHilbertKinematicValue : ComplexAmplitude
-  excludesR2R3AtTree : Prop
-
+  excludesR2R3AtTree : SourceClaim
 /-- Three-point NSNS package:
 `κ = (π/2) g_s`, worldsheet three-point amplitude matches Einstein-Hilbert kinematics,
 and no independent tree-level `R^2`/`R^3` correction survives on shell. -/
@@ -131,8 +130,7 @@ structure FourPointLowEnergyExpansionData where
   zeta3Coefficient : DimensionlessCoefficient
   gammaKernelLeadingPole : DimensionlessCoefficient
   gammaKernelConstantTerm : DimensionlessCoefficient
-  oneLoopThresholdNonanalytic : Prop
-
+  oneLoopThresholdNonanalytic : SourceClaim
 /-- Low-energy expansion package:
 leading supergravity pole term and the tree-level `ζ(3) α'^3 R^4` constant piece. -/
 def FourPointLowEnergyExpansionPackage
@@ -165,8 +163,7 @@ structure RrFourPointTreeData where
   rrKinematicTensor : ComplexAmplitude
   gammaKernel : ComplexAmplitude
   reducedAmplitude : ComplexAmplitude
-  sphereFourRamondNeedsNoPco : Prop
-
+  sphereFourRamondNeedsNoPco : SourceClaim
 /-- Four-point RR tree package:
 for four Ramond punctures on the sphere no PCO insertion is needed, and
 `A_0 ~ (-π^2 α' g_s^2) K_R * Γ-ratio`. -/
@@ -195,9 +192,8 @@ structure OneLoopNsnsSpinStructureData where
   spinStructurePrefactor : ComplexAmplitude
   contourIntegral : ComplexAmplitude
   oneLoopAmplitude : ComplexAmplitude
-  handlesZTwoRedundancy : Prop
-  oddOddUsesSeparatedPco : Prop
-
+  handlesZTwoRedundancy : SourceClaim
+  oddOddUsesSeparatedPco : SourceClaim
 /-- Genus-one NSNS contour package:
 `dim S_{1,n,ε} = 2n`, amplitude prefactor `(i^n)/4`, plus the torus `Z_2` puncture
 redundancy and odd-spin PCO-separation prescription. -/
@@ -343,8 +339,8 @@ structure HigherLoopVacuumVanishingData where
   correctedIntegrandBoundaryContribution : ComplexAmplitude
   boundaryIntegral : ComplexAmplitude
   vacuumAmplitude : ComplexAmplitude
-  boundaryIsVerticalSlitsOnly : Prop
-  xiPeriodIntegralZero : Prop
+  boundaryIsVerticalSlitsOnly : SourceClaim
+  xiPeriodIntegralZero : SourceClaim
   supersymmetryWardIdentity : SourceClaim
 
 /-- Higher-loop vacuum package:
@@ -382,8 +378,7 @@ structure FourGravitonCouplingFunctionData where
   couplingFunction : Dimless
   fullAmplitude : ComplexAmplitude
   oneLoopAZeroShift : ℝ
-  higherLoopAZeroCorrectionAbsent : Prop
-
+  higherLoopAZeroCorrectionAbsent : SourceClaim
 /-- Full four-supergraviton package:
 `A_4 = const * K_NS * f(s,t;g_s)`, with the perturbative `α'^0` one-loop shift and
 absence of further perturbative `α'^0` corrections. -/

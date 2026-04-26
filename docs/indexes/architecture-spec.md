@@ -11,20 +11,42 @@ point for contributors and agents.
 2. `PhysicsLogic.MathSupport`: imported or deferred mathematical interfaces.
 3. Domain libraries: `SpaceTime`, `Symmetries`, `Quantum`,
    `ClassicalFieldTheory`, `GeneralRelativity`, `QuantumFieldTheory`, and
-   `StringTheory`.
-4. `PhysicsLogic.PaperLogic`: source and benchmark metadata over the
+   `StringTheory`. `QuantumFieldTheory` now exposes `QFT.Frameworks` as the
+   public status API for UV-complete/local QFT, perturbative derivative EFT,
+   QCD-style UV-complete sectors inside a larger EFT, and nonperturbative
+   Wilsonian effective actions.
+4. `PhysicsLogic.ParticlePhysics`: particle-physics objects that should not be
+   hidden inside paper benchmarks. The Standard Model slice now includes
+   hypercharge/anomaly data, bare-Lagrangian term taxonomy, gauge-action hooks,
+   BRST decomposition, regularized path-integral data, and physical
+   coupling/operator definitions.
+5. `PhysicsLogic.PaperLogic`: source and benchmark metadata over the
    Philosophy spine. The legacy name is retained for compatibility.
-5. `PhysicsLogic.Provenance`: compatibility facade only; do not add new imports
+6. `PhysicsLogic.Provenance`: compatibility facade only; do not add new imports
    solely to create another alias hop.
-6. `PhysicsLogic.Papers`: benchmark formalizations only.
+7. `PhysicsLogic.Papers`: benchmark formalizations only.
 
 ## Rules
 
 - Papers do not own reusable physics definitions.
+- Frontier-paper content that is not a theorem should use the typed forms in
+  `PaperLogic.Frontier` (`Conjecture`, `ComputedExample`, `NumericalBound`,
+  `SelectionRule`, `NewConceptRegistration`) rather than prose-only notes.
+- Paradigm-level relations should be imported from `Philosophy.Relations`:
+  operational equivalence, gauge quotient states, low-energy effectiveness,
+  locality, RG flow, and continuum limits belong above technical frameworks.
 - Mathematical facts may be imported or tracked, but must not be mislabeled as
   irreducible physics premises.
 - Unresolved physics content is represented by `Prop`-typed fields or
   labeled assumptions, never by `Bool` checklists or `True` placeholders.
+  A `Prop` field should either state a proposition over the surrounding typed
+  data or be an explicit source/assumption record; anonymous flags such as
+  `technicalHypotheses : Prop` are maturity debt, not finished interfaces.
+- Source-facing StringTheory/book/paper inputs should use `SourceClaim` rather
+  than anonymous `field : Prop` flags.
+- `FormalClaim.justification` should distinguish substantive derivations,
+  imported theorems, assumption discharges, argument-map anchors, and
+  source-evidence-only claims.
 - Canonical paradigm/framework/concept/claim/bridge/argument/premise ids are
   preferred. Open-string `mk*Id` constructors are legacy compatibility paths
   and mark the result as `legacyString`; new non-canonical ids should use
@@ -42,8 +64,37 @@ point for contributors and agents.
   is not the canonical oscillator.
 - Mathematical-debt assumptions should monotonically move toward imported
   Mathlib facts or local proofs.
-- Universe-heavy files should be simplified as they are touched, following
-  `universe-policy.md`.
+- Reusable library files should stay at four explicit universes or fewer.
+  `Papers/WittenConstraints.lean` is the current argument-map exception and is
+  still within the paper-file budget described in `universe-policy.md`. Paper
+  manifests expose `declaredUniverseCount` and prove that the count fits the
+  maturity-derived budget. Bell and Weinberg-Witten are theorem-carrier
+  examples; WittenConstraints is an argument-map example.
+- Misconception records may contain prose for review, but their load-bearing
+  correction is a `MisconceptionFormalization` with a nonanonymous Lean anchor.
+  The catalog also proves that listed corrected claims use audited claim ids.
+- AQFT local algebras should use Mathlib's C*-algebra stack.  `AlgebraNet`
+  exposes `CStarAlgebra` instances and `StarAlgHom` inclusions, so downstream
+  covariance, DHR, and modular-flow maps should not restate star-algebra laws
+  as parallel field lists.
+- Internal framework bridges should live in domain bridge modules. The first
+  Wightman-to-AQFT target bridge is `QFT.Bridges.WightmanAQFT`; it relates
+  localized smeared fields, AQFT local observables, two-point functions,
+  spacelike commutation, generators, and covariance.
+- QFT framework status is now typed by `PhysicsLogic.QFT.Frameworks`.
+  Existing and future QFT-facing structures should expose a `QFTFramework`
+  view when their UV/completion status matters. Landed views include
+  `UVCompleteLocalQFT`, `PerturbativeDerivativeEFT`,
+  `WilsonianEffectiveActionFromNonperturbativeTheory`, and `QCDSector`.
+- `ParticlePhysics.StandardModel` is still not the full SM, but it now goes
+  beyond anomaly cancellation: it has a bare-density term taxonomy, gauge
+  action/physical-state quotient hook, BRST decomposition, regularized
+  path-integral presentation, physical coupling/operator definitions, and an
+  EFT classification that keeps the QCD sector nonperturbative rather than
+  merely perturbative derivative-EFT.
+  Remaining SM content includes explicit representation theory, covariant
+  derivatives, Yukawa matrices, Higgs vacuum structure, anomaly derivations,
+  and BRST/BV renormalization proofs.
 - `notes : String` fields are commentary only.  Physics semantics must move
   into typed fields, laws, support ids, or anchors as described in
   `notes-policy.md`.

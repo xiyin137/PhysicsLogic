@@ -50,12 +50,11 @@ structure SuperRiemannSurfaceTransitionData where
   distributionEvenRank : ℕ
   distributionOddRank : ℕ
   spinParity : WorldsheetSpinParity
-  nonIntegrabilityBracketGeneratesEvenTangent : Prop
-  preservesSuperconformalDistribution : Prop
-  worldsheetDiffeomorphismInvariant : Prop
-  worldsheetReparameterizationInvariant : Prop
-  splitModelTransitionCompatible : Prop
-
+  nonIntegrabilityBracketGeneratesEvenTangent : SourceClaim
+  preservesSuperconformalDistribution : SourceClaim
+  worldsheetDiffeomorphismInvariant : SourceClaim
+  worldsheetReparameterizationInvariant : SourceClaim
+  splitModelTransitionCompatible : SourceClaim
 /-- SRS transition package:
 superconformal distribution and worldsheet gauge symmetries are preserved. -/
 def SuperRiemannSurfaceTransitionPackage
@@ -172,10 +171,9 @@ theorem superstring_plumbing_factorization_package
 structure PictureChangingFormalismData where
   oddComplexDimension : ℤ
   insertedPcos : ℤ
-  derivedFromXiBracket : Prop
-  brstClosedIntegrand : Prop
-  pcoPositionShiftBrstExact : Prop
-
+  derivedFromXiBracket : SourceClaim
+  brstClosedIntegrand : SourceClaim
+  pcoPositionShiftBrstExact : SourceClaim
 /-- PCO formalism package:
 PCO count matches odd-moduli dimension, with BRST-closed integrand and
 BRST-exact response to PCO-position shifts. -/
@@ -201,8 +199,7 @@ structure SpuriousSingularityControlData where
   thetaDenominatorSection : ComplexAmplitude
   numeratorCorrection : ComplexAmplitude
   regularizedIntegrand : ComplexAmplitude
-  spuriousPolesCanceled : Prop
-
+  spuriousPolesCanceled : SourceClaim
 /-- Spurious-singularity package:
 determinant/`theta`-section corrected integrand and cancellation of unphysical poles. -/
 def SpuriousSingularityControlPackage
@@ -228,8 +225,7 @@ structure VerticalIntegrationCompatibilityData where
   boundaryJump : ComplexAmplitude
   brstExactBridge : ComplexAmplitude
   totalAmplitude : ComplexAmplitude
-  compatibleWithPlumbing : Prop
-
+  compatibleWithPlumbing : SourceClaim
 /-- Vertical-integration package:
 horizontal and vertical contour pieces combine to a global amplitude, with
 patch-boundary jumps represented by BRST-exact bridges. -/

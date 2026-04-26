@@ -1,9 +1,21 @@
 import PhysicsLogic.Assumptions
 import PhysicsLogic.Examples
+import PhysicsLogic.Philosophy.Relations
+import PhysicsLogic.PaperLogic.Frontier
+import PhysicsLogic.ParticlePhysics.StandardModel
+import PhysicsLogic.QFT.AQFT
+import PhysicsLogic.QFT.EFT
+import PhysicsLogic.QFT.FrameworkTaxonomy
+import PhysicsLogic.QFT.Frameworks
+import PhysicsLogic.QFT.GaugeTheory.QCD
+import PhysicsLogic.QFT.RG.WilsonianEffectiveAction
+import PhysicsLogic.Papers.AMPS
+import PhysicsLogic.Papers.Bell
 import PhysicsLogic.Papers.Coleman2D
 import PhysicsLogic.Papers.cTheorem
 import PhysicsLogic.Papers.WeinbergWitten
 import PhysicsLogic.Papers.WittenConstraints
+import PhysicsLogic.StringTheory.HeteroticStringTheory
 
 /-!
 # PhysicsLogic Smoke Tests
@@ -19,10 +31,17 @@ open PhysicsLogic
 open PhysicsLogic.Quantum
 open PhysicsLogic.QFT.Wightman
 open PhysicsLogic.QFT.Supersymmetry
+open PhysicsLogic.QFT.AQFT
 open PhysicsLogic.GeneralRelativity
 open PhysicsLogic.Examples.WightmanZero
 open PhysicsLogic.Examples.SUSYQuantumMechanics
 open PhysicsLogic.PaperLogic
+open PhysicsLogic.ParticlePhysics.StandardModel
+open PhysicsLogic.QFT
+open PhysicsLogic.QFT.EFT
+open PhysicsLogic.StringTheory
+
+universe u v w x
 
 def bianchiEntry : AssumptionEntry :=
   ⟨AssumptionId.bianchiImpliesConservation, "test entry"⟩
@@ -86,6 +105,49 @@ example :
 
 example : SourceClaimAlignment sourceClaimToken sourceClaimToken :=
   ⟨rfl, Iff.rfl⟩
+
+def dischargeSmokeSupport : SupportId :=
+  mkSupportId "test.assumption_discharge_handle"
+
+def mathSupportDischargeHandle :
+    AssumptionDischargeHandle dischargeSmokeSupport ((1 : Nat) = 1) :=
+  AssumptionDischargeHandle.fromMathSupport dischargeSmokeSupport mathSupportToken
+
+example : (1 : Nat) = 1 :=
+  AssumptionDischargeHandle.discharge mathSupportDischargeHandle
+
+example {P : Prop} (claim : FormalClaim P)
+    (h : claim.justification = ClaimJustificationKind.assumptionDischarge) :
+    claim.IsAssumptionDischarge :=
+  h
+
+example {Experiment : Type u} {Outcome : Type v}
+    (theory : PhysicsLogic.Philosophy.OperationalTheory Experiment Outcome) :
+    PhysicsLogic.Philosophy.IsPhysicallyEquivalent theory theory :=
+  PhysicsLogic.Philosophy.physicallyEquivalent_refl theory
+
+example {GaugeGroup : Type u} {Config : Type v} [Group GaugeGroup]
+    (action : PhysicsLogic.Philosophy.GaugeAction GaugeGroup Config)
+    (cfg : Config) (g : GaugeGroup) :
+    (Quotient.mk (PhysicsLogic.Philosophy.gaugeSetoid action)
+        (action.act g cfg) :
+      PhysicsLogic.Philosophy.PhysicalState action) =
+      Quotient.mk (PhysicsLogic.Philosophy.gaugeSetoid action) cfg :=
+  PhysicsLogic.Philosophy.physicalState_gaugeInvariant action cfg g
+
+example {Theory : Type u}
+    (flow : PhysicsLogic.Philosophy.RGFlow.{u, v} Theory) :
+    flow.cFunction flow.irScale ≤ flow.cFunction flow.uvScale :=
+  PhysicsLogic.Philosophy.rgFlow_c_ir_le_uv flow
+
+example {Cutoff : Type u} {Observable : Type v}
+    (limit : PhysicsLogic.Philosophy.ContinuumLimit Cutoff Observable)
+    {ε : ℝ} (hε : ε > 0) (obs : Observable) :
+    ∃ cutoff₀, ∀ cutoff,
+      limit.cutoffSmall cutoff cutoff₀ ->
+        |limit.latticePrediction cutoff obs -
+          limit.continuumPrediction obs| < ε :=
+  PhysicsLogic.Philosophy.continuum_error_eventually_small limit hε obs
 
 example :
     (PhysicsLogic.Philosophy.mkParadigmId
@@ -169,14 +231,291 @@ example :
     PhysicsLogic.Philosophy.CanonicalPremiseId.bellMeasurementIndependence
 
 example :
+    PhysicsLogic.PaperLogic.Catalog.Misconceptions.allCorrectedClaimsAudited :=
+  PhysicsLogic.PaperLogic.Catalog.Misconceptions.all_correctedClaims_audited
+
+example (record : MisconceptionRecord) :
+    record.FormalAnchorNamed :=
+  MisconceptionRecord.formalAnchor_named record
+
+example :
+    Bell.Meta.manifest.maturity = PaperMaturity.theoremCarrier :=
+  rfl
+
+example :
+    Bell.Meta.manifest.declaredUniverseCount = 0 :=
+  rfl
+
+example :
+    Bell.Meta.manifest.WithinUniverseBudget :=
+  Bell.Meta.manifest.declaredUniverseCount_within_maturity
+
+example :
+    Bell.Meta.manifest.HasTheorem `Bell.bell_theorem := by
+  simp [PaperFileManifest.HasTheorem, Bell.Meta.manifest]
+
+example :
+    PhysicsLogic.Papers.Coleman2D.Meta.manifest.maturity =
+      PaperMaturity.theoremCarrier :=
+  rfl
+
+example :
+    PhysicsLogic.Papers.Coleman2D.Meta.manifest.WithinUniverseBudget :=
+  PhysicsLogic.Papers.Coleman2D.Meta.manifest.declaredUniverseCount_within_maturity
+
+example :
+    PhysicsLogic.Papers.Coleman2D.Meta.manifest.HasTheorem
+      `PhysicsLogic.Papers.Coleman2D.coleman_no_goldstone_2d := by
+  simp [PaperFileManifest.HasTheorem,
+    PhysicsLogic.Papers.Coleman2D.Meta.manifest]
+
+example :
+    PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest.maturity =
+      PaperMaturity.theoremCarrier :=
+  rfl
+
+example :
+    PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest.WithinUniverseBudget :=
+  PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest.declaredUniverseCount_within_maturity
+
+example :
+    PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest.HasTheorem
+      `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem := by
+  simp [PaperFileManifest.HasTheorem,
+    PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest]
+
+example :
+    PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest.HasTheorem
+      `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem := by
+  simp [PaperFileManifest.HasTheorem,
+    PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest]
+
+example :
+    _root_.AMPS.Meta.manifest.maturity = PaperMaturity.theoremCarrier :=
+  rfl
+
+example :
+    _root_.AMPS.Meta.manifest.WithinUniverseBudget :=
+  _root_.AMPS.Meta.manifest.declaredUniverseCount_within_maturity
+
+example :
+    _root_.AMPS.Meta.manifest.HasTheorem `AMPS.amps_firewall_paradox := by
+  simp [PaperFileManifest.HasTheorem, _root_.AMPS.Meta.manifest]
+
+def frontierSmokeSupport : SupportId :=
+  mkSupportId "test.frontier.numerical_bound"
+
+def frontierUnitBound : NumericalBound :=
+  { quantityName := "unit interval smoke bound"
+    quantity := 1
+    lower := 0
+    upper := 2
+    lower_le_quantity := by norm_num
+    quantity_le_upper := by norm_num
+    methodSupport := frontierSmokeSupport }
+
+example : frontierUnitBound.lower ≤ frontierUnitBound.upper :=
+  NumericalBound.lower_le_upper frontierUnitBound
+
+example :
+    su3SquaredU1Anomaly minimalHypercharges = 0 :=
+  minimal_su3SquaredU1Anomaly_cancel
+
+example :
+    su2SquaredU1Anomaly minimalHypercharges = 0 :=
+  minimal_su2SquaredU1Anomaly_cancel
+
+example :
+    gravitationalU1Anomaly minimalHypercharges = 0 :=
+  minimal_gravitationalU1Anomaly_cancel
+
+example :
+    u1CubedAnomaly minimalHypercharges = 0 :=
+  minimal_u1CubedAnomaly_cancel
+
+example : minimalFermionContent.generations = 3 :=
+  rfl
+
+example :
+    StandardModelBareTermKind.counterterm ∈ allStandardModelBareTermKinds :=
+  counterterm_mem_allStandardModelBareTermKinds
+
+example :
+    QFTDefinitionMode.perturbativeDerivativeEFT ≠
+      QFTDefinitionMode.nonperturbativeWilsonianEffectiveAction :=
+  perturbativeDerivativeEFT_ne_nonperturbativeWilsonianEffectiveAction
+
+example :
+    QFTDefinitionMode.perturbativeDerivativeEFT ≠
+      QFTDefinitionMode.sectorUVCompleteInsideLargerEFT :=
+  perturbativeDerivativeEFT_ne_sectorUVCompleteInsideLargerEFT
+
+example {Theory : Type u}
+    (qft : UVCompleteLocalQFT.{u, v, w, x} Theory) :
+    qft.definitionMode = QFTDefinitionMode.uvCompleteLocal :=
+  qft.mode_eq_uvCompleteLocal
+
+example {Theory : Type u}
+    (qft : UVCompleteLocalQFT.{u, v, w, x} Theory) :
+    QFTFramework.IsNonPerturbativelyDefined
+      (qft.toQFTFramework (mkCanonicalFrameworkId .qftWightman)) :=
+  QFTFramework.nonperturbative_of_status
+    (qft.toQFTFramework (mkCanonicalFrameworkId .qftWightman))
+    UVCompletionStatus.NonperturbativelyDefined.rigorousUVComplete
+
+example {FieldConfiguration : Type u}
+    (eft : PerturbativeDerivativeEFT.{u, v, w, x} FieldConfiguration)
+    {op : eft.OperatorBasis}
+    (h : eft.includedAtTruncation op eft.truncationOrder) :
+    (eft.operator op).symmetryAllowed :=
+  eft.included_operator_symmetryAllowed h
+
+example {FieldConfiguration : Type u}
+    (eft : PerturbativeDerivativeEFT.{u, v, w, x} FieldConfiguration) :
+    QFTFramework.IsPerturbative
+      (eft.toQFTFramework (mkCanonicalFrameworkId .qftRenormalized)) :=
+  QFTFramework.perturbative_of_status
+    (eft.toQFTFramework (mkCanonicalFrameworkId .qftRenormalized))
+    UVCompletionStatus.PerturbativeByDefinition.derivativeExpansion
+
+example (framework : QFTFramework.{u, v, w, x})
+    (hstatus :
+      UVCompletionStatus.NonperturbativelyDefined framework.uvStatus) :
+    framework.definitionMode ≠ QFTDefinitionMode.perturbativeDerivativeEFT :=
+  framework.mode_ne_perturbativeDerivativeEFT_of_nonperturbativeStatus hstatus
+
+example {MicroscopicTheory : Type u} {EffectiveField : Type v}
+    {Scale : Type w}
+    (action :
+      PhysicsLogic.QFT.RG.WilsonianEffectiveActionFromNonperturbativeTheory
+        MicroscopicTheory EffectiveField Scale) :
+    action.definitionMode ≠ QFTDefinitionMode.perturbativeDerivativeEFT :=
+  action.not_derivative_eft
+
+example {MicroscopicTheory : Type u} {EffectiveField : Type v}
+    {Scale : Type w}
+    (action :
+      PhysicsLogic.QFT.RG.WilsonianEffectiveActionFromNonperturbativeTheory
+        MicroscopicTheory EffectiveField Scale) :
+    QFTFramework.IsNonPerturbativelyDefined
+      (action.toQFTFramework (mkCanonicalFrameworkId .qftWilsonianRG)) :=
+  QFTFramework.nonperturbative_of_status
+    (action.toQFTFramework (mkCanonicalFrameworkId .qftWilsonianRG))
+    UVCompletionStatus.NonperturbativelyDefined.wilsonianDescendant
+
+example (sector : PhysicsLogic.QFT.GaugeTheory.QCD.QCDSector.{u, v, w, x}) :
+    sector.definitionMode ≠ QFTDefinitionMode.perturbativeDerivativeEFT :=
+  sector.not_perturbativeDerivativeEFT
+
+example (sector : PhysicsLogic.QFT.GaugeTheory.QCD.QCDSector.{u, v, w, x}) :
+    QFTFramework.IsNonPerturbativelyDefined
+      (sector.toQFTFramework (mkCanonicalFrameworkId .gaugeYangMills)) :=
+  QFTFramework.nonperturbative_of_status
+    (sector.toQFTFramework (mkCanonicalFrameworkId .gaugeYangMills))
+    UVCompletionStatus.NonperturbativelyDefined.asymptoticallyFreeSector
+
+example {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    (lagrangian : StandardModelBareLagrangianDensity G SpaceTime d)
+    (Φ : lagrangian.fieldConfiguration) (x : SpaceTime) :
+    lagrangian.density Φ x =
+      lagrangian.gaugeKineticTerm Φ x +
+      lagrangian.fermionKineticTerm Φ x +
+      lagrangian.higgsKineticTerm Φ x +
+      lagrangian.yukawaTerm Φ x +
+      lagrangian.higgsPotentialTerm Φ x +
+      lagrangian.gaugeFixingTerm Φ x +
+      lagrangian.ghostTerm Φ x +
+      lagrangian.countertermContribution Φ x :=
+  lagrangian.counterterms_are_terms Φ x
+
+example {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
+    (brstData : StandardModelBRSTStructure lagrangian) :
+    brstData.brst (brstData.brst brstData.gaugeFixingFermion) =
+      brstData.zeroFunctional :=
+  brstData.brst_squared_zero_on_gaugeFixingFermion
+
+example {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
+    {pathIntegral : StandardModelRegularizedPathIntegral lagrangian}
+    (definition : StandardModelPhysicalCouplingDefinition pathIntegral)
+    (regulator : pathIntegral.Regulator) :
+    definition.relation regulator
+      (definition.bareCouplingAtRegulator regulator)
+      definition.physicalCoupling :=
+  definition.defined_by_relation regulator
+
+example {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
+    (classification : StandardModelEFTClassification lagrangian) :
+    classification.derivativeExpansionEFT.definitionMode =
+      QFTDefinitionMode.perturbativeDerivativeEFT :=
+  classification.derivativeExpansion_mode
+
+example {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
+    (classification : StandardModelEFTClassification lagrangian) :
+    classification.qcdSector.definitionMode ≠
+      QFTDefinitionMode.perturbativeDerivativeEFT :=
+  classification.qcdSector_not_derivativeEFT
+
+example (data : HeteroticWorldsheetData) :
+    SourceClaim :=
+  data.localChiralSupersymmetry
+
+example {d : Nat} (net : AlgebraNet d) (O : Set (SpaceTimePointD d)) :
+    CStarAlgebra (net.Algebra O) :=
+  inferInstance
+
+example {d : Nat} (net : AlgebraNet d)
+    {O₁ O₂ : Set (SpaceTimePointD d)} (h : O₁ ⊆ O₂)
+    (A B : net.Algebra O₁) :
+    net.inclusion h (A * B) =
+      net.inclusion h A * net.inclusion h B := by
+  simp
+
+example {d : Nat} (net : AlgebraNet d)
+    {O : Set (SpaceTimePointD d)} (A : net.Algebra O) :
+    net.norm (net.mul (net.adjoint A) A) = (net.norm A) ^ 2 :=
+  net.norm_cstar A
+
+example {d : Nat} [NeZero d] (net : AlgebraNet d)
+    (O : Set (SpaceTimePointD d)) (g : PhysicsLogic.QFT.AQFT.PoincareTransformGen d)
+    (cov : PoincareCovarianceData net O g) (A B : net.Algebra O) :
+    cov.alpha (A * B) = cov.alpha A * cov.alpha B := by
+  simp
+
+example {d : Nat} (net : AlgebraNet d)
+    {O : Set (SpaceTimePointD d)} (ρ : DHREndomorphism net O)
+    (A : net.Algebra O) :
+    ρ.endo (star A) = star (ρ.endo A) := by
+  simpa using map_star ρ.endo A
+
+example :
     PhysicsLogic.Papers.WittenConstraints.manifest.maturity =
       PaperMaturity.argumentMap :=
   rfl
 
 example :
+    PhysicsLogic.Papers.WittenConstraints.manifest.declaredUniverseCount = 7 :=
+  rfl
+
+example :
+    PhysicsLogic.Papers.WittenConstraints.manifest.WithinUniverseBudget :=
+  PhysicsLogic.Papers.WittenConstraints.manifest.declaredUniverseCount_within_maturity
+
+example :
     PhysicsLogic.Paper.WeinbergWitten.manifest.maturity =
       PaperMaturity.theoremCarrier :=
   rfl
+
+example :
+    PhysicsLogic.Paper.WeinbergWitten.manifest.declaredUniverseCount = 0 :=
+  rfl
+
+example :
+    PhysicsLogic.Paper.WeinbergWitten.manifest.WithinUniverseBudget :=
+  PhysicsLogic.Paper.WeinbergWitten.manifest.declaredUniverseCount_within_maturity
 
 example :
     PhysicsLogic.Paper.WeinbergWitten.manifest.HasTheorem
@@ -185,9 +524,8 @@ example :
     PhysicsLogic.Paper.WeinbergWitten.manifest]
 
 example :
-    PhysicsLogic.Paper.WeinbergWitten.manifest.HasReusableTypeDebt
-      `PhysicsLogic.Paper.WeinbergWitten.MasslessOneParticleState := by
-  simp [PaperFileManifest.HasReusableTypeDebt,
+    PhysicsLogic.Paper.WeinbergWitten.manifest.reusableTypeDebt = [] := by
+  simp [
     PhysicsLogic.Paper.WeinbergWitten.manifest]
 
 example : PhysicsAssumption "test.math_support" ((1 : Nat) = 1) :=
@@ -280,6 +618,29 @@ example :
     SUSYQMValidationCapability.infiniteDimensionalOscillator ∈
       pairedSpectrumSUSYQMExampleAudit.missingCapabilities :=
   pairedSpectrumSUSYQM_missing_infinite_oscillator
+
+example :
+    SUSYQMValidationCapability.nonzeroOddSupercharge ∈
+        pairedSpectrumSUSYQMExampleAudit.validatedCapabilities ∧
+      ∃ state : TwoModeFockState, pairedOddSupercharge.action state ≠ 0 :=
+  pairedSpectrumSUSYQM_nonzero_supercharge_sound
+
+example :
+    SUSYQMValidationCapability.computedHamiltonianFromSupercharges ∈
+        pairedSpectrumSUSYQMExampleAudit.validatedCapabilities ∧
+      ∀ state : TwoModeFockState,
+        pairedSpectrumSUSYAlgebra.anticommutator
+            pairedOddSupercharge pairedOddSupercharge state =
+          pairedSpectrumSUSYAlgebra.hamiltonian state :=
+  pairedSpectrumSUSYQM_computedHamiltonian_sound
+
+example :
+    SUSYQMValidationCapability.computedWittenIndexTrace ∈
+        pairedSpectrumSUSYQMExampleAudit.validatedCapabilities ∧
+      WittenIndexDefined pairedSpectrumWittenIndexData ∧
+      WittenIndexBetaIndependent pairedSpectrumWittenIndexData ∧
+      WittenIndexNonzero pairedSpectrumWittenIndexData :=
+  pairedSpectrumSUSYQM_computedIndex_sound
 
 example :
     SUSYQMValidationCapability.z2Grading ∈

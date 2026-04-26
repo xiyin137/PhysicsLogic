@@ -16,15 +16,15 @@ namespace PhysicsLogic.QFT.GaugeTheory
 open PhysicsLogic.PaperLogic
 open PhysicsLogic.ClassicalFieldTheory.GaugeTheory
 
-universe u v w x y z
+universe u v w x
 
 structure YangMillsTheoryData where
   id : String
   gaugeGroup : GaugeGroupData.{u, v, w, x}
-  FieldConfiguration : Type y
+  FieldConfiguration : Type u
   Curvature : Type u
   ActionDensity : Type v
-  ActionValue : Type z
+  ActionValue : Type w
   curvatureOf : FieldConfiguration -> Curvature
   curvatureQuadraticDensity : Curvature -> ActionDensity
   integrateActionDensity : ActionDensity -> ActionValue
@@ -44,19 +44,19 @@ structure YangMillsTheoryData where
   notes : String := ""
 
 def YangMillsTheoryData.GaugeInvariantAction
-    (theory : YangMillsTheoryData.{u, v, w, x, y, z}) : Prop :=
+    (theory : YangMillsTheoryData.{u, v, w, x}) : Prop :=
   ∀ cfg cfg' : theory.FieldConfiguration,
     theory.gaugeEquivalence cfg cfg' -> theory.actionFunctional cfg = theory.actionFunctional cfg'
 
 def YangMillsTheoryData.ActionHasCurvatureSquaredForm
-    (theory : YangMillsTheoryData.{u, v, w, x, y, z}) : Prop :=
+    (theory : YangMillsTheoryData.{u, v, w, x}) : Prop :=
   ∀ cfg : theory.FieldConfiguration,
     theory.actionFunctional cfg =
       theory.integrateActionDensity
         (theory.curvatureQuadraticDensity (theory.curvatureOf cfg))
 
 structure PureYangMillsData where
-  theory : YangMillsTheoryData.{u, v, w, x, y, z}
+  theory : YangMillsTheoryData.{u, v, w, x}
   MatterField : Type u
   matterFields : List MatterField
   matterContentAbsent : matterFields = []
@@ -64,7 +64,7 @@ structure PureYangMillsData where
   notes : String := ""
 
 structure GaugeObservableData
-    (theory : YangMillsTheoryData.{u, v, w, x, y, z}) where
+    (theory : YangMillsTheoryData.{u, v, w, x}) where
   Observable : Type u
   valueType : Type v
   evaluate : Observable -> theory.FieldConfiguration -> valueType
@@ -78,7 +78,7 @@ structure GaugeObservableData
   notes : String := ""
 
 structure GaugeTheoryRegulator
-    (theory : YangMillsTheoryData.{u, v, w, x, y, z}) where
+    (theory : YangMillsTheoryData.{u, v, w, x}) where
   id : String
   Regulator : Type u
   regulator : Regulator

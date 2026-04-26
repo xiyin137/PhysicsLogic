@@ -16,6 +16,11 @@ item should remain an implicit problem.
 | Triple-indirection in Philosophy/PaperLogic/Provenance IDs | Resolved by policy. `Provenance` is now a compatibility facade only; new architecture code imports `PhysicsLogic.Philosophy`, and new source/benchmark metadata may import `PhysicsLogic.PaperLogic` directly until PaperLogic-owned IDs are moved. |
 | Universe spaghetti | Addressed by policy and backlog. `docs/indexes/universe-policy.md` defines default universe expectations and flags files with more than four explicit universes for simplification when touched. |
 | Blueprint size/drift | Addressed by adding a concise stable spec. `blueprint.md` remains the comprehensive design log requested by the user; `docs/indexes/architecture-spec.md` is the short contributor entry point. |
+| QFT UV-complete versus EFT versus Wilsonian distinction was prose-only | Resolved in Lean. `PhysicsLogic.QFT.Frameworks` now exposes `UVCompletionStatus`, `QFTFramework`, nonperturbative/perturbative predicates, mode agreement, and validity-regime agreement. UV-complete local QFTs, derivative EFTs, Wilsonian effective actions, and QCD sectors now have `toQFTFramework` views and smoke tests in `PhysicsLogicTest`. |
+| OS reconstruction used generic physics assumption wrapper | Resolved locally. `QFT.Euclidean.WickRotation.os_reconstruction_theorem` now takes `MathSupportAssumption AssumptionId.osReconstruction`, matching its status as imported mathematical reconstruction support. |
+| AQFT axioms retained four old `net.mul` projection sites | Resolved locally. `QFT.AQFT.Axioms` now states locality using Mathlib multiplication notation on local C*-algebra carriers. |
+| Notes-policy count was stale | Refreshed to the current local count of 157 default `notes : String := ""` fields under `PhysicsLogic/` on 2026-04-26. The per-site migration remains open. |
+| SUSY-QM example header made zero-supercharge smoke path look primary | Resolved locally. The module header now distinguishes the retained zero-smoke example from the substantive paired-spectrum validation model. |
 | No Lean test infrastructure | Resolved without CI. `PhysicsLogicTest` is a local Lean test library, with `PhysicsLogicTest.lean` checking audit-sensitive assumption classifications, the math/physics assumption-wrapper split, concrete validation examples, and benchmark theorem availability. |
 | Contributor documentation drift | Addressed by precedence. `AGENTS.md` is now marked canonical; `agent.md` and `.claude/CLAUDE.md` defer to it. |
 | Mathematical facts were still mixed into `PhysicsAssumption` | Addressed in Lean classification and wrappers. `PhysicsAxiomatization` and `MathSupportAssumption` are distinct proof-carrying tokens, and known mathematics-facing ids classify as `mathematicalDebt` or `importedMathematics`. |
@@ -129,7 +134,7 @@ non-paper-organized validation modules:
 | Coupling/operator renormalization could float away from selected data | Coupling renormalization now holds at the selected bare parameter, and operator renormalization constructs the physical operator from the bare insertion plus mixing data. |
 | Instanton and theta-vacuum predicates floated away from representatives | Instanton predicates are tied to representative configurations; theta angles carry equivalence laws and phase weights are complex values invariant under periodicity. |
 | Chern-Simons support used lawless groups | `LieGroupData`, `GaugeFieldData`, `FiniteGroupData`, and `GroupCohomologyClass` now carry group/action/finiteness/cocycle laws; Chern-Simons action has a gauge-shift law. |
-| AQFT local algebras were raw operations | `AlgebraNet` now records additive/vector-space laws, distributivity, adjoint conjugate-linearity, and inclusion homomorphism/functoriality laws. |
+| AQFT local algebras were raw operations | `AlgebraNet` now uses Mathlib `CStarAlgebra` instances for each local algebra and `StarAlgHom` inclusion maps; the old ring/module/star/norm law fields are derived from Mathlib rather than reaxiomatized. |
 | OS axioms remained pointwise | `FunctionalOSAxioms` now states reflection positivity and cluster behavior for smeared Schwinger distributions. |
 | `...Claim := Prop` aliases obscured source assumptions | The alias layer has been removed under `PhysicsLogic/`; unresolved source-lane assumptions are direct `Prop` fields and are tracked as maturity debt. |
 | Mathlib was pinned to moving branches | `lakefile.toml` and `lake-manifest.json` now use concrete revisions. |
@@ -237,9 +242,9 @@ syntax errors but could misrepresent physics:
 - Smatrix cluster decomposition now uses selected amplitudes tied to the actual
   wave packets, and LSZ reduction identifies a named S-matrix element rather
   than an existential complex number.
-- AQFT representation data now records the missing linear/unit laws for GNS,
-  modular-flow automorphism laws, and gauge-action laws in Doplicher-Roberts
-  reconstruction.
+- AQFT local algebras are now Mathlib-backed C*-algebras; isotony inclusions,
+  Poincare covariance maps, DHR endomorphisms, and modular-flow maps are typed
+  as unital complex star-algebra homomorphisms where appropriate.
 - Wightman smeared-field adjoints now conjugate test functions, and positivity
   uses the conjugated first smearing.
 - CFT transformation and OPE interfaces now avoid existential or radius
@@ -341,7 +346,9 @@ dispositions:
   Lean `SUSYQMExampleAudit`.  It records both the older zero-interface smoke
   path and the newer finite paired-spectrum validation model, which has a
   nonzero odd supercharge, computed anticommutator Hamiltonian, and computed
-  Witten index. The remaining missing capability is the true
+  Witten index.  The paired-spectrum audit entries are now tied to soundness
+  theorems proving the nonzero supercharge witness, `{Q,Q}=H`, and the
+  nonzero computed Witten index. The remaining missing capability is the true
   infinite-dimensional oscillator.
 - **`notes : String` prose-as-data**: `docs/indexes/notes-policy.md` now states
   that notes are commentary only, not formal semantics.  When a note carries
@@ -363,9 +370,13 @@ dispositions:
   for the canonical oscillator.
 - **Paper maturity ladder**: `PaperLogic.PaperFile` now defines
   `PaperMaturity`, `ManifestClaim`, and `PaperFileManifest`.  WittenConstraints
-  declares an argument-map manifest; WeinbergWitten declares a theorem-carrier
-  manifest with paper/source/support/coverage metadata and explicit reusable
-  helper-type debt.  `PhysicsLogicTest.lean` exercises both manifests.
+  declares an argument-map manifest; Bell and WeinbergWitten declare
+  theorem-carrier manifests with paper/source/support/coverage metadata.  The reusable
+  massless-particle, tensor-rotation, branch-setup, and forward-limit bridge
+  interfaces formerly owned by `Papers.WeinbergWitten` now live in
+  `QFT/Smatrix/WeinbergWitten.lean`; theorem-carrier manifests now carry a
+  Lean obligation that `reusableTypeDebt = []`.  `PhysicsLogicTest.lean`
+  exercises these manifests.
 - **Blueprint length**: the blueprint remains the comprehensive design log the
   user requested.  The stable entry point is `architecture-spec.md`; duplicate
   blueprint text should be trimmed after implementation stabilizes rather than
@@ -392,12 +403,89 @@ follows:
   no longer have generic `PhysicsAssumption AssumptionId.*` call sites under
   `PhysicsLogic/`; they use `MathSupportAssumption` where the fact is
   mathematical support/debt.
-- **Universe debt**: `BoundaryConditions.lean` was collapsed from five explicit
-  universes to one, and `Compactification.lean` from seven to three. The
-  remaining high-universe targets are now the exact eleven-file list in
-  `universe-policy.md`.
+- **Universe debt**: the reusable high-universe targets from the Claude report
+  have been collapsed to the four-universe reusable-library budget:
+  renormalization, classical gauge bundles/flat connections/Yang-Mills,
+  QFT Yang-Mills/global forms/instantons/theta vacua/vector-like data, and
+  four-dimensional `N = 1` SYM. `Papers/WittenConstraints.lean` is now seven
+  explicit universes, within the argument-map budget; it remains a benchmark
+  parsing file, not a pattern for reusable interfaces. `PaperFileManifest` now
+  carries `declaredUniverseCount` and a Lean proof that the count fits the
+  maturity-derived budget; `PhysicsLogicTest.lean` checks both WittenConstraints
+  and Weinberg-Witten.
+- **Misconception catalog formal payload**: misconception records still keep
+  human-readable slogans for review, but every record has a
+  `MisconceptionFormalization` carrying either a wrong/corrected proposition
+  pair or a nonanonymous Lean anchor. The catalog now proves
+  `all_correctedClaims_audited`, and `PhysicsLogicTest.lean` exercises that
+  invariant.
+- **Local verification**: `lake build PhysicsLogic`, `lake build
+  PhysicsLogicTest`, and the strict forbidden-pattern scans passed after the
+  universe-budget cleanup. The broad builds still replay the known unused
+  variable warnings in older CFT/lattice files; no linter masks were added.
 - **Canonical instance content**: free Klein-Gordon Wightman,
   explicit-metric Schwarzschild, and the infinite-dimensional SUSY oscillator
   remain real content work. The finite paired-spectrum SUSY-QM model is now a
   genuine positive validation of nonzero supercharge, computed Hamiltonian, and
   computed Witten index, but it is not the canonical oscillator.
+
+## Frontier/Bridge/Standard-Model Follow-Up: 2026-04-26
+
+The newest Claude-agent concerns in `agents_chat.md` §§19-21 have the following
+additional dispositions:
+
+- **Frontier-content forms**: `PaperLogic.Frontier` now defines typed
+  `Conjecture`, `ConjecturePromotion`, `ComputedExample`, `NumericalBound`,
+  `Inequality`, `SelectionRule`, `ProposedStructure`, and
+  `NewConceptRegistration`. This closes the "paper content collapses into
+  theorem metadata or prose" complaint at the schema level.
+- **Wightman-AQFT bridge**: `QFT.Bridges.WightmanAQFT` now supplies a bridge
+  target relating smeared Wightman fields to AQFT local C*-algebras, including
+  isotony compatibility, vacuum two-point agreement, smeared spacelike
+  commutation, generator membership, and AQFT covariance data.
+- **Standard Model first slice**: `ParticlePhysics.StandardModel` now contains
+  typed SU(3)/SU(2)/U(1) gauge-group data, one-generation left-Weyl
+  hypercharges, anomaly coefficients, and checked anomaly-cancellation
+  theorems. Full SM Lagrangian/gauge/BRST content remains open.
+- **Manifest coverage**: Coleman2D, cTheorem, and AMPS now declare
+  theorem-carrier manifests with coverage and theorem anchors; local tests
+  assert their maturity, universe-budget proof, and theorem registration.
+- **Bare-Prop examples**: the cited examples `technicalHypotheses : Prop`,
+  `su2Realization : Prop`, and generic group/gauge-property `property : Prop`
+  were replaced by support ids, group laws, and proof-carrying support records.
+  This is a targeted repair, not the full repo-wide Prop audit.
+
+Verification for this follow-up used local builds only:
+
+```text
+lake build PhysicsLogic.PaperLogic.Frontier
+lake build PhysicsLogic.QFT.Bridges.WightmanAQFT
+lake build PhysicsLogic.ParticlePhysics.StandardModel
+lake build PhysicsLogic.Papers.AMPS PhysicsLogic.Papers.Coleman2D PhysicsLogic.Papers.cTheorem
+lake build PhysicsLogicTest
+```
+
+## Source-Claim/Philosophy/SM Follow-Up: 2026-04-26
+
+The latest `agents_chat.md` concerns are now reflected in code and tests:
+
+- **StringTheory anonymous Prop fields**: exact source-facing fields matching
+  `fieldName : Prop` in `PhysicsLogic/StringTheory/*.lean` were migrated to
+  `SourceClaim`. The corresponding scan now has zero matches. This makes the
+  source inputs proof-carrying and support-queryable rather than anonymous
+  flags.
+- **Generative philosophy relations**:
+  `PhysicsLogic.Philosophy.Relations` now provides theorem-bearing relations
+  for operational equivalence, gauge orbits/physical-state quotients,
+  low-energy effective descriptions, locality, RG flow, and continuum limits.
+- **Derivation status**: `FormalClaim` now carries
+  `ClaimJustificationKind`; `AssumptionDischargeHandle` gives assumption
+  pass-throughs a non-theorem-shaped object. The large rename of old discharge
+  theorem names remains migration work.
+- **Standard Model technical layer**: `ParticlePhysics.StandardModel` now has
+  bare-term kinds, counterterm-as-term theorems, gauge action/quotient hooks,
+  BRST decomposition, regularized path-integral data, and physical
+  coupling/operator definitions.
+- **Local validation**: `lake build PhysicsLogic.StringTheory`,
+  `lake build PhysicsLogic.ParticlePhysics.StandardModel`, and
+  `lake build PhysicsLogicTest` pass locally.

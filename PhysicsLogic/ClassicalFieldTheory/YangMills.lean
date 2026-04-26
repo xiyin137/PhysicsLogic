@@ -7,22 +7,22 @@ namespace PhysicsLogic.ClassicalFieldTheory
 open PhysicsLogic.PaperLogic
 open PhysicsLogic.ClassicalFieldTheory.GaugeTheory
 
-universe u v w x y z a b
+universe u v w x
 
 /-- Structure for Yang-Mills gauge theory -/
 structure YangMillsTheory where
   /-- Gauge group, including global form and center metadata when known. -/
   gaugeGroup : GaugeGroupData.{u, v, w, x}
   /-- Connection/gauge-field configurations. -/
-  YMField : Type y
+  YMField : Type u
   /-- Curvature/field-strength object. -/
-  Curvature : Type z
+  Curvature : Type u
   /-- Gauge transformations are their own type, not spacetime-indexed gauge fields. -/
-  GaugeTransformation : Type a
+  GaugeTransformation : Type u
   /-- Yang-Mills action value. -/
-  ActionValue : Type b
+  ActionValue : Type v
   /-- Local action-density expression before spacetime integration. -/
-  ActionDensity : Type u
+  ActionDensity : Type v
   /-- Field strength/curvature of a connection. -/
   ymFieldStrength : YMField → Curvature
   /-- Curvature-squared density, schematically `Tr(F ∧ *F)`. -/

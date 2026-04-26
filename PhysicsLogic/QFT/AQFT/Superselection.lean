@@ -69,22 +69,8 @@ structure SuperselectionSectorData (d : ℕ) (Sector : Type*) where
     ρ = Ad(φ) captures the same physical content in gauge-invariant form. -/
 structure DHREndomorphism {d : ℕ} (net : AlgebraNet d)
     (O : Set (SpaceTimePointD d)) where
-  /-- The endomorphism ρ : A(O) → A(O) -/
-  endo : net.Algebra O → net.Algebra O
-  /-- ρ respects addition. -/
-  respects_add : ∀ (A B : net.Algebra O),
-    endo (net.add A B) = net.add (endo A) (endo B)
-  /-- ρ respects complex scalar multiplication. -/
-  respects_smul : ∀ (c : ℂ) (A : net.Algebra O),
-    endo (net.smul c A) = net.smul c (endo A)
-  /-- ρ is a *-homomorphism: respects multiplication -/
-  respects_mul : ∀ (A B : net.Algebra O),
-    endo (net.mul A B) = net.mul (endo A) (endo B)
-  /-- ρ respects adjoint -/
-  respects_adjoint : ∀ (A : net.Algebra O),
-    endo (net.adjoint A) = net.adjoint (endo A)
-  /-- ρ respects the unit -/
-  respects_unit : endo net.one = net.one
+  /-- The endomorphism ρ : A(O) → A(O), as a unital complex *-endomorphism. -/
+  endo : net.Algebra O →⋆ₐ[ℂ] net.Algebra O
 
 /- ============= STATISTICS ============= -/
 

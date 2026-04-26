@@ -143,10 +143,9 @@ theorem mirror_bethe_yang_factorization_package
 structure MirrorBetheStringData where
   interpolatingCoupling : DimensionlessCoupling
   zhukovsky : ComplexSpectralParameter → ComplexSpectralParameter
-  hasLevelIQParticleFamily : Prop
-  hasLevelIIYParticleAndYwStringFamilies : Prop
-  hasLevelIIIWStringFamily : Prop
-
+  hasLevelIQParticleFamily : SourceClaim
+  hasLevelIIYParticleAndYwStringFamilies : SourceClaim
+  hasLevelIIIWStringFamily : SourceClaim
 /-- Mirror Bethe-string package:
 branch-cut Zhukovsky relation and level-I/II/III string-family tags. -/
 def MirrorBetheStringPackage (data : MirrorBetheStringData) : Prop :=

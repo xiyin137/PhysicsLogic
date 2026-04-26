@@ -14,10 +14,10 @@ namespace PhysicsLogic.QFT.GaugeTheory
 
 open PhysicsLogic.PaperLogic
 
-universe u v w x y z a c
+universe u v w x
 
 structure ThetaAngleData where
-  Angle : Type a
+  Angle : Type x
   periodicity : Angle -> Angle -> Prop
   periodicity_refl : ∀ theta, periodicity theta theta
   periodicity_symm : ∀ theta theta', periodicity theta theta' -> periodicity theta' theta
@@ -31,10 +31,10 @@ structure ThetaAngleData where
   notes : String := ""
 
 structure ThetaVacuumData
-    {theory : YangMillsTheoryData.{u, v, w, x, y, z}}
+    {theory : YangMillsTheoryData.{u, v, w, x}}
     (sectors : InstantonSectorData theory) where
   id : String
-  theta : ThetaAngleData.{a}
+  theta : ThetaAngleData.{x}
   phaseWeight : theta.Angle -> sectors.Sector -> ℂ
   phaseWeight_periodic :
     ∀ angle angle' sector,
@@ -45,10 +45,10 @@ structure ThetaVacuumData
   notes : String := ""
 
 structure ThetaDependenceClaim
-    {theory : YangMillsTheoryData.{u, v, w, x, y, z}}
+    {theory : YangMillsTheoryData.{u, v, w, x}}
     {sectors : InstantonSectorData theory}
-    (thetaVacuum : ThetaVacuumData.{u, v, w, x, y, z, a} sectors) where
-  Observable : Type c
+    (thetaVacuum : ThetaVacuumData.{u, v, w, x} sectors) where
+  Observable : Type x
   observable : Observable
   dependenceStatement : thetaVacuum.theta.Angle -> Observable -> Prop
   support : SupportId

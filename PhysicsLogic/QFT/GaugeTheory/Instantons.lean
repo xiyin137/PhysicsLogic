@@ -13,11 +13,11 @@ namespace PhysicsLogic.QFT.GaugeTheory
 
 open PhysicsLogic.PaperLogic
 
-universe u v w x y z a
+universe u v w x
 
 structure InstantonSectorData
-    (theory : YangMillsTheoryData.{u, v, w, x, y, z}) where
-  Sector : Type a
+    (theory : YangMillsTheoryData.{u, v, w, x}) where
+  Sector : Type x
   instantonNumber : Sector -> Int
   representativeConfiguration : Sector -> theory.FieldConfiguration
   finiteActionConfiguration : theory.FieldConfiguration -> Prop
@@ -37,12 +37,12 @@ structure InstantonSectorData
   notes : String := ""
 
 def InstantonSectorData.HasSectorWithNumber
-    {theory : YangMillsTheoryData.{u, v, w, x, y, z}}
+    {theory : YangMillsTheoryData.{u, v, w, x}}
     (data : InstantonSectorData theory) (k : Int) : Prop :=
   ∃ sector, data.instantonNumber sector = k
 
 structure InstantonMeasureSupport
-    {theory : YangMillsTheoryData.{u, v, w, x, y, z}}
+    {theory : YangMillsTheoryData.{u, v, w, x}}
     (sectors : InstantonSectorData theory) where
   collectiveCoordinates : SupportId
   determinantSupport : SupportId

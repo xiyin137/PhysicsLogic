@@ -267,6 +267,66 @@ Current local verification:
   wrong slogan and the correction schema. Category-error and incomplete-slogan
   entries remain linked to typed correction declarations by `Lean.Name`.
 
+## Implementation Audit Update: 2026-04-26 QFT Framework Status
+
+The QFT UV-status concern from `agents_chat.md` has been promoted from design
+commentary to Lean infrastructure.
+
+- `PhysicsLogic/QFT/Frameworks.lean` now provides the public QFT framework
+  status API: `UVCompletionStatus`, `QFTFramework`, nonperturbative and
+  perturbative-by-definition predicates, mode agreement, and validity-regime
+  agreement.
+- `PhysicsLogic/QFT/FrameworkTaxonomy.lean` keeps the broader definition-mode
+  distinction: UV-complete/local QFT, perturbative derivative EFT,
+  nonperturbative Wilsonian effective action, and UV-complete sector inside a
+  larger EFT.
+- `UVCompleteLocalQFT.toQFTFramework`,
+  `PerturbativeDerivativeEFT.toQFTFramework`,
+  `WilsonianEffectiveActionFromNonperturbativeTheory.toQFTFramework`, and
+  `QCDSector.toQFTFramework` make the classification consumable by downstream
+  modules and paper benchmarks.
+- `PhysicsLogic/QFT/EFT/DerivativeExpansion.lean` represents perturbative
+  derivative-expansion EFTs with operator bases, power-counting order,
+  truncation, matching data, cutoff/validity regime, and symmetry constraints.
+- `PhysicsLogic/QFT/RG/WilsonianEffectiveAction.lean` represents Wilsonian
+  effective actions as scale-dependent actions obtained from a
+  nonperturbatively defined microscopic theory by controlled coarse graining.
+- `PhysicsLogic/QFT/GaugeTheory/QCD.lean` represents QCD as an
+  asymptotically-free UV-complete sector with nonperturbative definition
+  support, separate from the perturbative Standard Model EFT classification.
+- `PhysicsLogic/ParticlePhysics/StandardModel.lean` records the Standard Model
+  EFT classification without collapsing the QCD sector into a mere derivative
+  EFT.
+- `PhysicsLogicTest.lean` now checks the key distinctions: derivative EFT is
+  not Wilsonian, derivative EFT is not QCD-sector UV completion, QCD and
+  Wilsonian actions forget to nonperturbative `QFTFramework`s, and derivative
+  EFTs forget to perturbative `QFTFramework`s.
+
+Design consequence:
+
+- The question "what kind of QFT framework is this?" is now Lean-checkable.
+  Future canonical instances and paper benchmarks should import
+  `PhysicsLogic.QFT.Frameworks` early and expose a `QFTFramework` view before
+  detailed claims are stated.
+- The remaining migration is not to invent another framework wrapper. It is to
+  classify existing Wightman, AQFT, Euclidean/OS, path-integral, CFT,
+  supersymmetric, Standard Model, QCD, and condensed-matter examples through
+  this API as those files are touched.
+
+Local verification for this slice:
+
+```text
+lake build PhysicsLogic.QFT.Frameworks
+lake build PhysicsLogic.QFT.EFT.DerivativeExpansion
+lake build PhysicsLogic.QFT.RG.WilsonianEffectiveAction
+lake build PhysicsLogic.QFT.GaugeTheory.QCD
+lake build PhysicsLogicTest
+```
+
+Known residual warning debt is unchanged: broad CFT and lattice files still
+emit unused-variable warnings when replayed. No new warnings were introduced in
+the QFT framework-status files.
+
 ## Paper Benchmark Migration Plan
 
 Canonical migration target:
@@ -820,6 +880,13 @@ structure PaperFileManifest where
   graph : DependencyGraph
   reusableTypeDebt : List Lean.Name := []
   theorems : List Lean.Name := []
+  claims_listed_in_coverage :
+    claims.map ManifestClaim.id = coverage.claims
+  theoremCarrier_claim_anchors_listed :
+    maturity = PaperMaturity.theoremCarrier →
+      claims.map (fun c => c.statementAnchor) = theorems.map some
+  theoremCarrier_no_reusableTypeDebt :
+    maturity = PaperMaturity.theoremCarrier → reusableTypeDebt = []
 ```
 
 Design rule:
@@ -827,6 +894,8 @@ Design rule:
 - `Papers/` files should not be judged by theorem count alone.
 - A mature representation needs coverage, dependencies, framework context, and
   source faithfulness.
+- Theorem-carrier paper files import reusable physics interfaces from the
+  library; they do not own reusable state/operator/stress-tensor structures.
 
 ### Local Indexes
 
@@ -7778,9 +7847,11 @@ Lean interface still allowed empty or misleading content.
   laws, finite groups `Fintype` cardinality witnesses, group cohomology
   cocycle/equivalence data, gauge actions action laws, and Chern-Simons action
   a gauge-shift law distinguishing small and large gauge transformations.
-- `QFT.AQFT.LocalAlgebras`: the local net now records additive/vector-space
-  laws, distributivity, conjugate-linearity of adjoint, and inclusion
-  homomorphism/functoriality laws.
+- `QFT.AQFT.LocalAlgebras`: the local net now uses Mathlib's
+  `CStarAlgebra` stack for each local algebra and `StarAlgHom` for isotony
+  inclusions. Multiplication/addition/scalars/star/norm and the C*-identity
+  are inherited from Mathlib; AQFT-facing dot-notation wrappers remain only as
+  conveniences.
 - `QFT.Euclidean.OsterwalderSchrader`: a preferred `FunctionalOSAxioms` record
   now states reflection positivity and cluster decomposition for smeared
   Schwinger distributions on Schwartz test functions. The old pointwise OS
@@ -7939,11 +8010,11 @@ physically weak witnesses.
 - `QFT.AQFT.Representations`: GNS representations now include additive,
   scalar, unit, multiplicative, adjoint, reconstruction, and cyclicity laws.
   Modular data now includes self-adjointness of `Δ`, conjugate-linearity and
-  antiunitarity of `J`, and additive/scalar laws for the modular automorphism
-  flow.
-- `QFT.AQFT.Superselection`: DHR endomorphisms now respect addition and scalar
-  multiplication, and Doplicher-Roberts reconstruction data records gauge-action
-  identity and multiplication laws.
+  antiunitarity of `J`; the modular automorphism flow is a family of
+  `StarAlgHom`s rather than a function plus restated preservation laws.
+- `QFT.AQFT.Superselection`: DHR endomorphisms are now `StarAlgHom`s, and
+  Doplicher-Roberts reconstruction data records gauge-action identity and
+  multiplication laws.
 - `QFT.Wightman`: smeared-field adjoints now conjugate the test function,
   `(φ(f))† = φ†(conj f)`. Wightman positivity uses the conjugated first test
   argument, and cluster decomposition requires a positive large-separation
@@ -8068,6 +8139,22 @@ Remaining issues from this pass are now explicit rather than hidden:
 - Broad local builds still emit unused-variable warnings in older CFT and
   lattice files. These warnings are not masked; they are tracked as signs that
   several laws should be tied more tightly to their displayed kinematic data.
+- The reusable high-universe files identified by the latest agent review have
+  been collapsed to the four-explicit-universe library budget. The only file
+  now above that threshold is `Papers/WittenConstraints.lean`, at seven
+  universes, which is within the argument-map benchmark budget and should not
+  be copied by reusable interfaces.
+- Paper manifests now make this budget executable: each manifest records
+  `declaredUniverseCount` and proves it is within the maturity-derived budget.
+  WittenConstraints is explicitly a seven-universe argument-map file; Bell and
+  Weinberg-Witten are zero-universe theorem-carrier files.
+- Misconception records are not prose-only. Their correction payload is a
+  `MisconceptionFormalization` with a nonanonymous Lean anchor or
+  wrong/corrected proposition schema, and the catalog proves all listed
+  corrected claims use audited claim ids.
+- The finite paired-spectrum SUSY-QM audit is proof-bound: advertised
+  nonzero-supercharge, computed-Hamiltonian, and computed-index capabilities
+  are paired with Lean theorems exhibiting the concrete witness/computation.
 
 Local verification for this addendum:
 
@@ -8082,3 +8169,999 @@ Local verification for this addendum:
 - strict forbidden-pattern scan for `sorry`, `axiom`, `Classical.choose`,
   `fun _ => True`, `:= True`, linter masks, and the old renormalization
   placeholder field names
+
+## Structural Readiness Addendum: Frontier Forms, Wightman-AQFT, Standard Model Slice
+
+This pass turns several open Claude-agent criticisms from broad complaints into
+Lean targets.
+
+### Frontier Content Schema
+
+`PhysicsLogic/PaperLogic/Frontier.lean` is the schema for frontier paper
+content that is not yet a closed theorem.  It defines:
+
+- `Conjecture P`, with nonempty proof-carrying `EvidenceRecord`s;
+- `ConjecturePromotion`, tying the later theorem/proof anchor back to the
+  original conjecture id;
+- `ComputedExample`, whose output must satisfy a typed validity predicate;
+- `NumericalBound`, whose lower and upper bounds are proved around the
+  selected quantity;
+- `Inequality`, `SelectionRule`, `ProposedStructure`, and
+  `NewConceptRegistration`.
+
+This is the implementation answer to the critique that `PaperFileManifest`
+alone is too coarse for frontier physics. A future holography/bootstrap/SUSY
+paper should not encode an unproved proposal as a theorem-shaped assumption.
+It should use these forms until a derivation is supplied.
+
+### Wightman-To-AQFT Bridge
+
+`PhysicsLogic/QFT/Bridges/WightmanAQFT.lean` defines
+`WightmanToAQFTBridge`.  It requires localized smeared Wightman fields as AQFT
+local observables, isotony compatibility, vacuum two-point agreement with the
+Wightman smeared functional, spacelike smeared commutation after inclusion into
+a common algebra, generator membership, and AQFT covariance data.
+
+This is not a full Borchers/GNS reconstruction theorem. It is the target
+interface a construction must inhabit, and it prevents the Wightman and AQFT
+lanes from remaining unrelated catalogs.
+
+### Standard Model First Slice
+
+`PhysicsLogic/ParticlePhysics/StandardModel.lean` adds a first typed Standard
+Model slice:
+
+- SU(3), SU(2), and U(1) gauge factors as group-backed matrix/phase
+  representations with unit, multiplication, unitarity, determinant, and
+  unit-norm laws;
+- minimal one-generation left-Weyl multiplets and hypercharge assignments;
+- `SU(3)^2 U(1)`, `SU(2)^2 U(1)`, gravitational-`U(1)`, and `U(1)^3`
+  anomaly coefficients;
+- Lean theorems proving anomaly cancellation for the minimal hypercharges.
+
+This is deliberately not the full Standard Model. The next slices should add
+gauge-bundle data, covariant derivatives, Higgs/Yukawa data, BRST/gauge fixing,
+and the Lagrangian. The important design point is that the Standard Model now
+lives in `ParticlePhysics`, not as a paper-specific benchmark.
+
+### Manifest Backfills
+
+`Papers/Coleman2D.lean`, `Papers/cTheorem.lean`, and `Papers/AMPS.lean` now
+declare theorem-carrier `PaperFileManifest`s. Together with Bell,
+Weinberg-Witten, and WittenConstraints, this reduces the manifest-asymmetry
+problem to source-depth work rather than missing metadata infrastructure.
+
+### Targeted Bare-Prop Repairs
+
+The cited H1 examples were repaired:
+
+- Goldstone conclusions use named support ids and data-dependent spectral
+  positivity, not `technicalHypotheses : Prop`.
+- SU(2) WZW data uses group structure, support ids, and central-involution
+  laws, not `su2Realization : Prop`.
+- Group and gauge-group property supports are proof-carrying records
+  (`statement` plus `evidence`), not anonymous `property : Prop` flags.
+- AMPS old-black-hole status is derived from initial and radiated entropy.
+
+This is not the full Prop-field audit. The remaining audit must continue by
+asking, field by field, whether a proposition is a real data-dependent law,
+a source claim, a mathematical-support assumption, or an anonymous placeholder.
+
+### Verification
+
+Local builds passed:
+
+- `lake build PhysicsLogic.PaperLogic.Frontier`
+- `lake build PhysicsLogic.QFT.Bridges.WightmanAQFT`
+- `lake build PhysicsLogic.ParticlePhysics.StandardModel`
+- `lake build PhysicsLogic.Papers.AMPS`
+- `lake build PhysicsLogic.Papers.Coleman2D`
+- `lake build PhysicsLogic.Papers.cTheorem`
+- `lake build PhysicsLogic.QFT.PathIntegral.Symmetries
+  PhysicsLogic.QFT.CFT.TwoDimensional.Examples
+  PhysicsLogic.MathSupport.Groups
+  PhysicsLogic.ClassicalFieldTheory.GaugeTheory.Bundles`
+- `lake build PhysicsLogicTest`
+
+Known residual warnings are older unused-variable warnings in CFT/lattice
+interfaces. No linter masks were added.
+
+## Structural Readiness Addendum: Source Claims, Paradigm Relations, And SM Renormalization Logic
+
+This addendum incorporates the newest `agents_chat.md` concerns about
+anonymous StringTheory claims, vocabulary-only philosophy, derivation counting,
+and the Standard Model technical layer.
+
+### StringTheory Source Claims
+
+All exact anonymous StringTheory structure fields of the form
+`fieldName : Prop` have been migrated to `SourceClaim`. This does not certify
+the physics as derived; it makes the intended source/literature inputs typed
+and queryable. A StringTheory file may still define substantive propositions
+over data, but a naked source flag should carry support identity, statement,
+evidence, origin, and optional source metadata.
+
+Current local scan:
+
+```text
+rg -n '^\s+[A-Za-z_][A-Za-z0-9_]*\s*:\s*Prop\s*$' PhysicsLogic/StringTheory --glob '*.lean'
+# 0 matches
+```
+
+### Paradigm Relations
+
+The philosophy layer now contains theorem-bearing relations in
+`PhysicsLogic/Philosophy/Relations.lean`:
+
+- operational physical equivalence;
+- gauge actions, gauge orbits, quotient physical states, and gauge-invariance
+  of the quotient state;
+- low-energy effective descriptions with typed observable lift and prediction
+  matching;
+- local operational accessibility and spacelike commutation;
+- RG flows with explicit UV/IR scale ordering and c-like monotonicity;
+- continuum limits with prediction-error convergence.
+
+This is the intended top-down import spine: paper benchmarks import paradigms,
+then technical frameworks, then paper-specific claims and derivations.
+
+### Derivation Status
+
+`FormalClaim` now carries `ClaimJustificationKind`, distinguishing substantive
+derivations, imported theorems, assumption discharges, argument-map anchors,
+and source-evidence-only claims. `AssumptionDischargeHandle` gives pass-through
+support a non-theorem-shaped Lean object. The remaining migration is to rename
+old discharge declarations to the `*_via_assumption` convention and use this
+status consistently in paper/frontier files.
+
+### Standard Model Technical Layer
+
+`ParticlePhysics.StandardModel` now encodes the correction to the common
+counterterm misconception:
+
+- counterterms are ordinary `StandardModelBareTermKind.counterterm` terms in
+  the bare Lagrangian density;
+- gauge fixing and ghost terms are part of the bare gauge-fixed presentation;
+- the gauge-invariant unfixed density is related to a paradigm-level
+  `GaugeAction`;
+- BRST data records the bare action as classical plus counterterm plus
+  BRST-exact gauge-fixing/ghost contribution;
+- the regularized path integral defines correlations from the bare density and
+  weighted regularized integrals;
+- physical couplings and physical operators are definitions relative to bare
+  couplings and bare insertions, not replacements for the bare data.
+
+The full Standard Model remains future content: explicit representation
+theory, covariant derivatives, Yukawa matrices, Higgs vacuum structure, anomaly
+derivations, and BRST/BV renormalization proofs still have to be supplied.
+
+### Verification
+
+Local validation for this addendum:
+
+```text
+lake build PhysicsLogic.Philosophy.Relations
+lake build PhysicsLogic.StringTheory
+lake build PhysicsLogic.ParticlePhysics.StandardModel
+lake build PhysicsLogicTest
+```
+
+The remaining structural-readiness blockers are now narrower: canonical
+instances, internal construction theorems, the discharge-name migration, and
+physics-aware automation.
+
+## Next-Step Development Program: Implementation Roadmap After SourceClaim And SM Hardening
+
+This section is the current next-step plan for developing `PhysicsLogic` from
+the present architecture into a derivation-ready physics-logic library. It
+supersedes older scattered TODO lists where they conflict. The library is not
+organized around papers; papers remain benchmark tests. The reusable library is
+organized top-down:
+
+1. Philosophy/paradigm layer.
+2. Technical framework layer.
+3. Domain physics structures and bridges.
+4. Canonical examples and construction theorems.
+5. Paper benchmarks that import the above layers.
+
+The next development cycle should not add more metadata for its own sake. It
+should make the existing philosophical and technical interfaces executable,
+instantiated, and hard to misuse.
+
+### QFT Framework Taxonomy Correction
+
+The next implementation cycle must encode a sharper distinction between three
+different uses of "QFT" and "effective":
+
+1. **UV-complete/local QFT frameworks**. This lane includes rigorous local QFT
+   frameworks and construction targets: Wightman QFT, AQFT/local nets,
+   Euclidean/Osterwalder-Schrader reconstruction, Kontsevich-Segal style
+   functorial field theory, constructive/lattice continuum limits, and other
+   frameworks whose aim is a nonperturbative local quantum theory.
+2. **Perturbative derivative-expansion EFT**. This is the sense in which the
+   Standard Model, viewed as a low-energy theory with higher-dimensional
+   operators, is an EFT. The organizing data are cutoff/validity scale,
+   symmetries, field content, operator basis, derivative expansion, power
+   counting, matching conditions, and perturbative truncation. This is not the
+   same as having a nonperturbative UV definition.
+3. **Nonperturbative Wilsonian effective actions**. In systems such as the
+   Ising model or QCD, one can define Wilsonian effective actions by
+   coarse-graining or integrating out modes from an already nonperturbatively
+   defined theory. These effective actions are "effective" because they live at
+   a scale or after coarse-graining; they need not be merely perturbative
+   derivative-expansion EFTs.
+
+QCD must be treated with special care. The QCD sector is asymptotically free
+and is expected to have a nonperturbative continuum definition, for example via
+lattice gauge theory and continuum limit. Inside the experimentally relevant
+Standard Model, QCD participates in a larger low-energy theory, but QCD itself
+should not be classified as "only a perturbative EFT".
+
+Design consequence: the library needs different records for these three lanes,
+with explicit bridges between them. A derivative-expansion EFT can be matched
+to a UV-complete local QFT. A Wilsonian effective action can be derived from a
+nonperturbative lattice/statistical/QFT definition. A local QFT framework can
+have perturbative approximations, but it is not defined by the perturbation
+series.
+
+Lean target sketch:
+
+```lean
+inductive QFTDefinitionMode where
+  | uvCompleteLocal
+  | perturbativeDerivativeEFT
+  | nonperturbativeWilsonianEffectiveAction
+  | sectorUVCompleteInsideLargerEFT
+deriving DecidableEq, Repr
+
+inductive RigorousLocalQFTApproach where
+  | wightman
+  | aqft
+  | euclideanOS
+  | kontsevichSegal
+  | constructiveLatticeContinuum
+deriving DecidableEq, Repr
+
+structure UVCompleteLocalQFT where
+  Theory : Type*
+  approach : RigorousLocalQFTApproach
+  localObservables : Type*
+  states : Type*
+  nonperturbativeDefinition : Prop
+  localityAxiom : Prop
+  covarianceOrFunctoriality : Prop
+  continuumLimitOrConstruction : Option Prop
+  support : SupportId
+
+structure PerturbativeDerivativeEFT where
+  FieldConfiguration : Type*
+  OperatorBasis : Type*
+  cutoffScale : EnergyScale
+  validityRegime : ValidityRegimeKind
+  derivativeOrder : Nat
+  coefficient : OperatorBasis -> Type*
+  symmetryConstraint : OperatorBasis -> Prop
+  powerCounting : OperatorBasis -> Nat
+  truncation : OperatorBasis -> Prop
+  matchingCondition : OperatorBasis -> Prop
+  perturbativeExpansion : Prop
+  support : SupportId
+
+structure WilsonianEffectiveActionFromNonperturbativeTheory where
+  MicroscopicTheory : Type*
+  EffectiveField : Type*
+  Scale : Type*
+  coarseGrainingMap : Scale -> MicroscopicTheory -> EffectiveField
+  wilsonianAction : Scale -> EffectiveField -> ActionScale
+  microscopicNonperturbativeDefinition : Prop
+  exactCoarseGrainingOrControlledApproximation : Prop
+  support : SupportId
+
+structure QFTFrameworkBridge where
+  sourceMode : QFTDefinitionMode
+  targetMode : QFTDefinitionMode
+  Source : Type*
+  Target : Type*
+  map : Source -> Target
+  regimeOfValidity : Prop
+  support : SupportId
+```
+
+The actual implementation should split this across:
+
+- `PhysicsLogic/QFT/FrameworkTaxonomy.lean`
+- `PhysicsLogic/QFT/LocalQFT.lean`
+- `PhysicsLogic/QFT/EFT/DerivativeExpansion.lean`
+- `PhysicsLogic/QFT/RG/WilsonianEffectiveAction.lean`
+- `PhysicsLogic/ParticlePhysics/StandardModel.lean`
+- `PhysicsLogic/QFT/GaugeTheory/QCD.lean`
+
+Acceptance for this taxonomy:
+
+- The Standard Model file classifies the full low-energy Standard Model as a
+  perturbative derivative-expansion EFT where appropriate.
+- The QCD sector has a separate record witnessing
+  `sectorUVCompleteInsideLargerEFT` or `uvCompleteLocal`, with its
+  nonperturbative definition tracked through lattice/continuum-limit support.
+- Wilsonian effective actions of Ising/QCD are represented by
+  `WilsonianEffectiveActionFromNonperturbativeTheory`, not by the same record
+  used for perturbative Standard Model EFT.
+- RG flow records distinguish a nonperturbative coarse-graining flow from a
+  perturbative beta-function expansion.
+
+### Physics Concept Specification Protocol
+
+The QFT taxonomy above is an example of the broader rule for this library:
+physics concepts must be formulated with technical and philosophical precision
+before they become reusable Lean interfaces. The library is not just collecting
+names of concepts; it is building a typed account of what the concepts mean,
+what data they require, what claims they support, and what misconceptions they
+exclude.
+
+Every major concept introduced into the reusable library should have a concept
+specification. This applies to at least:
+
+- measurement;
+- observable;
+- state;
+- gauge redundancy;
+- locality;
+- phase of matter;
+- universality class;
+- renormalization;
+- Wilsonian RG;
+- perturbative EFT;
+- UV-complete/local QFT;
+- naturalness;
+- anomaly;
+- symmetry breaking;
+- duality;
+- thermalization;
+- emergence.
+
+Concept specification checklist:
+
+1. **Paradigm role**: What philosophical/paradigm question does the concept
+   answer? Example: measurement concerns operational access and outcome
+   assignment; gauge redundancy concerns representational equivalence.
+2. **Technical framework dependence**: In which frameworks is the concept
+   defined? Example: AQFT observables are local algebra elements; Wightman
+   fields are operator-valued distributions; path-integral insertions are bare
+   functionals integrated against a regularized measure.
+3. **Typed data required**: What data must be supplied before the concept is
+   meaningful? Example: a phase requires observables, states or Gibbs/KMS data,
+   thermodynamic/IR limit criteria, symmetry data, and an equivalence notion.
+4. **Core proposition or relation**: What is the Lean `Prop` or relation that
+   captures the concept? It must be over typed data, not a slogan.
+5. **Scope and non-scope**: What does the concept not mean? Example:
+   perturbative derivative-expansion EFT is not identical to a Wilsonian
+   effective action obtained by nonperturbative coarse graining.
+6. **Common misconception correction**: Which misleading textbook or community
+   slogan is excluded by the type? The correction should have a Lean anchor,
+   not only prose.
+7. **Bridge obligations**: How does the concept translate between frameworks?
+   Example: Wightman fields to AQFT local observables; bare insertions to
+   physical operators; Wilsonian action to low-energy predictions.
+8. **Benchmark use**: Which paper examples test the concept after it is
+   defined? Papers test definitions; they do not define the reusable concept.
+
+Recommended Lean shape:
+
+```lean
+structure PhysicsConceptSpecification where
+  concept : ConceptId
+  paradigmRole : List ParadigmId
+  primaryFrameworks : List FrameworkId
+  requiredData : Type*
+  relation : requiredData -> Prop
+  scopeCondition : requiredData -> Prop
+  misconceptionCorrections : List ClaimId
+  bridgeTargets : List BridgeId
+  support : SupportId
+```
+
+This record is not meant to replace domain-specific definitions. It is a
+review and indexing wrapper that forces the author to say how a definition
+fits into the philosophical and technical architecture. The domain-specific
+definition remains the load-bearing object.
+
+Definition acceptance test:
+
+- A concept is not accepted into the stable reusable library merely because a
+  paper uses the word.
+- A concept is accepted only when its typed data, relation, scope, and
+  framework dependence are clear.
+- Prose is allowed as commentary, but the load-bearing correction or definition
+  must be a Lean declaration or a `SourceClaim`/assumption record with a Lean
+  anchor.
+- If a concept has multiple inequivalent meanings in physics communities, the
+  library must split them rather than choose an ambiguous umbrella definition.
+
+### Current Baseline For This Plan
+
+The following are already in place and should be treated as the starting point:
+
+- `Philosophy.Relations` contains theorem-bearing paradigm relations for
+  operational equivalence, gauge quotient states, low-energy effectiveness,
+  locality, RG flow, and continuum limits.
+- `SourceClaim` is available for proof-carrying source/literature inputs.
+- The exact anonymous StringTheory source-field pattern `field : Prop` has
+  been removed from `PhysicsLogic/StringTheory/*.lean`.
+- `FormalClaim.justification` distinguishes derivations, imported theorems,
+  assumption discharges, argument-map anchors, and source-evidence-only claims.
+- `AssumptionDischargeHandle` exists as a non-theorem-shaped pass-through
+  object.
+- `ParticlePhysics.StandardModel` contains anomaly checks, bare-term taxonomy,
+  counterterm-as-term theorem, gauge-action hook, BRST decomposition,
+  regularized path-integral data, and physical coupling/operator definitions.
+- `PaperLogic.Frontier` exists for conjectures, computed examples, numerical
+  bounds, selection rules, and proposed structures.
+- The unified local targets `lake build PhysicsLogic` and
+  `lake build PhysicsLogicTest` pass, modulo older unused-variable warnings in
+  CFT/lattice files.
+
+### Non-Negotiable Development Rules For The Next Cycle
+
+- Do not introduce paper-organized reusable physics. A new reusable definition
+  belongs in `Philosophy`, `MathSupport`, `SpaceTime`, `Symmetries`,
+  `Quantum`, `ClassicalMechanics`, `ClassicalFieldTheory`,
+  `GeneralRelativity`, `QFT`, `ParticlePhysics`, or `StringTheory`.
+- Paper files import reusable concepts; they do not own them.
+- Do not add `Bool` checklists, `True` placeholders, unconstrained `Unit`
+  stand-ins, or arbitrary string ids where audited ids or support records are
+  required.
+- Do not encode a source/literature input as an anonymous `Prop` field. Use
+  `SourceClaim`, a data-dependent proposition, `PhysicsAssumption`,
+  `MathSupportAssumption`, or `PhysicsAxiomatization`, depending on the claim.
+- Do not use `theorem` for pure assumption pass-throughs in new code. Use
+  `def *_via_assumption` returning `AssumptionDischargeHandle` or a direct
+  proposition, and set `FormalClaim.justification = .assumptionDischarge`.
+- Mathematical theorem proving is not the goal of this repo. Mathematical facts
+  may be imported or tracked as `MathSupportAssumption`. The goal is faithful
+  representation of the logical content and structure of physics.
+- When physics textbooks use misleading language, encode the corrected
+  semantics. In particular, counterterms are ordinary terms in the bare
+  Lagrangian/action used with a regularized measure; renormalization defines
+  physical couplings and operators relative to bare data.
+- Do not conflate perturbative derivative-expansion EFT with a Wilsonian
+  effective action derived from a nonperturbative microscopic theory. The word
+  "effective" is not by itself a definition.
+- Local validation is the standard. Do not add CI requirements.
+
+### Phase 0: Make The Current Invariants Mechanical
+
+**Goal**: Convert the current discipline into local checks so future edits
+cannot drift back into the old patterns.
+
+Files:
+
+- `PhysicsLogicTest.lean`
+- `PhysicsLogic/PaperLogic/Claim.lean`
+- `PhysicsLogic/Assumptions.lean`
+- `docs/indexes/architecture-spec.md`
+
+Implementation tasks:
+
+1. Add a local test command or small script target documenting these scans:
+   no `axiom`, no `sorry`, no `Classical.choose`, no `Bool` claim fields, no
+   `:= True`, no linter masks, and no exact StringTheory `field : Prop`
+   source flags.
+2. Add a Lean-side smoke invariant for `FormalClaim.justification`: every new
+   paper/frontier formal claim should make the justification kind explicit
+   unless it intentionally uses the default `.argumentMapAnchor`.
+3. Add a local count check for `AssumptionDischargeHandle` adoption. The first
+   goal is not zero discharge theorems; it is making the count visible and
+   preventing new unclassified discharge theorems.
+4. Document the local validation command bundle in
+   `docs/indexes/architecture-spec.md`.
+
+Acceptance:
+
+- `lake build PhysicsLogicTest` exercises the new invariants.
+- The exact StringTheory source-field scan remains zero.
+- New assumption-discharge declarations in touched files use
+  `*_via_assumption` or explicit `ClaimJustificationKind.assumptionDischarge`.
+
+### Phase 1: Migrate Discharge Handles Without Rewriting Physics
+
+**Goal**: Make derivation status queryable. The theorem count should measure
+derivations, not assumption re-exports.
+
+Primary targets:
+
+- `PhysicsLogic/StringTheory/*.lean`
+- `PhysicsLogic/QFT/CFT/TwoDimensional/*.lean`
+- `PhysicsLogic/QFT/PathIntegral/*.lean`
+- `PhysicsLogic/QFT/BV/*.lean`
+- `PhysicsLogic/QFT/AQFT/*.lean`
+
+Migration pattern:
+
+```lean
+-- Old pattern for assumption pass-throughs.
+theorem some_package
+    (data : SomeData)
+    (h_phys : PhysicsAssumption someId (SomePackage data)) :
+    SomePackage data := by
+  exact h_phys.proof
+
+-- New pattern.
+def some_package_via_assumption
+    (data : SomeData)
+    (h_phys : PhysicsAssumption someId (SomePackage data)) :
+    AssumptionDischargeHandle supportId (SomePackage data) :=
+  AssumptionDischargeHandle.fromPhysicsAssumption supportId h_phys
+
+theorem some_package_from_discharge
+    (handle : AssumptionDischargeHandle supportId (SomePackage data)) :
+    SomePackage data :=
+  AssumptionDischargeHandle.discharge handle
+```
+
+The last theorem is optional and should only be used when a downstream API
+needs a theorem-shaped proposition. New formal claim records should classify
+the handle as `.assumptionDischarge`.
+
+Acceptance:
+
+- New code in the migrated files has no `theorem ... := by exact h_phys.proof`
+  pattern.
+- Migrated declarations preserve existing package propositions.
+- `lake build PhysicsLogic.StringTheory` and `lake build PhysicsLogicTest`
+  pass locally.
+
+### Phase 2: Enrich SourceClaim Into Typed Physics Packages
+
+**Goal**: `SourceClaim` solved the anonymous-flag problem, but too many generic
+source claims can still be too coarse. Promote source claims to typed package
+records when the physics has stable internal structure.
+
+Priority files:
+
+- `PhysicsLogic/StringTheory/HeteroticStringTheory.lean`
+- `PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean`
+- `PhysicsLogic/StringTheory/Dualities.lean`
+- `PhysicsLogic/StringTheory/OpenStringFieldTheory.lean`
+- `PhysicsLogic/StringTheory/AdS3CFT2.lean`
+
+Promotion criteria:
+
+- A claim remains `SourceClaim` if it is a single source-premise fact with no
+  reusable internal structure yet.
+- A claim becomes a typed proposition if it is a law over displayed data.
+- A group of claims becomes a package structure if the physics requires several
+  jointly meaningful commitments, such as spin-structure sums plus PCO
+  vertical integration plus modular-boundary compatibility.
+- A claim becomes `MathSupportAssumption` if the missing content is a
+  mathematical theorem rather than physical input.
+
+Example target shape:
+
+```lean
+structure PCOFiberIntegrationPackage where
+  supermoduliSpace : Type*
+  pcoSection : supermoduliSpace -> Type*
+  verticalBoundary : Type*
+  amplitudeForm : supermoduliSpace -> Type*
+  spuriousPoleAvoidance : SourceClaim
+  verticalCorrectionCancelsSectionDependence : SourceClaim
+  boundaryFactorizationCompatible :
+    verticalBoundary -> Prop
+  support : SupportId
+```
+
+Acceptance:
+
+- Every touched `SourceClaim` has meaningful `id`, `origin`, and `notes`.
+- Where a source locator is known from `references/`, it is added.
+- Reusable concepts move out of paper/string-book chapter shapes into stable
+  domain modules when they are not specifically string-theory-only.
+
+### Phase 3: Thread Philosophy Relations Into Technical Frameworks
+
+**Goal**: The top layer must not sit beside the technical layer. Frameworks
+should explicitly instantiate paradigm relations.
+
+Primary targets:
+
+- `PhysicsLogic/GeneralRelativity/*`
+- `PhysicsLogic/ClassicalFieldTheory/GaugeTheory/*`
+- `PhysicsLogic/QFT/RG/*`
+- `PhysicsLogic/QFT/AQFT/*`
+- `PhysicsLogic/QFT/Wightman/*`
+- `PhysicsLogic/ParticlePhysics/StandardModel.lean`
+
+Tasks:
+
+1. Gauge theories instantiate `Philosophy.GaugeAction` and expose
+   `PhysicalState` quotients where appropriate.
+2. AQFT local nets instantiate `OperationalLocality`.
+3. RG framework structures instantiate `Philosophy.RGFlow` or provide a bridge
+   into it.
+4. Effective field theory records instantiate
+   `LowEnergyEffectiveDescription`.
+5. Continuum-limit records in lattice and Euclidean QFT instantiate
+   `Philosophy.ContinuumLimit`.
+
+Acceptance:
+
+- Each major technical framework imports philosophy relations intentionally.
+- `PhysicsLogicTest.lean` contains at least one smoke theorem showing the
+  relation theorem applies to framework data.
+- No framework redefines a parallel notion of gauge equivalence, effective
+  theory, or continuum limit without a bridge to the philosophy relation.
+
+### Phase 4: Canonical Instance Program
+
+**Goal**: The library should have canonical examples that use real framework
+interfaces. These are not paper benchmarks; they are load-bearing tests for
+the architecture.
+
+#### 4.1 Harmonic Oscillator In Classical Mechanics
+
+Files:
+
+- `PhysicsLogic/ClassicalMechanics/HarmonicOscillator.lean`
+- `PhysicsLogic/ClassicalMechanics.lean`
+- `PhysicsLogicTest.lean`
+
+Target:
+
+- Define the one-dimensional harmonic oscillator Lagrangian.
+- Define its canonical solution.
+- Prove the displayed solution satisfies the Euler-Lagrange equation, using
+  existing calculus support where possible and `MathSupportAssumption` only
+  for missing analytic facts.
+- Build the Hamiltonian via the Legendre interface and prove it is
+  `p^2 / (2*m) + m*omega^2*q^2/2`.
+
+Acceptance:
+
+- No `Unit` carrier.
+- No `True` placeholder.
+- Smoke tests assert Euler-Lagrange and Hamiltonian formulas.
+
+#### 4.2 Minkowski Spacetime And U(1) Maxwell
+
+Files:
+
+- `PhysicsLogic/SpaceTime/Minkowski.lean`
+- `PhysicsLogic/ClassicalFieldTheory/GaugeTheory/Maxwell.lean`
+- `PhysicsLogic/ClassicalFieldTheory/GaugeTheory.lean`
+- `PhysicsLogicTest.lean`
+
+Target:
+
+- A concrete Minkowski metric object with Lorentz-signature support.
+- U(1) gauge potential, field strength, Bianchi identity, gauge action, and
+  Maxwell action functional.
+- Gauge-equivalent potentials map to the same paradigm-level physical state.
+
+Acceptance:
+
+- Maxwell gauge transformations use `Philosophy.GaugeAction`.
+- The field-strength gauge-invariance statement is data-dependent, not a
+  source flag.
+
+#### 4.3 Free Klein-Gordon Wightman Theory
+
+Files:
+
+- `PhysicsLogic/QFT/Wightman/FreeKleinGordon.lean`
+- `PhysicsLogic/QFT/Wightman.lean`
+- `PhysicsLogic/QFT/Bridges/WightmanAQFT.lean`
+- `PhysicsLogicTest.lean`
+
+Target:
+
+- Define the free scalar two-point Wightman functional on Schwartz tests.
+- Use `MathSupportAssumption` for the mass-shell measure and positivity if
+  Mathlib support is missing.
+- Instantiate spectral condition, positivity, covariance, and locality
+  interfaces at the level currently available.
+- Feed the result into the Wightman-to-AQFT target bridge as a canonical
+  construction target.
+
+Acceptance:
+
+- At least one nonzero two-point functional theorem.
+- A positivity proposition over the concrete data, even if discharged through
+  named mathematical support.
+- Smoke tests for two-point agreement and bridge fields.
+
+#### 4.4 Free Scalar Gaussian Path Integral
+
+Files:
+
+- `PhysicsLogic/QFT/PathIntegral/Gaussian.lean`
+- `PhysicsLogic/QFT/PathIntegral.lean`
+- `PhysicsLogic/QFT/Renormalization.lean`
+- `PhysicsLogicTest.lean`
+
+Target:
+
+- Define regularized Gaussian measure data over a finite-dimensional regulator
+  first.
+- Define the bare quadratic action as an action functional.
+- Prove the two-point covariance relation in the finite-dimensional model or
+  record the analytic Gaussian integral as `MathSupportAssumption`.
+- Bridge the finite-dimensional regularized model to the renormalization
+  presentation.
+
+Acceptance:
+
+- The path integral uses regularized measure and bare action data.
+- No informal `D phi` object without a measure interface.
+
+#### 4.5 Free 2D Boson CFT
+
+Files:
+
+- `PhysicsLogic/QFT/CFT/TwoDimensional/FreeBoson.lean`
+- `PhysicsLogic/QFT/CFT/TwoDimensional.lean`
+- `PhysicsLogicTest.lean`
+
+Target:
+
+- Define the free boson CFT data at central charge `c = 1`.
+- Define vertex-operator labels, momentum/winding where needed, and OPE
+  coefficients as typed data.
+- State modular invariance and crossing as framework propositions with
+  support ids or mathematical-support assumptions where derivations are not
+  yet available.
+
+Acceptance:
+
+- The file supplies a canonical CFT instance, not just a metadata record.
+- Existing CFT unused-variable warnings should be reduced where touched by
+  tying laws to the displayed operators and insertion points.
+
+#### 4.6 Standard Model Next Slices
+
+Files:
+
+- `PhysicsLogic/ParticlePhysics/StandardModel.lean`
+- `PhysicsLogic/QFT/EFT/DerivativeExpansion.lean`
+- optional split files under `PhysicsLogic/ParticlePhysics/StandardModel/`
+  if the file becomes too large.
+
+Target slices:
+
+1. `Representations`: SU(3), SU(2), U(1) representations for each multiplet.
+2. `CovariantDerivative`: gauge potentials acting on field configurations.
+3. `HiggsYukawa`: Higgs potential, Yukawa matrices, and mass terms after
+   symmetry breaking as typed data.
+4. `Anomalies`: anomaly coefficients generalized from one generation to three
+   and tied to representation traces.
+5. `BRST`: Standard Model ghost fields and BRST transformations as typed
+   transformations.
+6. `Renormalization`: relation between bare couplings, physical couplings, and
+   operator definitions in a named scheme.
+7. `EFTClassification`: the Standard Model as perturbative
+   derivative-expansion EFT above the renormalizable core, with an explicit
+   operator basis and truncation order.
+8. `QCDSector`: QCD as a sector with its own nonperturbative
+   UV-complete/asymptotically-free status, not merely a derivative EFT.
+
+Acceptance:
+
+- No representation is just a name string.
+- The counterterm-as-term theorem remains the semantic anchor.
+- Physical couplings and physical operators are definitions relative to bare
+  data.
+- The Standard Model EFT classification does not erase the nonperturbative QCD
+  sector classification.
+- Higher-dimensional operators are represented through operator basis,
+  derivative order, symmetry constraints, and matching/truncation data.
+
+#### 4.7 QCD And Wilsonian Effective Actions
+
+Files:
+
+- `PhysicsLogic/QFT/GaugeTheory/QCD.lean`
+- `PhysicsLogic/QFT/RG/WilsonianEffectiveAction.lean`
+- `PhysicsLogic/QFT/Euclidean/Lattice.lean`
+- `PhysicsLogic/ParticlePhysics/StandardModel.lean`
+- `PhysicsLogicTest.lean`
+
+Target:
+
+- Define QCD gauge-sector data separately from the full Standard Model EFT.
+- Track asymptotic freedom and nonperturbative continuum-definition support.
+- Represent lattice QCD as a nonperturbative regularized definition with a
+  continuum-limit target.
+- Represent Wilsonian effective actions derived from QCD or Ising-like
+  microscopic theories as scale-dependent coarse-grained actions, not as
+  perturbative derivative-expansion EFTs by default.
+
+Acceptance:
+
+- There is a theorem or example showing that the QCD sector classification is
+  distinct from the Standard Model derivative-EFT classification.
+- Wilsonian effective actions carry a microscopic-theory source and a
+  coarse-graining map.
+- Perturbative beta functions, Wilsonian coarse graining, and EFT matching are
+  separate fields or bridges.
+
+### Phase 5: Internal Bridge Program
+
+**Goal**: The library should not be a set of isolated domains. Build typed
+bridges that express how frameworks relate.
+
+Priority bridges:
+
+1. `ClassicalMechanics`: Lagrangian to Hamiltonian via Legendre transform.
+2. `ClassicalFieldTheory`: Noether symmetry to conserved current.
+3. `QFT`: Wightman to AQFT target bridge, then construction theorem.
+4. `QFT`: regularized path integral to Schwinger/Wightman data where
+   assumptions are explicit.
+5. `QFT/RG`: Wilsonian RG to low-energy effective description.
+6. `GeneralRelativity`: coordinate presentation to invariant spacetime object.
+
+Bridge interface rule:
+
+```lean
+structure FrameworkBridge (Source Target : Type*) where
+  source : Source
+  target : Target
+  map : Source -> Target
+  map_eq_target : map source = target
+  compatibility : Prop
+  support : SupportId
+```
+
+Use a more specific structure whenever possible; the generic shape above is
+only a reminder that bridges must carry data, maps, compatibility, and support.
+
+Acceptance:
+
+- Every bridge has a smoke theorem in `PhysicsLogicTest`.
+- Bridges use paradigm relations where appropriate.
+- Bridges do not erase assumptions; they expose them.
+
+### Phase 6: Paper Benchmark Normalization
+
+**Goal**: Papers should test the library by importing philosophy and technical
+frameworks, not define the architecture.
+
+Priority benchmarks:
+
+1. `Papers/WittenConstraints.lean`: use as the argument-map benchmark for
+   Witten's "Constraints on Supersymmetry Breaking".
+2. `Papers/WeinbergWitten.lean`: continue theorem-carrier cleanup and ensure
+   reusable QFT definitions stay in `QFT/Smatrix`.
+3. `Papers/Bell.lean`: keep as the clean theorem-carrier reference.
+4. `Papers/cTheorem.lean` and `Papers/Coleman2D.lean`: keep as real-proof
+   theorem-carrier tests.
+
+For WittenConstraints specifically:
+
+- Begin imports from paradigm layer, then SUSY/QFT/RG/gauge technical layers,
+  then paper-specific claims.
+- Keep hidden assumptions explicit: finite-volume regulator, twisted boundary
+  conditions on `T^3`, gauge group global form, superselection sectors, Witten
+  index stability, beta independence, and regulator-to-continuum comparison.
+- Do not overfit reusable definitions to this paper. If a concept is reusable,
+  move it out before encoding the paper claim.
+
+Acceptance:
+
+- Each paper has `PaperFileManifest`, `PaperCoverage`, and claim graph.
+- Every `FormalClaim` has explicit `justification`.
+- Papers do not introduce reusable structures except in a clearly marked
+  migration block that is removed before promotion.
+
+### Phase 7: Misconception Catalog As Formal Correction Layer
+
+**Goal**: The misconception catalog should be useful precisely because it
+points to Lean content, not because it is prose.
+
+Files:
+
+- `PhysicsLogic/PaperLogic/Catalog/Misconceptions.lean`
+- `PhysicsLogic/PaperLogic/Claim.lean`
+- relevant framework files for each correction anchor
+
+Tasks:
+
+1. Every misconception record must have a `MisconceptionFormalization`.
+2. False propositions should carry wrong and corrected proposition schemas
+   when the proposition is stable enough.
+3. Category errors should point to type-level corrections, such as states not
+   being scalar numbers or action functionals not being scalar observables.
+4. Incomplete slogans should point to dependency-corrected structures, such as
+   "renormalization" requiring regularized measure, bare action, physical
+   coupling definition, and physical operator definition.
+
+Acceptance:
+
+- Prose fields remain for human review, but the load-bearing correction is a
+  Lean anchor.
+- `PhysicsLogicTest` checks all misconception anchors are nonanonymous and all
+  corrected claims are audited.
+
+### Phase 8: Physics-Aware Local Automation
+
+**Goal**: Add small local tools that keep the library honest.
+
+Candidate checks:
+
+- `#check_no_anonymous_source_props PhysicsLogic.StringTheory`
+- `#check_no_new_discharge_theorems PhysicsLogic.StringTheory`
+- `#check_claim_justifications`
+- `#check_source_claim_supports_nonempty`
+- `#check_program_record_consistency`
+- `#check_paper_manifest_budget`
+
+These should live in test/support modules rather than imposing CI. The user or
+agent runs them through local `lake build PhysicsLogicTest`.
+
+Acceptance:
+
+- The tools fail loudly on the patterns they are intended to prevent.
+- The checks are cheap enough for local use.
+- They do not require network access or external services.
+
+### Phase 9: Local Validation Matrix
+
+Every substantive work package should end with the relevant subset of:
+
+```text
+lake build PhysicsLogic.Philosophy.Relations
+lake build PhysicsLogic.StringTheory
+lake build PhysicsLogic.ParticlePhysics.StandardModel
+lake build PhysicsLogic.QFT.Bridges.WightmanAQFT
+lake build PhysicsLogic
+lake build PhysicsLogicTest
+git diff --check
+rg -n '^\s*axiom\b|^\s*sorry\b|\bClassical\.choose\b|fun\s+_+\s*=>\s*True|:=\s*True\b|set_option linter\.unusedVariables false' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+rg -n '\bBool\b' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+rg -n '^\s+[A-Za-z_][A-Za-z0-9_]*\s*:\s*Prop\s*$' PhysicsLogic/StringTheory --glob '*.lean'
+```
+
+Warnings should be fixed in touched files when straightforward. Existing broad
+CFT/lattice unused-variable warnings are known residuals, not permission to add
+new warning debt.
+
+### Phase 10: Development Order
+
+Recommended order for the next implementation sessions:
+
+1. Add mechanical local invariant checks for source props and discharge status.
+2. Migrate discharge handles in two representative files:
+   `StringTheory/HeteroticStringTheory.lean` and
+   `QFT/CFT/TwoDimensional/CurrentAlgebras.lean`.
+3. Thread `Philosophy.GaugeAction` through one nontrivial gauge framework and
+   its smoke test.
+4. Implement the harmonic oscillator canonical instance.
+5. Implement the Standard Model representation/covariant-derivative slice.
+6. Implement finite-dimensional Gaussian path integral.
+7. Start free Klein-Gordon Wightman with named MathSupport gaps.
+8. Normalize WittenConstraints against the new import spine.
+
+This order keeps the cycle honest: first prevent regression, then make one
+pattern work, then scale it to canonical physics content.
+
+### Definition Of Done For The Next Cycle
+
+The next cycle is complete when:
+
+- No exact anonymous StringTheory `field : Prop` source flags exist.
+- New assumption pass-throughs are not theorem-shaped.
+- At least three major frameworks instantiate `Philosophy.Relations`.
+- At least four canonical examples build and are tested:
+  harmonic oscillator, Maxwell/Minkowski, finite Gaussian path integral, and
+  one nonzero Wightman/free-field construction.
+- `ParticlePhysics.StandardModel` includes representation, covariant
+  derivative, Higgs/Yukawa, BRST, and renormalization slices.
+- WittenConstraints imports paradigms and frameworks before paper-specific
+  claims and uses explicit hidden-assumption support.
+- `PhysicsLogicTest` contains smoke assertions for every new canonical
+  instance and bridge.
+- `lake build PhysicsLogic` and `lake build PhysicsLogicTest` pass locally.
+
+This will not make the library mathematically complete. It will make it
+development-ready in the intended sense: a coherent architecture for faithfully
+representing the logical content of physics papers, with mathematical facts
+imported or assumed when needed and with the physics structure itself made
+explicit.

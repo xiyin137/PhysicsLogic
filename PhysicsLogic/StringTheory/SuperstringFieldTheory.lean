@@ -87,8 +87,8 @@ structure SuperSftOffShellAmplitudeData where
   normalization : ComplexAmplitude
   contourIntegral : ComplexAmplitude
   offShellAmplitude : ComplexAmplitude
-  verticalBoundaryOnly : Prop
-  coversAllSpinStructures : Prop
+  verticalBoundaryOnly : SourceClaim
+  coversAllSpinStructures : SourceClaim
 
 /-- Off-shell super-SFT amplitude package:
 `dim S = 6h-6+2n`, NS/R-dependent PCO counting, and vertical-slit chain boundary data. -/
@@ -116,10 +116,10 @@ theorem super_sft_off_shell_amplitude_package
 
 /-- Degeneration/plumbing compatibility data for super-SFT chains with NS/R punctures. -/
 structure SuperSftPlumbingCompatibilityData where
-  nsPlumbingPreservesPcoCount : Prop
-  ramondPlumbingAddsAveragePco : Prop
-  degenerationCompatibilityHolds : Prop
-  spuriousSingularityAbsentInDegenerationLimit : Prop
+  nsPlumbingPreservesPcoCount : SourceClaim
+  ramondPlumbingAddsAveragePco : SourceClaim
+  degenerationCompatibilityHolds : SourceClaim
+  spuriousSingularityAbsentInDegenerationLimit : SourceClaim
 
 /-- Super-SFT plumbing compatibility package:
 Ramond plumbing adds averaged PCO insertions while preserving degeneration compatibility. -/
@@ -141,10 +141,10 @@ theorem super_sft_plumbing_compatibility_package
 
 /-- 1PI effective-action data with picture-adjusted propagator. -/
 structure SuperSftOnePiData where
-  pictureAdjustingOperatorActsBySector : Prop
-  siegelPropagatorHasPictureAdjustment : Prop
-  onePiActionMatchesFeynmanExpansion : Prop
-  legendreTransformRelationHolds : Prop
+  pictureAdjustingOperatorActsBySector : SourceClaim
+  siegelPropagatorHasPictureAdjustment : SourceClaim
+  onePiActionMatchesFeynmanExpansion : SourceClaim
+  legendreTransformRelationHolds : SourceClaim
 
 /-- Super-SFT 1PI package:
 `(b_0^+ b_0^- / L_0^+) G` propagator and equivalent 1PI/Legendre formulations. -/
@@ -165,9 +165,9 @@ theorem super_sft_one_pi_package
 
 /-- Ramond picture-degeneracy control data in the super-SFT propagator sector. -/
 structure SuperSftRamondDegeneracyControlData where
-  infiniteBZeroTowerPresent : Prop
-  pictureRaisingKillsAllButFiniteTower : Prop
-  propagatorContributionRemainsFinite : Prop
+  infiniteBZeroTowerPresent : SourceClaim
+  pictureRaisingKillsAllButFiniteTower : SourceClaim
+  propagatorContributionRemainsFinite : SourceClaim
 
 /-- Ramond degeneracy-control package:
 `X_0` maps only finitely many states in each degenerate `B_0^n` family to nonzero modes. -/
@@ -188,10 +188,10 @@ theorem super_sft_ramond_degeneracy_control_package
 
 /-- BV quantum super-SFT data. -/
 structure SuperSftBvQuantumData where
-  bvSymplecticPairingCanonical : Prop
-  geometricMasterEquationHolds : Prop
-  quantumMasterEquationHolds : Prop
-  ramondPlumbingIncludesPictureAdjustment : Prop
+  bvSymplecticPairingCanonical : SourceClaim
+  geometricMasterEquationHolds : SourceClaim
+  quantumMasterEquationHolds : SourceClaim
+  ramondPlumbingIncludesPictureAdjustment : SourceClaim
 
 /-- BV quantum super-SFT package:
 canonical BV pairing, geometric master equation, and quantum master equation with
@@ -214,10 +214,10 @@ theorem super_sft_bv_quantum_package
 /-- RR kinetic-sector data in closed super-SFT. -/
 structure SuperSftRrKineticData where
   stringCoupling : DimensionlessCoupling
-  rrFieldStrengthUnconstrainedOffShell : Prop
-  auxiliaryFieldsIncludedInKineticSector : Prop
-  rrTwoPointFunctionMatchesSupergravityKinetics : Prop
-  typeIibFiveFormSelfDualProjectionHandled : Prop
+  rrFieldStrengthUnconstrainedOffShell : SourceClaim
+  auxiliaryFieldsIncludedInKineticSector : SourceClaim
+  rrTwoPointFunctionMatchesSupergravityKinetics : SourceClaim
+  typeIibFiveFormSelfDualProjectionHandled : SourceClaim
 
 /-- RR kinetic package:
 auxiliary-field kinetic structure yields the RR two-point function consistent with
@@ -244,8 +244,8 @@ structure SuperSftFieldEquationData (FieldResidual : Type*)
   brstTerm : FieldResidual
   higherBracketTerm : FieldResidual
   equationResidual : FieldResidual
-  bracketDefinedByAuxiliaryPairing : Prop
-  infinitesimalGaugeRedundancyPresent : Prop
+  bracketDefinedByAuxiliaryPairing : SourceClaim
+  infinitesimalGaugeRedundancyPresent : SourceClaim
 
 /-- Super-SFT field-equation package:
 `Q_B Ψ + Σ (1/n!)[Ψ^n] = 0` with bracket defined by 1PI auxiliary pairing data. -/
@@ -269,9 +269,9 @@ theorem super_sft_field_equation_package
 
 /-- Flat-frame superstring-bracket construction data with vertical-correction terms. -/
 structure SuperSftFlatBracketData where
-  twoStringBracketUsesPictureAdjuster : Prop
-  threeStringBracketUsesVerticalCorrection : Prop
-  lInfinityCompatibilityMaintained : Prop
+  twoStringBracketUsesPictureAdjuster : SourceClaim
+  threeStringBracketUsesVerticalCorrection : SourceClaim
+  lInfinityCompatibilityMaintained : SourceClaim
 
 /-- Flat superstring-bracket package:
 `G`-adjusted 2-string bracket and vertically corrected 3-string bracket preserve
@@ -293,10 +293,10 @@ theorem super_sft_flat_bracket_package
 /-- pp-wave massless super-SFT solution data. -/
 structure SuperSftPpWaveSolutionData where
   deformationParameter : DimensionlessCoupling
-  rrFiveFormFluxTurnedOn : Prop
-  nsnsMetricBackreactionIncluded : Prop
-  boostSymmetryTruncatesHigherMasslessBrackets : Prop
-  solvesMasslessEquationAllOrders : Prop
+  rrFiveFormFluxTurnedOn : SourceClaim
+  nsnsMetricBackreactionIncluded : SourceClaim
+  boostSymmetryTruncatesHigherMasslessBrackets : SourceClaim
+  solvesMasslessEquationAllOrders : SourceClaim
 
 /-- pp-wave super-SFT solution package:
 RR-flux plus NSNS metric deformation solves the massless SFT equation to all orders

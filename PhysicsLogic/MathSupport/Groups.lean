@@ -20,7 +20,8 @@ universe u v
 
 structure GroupPropertySupport (G : Type u) where
   propertyName : String
-  property : Prop
+  statement : Prop
+  evidence : statement
   support : SupportId
   notes : String := ""
 

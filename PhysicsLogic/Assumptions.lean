@@ -89,6 +89,31 @@ theorem toPhysicsAssumption {id : String} {P : Prop}
 
 end MathSupportAssumption
 
+/-- Queryable handle for facts that are intentionally only discharged from an
+assumption/source token.  This gives paper and string-theory lanes a non-theorem
+shape for pass-through content, so derivations can be counted separately from
+assumption re-exports. -/
+structure AssumptionDischargeHandle (_id : PaperLogic.SupportId) (P : Prop) : Prop where
+  proof : P
+
+namespace AssumptionDischargeHandle
+
+theorem discharge {id : PaperLogic.SupportId} {P : Prop}
+    (h : AssumptionDischargeHandle id P) : P :=
+  h.proof
+
+def fromPhysicsAssumption {id : String} {P : Prop}
+    (support : PaperLogic.SupportId) (h : PhysicsAssumption id P) :
+    AssumptionDischargeHandle support P :=
+  ⟨h.proof⟩
+
+def fromMathSupport {id : String} {P : Prop}
+    (support : PaperLogic.SupportId) (h : MathSupportAssumption id P) :
+    AssumptionDischargeHandle support P :=
+  ⟨h.proof⟩
+
+end AssumptionDischargeHandle
+
 /-- Proof-carrying source or literature claim.
 
 This is for source-facing packages, especially benchmark/string-theory lanes,

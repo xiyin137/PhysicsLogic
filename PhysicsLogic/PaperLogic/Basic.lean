@@ -15,6 +15,9 @@ set_option autoImplicit false
 
 namespace PhysicsLogic.PaperLogic
 
+/-- Canonical concept identifiers are owned by the Philosophy spine. -/
+abbrev CanonicalConceptId := PhysicsLogic.Philosophy.CanonicalConceptId
+
 /-- Canonical framework identifiers are owned by the Philosophy spine. -/
 abbrev CanonicalFrameworkId := PhysicsLogic.Philosophy.CanonicalFrameworkId
 
@@ -35,6 +38,9 @@ abbrev CanonicalPremiseId := PhysicsLogic.Philosophy.CanonicalPremiseId
 
 /-- PaperLogic claim IDs are the same IDs used by the Philosophy spine. -/
 abbrev ClaimId := PhysicsLogic.Philosophy.ClaimId
+
+/-- PaperLogic concept IDs are the same IDs used by the Philosophy spine. -/
+abbrev ConceptId := PhysicsLogic.Philosophy.ConceptId
 
 /-- PaperLogic framework IDs are the same IDs used by the Philosophy spine. -/
 abbrev FrameworkId := PhysicsLogic.Philosophy.FrameworkId
@@ -114,6 +120,9 @@ def mkConflictId (s : String) : ConflictId := { value := s }
 def mkCanonicalFrameworkId (id : CanonicalFrameworkId) : FrameworkId :=
   PhysicsLogic.Philosophy.mkCanonicalFrameworkId id
 
+def mkCanonicalConceptId (id : CanonicalConceptId) : ConceptId :=
+  PhysicsLogic.Philosophy.mkCanonicalConceptId id
+
 def mkCanonicalParadigmId (id : CanonicalParadigmId) : ParadigmId :=
   PhysicsLogic.Philosophy.mkCanonicalParadigmId id
 
@@ -132,6 +141,9 @@ def mkCanonicalPremiseId (id : CanonicalPremiseId) : PremiseId :=
 def mkAdhocFrameworkId (s rationale sourceTag : String) : FrameworkId :=
   PhysicsLogic.Philosophy.mkAdhocFrameworkId s rationale sourceTag
 
+def mkAdhocConceptId (s rationale sourceTag : String) : ConceptId :=
+  PhysicsLogic.Philosophy.mkAdhocConceptId s rationale sourceTag
+
 def mkAdhocParadigmId (s rationale sourceTag : String) : ParadigmId :=
   PhysicsLogic.Philosophy.mkAdhocParadigmId s rationale sourceTag
 
@@ -148,6 +160,9 @@ def mkAdhocPremiseId (s rationale sourceTag : String) : PremiseId :=
   PhysicsLogic.Philosophy.mkAdhocPremiseId s rationale sourceTag
 
 def FrameworkId.isCanonical (id : FrameworkId) : Prop :=
+  id.canonical.isSome
+
+def ConceptId.isCanonical (id : ConceptId) : Prop :=
   id.canonical.isSome
 
 def ParadigmId.isCanonical (id : ParadigmId) : Prop :=
@@ -168,6 +183,9 @@ def PremiseId.isCanonical (id : PremiseId) : Prop :=
 def FrameworkId.isAudited (id : FrameworkId) : Prop :=
   id.IsAudited
 
+def ConceptId.isAudited (id : ConceptId) : Prop :=
+  id.IsAudited
+
 def ParadigmId.isAudited (id : ParadigmId) : Prop :=
   id.IsAudited
 
@@ -184,6 +202,9 @@ def PremiseId.isAudited (id : PremiseId) : Prop :=
   id.IsAudited
 
 def FrameworkId.isLegacyString (id : FrameworkId) : Prop :=
+  id.IsLegacyString
+
+def ConceptId.isLegacyString (id : ConceptId) : Prop :=
   id.IsLegacyString
 
 def ParadigmId.isLegacyString (id : ParadigmId) : Prop :=

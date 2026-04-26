@@ -49,6 +49,14 @@ inductive FaithfulnessStatus where
   | needsSourceReview
 deriving DecidableEq, Repr
 
+inductive ClaimJustificationKind where
+  | substantiveDerivation
+  | importedTheorem
+  | assumptionDischarge
+  | argumentMapAnchor
+  | sourceEvidenceOnly
+deriving DecidableEq, Repr
+
 structure ClaimHeader where
   id : ClaimId
   paper : PaperId
@@ -68,7 +76,16 @@ deriving Repr
 structure FormalClaim (P : Prop) where
   header : ClaimHeader
   statementAnchor : LeanAnchor
+  justification : ClaimJustificationKind := ClaimJustificationKind.argumentMapAnchor
 deriving Repr
+
+def FormalClaim.IsSubstantiveDerivation {P : Prop} (claim : FormalClaim P) :
+    Prop :=
+  claim.justification = ClaimJustificationKind.substantiveDerivation
+
+def FormalClaim.IsAssumptionDischarge {P : Prop} (claim : FormalClaim P) :
+    Prop :=
+  claim.justification = ClaimJustificationKind.assumptionDischarge
 
 inductive EvidenceKind where
   | sourceText
@@ -136,6 +153,18 @@ def MisconceptionRecord.category (record : MisconceptionRecord) :
 def MisconceptionRecord.formalAnchor (record : MisconceptionRecord) :
     LeanAnchor :=
   record.formalization.anchor
+
+def MisconceptionRecord.CorrectedClaimAudited
+    (record : MisconceptionRecord) : Prop :=
+  record.correctedClaim.IsAudited
+
+def MisconceptionRecord.FormalAnchorNamed
+    (record : MisconceptionRecord) : Prop :=
+  record.formalAnchor.name ≠ Lean.Name.anonymous
+
+theorem MisconceptionRecord.formalAnchor_named
+    (record : MisconceptionRecord) : record.FormalAnchorNamed :=
+  record.formalAnchor.nonanonymous
 
 def paperClaim
     (id : ClaimId) (source : SourceLocator) (role : ClaimRole)

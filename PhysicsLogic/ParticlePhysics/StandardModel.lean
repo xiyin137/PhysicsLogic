@@ -1,0 +1,589 @@
+import PhysicsLogic.Assumptions
+import PhysicsLogic.PaperLogic
+import PhysicsLogic.Philosophy.Relations
+import PhysicsLogic.QFT.EFT
+import PhysicsLogic.QFT.GaugeTheory.QCD
+import Mathlib.Data.Complex.Basic
+import Mathlib.Data.Matrix.Basic
+import Mathlib.Data.Rat.Defs
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.Tactic
+
+/-!
+# Standard Model Data
+
+This module is the first concrete Standard Model slice in `PhysicsLogic`.
+It does not claim to formalize the full Lagrangian.  It does formalize the
+minimal one-generation left-Weyl hypercharge assignment and checks the standard
+gauge and mixed anomaly cancellation sums by computation.
+-/
+
+set_option autoImplicit false
+
+namespace PhysicsLogic.ParticlePhysics.StandardModel
+
+open PhysicsLogic.PaperLogic
+
+/-- Gauge factors of the Standard Model, represented by faithful matrix/phase
+models supplied by an instance.  The fields state the mathematical role of the
+factors rather than treating `SU(3)`, `SU(2)`, and `U(1)` as labels. -/
+structure StandardModelGaugeGroup where
+  SU3 : Type*
+  SU2 : Type*
+  U1 : Type*
+  [groupSU3 : Group SU3]
+  [groupSU2 : Group SU2]
+  [groupU1 : Group U1]
+  colorMatrix : SU3 → Matrix (Fin 3) (Fin 3) ℂ
+  weakMatrix : SU2 → Matrix (Fin 2) (Fin 2) ℂ
+  hyperchargePhase : U1 → ℂ
+  color_one : colorMatrix 1 = 1
+  color_mul : ∀ g h, colorMatrix (g * h) = colorMatrix g * colorMatrix h
+  color_unitary : ∀ g, star (colorMatrix g) * colorMatrix g = 1
+  color_det_one : ∀ g, Matrix.det (colorMatrix g) = 1
+  weak_one : weakMatrix 1 = 1
+  weak_mul : ∀ g h, weakMatrix (g * h) = weakMatrix g * weakMatrix h
+  weak_unitary : ∀ g, star (weakMatrix g) * weakMatrix g = 1
+  weak_det_one : ∀ g, Matrix.det (weakMatrix g) = 1
+  phase_one : hyperchargePhase 1 = 1
+  phase_mul : ∀ g h, hyperchargePhase (g * h) = hyperchargePhase g * hyperchargePhase h
+  phase_unit_norm : ∀ g, ‖hyperchargePhase g‖ = 1
+  support : SupportId
+
+attribute [instance] StandardModelGaugeGroup.groupSU3
+attribute [instance] StandardModelGaugeGroup.groupSU2
+attribute [instance] StandardModelGaugeGroup.groupU1
+
+/-- Carrier of the product gauge group `SU(3) × SU(2) × U(1)`. -/
+abbrev StandardModelGaugeGroup.Carrier (G : StandardModelGaugeGroup) :=
+  G.SU3 × G.SU2 × G.U1
+
+/-- Color representation carried by a left-Weyl multiplet. -/
+inductive ColorRep where
+  | singlet
+  | triplet
+  | antiTriplet
+deriving DecidableEq, Repr
+
+/-- Weak-isospin representation carried by a left-Weyl multiplet. -/
+inductive WeakRep where
+  | singlet
+  | doublet
+deriving DecidableEq, Repr
+
+/-- Hypercharge is rational in the minimal Standard Model normalization. -/
+abbrev Hypercharge := ℚ
+
+/-- A left-Weyl fermion multiplet, counted with its gauge multiplicities. -/
+structure LeftWeylMultiplet where
+  name : String
+  color : ColorRep
+  weak : WeakRep
+  hypercharge : Hypercharge
+  colorMultiplicity : ℕ
+  weakMultiplicity : ℕ
+  colorMultiplicity_correct :
+    colorMultiplicity =
+      match color with
+      | .singlet => 1
+      | .triplet => 3
+      | .antiTriplet => 3
+  weakMultiplicity_correct :
+    weakMultiplicity =
+      match weak with
+      | .singlet => 1
+      | .doublet => 2
+
+/-- Minimal one-generation hypercharge assignment written entirely in
+left-Weyl fields: `uRConj`, `dRConj`, and `eRConj` are the conjugate
+left-Weyl fields associated with the usual right-handed particles. -/
+structure OneGenerationHypercharges where
+  qL : Hypercharge
+  uRConj : Hypercharge
+  dRConj : Hypercharge
+  lL : Hypercharge
+  eRConj : Hypercharge
+
+def minimalHypercharges : OneGenerationHypercharges where
+  qL := 1 / 6
+  uRConj := -2 / 3
+  dRConj := 1 / 3
+  lL := -1 / 2
+  eRConj := 1
+
+def qLMultiplet : LeftWeylMultiplet where
+  name := "Q_L"
+  color := .triplet
+  weak := .doublet
+  hypercharge := minimalHypercharges.qL
+  colorMultiplicity := 3
+  weakMultiplicity := 2
+  colorMultiplicity_correct := rfl
+  weakMultiplicity_correct := rfl
+
+def uRConjMultiplet : LeftWeylMultiplet where
+  name := "u_R^c"
+  color := .antiTriplet
+  weak := .singlet
+  hypercharge := minimalHypercharges.uRConj
+  colorMultiplicity := 3
+  weakMultiplicity := 1
+  colorMultiplicity_correct := rfl
+  weakMultiplicity_correct := rfl
+
+def dRConjMultiplet : LeftWeylMultiplet where
+  name := "d_R^c"
+  color := .antiTriplet
+  weak := .singlet
+  hypercharge := minimalHypercharges.dRConj
+  colorMultiplicity := 3
+  weakMultiplicity := 1
+  colorMultiplicity_correct := rfl
+  weakMultiplicity_correct := rfl
+
+def lLMultiplet : LeftWeylMultiplet where
+  name := "L_L"
+  color := .singlet
+  weak := .doublet
+  hypercharge := minimalHypercharges.lL
+  colorMultiplicity := 1
+  weakMultiplicity := 2
+  colorMultiplicity_correct := rfl
+  weakMultiplicity_correct := rfl
+
+def eRConjMultiplet : LeftWeylMultiplet where
+  name := "e_R^c"
+  color := .singlet
+  weak := .singlet
+  hypercharge := minimalHypercharges.eRConj
+  colorMultiplicity := 1
+  weakMultiplicity := 1
+  colorMultiplicity_correct := rfl
+  weakMultiplicity_correct := rfl
+
+def oneGenerationMultiplets : List LeftWeylMultiplet :=
+  [qLMultiplet, uRConjMultiplet, dRConjMultiplet, lLMultiplet, eRConjMultiplet]
+
+/-- `SU(3)^2 U(1)_Y` anomaly coefficient per generation, with common Dynkin
+index normalization suppressed. -/
+def su3SquaredU1Anomaly (Y : OneGenerationHypercharges) : Hypercharge :=
+  2 * Y.qL + Y.uRConj + Y.dRConj
+
+/-- `SU(2)^2 U(1)_Y` anomaly coefficient per generation, with common Dynkin
+index normalization suppressed. -/
+def su2SquaredU1Anomaly (Y : OneGenerationHypercharges) : Hypercharge :=
+  3 * Y.qL + Y.lL
+
+/-- Mixed gravitational-`U(1)_Y` anomaly coefficient per generation. -/
+def gravitationalU1Anomaly (Y : OneGenerationHypercharges) : Hypercharge :=
+  6 * Y.qL + 3 * Y.uRConj + 3 * Y.dRConj + 2 * Y.lL + Y.eRConj
+
+/-- Cubic `U(1)_Y^3` anomaly coefficient per generation. -/
+def u1CubedAnomaly (Y : OneGenerationHypercharges) : Hypercharge :=
+  6 * Y.qL ^ (3 : ℕ) +
+    3 * Y.uRConj ^ (3 : ℕ) +
+    3 * Y.dRConj ^ (3 : ℕ) +
+    2 * Y.lL ^ (3 : ℕ) +
+    Y.eRConj ^ (3 : ℕ)
+
+theorem minimal_su3SquaredU1Anomaly_cancel :
+    su3SquaredU1Anomaly minimalHypercharges = 0 := by
+  native_decide
+
+theorem minimal_su2SquaredU1Anomaly_cancel :
+    su2SquaredU1Anomaly minimalHypercharges = 0 := by
+  native_decide
+
+theorem minimal_gravitationalU1Anomaly_cancel :
+    gravitationalU1Anomaly minimalHypercharges = 0 := by
+  native_decide
+
+theorem minimal_u1CubedAnomaly_cancel :
+    u1CubedAnomaly minimalHypercharges = 0 := by
+  native_decide
+
+/-- Minimal Standard Model fermion content, at the level of one-generation
+hypercharge assignments replicated over three generations. -/
+structure MinimalFermionContent where
+  generations : ℕ
+  generations_eq_three : generations = 3
+  oneGeneration : List LeftWeylMultiplet
+  oneGeneration_eq_minimal : oneGeneration = oneGenerationMultiplets
+  hypercharges : OneGenerationHypercharges
+  hypercharges_eq_minimal : hypercharges = minimalHypercharges
+  su3_anomaly_cancel : su3SquaredU1Anomaly hypercharges = 0
+  su2_anomaly_cancel : su2SquaredU1Anomaly hypercharges = 0
+  gravitational_anomaly_cancel : gravitationalU1Anomaly hypercharges = 0
+  u1_cubed_anomaly_cancel : u1CubedAnomaly hypercharges = 0
+
+def minimalFermionContent : MinimalFermionContent where
+  generations := 3
+  generations_eq_three := rfl
+  oneGeneration := oneGenerationMultiplets
+  oneGeneration_eq_minimal := rfl
+  hypercharges := minimalHypercharges
+  hypercharges_eq_minimal := rfl
+  su3_anomaly_cancel := minimal_su3SquaredU1Anomaly_cancel
+  su2_anomaly_cancel := minimal_su2SquaredU1Anomaly_cancel
+  gravitational_anomaly_cancel := minimal_gravitationalU1Anomaly_cancel
+  u1_cubed_anomaly_cancel := minimal_u1CubedAnomaly_cancel
+
+/-- Minimal Higgs-sector hypercharge in the same normalization. -/
+def higgsHypercharge : Hypercharge := 1 / 2
+
+/-- First typed Standard Model slice: gauge group interface, fermion
+hypercharges, Higgs hypercharge, and anomaly-cancellation data. -/
+structure StandardModelSlice where
+  gaugeGroup : StandardModelGaugeGroup
+  fermions : MinimalFermionContent
+  higgsY : Hypercharge
+  higgsY_eq_standard : higgsY = higgsHypercharge
+  gaugeSupport : SupportId
+  fermionSupport : SupportId
+  anomalySupport : SupportId
+
+/-- Classical field configuration for a Standard Model slice on a chosen
+spacetime carrier.  The gauge potentials are connection coefficients in the
+fundamental matrix representations selected by `StandardModelGaugeGroup`. -/
+structure StandardModelFieldConfiguration (G : StandardModelGaugeGroup)
+    (SpaceTime : Type*) (d : ℕ) where
+  fermionField : LeftWeylMultiplet -> SpaceTime -> ℂ
+  higgsField : SpaceTime -> Fin 2 -> ℂ
+  colorGaugePotential : SpaceTime -> Fin d -> Matrix (Fin 3) (Fin 3) ℂ
+  weakGaugePotential : SpaceTime -> Fin d -> Matrix (Fin 2) (Fin 2) ℂ
+  hyperchargeGaugePotential : SpaceTime -> Fin d -> ℝ
+
+/-- Standard Model coupling constants in one-generation notation.  Positivity
+is imposed for gauge couplings and the Higgs quartic coupling; Yukawa couplings
+are complex parameters. -/
+structure StandardModelCouplings where
+  g3 : ℝ
+  g2 : ℝ
+  g1 : ℝ
+  g3_pos : g3 > 0
+  g2_pos : g2 > 0
+  g1_pos : g1 > 0
+  yu : ℂ
+  yd : ℂ
+  ye : ℂ
+  higgsMassSq : ℝ
+  higgsQuartic : ℝ
+  higgsQuartic_pos : higgsQuartic > 0
+
+/-- Named term roles in the bare Standard Model Lagrangian density.  The
+`counterterm` case is deliberately one case in the same term-kind type, not a
+separate ontological category. -/
+inductive StandardModelBareTermKind where
+  | gaugeKinetic
+  | fermionKinetic
+  | higgsKinetic
+  | yukawa
+  | higgsPotential
+  | gaugeFixing
+  | ghost
+  | counterterm
+deriving DecidableEq, Repr
+
+def allStandardModelBareTermKinds : List StandardModelBareTermKind :=
+  [ .gaugeKinetic,
+    .fermionKinetic,
+    .higgsKinetic,
+    .yukawa,
+    .higgsPotential,
+    .gaugeFixing,
+    .ghost,
+    .counterterm ]
+
+theorem counterterm_mem_allStandardModelBareTermKinds :
+    StandardModelBareTermKind.counterterm ∈ allStandardModelBareTermKinds := by
+  simp [allStandardModelBareTermKinds]
+
+/-- Bare Standard Model Lagrangian-density presentation.  Counterterms, gauge
+fixing, and ghost terms are not philosophically separate objects: they are
+terms in the bare Lagrangian used with the chosen regulator and gauge fixing. -/
+structure StandardModelBareLagrangianDensity
+    (G : StandardModelGaugeGroup) (SpaceTime : Type*) (d : ℕ) where
+  couplings : StandardModelCouplings
+  fieldConfiguration : Type*
+  fieldConfigurationModel :
+    fieldConfiguration -> StandardModelFieldConfiguration G SpaceTime d
+  gaugeKineticTerm : fieldConfiguration -> SpaceTime -> ℂ
+  fermionKineticTerm : fieldConfiguration -> SpaceTime -> ℂ
+  higgsKineticTerm : fieldConfiguration -> SpaceTime -> ℂ
+  yukawaTerm : fieldConfiguration -> SpaceTime -> ℂ
+  higgsPotentialTerm : fieldConfiguration -> SpaceTime -> ℂ
+  gaugeFixingTerm : fieldConfiguration -> SpaceTime -> ℂ
+  ghostTerm : fieldConfiguration -> SpaceTime -> ℂ
+  countertermContribution : fieldConfiguration -> SpaceTime -> ℂ
+  density : fieldConfiguration -> SpaceTime -> ℂ
+  density_eq_sum :
+    ∀ Φ x,
+        density Φ x =
+          gaugeKineticTerm Φ x +
+          fermionKineticTerm Φ x +
+          higgsKineticTerm Φ x +
+          yukawaTerm Φ x +
+          higgsPotentialTerm Φ x +
+          gaugeFixingTerm Φ x +
+          ghostTerm Φ x +
+          countertermContribution Φ x
+  regulatorSupport : SupportId
+  gaugeFixingSupport : SupportId
+  brstSupport : SupportId
+
+def StandardModelBareLagrangianDensity.classicalGaugeInvariantDensity
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    (lagrangian : StandardModelBareLagrangianDensity G SpaceTime d)
+    (Φ : lagrangian.fieldConfiguration) (x : SpaceTime) : ℂ :=
+  lagrangian.gaugeKineticTerm Φ x +
+    lagrangian.fermionKineticTerm Φ x +
+    lagrangian.higgsKineticTerm Φ x +
+    lagrangian.yukawaTerm Φ x +
+    lagrangian.higgsPotentialTerm Φ x
+
+def StandardModelBareLagrangianDensity.unfixedDensity
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    (lagrangian : StandardModelBareLagrangianDensity G SpaceTime d)
+    (Φ : lagrangian.fieldConfiguration) (x : SpaceTime) : ℂ :=
+  lagrangian.classicalGaugeInvariantDensity Φ x +
+    lagrangian.countertermContribution Φ x
+
+def StandardModelBareLagrangianDensity.termFunctional
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    (lagrangian : StandardModelBareLagrangianDensity G SpaceTime d)
+    (kind : StandardModelBareTermKind) :
+    lagrangian.fieldConfiguration -> SpaceTime -> ℂ :=
+  match kind with
+  | .gaugeKinetic => lagrangian.gaugeKineticTerm
+  | .fermionKinetic => lagrangian.fermionKineticTerm
+  | .higgsKinetic => lagrangian.higgsKineticTerm
+  | .yukawa => lagrangian.yukawaTerm
+  | .higgsPotential => lagrangian.higgsPotentialTerm
+  | .gaugeFixing => lagrangian.gaugeFixingTerm
+  | .ghost => lagrangian.ghostTerm
+  | .counterterm => lagrangian.countertermContribution
+
+theorem StandardModelBareLagrangianDensity.counterterms_are_terms
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    (lagrangian : StandardModelBareLagrangianDensity G SpaceTime d)
+    (Φ : lagrangian.fieldConfiguration) (x : SpaceTime) :
+    lagrangian.density Φ x =
+      lagrangian.gaugeKineticTerm Φ x +
+      lagrangian.fermionKineticTerm Φ x +
+        lagrangian.higgsKineticTerm Φ x +
+        lagrangian.yukawaTerm Φ x +
+        lagrangian.higgsPotentialTerm Φ x +
+        lagrangian.gaugeFixingTerm Φ x +
+      lagrangian.ghostTerm Φ x +
+      lagrangian.countertermContribution Φ x :=
+  lagrangian.density_eq_sum Φ x
+
+theorem StandardModelBareLagrangianDensity.counterterm_is_termFunctional
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    (lagrangian : StandardModelBareLagrangianDensity G SpaceTime d) :
+    lagrangian.termFunctional .counterterm =
+      lagrangian.countertermContribution :=
+  rfl
+
+/-- Gauge action of `SU(3) × SU(2) × U(1)` on the selected Standard Model field
+configuration space.  The gauge-fixed terms need not be gauge invariant; the
+unfixed density, including symmetry-compatible counterterm contribution, is. -/
+structure StandardModelGaugeAction
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    (lagrangian : StandardModelBareLagrangianDensity G SpaceTime d) where
+  action :
+    PhysicsLogic.Philosophy.GaugeAction
+      (StandardModelGaugeGroup.Carrier G) lagrangian.fieldConfiguration
+  fieldModelTransforms :
+    StandardModelGaugeGroup.Carrier G ->
+      lagrangian.fieldConfiguration ->
+        StandardModelFieldConfiguration G SpaceTime d
+  fieldModelTransforms_eq :
+    ∀ g Φ,
+      fieldModelTransforms g Φ =
+        lagrangian.fieldConfigurationModel (action.act g Φ)
+  unfixedDensity_gaugeInvariant :
+    ∀ g Φ x,
+      lagrangian.unfixedDensity (action.act g Φ) x =
+        lagrangian.unfixedDensity Φ x
+
+theorem StandardModelGaugeAction.samePhysicalState
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
+    (gauge : StandardModelGaugeAction lagrangian)
+    (Φ : lagrangian.fieldConfiguration)
+    (g : StandardModelGaugeGroup.Carrier G) :
+    (Quotient.mk (PhysicsLogic.Philosophy.gaugeSetoid gauge.action)
+        (gauge.action.act g Φ) :
+      PhysicsLogic.Philosophy.PhysicalState gauge.action) =
+      Quotient.mk (PhysicsLogic.Philosophy.gaugeSetoid gauge.action) Φ :=
+  PhysicsLogic.Philosophy.physicalState_gaugeInvariant gauge.action Φ g
+
+/-- BRST-level presentation of the same bare Lagrangian.  The structure is
+intentionally abstract about the functional realization, but it forces the
+logical decomposition: gauge fixing and ghosts are a BRST-exact contribution,
+while counterterms remain ordinary bare-action terms. -/
+structure StandardModelBRSTStructure
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    (lagrangian : StandardModelBareLagrangianDensity G SpaceTime d) where
+  Functional : Type*
+  [functionalAddCommMonoid : AddCommMonoid Functional]
+  densityFunctional :
+    (lagrangian.fieldConfiguration -> SpaceTime -> ℂ) -> Functional
+  brst : Functional -> Functional
+  zeroFunctional : Functional
+  brst_nilpotent : ∀ F, brst (brst F) = zeroFunctional
+  classicalAction : Functional
+  countertermAction : Functional
+  gaugeFixingFermion : Functional
+  gaugeFixingAndGhostAction : Functional
+  bareAction : Functional
+  classicalAction_eq_density :
+    classicalAction =
+      densityFunctional lagrangian.classicalGaugeInvariantDensity
+  countertermAction_eq_density :
+    countertermAction =
+      densityFunctional lagrangian.countertermContribution
+  gaugeFixingAndGhostAction_eq_brst :
+    gaugeFixingAndGhostAction = brst gaugeFixingFermion
+  bareAction_eq_sum :
+    bareAction = classicalAction + countertermAction + gaugeFixingAndGhostAction
+  brstInvariantBareAction : brst bareAction = zeroFunctional
+  support : SupportId
+
+attribute [instance] StandardModelBRSTStructure.functionalAddCommMonoid
+
+theorem StandardModelBRSTStructure.brst_squared_zero_on_gaugeFixingFermion
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
+    (brstData : StandardModelBRSTStructure lagrangian) :
+    brstData.brst (brstData.brst brstData.gaugeFixingFermion) =
+      brstData.zeroFunctional :=
+  brstData.brst_nilpotent brstData.gaugeFixingFermion
+
+/-- Regularized path-integral presentation of the Standard Model.  The measure
+and spacetime integral remain interface data, but the path integral is explicitly
+defined from the regularized measure and the bare Lagrangian density. -/
+structure StandardModelRegularizedPathIntegral
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    (lagrangian : StandardModelBareLagrangianDensity G SpaceTime d) where
+  Regulator : Type*
+  regulator : Regulator
+  spacetimeIntegral : (SpaceTime -> ℂ) -> ℂ
+  bareActionFunctional :
+    Regulator -> lagrangian.fieldConfiguration -> ℂ
+  bareAction_eq_spacetimeIntegral :
+    ∀ regulator Φ,
+      bareActionFunctional regulator Φ =
+        spacetimeIntegral (fun x => lagrangian.density Φ x)
+  weightedIntegral :
+    Regulator -> (lagrangian.fieldConfiguration -> ℂ) -> ℂ
+  BareOperator : Type*
+  bareInsertion : BareOperator -> lagrangian.fieldConfiguration -> ℂ
+  correlation : Regulator -> BareOperator -> ℂ
+  correlation_eq_weightedIntegral :
+    ∀ regulator operator,
+      correlation regulator operator =
+        weightedIntegral regulator (bareInsertion operator)
+  regulatorSupport : SupportId
+  measureSupport : SupportId
+
+structure StandardModelPhysicalCouplingDefinition
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
+    (pathIntegral : StandardModelRegularizedPathIntegral lagrangian) where
+  BareCoupling : Type*
+  PhysicalCoupling : Type*
+  ScaleParameter : Type*
+  scale : ScaleParameter
+  bareCouplingAtRegulator : pathIntegral.Regulator -> BareCoupling
+  physicalCoupling : PhysicalCoupling
+  relation :
+    pathIntegral.Regulator -> BareCoupling -> PhysicalCoupling -> Prop
+  relation_holds :
+    ∀ regulator,
+      relation regulator (bareCouplingAtRegulator regulator) physicalCoupling
+  prescriptionSupport : SupportId
+
+theorem StandardModelPhysicalCouplingDefinition.defined_by_relation
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
+    {pathIntegral : StandardModelRegularizedPathIntegral lagrangian}
+    (definition : StandardModelPhysicalCouplingDefinition pathIntegral)
+    (regulator : pathIntegral.Regulator) :
+    definition.relation regulator
+      (definition.bareCouplingAtRegulator regulator)
+      definition.physicalCoupling :=
+  definition.relation_holds regulator
+
+structure StandardModelPhysicalOperatorDefinition
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
+    (pathIntegral : StandardModelRegularizedPathIntegral lagrangian) where
+  PhysicalOperator : Type*
+  selectedBareOperator : pathIntegral.BareOperator
+  physicalOperator : PhysicalOperator
+  relationToBareInsertion :
+    pathIntegral.BareOperator -> PhysicalOperator -> Prop
+  relation_holds :
+    relationToBareInsertion selectedBareOperator physicalOperator
+  normalizationSupport : SupportId
+
+theorem StandardModelPhysicalOperatorDefinition.defined_by_bare_insertion
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
+    {pathIntegral : StandardModelRegularizedPathIntegral lagrangian}
+    (definition : StandardModelPhysicalOperatorDefinition pathIntegral) :
+    definition.relationToBareInsertion
+      definition.selectedBareOperator definition.physicalOperator :=
+  definition.relation_holds
+
+/-- Renormalized Standard Model presentation: physical couplings and physical
+operators are definitions relative to bare couplings, bare insertions,
+regulator, and normalization scheme. -/
+structure StandardModelRenormalizedPresentation
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
+    (pathIntegral : StandardModelRegularizedPathIntegral lagrangian) where
+  couplingDefinitions :
+    List (StandardModelPhysicalCouplingDefinition pathIntegral)
+  operatorDefinitions :
+    List (StandardModelPhysicalOperatorDefinition pathIntegral)
+  definitionsNonempty :
+    couplingDefinitions ≠ [] ∨ operatorDefinitions ≠ []
+  schemeSupport : SupportId
+
+/-- Classification of the Standard Model as a low-energy perturbative
+derivative-expansion EFT, while keeping the QCD sector's nonperturbative status
+separate.  This prevents the phrase "the Standard Model is an EFT" from
+collapsing QCD into merely perturbative derivative expansion data. -/
+structure StandardModelEFTClassification
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    (lagrangian : StandardModelBareLagrangianDensity G SpaceTime d) where
+  derivativeExpansionEFT :
+    PhysicsLogic.QFT.EFT.PerturbativeDerivativeEFT
+      lagrangian.fieldConfiguration
+  qcdSector : PhysicsLogic.QFT.GaugeTheory.QCD.QCDSector
+  higherDimensionalOperatorsOrganizedByDerivativeExpansion : SourceClaim
+  qcdSectorEmbeddedInStandardModel : SourceClaim
+  qcdSectorNotMerelyPerturbativeEFT : SourceClaim
+  support : SupportId
+  notes : String := ""
+
+theorem StandardModelEFTClassification.derivativeExpansion_mode
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
+    (classification : StandardModelEFTClassification lagrangian) :
+    classification.derivativeExpansionEFT.definitionMode =
+      PhysicsLogic.QFT.QFTDefinitionMode.perturbativeDerivativeEFT :=
+  classification.derivativeExpansionEFT.mode_eq_perturbativeDerivativeEFT
+
+theorem StandardModelEFTClassification.qcdSector_not_derivativeEFT
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
+    (classification : StandardModelEFTClassification lagrangian) :
+    classification.qcdSector.definitionMode ≠
+      PhysicsLogic.QFT.QFTDefinitionMode.perturbativeDerivativeEFT :=
+  classification.qcdSector.not_perturbativeDerivativeEFT
+
+end PhysicsLogic.ParticlePhysics.StandardModel

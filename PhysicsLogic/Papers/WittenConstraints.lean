@@ -24,7 +24,7 @@ open PhysicsLogic.QFT.Supersymmetry
 open PhysicsLogic.QFT.GaugeTheory
 open PhysicsLogic.ClassicalFieldTheory.GaugeTheory
 
-universe u v w x y z a b c d e f g
+universe u v w x a b c
 
 def paperId : PaperId :=
   mkPaperId "paper.witten.constraints_susy_breaking.1982"
@@ -151,13 +151,13 @@ constant index value. A benchmark instantiation must provide the actual graded
 Hilbert space, superalgebra, spectral trace expression, and beta-dependence
 claims it wants to test. -/
 structure WittenRegulatedSystemInput where
-  stateSpace : Z2GradedStateSpace.{c}
-  algebra : SupersymmetryAlgebraData.{c, d} stateSpace
+  stateSpace : Z2GradedStateSpace.{u}
+  algebra : SupersymmetryAlgebraData.{u, v} stateSpace
   vacuumCriterion : SupersymmetricVacuumCriterion stateSpace
   positiveEnergyPairingData : PositiveEnergyPairingData stateSpace
-  Beta : Type e
-  TraceExpression : Type f
-  RegulatorParameter : Type g
+  Beta : Type a
+  TraceExpression : Type b
+  RegulatorParameter : Type c
   positiveBeta : Beta -> Prop
   positiveBeta_nonempty : ∃ beta, positiveBeta beta
   indexValue : Beta -> Int
@@ -171,7 +171,7 @@ structure WittenRegulatedSystemInput where
   discreteSpectrumSupport : SupportId
   notes : String := ""
 
-def susyQM (regulated : WittenRegulatedSystemInput.{c, d, e, f, g}) :
+def susyQM (regulated : WittenRegulatedSystemInput.{u, v, a, b, c}) :
     SUSYQuantumMechanics :=
   { id := "witten1982.regulated_susy_qm"
     stateSpace := regulated.stateSpace
@@ -182,7 +182,7 @@ def susyQM (regulated : WittenRegulatedSystemInput.{c, d, e, f, g}) :
     notes :=
       "Regulated quantum mechanics supplied by source-reviewed benchmark input, not by a built-in toy model." }
 
-def indexData (regulated : WittenRegulatedSystemInput.{c, d, e, f, g}) :
+def indexData (regulated : WittenRegulatedSystemInput.{u, v, a, b, c}) :
     WittenIndexData :=
   { id := "witten1982.index"
     system := susyQM regulated
@@ -202,7 +202,7 @@ def indexData (regulated : WittenRegulatedSystemInput.{c, d, e, f, g}) :
     positiveEnergyPairingSupport := positiveEnergyPairingSupport.id
     notes := regulated.notes }
 
-def indexSupport (regulated : WittenRegulatedSystemInput.{c, d, e, f, g}) :
+def indexSupport (regulated : WittenRegulatedSystemInput.{u, v, a, b, c}) :
     WittenIndexSupport :=
   { index := indexData regulated
     definitionSupport := indexDefinitionSupport.id
@@ -210,7 +210,7 @@ def indexSupport (regulated : WittenRegulatedSystemInput.{c, d, e, f, g}) :
     pairingSupport := positiveEnergyPairingSupport.id
     deformationSupport := finiteVolumeRegulatorSupport.id }
 
-def indexPairingSupport (regulated : WittenRegulatedSystemInput.{c, d, e, f, g}) :
+def indexPairingSupport (regulated : WittenRegulatedSystemInput.{u, v, a, b, c}) :
     WittenIndexPairingSupport (indexData regulated) :=
   { pairingSupport := positiveEnergyPairingSupport.id
     zeroEnergyUnpairedSupport := obstructionSupport.id
@@ -333,9 +333,9 @@ structure SYMSourceTheoryInput where
   lieAlgebraLabel : String
   globalFormLabel : String
   centerLabel : String
-  SimplyConnectedCover : Type c
+  SimplyConnectedCover : Type u
   [coverGroupStructure : Group SimplyConnectedCover]
-  QuotientCenter : Type d
+  QuotientCenter : Type x
   [quotientCenterGroupStructure : Group QuotientCenter]
   kernelEmbedding : QuotientCenter -> SimplyConnectedCover
   kernelEmbedding_one :
@@ -384,10 +384,10 @@ structure SYMSourceTheoryInput where
   quotientCenterLabel : String
   supports : List SupportId
   supportsNonempty : supports ≠ []
-  FieldConfiguration : Type y
+  FieldConfiguration : Type u
   Curvature : Type u
   ActionDensity : Type v
-  ActionValue : Type z
+  ActionValue : Type w
   curvatureOf : FieldConfiguration -> Curvature
   curvatureQuadraticDensity : Curvature -> ActionDensity
   integrateActionDensity : ActionDensity -> ActionValue
@@ -401,8 +401,8 @@ structure SYMSourceTheoryInput where
     ∀ cfg cfg' : FieldConfiguration,
       gaugeEquivalence cfg cfg' -> actionFunctional cfg = actionFunctional cfg'
   actionGaugeInvariantSupport : SupportId
-  Spacetime : Type a
-  Vacuum : Type b
+  Spacetime : Type u
+  Vacuum : Type x
   isSupersymmetricVacuum : Vacuum -> Prop
   vacuumCriterionSubstantive : ∃ vacuum, isSupersymmetricVacuum vacuum
   notes : String := ""
@@ -412,7 +412,7 @@ inductive SYMGaugeSector where
   | twistedFlatBundle
 deriving DecidableEq, Repr
 
-def symGaugeGroup (input : SYMSourceTheoryInput.{u, v, w, x, y, z, a, b, c, d}) :
+def symGaugeGroup (input : SYMSourceTheoryInput.{u, v, w, x}) :
     GaugeGroupData.{u, v, w, x} :=
   { Carrier := input.Carrier
     groupStructure := input.groupStructure
@@ -444,8 +444,8 @@ def symGaugeGroup (input : SYMSourceTheoryInput.{u, v, w, x, y, z, a, b, c, d}) 
     notes :=
       "The Witten benchmark is parameterized by source-reviewed gauge data so the file does not fake a concrete gauge group." }
 
-def symYangMillsTheory (input : SYMSourceTheoryInput.{u, v, w, x, y, z, a, b, c, d}) :
-    YangMillsTheoryData :=
+def symYangMillsTheory (input : SYMSourceTheoryInput.{u, v, w, x}) :
+    YangMillsTheoryData.{u, v, w, x} :=
   { id := "witten1982.yang_mills.core"
     gaugeGroup := symGaugeGroup input
     FieldConfiguration := input.FieldConfiguration
@@ -469,8 +469,8 @@ def symYangMillsTheory (input : SYMSourceTheoryInput.{u, v, w, x, y, z, a, b, c,
     notes :=
       "Typed Yang-Mills shell for the Witten benchmark; detailed field content and global form remain source-review tasks." }
 
-def symGlobalForm (input : SYMSourceTheoryInput.{u, v, w, x, y, z, a, b, c, d}) :
-    GaugeGlobalFormData.{u, v, w, x, c, d} :=
+def symGlobalForm (input : SYMSourceTheoryInput.{u, v, w, x}) :
+    GaugeGlobalFormData.{u, v, w, x} :=
   { id := "witten1982.global_form"
     gaugeGroup := symGaugeGroup input
     SimplyConnectedCover := input.SimplyConnectedCover
@@ -498,7 +498,7 @@ def symGlobalForm (input : SYMSourceTheoryInput.{u, v, w, x, y, z, a, b, c, d}) 
     notes :=
       "Keeps the global-form dependence explicit instead of burying it in the phrase 'the gauge group'." }
 
-def symGaugeSectors (input : SYMSourceTheoryInput.{u, v, w, x, y, z, a, b, c, d}) :
+def symGaugeSectors (input : SYMSourceTheoryInput.{u, v, w, x}) :
     GaugeSectorFamily :=
   { id := "witten1982.t3_gauge_sectors"
     globalForm := symGlobalForm input
@@ -515,8 +515,8 @@ def symGaugeSectors (input : SYMSourceTheoryInput.{u, v, w, x, y, z, a, b, c, d}
       "Separates ordinary flat-bundle sectors from twisted sectors; the classification itself remains support data." }
 
 def fourDimensionalSYM
-    (input : SYMSourceTheoryInput.{u, v, w, x, y, z, a, b, c, d})
-    (regulated : WittenRegulatedSystemInput.{c, d, e, f, g}) :
+    (input : SYMSourceTheoryInput.{u, v, w, x})
+    (regulated : WittenRegulatedSystemInput.{u, v, a, b, c}) :
     FourDimensionalN1SYMData :=
   { id := "witten1982.4d_n1_sym"
     yangMills := symYangMillsTheory input
@@ -538,8 +538,8 @@ def fourDimensionalSYM
       "The SYM record now points to typed Yang-Mills and global-form data; detailed gauge-sector mathematics is explicit support debt." }
 
 def compactifiedRegulator
-    (input : SYMSourceTheoryInput.{u, v, w, x, y, z, a, b, c, d})
-    (regulated : WittenRegulatedSystemInput.{c, d, e, f, g}) :
+    (input : SYMSourceTheoryInput.{u, v, w, x})
+    (regulated : WittenRegulatedSystemInput.{u, v, a, b, c}) :
     CompactifiedSYMRegulator :=
   { id := "witten1982.compactified_regulator"
     theory := fourDimensionalSYM input regulated
@@ -560,8 +560,8 @@ def compactifiedRegulator
         "T^3 twisted-sector details require manual source review." ] }
 
 def indexFramework
-    (input : SYMSourceTheoryInput.{u, v, w, x, y, z, a, b, c, d})
-    (regulated : WittenRegulatedSystemInput.{c, d, e, f, g}) :
+    (input : SYMSourceTheoryInput.{u, v, w, x})
+    (regulated : WittenRegulatedSystemInput.{u, v, a, b, c}) :
     WittenIndexFramework :=
   { id := "witten1982.index_framework"
     theory := fourDimensionalSYM input regulated
@@ -573,8 +573,8 @@ def indexFramework
     support_index_matches := rfl }
 
 def obstructionData
-    (input : SYMSourceTheoryInput.{u, v, w, x, y, z, a, b, c, d})
-    (regulated : WittenRegulatedSystemInput.{c, d, e, f, g}) :
+    (input : SYMSourceTheoryInput.{u, v, w, x})
+    (regulated : WittenRegulatedSystemInput.{u, v, a, b, c}) :
     IndexObstructionData :=
   { id := "witten1982.index_obstruction"
     framework := indexFramework input regulated
@@ -597,7 +597,7 @@ def indexDefinitionHeader : ClaimHeader :=
 #check_physics_anchor PhysicsLogic.QFT.Supersymmetry.WittenIndexDefined
 
 def indexDefinitionClaim
-    (regulated : WittenRegulatedSystemInput.{c, d, e, f, g}) :
+    (regulated : WittenRegulatedSystemInput.{u, v, a, b, c}) :
     FormalClaim (WittenIndexDefined (indexData regulated)) :=
   { header := indexDefinitionHeader
     statementAnchor :=
@@ -619,7 +619,7 @@ def betaIndependenceHeader : ClaimHeader :=
 #check_physics_anchor PhysicsLogic.QFT.Supersymmetry.WittenIndexBetaIndependent
 
 def betaIndependenceClaim
-    (regulated : WittenRegulatedSystemInput.{c, d, e, f, g}) :
+    (regulated : WittenRegulatedSystemInput.{u, v, a, b, c}) :
     FormalClaim (WittenIndexBetaIndependent (indexData regulated)) :=
   { header := betaIndependenceHeader
     statementAnchor :=
@@ -645,8 +645,8 @@ def regulatorBridgeHeader : BridgeHeader :=
 #check_physics_anchor PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.hasRegulatorBridge
 
 def regulatorBridgeClaim :
-    (input : SYMSourceTheoryInput.{u, v, w, x, y, z, a, b, c, d}) ->
-    (regulated : WittenRegulatedSystemInput.{c, d, e, f, g}) ->
+    (input : SYMSourceTheoryInput.{u, v, w, x}) ->
+    (regulated : WittenRegulatedSystemInput.{u, v, a, b, c}) ->
     BridgeClaim (indexFramework input regulated).hasRegulatorBridge :=
   fun _input _regulated =>
   { header := regulatorBridgeHeader
@@ -696,8 +696,8 @@ def obstructionHeader : ClaimHeader :=
 #check_physics_anchor PhysicsLogic.QFT.Supersymmetry.IndexObstructsSUSYBreaking
 
 def obstructionClaim :
-    (input : SYMSourceTheoryInput.{u, v, w, x, y, z, a, b, c, d}) ->
-    (regulated : WittenRegulatedSystemInput.{c, d, e, f, g}) ->
+    (input : SYMSourceTheoryInput.{u, v, w, x}) ->
+    (regulated : WittenRegulatedSystemInput.{u, v, a, b, c}) ->
     FormalClaim (IndexObstructsSUSYBreaking (obstructionData input regulated)) :=
   fun _input _regulated =>
   { header := obstructionHeader
@@ -795,6 +795,7 @@ dependency graph, but deliberately does not claim theorem-carrier maturity. -/
 def manifest : PaperFileManifest :=
   { paper := paper
     maturity := PaperMaturity.argumentMap
+    declaredUniverseCount := 7
     coverage := coverage
     claims :=
       [ { header := indexDefinitionHeader
@@ -812,7 +813,12 @@ def manifest : PaperFileManifest :=
     theorems := []
     claims_listed_in_coverage := by
       rfl
+    declaredUniverseCount_within_maturity := by
+      decide
     theoremCarrier_claim_anchors_listed := by
+      intro h
+      cases h
+    theoremCarrier_no_reusableTypeDebt := by
       intro h
       cases h }
 

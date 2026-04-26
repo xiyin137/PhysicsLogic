@@ -31,11 +31,10 @@ structure HeteroticWorldsheetData where
   right_ghost_formula : rightGhostCentralCharge = -15
   left_central_charge_cancels : leftMatterCentralCharge + leftGhostCentralCharge = 0
   right_central_charge_cancels : rightMatterCentralCharge + rightGhostCentralCharge = 0
-  localChiralSupersymmetry : Prop
-  superconformalGaugeFixing01 : Prop
-  totalCentralChargeCancels : Prop
-  gravitationalAndWeylAnomalyCanceled : Prop
-
+  localChiralSupersymmetry : SourceClaim
+  superconformalGaugeFixing01 : SourceClaim
+  totalCentralChargeCancels : SourceClaim
+  gravitationalAndWeylAnomalyCanceled : SourceClaim
 /-- Heterotic worldsheet package:
 chiral local supersymmetry with explicit left/right central-charge cancellation
 data for a critical `(0,1)` gauge-fixed SCFT. -/
@@ -111,14 +110,13 @@ theorem heterotic_worldsheet_package_implies_critical_counts
 
 /-- GSO/chiral-CFT data for the left-moving fermion system in heterotic strings. -/
 structure HeteroticLambdaGsoData where
-  rightMovingChiralGsoApplied : Prop
-  leftMovingChiralGsoApplied : Prop
-  so32CurrentAlgebraRealized : Prop
-  e8TimesE8CurrentAlgebraRealized : Prop
-  narainGamma16Realization : Prop
-  narainGamma8PlusGamma8Realization : Prop
-  modularInvariantProjection : Prop
-
+  rightMovingChiralGsoApplied : SourceClaim
+  leftMovingChiralGsoApplied : SourceClaim
+  so32CurrentAlgebraRealized : SourceClaim
+  e8TimesE8CurrentAlgebraRealized : SourceClaim
+  narainGamma16Realization : SourceClaim
+  narainGamma8PlusGamma8Realization : SourceClaim
+  modularInvariantProjection : SourceClaim
 /-- Heterotic `λ`-sector package:
 chiral GSO projections produce either `Spin(32)/Z_2` or `E_8×E_8`
 current algebra sectors with Narain-lattice realizations. -/
@@ -146,12 +144,11 @@ structure HeteroticSpectrumData where
   momentumSq : MomentumSquaredScale
   leftOscillatorLevel : ℤ
   rightOscillatorLevel : ℤ
-  brstCohomologyWithSiegelConstraint : Prop
-  rightChiralGsoProjection : Prop
-  tachyonFreeSpectrum : Prop
-  masslessNOneSupergravityMultipletPresent : Prop
-  masslessGaugeMultipletPresent : Prop
-
+  brstCohomologyWithSiegelConstraint : SourceClaim
+  rightChiralGsoProjection : SourceClaim
+  tachyonFreeSpectrum : SourceClaim
+  masslessNOneSupergravityMultipletPresent : SourceClaim
+  masslessGaugeMultipletPresent : SourceClaim
 /-- Heterotic physical-spectrum package:
 BRST/Siegel cohomology with level matching and right-moving GSO, yielding
 tachyon-free spectrum with 10D `N=1` supergravity plus gauge multiplets. -/
@@ -185,10 +182,9 @@ structure HeteroticAmplitudePrescriptionData where
   normalizationPrefactor : ComplexAmplitude
   contourIntegral : ComplexAmplitude
   amplitude : ComplexAmplitude
-  antiholomorphicSupermoduliOnly : Prop
-  pcoReplacementEquivalent : Prop
-  spuriousSingularitiesControlled : Prop
-
+  antiholomorphicSupermoduliOnly : SourceClaim
+  pcoReplacementEquivalent : SourceClaim
+  spuriousSingularitiesControlled : SourceClaim
 /-- Heterotic perturbative-amplitude package:
 only anti-holomorphic supermoduli are integrated, with PCO-equivalent
 prescription and controlled spurious singularities. -/
@@ -217,11 +213,10 @@ structure HeteroticTreeEffectiveCouplingData where
   alphaPrime : StringSlope
   gravitationalCoupling : CouplingScale
   yangMillsCoupling : CouplingScale
-  gravitonThreePointContainsRiemannSqCorrection : Prop
-  gravitonThreePointHasNoRiemannCubeCorrection : Prop
-  gaugeThreePointMatchesYangMillsWithoutFcube : Prop
-  lowEnergyCompletionIsTenDimensionalNOneSupergravity : Prop
-
+  gravitonThreePointContainsRiemannSqCorrection : SourceClaim
+  gravitonThreePointHasNoRiemannCubeCorrection : SourceClaim
+  gaugeThreePointMatchesYangMillsWithoutFcube : SourceClaim
+  lowEnergyCompletionIsTenDimensionalNOneSupergravity : SourceClaim
 /-- Heterotic tree-level effective-coupling package:
 `κ = π g_s`, `g_YM = 2π g_s / sqrt(α') = 2κ / sqrt(α')`,
 with tree-level `R^2`-type correction but no independent `R^3` term. -/
@@ -250,12 +245,11 @@ theorem heterotic_tree_effective_coupling_package
 
 /-- Green-Schwarz anomaly-cancellation data in heterotic perturbation theory. -/
 structure HeteroticGreenSchwarzData where
-  parityOddBTwoWedgeX8CouplingPresent : Prop
-  x8PolynomialMatchesGaugeGravitationalAnomaly : Prop
-  oddSpinStructureOneLoopFivePointContributionPresent : Prop
-  oneLoopBfFourExtractionConsistent : Prop
-  anomalyCancellationByBFieldVariation : Prop
-
+  parityOddBTwoWedgeX8CouplingPresent : SourceClaim
+  x8PolynomialMatchesGaugeGravitationalAnomaly : SourceClaim
+  oddSpinStructureOneLoopFivePointContributionPresent : SourceClaim
+  oneLoopBfFourExtractionConsistent : SourceClaim
+  anomalyCancellationByBFieldVariation : SourceClaim
 /-- Heterotic Green-Schwarz package:
 `B_2 ∧ X_8` is generated with odd-spin-structure contribution and cancels
 the 10D gauge/gravitational anomaly. -/
@@ -282,11 +276,10 @@ structure HeteroticNonBpsSpinorMassRenormalizationData where
   classicalMassSq : MassSquaredScale
   oneLoopMassShiftSq : MassSquaredScale
   correctedMassSq : MassSquaredScale
-  has128BosonsAnd128Fermions : Prop
-  stableAgainstDecayToMasslessStates : Prop
-  offShellOnePiFrameworkRequired : Prop
-  torusTwoPointAmplitudeControlsShift : Prop
-
+  has128BosonsAnd128Fermions : SourceClaim
+  stableAgainstDecayToMasslessStates : SourceClaim
+  offShellOnePiFrameworkRequired : SourceClaim
+  torusTwoPointAmplitudeControlsShift : SourceClaim
 /-- Non-BPS spinor mass-renormalization package:
 classical `m^2 = 4/α'`, positive one-loop shift from the torus 2-point function,
 and off-shell 1PI control of the physical pole. -/
@@ -316,17 +309,16 @@ structure HeteroticBackgroundNlsmData where
   Configuration : Type
   actionFunctional : QFT.PathIntegral.ComplexActionFunctional Configuration
   alphaPrime : StringSlope
-  hasMetricBackground : Prop
-  hasBFieldBackground : Prop
-  hasGaugeBundleBackground : Prop
-  worldsheet01Supersymmetry : Prop
-  gaugeTransformationActsOnLambdaFermions : Prop
-  bFieldTransformsUnderGaugeAndLorentzAnomalies : Prop
-  modifiedHThreeGaugeInvariant : Prop
-  modifiedBianchiIdentityIncludesF2AndR2 : Prop
-  oneLoopGaugeBetaIsCovariantDivergence : Prop
-  twoLoopMetricBetaIncludesRiemannSqAndFSq : Prop
-
+  hasMetricBackground : SourceClaim
+  hasBFieldBackground : SourceClaim
+  hasGaugeBundleBackground : SourceClaim
+  worldsheet01Supersymmetry : SourceClaim
+  gaugeTransformationActsOnLambdaFermions : SourceClaim
+  bFieldTransformsUnderGaugeAndLorentzAnomalies : SourceClaim
+  modifiedHThreeGaugeInvariant : SourceClaim
+  modifiedBianchiIdentityIncludesF2AndR2 : SourceClaim
+  oneLoopGaugeBetaIsCovariantDivergence : SourceClaim
+  twoLoopMetricBetaIncludesRiemannSqAndFSq : SourceClaim
 /-- Heterotic background sigma-model package:
 `(0,1)` NLSM with gauge bundle, anomalous `B` transformation, gauge-invariant
 `H-hat`, modified Bianchi identity, and beta-function/EOM matching. -/
@@ -355,14 +347,13 @@ theorem heterotic_background_nlsm_package
 /-- Calabi-Yau compactification with gauge-bundle data in heterotic strings. -/
 structure HeteroticCalabiYauGaugeBundleData where
   complexDimension : ℕ
-  targetKahler : Prop
-  gaugeFieldStrengthHermitian : Prop
-  worldsheetU1RSymmetryEnhancedTo02 : Prop
-  standardEmbeddingApplied : Prop
-  hHatThreeVanishesForFlatBInStandardEmbedding : Prop
-  preservesFourDimensionalNOneSupersymmetry : Prop
-  unbrokenGaugeGroupSO26TimesU1OrE6TimesE8 : Prop
-
+  targetKahler : SourceClaim
+  gaugeFieldStrengthHermitian : SourceClaim
+  worldsheetU1RSymmetryEnhancedTo02 : SourceClaim
+  standardEmbeddingApplied : SourceClaim
+  hHatThreeVanishesForFlatBInStandardEmbedding : SourceClaim
+  preservesFourDimensionalNOneSupersymmetry : SourceClaim
+  unbrokenGaugeGroupSO26TimesU1OrE6TimesE8 : SourceClaim
 /-- Heterotic Calabi-Yau/gauge-bundle package:
 Hermitian gauge bundle and standard embedding reduce to `(2,2)` structure with
 4D `N=1` vacua and expected unbroken gauge algebra. -/
@@ -388,16 +379,15 @@ theorem heterotic_calabi_yau_gauge_bundle_package
 
 /-- Strominger-system data for heterotic supersymmetric backgrounds. -/
 structure HeteroticStromingerSystemData where
-  complexStructureIntegrable : Prop
-  metricHermitianWithRespectToComplexStructure : Prop
-  gaugeBundleHolomorphic : Prop
-  hThreeEqualsIPartialMinusBarPartialOmega : Prop
-  hHatThreeReceivesAlphaPrimeChernSimonsCorrection : Prop
-  hermitianYangMillsCondition : Prop
-  secondChernCharacterConstraintSatisfied : Prop
-  torsionalConnectionHasSU3Holonomy : Prop
-  expMinusTwoPhiOmegaClosedAndHolomorphic : Prop
-
+  complexStructureIntegrable : SourceClaim
+  metricHermitianWithRespectToComplexStructure : SourceClaim
+  gaugeBundleHolomorphic : SourceClaim
+  hThreeEqualsIPartialMinusBarPartialOmega : SourceClaim
+  hHatThreeReceivesAlphaPrimeChernSimonsCorrection : SourceClaim
+  hermitianYangMillsCondition : SourceClaim
+  secondChernCharacterConstraintSatisfied : SourceClaim
+  torsionalConnectionHasSU3Holonomy : SourceClaim
+  expMinusTwoPhiOmegaClosedAndHolomorphic : SourceClaim
 /-- Heterotic Strominger-system package:
 integrable complex/Hermitian geometry with torsion, corrected `H-hat`
 constraint, Hermitian Yang-Mills bundle, and supersymmetry conditions. -/
@@ -431,9 +421,8 @@ structure HeteroticFourDEffectiveTheoryData where
   chargedScalarQuadraticContribution : MassSquaredScale
   uOneMomentMap : MassSquaredScale
   dTermPotentialContribution : PotentialScale
-  axionShiftCancelsUOneAnomaly : Prop
-  dilatonInChiralMultiplet : Prop
-
+  axionShiftCancelsUOneAnomaly : SourceClaim
+  dilatonInChiralMultiplet : SourceClaim
 /-- Heterotic 4D effective/FI package:
 anomalous `U(1)` axion shift, moment-map FI piece from the dilaton multiplet,
 and the induced `D`-term scalar-potential contribution. -/
@@ -469,9 +458,8 @@ structure HeteroticOneLoopFiMassTermData where
   h11 : ℕ
   deltaMassSq : MassSquaredScale
   offShellRegularization : SourceClaim
-  oddSpinStructureContributionVanishes : Prop
-  ramondIndexTraceDeterminesIntegral : Prop
-
+  oddSpinStructureContributionVanishes : SourceClaim
+  ramondIndexTraceDeterminesIntegral : SourceClaim
 /-- One-loop FI mass package:
 `δm^2 = q κ^2 (h^{2,1}-h^{1,1}) /(3 π^2 α'^2)` from the regulated torus 2-point
 analysis and Ramond-index reduction. -/
@@ -500,10 +488,9 @@ theorem heterotic_one_loop_fi_mass_term_package
 structure HeteroticTwoLoopVacuumEnergyData where
   anomalyCoefficient : ℤ
   twoLoopVacuumAmplitude : ComplexAmplitude
-  boundaryOfGenusTwoModuliControlsAmplitude : Prop
-  spuriousSingularityResiduesRequired : Prop
-  factorizesIntoTorusCurrentIntegrals : Prop
-
+  boundaryOfGenusTwoModuliControlsAmplitude : SourceClaim
+  spuriousSingularityResiduesRequired : SourceClaim
+  factorizesIntoTorusCurrentIntegrals : SourceClaim
 /-- Heterotic two-loop vacuum package:
 genus-two boundary/degeneration contributions with spurious-residue control
 yield a nonzero vacuum amplitude when the anomaly coefficient is nonzero. -/
@@ -527,10 +514,9 @@ theorem heterotic_two_loop_vacuum_energy_package
 structure HeteroticShiftedVacuumData where
   h11 : ℕ
   h21 : ℕ
-  hasBothPositiveAndNegativeUOneCharges : Prop
-  nonzeroChargedScalarVevCancelsDTerm : Prop
-  supersymmetryRestoredInShiftedVacuum : Prop
-
+  hasBothPositiveAndNegativeUOneCharges : SourceClaim
+  nonzeroChargedScalarVevCancelsDTerm : SourceClaim
+  supersymmetryRestoredInShiftedVacuum : SourceClaim
 /-- Shifted heterotic vacuum package:
 if both K\"ahler and complex-structure charged multiplets are present, a charged
 VEV can cancel the FI `D`-term and restore spacetime supersymmetry. -/

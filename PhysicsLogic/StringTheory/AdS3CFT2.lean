@@ -46,10 +46,9 @@ theorem d1_d5_instanton_charge_map
 /-- Low-energy branch-structure data for the 2D `(4,4)` D1-D5 gauge theory. -/
 structure D1D5BranchStructureData where
   fiDeformationScale : MassSquaredScale
-  coulombBranchLifted : Prop
-  higgsBranchFromDTermQuotient : Prop
-  higgsBranchMatchesAdhmInstantonModuli : Prop
-
+  coulombBranchLifted : SourceClaim
+  higgsBranchFromDTermQuotient : SourceClaim
+  higgsBranchMatchesAdhmInstantonModuli : SourceClaim
 /-- Branch-structure package:
 FI deformation lifts the Coulomb branch and Higgs branch matches ADHM data. -/
 def D1D5BranchStructurePackage (data : D1D5BranchStructureData) : Prop :=
@@ -101,9 +100,8 @@ structure D1D5NearHorizonData where
   q5 : ℕ
   r1Sq : AreaScale
   r5Sq : AreaScale
-  geometryIsAdS3TimesS3TimesM4 : Prop
-  fluxQuantizationMatchesQ5Q1Charges : Prop
-
+  geometryIsAdS3TimesS3TimesM4 : SourceClaim
+  fluxQuantizationMatchesQ5Q1Charges : SourceClaim
 /-- D1-D5 near-horizon package:
 `R1^2 = g Q1 α' (2π sqrt(α'))^4 / V4`, `R5^2 = g Q5 α'`, and
 near-horizon geometry `AdS3 x S3 x M4`. -/
@@ -159,9 +157,8 @@ structure D1D5ConformalManifoldData where
   invariantK : ℕ
   tau : ℂ
   tauTilde : ℂ
-  moduliSpaceMatchesQuaternionicCoset : Prop
-  gamma0SubgroupActsOnTau : Prop
-
+  moduliSpaceMatchesQuaternionicCoset : SourceClaim
+  gamma0SubgroupActsOnTau : SourceClaim
 /-- Conformal-manifold/U-duality package:
 `Q1 Q5 = k (gcd(Q1,Q5))^2`, attractor `τ~ = (Q1/Q5) τ`,
 and moduli-space/coset tags. -/
@@ -188,10 +185,9 @@ structure D1D5SymmetricOrbifoldData where
   q1 : ℕ
   q5 : ℕ
   fiDeformationScale : MassSquaredScale
-  orbifoldIsSymmetricProductT4 : Prop
-  orbifoldSymmetricLocusAtReTauHalf : Prop
-  coulombBranchLifted : Prop
-
+  orbifoldIsSymmetricProductT4 : SourceClaim
+  orbifoldSymmetricLocusAtReTauHalf : SourceClaim
+  coulombBranchLifted : SourceClaim
 /-- Symmetric-orbifold package:
 `Sym^(Q1 Q5)(T^4)` locus and FI deformation lifting of the Coulomb branch. -/
 def D1D5SymmetricOrbifoldPackage (data : D1D5SymmetricOrbifoldData) : Prop :=
@@ -308,9 +304,8 @@ structure AdS3BosonicPhysicalSpectrumData where
   jDiscrete : ScalingDimension
   jContinuousRealPart : ScalingDimension
   continuousParameter : ScalingDimension
-  includesDiscreteSpectralFlowedRepresentations : Prop
-  includesContinuousSpectralFlowedRepresentations : Prop
-
+  includesDiscreteSpectralFlowedRepresentations : SourceClaim
+  includesContinuousSpectralFlowedRepresentations : SourceClaim
 /-- Allowed representation package:
 discrete `1/2 < j < (k-1)/2`, continuous `j = 1/2 + i s`,
 with spectral-flowed sectors included. -/
@@ -372,8 +367,7 @@ structure AdS3NSNSSuperstringBackgroundData where
   radius : LengthScale
   alphaPrime : StringSlope
   matterCentralCharge : CentralCharge
-  worldsheetMatterFactorizationClaim : Prop
-
+  worldsheetMatterFactorizationClaim : SourceClaim
 /-- NSNS superstring worldsheet package:
 `R^2 = k α'`, worldsheet SCFT
 `hatSL(2)_k x hatSU(2)_k x M4`, and `c=15`. -/
@@ -469,10 +463,10 @@ theorem ads3_mixed_flux_package
 structure AdS3MixedFluxLongStringTransitionData where
   nsFluxK5 : ℕ
   mu : ScalingDimension
-  longStringContinuumPresent : Prop
-  longStringSpectrumDiscrete : Prop
-  shortLongDistinctionSharp : Prop
-  longStringsReachBoundaryAtFiniteEnergy : Prop
+  longStringContinuumPresent : SourceClaim
+  longStringSpectrumDiscrete : SourceClaim
+  shortLongDistinctionSharp : SourceClaim
+  longStringsReachBoundaryAtFiniteEnergy : SourceClaim
   nsnsLongStringThresholdDimension : ScalingDimension
 
 /-- Long-string transition package in mixed-flux AdS3:
@@ -539,8 +533,7 @@ structure AdS3MixedFluxPulsatingTurningPointData where
   maximalRadius : LengthScale
   turningPointScalingDimension : ScalingDimension
   radialVelocityAtTurningPoint : VelocitySquared
-  maximalRadiusIsTurningPoint : Prop
-
+  maximalRadiusIsTurningPoint : SourceClaim
 /-- Mixed-flux pulsating turning-point package:
 `r0` is the maximal radius of oscillatory motion, with turning-point
 condition `dot r = 0`, and
@@ -574,7 +567,7 @@ structure AdS3MixedFluxPulsatingIntegralQuantizationData where
   excitationNumber : ℤ
   maximalRadius : LengthScale
   bohrSommerfeldPeriod : Angle
-  bohrSommerfeldPeriodRepresentsTwoPi : Prop
+  bohrSommerfeldPeriodRepresentsTwoPi : SourceClaim
   bohrSommerfeldIntegral : Angle
 
 /-- Mixed-flux pulsating integral-quantization package:
@@ -744,9 +737,9 @@ structure AdS3MixedFluxSftRrDeformationData where
   mu : ScalingDimension
   levelK : ScalingDimension
   firstOrderRrVertex : SourceClaim
-  projectedTwoStringBracketVanishesAtFiniteK : Prop
-  secondOrderFieldSetToZero : Prop
-  secondOrderCorrectionUsesSiegelResolvent : Prop
+  projectedTwoStringBracketVanishesAtFiniteK : SourceClaim
+  secondOrderFieldSetToZero : SourceClaim
+  secondOrderCorrectionUsesSiegelResolvent : SourceClaim
   secondOrderEquationCoefficient : ScalingDimension
   largeKNormalizationMatching : SourceClaim
 
@@ -781,9 +774,8 @@ structure AdS3MixedFluxMassShiftFromFourPointData where
   scalingDimensionZero : ScalingDimension
   massSquaredShift : MassSquaredScale
   fourPointAmplitude : ScalingDimension
-  noZeroWeightInWOneBracket : Prop
-  noZeroWeightInNestedBracket : Prop
-
+  noZeroWeightInWOneBracket : SourceClaim
+  noZeroWeightInNestedBracket : SourceClaim
 /-- RR-deformation mass-shift package:
 `Delta(mu) = Delta(0) - (alpha'/2) delta m^2` and
 `delta m^2|_{mu^2} = mu^2 A_(0,4) / alpha'`, with no-zero-weight intermediate
@@ -894,14 +886,13 @@ structure AdS3MixedFluxFiniteKWzwFourPointReductionData where
   mu : ScalingDimension
   slBosonicLevel : ScalingDimension
   suBosonicLevel : ScalingDimension
-  usesSlFundamentalPair : Prop
-  usesSuFundamentalPair : Prop
-  usesSlGenericPair : Prop
-  usesSuGenericPair : Prop
-  reductionToSlFourPointFunctions : Prop
-  reductionToSuFourPointFunctions : Prop
-  largeKFiniteNOverKAgreementWithSemiclassical : Prop
-
+  usesSlFundamentalPair : SourceClaim
+  usesSuFundamentalPair : SourceClaim
+  usesSlGenericPair : SourceClaim
+  usesSuGenericPair : SourceClaim
+  reductionToSlFourPointFunctions : SourceClaim
+  reductionToSuFourPointFunctions : SourceClaim
+  largeKFiniteNOverKAgreementWithSemiclassical : SourceClaim
 /-- Finite-`k` mixed-flux WZW reduction package:
 the RR-deformation mass-shift equation reduces to bosonic
 `SL(2)_{k+2}`/`SU(2)_{k-2}` four-point functions involving a pair of
@@ -977,8 +968,7 @@ structure AdS3MixedFluxRrTwoStringBracketData where
   suPower : ScalingDimension
   slRelativeSign : ℤ
   suRelativeSign : ℤ
-  projectedZeroWeightVanishesAtFiniteK : Prop
-
+  projectedZeroWeightVanishesAtFiniteK : SourceClaim
 /-- Mixed-flux RR-deformation two-string-bracket package:
 `[W^(1) ⊗ W^(1)]` splits into `SL(2)` and `SU(2)` adjoint channels with
 opposite `|2 z0|^{±4/k}` scaling powers and vanishing projected zero-weight

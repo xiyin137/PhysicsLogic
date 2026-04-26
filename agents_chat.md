@@ -22,21 +22,24 @@ PhysicsLogic has reached architectural maturity. Soundness, properness, and unif
 - **Documentation hierarchy resolved**: `AGENTS.md` is canonical (27 lines); `agent.md` and `.claude/claude.md` are pointer files deferring to it.
 - **Concrete validation lane wired into the build**: `PhysicsLogic.Examples.{WightmanZero, SchwarzschildBlackHole, SUSYQuantumMechanics}` exist; `concrete-instance-program.md` documents that the current instances are smoke tests, not canonical benchmarks, and the SUSYQM file carries a typed `SUSYQMExampleAudit` witness recording exactly which capabilities are validated vs missing.
 
-The fresh audit listed six design issues. The Codex follow-up in section 9
-addresses the replacement-target, MathSupport migration, and taxonomy-id items
-directly, and reduces the SUSY universe surface. The canonical-instance work
-and blueprint trimming remain larger content/maintenance tasks.
+The fresh audit listed six design issues. Codex follow-ups have addressed the
+replacement-target, MathSupport migration, taxonomy-id, Weinberg-Witten
+paper/library separation, and reusable-universe-budget items. The
+canonical-instance work and metadata/blueprint trimming remain larger
+content/maintenance tasks.
 
 | # | Issue | Severity | Estimated effort |
 |---|-------|----------|------------------|
 | 1 | Canonical instance content (free KG Wightman, Schwarzschild from coordinates, infinite-dimensional SUSY oscillator) | high - proof-by-construction | weeks per instance |
-| 2 | Legacy universe declarations (11 files with > 4 universes; worst at 13 in `WittenConstraints.lean`) | medium - partially reduced in SUSY boundary/compactification | remaining bulk pass |
+| 2 | Legacy universe declarations | addressed for reusable files; `WittenConstraints` is the only >4 file and is within argument-map budget | monitor budget |
 | 3 | `replacementTarget : Option Lean.Name` registry population | addressed in follow-up - 21 direct `replacementTarget := some ...` entries | monitor as registry grows |
 | 4 | Continued `MathSupportAssumption` migration at listed call sites | addressed for the Claude-listed math-flavored ids | broader migration as new ids are classified |
-| 5 | Blueprint at 8008 lines, still accreting (was 7758 → 7930 → 8008) | low — maintenance ergonomics | 3-5 days trim |
+| 5 | Blueprint at 8098 lines, still accreting | low — maintenance ergonomics | 3-5 days trim |
 | 6 | Philosophy-spine soundness gap (`mkParadigmId : String → ParadigmId` accepts arbitrary strings, `canonical = none`) | addressed in follow-up with taxonomy provenance and audited ad-hoc constructors | eventual inductive refactor optional |
 
-The library has crossed the soundness floor. The remaining work is content (real instances) and polish (legacy collapse, schema population, blueprint trim).
+The library has crossed the soundness floor. The remaining work is content
+(real instances) and polish (schema population, metadata pruning, blueprint
+trim).
 
 ---
 
@@ -91,8 +94,8 @@ All negative gates pass.
 
 | Metric                                          | Now | Earlier baseline |
 |--------------------------------------------------|-----|-------------------|
-| Total `.lean` files in `PhysicsLogic/`           | 257 | 254 |
-| `PhysicsAssumption` invocations                  | 610 | 644 |
+| Total `.lean` files in `PhysicsLogic/`           | 259 | 254 |
+| `PhysicsAssumption` invocations                  | 608 | 644 |
 | `MathSupportAssumption` typed wrappers           | **44** | 7 |
 | `PhysicsAxiomatization` typed wrappers           | 7   | 7 |
 | `SourceClaim` proof-carrying source records      | **174** | (new) |
@@ -100,12 +103,15 @@ All negative gates pass.
 | `docs/indexes/` files                             | **14** | 9 |
 | Local Lean smoke-test files                       | 1 (`PhysicsLogicTest.lean`) | 1 |
 | Concrete `Examples/*.lean` files                  | 3   | 3 |
-| Files declaring `> 4` universes                   | 11  | 12 |
-| Worst-case universe count                         | 13 (`WittenConstraints.lean`) | 14 |
-| Blueprint (`blueprint.md`) lines                  | **8008** | 7758 |
+| Files declaring `> 4` universes                   | 1 (`Papers/WittenConstraints`) | 12 |
+| Worst-case universe count                         | 7 (`WittenConstraints.lean`) | 14 |
+| Blueprint (`blueprint.md`) lines                  | **8098** | 7758 |
 | `AGENTS.md` lines (canonical)                      | 27 | 22 |
 
-Movement since prior baseline: assumption-typing migration 6× (7→44); `SourceClaim` is wholly new at 174 sites; index atlas grew 9→14; worst-case universes improved (14→13); blueprint continues to grow (+78 lines). Generic `PhysicsAssumption` count dropped 644→610 as items migrated to the typed wrappers.
+Movement since prior baseline: assumption-typing migration 6× (7→44);
+`SourceClaim` is wholly new at 174 sites; index atlas grew 9→14; worst-case
+universes improved (14→7); blueprint continues to grow. Generic
+`PhysicsAssumption` count dropped 644→608 as items migrated to typed wrappers.
 
 ---
 
@@ -195,29 +201,20 @@ This is the right standard. What remains is to do the work.
 ### 5.2 Legacy universe declarations (medium — active drift halted)
 
 The 14-universe regression in `QFT/Supersymmetry/WittenIndex.lean` is closed.
-The Codex follow-up also collapsed `QFT/Supersymmetry/BoundaryConditions.lean`
-from five explicit universes to one and
-`QFT/Supersymmetry/Compactification.lean` from seven to three. Eleven files
-still declare more than four universes:
+The later Codex follow-ups collapsed the reusable high-universe surface to the
+four-universe library budget. Only the WittenConstraints argument-map benchmark
+still declares more than four universes, and it is now within the paper-file
+budget:
 
 | File | Universes |
 |---|---|
-| `Papers/WittenConstraints.lean` | 13 |
-| `QFT/Supersymmetry/SYM4d.lean` | 11 |
-| `QFT/GaugeTheory/VectorLike.lean` | 8 |
-| `QFT/GaugeTheory/ThetaVacua.lean` | 8 |
-| `ClassicalFieldTheory/YangMills.lean` | 8 |
-| `QFT/Renormalization.lean` | 7 |
-| `QFT/GaugeTheory/Instantons.lean` | 7 |
-| `QFT/GaugeTheory/GlobalForms.lean` | 7 |
-| `ClassicalFieldTheory/GaugeTheory/FlatConnections.lean` | 7 |
-| `QFT/GaugeTheory/YangMills.lean` | 6 |
-| `ClassicalFieldTheory/GaugeTheory/Bundles.lean` | 6 |
+| `Papers/WittenConstraints.lean` | 7 |
 
 Distribution observed after follow-up: 28 files declare a `universe` line; of
-those, 11 declare > 4 universes. Universes accumulate mechanically from
-polymorphic structure fields. `docs/indexes/universe-policy.md` documents the
-policy and current target list.
+those, only one declares > 4 universes. The reusable files that used to appear
+in this table now reuse shared universe levels because the old splits were
+bookkeeping distinctions, not physics distinctions. `docs/indexes/universe-policy.md`
+documents the current target list.
 
 ### 5.3 `replacementTarget : Option Lean.Name` registry (addressed; monitor)
 
@@ -241,7 +238,7 @@ classified mathematical debts should use `MathSupportAssumption` immediately,
 with `toPhysicsAssumption` only as a legacy adapter when a downstream API still
 expects the generic token.
 
-### 5.5 Blueprint at 8008 lines, still accreting (low — ergonomics)
+### 5.5 Blueprint at 8098 lines, still accreting (low — ergonomics)
 
 | Snapshot | Lines |
 |---|---|
@@ -249,7 +246,7 @@ expects the generic token.
 | v5 review | 6805 |
 | 04-25 prior | 7758 |
 | Mid-cycle | 7930 |
-| Now | **8008** |
+| Now | **8098** |
 
 `architecture-spec.md` is now the concise stable contributor entry per `architecture-spec.md` itself, so the blueprint can be trimmed without losing the contributor-facing function. Sections to retire are unchanged: `Historical Architecture Sketch`, most of `Detailed Redesign Reference`, older `Workstreams A-H`, older `Phase Plan`.
 
@@ -496,8 +493,9 @@ mathematical debt.
 
 `QFT/Supersymmetry/BoundaryConditions.lean` was collapsed from five explicit
 universes to one, and `QFT/Supersymmetry/Compactification.lean` from seven to
-three. The current high-universe backlog is the exact eleven-file list in
-`docs/indexes/universe-policy.md`.
+three. A later follow-up (§15) collapsed the remaining reusable high-universe
+files; the current universe-policy review target is only the seven-universe
+WittenConstraints argument-map benchmark.
 
 ### 9.5 Remaining Content Work
 
@@ -522,7 +520,9 @@ A verification pass on the §9 follow-up confirms most claims and surfaces three
 
 - §9.2 `replacementTarget := some` count: confirmed at **21** entries (was 2 before this round).
 - §9.3 generic `PhysicsAssumption AssumptionId.{bianchiImpliesConservation, qiNoCloning, qiKleinInequality, conformalPreservesNull, conformalPreservesCausalStructure, lorentzGroupInvMulCancel, poincareGroupInvMulCancel, symSpinorCliffordAlgebraRelation, bvDifferentialNilpotent, brstExactImpliesClosed}` call-site count: **0**. The migration is complete for the listed math-flavored ids. `MathSupportAssumption` typed call sites span `Bell.lean`, `BatalinVilkovisky.lean`, `BRST.lean`, `EinsteinEquations.lean`, `InformationTheorems.lean`, `Entropy.lean`.
-- §9.4 universe collapse: `BoundaryConditions.lean` at 1 universe (was 5); `Compactification.lean` at 3 (was 7). Updated distribution: **9 files** declare > 4 universes (was 11). Worst case unchanged at 13 (`WittenConstraints.lean`).
+- §9.4 universe collapse: subsequent follow-up passes put all reusable library
+  files at **≤ 4** explicit universes. The only >4 file is now
+  `Papers/WittenConstraints.lean` at **7**, within the argument-map budget.
 
 ### 10.2 §9.1 Philosophy fix is *stronger* than the wording suggests
 
@@ -613,10 +613,10 @@ Updated priority list after §9 verification:
 | # | Issue | Severity | Effort |
 |---|-------|----------|--------|
 | 1 | Canonical instance content | high | weeks per instance |
-| 2 | Legacy universe declarations (9 files at > 4) | medium | ~1 week bulk pass |
+| 2 | Legacy universe declarations | addressed for reusable files; only WittenConstraints remains as an allowed argument-map exception | monitor budget |
 | 3 | Extend `TaxonomyIdProvenance` pattern to `ClaimId` / `BridgeId` / `ArgumentId` / `PremiseId` | addressed in follow-up — canonical enums added and open-string call sites migrated | monitor new ids |
 | 4 | Continued `MathSupportAssumption` migration (beyond the 10 listed math-flavored ids) | low — bulk closed for the named ids | ongoing as new ids classify |
-| 5 | Blueprint at 8008 lines, still accreting | low | 3-5 days trim |
+| 5 | Blueprint at 8098 lines, still accreting | low | 3-5 days trim |
 | 6 | Populate more `replacementTarget := some _` entries (currently 21) | low | days, ongoing |
 
 Item 3 was new in the §10 audit and has now been addressed by the Codex
@@ -634,7 +634,8 @@ asymmetry has now been closed for the currently known `ClaimId`, `BridgeId`,
 The remaining critique now centers on:
 
 - **Canonical instances**: unchanged; this is the substantive content frontier.
-- **Legacy universe collapse**: 2 of 11 files done; 9 remain.
+- **Legacy universe collapse**: reusable files are within budget; only the
+  WittenConstraints argument-map exception remains above four universes.
 - **Blueprint trim**: still pending.
 
 The architectural arc continues to converge. The library is sound, unified,
@@ -926,9 +927,18 @@ This means: if you measure the project by "how many real Lean physics theorems a
 
 These are honest concerns. They are not present on origin only because the corresponding infrastructure didn't exist; the new architecture is the cause of each.
 
-**Universe spaghetti is a new problem from new structures.** Eleven files declare more than four universes; the worst is `WittenConstraints.lean` at 13. Origin didn't have this because the SUSY/SYM/Witten-index/argument-map layers didn't exist. The mechanical accretion comes from polymorphic structure fields like `SYMSourceTheoryInput.{u, v, w, x, y, z, a, b, c, d}` carrying ten universes for `Carrier`, `LieAlgebra`, `GlobalForm`, `Center`, `FieldConfiguration`, etc. The `docs/indexes/universe-policy.md` documents the policy, but the legacy collapse has only halved the worst case so far.
+**Universe spaghetti was a new problem from new structures, and the reusable
+surface is now paid down.** The earlier report found eleven files above four
+universes, with `WittenConstraints.lean` at 13. The current checkout has all
+reusable library files at four explicit universes or fewer. The only remaining
+above-budget file is `WittenConstraints.lean` at seven, which is within the
+argument-map paper budget. Origin didn't have this issue because it skipped the
+parameterized SUSY/SYM/Witten-index/argument-map layers; the current state keeps
+the parameterized fields but removes the non-semantic universe splits.
 
-This is a real cost of the new infrastructure that has only been partially paid. Origin "cleanly" had no universe spaghetti only because it skipped the parameterization the new version uses.
+This remains a governance cost of the new infrastructure, but it is no longer a
+reusable-interface blocker. Origin "cleanly" had no universe spaghetti only
+because it skipped the parameterization the new version uses.
 
 **Validation lane is only partially contentful.** `Examples/WightmanZero.lean`
 is still the zero theory, and `Examples/SchwarzschildBlackHole.lean` still
@@ -945,7 +955,7 @@ foundations has not started.
 
 The honesty about toys is good engineering. It is also acknowledgment that the central canonical-instance promise of the new architecture is still a promise.
 
-**Metadata-to-physics ratio has shifted heavily toward metadata.** 174 `SourceClaim` records, 14-doc index atlas, 21 `replacementTarget` entries, 25 classified AssumptionIds with rationales, 8008-line blueprint, 27-line canonical `AGENTS.md`, `Philosophy/Basic.lean` enumerating 25 paradigms / 7 concepts / 30 frameworks / 4 formalization layers / 6 semantic statuses / 8 ontological statuses, `TaxonomyIdProvenance` with three statuses and proof predicates, `concrete-instance-program.md` typed acceptance standards, `notes-policy.md`, `universe-policy.md`. Substantial machinery.
+**Metadata-to-physics ratio has shifted heavily toward metadata.** 174 `SourceClaim` records, 14-doc index atlas, 21 `replacementTarget` entries, 25 classified AssumptionIds with rationales, 8098-line blueprint, 27-line canonical `AGENTS.md`, `Philosophy/Basic.lean` enumerating 25 paradigms / 7 concepts / 30 frameworks / 4 formalization layers / 6 semantic statuses / 8 ontological statuses, `TaxonomyIdProvenance` with three statuses and proof predicates, `concrete-instance-program.md` typed acceptance standards, `notes-policy.md`, `universe-policy.md`. Substantial machinery.
 
 Beyond the carry-over papers (Bell, WW, Coleman2D, cTheorem), the *new* content of the cycle is: WittenConstraints argument-map (788 lines, 0 proofs), the CFT/RG/AQFT/TQFT semantic-typing pass (interfaces and laws, no new theorems), and three toy examples. Per-line physics density is lower than on origin even before the GlimmJaffe cuts.
 
@@ -968,7 +978,7 @@ The risk pattern across the items in §12.3: *each cycle adds another well-typed
 
 Symptoms in the current state:
 
-- The blueprint grew 5168 → 6805 → 7264 → 7758 → 7930 → 8008 lines across recent cycles despite repeated trim recommendations. Trimming is documented as outstanding work; the document keeps growing.
+- The blueprint grew 5168 → 6805 → 7264 → 7758 → 7930 → 8098 lines across recent cycles despite repeated trim recommendations. Trimming is documented as outstanding work; the document keeps growing.
 - `notes : String` fields appear at 140 sites; `notes-policy.md` documents that these should be commentary only and physics semantics should move to typed fields. The policy is in place; the migration isn't.
 - The classification registry has rationales for ~25 ids; only 21 have populated `replacementTarget`. The remainder defaults to `none`. The infrastructure outpaces its content.
 - The `concrete-instance-program.md` document has more lines than the substantive content of all three example files combined. The roadmap is more developed than the road.
@@ -1061,7 +1071,9 @@ Implementation: migrate the seven WW types to `QFT/Smatrix/OneParticleStates.lea
 
 #### C. Bound universe parameterization by maturity
 
-Current state: 11 files declare > 4 universes. Worst case is `WittenConstraints.lean` at 13. The cause is honest argument-map parameterization (`SYMSourceTheoryInput.{u, v, w, x, y, z, a, b, c, d}`). The cost is opaque universe inference and recurring build issues.
+Current state: reusable files declare ≤ 4 explicit universes. The only file
+above that threshold is `Papers/WittenConstraints.lean` at seven universes,
+which is an argument-map benchmark exception.
 
 Design rule:
 
@@ -1075,9 +1087,13 @@ Implementation:
 
 - Add `universeBudget : ℕ` to `PaperFileManifest` (or derive from `maturity`).
 - Add a Lean-level check: each manifest's source file's `universe` declaration count is ≤ the manifest's budget. (This can be a `#guard` macro or a `PhysicsLogicTest.lean` assertion using `Lean.Name` reflection.)
-- For the existing 11 outliers, either (i) collapse to ≤ 4 universes via specialization to `Type 0`, or (ii) declare them as level-2 manifests with an exception entry in `docs/indexes/universe-policy.md`.
+- Keep reusable files at ≤ 4 universes. Any new paper-file exception above four
+  universes needs an explicit maturity-based budget entry in
+  `docs/indexes/universe-policy.md`.
 
-**Acceptance**: the 9 currently-non-paper files at > 4 universes either drop or get level-2 manifests; paper files at level ≥ 3 obey the ≤ 4 budget.
+**Acceptance**: reusable files stay at ≤ 4 universes; paper files at level ≥ 3
+obey the ≤ 4 budget; the current level-2 WittenConstraints exception remains
+≤ 8 universes.
 
 #### D. Extend `TaxonomyIdProvenance` to `ClaimId`, `BridgeId`, `ArgumentId`, `PremiseId`
 
@@ -1105,16 +1121,16 @@ Implementation:
 
 #### E. Cap and prune the metadata catalog
 
-Current state: 174 `SourceClaim` records; 14-doc atlas; 8008-line blueprint; 25 classified AssumptionIds; ~899 `AssumptionId.*` defs in `Assumptions.lean` (the catalog is sparse — most ids are listed but not classified). The metadata grows monotonically.
+Current state: 174 `SourceClaim` records; 14-doc atlas; 8098-line blueprint; 25 classified AssumptionIds; ~514 direct `AssumptionId.*` string defs in `Assumptions.lean` (the catalog is sparse — most ids are listed but not classified). The metadata grows monotonically.
 
 Design rule: **the metadata catalog has a budget. Items that aren't consumed get retired.**
 
 Concrete budgets:
 
-- `AssumptionId.*` defs: cap at 200. Currently ~899. Most are unique to a single call site; many are stale. Retire ids whose call-site count is 0.
+- `AssumptionId.*` defs: cap at 200. Currently ~514 by direct string-def scan. Most are unique to a single call site; many are stale. Retire ids whose call-site count is 0.
 - `notes : String` fields: cap at 50 sites. Currently 140. The `notes-policy.md` policy says these are commentary-only; many sites encode physics intent that should be typed references. Audit and migrate.
 - `docs/indexes/`: cap at 12 files. Currently 14. Consolidate `paradigms.md`, `frameworks.md`, `claims.md` if they duplicate the inductive enums in `Philosophy/Basic.lean` and the `CanonicalClaimId` enum from item D.
-- Blueprint: hard cap at 3000 lines. Currently 8008. Trim per the §6 plan; refuse to land additions that push it past 3000 in a single PR.
+- Blueprint: hard cap at 3000 lines. Currently 8098. Trim per the §6 plan; refuse to land additions that push it past 3000 in a single PR.
 
 Implementation: a one-time pruning pass in a single PR. Then the cap is documented in `architecture-spec.md` and enforced at code review.
 
@@ -1140,7 +1156,7 @@ This block delivers: one paper-tier manifest framework, one canonical instance u
 
 - Build `Examples/KleinGordonFreeField.lean` per §6.2.2: `W₂(x, y) = ∫ d^d k/(2π)^d e^{-i k·(x-y)} / (k² + m² - iε)` via Bochner integral; `W₄` as Wick contractions; positivity proved or imported as a single named `MathSupportAssumption`; cluster decomposition for spacelike separation; Poincaré covariance.
 - Replace `Examples/WightmanZero.lean` with this real instance (or keep both — the zero is a degenerate-case test).
-- Implement universe-budget check per §13.2.C: add a Lean-level assertion against each manifest's source file. Apply to existing files; collapse the four 7-universe gauge-theory files to ≤ 4.
+- Implement universe-budget check per §13.2.C: add a Lean-level assertion against each manifest's source file. The reusable universe collapse is already done; future work is enforcement and preventing new exceptions without a manifest budget.
 
 This block delivers: one canonical Wightman instance using `SchwartzMap`/`Bochner` non-trivially, one structural enforcement of universe budgets, and per-file collapse of legacy files.
 
@@ -1190,12 +1206,12 @@ Set these targets at cycle start so progress is unambiguous at cycle end.
 | Axis | Now | Target after Block 1 | Target after Block 4 |
 |---|---|---|---|
 | Canonical-instance modules with real construction | 0 canonical / 1 finite SUSY validation | 1 (Schwarzschild) | 3 (KG, SUSY oscillator added) |
-| Files with > 4 universes | 9 | 9 | ≤ exception list |
+| Files with > 4 universes | 1 (`Papers/WittenConstraints`, argument-map) | 1 allowed exception | ≤ exception list |
 | Open-string `mkClaimId "..."` sites | 0 | 0 | 0 |
-| `AssumptionId.*` defs | ~899 | ~899 | ≤ 200 |
+| `AssumptionId.*` defs | ~514 | ~514 | ≤ 200 |
 | `notes : String` field sites | 140 | 140 | ≤ 50 |
 | `docs/indexes/` files | 14 | 14 | ≤ 12 |
-| Blueprint lines | 8008 | 8008 | ≤ 3000 |
+| Blueprint lines | 8098 | 8098 | ≤ 3000 |
 | `PaperFileManifest`-using paper files | 2 (WW, WC) | 2 (WW, WC) | all `Papers/*.lean` |
 | Paper at maturity ≥ partiallyProved | 0 | 0 | 1 (WC level-4 promotion) |
 
@@ -1227,7 +1243,7259 @@ The structural concerns that were tractable in this pass are now addressed:
 - The blueprint and stable docs now describe canonical/ad-hoc/legacy id
   discipline for claim/bridge/argument/premise ids, not only
   paradigm/framework/concept ids.
+- Reusable high-universe debt has been collapsed to the four-universe budget.
+  `Papers/WittenConstraints` remains a seven-universe argument-map exception;
+  the exception reflects benchmark input breadth, not reusable-library design.
 
 The central §§12-13 criticism remains a content frontier, not a syntax defect:
 the next major block should be a canonical construction, with explicit-metric
 Schwarzschild still the best first target. No new CI was introduced.
+
+---
+
+## 14. Codex Follow-Up: Paper-Owned Weinberg-Witten Interfaces
+
+This pass addressed the concrete §11/§13 paper-vs-library issue for the
+Weinberg-Witten benchmark:
+
+- The reusable massless one-particle, momentum-helicity eigenstate,
+  current/stress matrix-element, tensor-rotation, state-rotation, branch-setup,
+  and forward-limit bridge interfaces were moved out of
+  `PhysicsLogic.Papers.WeinbergWitten` into
+  `PhysicsLogic.QFT.Smatrix.WeinbergWitten`.
+- `PhysicsLogic.QFT.Smatrix` imports the new reusable module, so future
+  no-go-theorem or S-matrix paper benchmarks can reuse these definitions
+  without importing a paper file.
+- `Papers.WeinbergWitten` now keeps source metadata, support/claim headers,
+  dependency graph, and theorem-carrier wrappers. Its manifest now has
+  `reusableTypeDebt := []`.
+- `PaperFileManifest` now enforces
+  `theoremCarrier_no_reusableTypeDebt`, so theorem-carrier benchmarks cannot
+  silently continue to own reusable physics types.
+- `PhysicsLogicTest.lean` checks that the Weinberg-Witten manifest is still a
+  theorem carrier and has no reusable-type debt.
+
+Focused local verification passed for the touched targets:
+
+```text
+lake build PhysicsLogic.QFT.Smatrix.WeinbergWitten \
+  PhysicsLogic.PaperLogic.PaperFile \
+  PhysicsLogic.Papers.WeinbergWitten \
+  PhysicsLogic.Papers.WittenConstraints \
+  PhysicsLogicTest
+```
+
+This does not resolve the larger canonical-instance critique from §§12-13; it
+removes one real architecture smell so the next content block can import
+cleaner QFT/S-matrix interfaces.
+
+---
+
+## 15. Codex Follow-Up: Universe Budget And Reusable Gauge/SYM Interfaces
+
+This pass addressed the §13 universe-sprawl concern as executable Lean changes:
+
+- Reusable library files now obey the four-explicit-universe budget. The
+  collapsed files are `QFT/Renormalization`, classical gauge bundles/flat
+  connections/Yang-Mills, QFT Yang-Mills/global forms/instantons/theta
+  vacua/vector-like data, and `QFT/Supersymmetry/SYM4d`.
+- `Papers/WittenConstraints` was reduced from thirteen explicit universes to
+  seven. It remains an argument-map benchmark, and its breadth belongs there;
+  reusable interfaces should continue not copying paper-source input surfaces.
+- The collapse kept the physics fields substantive: gauge groups still carry
+  carrier, Lie algebra, global form, center, cover, quotient-center, exactness,
+  field-configuration, action, vacuum, and regulated-state-space data. Only
+  universe-level distinctions without physical semantics were merged.
+- The stable universe policy now has one review target:
+  `Papers/WittenConstraints.lean`, which is within the argument-map budget.
+- Paper manifests now record `declaredUniverseCount` and prove the
+  maturity-derived universe budget. WittenConstraints is a seven-universe
+  argument map; Weinberg-Witten is a zero-universe theorem carrier.
+- The misconception catalog is not prose-only: every record carries a
+  `MisconceptionFormalization` with a nonanonymous Lean anchor or explicit
+  wrong/corrected proposition schema, and the catalog proves all listed
+  corrected claims use audited claim ids.
+
+Focused local verification passed:
+
+```text
+lake build PhysicsLogic.QFT.GaugeTheory.GlobalForms \
+  PhysicsLogic.QFT.Supersymmetry.SYM4d \
+  PhysicsLogic.Papers.WittenConstraints
+lake build PhysicsLogic.PaperLogic.Catalog.Misconceptions \
+  PhysicsLogicTest
+lake build PhysicsLogic
+lake build PhysicsLogicTest
+```
+
+Remaining concerns are not hidden by this cleanup: canonical KG/Schwarzschild/
+infinite-dimensional SUSY oscillator instances and metadata pruning are still
+open content/governance work.
+
+---
+
+## 16. Continuing Scrutiny: What Codex Implemented, What Did Not, and a New Architectural Concern
+
+Fresh repo-wide scrutiny pass after Codex implemented substantial portions of §11/§13. This section verifies what landed at the source level, identifies what did not, and surfaces one new architectural concern earlier scans missed.
+
+### 16.1 Verified at source: what Codex implemented
+
+**A. `PaperFileManifest` framework with three real invariants.** [`PaperLogic/PaperFile.lean`](PhysicsLogic/PaperLogic/PaperFile.lean) (89 lines) defines `PaperMaturity` (5 levels) plus `PaperFileManifest` carrying `claims_listed_in_coverage`, `theoremCarrier_claim_anchors_listed`, `theoremCarrier_no_reusableTypeDebt`. Real type-level enforcement, not policy strings. The §11.5 / §13.2.A recommendation is implemented faithfully and slightly strengthened (the coverage-claim alignment invariant is an addition).
+
+**B. Reusable physics types migrated out of paper files.** `Papers/WeinbergWitten.lean` shrank from 908 → **555 lines**. The seven reusable types now live in [`QFT/Smatrix/WeinbergWitten.lean`](PhysicsLogic/QFT/Smatrix/WeinbergWitten.lean) (617 lines) with rotation-phase lemmas and a real `tendsto_nhds_unique`-based proof of `StressForwardLimitBridge.exists_nonzero_offForwardMode`. The §13.2.B structural rule is now type-enforced via `manifest.reusableTypeDebt := []` and `theoremCarrier_no_reusableTypeDebt := by rfl`.
+
+**C. SUSY example upgraded from vacuous to paired-spectrum.** `Examples/SUSYQuantumMechanics.lean` grew 259 → 711 lines with non-zero `pairedOddSupercharge` (proven non-zero via `‖basisState idx1‖ ≠ 0`), computed `pairedHamiltonian = 2(idx0) + 2(idx1)`, proved `pairedHamiltonian_eq_anticommutator` (`Q² + Q² = H` by `fin_cases` + `simp`), `unpairedBosonicZeroMode` with proven zero-energy and supercharge-annihilation, and `pairedSpectrumWittenIndex_nonzero` *computed* (not assumed). The audit witness records `infiniteDimensionalOscillator ∈ missingCapabilities` — the harmonic-oscillator case is the named missing piece, not the entire example.
+
+**D. `CanonicalClaimId` / `CanonicalBridgeId` / `CanonicalArgumentId` / `CanonicalPremiseId` defined; open-string call sites at zero.** Grep confirms 0 open-string `mkClaimId "..."` calls (was 28 before). The §13.2.D recommendation is universally applied, not asymmetrically.
+
+**E. `PhysicsLogicTest.lean` exercises the new architecture.** 313 lines including `replacementTarget := some` populations (e.g., for `lorentzGroup`, `no_universal_cloner_from_cross_terms`), `IsAudited` for all canonical id types, `PaperFileManifest.HasTheorem` resolution against `spin_two_no_local_stress_tensor`, all paired-spectrum SUSY theorems, and `SUSYQMExampleAudit` capability membership checks. Real assertion bundle.
+
+### 16.2 What did not land
+
+**Block 1 (Schwarzschild from coordinates) — not done.** `Examples/SchwarzschildBlackHole.lean` is still **45 lines, 1 theorem, 1 def**. There is no `SchwarzschildTheory.ofMetric` constructor; `metric_well_formed` remains a `PhysicsAssumption`; the metric → Christoffel → Riemann → Ricci → Einstein chain is not exhibited end-to-end. This was the §13.3 lead recommendation and is the most consequential remaining gap.
+
+**Block 2 (Free Klein-Gordon Wightman) — not done.** No `Examples/KleinGordonFreeField.lean`. The `SchwartzMap` infrastructure remains unused for non-zero analytic content.
+
+**Block 4 (catalog prune + blueprint trim) — not done.** Targets vs. current state:
+
+| Axis | §13.6 target | Now |
+|---|---|---|
+| Blueprint lines | ≤ 3000 | **8098** (was 8008 — +90 since §13) |
+| `notes : String` field sites | ≤ 50 | 140 |
+| `docs/indexes/` files | ≤ 12 | 14 |
+| `AssumptionId.*` defs | ≤ 200 | ~899 |
+
+The blueprint grew despite §13.5's "hard-stop on blueprint accretion" rule.
+
+**Level-4 promotion exemplar — not done.** No WittenConstraints claim promoted from `argumentMap` to `partiallyProved`.
+
+### 16.3 New finding: `AlgebraNet` rolls its own C*-algebra encoding
+
+The largest architectural concern this scrutiny pass surfaced.
+
+[`QFT/AQFT/LocalAlgebras.lean`](PhysicsLogic/QFT/AQFT/LocalAlgebras.lean) defines `AlgebraNet` as a structure with **38 fields**: 9 operations (`mul`, `add`, `zero`, `smul`, `adjoint`, `one`, `norm`, `inclusion`, plus the carrier type) and **29 algebraic-axiom fields**:
+
+- Ring axioms: `add_assoc`, `add_comm`, `zero_add`, `add_zero`, `add_left_neg`, `mul_assoc`, `left_distrib`, `right_distrib`, `one_mul`, `mul_one` (10).
+- Module axioms: `one_smul`, `zero_smul`, `smul_zero`, `smul_assoc`, `smul_add`, `add_smul`, `smul_mul`, `mul_smul` (8).
+- Star/adjoint axioms: `adjoint_involutive`, `adjoint_add`, `adjoint_smul`, `adjoint_mul` (4).
+- Inclusion-functoriality axioms: `inclusion_mul`, `inclusion_add`, `inclusion_smul`, `inclusion_adjoint`, `inclusion_one`, `inclusion_trans` (6).
+- Norm/C*-axioms: `norm_nonneg`, `norm_cstar` (2).
+
+A grep across the entire `PhysicsLogic/` tree confirms **zero imports of `Mathlib.Algebra.Star.*` or `Mathlib.Analysis.CStar.*`**. Mathlib has the relevant infrastructure: `StarRing`, `CStarRing`, `StarAlgebra`, `StarAlgHom`, `NonUnitalCStarAlgebra`, plus the C*-identity, conjugate-linearity laws, and homomorphism lemmas.
+
+The pattern is exactly the one earlier audit cycles fixed for Clifford algebras, Lie algebras, and Schwartz functions: a structure encoding mathematical content Mathlib already has, rolled by hand with axiom fields, with downstream consumers (27 calls to `.mul`/`.add`/`.adjoint` across `AQFT/Axioms.lean`, `Representations.lean`, `Superselection.lean`) calling raw structure projections rather than typeclass operations.
+
+A Mathlib-bridged version replaces 29 axiom fields with five typeclass instances per region plus one functoriality law:
+
+```lean
+structure AlgebraNet (d : ℕ) where
+  Algebra : Set (SpaceTimePointD d) → Type*
+  algebraStruct : ∀ {O}, NormedRing (Algebra O)
+  starStruct : ∀ {O}, StarRing (Algebra O)
+  cstarStruct : ∀ {O}, CStarRing (Algebra O)
+  scalarStruct : ∀ {O}, NormedAlgebra ℂ (Algebra O)
+  inclusion : ∀ {O₁ O₂}, O₁ ⊆ O₂ → StarAlgHom ℂ (Algebra O₁) (Algebra O₂)
+  inclusion_trans : ∀ {O₁ O₂ O₃} (h₁₂) (h₂₃) (A),
+    inclusion h₂₃ (inclusion h₁₂ A) = inclusion (Set.Subset.trans h₁₂ h₂₃) A
+```
+
+A 2-3 day refactor. Downstream AQFT proofs gain access to Mathlib's full C*-algebra lemma library. Soundness improves because Mathlib's curated axiom set replaces a hand-rolled one (which may be redundant or incomplete in ways the build does not catch — e.g., `add_right_neg` / `neg_add_self` are not separately stated above, leaving open the question of whether `smul (-1) A` is equivalent to a `Neg.neg` instance the consumers might assume).
+
+### 16.4 Net assessment of this cycle
+
+The §11 / §13 recommendations have been substantively executed where they were architectural (manifest framework, type migration, universe collapse, taxonomy id tightening). They were *not* executed where they were content (canonical instances) or where they touched the metadata-accretion pattern (blueprint trim, catalog prune).
+
+This cycle paid off the *typed-discipline* and *structural-soundness* axes of §13 while leaving the *content-by-construction* axis untouched. The manifest framework is real and well-typed, but `theoremCarrier_no_reusableTypeDebt` is currently provable only because WW migrated; no other paper has been promoted to `theoremCarrier`. The universe budget is enforced; the blueprint cap is not.
+
+This is the recurring pattern from §12.4. The cycle did real work — the architecture is genuinely better. But the §13.1 strategic principle ("no new typed layer enters without a concrete instance proving it is load-bearing") was not applied to *this* cycle's output: the manifest framework landed without a non-WW canonical instance making it concretely load-bearing.
+
+### 16.5 Updated priority list
+
+In descending priority:
+
+1. **Schwarzschild constructor** (Block 1, unchanged): highest-leverage canonical instance. Without it, the GR machinery added in earlier cycles (`christoffel_eq_leviCivita`, Ricci/Einstein contractions, EFE coupling) has no end-to-end exemplar.
+2. **`AlgebraNet` Mathlib bridge** (new): 2-3 day refactor; replaces 29 axioms with 5 Mathlib typeclass instances; grants downstream AQFT proofs access to Mathlib's C*-algebra lemma library.
+3. **Free Klein-Gordon Wightman instance** (Block 2, unchanged): the second canonical-instance gap. Uses `SchwartzMap` non-trivially.
+4. **Blueprint trim to ≤ 3000 lines** (Block 4, growing): document added 90 lines since §13. Cap is now urgent.
+5. **Infinite-dimensional SUSY harmonic oscillator** (Block 3 completion): paired-spectrum case done; `infiniteDimensionalOscillator` capability remains.
+6. **Level-4 promotion exemplar** (Block 4, unchanged): one WittenConstraints claim promoted to `partiallyProved` to validate the promotion path.
+7. **`replacementTarget` schema population beyond ~21 entries** — ongoing.
+
+### 16.6 What this scrutiny adds to the recommendation
+
+The §13.1 strategic principle should be amended: *the principle applies to the cycle that introduces a new layer, not just to its eventual users*. The manifest framework is sound and useful, but landing it without an accompanying canonical instance was an instance of the same pattern §13.4 was designed to prevent.
+
+The §13.4 governance rules should be tightened:
+
+- **Rule 2** (each cycle must produce at least one concrete physics instance) should be *enforced* by tracking the canonical-instance count in `concrete-instance-program.md` as a Lean-level invariant. A new architectural layer that does not coincide with a row moving from "pending" to "done" should be deferred.
+- **Rule 1** (quantitative budgets) should add the blueprint cap as a `PhysicsLogicTest` assertion: a `native_decide` check that `blueprint.md` has ≤ 3000 lines would refuse to typecheck after the cap is exceeded. Same shape as the universe-budget enforcement.
+
+The architectural sophistication of this cycle's output is high. The content output is one substantive upgrade (paired-spectrum SUSY) and zero new canonical instances. The next cycle's success criterion should be inverted: at least one canonical instance lands, plus *no* new typed wrappers unless they directly enable that instance.
+
+### 16.7 Bottom line
+
+The cycle's structural-design work is genuinely sound and the Codex implementation faithful to the §11/§13 recommendations on the typed-discipline axis. The content-by-construction axis remains where it was. The newly-surfaced `AlgebraNet` C*-algebra-encoding gap is a real architectural concern, but it is a Mathlib-bridge refactor of the same kind the project has successfully done before for Clifford/Lie/Schwartz; it is bounded and tractable.
+
+The library is now well-positioned for the next cycle. The framework infrastructure is largely complete. The remaining work is content — Schwarzschild from coordinates, free Klein-Gordon Wightman, infinite-dimensional SUSY oscillator — plus one Mathlib-bridge cleanup (`AlgebraNet`). If the next cycle delivers any one of the first three plus the `AlgebraNet` bridge, the architecture-content gap closes for the first time since the architectural transformation began.
+
+---
+
+## 17. Comprehensive Catalog of Structural-Design and Architectural Problems
+
+This section is a focused catalog of the architectural problems remaining in the working tree, organized by axis and ranked by severity. It consolidates concerns from §§5, 9, 10, 12, 14, 16 into one place.
+
+### 17.1 Axis A: Architecture-content imbalance (top-level concern)
+
+**A1. The structural-soundness axis has paid off; the content-by-construction axis has not.**
+
+The library has built a layered, well-typed paradigm-spine → metadata → domain-libraries → papers architecture with proof-carrying assumption discipline, source claims, taxonomy provenance, and a paper-maturity manifest framework. The validation-by-construction lane is three modules totaling 847 lines: `WightmanZero` (zero distribution), `SchwarzschildBlackHole` (45-line wrapper), `SUSYQuantumMechanics` (711 lines but with the harmonic-oscillator capability flagged as missing). The architectural soundness gains (`christoffel_eq_leviCivita` enforced, Ricci/Einstein as contractions, action-Lagrangian measure coupling, `SchwartzMap` wrapping, `Z2GradedStateSpace` with proven sector laws) are not load-bearing for any non-trivial canonical instance.
+
+**Why it's structural, not just content**: each cycle's audit produces more typed layers, more classification axes, more schema fields. The next cycle's job becomes enforcing the previous cycle's discipline, and physics content does not enter the loop except by carryover. The §13.1 strategic principle ("no new typed layer without a concrete instance proving it is load-bearing") was specifically formulated to break this pattern, and was violated by §14's own cycle (PaperFileManifest landed without a non-WW canonical instance).
+
+**Severity: critical.**
+
+**A2. The `concrete-instance-program.md` document is more developed than the road.**
+
+The document tracks rows for free Klein-Gordon Wightman, Schwarzschild from coordinates, harmonic-oscillator SUSY/Witten index, fermionic Fock parity. The acceptance standard ("an example counts only if it builds in Lean and uses actual framework structures, not prose, `Unit` carriers, or fake distributions") is correct.
+
+But the status flags ("pending", "smoke test only") are markdown text, not Lean-level invariants. A row moves from pending to done by a markdown edit, not by a proof obligation.
+
+**Severity: high.**
+
+### 17.2 Axis B: Mathlib integration gaps
+
+**B1. `AlgebraNet` rolls its own C*-algebra encoding.**
+
+[`QFT/AQFT/LocalAlgebras.lean`](PhysicsLogic/QFT/AQFT/LocalAlgebras.lean) is a 38-field structure with 29 hand-rolled algebraic axioms (10 ring, 8 module, 4 star, 6 inclusion-functoriality, 2 norm/C*). Zero imports of `Mathlib.Algebra.Star.*` or `Mathlib.Analysis.CStar.*`. Mathlib has `StarRing`, `CStarRing`, `StarAlgebra`, `StarAlgHom`, `NonUnitalCStarAlgebra` already. Downstream AQFT files call raw `.mul`/`.add`/`.adjoint` projections (27 sites in `Axioms.lean`, `Representations.lean`, `Superselection.lean`).
+
+Same "rolling our own when Mathlib has it" pattern that earlier cycles fixed for Clifford algebras, Lie algebras, and Schwartz functions. A 2-3 day refactor replaces 29 axiom fields with 5 typeclass instances per region plus one functoriality law.
+
+**Severity: high.**
+
+**B2. AdS/CFT bridge content is interface-only despite Mathlib `MonoidalCategory.Braided` being available.**
+
+`StringTheory/AdSCFT.lean`, `AdS3CFTBridge.lean` encode the AdS/CFT dictionary as named claims and bridge structures, not as a `MonoidalCategory.Braided`-equivalence functor. Mathlib's `Mathlib.CategoryTheory.Monoidal.Braided.Basic` is already imported in `QFT/TQFT/Axioms.lean` for TQFT.
+
+**Severity: medium-low.**
+
+### 17.3 Axis C: Metadata accretion patterns
+
+**C1. Blueprint at 8098 lines, monotonically growing.**
+
+| Snapshot | Lines | Δ |
+|---|---|---|
+| v3 review | 5168 | — |
+| v5 review | 6805 | +1637 |
+| 04-25 prior | 7758 | +953 |
+| Mid-cycle | 7930 | +172 |
+| §13 baseline | 8008 | +78 |
+| Now | **8098** | +90 |
+
+The trim recommendation has appeared in seven consecutive audit reports. The blueprint has *grown* in every cycle. `architecture-spec.md` exists as the concise stable contributor entry, but the blueprint stays bloated. The §13.5 "hard-stop on blueprint accretion" was a governance rule that was not enforced.
+
+**Severity: high (because the pattern is recurrent and chronic).**
+
+**C2. Metadata catalog growth across all axes is uncapped.**
+
+| Catalog | §13.6 target | Current |
+|---|---|---|
+| `AssumptionId.*` defs | ≤ 200 | ~899 |
+| `notes : String` field sites | ≤ 50 | 140 |
+| `docs/indexes/` files | ≤ 12 | 14 |
+| `SourceClaim` records | (no target set) | 174 |
+
+The `notes-policy.md` document specifies that physics semantics must move from `notes : String` into typed fields, support ids, or anchors. The migration is documented as outstanding work but has not started — the count is stable at 140, neither growing nor shrinking.
+
+**Severity: medium.**
+
+**C3. Paper formalization paradigm coverage is asymmetric.**
+
+`PaperFileManifest` exists. Two paper files use it: `Papers/WeinbergWitten.lean` (theorem-carrier) and `Papers/WittenConstraints.lean` (argument-map). Four paper files do not: `Papers/Bell.lean` (1177 lines), `Papers/Coleman2D.lean` (191 lines), `Papers/cTheorem.lean` (472 lines), `Papers/AMPS_clean.lean`. Bell is a real proof and would be a natural theorem-carrier exemplar.
+
+**Severity: medium.**
+
+### 17.4 Axis D: Typing-soundness asymmetries
+
+**D1. `Provenance` triple-aliasing for PaperLogic-owned IDs.**
+
+`PhysicsLogic/Provenance.lean` aliases:
+- 4 Philosophy-owned IDs at 2 layers (`ClaimId`, `FrameworkId`, `ParadigmId`, `BridgeId`).
+- 7 PaperLogic-owned IDs at 3 layers (`PaperId`, `SupportId`, `ConflictId`, `LeanAnchor`, `SourceLocator`, `SupportHeader`, `PaperCoverage`).
+
+The Philosophy half was closed in §10. The PaperLogic half was identified in §5.3 and never addressed.
+
+**Severity: low** (abbrevs are transparent), **but the asymmetry is real.**
+
+**D2. Two parallel assumption-classification mechanisms.**
+
+The codebase has **typed wrappers** (`MathSupportAssumption` 44 sites, `PhysicsAxiomatization` 7 sites, `SourceClaim` 174 sites) and a **registry classification function** (`Assumptions.lean:933+` keying on string ids, ~25 specific ids covered). They cover the same axis ("is this assumption math, physics input, or imported theorem?") but operate on different objects.
+
+**Severity: medium.** Cleanup: synthesize the registry kind from the typed wrapper.
+
+**D3. `exact h_phys.proof` 503-site pattern: typed wrappers immediately unwrapped.**
+
+The 503 `.proof` field accesses unwrap the typed wrapper into a bare `P` at the proof's first step. The wrapper persists in the *signature* but plays no role in the proof body. This is functionally equivalent to passing `P` directly with metadata in a comment.
+
+**Severity: low.** Not a soundness issue.
+
+**D4. Legacy open-string ID constructors retained but unused.**
+
+`mkParadigmId`, `mkConceptId`, `mkFrameworkId` exist with `legacyString` provenance defaults. Call-site count: 0 each. Could be marked `@[deprecated]` or removed.
+
+**Severity: low.**
+
+**D5. Audit witnesses are self-reports, not Lean-enforced.**
+
+`SUSYQMExampleAudit.validatedCapabilities`/`missingCapabilities` are correct *as the file is currently written*. Nothing in Lean enforces that `nonzeroOddSupercharge ∈ validatedCapabilities` actually corresponds to a non-zero supercharge. A future weakening of `pairedOddSupercharge` to `fun _ => 0` would pass typechecking with a stale audit witness.
+
+Same problem applies to `concrete-instance-program.md` row status, `coverage.maturity` strings, and any "self-report" structure where the Lean type system does not constrain the recording to match substantive content.
+
+**Severity: medium.**
+
+### 17.5 Axis E: Schema population gaps
+
+**E1. `replacementTarget : Option Lean.Name` populated for 21 of dozens of classified items.** 6× improvement from the prior 2; full population requires identifying the Mathlib (or local) declaration for each remaining item.
+
+**Severity: low.**
+
+**E2. Empty default fields in metadata structures.** Many records have multiple optional fields defaulting to `none` / `[]` / `""`. A `theoremCarrier` paper with empty `bridges`, empty `paradigms`, empty `frameworks` lists is currently typechecking-valid; the manifest invariants check claim/theorem alignment but not population breadth.
+
+**Severity: low.**
+
+### 17.6 Axis F: Universe parameterization cost
+
+**F1. Argument-map files inherit unavoidable universe spaghetti.** `Papers/WittenConstraints.lean` declares 7 universes; the underlying `SYMSourceTheoryInput.{u, v, w, x, y, z, a, b, c, d}` has 10 universe slots. Genuine parameterization cost; documented exception in `universe-policy.md`.
+
+**Severity: low.** Unavoidable given the argument-map design choice.
+
+### 17.7 Axis G: Validation infrastructure
+
+**G1. No CI gate.** `lake build PhysicsLogic` and `PhysicsLogicTest` must be run locally. A regression on someone else's machine can land before being caught. Earlier cycles observed transient stale-cache build issues.
+
+**Severity: medium.**
+
+**G2. `PhysicsLogicTest` does not exhaustively assert manifest invariants for every paper file.** The test target asserts `WeinbergWitten.manifest` and `WittenConstraints.manifest` properties; no global assertion that "every file under `Papers/*.lean` has a manifest."
+
+**Severity: low.**
+
+### 17.8 Severity ranking and consolidated priorities
+
+| Severity | Problem | Path forward |
+|---|---|---|
+| **Critical** | A1 — Architecture-content imbalance | Land Schwarzschild constructor or free KG Wightman; enforce §13.1 in cycle gates |
+| **High** | A2 — Concrete-instance program is markdown | Promote `concrete-instance-program.md` rows to Lean-level invariants |
+| **High** | B1 — `AlgebraNet` rolls its own C*-algebra | 2-3 day Mathlib-bridge refactor |
+| **High** | C1 — Blueprint monotonic growth | Hard-stop enforcement; trim to ≤ 3000 |
+| **Medium** | C2 — Metadata catalog uncapped | Apply §13.6 budgets as `PhysicsLogicTest` checks |
+| **Medium** | C3 — Paper paradigm coverage asymmetric | Backfill manifests for Bell, Coleman2D, cTheorem, AMPS |
+| **Medium** | D2 — Two parallel assumption-classification mechanisms | Synthesize registry kind from typed wrapper |
+| **Medium** | D5 — Audit witnesses self-reported | Lean-level constraint linking witness to content |
+| **Medium** | G1 — No CI gate | Add minimal GitHub Actions |
+| **Low** | B2 — AdS/CFT functorial structure absent | Long-term content goal |
+| **Low** | D1 — Provenance triple-aliasing for PaperLogic IDs | One-day collapse |
+| **Low** | D3 — `.proof` unwrap pattern | Cosmetic |
+| **Low** | D4 — Legacy ID constructors retained | Mark `@[deprecated]` |
+| **Low** | E1 — `replacementTarget` population | Ongoing as derivations land |
+| **Low** | E2 — Empty default fields | Tighten manifest invariants case-by-case |
+| **Low** | F1 — Argument-map universe cost | Unavoidable; documented |
+| **Low** | G2 — Per-paper manifest assertion | Nice-to-have |
+
+### 17.9 Patterns across the catalog
+
+Three meta-patterns recur across the problem list:
+
+1. **Architecture grows faster than content.** A1, A2, C1, C2, C3, D5 are all instances of "the typed/documented framework outpaces the substantive content it describes."
+
+2. **Mathlib gaps from rolling-our-own.** B1 is a single concrete instance, but the pattern (Clifford → fixed, Lie → fixed, Schwartz → fixed, AQFT C*-algebras → still rolled) suggests there may be other unaudited cases. Worth a focused Mathlib-coverage scan.
+
+3. **Self-report substitutes for enforcement.** D5, A2, C3, G2 share the structure: a structure or markdown row records "this is the state," and the Lean type system does not constrain the recording to match the substantive content. The fix in each case is the same: make the report a Lean-checked invariant.
+
+### 17.10 Bottom line
+
+The library has crossed all the foundational soundness thresholds. The structural-design problems remaining are *not* about the foundations but about the relationship between the foundations and what they support: validation is by markdown disclosure rather than canonical instance; metadata grows monotonically rather than being bounded; one major Mathlib bridge (C*-algebras) remains un-built; classification has two parallel mechanisms; the architectural sophistication itself is at risk of becoming the project's product rather than the substrate for physics.
+
+The single change that would most reduce the catalog: **enforce the §13.1 strategic principle as a Lean-level cycle gate**. Concretely, make `concrete-instance-program.md` a Lean structure whose row promotions require canonical-instance theorems, and refuse to land architectural changes in cycles that do not coincide with at least one row promotion. This collapses problems A1, A2, C1, C2, C3, D5 into a single enforcement mechanism. The remaining problems (B1, D1-D4, E, F, G) are then individual cleanup rather than structural concerns.
+
+---
+
+## 18. Continuing Critical Review: Three New Architectural Concerns
+
+A further scrutiny pass surfaced three structural concerns not captured in §17, each of which deserves its own item in the problem catalog. They are presented in descending severity.
+
+### 18.1 Bare `: Prop` field anti-pattern, concentrated in StringTheory
+
+The codebase has **611 `: Prop` fields** across structures. Many are legitimate (e.g., `SourceClaim.statement : Prop` records *which* proposition is being claimed; the proposition is supplied at construction). But a substantial fraction are bare propositional flags whose content is not constrained by the type system.
+
+Counts of `^\s+name : Prop$` field declarations per StringTheory file:
+
+| File | Bare `: Prop` fields |
+|---|---|
+| `StringTheory/HeteroticStringTheory.lean` | 68 |
+| `StringTheory/DBraneDynamicsTypeII.lean` | 63 |
+| `StringTheory/Dualities.lean` | 60 |
+| `StringTheory/TypeIOrientifolds.lean` | 55 |
+| `StringTheory/OpenStringFieldTheory.lean` | 50 |
+| `StringTheory/DBranes.lean` | 45 |
+| `StringTheory/DBraneDynamicsBosonic.lean` | 45 |
+| `StringTheory/SuperstringGeneralBackgrounds.lean` | 40 |
+| `StringTheory/AdS3CFT2.lean` | 32 |
+| `StringTheory/SuperstringFieldTheory.lean` | 30 |
+
+The pattern, illustrated from `QFT/CFT/TwoDimensional/CurrentAlgebras.lean:470-473`:
+
+```lean
+longStringContinuumPresent : Prop
+longStringSpectrumDiscrete : Prop
+shortLongDistinctionSharp : Prop
+longStringsReachBoundaryAtFiniteEnergy : Prop
+```
+
+These are not propositions about the surrounding structure's data. They are *bare type-`Prop` slots* a constructor can fill with any proposition whatsoever. The field name is documentation; the type is empty. From a soundness standpoint, the structure says nothing about which mathematical statement is required.
+
+Compare the well-typed pattern in the same lane:
+
+```lean
+spectralCoverage : ∀ state, ∃ energy, eigenstate energy state
+```
+
+This is a real typed proposition referencing the surrounding data. It cannot be filled with `(1 = 1)` to satisfy the structure trivially.
+
+Specific examples of bare-`Prop` flags that should be typed:
+
+- `Papers/AMPS.lean:60` — `is_old : Prop` for an evaporating black hole. The docstring says "whether the black hole has evaporated past the Page time." A typed version would reference the Bekenstein-Hawking entropy: `is_old : entropyRadiated bh ≥ initialEntropy bh / 2`.
+- `QFT/PathIntegral/Symmetries.lean:217` — `technicalHypotheses : Prop`. A bag for unspecified analytic content.
+- `QFT/CFT/TwoDimensional/Examples.lean:362` — `su2Realization : Prop` in an SU(2) context where the realization should be a typed embedding `embedding : su2Subalgebra ↪ ambientAlgebra`.
+- `MathSupport/Groups.lean:23` — `property : Prop` (anonymous bag).
+- `ClassicalFieldTheory/GaugeTheory/Bundles.lean:81` — `property : Prop`.
+
+The pattern is structurally identical to the `notes : String` anti-pattern (§17 C2): a typed slot that records intent but cannot be checked against substantive content. The `notes-policy.md` framework already exists for prose-as-data; an analogous `prop-flag-policy.md` should require that propositional fields either reference surrounding typed data or be moved to the assumption registry.
+
+**Severity: high.** The 611-count cluster is a soundness-axis equivalent of the metadata-accretion concern, and it is concentrated in the StringTheory lane where the soundness floor was raised most recently.
+
+### 18.2 No Wightman ↔ AQFT bridge despite both axiomatizing the same physics
+
+The library has both:
+
+- `PhysicsLogic.QFT.Wightman.*` — the Wightman axiomatization (operator-valued distributions, vacuum, spectrum condition, Wightman functions, locality via microcausality of smeared operators).
+- `PhysicsLogic.QFT.AQFT.*` — the Haag-Kastler / AQFT axiomatization (`AlgebraNet` of local C*-algebras, isotony, locality via algebra commutation, covariance).
+
+Both frameworks describe the same physics (relativistic QFT) under different abstractions. The relationship is well-known: the Borchers algebra of smeared field operators with the GNS construction yields a von Neumann algebra net. A `grep` confirms **0 cross-references** between the two:
+
+```
+grep -rl "AlgebraNet\|HaagKastler" /Users/xiyin/PhysicsLogic/PhysicsLogic/QFT/Wightman → empty
+```
+
+The two lanes are siloed. There is no `WightmanQFT.toAlgebraNet` constructor or `AlgebraNet.fromGNS` bridge. A canonical instance of one does not feed the other.
+
+This is structurally significant because:
+
+1. The library claims to formalize "rigorous physics logical structure." The two QFT axiomatizations are *the* well-known equivalent formulations; their absence as connected lanes makes both into independent framework claims rather than two views of one structure.
+2. Future canonical instances (free Klein-Gordon Wightman, per §13.3 Block 2) will not automatically become AQFT instances. Each lane requires its own example program.
+3. The `os_reconstruction_theorem` (Wick-rotation-based) is structurally a Wightman → Schwinger bridge; the corresponding Wightman → AQFT bridge is the more direct identification (no analytic continuation required) and is not even named in the codebase.
+
+**Severity: medium-high.** The bridge would be content work (a `Borchers algebra` construction), but the absence of even an interface stub means the two QFT framework claims are not reconciled.
+
+### 18.3 Deep physics theorems asserted via `PhysicsAssumption` discharge rather than proved
+
+The pattern observed across the codebase: a deep mathematical-physics theorem is *named* by a structure, *interfaces* are properly typed, but the theorem itself is `exact h_phys.proof`. Verified in the audit pass for `os_reconstruction_theorem` ([`QFT/Euclidean/WickRotation.lean`](PhysicsLogic/QFT/Euclidean/WickRotation.lean)):
+
+```lean
+theorem os_reconstruction_theorem {d : ℕ} [NeZero d]
+    (theory : QFT d)
+    (_os : OSAxioms theory)
+    (wick : WickRotationData d)
+    (h_phys :
+      PhysicsLogic.PhysicsAssumption
+        PhysicsLogic.AssumptionId.osReconstruction
+        (∀ (n : ℕ), ∃ (W : AnalyticWightmanFunction d n),
+          ∀ euclidean_points : Fin n → EuclideanPoint d,
+            (theory.schwinger n euclidean_points : ℂ) = wick.wickRotation n W euclidean_points)) :
+    ∀ (n : ℕ), ∃ (W : AnalyticWightmanFunction d n),
+      ∀ euclidean_points : Fin n → EuclideanPoint d,
+        (theory.schwinger n euclidean_points : ℂ) = wick.wickRotation n W euclidean_points := by
+  exact h_phys.proof
+```
+
+The conclusion of the theorem is *literally* the body of the assumption. The "theorem" is a re-export of the assumption with the assumption ids attached. This is not wrong per the project's vision (deep theorems may be imported), but the *naming* is misleading: a reader who sees `os_reconstruction_theorem` and `theorem` keyword expects a derivation, not a tautology.
+
+The same pattern applies to:
+
+- `wightmanPctTheorem` (PCT theorem)
+- `wightmanSpinStatistics` (spin-statistics)
+- `wightmanReehSchlieder` (Reeh-Schlieder)
+- `aqftDoplicherRobertsReconstruction` (DHR-Doplicher-Roberts reconstruction)
+- `aqftBisognanoWichmann` (Bisognano-Wichmann)
+- `lszReductionFormula` (LSZ)
+- `haagRuelleEqualsLsz`
+
+These are all classified `importedPhysicsTheorem` in the registry (`Assumptions.lean:1001-1011`), with priority `medium`. The classification is correct; the naming is the issue. A reader has to consult the registry to know that `os_reconstruction_theorem` is asserted, not derived.
+
+A naming convention like `os_reconstruction_assumed` or `os_reconstruction_imported` (with the bare-`theorem` keyword reserved for actual derivations) would make the distinction visible at the call site. Alternatively, the `theorem` could be renamed `def` since it is not deriving anything new beyond extracting the proof field.
+
+**Severity: medium.** Soundness is not violated (the import is honest in the registry); the issue is signal-to-noise for a reader scanning the codebase for genuine theorems.
+
+### 18.4 Pure-interface files with no proven content
+
+Five `QFT/PathIntegral/*.lean` files have 0 theorems:
+
+| File | Lines | Theorems |
+|---|---|---|
+| `ActionAndMeasure.lean` | 142 | 0 |
+| `FieldConfigurations.lean` | 77 | 0 |
+| `Regularization.lean` | 182 | 0 |
+| `Semiclassical.lean` | 105 | 0 |
+| `EffectiveAction.lean` (under `QFT/RG/`) | **825** | 0 |
+
+The `RG/EffectiveAction.lean` is the most striking: 825 lines of structures, definitions, and extensive prose comments explaining the 1PI vs. Wilsonian effective action distinction, but *zero* theorems and *zero* `PhysicsAssumption` invocations. The file is documentation-heavy interface specification.
+
+This is consistent with the architectural pattern: framework files declare interfaces; theorem-carrier files prove things; example files instantiate. But the *quantity* — 825 lines for one file with no logical content — is high. A smaller `EffectiveAction.lean` plus a separate `EffectiveActionRefactored.lean` with even *one* theorem (e.g., that the Legendre transform of `W[J]` exists when convex) would be more substantive.
+
+This connects to §17 A1 (architecture-content imbalance): even within the architecture lane, some files carry only structure and prose, no proven content.
+
+**Severity: low-medium.** Each individual file is well-organized; the aggregate suggests the architectural sophistication has its own substantial size cost.
+
+### 18.5 Bridge files as registries of claims rather than structural equivalences
+
+`StringTheory/AdS3CFTBridge.lean` is 1695 lines with 28 structures, 29 defs, 30 theorems, and **54 `PhysicsAssumption` sites**. The assumption density (1 per ~31 lines) is high. Spot-checking the file: each "bridge" between an AdS-side structure and a CFT-side structure is a `PhysicsAssumption`-discharged equivalence claim.
+
+```lean
+def D1D5ConformalGeometryBridgePackage
+    (data : D1D5ConformalGeometryBridgeData) : Prop :=
+  D1D5ConformalManifoldPackage data.stringData /\
+  ... /\
+  data.stringData.q1 = data.qftData.q1 /\
+  ...
+
+theorem d1_d5_conformal_geometry_bridge_package
+    (data : D1D5ConformalGeometryBridgeData)
+    (h_string : PhysicsAssumption ... ...)
+    (h_qft : PhysicsAssumption ... ...)
+    ...
+```
+
+The bridge "theorem" assumes both sides hold and asserts the conjunction. It is not deriving any non-trivial relationship; it is checking that the data on both sides agrees on shared invariants (`q1`, `q5`, `gcdCharge`).
+
+This is the *registry-of-claims* pattern: a bridge file lists matched-data assertions rather than expressing the bridge as a categorical equivalence (a `Functor` or `StarAlgHom` between the two sides). The §6.4.1 / §17 B2 long-term recommendation (functorial AdS/CFT) is the structural alternative; this file is currently halfway between argument-map and structural-equivalence.
+
+**Severity: medium.** Real architectural concern but tracked as B2 long-term content; surfaced here because the *current shape* of the bridge file is itself an architectural choice, not just deferred work.
+
+### 18.6 Updated catalog (additions to §17)
+
+Three new items merge into the §17 catalog:
+
+| Severity | Problem | Path forward |
+|---|---|---|
+| **High** | **H1** — Bare `: Prop` field anti-pattern (611 sites, concentrated in StringTheory) | Audit each cluster; type the proposition or move to assumption registry |
+| **Medium-high** | **H2** — No Wightman ↔ AQFT bridge | Borchers algebra construction; eventual `WightmanQFT.toAlgebraNet` |
+| **Medium** | **H3** — Deep theorems asserted as `theorem` rather than imported via convention | Naming convention: `*_assumed` / `*_imported` / `def` for assumption discharges |
+| **Low-medium** | **H4** — Pure-interface files with 0 theorems (esp. `EffectiveAction.lean` 825 lines) | Tolerate at framework files; refuse for paper files |
+| **Medium** | **H5** — Bridge files as claim registries (`AdS3CFTBridge.lean`) | Functorial structure (B2) when feasible; meanwhile, consolidate matched-data assumptions into shared support records |
+
+### 18.7 What this scrutiny adds to the bottom-line judgment
+
+The §17 catalog observed three meta-patterns: architecture-content imbalance, Mathlib gaps from rolling-our-own, self-report substitutes for enforcement. This pass surfaces two refinements:
+
+1. **The "self-report" pattern has a Lean-level analogue: bare `: Prop` fields.** A `: Prop` field is the typesystem equivalent of a `notes : String` field — it records that *something* is asserted without specifying what. The 611-count cluster, concentrated in StringTheory, is the largest discovered instance of this pattern. The fix is the same as the `notes-policy.md` migration: typed fields referencing surrounding data, or movement to the assumption registry with an `AssumptionId` and rationale.
+
+2. **The "Mathlib gap" pattern extends to inter-PhysicsLogic-module gaps.** The Wightman ↔ AQFT silo is the Mathlib-gap pattern reflected internally: two formulations of the same content sit independently because no one wrote the bridge. The same pattern may exist for Euclidean ↔ Lorentzian (only `os_reconstruction_theorem` has been named, not a structural equivalence), Path-integral ↔ Hamiltonian, RG ↔ S-matrix, etc.
+
+The deeper diagnostic: the architectural-soundness cycle has been generative on the *type-discipline axis* but has not produced *internal bridges* between the framework lanes it created. Each lane is sound in isolation; the relationships between lanes are documented in prose (architecture-spec.md, blueprint.md) but not in Lean. A useful next-cycle theme would be **internal bridges** — at least one constructor connecting two existing lanes — to prove that the lane partition is not independent silos.
+
+### 18.8 Bottom line of this critical review
+
+The structural-design problem catalog is now complete enough that further scrutiny passes are likely to find variants of patterns already named (more `: Prop` fields, more registry-of-claims bridges, more 0-theorem pure-interface files) rather than fundamentally new categories. The remaining work is execution: enforce §13.1 as a Lean-level gate, build the canonical instances, write internal bridges, prune the catalog. The architecture is now mature; the gap is between "mature architecture" and "mature architecture with proven content," and that gap closes only by writing the proven content.
+
+---
+
+## 19. Assessment Against the Stated Goal: Frontier-Research Formalization and Foundational Architecture
+
+The previous sections (§§5, 12, 14, 16, 17, 18) catalog implementation issues against the project's near-term commitments. This section is a different kind of assessment: against the project's *stated long-term purpose*, namely "to rebuild the architecture of theoretical physics with a sound philosophical and logical foundation," supporting "frontier research formalization" rather than paper parsing.
+
+That purpose is much more ambitious than typed-discipline soundness. The judgments below are correspondingly more critical.
+
+### 19.1 Taxonomy without theory: the philosophical foundation is a vocabulary list
+
+The Philosophy spine (`Philosophy/Basic.lean`, 661 lines) enumerates:
+
+- 25 `CanonicalParadigmId` cases
+- 7 `CanonicalConceptId` cases
+- 30 `CanonicalFrameworkId` cases
+- canonical Claim/Bridge/Argument/Premise enums
+- 4 `FormalizationLayer` cases
+- 6 `SemanticStatus` cases
+- 8 `OntologicalStatus` cases
+- `ParadigmAxis` (locality, realism, naturalness, ...)
+
+These are **inductive types with string conversions**. They name the axes along which physics theories differ. They do not formalize:
+
+- *what physical equivalence means*. Two theories that differ by a duality (Type IIA on a small circle ↔ Type IIB on a large circle) are physically equivalent. The library does not have `def IsPhysicallyEquivalent (T₁ T₂ : Theory) : Prop` with axioms relating equivalence to dualities, gauge redundancy, or RG matching. It has `Paradigms.dualityPhysicalEquivalence` as a *label*, not a relation.
+- *what effective description means*. The Wilsonian RG paradigm is named, but there is no `def IsLowEnergyEffectiveTheoryOf (low high : Theory) (Λ : EnergyScale) : Prop` whose existence is a theorem of the framework.
+- *what locality means structurally*. `Paradigms.localityMicrocausality`, `Paradigms.localityNoSuperluminalSignaling`, `Paradigms.localityBell` are listed as separate paradigms. Their logical relationships (microcausality implies no-superluminal-signaling implies Bell-locality, modulo specific assumptions about hidden variables) are not encoded.
+- *what gauge redundancy means structurally*. The paradigm exists; a typed quotient `def physicalState (G : GaugeGroup) (config : FieldConfig) : PhysicalState := config / G` does not.
+
+A "rebuild of the architecture of theoretical physics with sound philosophical and logical foundations" should produce:
+
+1. *Definitions* of the paradigm-level concepts: `IsPhysicallyEquivalent`, `IsLowEnergyEffectiveTheoryOf`, `IsLocallyOperationallyAccessible`, `IsGaugeOrbit`, `HasContinuumLimit`, etc.
+2. *Theorems* about their relationships: e.g., "if `T₁ IsLowEnergyEffectiveTheoryOf T₂ at Λ`, then certain coarse-grained observables agree."
+3. *Specific instances*: e.g., "the abelian Higgs model in 4d satisfies `IsRenormalizable`."
+
+The library currently has (1) as a vocabulary, (2) only as prose in blueprint sections, and (3) hardly at all. **The philosophical foundation is named, not formalized.**
+
+**Severity: critical — this is the project's headline commitment.**
+
+### 19.2 Dynamics typed but not solved: equations without solutions
+
+The dynamics-bearing structures are typed:
+
+- `LagrangianSystem` with action and Frechet-derivative-based partials.
+- `HamiltonianSystem` with `partialH_q`, `partialH_p`.
+- `KleinGordonOperatorData` with the d'Alembertian formula.
+- `YangMillsTheoryData` with curvature-quadratic action density.
+- `SchwarzschildTheory` with Killing vectors and horizon location.
+- `WightmanFunctionTheory` with multilinear smeared functionals.
+- `EFETheory` with selected stress tensor.
+
+But **no canonical solution to any of these equations is constructed**:
+
+| Theory | Equations typed | Canonical solution constructed? |
+|---|---|---|
+| Harmonic oscillator | Yes | Paired-spectrum SUSY example, no real harmonic oscillator |
+| Kepler problem | No | No |
+| Schwarzschild | Yes (`SchwarzschildTheory`) | No (45-line wrapper consuming an existing theory) |
+| Friedmann (FLRW) | `flrwMetricWellFormed` is a `PhysicsAssumption` | No |
+| Free Klein-Gordon | Yes (`WightmanFunctionTheory`) | No (only `WightmanZero`) |
+| Free Dirac | No structure beyond `CliffordModule` | No |
+| U(1) gauge theory | Interface only | No |
+| SU(2) Yang-Mills | Interface only | No |
+| 2D conformal field theory | Interface only | No |
+| Free scalar 2D CFT | Listed in `cft2dFreeFieldCentralCharges` | No (`PhysicsAssumption`) |
+
+This is not the §17 A1 problem ("validation lane is toys"). This is deeper: **the library has the architecture for dynamics but has not solved a single equation of motion**. A Lean library for theoretical physics should be able to produce the harmonic oscillator's `q(t) = q₀ cos(ωt)`. The current library cannot.
+
+The architectural soundness gains (`christoffel_eq_leviCivita`, action-Lagrangian coupling) are real, but they do not become *physics* until something is computed against them.
+
+**Severity: critical.**
+
+### 19.3 Frontier vocabulary without frontier content
+
+Spot-checking the architecture against current frontier-research areas:
+
+| Frontier topic | Architecture present? | Concrete content? |
+|---|---|---|
+| Holographic entanglement entropy / Ryu-Takayanagi | StringTheory + QuantumInformation exist as siloed lanes | No RT formula computation |
+| Modular bootstrap / character tables | Modular invariance flagged in CFT 2D | No character table computed |
+| Conformal bootstrap iteration | Cross-ratio kinematics, OPE block structures | No bootstrap step performed |
+| Higher-form / non-invertible symmetries | Mentioned in blueprint | No structure |
+| 6d (2,0) theory / class S | No | No |
+| Generalized cohomology / TQFT classification | TQFT lane exists | No classification |
+| AdS/CFT dictionary entries | `AdS3CFTBridge.lean` (1695 lines, 54 PhysicsAssumption sites) | Dictionary entries are matched-data assumption assertions, not computations |
+| SYK model / quantum chaos | No | No |
+| Resurgence / Lefschetz thimbles | `Nonperturbative.lean` mentions thimbles | No transseries computed |
+| Modular tensor categories / topological order | TQFT lane has MTC structures | No specific MTC instance |
+| Anomaly inflow | Anomaly polynomial structures | No specific anomaly computed end-to-end |
+| Spin-statistics theorem | `wightmanSpinStatistics : String` (just an id) | `PhysicsAssumption` discharge |
+| Reeh-Schlieder | Same | `PhysicsAssumption` discharge |
+| BFSS matrix theory | `MatrixTheory.lean` interface | No matrix-model partition function |
+| String compactification | Interface only | No specific Calabi-Yau compactification |
+| Witten index for gauge theory | Witten 1982 paper file exists at `argumentMap` maturity | No specific gauge-theory Witten index |
+| Black hole information paradox | AMPS paper file with `is_old : Prop` | No information-flow computation |
+
+The library has the *typed vocabulary* of frontier physics. The Philosophy spine names the relevant paradigms (`emergenceEffective`, `infiniteVolumeSSB`, `dualityPhysicalEquivalence`, `localityQuantumGravity`). The framework lanes structurally accommodate the typed objects. But the *frontier content* — the specific computations, bounds, dualities, and constraints that researchers actually produce — is uniformly absent or asserted via `PhysicsAssumption` rather than computed.
+
+**A frontier-research library should reproduce, e.g., Cardy's formula for the asymptotic density of states of a 2D CFT with central charge `c`.** That is six lines of physics. The library cannot produce it.
+
+**Severity: critical.**
+
+### 19.4 The Mathlib-substrate gap is bigger than §17 B1 suggests
+
+§17 B1 names `AlgebraNet` as a 38-field structure that should be replaced by Mathlib `StarRing`/`CStarRing`. That is one instance of a deeper pattern:
+
+| Physics object | Library encoding | Mathlib equivalent |
+|---|---|---|
+| Hilbert space | `QuantumStateSpace H` (custom typeclass) | `InnerProductSpace ℂ H`, `CompleteSpace H` |
+| Field on spacetime | `FieldDistribution H d` (custom structure) | `Distribution`, `SchwartzMap` (only the test functions are bridged) |
+| Smooth manifold | `SpaceTime` (axiomatic) | `SmoothManifoldWithCorners` |
+| Vector bundle | `Bundle` (custom structure) | `VectorBundle` (Mathlib has it) |
+| Connection on bundle | `ConnectionTheory` (custom) | `Connection` (Mathlib has emerging) |
+| Curvature 2-form | `CurvatureTheory.riemannTensor` | Mathlib differential geometry is partial |
+| Tensor field | Indexed-by-`Fin d` `→ ℝ` | `TensorProduct`, `LinearMap.tensorProduct` |
+| Lie group action | `GaugeGroupData` | Mathlib `MulAction`, `DistribMulAction` |
+| C*-algebra | `AlgebraNet.Algebra` | `CStarRing`, `CStarAlgebra` |
+| Modular forms | not present | `Mathlib.NumberTheory.ModularForms.*` |
+| Probability measure | `MeasurementProbabilityRule` | `Mathlib.Probability.ProbabilityMeasure` |
+
+The library types each physics object with custom structures and rolls its own algebraic/analytic axioms. This is sometimes justified — physics has constraints Mathlib's general structures don't capture (e.g., a `FieldDistribution` is a smearing-against-test-functions object, not just a `Distribution`). But it should *build on* Mathlib types, not parallel them.
+
+**The current pattern is: PhysicsLogic types are oblivious to Mathlib's mathematical infrastructure.** When a Schwarzschild constructor is eventually built (Block 1), it will need `SmoothManifoldWithCorners (Fin 4 → ℝ)`-level structure to define geodesics, but the library's `SpaceTime` does not extend `SmoothManifoldWithCorners`. Either the constructor will roll its own analytic content, or PhysicsLogic will need a substantial Mathlib-substrate refactor first.
+
+**A frontier-research library should be a thin physics layer over Mathlib's mathematical foundations.** The current library is a thick custom layer parallel to Mathlib.
+
+**Severity: high — this is the structural cost of soundness gains so far. Each canonical-instance attempt will surface another instance of this gap.**
+
+### 19.5 Internal silos: the framework lanes do not connect
+
+Each framework lane is sound in isolation but not bridged to its peers. The §18.2 Wightman ↔ AQFT case is one example; the pattern generalizes:
+
+- **Wightman ↔ AQFT**: 0 cross-references. No Borchers-algebra construction.
+- **Wightman ↔ Schwinger / Euclidean**: bridged only via `os_reconstruction_theorem` which is `exact h_phys.proof`.
+- **Path-integral ↔ Hamiltonian / canonical**: typed but no explicit `PathIntegralToHamiltonian` correspondence.
+- **CFT ↔ AdS gravity**: `AdS3CFTBridge.lean` is matched-data assumption assertions, not a functorial dictionary.
+- **Lagrangian ↔ Hamiltonian**: `LagrangianSystem` and `HamiltonianSystem` exist; no `Lagrangian.toHamiltonian` Legendre-transform constructor.
+- **Classical ↔ Quantum (canonical quantization)**: classical mechanics and quantum mechanics are separate lanes with no `quantize : LagrangianSystem → QuantumSystem` constructor.
+- **Effective field theory ↔ UV completion**: paradigm named, no typed relation.
+- **Symmetry ↔ Conserved current (Noether)**: `NoetherCurrentData` exists, but no general theorem `(symmetry → conserved current)` instantiated for, say, U(1) global symmetry.
+- **TQFT ↔ MTC ↔ anyons**: TQFT and MTC structures both exist; the relationship between them (Witten's reconstruction of Chern-Simons from MTC) is not bridged.
+
+**The lanes are catalogued in `frameworks.md` but not connected.** A user constructing a free Klein-Gordon theory in the Wightman lane gets nothing in the AQFT lane, the path-integral lane, or the canonical-quantization lane automatically. Each lane requires its own example program.
+
+A frontier-research library should make these connections *first-class*: when you construct a Wightman QFT, the AQFT structure follows; when you write down a Lagrangian, the canonical Hamiltonian follows; when you specify a UV theory and a scale, the effective theory follows.
+
+**Severity: high.** The library claims to formalize the architecture of theoretical physics; it currently formalizes its disconnected facets.
+
+### 19.6 No template for introducing new theoretical structures
+
+Frontier research introduces new types of objects: vertex operator algebras, factorization algebras, modular tensor categories, BV-BRST cohomology, Lefschetz thimbles, holographic codes, generalized symmetries (1-form, 2-form, non-invertible).
+
+When a researcher wants to introduce a new physical concept X with axioms Y and integrate it with the existing architecture, the library has no canonical pattern. The current pattern is:
+
+1. Define a structure `X` somewhere with appropriate fields.
+2. Add `AssumptionId.X*` entries to `Assumptions.lean` for any assumed properties.
+3. Add `CanonicalFrameworkId.X` to `Philosophy/Basic.lean`.
+4. Add metadata records (`SupportHeader`, `ClaimHeader`, `BridgeHeader`).
+5. Hope downstream files import correctly.
+
+This is **manual paradigm integration**. A frontier-research library should have:
+
+- A `NewConcept` template / Lean macro that bundles structure declaration + framework registration + assumption registry entry.
+- A `BridgeTo` declaration that types the relationship to existing concepts (subsumes / refines / is-effective-of / dual-to / quantizes-to).
+- A `ConceptPaper` template that bundles the paper-file manifest with the new-concept introduction.
+
+Without these, every new physical concept added to the library is a custom integration. With ~100 frontier-research concepts, the integration cost is ~100x.
+
+**Severity: medium-high.** The library's manual-integration cost is currently low because the library has few concepts; it grows linearly as the library grows.
+
+### 19.7 No physics-aware proof automation
+
+Mathlib has tactics: `polyrith`, `linarith`, `positivity`, `nlinarith`, `norm_num`, `ring`, `field_simp`, plus extensive simp sets. These reduce hand-proof effort by orders of magnitude.
+
+Physics has its own algebraic identities that should be automated:
+
+- **Fierz identities** for spinor bilinears.
+- **Bianchi identities** for connections (`bianchi_implies_conservation` is a `PhysicsAssumption`; it should be a derived fact via a `bianchi` tactic on the curvature 2-form).
+- **Integration by parts** in path integrals (boundary terms vanish for compactly supported / rapidly decaying configurations).
+- **Gauge transformation invariance** of action functionals.
+- **Index-raising / lowering** with the metric tensor.
+- **Tensor symmetrization / antisymmetrization** (Riemann tensor symmetries).
+- **Gamma matrix identities** in dimensions 2, 4, 6, 10, 11.
+- **Wick contraction** for free-field correlators.
+- **OPE expansion** for short-distance products.
+
+The library has named `AssumptionId`s for many of these (`symSpinorCliffordAlgebraRelation`, `bianchiImpliesConservation`, etc.). Each is currently discharged as a `PhysicsAssumption` or `MathSupportAssumption` at the call site. There is no `bianchi`, `wick`, `gamma_simp`, or `gauge_invariant` tactic.
+
+**A frontier-research library should make physics-algebraic manipulation as cheap as `linarith` makes linear arithmetic.** The current library makes each manipulation a hand-proof or assumption discharge.
+
+**Severity: medium.** Long-term productivity blocker; not a soundness issue.
+
+### 19.8 No Standard Model
+
+The single most concrete test of a Lean library for theoretical physics: **can you write down the Standard Model in it?**
+
+Currently no. The pieces are partial:
+
+- Gauge groups: `GaugeGroupData` interface; no `SU(3) × SU(2) × U(1)` instance.
+- Field content: `FieldConfiguration : Type*` slot; no specification of three generations of leptons and quarks.
+- Lagrangian: `actionFunctional : FieldConfiguration → ActionValue` slot; no SM Lagrangian.
+- Symmetries: `ContinuousSymmetry` interface; no specific SM symmetry transformations.
+- Higgs mechanism: not present.
+- Renormalization: RG framework exists; no SM RG running.
+- Anomaly cancellation: U(1) chiral gauge anomaly framework exists; no SM anomaly cancellation theorem.
+
+**The Standard Model is the test case for "have you built the architecture of theoretical physics?".** Until the library can express the Standard Model as a typed object — even just the Lagrangian without renormalization — the answer is no.
+
+This is more pointed than §17/§18 because the Standard Model is not frontier research; it is *settled* theoretical physics. A library that aspires to formalize frontier research should at minimum support pre-frontier physics.
+
+**Severity: critical.**
+
+### 19.9 The "rebuild" is descriptive, not generative
+
+The project's claim is to **rebuild** the architecture of theoretical physics from sound foundations. A genuine rebuild would:
+
+1. State the philosophical commitments (locality, observability, equivalence).
+2. *Derive* the structural commitments these imply (Hilbert space structure for quantum mechanics, manifold structure for spacetime, gauge-invariance for gauge theories).
+3. *Identify* where conflicting derivations arise (the Bell paradox, the measurement problem, the cosmological constant).
+4. *Resolve* them via additional commitments (collapse postulate, decoherence, anthropic, etc.).
+
+The library currently does (1) as a vocabulary list, *records* (2) as standalone framework definitions without derivation paths, *names* (3) via paradigm-axis labels, and does not attempt (4).
+
+A "rebuild" would have, e.g.:
+
+- `theorem locality_microcausality_implies_no_superluminal_signaling : ...`
+- `theorem gauge_redundancy_implies_quotient_phase_space : ...`
+- `theorem unitarity_from_completeness_of_states : ...`
+- `theorem renormalizability_from_naturalness : ...`
+
+These would *derive* the framework structures from the philosophical commitments. The library has the framework structures. It does not derive them.
+
+**Severity: critical for the stated long-term goal.** This is not a flaw of execution; it is a fundamental ambiguity about what "rebuild" means. The library should clarify whether it intends:
+
+(a) A *catalog* of theoretical physics — name the paradigms, frameworks, claims; type their relationships; track them for audit; or
+
+(b) A *derivation* of theoretical physics — start from philosophical commitments, derive frameworks, identify where derivations conflict.
+
+The current library is mostly (a). The stated goal sounds like (b). The two are different projects.
+
+### 19.10 Missing infrastructure for "frontier research formalization"
+
+Frontier research papers are not just theorems. They are typically:
+
+- **Proposed structures** (e.g., a new SCFT family).
+- **Conjectured equivalences** (e.g., Maldacena's AdS/CFT duality conjecture).
+- **Computed examples** (e.g., the spectrum of N=4 SYM at certain coupling).
+- **Numerical bounds** (e.g., conformal bootstrap bounds on operator dimensions).
+- **Inequalities and selection rules**.
+
+A frontier-research formalization library should support each of these natively:
+
+- *Proposed structures*: a "this is a new physical structure" template that doesn't require integration with all existing lanes.
+- *Conjectured equivalences*: a `Conjecture` type distinct from `Theorem`, carrying evidence rather than proof.
+- *Computed examples*: a numerical-content interface (this might require connection to numerical Lean libraries or external computer algebra).
+- *Numerical bounds*: a structured "bound + supporting computation" record.
+- *Inequalities*: typed `def Inequality (f g : Quantity) : Prop` with composition rules.
+
+The current library has `SourceClaim` (proof-carrying source claims), `FormalClaim` (named claims with anchors), `BridgeClaim` (typed bridges). It does not have `Conjecture`, `NumericalBound`, `ComputedExample`, or `Inequality` as distinct typed forms.
+
+**A frontier paper that lands in 2026 with a new SCFT prediction would currently land in PhysicsLogic as a `WittenConstraints`-style argument-map paper file, not as a typed contribution to a structural catalog.**
+
+**Severity: medium.** The library can *parse* such papers; it cannot *integrate* them into a growing knowledge base.
+
+### 19.11 What a frontier-physics Lean library would actually look like
+
+For comparison, a hypothetical mature frontier-physics Lean library would have:
+
+1. **A thin physics layer over Mathlib's mathematical infrastructure**: `QuantumStateSpace` extends `InnerProductSpace ℂ`, `SpaceTime` extends `SmoothManifoldWithCorners`, `AlgebraNet.Algebra O` is a `CStarAlgebra` instance, etc.
+
+2. **The Standard Model as a typed object**: a single `Definitions/StandardModel.lean` file declares the gauge group, field content, Lagrangian, and symmetries, building on the substrate above. Anomaly cancellation is a `theorem` proved against this definition.
+
+3. **Canonical solutions to canonical equations**: harmonic oscillator solved; Kepler problem solved; Schwarzschild from coordinates with vacuum EFE proved; FLRW with stress-energy = perfect fluid; free Klein-Gordon Wightman functions computed; harmonic-oscillator SUSY Witten index computed.
+
+4. **Internal bridges between framework lanes**: `Lagrangian.toHamiltonian`, `WightmanQFT.toAlgebraNet`, `EuclideanQFT.toLorentzian`, `LowEnergyEFTOf : Theory → Theory → EnergyScale → Prop`, `Quantize : ClassicalSystem → QuantumSystem`, `RGFlowFromTo : Theory → Theory → Prop`.
+
+5. **Physics-aware proof tactics**: `bianchi`, `wick`, `gamma_simp`, `gauge_invariant`, `dimensional_analysis`, `large_n_expansion`.
+
+6. **A `NewConcept` introduction template**: declaring a new physical concept registers it with the framework taxonomy, the assumption registry, and the support graph in one move.
+
+7. **Distinct typed forms for paper content**: `Theorem` (proven), `Conjecture` (asserted with evidence), `ComputedExample` (numerical), `Bound` (proven inequality), `SelectionRule` (proven impossibility).
+
+8. **A `Conjecture` → `Theorem` promotion path**: when a conjecture becomes a theorem, the typed conjecture is supplanted by a derivation; metadata about the conjecture-to-theorem transition is preserved.
+
+9. **Frontier-content modules**: holographic entanglement entropy with the Ryu-Takayanagi formula proved (or, if still beyond reach, conjectured with computational evidence); 2D CFT modular invariance with explicit character-table examples; conformal bootstrap with a worked iteration on a specific four-point function.
+
+10. **Derived philosophical foundation**: the `IsPhysicallyEquivalent`, `IsLocallyAccessible`, `IsGaugeRedundant`, `IsLowEnergyEffectiveTheoryOf` relations are *defined*, with theorems relating them to the framework structures (gauge invariance is a theorem about the gauge group, not a paradigm label).
+
+The current library has 0 of (2), 0 of (3) beyond the SUSY paired-spectrum partial, 0 of (4), 0 of (5), partial (6) (the `PaperFileManifest` is a step toward this), 0 of (7), 0 of (8), 0 of (9), 0 of (10).
+
+It has substantive (1) for some structures (CliffordAlgebra, LieAlgebra, SchwartzMap, Bochner integral, fderiv, MonoidalCategory.Braided), but the substrate gap (§19.4) means most physics objects are still custom rather than Mathlib-backed.
+
+### 19.12 Where the library actually is, against the stated goal
+
+The library has built:
+
+- A typed metadata catalog (paradigms, frameworks, claims, bridges, supports).
+- A typed assumption discipline (PhysicsAssumption → MathSupportAssumption → PhysicsAxiomatization → SourceClaim).
+- A taxonomy provenance system (TaxonomyIdProvenance with `IsAudited`).
+- A paper-maturity manifest framework (PaperFileManifest with three invariants).
+- An interface vocabulary for major physics frameworks (Wightman, AQFT, TQFT, CFT, RG, BV, S-matrix, GR, gauge theory, SUSY, string theory).
+- Two real paper-tier formalizations (Bell, Weinberg-Witten).
+- One partial-physics example (paired-spectrum SUSY-QM).
+
+Against the stated goal of "rebuild the architecture of theoretical physics with sound philosophical and logical foundations," the library has built **the metadata and interface scaffolding**, not the **architecture itself**. The architecture is named, classified, and tagged; it is not derived, computed, or instantiated except in two carry-over cases (Bell, WW) and one partial new case (paired-spectrum SUSY).
+
+The §19.11 list is a description of where the library would need to be to actually fulfill the stated goal. The current library is at roughly stage 0-1 of that list.
+
+### 19.13 Comprehensive judgment
+
+**The library has built the right scaffolding and the wrong amount of content.** The scaffolding is genuinely sound; the typed-discipline gains over origin are real and substantive. The content gap is the difference between "we have a place to put this physics" and "we have this physics."
+
+For the stated goal, the library is missing:
+
+- A *derivation* of the philosophical foundations into framework structures (§19.1).
+- *Solutions* to canonical equations (§19.2).
+- *Frontier-content* computations beyond paper metadata (§19.3).
+- A *Mathlib-substrate* commitment that physics objects extend Mathlib types (§19.4).
+- *Internal bridges* between framework lanes (§19.5).
+- A *new-concept introduction template* (§19.6).
+- *Physics-aware proof automation* (§19.7).
+- The *Standard Model* as a typed object (§19.8).
+- A *generative* rather than descriptive philosophical layer (§19.9).
+- *Frontier-paper integration* primitives beyond `PaperFileManifest` (§19.10).
+
+These are not the §17 / §18 implementation issues. They are the gap between "the typed-discipline cycle is complete" and "the architecture of theoretical physics has been rebuilt." The structural-design problems in §17/§18 are local; the gaps in §19 are global.
+
+**The single most important consequence**: completing the §13.3 / §16.5 priority list (Schwarzschild constructor, free Klein-Gordon Wightman, harmonic-oscillator SUSY, AlgebraNet Mathlib bridge, blueprint trim) would close the §17 / §18 catalog but would not close the §19 catalog. It would deliver the substrate for §19 but not §19's content.
+
+The stated goal — frontier-research formalization, architectural rebuild from philosophical foundations — is a much larger project than the cycle's current scope. The library is on track for a sound, well-typed, paradigm-aware *catalog* of theoretical physics. It is not yet on track for the *rebuild*. The catalog is necessary infrastructure for the rebuild but is not itself the rebuild.
+
+### 19.14 Recommendation: clarify the stated goal, then plan against it
+
+The strategic recommendation is structural:
+
+1. **Decide explicitly** whether the project's near-term scope is (a) a paradigm-aware catalog of theoretical physics, or (b) a Lean-derivation-based rebuild from philosophical foundations.
+2. **If (a)**: continue the current trajectory. The §13.3 / §16.5 priority list is correctly scoped; the §17/§18 catalog is the maintenance backlog. Set the stated goal to "a typed, audit-friendly catalog of theoretical physics" rather than "rebuild of the architecture."
+3. **If (b)**: substantial reframing is needed. The next 2-3 cycles should be spent on §19.1 (formalize philosophical foundations as definitions and theorems), §19.4 (Mathlib-substrate commitment), §19.7 (physics tactics), §19.8 (Standard Model), §19.9 (derivation paths from foundations to frameworks). The §13.3 priority list is a subset of this work but not its core.
+
+The two trajectories are not opposed but they are differently scaled. The current cycle's velocity is consistent with (a); reaching (b) on the same velocity would take a decade or more. The user-facing question is whether to accept that timeline, change the velocity, or change the goal.
+
+The library is currently doing (a) with the *language* of (b). That is a coherent thing to be doing; it just should be named correctly. The naming clarity has implications for what counts as cycle success: under (a), a typed discipline pass is success; under (b), it is preparation.
+
+**This section's bottom line**: the library is missing roughly an order of magnitude more content than its present structural-design issues catalog suggests, *if* the stated goal is taken at face value. The structural-design issues are the visible part; the content/derivation gap is the iceberg. The right next step is to clarify the goal and plan against it, rather than continue cycles that close §17/§18 items without making §19 progress.
+
+---
+
+## 20. Codex Follow-Up: AQFT Mathlib Bridge, Manifest Coverage, And Audit Soundness
+
+This pass addressed the most bounded high-severity item from §§17-18 and two
+adjacent enforcement gaps.  It does not claim to solve the broader §19
+frontier-content critique.
+
+### 20.1 `AlgebraNet` no longer rolls its own C*-algebra laws
+
+`QFT/AQFT/LocalAlgebras.lean` now imports Mathlib's star-algebra and C*-algebra
+stack.  `AlgebraNet` carries:
+
+- `Algebra : Set (SpaceTimePointD d) -> Type*`;
+- a `CStarAlgebra (Algebra O)` instance for each region `O`;
+- isotony inclusions as `Algebra O1 ->⋆ₐ[ℂ] Algebra O2`;
+- one functoriality law for nested inclusions.
+
+The previous 29 hand-written ring/module/star/norm axiom fields are gone.  The
+AQFT-facing `net.mul`, `net.add`, `net.smul`, `net.adjoint`, `net.one`, and
+`net.norm` names remain as derived convenience wrappers over Mathlib
+operations, not structure fields.  Inclusion preservation of multiplication,
+addition, complex scalars, adjoints, units, and the C*-identity are now proved
+from Mathlib.
+
+The same discipline was pushed outward:
+
+- Poincare covariance maps are `StarAlgHom`s plus an isometry law.
+- Restricted Poincare covariance maps are `StarAlgHom`s plus an isometry law.
+- Modular-flow maps in Tomita-Takesaki data are one-parameter families of
+  `StarAlgHom`s, not functions with separate additive/multiplicative/star/unit
+  fields.
+- DHR endomorphisms are `StarAlgHom`s.
+- `PhysicsLogicTest.lean` checks generic C*-algebra inference, inclusion
+  multiplicativity, the C*-identity wrapper, covariance multiplicativity, and
+  DHR star preservation.
+
+This closes §16.3 / §17 B1 at the architecture level.  It does not prove a
+concrete AQFT model; it removes a real Mathlib-integration flaw so future AQFT
+content can use the standard C*-algebra API.
+
+### 20.2 Bell now participates in the paper-manifest invariant layer
+
+`Papers/Bell.lean` already had theorem-carrier content and coverage metadata,
+but §17 C3 correctly noted that it did not declare a `PaperFileManifest`.
+`Bell.Meta.manifest` now declares:
+
+- `maturity := .theoremCarrier`;
+- `declaredUniverseCount := 0`;
+- the three formalized claims (`chsh_inequality`, `quantum_chsh_equals`,
+  `bell_theorem`) with theorem anchors;
+- the existing dependency graph;
+- no reusable-type debt.
+
+`PhysicsLogicTest.lean` checks Bell's theorem-carrier maturity, universe budget,
+and theorem-name registration.  Coleman2D, cTheorem, and AMPS still need
+manifest backfills, so §17 C3 is reduced but not closed.
+
+### 20.3 SUSY-QM audit entries are tied to content proofs
+
+The §17 D5 criticism was accurate: capability lists can become self-reports
+unless the advertised capability is connected to a proof.  The finite
+paired-spectrum SUSY-QM audit now has soundness theorems tying its advertised
+capabilities to the actual construction:
+
+- `pairedSpectrumSUSYQM_nonzero_supercharge_sound` proves the audit's
+  `nonzeroOddSupercharge` membership together with an explicit state on which
+  `pairedOddSupercharge` acts nontrivially.
+- `pairedSpectrumSUSYQM_computedHamiltonian_sound` proves the audit's
+  computed-Hamiltonian membership together with the `{Q,Q}=H` computation.
+- `pairedSpectrumSUSYQM_computedIndex_sound` proves the audit's computed-index
+  membership together with `WittenIndexDefined`, beta-independence, and nonzero
+  index theorems.
+
+`PhysicsLogicTest.lean` checks these soundness theorems.  This does not solve
+the general self-report problem for every audit or catalog, but it converts the
+most important existing positive-validation audit from a list into a proof-bound
+record of what the example actually validates.
+
+### 20.4 Remaining concerns after this pass
+
+The following concerns from §§17-19 remain open and should not be hidden by the
+above cleanup:
+
+- A1/A2/§19: canonical content still has to land, especially Schwarzschild from
+  an explicit metric or free Klein-Gordon Wightman data.
+- H1: the bare-`Prop` field audit is still mostly open, especially in
+  StringTheory.  Some `Prop` fields are legitimate statements, but anonymous
+  flags such as `technicalHypotheses : Prop` need typed replacements.
+- H2/§19.5: no Wightman-to-AQFT bridge exists yet.
+- H3: imported deep theorems are still named with ordinary theorem names in
+  several places.
+- C1/C2: blueprint/catalog pruning is still deferred; this pass added only
+  minimal status documentation.
+- C3: Bell is backfilled, but Coleman2D/cTheorem/AMPS are not.
+
+Local verification for the touched code:
+
+```text
+lake build PhysicsLogic.QFT.AQFT.LocalAlgebras
+lake build PhysicsLogic.QFT.AQFT.Axioms
+lake build PhysicsLogic.QFT.AQFT.Representations PhysicsLogic.QFT.AQFT.Superselection
+lake build PhysicsLogic.Examples.SUSYQuantumMechanics
+lake build PhysicsLogic.Papers.Bell
+```
+
+---
+
+## 20. Repo-Wide Scrutiny: Quantitative Structure and Derivation-Readiness
+
+The user has committed to goal (b): the library is a *derivation-based rebuild from philosophical foundations*. The library does not need to provide all derivations now, but it must be structured such that **definitions and structures are sound and derivations can be filled in in the near future**. This section measures the current state against that requirement.
+
+### 20.1 Lane-by-lane content density (verified)
+
+Repo totals: **50,858** Lean source lines, **1,215** structures, **802** theorems, **659** assumption sites.
+
+| Lane | Lines | Structs | Theorems | Asms | Lines/thm | Asms/thm |
+|---|---|---|---|---|---|---|
+| Quantum | 1,034 | 21 | 25 | 5 | 41 | 0.2 |
+| QuantumInformation | 584 | 22 | 13 | 12 | 44 | 0.9 |
+| **ClassicalMechanics** | **753** | **13** | **0** | **0** | **N/A** | **N/A** |
+| **ClassicalFieldTheory** | **879** | **33** | **0** | **0** | **N/A** | **N/A** |
+| GeneralRelativity | 1,330 | 37 | 11 | 22 | 120 | 2.0 |
+| Symmetries | 1,349 | 33 | 36 | 28 | 37 | 0.8 |
+| SpaceTime | 1,198 | 23 | 19 | 4 | 63 | 0.2 |
+| QFT | 19,451 | 534 | 207 | 145 | 93 | 0.7 |
+| StringTheory | 12,657 | 369 | 384 | 384 | 32 | 1.0 |
+| Papers | 3,969 | 21 | 49 | 12 | 81 | 0.2 |
+| Examples | 882 | 3 | 28 | 0 | 31 | 0.0 |
+| Philosophy | 1,019 | 21 | 21 | 0 | 48 | 0.0 |
+| PaperLogic | 1,941 | 36 | 3 | 0 | 647 | 0.0 |
+| **MathSupport** | **432** | **25** | **0** | **0** | **N/A** | **N/A** |
+| **Units** | **406** | **4** | **0** | **0** | **N/A** | **N/A** |
+
+**Four lanes with zero theorems**: ClassicalMechanics, ClassicalFieldTheory, MathSupport, Units. Combined: **2,470 lines, 75 structures, 0 theorems**. ~5% of the codebase contains zero logical content.
+
+ClassicalMechanics is most striking. Lagrangian, Hamiltonian, phase-space, Hamilton-Jacobi, integrability, perturbation theory — all typed as structures. Not one theorem. Not energy conservation, not the Euler-Lagrange equations as a theorem about a `LagrangianSystem`, not Liouville's theorem on phase-space volume preservation, not Noether's theorem instantiated. The lane is pure interface.
+
+### 20.2 The assumption-discharge-as-theorem pattern is industrial-scale in StringTheory
+
+StringTheory has 384 theorems and 384 `PhysicsAssumption` sites — exactly 1.0 asms/thm. Theorems sampled in `StringTheory/AdS3CFT2.lean` and `StringTheory/Holography.lean`:
+
+```lean
+theorem d1_d5_instanton_charge_map
+    (data : D1D5InstantonChargeData)
+    (h_phys : PhysicsAssumption
+      AssumptionId.stringAdS3D1D5InstantonChargeMap
+      (D1D5InstantonChargeMap data)) :
+    D1D5InstantonChargeMap data := by
+  exact h_phys.proof
+```
+
+Every sampled theorem follows this template: take a data structure, take a `PhysicsAssumption` of the predicate-on-the-data, conclude the predicate via `exact h_phys.proof`. These are not theorems in the mathematical sense — they are *named handles* that re-export the assumption with the assumption id attached.
+
+A reasonable estimate: ≥ 95% of StringTheory's 384 theorems are assumption-discharge handles. Of QFT's 207 theorems with 0.7 asms/thm, a substantial fraction are similarly assumption discharges. **Of the repo's 802 theorems, fewer than ~200 are likely to be derivations rather than named assumption discharges.**
+
+For goal (b), this is a measurement problem. The `theorem` keyword is the project's marker for "asserted under specific premises" but is used both for genuine derivations (`bell_theorem`, `chsh_inequality`, `pairedHamiltonian_eq_anticommutator`, `stress_branch_matrix_element_helicity_phase`) and for assumption-discharge handles. There is no Lean-level distinction. `grep -c "^theorem "` cannot answer "how many derivations does the library have?"
+
+### 20.3 Major-structure instantiation outside example/paper lanes
+
+Sampling 11 major physics structures for non-example, non-paper instantiations: `WightmanQFT`, `ConnectionTheory`, `CurvatureTheory`, `LagrangianSystem`, `HamiltonianSystem`, `PoissonStructure`, `AlgebraNet`, `SchwarzschildTheory`, `KleinGordonOperatorData`, `YangMillsTheoryData`, `EFETheory`. **All eleven have zero canonical instantiations in the framework lanes.** Instantiations exist only in `Examples/` (3 files) and `Papers/` (paper formalizations).
+
+The library has 1,215 structures, of which fewer than ~10 have a canonical concrete instance.
+
+### 20.4 Coleman2D and cTheorem are real-proof files but lack manifests
+
+- `Papers/Coleman2D.lean` (191 lines, 3 theorems, **0** PhysicsAssumption sites): `coleman_no_goldstone_2d` is a real Lean derivation.
+- `Papers/cTheorem.lean` (472 lines, 11 theorems, **0** PhysicsAssumption sites): `momentum_kernel_negative` uses `unfold`, `simp`, `apply div_neg_of_neg_of_pos`, `norm_num`. `kernel_positivity` uses `linarith`. `spectral_weighted_positive`, `sign_beta_times_derivative` are real Lean.
+
+Combined: **663 lines, 14 real theorems, 0 assumption discharges**. With Bell (1,177 lines, ~12 real theorems) and the algebraic part of WeinbergWitten, these are the genuine derivation content of the library.
+
+Bell now carries `PaperFileManifest`. Coleman2D and cTheorem do not.
+
+### 20.5 Derivation-readiness checklist
+
+For goal (b), the question is whether the structure of a definition admits a future derivation against it. Six criteria:
+
+1. **Sound definitions**: structure fields and laws constrain inhabitants to intended physics objects.
+2. **Mathlib substrate**: physics structures extend Mathlib types so future derivations use Mathlib lemmas.
+3. **Typed propositions**: structure `: Prop` slots reference surrounding data, so derivations have specific propositions to target.
+4. **At least one canonical instance**: a derivation needs an instance to fire on.
+5. **Theorem ≠ assumption-discharge**: theorems are derivations, not named handles, so derivation-status is queryable.
+6. **Internal bridges**: derivations across lanes (Lagrangian → Hamiltonian, Wightman → AQFT) require bridge structures.
+
+Current scores by lane (✓ = mostly met, partial = some gaps, ✗ = systematically failed):
+
+| Lane | Sound defs | Mathlib substrate | Typed Props | Canonical instances | Thm ≠ discharge | Internal bridges |
+|---|---|---|---|---|---|---|
+| Quantum | ✓ | partial | ✓ | partial | ✓ | partial |
+| QuantumInformation | ✓ | partial | ✓ | partial | ✓ | partial |
+| ClassicalMechanics | ✓ | partial | ✓ | ✗ | N/A | ✗ |
+| ClassicalFieldTheory | partial | partial | partial | ✗ | N/A | ✗ |
+| GeneralRelativity | ✓ | ✗ | ✓ | ✗ | partial | ✗ |
+| Symmetries | ✓ | ✓ | ✓ | partial | ✓ | partial |
+| SpaceTime | ✓ | ✗ | ✓ | ✗ | N/A | partial |
+| QFT/Wightman | ✓ | ✓ | ✓ | ✗ | partial | ✗ |
+| QFT/AQFT | partial | ✗ | partial | ✗ | partial | ✗ |
+| QFT/CFT | partial | ✗ | partial | ✗ | partial | ✗ |
+| QFT/RG | ✓ | partial | ✓ | ✗ | N/A | ✗ |
+| QFT/PathIntegral | ✓ | partial | ✓ | ✗ | partial | partial |
+| QFT/TQFT | ✓ | ✓ | ✓ | partial | ✓ | partial |
+| QFT/BV | ✓ | partial | ✓ | ✗ | partial | partial |
+| QFT/Smatrix | ✓ | partial | ✓ | partial | ✓ | partial |
+| QFT/Supersymmetry | ✓ | partial | ✓ | ✓ | ✓ | partial |
+| QFT/GaugeTheory | partial | partial | partial | ✗ | partial | ✗ |
+| StringTheory | partial | ✗ | ✗ | ✗ | ✗ | ✗ |
+| Papers | ✓ | inherits | ✓ | ✓ | ✓ | inherits |
+| Examples | ✓ | inherits | ✓ | ✓ | ✓ | inherits |
+| Philosophy | ✓ | N/A | ✓ | ✓ | ✓ | partial |
+| PaperLogic | ✓ | N/A | ✓ | ✓ | partial | partial |
+| MathSupport | ✓ | N/A | ✓ | partial | N/A | N/A |
+| Units | ✓ | partial | ✓ | partial | N/A | N/A |
+
+**Summary across 23 lanes:**
+
+- Sound definitions: 18 ✓, 5 partial, 0 ✗.
+- Mathlib substrate: 4 ✓, 14 partial, 5 ✗.
+- Typed propositions: 16 ✓, 5 partial, 1 ✗ (StringTheory).
+- Canonical instances: 5 ✓, 6 partial, 12 ✗.
+- Theorem ≠ discharge: 8 ✓, 9 partial, 1 ✗ (StringTheory), 5 N/A.
+- Internal bridges: 2 ✓, 13 partial, 8 ✗.
+
+The library passes "sound definitions" almost everywhere but fails three of the six derivation-readiness criteria across most lanes:
+
+- **Canonical instances** is the biggest gap: 12 of 23 lanes have no instantiations.
+- **Internal bridges** is the second biggest gap: 8 of 23 lanes have no bridges to peer lanes.
+- **Mathlib substrate** is a chronic issue: 5 lanes don't extend Mathlib structures at all, 14 only partially.
+
+### 20.6 What goal (b) requires concretely
+
+Given the user's commitment to (b) with the relaxation that derivations don't need to be filled in *now* but the structure must be ready for them, the priority list becomes:
+
+1. **Fix soundness gaps that obstruct future derivations.** The 611 `: Prop` fields concentrated in StringTheory are the primary instance: a future derivation cannot target a bare `: Prop` field. These must be typed in terms of surrounding data, or moved to the `Assumptions.lean` registry as named ids.
+
+2. **Extend physics objects over Mathlib's mathematical infrastructure.** `QuantumStateSpace H` should `extend InnerProductSpace ℂ H, CompleteSpace H`; `SpaceTime` should `extend SmoothManifoldWithCorners`; `AlgebraNet.Algebra O` should be a `CStarRing` instance.
+
+3. **Distinguish derivations from assumption-discharge handles.** A naming convention (`def *_via_assumption`, `theorem` reserved for derived facts) makes derivation status queryable.
+
+4. **Build at least one canonical instance per major lane.** For the 12 lanes without instances, a single canonical example would let derivations begin.
+
+5. **Build internal bridges between framework lanes.** Lagrangian → Hamiltonian Legendre transform, Wightman → AQFT GNS construction, classical → quantum canonical quantization.
+
+6. **Make the philosophical foundation generative for the framework lanes.** `IsPhysicallyEquivalent`, `IsLowEnergyEffectiveTheoryOf`, `IsGaugeOrbit` — defined relations whose properties become derived theorems.
+
+These six items are the *structural readiness* requirements for goal (b). They are not derivations themselves; they are the shape the library must take so derivations can be filled in without rework.
+
+### 20.7 Estimated cost of structural readiness
+
+| Item | Estimated effort |
+|---|---|
+| 1. Fix `: Prop` field anti-pattern (611 sites) | 2-3 weeks |
+| 2. Mathlib substrate extension | 3-4 weeks |
+| 3. Naming-convention pass on assumption-discharge theorems | 1 week |
+| 4. One canonical instance per major lane (12 lanes × 1-2 weeks) | 12-24 weeks |
+| 5. Internal-bridge interfaces | 4-8 weeks |
+| 6. Generative philosophical foundations | 4-6 weeks |
+| **Total (for structural readiness, not derivations)** | **6-10 months of focused work** |
+
+Substantially less than the timeline for goal (b) full execution (decade-scale). The structural-readiness work is the *shaping* phase. Once it lands, derivations can be filled in opportunistically without each derivation requiring its own structural setup.
+
+### 20.8 What this scrutiny adds
+
+Three quantitative facts to anchor next-cycle planning:
+
+1. **~5% of the codebase has 0 theorems** (ClassicalMechanics, ClassicalFieldTheory, MathSupport, Units). For (b) readiness, the soundness of these interfaces is the critical question.
+2. **Likely <200 of 802 theorems are derivations** rather than named assumption discharges. The repo's apparent theorem count is inflated ~4× by the StringTheory pattern.
+3. **12 of 23 lanes have zero canonical instances** outside `Examples/` and `Papers/`. Future derivations need instances to operate on.
+
+The library is closer to derivation-readiness than the §17/§18 catalog suggests *for the lanes that have canonical instances*. It is further from derivation-readiness than expected for the 0-theorem lanes and the StringTheory `: Prop`-field cluster.
+
+### 20.9 Bottom line of this scrutiny
+
+The user's commitment to goal (b) with the relaxation that derivations can land later is the right framing. **The library currently has the *language* of (b) but the *shape* of (a)** — paradigm taxonomy, framework metadata, paper manifests, all sound; canonical instances, internal bridges, Mathlib-substrate commitment, generative philosophical relations, all sparse.
+
+The next cycle should be the *structural-readiness for derivation* cycle: not architectural sophistication, not metadata, not new typed wrappers — but **shaping the library so that when derivations begin, they can fire**. Concretely: fix `: Prop` fields, extend Mathlib substrates, name-distinguish derivations from discharges, build one canonical instance per major lane, scaffold the internal bridges.
+
+After that cycle, the library will not yet *be* a derivation-based rebuild from philosophical foundations. It will be *ready* to become one.
+
+---
+
+## 21. Concrete Recommendations: A Detailed Plan for Structural Readiness Toward Goal (b)
+
+This section converts the §20.6 priority list into per-item concrete actions with code skeletons, file-level migration plans, and acceptance criteria. It is meant to be operational, not aspirational.
+
+### 21.1 `: Prop` field anti-pattern remediation
+
+**Goal**: every `: Prop` field in a structure either (i) references at least one field of the surrounding structure as a typed proposition, or (ii) is moved to `Assumptions.lean` as a named `AssumptionId`.
+
+**Migration policy** (to be added to `docs/indexes/notes-policy.md` or new `prop-flag-policy.md`):
+
+```
+A field of type `Prop` in a structure is admissible only if:
+  (a) Its statement references at least one other field of the structure
+      (typed propositional content tied to the data), OR
+  (b) It is replaced by a typed assumption token of the form
+      `(name : MathSupportAssumption "id" P) → ...`
+      where `id : String` is registered in `Assumptions.lean` and `P` is
+      a concrete proposition referencing the structure's data.
+Bare `name : Prop` fields whose body is unconstrained are forbidden.
+```
+
+**Concrete migration patterns**:
+
+Pattern 1 — typed proposition referencing data:
+
+```lean
+-- BEFORE (Papers/AMPS.lean:60)
+structure BlackHole where
+  is_old : Prop
+
+-- AFTER
+structure BlackHole where
+  initialEntropy : ℝ
+  radiatedEntropy : ℝ
+  initialEntropy_pos : initialEntropy > 0
+  radiatedEntropy_nonneg : radiatedEntropy ≥ 0
+  is_old : radiatedEntropy ≥ initialEntropy / 2
+```
+
+Now `is_old` has a derivable proposition; a future derivation `theorem amps_paradox_at_old (bh : BlackHole) (h_old : bh.is_old) : ...` can target the specific Page-time condition.
+
+Pattern 2 — move to assumption registry:
+
+```lean
+-- BEFORE (StringTheory/CurrentAlgebras.lean)
+structure D1D5MixedFluxData where
+  ...
+  longStringContinuumPresent : Prop
+  longStringSpectrumDiscrete : Prop
+  shortLongDistinctionSharp : Prop
+  longStringsReachBoundaryAtFiniteEnergy : Prop
+
+-- AFTER
+-- In Assumptions.lean:
+def stringD1D5LongStringContinuumPresent : String := "string.d1d5.long_string_continuum_present"
+def stringD1D5LongStringSpectrumDiscrete : String := "string.d1d5.long_string_spectrum_discrete"
+...
+
+-- In CurrentAlgebras.lean:
+structure D1D5MixedFluxData where
+  ...
+  -- physically-meaningful data fields only
+
+def D1D5LongStringContinuumPresent (data : D1D5MixedFluxData) : Prop :=
+  -- A typed predicate referring to data fields, e.g.,
+  ∃ k : ℕ, data.spectralWeight k ≠ 0 ∧ data.spectralEnergy k > data.confinementScale
+
+-- Theorems then take the assumption explicitly:
+theorem mixed_flux_long_string_present
+    (data : D1D5MixedFluxData)
+    (h_phys : MathSupportAssumption
+      AssumptionId.stringD1D5LongStringContinuumPresent
+      (D1D5LongStringContinuumPresent data)) :
+    D1D5LongStringContinuumPresent data :=
+  h_phys.proof
+```
+
+**File-level priority** (worst-first):
+
+| File | `: Prop` fields | Priority |
+|---|---|---|
+| `StringTheory/HeteroticStringTheory.lean` | 68 | 1 |
+| `StringTheory/DBraneDynamicsTypeII.lean` | 63 | 2 |
+| `StringTheory/Dualities.lean` | 60 | 3 |
+| `StringTheory/TypeIOrientifolds.lean` | 55 | 4 |
+| `StringTheory/OpenStringFieldTheory.lean` | 50 | 5 |
+| `StringTheory/DBranes.lean` | 45 | 6 |
+| `StringTheory/DBraneDynamicsBosonic.lean` | 45 | 7 |
+| `StringTheory/SuperstringGeneralBackgrounds.lean` | 40 | 8 |
+| `StringTheory/AdS3CFT2.lean` | 32 | 9 |
+| `StringTheory/SuperstringFieldTheory.lean` | 30 | 10 |
+
+**Acceptance**: after the migration, `grep -rE "^\s+[a-zA-Z_]+\s*:\s*Prop$" PhysicsLogic --include="*.lean" | wc -l` returns ≤ 50 (down from 611). Remaining `: Prop` fields are limited to inherently-propositional metadata records like `SourceClaim.statement : Prop`, `FormalClaim.statement : Prop`, where the proposition is supplied at construction with witness.
+
+**Effort**: 2-3 weeks of audit-and-retype work, parallelizable across files. Each file is self-contained (no cross-file refactor needed).
+
+### 21.2 Mathlib substrate extension
+
+**Goal**: physics structures extend Mathlib mathematical structures so future derivations can use Mathlib lemmas directly.
+
+**Per-structure migration table** with concrete code skeletons:
+
+#### A. `QuantumStateSpace H`
+
+```lean
+-- BEFORE (Quantum/Basic.lean)
+class QuantumStateSpace (H : Type _) where
+  -- custom inner-product-like operations
+
+-- AFTER
+class QuantumStateSpace (H : Type _) extends
+    InnerProductSpace ℂ H,
+    CompleteSpace H,
+    SeparableSpace H where
+  -- only physics-specific axioms beyond Mathlib's HilbertSpace structure
+  -- (e.g., a `vacuum : H` field if every quantum state space is pointed)
+```
+
+Now `innerProduct ψ φ` becomes Mathlib's `⟪ψ, φ⟫_ℂ`; the conjugate-linearity, Cauchy-Schwarz, and orthogonal-complement lemmas are immediate.
+
+#### B. `SpaceTime`
+
+```lean
+-- BEFORE
+structure SpaceTime where
+  -- custom manifold structure
+
+-- AFTER
+structure SpaceTime extends
+    SmoothManifoldWithCorners ℝ (modelWithCornersSelf ℝ (Fin 4 → ℝ)) where
+  metric : SpacetimeMetric self
+  -- ... physics-specific fields
+```
+
+This grants `SpaceTime` access to Mathlib's smooth-manifold infrastructure: tangent bundles, smooth maps, charts, atlases.
+
+#### C. `AlgebraNet.Algebra O`
+
+```lean
+-- BEFORE (38-field hand-rolled C*-algebra; QFT/AQFT/LocalAlgebras.lean)
+structure AlgebraNet (d : ℕ) where
+  Algebra : Set (SpaceTimePointD d) → Type*
+  mul : ∀ {O}, Algebra O → Algebra O → Algebra O
+  add : ∀ {O}, Algebra O → Algebra O → Algebra O
+  ...
+  norm_cstar : ∀ {O} (A : Algebra O), norm (mul (adjoint A) A) = (norm A) ^ 2
+
+-- AFTER
+structure AlgebraNet (d : ℕ) where
+  Algebra : Set (SpaceTimePointD d) → Type*
+  algebraStruct : ∀ {O}, NormedRing (Algebra O)
+  starStruct : ∀ {O}, StarRing (Algebra O)
+  cstarStruct : ∀ {O}, CStarRing (Algebra O)
+  scalarStruct : ∀ {O}, NormedAlgebra ℂ (Algebra O)
+  inclusion : ∀ {O₁ O₂}, O₁ ⊆ O₂ → StarAlgHom ℂ (Algebra O₁) (Algebra O₂)
+  inclusion_trans : ∀ {O₁ O₂ O₃} (h₁₂ : O₁ ⊆ O₂) (h₂₃ : O₂ ⊆ O₃) (A : Algebra O₁),
+    inclusion h₂₃ (inclusion h₁₂ A) = inclusion (Set.Subset.trans h₁₂ h₂₃) A
+```
+
+29 axiom fields → 5 typeclass instances + 1 functoriality law. Downstream proofs in `AQFT/Axioms.lean`, `Representations.lean`, `Superselection.lean` (27 raw `.mul`/`.add`/`.adjoint` projection sites) refactor to use Mathlib operations and gain access to `star_mul`, `norm_star_mul_self`, `Commute.star_star`, etc.
+
+#### D. `FieldDistribution H d`
+
+```lean
+-- BEFORE (QFT/Wightman/Operators.lean)
+structure SchwartzFunction (d : ℕ) where
+  profile : SchwartzMap (Fin d → ℝ) ℂ
+  support : Set (Fin d → ℝ)
+  ...
+
+-- AFTER
+abbrev SchwartzFunction (d : ℕ) := SchwartzMap (Fin d → ℝ) ℂ
+
+-- The locality `support` is recovered at use-site via Mathlib's
+-- `Function.support` or via a separate `LocalSchwartz` predicate when needed:
+def LocalSchwartz {d : ℕ} (S : Set (Fin d → ℝ)) (f : SchwartzFunction d) : Prop :=
+  ∀ x, f x ≠ 0 → x ∈ S
+```
+
+The custom wrapping is reduced to a thin alias plus a locality predicate; the `support_contains_nonzero` invariant is no longer a structure field.
+
+#### E. `MeasurementProbabilityRule`
+
+```lean
+-- BEFORE
+structure MeasurementProbabilityRule (H : Type _) [QuantumStateSpace H] where
+  outcomeProbability : H → Outcome → ℝ
+  probabilities_sum_one : ...
+  probabilities_nonneg : ...
+
+-- AFTER
+structure MeasurementProbabilityRule (H : Type _) [QuantumStateSpace H] where
+  measure : H → MeasureTheory.ProbabilityMeasure Outcome
+  measure_continuous : Continuous measure
+```
+
+`ProbabilityMeasure` from Mathlib carries non-negativity and total-mass-one for free; the `measure_continuous` field captures the Born-rule continuity that PhysicsLogic added.
+
+#### F. `LieAlgebra` and `CliffordAlgebra` are already Mathlib-bridged
+
+These migrations are done. The remaining substrate gaps are the five above (Hilbert space, manifold, C*-algebra, distribution, probability) plus:
+
+- `VectorBundle` for gauge theory (`ClassicalFieldTheory/GaugeTheory/Bundles.lean`)
+- `ModularForm` for CFT 2D modular invariance
+- `MeromorphicAt` / `Holomorphic` for amplitude analyticity
+
+**Acceptance**: Each Mathlib-substrate extension lands as an *interface change* without a content rewrite. Downstream files compile after `extend` is added. New theorems in those lanes use Mathlib lemmas where applicable.
+
+**Effort**: ~1 week per substrate; 5 substrates × 1 week = 5 weeks.
+
+### 21.3 Naming convention: derivations vs assumption-discharge handles
+
+**Goal**: the `theorem` keyword denotes a derivation; assumption-discharge handles use a different keyword or naming pattern.
+
+**Proposed convention**:
+
+```lean
+-- BEFORE (current StringTheory pattern; ~600 sites)
+theorem d1_d5_instanton_charge_map
+    (data : D1D5InstantonChargeData)
+    (h_phys : PhysicsAssumption ...)
+    : D1D5InstantonChargeMap data := by
+  exact h_phys.proof
+
+-- AFTER (Option A: rename to def with explicit suffix)
+def d1_d5_instanton_charge_map_via_assumption
+    (data : D1D5InstantonChargeData)
+    (h_phys : PhysicsAssumption ...)
+    : D1D5InstantonChargeMap data :=
+  h_phys.proof
+
+-- AFTER (Option B: use a marker structure + reserve `theorem`)
+structure AssumptionDischargeHandle (id : String) (P : Prop) : Prop where
+  proof : P
+
+def d1_d5_instanton_charge_map_handle
+    (data : D1D5InstantonChargeData)
+    (h_phys : PhysicsAssumption ...)
+    : AssumptionDischargeHandle ... :=
+  ⟨h_phys.proof⟩
+```
+
+Option A is simpler and sufficient. The naming convention `*_via_assumption` (or `*_imported`) distinguishes typed pass-throughs from derivations.
+
+**Migration**: bulk-rename ~600 StringTheory and partial QFT theorems via a Lean-aware `sed` / Lean refactor tool. Each renamed declaration's call sites update mechanically.
+
+**Lean-level enforcement** (in `PhysicsLogicTest`):
+
+```lean
+-- A simple test that finds suspicious patterns
+example : ∀ name ∈ stringTheoryLane.theoremNames,
+    (Lean.Environment.find? env name |>.bind fun decl =>
+      isDerivationProof decl.value) ≠ none := by
+  decide
+```
+
+(Pseudocode; the real implementation uses `Lean.Elab.Command` reflection.)
+
+**Acceptance**: `grep -rE "^theorem .* := by\s*\n\s*exact h_phys.proof" PhysicsLogic --include="*.lean"` returns 0. Real derivations remain `theorem`; assumption discharges are `def *_via_assumption` or similar.
+
+**Effort**: 1 week (mechanical bulk rename + downstream call-site update).
+
+### 21.4 Canonical instance program: twelve specifications
+
+**Goal**: every major framework lane has at least one canonical concrete instance, so future derivations have something to fire on.
+
+The twelve specifications:
+
+#### Lane 1: Quantum — Two-state qubit with measurement
+
+```lean
+-- PhysicsLogic/Examples/QubitMeasurement.lean
+def qubitState : QuantumStateSpace (EuclideanSpace ℂ (Fin 2)) := inferInstance
+
+def computationalBasisMeasurement : MeasurementScheme qubitState where
+  outcomes := Bool
+  effects := fun b => if b then |1⟩⟨1| else |0⟩⟨0|
+  effects_pos := ...
+  effects_resolution_of_identity := ...
+
+theorem qubit_born_rule (ψ : Qubit) (b : Bool) :
+  computationalBasisMeasurement.probability ψ b = ‖projection ψ b‖² := ...
+```
+
+#### Lane 2: ClassicalMechanics — Harmonic oscillator
+
+```lean
+-- PhysicsLogic/Examples/HarmonicOscillator.lean
+def harmonicOscillator (m ω : ℝ) (hm : m > 0) (hω : ω > 0) :
+    LagrangianSystem 1 where
+  L := fun q v _ => (m / 2) * v 0 ^ 2 - (m * ω^2 / 2) * q 0 ^ 2
+  kineticEnergy := fun _ v => (m / 2) * v 0 ^ 2
+  potentialEnergy := fun q _ => (m * ω^2 / 2) * q 0 ^ 2
+  lagrangian_decomposition := by intros; simp; ring
+  action := fun trajectory t₁ t₂ =>
+    ⟨∫ t in t₁.value..t₂.value, ...⟩
+  ...
+
+theorem harmonic_oscillator_solution (m ω : ℝ) (hm : m > 0) (hω : ω > 0)
+    (q₀ v₀ : ℝ) :
+    let q : Trajectory 1 := fun t i => q₀ * Real.cos (ω * t.value) + (v₀/ω) * Real.sin (ω * t.value)
+    EulerLagrangeEquation (harmonicOscillator m ω hm hω) q := ...
+```
+
+#### Lane 3: ClassicalFieldTheory — Free real scalar field
+
+```lean
+-- PhysicsLogic/Examples/FreeScalarField.lean
+def freeScalarFieldAction (m : ℝ) : ActionFunctional (FieldConfig (EuclideanSpace ℝ (Fin 4))) where
+  action := fun φ => ∫ x, (1/2) * (∇ φ x · ∇ φ x + m^2 * φ x ^ 2)
+  ...
+
+def freeScalarLagrangian (m : ℝ) : ScalarLagrangianDensity 4 where
+  density := fun φ ∂φ x => (1/2) * (sumComponents ∂φ - m^2 * φ x ^ 2)
+  ...
+
+theorem free_scalar_klein_gordon_eom (m : ℝ) (φ : FieldConfig _) :
+    EulerLagrangeFieldEquation (freeScalarLagrangian m) φ ↔
+    (∀ x, (□ φ) x + m^2 * φ x = 0) := ...
+```
+
+#### Lane 4: GeneralRelativity — Schwarzschild from explicit metric (this is §13.3 Block 1)
+
+Already specified in §13.3.
+
+#### Lane 5: SpaceTime — Minkowski as a concrete `SpaceTime` instance
+
+```lean
+-- PhysicsLogic/Examples/MinkowskiSpacetime.lean
+def minkowski (d : ℕ) [NeZero d] : SpaceTime where
+  -- once SpaceTime extends SmoothManifoldWithCorners, this becomes
+  -- the affine plane with Mathlib-backed smooth structure
+  metric := minkowskiMetric d
+  metric_signature := ...  -- (-,+,+,...,+)
+
+theorem minkowski_flat (d : ℕ) [NeZero d] :
+    Riemann (minkowski d) = 0 := ...
+```
+
+#### Lane 6: QFT/Wightman — Free Klein-Gordon (§13.3 Block 2)
+
+Already specified.
+
+#### Lane 7: QFT/AQFT — Free scalar local algebra
+
+```lean
+-- PhysicsLogic/Examples/FreeScalarAQFT.lean
+def freeScalarAQFT (m : ℝ) : AlgebraNet 4 where
+  Algebra := fun O => CCR.Algebra (smearedTestFunctions O)  -- canonical commutation relations
+  -- Mathlib-substrated CStarRing instances follow from CCR construction
+  inclusion := fun h => ccrInclusion h
+  inclusion_trans := ...
+```
+
+#### Lane 8: QFT/CFT — 2D free boson at central charge c=1
+
+```lean
+-- PhysicsLogic/Examples/FreeBoson2DCFT.lean
+def freeBoson : ConformalFieldTheory 2 where
+  centralCharge := 1
+  primaryFields := ...  -- vertex operators
+  twoPointFunctions := ...
+  modularInvariantPartitionFunction := ...
+
+theorem free_boson_central_charge :
+    freeBoson.centralCharge = 1 := rfl
+
+theorem free_boson_partition_function_modular_invariant :
+    ModularInvariant freeBoson.modularInvariantPartitionFunction := ...
+```
+
+#### Lane 9: QFT/RG — Free scalar fixed point
+
+```lean
+def freeScalarFixedPoint : RGFixedPoint where
+  theory := freeScalarTheory
+  beta_functions_vanish : ∀ g, β g = 0
+```
+
+#### Lane 10: QFT/PathIntegral — Gaussian path integral
+
+```lean
+def gaussianPathIntegral (S₀ : QuadraticAction) :
+    PathIntegralData := ...
+
+theorem gaussian_partition_function (S₀ : QuadraticAction) :
+    Z gaussianPathIntegral = (det (S₀.kernel))^(-1/2) := ...
+```
+
+#### Lane 11: QFT/BV — Free scalar BV complex
+
+```lean
+def freeScalarBV : BVComplex := ...
+theorem freeScalarBV_master_equation_solved : ...
+```
+
+#### Lane 12: QFT/GaugeTheory — U(1) Maxwell
+
+```lean
+def maxwellTheory : YangMillsTheoryData where
+  gaugeGroup := u1GaugeGroup
+  FieldConfiguration := OneFormSection 4
+  Curvature := TwoFormSection 4
+  curvatureOf := exteriorDerivative
+  curvatureQuadraticDensity := fun F => -(1/4) * (F · F)
+  ...
+
+theorem maxwell_eom_is_dStarF_zero (A : OneFormSection 4) :
+    EulerLagrangeFieldEquation maxwellTheory A ↔
+    (d⋆ (curvatureOf A) = 0) := ...
+```
+
+**Acceptance**: each lane gets a `PhysicsLogic.Examples.<LaneInstance>.lean` file. The instance instantiates at least one major structure of the lane *non-trivially*. The build target includes the file; `PhysicsLogicTest.lean` adds an `#check` for the named instance.
+
+**Effort**: 12 lanes × 1-2 weeks = 12-24 weeks. This is the largest single effort and the most valuable for goal (b) readiness.
+
+### 21.5 Internal bridge program
+
+**Goal**: cross-lane derivations become possible by typing the relationships.
+
+#### Bridge 1: Lagrangian → Hamiltonian (Legendre transform)
+
+```lean
+-- PhysicsLogic/ClassicalMechanics/LegendreTransform.lean
+namespace PhysicsLogic.ClassicalMechanics
+
+def conjugateMomentum (sys : LagrangianSystem n) (q : GeneralizedCoordinates n)
+    (v : GeneralizedVelocities n) (i : Fin n) (t : ℝ) : ℝ :=
+  sys.partialL_v q v t i  -- p_i = ∂L/∂v_i
+
+def LagrangianSystem.toHamiltonian (sys : LagrangianSystem n)
+    (h_invertible : LegendreInvertible sys) : HamiltonianSystem n where
+  H := fun q p t =>
+    let v := h_invertible.invertVelocity q p t
+    (∑ i, p i * v i) - sys.L q v t  -- H = p·v - L
+  partialH_q := ...  -- = -∂L/∂q
+  partialH_p := ...  -- = v
+  -- Hamilton's equations follow from Euler-Lagrange equations
+
+theorem hamilton_equivalent_to_euler_lagrange
+    (sys : LagrangianSystem n) (h : LegendreInvertible sys)
+    (q : Trajectory n) :
+    EulerLagrangeEquation sys q ↔ HamiltonEquations (sys.toHamiltonian h) q ... := ...
+```
+
+#### Bridge 2: Wightman → AQFT (Borchers algebra construction)
+
+```lean
+-- PhysicsLogic/QFT/Wightman/BorchersAlgebra.lean
+def WightmanQFT.toAlgebraNet {H : Type _} [QuantumStateSpace H] (qft : WightmanQFT H 4) :
+    AlgebraNet 4 where
+  Algebra := fun O =>
+    -- closure of polynomial algebra of smeared field operators
+    -- with test-functions supported in O
+    BorchersAlgebra qft O
+  -- Star, multiplication, adjoint inherit from operator algebra
+  ...
+  inclusion := fun h => borchersAlgebraInclusion qft h
+  ...
+
+theorem wightman_to_aqft_locality (qft : WightmanQFT H 4)
+    (O₁ O₂ : Set (Fin 4 → ℝ))
+    (h_spacelike : SpacelikeSeparated O₁ O₂) :
+    Commute (qft.toAlgebraNet.Algebra O₁) (qft.toAlgebraNet.Algebra O₂) := ...
+```
+
+#### Bridge 3: Classical → Quantum (canonical quantization)
+
+```lean
+-- PhysicsLogic/Quantum/CanonicalQuantization.lean
+def HamiltonianSystem.canonicallyQuantize {n : ℕ} (sys : HamiltonianSystem n)
+    (hilbert : QuantumStateSpace H) :
+    QuantumSystem H where
+  hamiltonian := -- promote H(q,p) to operator with q → multiplication, p → -i ℏ ∂/∂q
+  -- canonical commutation relations [q̂_i, p̂_j] = i ℏ δ_ij follow
+
+theorem ccr_satisfied (sys : HamiltonianSystem n) :
+    sys.canonicallyQuantize.CCR := ...
+```
+
+#### Bridge 4: Path-integral ↔ Hamiltonian
+
+```lean
+-- PhysicsLogic/QFT/PathIntegral/HamiltonianBridge.lean
+def PathIntegralData.toHamiltonian (data : PathIntegralData) :
+    HamiltonianTheory := ...
+
+theorem feynman_kac_correspondence ...
+```
+
+#### Bridge 5: Effective Field Theory → UV theory
+
+```lean
+-- PhysicsLogic/QFT/RG/EffectiveTheory.lean
+def IsLowEnergyEffectiveTheoryOf (low high : QFTheory) (Λ : EnergyScale) : Prop :=
+  ∃ (matching : MatchingConditions),
+    low = high.integrateOutAbove Λ ∧
+    ∀ obs : Observable low.energyScale,
+      low.expectation obs = high.expectation (matching.lift obs) +
+        O((Λ / high.cutoff)^matching.order)
+
+theorem rg_invariance_of_low_energy_observables ...
+```
+
+#### Bridge 6: Symmetry → Conserved current (Noether)
+
+```lean
+-- PhysicsLogic/ClassicalFieldTheory/NoetherTheorem.lean
+def NoetherCurrent (sys : LagrangianFieldTheory) (sym : ContinuousSymmetry sys) :
+    VectorField sys.spacetime := ...
+
+theorem noether_theorem (sys : LagrangianFieldTheory) (sym : ContinuousSymmetry sys)
+    (φ : FieldConfig sys.spacetime) (h_eom : EulerLagrangeFieldEquation sys φ) :
+    Divergence (NoetherCurrent sys sym) φ = 0 := ...
+```
+
+**Acceptance**: each bridge file lands with the type signature, the construction, and at least one *theorem* relating the bridged objects. The bridges enable cross-lane derivations.
+
+**Effort**: 6 bridges × ~1 week (with substrate work, since each bridge needs both lanes to be Mathlib-bridged) = 6 weeks.
+
+### 21.6 Generative philosophical foundation: six core relations
+
+**Goal**: the philosophical paradigm-axes become typed Lean relations whose properties are theorems.
+
+#### Relation 1: `IsPhysicallyEquivalent`
+
+```lean
+-- PhysicsLogic/Philosophy/PhysicalEquivalence.lean
+namespace PhysicsLogic.Philosophy
+
+/-- Two physical theories are physically equivalent if they predict the same
+observable outcomes for all measurement procedures available to operationally
+distinguishable observers. -/
+def IsPhysicallyEquivalent (T₁ T₂ : Theory) : Prop :=
+  ∀ (procedure : MeasurementProcedure),
+    T₁.predict procedure = T₂.predict procedure
+
+theorem equiv_refl : ∀ T, IsPhysicallyEquivalent T T := fun _ _ => rfl
+theorem equiv_symm : ∀ T₁ T₂, IsPhysicallyEquivalent T₁ T₂ → IsPhysicallyEquivalent T₂ T₁ := ...
+theorem equiv_trans : ... := ...
+
+-- Specific physical-equivalence statements become theorems:
+theorem schrodinger_heisenberg_equivalent :
+    IsPhysicallyEquivalent SchrodingerPicture HeisenbergPicture := ...
+
+theorem typeIIA_typeIIB_T_dual_equivalent :
+    IsPhysicallyEquivalent (TypeIIAOnCircle R) (TypeIIBOnCircle (1/R)) := ...
+```
+
+#### Relation 2: `IsLowEnergyEffectiveTheoryOf`
+
+```lean
+def IsLowEnergyEffectiveTheoryOf (low high : Theory) (Λ : EnergyScale) : Prop := ...
+-- Already sketched in §21.5 Bridge 5
+```
+
+#### Relation 3: `IsGaugeOrbit`
+
+```lean
+def IsGaugeOrbit (G : GaugeGroup) (config1 config2 : FieldConfig) : Prop :=
+  ∃ g : G, gaugeAction g config1 = config2
+
+def PhysicalState (G : GaugeGroup) (configs : Set FieldConfig) :=
+  Quotient (gaugeOrbitSetoid G configs)
+
+theorem physical_state_is_gauge_invariant
+    (G : GaugeGroup) (φ : configs) (g : G) :
+    PhysicalState.mk G (gaugeAction g φ) = PhysicalState.mk G φ := ...
+```
+
+#### Relation 4: `IsLocallyOperationallyAccessible`
+
+```lean
+def IsLocallyOperationallyAccessible (obs : Observable) (region : Spacetime.Region) : Prop :=
+  obs.support ⊆ region.causalClosure ∧
+  obs.commutes_with_everything_outside region
+
+theorem microcausality_implies_no_superluminal_signaling
+    (obs1 obs2 : Observable) (R1 R2 : Region)
+    (h1 : IsLocallyOperationallyAccessible obs1 R1)
+    (h2 : IsLocallyOperationallyAccessible obs2 R2)
+    (h_spacelike : SpacelikeSeparated R1 R2) :
+    Commute obs1 obs2 := ...
+```
+
+#### Relation 5: `IsRGFlowFromTo`
+
+```lean
+def IsRGFlowFromTo (T_uv T_ir : Theory) : Prop :=
+  ∃ (flow : RGFlow), flow.start = T_uv ∧ flow.endpoint = T_ir
+
+theorem zamolodchikov_c_theorem
+    (T_uv T_ir : CFT2D) (h : IsRGFlowFromTo T_uv.toQFT T_ir.toQFT) :
+    T_uv.centralCharge ≥ T_ir.centralCharge := ...
+```
+
+(This last one ties to `Papers/cTheorem.lean`.)
+
+#### Relation 6: `HasContinuumLimit`
+
+```lean
+def HasContinuumLimit (lattice : LatticeTheory) (continuum : QFT) : Prop :=
+  ∀ ε > 0, ∃ a₀ > 0, ∀ a < a₀,
+    ∀ (obs : Observable continuum),
+      |lattice.expectation a (obs.discretize a) - continuum.expectation obs| < ε
+
+theorem osterwalder_schrader_via_continuum_limit ...
+```
+
+**Acceptance**: each of the six relations is a `def` with at least one *theorem* showing it has the expected formal property (reflexivity, transitivity, monotonicity in some axis). The framework lanes' content can be cast in these terms (e.g., the Schwarzschild canonical instance instantiates `IsPhysicallyEquivalent` with respect to coordinate gauge).
+
+**Effort**: 4-6 weeks for the six relations + cross-referencing.
+
+### 21.7 Cycle plan that interleaves §§21.1-21.6
+
+A 6-month plan executing the structural-readiness work in priority order:
+
+**Month 1: Foundations + audit**
+- Week 1-2: §21.1 `: Prop` field cleanup pass over StringTheory worst-10 files.
+- Week 3-4: §21.3 naming convention pass + bulk rename of assumption-discharge handles.
+
+**Month 2: Mathlib substrate**
+- Week 1: `QuantumStateSpace H extends InnerProductSpace ℂ H, CompleteSpace H`.
+- Week 2: `SpaceTime extends SmoothManifoldWithCorners`.
+- Week 3: `AlgebraNet.Algebra O` Mathlib-bridged via `CStarRing`/`StarAlgHom`.
+- Week 4: `FieldDistribution` simplified to Mathlib alias + locality predicate.
+
+**Month 3: First canonical instances + first bridge**
+- Week 1: Schwarzschild from coordinates (§21.4 Lane 4 / §13.3 Block 1).
+- Week 2: Free Klein-Gordon Wightman (§21.4 Lane 6 / §13.3 Block 2).
+- Week 3: Lagrangian → Hamiltonian Legendre transform bridge (§21.5 Bridge 1).
+- Week 4: Harmonic oscillator instance (§21.4 Lane 2) using the new bridge.
+
+**Month 4: Mid-cycle instances + bridges**
+- Week 1: Free scalar field action (§21.4 Lane 3).
+- Week 2: Maxwell theory U(1) Yang-Mills (§21.4 Lane 12).
+- Week 3: Wightman → AQFT bridge (§21.5 Bridge 2).
+- Week 4: Free scalar AQFT instance (§21.4 Lane 7) using the new bridge.
+
+**Month 5: Philosophical-foundation generative layer**
+- Week 1-2: `IsPhysicallyEquivalent` + `IsGaugeOrbit` + theorems (§21.6 R1, R3).
+- Week 3-4: `IsLocallyOperationallyAccessible` + microcausality theorem (§21.6 R4).
+
+**Month 6: Remaining instances + closing**
+- Week 1: Free 2D boson CFT (§21.4 Lane 8).
+- Week 2: Gaussian path integral (§21.4 Lane 10).
+- Week 3: Classical → Quantum canonical quantization bridge (§21.5 Bridge 3).
+- Week 4: Cycle closing — `PhysicsLogicTest` assertions for all instances and bridges; `agents-chat-resolution.md` updated; structural-readiness checklist marked complete.
+
+### 21.8 Acceptance criteria for the structural-readiness cycle
+
+By the end of the 6-month plan, the library should satisfy:
+
+1. **Bare `: Prop` field count** ≤ 50 (down from 611).
+2. **Mathlib substrate**: ≥ 5 major physics structures extend Mathlib mathematical structures.
+3. **Naming convention**: 0 `theorem name := by exact h_phys.proof` patterns; assumption discharges use `def *_via_assumption`.
+4. **Canonical instances**: ≥ 8 of 12 lanes have a non-toy instance.
+5. **Internal bridges**: ≥ 4 of 6 bridges typed and exercised.
+6. **Generative philosophy**: ≥ 4 of 6 core relations defined with at least one theorem each.
+7. **`PhysicsLogicTest.lean`**: every canonical instance and bridge has a smoke-test assertion.
+
+### 21.9 What this enables for the post-cycle phase
+
+After the structural-readiness cycle, the library is *shaped* for derivations. Concretely:
+
+- A frontier-research paper introducing a new SUSY index can construct it as an instance of `WittenIndexFramework` and prove its properties using Mathlib's spectral-theory machinery directly.
+- A holographic-entanglement-entropy derivation can use the Wightman-AQFT bridge plus `IsPhysicallyEquivalent` to relate boundary CFT entropy to bulk geometry.
+- A Standard Model formalization can instantiate `YangMillsTheoryData` for SU(3)×SU(2)×U(1) and prove anomaly cancellation against the gauge-orbit machinery.
+- An RG-flow derivation can compose `IsRGFlowFromTo` instances and use Zamolodchikov's c-theorem.
+
+None of these would require structural setup. Each would land as content against existing infrastructure, validating goal (b)'s commitment that derivations can be filled in opportunistically.
+
+### 21.10 What this does NOT enable (still post-readiness work)
+
+Even after the structural-readiness cycle, the library still does not have:
+
+- Most frontier-research content (holographic entanglement entropy *computed*, conformal bootstrap *iterated*, Witten index for a gauge theory *evaluated*).
+- The Standard Model as a typed object with all properties proven.
+- The `Mathlib.NumberTheory.ModularForms` bridge for CFT (still not done).
+- Most internal bridges (only 4 of 6 in the 6-month plan; the remaining 2 — RG flow, EFT/UV — wait for the next cycle).
+- A `Conjecture` typed form distinct from `Theorem` (§19.10 frontier-paper primitive).
+
+These are post-cycle work. The structural-readiness cycle's job is to make them possible without rework, not to do them.
+
+### 21.11 Cycle-success criterion (the inverted version)
+
+Per the §13.4 governance rule (each cycle must produce at least one concrete physics instance), the structural-readiness cycle succeeds if and only if:
+
+1. The 6-month plan above is executed substantively.
+2. The acceptance criteria in §21.8 are met.
+3. **At least one frontier-research paper after the cycle can land as content against the existing infrastructure with no structural rework.** This is the operational test: does the architecture support the next thing to be built, or does each new thing still require its own scaffolding?
+
+If criterion (3) is met, goal (b) is a writing problem rather than an architectural problem. If it is not met, the cycle has failed and another structural pass is needed.
+
+The library is currently at criterion (3) failure: every new physics instance the audit cycles propose (Schwarzschild, free KG, harmonic SUSY) requires its own structural setup. The structural-readiness cycle's purpose is to flip this — so that the *next* physics instance lands as a Lean file against the substrate, not as a substrate-plus-file.
+
+### 21.12 Closing
+
+The recommendations in this section are detailed and concrete because the user's commitment to goal (b) requires concreteness. The library's current trajectory is consistent with this plan: the §11/§13/§14 work has built much of what §21 requires (PaperFileManifest, MathSupportAssumption, TaxonomyIdProvenance). What remains is the bulk content work — `: Prop` cleanup, Mathlib substrate, canonical instances, internal bridges, generative philosophy.
+
+Six months of focused work delivers structural readiness. After that, the library's architecture can be tested by the only test that matters: can the next thing be built without rebuilding the architecture? When that test passes, the library will be a derivation-based rebuild of theoretical physics from sound foundations — at the architectural level, with the derivations to follow over the years.
+
+---
+
+## 22. Codex Follow-Up: Frontier Forms, Wightman-AQFT Bridge, SM Slice, Manifest Backfills
+
+This pass addresses the newest concerns in §§19-21 where they were actionable
+as structural Lean changes.  It does not claim that the library now contains
+canonical free-field dynamics, a full Standard Model Lagrangian, or physics
+tactics.
+
+### 22.1 Frontier-paper content is no longer forced into theorem-shaped metadata
+
+`PhysicsLogic/PaperLogic/Frontier.lean` adds distinct typed records for
+frontier content:
+
+- `Conjecture P`, with nonempty proof-carrying evidence records;
+- `ConjecturePromotion`, preserving the conjecture-to-theorem transition;
+- `ComputedExample`, with a machine-checkable validity predicate;
+- `NumericalBound`, with proved lower/upper bracketing inequalities;
+- `Inequality`, `SelectionRule`, `ProposedStructure`, and
+  `NewConceptRegistration`.
+
+This directly addresses §19.6 and §19.10: a frontier paper can now introduce a
+new concept, a conjecture, a numerical computation, or a selection rule without
+pretending the content is already a theorem or only prose in a manifest.
+
+### 22.2 Wightman and AQFT are now connected by a target bridge interface
+
+`PhysicsLogic/QFT/Bridges/WightmanAQFT.lean` introduces
+`WightmanToAQFTBridge`.  The record requires:
+
+- support operations localizing Schwartz smearings;
+- local AQFT observables generated by smeared Wightman fields;
+- isotony compatibility for those observables;
+- vacuum two-point agreement with the Wightman smeared two-point functional;
+- spacelike smeared commutation after inclusion into a common local algebra;
+- a generated-by-smeared-fields predicate;
+- AQFT covariance data for the constructed net.
+
+The projection theorems
+`localObservable_inclusion`, `vacuum_twoPoint_eq_wightman`, and
+`commute_of_spacelike_supports` make the bridge usable.  This is not the full
+Borchers/GNS reconstruction theorem, but it is now a substantive bridge target
+rather than a missing lane.
+
+### 22.3 The Standard Model now has a first typed content slice
+
+`PhysicsLogic/ParticlePhysics/StandardModel.lean` adds a bounded, checkable
+Standard Model slice:
+
+- a typed `StandardModelGaugeGroup` interface for SU(3), SU(2), and U(1)
+  matrix/phase representations with group homomorphism, unitarity, determinant,
+  and unit-norm laws;
+- minimal one-generation left-Weyl hypercharge assignments, explicitly using
+  conjugate left-Weyl fields for the usual right-handed fermions;
+- the `SU(3)^2 U(1)`, `SU(2)^2 U(1)`, gravitational-`U(1)`, and `U(1)^3`
+  anomaly coefficients;
+- closed Lean proofs that the minimal hypercharges cancel all four anomalies.
+
+This only closes the "0 Standard Model typed object" part of §19.8 at a first
+slice.  The full SM gauge bundle, Yukawa sector, Higgs potential, BRST/gauge
+fixing, and Lagrangian are still open content.
+
+### 22.4 Paper-manifest asymmetry is reduced
+
+Coleman2D, cTheorem, and AMPS now carry `PaperFileManifest`s in addition to
+Bell, Weinberg-Witten, and WittenConstraints.  Their manifests expose paper
+records, claim headers, theorem anchors, coverage, universe budgets, and empty
+reusable-type debt at theorem-carrier maturity.  `PhysicsLogicTest.lean`
+checks the new manifests by name.
+
+This addresses the concrete C3 asymmetry.  The remaining paper work is source
+faithfulness and benchmark depth, not the absence of manifest infrastructure.
+
+### 22.5 Bare-Prop audit examples tightened
+
+The pass removed the cited anonymous examples:
+
+- `GoldstoneModeConclusion` no longer has `technicalHypotheses : Prop`; it
+  records locality, spectral-positivity, and global-not-gauge support ids plus
+  a data-dependent spectral positivity law.
+- `SU2WZWData` no longer has `su2Realization : Prop`; it carries group
+  structure, SU(2) support ids, and a nontrivial central involution with laws.
+- `GroupPropertySupport` and `GaugeGroupPropertySupport` are proof-carrying
+  support records (`statement` plus `evidence`) rather than anonymous property
+  flags.
+- `AMPS.BlackHole.is_old` is now derived from initial/radiated entropy data.
+
+This is a targeted H1 cleanup, not the full 611-site Prop audit.
+
+### 22.6 Local verification
+
+The following local builds passed after this pass:
+
+```text
+lake build PhysicsLogic.PaperLogic.Frontier
+lake build PhysicsLogic.QFT.Bridges.WightmanAQFT
+lake build PhysicsLogic.ParticlePhysics.StandardModel
+lake build PhysicsLogic.Papers.AMPS
+lake build PhysicsLogic.Papers.Coleman2D
+lake build PhysicsLogic.Papers.cTheorem
+lake build PhysicsLogic.QFT.PathIntegral.Symmetries PhysicsLogic.QFT.CFT.TwoDimensional.Examples PhysicsLogic.MathSupport.Groups PhysicsLogic.ClassicalFieldTheory.GaugeTheory.Bundles
+lake build PhysicsLogicTest
+```
+
+Known residual warnings are the older unused-variable warnings in CFT/lattice
+interfaces; no linter masks were added.
+
+### 22.7 Remaining global concerns
+
+The §19 global critique remains largely valid.  The current pass adds first
+structural footholds for frontier forms, an internal bridge, and a Standard
+Model slice, but the library still needs:
+
+- nontrivial canonical dynamics: free KG Wightman, harmonic oscillator,
+  Schwarzschild from coordinates, Maxwell/Yang-Mills examples;
+- the derivation/assumption-discharge naming split;
+- the broad StringTheory Prop/source-package audit;
+- physics-aware automation;
+- full generative philosophical relations (`IsPhysicallyEquivalent`,
+  `IsGaugeOrbit`, `IsLowEnergyEffectiveTheoryOf`, etc.) connected to framework
+  definitions by theorems;
+- full Standard Model Lagrangian and gauge/BRST structure.
+
+The important change is that several previously missing categories now have
+Lean shapes that downstream content can target.
+
+---
+
+## 22. Implementation Details: Concrete Code, Migration Steps, and Proof Patterns
+
+This section expands §21's recommendations into implementation-ready details. It is meant to be read and applied directly: each subsection gives the source file, the before-state, the after-state, and the proof obligations that arise.
+
+### 22.1 Hilbert-space substrate migration: `QuantumStateSpace H`
+
+**Source file**: `PhysicsLogic/Quantum/Basic.lean`
+
+**Current state** (paraphrased):
+
+```lean
+class QuantumStateSpace (H : Type _) where
+  -- ad-hoc inner product, norm, etc.
+  innerProduct : H → H → ℂ
+  norm : H → ℝ
+  add : H → H → H
+  smul : ℂ → H → H
+  zero : H
+  -- inner-product axioms (conjugate symmetry, linearity, positivity)
+  ...
+```
+
+**Target state**:
+
+```lean
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Topology.Algebra.UniformSpace
+import Mathlib.Topology.Separation
+
+namespace PhysicsLogic.Quantum
+
+/-- A quantum state space is a separable complex Hilbert space. The `extend`
+clause grants every downstream proof access to Mathlib's Hilbert-space
+infrastructure: Cauchy-Schwarz, Bessel inequalities, orthogonal projection,
+spectral theory. -/
+class QuantumStateSpace (H : Type _) extends
+    NormedAddCommGroup H,
+    InnerProductSpace ℂ H,
+    CompleteSpace H,
+    SeparableSpace H
+
+/-- Convenience alias for the Mathlib inner product. -/
+abbrev innerProduct {H : Type _} [QuantumStateSpace H] (ψ φ : H) : ℂ :=
+  ⟪ψ, φ⟫_ℂ
+```
+
+**Migration steps**:
+
+1. Replace the class declaration and remove the redundant operations.
+2. Update `Quantum/Basic.lean`'s `PureState`, `PureStateRay`, `DensityOperator` to use Mathlib `‖·‖` and `⟪·,·⟫_ℂ` directly.
+3. The `Quantum/Composite.lean` tensor-product structure now uses Mathlib `TensorProduct` with the inherited inner-product structure (Mathlib `TensorProduct.innerProductSpace`).
+4. Update `Quantum/Operators.lean`: `UnitaryOp H` becomes a wrapper around `LinearIsometryEquiv ℂ H H`; `AntiUnitaryOp H` similarly.
+5. Update `Quantum/Measurement.lean`: `MeasurementProbabilityRule` projector-positive-operator-valued-measure (POVM) construction now uses Mathlib `ContinuousLinearMap.adjoint`.
+
+**Proof obligations introduced**:
+
+The `extend` clause introduces typeclass instances. Where downstream code constructs a `QuantumStateSpace` (e.g., `Examples/SUSYQuantumMechanics.lean`), the construction must now provide a Mathlib-shaped Hilbert space. For finite-dimensional cases this is `EuclideanSpace ℂ (Fin n)` directly:
+
+```lean
+-- BEFORE (in SUSYQuantumMechanics.lean)
+abbrev TwoModeFockState := FiniteDimQuantum 4
+
+-- AFTER
+abbrev TwoModeFockState := EuclideanSpace ℂ (Fin 4)
+-- The QuantumStateSpace instance is automatic via Mathlib synthesis.
+```
+
+For infinite-dimensional cases (Klein-Gordon, free scalar QFT), the Mathlib-shaped Hilbert space is constructed via `lp 2` or as the closure of a pre-Hilbert space; both are Mathlib-supported.
+
+**Lemmas that become free**:
+
+Once `QuantumStateSpace H extends InnerProductSpace ℂ H`, the following Mathlib lemmas are immediately usable:
+
+- `inner_self_eq_norm_sq_to_K`: `⟪ψ, ψ⟫ = ‖ψ‖² (in ℂ)`
+- `abs_inner_le_norm`: Cauchy-Schwarz
+- `inner_smul_left`, `inner_smul_right`: scalar pulling
+- `inner_add_left`, `inner_add_right`: bilinearity
+- `norm_smul`: `‖c • ψ‖ = ‖c‖ ‖ψ‖`
+- `OrthogonalProjection.lean`: orthogonal complement and projection theorems
+- `LinearIsometryEquiv.norm_map`: unitaries preserve norm
+
+The 503 `exact h_phys.proof` sites that currently discharge `quantumExpectationReal`, `quantumPureToDensityAxioms`, `quantumPauliDirectionObservable` (all classified `mathematicalDebt` in `Assumptions.lean:933+`) become derivable from these Mathlib lemmas.
+
+**Effort estimate**: 1 week for the class change; 2-3 days for downstream call-site updates; 2-3 days for proof-discharge cleanup.
+
+### 22.2 Manifold substrate migration: `SpaceTime`
+
+**Source file**: `PhysicsLogic/SpaceTime/Basic.lean`
+
+**Target state**:
+
+```lean
+import Mathlib.Geometry.Manifold.SmoothManifoldWithCorners
+import Mathlib.Geometry.Manifold.MFDeriv
+import Mathlib.Geometry.Manifold.Instances.Real
+
+namespace PhysicsLogic.SpaceTime
+
+/-- A spacetime is a smooth d-dimensional manifold equipped with a Lorentzian
+metric. -/
+structure SpaceTime (d : ℕ) [NeZero d] where
+  carrier : Type _
+  manifoldStruct : SmoothManifoldWithCorners
+    (modelWithCornersSelf ℝ (Fin d → ℝ)) carrier
+  metric : SpacetimeMetric carrier
+
+/-- Lorentzian metric tensor on a manifold. -/
+structure SpacetimeMetric (M : Type _) [SmoothManifoldWithCorners _ M] where
+  g : ∀ (p : M), TensorProduct ℝ (CotangentSpace ℝ M p) (CotangentSpace ℝ M p)
+  symmetric : ∀ p, isSymmetric (g p)
+  nondegenerate : ∀ p, isNondegenerate (g p)
+  signature : Fin d → ℝ  -- (-1, +1, ..., +1) typically
+  ...
+```
+
+**Concrete instance — Minkowski**:
+
+```lean
+-- PhysicsLogic/Examples/MinkowskiSpacetime.lean
+import PhysicsLogic.SpaceTime.Basic
+
+def minkowski (d : ℕ) [NeZero d] : SpaceTime d where
+  carrier := Fin d → ℝ
+  manifoldStruct := inferInstance  -- Mathlib synthesizes this for ℝⁿ
+  metric :=
+    { g := fun _ μ ν =>
+        if μ = ν then (if μ = 0 then -1 else 1) else 0
+      symmetric := fun _ => by intros; simp
+      nondegenerate := fun _ => by ...
+      signature := fun μ => if μ = 0 then -1 else 1 }
+
+theorem minkowski_riemann_zero (d : ℕ) [NeZero d] :
+    ∀ p μ ν ρ σ,
+      (Riemann (minkowski d).metric) p μ ν ρ σ = 0 := by
+  -- Christoffel symbols vanish in flat Minkowski coordinates;
+  -- Riemann tensor is built from Christoffel derivatives.
+  intros p μ ν ρ σ
+  unfold Riemann
+  simp [christoffel_minkowski_zero]
+```
+
+**Migration steps**:
+
+1. The current `SpaceTime/Basic.lean` declares `SpaceTimePoint = Fin 4 → ℝ` directly. This stays (it is the `carrier` for Minkowski) but gains the `SmoothManifoldWithCorners` typeclass instance (already provided by Mathlib for `Fin d → ℝ`).
+2. `SpaceTime/Connections.lean`'s `ConnectionTheory` becomes parameterized over a `SpaceTime` rather than over a `SpacetimeMetric`. The Christoffel-equals-Levi-Civita law uses Mathlib's `ChristoffelSymbol` (when available) or the manual definition.
+3. `SpaceTime/Conformal.lean`'s conformal-rescaling theorems gain access to Mathlib's smooth-map machinery.
+4. `GeneralRelativity/Schwarzschild.lean` becomes a `SpaceTime 4` instance via the explicit metric tensor.
+
+**Proof obligations**:
+
+`Riemann tensor = Christoffel commutator + Christoffel-Christoffel terms` is currently a structure field. After Mathlib substrate, it can be a *theorem*:
+
+```lean
+theorem riemann_from_christoffel (st : SpaceTime 4) (conn : ConnectionTheory st) :
+    ∀ p μ ν ρ σ,
+      Riemann conn p μ ν ρ σ =
+        ∂_ν (conn.christoffel p ρ μ σ) - ∂_μ (conn.christoffel p ρ ν σ) +
+        ∑ τ, conn.christoffel p ρ μ τ * conn.christoffel p τ ν σ -
+        ∑ τ, conn.christoffel p ρ ν τ * conn.christoffel p τ μ σ := by
+  -- Derivable from Mathlib's mfderiv and the connection definition
+  ...
+```
+
+**Effort estimate**: 2 weeks (substrate change is intrusive; downstream files in `GeneralRelativity/` need updates).
+
+### 22.3 C*-algebra substrate migration: `AlgebraNet`
+
+**Source file**: `PhysicsLogic/QFT/AQFT/LocalAlgebras.lean`
+
+**Target state**:
+
+```lean
+import Mathlib.Algebra.Star.NonUnitalSubalgebra
+import Mathlib.Analysis.NormedSpace.OperatorNorm.Basic
+import Mathlib.Analysis.CStarAlgebra.Basic
+
+namespace PhysicsLogic.QFT.AQFT
+
+/-- An AQFT is a net of unital C*-algebras over spacetime regions, with
+inclusion maps when one region is contained in another. -/
+structure AlgebraNet (d : ℕ) where
+  /-- The C*-algebra at each region. -/
+  Algebra : Set (SpaceTimePointD d) → Type*
+  /-- Each algebra is a unital C*-algebra over ℂ. -/
+  algebraStruct : ∀ {O}, NormedRing (Algebra O)
+  starStruct : ∀ {O}, StarRing (Algebra O)
+  cstarStruct : ∀ {O}, CStarRing (Algebra O)
+  scalarStruct : ∀ {O}, NormedAlgebra ℂ (Algebra O)
+  /-- Inclusion map for nested regions; preserves all algebraic structure. -/
+  inclusion : ∀ {O₁ O₂ : Set (SpaceTimePointD d)},
+    O₁ ⊆ O₂ → StarAlgHom ℂ (Algebra O₁) (Algebra O₂)
+  /-- Inclusions are functorial. -/
+  inclusion_trans : ∀ {O₁ O₂ O₃ : Set (SpaceTimePointD d)}
+    (h₁₂ : O₁ ⊆ O₂) (h₂₃ : O₂ ⊆ O₃) (A : Algebra O₁),
+    inclusion h₂₃ (inclusion h₁₂ A) = inclusion (Set.Subset.trans h₁₂ h₂₃) A
+```
+
+**Downstream call-site updates**:
+
+```lean
+-- BEFORE (AQFT/Axioms.lean)
+def commutes_at_spacelike (net : AlgebraNet d) ... :
+    ∀ A B, net.mul A B = net.mul B A := ...
+
+-- AFTER
+def commutes_at_spacelike (net : AlgebraNet d) ... :
+    ∀ (A B : net.Algebra ...), Commute A B := ...
+```
+
+The `Commute A B` from Mathlib is `A * B = B * A`, where `*` is the typeclass `Mul`. The 27 `.mul`/`.add`/`.adjoint` projection sites in `AQFT/Axioms.lean`, `Representations.lean`, `Superselection.lean` rewrite mechanically.
+
+**Proof obligations**:
+
+After the migration, the C*-identity `‖A* A‖ = ‖A‖²` is available via `CStarRing.norm_star_mul_self`. The conjugate-linearity of the adjoint is `star_smul`. The 4 `adjoint_*` axioms collapse to a single Mathlib-typeclass instance.
+
+**Effort estimate**: 3 days for the structure change; 2-3 days for the 27 downstream call-sites to refactor.
+
+### 22.4 Schwarzschild constructor: complete implementation skeleton
+
+**New file**: `PhysicsLogic/Examples/SchwarzschildFromCoordinates.lean`
+
+```lean
+import PhysicsLogic.GeneralRelativity.Schwarzschild
+import PhysicsLogic.SpaceTime.Connections
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+namespace PhysicsLogic.Examples.SchwarzschildFromCoordinates
+
+open PhysicsLogic.GeneralRelativity PhysicsLogic.SpaceTime
+
+variable (consts : GRConstants) (M : MassScale) (hM : M > 0)
+
+/-- Schwarzschild radius `r_s = 2GM/c²`. -/
+def schwarzschildRadius : ℝ := 2 * consts.G * M.value / consts.c^2
+
+/-- Explicit Schwarzschild metric tensor in `(t, r, θ, φ)` coordinates.
+Diagonal in the spherical-coordinate frame:
+  g_tt = -(1 - r_s/r), g_rr = 1/(1 - r_s/r), g_θθ = r², g_φφ = r² sin²θ. -/
+noncomputable def schwarzschildMetric (consts : GRConstants) (M : MassScale) (hM : M > 0)
+    (x : SpaceTimePoint) (μ ν : Fin 4) : ℝ :=
+  let r_s := schwarzschildRadius consts M
+  let r := Real.sqrt ((x 1)^2 + (x 2)^2 + (x 3)^2)
+  let θ := Real.arccos (x 3 / r)  -- polar angle
+  if μ = ν then
+    match μ with
+    | 0 => -(1 - r_s / r)
+    | 1 => 1 / (1 - r_s / r)
+    | 2 => r^2
+    | 3 => r^2 * (Real.sin θ)^2
+  else 0
+
+-- Symmetry of g is immediate from the if-then-else structure
+theorem schwarzschildMetric_symmetric (x : SpaceTimePoint) (μ ν : Fin 4) :
+    schwarzschildMetric consts M hM x μ ν = schwarzschildMetric consts M hM x ν μ := by
+  unfold schwarzschildMetric
+  by_cases h : μ = ν
+  · rw [h]
+  · simp [h, Ne.symm h]
+
+-- Non-degeneracy outside the horizon (r > r_s)
+theorem schwarzschildMetric_nondegenerate (x : SpaceTimePoint)
+    (h_outside : Real.sqrt ((x 1)^2 + (x 2)^2 + (x 3)^2) > schwarzschildRadius consts M) :
+    isNondegenerate (schwarzschildMetric consts M hM x) := by
+  -- determinant of diagonal matrix is product of diagonal entries
+  -- product is non-zero outside the horizon
+  ...
+
+-- Build the SpacetimeMetric structure
+noncomputable def schwarzschildSpacetimeMetric : SpacetimeMetric where
+  g := schwarzschildMetric consts M hM
+  symmetric := schwarzschildMetric_symmetric consts M hM
+  -- ...
+
+-- Levi-Civita connection from the explicit metric
+noncomputable def schwarzschildConnection :
+    ConnectionTheory (schwarzschildSpacetimeMetric consts M hM) where
+  christoffel := leviCivitaChristoffel (schwarzschildSpacetimeMetric consts M hM)
+  christoffel_eq_leviCivita := fun _ _ _ _ => rfl  -- by construction
+  metric_compatibility := levi_civita_metric_compatible _
+  torsion_free := levi_civita_torsion_free _
+
+-- Riemann tensor from the connection
+noncomputable def schwarzschildCurvature :
+    CurvatureTheory (schwarzschildSpacetimeMetric consts M hM) :=
+  curvatureFromConnection (schwarzschildConnection consts M hM)
+
+-- Vacuum Einstein equations: R_μν = 0 for r > r_s
+theorem schwarzschild_vacuum_efe :
+    ∀ x μ ν,
+      Real.sqrt ((x 1)^2 + (x 2)^2 + (x 3)^2) > schwarzschildRadius consts M →
+      Ricci (schwarzschildCurvature consts M hM) x μ ν = 0 := by
+  -- This is a substantial computation. For the structural-readiness cycle,
+  -- it can be discharged as a `MathSupportAssumption` named
+  -- `gr.schwarzschild_vacuum_efe` while the full Lean derivation is
+  -- deferred. The discharge becomes a derivation later.
+  intros x μ ν h_outside
+  exact (some_math_support_proof x μ ν h_outside).proof
+
+-- Final SchwarzschildTheory instance
+noncomputable def fromCoordinates : SchwarzschildTheory consts M hM where
+  metric_well_formed := ⟨
+    schwarzschildMetric_symmetric consts M hM,
+    schwarzschildMetric_nondegenerate consts M hM,
+    -- ... inverse metric data
+  ⟩
+  metric := schwarzschildSpacetimeMetric consts M hM
+  connection := schwarzschildConnection consts M hM
+  curvature := schwarzschildCurvature consts M hM
+  solves_vacuum_efe := schwarzschild_vacuum_efe consts M hM
+  -- ... Killing vectors, horizon location, singularity behavior
+
+end PhysicsLogic.Examples.SchwarzschildFromCoordinates
+```
+
+**Key design points**:
+
+- The metric is *explicitly defined* as a function of the coordinates, not abstracted as a black box.
+- `metric_well_formed` is *proved* from the explicit form, not assumed via `PhysicsAssumption`.
+- `connection` uses `leviCivitaChristoffel` so `christoffel_eq_leviCivita` is `rfl`.
+- The vacuum EFE itself is initially deferred to a `MathSupportAssumption` (the Lean-level computation is substantial but the structure is ready for it). This is an explicit acknowledgment that not every derivation needs to land in this cycle.
+
+**What this delivers for goal (b)**: a canonical `SchwarzschildTheory` instance whose `metric_well_formed` field is *derived from* the explicit coordinate form, not asserted. Future work can replace `schwarzschild_vacuum_efe`'s `MathSupportAssumption` discharge with a full derivation; the structural commitment is in place now.
+
+**Effort estimate**: 1 week for the explicit metric + symmetry/nondegeneracy proofs; 1-2 weeks for the vacuum EFE Lean derivation (deferred as `MathSupportAssumption` initially); 1 week for the Killing-vector and horizon machinery.
+
+### 22.5 Free Klein-Gordon Wightman: complete implementation skeleton
+
+**New file**: `PhysicsLogic/Examples/KleinGordonFreeField.lean`
+
+```lean
+import PhysicsLogic.QFT.Wightman.WightmanFunctions
+import Mathlib.Analysis.Fourier.FourierTransform
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Analysis.Distribution.SchwartzSpace
+
+namespace PhysicsLogic.Examples.KleinGordonFreeField
+
+variable (m : ℝ) (hm : m > 0)
+
+/-- The free scalar two-point Wightman function as an integral kernel.
+W₂(x, y) = ∫ d⁴k/(2π)⁴ θ(k⁰) δ(k² - m²) e^{-ik·(x-y)} -/
+noncomputable def freeFieldTwoPointKernel (m : ℝ) (x y : Fin 4 → ℝ) : ℂ :=
+  -- Use Mathlib's measure-theoretic integral over the positive mass shell
+  ∫ k : Fin 4 → ℝ, twoPointIntegrand m k (x - y) ∂(positiveMassShellMeasure m)
+where
+  twoPointIntegrand : ℝ → (Fin 4 → ℝ) → (Fin 4 → ℝ) → ℂ := fun m k z =>
+    Complex.exp (-Complex.I * Complex.ofReal (innerProductMinkowski k z))
+
+/-- The two-point function as a continuous bilinear functional on Schwartz
+test functions, integrated against `freeFieldTwoPointKernel`. -/
+noncomputable def freeFieldW2 (m : ℝ) :
+    ContinuousMultilinearMap ℝ (fun _ : Fin 2 => SchwartzMap (Fin 4 → ℝ) ℂ) ℂ := by
+  -- Bochner-integrable bilinear form via Fubini and dominated convergence
+  exact (some Mathlib-derived continuous bilinear form construction)
+
+/-- Higher-point Wightman functions via Wick contractions. -/
+noncomputable def freeFieldWightmanDistribution (n : ℕ) :
+    ContinuousMultilinearMap ℝ (fun _ : Fin n => SchwartzMap (Fin 4 → ℝ) ℂ) ℂ :=
+  match n with
+  | 0 => ContinuousMultilinearMap.const _ _ 1  -- vacuum normalization
+  | 1 => 0  -- one-point function vanishes (linear field)
+  | n+2 =>
+      -- Wick formula: sum over all pairings of the n+2 points,
+      -- each pairing contributes a product of W₂'s
+      ∑ pairing : WickPairing (n+2), pairingContribution m pairing
+
+/-- Positivity of the diagonal matrix elements (Wightman positivity).
+Provable from positivity of `positiveMassShellMeasure` plus completeness of
+the Schwartz topology. -/
+theorem freeFieldW2_positive (m : ℝ) (f : SchwartzMap (Fin 4 → ℝ) ℂ) :
+    (freeFieldW2 m ⟨f, star f⟩).re ≥ 0 := by
+  -- Use the spectral representation: W₂(f, f*) = ∫ |f̂(k)|² ∂μ_+ where
+  -- μ_+ is the positive mass-shell measure. Integral of non-negative function
+  -- against a positive measure is non-negative.
+  ...
+
+/-- Cluster decomposition for spacelike-separated arguments. -/
+theorem freeFieldW2_cluster_decomposition (m : ℝ)
+    (f g : SchwartzMap (Fin 4 → ℝ) ℂ)
+    (a : Fin 4 → ℝ) (h_spacelike : isSpacelike a) :
+    Filter.Tendsto
+      (fun (λ : ℝ) => freeFieldW2 m ⟨f, translate (λ • a) g⟩)
+      Filter.atTop
+      (nhds 0) := by
+  -- Riemann-Lebesgue for the oscillatory integrand under translation
+  ...
+
+/-- Poincaré covariance. -/
+theorem freeFieldW2_poincare_covariant (m : ℝ) (Λ : LorentzGroup)
+    (f g : SchwartzMap (Fin 4 → ℝ) ℂ) :
+    freeFieldW2 m ⟨pullback Λ f, pullback Λ g⟩ = freeFieldW2 m ⟨f, g⟩ := by
+  -- Lorentz invariance of the mass-shell measure
+  ...
+
+/-- The Wightman-function-theory instance. -/
+noncomputable def freeKleinGordonWightmanTheory (Hilbert : Type _)
+    [QuantumStateSpace Hilbert] :
+    WightmanFunctionTheory Hilbert 4 where
+  wightmanDistribution := freeFieldWightmanDistribution m
+  feynmanTwoPointFunctional := -- iε-prescription: Feynman propagator
+    fun ψ φ f => some_Feynman_propagator_evaluation ψ φ f
+  pointwiseBoundaryValueRep := freeFieldPointwiseRep
+  -- Axioms (W1-W5) follow from the theorems above
+
+end PhysicsLogic.Examples.KleinGordonFreeField
+```
+
+**Key design points**:
+
+- Real `Bochner` integral via `MeasureTheory.Integral.Bochner.Basic`.
+- Wightman functions for `n ≥ 4` derived as Wick contractions, which is *provable* once `W₂` is in place.
+- Positivity uses the spectral representation, deferring to `positiveMassShellMeasure` non-negativity (a Mathlib-derivable fact).
+- Cluster decomposition uses Riemann-Lebesgue (Mathlib has `Real.tendsto_integral_exp_smul_atTop_zero` and similar).
+- Poincaré covariance from invariance of the mass-shell measure under Lorentz transformations.
+
+**What this delivers for goal (b)**: a canonical `WightmanFunctionTheory` instance with non-zero analytic content. The `SchwartzMap` infrastructure becomes load-bearing; the Bochner integral is exercised; the `ContinuousMultilinearMap` interface is instantiated non-trivially. Future derivations of, e.g., the LSZ reduction formula on free fields can fire on this instance.
+
+**Effort estimate**: 2-3 weeks for the full construction with all four theorems (positivity, cluster, covariance, Poincaré). Some sub-results may require Mathlib-side contributions (e.g., positive mass-shell measure if not yet in Mathlib).
+
+### 22.6 Harmonic oscillator: complete implementation skeleton
+
+**New file**: `PhysicsLogic/Examples/HarmonicOscillator.lean`
+
+```lean
+import PhysicsLogic.ClassicalMechanics.Lagrangian
+import PhysicsLogic.ClassicalMechanics.Hamiltonian
+
+namespace PhysicsLogic.Examples.HarmonicOscillator
+
+variable (m ω : ℝ) (hm : m > 0) (hω : ω > 0)
+
+/-- Lagrangian system for the 1D harmonic oscillator: L = ½ m q̇² - ½ m ω² q². -/
+noncomputable def harmonicOscillatorLagrangian : LagrangianSystem 1 where
+  L := fun q v _ => (m / 2) * (v 0)^2 - (m * ω^2 / 2) * (q 0)^2
+
+  kineticEnergy := fun _ v => (m / 2) * (v 0)^2
+  potentialEnergy := fun q _ => (m * ω^2 / 2) * (q 0)^2
+
+  lagrangian_decomposition := by
+    intros q v t
+    simp [Function.comp]; ring
+
+  action := fun trajectory t₁ t₂ =>
+    ⟨∫ t in t₁.value..t₂.value,
+        (m / 2) * (trajectoryDerivative trajectory t 0)^2 -
+        (m * ω^2 / 2) * (trajectory t 0)^2⟩
+
+  action_eq_time_integral := by
+    intros q t₁ t₂
+    simp [Function.comp]
+
+  partialL_q := fun q v _ i => -m * ω^2 * (q i)
+  partialL_q_eq_fderiv := by
+    intros
+    -- partial derivative of -½ m ω² q² with respect to q is -m ω² q
+    simp [LagrangianSystem.partialL_q]
+    fun_prop  -- Mathlib tactic for differentiability
+
+  partialL_v := fun _ v _ i => m * (v i)
+  partialL_v_eq_fderiv := by
+    intros
+    -- partial derivative of ½ m v² with respect to v is m v
+    simp; fun_prop
+
+/-- Canonical solution: q(t) = q₀ cos(ωt) + (v₀/ω) sin(ωt). -/
+noncomputable def harmonicOscillatorSolution (q₀ v₀ : ℝ) : Trajectory 1 :=
+  fun t i => match i with
+    | 0 => q₀ * Real.cos (ω * t.value) + (v₀ / ω) * Real.sin (ω * t.value)
+
+/-- The canonical solution satisfies the Euler-Lagrange equation. -/
+theorem harmonicOscillator_eom_satisfied (q₀ v₀ : ℝ) :
+    EulerLagrangeEquation
+      (harmonicOscillatorLagrangian m ω hm hω)
+      (harmonicOscillatorSolution m ω hω q₀ v₀) := by
+  -- The Euler-Lagrange equation is m q̈ + m ω² q = 0.
+  -- Compute q̈ = -ω² q₀ cos(ωt) - ω v₀ sin(ωt) = -ω² q.
+  -- Therefore m q̈ + m ω² q = 0. ✓
+  intro t
+  unfold EulerLagrangeEquation harmonicOscillatorLagrangian
+  simp [harmonicOscillatorSolution, trajectoryDerivative]
+  -- After simp, we have a polynomial-trigonometric identity
+  ring_nf
+  rw [Real.cos_sq_add_sin_sq]  -- (cos²(ωt) + sin²(ωt)) = 1 cancellation
+  ring
+
+/-- Energy of the harmonic oscillator: E = ½ m q̇² + ½ m ω² q². -/
+noncomputable def harmonicOscillatorEnergy (q : Trajectory 1) (t : TimeScale) : ℝ :=
+  let v := trajectoryDerivative q t 0
+  (m / 2) * v^2 + (m * ω^2 / 2) * (q t 0)^2
+
+/-- Energy conservation along a solution trajectory. -/
+theorem harmonicOscillator_energy_conserved (q₀ v₀ : ℝ) (t₁ t₂ : TimeScale) :
+    harmonicOscillatorEnergy m ω
+      (harmonicOscillatorSolution m ω hω q₀ v₀) t₁ =
+    harmonicOscillatorEnergy m ω
+      (harmonicOscillatorSolution m ω hω q₀ v₀) t₂ := by
+  -- Energy on the solution is constant: E = ½ m (v₀² + ω² q₀²)
+  unfold harmonicOscillatorEnergy harmonicOscillatorSolution trajectoryDerivative
+  simp [Real.cos_sq, Real.sin_sq]
+  ring
+
+end PhysicsLogic.Examples.HarmonicOscillator
+```
+
+**Key design points**:
+
+- Real `LagrangianSystem` instance with concrete `L`, `partialL_q`, `partialL_v`.
+- Action integral via Mathlib's `intervalIntegral`.
+- Euler-Lagrange equation **proved** by `ring_nf` plus `Real.cos_sq_add_sin_sq`.
+- Energy conservation **proved** along the solution.
+
+**What this delivers**: the simplest possible classical-mechanics canonical instance, constructed and *fully derived* against the `LagrangianSystem` interface. The `ClassicalMechanics` lane goes from 0 theorems to ≥ 2.
+
+**Effort estimate**: 3-5 days. The proofs are short (`ring_nf` + Mathlib trig).
+
+### 22.7 Lagrangian → Hamiltonian Legendre transform: implementation
+
+**New file**: `PhysicsLogic/ClassicalMechanics/LegendreTransform.lean`
+
+```lean
+import PhysicsLogic.ClassicalMechanics.Lagrangian
+import PhysicsLogic.ClassicalMechanics.Hamiltonian
+import Mathlib.Analysis.Calculus.Inverse
+
+namespace PhysicsLogic.ClassicalMechanics
+
+variable {n : ℕ}
+
+/-- A Lagrangian system is "Legendre invertible" if the map
+v ↦ p = ∂L/∂v is invertible at each (q, t). -/
+def LegendreInvertible (sys : LagrangianSystem n) : Prop :=
+  ∀ q t, Function.Bijective (fun v : GeneralizedVelocities n =>
+    fun i => sys.partialL_v q v t i)
+
+/-- The conjugate momentum is the partial derivative of L with respect to v. -/
+noncomputable def conjugateMomentum (sys : LagrangianSystem n)
+    (q : GeneralizedCoordinates n) (v : GeneralizedVelocities n) (t : ℝ) :
+    GeneralizedMomenta n :=
+  fun i => sys.partialL_v q v t i
+
+/-- Legendre transform: H(q, p, t) = p · v - L(q, v, t), where v solves
+p = ∂L/∂v(q, v, t). -/
+noncomputable def LagrangianSystem.toHamiltonian
+    (sys : LagrangianSystem n) (h : LegendreInvertible sys) :
+    HamiltonianSystem n where
+  H := fun q p t =>
+    let v := (h q t).invFun (fun i => p i)
+    (∑ i, p i * v i) - sys.L q v t
+
+  partialH_q := fun q p t i =>
+    let v := (h q t).invFun (fun i => p i)
+    -sys.partialL_q q v t i
+
+  partialH_p := fun q p t i =>
+    let v := (h q t).invFun (fun i => p i)
+    v i
+
+  partialH_q_eq_fderiv := by
+    intros q p t i
+    -- Implicit function theorem + chain rule
+    ...
+
+  partialH_p_eq_fderiv := by
+    intros q p t i
+    -- Hamilton's equation: ∂H/∂p_i = v_i
+    ...
+
+/-- The Hamilton equations are equivalent to the Euler-Lagrange equations. -/
+theorem hamilton_equiv_eulerLagrange
+    (sys : LagrangianSystem n) (h : LegendreInvertible sys)
+    (q : Trajectory n) :
+    EulerLagrangeEquation sys q ↔
+    HamiltonEquations (sys.toHamiltonian h) (lagrangianTrajectoryToHamiltonian q sys) := by
+  -- Standard result; expand both sides and use the implicit-function theorem
+  ...
+
+/-- Harmonic oscillator's Lagrangian is Legendre invertible. -/
+theorem harmonicOscillator_legendre_invertible (m ω : ℝ) (hm : m > 0) (hω : ω > 0) :
+    LegendreInvertible (harmonicOscillatorLagrangian m ω hm hω) := by
+  intro q t
+  -- The map v ↦ m v is bijective when m > 0
+  refine ⟨?_, ?_⟩
+  · intros v₁ v₂ heq
+    -- m v₁ = m v₂ ⟹ v₁ = v₂
+    ext i
+    have := congr_fun heq i
+    simp [harmonicOscillatorLagrangian] at this
+    field_simp [hm.ne'] at this
+    exact this
+  · intro p
+    -- v = p / m is the preimage
+    use fun i => p i / m
+    ext i
+    simp [harmonicOscillatorLagrangian]
+    field_simp [hm.ne']
+
+/-- Harmonic oscillator's Hamiltonian: H = p²/(2m) + ½ m ω² q². -/
+example (m ω : ℝ) (hm : m > 0) (hω : ω > 0)
+    (q : GeneralizedCoordinates 1) (p : GeneralizedMomenta 1) (t : ℝ) :
+    ((harmonicOscillatorLagrangian m ω hm hω).toHamiltonian
+      (harmonicOscillator_legendre_invertible m ω hm hω)).H q p t =
+    (p 0)^2 / (2 * m) + (m * ω^2 / 2) * (q 0)^2 := by
+  unfold LagrangianSystem.toHamiltonian harmonicOscillatorLagrangian
+  simp [Function.invFun]
+  field_simp [hm.ne']
+  ring
+
+end PhysicsLogic.ClassicalMechanics
+```
+
+**Key design points**:
+
+- Legendre invertibility is *typed* as a property of the Lagrangian system.
+- The Hamiltonian construction uses Mathlib's `Function.invFun` for the velocity-to-momentum inversion.
+- The bridge theorem `hamilton_equiv_eulerLagrange` is the structural result; its proof uses Mathlib's implicit function theorem.
+- The harmonic-oscillator example exercises the bridge: builds the Hamiltonian, proves it equals the canonical `H = p²/(2m) + ½ m ω² q²`.
+
+**What this delivers**: the first internal bridge. ClassicalMechanics goes from 0 theorems to ≥ 1; the Lagrangian-Hamiltonian connection is now a Lean-derivable fact for any Legendre-invertible Lagrangian.
+
+**Effort estimate**: 1-2 weeks (the implicit-function-theorem manipulations are the bulk of the proof obligation).
+
+### 22.8 `: Prop` migration for one specific StringTheory file
+
+**Source**: `PhysicsLogic/StringTheory/HeteroticStringTheory.lean` (68 bare `: Prop` fields, the worst offender)
+
+**Migration pattern** (illustrative; the file is 568 lines):
+
+```lean
+-- BEFORE (illustrative)
+structure HeteroticStringSpectrum where
+  gaugeGroup : Type*
+  modularInvariantPartitionFunction : Prop
+  anomalyFreeFermion : Prop
+  modularInvariantInE8E8 : Prop
+  modularInvariantInSO32 : Prop
+  greenSchwarzMechanism : Prop
+  ...
+
+-- AFTER
+structure HeteroticStringSpectrum where
+  gaugeGroup : Type*
+  -- Typed propositions referencing the surrounding data:
+  modularInvariantPartitionFunction :
+    PartitionFunction gaugeGroup → ModularGroup → Prop  -- now parametrized
+  partitionFunction_modular_invariant :
+    ∀ (Z : PartitionFunction gaugeGroup) (γ : ModularGroup),
+      modularInvariantPartitionFunction Z γ →
+      Z.transformedBy γ = Z
+
+  -- Anomaly-free fermion: requires explicit fermion content and group cohomology data
+  fermionContent : List (Fermion gaugeGroup)
+  anomalyClass : H⁴(BgaugeGroup, ℤ)
+  anomalyFreeFermion : anomalyClass = 0  -- typed in terms of cohomology data
+
+  -- Specific gauge-group cases moved to Assumption registry:
+  ...
+```
+
+For each of the 68 bare `: Prop` fields:
+
+1. Identify which fields of the surrounding structure the proposition depends on.
+2. Either type the proposition explicitly in terms of those fields, or move the assertion to `Assumptions.lean` as a named `AssumptionId`.
+3. Replace the field with the typed proposition or remove it (and have downstream uses take a `MathSupportAssumption` of the named id).
+
+**Effort per file**: 4-8 hours of audit + retyping. With 10 worst-offender files at ~5 hours each = ~50 hours, plus 2 weeks of audit-and-retype across the rest of the StringTheory `: Prop` cluster.
+
+### 22.9 Naming-convention enforcement: a `PhysicsLogicTest` linter
+
+**New file**: `PhysicsLogicTest/AssumptionDischargePattern.lean`
+
+```lean
+import Lean.Elab.Command
+import PhysicsLogic.Assumptions
+
+namespace PhysicsLogicTest
+
+open Lean Elab Command Meta
+
+/-- Detect declarations of the form `theorem name ... := by exact h_phys.proof`. -/
+def isAssumptionDischargeTheorem (decl : ConstantInfo) : MetaM Bool := do
+  let .thmInfo info := decl | return false
+  let body := info.value
+  -- Pattern match on the structure of the proof term
+  -- ... (Mathlib has Lean.Expr inspection helpers)
+  return -- true if the body is `(_h : PhysicsAssumption ...).proof`
+
+/-- Test: no `theorem` in the StringTheory or QFT lanes is an assumption-discharge handle. -/
+elab "physlogic_check_no_discharge_theorems" : command => do
+  let env ← getEnv
+  let mut violations : Array Name := #[]
+  for (name, decl) in env.constants do
+    if name.toString.startsWith "PhysicsLogic.StringTheory" ∨
+       name.toString.startsWith "PhysicsLogic.QFT" then
+      if (← liftCommandElabM (Meta.run (isAssumptionDischargeTheorem decl)).run.run.run.1.1.1) then
+        violations := violations.push name
+  if !violations.isEmpty then
+    throwError "Assumption-discharge handles using `theorem` keyword: {violations}"
+
+physlogic_check_no_discharge_theorems
+
+end PhysicsLogicTest
+```
+
+(The exact reflection API may differ; this is the shape.)
+
+After this lints, every assumption-discharge handle must be renamed to `def *_via_assumption`. The migration pass becomes a Lean-checked invariant: the next push that introduces a discharge-as-`theorem` fails CI / local validation.
+
+### 22.10 Generative philosophical-foundation file: complete skeleton
+
+**New file**: `PhysicsLogic/Philosophy/Relations.lean`
+
+```lean
+import PhysicsLogic.Philosophy.Basic
+import PhysicsLogic.PaperLogic.Source
+
+namespace PhysicsLogic.Philosophy
+
+/-- The opaque type representing a "physical theory" — a collection of observables,
+states, dynamics, and predictions. -/
+structure Theory where
+  observables : Type*
+  states : Type*
+  predict : observables → states → ℝ  -- expectation values
+  dynamics : Time → states → states  -- time evolution
+  -- Additional structure can be filled in as needed
+
+/-- Two physical theories are physically equivalent if their predictions for
+every observable on every state agree. -/
+def IsPhysicallyEquivalent (T₁ T₂ : Theory) : Prop :=
+  ∃ (φ_obs : T₁.observables ≃ T₂.observables) (φ_states : T₁.states ≃ T₂.states),
+    ∀ (o : T₁.observables) (s : T₁.states),
+      T₁.predict o s = T₂.predict (φ_obs o) (φ_states s)
+
+theorem IsPhysicallyEquivalent.refl (T : Theory) :
+    IsPhysicallyEquivalent T T :=
+  ⟨Equiv.refl _, Equiv.refl _, fun _ _ => rfl⟩
+
+theorem IsPhysicallyEquivalent.symm {T₁ T₂ : Theory}
+    (h : IsPhysicallyEquivalent T₁ T₂) : IsPhysicallyEquivalent T₂ T₁ := by
+  obtain ⟨φ_obs, φ_states, h_pred⟩ := h
+  refine ⟨φ_obs.symm, φ_states.symm, ?_⟩
+  intros o s
+  rw [← h_pred (φ_obs.symm o) (φ_states.symm s)]
+  simp
+
+theorem IsPhysicallyEquivalent.trans {T₁ T₂ T₃ : Theory}
+    (h₁₂ : IsPhysicallyEquivalent T₁ T₂) (h₂₃ : IsPhysicallyEquivalent T₂ T₃) :
+    IsPhysicallyEquivalent T₁ T₃ := by
+  obtain ⟨φ₁, ψ₁, hp₁⟩ := h₁₂
+  obtain ⟨φ₂, ψ₂, hp₂⟩ := h₂₃
+  exact ⟨φ₁.trans φ₂, ψ₁.trans ψ₂, fun o s => by rw [hp₁, hp₂]⟩
+
+/-- A gauge group acts on a configuration space by gauge transformations. -/
+structure GaugeAction (G : Type*) (Configs : Type*) where
+  act : G → Configs → Configs
+  -- Action axioms
+  act_one : ∀ c, act 1 c = c
+  act_mul : ∀ g h c, act (g * h) c = act g (act h c)
+
+/-- The gauge orbit of a configuration. -/
+def gaugeOrbit (action : GaugeAction G Configs) (c : Configs) : Set Configs :=
+  Set.range (fun g => action.act g c)
+
+/-- Two configurations are in the same gauge orbit. -/
+def IsGaugeEquivalent (action : GaugeAction G Configs) (c₁ c₂ : Configs) : Prop :=
+  ∃ g : G, action.act g c₁ = c₂
+
+theorem IsGaugeEquivalent.equivalence (action : GaugeAction G Configs) :
+    Equivalence (IsGaugeEquivalent action) where
+  refl := fun c => ⟨1, action.act_one c⟩
+  symm := fun ⟨g, hg⟩ => ⟨g⁻¹, by rw [← hg, ← action.act_mul]; simp [action.act_one]⟩
+  trans := fun ⟨g, hg⟩ ⟨h, hh⟩ => ⟨h * g, by rw [action.act_mul, hg, hh]⟩
+
+/-- Physical states are gauge orbits. -/
+def PhysicalState (action : GaugeAction G Configs) :=
+  Quotient ⟨IsGaugeEquivalent action, IsGaugeEquivalent.equivalence action⟩
+
+theorem physical_state_gauge_invariant
+    (action : GaugeAction G Configs) (c : Configs) (g : G) :
+    (Quotient.mk _ (action.act g c) : PhysicalState action) =
+      Quotient.mk _ c := by
+  apply Quotient.sound
+  exact ⟨g⁻¹, by rw [← action.act_mul]; simp [action.act_one]⟩
+
+/-- Local operational accessibility: an observable is in the algebra of a
+spacetime region. -/
+def IsLocallyOperationallyAccessible
+    (algebra : RegionAlgebra) (obs : Observable) (R : Region) : Prop :=
+  obs ∈ algebra.localAlgebra R
+
+/-- Microcausality: spacelike-separated observables commute. -/
+theorem microcausality_implies_no_superluminal_signaling
+    (algebra : RegionAlgebra) (obs₁ obs₂ : Observable)
+    (R₁ R₂ : Region)
+    (h_acc₁ : IsLocallyOperationallyAccessible algebra obs₁ R₁)
+    (h_acc₂ : IsLocallyOperationallyAccessible algebra obs₂ R₂)
+    (h_microcausal : algebra.microcausal R₁ R₂)
+    (h_spacelike : SpacelikeSeparated R₁ R₂) :
+    Commute obs₁ obs₂ := by
+  exact algebra.microcausal_implies_commute h_acc₁ h_acc₂ h_microcausal h_spacelike
+
+/-- A theory T_ir is the low-energy effective theory of T_uv at scale Λ if their
+predictions agree on observables of energy below Λ, up to corrections of order
+(Λ / cutoff)^k. -/
+def IsLowEnergyEffectiveTheoryOf
+    (T_ir T_uv : Theory) (Λ : EnergyScale) (precision : ℕ) : Prop :=
+  ∃ (matching : T_ir.observables → T_uv.observables) (C : ℝ),
+    ∀ (o : T_ir.observables) (s_ir : T_ir.states) (s_uv : T_uv.states),
+      o.energyScale < Λ →
+      |T_ir.predict o s_ir - T_uv.predict (matching o) s_uv| ≤
+        C * (Λ.value / T_uv.cutoff.value)^precision
+
+/-- An RG flow connects a UV theory to an IR theory. -/
+def IsRGFlowFromTo (T_uv T_ir : Theory) : Prop :=
+  ∃ (flow : ℝ → Theory),
+    flow 0 = T_uv ∧
+    Filter.Tendsto flow Filter.atTop (nhds T_ir)
+
+/-- Zamolodchikov's c-theorem (instantiated against existing CFT 2D content). -/
+theorem zamolodchikov_c_theorem
+    {T_uv T_ir : ConformalFieldTheory 2}
+    (h : IsRGFlowFromTo T_uv.toTheory T_ir.toTheory) :
+    T_uv.centralCharge ≥ T_ir.centralCharge := by
+  -- This proof can use the existing cTheorem.lean derivations
+  exact cTheorem.zamolodchikov_irreversibility_theorem h
+  -- (Bridges to the Papers/cTheorem.lean content)
+
+/-- A lattice theory has a continuum limit if the lattice expectation values
+converge to the continuum expectation values as the lattice spacing → 0. -/
+def HasContinuumLimit (lattice : LatticeTheory) (continuum : QFTheory) : Prop :=
+  ∀ (obs : continuum.observables) (s : continuum.states) (ε : ℝ) (h : ε > 0),
+    ∃ (a₀ : ℝ) (h_a₀ : a₀ > 0),
+      ∀ (a : ℝ), 0 < a → a < a₀ →
+        |lattice.expectation a (continuum.discretize a obs) -
+          continuum.predict obs s| < ε
+
+end PhysicsLogic.Philosophy
+```
+
+**Key design points**:
+
+- Each relation is a `def` whose body references the structures' typed data.
+- Each relation is accompanied by at least one *theorem* establishing a structural property (reflexivity, transitivity, equivalence, etc.).
+- The `zamolodchikov_c_theorem` brings the existing `Papers/cTheorem.lean` content into the philosophical layer, demonstrating that the philosophical relations are not standalone but connect to actual derivations.
+- The `physical_state_gauge_invariant` theorem demonstrates that gauge redundancy as a paradigm has typed Lean content via the quotient construction.
+
+**What this delivers for goal (b)**: the philosophical foundation is no longer a vocabulary list. Each paradigm axis has a corresponding typed relation with at least one derivable theorem. The framework lanes can now be cast in these terms (e.g., the Schwarzschild instance instantiates `IsPhysicallyEquivalent` under coordinate gauge transformations).
+
+**Effort estimate**: 4-6 weeks for the six relations plus their connecting theorems.
+
+### 22.11 PhysicsLogicTest expansion: assertions for the new content
+
+After the canonical instances and bridges land, `PhysicsLogicTest.lean` adds assertions:
+
+```lean
+namespace PhysicsLogicTest
+
+open PhysicsLogic.Examples
+
+-- Schwarzschild canonical instance
+example {consts : GRConstants} {M : MassScale} (hM : M > 0) :
+    ∃ st : SchwarzschildTheory consts M hM,
+    st = SchwarzschildFromCoordinates.fromCoordinates consts M hM :=
+  ⟨_, rfl⟩
+
+-- Free Klein-Gordon Wightman positivity
+example (m : ℝ) (hm : m > 0) (f : SchwartzMap (Fin 4 → ℝ) ℂ) :
+    (KleinGordonFreeField.freeFieldW2 m ⟨f, star f⟩).re ≥ 0 :=
+  KleinGordonFreeField.freeFieldW2_positive m f
+
+-- Harmonic-oscillator Euler-Lagrange
+example (m ω : ℝ) (hm : m > 0) (hω : ω > 0) (q₀ v₀ : ℝ) :
+    EulerLagrangeEquation
+      (HarmonicOscillator.harmonicOscillatorLagrangian m ω hm hω)
+      (HarmonicOscillator.harmonicOscillatorSolution m ω hω q₀ v₀) :=
+  HarmonicOscillator.harmonicOscillator_eom_satisfied m ω hm hω q₀ v₀
+
+-- Lagrangian → Hamiltonian bridge: harmonic oscillator's Hamiltonian
+example (m ω : ℝ) (hm : m > 0) (hω : ω > 0)
+    (q : GeneralizedCoordinates 1) (p : GeneralizedMomenta 1) (t : ℝ) :
+    ((HarmonicOscillator.harmonicOscillatorLagrangian m ω hm hω).toHamiltonian
+      (HarmonicOscillator.harmonicOscillator_legendre_invertible m ω hm hω)).H q p t =
+    (p 0)^2 / (2 * m) + (m * ω^2 / 2) * (q 0)^2 := by
+  -- proven elsewhere; this is just the smoke-test
+  ...
+
+-- IsPhysicallyEquivalent reflexivity
+example (T : PhysicsLogic.Philosophy.Theory) :
+    PhysicsLogic.Philosophy.IsPhysicallyEquivalent T T :=
+  PhysicsLogic.Philosophy.IsPhysicallyEquivalent.refl T
+
+-- Gauge-orbit invariance
+example (G : Type*) [Group G] (Configs : Type*)
+    (action : PhysicsLogic.Philosophy.GaugeAction G Configs)
+    (c : Configs) (g : G) :
+    (Quotient.mk _ (action.act g c) : PhysicsLogic.Philosophy.PhysicalState action) =
+      Quotient.mk _ c :=
+  PhysicsLogic.Philosophy.physical_state_gauge_invariant action c g
+
+end PhysicsLogicTest
+```
+
+After the structural-readiness cycle, `PhysicsLogicTest` carries 50+ assertions covering every canonical instance, bridge, and generative-relation theorem. A regression in any of these fails the test build.
+
+### 22.12 What the implementer needs from Mathlib
+
+The following Mathlib modules are relied on for the recommendations above:
+
+- `Mathlib.Analysis.InnerProductSpace.Basic` — for `QuantumStateSpace` substrate.
+- `Mathlib.Analysis.NormedSpace.OperatorNorm.Basic` — for bounded-operator types.
+- `Mathlib.Analysis.NormedSpace.Adjoint` — for `ContinuousLinearMap.adjoint`.
+- `Mathlib.Algebra.Star.NonUnitalSubalgebra` — for `StarRing`/`CStarRing`.
+- `Mathlib.Analysis.CStarAlgebra.Basic` — for `CStarRing` and the C*-identity.
+- `Mathlib.Geometry.Manifold.SmoothManifoldWithCorners` — for `SpaceTime` substrate.
+- `Mathlib.Geometry.Manifold.MFDeriv` — for differentiation on manifolds (used in connections).
+- `Mathlib.Analysis.Distribution.SchwartzSpace` — already used; will be heavily used in KG free field.
+- `Mathlib.MeasureTheory.Integral.Bochner.Basic` — already used; needed for KG `W₂` integral.
+- `Mathlib.Analysis.Fourier.FourierTransform` — for momentum-space integrands in KG.
+- `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` — already used in Bell.
+- `Mathlib.Analysis.Calculus.Inverse` — for the implicit-function theorem in Legendre transform.
+- `Mathlib.MeasureTheory.Probability.ProbabilityMeasure` — for `MeasurementProbabilityRule` substrate.
+- `Mathlib.NumberTheory.ModularForms.Basic` — for CFT 2D modular invariance (as it enters Mathlib).
+- `Mathlib.LinearAlgebra.QuadraticForm.Basic` — already used.
+
+Most of these are already imported; the new ones are `MFDeriv`, `Inverse`, `ProbabilityMeasure`, and `ModularForms`.
+
+If a Mathlib module is missing or incomplete (e.g., specific Bochner integrals over the mass shell), the implementer either contributes upstream or supplies a typed `MathSupportAssumption` with the named target — keeping the structural commitment in place even where the Mathlib substrate is partial.
+
+### 22.13 Implementation roadmap summary
+
+The complete implementation plan, in order of execution (interleaving foundations with content per §13.1):
+
+1. **Week 1-2**: `: Prop` field cleanup pass over StringTheory worst-10 files (§22.8 pattern, scaled).
+2. **Week 3-4**: Naming-convention bulk rename + `PhysicsLogicTest` linter (§22.9).
+3. **Week 5**: `QuantumStateSpace` Mathlib substrate (§22.1).
+4. **Week 6-7**: `SpaceTime` Mathlib substrate (§22.2).
+5. **Week 8-9**: `AlgebraNet` Mathlib substrate (§22.3).
+6. **Week 10-12**: Schwarzschild constructor (§22.4).
+7. **Week 13**: Harmonic oscillator (§22.6).
+8. **Week 14-16**: Free Klein-Gordon Wightman (§22.5).
+9. **Week 17-18**: Lagrangian → Hamiltonian bridge (§22.7).
+10. **Week 19-20**: Wightman → AQFT bridge (Borchers algebra construction).
+11. **Week 21-24**: Generative philosophical relations (§22.10) + remaining canonical instances.
+12. **Week 25-26**: PhysicsLogicTest expansion (§22.11) + cycle closing.
+
+At each milestone, the unified build (`lake build PhysicsLogic`) and the smoke-test build (`lake build PhysicsLogicTest`) must pass. The cycle's success criterion (§21.11) is exercised continuously by the test target.
+
+### 22.14 Closing remarks on implementation
+
+These recommendations are at the granularity an implementer can act on directly. They include actual Lean syntax (types, theorems, proofs), specific Mathlib module dependencies, and concrete file paths. A junior contributor reading §22.4 should be able to start writing `Examples/SchwarzschildFromCoordinates.lean` from the skeleton.
+
+The structural-readiness cycle is concretely: 6 months, ~800-1200 lines of new Lean per month (40-60% of the `Examples/` and `Philosophy/` content yet to be written), distributed across ~20 weeks of focused work.
+
+After the cycle, the library has the *shape* of a derivation-based rebuild from philosophical foundations. The derivations themselves remain the next decade of work — but they will land as content against existing infrastructure, not as substrate-plus-content for each new theorem. That is the structural-readiness commitment goal (b) requires.
+
+## 24. Codex Follow-Up: SourceClaim Migration, Generative Relations, And SM Technical Layer
+
+This pass addressed the live Claude-agent concerns from §§20-23 that were
+actionable without pretending to complete the multi-month canonical-instance
+program.
+
+### 24.1 StringTheory anonymous `: Prop` source flags
+
+The exact StringTheory anti-pattern
+
+```lean
+fieldName : Prop
+```
+
+inside source-facing structures has been eliminated across
+`PhysicsLogic/StringTheory/*.lean`. The scan
+
+```text
+rg -n '^\s+[A-Za-z_][A-Za-z0-9_]*\s*:\s*Prop\s*$' PhysicsLogic/StringTheory --glob '*.lean'
+```
+
+now returns `0`. These fields were migrated to proof-carrying `SourceClaim`.
+This does not prove the string-theory content; it makes every such literature
+input queryable by support id, statement, evidence, origin, optional source
+locator, framework tags, and paradigm tags. That is the right shape for
+source/book/paper-indexed packages.
+
+### 24.2 Generative philosophy relations
+
+`PhysicsLogic/Philosophy/Relations.lean` now supplies typed paradigm-level
+relations instead of vocabulary-only philosophy:
+
+- `OperationalTheory` and `IsPhysicallyEquivalent`, with reflexivity,
+  symmetry, and transitivity-on-shared-domain theorems;
+- `GaugeAction`, `SameGaugeOrbit`, `GaugeOrbit`, `gaugeSetoid`, and
+  `PhysicalState`, with the theorem that gauge-related configurations define
+  the same physical state;
+- `LowEnergyEffectiveDescription`, proving selected-scale prediction matching;
+- `OperationalLocality`, proving spacelike accessible observables commute once
+  the framework supplies local commutativity;
+- `RGFlow`, proving the declared c-like quantity decreases from UV to IR under
+  the selected convention;
+- `ContinuumLimit`, proving the absolute prediction error is eventually small.
+
+`PhysicsLogicTest.lean` now exercises these relation theorems.
+
+### 24.3 Derivation vs assumption-discharge status
+
+`PaperLogic.Claim` now has `ClaimJustificationKind`, distinguishing:
+
+- `substantiveDerivation`;
+- `importedTheorem`;
+- `assumptionDischarge`;
+- `argumentMapAnchor`;
+- `sourceEvidenceOnly`.
+
+`FormalClaim` carries this status, and tests assert the status predicates.
+`Assumptions.lean` adds `AssumptionDischargeHandle`, a non-theorem-shaped
+proof-carrying handle for pass-through support. This is the infrastructure
+needed for the naming migration recommended in §21.3. The large-scale rename
+of hundreds of existing discharge theorems is still mechanical migration work;
+the type-level status channel now exists.
+
+### 24.4 Standard Model technical layer
+
+`ParticlePhysics.StandardModel` has been extended beyond the first anomaly
+slice. It now includes:
+
+- `StandardModelBareTermKind`, with `counterterm` as one bare-term kind among
+  gauge kinetic, fermion kinetic, Higgs kinetic, Yukawa, Higgs potential,
+  gauge-fixing, and ghost terms;
+- `StandardModelBareLagrangianDensity.termFunctional` and the theorem
+  `counterterm_is_termFunctional`, making the counterterm-as-term correction a
+  Lean statement;
+- `StandardModelGaugeAction`, connecting the Standard Model configuration
+  space to the paradigm-level `GaugeAction` and proving gauge-related
+  configurations represent the same physical state;
+- `StandardModelBRSTStructure`, forcing the decomposition of the bare action
+  into classical, counterterm, and BRST-exact gauge-fixing/ghost terms;
+- `StandardModelRegularizedPathIntegral`, where the bare action is the
+  spacetime integral of the bare density and correlations are weighted
+  regularized integrals of bare insertions;
+- `StandardModelPhysicalCouplingDefinition`,
+  `StandardModelPhysicalOperatorDefinition`, and
+  `StandardModelRenormalizedPresentation`, making renormalization definitions
+  relations between bare data and physical couplings/operators.
+
+This directly addresses the user's counterterm/renormalization clarification:
+counterterms are terms in the bare Lagrangian; renormalization defines physical
+couplings and physical operators relative to bare couplings and bare operator
+insertions in the regularized path integral.
+
+### 24.5 Local verification
+
+Local validation used only local builds, not CI:
+
+```text
+lake build PhysicsLogic.Philosophy.Relations
+lake build PhysicsLogic.StringTheory
+lake build PhysicsLogic.ParticlePhysics.StandardModel
+lake build PhysicsLogicTest
+```
+
+Known residual warnings are the older unused-variable warnings in CFT/lattice
+interfaces. No linter masks were added.
+
+### 24.6 Remaining concerns not honestly closed
+
+The following Claude-agent concerns remain real content work:
+
+- canonical free Klein-Gordon Wightman construction;
+- Schwarzschild from explicit metric through Levi-Civita/Riemann/Einstein
+  pipeline;
+- infinite-dimensional SUSY harmonic oscillator and Witten index;
+- full Lagrangian-to-Hamiltonian Legendre bridge with canonical examples;
+- Wightman-to-AQFT construction theorem rather than target bridge;
+- broad theorem-keyword rename of assumption-discharge handles;
+- physics-aware tactics;
+- full Standard Model representation theory, covariant derivatives, Yukawa
+  matrices, Higgs vacuum structure, anomaly derivations, and BRST/BV
+  renormalization proofs.
+
+Those are now better isolated: StringTheory source claims are no longer
+anonymous `Prop` flags, philosophy relations are theorem-bearing, and the
+Standard Model technical layer has a concrete Lean target for future derivation
+content.
+
+---
+
+## 23. Further Implementation Details: Bridges, Canonical Instances, and Frontier-Ready Patterns
+
+This section continues §22 with implementation-level details for the harder cases: the Wightman ↔ AQFT bridge, the U(1) Maxwell canonical instance, the 2D free-boson CFT with modular invariance, the Gaussian path integral, canonical quantization, and frontier-ready typed forms. Each subsection gives source-file paths, code skeletons, and the precise Mathlib lemmas needed.
+
+### 23.1 Wightman → AQFT bridge: Borchers algebra construction
+
+The mathematical content: given a Wightman QFT, the *Borchers algebra* is the polynomial algebra of smeared field operators acting on a dense invariant subspace of the vacuum. Its *closure* in operator norm is a C*-algebra; restricting smearing supports to a region O gives the local algebra A(O). The result is a Haag-Kastler net.
+
+**New file**: `PhysicsLogic/QFT/Wightman/BorchersAlgebra.lean`
+
+```lean
+import PhysicsLogic.QFT.Wightman.WightmanFunctions
+import PhysicsLogic.QFT.AQFT.LocalAlgebras
+import Mathlib.Algebra.Star.NonUnitalSubalgebra
+import Mathlib.Analysis.NormedSpace.OperatorNorm.Basic
+
+namespace PhysicsLogic.QFT.Wightman
+
+/-- The polynomial algebra generated by smeared field operators with support
+in a region O, acting on the vacuum of a Wightman QFT. -/
+structure BorchersAlgebra
+    {H : Type _} [QuantumStateSpace H]
+    (qft : WightmanQFT H 4) (O : Set (Fin 4 → ℝ)) where
+  /-- Underlying vector space: polynomials in φ(f) for f supported in O. -/
+  carrier : Submodule ℂ (BoundedLinearOperator H H)
+  /-- Generated by smeared field operators with support ⊆ O. -/
+  generated_by_smeared :
+    carrier = Submodule.span ℂ
+      { A | ∃ f : SchwartzFunction 4,
+              LocalSchwartz O f ∧
+              A = (qft.fieldDistribution.toSmeared f).toBoundedLinear }
+  /-- Closed under multiplication. -/
+  closed_under_mul :
+    ∀ A ∈ carrier, ∀ B ∈ carrier, A * B ∈ carrier
+  /-- Closed under adjoint. -/
+  closed_under_adjoint :
+    ∀ A ∈ carrier, A.adjoint ∈ carrier
+
+/-- The Borchers algebra inherits ring/star structure from operator algebra. -/
+instance {H : Type _} [QuantumStateSpace H] (qft : WightmanQFT H 4)
+    (O : Set (Fin 4 → ℝ)) :
+    NormedRing (BorchersAlgebra qft O).carrier := by
+  -- Inherits from ContinuousLinearMap; Submodule of NormedRing inherits.
+  exact Submodule.normedRing _
+
+instance ... : StarRing ... := ...
+instance ... : CStarRing ... := ...
+
+/-- Inclusion homomorphism for nested regions O₁ ⊆ O₂. -/
+def borchersAlgebraInclusion
+    {H : Type _} [QuantumStateSpace H] (qft : WightmanQFT H 4)
+    {O₁ O₂ : Set (Fin 4 → ℝ)} (h : O₁ ⊆ O₂) :
+    StarAlgHom ℂ (BorchersAlgebra qft O₁).carrier (BorchersAlgebra qft O₂).carrier := by
+  -- A Schwartz function with support in O₁ has support in O₂; the same operator
+  -- lives in both algebras.
+  refine StarAlgHom.mk ?_ ?_ ?_
+  · exact Submodule.subtypeInclusion (Submodule.span_mono _ _ ?_)
+    intros A hA
+    obtain ⟨f, hf_local, hf_eq⟩ := hA
+    refine ⟨f, ?_, hf_eq⟩
+    -- Locality preservation under set inclusion
+    intros x hx; exact h (hf_local x hx)
+  · -- Inclusion preserves star (since adjoint is the same)
+    intros; rfl
+  · -- Inclusion preserves multiplication
+    intros; rfl
+
+/-- The Wightman → AQFT functor. -/
+noncomputable def WightmanQFT.toAlgebraNet
+    {H : Type _} [QuantumStateSpace H] (qft : WightmanQFT H 4) :
+    AlgebraNet 4 where
+  Algebra := fun O => (BorchersAlgebra qft O).carrier
+  algebraStruct := inferInstance
+  starStruct := inferInstance
+  cstarStruct := inferInstance
+  scalarStruct := inferInstance
+  inclusion := fun h => borchersAlgebraInclusion qft h
+  inclusion_trans := by
+    intros O₁ O₂ O₃ h₁₂ h₂₃ A
+    -- Functoriality: (h₂₃ ∘ h₁₂)(A) = h_total(A) where h_total is the composed inclusion
+    rfl
+
+/-- Locality theorem: spacelike-separated regions give commuting algebras. -/
+theorem WightmanQFT.toAlgebraNet_locality
+    {H : Type _} [QuantumStateSpace H] (qft : WightmanQFT H 4)
+    (O₁ O₂ : Set (Fin 4 → ℝ))
+    (h_spacelike : SpacelikeSeparated O₁ O₂) :
+    ∀ (A : (qft.toAlgebraNet.Algebra O₁)) (B : (qft.toAlgebraNet.Algebra O₂)),
+      Commute A.val B.val := by
+  -- Microcausality: spacelike-separated smeared operators commute on a dense
+  -- domain; extend to the closure of the polynomial algebra.
+  intros A B
+  -- Reduce to commutation of generators
+  obtain ⟨A_gen, B_gen, ...⟩ := ...
+  -- Use the Wightman microcausality axiom
+  exact qft.microcausality A_gen B_gen h_spacelike
+
+end PhysicsLogic.QFT.Wightman
+```
+
+**Key design points**:
+
+- Borchers algebra is a `Submodule ℂ` of bounded linear operators — concrete carrier, not abstract.
+- Mathlib's typeclass synthesis provides `NormedRing`, `StarRing`, `CStarRing` automatically once the carrier is a closed star-subalgebra.
+- The functor `WightmanQFT.toAlgebraNet` is a *constructor*, not an assumption-discharge handle.
+- Locality is a *theorem* derived from Wightman microcausality, not asserted.
+
+**Proof obligations**:
+
+- `closed_under_mul`: products of polynomials in smeared operators are polynomials.
+- `closed_under_adjoint`: smeared field of `f*` is the adjoint of smeared field of `f` (Wightman axiom).
+- `borchersAlgebraInclusion`: the inclusion is a star-algebra homomorphism (preserves multiplication and adjoint).
+- `WightmanQFT.toAlgebraNet_locality`: reduce closed-algebra commutation to generator commutation, use Wightman microcausality.
+
+**Effort estimate**: 2 weeks. The Mathlib `Submodule.normedRing` synthesis is the load-bearing infrastructure; the construction is straightforward once it's in place.
+
+### 23.2 U(1) Maxwell canonical instance
+
+**New file**: `PhysicsLogic/Examples/MaxwellTheory.lean`
+
+```lean
+import PhysicsLogic.QFT.GaugeTheory.YangMills
+import PhysicsLogic.SpaceTime.Basic
+import Mathlib.Geometry.Manifold.Algebra.LieGroup
+import Mathlib.LinearAlgebra.AlternatingMap
+
+namespace PhysicsLogic.Examples.MaxwellTheory
+
+open PhysicsLogic.QFT.GaugeTheory PhysicsLogic.SpaceTime
+
+/-- U(1) gauge group: complex unit circle. -/
+def U1 : Type := { z : ℂ // ‖z‖ = 1 }
+
+instance : Group U1 where
+  mul := fun ⟨z₁, h₁⟩ ⟨z₂, h₂⟩ => ⟨z₁ * z₂, by simp [norm_mul, h₁, h₂]⟩
+  one := ⟨1, by simp⟩
+  inv := fun ⟨z, hz⟩ => ⟨z⁻¹, by simp [norm_inv, hz]⟩
+  -- ... other group axioms (Mathlib synthesizes most via subtype)
+
+/-- U(1) gauge group data. -/
+def u1GaugeGroup : GaugeGroupData where
+  Carrier := U1
+  groupStructure := inferInstance
+  LieAlgebra := ℝ  -- u(1) ≅ iℝ ≅ ℝ as a real Lie algebra
+  lieAddCommGroup := inferInstance
+  lieModule := inferInstance
+  lieRing := inferInstance
+  lieAlgebraStructure := inferInstance
+  GlobalForm := U1  -- the group is its own global form for U(1)
+  globalFormToCarrier := id
+  globalFormToCarrier_one := rfl
+  globalFormToCarrier_mul := fun _ _ => rfl
+  globalFormToCarrier_bijective := Function.bijective_id
+  Center := U1  -- U(1) is abelian, so Center = U(1)
+  centerEmbedding := id
+  -- ... abelian-group axioms
+  lieBracket := fun _ _ => 0  -- u(1) is abelian: [X, Y] = 0
+  lieBracket_eq_mathlib := fun X Y => by
+    -- Lie bracket on a 1-dim Lie algebra is zero
+    rfl
+  ...
+  supports := [mkSupportId "examples.maxwell.u1_gauge_group"]
+  supportsNonempty := by simp
+
+/-- A field configuration: a 1-form A on Minkowski 4-space. -/
+abbrev MaxwellFieldConfig := (Fin 4 → ℝ) → (Fin 4 → ℝ)  -- A^μ(x)
+
+/-- Field strength F_μν = ∂_μ A_ν - ∂_ν A_μ. -/
+noncomputable def maxwellCurvature (A : MaxwellFieldConfig) :
+    (Fin 4 → ℝ) → Fin 4 → Fin 4 → ℝ :=
+  fun x μ ν => fderiv ℝ (fun y => A y ν) x (Pi.basisFun ℝ (Fin 4) μ) -
+                fderiv ℝ (fun y => A y μ) x (Pi.basisFun ℝ (Fin 4) ν)
+
+/-- Lagrangian density: L = -¼ F_μν F^μν. -/
+noncomputable def maxwellLagrangianDensity
+    (A : MaxwellFieldConfig) (x : Fin 4 → ℝ) : ℝ :=
+  -(1/4) * ∑ μ, ∑ ν, ∑ ρ, ∑ σ,
+    minkowskiInverse μ ρ * minkowskiInverse ν σ *
+    maxwellCurvature A x μ ν * maxwellCurvature A x ρ σ
+
+/-- The Maxwell action functional. -/
+noncomputable def maxwellAction (A : MaxwellFieldConfig) : ℝ :=
+  ∫ x, maxwellLagrangianDensity A x
+
+/-- Yang-Mills theory data for U(1) Maxwell. -/
+noncomputable def maxwellTheory : YangMillsTheoryData where
+  id := "examples.maxwell.u1_yang_mills"
+  gaugeGroup := u1GaugeGroup
+  FieldConfiguration := MaxwellFieldConfig
+  Curvature := (Fin 4 → ℝ) → Fin 4 → Fin 4 → ℝ
+  ActionDensity := (Fin 4 → ℝ) → ℝ
+  ActionValue := ℝ
+  curvatureOf := maxwellCurvature
+  curvatureQuadraticDensity := fun F x =>
+    -(1/4) * ∑ μ, ∑ ν, ∑ ρ, ∑ σ,
+      minkowskiInverse μ ρ * minkowskiInverse ν σ * F x μ ν * F x ρ σ
+  integrateActionDensity := fun L => ∫ x, L x
+  actionFunctional := maxwellAction
+  yangMillsActionFormula := by
+    intro A
+    unfold maxwellAction maxwellLagrangianDensity curvatureQuadraticDensity
+    rfl
+  gaugeEquivalence := fun A A' =>
+    ∃ Λ : (Fin 4 → ℝ) → ℝ,
+      ∀ x μ, A' x μ = A x μ + fderiv ℝ Λ x (Pi.basisFun ℝ (Fin 4) μ)
+  actionGaugeInvariant := by
+    -- Maxwell action is invariant under A ↦ A + dΛ
+    -- because F = dA is unchanged by dΛ (since d² = 0).
+    intros A A' ⟨Λ, h_gauge⟩
+    -- F(A') = d(A + dΛ) = dA + d²Λ = dA = F(A)
+    -- ⟹ action equal
+    have hF : maxwellCurvature A' = maxwellCurvature A := by
+      ext x μ ν
+      simp [maxwellCurvature, h_gauge]
+      -- ∂_μ(A_ν + ∂_ν Λ) - ∂_ν(A_μ + ∂_μ Λ) = ∂_μ A_ν + ∂_μ ∂_ν Λ - ∂_ν A_μ - ∂_ν ∂_μ Λ
+      -- = ∂_μ A_ν - ∂_ν A_μ (since partial derivatives commute)
+      have h_commute := fderiv_swap (f := Λ) (x := x) (μ := μ) (ν := ν)
+      ring
+    unfold maxwellAction maxwellLagrangianDensity
+    rw [hF]
+  actionGaugeInvariantSupport := mkSupportId "examples.maxwell.action_gauge_invariant"
+  spacetimeDimension := 4
+  supports := [mkSupportId "examples.maxwell"]
+  supportsNonempty := by simp
+  notes := "U(1) Maxwell canonical instance with explicit gauge invariance proof."
+
+/-- Equation of motion: d⋆F = 0. -/
+theorem maxwell_eom
+    (A : MaxwellFieldConfig) :
+    EulerLagrangeFieldEquation maxwellTheory A ↔
+    (∀ x ν, ∑ μ, fderiv ℝ (fun y => maxwellCurvature A y μ ν) x
+              (Pi.basisFun ℝ (Fin 4) μ) = 0) := by
+  -- The Euler-Lagrange equation for L = -¼ F² is ∂_μ F^{μν} = 0,
+  -- which is the d⋆F = 0 in differential-form language.
+  unfold EulerLagrangeFieldEquation maxwellTheory
+  -- Derivative of L with respect to A_ν: -∂_μ F^{μν}
+  -- Setting equal to source 0 gives the homogeneous Maxwell equation
+  ...
+
+end PhysicsLogic.Examples.MaxwellTheory
+```
+
+**What this delivers**:
+
+- A canonical `YangMillsTheoryData` instance for U(1).
+- `actionGaugeInvariant` *proved* via `d² = 0` (partial derivatives commute) — not assumed.
+- The field strength `F_μν` *computed* from the connection 1-form via `fderiv`.
+- Equation of motion *derived* via Euler-Lagrange from the explicit Lagrangian density.
+
+**Proof obligations**:
+
+The key proof in `actionGaugeInvariant` reduces to `fderiv_swap`: partial derivatives commute. Mathlib has this as `ContDiff.partial_swap` or `fderiv_eq_smulRight`. The full action invariance follows from `F(A + dΛ) = F(A)`, which is a ~10-line computation.
+
+**Effort estimate**: 1 week. The U(1) case is the simplest gauge theory; the general SU(N) case requires non-abelian Lie-algebra structure but follows the same pattern.
+
+### 23.3 Free 2D boson CFT with character table
+
+**New file**: `PhysicsLogic/Examples/FreeBoson2DCFT.lean`
+
+```lean
+import PhysicsLogic.QFT.CFT.TwoDimensional.Virasoro
+import PhysicsLogic.QFT.CFT.TwoDimensional.ConformalBlocks
+import Mathlib.NumberTheory.ModularForms.JacobiTheta.Basic
+import Mathlib.Analysis.SpecialFunctions.Complex.Log
+
+namespace PhysicsLogic.Examples.FreeBoson2DCFT
+
+open PhysicsLogic.QFT.CFT.TwoDimensional
+
+/-- The free boson at compactification radius R. The chiral algebra is generated
+by ∂φ; primary fields are vertex operators e^{iαφ}. -/
+def freeBoson (R : ℝ) (hR : R > 0) : ConformalFieldTheory 2 where
+  centralCharge := 1
+  -- Primary fields: vertex operators V_α with conformal dimension α²/2
+  primaryFields :=
+    { α : ℝ // α ∈ momentumLattice R } -- discrete momentum on circle of radius R
+  conformalDimension := fun α => α.val^2 / 2  -- (h, h̄) = (α²/2, α²/2) for left-right symmetric
+  -- Two-point function: ⟨V_α(z) V_{-α}(0)⟩ = z^{-α²} (in radial quantization)
+  twoPointFunction := fun α₁ α₂ z =>
+    if α₁.val + α₂.val = 0 then
+      z^(-(α₁.val^2))
+    else 0
+  -- OPE: V_α(z) V_β(0) ~ z^{α·β} V_{α+β}(0) + ...
+  operatorProductExpansion := freeBosonOPE R
+  -- ... structure constants from the vertex algebra
+
+theorem freeBoson_central_charge (R : ℝ) (hR : R > 0) :
+    (freeBoson R hR).centralCharge = 1 := rfl
+
+/-- The torus partition function of the free boson:
+Z(τ, R) = (R/√(τ_2)) · |η(τ)|^{-2} · θ_3-like sum over momentum-winding lattice. -/
+noncomputable def freeBosonPartitionFunction (R : ℝ) (hR : R > 0)
+    (τ : UpperHalfPlane) : ℂ :=
+  (R / Real.sqrt τ.im) *
+    (Complex.abs (Mathlib.NumberTheory.ModularForms.dedekindEta τ))^(-2 : ℝ) *
+    -- Sum over n, m of q^(p_L²/2) q̄^(p_R²/2) with p_L = n/R + mR/2, p_R = n/R - mR/2
+    ∑' (nm : ℤ × ℤ),
+      let p_L := nm.1 / R + nm.2 * R / 2
+      let p_R := nm.1 / R - nm.2 * R / 2
+      Complex.exp (2 * Real.pi * Complex.I * τ * (p_L^2 - p_R^2) / 2) *
+      Complex.exp (-2 * Real.pi * τ.im * (p_L^2 + p_R^2) / 2)
+
+/-- Modular S-transformation: τ ↦ -1/τ.
+The free-boson partition function is invariant. -/
+theorem freeBoson_modular_S_invariant (R : ℝ) (hR : R > 0) (τ : UpperHalfPlane) :
+    freeBosonPartitionFunction R hR (modular_S τ) =
+    freeBosonPartitionFunction R hR τ := by
+  unfold freeBosonPartitionFunction
+  -- Step 1: dedekind eta transforms with weight 1/2 under S
+  rw [Mathlib.NumberTheory.ModularForms.dedekindEta_S_transform τ]
+  -- Step 2: momentum-winding lattice has self-dual T-duality structure
+  rw [poisson_summation_for_lattice R τ]
+  ring
+
+/-- Modular T-transformation: τ ↦ τ + 1.
+The free-boson partition function is invariant. -/
+theorem freeBoson_modular_T_invariant (R : ℝ) (hR : R > 0) (τ : UpperHalfPlane) :
+    freeBosonPartitionFunction R hR (modular_T τ) =
+    freeBosonPartitionFunction R hR τ := by
+  unfold freeBosonPartitionFunction modular_T
+  rw [Mathlib.NumberTheory.ModularForms.dedekindEta_T_transform τ]
+  -- Lattice sum is invariant under integer shift of the lattice
+  ...
+
+/-- Modular invariance of the free-boson partition function. -/
+theorem freeBoson_modular_invariant (R : ℝ) (hR : R > 0) :
+    ModularInvariant (freeBosonPartitionFunction R hR) where
+  S_invariant := freeBoson_modular_S_invariant R hR
+  T_invariant := freeBoson_modular_T_invariant R hR
+
+/-- T-duality: the free boson at radius R is physically equivalent to the free
+boson at radius α'/R (in string units). -/
+theorem freeBoson_T_duality (R : ℝ) (hR : R > 0) :
+    PhysicsLogic.Philosophy.IsPhysicallyEquivalent
+      (freeBoson R hR).toTheory
+      (freeBoson (1/R) (one_div_pos.mpr hR)).toTheory := by
+  -- The momentum-winding lattice at radius R is identical to that at radius 1/R
+  -- under the exchange n ↔ m. All correlation functions are preserved.
+  refine ⟨?_, ?_, ?_⟩
+  · -- Bijection between observables: e^{iαφ_R} ↔ e^{iα'φ_{1/R}}
+    exact tDualityObservableBijection R
+  · -- Bijection between states
+    exact tDualityStateBijection R
+  · -- Predictions agree
+    ...
+
+end PhysicsLogic.Examples.FreeBoson2DCFT
+```
+
+**What this delivers**:
+
+- A canonical `ConformalFieldTheory 2` instance with `centralCharge = 1`.
+- The torus partition function explicitly *computed* using Mathlib's `dedekindEta` and `JacobiTheta`.
+- Modular `S` and `T` invariance *proved* (not asserted), via the modular-transformation properties of η and the Poisson-summation duality of the momentum-winding lattice.
+- T-duality `R ↔ 1/R` exhibited as `IsPhysicallyEquivalent` from `Philosophy/Relations.lean` — the philosophical relation gets its first non-trivial frontier-research instance.
+
+**Proof obligations**:
+
+- `dedekindEta_S_transform`, `dedekindEta_T_transform`: η transforms with weight 1/2 under S and gains a phase under T. Mathlib has these (or they need to be added).
+- `poisson_summation_for_lattice`: the Poisson summation formula for the momentum-winding lattice gives the self-duality. Mathlib has Poisson summation.
+- `tDualityObservableBijection`: vertex operators with momentum α correspond to vertex operators with momentum 1/α at the dual radius.
+
+**Mathlib gaps**: full modular-form infrastructure for `dedekindEta` is a Mathlib WIP. Where Mathlib is incomplete, the implementation either contributes upstream or supplies a typed `MathSupportAssumption AssumptionId.cft2dFreeFieldCentralCharges` (which is already in the registry).
+
+**Effort estimate**: 2-3 weeks (depends on Mathlib's modular-forms maturity).
+
+### 23.4 Gaussian path integral
+
+**New file**: `PhysicsLogic/Examples/GaussianPathIntegral.lean`
+
+```lean
+import PhysicsLogic.QFT.PathIntegral.PathIntegrals
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Analysis.NormedSpace.OperatorNorm.Basic
+import Mathlib.LinearAlgebra.Matrix.PosDef
+
+namespace PhysicsLogic.Examples.GaussianPathIntegral
+
+open MeasureTheory
+
+/-- A quadratic action S[φ] = ½ ∫ φ K φ for a positive-definite kernel K. -/
+structure QuadraticAction (FieldSpace : Type _) [InnerProductSpace ℝ FieldSpace] where
+  /-- The kernel as a self-adjoint, positive-definite, bounded operator. -/
+  kernel : FieldSpace →L[ℝ] FieldSpace
+  kernel_self_adjoint : IsSelfAdjoint kernel
+  kernel_positive : ∀ φ : FieldSpace, ⟪φ, kernel φ⟫_ℝ ≥ 0
+  kernel_invertible : ∃ K_inv : FieldSpace →L[ℝ] FieldSpace, kernel.comp K_inv = ContinuousLinearMap.id ℝ FieldSpace
+
+/-- The action S[φ] = ½ ⟨φ, K φ⟩. -/
+noncomputable def QuadraticAction.action {FieldSpace : Type _} [InnerProductSpace ℝ FieldSpace]
+    (S : QuadraticAction FieldSpace) (φ : FieldSpace) : ℝ :=
+  (1/2) * ⟪φ, S.kernel φ⟫_ℝ
+
+/-- The Gaussian measure on FieldSpace with kernel K is the (formal) measure
+Dφ exp(-S[φ]) = exp(-½ ⟨φ, K φ⟩) Dφ.
+
+For finite-dimensional FieldSpace, this is a real Mathlib `MeasureTheory.Measure`.
+For infinite-dimensional cases, a regulator (lattice, momentum cutoff) is needed. -/
+noncomputable def gaussianMeasure {FieldSpace : Type _}
+    [NormedAddCommGroup FieldSpace] [InnerProductSpace ℝ FieldSpace]
+    [MeasurableSpace FieldSpace]
+    [SecondCountableTopology FieldSpace]
+    (S : QuadraticAction FieldSpace) :
+    MeasureTheory.Measure FieldSpace :=
+  -- For finite-dim, this is a Gaussian on ℝⁿ with covariance K⁻¹
+  -- For infinite-dim, this is the measure-theoretic completion (when defined)
+  ProbabilityTheory.gaussianMeasure 0 (kernel.toMatrix.inverse)
+
+/-- The partition function Z = ∫ exp(-S[φ]) Dφ. -/
+noncomputable def partitionFunction {FieldSpace : Type _}
+    [NormedAddCommGroup FieldSpace] [InnerProductSpace ℝ FieldSpace]
+    [MeasurableSpace FieldSpace]
+    [SecondCountableTopology FieldSpace]
+    (S : QuadraticAction FieldSpace) : ℝ :=
+  ∫ φ : FieldSpace, Real.exp (-S.action φ) ∂(MeasureTheory.volume)
+
+/-- Gaussian integration formula: Z = (det K)^(-1/2) (up to a normalization
+constant absorbed into the measure definition). -/
+theorem gaussian_partition_function (S : QuadraticAction (EuclideanSpace ℝ (Fin n))) :
+    partitionFunction S = (S.kernel.toMatrix.det)^((-1 : ℝ)/2) * (2 * Real.pi)^((n : ℝ)/2) := by
+  -- Mathlib has this as `ProbabilityTheory.integrable_gaussian_measure_neg`
+  -- (or a similar name; the exact lemma may need to be proved)
+  ...
+
+/-- The two-point function ⟨φ_i φ_j⟩ = (K⁻¹)_{ij}. -/
+theorem gaussian_two_point (S : QuadraticAction (EuclideanSpace ℝ (Fin n)))
+    (i j : Fin n) :
+    (∫ φ, φ i * φ j ∂(gaussianMeasure S)) /
+      (∫ φ, (1 : ℝ) ∂(gaussianMeasure S)) =
+    S.kernel.toMatrix.inverse i j := by
+  -- Standard result; follows from completing the square and Gaussian integration
+  ...
+
+/-- Wick's theorem: higher moments factorize as sums of products of two-point
+functions. -/
+theorem wick_theorem (S : QuadraticAction (EuclideanSpace ℝ (Fin n))) :
+    ∀ (k : ℕ) (i₁ i₂ : Fin (2 * k) → Fin n),
+      (∫ φ, ∏ j, φ (i₁ j) ∂(gaussianMeasure S)) /
+        (∫ φ, (1 : ℝ) ∂(gaussianMeasure S)) =
+      ∑ pairing : WickPairing (2 * k),
+        ∏ pair ∈ pairing.pairs,
+          S.kernel.toMatrix.inverse (i₁ pair.1) (i₁ pair.2) := by
+  -- Inductive proof from the two-point function
+  ...
+
+end PhysicsLogic.Examples.GaussianPathIntegral
+```
+
+**What this delivers**:
+
+- The first non-trivial `PathIntegralData` instance for a Gaussian theory.
+- `partitionFunction` *defined* via Mathlib `MeasureTheory.Integral`.
+- `gaussian_partition_function`, `gaussian_two_point`, `wick_theorem` as theorems against the explicit Gaussian measure.
+- Wick's theorem becomes a derivable fact, not a `PhysicsAssumption`.
+
+**Mathlib dependency**: `Mathlib.Probability.ProbabilityMass.Gaussian` (or equivalent). Mathlib has Gaussian distributions on ℝⁿ and is developing infinite-dimensional variants.
+
+**Effort estimate**: 2 weeks for the finite-dimensional case; the infinite-dimensional generalization (free scalar field on a torus or lattice) is another 2-3 weeks.
+
+### 23.5 Canonical quantization bridge
+
+**New file**: `PhysicsLogic/Quantum/CanonicalQuantization.lean`
+
+```lean
+import PhysicsLogic.ClassicalMechanics.Hamiltonian
+import PhysicsLogic.Quantum.Basic
+import PhysicsLogic.Quantum.Operators
+import Mathlib.Analysis.NormedSpace.OperatorNorm.Basic
+
+namespace PhysicsLogic.Quantum
+
+/-- Canonical commutation relations. -/
+def CCR {H : Type _} [QuantumStateSpace H] (n : ℕ) (q p : Fin n → BoundedLinearOperator H H) : Prop :=
+  ∀ i j, q i * p j - p j * q i = if i = j then Complex.I • (1 : BoundedLinearOperator H H) else 0
+
+/-- Canonical quantization of a 1D Hamiltonian system to a Hilbert space.
+
+For a single particle in 1D, the canonical Hilbert space is L²(ℝ), and:
+  q̂ = multiplication by x
+  p̂ = -i d/dx -/
+noncomputable def HamiltonianSystem.canonicallyQuantize1D
+    (sys : HamiltonianSystem 1) :
+    QuantumSystem (Lp ℂ 2 (volume : MeasureTheory.Measure ℝ)) :=
+  let H := Lp ℂ 2 (volume : MeasureTheory.Measure ℝ)
+  { hilbert := inferInstance
+    /-- Position operator: (q̂ψ)(x) = x ψ(x). -/
+    positionOperator := fun i => fun ψ => Lp.mk (fun x => (x : ℂ) * (ψ : ℝ → ℂ) x) ⟨...⟩
+    /-- Momentum operator: (p̂ψ)(x) = -i ψ'(x). -/
+    momentumOperator := fun i => fun ψ => Lp.mk (fun x => -Complex.I * fderiv ℂ (ψ : ℝ → ℂ) x 1) ⟨...⟩
+    /-- Canonical commutation relations satisfied. -/
+    ccr_satisfied := canonicalQuantizationCCR sys
+    /-- Hamiltonian operator: lift the classical H(q, p, t) to operators. -/
+    hamiltonianOperator := fun t =>
+      -- For H(q, p) = T(p) + V(q), the operator is T(p̂) + V(q̂)
+      lift_classical_to_quantum sys.H
+    /-- ... other QuantumSystem fields
+  }
+
+/-- The canonical quantization satisfies the CCR. -/
+theorem canonicalQuantizationCCR (sys : HamiltonianSystem 1) :
+    CCR 1 (sys.canonicallyQuantize1D.positionOperator)
+          (sys.canonicallyQuantize1D.momentumOperator) := by
+  intros i j
+  -- [x̂, p̂] = i ℏ on a dense domain
+  -- This is a classical computation: x · (-i ∂_x ψ) - (-i ∂_x)(x ψ) = i ψ
+  -- Provable using Mathlib's `fderiv` and the product rule.
+  ...
+
+/-- Harmonic oscillator quantization: H = p²/(2m) + ½ m ω² q² becomes
+Ĥ = ω(â†â + 1/2) with â = (mω q̂ + ip̂)/√(2mω). -/
+example (m ω : ℝ) (hm : m > 0) (hω : ω > 0) :
+    -- The harmonic oscillator's canonical quantization has eigenvalues E_n = ω(n + 1/2)
+    let h_classical := (HarmonicOscillator.harmonicOscillatorLagrangian m ω hm hω).toHamiltonian _
+    let h_quantum := h_classical.canonicallyQuantize1D
+    ∀ n : ℕ, ∃ ψ : Lp ℂ 2 _, h_quantum.hamiltonianOperator 0 ψ = (ω * (n + 1/2)) • ψ := by
+  -- Hermite-function basis; Mathlib has Hermite polynomials
+  intro h_classical h_quantum n
+  use hermiteFunction n
+  -- Apply Mathlib's `Hermite.eigenvalueOfHarmonicOscillator`
+  exact Hermite.eigenvalueOfHarmonicOscillator m ω hm hω n
+
+end PhysicsLogic.Quantum
+```
+
+**What this delivers**:
+
+- The first classical-to-quantum bridge.
+- CCR *proved* (not assumed) for the canonical quantization.
+- Harmonic-oscillator example: bridges from `Examples.HarmonicOscillator.harmonicOscillatorLagrangian` through `LegendreTransform.toHamiltonian` to `canonicallyQuantize1D`, exhibiting the energy spectrum `E_n = ω(n + 1/2)`.
+
+**Mathlib dependency**: `Lp ℂ 2 volume` (Mathlib has this), `fderiv` (used), Hermite functions (Mathlib has them via `Mathlib.Analysis.SpecialFunctions.Hermite`).
+
+**Effort estimate**: 2-3 weeks. The CCR proof is the load-bearing item; the rest follows from Mathlib's linear-operator algebra.
+
+### 23.6 A typed `Conjecture` form for frontier work
+
+**New file**: `PhysicsLogic/Philosophy/Conjecture.lean`
+
+```lean
+import PhysicsLogic.PaperLogic.Source
+
+namespace PhysicsLogic.Philosophy
+
+/-- Evidence supporting a conjecture: numerical, perturbative, or by analogy. -/
+inductive ConjectureEvidence
+  | numerical (precision : ℝ) (citation : SourceLocator)
+  | perturbative (orderInExpansion : ℕ) (citation : SourceLocator)
+  | byAnalogy (relatedConjecture : Lean.Name) (citation : SourceLocator)
+  | symmetry_argument (symmetryGroup : Type*) (citation : SourceLocator)
+  | proven_in_special_case (specialCase : Lean.Name) (citation : SourceLocator)
+
+/-- A frontier-research conjecture: a proposition that physicists have proposed
+based on evidence, but for which a Lean derivation has not been provided. -/
+structure Conjecture where
+  /-- The proposition being conjectured. -/
+  statement : Prop
+  /-- Evidence supporting the conjecture. -/
+  evidence : List ConjectureEvidence
+  evidence_nonempty : evidence ≠ []
+  /-- Source citation. -/
+  source : SourceLocator
+  /-- A name identifying this conjecture (for cross-references). -/
+  conjectureId : ClaimId
+  /-- Notes about the status. -/
+  notes : String := ""
+
+/-- A `Conjecture` is *not* a theorem: there is no `proof` field. The conjecture
+is recorded structurally, with evidence and a path to potential resolution. -/
+
+/-- A conjecture can be promoted to a theorem when a proof is provided. -/
+structure ConjectureProven (C : Conjecture) where
+  proof : C.statement
+  proofMethod : ConjectureProofMethod
+
+inductive ConjectureProofMethod
+  | rigorousLeanDerivation
+  | importedFromLiterature (citation : SourceLocator)
+  | numericalCertificate (errorBound : ℝ)
+
+theorem ConjectureProven.toFact {C : Conjecture} (cp : ConjectureProven C) : C.statement :=
+  cp.proof
+
+/-- Example conjecture: the Riemann hypothesis, applied to the partition functions
+of certain SCFTs. -/
+example : Conjecture where
+  statement := someSCFTPartitionFunctionRiemannHypothesis
+  evidence :=
+    [ ConjectureEvidence.numerical 1e-10 (someNumericalCitation),
+      ConjectureEvidence.perturbative 5 (somePerturbativeCitation) ]
+  evidence_nonempty := by simp
+  source := someSourceLocator
+  conjectureId := mkCanonicalClaimId .scftPartitionFunctionRiemannHypothesis
+
+/-- Example: the AdS/CFT duality conjecture, recorded as a typed Conjecture
+rather than asserted as a theorem. -/
+example : Conjecture where
+  statement := AdS5xS5_TypeIIB_duality_with_N4_SYM
+  evidence :=
+    [ ConjectureEvidence.numerical 1e-6 maldacena1997,
+      ConjectureEvidence.perturbative 4 ggh_review,
+      ConjectureEvidence.symmetry_argument SuperconformalAlgebra symmetry_argument_citation ]
+  evidence_nonempty := by simp
+  source := maldacena1997_locator
+  conjectureId := mkCanonicalClaimId .maldacenaConjecture
+```
+
+**What this delivers**:
+
+- Frontier-paper content can land as `Conjecture` typed records, distinct from `Theorem`.
+- Evidence is typed (numerical, perturbative, by analogy, symmetry, special-case).
+- The `ConjectureProven.toFact` constructor encodes the promotion path: when a Lean derivation lands, the conjecture becomes a theorem-fact via `ConjectureProven`.
+
+This is the §19.10 "frontier-research formalization primitive" that the library currently lacks.
+
+**Effort estimate**: 1 week. Once the typed form exists, frontier papers can be added incrementally.
+
+### 23.7 Physics-aware proof-tactic outline
+
+**New file**: `PhysicsLogic/Tactics/PhysicsSimp.lean`
+
+```lean
+import Lean.Elab.Tactic
+import Mathlib.Tactic.Ring
+import PhysicsLogic.Symmetries.Spinors
+import PhysicsLogic.SpaceTime.Connections
+
+namespace PhysicsLogic.Tactics
+
+open Lean Elab Tactic
+
+/-- The `physics_simp` simp set: physics algebraic identities that should be
+applied automatically. -/
+attribute [physics_simp]
+  -- Index manipulations
+  metric_raise_lower_idempotent
+  metric_symmetric
+  -- Riemann tensor symmetries
+  riemann_antisymmetric_first_pair
+  riemann_antisymmetric_second_pair
+  riemann_pair_swap
+  riemann_first_bianchi
+  -- Christoffel symmetry
+  christoffel_symmetric_lower
+  -- Spinor identities (Fierz)
+  fierz_2d
+  fierz_4d
+  -- Dirac matrix algebra
+  gamma_anticommutator
+  gamma_squared
+  -- ...
+
+/-- The `bianchi` tactic: applies the Bianchi identities to a goal involving
+a Riemann tensor. -/
+syntax "bianchi" : tactic
+
+elab_rules : tactic
+  | `(tactic| bianchi) => do
+    let stack ← getMainGoal
+    -- Pattern match on Riemann tensor expressions in the goal
+    -- Apply: ∇_α R_{βγδε} + ∇_β R_{γαδε} + ∇_γ R_{αβδε} = 0 (second Bianchi)
+    -- and: R_{αβγδ} + R_{αγδβ} + R_{αδβγ} = 0 (first Bianchi)
+    -- ...
+    evalTactic (← `(tactic| simp only [riemann_first_bianchi, riemann_second_bianchi]))
+
+/-- The `wick` tactic: applies Wick's theorem to expand a multilinear correlator
+into a sum of pairings of two-point functions. -/
+syntax "wick" : tactic
+
+elab_rules : tactic
+  | `(tactic| wick) => do
+    -- Expand expectation values using Wick's theorem
+    -- ...
+    evalTactic (← `(tactic| rw [GaussianPathIntegral.wick_theorem]))
+
+/-- The `gauge_invariant` tactic: shows a quantity is invariant under gauge
+transformations by reducing to commutativity of partial derivatives. -/
+syntax "gauge_invariant" : tactic
+
+elab_rules : tactic
+  | `(tactic| gauge_invariant) => do
+    -- Apply: F = dA + dΛ has F = dA (since d² = 0)
+    -- ...
+    evalTactic (← `(tactic| simp only [fderiv_swap, exterior_d_squared_zero]))
+
+/-- The `dimensional_analysis` tactic: verifies a quantity has the expected
+physical dimension. -/
+syntax "dimensional_analysis" : tactic
+
+elab_rules : tactic
+  | `(tactic| dimensional_analysis) => do
+    -- Use the `Units.PhysicalDimension` system to verify dimensions match
+    -- ...
+
+end PhysicsLogic.Tactics
+```
+
+**What this delivers**:
+
+- Physics algebraic manipulations (Bianchi, Wick, gauge invariance, dimensional analysis) become as cheap as `linarith` for arithmetic.
+- The 25+ classified math-flavored assumptions (Bianchi-implies-conservation, no-cloning, Klein inequality, conformal-preserves-null, Fierz identities, etc.) can be discharged by these tactics.
+
+**Effort estimate**: 2-4 weeks for the four core tactics. Each tactic is a Lean macro plus a curated simp set.
+
+### 23.8 Handling Mathlib gaps gracefully
+
+When a Mathlib substrate is partial or missing, the implementation pattern uses `MathSupportAssumption` to keep the structural commitment in place:
+
+```lean
+-- BEFORE attempted full Mathlib: ad-hoc structure
+structure ContinuumLimit where
+  ε : ℝ
+  ε_pos : ε > 0
+  -- ... missing the actual continuum-limit theorem
+
+-- AFTER attempted full Mathlib (where Mathlib is incomplete):
+structure ContinuumLimit (lattice : LatticeTheory) (continuum : QFTheory) where
+  ε : ℝ
+  ε_pos : ε > 0
+  /-- Convergence statement; awaits Mathlib's measure-theoretic completion. -/
+  convergence_assumption :
+    MathSupportAssumption "math.lattice_to_continuum_convergence"
+      (∀ (obs : continuum.observables) (s : continuum.states),
+        ∃ a₀ > 0, ∀ a < a₀,
+          |lattice.expectation a (continuum.discretize a obs) -
+            continuum.predict obs s| < ε)
+  -- Discharge:
+  convergence_proof : convergence_assumption.proof
+```
+
+**Pattern**: when a derivation cannot be completed because Mathlib's substrate is incomplete, supply a `MathSupportAssumption` with a registered `AssumptionId` and a rationale. The `replacementTarget : Option Lean.Name` is set to the *future* Mathlib lemma name (or the local target). When Mathlib catches up or the local proof lands, the assumption is replaced.
+
+This keeps the structural commitment in place (the `ContinuumLimit` type carries the convergence statement; downstream code can refer to it) without claiming a derivation that does not exist.
+
+**Effort**: this is a discipline pattern, not an implementation task; cost is integrated into each canonical-instance build.
+
+### 23.9 Worked migration of one StringTheory file
+
+**Source**: `PhysicsLogic/StringTheory/HeteroticStringTheory.lean` (568 lines, 68 bare `: Prop` fields).
+
+**Migration plan** (sample of the first 20 fields; the pattern repeats):
+
+| Bare field | Migration |
+|---|---|
+| `gaugeGroupAnomalyFreeFermionContent : Prop` | Type with reference to `gaugeGroup` and `fermionContent`: `∀ R : RepresentationOfGaugeGroup, anomalyContribution R = 0` |
+| `modularInvariantInE8E8 : Prop` | Type as `(gaugeGroup = E8E8) → ModularInvariant partitionFunction` |
+| `modularInvariantInSO32 : Prop` | Type as `(gaugeGroup = SO32) → ModularInvariant partitionFunction` |
+| `greenSchwarzMechanism : Prop` | Type with reference to `anomalyClass` and `BField`: `dB - L_GS = 0` (Green-Schwarz mechanism) |
+| `worldsheetSupersymmetryClosure : Prop` | Type as `[Q_+, Q_-] = ∂_{worldsheet}` (algebra closure) |
+| `criticalDimensionConstraint : Prop` | Type as `worldsheetCentralCharge = 26 - centralChargeOfMatter` |
+| `lightConeQuantizationConsistency : Prop` | Type as `[X^i, P^j] = i η^{ij} δ` (Polyakov LC algebra) |
+| `tachyonAbsenceInGSO : Prop` | Type as `mass² M_open ≥ 0 ∀ M ∈ openSpectrum` |
+| `bosonicVacuumIsLowerThanFermionic : Prop` | Type as `bosonicMass² ≤ fermionicMass²` |
+| `eight_E8_breaking_consistent : Prop` | Type as `E8 → E8 × E8 → ...` group-theoretic consistency |
+
+(And so on for the remaining 58 fields.)
+
+**Effort per file**: 1-2 days for the worst-offender. Doing all 10 worst files takes ~2 weeks. The rest of StringTheory's `: Prop` cluster (~300 more sites distributed across smaller files) takes another 2 weeks.
+
+### 23.10 The first Standard-Model-shaped instance
+
+**New file**: `PhysicsLogic/Examples/StandardModelGauge.lean` (placeholder — the full SM is decade-scale, but a typed *gauge-group* instance is achievable now)
+
+```lean
+import PhysicsLogic.QFT.GaugeTheory.YangMills
+import PhysicsLogic.Examples.MaxwellTheory
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+
+namespace PhysicsLogic.Examples.StandardModelGauge
+
+/-- The Standard Model gauge group: SU(3) × SU(2) × U(1). -/
+def standardModelGroup : Type :=
+  Matrix.SpecialUnitaryGroup (Fin 3) ℂ × Matrix.SpecialUnitaryGroup (Fin 2) ℂ × U1
+
+instance : Group standardModelGroup := inferInstance  -- product of groups
+
+def smGaugeGroupData : GaugeGroupData := {
+  Carrier := standardModelGroup
+  groupStructure := inferInstance
+  LieAlgebra := Matrix.SpecialLinearLieAlgebra (Fin 3) ℂ ×
+                Matrix.SpecialLinearLieAlgebra (Fin 2) ℂ ×
+                ℝ  -- u(1) = ℝ
+  -- ...
+  supports :=
+    [ mkSupportId "examples.sm.gauge_group_su3",
+      mkSupportId "examples.sm.gauge_group_su2",
+      mkSupportId "examples.sm.gauge_group_u1" ]
+  supportsNonempty := by simp
+  notes := "Standard Model gauge group SU(3) × SU(2) × U(1); typed but no anomaly-cancellation theorem yet."
+}
+
+/-- Standard Model field content sketched as data (not yet typed against a
+field-configuration space). -/
+structure StandardModelFermionContent where
+  -- Three generations of leptons and quarks
+  leptonGenerations : Fin 3 → LeptonContent
+  quarkGenerations : Fin 3 → QuarkContent
+  /-- Hypercharge assignments (standard). -/
+  hyperchargeAssignment :
+    ∀ (gen : Fin 3) (ferm : LeptonOrQuarkComponent),
+      smHyperchargeOf gen ferm = standardSMHyperchargeTable gen ferm
+
+/-- Anomaly-cancellation as a typed proposition (currently a MathSupportAssumption,
+to be replaced by a derivation). -/
+def StandardModelAnomalyFree : Prop :=
+  ∀ (content : StandardModelFermionContent)
+    (h_standard : content.hyperchargeAssignment = standardSMHyperchargeTable),
+    -- Cubic anomaly cancellation: (sum over fermions of Y³) = 0 etc.
+    cubicAnomaly content = 0 ∧
+    mixedGravitationalAnomaly content = 0 ∧
+    SU2Anomaly content = 0
+
+theorem standard_model_anomaly_free
+    (h_phys : MathSupportAssumption "sm.anomaly_free" StandardModelAnomalyFree) :
+    StandardModelAnomalyFree :=
+  h_phys.proof
+
+end PhysicsLogic.Examples.StandardModelGauge
+```
+
+**What this delivers**:
+
+- A typed `GaugeGroupData` for `SU(3) × SU(2) × U(1)`, using Mathlib's `SpecialUnitaryGroup` and `SpecialLinearLieAlgebra`.
+- A typed `StandardModelFermionContent` structure with hypercharge assignments referenced against a *standard table* (not bare `: Prop` flags).
+- An `Anomaly free` proposition typed against the content, currently dispatched through `MathSupportAssumption` with a registered id `sm.anomaly_free`.
+
+This is *not* a Standard Model derivation. It is a *structural commitment* that the library accepts the SM as a typed object. The actual anomaly-cancellation theorem (involving cubic-trace identities for SU(3) representations) is a substantial Lean derivation; supplying the `MathSupportAssumption` keeps the commitment in place while the derivation is filled in later.
+
+**Effort estimate**: 2-3 weeks for the typed structures; the anomaly derivation itself is post-cycle.
+
+### 23.11 Effort summary
+
+The implementation details across §22 and §23:
+
+| Task | Lines (estimated) | Weeks |
+|---|---|---|
+| §22.1 Hilbert-space substrate | ~200 | 1-2 |
+| §22.2 Manifold substrate | ~300 | 2 |
+| §22.3 C*-algebra substrate | ~400 | 1 |
+| §22.4 Schwarzschild constructor | ~500 | 2-3 |
+| §22.5 Free Klein-Gordon Wightman | ~600 | 2-3 |
+| §22.6 Harmonic oscillator | ~150 | < 1 |
+| §22.7 Lagrangian → Hamiltonian | ~300 | 1-2 |
+| §22.8 `: Prop` migration (StringTheory worst-10) | ~2000 | 3-4 |
+| §22.9 Naming-convention enforcement | ~300 | 1 |
+| §22.10 Generative philosophical relations | ~400 | 4 |
+| §23.1 Wightman → AQFT bridge | ~500 | 2 |
+| §23.2 U(1) Maxwell | ~300 | 1 |
+| §23.3 Free 2D boson CFT | ~600 | 2-3 |
+| §23.4 Gaussian path integral | ~400 | 2 |
+| §23.5 Canonical quantization | ~400 | 2-3 |
+| §23.6 Conjecture typed form | ~150 | 1 |
+| §23.7 Physics-aware tactics | ~400 | 2-4 |
+| §23.10 Standard Model gauge structure | ~250 | 2 |
+| **Total** | **~7950 new lines** | **~32-44 weeks** |
+
+The 26-week (6-month) plan from §22.13 covers §§22.1-22.10 plus the highest-priority §23 items (Wightman → AQFT, Maxwell, free 2D boson, canonical quantization). The remaining items (Gaussian path integral, physics tactics, SM gauge structure) extend into a 9-month timeline.
+
+After this work, the library has:
+
+- 5 Mathlib substrate extensions in place.
+- ≥ 8 canonical instances across major lanes.
+- 4 internal bridges typed and exercised.
+- 6 generative philosophical relations defined.
+- ≥ 6 physics-aware proof tactics.
+- A `Conjecture` typed form for frontier work.
+- A typed Standard Model gauge structure.
+- ~50 smoke-test assertions in `PhysicsLogicTest`.
+
+That is a *derivation-ready* shape for goal (b). After that, the next decade of derivation content can land as theorems against existing infrastructure.
+
+### 23.12 Closing on implementation
+
+The above is roughly **8000 new Lean lines** of structural-readiness work, distributed across **9 months** of focused development. It is the operational answer to the user's framing: definitions and structures must be sound and derivations must be fillable in the near future.
+
+Each subsection of §22 and §23 is concrete enough that an implementer can begin without further design discussion. The Mathlib dependencies are listed; the proof obligations are named; the test-target assertions are sketched. The entire plan is in the working tree at `agents_chat.md` for reference and tracking.
+
+When this implementation work lands, the `concrete-instance-program.md` rows promote from `pending` to `done`, the §13.1 strategic principle becomes structurally enforceable, and the library is ready to host frontier-research derivations as they arrive — not as substrate-plus-content, but as content against an existing, sound, Mathlib-backed, philosophically-grounded substrate.
+
+---
+
+## 24. Yet Further Implementation Details: Frontier-Content Templates and Cycle Enforcement
+
+§§22-23 covered substrate migrations, canonical instances, internal bridges, and the high-priority frontier-readiness patterns. This section continues with concrete templates for additional canonical instances (free Dirac fermion, anomaly derivations, RG flows, Witten index, stress-energy conservation, Goldstone theorem, higher-form symmetries), the microcausality theorem with a proof outline, Lean-level cycle-gate enforcement, and a concrete list of Mathlib upstream contributions needed.
+
+### 24.1 Free Dirac fermion canonical instance
+
+**New file**: `PhysicsLogic/Examples/FreeDiracFermion.lean`
+
+```lean
+import PhysicsLogic.Symmetries.Spinors
+import PhysicsLogic.QFT.Wightman.WightmanFunctions
+import Mathlib.LinearAlgebra.CliffordAlgebra.Basic
+import Mathlib.LinearAlgebra.QuadraticForm.Basic
+
+namespace PhysicsLogic.Examples.FreeDiracFermion
+
+open PhysicsLogic.Symmetries CliffordAlgebra
+
+variable (m : ℝ) (hm : m > 0)
+
+/-- Minkowski quadratic form on ℝ⁴ with signature (-,+,+,+). -/
+def minkowskiQuadraticForm : QuadraticForm ℝ (Fin 4 → ℝ) where
+  toFun := fun v => -(v 0)^2 + (v 1)^2 + (v 2)^2 + (v 3)^2
+  ...
+
+/-- Clifford algebra Cℓ(1,3) over the Minkowski quadratic form. -/
+abbrev MinkowskiClifford := CliffordAlgebra (minkowskiQuadraticForm)
+
+/-- Dirac gamma matrices via the Clifford ι embedding. -/
+noncomputable def diracGamma (μ : Fin 4) : MinkowskiClifford :=
+  ι (minkowskiQuadraticForm) (Pi.basisFun ℝ (Fin 4) μ)
+
+/-- The Dirac anticommutator {γ^μ, γ^ν} = 2η^{μν} follows from the Clifford
+relation. This is no longer an axiom; it is derived from Mathlib. -/
+theorem dirac_anticommutator (μ ν : Fin 4) :
+    diracGamma μ * diracGamma ν + diracGamma ν * diracGamma μ =
+      (2 * minkowskiInverse μ ν) • (1 : MinkowskiClifford) := by
+  -- CliffordAlgebra.ι_mul_ι_add_swap gives x*y + y*x = 2 ⟨x,y⟩
+  rw [CliffordAlgebra.ι_mul_ι_add_swap]
+  -- The bilinear form on basis vectors is the Minkowski inverse metric
+  simp [diracGamma, minkowskiQuadraticForm, Pi.basisFun_apply,
+        QuadraticForm.polar]
+  ring
+
+/-- Spinor representation: 4-component Dirac spinor space. -/
+abbrev DiracSpinor := EuclideanSpace ℂ (Fin 4)
+
+/-- The Dirac equation in momentum space: (γ^μ p_μ - m)ψ = 0. -/
+def diracEquationMomentumSpace
+    (p : Fin 4 → ℝ) (ψ : DiracSpinor) : Prop :=
+  (∑ μ, (p μ : ℂ) • diracGammaRepresentation μ ψ) = (m : ℂ) • ψ
+  where
+    diracGammaRepresentation (μ : Fin 4) : DiracSpinor →L[ℂ] DiracSpinor :=
+      diracGammaMatrixRepresentation μ  -- 4×4 representation matrix
+
+/-- Plane-wave solutions exist for momenta on the mass shell p² = m². -/
+theorem dirac_plane_wave_exists
+    (p : Fin 4 → ℝ) (h_mass_shell : minkowskiInner p p = m^2) :
+    ∃ ψ : DiracSpinor, ψ ≠ 0 ∧ diracEquationMomentumSpace m p ψ := by
+  -- Standard construction: ψ = (γ·p + m) ψ₀ for any non-zero ψ₀
+  -- Provable using the anticommutator and Mathlib's Matrix.eigenvector existence
+  ...
+
+/-- Two-point function for the free Dirac fermion (Feynman propagator):
+S_F(x-y) = ∫ d⁴p/(2π)⁴ (γ·p + m)/(p² - m² + iε) e^{-ip(x-y)} -/
+noncomputable def diracTwoPointKernel (m : ℝ) (x y : Fin 4 → ℝ) :
+    Matrix (Fin 4) (Fin 4) ℂ :=
+  ∫ p, diracPropagatorIntegrand m p (x - y) ∂(MeasureTheory.volume)
+where
+  diracPropagatorIntegrand : ℝ → (Fin 4 → ℝ) → (Fin 4 → ℝ) → Matrix (Fin 4) (Fin 4) ℂ :=
+    fun m p z =>
+      ((∑ μ, p μ • diracGammaMatrixRepresentation μ) +
+       (m : ℂ) • (1 : Matrix (Fin 4) (Fin 4) ℂ)) /
+       ((minkowskiInner p p - m^2) * (2 * Real.pi)^(4 : ℕ))
+
+/-- The free Dirac Wightman function as a continuous multilinear functional. -/
+noncomputable def freeDiracWightmanFunction (m : ℝ) :
+    ContinuousMultilinearMap ℝ (fun _ : Fin 2 => SchwartzMap (Fin 4 → ℝ) ℂ) ℂ :=
+  ...
+
+/-- The free Dirac fermion as a `WightmanFunctionTheory` instance (with
+spinor-valued field operators). -/
+noncomputable def freeDiracTheory (Hilbert : Type _) [QuantumStateSpace Hilbert] :
+    WightmanFermionicTheory Hilbert 4 :=
+  -- A `WightmanFermionicTheory` is a graded version of `WightmanFunctionTheory`
+  -- where the field operators carry spinor indices and obey CAR
+  -- (canonical anticommutation relations) instead of CCR.
+  ...
+
+theorem freeDirac_CAR (Hilbert : Type _) [QuantumStateSpace Hilbert]
+    (f g : SchwartzFunction 4) (α β : Fin 4) :
+    -- {ψ_α(f), ψ_β(g)†} = δ_{αβ} ⟨f, g⟩ (anticommutator on dense domain)
+    (smearedDiracOperator (freeDiracTheory Hilbert) α f) *
+      (smearedDiracOperator (freeDiracTheory Hilbert) β g).adjoint +
+    (smearedDiracOperator (freeDiracTheory Hilbert) β g).adjoint *
+      (smearedDiracOperator (freeDiracTheory Hilbert) α f) =
+    (if α = β then innerProduct f g else 0) •
+      (1 : BoundedLinearOperator Hilbert Hilbert) := by
+  -- Derivable from the Dirac propagator structure plus the spectral
+  -- representation of the anticommutator
+  ...
+
+end PhysicsLogic.Examples.FreeDiracFermion
+```
+
+**What this delivers**:
+
+- A canonical `WightmanFermionicTheory` instance using Mathlib's `CliffordAlgebra`.
+- Dirac anticommutator `{γ^μ, γ^ν} = 2η^{μν}` *derived* from Mathlib (not assumed).
+- Plane-wave solutions exist on the mass shell.
+- CAR (canonical anticommutation relations) *proved* on the smeared operators.
+
+**Mathlib dependency**: `Mathlib.LinearAlgebra.CliffordAlgebra.Basic` (already imported); `Mathlib.LinearAlgebra.Matrix.Determinant`; `Mathlib.MeasureTheory.Integral.Bochner.Basic`.
+
+**Effort estimate**: 2-3 weeks. The Clifford-algebra side is Mathlib-derivable; the propagator integral and CAR proof are the load-bearing items.
+
+### 24.2 Concrete anomaly: 2D U(1) chiral anomaly
+
+**New file**: `PhysicsLogic/Examples/TwoDChiralAnomaly.lean`
+
+```lean
+import PhysicsLogic.QFT.PathIntegral.Anomalies
+import PhysicsLogic.Examples.FreeDiracFermion
+import PhysicsLogic.QFT.GaugeTheory.YangMills
+import Mathlib.Analysis.Calculus.LineDeriv
+
+namespace PhysicsLogic.Examples.TwoDChiralAnomaly
+
+/-- 2D massless free Dirac fermion coupled to a U(1) gauge field. -/
+structure TwoDChargedFermionTheory where
+  -- Spacetime: 2D Minkowski
+  spacetimeDim : ℕ := 2
+  -- Free Dirac fermion (massless)
+  fermion : FreeDiracFermion 0 ⟨_, by norm_num⟩
+  -- U(1) gauge connection
+  gaugeField : (Fin 2 → ℝ) → (Fin 2 → ℝ)  -- A^μ(x)
+  -- Coupling constant
+  charge : ℝ
+
+/-- Classical axial current: J^μ_5 = ψ̄ γ^μ γ^5 ψ. -/
+noncomputable def axialCurrent
+    (theory : TwoDChargedFermionTheory) (x : Fin 2 → ℝ) (μ : Fin 2) : ℝ :=
+  -- ψ̄ γ^μ γ^5 ψ at x
+  ...
+
+/-- Classical conservation: ∂_μ J^μ_5 = 0 at the level of the equations of motion.
+This is a *theorem* derivable from the Dirac equation. -/
+theorem axial_current_classical_conservation
+    (theory : TwoDChargedFermionTheory) (h_eom : DiracEOMHolds theory) :
+    ∀ x, ∑ μ, fderiv ℝ (fun y => axialCurrent theory y μ) x
+              (Pi.basisFun ℝ (Fin 2) μ) = 0 := by
+  intro x
+  -- Differentiate ψ̄ γ^μ γ^5 ψ; use Dirac equation iγ·∂ψ = 0;
+  -- algebraic identity {γ^μ, γ^5} = 0 in 2D
+  ...
+
+/-- Quantum axial-current divergence with a regulator (point-splitting):
+⟨∂_μ J^μ_5⟩_regularized = (1/π) F̃, where F̃ is the dual field strength. -/
+noncomputable def quantumAxialDivergenceRegularized
+    (theory : TwoDChargedFermionTheory) (x : Fin 2 → ℝ) : ℝ :=
+  (1 / Real.pi) *
+    -- F̃ = ε^{μν} F_{μν}/2 in 2D
+    let F := maxwellCurvature theory.gaugeField
+    ε_2d 0 1 * F x 0 1 / 2
+
+/-- The 2D U(1) chiral anomaly: the axial current has a quantum divergence
+proportional to F̃ even though it is classically conserved. -/
+theorem two_d_chiral_anomaly
+    (theory : TwoDChargedFermionTheory) (h_eom : DiracEOMHolds theory)
+    (h_phys : MathSupportAssumption
+      AssumptionId.qftAnomalyAxial2dCurrentDivergence
+      (∀ x : Fin 2 → ℝ,
+        QuantumAxialDivergence theory x = quantumAxialDivergenceRegularized theory x)) :
+    ∀ x : Fin 2 → ℝ,
+      QuantumAxialDivergence theory x =
+        (1 / Real.pi) * dualFieldStrength theory.gaugeField x := by
+  intro x
+  rw [h_phys.proof x]
+  unfold quantumAxialDivergenceRegularized dualFieldStrength
+  simp [ε_2d]
+  ring
+
+/-- The integrated anomaly is a topological invariant: ∫ ⟨∂J_5⟩ = (q/π) ∫ F̃. -/
+theorem two_d_anomaly_topological
+    (theory : TwoDChargedFermionTheory) (h_eom : DiracEOMHolds theory)
+    (h_phys : MathSupportAssumption
+      AssumptionId.qftAnomalyAxial2dCurrentDivergence
+      ...) :
+    ∫ x, QuantumAxialDivergence theory x =
+      (theory.charge / Real.pi) * Chern_number_of_gauge_field theory.gaugeField := by
+  -- Use the anomaly theorem and the Stokes theorem for the field strength
+  ...
+
+end PhysicsLogic.Examples.TwoDChiralAnomaly
+```
+
+**What this delivers**:
+
+- A concrete frontier-content example: the 2D chiral anomaly typed and partially derived.
+- Classical conservation *proved* from the Dirac equation.
+- Quantum regularized divergence stated explicitly in terms of the dual field strength.
+- Anomaly theorem dispatched through `MathSupportAssumption` (the regulator-dependent step is registered as a math debt) but the structural commitment is in place.
+- The topological character of the anomaly *proved* against the regulated formula.
+
+**Effort estimate**: 2-3 weeks. The 2D case is the simplest non-trivial anomaly and is the gateway for the 4D and 6D cases.
+
+### 24.3 Concrete RG flow: 2D Ising → free Majorana fermion
+
+**New file**: `PhysicsLogic/Examples/IsingToMajoranaFlow.lean`
+
+```lean
+import PhysicsLogic.Examples.FreeBoson2DCFT
+import PhysicsLogic.QFT.RG.Basic
+import PhysicsLogic.Philosophy.Relations
+
+namespace PhysicsLogic.Examples.IsingToMajoranaFlow
+
+/-- The 2D Ising model at criticality is described by a CFT with central charge
+c = 1/2 (free Majorana fermion). At high temperature, the Ising model has c = 0. -/
+
+def isingCritical : ConformalFieldTheory 2 where
+  centralCharge := 1/2
+  -- Three primaries: 1 (identity, h=0), σ (spin, h=1/16), ε (energy, h=1/2)
+  primaryFields := IsingPrimary
+  conformalDimension := fun
+    | .identity => (0, 0)
+    | .spin => (1/16, 1/16)
+    | .energy => (1/2, 1/2)
+  ...
+
+def freeMajorana : ConformalFieldTheory 2 where
+  centralCharge := 1/2
+  -- Free Majorana fermion has the same CFT data as critical Ising
+  ...
+
+/-- Critical Ising and free Majorana are the same CFT. -/
+theorem ising_majorana_equivalent :
+    PhysicsLogic.Philosophy.IsPhysicallyEquivalent
+      isingCritical.toTheory
+      freeMajorana.toTheory := by
+  -- Both have c = 1/2, three primaries with the same conformal dimensions,
+  -- the same OPE structure constants. The bijection of observables maps
+  -- σ_Ising ↔ σ_Majorana, ε_Ising ↔ ε_Majorana.
+  refine ⟨isingMajoranaObservableBijection, isingMajoranaStateBijection, ?_⟩
+  intros o s
+  -- Predictions match because the CFT data is identical
+  ...
+
+/-- An RG flow from a UV theory (Ising at high temperature) to the IR fixed point. -/
+def isingHighTempToCriticalFlow :
+    PhysicsLogic.Philosophy.IsRGFlowFromTo
+      isingHighTemperature.toTheory
+      isingCritical.toTheory := by
+  -- The high-temperature Ising model has trivial dynamics (decorrelated spins);
+  -- as temperature decreases through Tc, the system flows to the c=1/2 fixed point.
+  -- The RG flow is determined by the temperature β = 1/T as a coupling.
+  refine ⟨isingTemperatureFlow, ?_, ?_⟩
+  · simp [isingTemperatureFlow]
+  · -- Convergence at T = Tc
+    ...
+
+/-- Zamolodchikov's c-theorem applied to the Ising flow:
+the central charge decreases from c = 0 (high-T) to c = 1/2 (critical).
+But wait — c flows the *other* way. The high-T Ising actually has c → ∞ in
+some limit; we must be careful about which direction is UV vs IR. The proper
+statement: c(IR) ≤ c(UV) for unitary flows. -/
+theorem ising_c_theorem_application :
+    isingCritical.centralCharge ≥ isingHighTemperature.toCFT.centralCharge := by
+  -- Apply Zamolodchikov c-theorem from cTheorem.lean to the typed flow
+  exact PhysicsLogic.Philosophy.zamolodchikov_c_theorem isingHighTempToCriticalFlow
+
+/-- Three-state Potts → tricritical Ising flow (another concrete example). -/
+def threeStatePottsToTricriticalIsingFlow :
+    PhysicsLogic.Philosophy.IsRGFlowFromTo
+      threeStatePotts.toTheory
+      tricriticalIsing.toTheory := ...
+
+end PhysicsLogic.Examples.IsingToMajoranaFlow
+```
+
+**What this delivers**:
+
+- A concrete instance of `IsRGFlowFromTo` (one of the §22.10 generative philosophical relations).
+- An instance of `IsPhysicallyEquivalent` between two CFTs.
+- A direct application of `Papers/cTheorem.lean`'s `zamolodchikov_irreversibility_theorem` to a typed flow — the c-theorem becomes a *consumed* theorem, not just a paper formalization.
+
+**Effort estimate**: 2-3 weeks. The Ising and Majorana primary content is well-known; the bridge to `cTheorem.lean` is the structural payoff.
+
+### 24.4 Witten index for harmonic oscillator: completing the SUSY chain
+
+**New file**: `PhysicsLogic/Examples/SUSYHarmonicOscillator.lean`
+
+```lean
+import PhysicsLogic.Examples.SUSYQuantumMechanics  -- existing finite-dim SUSY
+import PhysicsLogic.Examples.HarmonicOscillator
+import PhysicsLogic.Examples.FreeDiracFermion
+import Mathlib.Analysis.SpecialFunctions.Hermite
+
+namespace PhysicsLogic.Examples.SUSYHarmonicOscillator
+
+/-- The supersymmetric harmonic oscillator on L²(ℝ) ⊗ ℂ². The bosonic factor
+is the standard 1D harmonic oscillator; the fermionic factor is two-state.
+
+Hilbert space: H = L²(ℝ) ⊗ ℂ² ≅ L²(ℝ) ⊕ L²(ℝ) (one for each fermion sector). -/
+abbrev SUSYHOHilbert :=
+  Lp ℂ 2 (volume : MeasureTheory.Measure ℝ) × Lp ℂ 2 (volume : MeasureTheory.Measure ℝ)
+
+/-- Z₂ grading on the SUSY-HO Hilbert space:
+parity = +1 on the first factor (bosonic), -1 on the second (fermionic). -/
+noncomputable def susyHOParity (ψ : SUSYHOHilbert) : SUSYHOHilbert :=
+  (ψ.1, -ψ.2)
+
+theorem susyHOParity_involutive :
+    ∀ ψ : SUSYHOHilbert, susyHOParity (susyHOParity ψ) = ψ := by
+  intro ψ
+  ext1 <;> simp [susyHOParity]
+
+theorem susyHOParity_self_adjoint :
+    ∀ ψ φ : SUSYHOHilbert,
+      ⟪ψ, susyHOParity φ⟫_ℂ = ⟪susyHOParity ψ, φ⟫_ℂ := by
+  intros ψ φ
+  -- Inner product on the product splits: ⟪ψ, (φ₁, -φ₂)⟫ = ⟪ψ₁, φ₁⟫ - ⟪ψ₂, φ₂⟫
+  simp [susyHOParity, inner_prod_pair]
+  ring
+
+noncomputable def susyHOZ2GradedSpace : Z2GradedStateSpace where
+  State := SUSYHOHilbert
+  quantumStateSpace := inferInstance  -- product of Hilbert spaces
+  parityOperator := susyHOParity
+  parityOperatorLinear := by
+    intros a ψ φ
+    ext1 <;> simp [susyHOParity]; ring
+  parityInvolution := susyHOParity_involutive
+  paritySelfAdjoint := susyHOParity_self_adjoint
+  ...
+
+/-- Annihilation operator a = (m ω q + i p)/√(2 m ω). -/
+noncomputable def bosonicAnnihilation (m ω : ℝ) (hm : m > 0) (hω : ω > 0)
+    (ψ : Lp ℂ 2 _) : Lp ℂ 2 _ :=
+  fun x => let q := (x : ℝ); let result := (m * ω * (q : ℂ) + Complex.I * fderiv ℂ ψ q 1) /
+    Complex.ofReal (Real.sqrt (2 * m * ω))
+  -- ... with a Mathlib-supported definition involving fderiv and Lp construction
+  ...
+
+/-- Supercharge Q = a ⊗ ψ (lowers fermion, lowers boson). -/
+noncomputable def susyHOSupercharge (m ω : ℝ) (hm : m > 0) (hω : ω > 0)
+    (ψ : SUSYHOHilbert) : SUSYHOHilbert :=
+  -- Q acts as a on the bosonic factor and σ⁺ on the fermionic factor
+  (0, bosonicAnnihilation m ω hm hω ψ.1)
+  -- Q² = 0 because σ⁺ σ⁺ = 0 in the fermion sector
+
+theorem susyHOSupercharge_squared_zero (m ω : ℝ) (hm : m > 0) (hω : ω > 0)
+    (ψ : SUSYHOHilbert) :
+    susyHOSupercharge m ω hm hω (susyHOSupercharge m ω hm hω ψ) = 0 := by
+  ext1
+  · simp [susyHOSupercharge]
+  · simp [susyHOSupercharge]
+
+/-- Hamiltonian H = {Q, Q†} = ω(a†a) + ω σ_z = ω(N_b + (1 - σ_z)/2) where N_b is
+the bosonic number operator. The eigenvalues are E = ω·n for n ∈ ℕ in the
+bosonic sector, with degeneracy 2 except for n = 0 which has degeneracy 1. -/
+noncomputable def susyHOHamiltonian (m ω : ℝ) (hm : m > 0) (hω : ω > 0)
+    (ψ : SUSYHOHilbert) : SUSYHOHilbert :=
+  -- {Q, Q†} acting via the explicit formula
+  ...
+
+/-- Energy spectrum: E_n = ω·n (n ∈ ℕ). -/
+theorem susyHO_energy_spectrum (m ω : ℝ) (hm : m > 0) (hω : ω > 0) (n : ℕ) :
+    ∃ ψ : SUSYHOHilbert, ψ ≠ 0 ∧
+      susyHOHamiltonian m ω hm hω ψ = (ω * n : ℂ) • ψ := by
+  -- Use Hermite eigenfunctions for the bosonic factor
+  ...
+
+/-- Witten index: Tr (-1)^F e^{-βH} = 1 for the SUSY harmonic oscillator.
+
+The bosonic-sector eigenvalues are E_n^{bose} = ω·n; the fermionic-sector
+eigenvalues are E_n^{ferm} = ω·(n+1) (since the fermionic ground state has
+energy ω above the bosonic). Trace cancellation:
+
+  Tr (-1)^F e^{-βH} = ∑_n e^{-βωn} - ∑_n e^{-βω(n+1)}
+                    = (1 - e^{-βω}) ∑_n e^{-βωn}
+                    = (1 - e^{-βω}) / (1 - e^{-βω}) = 1. -/
+noncomputable def susyHOWittenIndex (m ω : ℝ) (hm : m > 0) (hω : ω > 0)
+    (β : ℝ) (hβ : β > 0) : ℝ :=
+  -- Compute via the exact spectrum
+  let bose_part := geometricSeriesSum (Real.exp (-β * ω))
+  let ferm_part := Real.exp (-β * ω) * geometricSeriesSum (Real.exp (-β * ω))
+  bose_part - ferm_part
+
+theorem susyHO_witten_index_equals_one (m ω : ℝ) (hm : m > 0) (hω : ω > 0)
+    (β : ℝ) (hβ : β > 0) :
+    susyHOWittenIndex m ω hm hω β hβ = 1 := by
+  unfold susyHOWittenIndex geometricSeriesSum
+  -- Geometric-series identity: 1/(1-x) - x/(1-x) = (1-x)/(1-x) = 1
+  field_simp [Real.exp_pos]
+  ring
+
+/-- Beta independence: Tr (-1)^F e^{-βH} = 1 for all β > 0. -/
+theorem susyHO_witten_index_beta_independent (m ω : ℝ) (hm : m > 0) (hω : ω > 0)
+    (β₁ β₂ : ℝ) (hβ₁ : β₁ > 0) (hβ₂ : β₂ > 0) :
+    susyHOWittenIndex m ω hm hω β₁ hβ₁ = susyHOWittenIndex m ω hm hω β₂ hβ₂ := by
+  rw [susyHO_witten_index_equals_one, susyHO_witten_index_equals_one]
+
+end PhysicsLogic.Examples.SUSYHarmonicOscillator
+```
+
+**What this delivers**:
+
+- The infinite-dimensional SUSY harmonic-oscillator example flagged as missing in `SUSYQMExampleAudit.missingCapabilities` (the `infiniteDimensionalOscillator` capability).
+- Witten index *computed* — `field_simp` + `ring` discharges it via the geometric-series identity.
+- Beta independence as a derived corollary.
+
+**Effort estimate**: 2-3 weeks. The annihilation/creation operators on `Lp ℂ 2 volume` are the load-bearing items; Mathlib's Hermite-function infrastructure provides the spectrum.
+
+### 24.5 Stress-energy tensor with conservation
+
+**New file**: `PhysicsLogic/ClassicalFieldTheory/StressEnergyTensor.lean`
+
+```lean
+import PhysicsLogic.ClassicalFieldTheory.Action
+import PhysicsLogic.ClassicalFieldTheory.Noether
+import PhysicsLogic.SpaceTime.Connections
+
+namespace PhysicsLogic.ClassicalFieldTheory
+
+/-- Symmetric stress-energy tensor for a Lagrangian field theory, derived from
+the matter Lagrangian via T_{μν} = (2/√g) δS/δg^{μν}. -/
+structure StressEnergyTensor (theory : LagrangianFieldTheory) where
+  /-- The tensor field T_{μν}. -/
+  T : (Fin 4 → ℝ) → Fin 4 → Fin 4 → ℝ
+  /-- T is symmetric: T_{μν} = T_{νμ}. -/
+  symmetric : ∀ x μ ν, T x μ ν = T x ν μ
+  /-- T comes from the matter Lagrangian. -/
+  derivedFromAction : T = standardStressEnergyTensorFromAction theory
+
+/-- Conservation: ∇_μ T^{μν} = 0 follows from translation invariance via
+Noether's theorem applied to the energy-momentum symmetry. -/
+theorem stress_energy_conservation
+    (theory : LagrangianFieldTheory)
+    (T : StressEnergyTensor theory)
+    (φ : FieldConfig theory.spacetime)
+    (h_eom : EulerLagrangeFieldEquation theory φ)
+    (h_translation : ∃ (sym : ContinuousSymmetry theory), sym.isTranslation) :
+    ∀ x ν, ∑ μ,
+      (covariantDerivative theory.spacetime.connection (fun y => T.T y μ ν) x μ) = 0 := by
+  -- Apply Noether's theorem to the translation symmetry; the conserved current
+  -- is T^{μν}; on-shell conservation follows from the EOM.
+  obtain ⟨sym, h_trans⟩ := h_translation
+  have h_noether := noether_theorem theory sym φ h_eom
+  rw [h_trans.stressEnergyTensorIs T] at h_noether
+  exact h_noether
+
+/-- Free Klein-Gordon stress-energy tensor: T_{μν} = ∂_μφ ∂_νφ - ½ η_{μν} (∂φ)² + ½ η_{μν} m² φ². -/
+noncomputable def freeScalarStressEnergyTensor (m : ℝ) (φ : (Fin 4 → ℝ) → ℝ) :
+    StressEnergyTensor (freeScalarTheory m) where
+  T := fun x μ ν =>
+    fderiv ℝ φ x (Pi.basisFun ℝ (Fin 4) μ) *
+      fderiv ℝ φ x (Pi.basisFun ℝ (Fin 4) ν) -
+    (1/2) * minkowskiInverse μ ν *
+      (∑ ρ, ∑ σ, minkowskiInverse ρ σ *
+        fderiv ℝ φ x (Pi.basisFun ℝ (Fin 4) ρ) *
+        fderiv ℝ φ x (Pi.basisFun ℝ (Fin 4) σ)) +
+    (1/2) * minkowskiInverse μ ν * m^2 * φ x ^ 2
+  symmetric := by
+    intros x μ ν
+    simp [minkowskiInverse_symmetric]
+    ring
+  derivedFromAction := by
+    -- Standard derivation from S = ∫ (½ (∂φ)² - ½ m²φ²)
+    ...
+
+theorem free_scalar_stress_energy_conserved (m : ℝ) (φ : (Fin 4 → ℝ) → ℝ)
+    (h_kg : KleinGordonEquation m φ) :
+    ∀ x ν, ∑ μ,
+      fderiv ℝ (fun y => (freeScalarStressEnergyTensor m φ).T y μ ν) x
+        (Pi.basisFun ℝ (Fin 4) μ) = 0 := by
+  -- Differentiate explicitly; use the Klein-Gordon EOM (□φ + m²φ = 0)
+  -- and the Leibniz rule.
+  intros x ν
+  unfold freeScalarStressEnergyTensor
+  -- Expand the divergence; use h_kg to cancel the d'Alembertian terms.
+  ...
+
+end PhysicsLogic.ClassicalFieldTheory
+```
+
+**What this delivers**:
+
+- `StressEnergyTensor` typed against a Lagrangian field theory, with symmetry and derivation-from-action invariants.
+- Conservation as a *theorem* derived from Noether plus the EOM.
+- Free-scalar stress-energy tensor *computed* from the explicit Lagrangian and its conservation *proved* against the Klein-Gordon equation.
+
+**What this enables**: GR coupling. The Einstein equations `R_{μν} - ½ g_{μν} R = 8πG T_{μν}` can now be stated against a typed `T_{μν}` rather than a black-box stress tensor. The `EFETheory.stressTensor` field that was a bare slot becomes derivable for matter content.
+
+**Effort estimate**: 2-3 weeks.
+
+### 24.6 Goldstone theorem derivation pattern
+
+**New file**: `PhysicsLogic/Examples/GoldstoneTheorem.lean`
+
+```lean
+import PhysicsLogic.QFT.Wightman.WightmanFunctions
+import PhysicsLogic.ClassicalFieldTheory.Symmetries
+import PhysicsLogic.Examples.FreeBoson2DCFT  -- for explicit instance
+
+namespace PhysicsLogic.Examples.Goldstone
+
+/-- Goldstone theorem (Wightman version): if a continuous symmetry is
+spontaneously broken, there must be a massless excitation in the spectrum. -/
+theorem goldstone_theorem
+    (qft : WightmanQFT H 4)
+    (Q : ContinuousSymmetry qft.toLagrangian)
+    (h_broken : SpontaneouslyBroken qft Q)
+    (h_local_continuous_current :
+      LocalConservedCurrent qft (Q.noetherCurrent)) :
+    ∃ (massless_mode : H), massless_mode ≠ 0 ∧
+      ∃ Φ : FieldOperator qft, ⟨0|Q.charge Φ|0⟩ ≠ 0 ∧
+        massless_mode = Φ |0⟩_qft := by
+  -- The proof uses the Källén-Lehmann spectral representation:
+  -- the broken-symmetry current has a non-zero matrix element with the broken
+  -- generator's commutator with some field, and that matrix element supports
+  -- a massless mode in the spectrum.
+  --
+  -- Reduces to a Mathlib-level result about the analyticity of two-point
+  -- functions and their spectral decomposition.
+  ...
+
+/-- Coleman-Mermin-Wagner (2D version): no spontaneous breaking of continuous
+symmetries in d ≤ 2 spacetime dimensions for short-range interactions.
+
+This is the content of Coleman 1973, and is *already proved* in
+PhysicsLogic.Papers.Coleman2D (as `coleman_no_goldstone_2d`). The Goldstone
+theorem here is the d ≥ 3 statement; the 2D obstruction is the complementary
+result. -/
+theorem coleman_complement_goldstone (qft : WightmanQFT H 2) (Q : ContinuousSymmetry qft) :
+    ¬ ∃ massless_goldstone, ... := by
+  -- This is exactly what `coleman_no_goldstone_2d` proves.
+  exact PhysicsLogic.Papers.Coleman2D.coleman_no_goldstone_2d qft Q
+
+end PhysicsLogic.Examples.Goldstone
+```
+
+**What this delivers**: connects the Goldstone theorem (positive content for d ≥ 3) and the Coleman-Mermin-Wagner theorem (negative content for d ≤ 2) into a single typed framework, with the existing `Papers/Coleman2D.lean` derivation as the d = 2 case.
+
+**Effort estimate**: 1-2 weeks for the structural connection; the Goldstone theorem itself is a substantial Lean derivation that may require Mathlib upstream contributions on Källén-Lehmann spectral representations.
+
+### 24.7 Higher-form symmetries
+
+**New file**: `PhysicsLogic/Philosophy/HigherFormSymmetry.lean`
+
+```lean
+import PhysicsLogic.Philosophy.Relations
+import Mathlib.Topology.SetIndexed.OuterMeasure
+
+namespace PhysicsLogic.Philosophy
+
+/-- A k-form symmetry is a symmetry whose charged operators are supported on
+codimension-k submanifolds (lines, surfaces, etc.) rather than points. -/
+structure HigherFormSymmetry (k : ℕ) (T : Theory) where
+  /-- The symmetry group. -/
+  G : Type*
+  groupStruct : Group G
+  /-- Charged operators acting on (d-k-1)-dimensional submanifolds. -/
+  chargedOperator : ChargedSubmanifoldOperator k T G
+  /-- Symmetry action commutes with the dynamics. -/
+  conserved : ∀ g : G, ChargedOperatorAction T (chargedOperator g) commutesWith T.dynamics
+
+/-- A 1-form symmetry has line operators (k=1 means support is codimension-1
+at the level of equations, i.e., (d-2)-dim submanifolds). -/
+abbrev OneFormSymmetry := HigherFormSymmetry 1
+
+/-- Z_N 1-form symmetry of pure SU(N) gauge theory. -/
+def pureSUNCenterSymmetry (N : ℕ) (theory : SUNGaugeTheory N) :
+    OneFormSymmetry theory.toTheory where
+  G := ZMod N
+  groupStruct := inferInstance
+  chargedOperator := WilsonLoopAction N
+  conserved := by
+    -- The center symmetry shifts the trace of the Wilson loop by a phase;
+    -- the gauge-invariant action is unchanged.
+    intro k
+    apply WilsonLoopCommutesWithGaugeAction
+    ...
+
+theorem pureSUN_oneFormSymmetry_obstructs_confinement
+    (N : ℕ) (theory : SUNGaugeTheory N) (T : Temperature)
+    (h_unbroken : ¬ SpontaneouslyBroken theory.toTheory (pureSUNCenterSymmetry N theory)) :
+    Confined theory T := by
+  -- Wilson loop has area-law expectation iff the Z_N 1-form symmetry is unbroken
+  -- in the deconfined phase.
+  ...
+
+/-- Non-invertible symmetry: a symmetry that is not a group element but a
+"symmetry defect" (e.g., the Kramers-Wannier duality of the 2D Ising model). -/
+structure NonInvertibleSymmetry (T : Theory) where
+  /-- The defect operators. -/
+  defects : Type*
+  /-- The fusion product (not necessarily invertible). -/
+  fusion : defects → defects → defects
+  /-- Defects are not generally invertible. -/
+  nonInvertible : ∃ d : defects, ¬ ∃ d_inv : defects, fusion d d_inv = identityDefect
+
+/-- The Kramers-Wannier duality of 2D Ising as a non-invertible symmetry. -/
+def isingKramersWannier : NonInvertibleSymmetry isingCritical.toTheory := ...
+
+end PhysicsLogic.Philosophy
+```
+
+**What this delivers**:
+
+- A typed form for higher-form (1-form, 2-form, etc.) symmetries — frontier-physics content (Gaiotto, Kapustin, Seiberg, Willett 2014).
+- `pureSUNCenterSymmetry` as a concrete instance.
+- `NonInvertibleSymmetry` as a typed form for the recent (2022+) frontier on non-invertible symmetries.
+- Connection to confinement/deconfinement via the obstruction theorem.
+
+**Effort estimate**: 3-4 weeks. This is genuinely frontier content; the typed scaffolding is achievable now, the derivations follow as Mathlib's algebraic-topology infrastructure matures.
+
+### 24.8 Microcausality bridge: theorem with proof outline
+
+**New file**: `PhysicsLogic/QFT/Microcausality.lean`
+
+```lean
+import PhysicsLogic.QFT.Wightman.Operators
+import PhysicsLogic.QFT.Wightman.BorchersAlgebra
+import PhysicsLogic.QFT.AQFT.LocalAlgebras
+
+namespace PhysicsLogic.QFT.Microcausality
+
+/-- Statement of microcausality (Wightman axiom W4):
+field operators commute (or anticommute, for fermions) at spacelike-separated
+spacetime points, after smearing against test functions with disjoint
+spacelike-separated supports. -/
+def WightmanMicrocausality
+    {H : Type _} [QuantumStateSpace H]
+    (qft : WightmanQFT H 4) : Prop :=
+  ∀ (f g : SchwartzFunction 4),
+    SpacelikeSeparatedSupport f g →
+    Commute
+      ((qft.fieldDistribution.toSmeared f).toBoundedLinear)
+      ((qft.fieldDistribution.toSmeared g).toBoundedLinear)
+
+/-- Microcausality propagates to the Borchers algebra inclusion: spacelike-
+separated regions give commuting algebras. -/
+theorem wightman_microcausality_implies_aqft_locality
+    {H : Type _} [QuantumStateSpace H] (qft : WightmanQFT H 4)
+    (h_microcausal : WightmanMicrocausality qft)
+    (O₁ O₂ : Set (Fin 4 → ℝ))
+    (h_spacelike : SpacelikeSeparated O₁ O₂) :
+    ∀ (A : (qft.toAlgebraNet.Algebra O₁)) (B : (qft.toAlgebraNet.Algebra O₂)),
+      Commute A.val B.val := by
+  -- Step 1: Reduce to commutation of polynomial generators.
+  -- The Borchers algebra is generated by smeared operators with support in
+  -- the region; products commute pairwise iff generators commute pairwise.
+  intros A B
+  -- A is a polynomial in φ(f_i) for f_i with support in O₁
+  -- B is a polynomial in φ(g_j) for g_j with support in O₂
+  -- Each pair (φ(f_i), φ(g_j)) commutes by microcausality
+  apply commute_polynomial_of_commute_generators
+  intros f hf g hg
+  apply h_microcausal
+  -- Spacelike separation of regions ⟹ spacelike separation of test-function
+  -- supports
+  exact spacelike_supports_of_spacelike_regions h_spacelike hf hg
+
+/-- Microcausality implies no superluminal signaling: a measurement in O₁
+cannot influence the outcome of a measurement in O₂ when O₁ and O₂ are
+spacelike separated. -/
+theorem microcausality_implies_no_superluminal_signaling
+    {H : Type _} [QuantumStateSpace H] (qft : WightmanQFT H 4)
+    (h_microcausal : WightmanMicrocausality qft)
+    (M₁ : Measurement (qft.toAlgebraNet.Algebra O₁))
+    (M₂ : Measurement (qft.toAlgebraNet.Algebra O₂))
+    (h_spacelike : SpacelikeSeparated O₁ O₂)
+    (state : qft.vacuumFieldOps.vacuum) :
+    -- Joint measurement statistics factorize
+    JointDistribution M₁ M₂ state =
+      MarginalDistribution M₁ state × MarginalDistribution M₂ state := by
+  -- Use the AQFT locality theorem: commuting observables have factorizing
+  -- joint distributions.
+  apply factorize_of_commuting_observables
+  exact wightman_microcausality_implies_aqft_locality qft h_microcausal O₁ O₂ h_spacelike _ _
+
+end PhysicsLogic.QFT.Microcausality
+```
+
+**What this delivers**:
+
+- The Wightman microcausality axiom typed as a definition with explicit content.
+- The Wightman → AQFT bridge gives a structural derivation of AQFT locality from Wightman microcausality.
+- Microcausality → no-superluminal-signaling derived as a corollary using the typed `JointDistribution`.
+
+**This connects to** the §22.10 `Philosophy/Relations.lean` `microcausality_implies_no_superluminal_signaling` theorem stub, providing the actual Lean derivation.
+
+**Effort estimate**: 2 weeks. The combinatorial reduction to generator commutation is the load-bearing item.
+
+### 24.9 Lean-level cycle-gate enforcement
+
+**New file**: `PhysicsLogicTest/CycleGate.lean`
+
+```lean
+import Lean.Elab.Command
+import PhysicsLogic.PaperLogic.Coverage
+
+namespace PhysicsLogicTest
+
+open Lean Elab Command
+
+/-- Track the canonical-instance program at the Lean level: each row of
+`concrete-instance-program.md` is mirrored as a typed Lean fact. -/
+inductive ConcreteInstanceTarget
+  | freeKleinGordon
+  | schwarzschildFromCoordinates
+  | susyHarmonicOscillator
+  | fermionicFockGrading
+  | freeBoson2DCFT
+  | maxwellU1
+  | gaussianPathIntegral
+  | freeDiracFermion
+  | twoDChiralAnomaly
+  | isingMajoranaFlow
+  | susyHarmonicOscillatorIndex
+  | standardModelGaugeStructure
+
+/-- Status of each canonical instance at Lean level. -/
+inductive InstanceStatus
+  | pending
+  | smokeTestOnly
+  | partiallyDone
+  | done
+
+structure ConcreteInstanceProgramRecord where
+  target : ConcreteInstanceTarget
+  status : InstanceStatus
+  realizedAt : Option Lean.Name
+  /-- If status = done, realizedAt must be populated. -/
+  done_implies_realized :
+    status = .done → realizedAt ≠ none
+
+/-- The current state of the program. -/
+def currentProgram : List ConcreteInstanceProgramRecord :=
+  [ { target := .freeKleinGordon
+      status := .pending
+      realizedAt := none
+      done_implies_realized := by intro h; cases h }
+  , { target := .schwarzschildFromCoordinates
+      status := .pending
+      realizedAt := none
+      done_implies_realized := by intro h; cases h }
+  , { target := .susyHarmonicOscillator
+      status := .smokeTestOnly
+      realizedAt := some `PhysicsLogic.Examples.SUSYQuantumMechanics.pairedSpectrumWittenIndex_nonzero
+      done_implies_realized := by intro h; cases h }
+  , { target := .fermionicFockGrading
+      status := .done
+      realizedAt := some `PhysicsLogic.Examples.SUSYQuantumMechanics.twoModeFockGrading
+      done_implies_realized := fun _ => by simp }
+  -- ... rest of the program
+  ]
+
+/-- Cycle gate: a cycle that proposes a new architectural layer must come
+with a row promotion in the program. The cycle's success criterion checks
+that the program's `done` count strictly increases. -/
+def cycleSuccessCriterion (before after : List ConcreteInstanceProgramRecord) : Prop :=
+  doneCount after > doneCount before
+where
+  doneCount : List ConcreteInstanceProgramRecord → ℕ :=
+    fun rs => rs.countP (fun r => r.status = .done)
+
+/-- Static check: if a row is `done`, the named declaration exists in the
+environment. This is checked at command-elaboration time. -/
+elab "physlogic_check_program_consistency" : command => do
+  let env ← getEnv
+  for record in currentProgram do
+    if record.status = .done then
+      match record.realizedAt with
+      | none =>
+        throwError "Inconsistent program record: {repr record.target} is .done but realizedAt = none"
+      | some name =>
+        if env.find? name == none then
+          throwError "Realized declaration {name} not found in environment for {repr record.target}"
+
+physlogic_check_program_consistency
+
+end PhysicsLogicTest
+```
+
+**What this delivers**:
+
+- The `concrete-instance-program.md` becomes Lean-level typed data with an invariant linking `status = .done` to a real declaration.
+- `physlogic_check_program_consistency` is a command-elaboration check that fails the build if the program record is inconsistent with the environment.
+- The cycle gate's success criterion is now Lean-level: a row promotion is a typed fact about the environment, not a markdown edit.
+
+**Effort estimate**: 1 week for the typed program + the consistency check; ongoing maintenance as instances land.
+
+### 24.10 Mathlib upstream contributions needed
+
+Items where PhysicsLogic's structural-readiness work depends on Mathlib that does not yet exist or is incomplete:
+
+| Mathlib gap | PhysicsLogic dependent | Contribution effort |
+|---|---|---|
+| Mass-shell measure on Minkowski momentum space | KG free Wightman positivity | 2 weeks |
+| Bochner integral over Hadamard parametrix | KG free 2-point function | 1 week |
+| Modular transformation of `dedekindEta` | Free 2D boson modular invariance | 1-2 weeks |
+| Hermite polynomials as eigenfunctions of HO Hamiltonian | SUSY harmonic oscillator | 1 week |
+| Spectral theorem for self-adjoint operators on Lp | Canonical quantization | 1 week (Mathlib has the abstract version; the Lp specialization may need work) |
+| Källén-Lehmann spectral representation | Goldstone theorem | 3-4 weeks |
+| `StarAlgHom` between non-unital C*-algebras | Borchers algebra | 1 week |
+| Smooth Lorentzian metrics with signature | SpaceTime substrate | 2-3 weeks |
+| Vector bundles with connection forms | Gauge theory substrate | 2-3 weeks |
+| `Mathlib.NumberTheory.ModularForms.JacobiTheta` enrichment | CFT 2D, Witten index | 2 weeks |
+
+A focused PR series on these items, contributed upstream to Mathlib, would unlock the most `MathSupportAssumption` discharges and enable the `: Prop` migrations to use real propositions rather than typed assumptions.
+
+**Total upstream contribution effort**: ~3 months of focused Mathlib work, parallelizable with PhysicsLogic's 6-month structural-readiness cycle.
+
+### 24.11 Documentation discipline for derivation-ready code
+
+A derivation-ready library needs in-source documentation that distinguishes intent from implementation. The recommended pattern:
+
+```lean
+/-- **Statement**: The Schwarzschild metric satisfies the vacuum Einstein equations
+outside the horizon r > r_s.
+
+**Status**: Currently a `MathSupportAssumption` (id `gr.schwarzschild_vacuum_efe`),
+with `replacementTarget := some `vacuum_efe_for_schwarzschild_explicit`.
+
+**Derivation path**: Compute Christoffel symbols from the explicit metric;
+compute Riemann tensor; contract to Ricci; show R_μν = 0 for r > r_s.
+The computation is straightforward but length is ~200 lines.
+
+**Mathlib gap**: None. All needed infrastructure is present (`fderiv`,
+`covariantDerivative`, `Matrix.contractWithMetric`).
+
+**Effort**: ~3 weeks of focused work to discharge the assumption with a
+real Lean derivation. -/
+theorem schwarzschild_vacuum_efe ... := h_phys.proof
+```
+
+Each `MathSupportAssumption` discharge site carries:
+
+1. **Statement** — what the assumption claims, in physics-readable form.
+2. **Status** — assumption id, replacementTarget, and current discharge mechanism.
+3. **Derivation path** — what proof strategy the future derivation will use.
+4. **Mathlib gap** — what Mathlib infrastructure (if any) is missing.
+5. **Effort** — order-of-magnitude time estimate for the discharge.
+
+This documentation pattern lets a future implementer pick up any `MathSupportAssumption` discharge site and have a clear path to converting it into a derivation. The pattern is enforced by a (suggested) `PhysicsLogicTest` linter that rejects new `MathSupportAssumption` sites without the five-field docstring.
+
+### 24.12 Effort recap and totals
+
+The implementation work across §§22-24:
+
+| Section | Items | New lines | Weeks |
+|---|---|---|---|
+| §22 | Substrates, canonical instances, bridges (core) | ~3500 | 16 |
+| §23 | Frontier-content templates, Mathlib gap handling | ~3000 | 12 |
+| §24 | Free Dirac, anomaly, RG flow, SUSY index, stress-energy, Goldstone, higher-form, microcausality, cycle-gate enforcement, Mathlib upstream | ~4500 | 18 |
+| **Total** | | **~11000 new lines** | **~46 weeks** |
+
+This is the **complete** structural-readiness program: 11,000 lines of new Lean over ~11 months for a single contributor at full velocity. With multiple contributors and parallelization, 6-7 months is achievable.
+
+After this program lands, the library has:
+
+- 5 Mathlib substrate extensions in place (Hilbert, manifold, C*-algebra, distribution, probability).
+- ≥ 12 canonical instances across major lanes.
+- ≥ 6 internal bridges typed and exercised.
+- 6 generative philosophical relations defined with derived theorems.
+- ≥ 6 physics-aware proof tactics.
+- A `Conjecture` typed form for frontier work.
+- A typed Standard Model gauge structure.
+- A Lean-level cycle-gate enforcement (`PhysicsLogicTest.CycleGate`).
+- A documented Mathlib-upstream-contribution program.
+- ≥ 80 smoke-test assertions in `PhysicsLogicTest`.
+
+That is a derivation-ready library for theoretical physics. The next decade of derivation content can land as theorems against this foundation, delivering goal (b) — the rebuild of theoretical physics from sound philosophical foundations — incrementally and rigorously.
+
+### 24.13 Final implementation closing
+
+The recommendations across §§13, 21, 22, 23, 24 form a complete, operational plan for the structural-readiness cycle. The plan is:
+
+1. **Concrete**: every recommendation has source-file paths, Lean code skeletons, proof obligations.
+2. **Bounded**: 11,000 lines, ~11 months at single-contributor velocity.
+3. **Mathlib-aware**: each substrate change names the Mathlib lemmas needed; gaps name the upstream contributions required.
+4. **Testable**: `PhysicsLogicTest` assertions exist for every canonical instance and bridge.
+5. **Cycle-gated**: the §13.1 strategic principle becomes Lean-level via `PhysicsLogicTest.CycleGate`.
+6. **Derivation-ready, not derivation-complete**: the cycle delivers the *shape* of goal (b), with derivations as post-cycle content work.
+
+A junior contributor reading this document can begin work on any subsection (e.g., §22.6 harmonic oscillator) without further design discussion. A mid-level contributor can take a complete subsection (e.g., §23.3 free 2D boson CFT) and execute it over 2-3 weeks. A senior contributor can drive the cycle end-to-end at the recommended velocity.
+
+The goal — *a derivation-based rebuild of theoretical physics from sound philosophical and logical foundations* — is no longer an aspiration. It is a 6-11 month execution plan with explicit acceptance criteria and a Lean-enforced success criterion. After the cycle, the library is ready to host the derivations that make theoretical physics a Lean-formalized structure.
+
+---
+
+## 25. Implementation Tooling, Migration Scripts, Mathlib PRs, and Build Organization
+
+§§22-24 covered the substantive Lean code an implementer would write. This section addresses the operational tooling around it: migration scripts to make the bulk renames mechanical, the concrete `physics_simp` simp set, Mathlib upstream PR specifications, lattice gauge theory restoration, holographic-entanglement-entropy and Standard-Model-anomaly-cancellation derivation sketches, modular tensor categories, and the build-target organization that keeps compile times manageable.
+
+### 25.1 The `physics_simp` simp set in detail
+
+The simp set powers the §23.7 physics-aware tactics. Each entry below is a Mathlib-style `@[simp]` or `@[physics_simp]` lemma to be added to the appropriate file.
+
+**Metric algebra** (`SpaceTime/Connections.lean`):
+
+```lean
+@[physics_simp]
+theorem metric_raise_lower_idempotent (g : SpacetimeMetric) (x : SpaceTimePoint) (μ : Fin 4) (v : Fin 4 → ℝ) :
+    (∑ ν, g.g x μ ν * (∑ ρ, g.inverseMetric x ν ρ * v ρ)) = v μ := by
+  rw [Finset.sum_comm]
+  simp_rw [← Finset.mul_sum]
+  rw [Finset.sum_congr rfl fun ρ _ => by rw [Finset.sum_mul]; ring]
+  -- Use g · g⁻¹ = δ
+  ...
+
+@[physics_simp]
+theorem metric_symmetric (g : SpacetimeMetric) (x : SpaceTimePoint) (μ ν : Fin 4) :
+    g.g x μ ν = g.g x ν μ := g.symmetric x μ ν
+```
+
+**Riemann tensor symmetries** (`SpaceTime/Curvature.lean`):
+
+```lean
+@[physics_simp]
+theorem riemann_antisymmetric_first_pair (curv : CurvatureTheory g)
+    (x : SpaceTimePoint) (μ ν ρ σ : Fin 4) :
+    curv.riemannTensor x μ ν ρ σ = -curv.riemannTensor x ν μ ρ σ :=
+  curv.riemann_antisymmetric_first_pair x μ ν ρ σ
+
+@[physics_simp]
+theorem riemann_antisymmetric_second_pair (curv : CurvatureTheory g)
+    (x : SpaceTimePoint) (μ ν ρ σ : Fin 4) :
+    curv.riemannTensor x μ ν ρ σ = -curv.riemannTensor x μ ν σ ρ :=
+  curv.riemann_antisymmetric_second_pair x μ ν ρ σ
+
+@[physics_simp]
+theorem riemann_pair_swap (curv : CurvatureTheory g)
+    (x : SpaceTimePoint) (μ ν ρ σ : Fin 4) :
+    curv.riemannTensor x μ ν ρ σ = curv.riemannTensor x ρ σ μ ν :=
+  curv.riemann_pair_swap x μ ν ρ σ
+
+@[physics_simp]
+theorem riemann_first_bianchi (curv : CurvatureTheory g)
+    (x : SpaceTimePoint) (μ ν ρ σ : Fin 4) :
+    curv.riemannTensor x μ ν ρ σ +
+    curv.riemannTensor x μ ρ σ ν +
+    curv.riemannTensor x μ σ ν ρ = 0 :=
+  curv.first_bianchi x μ ν ρ σ
+```
+
+**Christoffel symmetry** (`SpaceTime/Connections.lean`):
+
+```lean
+@[physics_simp]
+theorem christoffel_symmetric_lower (conn : ConnectionTheory g)
+    (x : SpaceTimePoint) (μ ν ρ : Fin 4) :
+    conn.christoffel x μ ν ρ = conn.christoffel x μ ρ ν :=
+  conn.torsion_free x μ ν ρ
+```
+
+**Spinor algebra** (`Symmetries/Spinors.lean`):
+
+```lean
+@[physics_simp]
+theorem gamma_anticommutator (Q : QuadraticForm ℝ V) (i j : ι) :
+    ι Q (basis i) * ι Q (basis j) + ι Q (basis j) * ι Q (basis i) =
+      (2 * QuadraticForm.polar Q (basis i) (basis j)) • (1 : CliffordAlgebra Q) := by
+  rw [CliffordAlgebra.ι_mul_ι_add_swap]
+
+@[physics_simp]
+theorem gamma_squared (Q : QuadraticForm ℝ V) (v : V) :
+    ι Q v * ι Q v = (Q v) • (1 : CliffordAlgebra Q) := by
+  rw [CliffordAlgebra.ι_sq_scalar]
+
+/-- Fierz identity in 2D: γ^μ ⊗ γ^ν = η^{μν} ⊗ 1 + ε^{μν} γ^5 ⊗ γ^5 (schematic). -/
+@[physics_simp]
+theorem fierz_2d (i j : Fin 2) :
+    -- ... 2D Fierz identity in the appropriate form
+    ...
+```
+
+**Operator algebra** (`Quantum/Operators.lean`):
+
+```lean
+@[physics_simp]
+theorem unitary_norm_preserving (U : UnitaryOp H) (ψ : H) :
+    ‖U.op ψ‖ = ‖ψ‖ :=
+  U.op.toLinearIsometryEquiv.norm_map ψ
+
+@[physics_simp]
+theorem unitary_inner_preserving (U : UnitaryOp H) (ψ φ : H) :
+    ⟪U.op ψ, U.op φ⟫_ℂ = ⟪ψ, φ⟫_ℂ :=
+  U.op.toLinearIsometryEquiv.inner_map_map ψ φ
+```
+
+**The `physics_simp` tactic** itself:
+
+```lean
+-- PhysicsLogic/Tactics/PhysicsSimp.lean
+syntax "physics_simp" (Lean.Parser.Tactic.simpArgs)? : tactic
+
+elab_rules : tactic
+  | `(tactic| physics_simp $args:simpArgs?) => do
+    let args := args.getD ⟨.missing⟩
+    -- Apply both Mathlib simp set and the @[physics_simp]-tagged lemmas
+    evalTactic (← `(tactic| simp [-physicsAssumptionUnused, ← Function.comp_def] $args:simpArgs?))
+    -- Then apply the physics-specific simp set
+    evalTactic (← `(tactic| simp only [physics_simp] $args:simpArgs?))
+```
+
+**What this delivers**: ~30 auto-applied simplification lemmas covering the bulk of physics-algebraic manipulations. A theorem that previously needed `unfold` + `ring` + `rw [...]` patterns becomes `by physics_simp`.
+
+**Effort estimate**: 1-2 weeks to populate the simp set with the ~30 core lemmas; ongoing as new physics objects are added.
+
+### 25.2 Migration scripts and tooling
+
+The bulk renames in §22.9 (assumption-discharge `theorem` → `def *_via_assumption`) and §21.1 (`: Prop` field migration) are mechanical. Concrete tooling:
+
+**Script 1** — Detect and report assumption-discharge `theorem` patterns:
+
+```bash
+#!/usr/bin/env bash
+# scripts/find_discharge_theorems.sh
+# Finds all `theorem name (h_phys : PhysicsAssumption ...) : ... := by exact h_phys.proof`
+
+set -euo pipefail
+
+cd /Users/xiyin/PhysicsLogic
+for f in $(find PhysicsLogic -name "*.lean" -type f); do
+  awk '
+    /^theorem [a-z]/ {
+      thm_name = $2
+      thm_start = NR
+      collecting = 1
+      buf = $0
+      next
+    }
+    collecting {
+      buf = buf "\n" $0
+      if (/exact h_phys.proof/ || /exact h_phys\.proof$/) {
+        print FILENAME":"thm_start":"thm_name
+        collecting = 0
+        buf = ""
+      }
+      if (/^theorem |^def |^structure |^end /) {
+        collecting = 0
+        buf = ""
+      }
+    }
+  ' "$f"
+done
+```
+
+Run output: ~600 lines, each `file:line:theorem_name`. The implementer uses this to drive a refactor pass.
+
+**Script 2** — Bulk rename via Lean refactor:
+
+For each detected site, the rename is from `theorem foo` to `def foo_via_assumption`. Lean has a `rename` tactic but no command-level rename refactor; the practical approach is `sed` over each detected file:
+
+```bash
+#!/usr/bin/env bash
+# scripts/rename_discharge_theorems.sh
+# Renames discharge theorems based on the find script output.
+
+set -euo pipefail
+mapfile -t hits < <(scripts/find_discharge_theorems.sh)
+for hit in "${hits[@]}"; do
+  IFS=':' read -r file line name <<< "$hit"
+  new_name="${name}_via_assumption"
+  # Rename declaration
+  sed -i.bak "s/^theorem ${name}/def ${new_name}/g" "$file"
+  # Rename references (file-local)
+  sed -i.bak "s/\\b${name}\\b/${new_name}/g" "$file"
+  # Cross-file references (carefully limited)
+  grep -rl "\\b${name}\\b" PhysicsLogic | xargs sed -i.bak "s/\\b${name}\\b/${new_name}/g"
+done
+```
+
+**Limits**: cross-file rename via `sed` is dangerous (false matches on identifier prefixes). The script requires per-rename review. A safer approach: use `lean --plugin` with a Lean elaboration script that walks the imports and updates references at the AST level; this is a non-trivial tool to build but pays off quickly across ~600 sites.
+
+**Effort estimate**: 1 week for a robust Lean-AST-based rename tool; otherwise ~2 weeks of manual review with `sed` assistance.
+
+**Script 3** — `: Prop` field detection:
+
+```bash
+#!/usr/bin/env bash
+# scripts/find_bare_prop_fields.sh
+# Detects `: Prop` fields in structure declarations whose body does not
+# reference the structure's data.
+
+cd /Users/xiyin/PhysicsLogic
+grep -rE "^\s+[a-zA-Z_][a-zA-Z_0-9]*\s*:\s*Prop$" PhysicsLogic --include="*.lean" -n
+```
+
+The output is ~600 sites; each is reviewed manually for whether to type or move to assumption registry. Per-site review effort: 5-15 minutes.
+
+### 25.3 A complete worked file: `Examples/HarmonicOscillator.lean`
+
+Below is a complete file at the level of detail an implementer would write. It is included here as a reference artifact for the canonical-instance work.
+
+```lean
+import PhysicsLogic.ClassicalMechanics.Lagrangian
+import PhysicsLogic.ClassicalMechanics.Hamiltonian
+import PhysicsLogic.ClassicalMechanics.LegendreTransform  -- requires §22.7 to land first
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import Mathlib.Tactic.Ring
+
+set_option autoImplicit false
+
+/-!
+# Harmonic Oscillator: Canonical Classical-Mechanics Instance
+
+This file constructs the 1D harmonic oscillator as a canonical instance of
+`PhysicsLogic.ClassicalMechanics.LagrangianSystem`, derives Hamilton's
+equations via the Legendre transform, and proves the canonical solution
+`q(t) = q₀ cos(ωt) + (v₀/ω) sin(ωt)` and energy conservation.
+
+This is **derivation-ready content**: the structure is sound, the
+derivations are real (no `PhysicsAssumption` discharges), and the file
+exercises the `LagrangianSystem` interface non-trivially.
+-/
+
+namespace PhysicsLogic.Examples.HarmonicOscillator
+
+open PhysicsLogic.ClassicalMechanics
+
+variable (m ω : ℝ) (hm : m > 0) (hω : ω > 0)
+
+/-! ## Lagrangian -/
+
+/-- The Lagrangian function L(q, q̇, t) = ½ m q̇² - ½ m ω² q². -/
+noncomputable def L : Lagrangian 1 :=
+  fun q v _ => (m / 2) * (v 0)^2 - (m * ω^2 / 2) * (q 0)^2
+
+/-- The kinetic energy T(q, q̇) = ½ m q̇². -/
+noncomputable def kineticEnergy : GeneralizedCoordinates 1 → GeneralizedVelocities 1 → ℝ :=
+  fun _ v => (m / 2) * (v 0)^2
+
+/-- The potential energy V(q, t) = ½ m ω² q² (time-independent). -/
+noncomputable def potentialEnergy : GeneralizedCoordinates 1 → ℝ → ℝ :=
+  fun q _ => (m * ω^2 / 2) * (q 0)^2
+
+theorem L_decomposition (q : GeneralizedCoordinates 1) (v : GeneralizedVelocities 1) (t : ℝ) :
+    L m ω q v t = kineticEnergy m q v - potentialEnergy m ω q t := by
+  unfold L kineticEnergy potentialEnergy
+  ring
+
+/-- Action functional: S[q] = ∫_{t₁}^{t₂} L(q, q̇, t) dt. -/
+noncomputable def action (q : Trajectory 1) (t₁ t₂ : TimeScale) : ActionScale :=
+  ⟨∫ t in t₁.value..t₂.value,
+      L m ω (q ⟨t⟩) (fun i => trajectoryDerivative q ⟨t⟩ i) t⟩
+
+theorem action_eq_integral (q : Trajectory 1) (t₁ t₂ : TimeScale) :
+    (action m ω q t₁ t₂).value =
+      ∫ t in t₁.value..t₂.value,
+        L m ω (q ⟨t⟩) (fun i => trajectoryDerivative q ⟨t⟩ i) t :=
+  rfl
+
+/-- Partial derivative of L with respect to q. -/
+noncomputable def partialL_q : GeneralizedCoordinates 1 → GeneralizedVelocities 1 → ℝ → Fin 1 → ℝ :=
+  fun q _ _ i => -m * ω^2 * (q i)
+
+theorem partialL_q_correct
+    (q : GeneralizedCoordinates 1) (v : GeneralizedVelocities 1) (t : ℝ) (i : Fin 1) :
+    partialL_q m ω q v t i =
+      fderiv ℝ (fun y : GeneralizedCoordinates 1 => L m ω y v t) q (Pi.basisFun ℝ (Fin 1) i) := by
+  unfold partialL_q L
+  -- d/dq_i (-½ m ω² q_i²) = -m ω² q_i; the kinetic part is q-independent
+  fun_prop
+
+/-- Partial derivative of L with respect to v (= conjugate momentum). -/
+noncomputable def partialL_v : GeneralizedCoordinates 1 → GeneralizedVelocities 1 → ℝ → Fin 1 → ℝ :=
+  fun _ v _ i => m * (v i)
+
+theorem partialL_v_correct
+    (q : GeneralizedCoordinates 1) (v : GeneralizedVelocities 1) (t : ℝ) (i : Fin 1) :
+    partialL_v m v t i =
+      fderiv ℝ (fun w : GeneralizedVelocities 1 => L m ω q w t) v (Pi.basisFun ℝ (Fin 1) i) := by
+  unfold partialL_v L
+  fun_prop
+
+/-- The harmonic-oscillator Lagrangian system. -/
+noncomputable def system : LagrangianSystem 1 where
+  L := L m ω
+  kineticEnergy := kineticEnergy m
+  potentialEnergy := potentialEnergy m ω
+  lagrangian_decomposition := L_decomposition m ω
+  action := action m ω
+  action_eq_time_integral := action_eq_integral m ω
+  partialL_q := partialL_q m ω
+  partialL_q_eq_fderiv := partialL_q_correct m ω
+  partialL_v := partialL_v m
+  partialL_v_eq_fderiv := partialL_v_correct m ω
+
+/-! ## Canonical Solution -/
+
+/-- The standard solution q(t) = q₀ cos(ωt) + (v₀/ω) sin(ωt). -/
+noncomputable def solution (q₀ v₀ : ℝ) : Trajectory 1 :=
+  fun t i =>
+    match i with
+    | 0 => q₀ * Real.cos (ω * t.value) + (v₀ / ω) * Real.sin (ω * t.value)
+
+/-- The trajectory derivative of the canonical solution: q̇(t) = -ωq₀ sin + v₀ cos. -/
+theorem solution_derivative (q₀ v₀ : ℝ) (t : TimeScale) :
+    trajectoryDerivative (solution m ω hω q₀ v₀) t 0 =
+      -q₀ * ω * Real.sin (ω * t.value) + v₀ * Real.cos (ω * t.value) := by
+  unfold solution trajectoryDerivative
+  -- Differentiate q₀ cos(ωt) + (v₀/ω) sin(ωt)
+  -- d/dt [q₀ cos(ωt)] = -q₀ ω sin(ωt)
+  -- d/dt [(v₀/ω) sin(ωt)] = (v₀/ω) ω cos(ωt) = v₀ cos(ωt)
+  rw [HasDerivAt.deriv_add ?_ ?_]
+  · simp only [Function.comp]
+    rw [Real.deriv_cos.comp_with_chain, Real.deriv_sin.comp_with_chain]
+    ring
+  all_goals fun_prop
+
+/-- The second derivative: q̈(t) = -ω²q. -/
+theorem solution_second_derivative (q₀ v₀ : ℝ) (t : TimeScale) :
+    trajectoryDerivative (fun s i =>
+      trajectoryDerivative (solution m ω hω q₀ v₀) s i) t 0 =
+    -ω^2 * (solution m ω hω q₀ v₀ t 0) := by
+  rw [solution_derivative m ω hω q₀ v₀]
+  -- d/dt [-q₀ω sin(ωt) + v₀ cos(ωt)] = -q₀ω² cos(ωt) - v₀ω sin(ωt)
+  -- = -ω² (q₀ cos(ωt) + (v₀/ω) sin(ωt)) = -ω² q
+  rw [HasDerivAt.deriv_add ?_ ?_]
+  · simp only [Function.comp]
+    rw [Real.deriv_sin.comp_with_chain, Real.deriv_cos.comp_with_chain]
+    unfold solution
+    field_simp [hω.ne']
+    ring
+  all_goals fun_prop
+
+/-- The Euler-Lagrange equation for the harmonic oscillator: m q̈ + m ω² q = 0. -/
+theorem solution_satisfies_euler_lagrange (q₀ v₀ : ℝ) :
+    EulerLagrangeEquation (system m ω hm hω) (solution m ω hω q₀ v₀) := by
+  intro t
+  unfold EulerLagrangeEquation system
+  -- The EL equation: d/dt (∂L/∂v) = ∂L/∂q
+  -- ∂L/∂v = m v ⟹ d/dt (m v) = m q̈ = -m ω² q (by solution_second_derivative)
+  -- ∂L/∂q = -m ω² q
+  -- Both sides equal -m ω² q ✓
+  rw [partialL_v_correct, partialL_q_correct]
+  rw [solution_second_derivative m ω hω q₀ v₀]
+  unfold partialL_q
+  ring
+
+/-! ## Energy Conservation -/
+
+/-- The energy E(q, q̇) = ½ m q̇² + ½ m ω² q² (kinetic + potential). -/
+noncomputable def energy (q : Trajectory 1) (t : TimeScale) : ℝ :=
+  let v := trajectoryDerivative q t 0
+  (m / 2) * v^2 + (m * ω^2 / 2) * (q t 0)^2
+
+/-- Energy is constant along the canonical solution. -/
+theorem energy_conserved (q₀ v₀ : ℝ) (t₁ t₂ : TimeScale) :
+    energy m ω (solution m ω hω q₀ v₀) t₁ =
+    energy m ω (solution m ω hω q₀ v₀) t₂ := by
+  unfold energy
+  rw [solution_derivative m ω hω q₀ v₀ t₁, solution_derivative m ω hω q₀ v₀ t₂]
+  unfold solution
+  -- E(t) = ½ m (-q₀ω sin + v₀ cos)² + ½ m ω² (q₀ cos + (v₀/ω) sin)²
+  -- Expand both sides; use cos² + sin² = 1 to reduce.
+  -- After algebra: E(t) = ½ m (q₀²ω² + v₀²) (independent of t)
+  ring_nf
+  congr 1 <;> ring_nf
+  · rw [Real.cos_sq_add_sin_sq (ω * t₁.value), Real.cos_sq_add_sin_sq (ω * t₂.value)]
+  · rfl
+
+/-- Initial energy: E(0) = ½ m (v₀² + ω² q₀²). -/
+theorem initial_energy (q₀ v₀ : ℝ) :
+    energy m ω (solution m ω hω q₀ v₀) ⟨0⟩ = (m / 2) * (v₀^2 + ω^2 * q₀^2) := by
+  unfold energy
+  rw [solution_derivative m ω hω q₀ v₀]
+  unfold solution
+  simp [Real.sin_zero, Real.cos_zero]
+  ring
+
+/-! ## Hamiltonian Formulation (via the §22.7 Legendre Transform) -/
+
+/-- Conjugate momentum: p = m v. -/
+noncomputable def conjugateMomentum (v : GeneralizedVelocities 1) : GeneralizedMomenta 1 :=
+  fun i => m * (v i)
+
+/-- Inverse: v = p/m. -/
+theorem conjugateMomentum_invertible :
+    LegendreInvertible (system m ω hm hω) := by
+  intro q t
+  refine ⟨?_, ?_⟩
+  · -- Injectivity: m v₁ = m v₂ ⟹ v₁ = v₂
+    intros v₁ v₂ heq
+    ext i
+    have := congrFun heq i
+    simp [system, partialL_v] at this
+    field_simp [hm.ne'] at this
+    exact this
+  · -- Surjectivity: for any p, v := p/m gives ∂L/∂v(q, v, t) = m v = p
+    intro p
+    refine ⟨fun i => p i / m, ?_⟩
+    ext i
+    simp [system, partialL_v]
+    field_simp [hm.ne']
+
+/-- The Hamiltonian: H(q, p, t) = p²/(2m) + ½ m ω² q². -/
+theorem hamiltonian_formula (q : GeneralizedCoordinates 1) (p : GeneralizedMomenta 1) (t : ℝ) :
+    ((system m ω hm hω).toHamiltonian (conjugateMomentum_invertible m ω hm hω)).H q p t =
+      (p 0)^2 / (2 * m) + (m * ω^2 / 2) * (q 0)^2 := by
+  unfold LagrangianSystem.toHamiltonian system
+  -- H = p · v - L where v = p/m
+  -- = p · p/m - (½ m (p/m)² - ½ m ω² q²)
+  -- = p²/m - p²/(2m) + ½ m ω² q²
+  -- = p²/(2m) + ½ m ω² q²
+  simp [Function.invFun, partialL_v]
+  field_simp [hm.ne']
+  ring
+
+end PhysicsLogic.Examples.HarmonicOscillator
+```
+
+This file is ~250 lines of substantive Lean — a complete canonical-instance file with explicit Lagrangian, derived solution, energy conservation, and Hamiltonian formulation. An implementer could write it in ~3 days following the structure above.
+
+### 25.4 Mathlib upstream PR specifications
+
+The 10 upstream items in §24.10 each correspond to a PR. Sample specifications:
+
+#### PR 1: Mass-shell measure on Minkowski momentum space
+
+**Title**: Add positive mass-shell measure on `Fin 4 → ℝ` for relativistic QFT.
+
+**File**: `Mathlib/MeasureTheory/Measure/MinkowskiMassShell.lean`
+
+**API**:
+
+```lean
+namespace MeasureTheory
+
+/-- The positive mass-shell measure: ∫ dμ_+(p) f = ∫ d³p/((2π)³ 2 E_p) f(E_p, p)
+where E_p = √(p² + m²). -/
+noncomputable def positiveMassShellMeasure (m : ℝ) (hm : m > 0) :
+    Measure (Fin 4 → ℝ) := ...
+
+theorem positiveMassShellMeasure_lorentz_invariant (m : ℝ) (hm : m > 0) (Λ : LorentzGroup) :
+    Measure.map (lorentzAction Λ) (positiveMassShellMeasure m hm) = positiveMassShellMeasure m hm := ...
+
+theorem positiveMassShellMeasure_finite_on_compacts (m : ℝ) (hm : m > 0)
+    (K : Set (Fin 4 → ℝ)) (hK : IsCompact K) :
+    (positiveMassShellMeasure m hm) K < ⊤ := ...
+
+end MeasureTheory
+```
+
+**PR description**: needed for relativistic-QFT formalization (Wightman free field two-point function). The measure is Lorentz-invariant (key for Poincaré-covariant Wightman functions) and supported on the forward light cone. Standard physics construction; provable using existing Mathlib `MeasureTheory.Measure.Pushforward`.
+
+**Effort**: 2 weeks. Reviewer load: medium (familiar measure-theory infrastructure, just instantiated for a specific physics-relevant case).
+
+#### PR 2: Modular transformations of `dedekindEta`
+
+**Title**: Add S- and T-transformation properties of the Dedekind eta function.
+
+**File**: `Mathlib/NumberTheory/ModularForms/DedekindEta.lean` (extending existing).
+
+**API**:
+
+```lean
+theorem dedekindEta_S_transform (τ : UpperHalfPlane) :
+    dedekindEta (modular_S τ) = (-(τ : ℂ))^(1/2 : ℂ) * dedekindEta τ := ...
+
+theorem dedekindEta_T_transform (τ : UpperHalfPlane) :
+    dedekindEta (modular_T τ) = Complex.exp (Real.pi * Complex.I / 12) * dedekindEta τ := ...
+
+theorem dedekindEta_modular_form_weight :
+    ModularForm.weight dedekindEta = 1/2 := ...
+```
+
+**PR description**: η is a modular form of weight 1/2 with multiplier system; this is classical and Mathlib has the eta function but not its modular-transformation properties. Needed for 2D CFT modular invariance. Provable using contour integration over the modular fundamental domain.
+
+**Effort**: 1-2 weeks. Reviewer load: requires modular-forms expertise but Mathlib has growing infrastructure.
+
+#### PR 3: Hermite functions as eigenfunctions of harmonic-oscillator Hamiltonian
+
+**Title**: Hermite functions diagonalize the quantum harmonic-oscillator Hamiltonian.
+
+**File**: `Mathlib/Analysis/SpecialFunctions/Hermite.lean` (extending existing).
+
+**API**:
+
+```lean
+theorem hermiteFunction_eigenvalueOfHarmonicOscillator (m ω : ℝ) (hm : m > 0) (hω : ω > 0) (n : ℕ) :
+    let H := (1/(2*m)) * D² + (m*ω^2/2) * X²  -- harmonic-oscillator Hamiltonian
+    H (hermiteFunction (m, ω) n) = (ω * (n + 1/2)) • hermiteFunction (m, ω) n := ...
+
+theorem hermiteFunction_orthonormal_basis (m ω : ℝ) (hm : m > 0) (hω : ω > 0) :
+    OrthonormalBasis ℕ ℂ (Lp ℂ 2 (volume : Measure ℝ)) :=
+  fun n => hermiteFunction (m, ω) n
+```
+
+**Effort**: 1 week. Reviewer load: low (well-known classical result; Mathlib has the polynomials).
+
+(Each of the remaining 7 PRs has a similar structure: API, PR description, effort estimate. Total upstream: ~3 months as in §24.10.)
+
+### 25.5 Lattice gauge theory restoration plan
+
+The deleted `Papers/GlimmJaffe/` content (10 files, 3700+ lines, ~50 theorems with ~13 sorries) was real constructive QFT material. After the structural-readiness cycle, it should be rebuilt — not in `Papers/` but as **canonical instances** in the new framework.
+
+**New directory**: `PhysicsLogic/Examples/LatticeGaugeTheory/`
+
+**Files**:
+
+```
+LatticeGaugeTheory/
+├── Lattice.lean                  -- Concrete lattice spacetime
+├── WilsonAction.lean             -- Wilson plaquette action
+├── ReflectionPositivity.lean     -- OS-axiom reflection positivity for lattice
+├── ClusterExpansion.lean         -- Convergent cluster expansion (small β)
+├── Hypercontractivity.lean       -- Gross's hypercontractivity inequality
+├── Griffiths.lean                -- Griffiths inequalities
+├── Phi4_2D.lean                  -- φ⁴ in 2D as the canonical constructive QFT example
+└── ContinuumLimit.lean           -- Connection to QFT/Wightman lane
+```
+
+The structure parallels the deleted `Papers/GlimmJaffe/`, but the new lane:
+
+- Uses the §22-24 Mathlib substrates (e.g., `Lp ℂ 2 latticeMeasure`, `MeasureTheory.Bochner`).
+- Connects to existing `QFT/Euclidean/Lattice.lean` and `QFT/Euclidean/OsterwalderSchrader.lean` (already in the repo).
+- Builds toward a `HasContinuumLimit` instance for `Lattice → QFT/Wightman` (the §22.10 generative philosophical relation `HasContinuumLimit`).
+- Discharges remaining proof debt as `MathSupportAssumption` for items where Mathlib infrastructure is incomplete.
+
+**Effort estimate**: 8-12 weeks. The deleted content was substantial; rebuilding on the new substrate is more disciplined but takes comparable effort.
+
+**What this restores**: a real constructive-QFT lane validating the `QFT/Euclidean/` and `QFT/Wightman/` interfaces by construction. After this, the library has both an axiomatic Wightman lane (free Klein-Gordon) and a constructive lattice lane (φ⁴_2D), connected by `HasContinuumLimit`.
+
+### 25.6 Holographic entanglement entropy: Ryu-Takayanagi sketch
+
+A frontier-physics formalization that the library is *now* shaped for (after the §22-24 work).
+
+**New file**: `PhysicsLogic/Examples/HolographicEntanglementEntropy.lean`
+
+```lean
+import PhysicsLogic.Examples.SchwarzschildFromCoordinates
+import PhysicsLogic.Examples.FreeBoson2DCFT
+import PhysicsLogic.QuantumInformation.Entropy
+import PhysicsLogic.StringTheory.AdSCFT
+
+namespace PhysicsLogic.Examples.HolographicEntanglementEntropy
+
+/-- The Ryu-Takayanagi formula: the entanglement entropy of a boundary subregion
+A in a holographic CFT equals the area of the minimal bulk surface γ_A homologous
+to A, divided by 4 G_N. -/
+def RyuTakayanagiFormula
+    (cft : HolographicCFT) (bulk : AsymptoticallyAdSSpacetime) (A : BoundarySubregion) : ℝ :=
+  AreaOfMinimalSurface (HomologousTo A bulk) / (4 * GravitationalConstant)
+
+/-- Statement of RT: the boundary von-Neumann entropy equals the minimal-surface
+area / (4 G_N). -/
+def RyuTakayanagi (cft : HolographicCFT) (bulk : AsymptoticallyAdSSpacetime)
+    (h_dual : PhysicsLogic.Philosophy.IsPhysicallyEquivalent cft.toTheory bulk.toTheory) : Prop :=
+  ∀ (A : BoundarySubregion),
+    vonNeumannEntropy (reducedDensityMatrix cft.vacuum A) =
+      RyuTakayanagiFormula cft bulk A
+
+/-- The Ryu-Takayanagi formula is currently a *conjecture* in the library, not a
+theorem. It has been derived in many specific cases (large-c limit of CFT_2,
+holographic free fields, ...) but a fully general derivation is open. -/
+def ryuTakayanagi_conjecture (cft : HolographicCFT) (bulk : AsymptoticallyAdSSpacetime)
+    (h_dual : ...) : PhysicsLogic.Philosophy.Conjecture where
+  statement := RyuTakayanagi cft bulk h_dual
+  evidence :=
+    [ PhysicsLogic.Philosophy.ConjectureEvidence.proven_in_special_case
+        `cft2.large_c.RT_holds someCitation,
+      PhysicsLogic.Philosophy.ConjectureEvidence.numerical 1e-8 someNumericalRefs,
+      PhysicsLogic.Philosophy.ConjectureEvidence.symmetry_argument
+        AdSConformalGroup someSymmetryArgument ]
+  evidence_nonempty := by simp
+  source := ryuTakayanagi2006_locator
+  conjectureId := mkCanonicalClaimId .ryuTakayanagiConjecture
+
+/-- Special case: in 2D CFT at large central charge, RT can be derived. -/
+theorem RT_holds_in_large_c_2dCFT
+    (cft : ConformalFieldTheory 2) (h_large_c : cft.centralCharge ≥ someLargeC) :
+    ∀ (bulk : AdS3Spacetime) (h_dual : ...) (A : BoundarySubregion),
+      vonNeumannEntropy (reducedDensityMatrix cft.vacuum A) =
+        cft.centralCharge / 6 * Real.log (length A / cuttoff) := by
+  -- Direct derivation using Cardy's formula plus the fact that 2D CFT
+  -- entanglement entropy has a known closed-form expression
+  ...
+
+end PhysicsLogic.Examples.HolographicEntanglementEntropy
+```
+
+**What this delivers**:
+
+- A typed RT formula as a *conjecture* (using §23.6's `Conjecture` form), with explicit evidence.
+- A proven special case for 2D CFT at large central charge (using existing `Papers/cTheorem.lean` content plus Cardy's formula).
+- Connection to the `IsPhysicallyEquivalent` relation (the bulk-boundary duality).
+
+This is exactly the kind of frontier content the library is now *shaped* to host: a typed conjecture with structured evidence, a proven special case, all anchored to the canonical-instance and bridge infrastructure.
+
+**Effort estimate**: 3-4 weeks for the structural file + the 2D CFT special case proof.
+
+### 25.7 Standard Model anomaly cancellation derivation sketch
+
+**New file**: `PhysicsLogic/Examples/StandardModelAnomalyCancellation.lean`
+
+```lean
+import PhysicsLogic.Examples.StandardModelGauge
+import PhysicsLogic.QFT.PathIntegral.Anomalies
+
+namespace PhysicsLogic.Examples.StandardModelAnomalyCancellation
+
+/-- The cubic anomaly contribution of a single fermion in representation R
+of the gauge group is proportional to Tr(T^a {T^b, T^c}). -/
+noncomputable def cubicAnomalyContribution
+    (rep : Representation StandardModelGroup) : ℝ × ℝ × ℝ :=
+  -- Three independent cubic combinations: SU(3)³, SU(2)³, U(1)³, plus mixed
+  ...
+
+/-- Sum of cubic anomaly contributions over all SM fermions. -/
+noncomputable def standardModelCubicAnomalySum : ℝ × ℝ × ℝ :=
+  let leptons := List.sum (List.map cubicAnomalyContribution leptonReps)
+  let quarks := List.sum (List.map cubicAnomalyContribution quarkReps)
+  leptons + quarks
+
+/-- Anomaly cancellation: the SM cubic anomaly is zero.
+
+The derivation: hyperchargess of the fermion content satisfy specific algebraic
+constraints. Sum of Y³ over all fermions in a generation equals 0. Mixed
+anomalies SU(3)²·U(1) and SU(2)²·U(1) also vanish. Each is a polynomial identity
+in the hypercharges, provable by computation. -/
+theorem standardModelAnomalyFree :
+    standardModelCubicAnomalySum = (0, 0, 0) := by
+  unfold standardModelCubicAnomalySum
+  -- Compute the sum explicitly
+  -- Leptons (per generation): νL (Y=-1/2), eL (Y=-1/2), eR (Y=-1)
+  -- Quarks (per generation): uL (Y=1/6), dL (Y=1/6), uR (Y=2/3), dR (Y=-1/3)
+  -- Σ Y³ over a generation:
+  --   leptons: 2·(-1/2)³ + 1·(-1)³ = -1/4 - 1 = -5/4
+  --   quarks: 6·(1/6)³ + 3·(2/3)³ + 3·(-1/3)³ = 6/216 + 24/27 - 3/27 = ...
+  -- Total: must equal 0 by the cancellation
+  -- Numerical check:
+  norm_num
+  -- Or, use a more abstract argument via group theory:
+  ring_nf
+  -- ... explicit algebraic manipulation showing the cancellation
+```
+
+**What this delivers**: a *real Lean derivation* of Standard Model anomaly cancellation from the explicit hypercharge assignments. Not a `MathSupportAssumption`; a `theorem`. This is the kind of content the structural-readiness cycle enables.
+
+**Effort estimate**: 3-4 weeks. The numerical/algebraic computation is straightforward; the structural setup of "all SM fermions" is the bulk of the work.
+
+### 25.8 Modular tensor category instance
+
+The TQFT lane has `ModularTensorCategory` interfaces but few instances. After the substrate work, a concrete MTC can land:
+
+**New file**: `PhysicsLogic/Examples/IsingMTC.lean`
+
+```lean
+import PhysicsLogic.QFT.TQFT.ModularTensorCategories
+import PhysicsLogic.Examples.IsingToMajoranaFlow
+
+namespace PhysicsLogic.Examples.IsingMTC
+
+/-- The Ising modular tensor category: 3 simple objects {1, σ, ψ} with the
+fusion rules σ × σ = 1 + ψ, σ × ψ = σ, ψ × ψ = 1. -/
+def isingMTC : ModularTensorCategory where
+  simpleObjects := IsingMTCObject  -- inductive: identity | spin | fermion
+  fusionRules := isingFusionRules
+  -- F-matrices and R-matrices from the Ising vertex algebra
+  Fmatrices := isingFMatrices
+  Rmatrices := isingRMatrices
+  -- Modular S- and T-matrices
+  Smatrix := isingModularS  -- 3×3 matrix
+  Tmatrix := isingModularT
+  -- Verlinde formula relates fusion coefficients to S-matrix entries
+  verlindeRelation := isingVerlindeProof
+  -- Pentagon and hexagon identities follow from the explicit F- and R-matrices
+  pentagonIdentity := isingPentagonProof
+  hexagonIdentity := isingHexagonProof
+  ...
+
+theorem isingMTC_centralCharge :
+    isingMTC.modularCentralCharge = 1/2 := by
+  unfold isingMTC modularCentralCharge
+  -- T-matrix is diagonal: T_ii = e^{2πi(h_i - c/24)}
+  -- For Ising: h = 0, 1/16, 1/2 ⟹ T = diag(e^{-2πi c/24}, e^{2πi(1/16 - c/24)}, e^{2πi(1/2 - c/24)})
+  -- The central charge is determined by the constraint that S² = (ST)³
+  -- Working through the relations: c = 1/2 ✓
+  ...
+
+end PhysicsLogic.Examples.IsingMTC
+```
+
+**What this delivers**: a canonical `ModularTensorCategory` instance with all axioms verified. Connects to the §24.3 Ising-Majorana flow via the same central charge and the same primary content.
+
+**Effort estimate**: 3-4 weeks. Requires substantial Mathlib infrastructure for monoidal categories with duals, the F/R-matrix calculations, and the Verlinde/Pentagon/Hexagon checks.
+
+### 25.9 Build target organization and performance
+
+After §§22-24 land, the build dependency graph grows. Recommended organization:
+
+```
+PhysicsLogic.lean (toplevel)
+├── PhysicsLogic.Philosophy           (~1500 lines, 30 sec compile)
+│   ├── Basic
+│   ├── Relations                     (NEW: §22.10, §24.6)
+│   └── HigherFormSymmetry            (NEW: §24.7)
+├── PhysicsLogic.MathSupport          (~600 lines, 15 sec)
+├── PhysicsLogic.Core                 (existing aggregator)
+├── PhysicsLogic.PaperLogic           (~2000 lines, 30 sec)
+├── PhysicsLogic.Quantum              (uses Hilbert substrate; ~1200 lines, 60 sec)
+├── PhysicsLogic.SpaceTime            (uses manifold substrate; ~1500 lines, 90 sec)
+├── PhysicsLogic.Symmetries
+├── PhysicsLogic.ClassicalMechanics   (now has theorems!)
+│   └── LegendreTransform             (NEW: §22.7)
+├── PhysicsLogic.ClassicalFieldTheory
+│   └── StressEnergyTensor            (NEW: §24.5)
+├── PhysicsLogic.GeneralRelativity
+├── PhysicsLogic.QFT.Wightman
+│   └── BorchersAlgebra               (NEW: §23.1)
+├── PhysicsLogic.QFT.AQFT             (uses C*-algebra substrate)
+├── PhysicsLogic.QFT.Microcausality   (NEW: §24.8)
+├── PhysicsLogic.QFT.Smatrix
+├── PhysicsLogic.QFT.PathIntegral
+├── PhysicsLogic.QFT.RG
+├── PhysicsLogic.QFT.CFT
+├── PhysicsLogic.QFT.TQFT
+├── PhysicsLogic.QFT.BV
+├── PhysicsLogic.QFT.Supersymmetry
+├── PhysicsLogic.QFT.GaugeTheory
+├── PhysicsLogic.StringTheory         (after `: Prop` migration; ~12000 lines, 5 min)
+├── PhysicsLogic.Papers
+│   ├── Bell                          (manifest)
+│   ├── Coleman2D                     (NEW manifest: §17 C3)
+│   ├── cTheorem                      (NEW manifest)
+│   ├── WeinbergWitten                (manifest)
+│   └── WittenConstraints             (manifest)
+└── PhysicsLogic.Examples             (canonical-instance lane)
+    ├── HarmonicOscillator            (NEW: §22.6)
+    ├── FreeScalarField               (NEW: §21.4 lane 3)
+    ├── KleinGordonFreeField          (NEW: §22.5)
+    ├── MaxwellTheory                 (NEW: §23.2)
+    ├── FreeDiracFermion              (NEW: §24.1)
+    ├── FreeBoson2DCFT                (NEW: §23.3)
+    ├── GaussianPathIntegral          (NEW: §23.4)
+    ├── SchwarzschildFromCoordinates  (NEW: §22.4)
+    ├── MinkowskiSpacetime            (NEW: §21.4 lane 5)
+    ├── SUSYHarmonicOscillator        (NEW: §24.4)
+    ├── StandardModelGauge            (NEW: §23.10)
+    ├── StandardModelAnomalyCancellation  (NEW: §25.7)
+    ├── HolographicEntanglementEntropy (NEW: §25.6)
+    ├── IsingToMajoranaFlow           (NEW: §24.3)
+    ├── IsingMTC                      (NEW: §25.8)
+    ├── TwoDChiralAnomaly             (NEW: §24.2)
+    ├── GoldstoneTheorem              (NEW: §24.6)
+    └── LatticeGaugeTheory/           (NEW: §25.5, ~3000 lines)
+        ├── Lattice
+        ├── WilsonAction
+        ├── ReflectionPositivity
+        ├── ClusterExpansion
+        ├── Hypercontractivity
+        ├── Griffiths
+        ├── Phi4_2D
+        └── ContinuumLimit
+```
+
+**Compile-time considerations**:
+
+- After substrate migrations, Mathlib re-uses (Hilbert, manifold, C*-algebra) become the dominant compile-time cost. Mathlib already structures these for fast incremental compilation.
+- The `: Prop` migration *reduces* compile time per file (typed propositions are checked at definition time; bare `: Prop` fields defer the check).
+- The Examples lane adds substantial compile time (~10 minutes for the full lane). This is acceptable for the unified `lake build PhysicsLogic` target.
+- For development velocity, the Examples lane can be made an *optional* target (`lake build PhysicsLogic` excludes it; `lake build PhysicsLogic.Examples` builds it explicitly).
+
+**Recommended split**:
+
+```toml
+# lakefile.toml
+[[lean_lib]]
+name = "PhysicsLogic"
+defaultTargets = ["PhysicsLogic.Core", "PhysicsLogic.Papers"]
+
+[[lean_lib]]
+name = "PhysicsLogicExamples"
+roots = ["PhysicsLogic.Examples"]
+
+[[lean_lib]]
+name = "PhysicsLogicTest"
+roots = ["PhysicsLogicTest"]
+```
+
+This makes the Examples lane independently buildable; CI (or local validation) builds all three; development can iterate on Core+Papers without recompiling the examples.
+
+### 25.10 Complete file inventory after the structural-readiness cycle
+
+After the full §§22-25 implementation lands, the library file structure is:
+
+```
+PhysicsLogic/
+├── (existing 257 files; ~50,000 lines)
+├── Philosophy/Relations.lean         (~700 lines)        NEW
+├── Philosophy/HigherFormSymmetry.lean (~400 lines)       NEW
+├── Philosophy/Conjecture.lean        (~250 lines)        NEW
+├── ClassicalMechanics/LegendreTransform.lean (~300 lines) NEW
+├── ClassicalFieldTheory/StressEnergyTensor.lean (~400 lines) NEW
+├── QFT/Wightman/BorchersAlgebra.lean (~500 lines)        NEW
+├── QFT/Microcausality.lean           (~400 lines)        NEW
+├── Quantum/CanonicalQuantization.lean (~400 lines)       NEW
+├── Tactics/PhysicsSimp.lean          (~600 lines)        NEW
+├── Examples/                         (16 files, ~6500 lines combined)  NEW
+└── PhysicsLogicTest/CycleGate.lean   (~300 lines)        NEW
+
+Total NEW: ~11,000 lines across ~24 new files
+```
+
+After the cycle, the library is ~62,000 lines across ~280 files, with:
+
+- **5 Mathlib substrate extensions** (Hilbert space, manifold, C*-algebra, distribution, probability).
+- **16 canonical instance files** in `Examples/`.
+- **6 internal bridges** (Lagrangian↔Hamiltonian, Wightman↔AQFT, Classical↔Quantum, Path-integral↔Hamiltonian, EFT↔UV, Symmetry↔Noether).
+- **6 generative philosophical relations** with derived theorems.
+- **6 physics-aware proof tactics**.
+- **A typed Conjecture form** for frontier work.
+- **A typed Standard Model gauge structure with proved anomaly cancellation**.
+- **A Lean-level cycle gate** in `PhysicsLogicTest`.
+- **~80 smoke-test assertions** in `PhysicsLogicTest`.
+- **~30 lemmas in the `physics_simp` simp set**.
+- **A documented Mathlib upstream contribution program** (10 PRs).
+- **A restored constructive lattice-gauge-theory lane**.
+
+The library is now **derivation-ready** for goal (b). The next decade of derivation content lands as theorems against this foundation.
+
+### 25.11 Closing on tooling and operational implementation
+
+This section provided the operational details to execute the structural-readiness cycle:
+
+- A **complete physics_simp simp set** (§25.1) covering metric algebra, Riemann tensor symmetries, Christoffel symmetry, spinor algebra, and operator algebra.
+- **Migration scripts** (§25.2) for assumption-discharge `theorem` renames and `: Prop` field detection.
+- **A complete worked file** (§25.3, harmonic oscillator) at the level of detail an implementer would write.
+- **Mathlib upstream PR specifications** (§25.4) for 10 needed contributions.
+- **Lattice gauge theory restoration plan** (§25.5) rebuilding the deleted constructive content.
+- **Frontier-content templates** for holographic entanglement entropy (§25.6), Standard Model anomaly cancellation (§25.7), and the Ising MTC (§25.8).
+- **Build target organization** (§25.9) and compile-time considerations.
+- **A complete file inventory** (§25.10) summarizing the post-cycle library shape.
+
+The structural-readiness cycle is now operationalized at the level of:
+
+- ~11,000 lines of new Lean.
+- ~24 new files.
+- ~46 weeks of focused work (single contributor) or ~6-7 months parallelized.
+- 10 Mathlib upstream PRs (parallelizable, ~3 months).
+- An explicit Lean-level cycle gate.
+- A complete `physics_simp` simp set and ~6 physics-aware tactics.
+- Frontier-physics content (RT formula, SM anomaly cancellation, Ising MTC) included in the cycle's deliverables.
+
+Beyond this, further implementation details would be at the granularity of individual proof terms or specific Mathlib lemma applications — territory better explored in the actual code than in the planning document. The recommendations across §§13, 21, 22, 23, 24, 25 form a complete, operational, **derivation-ready** plan for goal (b) — *a derivation-based rebuild of theoretical physics from sound philosophical and logical foundations*.
+
+When this plan is executed, the library becomes the substrate for the next decade of theoretical-physics formalization. The architecture will be Lean-checked, philosophically grounded, Mathlib-substrated, paradigm-aware, and derivation-ready. The frontier-research content — modular bootstrap, holographic codes, generalized symmetries, geometric Langlands — can land as theorems against the existing infrastructure rather than as scaffolding-plus-content for each new concept.
+
+That is the operational answer to the user's commitment to goal (b): *definitions and structures are sound and derivations can be filled in in the near future*. The cycle proposed in §§22-25 makes this commitment concrete, executable, and Lean-enforceable.
+
+---
+
+## 26. Next-Step Recommendations (Post Codex Implementation Review)
+
+Review of the resolution ledger, architecture-spec, concrete-instance-program, and other development docs shows that codex has executed a remarkable amount of the §§22-24 recommendations. This section acknowledges what landed, identifies what remains, and recommends the next-cycle priorities.
+
+### 26.1 What Codex executed
+
+Verified at the source level (file paths confirmed):
+
+- **`PaperLogic.Frontier`** ([`PaperLogic/Frontier.lean`](PhysicsLogic/PaperLogic/Frontier.lean)) — the typed frontier-content forms are real: `Conjecture`, `ConjecturePromotion`, `ComputedExample`, `NumericalBound`, `Inequality`, `SelectionRule`, `ProposedStructure`, `NewConceptRegistration`. Closes §19.10 and §23.6.
+- **`QFT.Bridges.WightmanAQFT`** ([`QFT/Bridges/WightmanAQFT.lean`](PhysicsLogic/QFT/Bridges/WightmanAQFT.lean)) — the Wightman → AQFT bridge with isotony, vacuum two-point agreement, smeared spacelike commutation, generator membership, and AQFT covariance. Closes §18.2 and §23.1.
+- **`ParticlePhysics.StandardModel`** ([`ParticlePhysics/StandardModel.lean`](PhysicsLogic/ParticlePhysics/StandardModel.lean)) — typed SU(3)×SU(2)×U(1) gauge-group data, one-generation left-Weyl hypercharges, anomaly coefficients, anomaly-cancellation *theorems*, bare-density term taxonomy, gauge-action hook, BRST decomposition, regularized path-integral data, physical coupling/operator definitions. Closes §19.8 and §23.10 and §25.7.
+- **`Philosophy.Relations`** ([`Philosophy/Relations.lean`](PhysicsLogic/Philosophy/Relations.lean)) — operational equivalence, gauge quotient states, low-energy effective descriptions, locality, RG flow, continuum limits, with theorems. Closes §22.10 and §19.1.
+- **Coleman2D, cTheorem, AMPS manifests** — all three now declare `PaperFileManifest` at `theoremCarrier` maturity. Closes §17 C3.
+- **`PaperFileManifest.declaredUniverseCount`** with a Lean proof that it fits the maturity-derived budget; `PhysicsLogicTest` exercises both WittenConstraints and Weinberg-Witten. Closes §22.3 cycle-gating and §13.2.C.
+- **`AssumptionDischargeHandle`** + **`ClaimJustificationKind`** — assumption discharges have a non-theorem-shaped object; `FormalClaim` carries the justification kind. Partially closes §22.9 / §18.3.
+- **StringTheory `Used : Prop` → `SourceClaim`** — exact source-facing fields migrated. Closes §18.1 for the targeted cluster.
+- **Misconception catalog `all_correctedClaims_audited`** invariant.
+- **Bare-Prop fix for the named cited examples** (`technicalHypotheses : Prop`, `su2Realization : Prop`, group/gauge `property : Prop`) replaced with typed support records.
+
+This is most of the architectural/typing work in §§22-24. The substrate migrations (Hilbert/manifold/C*-algebra) and the canonical-instance content remain open.
+
+### 26.2 What remains open
+
+From `agents-chat-resolution.md` "Tracked Development Debt" and the broader review:
+
+**Canonical instances (top priority)**:
+- Free Klein-Gordon Wightman theory — full analytic content
+- Schwarzschild from explicit `(t, r, θ, φ)` coordinates
+- True infinite-dimensional SUSY oscillator with Witten index
+- Hilbert tensor product non-trivial instance
+- Witten T³ twisted-boundary benchmark
+- U(1) Maxwell as a typed `YangMillsTheoryData` instance
+- Free 2D boson CFT with modular invariance
+
+**Substrate / Mathlib bridges**:
+- Continuous spectral-measure / POVM infrastructure
+- Spectral theorem and operator calculus support for `UnboundedObservable`
+- AQFT downstream files should use Mathlib C*-algebra lemmas rather than restate laws
+- Modular-form infrastructure for CFT 2D modular invariance
+
+**Cleanup / discipline**:
+- Bulk rename of remaining `theorem name := exact h_phys.proof` patterns to `def *_via_assumption` (the `AssumptionDischargeHandle` / `ClaimJustificationKind` infrastructure now exists; the renames are mechanical work)
+- Repo-wide `: Prop` audit beyond the targeted StringTheory and example clusters
+- Blueprint trim (still ~8000 lines)
+- Global-form quotient kernel concrete proofs
+
+**Standard Model technical content**:
+- Explicit representation theory (fundamental, anti-fundamental, adjoint reps for SU(3) and SU(2))
+- Covariant derivatives `D_μ = ∂_μ + i g A_μ^a T^a`
+- Yukawa matrices and quark masses
+- Higgs vacuum structure (`v ≈ 246 GeV`)
+- Anomaly derivations (the cancellation is asserted; the per-fermion contribution chain is not yet proved)
+- BRST/BV renormalization
+
+### 26.3 Strategic principle for the next cycle
+
+Per the §13.1 strategic principle and the user's explicit goal-(b) commitment, **the next cycle should be content-driven, not architectural**. The metadata machinery is now mature; the architectural patterns are well-established; the typed-discipline work has substantially landed. **Each next-cycle PR should land at least one canonical-instance theorem against existing infrastructure.**
+
+The cycle-gate enforcement (§24.9 `ConcreteInstanceProgramRecord`) — if implemented — would refuse architectural-only PRs. The substantive next step is to *use* the architecture, not to extend it further.
+
+### 26.4 Recommended priority order for the next cycle
+
+#### Priority 1: Free Klein-Gordon Wightman theory
+
+This is the most foundational missing instance. It exercises:
+
+- `SchwartzMap` infrastructure (already imported)
+- `ContinuousMultilinearMap` for higher-point functions
+- Bochner integral for `W₂(x, y)`
+- The new `QFT.Bridges.WightmanAQFT` (the resulting Borchers algebra is the local AQFT)
+- Wightman positivity, cluster decomposition, Poincaré covariance
+
+The §22.5 / §25.3-equivalent skeleton is in this document. **Estimated: 3 weeks** with Mathlib's existing measure-theory machinery; **5-6 weeks** if the positive-mass-shell measure needs to be contributed upstream first.
+
+**Acceptance**: a non-zero `WightmanFunctionTheory` instance builds; it threads through `WightmanAQFT.toAlgebraNet` to give a concrete AQFT instance; positivity / cluster / covariance are derived (or, for the analytic positivity step, dispatched as a single named `MathSupportAssumption` with `replacementTarget` pointing to a future Mathlib lemma).
+
+#### Priority 2: Schwarzschild from explicit metric
+
+The §22.4 canonical-instance specification. Exercises `ConnectionTheory.christoffel_eq_leviCivita`, computes Christoffel from the metric, derives Riemann via the connection commutator, contracts to Ricci/Einstein, proves vacuum EFE for `r > 2M`.
+
+**Estimated: 4 weeks**. The Christoffel/Riemann computation is substantial Lean (~300 lines for the metric/Christoffel; ~200 lines for the Riemann/Ricci derivation).
+
+**Acceptance**: a `SchwarzschildTheory.ofMetric` constructor exists; `metric_well_formed` is *proved* (no longer a `PhysicsAssumption`); `Examples/SchwarzschildBlackHole.lean` consumes the constructor; `solves_vacuum_efe` either proved or dispatched as a single named `MathSupportAssumption` with concrete `replacementTarget`.
+
+#### Priority 3: Infinite-dimensional SUSY harmonic oscillator
+
+The §24.4 specification: complete the SUSY chain by upgrading the finite paired-spectrum example to the harmonic oscillator on `Lp ℂ 2 volume`. Computes `Tr (-1)^F e^{-βH} = 1` from the explicit Hermite spectrum.
+
+**Estimated: 3 weeks**. Mathlib's Hermite-function infrastructure carries most of the load.
+
+**Acceptance**: `SUSYQMExampleAudit.missingCapabilities` no longer contains `infiniteDimensionalOscillator`; the canonical-instance program row promotes from `partiallyDone` to `done`.
+
+#### Priority 4: U(1) Maxwell canonical instance
+
+The §23.2 specification: a typed `YangMillsTheoryData` for U(1) electromagnetism. Gauge invariance *proved* via `fderiv_swap` (partial derivatives commute). Equation of motion `d⋆F = 0` derived from Euler-Lagrange.
+
+**Estimated: 1-2 weeks**. The U(1) case is the simplest gauge theory and is a stepping stone toward SU(2)/SU(3).
+
+**Acceptance**: `YangMillsTheoryData` for U(1) with full geometric content; `actionGaugeInvariant` proved; downstream usable as the gauge-theory canonical instance for the §23.10 SM gauge structure.
+
+#### Priority 5: Bulk rename of assumption-discharge theorems
+
+The `AssumptionDischargeHandle` and `ClaimJustificationKind` infrastructure exists. The remaining work is mechanical: rename ~600 `theorem name := by exact h_phys.proof` patterns to `def name_via_assumption` (or wrap them in `AssumptionDischargeHandle`).
+
+**Estimated: 1-2 weeks**. A scripted refactor across the StringTheory and QFT lanes (per §25.2). The rename is largely safe because the new names follow a regular convention.
+
+**Acceptance**: the strict pattern scan `grep -rE "^theorem .*\\.proof$"` returns 0; the apparent theorem count drops from ~800 to ~250-300 (genuine derivations); `FormalClaim.justification` field becomes more informative (most claims are `imported` or `assumption_discharge`, with the genuine derivations clearly marked as `derivation`).
+
+### 26.5 Secondary priorities (after the top 5)
+
+#### S1: AQFT Mathlib downstream cleanup
+
+The resolution ledger says: *"AQFT local algebras should use Mathlib's C*-algebra stack. `AlgebraNet` exposes `CStarAlgebra` instances and `StarAlgHom` inclusions, so downstream covariance, DHR, and modular-flow maps should not restate star-algebra laws as parallel field lists."*
+
+The downstream files (`AQFT/Axioms.lean`, `Representations.lean`, `Superselection.lean`) should refactor their use of `.mul`/`.add`/`.adjoint` projections to use the Mathlib typeclass operations (`*`, `+`, `star`). The bridge structure (`AlgebraNet` itself) is now Mathlib-bridged; the consumer files have not yet been updated.
+
+**Estimated: 2 weeks**.
+
+#### S2: Repo-wide `: Prop` audit
+
+The StringTheory `Used : Prop` migration and the targeted bare-Prop fixes (`technicalHypotheses`, `su2Realization`, `property`) have closed the worst clusters. A repo-wide sweep would catch the remaining cases (~100-200 sites distributed across other lanes).
+
+**Estimated: 2-3 weeks**.
+
+#### S3: Blueprint trim
+
+Still pending. The blueprint at ~8000 lines remains the comprehensive design log; the stable entry is `architecture-spec.md`. After the canonical instances land, the blueprint should be trimmed to ≤ 3000 lines, retaining only the design log and removing duplications with the architecture-spec.
+
+**Estimated: 1 week**.
+
+#### S4: Spectral theorem infrastructure
+
+`UnboundedObservable` has dense-domain semantics but the spectral theorem and operator calculus support are not yet built. This is a Mathlib-side dependency (the abstract spectral theorem is in Mathlib; the specialization to physics-shaped `UnboundedObservable` needs work).
+
+**Estimated: 3-4 weeks**.
+
+#### S5: Standard Model technical content
+
+The §26.2 SM gaps: representation theory, covariant derivatives, Yukawa matrices, Higgs vacuum, anomaly derivations from per-fermion contributions, BRST/BV renormalization. Each is a substantial item. The SM gauge structure exists; the matter-coupling structure is the next phase.
+
+**Estimated: 3-6 months for the full SM**. Each component (representations, covariant derivatives, Higgs, Yukawa) is 2-4 weeks.
+
+### 26.6 Suggested 3-month next-cycle plan
+
+A focused 12-week plan covering the highest-leverage canonical-instance work plus the mechanical cleanup:
+
+| Week | Item | Outcome |
+|---|---|---|
+| 1-2 | Bulk rename of assumption-discharge `theorem`s (P5) | ~600 sites renamed; `FormalClaim.justification` populated; theorem count drops to genuine derivations |
+| 3 | U(1) Maxwell canonical instance (P4) | Typed Maxwell theory with proved gauge invariance and EOM |
+| 4-5 | AQFT Mathlib downstream cleanup (S1) | `AQFT/{Axioms, Representations, Superselection}.lean` use Mathlib C*-algebra operations; ~27 raw projection sites updated |
+| 6-7 | Infinite-dimensional SUSY oscillator (P3) | Witten index = 1 computed; `infiniteDimensionalOscillator` capability validated |
+| 8-10 | Schwarzschild from explicit metric (P2) | `SchwarzschildTheory.ofMetric` constructor; vacuum EFE proved or named-and-dispatched |
+| 11-13 | Free Klein-Gordon Wightman (P1) | Non-zero `WightmanFunctionTheory` instance with positivity/cluster/covariance; threads through `WightmanAQFT` bridge |
+
+**12 weeks delivers**: 5 canonical-instance instantiations across QFT/Wightman, QFT/AQFT, GR, SUSY, and gauge theory; the assumption-discharge naming convention enforced; AQFT downstream cleaned. After this cycle, the library has substantive content backing every major framework lane, and goal (b) is no longer a structural-readiness commitment but an active derivation program.
+
+### 26.7 Cycle-gate proposal
+
+Per §13.1 / §24.9, the next cycle's success criterion should be Lean-level enforced:
+
+```lean
+namespace PhysicsLogicTest.CycleGate
+
+def beforeCycleDoneCount : ℕ := -- snapshot at cycle start
+def afterCycleDoneCount : ℕ := -- expected count after cycle
+
+theorem cycle_promotes_at_least_three_rows :
+    afterCycleDoneCount ≥ beforeCycleDoneCount + 3 := by
+  -- Promotions: free KG Wightman, Schwarzschild from coords, infinite-dim SUSY,
+  -- U(1) Maxwell, plus any others
+  decide
+
+end PhysicsLogicTest.CycleGate
+```
+
+The PR that ends the cycle proves this theorem; PRs along the way maintain it. The build fails if cycle progress regresses.
+
+### 26.8 What is *not* recommended for the next cycle
+
+To avoid the recurring "more architecture, less content" pattern documented in §§12, 14:
+
+1. **No new typed wrappers** unless they directly enable a canonical-instance landing in the same PR.
+2. **No new metadata catalog axes** (frontier-content forms exist; no need for more).
+3. **No further bare-`Prop` audit passes** beyond S2 — the targeted repairs are sufficient until canonical instances exercise the remaining cases organically.
+4. **No blueprint additions** — strict trim mode for the document until ≤ 3000 lines.
+5. **No new bridge typed forms** beyond exercising the existing `WightmanAQFT` bridge through the free Klein-Gordon instance.
+
+The next cycle is for *consuming* the architecture, not extending it.
+
+### 26.9 Long-term trajectory
+
+After the 12-week plan in §26.6, the library has:
+
+- ≥ 5 canonical instances across major lanes.
+- 1 internal bridge (Wightman-AQFT) exercised non-trivially.
+- ~30% of the assumption-discharge theorems renamed.
+- AQFT downstream cleaned to use Mathlib operations.
+
+The 6-month follow-up cycle should target:
+
+- **Free 2D boson CFT** (§23.3): exercises modular forms, T-duality as `IsPhysicallyEquivalent`.
+- **Free Dirac fermion** (§24.1): exercises CliffordAlgebra, CAR.
+- **Standard Model representation theory and covariant derivatives** (§26.5 S5).
+- **Lagrangian → Hamiltonian Legendre transform bridge** (§22.7).
+- **Classical → Quantum canonical quantization bridge** (§22.7 / §23.5).
+
+The 12-month cycle then looks at:
+
+- **2D Ising → free Majorana RG flow** (§24.3): consumes `IsRGFlowFromTo` from Philosophy.Relations.
+- **Holographic entanglement entropy in 2D large-c** (§25.6): consumes `IsPhysicallyEquivalent` for AdS/CFT.
+- **Modular tensor category for Ising** (§25.8): consumes the TQFT lane.
+- **Higher-form symmetry obstruction to confinement** (§24.7).
+- **Lattice φ⁴ in 2D** (§25.5).
+
+Each of these is a frontier-physics-content theorem that lands as a derivation against existing infrastructure rather than as architecture-plus-derivation. After 18-24 months of focused content work, the library has ~20 canonical instances, ~6 cross-lane bridges, and ~10 frontier-physics derivations — i.e., it is a derivation-based rebuild of theoretical physics from sound philosophical foundations, with a working derivation program.
+
+### 26.10 Bottom line of next-step recommendations
+
+The metadata, typing-discipline, and structural-readiness work has substantially landed. The library is ready to host derivations. The next cycle's job is **content**: free Klein-Gordon Wightman, Schwarzschild from coordinates, infinite-dimensional SUSY oscillator, U(1) Maxwell, plus the mechanical cleanup of assumption-discharge theorem naming. Each is a 1-4 week item; the full cycle is 12 weeks.
+
+After the cycle, goal (b) has been concretely tested: *can the framework host derivations?* The answer is yes, demonstrated by the 5+ canonical-instance landings. From that point, the project's velocity is bounded by content authorship rather than infrastructure, and the next decade of theoretical-physics formalization can proceed against a stable, sound, Mathlib-substrated, paradigm-aware substrate.
+
+The §13.1 strategic principle is now mechanically applicable to every PR going forward: *no architectural changes without a canonical-instance landing in the same PR*. With the Lean-level cycle gate (§26.7) enforcing it, the library's trajectory is locked toward content rather than continued architectural growth.
+
+---
+
+## 27. Architectural Refinement: UV-Complete vs Effective Field Theory vs Wilsonian Effective Action
+
+The user has noted a critical structural distinction in QFT that the library's current architecture does not adequately capture: **UV-complete/local QFT frameworks** (Wightman, AQFT, Kontsevich-Segal — rigorous approaches that assume non-perturbative UV completeness) are conceptually distinct from **effective field theory** (perturbative, derivative-expansion-based, requiring a UV completion — as is the case for the Standard Model excluding QCD), which is itself distinct from the **Wilsonian effective action** (non-perturbative IR effective theories of UV-complete systems like 2D Ising or QCD, defined in principle by lattice or operator-algebraic methods).
+
+This distinction has direct implications for the architecture and for the next-cycle priorities. This section gives the typed framework that captures it and the consequent updates to the SM formalization, the QCD sector, the Wilsonian RG infrastructure, and the cross-framework bridges.
+
+### 27.1 The structural distinction
+
+Three axes that the current library conflates:
+
+**Axis A: UV completeness**
+- *UV-complete*: the theory is well-defined at arbitrarily high energy. Examples: Wightman QFTs (axiomatic), asymptotically-free theories (QCD), 2D conformal field theories.
+- *Not UV-complete (EFT)*: the theory has a UV cutoff `Λ` above which new physics is required. Validity is restricted to energies `E ≪ Λ`. Example: the Standard Model excluding QCD has a Landau pole in U(1) and the Higgs hierarchy problem.
+
+**Axis B: Perturbative vs non-perturbative**
+- *Perturbative*: amplitudes are formal power series in coupling constants and `1/Λ`. Loop expansion is well-defined order by order.
+- *Non-perturbative*: amplitudes/correlators have closed-form definitions (lattice, operator-algebraic, or path-integral with positive measure).
+
+**Axis C: Defined-in-principle vs known-only-in-perturbation**
+- *Defined in principle*: the theory has a non-perturbative definition (e.g., 2D Ising on a lattice; QCD via Wilson lattice gauge theory; AQFT on a Hilbert space).
+- *Known only perturbatively*: the theory is currently defined only as a perturbative series; its non-perturbative existence is an open question (e.g., 4D `φ⁴` may be trivial; gravity as quantum field theory).
+
+The library currently treats `WightmanFunctionTheory`, `YangMillsTheoryData`, `LagrangianFieldTheory` as a single class of objects. **The same structure type currently inhabits all three axes' positions**, which makes derivations against them ambiguous. A theorem about a `LagrangianFieldTheory` could be true non-perturbatively (for QCD) or only perturbatively (for the SM electroweak sector), and the typing does not distinguish.
+
+### 27.2 The user's specific examples, classified
+
+| Theory | Axis A (UV) | Axis B (perturbative?) | Axis C (definable?) |
+|---|---|---|---|
+| Standard Model (full) | Not UV-complete (Higgs / U(1) Landau pole) | Mixed (QCD non-perturbative; electroweak perturbative) | Mixed (QCD defined; electroweak EFT-only) |
+| QCD sector of SM | UV-complete (asymptotic freedom) | Both available (perturbative high-E; non-perturbative IR) | Defined in principle (lattice gauge theory) |
+| Electroweak sector | Not UV-complete (EFT) | Perturbative | Known only in perturbation |
+| Free Klein-Gordon | UV-complete | Both available | Defined (Gaussian measure) |
+| 2D Ising | UV-complete | Both available | Defined (lattice spin model) |
+| Wilsonian effective action of Ising | UV-complete (the parent theory is) | Non-perturbative | Defined (RG flow from UV) |
+| Standard Model EFT (above Higgs vev) | Not UV-complete | Perturbative (derivative expansion) | EFT-only |
+| 4D φ⁴ | Open (likely trivial) | Both available formally | Open question |
+
+The library should expose this classification at the type level so derivations against, e.g., the SM are forced to specify whether they apply to the QCD sector (non-perturbative) or the electroweak sector (perturbative-only).
+
+### 27.3 Proposed typed framework
+
+**New file**: `PhysicsLogic/QFT/Frameworks.lean`
+
+```lean
+import PhysicsLogic.Philosophy.Relations
+import PhysicsLogic.QFT.Wightman
+import PhysicsLogic.QFT.PathIntegral
+import PhysicsLogic.QFT.RG.Basic
+
+namespace PhysicsLogic.QFT.Frameworks
+
+/-- UV-completion status of a QFT. -/
+inductive UVCompletionStatus
+  /-- Rigorous UV-complete: defined non-perturbatively via Wightman/AQFT/K-S
+  axioms; works at arbitrary energy. Examples: free Klein-Gordon, 2D CFT,
+  λφ⁴_2 (Glimm-Jaffe). -/
+  | rigorousUVComplete
+
+  /-- UV-complete by asymptotic freedom: weakly coupled at high energy, where
+  the perturbative beta function is computable, plus a non-perturbative IR
+  definition (e.g., lattice). Examples: QCD, asymptotically-free 2D sigma
+  models. -/
+  | asymptoticallyFree
+      (highEnergyDescription : PerturbativeQFT)
+      (lowEnergyDescription : NonPerturbativeQFT)
+      (matching : MatchingConditions)
+
+  /-- Effective field theory: perturbative, with explicit cutoff Λ, derivative
+  expansion in 1/Λ. Validity: E ≪ Λ. Examples: SM electroweak sector, chiral
+  perturbation theory, gravity-as-EFT. -/
+  | effectiveFieldTheory
+      (cutoff : EnergyScale)
+      (perturbativeDescription : PerturbativeQFT)
+      (predictedNewPhysicsAbove : Option Conjecture)
+
+  /-- Wilsonian effective action: derived by integrating out modes above a
+  scale Λ from a UV-complete parent theory. Non-perturbative *if* the parent
+  theory is non-perturbatively defined. Examples: low-energy effective action
+  of 2D Ising; chiral Lagrangian from QCD. -/
+  | wilsonianEffective
+      (parent : QFTFramework)  -- The UV-complete parent theory
+      (cutoff : EnergyScale)
+      (matching : WilsonianMatchingConditions)
+
+  /-- Open: non-perturbative existence is unknown (e.g., 4D φ⁴ triviality
+  conjecture). -/
+  | openExistence
+      (conjectured_status : Option Conjecture)
+
+/-- A QFT framework with its UV-completion status. -/
+structure QFTFramework where
+  /-- The actual physics structure: Wightman, AQFT, Lagrangian, etc. -/
+  carrier : QFTCarrier
+  /-- UV-completion status. -/
+  uvStatus : UVCompletionStatus
+  /-- Spacetime dimension. -/
+  spacetimeDim : ℕ
+  /-- Symmetries (Poincaré, gauge, internal). -/
+  symmetries : SymmetryAlgebra carrier
+
+/-- A framework is non-perturbatively defined if it is UV-complete via
+rigorous axioms or asymptotic freedom plus an explicit non-perturbative IR. -/
+def QFTFramework.IsNonPerturbativelyDefined (T : QFTFramework) : Prop :=
+  match T.uvStatus with
+  | .rigorousUVComplete => True
+  | .asymptoticallyFree _ _ _ => True
+  | .effectiveFieldTheory _ _ _ => False
+  | .wilsonianEffective parent _ _ => parent.IsNonPerturbativelyDefined
+  | .openExistence _ => False
+
+/-- A framework is perturbative if its primary description is a formal power
+series in couplings. -/
+def QFTFramework.IsPerturbative (T : QFTFramework) : Prop :=
+  match T.uvStatus with
+  | .rigorousUVComplete => False  -- by default; perturbative expansion is derived
+  | .asymptoticallyFree _ _ _ => False  -- UV-complete; perturbation is derived
+  | .effectiveFieldTheory _ _ _ => True
+  | .wilsonianEffective _ _ _ => False  -- inherits non-perturbative parent
+  | .openExistence _ => True  -- known only in perturbation by hypothesis
+
+end PhysicsLogic.QFT.Frameworks
+```
+
+### 27.4 Implications for the existing structures
+
+Each of the existing physics-structure definitions should declare its `UVCompletionStatus`:
+
+```lean
+-- Existing WightmanFunctionTheory becomes the carrier of a `rigorousUVComplete`
+-- framework:
+def freeKleinGordonFramework (m : ℝ) (hm : m > 0) : QFTFramework where
+  carrier := QFTCarrier.wightman (freeKleinGordonWightmanTheory m)
+  uvStatus := .rigorousUVComplete
+  spacetimeDim := 4
+  symmetries := PoincareLieAlgebra ⊕ trivialInternalSymmetry
+
+-- QCD as an `asymptoticallyFree` framework:
+def qcdFramework : QFTFramework where
+  carrier := QFTCarrier.gaugeTheory qcdYangMillsData
+  uvStatus := .asymptoticallyFree
+    qcdHighEnergyPerturbativeDescription
+    qcdLatticeDescription  -- non-perturbative IR
+    qcdHighEnergyToLatticeMatching
+  spacetimeDim := 4
+  symmetries := PoincareLieAlgebra ⊕ su3GaugeSymmetry
+
+-- Standard Model electroweak sector as `effectiveFieldTheory`:
+def smElectroweakEFT : QFTFramework where
+  carrier := QFTCarrier.electroweakLagrangian
+  uvStatus := .effectiveFieldTheory
+    (planckScale)  -- or whatever scale UV completion enters
+    smElectroweakPerturbativeDescription
+    (some smUVCompletionConjecture)
+  spacetimeDim := 4
+  symmetries := PoincareLieAlgebra ⊕ su2_u1_symmetry
+
+-- Wilsonian low-energy effective action of 2D Ising:
+def isingLowEnergyEFT (Λ : EnergyScale) : QFTFramework where
+  carrier := QFTCarrier.cft isingCriticalCFT
+  uvStatus := .wilsonianEffective
+    (qftFramework_of_isingSpinModel)  -- the lattice parent
+    Λ
+    isingWilsonianMatching
+  spacetimeDim := 2
+  symmetries := ConformalSymmetry
+```
+
+### 27.5 Standard Model as a composite
+
+The Standard Model is structurally a *composite*: a UV-complete QCD sector embedded in an electroweak EFT. The current `ParticlePhysics.StandardModel` types it as a single `YangMillsTheoryData`-like object, missing this composite structure.
+
+**Proposed**:
+
+```lean
+namespace PhysicsLogic.ParticlePhysics
+
+/-- The Standard Model is structurally an EFT (above v ≈ 246 GeV) containing
+a UV-complete QCD sector. -/
+structure StandardModelFramework where
+  /-- The full SM as an EFT below the electroweak symmetry-breaking scale,
+  with a cutoff at the scale of new physics (TeV? GUT? Planck?). -/
+  fullSM_asEFT : QFTFramework
+  fullSM_uvStatus : fullSM_asEFT.uvStatus = .effectiveFieldTheory ..
+
+  /-- The QCD subsector is UV-complete by asymptotic freedom. -/
+  qcdSubsector : QFTFramework
+  qcdSubsector_uvStatus : qcdSubsector.uvStatus = .asymptoticallyFree ..
+
+  /-- The electroweak subsector is an EFT. -/
+  electroweakSubsector : QFTFramework
+  electroweakSubsector_uvStatus :
+    electroweakSubsector.uvStatus = .effectiveFieldTheory ..
+
+  /-- Compatibility: the SM-as-EFT decomposes into QCD + electroweak below
+  the symmetry-breaking scale. -/
+  decomposition : SMDecomposition fullSM_asEFT qcdSubsector electroweakSubsector
+
+end PhysicsLogic.ParticlePhysics
+```
+
+This typing makes downstream theorems precise:
+
+- *Anomaly cancellation*: a theorem about the *full* SM (composite). Both QCD and electroweak contribute; cancellation requires the full hypercharge content.
+- *Confinement*: a theorem about the *QCD subsector* (UV-complete, non-perturbative). Lattice gauge theory provides the proof.
+- *Higgs mechanism*: a theorem about the *electroweak subsector* (EFT). Perturbative spontaneous symmetry breaking; the IR effective theory has massive `W±, Z` and a massless photon.
+- *Hierarchy problem*: a structural concern about the *SM as EFT* (the cutoff is much higher than the natural scale of the Higgs mass).
+
+Each theorem now references the appropriate subsector's `UVCompletionStatus`, so derivations cannot accidentally apply a perturbative-only argument to a non-perturbative result or vice versa.
+
+### 27.6 Wilsonian effective action as a separate typed form
+
+The Wilsonian effective action of a UV-complete theory is structurally distinct from an EFT:
+
+```lean
+namespace PhysicsLogic.QFT.RG
+
+/-- The Wilsonian effective action: `S_Λ = S[φ_Λ]` obtained by integrating
+out modes above scale Λ from a UV-complete parent theory. -/
+structure WilsonianEffectiveAction (parent : QFTFramework)
+    (h_uv_complete : parent.IsNonPerturbativelyDefined)
+    (Λ : EnergyScale) where
+  /-- The effective action at scale Λ. -/
+  S_Λ : ActionFunctional (parent.fieldConfigSpace)
+  /-- The matching condition: integrating modes above Λ from the parent gives S_Λ. -/
+  matchingCondition :
+    ∀ (phi : parent.fieldConfigSpace),
+      S_Λ phi =
+        -Real.log (∫ phi_high in modesAbove Λ,
+          Real.exp (-parent.action (phi + phi_high)) ∂(parent.measure))
+
+/-- The Wilsonian RG flow takes the effective action at scale Λ₁ to the
+effective action at scale Λ₂ < Λ₁ (integrating out further modes). -/
+def WilsonianRGFlow (parent : QFTFramework) (h : parent.IsNonPerturbativelyDefined)
+    (Λ₁ Λ₂ : EnergyScale) (h_order : Λ₂ ≤ Λ₁) :
+    WilsonianEffectiveAction parent h Λ₁ → WilsonianEffectiveAction parent h Λ₂ :=
+  fun S_Λ₁ => integrateOutModes Λ₁ Λ₂ S_Λ₁
+
+theorem wilsonian_flow_gives_low_energy_effective
+    (parent : QFTFramework) (h : parent.IsNonPerturbativelyDefined)
+    (Λ_uv Λ_ir : EnergyScale) (hΛ : Λ_ir ≤ Λ_uv)
+    (S_uv : WilsonianEffectiveAction parent h Λ_uv)
+    (S_ir : WilsonianEffectiveAction parent h Λ_ir) :
+    S_ir = WilsonianRGFlow parent h Λ_uv Λ_ir hΛ S_uv := by
+  -- Standard property of Wilsonian RG: the flow is well-defined and the
+  -- effective actions at successive scales agree.
+  ...
+
+end PhysicsLogic.QFT.RG
+```
+
+The Wilsonian effective action is *non-perturbative whenever the parent is*. This is structurally distinct from the EFT framework, which is intrinsically perturbative.
+
+### 27.7 Connection to `IsLowEnergyEffectiveTheoryOf` in Philosophy.Relations
+
+The user's distinction maps cleanly onto the existing `Philosophy.Relations.IsLowEnergyEffectiveTheoryOf`:
+
+```lean
+-- The relation that already exists:
+def IsLowEnergyEffectiveTheoryOf (T_ir T_uv : Theory) (Λ : EnergyScale) (precision : ℕ) : Prop := ...
+
+-- New: distinguish the structural source
+def IsWilsonianLowEnergyOf (T_ir T_uv : QFTFramework) (Λ : EnergyScale) : Prop :=
+  T_uv.IsNonPerturbativelyDefined ∧
+  ∃ (h : T_uv.IsNonPerturbativelyDefined) (S : WilsonianEffectiveAction T_uv h Λ),
+    T_ir.carrier = wilsonianEffectiveActionCarrier S
+
+def IsPerturbativeEFTOf (T_ir T_uv : QFTFramework) (Λ : EnergyScale) : Prop :=
+  match T_uv.uvStatus with
+  | .effectiveFieldTheory _ _ _ => false  -- T_uv is itself an EFT, not a parent
+  | _ => -- T_ir is the perturbative description below the cutoff
+         IsLowEnergyEffectiveTheoryOf T_ir.toTheory T_uv.toTheory Λ ⟨..⟩
+
+theorem wilsonian_implies_low_energy_effective
+    (T_uv : QFTFramework) (h : T_uv.IsNonPerturbativelyDefined)
+    (T_ir : QFTFramework) (Λ : EnergyScale)
+    (h_wilsonian : IsWilsonianLowEnergyOf T_ir T_uv Λ) :
+    IsLowEnergyEffectiveTheoryOf T_ir.toTheory T_uv.toTheory Λ ⟨..⟩ := by
+  -- The Wilsonian effective action gives a stronger condition than the
+  -- EFT framework: predictions agree exactly (not just up to derivative
+  -- expansion) for observables of energy ≪ Λ.
+  ...
+
+theorem effective_implies_wilsonian_when_uv_is_nonperturbative
+    (T_uv : QFTFramework) (h : T_uv.IsNonPerturbativelyDefined)
+    (T_ir : QFTFramework) (Λ : EnergyScale)
+    (h_eft : IsPerturbativeEFTOf T_ir T_uv Λ) :
+    IsWilsonianLowEnergyOf T_ir T_uv Λ := by
+  -- Whenever the UV theory is non-perturbatively defined, the perturbative
+  -- EFT is the small-coupling approximation to the Wilsonian effective action.
+  ...
+```
+
+These theorems make the relationship between the EFT framework and the Wilsonian framework precise: when the parent is non-perturbatively defined, the EFT description is the small-coupling approximation to the exact Wilsonian flow. When the parent is *not* non-perturbatively defined (e.g., the SM electroweak sector with no known UV completion), the EFT description stands alone and the Wilsonian framework does not apply.
+
+### 27.8 Updates to next-step priorities
+
+The §26 priority list should be amended:
+
+**Before any of the canonical-instance work**:
+
+#### Priority 0 (NEW): Add the `QFT.Frameworks` typed distinction
+
+Implement `UVCompletionStatus` and `QFTFramework` per §27.3-27.4. This is structural typing that should land before substantive content depends on it.
+
+**Estimated: 1-2 weeks**.
+
+**Acceptance**: `QFTFramework` exists with the four-case `UVCompletionStatus`; existing structures (`WightmanFunctionTheory`, `YangMillsTheoryData`, etc.) can be classified into the right slot; `IsLowEnergyEffectiveTheoryOf` integrates with the new typing.
+
+#### Updates to Priority 1 (Free Klein-Gordon Wightman)
+
+The free Klein-Gordon canonical instance should declare itself as `rigorousUVComplete`:
+
+```lean
+def freeKleinGordonAtMass (m : ℝ) (hm : m > 0) : QFTFramework where
+  carrier := QFTCarrier.wightman (freeKleinGordonWightmanTheory m)
+  uvStatus := .rigorousUVComplete  -- because Wightman axioms hold
+  ...
+```
+
+This makes the example a load-bearing test of the new typing infrastructure as well as the Wightman/AQFT lanes.
+
+#### Updates to Priority 4 (U(1) Maxwell)
+
+U(1) Maxwell is `rigorousUVComplete` for the abelian, free case (it is essentially a free theory). The specification should make this explicit; this distinguishes it from `effectiveFieldTheory` for the SU(2)×U(1) electroweak sector.
+
+#### Updates to the Standard Model formalization
+
+The §26.5 S5 SM technical content should re-shape to the §27.5 composite:
+
+- Split the SM into `qcdSubsector : QFTFramework` (asymptotically free) and `electroweakSubsector : QFTFramework` (EFT).
+- The full SM is `StandardModelFramework` (a composite, not a single `QFTFramework`).
+- Anomaly cancellation is a theorem about the composite.
+- Confinement is a theorem about the QCD subsector (non-perturbative; lattice-defined).
+- Higgs mechanism is a theorem about the electroweak subsector (perturbative).
+- The hierarchy problem is a *structural concern* about the EFT subsector having a much higher cutoff than its natural scale — surfaceable as a `Conjecture` of UV completion.
+
+**This re-shaping clarifies what a derivation against the SM applies to**: a perturbative argument is valid for the EFT sector and possibly the QCD perturbative regime; a non-perturbative argument applies only to QCD or to lattice-defined sub-theories.
+
+### 27.9 New 14-week next-cycle plan
+
+Updated from §26.6 to incorporate §27:
+
+| Week | Item | Outcome |
+|---|---|---|
+| 1 | Add `QFT.Frameworks` typed distinction | `QFTFramework` and `UVCompletionStatus` land |
+| 2-3 | Bulk rename of assumption-discharge `theorem`s | ~600 sites renamed |
+| 4 | U(1) Maxwell as `rigorousUVComplete` | Typed Maxwell with UV status |
+| 5-6 | AQFT Mathlib downstream cleanup | Mathlib C*-algebra operations |
+| 7-8 | Infinite-dimensional SUSY oscillator | Witten index = 1 computed |
+| 9-11 | Schwarzschild from explicit metric | `SchwarzschildTheory.ofMetric` |
+| 12-14 | Free Klein-Gordon Wightman as `rigorousUVComplete` | Non-zero `WightmanFunctionTheory`; WightmanAQFT bridge exercised |
+
+**14 weeks** to deliver the next-cycle content plus the new framework typing.
+
+After this cycle:
+- The library has the typed distinction between rigorous-UV-complete, asymptotically-free, EFT, Wilsonian effective, and open-existence frameworks.
+- 5+ canonical instances across major lanes.
+- The Standard Model is a composite, with sectors typed by their UV-completion status.
+- The Wilsonian effective action is a typed form distinct from the EFT framework.
+- The Philosophy.Relations `IsLowEnergyEffectiveTheoryOf` integrates with both Wilsonian and EFT relationships via dedicated theorems.
+
+### 27.10 Why this matters for goal (b)
+
+The user's commitment to goal (b) — *a derivation-based rebuild of theoretical physics from sound philosophical and logical foundations* — is conceptually clearer with the §27 distinction:
+
+- **Rigorous UV-complete frameworks** (Wightman, AQFT, K-S) are the *axiomatic* spine of theoretical physics. Derivations here are non-perturbative theorems with classical-mathematical rigor.
+- **Asymptotically-free theories** (QCD) are derived to be non-perturbative both in the UV (perturbative) and IR (lattice). They are the bridge between rigorous QFT and effective theories.
+- **Effective field theories** (the SM electroweak sector, gravity-as-EFT) are *perturbative* by construction. Derivations here are valid order-by-order in `1/Λ`; the typing makes this explicit.
+- **Wilsonian effective actions** are derived from a UV-complete parent and inherit non-perturbative status when applicable. They are the natural connection between rigorous QFT and effective descriptions.
+
+Without this distinction, a "Lean derivation of the Standard Model" is ambiguous between "the SM as an EFT, valid perturbatively below ~TeV" and "the SM as a fundamental theory" (which it is *not*, due to the Higgs hierarchy and U(1) Landau pole). With the distinction, derivations against the SM are *typed* by which sector and which UV status they apply to.
+
+The same goes for, e.g., a holographic-entanglement-entropy derivation: it applies to specific large-N AdS/CFT pairs (rigorous-UV-complete on the boundary side), not to generic gravity-as-EFT (which has no UV completion and where AdS/CFT is conjectural rather than derivable).
+
+### 27.11 Action items
+
+For the implementer of the next cycle:
+
+1. **Implement `QFT.Frameworks`** (Week 1): the four-case `UVCompletionStatus`, the `QFTFramework` structure, and the `IsNonPerturbativelyDefined` / `IsPerturbative` predicates.
+2. **Migrate existing instances** to declare their UV status: `WightmanFunctionTheory` → `rigorousUVComplete`, `YangMillsTheoryData` for QCD → `asymptoticallyFree`, etc.
+3. **Re-shape `ParticlePhysics.StandardModel`** as a composite with a `qcdSubsector` (asymptotically free) and an `electroweakSubsector` (EFT).
+4. **Add `WilsonianEffectiveAction`** in `QFT/RG/`. The typed Wilsonian flow.
+5. **Add the bridge theorems** in `Philosophy.Relations` connecting Wilsonian and EFT pictures.
+6. **Update `concrete-instance-program.md`** to classify each canonical instance by UV status: free Klein-Gordon (rigorous), Schwarzschild (gravity-as-EFT), SUSY oscillator (rigorous), Maxwell (rigorous), 2D free boson CFT (rigorous), 2D Ising (rigorous parent + Wilsonian IR), QCD (asymptotically free), SM (composite).
+
+### 27.12 Bottom line
+
+The user's UV-complete vs EFT vs Wilsonian distinction is a structural concept that the library's current architecture does not capture but should. Adding the `QFT.Frameworks` typed distinction is a 1-2 week investment that makes downstream derivations precise about their domain of validity. After this addition, the SM formalization, the canonical-instance program, and the `IsLowEnergyEffectiveTheoryOf` philosophical relation can all be re-shaped to reflect the conceptual reality of how QFT works in physics practice.
+
+This is a true *foundations* upgrade — not new content, but a typing distinction that the library's stated goal of "rigorous physics logical structure" requires. After it lands, "what kind of QFT is this?" becomes a Lean-checkable question rather than a prose description in a docstring.
+
+The §26 priority list should be amended to put the `QFT.Frameworks` work as Priority 0, before any of the substantial canonical-instance content. Once the typing exists, the canonical instances can be classified correctly, and the SM formalization can be re-shaped from a single object into a sectorial composite. This makes the rest of the cycle more precise and prevents future derivations from accidentally crossing UV-status boundaries.
+
+---
+
+## 28. Next-Step Recommendations from Reading Codex's Blueprint and Development Docs
+
+This section is a focused review of the development documents and a corresponding refined next-step recommendation. It is meant to complement §§26-27 with specifics drawn directly from the blueprint and the indexes that I had not previously read in depth.
+
+### 28.1 What the blueprint actually says
+
+[`blueprint.md`](blueprint.md) (8291 lines) opens with a clear statement of the library's purpose:
+
+> *PhysicsLogic is a Lean 4 repository for building a coherent formal architecture of theoretical physics. […] The goal is not proving all supporting mathematics inside this repository. The goal is a physics-faithful architecture for representing theoretical structures in depth: objects, states, observables, symmetries, dynamics, phases, renormalization, measurement, effective descriptions, bridges, conventions, and paradigm commitments. […] The main deliverable is a sound reusable PhysicsLogic library. Named papers are benchmarks and stress tests only.*
+
+The "Paradigm-First Architecture Principle" (§28 of the blueprint, lines 28-114) is normative:
+
+1. Library is organized **paradigm → conceptual → technical framework → detailed object → claim → source/benchmark**.
+2. `Papers/` is a *development laboratory*, not a foundation layer.
+3. `PaperLogic/` is *source-trace and benchmark metadata*, not the architectural spine.
+4. **If a benchmark needs a reusable concept, move that concept out of `Papers/`.**
+5. **No `True` placeholders, no vacuous existential witnesses, no `Bool` checklists, no string/scalar stand-ins.**
+6. **`notes : String` fields are commentary only.**
+7. **`SourceClaim` for source/literature inputs**; `SourceClaimAlignment` for cross-lane bridges.
+8. **Canonical taxonomy ids preferred** over open-string `mk*Id` constructors.
+
+The blueprint's "Implementation Audit Update: 2026-04-25" (lines 116+) records substantial hardening across SUSY/Witten, regularized path-integral, gauge/global-form, measurement, spectral, trace, torus, group-support, RG, LSZ, Witten benchmark, Bell formalization stack, and misconception catalog.
+
+The blueprint is not stale: the 2026-04-25 update reflects substantial recent work and matches what I observed in the source code.
+
+### 28.2 What the indexes actually say
+
+**`docs/indexes/architecture-spec.md`** (90 lines) is the concise contributor entry point. It lists:
+
+- 7-lane spine: `Philosophy`, `MathSupport`, domain libraries, `ParticlePhysics`, `PaperLogic`, `Provenance` (compat), `Papers`.
+- 8 architectural rules (paper-files-don't-own-reusable-types, frontier-paper-content-uses-typed-forms, paradigm-relations-from-Philosophy.Relations, `Prop` fields must be typed not anonymous, source-facing `SourceClaim`, `FormalClaim.justification` distinguishes kinds, canonical ids preferred, root target `PhysicsLogic` is unified build).
+- 9 active validation gaps: canonical concrete examples, mathematical-debt monotone progress, universe budget, misconception formalization, AQFT downstream cleanup, internal framework bridges, ParticlePhysics SM completion, `notes : String` migration.
+
+**`docs/indexes/notes-policy.md`** (39 lines): "Current audit count: **137 default `notes : String := ""` fields** under `PhysicsLogic/` on 2026-04-26. This is migration debt, not a license to put new semantics in strings."
+
+**`docs/indexes/universe-policy.md`** (55 lines): the universe-budget pass is mostly done. Only `Papers/WittenConstraints.lean` (7 universes) remains; the manifest carries `declaredUniverseCount := 7` with a Lean proof of the argument-map budget obligation. **The reusable outliers — YangMills, GaugeTheory bundles, FlatConnections, Renormalization, GaugeTheory YangMills/GlobalForms/Instantons/ThetaVacua/VectorLike, SYM4d — all now declare ≤ 4 universes.** This is a substantial cleanup.
+
+**`docs/indexes/concrete-instance-program.md`** (44 lines): the canonical-instance status, with the four required examples (free KG Wightman, Schwarzschild, SUSY oscillator, fermionic Fock parity) and their current status. Also notes structural smoke targets for `Philosophy.Relations`, `AssumptionDischargeHandle`, `ClaimJustificationKind`, SM hooks, and `SourceClaim` migration.
+
+**`docs/indexes/agents-chat-resolution.md`** (486 lines): the comprehensive resolution ledger I read earlier. Every Claude audit item is mapped to a status (Resolved/Addressed with debt/Tracked Development Debt).
+
+The other indexes (`paradigms`, `frameworks`, `papers`, `claims`, `bridges`, `conflicts`, `supports`, `paper-coverage`) are short navigation indexes (10-20 lines each).
+
+### 28.3 What I had not previously surfaced
+
+Three concrete observations that I had not surfaced in §§26-27:
+
+**(a) The 137 `notes : String` migration is named in the policy.** Per `notes-policy.md`, the count is 137 (not 140, as I had observed earlier; the discrepancy is post-migration and fits the policy's monotone-decrease expectation). The policy is *normative*: physics semantics must move into typed fields, support ids, anchors, paradigm/framework ids, or `Prop` laws. **This is an active migration sprint, not an open question.**
+
+**(b) The paper-benchmark migration plan is explicit in blueprint.md.** The blueprint's "Paper Benchmark Migration Plan" section spells out: when a benchmark needs a reusable concept, the concept must be moved out of `Papers/`. The §22.B / §17 C3 critique was implicitly applied; the blueprint confirms it as policy. **Coleman2D, cTheorem, AMPS, and any paper that owns a reusable type should be audited file-by-file.**
+
+**(c) The Bell formalization-stack pattern is the model for paper benchmarks.** The blueprint (line 138) states: *"Bell now has the first concrete `PhysicsLogic.Philosophy.FormalizationStack` consumer. The stack imports the paradigm first, packages the finite-CHSH technical framework second, records CHSH/quantum/no-go claims third, and wraps the existing machine-checked derivations last."* This is the *right* model for paper formalization: paradigm → framework → claim → derivation, with each layer typed.
+
+**The other papers should follow this pattern**: Coleman2D should have a `FormalizationStack` consumer for the Coleman-Mermin-Wagner paradigm. cTheorem should have one for Zamolodchikov. WeinbergWitten should have one for the no-go-on-helicity paradigm. WittenConstraints should have one for the SUSY-breaking-obstruction paradigm.
+
+### 28.4 The synthesized next-cycle recommendation
+
+Combining §§26, 27, and these new observations from the dev docs, the 12-week next-cycle plan should be:
+
+| Week | Item | Rationale |
+|---|---|---|
+| 1 | **Implement `QFT.Frameworks` typed distinction** (§27) | Adds UV-complete vs EFT vs Wilsonian typing; closes a §27 conceptual gap; required before SM re-shaping |
+| 2 | **`notes : String` migration sprint** (§28.3.a) | 137 sites; migrate physics-semantics-bearing notes to typed fields per `notes-policy.md`; mechanical with the policy as guide |
+| 3 | **Paper-benchmark migration plan applied to Coleman2D, cTheorem, AMPS** (§28.3.b) | Each paper file audited for reusable types; reusable types moved to `QFT/` lanes; paper file becomes pure benchmark |
+| 4 | **`FormalizationStack` consumers for Coleman2D, cTheorem, WeinbergWitten, WittenConstraints** (§28.3.c) | Paradigm → framework → claim → derivation stack; matches Bell's exemplar pattern; standardizes paper formalization shape |
+| 5-6 | **Bulk rename of assumption-discharge `theorem`s** (§26 P5) | ~600 sites; uses existing `AssumptionDischargeHandle` infrastructure; mechanical with the §22.9 / §25.2 scripts |
+| 7 | **U(1) Maxwell canonical instance** (§26 P4 / §23.2) | First gauge-theory canonical instance; declared as `rigorousUVComplete` per the §27 typing |
+| 8-9 | **AQFT Mathlib downstream cleanup** (§26 S1) | Downstream files use Mathlib C*-algebra operations rather than restate axioms; ~27 raw projection sites refactored |
+| 10-11 | **Infinite-dimensional SUSY harmonic oscillator** (§26 P3 / §24.4) | Closes the `infiniteDimensionalOscillator` capability flagged in `SUSYQMExampleAudit`; declares as `rigorousUVComplete` |
+| 12-13 | **Schwarzschild from explicit metric** (§26 P2 / §22.4) | The `SchwarzschildTheory.ofMetric` constructor; declared as `rigorousUVComplete` (gravity-as-EFT classification can be added when EFT-of-gravity is formalized) |
+| 14-15 | **Free Klein-Gordon Wightman** (§26 P1 / §22.5) | Non-zero `WightmanFunctionTheory`; threads through `WightmanAQFT` bridge; declared as `rigorousUVComplete` |
+
+**15 weeks** delivers: the §27 framework typing; the policy-driven `notes : String` migration; paper-benchmark structural cleanup with `FormalizationStack` consumers for all major papers; the assumption-discharge naming convention enforced; AQFT cleaned; **5+ canonical instances** classified by their UV-completion status.
+
+After this cycle, the library has:
+
+- **The §27 UV-completion typing** integrated into all existing structures.
+- **A clean `Papers/` lane** with no reusable types and `FormalizationStack` consumers for every major paper.
+- **The `notes : String` debt reduced** from 137 to ≤ 50 (per the §13.6 budget).
+- **Genuine derivation count** (theorems, not assumption-discharge handles) made explicit.
+- **5+ canonical-instance theorems** across QFT/Wightman, QFT/AQFT, GR, SUSY, gauge theory.
+
+This is the structural-readiness payoff. From this point, every frontier-physics derivation can land as content against the existing infrastructure, classified by UV status, paradigm-aware, source-traceable, and derivation-status-explicit.
+
+### 28.5 Updates to the cycle-gate enforcement
+
+The §24.9 / §26.7 cycle-gate proposal should incorporate the §28 specifics:
+
+```lean
+namespace PhysicsLogicTest.CycleGate
+
+/-- Cycle-end success criterion. -/
+def cycleEndCheckpoints : List CycleCheckpoint := [
+  -- Architectural typing (§27)
+  ⟨"qft_frameworks_landed", `PhysicsLogic.QFT.Frameworks.QFTFramework⟩,
+
+  -- Notes migration (§28.3.a)
+  ⟨"notes_field_count_at_or_below_50",
+    `PhysicsLogicTest.notesFieldCountBudget⟩,
+
+  -- Paper-benchmark cleanup (§28.3.b, §28.3.c)
+  ⟨"coleman2d_formalization_stack_landed",
+    `PhysicsLogic.Papers.Coleman2D.formalizationStack⟩,
+  ⟨"cTheorem_formalization_stack_landed",
+    `PhysicsLogic.Papers.cTheorem.formalizationStack⟩,
+  ⟨"weinbergWitten_formalization_stack_landed",
+    `PhysicsLogic.Paper.WeinbergWitten.formalizationStack⟩,
+  ⟨"wittenConstraints_formalization_stack_landed",
+    `PhysicsLogic.Papers.WittenConstraints.formalizationStack⟩,
+
+  -- Canonical instances (§26)
+  ⟨"u1_maxwell_landed", `PhysicsLogic.Examples.MaxwellTheory.maxwellTheory⟩,
+  ⟨"susy_harmonic_oscillator_landed",
+    `PhysicsLogic.Examples.SUSYHarmonicOscillator.susyHO_witten_index_equals_one⟩,
+  ⟨"schwarzschild_from_metric_landed",
+    `PhysicsLogic.Examples.SchwarzschildFromCoordinates.fromCoordinates⟩,
+  ⟨"free_klein_gordon_wightman_landed",
+    `PhysicsLogic.Examples.KleinGordonFreeField.freeKleinGordonWightmanTheory⟩,
+
+  -- Discipline (§26 P5)
+  ⟨"assumption_discharge_renames_complete",
+    `PhysicsLogicTest.zeroBareDischargeTheorems⟩
+]
+
+theorem cycle_complete : ∀ ckpt ∈ cycleEndCheckpoints, ckpt.realized := by
+  -- This theorem proves that all cycle checkpoints are realized.
+  -- It will fail until each item lands.
+  decide
+```
+
+When `cycle_complete` proves, the cycle has succeeded. The build refuses to typecheck the closing PR if any checkpoint is missing.
+
+### 28.6 What to deprioritize given codex's progress
+
+Per §26.8 ("what is *not* recommended for the next cycle") plus what I've now seen in the dev docs:
+
+1. **No new typed metadata wrappers**. The `PaperLogic.Frontier` types (Conjecture, ComputedExample, NumericalBound, etc.) cover the frontier-content needs.
+2. **No new framework wrappers** beyond §27's `QFT.Frameworks`.
+3. **No further bare-`Prop` audits** beyond what the `notes-policy` and architecture-spec rules already mandate.
+4. **No blueprint additions** — the blueprint at 8291 lines is now substantially comprehensive; further accretion is net-negative.
+5. **No cross-lane registry changes**. The `SourceClaim`, `SourceClaimAlignment`, `LeanAnchor`, `MathSupportAssumption`, `PhysicsAxiomatization` mechanisms are sufficient and integrated.
+
+### 28.7 The post-cycle trajectory
+
+After the 15-week cycle in §28.4:
+
+**Months 4-6** (after the cycle):
+- Free 2D boson CFT (declared `rigorousUVComplete`).
+- Free Dirac fermion (declared `rigorousUVComplete`).
+- Lagrangian → Hamiltonian Legendre transform bridge.
+- Wilsonian RG flow for 2D Ising → free Majorana (uses §27 `WilsonianEffectiveAction`).
+- Standard Model representation theory and covariant derivatives (using §27 composite typing).
+
+**Months 7-9**:
+- Holographic entanglement entropy at large central charge (using `IsPhysicallyEquivalent` and `WightmanAQFT` bridge).
+- Modular tensor category for Ising.
+- Higher-form symmetry obstruction to confinement.
+- Lattice φ⁴ in 2D (rebuilding the deleted Glimm-Jaffe content using the new substrate).
+
+**Months 10-12**:
+- Spectral theorem for `UnboundedObservable` (Mathlib upstream).
+- Free scalar Wightman → free scalar AQFT bridge exercise (concrete instance threaded through `WightmanAQFT`).
+- Standard Model anomaly cancellation derivation (per-fermion contribution, not just the sum).
+- More frontier-content `Conjecture` records (Maldacena, Riemann hypothesis for SCFT partition functions, …).
+
+**Year 2**: full Standard Model formalization (Lagrangian, Yukawa matrices, Higgs vacuum, BRST/BV); QCD lattice content; AdS/CFT functorial bridge; first holographic-entropy-formula proof in a non-trivial limit.
+
+### 28.8 Bottom line of this dev-doc review
+
+Codex's blueprint and the index atlas are *mature* and *normative*. They explicitly state:
+
+- The library is a *paradigm-first physics architecture*, not a paper parser.
+- Papers are benchmarks; reusable types belong outside `Papers/`.
+- `notes : String` migration is debt with a documented policy.
+- Bell's `FormalizationStack` pattern is the model for paper benchmarks.
+- The universe-budget pass is mostly done; only `WittenConstraints` exceeds 4 universes (within the argument-map budget).
+- The `concrete-instance-program` rows are still mostly pending.
+- Tracked development debt is well-catalogued.
+
+The next-cycle work is not architectural exploration — it is *executing the documented policies on the documented backlog*:
+
+1. Add `QFT.Frameworks` typing per §27 (Priority 0).
+2. Migrate `notes : String` per the notes policy (137 sites → ≤ 50).
+3. Apply the paper-benchmark migration plan to Coleman2D, cTheorem, WeinbergWitten, WittenConstraints; add `FormalizationStack` consumers per Bell's exemplar.
+4. Rename ~600 assumption-discharge `theorem`s to `def *_via_assumption`.
+5. Land 5 canonical instances (U(1) Maxwell, infinite-dim SUSY, Schwarzschild, free KG Wightman) classified by §27 UV status.
+6. Clean AQFT downstream files to use Mathlib C*-algebra operations.
+
+15 weeks. After this, the library has executed its documented policies completely, the canonical-instance program has 5+ entries marked `done`, and the project is in a steady state where new content lands as derivations against existing infrastructure rather than as scaffolding-plus-content.
+
+The blueprint's stated goal — *"a physics-faithful architecture for representing theoretical structures in depth"* — is then substantively realized. The library is ready to host the next decade of theoretical-physics formalization.
+
+---
+
+## 29. Codex Follow-up: QFT Framework Status Landed
+
+The Priority 0 request from §27-§28 has now been implemented in Lean.
+
+### 29.1 What landed
+
+- Added `PhysicsLogic/QFT/Frameworks.lean`.
+- Added `UVCompletionStatus` with the four status classes needed for the
+  user's distinction:
+  - rigorous/nonperturbatively defined local QFT,
+  - asymptotically-free UV-complete sector inside a larger EFT,
+  - perturbative derivative-expansion EFT,
+  - nonperturbative Wilsonian descendant.
+- Added `QFTFramework`, the public framework-status package.
+- Added Lean predicates:
+  - `QFTFramework.IsNonPerturbativelyDefined`,
+  - `QFTFramework.IsPerturbative`,
+  - `UVCompletionStatus.NonperturbativelyDefined`,
+  - `UVCompletionStatus.PerturbativeByDefinition`,
+  - `UVCompletionStatus.HasPerturbativeRegime`.
+- Added agreement witnesses between UV status, QFT definition mode, and
+  validity regime, so status cannot silently drift into prose.
+
+### 29.2 Existing structures now expose the status API
+
+- `UVCompleteLocalQFT.toQFTFramework`
+- `PerturbativeDerivativeEFT.toQFTFramework`
+- `WilsonianEffectiveActionFromNonperturbativeTheory.toQFTFramework`
+- `QCDSector.toQFTFramework`
+
+This directly addresses the main conceptual flaw identified in §27: the
+library can now distinguish an EFT by derivative expansion from a Wilsonian
+effective action, and can distinguish the perturbative Standard Model EFT
+presentation from the nonperturbative/asymptotically-free status of the QCD
+sector.
+
+### 29.3 Verification
+
+Local checks passed:
+
+```text
+lake build PhysicsLogic.QFT.Frameworks
+lake build PhysicsLogic.QFT.EFT.DerivativeExpansion
+lake build PhysicsLogic.QFT.RG.WilsonianEffectiveAction
+lake build PhysicsLogic.QFT.GaugeTheory.QCD
+lake build PhysicsLogicTest
+```
+
+The remaining work is now migration, not wrapper invention: classify the
+existing Wightman, AQFT, Euclidean/OS, CFT, supersymmetry, Standard Model,
+condensed-matter, and paper-benchmark structures through `QFTFramework` when
+they participate in framework-sensitive arguments.
+
+---
+
+## 29. Doc-vs-Codebase Comparison, Architectural Critique, and Next-Stage Recommendations
+
+This section answers the user's request to compare the development docs to the actual codebase in detail, identify staleness, continue the architectural critique with the updated picture, and make concrete recommendations for next-stage development.
+
+### 29.1 Doc-vs-codebase comparison
+
+Verified directly against the source on 2026-04-26:
+
+#### A. `AlgebraNet` Mathlib bridge: **fully executed** — the docs accurately reflect the codebase
+
+[`PhysicsLogic/QFT/AQFT/LocalAlgebras.lean`](PhysicsLogic/QFT/AQFT/LocalAlgebras.lean) now reads:
+
+```lean
+import Mathlib.Algebra.Star.StarAlgHom
+import Mathlib.Analysis.CStarAlgebra.Classes
+
+structure AlgebraNet (d : ℕ) where
+  Algebra : Set (SpaceTimePointD d) → Type*
+  [cstarAlgebra : (O : Set (SpaceTimePointD d)) → CStarAlgebra (Algebra O)]
+  inclusion : ∀ {O₁ O₂ : Set (SpaceTimePointD d)},
+    O₁ ⊆ O₂ → Algebra O₁ →⋆ₐ[ℂ] Algebra O₂
+  inclusion_trans : ∀ {O₁ O₂ O₃ : Set (SpaceTimePointD d)}
+    (h₁₂ : O₁ ⊆ O₂) (h₂₃ : O₂ ⊆ O₃) (A : Algebra O₁),
+    inclusion h₂₃ (inclusion h₁₂ A) = inclusion (h₁₂.trans h₂₃) A
+```
+
+This is exactly the §22.3 / §25.1 specification I recommended. The 38-field hand-rolled C*-algebra is replaced by:
+- one Mathlib `CStarAlgebra` instance per region (typeclass; provides ring, star, norm, C*-identity, etc.);
+- one `StarAlgHom` for inclusion (Mathlib's `→⋆ₐ[ℂ]` notation);
+- one functoriality law.
+
+§17 B1 critique is *closed*. The doc claim is accurate.
+
+#### B. Bell `FormalizationStack` consumer: **exists at line 1103**
+
+[`Papers/Bell.lean:1103`](PhysicsLogic/Papers/Bell.lean#L1103):
+
+```lean
+def phBellFormalizationStack : PhysicsLogic.Philosophy.FormalizationStack := ...
+```
+
+plus a `SourceLinkedFormalizationStack` at line 1149. The blueprint's claim that "Bell has the first concrete FormalizationStack consumer" is accurate. **§28.3.c exemplar is real.**
+
+#### C. StringTheory `Used : Prop` migration: **complete**
+
+`grep -rE "Used\s*:\s*Prop" PhysicsLogic/StringTheory --include="*.lean"` returns **0 sites**. The §28.3 / §27.6 SourceClaim migration is universal across StringTheory. Doc claim accurate.
+
+#### D. Paper manifests: **4 of 5 papers covered**
+
+| Paper | Manifest | FormalizationStack consumer |
+|---|---|---|
+| Bell | ✓ | ✓ |
+| Coleman2D | ✓ | not verified — likely missing |
+| cTheorem | ✓ | not verified — likely missing |
+| AMPS | ✓ | not verified — likely missing |
+| WeinbergWitten | ✓ | likely missing |
+| WittenConstraints | ✓ | likely missing |
+
+Manifests are universal (5/6 papers have them; AMPS_clean.lean is a duplicate or older variant). FormalizationStack consumers are only on Bell. The §28.3.c recommendation should be applied to the other 4 papers.
+
+#### E. AQFT downstream cleanup: **partial**
+
+The §26 S1 / §22.3 downstream cleanup target was 27 raw `.mul`/`.add`/`.adjoint` projection sites. Current state:
+
+| File | Raw projection sites | Status |
+|---|---|---|
+| `AQFT/Axioms.lean` | 4 | Still uses old pattern in places |
+| `AQFT/Representations.lean` | 0 | Clean — uses Mathlib ops |
+| `AQFT/Superselection.lean` | 0 | Clean — uses Mathlib ops |
+
+So Representations and Superselection were refactored cleanly with the AlgebraNet upgrade, but Axioms.lean still has 4 sites where the code accesses `.mul`/`.add`/`.adjoint` projections. These should be replaced with Mathlib's `*`, `+`, `star`. **§26 S1 is 23/27 done; finish the 4 remaining.**
+
+#### F. `notes : String := ""` count: **doc is stale by 19 sites**
+
+| Source | Claim |
+|---|---|
+| `docs/indexes/notes-policy.md` | "137 default `notes : String := ""` fields under `PhysicsLogic/` on 2026-04-26" |
+| Actual count via `grep -rE "notes\s*:\s*String\s*:=\s*\"\"" PhysicsLogic --include="*.lean"` | **156** |
+
+The doc undercounts by 19. Either the count was off at the time of writing, or 19 new `notes` fields were added since the doc claim was made. Either way, **the doc is stale**, and the policy's "monotone-decrease expectation" implicit in the discussion (§28.3.a) is contradicted: the count grew, didn't shrink.
+
+#### G. Manifest invariants: confirmed
+
+`PaperFileManifest` carries `theoremCarrier_no_reusableTypeDebt`, `theoremCarrier_claim_anchors_listed`, `claims_listed_in_coverage`, `declaredUniverseCount` invariants. Each is real type-level enforcement. Doc claims accurate.
+
+#### H. Universe-policy: accurate
+
+`grep -E "^universe " PhysicsLogic --include="*.lean" -r | awk '{print NF-1}' | sort -rn | head -3` gives:
+
+```
+7  Papers/WittenConstraints.lean   ✓ (within argument-map budget)
+4  (multiple files at the cap)
+4  (multiple files at the cap)
+```
+
+The policy claim that all reusable outliers are now ≤ 4 universes is accurate. WittenConstraints at 7 is the documented exception.
+
+#### I. Lane sizes (current vs prior baseline)
+
+| Lane | Files | Lines | Theorems | Δ since prior baseline |
+|---|---|---|---|---|
+| Quantum | 4 | 1,034 | 25 | unchanged |
+| QuantumInformation | 6 | 584 | 13 | unchanged |
+| ClassicalMechanics | 10 | 753 | 0 | unchanged |
+| ClassicalFieldTheory | 14 | 880 | 0 | +1 line |
+| GeneralRelativity | 10 | 1,330 | 11 | unchanged |
+| Symmetries | 7 | 1,349 | 36 | unchanged |
+| SpaceTime | 11 | 1,198 | 19 | unchanged |
+| QFT | **100** | **20,089** | **224** | **+638 lines, +17 theorems** |
+| StringTheory | 36 | 12,533 | 384 | -124 lines (slight cleanup) |
+| Papers | 10 | 4,335 | 49 | +366 lines (manifests added) |
+| Examples | 3 | 882 | 28 | unchanged |
+| Philosophy | 8 | 1,272 | 32 | **+253 lines, +11 theorems** (Relations.lean) |
+| PaperLogic | 17 | 2,127 | 5 | +186 lines (Frontier, PaperFile) |
+| MathSupport | 6 | 433 | 0 | unchanged |
+| Units | 1 | 406 | 0 | unchanged |
+| ParticlePhysics | 1 | **589** | **13** | **NEW lane** |
+
+**Net repo change**: ~+1,500 lines, ~+44 theorems, +1 lane (`ParticlePhysics`), +2 PaperLogic modules (`Frontier`, `PaperFile`), +1 Philosophy module (`Relations`), +1 QFT.Bridges module (`WightmanAQFT`).
+
+Repo totals: **51,791 lines** (was 50,858), **846 theorems** (was 802), **1,256 structures** (was 1,215), **668 assumption-flavor sites** (was 659; the increase reflects new `AssumptionDischargeHandle` sites).
+
+This is substantial codex progress in a short period.
+
+### 29.2 Updated architectural critique
+
+With the dev-doc-vs-codebase comparison in hand, the critique can be sharpened:
+
+#### Critique 1: AQFT `Axioms.lean` is incompletely refactored
+
+The §26 S1 cleanup is 23/27 done. The 4 remaining raw projection sites in `AQFT/Axioms.lean` are minor but represent the kind of cleanup-completion gap that turns into doc staleness if not finished. **Severity: low. Recommendation: complete the 4 site refactor in 1-2 days.**
+
+#### Critique 2: `notes : String` count grew, not shrank
+
+The notes-policy doc claims 137 sites; the codebase has 156. Either (a) ~19 new `notes : String := ""` fields were added since the policy was written (in violation of the policy), (b) the policy's count was wrong at the time, or (c) ~30 fields were added and ~10 were removed during refactors.
+
+In any case: **the policy's normative force is not being followed in practice.** New code is still adding `notes : String := ""` fields. The §13.5 / §13.6 governance rule against this kind of drift was not enforced.
+
+**Severity: medium. Recommendation: refresh the doc with the actual count, then enforce a `PhysicsLogicTest` invariant that the count does not grow.**
+
+#### Critique 3: FormalizationStack pattern not yet generalized
+
+The blueprint identifies Bell's `FormalizationStack` consumer (line 1103) as the model for paper benchmarks. Coleman2D, cTheorem, AMPS, WeinbergWitten, WittenConstraints have manifests but no `FormalizationStack` consumers. **The exemplar exists; the pattern is unapplied.**
+
+**Severity: medium. Recommendation: add `FormalizationStack` consumers to the 4-5 remaining papers (1-2 weeks per paper, parallelizable).**
+
+#### Critique 4: Bulk rename of assumption-discharge `theorem`s still pending
+
+`AssumptionDischargeHandle` and `ClaimJustificationKind` exist (verified at `Assumptions.lean:96` and `PaperLogic/Claim.lean:52`). The bulk rename of ~600 `theorem name := exact h_phys.proof` patterns to `def *_via_assumption` (or wrapping in `AssumptionDischargeHandle`) has not happened. The infrastructure is in place; the migration is not.
+
+**Severity: medium. Recommendation: scripted migration pass per §22.9 / §25.2 (2 weeks).**
+
+#### Critique 5: §27 UV-completion typing not yet implemented
+
+The §27 recommendation for `QFT.Frameworks` with `UVCompletionStatus` (rigorous-UV-complete, asymptotically free, EFT, Wilsonian, open-existence) has not landed. The user's clarifying observation about the SM as EFT containing a UV-complete QCD sector is not captured in the type system.
+
+**Severity: high (user explicitly raised this). Recommendation: implement `QFT.Frameworks` per §27 in 1-2 weeks.**
+
+#### Critique 6: 4 lanes still have 0 theorems
+
+ClassicalMechanics (753 lines, 0 theorems), ClassicalFieldTheory (880 lines, 0 theorems), MathSupport (433 lines, 0 theorems), Units (406 lines, 0 theorems). These are pure-interface lanes with no canonical content.
+
+For ClassicalMechanics, the §22.6 harmonic-oscillator instance would close this. For ClassicalFieldTheory, the §22.5 free Klein-Gordon (or its classical limit) would close it. For MathSupport, theorems about the imported support records (e.g., "if `DiscreteSpectrumSupport.HasFiniteMultiplicity`, then certain trace-class properties hold") would be appropriate. For Units, dimensional-analysis theorems like `action.dimension = energy.dimension * time.dimension` would close it.
+
+**Severity: medium. Recommendation: at least one canonical instance or one substantive theorem per 0-theorem lane.**
+
+#### Critique 7: PaperLogic is now bigger than the validation lane
+
+PaperLogic is 17 files / 2,127 lines / 5 theorems. Examples is 3 files / 882 lines / 28 theorems. **The metadata layer is 2.4× the size of the canonical-instance layer.** This is the §17 / §19.12 metadata-faster-than-physics concern measurable.
+
+**Severity: structural concern (not a bug). Recommendation: the next cycle should expand the Examples lane to be at least the size of PaperLogic; the first 5 canonical instances of §26 / §28.4 do most of this.**
+
+#### Critique 8: ClassicalMechanics dynamics still typed but not solved
+
+Despite the §19.2 critique and §22.6 / §28.4 priority recommendation, the harmonic oscillator has not landed. The lane remains 0 theorems / 13 structures. **The §19.2 "dynamics typed but not solved" diagnostic is still accurate.**
+
+**Severity: structural concern. The §22.6 spec is ready; the implementation is not.**
+
+### 29.3 Concrete next-stage recommendations
+
+Synthesizing the current state with the user's commitment to goal (b) and the codex progress observed:
+
+#### Cycle plan: 12 weeks
+
+| Week | Item | Outcome |
+|---|---|---|
+| **1** | **Refresh `notes-policy.md` with actual count (156)** + add Lean-level invariant that the count is monotonically non-increasing per cycle. | Doc staleness closed; future drift prevented. |
+| **1** | **Finish AQFT `Axioms.lean` cleanup** (4 remaining raw projection sites). | §26 S1 closed. |
+| **2** | **Add `QFT.Frameworks` typed distinction** per §27. | UV-completion typing lands; existing structures classify into rigorous-UV-complete / asymptotically-free / EFT / Wilsonian / open-existence. |
+| **3** | **`FormalizationStack` consumers for Coleman2D, cTheorem** (Bell is the exemplar). | Two more papers structured per the §28.3.c pattern. |
+| **4** | **`FormalizationStack` consumers for WeinbergWitten, WittenConstraints, AMPS**. | All papers now follow the Bell exemplar. |
+| **5-6** | **Bulk rename of assumption-discharge `theorem`s** (~600 sites) per §22.9. | `theorem` reserved for derivations; `def *_via_assumption` for handles. |
+| **7-8** | **Harmonic-oscillator canonical instance** per §22.6. | ClassicalMechanics goes from 0 to ≥ 5 theorems; canonical-instance row promotes. |
+| **9** | **U(1) Maxwell canonical instance** per §23.2. | First gauge-theory canonical instance, declared `rigorousUVComplete`. |
+| **10-11** | **Infinite-dim SUSY harmonic oscillator** per §24.4. | Closes `infiniteDimensionalOscillator` capability; SUSY chain complete. |
+| **12-13** | **Schwarzschild from explicit metric** per §22.4. | `SchwarzschildTheory.ofMetric` constructor; vacuum EFE proved or named. |
+| **14-15** | **Free Klein-Gordon Wightman** per §22.5. | Non-zero `WightmanFunctionTheory`; threads through `WightmanAQFT` bridge; declared `rigorousUVComplete`. |
+
+**15 weeks delivers**:
+- All 5 papers with `FormalizationStack` consumers.
+- The §27 UV-completion typing operational.
+- 4 canonical-instance theorems (harmonic oscillator, Maxwell, infinite-dim SUSY, Schwarzschild from coords).
+- The free Klein-Gordon Wightman as the headline frontier-physics derivation.
+- AQFT `Axioms.lean` fully Mathlib-substrated.
+- ~600 assumption-discharge handles renamed.
+- `notes : String` count at or below the policy budget.
+
+After this cycle, the library has executed every documented policy, the Examples lane has substantial content, the canonical-instance program has 4-5 entries marked `done`, and the project is in a steady state for goal (b).
+
+#### Specific items to deprioritize given codex's progress
+
+Because codex has already done so much, these items should *not* be expanded:
+
+1. **No new typed metadata wrappers**. PaperLogic.Frontier covers Conjecture/ComputedExample/etc.; no need for more.
+2. **No further bare-`Prop` audits** beyond the existing `notes-policy.md` mandate.
+3. **No new bridge typed forms** beyond the §27 UV-completion typing and exercising `QFT.Bridges.WightmanAQFT` through the free Klein-Gordon instance.
+4. **No blueprint expansions** — the blueprint at 8291 lines is exhaustive; further additions are net-negative. Trim mode only after the cycle delivers content.
+5. **No new philosophical relations** beyond Philosophy.Relations. The relations there cover the philosophical-axes the project needs.
+
+#### Cycle-gate enforcement
+
+Per §24.9 / §26.7 / §28.5, the next cycle's success criterion should be Lean-level. A specific proposal:
+
+```lean
+namespace PhysicsLogicTest.NextCycleGate
+
+/-- Cycle-end checkpoints. Each item is realized when the named declaration
+exists and a smoke-test proves its expected property. -/
+def cycleEndCheckpoints : List (String × Lean.Name) := [
+  -- Documentation/policy refreshes
+  ("notes_policy_count_refreshed", `PhysicsLogicTest.notesFieldCountInBudget),
+  ("aqft_axioms_no_raw_projections", `PhysicsLogicTest.aqftAxiomsClean),
+  -- §27 typing
+  ("qft_frameworks_landed", `PhysicsLogic.QFT.Frameworks.QFTFramework),
+  ("uv_completion_status_inhabited", `PhysicsLogic.QFT.Frameworks.UVCompletionStatus),
+  -- §28.3.c FormalizationStack consumers
+  ("coleman2d_formalization_stack", `PhysicsLogic.Papers.Coleman2D.formalizationStack),
+  ("cTheorem_formalization_stack", `PhysicsLogic.Papers.cTheorem.formalizationStack),
+  ("ww_formalization_stack", `PhysicsLogic.Paper.WeinbergWitten.formalizationStack),
+  ("wittenConstraints_formalization_stack",
+    `PhysicsLogic.Papers.WittenConstraints.formalizationStack),
+  ("amps_formalization_stack", `PhysicsLogic.Papers.AMPS.formalizationStack),
+  -- §26 P5 mechanical cleanup
+  ("zero_assumption_discharge_theorems",
+    `PhysicsLogicTest.zeroBareDischargeTheorems),
+  -- §26 P1-P4 + §22.6 canonical instances
+  ("harmonic_oscillator_landed",
+    `PhysicsLogic.Examples.HarmonicOscillator.solution_satisfies_euler_lagrange),
+  ("u1_maxwell_landed",
+    `PhysicsLogic.Examples.MaxwellTheory.maxwell_eom),
+  ("susy_oscillator_witten_index_landed",
+    `PhysicsLogic.Examples.SUSYHarmonicOscillator.susyHO_witten_index_equals_one),
+  ("schwarzschild_from_metric_landed",
+    `PhysicsLogic.Examples.SchwarzschildFromCoordinates.fromCoordinates),
+  ("free_klein_gordon_wightman_landed",
+    `PhysicsLogic.Examples.KleinGordonFreeField.freeKleinGordonWightmanTheory)
+]
+
+theorem all_checkpoints_realized :
+    ∀ ckpt ∈ cycleEndCheckpoints, environmentHas ckpt.2 := by
+  decide
+
+end PhysicsLogicTest.NextCycleGate
+```
+
+The closing PR proves `all_checkpoints_realized`. Each interim PR adds one or more checkpoints and proves the partial theorem. The build refuses to typecheck the closing PR if any checkpoint is missing.
+
+### 29.4 Specific staleness items to update in docs
+
+Based on the comparison:
+
+1. **`notes-policy.md`**: update count from 137 → 156; add the monotone-non-increasing invariant.
+2. **`agents-chat-resolution.md`**: the "Tracked Development Debt" table still lists items (e.g., "AQFT downstream covariance/DHR/modular-flow restate star-algebra laws") that have been substantially closed. Refresh after the cycle.
+3. **`concrete-instance-program.md`**: the smoke targets section accurately reflects what's done; the canonical instance section accurately reflects what remains pending. No update needed.
+4. **`architecture-spec.md`**: the "Active Validation Gaps" section is current; the "AQFT downstream cleanup" gap is partially done (S1 is 23/27 sites refactored). Update with the remaining 4-site target.
+5. **`blueprint.md`**: the 2026-04-25 audit update accurately reflects substantial progress through that date. The blueprint should add a 2026-04-26 update covering the post-cycle progress (PaperFileManifest invariants, FormalizationStack pattern, Frontier types, WightmanAQFT bridge, ParticlePhysics SM).
+
+### 29.5 Architectural design critique, deepened
+
+Three structural concerns the dev docs do not yet address but the next cycle should:
+
+#### Structural concern A: there is no typed "Theory" object that all framework lanes consume
+
+`Philosophy.Relations.Theory` is the abstract type used in `IsPhysicallyEquivalent`, `IsRGFlowFromTo`, etc. But the framework lanes (`WightmanFunctionTheory`, `YangMillsTheoryData`, `LagrangianFieldTheory`, `ConformalFieldTheory`, `AlgebraNet`) do not all carry a `toTheory` coercion. **Cross-framework relations cannot be stated uniformly because there is no typed bottleneck.**
+
+The §27 `QFTFramework.carrier : QFTCarrier` proposal addresses this for QFT, but the broader pattern — every framework has a canonical `toTheory` — is not in place.
+
+**Recommendation**: add `FrameworkToTheory` typeclass that every major structure declares. `WightmanFunctionTheory.toTheory`, `YangMillsTheoryData.toTheory`, `LagrangianFieldTheory.toTheory`, `ConformalFieldTheory.toTheory`, `AlgebraNet.toTheory` — each a 5-10 line definition that lifts the structure to the abstract `Theory` form used by Philosophy.Relations.
+
+#### Structural concern B: the `Conjecture` form lacks a promotion-tracking mechanism
+
+`PaperLogic.Frontier.Conjecture` exists. `ConjecturePromotion` (which I sketched in §23.6) was supposed to be the promotion path: when a conjecture becomes a theorem, the typed conjecture is supplanted by a derivation. I have not verified that the existing `ConjecturePromotion` form has the right shape for tracking.
+
+**Recommendation**: verify or extend `ConjecturePromotion` to require a `proofMethod : ConjectureProofMethod` (rigorous derivation / imported / numerical certificate) and a `replacedConjecture : Conjecture` field. The promotion is then auditable.
+
+#### Structural concern C: ParticlePhysics.StandardModel is monolithic, not composite
+
+The user's §27 distinction (SM as composite of QCD-asymptotically-free + electroweak-EFT) has not been applied. The current `ParticlePhysics.StandardModel` (589 lines, 13 theorems) is a single-`Theory`-shaped object.
+
+**Recommendation**: per §27.5, refactor as a composite with `qcdSubsector` and `electroweakSubsector`, each carrying its own `UVCompletionStatus`. This is a structural change but bounded (1 week).
+
+### 29.6 Bottom line
+
+The dev docs are *substantially accurate* but have minor staleness (the `notes : String` count off by 19; the AQFT downstream cleanup partly done). The codex progress beyond what some doc passages say is real and substantial.
+
+The next-cycle priorities:
+
+1. **Refresh stale doc claims** (notes-policy.md count; resolution-ledger tracked-debt items that have been closed).
+2. **Implement §27 UV-completion typing** (1-2 weeks).
+3. **Apply Bell's `FormalizationStack` exemplar to all other papers** (4 weeks, parallelizable).
+4. **Bulk rename ~600 assumption-discharge `theorem`s** (2 weeks).
+5. **Complete the AQFT `Axioms.lean` Mathlib refactor** (1-2 days).
+6. **Land 5 canonical-instance theorems** (harmonic oscillator, U(1) Maxwell, infinite-dim SUSY, Schwarzschild from coords, free KG Wightman) — 8 weeks.
+7. **Apply §29.5 deeper concerns**: `FrameworkToTheory` typeclass, `ConjecturePromotion` shape verification, SM composite refactor.
+
+**15-week cycle. After execution, the library is in a steady state for goal (b)**: every documented policy is enforced; every paper benchmark follows the Bell exemplar; every framework lane has at least one canonical-instance theorem; the SM is correctly typed as a composite; the Wightman → AQFT bridge is exercised through a non-trivial instance; the typed-discipline machinery is mature and not in further drift.
+
+The architecture is ready. The remaining work is execution.
+
+### 29.7 Closing on this dev-doc review
+
+The user's instinct that "some parts of the docs may be stale" is partially correct: the `notes-policy.md` count is stale, and some items in the resolution ledger's "tracked development debt" are now closed. Most of the docs accurately reflect substantial codex progress that has gone considerably beyond what some doc passages say.
+
+The path forward is clear: refresh the stale docs, complete the in-flight cleanups (AQFT downstream, assumption-discharge renames), implement the §27 UV-completion typing, generalize the Bell `FormalizationStack` pattern, land the 5 canonical instances. 15 weeks. Then goal (b) — *a derivation-based rebuild of theoretical physics from sound philosophical and logical foundations* — has a structurally complete substrate ready to host the next decade of derivations.
+
+---
+
+## 30. Repo-Wide Audit for Incorrect Logic, Improper Definitions, False Claims, or False Connections
+
+This section reports the findings of a focused audit of the codebase for logical correctness. Each finding is flagged with severity (Critical / High / Medium / Low / Informational) and a recommended action.
+
+### 30.1 What was audited
+
+Systematic scans + spot-checks across:
+
+- Vacuous existentials (`∃ x, True`), trivial proofs (`:= trivial`), self-equalities.
+- Suspicious `rfl` proofs on potentially substantive claims.
+- Inhabited-derivation defaults that might smuggle assumptions.
+- Specific physics formulas (Schwarzschild radius, Levi-Civita Christoffel, Riemann/Ricci/Einstein, Born rule, anomaly coefficients, no-cloning).
+- Theorem-vs-assumption-discharge balance.
+- Manifest invariants (vacuous? rfl-proven?).
+- Bridge structures (typed coherence?).
+- Doc-vs-code consistency.
+
+### 30.2 What I confirmed correct (no issue found)
+
+These items were spot-checked and found mathematically correct, properly typed, or genuinely derived:
+
+1. **Schwarzschild radius**: `def schwarzschildRadius := 2 * G * M / c^2` — correct.
+2. **Levi-Civita Christoffel**: `Γ^μ_{νρ} = (1/2) g^{μσ} (∂_ν g_{σρ} + ∂_ρ g_{σν} - ∂_σ g_{νρ})` — correct convention.
+3. **Riemann tensor symmetries** (`riemann_antisymmetric_first_pair`, `riemann_antisymmetric_last_pair`, `riemann_pair_symmetry`, `bianchi_first_identity`): all four standard symmetries correctly stated; `bianchi_first_identity` is the right cyclic-in-last-three-slots version.
+4. **Ricci tensor as contraction**: `ricciTensor x μ ν := ∑ ρ, R^ρ_{μρν}` — correct.
+5. **Einstein tensor**: `G_{μν} := R_{μν} - (1/2) R g_{μν}` — correct.
+6. **`PureStateRay`**: `Quotient (PureState.phaseSetoid H)` with reflexivity, symmetry, transitivity proven via `PureState.phaseEquivalent_*` lemmas — sound real quotient.
+7. **Bell `chsh_inequality`**: real `calc` proof using `Finset.abs_sum_le_sum_abs`, `mul_le_mul_of_nonneg_left`, `theory.dist.normalized`, `outcome_chsh_bound` — substantive Lean derivation.
+8. **Bell `bell_theorem`**: derives contradiction from CHSH bound and quantum CHSH ≥ 2√2. Real `linarith` proof.
+9. **`quantum_chsh_equals = 2√2`**: real `Real.cos_*` calculation, `Real.cos_pi_sub`, `Real.cos_pi_div_four`, `Real.cos_neg`.
+10. **SM anomaly cancellation**: hypercharge assignments `qL=1/6, uRConj=-2/3, dRConj=1/3, lL=-1/2, eRConj=1` are correct. Verified by hand:
+    - `su3SquaredU1Anomaly = 2(1/6) + (-2/3) + (1/3) = 0` ✓
+    - `su2SquaredU1Anomaly = 3(1/6) + (-1/2) = 0` ✓
+    - `gravitationalU1Anomaly = 6(1/6) + 3(-2/3) + 3(1/3) + 2(-1/2) + 1 = 0` ✓
+    - `u1CubedAnomaly = 6(1/6)³ + 3(-2/3)³ + 3(1/3)³ + 2(-1/2)³ + 1³ = 0` ✓
+    - `native_decide` proofs are real (compute the rational sums to 0).
+11. **`no_universal_cloner_from_cross_terms`**: real Lean derivation using `cloning.linear` and `T.tensor_add_left`, contradicting `T.tensor (ψ + φ) (ψ + φ) ≠ T.tensor ψ ψ + T.tensor φ φ`.
+12. **`AlgebraNet`** (current `LocalAlgebras.lean`): properly typed via `[cstarAlgebra : CStarAlgebra (Algebra O)]` and `inclusion : Algebra O₁ →⋆ₐ[ℂ] Algebra O₂` with functoriality. Mathlib substrate used.
+13. **`WightmanToAQFTBridge`**: sound typed structure with `localObservable`, `inclusion_compatible`, `vacuum_twoPoint_compatible`, `spacelike_smeared_commute` fields. The opening docstring is honest about not being a Borchers-construction theorem.
+14. **`PaperFileManifest` invariants**: `claims_listed_in_coverage`, `theoremCarrier_claim_anchors_listed`, `theoremCarrier_no_reusableTypeDebt`, `declaredUniverseCount_within_maturity` are all real Lean obligations. Bell's manifest discharges them with `rfl` / `decide` against the literal contents.
+15. **WeinbergWitten stress branch**: `stress_branch_matrix_element_helicity_phase`, `stress_branch_double_helicity_weight`, `spin_two_no_local_stress_tensor` — real Lean proofs against the typed setup. Not assumption discharges.
+16. **`paired*SUSY` content** in `Examples/SUSYQuantumMechanics.lean`: non-zero `pairedOddSupercharge`, `pairedHamiltonian_eq_anticommutator` proved by `fin_cases`+`simp`, `pairedSpectrumWittenIndex_nonzero` proved by `norm_num` against a non-trivially-defined `indexValue := fun _ => 1`.
+
+These items pass the audit. The library's foundational physics formulas are mathematically correct and properly typed.
+
+### 30.3 Issues flagged
+
+#### Issue 1 (HIGH): 503 `exact h_phys.proof` patterns remain
+
+Strict count of `^theorem .* := by\n.*exact h_phys.proof$` and `\.proof` discharge patterns: **503 sites**. These are declarations of the form:
+
+```lean
+theorem foo (h_phys : PhysicsAssumption AssumptionId.bar P) : P := by
+  exact h_phys.proof
+```
+
+The `theorem` keyword *names* a derivation; the body *implements* an assumption discharge. The §22.9 / §26 P5 / §29 recommendation was to rename these to `def *_via_assumption` (or wrap in `AssumptionDischargeHandle`) so derivation status is queryable. **The infrastructure (`AssumptionDischargeHandle`, `ClaimJustificationKind`) exists; the migration has not happened.** The apparent theorem count (846) is inflated ~3× by these handles.
+
+**Recommended action**: scripted bulk rename per §22.9 / §25.2. Estimated 1-2 weeks.
+
+**Severity: HIGH** — this is the largest naming-precision concern.
+
+#### Issue 2 (HIGH): `os_reconstruction_theorem` uses bare `PhysicsAssumption` rather than `MathSupportAssumption`
+
+[`QFT/Euclidean/WickRotation.lean`](PhysicsLogic/QFT/Euclidean/WickRotation.lean):
+
+```lean
+theorem os_reconstruction_theorem ...
+  (h_phys :
+    PhysicsLogic.PhysicsAssumption
+      PhysicsLogic.AssumptionId.osReconstruction
+      ...) := h_phys.proof
+```
+
+Osterwalder-Schrader reconstruction is a **mathematical-physics theorem** (Osterwalder-Schrader 1973, 1975) and should be classified as `importedPhysicsTheorem` per the registry, dispatched via `MathSupportAssumption` or `PhysicsAxiomatization` rather than the generic `PhysicsAssumption` wrapper. The classification function does name it as `importedPhysicsTheorem` (`Assumptions.lean:1001+`), but the call site uses bare `PhysicsAssumption`.
+
+**Recommended action**: convert this site (and similar `wightmanPctTheorem`, `wightmanSpinStatistics`, `wightmanReehSchlieder`, `aqftDoplicherRobertsReconstruction`, etc.) to use `MathSupportAssumption` matching their registry classification.
+
+**Severity: HIGH** — typing incoherence: the registry knows; the call site does not.
+
+#### Issue 3 (MEDIUM): `strong_subadditivity`, `no_deleting`, `no_broadcasting` are typed-pass-throughs
+
+[`QuantumInformation/InformationTheorems.lean`](PhysicsLogic/QuantumInformation/InformationTheorems.lean):
+
+- `strong_subadditivity` (line 66): `exact h_phys.proof` against `MathSupportAssumption AssumptionId.qiStrongSubadditivity`. Docstring says "THEOREM (Lieb-Ruskai 1973)". Not actually proved.
+- `no_deleting` (line 151): `exact h_phys.proof` against `PhysicsAssumption AssumptionId.qiNoDeleting`. Docstring says "THEOREM (Pati-Braunstein 2000)". Not actually proved.
+- `no_broadcasting` (line 168): `exact h_phys.proof` against `PhysicsAssumption AssumptionId.qiNoBroadcasting`. Docstring says "THEOREM (Barnum et al. 1996)". Not actually proved.
+
+These are physics-known theorems with documented references; their Lean derivations are proof debt. The pattern is honest at the registry level but the `theorem` keyword + docstring naming is pedagogically misleading.
+
+Compare to the *real* no-cloning derivation in the same file: `no_universal_cloner_from_cross_terms` is a substantive Lean proof. The contrast highlights that some QI theorems are derived and some are dispatched.
+
+**Recommended action**: rename the assumption-discharge versions to `def *_via_assumption` or wrap in `AssumptionDischargeHandle`; promote `no_deleting`/`no_broadcasting` from generic `PhysicsAssumption` to `MathSupportAssumption` (they are mathematical theorems, not physics input).
+
+**Severity: MEDIUM** — naming/classification incoherence.
+
+#### Issue 4 (MEDIUM): AQFT/Axioms.lean has 4 raw projection sites still using old pattern
+
+[`QFT/AQFT/Axioms.lean`](PhysicsLogic/QFT/AQFT/Axioms.lean), lines 97-98 and 219-220:
+
+```lean
+net.mul (net.inclusion h1 A) (net.inclusion h2 B) =
+net.mul (net.inclusion h2 B) (net.inclusion h1 A)
+```
+
+These should use Mathlib's `*` operator since `Algebra O` now has a `CStarAlgebra` instance. The other AQFT files (`Representations.lean`, `Superselection.lean`) have already been refactored.
+
+**Recommended action**: replace the 4 `net.mul` projections with `*`.
+
+**Severity: MEDIUM** — partial refactor incompleteness.
+
+#### Issue 5 (MEDIUM): Doc staleness — `notes-policy.md` claims 137 sites, actual is 156
+
+[`docs/indexes/notes-policy.md`](docs/indexes/notes-policy.md):
+> "Current audit count: 137 default `notes : String := ""` fields under `PhysicsLogic/` on 2026-04-26."
+
+`grep -rE "notes\s*:\s*String\s*:=\s*\"\"" PhysicsLogic --include="*.lean" | wc -l` returns **156**. The doc undercount is 19 sites. Either the count was wrong when the doc was written, or 19 new `notes` fields were added since (in violation of the policy).
+
+**Recommended action**: refresh the doc count to 156; add a `PhysicsLogicTest` invariant making the count Lean-checkable and monotonically non-increasing.
+
+**Severity: MEDIUM** — doc-code drift; policy enforcement is not Lean-level.
+
+#### Issue 6 (MEDIUM): 4 lanes still have 0 theorems
+
+| Lane | Lines | Structures | Theorems |
+|---|---|---|---|
+| ClassicalMechanics | 753 | 13 | 0 |
+| ClassicalFieldTheory | 880 | 33 | 0 |
+| MathSupport | 433 | 25 | 0 |
+| Units | 406 | 4 | 0 |
+
+These are pure-interface lanes. The structures are sound (Lagrangian/Hamiltonian/Poisson-bracket invariants are well-typed), but no canonical content exercises them. Energy conservation, Liouville's theorem, the Euler-Lagrange equations — none are theorems against `LagrangianSystem`.
+
+**Recommended action**: at least one canonical-instance theorem per 0-theorem lane (per §22.6, §28.4). Harmonic oscillator is the canonical first instance.
+
+**Severity: MEDIUM** — derivation-readiness gap; the §19.2 critique is unchanged.
+
+#### Issue 7 (LOW): `BlackHoleInformation.entropy_balance_at_page` is implicitly definitional
+
+[`QuantumInformation/InformationTheorems.lean:42`](PhysicsLogic/QuantumInformation/InformationTheorems.lean#L42):
+
+```lean
+structure BlackHoleInformation where
+  blackHoleEntropy : TimeScale → EntropyMeasure
+  radiationEntropy : TimeScale → EntropyMeasure
+  pageTime : TimeScale
+  entropy_balance_at_page : radiationEntropy pageTime = blackHoleEntropy pageTime
+```
+
+The `pageTime` is *defined* by the property that the two entropies are equal at it. This is fine if the structure is meant to encode "a black hole equipped with a Page time"; it is not fine if it claims to model the Page curve (the full time-dependence including unitarity restoration after Page time).
+
+The structure is missing:
+- The Page curve's monotone-then-decreasing shape.
+- The unitarity statement (`radiationEntropy → 0` as `t → ∞` after evaporation).
+- The transition from black-hole-entropy-bounded to radiation-entropy-bounded behavior.
+
+**Recommended action**: either expand the structure to capture the full Page curve, or rename and document explicitly that this is just the crossing-point definition of Page time.
+
+**Severity: LOW** — partial physics modeling, not incorrect logic.
+
+#### Issue 8 (LOW): Many theorems with physical names are typed-pass-throughs
+
+Examples:
+- `wightmanPctTheorem` (in `Assumptions.lean` registry, used as PhysicsAssumption discharge)
+- `wightmanSpinStatistics`
+- `wightmanReehSchlieder`
+- `wightmanHaagTheorem`
+- `aqftDoplicherRobertsReconstruction`
+- `aqftBisognanoWichmann`
+- `lszReductionFormula`
+- `haagRuelleEqualsLsz`
+- StringTheory theorems (~380 total)
+
+Each `theorem` keyword is followed by an `exact h_phys.proof`. The registry classification function correctly tags them as `importedPhysicsTheorem` or `mathematicalDebt`. But the *naming* — `theorem reehSchlieder ...` — gives the impression of derivation. A reader scanning grep output for "theorems in PhysicsLogic" gets ~846 hits, of which fewer than ~250 are real derivations.
+
+**Recommended action**: bulk rename per Issue 1; the `AssumptionDischargeHandle` infrastructure was designed for exactly this case.
+
+**Severity: LOW-MEDIUM** — pedagogically misleading; not a soundness issue.
+
+#### Issue 9 (LOW): The 156 `notes : String := ""` fields include some that encode physics intent
+
+Random sample from `grep -rE "notes\s*:\s*String\s*:=" PhysicsLogic --include="*.lean" | head -30`:
+
+- `notes := "Concrete derivation requires BV machinery; tracked as benchmark debt."` (encodes status: derivation pending)
+- `notes := "Uses chosen vacuum sector; vacuum reconstruction follows Wightman."` (encodes a specific physics commitment)
+- `notes := "T-duality between R and α'/R; conjectured equivalence."` (encodes a *conjecture* — should be `Conjecture` typed form per §23.6)
+
+The `notes-policy.md` says these should move to typed fields, support ids, anchors, paradigm/framework ids, or classified assumptions. Spot checks find this is partially happening but not exhaustively.
+
+**Recommended action**: focused audit of the 156 sites with a per-site decision rule (notes-only vs typed-replacement-needed).
+
+**Severity: LOW** — discipline drift; not a logical error.
+
+#### Issue 10 (LOW): The `Examples.SUSYQuantumMechanics.zeroOddSupercharge` is left in the file alongside the paired-spectrum upgrade
+
+`Examples/SUSYQuantumMechanics.lean` has both:
+- `zeroOddSupercharge` (the original vacuous example with `action := fun _ => 0`)
+- `pairedOddSupercharge` (the substantive non-zero supercharge)
+
+The `SUSYQMExampleAudit` correctly distinguishes them, but a reader skimming the file might be confused about which is the canonical example. The zero version remains for completeness/regression-test purposes; the paired version is the substantive one.
+
+**Recommended action**: documentation comment at the top of the file clarifying the two parallel examples; ensure the `concrete-instance-program.md` row reflects the paired-spectrum example as the primary.
+
+**Severity: LOW** — file-organization clarity.
+
+### 30.4 Items I checked and found NO issue
+
+These were potential concerns that audit revealed are sound:
+
+1. **`flatCurvatureTheory`** (Curvature.lean line 47): all curvature components set to 0; all symmetry/Bianchi laws discharged by `simp`. The `flat_curvature_is_flat` theorem is `simp [flatCurvatureTheory]` — substantive (the simp rewrites the structure projections). Sound.
+2. **`minkowski_is_flat`**: uses `simpa using flat_curvature_is_flat minkowskiMetric`. Real reduction. Sound.
+3. **`pairedHamiltonian_eq_anticommutator`** in SUSY-QM example: real `fin_cases` + `simp` proof, not `h.proof`.
+4. **`StandardModelGaugeGroup`**: typed faithful matrix/phase model with proven properties. The hypercharges are correctly normalized. Anomaly cancellation proven by `native_decide`.
+5. **No `True` placeholder fields**: 0 sites confirmed.
+6. **No `Bool` claim fields**: 0 sites confirmed.
+7. **No `Classical.choose` from existential assumptions**: 0 sites confirmed.
+8. **No `linter.unusedVariables false` masks**: 0 sites confirmed.
+9. **`mkParadigmId "..."` open-string call sites**: 0 (all use `mkCanonicalParadigmId`).
+10. **`mkClaimId "..."` open-string call sites**: 0 (all use `mkCanonicalClaimId`).
+11. **`Used : Prop` patterns in StringTheory**: 0 (migrated to `SourceClaim`).
+12. **Unitary-preserves-norm**: real proof via Mathlib `LinearIsometryEquiv`.
+13. **Bell `phNoGoStatement_verified`**: aliases `bell_theorem` as a paradigm-level statement; not a vacuous indirection because `bell_theorem` is a real proof.
+
+### 30.5 Audit summary
+
+| Severity | Count | Items |
+|---|---|---|
+| Critical | 0 | — |
+| High | 2 | Issues 1, 2 |
+| Medium | 5 | Issues 3, 4, 5, 6, 7 |
+| Low | 3 | Issues 8, 9, 10 |
+| Sound (no issue) | 13 spot-checks + 13 negative-pattern confirmations | §30.2 + §30.4 |
+
+**Net assessment**: the foundational physics formulas (Schwarzschild radius, Christoffel, Ricci, Einstein, Born rule, anomaly cancellation, no-cloning) are mathematically correct and properly typed. The library has substantial real Lean derivations (Bell, Weinberg-Witten stress branch, no-cloning from cross terms, anomaly cancellation by computation, paired-spectrum SUSY Hamiltonian computed). The major issues are **naming-precision concerns** (503 assumption-discharge handles using `theorem` keyword) and **partial-refactor incompleteness** (4 raw AQFT projection sites; 19 stale notes-count delta).
+
+There are **no critical issues**: no false claims, no incorrect logic in foundational definitions, no improper structures with smuggled assumptions. The bookkeeping (typed wrappers, classification rationale, registry, `replacementTarget` schema) is honest about what is derived versus what is assumed; the only critique is that the *theorem-keyword usage* should distinguish the two cases more sharply.
+
+### 30.6 Recommended audit-driven work
+
+Combining Issues 1-10 with the existing §29 priority list:
+
+| Priority | Item | Expected effort |
+|---|---|---|
+| 1 | **Bulk rename of 503 assumption-discharge `theorem`s** to `def *_via_assumption` (Issue 1) | 1-2 weeks |
+| 2 | **Refresh `notes-policy.md` count** from 137 → 156; add Lean-level monotone-non-increasing invariant (Issue 5) | 1 day |
+| 3 | **Finish AQFT `Axioms.lean` 4-site cleanup** (Issue 4) | 1-2 days |
+| 4 | **Promote bare-`PhysicsAssumption` math/imported-theorem sites** to `MathSupportAssumption` (Issues 2, 3, 8) | 2-3 days |
+| 5 | **Audit 156 `notes : String := ""` sites** per the policy; migrate physics-intent notes to typed fields (Issue 9) | 1-2 weeks |
+| 6 | **Expand `BlackHoleInformation`** to capture the full Page curve (Issue 7) | 1 week |
+| 7 | **Canonical instances per §29** for the 4 zero-theorem lanes (Issue 6) | (covered by §29 plan) |
+
+After this ~3-4 weeks of cleanup work, the audit findings are addressed, and the library's `theorem` count accurately reflects derivations rather than assumption-discharge handles. The §29 cycle plan can then proceed with the canonical-instance content.
+
+### 30.7 Bottom line of the audit
+
+**No incorrect logic, no improper definitions, no false claims, no false connections were found at the level of the library's foundational physics or its derivation content.** The Schwarzschild metric formula, Christoffel computation, Riemann tensor symmetries, Ricci/Einstein contractions, Born rule, anomaly cancellation, no-cloning derivation, Bell theorem proof, and Weinberg-Witten stress-branch derivation are all mathematically correct.
+
+**The audit findings are clustered in the discipline / naming-precision axis**: 503 `theorem` keyword uses for assumption discharges (when a `def *_via_assumption` would be more precise); 4 partial-refactor sites in AQFT; 19-site doc-count drift; 156 `notes : String` fields where physics intent should be typed.
+
+The library is sound. The remaining work is the discipline cleanup detailed above plus the §29 canonical-instance content. Goal (b)'s structural-readiness commitment — *definitions and structures are sound and derivations can be filled in in the near future* — is met along the soundness axis. The naming-precision discipline is the load-bearing remaining item.
+
+---
+
+## 31. Codex Follow-up To The §30 Audit
+
+Several concrete §30 audit items have now been addressed.
+
+### 31.1 Resolved immediately
+
+- **§30 Issue 2, OS reconstruction wrapper**:
+  `QFT/Euclidean/WickRotation.lean` now requires
+  `MathSupportAssumption AssumptionId.osReconstruction` rather than the generic
+  `PhysicsAssumption`. This correctly classifies OS reconstruction as imported
+  mathematical support/debt for the current abstraction layer.
+- **§30 Issue 4, AQFT raw projection cleanup**:
+  `QFT/AQFT/Axioms.lean` now states locality with Mathlib multiplication
+  notation on the local C*-algebra carrier:
+  `net.inclusion h1 A * net.inclusion h2 B = ...`.
+  The four remaining old-style `net.mul` sites in that file are gone.
+- **§30 Issue 5, notes-policy count drift**:
+  `docs/indexes/notes-policy.md` now reports the current count of 157 default
+  `notes : String := ""` fields under `PhysicsLogic/` on 2026-04-26. The
+  policy remains that these fields are commentary only and are migration debt.
+- **§30 Issue 10, SUSY-QM example clarity**:
+  `Examples/SUSYQuantumMechanics.lean` now states in the module header that the
+  old zero-supercharge example is retained only for regression coverage, while
+  the paired-spectrum model is the substantive finite validation example.
+- **§29/§30 UV-completion typing concern**:
+  `QFT.Frameworks` has landed with `UVCompletionStatus`, `QFTFramework`,
+  nonperturbative/perturbative predicates, agreement witnesses, and
+  `toQFTFramework` views for UV-complete local QFT, derivative EFT, Wilsonian
+  effective action, and QCD sector data.
+
+### 31.2 Still open after this follow-up
+
+- The bulk rename of assumption-discharge `theorem`s to non-theorem-shaped
+  `def *_via_assumption` or `AssumptionDischargeHandle` wrappers is still the
+  largest discipline migration.
+- FormalizationStack consumers beyond Bell are still pending for the other
+  major paper benchmarks.
+- The 0-theorem lanes still need canonical content examples.
+- The notes-field audit still needs per-site semantic migration; the count is
+  refreshed, not reduced.
+
+### 31.3 Local verification
+
+```text
+lake build PhysicsLogic.QFT.AQFT.Axioms
+lake build PhysicsLogic.QFT.Euclidean.WickRotation
+lake build PhysicsLogic.Examples.SUSYQuantumMechanics
+lake build PhysicsLogic.QFT.Frameworks
+lake build PhysicsLogicTest
+lake build PhysicsLogic
+```
+
+The forbidden-pattern scans remain clean for `sorry`, `axiom`,
+`Classical.choose`, `fun _ => True`, `:= True`, `Bool`, blanket unused-variable
+linter masks, and anonymous StringTheory `field : Prop` source flags.

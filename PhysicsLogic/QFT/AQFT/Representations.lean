@@ -34,13 +34,13 @@ structure StateOnAlgebra {d : ℕ} (net : AlgebraNet d)
   /-- The state functional ω : A(O) → ℂ -/
   omega : net.Algebra O → ℂ
   /-- Normalization: ω(1) = 1 -/
-  normalized : omega net.one = 1
+  normalized : omega (1 : net.Algebra O) = 1
   /-- Positivity: ω(A†A) ≥ 0 for all A -/
   positive : ∀ A : net.Algebra O,
-    (omega (net.mul (net.adjoint A) A)).re ≥ 0
+    (omega (star A * A)).re ≥ 0
   /-- Linearity -/
   linear : ∀ (A B : net.Algebra O) (c₁ c₂ : ℂ),
-    omega (net.add (net.smul c₁ A) (net.smul c₂ B)) =
+    omega (c₁ • A + c₂ • B) =
     c₁ * omega A + c₂ * omega B
 
 /- ============= VACUUM STATE ============= -/
@@ -92,20 +92,20 @@ structure GNSRepresentation {d : ℕ} {net : AlgebraNet d}
     state.omega A = @inner ℂ HilbertSpace _ cyclic_vector (representation A cyclic_vector)
   /-- π is linear over the algebra addition. -/
   respects_add : ∀ (A B : net.Algebra O) (ψ : HilbertSpace),
-    representation (net.add A B) ψ =
+    representation (A + B) ψ =
       representation A ψ + representation B ψ
   /-- π respects scalar multiplication. -/
   respects_smul : ∀ (c : ℂ) (A : net.Algebra O) (ψ : HilbertSpace),
-    representation (net.smul c A) ψ = c • representation A ψ
+    representation (c • A) ψ = c • representation A ψ
   /-- π maps the algebra unit to the identity operator. -/
   respects_one : ∀ ψ : HilbertSpace,
-    representation net.one ψ = ψ
+    representation (1 : net.Algebra O) ψ = ψ
   /-- π is a *-homomorphism: π(AB) = π(A)π(B) -/
   respects_mul : ∀ (A B : net.Algebra O) (ψ : HilbertSpace),
-    representation (net.mul A B) ψ = representation A (representation B ψ)
+    representation (A * B) ψ = representation A (representation B ψ)
   /-- π respects adjoint: ⟨π(A†)ψ, φ⟩ = ⟨ψ, π(A)φ⟩ -/
   respects_adjoint : ∀ (A : net.Algebra O) (ψ φ : HilbertSpace),
-    @inner ℂ HilbertSpace _ (representation (net.adjoint A) ψ) φ =
+    @inner ℂ HilbertSpace _ (representation (star A) ψ) φ =
     @inner ℂ HilbertSpace _ ψ (representation A φ)
   /-- Cyclicity: {π(A)Ω | A ∈ A(O)} is dense in H_ω -/
   cyclicity : ∀ (ψ : HilbertSpace) (ε : ℝ), ε > 0 →
@@ -334,26 +334,12 @@ structure ModularData {d : ℕ} [NeZero d] {qft : HaagKastlerQFT d}
       @inner ℂ gns.HilbertSpace _ (modular_conjugation ψ) (modular_conjugation φ) =
         @inner ℂ gns.HilbertSpace _ φ ψ
   /-- Modular automorphism flow `σ_t` on the local algebra. -/
-  modular_flow : ℝ → qft.net.Algebra O → qft.net.Algebra O
+  modular_flow : ℝ → qft.net.Algebra O →⋆ₐ[ℂ] qft.net.Algebra O
   /-- One-parameter group identity: σ₀ = id. -/
   flow_zero : ∀ A : qft.net.Algebra O, modular_flow 0 A = A
   /-- One-parameter group composition: σ_{s+t} = σ_s ∘ σ_t. -/
   flow_add : ∀ (s t : ℝ) (A : qft.net.Algebra O),
     modular_flow (s + t) A = modular_flow s (modular_flow t A)
-  /-- Each `σ_t` is multiplicative. -/
-  flow_respects_mul : ∀ (t : ℝ) (A B : qft.net.Algebra O),
-    modular_flow t (qft.net.mul A B) = qft.net.mul (modular_flow t A) (modular_flow t B)
-  /-- Each `σ_t` is additive. -/
-  flow_respects_add : ∀ (t : ℝ) (A B : qft.net.Algebra O),
-    modular_flow t (qft.net.add A B) = qft.net.add (modular_flow t A) (modular_flow t B)
-  /-- Each `σ_t` respects complex scalar multiplication. -/
-  flow_respects_smul : ∀ (t : ℝ) (c : ℂ) (A : qft.net.Algebra O),
-    modular_flow t (qft.net.smul c A) = qft.net.smul c (modular_flow t A)
-  /-- Each `σ_t` respects adjoint. -/
-  flow_respects_adjoint : ∀ (t : ℝ) (A : qft.net.Algebra O),
-    modular_flow t (qft.net.adjoint A) = qft.net.adjoint (modular_flow t A)
-  /-- Each `σ_t` preserves unit. -/
-  flow_respects_unit : ∀ (t : ℝ), modular_flow t qft.net.one = qft.net.one
   /-- Each `σ_t` is bijective (automorphism). -/
   flow_bijective : ∀ t : ℝ, Function.Bijective (modular_flow t)
 

@@ -10,13 +10,12 @@ set_option autoImplicit false
 
 /-- Heterotic/type-I strong-weak duality dictionary data. -/
 structure HeteroticTypeIDualityData where
-  einsteinFrameActionsMatched : Prop
-  dilatonIdentificationPhiHetEqualsMinusPhiI : Prop
-  heteroticFundamentalStringMatchesTypeID1Tension : Prop
-  heteroticNs5MapsToTypeID5 : Prop
-  oneLoopHetAndTreeTypeIAnomalyCouplingsMatch : Prop
-  nonBpsTypeID0MatchesHetSo32SpinorStates : Prop
-
+  einsteinFrameActionsMatched : SourceClaim
+  dilatonIdentificationPhiHetEqualsMinusPhiI : SourceClaim
+  heteroticFundamentalStringMatchesTypeID1Tension : SourceClaim
+  heteroticNs5MapsToTypeID5 : SourceClaim
+  oneLoopHetAndTreeTypeIAnomalyCouplingsMatch : SourceClaim
+  nonBpsTypeID0MatchesHetSo32SpinorStates : SourceClaim
 /-- Section 18.1 package:
 heterotic `SO(32)` / type-I strong-weak dictionary. -/
 def HeteroticTypeIDualityPackage
@@ -42,10 +41,9 @@ structure TypeIINs5BpsData where
   ns5Charge : Nat
   hFluxDiracQuantization : SourceClaim
   bpsMetricDilatonAndHFluxAnsatz : SourceClaim
-  killingSpinorProjectionHalfBps : Prop
-  ns5StringFrameSolutionWithHarmonicUofr : Prop
-  ns5TensionScalesAsInverseStringCouplingSquared : Prop
-
+  killingSpinorProjectionHalfBps : SourceClaim
+  ns5StringFrameSolutionWithHarmonicUofr : SourceClaim
+  ns5TensionScalesAsInverseStringCouplingSquared : SourceClaim
 /-- Section 18.2.1 package:
 type-II NS5-brane BPS solution and charge/tension dictionary. -/
 def TypeIINs5BpsPackage (data : TypeIINs5BpsData) : Prop :=
@@ -69,10 +67,9 @@ theorem type_ii_ns5_bps_package
 structure Ns5ThroatScftData where
   levelK : Nat
   nearThroatLinearDilatonAndS3Geometry : SourceClaim
-  worldsheetFactorizationR15LinearDilatonSU2k : Prop
+  worldsheetFactorizationR15LinearDilatonSU2k : SourceClaim
   littleStringTheoryInterpretation : SourceClaim
-  exactWzwDescriptionForLevelAtLeastTwo : Prop
-
+  exactWzwDescriptionForLevelAtLeastTwo : SourceClaim
 /-- Section 18.2.2 package:
 NS5 throat SCFT and little-string-theory interpretation. -/
 def Ns5ThroatScftPackage (data : Ns5ThroatScftData) : Prop :=
@@ -94,12 +91,11 @@ theorem ns5_throat_scft_package
 /-- Heterotic NS5/gauge-instanton correspondence data. -/
 structure HeteroticNs5InstantonData where
   hhatFluxQuantizationAtInfinity : SourceClaim
-  supersymmetryRequiresSelfDualGaugeInstanton : Prop
-  modifiedBianchiSourcesDilatonProfile : Prop
+  supersymmetryRequiresSelfDualGaugeInstanton : SourceClaim
+  modifiedBianchiSourcesDilatonProfile : SourceClaim
   instantonNumberQuantization : SourceClaim
-  smallInstantonLimitMatchesHeteroticNs5 : Prop
-  heteroticNs5ToTypeID5DualityConsistency : Prop
-
+  smallInstantonLimitMatchesHeteroticNs5 : SourceClaim
+  heteroticNs5ToTypeID5DualityConsistency : SourceClaim
 /-- Section 18.2.3 package:
 heterotic NS5-brane as small-instanton limit of gauge instantons. -/
 def HeteroticNs5InstantonPackage
@@ -122,12 +118,11 @@ theorem heterotic_ns5_instanton_package
 
 /-- Type-IIB S-duality and modular-coupling data. -/
 structure TypeIibSdualityData where
-  lowEnergySl2RActsOnAxioDilatonAndTwoForms : Prop
-  exactStringDualityReducedToSl2Z : Prop
-  fourGravitonR4CouplingObeysModularLaplacianEquation : Prop
-  eisensteinEThreeHalfSolutionSelectedByDualityAndAsymptotics : Prop
-  oneLoopAndDInstantonChecksMatchModularPrediction : Prop
-
+  lowEnergySl2RActsOnAxioDilatonAndTwoForms : SourceClaim
+  exactStringDualityReducedToSl2Z : SourceClaim
+  fourGravitonR4CouplingObeysModularLaplacianEquation : SourceClaim
+  eisensteinEThreeHalfSolutionSelectedByDualityAndAsymptotics : SourceClaim
+  oneLoopAndDInstantonChecksMatchModularPrediction : SourceClaim
 /-- Section 18.3 package:
 type-IIB S-duality and modularly completed `R^4` coupling. -/
 def TypeIibSdualityPackage (data : TypeIibSdualityData) : Prop :=
@@ -149,11 +144,10 @@ theorem type_iib_s_duality_package
 /-- `(p,q)` string and 5-brane bound-state data in type IIB. -/
 structure PqStringsFiveBranesData where
   d1WorldvolumeElectricFluxQuantization : SourceClaim
-  f1D1ExchangedBySGenerator : Prop
+  f1D1ExchangedBySGenerator : SourceClaim
   pOneBoundStateTensionFormula : SourceClaim
   generalPqStringTensionFormula : SourceClaim
-  sl2zOrbitGeneratesPqFiveBraneFamily : Prop
-
+  sl2zOrbitGeneratesPqFiveBraneFamily : SourceClaim
 /-- Section 18.4 package:
 `(p,q)` strings and 5-branes from SL(2,Z) duality orbits. -/
 def PqStringsFiveBranesPackage (data : PqStringsFiveBranesData) : Prop :=
@@ -202,12 +196,11 @@ theorem black_p_brane_package
 
 /-- D7/F-theory monodromy-geometry dictionary data. -/
 structure D7FTheoryData where
-  axioDilatonHasSl2ZMonodromyProfile : Prop
+  axioDilatonHasSl2ZMonodromyProfile : SourceClaim
   jInvariantEllipticFibrationAnsatz : SourceClaim
-  supersymmetryKillingSpinorConstraintApplied : Prop
+  supersymmetryKillingSpinorConstraintApplied : SourceClaim
   fTheoryOnEllipticK3Interpretation : SourceClaim
-  senLimitMatchedToTypeIIBOrientifold : Prop
-
+  senLimitMatchedToTypeIIBOrientifold : SourceClaim
 /-- Section 18.6 package:
 D7-brane axio-dilaton monodromies and F-theory elliptic-fibration dictionary. -/
 def D7FTheoryPackage (data : D7FTheoryData) : Prop :=
@@ -228,12 +221,11 @@ theorem d7_f_theory_package
 
 /-- M-theory / type-IIA circle-reduction dictionary data. -/
 structure MTheoryTypeIIACircleData where
-  elevenDimensionalReductionReproducesTypeIIAFields : Prop
-  kkMomentumModesMapToD0BoundStates : Prop
-  mTheoryCircleRadiusMatchesTypeIIAStringCoupling : Prop
+  elevenDimensionalReductionReproducesTypeIIAFields : SourceClaim
+  kkMomentumModesMapToD0BoundStates : SourceClaim
+  mTheoryCircleRadiusMatchesTypeIIAStringCoupling : SourceClaim
   elevenDimensionalPlanckScaleDictionary : SourceClaim
-  mTheoryAsStrongCouplingCompletionOfTypeIIA : Prop
-
+  mTheoryAsStrongCouplingCompletionOfTypeIIA : SourceClaim
 /-- Section 18.7 package:
 M-theory circle compactification and type-IIA dual dictionary. -/
 def MTheoryTypeIIACirclePackage
@@ -257,10 +249,9 @@ theorem m_theory_type_iia_circle_package
 structure M2M5DictionaryData where
   m2ElectricChargeUnderC3 : SourceClaim
   m5MagneticChargeUnderC3 : SourceClaim
-  m2AndM5TensionsScaleOnlyWithM11 : Prop
-  wrappedM2MatchesFundamentalStringTension : Prop
-  wrappedM5MatchesD4Tension : Prop
-
+  m2AndM5TensionsScaleOnlyWithM11 : SourceClaim
+  wrappedM2MatchesFundamentalStringTension : SourceClaim
+  wrappedM5MatchesD4Tension : SourceClaim
 /-- Section 18.7.1 package:
 M2/M5 brane tension relations and type-IIA wrapping maps. -/
 def M2M5DictionaryPackage (data : M2M5DictionaryData) : Prop :=
@@ -281,12 +272,11 @@ theorem m2_m5_dictionary_package
 
 /-- D6 / Kaluza-Klein monopole uplift data. -/
 structure D6KkMonopoleData where
-  taubNUTMetricUsedForMonopoleGeometry : Prop
-  d6BraneMappedToKkMonopoleChargeSector : Prop
-  smoothCoreUpToExpectedOrbifoldIdentification : Prop
-  halfBpsKillingSpinorsPreserved : Prop
-  upliftDictionaryMatchesTypeIIAParameterRelations : Prop
-
+  taubNUTMetricUsedForMonopoleGeometry : SourceClaim
+  d6BraneMappedToKkMonopoleChargeSector : SourceClaim
+  smoothCoreUpToExpectedOrbifoldIdentification : SourceClaim
+  halfBpsKillingSpinorsPreserved : SourceClaim
+  upliftDictionaryMatchesTypeIIAParameterRelations : SourceClaim
 /-- Section 18.7.2 package:
 D6-brane interpretation as Kaluza-Klein monopole in M-theory. -/
 def D6KkMonopolePackage (data : D6KkMonopoleData) : Prop :=
@@ -308,11 +298,10 @@ theorem d6_kk_monopole_package
 /-- M-theory higher-derivative protected-coupling data. -/
 structure MTheoryHigherDerivativeData where
   iiaToMTheoryDecompactificationLimit : SourceClaim
-  rFourCouplingFromProtectedTypeIIAData : Prop
+  rFourCouplingFromProtectedTypeIIAData : SourceClaim
   dFourRFourConstraintAndD6RFourInformation : SourceClaim
-  protectedTermsSurviveStrongCouplingLimit : Prop
-  genericHigherDerivativeMTheoryCorrectionsUnknownBeyondProtectedSector : Prop
-
+  protectedTermsSurviveStrongCouplingLimit : SourceClaim
+  genericHigherDerivativeMTheoryCorrectionsUnknownBeyondProtectedSector : SourceClaim
 /-- Section 18.7.4 package:
 protected higher-derivative couplings in M-theory from type-IIA data. -/
 def MTheoryHigherDerivativePackage
@@ -335,11 +324,10 @@ theorem m_theory_higher_derivative_package
 /-- Circle-compactified hetE/hetO Narain-lattice T-duality data. -/
 structure HeteroticCircleTdualityData where
   narainLatticeWilsonLineDeformation : SourceClaim
-  specificHetEAndHetOWilsonLineBackgroundsChosen : Prop
-  latticeEmbeddingIsomorphismConstructedExplicitly : Prop
-  radiusInversionWithRightMoverSignFlipApplied : Prop
-  dualCompactificationBackgroundGaugeBreakingToSo16TimesSo16 : Prop
-
+  specificHetEAndHetOWilsonLineBackgroundsChosen : SourceClaim
+  latticeEmbeddingIsomorphismConstructedExplicitly : SourceClaim
+  radiusInversionWithRightMoverSignFlipApplied : SourceClaim
+  dualCompactificationBackgroundGaugeBreakingToSo16TimesSo16 : SourceClaim
 /-- Section 18.8.1 package:
 hetE/hetO circle T-duality via Narain-lattice identification with Wilson lines. -/
 def HeteroticCircleTdualityPackage
@@ -362,11 +350,10 @@ theorem heterotic_circle_tduality_package
 /-- Strong-coupling hetE to M-theory-on-interval dictionary data. -/
 structure HeteroticStrongCouplingIntervalData where
   dualityChainHetEToMTheoryInterval : SourceClaim
-  mTheoryIntervalLengthScalesWithHetECoupling : Prop
-  boundaryGaugeSymmetryEnhancedToE8TimesE8 : Prop
-  heteroticStringRealizedAsStretchedM2 : Prop
-  boundaryGaugeCouplingMatchesPlanckScaleDictionary : Prop
-
+  mTheoryIntervalLengthScalesWithHetECoupling : SourceClaim
+  boundaryGaugeSymmetryEnhancedToE8TimesE8 : SourceClaim
+  heteroticStringRealizedAsStretchedM2 : SourceClaim
+  boundaryGaugeCouplingMatchesPlanckScaleDictionary : SourceClaim
 /-- Sections 18.8.2 and 18.8.4 package:
 strong-coupling hetE as M-theory on an interval with boundary gauge sectors. -/
 def HeteroticStrongCouplingIntervalPackage
@@ -390,15 +377,14 @@ theorem heterotic_strong_coupling_interval_package
 structure HoravaWittenBoundaryData (BulkField BoundaryField : Type*) where
   effectiveActionFunctional :
     QFT.PathIntegral.ComplexActionFunctional (BulkField × BoundaryField)
-  boundaryConditionForG4IncludesGaugeAndCurvatureChernClasses : Prop
-  c3GaugeShiftCompensatesBoundaryGaugeVariation : Prop
-  bulkChernSimonsTermGeneratesBoundaryAnomalyInflow : Prop
-  boundaryQuantumAnomalyPolynomialMatchedByInflow : Prop
-  c3WedgeX8GreenSchwarzLikeBulkCountertermIncluded : Prop
-  boundaryGaugeCouplingFixedByAnomalyCancellation : Prop
-  actionTreatedAsFunctionalNotScalarObservable : Prop
-  actionFunctionalAllowsComplexValues : Prop
-
+  boundaryConditionForG4IncludesGaugeAndCurvatureChernClasses : SourceClaim
+  c3GaugeShiftCompensatesBoundaryGaugeVariation : SourceClaim
+  bulkChernSimonsTermGeneratesBoundaryAnomalyInflow : SourceClaim
+  boundaryQuantumAnomalyPolynomialMatchedByInflow : SourceClaim
+  c3WedgeX8GreenSchwarzLikeBulkCountertermIncluded : SourceClaim
+  boundaryGaugeCouplingFixedByAnomalyCancellation : SourceClaim
+  actionTreatedAsFunctionalNotScalarObservable : SourceClaim
+  actionFunctionalAllowsComplexValues : SourceClaim
 /-- Section 18.8.3 package:
 Horava-Witten bulk-boundary action and anomaly-inflow consistency. -/
 def HoravaWittenBoundaryPackage
@@ -425,11 +411,11 @@ theorem horava_witten_boundary_package
 
 /-- Massive IIA / D8 / Romans-mass data. -/
 structure MassiveIiaRomansD8Data where
-  romansMassQuantizedInD8ChargeUnits : Prop
+  romansMassQuantizedInD8ChargeUnits : SourceClaim
   tDualAxionMonodromyDerivation : SourceClaim
-  massiveIiaFieldStrengthDeformationsIncluded : Prop
-  dilatonPotentialFromRomansMassIncluded : Prop
-  isolatedD8GloballyInconsistentWithoutAdditionalSources : Prop
+  massiveIiaFieldStrengthDeformationsIncluded : SourceClaim
+  dilatonPotentialFromRomansMassIncluded : SourceClaim
+  isolatedD8GloballyInconsistentWithoutAdditionalSources : SourceClaim
   supersymmetricO8D8IntervalConfigurations : SourceClaim
 
 /-- Section 18.9 package:

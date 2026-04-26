@@ -19,7 +19,7 @@ namespace PhysicsLogic.QFT.Renormalization
 open PhysicsLogic.PaperLogic
 open MeasureTheory
 
-universe u v w x y z a
+universe u v w x
 
 inductive RegulatorKind where
   | lattice
@@ -164,9 +164,9 @@ structure RegularizedPathIntegralData where
   Regulator : Type v
   ScaleParameter : Type w
   measure : RegularizedMeasureData.{u, v, w, x} FieldConfiguration Regulator ScaleParameter
-  bareLagrangian : BareLagrangianPresentation.{u, y, v, a} FieldConfiguration Regulator
+  bareLagrangian : BareLagrangianPresentation.{u, x, v, x} FieldConfiguration Regulator
   Insertion : Type x
-  InsertionValue : Type z
+  InsertionValue : Type x
   insertionFunctional : Insertion -> FieldConfiguration -> InsertionValue
   sourceInsertions : List Insertion
   boundaryConditions : List SupportId
@@ -267,8 +267,8 @@ structure OperatorRenormalization where
 
 structure RenormalizedTheoryPresentation where
   id : String
-  regularizedDefinition : RegularizedPathIntegralData.{u, v, w, x, y, z}
-  ScaleParameter : Type a
+  regularizedDefinition : RegularizedPathIntegralData.{u, v, w, x}
+  ScaleParameter : Type x
   scheme : RenormalizationScheme ScaleParameter
   couplingDefinitions : List CouplingRenormalization
   operatorDefinitions : List OperatorRenormalization
