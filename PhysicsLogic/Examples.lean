@@ -1,5 +1,6 @@
 import PhysicsLogic.Examples.SchwarzschildBlackHole
 import PhysicsLogic.Examples.SUSYQuantumMechanics
+import PhysicsLogic.Examples.IntegratedOneModeWightman
 import PhysicsLogic.Examples.WightmanZero
 
 /-!

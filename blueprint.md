@@ -10281,3 +10281,72 @@ scripts/audit_physicslogic.sh
 
 The targeted build, fast audit, and full local audit pass locally.  Existing
 CFT/lattice warnings still replay through `PhysicsLogicTest`.  No CI is used.
+
+## Sprint 1 Development Update: Nonzero Integrated Wightman Validation Model
+
+This pass starts moving the concrete-example lane beyond the degenerate
+`WightmanZero` model without pretending that the full free Klein-Gordon
+Wightman theory has been completed.
+
+### Implemented Lean Object
+
+Added `PhysicsLogic/Examples/IntegratedOneModeWightman.lean`.
+
+The module defines:
+
+- `profileIntegralCLM`, a Mathlib-backed continuous linear map integrating a
+  Schwartz profile;
+- `integratedScalarSmearedOperator`, a scalar smeared field operator
+  `ψ ↦ (∫ f) • ψ` on a quantum state space;
+- `integratedScalarFieldDistribution`, the associated operator-valued
+  distribution;
+- `rankOneTwoPointDistribution`, the continuous bilinear Wightman functional
+  `W₂(f,g) = (∫ f)(∫ g)`;
+- `integratedWightmanFunctionTheory`, whose two-point smeared distribution is
+  nonzero whenever a provided Schwartz test has nonzero integral;
+- `noPointwiseBoundaryValueRepresentative`, with empty regularity domain, so
+  the example does not fake pointwise Wightman values;
+- `IntegratedOneModeAudit`, a typed audit separating what this example
+  validates from the canonical free-field capabilities still missing.
+
+### Physics Scope
+
+This is a genuine distributional Wightman-interface exercise: the primary
+object is a continuous multilinear functional on Mathlib Schwartz profiles,
+and the field side is an operator-valued distribution assigning a scalar
+smeared operator to each test function.
+
+It is not the free Klein-Gordon theory.  The audit records the missing
+canonical physics:
+
+- Klein-Gordon equation;
+- spectrum condition;
+- Poincare covariance;
+- Wightman positivity;
+- cluster decomposition.
+
+This is the right intermediate object: it prevents the validation lane from
+being only a zero example, while keeping the full KG benchmark honestly open.
+
+### Smoke Tests
+
+`PhysicsLogicTest.lean` now checks:
+
+- the rank-one two-point formula;
+- nonzero smeared two-point output from a nonzero integrated test witness;
+- packaging through `modelOfWitness`;
+- the typed audit entries for validated nonzero two-point structure and
+  missing Klein-Gordon content.
+
+### Verification
+
+```text
+lake build PhysicsLogic.Examples.IntegratedOneModeWightman \
+  PhysicsLogic.Examples \
+  PhysicsLogicTest
+scripts/audit_physicslogic.sh --skip-build
+scripts/audit_physicslogic.sh
+```
+
+The targeted build, fast audit, and full local audit pass locally.  Existing
+CFT/lattice warnings still replay through `PhysicsLogicTest`.  No CI is used.

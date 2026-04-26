@@ -8,7 +8,7 @@ engineering tests for the reusable physics architecture.
 
 | Target | QFT/framework status | Purpose | Current status |
 | --- | --- | --- | --- |
-| Free Klein-Gordon/Wightman theory | `UVCompletionStatus.rigorousUVComplete` through `QFTFramework` | Validates smeared Wightman distributions, pointwise boundary representatives, positivity, and cluster interfaces. | Pending as full analytic content; `Examples.WightmanZero` now validates the distributional API shape. |
+| Free Klein-Gordon/Wightman theory | `UVCompletionStatus.rigorousUVComplete` through `QFTFramework` | Validates smeared Wightman distributions, pointwise boundary representatives, positivity, and cluster interfaces. | Pending as full analytic content. `Examples.WightmanZero` validates the zero distributional API shape; `Examples.IntegratedOneModeWightman` adds a nonzero smeared two-point distribution with scalar smeared field operators and a typed audit explicitly marking Klein-Gordon equation, spectrum, covariance, positivity, and cluster decomposition as still missing. |
 | Schwarzschild black hole | Classical/GR exact metric example; gravity-as-EFT status should be added only when the EFT-of-gravity interface exists. | Validates metric to Levi-Civita connection to curvature to Einstein-equation pipeline. | Initial wrapper exists in `Examples.SchwarzschildBlackHole`; full coordinate derivation remains content work. |
 | SUSY harmonic oscillator/Witten index | Quantum-mechanical exact model; SUSY-QFT examples should later expose `QFTFramework` status. | Validates graded Hilbert spaces, supercharge pairing, trace support, and index obstruction logic. | Partial positive validation now exists. `Examples.SUSYQuantumMechanics` includes a finite paired-spectrum model with a nonzero odd supercharge, Hamiltonian computed from `{Q,Q}`, and Witten index computed from zero-mode imbalance. The true infinite-dimensional harmonic oscillator remains canonical content work. |
 | Fermionic Fock parity grading | Quantum/Fock-space exact model; QFT Fock examples should later expose `QFTFramework` status. | Validates `Z2GradedStateSpace` on a finite-dimensional canonical model. | Two-mode grading exists in `Examples.SUSYQuantumMechanics` and is the substantive part of that file. |
@@ -43,6 +43,8 @@ so the architecture stays derivation-ready while canonical examples are built:
   coupling-definition relation hooks;
 - QFT framework status conversions for UV-complete local QFTs, derivative EFTs,
   Wilsonian effective actions, and QCD sectors;
+- integrated one-mode Wightman construction checks for nonzero smeared
+  two-point data and no unjustified pointwise regularity domain;
 - StringTheory source fields migrated to `SourceClaim`.
 
 These are not substitutes for canonical instances. They are regression checks

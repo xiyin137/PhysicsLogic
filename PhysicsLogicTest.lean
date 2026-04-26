@@ -36,6 +36,7 @@ open PhysicsLogic.QFT.Wightman
 open PhysicsLogic.QFT.Supersymmetry
 open PhysicsLogic.QFT.AQFT
 open PhysicsLogic.GeneralRelativity
+open PhysicsLogic.Examples.IntegratedOneModeWightman
 open PhysicsLogic.Examples.WightmanZero
 open PhysicsLogic.Examples.SUSYQuantumMechanics
 open PhysicsLogic.PaperLogic
@@ -483,6 +484,35 @@ example {Theory : Type u}
     qft.definitionMode = QFTDefinitionMode.uvCompleteLocal :=
   qft.mode_eq_uvCompleteLocal
 
+example (d : ℕ) (f g : SchwartzMap (Fin d → ℝ) ℂ) :
+    rankOneTwoPointDistribution d (fun i : Fin 2 => if i = 0 then f else g) =
+      profileIntegralCLM d f * profileIntegralCLM d g :=
+  rankOneTwoPointDistribution_apply_pair d f g
+
+example {H : Type u} [QuantumStateSpace H] {d : ℕ}
+    (witness : NonzeroIntegratedTest d) :
+    (integratedWightmanFunctionTheory H d).smearedTwoPointWightman
+      (integratedScalarFieldDistribution H d) witness.test witness.test ≠ 0 :=
+  integrated_smearedTwoPoint_nonzero_of_test H witness
+
+example {H : Type u} [QuantumStateSpace H] {d : ℕ}
+    (witness : NonzeroIntegratedTest d) :
+    (modelOfWitness H witness).theory.smearedTwoPointWightman
+      (modelOfWitness H witness).field
+      (modelOfWitness H witness).witness.test
+      (modelOfWitness H witness).witness.test ≠ 0 :=
+  (modelOfWitness H witness).twoPoint_nonzero
+
+example :
+    IntegratedOneModeValidatedCapability.nonzeroDistributionalTwoPoint ∈
+      integratedOneModeAudit.validated :=
+  integratedOneModeAudit.validatesNonzeroTwoPoint
+
+example :
+    IntegratedOneModeMissingCanonicalCapability.kleinGordonEquation ∈
+      integratedOneModeAudit.missingCanonical :=
+  integratedOneModeAudit.recordsMissingKleinGordon
+
 example {Theory : Type u}
     (qft : UVCompleteLocalQFT.{u, v, w, x} Theory) :
     QFTFramework.IsNonPerturbativelyDefined
@@ -768,7 +798,7 @@ example : PhysicsAssumption "test.math_support" ((1 : Nat) = 1) :=
 example : PhysicsAssumption "test.physics_axiom" ((2 : Nat) = 2) :=
   PhysicsAxiomatization.toPhysicsAssumption physicsAxiomToken
 
-example : (zeroSchwartzFunction 4).profile = 0 :=
+example : (PhysicsLogic.Examples.WightmanZero.zeroSchwartzFunction 4).profile = 0 :=
   rfl
 
 example (f : SchwartzFunction 4) :

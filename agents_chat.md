@@ -9023,3 +9023,321 @@ used.
   math-support/gauge-support structures.
 - Add a non-paper canonical instance next; after two governance/semantics
   hardening passes, the library needs another concrete physics object.
+
+---
+
+## 40. Codex Follow-up: Nonzero Integrated Wightman Validation Model
+
+This pass starts addressing the repeated criticism that the Wightman validation
+lane only had `Examples.WightmanZero`.
+
+### 40.1 Resolved in Lean
+
+- Added `PhysicsLogic.Examples.IntegratedOneModeWightman`.
+- Built a Mathlib-backed continuous linear functional
+  `profileIntegralCLM : SchwartzMap (Fin d -> ℝ) ℂ ->L[ℝ] ℂ`.
+- Built scalar smeared field operators
+  `ψ ↦ (∫ f) • ψ`, packaged as an operator-valued distribution.
+- Built a nonzero-capable rank-one smeared two-point Wightman distribution
+  `W₂(f,g) = (∫ f)(∫ g)`.
+- Packaged it as `integratedWightmanFunctionTheory`.
+- Gave the pointwise boundary-value representative an empty regularity domain,
+  so the example does not pretend to have justified pointwise Wightman values.
+- Added `NonzeroIntegratedTest` and theorems showing that a test with nonzero
+  integral gives nonzero smeared two-point output.
+- Added `IntegratedOneModeAudit`, a typed audit recording validated capability
+  versus missing canonical free-field capability.
+
+### 40.2 Physics Status
+
+This is real progress beyond the zero Wightman smoke model, but it is not the
+free Klein-Gordon benchmark.  The missing canonical capabilities are explicitly
+typed as:
+
+- Klein-Gordon equation;
+- spectral condition;
+- Poincare covariance;
+- Wightman positivity;
+- cluster decomposition.
+
+This keeps the example honest: it exercises the distributional Wightman
+infrastructure with nonzero data while preserving the full KG target as future
+physics content.
+
+### 40.3 Local verification
+
+```text
+lake build PhysicsLogic.Examples.IntegratedOneModeWightman \
+  PhysicsLogic.Examples \
+  PhysicsLogicTest
+scripts/audit_physicslogic.sh --skip-build
+scripts/audit_physicslogic.sh
+```
+
+The targeted build, fast audit, and full local audit pass locally.  Existing
+CFT/lattice warnings still replay through the broad test aggregate.  No CI was
+used.
+
+### 40.4 Still open after this pass
+
+- The full free Klein-Gordon Wightman construction remains open; the next
+  natural step is an explicit nonzero test profile or Gaussian/bump witness,
+  then KG/spectrum/covariance structure.
+
+---
+
+## 31. Continued Repo-Wide Audit: Corrections to §30 and Additional Findings
+
+A second focused audit pass tightens §30 and adds more findings. The comparison-against-codebase is updated.
+
+### 31.1 Critical correction to §30 Issue 1
+
+**§30 Issue 1 was based on miscounting.** A precise scan finds:
+
+```
+def_via_assumption: 398 sites
+def_other:          108 sites
+other (in structure laws / by-block bodies): 37 sites
+theorem-with-h_phys.proof body: 0 sites
+```
+
+**The bulk rename is substantially complete.** Of 503 `exact h_phys.proof` discharge sites, **0 are in `theorem` declarations whose body is `exact h_phys.proof`**. They are properly placed in:
+
+- 398 `def *_via_assumption` declarations (the proper renamed pattern).
+- 108 in other `def`s (some are `def *_via_assumption` with non-canonical names; some are computational definitions that use `h_phys.proof` once internally).
+- 37 in structure-law fields like `closureRelation := by ... h_phys.proof` (which is the correct way to use an assumption inside a structure invariant).
+
+**§30 Issue 1 should be retracted.** The §22.9 / §26 P5 / §28-29 bulk rename has actually happened. The 503 `.proof` sites are the *correct* discharge pattern.
+
+The remaining naming-precision concern is much smaller: ~50-100 `def`s might benefit from the `_via_assumption` suffix for clarity, but the structural intent (theorem ≠ assumption-discharge) is now Lean-level enforced via `AssumptionDischargeHandle` and `ClaimJustificationKind`.
+
+### 31.2 Additional issues found in the continued audit
+
+#### Issue 11 (NEW, MEDIUM): `Berezinian` is a wrapper over ℂ with no supermatrix content
+
+[`QFT/PathIntegral/Supergeometry.lean`](PhysicsLogic/QFT/PathIntegral/Supergeometry.lean):
+
+```lean
+structure Berezinian where
+  val : ℂ
+
+def berezinianEval (B : Berezinian) : ℂ := B.val
+def berezinianId : Berezinian := ⟨1⟩
+def berezinianCompose (B₁ B₂ : Berezinian) : Berezinian := ⟨B₁.val * B₂.val⟩
+def berezinianFromDet (det : ℂ) : Berezinian := ⟨det⟩
+def berezinianFromFermionicDet (det : ℂ) (_h : det ≠ 0) : Berezinian := ⟨det⁻¹⟩
+```
+
+And the "theorems":
+
+```lean
+theorem berezinian_identity : berezinianEval berezinianId = 1 := rfl
+theorem berezinianEval (berezinianCompose B₁ B₂) =
+        berezinianEval B₁ * berezinianEval B₂ := rfl
+theorem berezinian_bosonic_limit : berezinianEval (berezinianFromDet det) = det := rfl
+theorem berezinian_fermionic_limit : ... = det⁻¹ := rfl
+```
+
+All proofs are `rfl` because the `Berezinian` is just a wrapper around `ℂ`. The "theorems" are unwrapping operations.
+
+**The mathematical content is missing.** The Berezinian is supposed to be the generalized determinant of a supermatrix `M = ((A B); (C D))` where `A, D` are even and `B, C` are odd. The standard formula is `Ber(M) = det(A - B D⁻¹ C) / det(D)` (when D is invertible) or equivalently `det(A) / det(D - C A⁻¹ B)`. This is non-trivial.
+
+The library:
+- Has no supermatrix structure (no `((A B); (C D))` decomposition).
+- Has no relation between the Berezinian and any supermatrix data.
+- The "Berezinian" `⟨z⟩ : ℂ` is just a labeled complex number.
+
+**This is an Improper Definition**: the structure named `Berezinian` does not capture the Berezinian. Any complex number can be "wrapped" as a Berezinian via `berezinianFromDet z`, regardless of whether it actually corresponds to a supermatrix's generalized determinant.
+
+**Recommended action**: replace `Berezinian` with a proper definition over a typed `Supermatrix (n_even, n_odd) ℂ` data type. The `Ber(M) = det(A - BD⁻¹C) / det(D)` formula then becomes a derivation, and `berezinianCompose` becomes a theorem (multiplicativity of the Berezinian under supermatrix composition). The current "theorems" become non-trivial.
+
+**Severity: MEDIUM** — improper definition of an important supersymmetry/path-integral object; the Lean proofs are vacuous because the structure has no real content.
+
+#### Issue 12 (NEW, MEDIUM): `BlackHole` structure does not enforce event horizon
+
+[`GeneralRelativity/BlackHoles.lean`](PhysicsLogic/GeneralRelativity/BlackHoles.lean):
+
+```lean
+structure BlackHole (consts : GRConstants) where
+  metric : SpacetimeMetric
+  connection : ConnectionTheory metric
+  curvature : CurvatureTheory metric
+  mass : InvariantMass
+  mass_pos : mass > 0
+  satisfies_efe : ∃ T, satisfiesEFE consts curvature T
+```
+
+**There is no `eventHorizon` field.** A `BlackHole` instance is just "a metric with connection, curvature, mass, and some matter satisfying the Einstein equations." This is more accurately a "matter-dominated spacetime" or "general relativistic spacetime."
+
+The defining property of a black hole — the existence of an event horizon (the boundary of the causal past of future null infinity) — is not enforced. Any spacetime with positive ADM mass and matter satisfying the EFE qualifies.
+
+The `EventHorizon` is defined as a separate `def` outside the structure:
+
+```lean
+def EventHorizon (consts : GRConstants) (bh : BlackHole consts)
+    (asymp : AsymptoticStructure bh.metric) : Set SpaceTimePoint := ...
+```
+
+— so it's *computable from* a `BlackHole` plus an `AsymptoticStructure`, but it's not a structural commitment. Whether the resulting set is non-empty (i.e., whether the spacetime is actually a black hole) depends on the asymptotic structure plus the metric properties.
+
+**This is a False Connection**: the structure named `BlackHole` does not encode the defining property of a black hole. The Schwarzschild instance is correctly a black hole because its asymptotic structure shows the horizon is at `r = 2M`; but the structure type is too permissive and admits non-black-hole spacetimes.
+
+**Recommended action**: tighten the structure to include either an explicit `eventHorizon : Set SpaceTimePoint` field with `eventHorizon_nonempty` invariant, or move the definition to a typeclass-style "BlackHoleStructure" that requires the horizon-existence property. Alternatively, rename the current structure to `MatterSpacetime` and reserve `BlackHole` for the horizon-enforcing version.
+
+**Severity: MEDIUM** — naming/structural precision; the Schwarzschild instance is unaffected (it's still a real black hole), but the type accepts non-black-hole inhabitants.
+
+#### Issue 13 (NEW, LOW): `first_law` of black hole thermodynamics is partial
+
+[`GeneralRelativity/BlackHoles.lean`](PhysicsLogic/GeneralRelativity/BlackHoles.lean), `BlackHoleThermodynamics`:
+
+```lean
+/-- First law: positive surface gravity implies positive Hawking temperature.
+    Full first law dM = (κ/8πG)dA + ΩdJ + ΦdQ requires variational calculus. -/
+first_law : ∀ (ξ : SpaceTimePoint → Fin 4 → ScalingDimension)
+    (h : TimelikeKilling bh.connection ξ),
+  surfaceGravity ξ h > 0 → hawkingTemperature (surfaceGravity ξ h) > 0
+```
+
+The docstring says "Full first law `dM = (κ/8πG)dA + ΩdJ + ΦdQ` requires variational calculus." The structure only enforces a *sign relation* (positive surface gravity ⇒ positive temperature), not the variational identity.
+
+This is an implicit weakening: the field is named `first_law` but its content is much weaker than the actual first law of black hole thermodynamics.
+
+**Recommended action**: rename to `surface_gravity_temperature_sign` and add a separate optional field `first_law_full` requiring the variational identity (or a `MathSupportAssumption` for it).
+
+**Severity: LOW** — naming-precision issue; the partial law is correctly proved.
+
+#### Issue 14 (NEW, LOW): `liouville_theorem` is a structural axiom on `HamiltonianSystem`
+
+[`ClassicalMechanics/Hamiltonian.lean`](PhysicsLogic/ClassicalMechanics/Hamiltonian.lean):
+
+```lean
+structure HamiltonianSystem (n : ℕ) where
+  ...
+  /-- Liouville's theorem: phase space volume is conserved -/
+  liouville_theorem : ∀ (flow : ℝ → PhaseSpace n → PhaseSpace n) (volume ...) (U ...) t,
+    (∀ x, hamilton_equations_for flow x) →
+    volume U = volume {flow t x | x ∈ U}
+```
+
+Liouville's theorem is a *consequence* of Hamilton's equations (`partialH_q_eq_fderiv`, `partialH_p_eq_fderiv`), not an independent axiom. Requiring it as a field forces every `HamiltonianSystem` instance to provide a proof of Liouville's theorem.
+
+This is *circular* from a derivation-readiness perspective: the derivation of Liouville from Hamilton's equations should be a *theorem about `HamiltonianSystem`*, proved once. The current setup has every instance re-proving it.
+
+**Recommended action**: remove the `liouville_theorem` field and prove it once as `theorem liouville_theorem_from_hamilton (sys : HamiltonianSystem n) : ...`.
+
+**Severity: LOW** — structural design issue; not an incorrect claim, just an inefficient encoding.
+
+#### Issue 15 (NEW, LOW): `GoldstoneModeConclusion` carries the conclusion as data
+
+[`QFT/PathIntegral/Symmetries.lean`](PhysicsLogic/QFT/PathIntegral/Symmetries.lean):
+
+```lean
+structure GoldstoneModeConclusion (F Mode S : Type*) where
+  continuousSymmetry : ...
+  brokenSymmetry : ...
+  brokenGeneratorInFamily : ...
+  mode : Mode
+  energyGap : Mode → ℝ
+  generatedByBrokenCurrent : Mode → Prop
+  mode_generatedByBrokenCurrent : generatedByBrokenCurrent mode
+  gapless_mode : energyGap mode = 0
+  ...
+
+theorem goldstone_mode_conclusion (data : GoldstoneModeConclusion F Mode S) :
+    ∃ mode, data.generatedByBrokenCurrent mode ∧ data.energyGap mode = 0 :=
+  ⟨data.mode, data.mode_generatedByBrokenCurrent, data.gapless_mode⟩
+```
+
+The `goldstone_mode_conclusion` "theorem" is just *projecting* the conclusion fields out of the structure data. The actual Goldstone derivation (proving the existence of the gapless mode from the symmetry breaking) is not in the codebase; the structure carries the conclusion as data and the theorem extracts it.
+
+This is **transparent** about being a non-derivation (the structure makes the conclusion explicit), but it is structurally weaker than a proof.
+
+**Recommended action**: this pattern is acceptable for capturing imported physics. But it should be documented as such — perhaps via a `ConclusionImportedFromLiterature` marker on the structure, or by classifying the relevant `AssumptionId.qftPathIntegralGoldstone*` items.
+
+**Severity: LOW** — transparent but structurally imported; not incorrect, just imported-not-derived.
+
+#### Issue 16 (NEW, LOW): Some `theorem`s with single-line `:= rfl` proofs are *actual* derivations against typed structure
+
+Examples:
+- `berezinian_identity := rfl` (Issue 8)
+- `unpaired_bosonic_zero_mode_isBosonic` (proved by `simp` on parity)
+- `flat_curvature_is_flat := simp [flatCurvatureTheory]`
+- `minkowski_riemann_zero` (the Minkowski Riemann tensor is zero — provable from definition)
+
+Among these, the Berezinian theorems (Issue 8) are the only ones whose `rfl` is suspicious because the structure has no real content. The others are sound: they verify that an explicitly defined object has its expected property by computation.
+
+**Recommended action**: distinguish Issue 8 (improper definition) from the rest (sound rfl-by-construction).
+
+**Severity: LOW** — pedagogical clarity.
+
+### 31.3 Updated audit summary
+
+| Severity | Count | Items |
+|---|---|---|
+| Critical | 0 | — |
+| High | 1 (was 2) | §30 Issue 2 (other Wightman/AQFT theorem-named discharges via bare `PhysicsAssumption`) |
+| Medium | 6 | §30 Issues 3, 4, 5, 6, 7 + §31 Issue 11 (Berezinian) + §31 Issue 12 (BlackHole structure) |
+| Low | 6 | §30 Issues 8, 9, 10 + §31 Issues 13, 14, 15, 16 |
+| Sound (no issue) | ~26 spot-checks + ~13 negative-pattern confirmations | §30.2 + §30.4 + §31 |
+
+**Net assessment**: the audit now has 11 distinct issues across 7 categories. None is a critical soundness error; all are either:
+
+1. **Naming precision** (Issues 1, 8, 13): theorem keyword used for assumption-discharge or partial-derivation; should be renamed.
+2. **Improper definitions** (Issues 11, 12): a structure that doesn't capture the mathematical/physical object it's named after (Berezinian, BlackHole).
+3. **Partial structural enforcement** (Issues 13, 14, 15): a structure that only encodes part of the property it claims (first law, Liouville, Goldstone).
+4. **Doc-code drift** (Issue 5): policy doc claim doesn't match code count.
+5. **Partial refactor** (Issue 4): AQFT downstream cleanup partially incomplete.
+6. **Derivation-readiness** (Issue 6): 4 lanes have 0 theorems.
+7. **Modeling completeness** (Issue 7): structure encodes a snapshot, not the full process.
+
+**No incorrect logic** in the strong sense (a wrong formula, a misstated theorem, a smuggled assumption). The library's foundational mathematics is sound. The remaining issues are *design quality* concerns: improper definitions that don't carry their semantic weight, partial enforcement, naming-precision drift.
+
+### 31.4 New scrutiny areas this pass
+
+Spot-checked and confirmed sound (no issue found):
+
+- **Virasoro algebra** with central extension `c/12 (n³ - n) δ_{n+m,0}` — correct.
+- **Modular S-transformation**: `(0, -1; 1, 0)` giving `τ → -1/τ` — correct.
+- **Modular T-transformation**: `(1, 1; 0, 1)` giving `τ → τ + 1` — correct.
+- **N=1 superspace anticommutators**: `{Q_α, Q̄_β̇} = 2σ^μ P_μ`, `{D_α, D̄_β̇} = -2σ^μ P_μ`, `{D, Q} = 0` — consistent convention (Q's and D's anticommute to opposite signs of P).
+- **Wightman spectrum condition**: forward light cone, vacuum has zero momentum — correct.
+- **Reissner-Nordström metric**: `g_tt = -c²(1 - 2GM/(rc²) + GQ²/(r²c⁴))` — correct in the project's convention (Gaussian units suppress 4πε₀).
+- **FLRW metric**: standard `ds² = -c²dt² + a²[dr²/(1-kr²) + r²dΩ²]` — correct.
+- **Hubble parameter**: `H(t) = ȧ(t)/a(t)` — correct.
+- **Einstein equations**: `G_μν + Λg_μν = (8πG/c⁴) T_μν` — correct.
+- **Hawking temperature** (in docstring): `T_H = ℏκ/(2πk_B c)` — correct.
+- **Clifford relation**: `{γ^μ, γ^ν} = 2η^{μν}` (with (-,+,+,+) Minkowski) — correct.
+- **`temperedness_via_assumption`**: properly named (one of the renamed sites).
+
+### 31.5 Recommendations for the next cycle (audit-driven)
+
+Adding the §31 findings to the §30.6 cycle plan:
+
+| Priority | Item | Effort |
+|---|---|---|
+| 1 (HIGH) | Promote bare `PhysicsAssumption` discharge sites for Wightman/AQFT theorems (PCT, spin-stat, Reeh-Schlieder, Doplicher-Roberts, etc.) to `MathSupportAssumption` (Issue 2) | 2-3 days |
+| 2 (MEDIUM) | **Replace `Berezinian` with a proper supermatrix-based definition** (Issue 11) | 1-2 weeks |
+| 3 (MEDIUM) | **Tighten `BlackHole` structure to enforce event horizon** (Issue 12) | 1 week |
+| 4 (MEDIUM) | Refresh `notes-policy.md` count from 137 → 156; add Lean-level monotone-non-increasing invariant (Issue 5) | 1 day |
+| 5 (MEDIUM) | Finish AQFT `Axioms.lean` cleanup (Issue 4) | 1-2 days |
+| 6 (MEDIUM) | Audit `notes : String` sites per the policy (Issue 9) | 1-2 weeks |
+| 7 (LOW) | Strengthen `first_law` to require the full variational identity (Issue 13) | 3-5 days |
+| 8 (LOW) | Move `liouville_theorem` from structure field to derived theorem (Issue 14) | 1-2 days |
+| 9 (LOW) | Mark `GoldstoneModeConclusion` and similar conclusion-carrying structures explicitly as imported (Issue 15) | 1 day |
+
+These items + the §29 cycle plan + the §30 audit-driven work add up to a focused 6-week cleanup cycle before the substantive canonical-instance work in §29 / §28 continues.
+
+### 31.6 Bottom line of the continued audit
+
+**No critical soundness errors** were found. The library's mathematical foundations (metric, connection, curvature, Born rule, Clifford algebra, anomaly cancellation, Bell theorem, no-cloning, Wightman/AQFT axioms, Virasoro, modular invariance, EFE, FLRW, Reissner-Nordström) are correctly stated and properly typed.
+
+**11 issues identified** across 7 design-quality categories. The most consequential remaining concerns are:
+
+- **Improper definition of Berezinian** (Issue 11): the most concrete "wrapper without content" finding.
+- **`BlackHole` structure missing event-horizon enforcement** (Issue 12): false connection between the structure name and the defining property.
+- **AQFT downstream cleanup partial** (Issue 4): 4 sites remaining.
+- **Doc-code drift** (Issue 5): 19-site notes count discrepancy.
+
+The library is sound. The cleanup work above is bounded (~6 weeks) and the substantive canonical-instance program (§29) can proceed in parallel.
+
+§30 Issue 1 is **retracted** (the bulk rename has been substantially completed); the remaining issues are smaller and more specific than the cumulative §30 picture suggested. The library is in better shape than my §30 first pass indicated.
