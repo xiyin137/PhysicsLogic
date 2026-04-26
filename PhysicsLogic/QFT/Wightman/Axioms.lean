@@ -367,7 +367,7 @@ structure WightmanQFT (H : Type _) [QuantumStateSpace H] (d : ℕ) [NeZero d] wh
     Remarkable consequence: local measurements can distinguish any two states!
 
     This is a THEOREM (provable from W1-W4), not an axiom itself. -/
-theorem reeh_schlieder {H : Type _} [QuantumStateSpace H] {d : ℕ} [NeZero d]
+def reeh_schlieder_via_assumption {H : Type _} [QuantumStateSpace H] {d : ℕ} [NeZero d]
   (qft : WightmanQFT H d)
   (phi : FieldDistribution H d)
   (O : Set (Fin d → ℝ))
@@ -391,7 +391,7 @@ theorem reeh_schlieder {H : Type _} [QuantumStateSpace H] {d : ℕ} [NeZero d]
     Fourier transforms (momentum space formulation) are well-defined.
 
     This is a THEOREM (provable from W2), not an axiom itself. -/
-theorem temperedness {H : Type _} [QuantumStateSpace H] {d : ℕ} [NeZero d]
+def temperedness_via_assumption {H : Type _} [QuantumStateSpace H] {d : ℕ} [NeZero d]
   (qft : WightmanQFT H d)
   (phi : FieldDistribution H d)
   (n : ℕ) :

@@ -77,23 +77,23 @@ def ReggeTrajectoryLaw (tension : TensionScale) (energy : Energy) (spin : Scalin
   ReggeTrajectory tension energy spin
 
 /-- Effective-string assumption: NG and Polyakov classical actions are equivalent. -/
-theorem nambu_goto_polyakov_equivalence {D : ℕ}
+def nambu_goto_polyakov_equivalence_via_assumption {D : ℕ}
     (ng : NambuGotoData D)
     (poly : PolyakovData D)
     (h_phys : PhysicsAssumption
       AssumptionId.stringEffectiveNgPolyakovEquivalence
       (NambuGotoPolyakovEquivalent ng poly)) :
-    NambuGotoPolyakovEquivalent ng poly := by
-  exact h_phys.proof
+    NambuGotoPolyakovEquivalent ng poly :=
+  h_phys.proof
 
 /-- Effective-string assumption: classical Regge trajectory relation. -/
-theorem regge_trajectory
+def regge_trajectory_via_assumption
     (tension : TensionScale) (energy : Energy) (spin : ScalingDimension)
     (h_phys : PhysicsAssumption
       AssumptionId.stringEffectiveReggeTrajectory
       (ReggeTrajectory tension energy spin)) :
-    ReggeTrajectory tension energy spin := by
-  exact h_phys.proof
+    ReggeTrajectory tension energy spin :=
+  h_phys.proof
 
 /-- Data-level Weyl-anomaly cancellation condition in bosonic string quantization. -/
 structure BosonicWeylCriticalityData (D : ℕ) where
@@ -149,21 +149,21 @@ theorem bosonic_weyl_anomaly_cancellation_implies_dimension_26
   exact Int.ofNat.inj (bosonic_weyl_anomaly_cancellation_implies_dimension_eq_26 h)
 
 /-- Criticality assumption: bosonic-string Weyl-anomaly cancellation package. -/
-theorem bosonic_weyl_anomaly_cancellation
+def bosonic_weyl_anomaly_cancellation_via_assumption
     (D : ℕ)
     (h_phys : PhysicsAssumption
       AssumptionId.stringBosonicCriticalDimension
     (BosonicWeylAnomalyCancellation D)) :
-    BosonicWeylAnomalyCancellation D := by
-  exact h_phys.proof
+    BosonicWeylAnomalyCancellation D :=
+  h_phys.proof
 
 /-- Section-02 canonical criticality theorem wrapper. -/
-theorem critical_bosonic_condition
+def critical_bosonic_condition_via_assumption
     (D : ℕ)
     (h_phys : PhysicsAssumption
       AssumptionId.stringBosonicCriticalDimension
       (CriticalBosonicCondition D)) :
-    CriticalBosonicCondition D := by
-  exact h_phys.proof
+    CriticalBosonicCondition D :=
+  h_phys.proof
 
 end PhysicsLogic.StringTheory

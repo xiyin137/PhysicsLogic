@@ -36,14 +36,14 @@ def DInstantonTransseriesPackage (data : DInstantonTransseriesData) : Prop :=
   data.effectiveActionHandledAsFunctional /\
   data.effectiveActionFunctionalAllowsComplexValues
 
-/-- Assumed Section 16.1 D-instanton transseries/moduli package. -/
-theorem d_instanton_transseries_package
+/-- Assumption-discharge definition for Section 16.1 D-instanton transseries/moduli package. -/
+def d_instanton_transseries_package_via_assumption
     (data : DInstantonTransseriesData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringDinstantonTransseriesAndModuliIntegral
       (DInstantonTransseriesPackage data)) :
-    DInstantonTransseriesPackage data := by
-  exact h_phys.proof
+    DInstantonTransseriesPackage data :=
+  h_phys.proof
 
 /-- Data for the ZZ-instanton sector in `c=1` string theory and its MQM dual match. -/
 structure COneZzInstantonData where
@@ -72,14 +72,14 @@ def COneZzInstantonPackage (data : COneZzInstantonData) : Prop :=
   data.normalizationMatchedToParticleHoleDualAmplitude /\
   data.nonperturbativeUnitarityDeficitInterpretedAsClosedToNonclosedTransition
 
-/-- Assumed Section 16.2 `c=1` ZZ-instanton package. -/
-theorem c_one_zz_instanton_package
+/-- Assumption-discharge definition for Section 16.2 `c=1` ZZ-instanton package. -/
+def c_one_zz_instanton_package_via_assumption
     (data : COneZzInstantonData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringDinstantonCOneZzContributionAndNormalization
       (COneZzInstantonPackage data)) :
-    COneZzInstantonPackage data := by
-  exact h_phys.proof
+    COneZzInstantonPackage data :=
+  h_phys.proof
 
 /-- Type-IIB D(-1)-instanton data in axio-dilaton variables. -/
 structure TypeIIBDMinusOneInstantonData where
@@ -115,14 +115,14 @@ def TypeIIBDMinusOneInstantonPackage
   data.leadingOneZeroSupermoduliIntegral /\
   data.fourGravitonR4CouplingGetsInstantonCorrections
 
-/-- Assumed Section 16.3 type-IIB D(-1)-instanton package. -/
-theorem type_iib_d_minus_one_instanton_package
+/-- Assumption-discharge definition for Section 16.3 type-IIB D(-1)-instanton package. -/
+def type_iib_d_minus_one_instanton_package_via_assumption
     (data : TypeIIBDMinusOneInstantonData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringDinstantonTypeIIBAxioDilatonExpansion
       (TypeIIBDMinusOneInstantonPackage data)) :
-    TypeIIBDMinusOneInstantonPackage data := by
-  exact h_phys.proof
+    TypeIIBDMinusOneInstantonPackage data :=
+  h_phys.proof
 
 /-- Open+closed SFT data for D-instanton zero-mode and gauge-volume treatment. -/
 structure DInstantonOpenClosedSftZeroModeData (ClosedField OpenField : Type*) where
@@ -150,15 +150,15 @@ def DInstantonOpenClosedSftZeroModePackage
   data.wickRotationForWrongSignZeroModesIncluded /\
   data.openTachyonContourChosenByLefschetzOrEquivalentPrescription
 
-/-- Assumed Section 16.4 open+closed SFT zero-mode package for D-instantons. -/
-theorem d_instanton_open_closed_sft_zero_mode_package
+/-- Assumption-discharge definition for Section 16.4 open+closed SFT zero-mode package for D-instantons. -/
+def d_instanton_open_closed_sft_zero_mode_package_via_assumption
     {ClosedField OpenField : Type*}
     (data : DInstantonOpenClosedSftZeroModeData ClosedField OpenField)
     (h_phys : PhysicsAssumption
       AssumptionId.stringDinstantonOpenClosedSftZeroModeGaugeFixing
       (DInstantonOpenClosedSftZeroModePackage data)) :
-    DInstantonOpenClosedSftZeroModePackage data := by
-  exact h_phys.proof
+    DInstantonOpenClosedSftZeroModePackage data :=
+  h_phys.proof
 
 /-- Normalization-extraction data for single D-instanton amplitudes in bosonic and type-IIB settings. -/
 structure DInstantonNormalizationData where
@@ -181,14 +181,14 @@ def DInstantonNormalizationPackage (data : DInstantonNormalizationData) : Prop :
   data.uOneGaugeAngleNormalizationFixedFromSpectatorBraneCoupling /\
   data.leadingRFourInstantonCoefficientRecovered
 
-/-- Assumed Section 16.5 D-instanton normalization package. -/
-theorem d_instanton_normalization_package
+/-- Assumption-discharge definition for Section 16.5 D-instanton normalization package. -/
+def d_instanton_normalization_package_via_assumption
     (data : DInstantonNormalizationData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringDinstantonNormalizationFromZeroModeMeasure
       (DInstantonNormalizationPackage data)) :
-    DInstantonNormalizationPackage data := by
-  exact h_phys.proof
+    DInstantonNormalizationPackage data :=
+  h_phys.proof
 
 /-- Data for `(k,0)` multi-D-instanton sectors and IKKT matrix-integral reduction. -/
 structure MultipleDInstantonIkktData where
@@ -215,13 +215,13 @@ def MultipleDInstantonIkktPackage (data : MultipleDInstantonIkktData) : Prop :=
   data.ikktLocalizationDivisorSumFormula /\
   data.leadingRFourCoefficientScalesWithSqrtKTimesZk
 
-/-- Assumed Section 16.6 multiple D-instanton IKKT package. -/
-theorem multiple_d_instanton_ikkt_package
+/-- Assumption-discharge definition for Section 16.6 multiple D-instanton IKKT package. -/
+def multiple_d_instanton_ikkt_package_via_assumption
     (data : MultipleDInstantonIkktData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringDinstantonMultipleIkktIntegralScaling
       (MultipleDInstantonIkktPackage data)) :
-    MultipleDInstantonIkktPackage data := by
-  exact h_phys.proof
+    MultipleDInstantonIkktPackage data :=
+  h_phys.proof
 
 end PhysicsLogic.StringTheory

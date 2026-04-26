@@ -72,7 +72,7 @@ variable {H : Type _} [QuantumStateSpace H]
 /-- Araki-Lieb triangle inequality for entropy.
 
     This is a THEOREM (Araki-Lieb 1970), not an axiom itself. -/
-theorem araki_lieb {H1 H2 : Type _} [QuantumStateSpace H1] [QuantumStateSpace H2]
+def araki_lieb_via_assumption {H1 H2 : Type _} [QuantumStateSpace H1] [QuantumStateSpace H2]
   (T : TensorProductSpace H1 H2)
   (et1 : EntropyTheory H1) (et2 : EntropyTheory H2) (etC : EntropyTheory T.carrier)
   (cet : CompositeEntropyTheory T et1 et2 etC)
@@ -87,7 +87,7 @@ theorem araki_lieb {H1 H2 : Type _} [QuantumStateSpace H1] [QuantumStateSpace H2
 /-- Klein's inequality: D(ρ||σ) = 0 iff ρ = σ.
 
     This is a THEOREM (provable from operator theory), not an axiom itself. -/
-theorem klein_inequality (et : EntropyTheory H) (rho sigma : DensityOperator H) :
+def klein_inequality_via_assumption (et : EntropyTheory H) (rho sigma : DensityOperator H) :
   (h_phys : MathSupportAssumption AssumptionId.qiKleinInequality
     (et.relativeEntropy rho sigma = 0 ↔ rho = sigma)) →
   et.relativeEntropy rho sigma = 0 ↔ rho = sigma := by

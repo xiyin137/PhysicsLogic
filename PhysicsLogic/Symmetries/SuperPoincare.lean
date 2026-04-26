@@ -48,8 +48,8 @@ def NExtendedSuperPoincareRelation {d N K : ℕ} {H : Type*} [AddCommGroup H] [M
       (-2 * Complex.I * data.centralCharge A B * deltaFin alpha beta) •
         (1 : Endomorphism H))
 
-/-- Assumed `${\cal N}`-extended super-Poincare algebra package from Appendix M. -/
-theorem n_extended_super_poincare_relation
+/-- Assumption-discharge definition for `${\cal N}`-extended super-Poincare algebra package from Appendix M. -/
+def n_extended_super_poincare_relation_via_assumption
     {d N K : ℕ} {H : Type*} [AddCommGroup H] [Module ℂ H]
     (data : SuperPoincareAlgebraData d N K H)
     (h_phys : PhysicsAssumption
@@ -62,8 +62,8 @@ theorem n_extended_super_poincare_relation
 def MasslessSupermultipletDimension (N K multipletDim : ℕ) : Prop :=
   multipletDim = 2 ^ ((N * K) / 4)
 
-/-- Assumed massless supermultiplet state-count relation from Appendix M. -/
-theorem massless_supermultiplet_dimension
+/-- Assumption-discharge definition for massless supermultiplet state-count relation from Appendix M. -/
+def massless_supermultiplet_dimension_via_assumption
     (N K multipletDim : ℕ)
     (h_phys : PhysicsAssumption
       AssumptionId.symSuperPoincareMasslessMultipletDimension
@@ -75,8 +75,8 @@ theorem massless_supermultiplet_dimension
 def BpsBoundSaturation (mass centralAbs : MassScale) (preservedSupercharges : ℕ) : Prop :=
   mass ≥ centralAbs ∧ (mass = centralAbs → preservedSupercharges > 0)
 
-/-- Assumed BPS bound/saturation relation from Appendix M. -/
-theorem bps_bound_saturation
+/-- Assumption-discharge definition for BPS bound/saturation relation from Appendix M. -/
+def bps_bound_saturation_via_assumption
     (mass centralAbs : MassScale) (preservedSupercharges : ℕ)
     (h_phys : PhysicsAssumption
       AssumptionId.symSuperPoincareBpsBound
@@ -111,8 +111,8 @@ def N1SuperspaceAlgebra {H : Type*} [AddCommGroup H] [Module ℂ H]
   (∀ a bd : Fin 2, opAntiComm (data.Q a) (data.Dbar bd) = 0) ∧
   (∀ a bd : Fin 2, opAntiComm (data.D a) (data.Qbar bd) = 0)
 
-/-- Assumed 4D `${\cal N}=1` superspace algebra package from Appendix M. -/
-theorem n1_superspace_algebra
+/-- Assumption-discharge definition for 4D `${\cal N}=1` superspace algebra package from Appendix M. -/
+def n1_superspace_algebra_via_assumption
     {H : Type*} [AddCommGroup H] [Module ℂ H]
     (data : N1SuperspaceData H)
     (h_phys : PhysicsAssumption
@@ -134,8 +134,8 @@ def N1ChiralConstraints {H : Type*} [AddCommGroup H] [Module ℂ H]
   (∀ ad : Fin 2, data.Dbar ad data.chiralField = 0) ∧
   (∀ a : Fin 2, data.D a data.antichiralField = 0)
 
-/-- Assumed 4D `${\cal N}=1` chiral/anti-chiral superfield constraints from Appendix M. -/
-theorem n1_chiral_constraints
+/-- Assumption-discharge definition for 4D `${\cal N}=1` chiral/anti-chiral superfield constraints from Appendix M. -/
+def n1_chiral_constraints_via_assumption
     {H : Type*} [AddCommGroup H] [Module ℂ H]
     (data : N1ChiralConstraintData H)
     (h_phys : PhysicsAssumption
@@ -163,8 +163,8 @@ def N1VectorGaugeFieldStrengthPackage {H : Type*} [AddCommGroup H] [Module ℂ H
       data.Wprime a = data.DbarSqD a data.Vprime ∧
       data.Wprime a = data.W a)
 
-/-- Assumed 4D `${\cal N}=1` vector-superfield gauge/field-strength package from Appendix M. -/
-theorem n1_vector_gauge_field_strength_package
+/-- Assumption-discharge definition for 4D `${\cal N}=1` vector-superfield gauge/field-strength package from Appendix M. -/
+def n1_vector_gauge_field_strength_package_via_assumption
     {H : Type*} [AddCommGroup H] [Module ℂ H]
     (data : N1VectorGaugeData H)
     (h_phys : PhysicsAssumption
@@ -178,8 +178,8 @@ def N1HolomorphicOneLoopBeta
     (beta : ComplexCoupling → ComplexCoupling) : Prop :=
   ∃ a0 : ComplexCoupling, ∀ tau : ComplexCoupling, beta tau = a0
 
-/-- Assumed holomorphic one-loop beta-function structure in 4D `${\cal N}=1` gauge dynamics. -/
-theorem n1_holomorphic_one_loop_beta
+/-- Assumption-discharge definition for holomorphic one-loop beta-function structure in 4D `${\cal N}=1` gauge dynamics. -/
+def n1_holomorphic_one_loop_beta_via_assumption
     (beta : ComplexCoupling → ComplexCoupling)
     (h_phys : PhysicsAssumption
       AssumptionId.qftSusyN1HolomorphicOneLoopBeta
@@ -197,8 +197,8 @@ def NsvzBetaRelation
         (1 - (N : ℝ) * gCanonical ^ (2 : ℕ) / (4 * Real.pi ^ (2 : ℕ)))
       )
 
-/-- Assumed NSVZ beta-function relation from Appendix M. -/
-theorem nsvz_beta_relation
+/-- Assumption-discharge definition for NSVZ beta-function relation from Appendix M. -/
+def nsvz_beta_relation_via_assumption
     (N : ℕ) (sumCasimir anomalousWeight gCanonical : ScalingDimension)
     (lhs : BetaFunctionValue)
     (h_phys : PhysicsAssumption
@@ -227,8 +227,8 @@ def N2PrepotentialConstraints {r : ℕ} (data : N2PrepotentialData r) : Prop :=
   (∀ i j : Fin r, ∀ phi : Fin r → ComplexDimensionless,
     data.tau i j phi = data.d2F i j phi)
 
-/-- Assumed `${\cal N}=2` prepotential constraints from Appendix M. -/
-theorem n2_prepotential_constraints
+/-- Assumption-discharge definition for `${\cal N}=2` prepotential constraints from Appendix M. -/
+def n2_prepotential_constraints_via_assumption
     {r : ℕ}
     (data : N2PrepotentialData r)
     (h_phys : PhysicsAssumption
@@ -241,8 +241,8 @@ theorem n2_prepotential_constraints
 def ThreeDN2SigmaDtermRelation (k sigma source : ScalingDimension) : Prop :=
   k ≠ 0 ∧ sigma = -(2 * Real.pi / k) * source
 
-/-- Assumed 3D `${\cal N}=2` `D`-term elimination relation from Appendix M. -/
-theorem three_d_n2_sigma_dterm_relation
+/-- Assumption-discharge definition for 3D `${\cal N}=2` `D`-term elimination relation from Appendix M. -/
+def three_d_n2_sigma_dterm_relation_via_assumption
     (k sigma source : ScalingDimension)
     (h_phys : PhysicsAssumption
       AssumptionId.qftSusy3dN2SigmaDtermRelation
@@ -255,8 +255,8 @@ def ThreeDN3QuarticSuperpotential
     (k bilinear W : ComplexCoupling) : Prop :=
   k ≠ 0 ∧ W = ((2 * Real.pi) / k) * bilinear ^ (2 : ℕ)
 
-/-- Assumed 3D `${\cal N}=3` quartic superpotential relation from Appendix M. -/
-theorem three_d_n3_quartic_superpotential
+/-- Assumption-discharge definition for 3D `${\cal N}=3` quartic superpotential relation from Appendix M. -/
+def three_d_n3_quartic_superpotential_via_assumption
     (k bilinear W : ComplexCoupling)
     (h_phys : PhysicsAssumption
       AssumptionId.qftSusy3dN3QuarticSuperpotential

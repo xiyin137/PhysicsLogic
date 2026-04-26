@@ -24,16 +24,16 @@ def ClosedStringFieldKinematicPackage
   data.b0Minus data.field = 0 ∧
   data.l0Minus data.field = 0
 
-/-- Assumed closed-string kinematic package for the `H_0` field space. -/
-theorem closed_string_field_kinematic_package
+/-- Assumption-discharge definition for closed-string kinematic package for the `H_0` field space. -/
+def closed_string_field_kinematic_package_via_assumption
     {StringField : Type*}
     [Zero StringField]
     (data : ClosedStringFieldKinematicData StringField)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSftClosedFieldSpaceHZero
       (ClosedStringFieldKinematicPackage data)) :
-    ClosedStringFieldKinematicPackage data := by
-  exact h_phys.proof
+    ClosedStringFieldKinematicPackage data :=
+  h_phys.proof
 
 /-- Off-shell amplitude data from integration over a cycle in `P̂_{h,n}`. -/
 structure OffShellAmplitudeCycleData where
@@ -51,14 +51,14 @@ def OffShellAmplitudeCyclePackage
   data.cycleDimension = 6 * (data.genus : ℤ) - 6 + 2 * (data.punctures : ℤ) ∧
   data.offShellAmplitude = data.prefactor * data.cycleIntegral
 
-/-- Assumed off-shell amplitude cycle package. -/
-theorem off_shell_amplitude_cycle_package
+/-- Assumption-discharge definition for off-shell amplitude cycle package. -/
+def off_shell_amplitude_cycle_package_via_assumption
     (data : OffShellAmplitudeCycleData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSftOffShellAmplitudeCycle
       (OffShellAmplitudeCyclePackage data)) :
-    OffShellAmplitudeCyclePackage data := by
-  exact h_phys.proof
+    OffShellAmplitudeCyclePackage data :=
+  h_phys.proof
 
 /-- BRST variation data for the off-shell differential form `Ω[Ψ]`. -/
 structure BrstExteriorDerivativeData (FormValue : Type*) [Neg FormValue] where
@@ -71,16 +71,16 @@ def BrstExteriorDerivativePackage {FormValue : Type*} [Neg FormValue]
     (data : BrstExteriorDerivativeData FormValue) : Prop :=
   data.brstVariation = -data.exteriorDerivative
 
-/-- Assumed BRST-exterior-derivative identity for off-shell SFT forms. -/
-theorem brst_exterior_derivative_package
+/-- Assumption-discharge definition for BRST-exterior-derivative identity for off-shell SFT forms. -/
+def brst_exterior_derivative_package_via_assumption
     {FormValue : Type*}
     [Neg FormValue]
     (data : BrstExteriorDerivativeData FormValue)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSftBrstExteriorDerivativeIdentity
       (BrstExteriorDerivativePackage data)) :
-    BrstExteriorDerivativePackage data := by
-  exact h_phys.proof
+    BrstExteriorDerivativePackage data :=
+  h_phys.proof
 
 /-- Plumbing-fixture compatibility data for cycles near a degeneration boundary. -/
 structure PlumbingCycleCompatibilityData where
@@ -96,14 +96,14 @@ def PlumbingCycleCompatibilityPackage
   data.sewingParameterNorm < 1 ∧
   data.fullCycleBoundaryLimit = data.plumbingReconstructionBoundary
 
-/-- Assumed plumbing-cycle compatibility package. -/
-theorem plumbing_cycle_compatibility_package
+/-- Assumption-discharge definition for plumbing-cycle compatibility package. -/
+def plumbing_cycle_compatibility_package_via_assumption
     (data : PlumbingCycleCompatibilityData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSftPlumbingCycleCompatibility
       (PlumbingCycleCompatibilityPackage data)) :
-    PlumbingCycleCompatibilityPackage data := by
-  exact h_phys.proof
+    PlumbingCycleCompatibilityPackage data :=
+  h_phys.proof
 
 /-- Siegel-gauge propagator data for internal closed-string lines.
 `b_0^+`, `b_0^-`, and `(L_0^+)^{-1}` are represented as operators on the
@@ -122,15 +122,15 @@ def SiegelGaugePropagatorPackage
     data.propagatorOperator ψ =
       data.l0PlusInverseOperator (data.b0PlusOperator (data.b0MinusOperator ψ))
 
-/-- Assumed Siegel-gauge propagator package for off-shell factorization. -/
-theorem siegel_gauge_propagator_package
+/-- Assumption-discharge definition for Siegel-gauge propagator package for off-shell factorization. -/
+def siegel_gauge_propagator_package_via_assumption
     {StringField : Type*}
     (data : SiegelGaugePropagatorData StringField)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSftSiegelGaugePropagator
       (SiegelGaugePropagatorPackage data)) :
-    SiegelGaugePropagatorPackage data := by
-  exact h_phys.proof
+    SiegelGaugePropagatorPackage data :=
+  h_phys.proof
 
 /-- 1PI effective-action data in the Siegel gauge. -/
 structure OnePIEffectiveActionSiegelData (StringField : Type*) where
@@ -146,15 +146,15 @@ def OnePIEffectiveActionSiegelPackage
     data.effectiveActionFunctional.eval ψ =
       data.kineticContribution.eval ψ - data.interactionContribution.eval ψ
 
-/-- Assumed Siegel-gauge 1PI effective-action package. -/
-theorem one_pi_effective_action_siegel_package
+/-- Assumption-discharge definition for Siegel-gauge 1PI effective-action package. -/
+def one_pi_effective_action_siegel_package_via_assumption
     {StringField : Type*}
     (data : OnePIEffectiveActionSiegelData StringField)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSftOnePiEffectiveActionSiegel
       (OnePIEffectiveActionSiegelPackage data)) :
-    OnePIEffectiveActionSiegelPackage data := by
-  exact h_phys.proof
+    OnePIEffectiveActionSiegelPackage data :=
+  h_phys.proof
 
 /-- Classical closed-SFT equation-of-motion data. -/
 structure ClassicalStringFieldEquationData
@@ -172,8 +172,8 @@ def ClassicalStringFieldEquationPackage
     data.equationResidual ψ = data.brstComponent ψ + data.higherBracketComponent ψ ∧
     data.equationResidual ψ = 0
 
-/-- Assumed classical closed-SFT equation package. -/
-theorem classical_string_field_equation_package
+/-- Assumption-discharge definition for classical closed-SFT equation package. -/
+def classical_string_field_equation_package_via_assumption
     {StringField : Type*}
     [Add StringField]
     [Zero StringField]
@@ -181,8 +181,8 @@ theorem classical_string_field_equation_package
     (h_phys : PhysicsAssumption
       AssumptionId.stringSftClassicalEquationWithBrackets
       (ClassicalStringFieldEquationPackage data)) :
-    ClassicalStringFieldEquationPackage data := by
-  exact h_phys.proof
+    ClassicalStringFieldEquationPackage data :=
+  h_phys.proof
 
 /-- Data for the string-bracket duality pairing with the `(n+1)`-string vertex. -/
 structure StringBracketDualityData (StringField : Type*) where
@@ -198,15 +198,15 @@ def StringBracketDualityPackage
   data.dualPairing data.braState data.ketState =
     data.vertexFunctional data.braState data.ketState
 
-/-- Assumed string-bracket duality package. -/
-theorem string_bracket_duality_package
+/-- Assumption-discharge definition for string-bracket duality package. -/
+def string_bracket_duality_package_via_assumption
     {StringField : Type*}
     (data : StringBracketDualityData StringField)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSftStringBracketDuality
       (StringBracketDualityPackage data)) :
-    StringBracketDualityPackage data := by
-  exact h_phys.proof
+    StringBracketDualityPackage data :=
+  h_phys.proof
 
 /-- Data encoding the geometric-master-equation / homotopy-Lie identity balance. -/
 structure LInfinityHomotopyIdentityData
@@ -225,8 +225,8 @@ def LInfinityHomotopyIdentityPackage
       data.linearizedContribution ψ + data.nestedBracketContribution ψ ∧
     data.homotopyBalance ψ = 0
 
-/-- Assumed homotopy-Lie identity package for classical closed SFT. -/
-theorem l_infinity_homotopy_identity_package
+/-- Assumption-discharge definition for homotopy-Lie identity package for classical closed SFT. -/
+def l_infinity_homotopy_identity_package_via_assumption
     {StringField : Type*}
     [Add StringField]
     [Zero StringField]
@@ -234,8 +234,8 @@ theorem l_infinity_homotopy_identity_package
     (h_phys : PhysicsAssumption
       AssumptionId.stringSftLInfinityHomotopyIdentity
       (LInfinityHomotopyIdentityPackage data)) :
-    LInfinityHomotopyIdentityPackage data := by
-  exact h_phys.proof
+    LInfinityHomotopyIdentityPackage data :=
+  h_phys.proof
 
 /-- Massless-sector field-dictionary data in the flat-bracket frame.
 Fields are represented as coordinate-dependent components rather than
@@ -268,15 +268,15 @@ def MasslessFieldDictionaryPackage
         data.metricFluctuation x ^ (2 : ℕ) / 32 -
         3 * data.antisymmetricFluctuation x ^ (2 : ℕ) / 32
 
-/-- Assumed massless-sector field dictionary in the flat-bracket frame. -/
-theorem massless_field_dictionary_package
+/-- Assumption-discharge definition for massless-sector field dictionary in the flat-bracket frame. -/
+def massless_field_dictionary_package_via_assumption
     {Point : Type*}
     (data : MasslessFieldDictionaryData Point)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSftMasslessFieldDictionary
       (MasslessFieldDictionaryPackage data)) :
-    MasslessFieldDictionaryPackage data := by
-  exact h_phys.proof
+    MasslessFieldDictionaryPackage data :=
+  h_phys.proof
 
 /-- Background-independence data for infinitesimal maps between SFTs on nearby CFT backgrounds. -/
 structure BackgroundIndependenceMapData where
@@ -292,13 +292,13 @@ def BackgroundIndependenceMapPackage
   (∀ ψ : data.FieldConfiguration, data.pulledBackSymplecticDifference ψ = 0) ∧
   (∀ ψ : data.FieldConfiguration, data.pulledBackMeasureActionDifference.eval ψ = 0)
 
-/-- Assumed background-independence map package for closed SFT. -/
-theorem background_independence_map_package
+/-- Assumption-discharge definition for background-independence map package for closed SFT. -/
+def background_independence_map_package_via_assumption
     (data : BackgroundIndependenceMapData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSftBackgroundIndependenceMap
       (BackgroundIndependenceMapPackage data)) :
-    BackgroundIndependenceMapPackage data := by
-  exact h_phys.proof
+    BackgroundIndependenceMapPackage data :=
+  h_phys.proof
 
 end PhysicsLogic.StringTheory

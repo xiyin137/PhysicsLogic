@@ -42,14 +42,14 @@ def BFSSUpliftParameterPackage (data : BFSSUpliftParameterData) : Prop :=
     60 * Real.pi ^ (3 : ℕ) /
       (data.mTheoryPlanckMass ^ (9 : ℕ) * data.mTheoryCircleRadius ^ (2 : ℕ))
 
-/-- Assumed BFSS uplift-parameter package. -/
-theorem bfss_uplift_parameter_package
+/-- Assumption-discharge definition for BFSS uplift-parameter package. -/
+def bfss_uplift_parameter_package_via_assumption
     (data : BFSSUpliftParameterData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMatrixBfssUpliftParameters
       (BFSSUpliftParameterPackage data)) :
-    BFSSUpliftParameterPackage data := by
-  exact h_phys.proof
+    BFSSUpliftParameterPackage data :=
+  h_phys.proof
 
 /-- Near-horizon harmonic-profile data for D0/M-wave geometry. -/
 structure BFSSNearHorizonData where
@@ -70,14 +70,14 @@ def BFSSNearHorizonPackage (data : BFSSNearHorizonData) : Prop :=
     data.harmonicCoefficient * (data.d0Charge : ℝ) / data.radialDistance ^ (7 : ℕ) ∧
   data.sourceDensityYY = (data.d0Charge : ℝ) / data.mTheoryCircleRadius
 
-/-- Assumed BFSS near-horizon/source package. -/
-theorem bfss_near_horizon_package
+/-- Assumption-discharge definition for BFSS near-horizon/source package. -/
+def bfss_near_horizon_package_via_assumption
     (data : BFSSNearHorizonData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMatrixBfssNearHorizonDuality
       (BFSSNearHorizonPackage data)) :
-    BFSSNearHorizonPackage data := by
-  exact h_phys.proof
+    BFSSNearHorizonPackage data :=
+  h_phys.proof
 
 /-- Thermal near-extremal D0 black-hole data in BFSS regime. -/
 structure BFSSBlackHoleThermalData where
@@ -100,14 +100,14 @@ def BFSSBlackHoleThermalPackage (data : BFSSBlackHoleThermalData) : Prop :=
           data.horizonRadius ^ (7 : ℕ)) ∧
   data.hawkingTemperature = 1 / data.beta
 
-/-- Assumed BFSS near-extremal black-hole thermodynamic package. -/
-theorem bfss_black_hole_thermal_package
+/-- Assumption-discharge definition for BFSS near-extremal black-hole thermodynamic package. -/
+def bfss_black_hole_thermal_package_via_assumption
     (data : BFSSBlackHoleThermalData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMatrixBfssBlackHoleThermodynamics
       (BFSSBlackHoleThermalPackage data)) :
-    BFSSBlackHoleThermalPackage data := by
-  exact h_phys.proof
+    BFSSBlackHoleThermalPackage data :=
+  h_phys.proof
 
 /-- Canonical and microcanonical entropy-scaling data in BFSS thermodynamics. -/
 structure BFSSMicrocanonicalEntropyData where
@@ -137,14 +137,14 @@ def BFSSMicrocanonicalEntropyPackage (data : BFSSMicrocanonicalEntropyData) : Pr
       realPowerRatio (data.rankN : ℝ) 1 2 *
       realPowerRatio data.energyOverM 9 14
 
-/-- Assumed BFSS canonical/microcanonical entropy-scaling package. -/
-theorem bfss_microcanonical_entropy_package
+/-- Assumption-discharge definition for BFSS canonical/microcanonical entropy-scaling package. -/
+def bfss_microcanonical_entropy_package_via_assumption
     (data : BFSSMicrocanonicalEntropyData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMatrixBfssMicrocanonicalEntropyScaling
       (BFSSMicrocanonicalEntropyPackage data)) :
-    BFSSMicrocanonicalEntropyPackage data := by
-  exact h_phys.proof
+    BFSSMicrocanonicalEntropyPackage data :=
+  h_phys.proof
 
 /-- Momentum/energy map data between D0 labels and asymptotic supergraviton kinematics. -/
 structure BFSSMomentumMapData where
@@ -168,14 +168,14 @@ def BFSSMomentumMapPackage (data : BFSSMomentumMapData) : Prop :=
     data.transverseMomentum i =
       (data.d0Charge : ℝ) * data.transverseVelocity i / data.mTheoryCircleRadius)
 
-/-- Assumed BFSS D0/supergraviton kinematic map package. -/
-theorem bfss_momentum_map_package
+/-- Assumption-discharge definition for BFSS D0/supergraviton kinematic map package. -/
+def bfss_momentum_map_package_via_assumption
     (data : BFSSMomentumMapData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMatrixBfssMomentumMap
       (BFSSMomentumMapPackage data)) :
-    BFSSMomentumMapPackage data := by
-  exact h_phys.proof
+    BFSSMomentumMapPackage data :=
+  h_phys.proof
 
 /-- BFSS conjecture data: reduced amplitudes in gravity and MQM channels. -/
 structure BFSSSmatrixConjectureData where
@@ -191,14 +191,14 @@ def BFSSSmatrixConjecturePackage
       ∀ N : ℕ, N ≥ N0 →
         ‖data.mqmReducedAmplitude N - data.gravitationalReducedAmplitude‖ < ε
 
-/-- Assumed BFSS S-matrix conjecture package. -/
-theorem bfss_smatrix_conjecture_package
+/-- Assumption-discharge definition for BFSS S-matrix conjecture package. -/
+def bfss_smatrix_conjecture_package_via_assumption
     (data : BFSSSmatrixConjectureData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMatrixBfssSmatrixConjecture
       (BFSSSmatrixConjecturePackage data)) :
-    BFSSSmatrixConjecturePackage data := by
-  exact h_phys.proof
+    BFSSSmatrixConjecturePackage data :=
+  h_phys.proof
 
 /-- Matrix-string gauge-coupling map data after S/T duality chain. -/
 structure MatrixStringGaugeCouplingData where
@@ -216,14 +216,14 @@ def MatrixStringGaugeCouplingPackage
   data.stringCouplingIIA =
     1 / (Real.sqrt (2 * Real.pi) * data.gaugeCoupling2d * data.circleRadius)
 
-/-- Assumed matrix-string gauge-coupling map package. -/
-theorem matrix_string_gauge_coupling_package
+/-- Assumption-discharge definition for matrix-string gauge-coupling map package. -/
+def matrix_string_gauge_coupling_package_via_assumption
     (data : MatrixStringGaugeCouplingData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMatrixGaugeCouplingDuality
       (MatrixStringGaugeCouplingPackage data)) :
-    MatrixStringGaugeCouplingPackage data := by
-  exact h_phys.proof
+    MatrixStringGaugeCouplingPackage data :=
+  h_phys.proof
 
 /-- Symmetric-product orbifold sector data in the matrix-string IR limit. -/
 structure MatrixStringSymmetricOrbifoldData where
@@ -243,14 +243,14 @@ def MatrixStringSymmetricOrbifoldPackage
     Finset.sum (Finset.Icc 1 data.maxCycleLength) (fun K => data.cycleMultiplicity K * K) ∧
   data.partitionTotal = data.rankN
 
-/-- Assumed symmetric-product orbifold IR package for matrix string theory. -/
-theorem matrix_string_symmetric_orbifold_package
+/-- Assumption-discharge definition for symmetric-product orbifold IR package for matrix string theory. -/
+def matrix_string_symmetric_orbifold_package_via_assumption
     (data : MatrixStringSymmetricOrbifoldData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMatrixSymmetricOrbifoldIrLimit
       (MatrixStringSymmetricOrbifoldPackage data)) :
-    MatrixStringSymmetricOrbifoldPackage data := by
-  exact h_phys.proof
+    MatrixStringSymmetricOrbifoldPackage data :=
+  h_phys.proof
 
 /-- DVV twist-field deformation data. -/
 structure DVVTwistDeformationData where
@@ -269,14 +269,14 @@ def DVVTwistDeformationPackage
   data.twistWeightRight = (3 / 2 : ℝ) ∧
   data.deformationCoefficient = data.deformationConstant / data.gaugeCoupling2d
 
-/-- Assumed DVV twist-field deformation package. -/
-theorem dvv_twist_deformation_package
+/-- Assumption-discharge definition for DVV twist-field deformation package. -/
+def dvv_twist_deformation_package_via_assumption
     (data : DVVTwistDeformationData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMatrixDvvTwistDeformation
       (DVVTwistDeformationPackage data)) :
-    DVVTwistDeformationPackage data := by
-  exact h_phys.proof
+    DVVTwistDeformationPackage data :=
+  h_phys.proof
 
 /-- DVV-coupling normalization data. -/
 structure DVVCoefficientNormalizationData where
@@ -289,14 +289,14 @@ def DVVCoefficientNormalizationPackage
   data.deformationConstant =
     -(4 * Real.sqrt 2) * (Real.pi * Real.sqrt Real.pi)
 
-/-- Assumed DVV-coupling normalization package. -/
-theorem dvv_coefficient_normalization_package
+/-- Assumption-discharge definition for DVV-coupling normalization package. -/
+def dvv_coefficient_normalization_package_via_assumption
     (data : DVVCoefficientNormalizationData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMatrixDvvCoefficientNormalization
       (DVVCoefficientNormalizationPackage data)) :
-    DVVCoefficientNormalizationPackage data := by
-  exact h_phys.proof
+    DVVCoefficientNormalizationPackage data :=
+  h_phys.proof
 
 /-- Matrix-string to covariant-string tree-level amplitude matching data. -/
 structure MatrixStringTreeAmplitudeData where
@@ -327,14 +327,14 @@ def MatrixStringTreeAmplitudePackage
     data.covariantAmplitude / data.deltaPlusConservation ∧
   data.mstAmplitude = data.normalizedCovariantAmplitude
 
-/-- Assumed matrix-string/covariant-string tree-level matching package. -/
-theorem matrix_string_tree_amplitude_package
+/-- Assumption-discharge definition for matrix-string/covariant-string tree-level matching package. -/
+def matrix_string_tree_amplitude_package_via_assumption
     (data : MatrixStringTreeAmplitudeData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMatrixTreeAmplitudeMatching
       (MatrixStringTreeAmplitudePackage data)) :
-    MatrixStringTreeAmplitudePackage data := by
-  exact h_phys.proof
+    MatrixStringTreeAmplitudePackage data :=
+  h_phys.proof
 
 /-- Matrix-string conjecture data for connected amplitudes in the large-`N` limit. -/
 structure MatrixStringLargeNConjectureData where
@@ -354,13 +354,13 @@ def MatrixStringLargeNConjecturePackage
           (((1 / (data.boostFactor * (N : ℝ))) : ℂ) * data.mstConnectedAmplitude N -
             data.targetAmplitude)‖ < ε
 
-/-- Assumed matrix-string large-`N` conjecture package. -/
-theorem matrix_string_large_n_conjecture_package
+/-- Assumption-discharge definition for matrix-string large-`N` conjecture package. -/
+def matrix_string_large_n_conjecture_package_via_assumption
     (data : MatrixStringLargeNConjectureData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMatrixStringConjectureLargeN
       (MatrixStringLargeNConjecturePackage data)) :
-    MatrixStringLargeNConjecturePackage data := by
-  exact h_phys.proof
+    MatrixStringLargeNConjecturePackage data :=
+  h_phys.proof
 
 end PhysicsLogic.StringTheory

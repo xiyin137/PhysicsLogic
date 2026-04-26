@@ -478,10 +478,10 @@ structure AdS3MixedFluxWorldsheetData where
   rrFluxQ5 : ℕ
   radius : LengthScale
   mu : ScalingDimension
-  longStringContinuumPresent : Prop
-  longStringSpectrumDiscrete : Prop
-  shortLongDistinctionSharp : Prop
-  longStringsReachBoundaryAtFiniteEnergy : Prop
+  longStringContinuumPresent : SourceClaim
+  longStringSpectrumDiscrete : SourceClaim
+  shortLongDistinctionSharp : SourceClaim
+  longStringsReachBoundaryAtFiniteEnergy : SourceClaim
   nsnsLongStringThresholdDimension : ScalingDimension
 
 /-- Mixed-flux worldsheet deformation package:
@@ -558,7 +558,7 @@ structure AdS3MixedFluxPulsatingTurningPointCftData where
   maximalRadius : LengthScale
   turningPointScalingDimension : ScalingDimension
   radialVelocityAtTurningPoint : VelocitySquared
-  maximalRadiusIsTurningPoint : Prop
+  maximalRadiusIsTurningPoint : SourceClaim
 
 /-- Mixed-flux pulsating turning-point package in the QFT lane:
 `r0` is maximal radius of oscillatory motion, with turning-point condition
@@ -594,7 +594,7 @@ structure AdS3MixedFluxPulsatingIntegralQuantizationCftData where
   excitationNumber : ℤ
   maximalRadius : LengthScale
   bohrSommerfeldPeriod : Angle
-  bohrSommerfeldPeriodRepresentsTwoPi : Prop
+  bohrSommerfeldPeriodRepresentsTwoPi : SourceClaim
   bohrSommerfeldIntegral : Angle
 
 /-- Mixed-flux pulsating integral-quantization package in the QFT lane:
@@ -775,9 +775,9 @@ structure AdS3MixedFluxSftRrDeformationCftData where
   mu : ScalingDimension
   levelK : ScalingDimension
   firstOrderRrVertex : SourceClaim
-  projectedTwoStringBracketVanishesAtFiniteK : Prop
-  secondOrderFieldSetToZero : Prop
-  secondOrderCorrectionUsesSiegelResolvent : Prop
+  projectedTwoStringBracketVanishesAtFiniteK : SourceClaim
+  secondOrderFieldSetToZero : SourceClaim
+  secondOrderCorrectionUsesSiegelResolvent : SourceClaim
   secondOrderEquationCoefficient : ScalingDimension
   largeKNormalizationMatching : SourceClaim
 
@@ -813,8 +813,8 @@ structure AdS3MixedFluxMassShiftFromFourPointCftData where
   scalingDimensionZero : ScalingDimension
   massSquaredShift : MassSquaredScale
   fourPointAmplitude : ScalingDimension
-  noZeroWeightInWOneBracket : Prop
-  noZeroWeightInNestedBracket : Prop
+  noZeroWeightInWOneBracket : SourceClaim
+  noZeroWeightInNestedBracket : SourceClaim
 
 /-- RR-deformation mass-shift package:
 `Delta(mu) = Delta(0) - (alpha'/2) delta m^2` and
@@ -929,13 +929,13 @@ structure AdS3MixedFluxFiniteKWzwFourPointReductionCftData where
   mu : ScalingDimension
   slBosonicLevel : ScalingDimension
   suBosonicLevel : ScalingDimension
-  usesSlFundamentalPair : Prop
-  usesSuFundamentalPair : Prop
-  usesSlGenericPair : Prop
-  usesSuGenericPair : Prop
-  reductionToSlFourPointFunctions : Prop
-  reductionToSuFourPointFunctions : Prop
-  largeKFiniteNOverKAgreementWithSemiclassical : Prop
+  usesSlFundamentalPair : SourceClaim
+  usesSuFundamentalPair : SourceClaim
+  usesSlGenericPair : SourceClaim
+  usesSuGenericPair : SourceClaim
+  reductionToSlFourPointFunctions : SourceClaim
+  reductionToSuFourPointFunctions : SourceClaim
+  largeKFiniteNOverKAgreementWithSemiclassical : SourceClaim
 
 /-- Finite-`k` mixed-flux WZW reduction package in the QFT lane:
 RR-deformation mass-shift data reduced to bosonic
@@ -1013,7 +1013,7 @@ structure AdS3MixedFluxRrTwoStringBracketCftData where
   suPower : ScalingDimension
   slRelativeSign : ℤ
   suRelativeSign : ℤ
-  projectedZeroWeightVanishesAtFiniteK : Prop
+  projectedZeroWeightVanishesAtFiniteK : SourceClaim
 
 /-- Mixed-flux RR-deformation two-string-bracket package in the QFT lane:
 `[W^(1) ⊗ W^(1)]` split into `SL(2)`/`SU(2)` adjoint channels with opposite

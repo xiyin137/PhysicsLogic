@@ -32,8 +32,8 @@ def DiscretizedPhaseSpacePathIntegralPackage
   DiscretizedPathIntegralConverges data.approximant data.continuumAmplitude ∧
   ∀ N, data.approximant N = data.lagrangianApproximant N
 
-/-- Assumed continuum limit for a discretized path-integral family. -/
-theorem discretized_path_integral_continuum_limit
+/-- Assumption-discharge definition for continuum limit for a discretized path-integral family. -/
+def discretized_path_integral_continuum_limit_via_assumption
     (approx : ℕ → ComplexAmplitude) (continuum : ComplexAmplitude)
     (h_phys : PhysicsAssumption
       AssumptionId.pathIntegralDiscretizedContinuumLimit
@@ -50,7 +50,7 @@ theorem discretized_phase_space_path_integral_package
       (DiscretizedPathIntegralConverges data.approximant data.continuumAmplitude))
     (h_gauss : ∀ N, data.approximant N = data.lagrangianApproximant N) :
     DiscretizedPhaseSpacePathIntegralPackage data := by
-  exact ⟨discretized_path_integral_continuum_limit data.approximant data.continuumAmplitude h_phys,
+  exact ⟨discretized_path_integral_continuum_limit_via_assumption data.approximant data.continuumAmplitude h_phys,
     h_gauss⟩
 
 /-- Leading instanton-sector amplitude: one-loop prefactor times semiclassical exponential. -/
@@ -87,8 +87,8 @@ def InstantonSaddlePackage (data : InstantonSaddleData) : Prop :=
     (data.euclideanActionFunctional.eval data.saddleConfiguration)
     data.hbar data.oneLoopPrefactor data.amplitude
 
-/-- Assumed leading instanton semiclassical weighting relation. -/
-theorem instanton_semiclassical_weight
+/-- Assumption-discharge definition for leading instanton semiclassical weighting relation. -/
+def instanton_semiclassical_weight_via_assumption
     (euclideanActionValue hbar : ActionScale)
     (oneLoopPrefactor amplitude : ComplexAmplitude)
     (h_phys : PhysicsAssumption
@@ -112,7 +112,7 @@ theorem instanton_saddle_package
         ∑ i : Fin data.zeroModeCount, data.collectiveCoordinateWeight i) :
     InstantonSaddlePackage data := by
   exact ⟨h_action, h_zero_modes,
-    instanton_semiclassical_weight
+    instanton_semiclassical_weight_via_assumption
       (data.euclideanActionFunctional.eval data.saddleConfiguration)
       data.hbar data.oneLoopPrefactor data.amplitude h_phys⟩
 
@@ -134,8 +134,8 @@ def WittenIndexTopologicalInvariance
   (∀ t, indexAlongQExactDeformation t = wittenIndex) ∧
   WittenIndexMorseComplex wittenIndex morseIndices
 
-/-- Assumed Witten-index/Morse-complex identification. -/
-theorem witten_index_morse_complex
+/-- Assumption-discharge definition for Witten-index/Morse-complex identification. -/
+def witten_index_morse_complex_via_assumption
     (wittenIndex : ℤ) (morseIndices : List ℕ)
     (h_phys : PhysicsAssumption
       AssumptionId.pathIntegralWittenIndexMorseComplex
@@ -155,7 +155,7 @@ theorem witten_index_topological_invariance
     (h_q_exact : ∀ t, indexAlongQExactDeformation t = wittenIndex) :
     WittenIndexTopologicalInvariance
       wittenIndex morseIndices indexAlongQExactDeformation := by
-  exact ⟨h_initial, h_q_exact, witten_index_morse_complex wittenIndex morseIndices h_phys⟩
+  exact ⟨h_initial, h_q_exact, witten_index_morse_complex_via_assumption wittenIndex morseIndices h_phys⟩
 
 /-- One Lefschetz-thimble sector contribution label. -/
 structure LefschetzSector where
@@ -223,8 +223,8 @@ def BorelResummationPackage (data : BorelResummationData) : Prop :=
     data.asymptoticSeries data.borelResummed
     data.coefficients data.remainderBoundA data.remainderScaleSigma
 
-/-- Assumed Sokal-Watson/Borel criterion in the current abstraction layer. -/
-theorem borel_sokal_watson_criterion
+/-- Assumption-discharge definition for Sokal-Watson/Borel criterion in the current abstraction layer. -/
+def borel_sokal_watson_criterion_via_assumption
     (f borelResummed : DimensionlessCoupling → ComplexAmplitude)
     (coeff : ℕ → ComplexAmplitude) (A σ : ScalingDimension)
     (h_phys : PhysicsAssumption
@@ -247,12 +247,12 @@ theorem borel_resummation_package
     (h_thimble : LefschetzThimbleExpansion data.additionalSaddlesAmplitude data.thimbleSectors) :
     BorelResummationPackage data := by
   exact ⟨h_A, h_sigma, h_thimble,
-    borel_sokal_watson_criterion
+    borel_sokal_watson_criterion_via_assumption
       data.asymptoticSeries data.borelResummed
       data.coefficients data.remainderBoundA data.remainderScaleSigma h_phys⟩
 
-/-- Assumed Lefschetz-thimble decomposition relation. -/
-theorem lefschetz_thimble_expansion
+/-- Assumption-discharge definition for Lefschetz-thimble decomposition relation. -/
+def lefschetz_thimble_expansion_via_assumption
     (amplitude : ComplexAmplitude) (sectors : List LefschetzSector)
     (h_phys : PhysicsAssumption
       AssumptionId.pathIntegralLefschetzThimbleExpansion
@@ -269,6 +269,6 @@ theorem lefschetz_thimble_decomposition
       (LefschetzThimbleExpansion amplitude sectors))
     (h_nonzero : ∀ sector ∈ sectors, sector.coefficient ≠ 0) :
     LefschetzThimbleDecomposition amplitude sectors := by
-  exact ⟨lefschetz_thimble_expansion amplitude sectors h_phys, h_nonzero⟩
+  exact ⟨lefschetz_thimble_expansion_via_assumption amplitude sectors h_phys, h_nonzero⟩
 
 end PhysicsLogic.QFT.PathIntegral

@@ -29,14 +29,14 @@ def D3DecouplingLimit (data : D3DecouplingLimitData) : Prop :=
   data.stringLength * data.energyScale < 1 ∧
   data.couplingScale * data.stringLength * data.energyScale < 1
 
-/-- Assumed D3-brane decoupling-limit regime underlying AdS/CFT. -/
-theorem d3_decoupling_limit
+/-- Assumption-discharge definition for D3-brane decoupling-limit regime underlying AdS/CFT. -/
+def d3_decoupling_limit_via_assumption
     (data : D3DecouplingLimitData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdSCftD3DecouplingLimit
       (D3DecouplingLimit data)) :
-    D3DecouplingLimit data := by
-  exact h_phys.proof
+    D3DecouplingLimit data :=
+  h_phys.proof
 
 /-- AdS/CFT parameter map data for the D3-brane system. -/
 structure AdSCFTParameterMapData where
@@ -56,14 +56,14 @@ def AdSCFTParameterMap (data : AdSCFTParameterMapData) : Prop :=
   data.tHooftCoupling = 2 * data.gaugeCoupling ^ (2 : ℕ) * (data.rankN : ℝ) ∧
   data.adsRadius ^ (4 : ℕ) / data.alphaPrime ^ (2 : ℕ) = data.tHooftCoupling
 
-/-- Assumed D3 AdS/CFT parameter map. -/
-theorem ads_cft_parameter_map
+/-- Assumption-discharge definition for D3 AdS/CFT parameter map. -/
+def ads_cft_parameter_map_via_assumption
     (data : AdSCFTParameterMapData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdSCftParameterMap
       (AdSCFTParameterMap data)) :
-    AdSCFTParameterMap data := by
-  exact h_phys.proof
+    AdSCFTParameterMap data :=
+  h_phys.proof
 
 /-- Minimal package for `N=4` SYM conformal/superconformal structure.
 The trace of the stress tensor is represented operatorially (not as a scalar). -/
@@ -79,15 +79,15 @@ def NFourSYMConformalPackage {State : Type*} [Zero State]
   (∀ (x : Fin 4 → ℝ) (ψ : State), data.traceStressTensorOperator x ψ = 0) ∧
   data.hasPsu224SuperconformalSymmetry
 
-/-- Assumed `N=4` SYM conformal/superconformal package. -/
-theorem n_four_sym_conformal_package
+/-- Assumption-discharge definition for `N=4` SYM conformal/superconformal package. -/
+def n_four_sym_conformal_package_via_assumption
     {State : Type*} [Zero State]
     (data : NFourSYMConformalData State)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdSCftN4SymConformalPackage
       (NFourSYMConformalPackage data)) :
-    NFourSYMConformalPackage data := by
-  exact h_phys.proof
+    NFourSYMConformalPackage data :=
+  h_phys.proof
 
 /-- Coulomb-branch vacuum data for diagonalized scalar vevs. -/
 structure CoulombBranchVacuumData (N : ℕ) where
@@ -108,15 +108,15 @@ def CoulombBranchVacuumPackage {N : ℕ}
   ∀ a b : Fin N, a ≠ b →
     (data.wBosonMass a b).value = Real.sqrt (CoulombBranchSeparationSq data a b)
 
-/-- Assumed Coulomb-branch vacuum/moduli package for `N=4` SYM. -/
-theorem coulomb_branch_vacuum_package
+/-- Assumption-discharge definition for Coulomb-branch vacuum/moduli package for `N=4` SYM. -/
+def coulomb_branch_vacuum_package_via_assumption
     {N : ℕ}
     (data : CoulombBranchVacuumData N)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdSCftCoulombBranchVacuumPackage
       (CoulombBranchVacuumPackage data)) :
-    CoulombBranchVacuumPackage data := by
-  exact h_phys.proof
+    CoulombBranchVacuumPackage data :=
+  h_phys.proof
 
 /-- Probe-D3 and Coulomb-branch EFT matching data. -/
 structure ProbeD3CoulombMatchingData (FieldConfig : Type*) where
@@ -129,15 +129,15 @@ def ProbeD3CoulombMatching {FieldConfig : Type*}
     (data : ProbeD3CoulombMatchingData FieldConfig) : Prop :=
   ∀ cfg : FieldConfig, data.probeAction.eval cfg = data.coulombAction.eval cfg
 
-/-- Assumed probe-D3/Coulomb-branch matching relation. -/
-theorem probe_d3_coulomb_matching
+/-- Assumption-discharge definition for probe-D3/Coulomb-branch matching relation. -/
+def probe_d3_coulomb_matching_via_assumption
     {FieldConfig : Type*}
     (data : ProbeD3CoulombMatchingData FieldConfig)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdSCftProbeD3CoulombMatching
       (ProbeD3CoulombMatching data)) :
-    ProbeD3CoulombMatching data := by
-  exact h_phys.proof
+    ProbeD3CoulombMatching data :=
+  h_phys.proof
 
 /-- Coordinate data for the Poincare-to-global Euclidean AdS map. -/
 structure PoincareGlobalCoordinateData where
@@ -156,14 +156,14 @@ def PoincareGlobalCoordinateMap (data : PoincareGlobalCoordinateData) : Prop :=
   Real.tanh data.rho =
     data.radialNorm / Real.sqrt (data.radialNorm ^ (2 : ℕ) + data.poincareZ ^ (2 : ℕ))
 
-/-- Assumed Poincare-to-global Euclidean AdS coordinate map. -/
-theorem poincare_global_coordinate_map
+/-- Assumption-discharge definition for Poincare-to-global Euclidean AdS coordinate map. -/
+def poincare_global_coordinate_map_via_assumption
     (data : PoincareGlobalCoordinateData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdSCftPoincareGlobalCoordinateMap
       (PoincareGlobalCoordinateMap data)) :
-    PoincareGlobalCoordinateMap data := by
-  exact h_phys.proof
+    PoincareGlobalCoordinateMap data :=
+  h_phys.proof
 
 /-- State/operator map data for global AdS energy (in AdS units) and CFT dimension. -/
 structure StateOperatorMapData where
@@ -174,14 +174,14 @@ structure StateOperatorMapData where
 def StateOperatorMapRelation (data : StateOperatorMapData) : Prop :=
   data.globalAdSEnergyInAdSUnits = data.operatorDimension
 
-/-- Assumed global-AdS/CFT state-operator map relation. -/
-theorem state_operator_map_relation
+/-- Assumption-discharge definition for global-AdS/CFT state-operator map relation. -/
+def state_operator_map_relation_via_assumption
     (data : StateOperatorMapData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdSCftStateOperatorMap
       (StateOperatorMapRelation data)) :
-    StateOperatorMapRelation data := by
-  exact h_phys.proof
+    StateOperatorMapRelation data :=
+  h_phys.proof
 
 /-- Global holographic-dictionary data at generating-functional level. -/
 structure AdSCFTDictionaryData (Source : Type*) where
@@ -193,15 +193,15 @@ def AdSCFTDictionaryRelation {Source : Type*}
     (data : AdSCFTDictionaryData Source) : Prop :=
   ∀ source : Source, data.qgPartitionFunctional source = data.cftGeneratingFunctional source
 
-/-- Assumed AdS/CFT generating-functional dictionary relation. -/
-theorem ads_cft_dictionary_relation
+/-- Assumption-discharge definition for AdS/CFT generating-functional dictionary relation. -/
+def ads_cft_dictionary_relation_via_assumption
     {Source : Type*}
     (data : AdSCFTDictionaryData Source)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdSCftDictionary
       (AdSCFTDictionaryRelation data)) :
-    AdSCFTDictionaryRelation data := by
-  exact h_phys.proof
+    AdSCFTDictionaryRelation data :=
+  h_phys.proof
 
 /-- Supergraviton chiral-primary package data in `N=4` SYM. -/
 structure SupergravitonChiralPrimaryData where
@@ -216,14 +216,14 @@ def SupergravitonChiralPrimaryPackage (data : SupergravitonChiralPrimaryData) : 
   data.conformalWeight = (data.n : ℝ) ∧
   data.halfBpsProtected
 
-/-- Assumed supergraviton/chiral-primary correspondence package. -/
-theorem supergraviton_chiral_primary_package
+/-- Assumption-discharge definition for supergraviton/chiral-primary correspondence package. -/
+def supergraviton_chiral_primary_package_via_assumption
     (data : SupergravitonChiralPrimaryData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdSCftSupergravitonChiralPrimaries
       (SupergravitonChiralPrimaryPackage data)) :
-    SupergravitonChiralPrimaryPackage data := by
-  exact h_phys.proof
+    SupergravitonChiralPrimaryPackage data :=
+  h_phys.proof
 
 /-- Massive-string scaling data at large 't Hooft coupling. -/
 structure MassiveStringScalingData where
@@ -238,14 +238,14 @@ def MassiveStringStrongCouplingScaling (data : MassiveStringScalingData) : Prop 
   data.conformalWeight =
     2 * Real.sqrt (data.excitationLevel : ℝ) * Real.sqrt (Real.sqrt data.tHooftCoupling)
 
-/-- Assumed massive-string strong-coupling scaling relation. -/
-theorem massive_string_strong_coupling_scaling
+/-- Assumption-discharge definition for massive-string strong-coupling scaling relation. -/
+def massive_string_strong_coupling_scaling_via_assumption
     (data : MassiveStringScalingData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdSCftMassiveStringScaling
       (MassiveStringStrongCouplingScaling data)) :
-    MassiveStringStrongCouplingScaling data := by
-  exact h_phys.proof
+    MassiveStringStrongCouplingScaling data :=
+  h_phys.proof
 
 /-- Large-spin folded-string twist data. -/
 structure SpinningStringTwistData where
@@ -263,14 +263,14 @@ def SpinningStringLargeSpinTwist (data : SpinningStringTwistData) : Prop :=
     (Real.sqrt data.tHooftCoupling / Real.pi) *
       Real.log (data.spin / Real.sqrt data.tHooftCoupling)
 
-/-- Assumed folded-string large-spin twist relation. -/
-theorem spinning_string_large_spin_twist
+/-- Assumption-discharge definition for folded-string large-spin twist relation. -/
+def spinning_string_large_spin_twist_via_assumption
     (data : SpinningStringTwistData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdSCftSpinningStringTwist
       (SpinningStringLargeSpinTwist data)) :
-    SpinningStringLargeSpinTwist data := by
-  exact h_phys.proof
+    SpinningStringLargeSpinTwist data :=
+  h_phys.proof
 
 /-- Giant-graviton data for BPS relation and operator dual. -/
 structure GiantGravitonData where
@@ -290,14 +290,14 @@ def GiantGravitonDualityPackage (data : GiantGravitonData) : Prop :=
   (data.angularMomentum < (data.rankN : ℝ) →
     data.submaximalGiantMatchesSubdeterminantOperator)
 
-/-- Assumed giant-graviton BPS/dual-operator package. -/
-theorem giant_graviton_duality_package
+/-- Assumption-discharge definition for giant-graviton BPS/dual-operator package. -/
+def giant_graviton_duality_package_via_assumption
     (data : GiantGravitonData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdSCftGiantGravitonDuality
       (GiantGravitonDualityPackage data)) :
-    GiantGravitonDualityPackage data := by
-  exact h_phys.proof
+    GiantGravitonDualityPackage data :=
+  h_phys.proof
 
 /-- Hawking-Page thermodynamic saddle data in AdS5. -/
 structure HawkingPageTransitionData where
@@ -324,14 +324,14 @@ def HawkingPageTransitionPackage (data : HawkingPageTransitionData) : Prop :=
       data.fiveDimGravityCoupling ^ (2 : ℕ)) *
       data.horizonRadius ^ (2 : ℕ) * (data.horizonRadius ^ (2 : ℕ) - 1)
 
-/-- Assumed Hawking-Page transition package for global AdS5 thermodynamics. -/
-theorem hawking_page_transition_package
+/-- Assumption-discharge definition for Hawking-Page transition package for global AdS5 thermodynamics. -/
+def hawking_page_transition_package_via_assumption
     (data : HawkingPageTransitionData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdSCftHawkingPageTransition
       (HawkingPageTransitionPackage data)) :
-    HawkingPageTransitionPackage data := by
-  exact h_phys.proof
+    HawkingPageTransitionPackage data :=
+  h_phys.proof
 
 /-- Strong-coupling thermal free-energy coefficient data for `N=4` SYM. -/
 structure NFourThermalStrongCouplingData where
@@ -341,13 +341,13 @@ structure NFourThermalStrongCouplingData where
 def NFourThermalStrongCouplingLimit (data : NFourThermalStrongCouplingData) : Prop :=
   data.freeEnergyDensityCoefficient = Real.pi ^ (2 : ℕ) / 8
 
-/-- Assumed strong-coupling thermal free-energy coefficient relation. -/
-theorem n_four_thermal_strong_coupling_limit
+/-- Assumption-discharge definition for strong-coupling thermal free-energy coefficient relation. -/
+def n_four_thermal_strong_coupling_limit_via_assumption
     (data : NFourThermalStrongCouplingData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdSCftThermalStrongCoupling
       (NFourThermalStrongCouplingLimit data)) :
-    NFourThermalStrongCouplingLimit data := by
-  exact h_phys.proof
+    NFourThermalStrongCouplingLimit data :=
+  h_phys.proof
 
 end PhysicsLogic.StringTheory

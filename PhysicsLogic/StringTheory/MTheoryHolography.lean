@@ -25,14 +25,14 @@ def M2NearHorizonPackage (data : M2NearHorizonData) : Prop :=
     32 * Real.pi ^ (2 : ℕ) * (data.braneCount : ℝ) ∧
   data.adsRadius = data.curvatureRadius / 2
 
-/-- Assumed M2 near-horizon/AdS4xS7 package. -/
-theorem m2_near_horizon_package
+/-- Assumption-discharge definition for M2 near-horizon/AdS4xS7 package. -/
+def m2_near_horizon_package_via_assumption
     (data : M2NearHorizonData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMTheoryM2NearHorizonPackage
       (M2NearHorizonPackage data)) :
-    M2NearHorizonPackage data := by
-  exact h_phys.proof
+    M2NearHorizonPackage data :=
+  h_phys.proof
 
 /-- Near-horizon package for coincident M5-branes. -/
 structure M5NearHorizonData where
@@ -51,14 +51,14 @@ def M5NearHorizonPackage (data : M5NearHorizonData) : Prop :=
     Real.pi * (data.braneCount : ℝ) ∧
   data.adsRadius = 2 * data.curvatureRadius
 
-/-- Assumed M5 near-horizon/AdS7xS4 package. -/
-theorem m5_near_horizon_package
+/-- Assumption-discharge definition for M5 near-horizon/AdS7xS4 package. -/
+def m5_near_horizon_package_via_assumption
     (data : M5NearHorizonData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMTheoryM5NearHorizonPackage
       (M5NearHorizonPackage data)) :
-    M5NearHorizonPackage data := by
-  exact h_phys.proof
+    M5NearHorizonPackage data :=
+  h_phys.proof
 
 /-- D2/M-theory coupling-map data used in the 3D N=8 SYM decoupling argument. -/
 structure D2GaugeCouplingData where
@@ -80,14 +80,14 @@ def D2GaugeCouplingRelation (data : D2GaugeCouplingData) : Prop :=
   data.yangMillsCouplingSq =
     (data.planckMass * Real.sqrt data.planckMass) * data.mTheoryCircleRadius
 
-/-- Assumed D2/M-theory relation for the 3D N=8 SYM coupling. -/
-theorem d2_gauge_coupling_relation
+/-- Assumption-discharge definition for D2/M-theory relation for the 3D N=8 SYM coupling. -/
+def d2_gauge_coupling_relation_via_assumption
     (data : D2GaugeCouplingData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMTheoryD2GaugeCouplingRelation
       (D2GaugeCouplingRelation data)) :
-    D2GaugeCouplingRelation data := by
-  exact h_phys.proof
+    D2GaugeCouplingRelation data :=
+  h_phys.proof
 
 /-- Minimal infrared fixed-point package for 3D N=8 SYM. -/
 structure N8SymIrFixedPointData where
@@ -104,14 +104,14 @@ def N8SymIrFixedPointPackage (data : N8SymIrFixedPointData) : Prop :=
   data.irRSymmetryEnhancedToSo8 ∧
   data.hasOsp84SuperconformalAlgebra
 
-/-- Assumed 3D N=8 SYM infrared superconformal package. -/
-theorem n8_sym_ir_fixed_point_package
+/-- Assumption-discharge definition for 3D N=8 SYM infrared superconformal package. -/
+def n8_sym_ir_fixed_point_package_via_assumption
     (data : N8SymIrFixedPointData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMTheoryN8SymIrFixedPointPackage
       (N8SymIrFixedPointPackage data)) :
-    N8SymIrFixedPointPackage data := by
-  exact h_phys.proof
+    N8SymIrFixedPointPackage data :=
+  h_phys.proof
 
 /-- Coulomb-branch quotient data for the `SU(2)` N=8 SYM effective theory. -/
 structure N8SymCoulombBranchSU2Data (VacuumPoint : Type*) where
@@ -128,15 +128,15 @@ def N8SymCoulombBranchSU2Package {VacuumPoint : Type*}
   data.moduliSpaceMatchesS1R7Quotient ∧
   ∀ x : VacuumPoint, data.z2Action (data.z2Action x) = x
 
-/-- Assumed Coulomb-branch package for 3D N=8 SYM at rank 2. -/
-theorem n8_sym_coulomb_branch_su2_package
+/-- Assumption-discharge definition for Coulomb-branch package for 3D N=8 SYM at rank 2. -/
+def n8_sym_coulomb_branch_su2_package_via_assumption
     {VacuumPoint : Type*}
     (data : N8SymCoulombBranchSU2Data VacuumPoint)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMTheoryN8SymCoulombBranchSU2
       (N8SymCoulombBranchSU2Package data)) :
-    N8SymCoulombBranchSU2Package data := by
-  exact h_phys.proof
+    N8SymCoulombBranchSU2Package data :=
+  h_phys.proof
 
 /-- Coulomb-branch package for `U(N)` 3D N=8 SYM. -/
 structure N8SymCoulombBranchUNData where
@@ -147,14 +147,14 @@ def N8SymCoulombBranchUNPackage (data : N8SymCoulombBranchUNData) : Prop :=
   data.rankN > 0 ∧
   data.moduliSpaceMatchesS1R7SymmetricQuotient
 
-/-- Assumed general-rank Coulomb-branch package for 3D N=8 SYM. -/
-theorem n8_sym_coulomb_branch_u_n_package
+/-- Assumption-discharge definition for general-rank Coulomb-branch package for 3D N=8 SYM. -/
+def n8_sym_coulomb_branch_u_n_package_via_assumption
     (data : N8SymCoulombBranchUNData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMTheoryN8SymCoulombBranchUN
       (N8SymCoulombBranchUNPackage data)) :
-    N8SymCoulombBranchUNPackage data := by
-  exact h_phys.proof
+    N8SymCoulombBranchUNPackage data :=
+  h_phys.proof
 
 /-- ABJM Chern-Simons level-quantization data. -/
 structure ABJMLevelQuantizationData where
@@ -166,14 +166,14 @@ structure ABJMLevelQuantizationData where
 def ABJMLevelQuantizationPackage (data : ABJMLevelQuantizationData) : Prop :=
   ∀ n : ℤ, data.gaugeVariationShift n = 2 * Real.pi * (data.level : ℝ) * (n : ℝ)
 
-/-- Assumed ABJM Chern-Simons level quantization package. -/
-theorem abjm_level_quantization_package
+/-- Assumption-discharge definition for ABJM Chern-Simons level quantization package. -/
+def abjm_level_quantization_package_via_assumption
     (data : ABJMLevelQuantizationData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMTheoryAbjmLevelQuantization
       (ABJMLevelQuantizationPackage data)) :
-    ABJMLevelQuantizationPackage data := by
-  exact h_phys.proof
+    ABJMLevelQuantizationPackage data :=
+  h_phys.proof
 
 /-- ABJM/M-theory holographic-map data. -/
 structure ABJMHolographicMapData where
@@ -202,14 +202,14 @@ def ABJMHolographicMapPackage (data : ABJMHolographicMapData) : Prop :=
   data.stringCoupling * data.stringLength = data.curvatureRadius / (data.levelK : ℝ) ∧
   data.stringCoupling * data.stringLength ^ (3 : ℕ) * data.planckMass ^ (3 : ℕ) = 1
 
-/-- Assumed ABJM/M-theory holographic-map package. -/
-theorem abjm_holographic_map_package
+/-- Assumption-discharge definition for ABJM/M-theory holographic-map package. -/
+def abjm_holographic_map_package_via_assumption
     (data : ABJMHolographicMapData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMTheoryAbjmAdS4OrbifoldDuality
       (ABJMHolographicMapPackage data)) :
-    ABJMHolographicMapPackage data := by
-  exact h_phys.proof
+    ABJMHolographicMapPackage data :=
+  h_phys.proof
 
 /-- ABJM moduli-space package data. -/
 structure ABJMVacuumModuliData where
@@ -223,14 +223,14 @@ def ABJMVacuumModuliPackage (data : ABJMVacuumModuliData) : Prop :=
   data.levelK > 0 ∧
   data.moduliSpaceMatchesC4ZkSymmetricQuotient
 
-/-- Assumed ABJM vacuum moduli-space package. -/
-theorem abjm_vacuum_moduli_package
+/-- Assumption-discharge definition for ABJM vacuum moduli-space package. -/
+def abjm_vacuum_moduli_package_via_assumption
     (data : ABJMVacuumModuliData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMTheoryAbjmVacuumModuliSpace
       (ABJMVacuumModuliPackage data)) :
-    ABJMVacuumModuliPackage data := by
-  exact h_phys.proof
+    ABJMVacuumModuliPackage data :=
+  h_phys.proof
 
 /-- ABJM supersymmetry-enhancement data for low levels `k=1,2`. -/
 structure ABJMKOneTwoEnhancementData where
@@ -247,14 +247,14 @@ def ABJMKOneTwoEnhancementPackage (data : ABJMKOneTwoEnhancementData) : Prop :=
   ((data.levelK = 1 ∨ data.levelK = 2) →
     data.lowLevelEnhancedToOsp84)
 
-/-- Assumed ABJM `k=1,2` supersymmetry-enhancement package. -/
-theorem abjm_k_one_two_enhancement_package
+/-- Assumption-discharge definition for ABJM `k=1,2` supersymmetry-enhancement package. -/
+def abjm_k_one_two_enhancement_package_via_assumption
     (data : ABJMKOneTwoEnhancementData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMTheoryAbjmKOneTwoEnhancement
       (ABJMKOneTwoEnhancementPackage data)) :
-    ABJMKOneTwoEnhancementPackage data := by
-  exact h_phys.proof
+    ABJMKOneTwoEnhancementPackage data :=
+  h_phys.proof
 
 /-- 6D `(0,2)` superconformal representation data. -/
 structure SixDZeroTwoSuperconformalData where
@@ -277,14 +277,14 @@ def SixDZeroTwoSuperconformalPackage (data : SixDZeroTwoSuperconformalData) : Pr
   data.hasKkMultipletFamilyD0kForKGeTwo ∧
   ∀ k : ℕ, k ≥ 2 → data.primaryScalingDimension k = 2 * (k : ℝ)
 
-/-- Assumed 6D `(0,2)` superconformal/multiplet package. -/
-theorem six_d_zero_two_superconformal_package
+/-- Assumption-discharge definition for 6D `(0,2)` superconformal/multiplet package. -/
+def six_d_zero_two_superconformal_package_via_assumption
     (data : SixDZeroTwoSuperconformalData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMTheorySixD02SuperconformalMultiplets
       (SixDZeroTwoSuperconformalPackage data)) :
-    SixDZeroTwoSuperconformalPackage data := by
-  exact h_phys.proof
+    SixDZeroTwoSuperconformalPackage data :=
+  h_phys.proof
 
 /-- In the 6D `(0,2)` multiplet package, the stress-tensor primary has scaling
 dimension `Delta=4`, derived from the `D[0,k]` law at `k=2`. -/
@@ -313,14 +313,14 @@ def SixDZeroTwoToFiveDPackage (data : SixDZeroTwoToFiveDData) : Prop :=
       (4 * Real.pi ^ (2 : ℕ) * (n : ℝ)) / data.yangMillsCouplingSq ∧
     (data.instantonMass n).value = (n : ℝ) / data.compactificationRadius
 
-/-- Assumed 6D `(0,2)` circle-compactification package to 5D maximal SYM. -/
-theorem six_d_zero_two_to_five_d_package
+/-- Assumption-discharge definition for 6D `(0,2)` circle-compactification package to 5D maximal SYM. -/
+def six_d_zero_two_to_five_d_package_via_assumption
     (data : SixDZeroTwoToFiveDData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMTheorySixD02ToFiveDCompactification
       (SixDZeroTwoToFiveDPackage data)) :
-    SixDZeroTwoToFiveDPackage data := by
-  exact h_phys.proof
+    SixDZeroTwoToFiveDPackage data :=
+  h_phys.proof
 
 /-- Moduli-space package for the interacting `A_(N-1)` sector of the 6D `(0,2)` theory. -/
 structure SixDZeroTwoVacuumModuliData where
@@ -334,13 +334,13 @@ def SixDZeroTwoVacuumModuliPackage (data : SixDZeroTwoVacuumModuliData) : Prop :
   data.effectiveTensorMultipletCount = data.rankN - 1 ∧
   data.moduliSpaceMatchesCenterOfMassQuotient
 
-/-- Assumed 6D `(0,2)` vacuum-moduli package. -/
-theorem six_d_zero_two_vacuum_moduli_package
+/-- Assumption-discharge definition for 6D `(0,2)` vacuum-moduli package. -/
+def six_d_zero_two_vacuum_moduli_package_via_assumption
     (data : SixDZeroTwoVacuumModuliData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMTheorySixD02VacuumModuli
       (SixDZeroTwoVacuumModuliPackage data)) :
-    SixDZeroTwoVacuumModuliPackage data := by
-  exact h_phys.proof
+    SixDZeroTwoVacuumModuliPackage data :=
+  h_phys.proof
 
 end PhysicsLogic.StringTheory

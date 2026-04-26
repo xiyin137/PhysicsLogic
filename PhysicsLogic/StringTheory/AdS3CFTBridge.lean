@@ -24,7 +24,7 @@ def D1D5ConformalGeometryBridgePackage
   data.stringData.gcdCharge = data.qftData.gcdCharge /\
   data.stringData.invariantK = data.qftData.invariantK
 
-/-- Assumed bridge package for D1-D5 conformal-manifold geometry data. -/
+/-- Assumption-discharge definition for bridge package for D1-D5 conformal-manifold geometry data. -/
 theorem d1_d5_conformal_geometry_bridge_package
     (data : D1D5ConformalGeometryBridgeData)
     (h_string : PhysicsAssumption
@@ -40,11 +40,11 @@ theorem d1_d5_conformal_geometry_bridge_package
     (h_k : data.stringData.invariantK = data.qftData.invariantK) :
     D1D5ConformalGeometryBridgePackage data := by
   have h_string_pkg : D1D5ConformalManifoldPackage data.stringData :=
-    d1_d5_conformal_manifold_package data.stringData h_string
+    d1_d5_conformal_manifold_package_via_assumption data.stringData h_string
   have h_qft_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.D1D5ConformalManifoldGeometryPackage
         data.qftData :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.d1_d5_conformal_manifold_geometry_package
+    PhysicsLogic.QFT.CFT.TwoDimensional.d1_d5_conformal_manifold_geometry_package_via_assumption
       data.qftData h_qft
   exact ⟨h_string_pkg, h_qft_pkg, h_q1, h_q5, h_gcd, h_k⟩
 
@@ -67,7 +67,7 @@ def D1D5AttractorBridgePackage
   data.stringData.tau = data.qftData.tau /\
   data.stringData.tauTilde = data.qftData.tauTilde
 
-/-- Assumed bridge package for D1-D5 attractor/U-duality data. -/
+/-- Assumption-discharge definition for bridge package for D1-D5 attractor/U-duality data. -/
 theorem d1_d5_attractor_bridge_package
     (data : D1D5AttractorBridgeData)
     (h_string : PhysicsAssumption
@@ -85,11 +85,11 @@ theorem d1_d5_attractor_bridge_package
     (h_tau_tilde : data.stringData.tauTilde = data.qftData.tauTilde) :
     D1D5AttractorBridgePackage data := by
   have h_string_pkg : D1D5ConformalManifoldPackage data.stringData :=
-    d1_d5_conformal_manifold_package data.stringData h_string
+    d1_d5_conformal_manifold_package_via_assumption data.stringData h_string
   have h_qft_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.D1D5AttractorTauGamma0Package
         data.qftData :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.d1_d5_attractor_tau_gamma0_package
+    PhysicsLogic.QFT.CFT.TwoDimensional.d1_d5_attractor_tau_gamma0_package_via_assumption
       data.qftData h_qft
   exact ⟨h_string_pkg, h_qft_pkg, h_q1, h_q5, h_gcd, h_level, h_tau, h_tau_tilde⟩
 
@@ -111,7 +111,7 @@ def D1D5SymmetricOrbifoldBridgePackage
   data.qftData.singularLocusReTau = 0 /\
   data.qftData.symmetricOrbifoldReTau = (1 / 2 : ℝ)
 
-/-- Assumed bridge package for symmetric-product-orbifold data. -/
+/-- Assumption-discharge definition for bridge package for symmetric-product-orbifold data. -/
 theorem d1_d5_symmetric_orbifold_bridge_package
     (data : D1D5SymmetricOrbifoldBridgeData)
     (h_string : PhysicsAssumption
@@ -125,11 +125,11 @@ theorem d1_d5_symmetric_orbifold_bridge_package
     (h_q5 : data.stringData.q5 = data.qftData.q5) :
     D1D5SymmetricOrbifoldBridgePackage data := by
   have h_string_pkg : D1D5SymmetricOrbifoldPackage data.stringData :=
-    d1_d5_symmetric_orbifold_package data.stringData h_string
+    d1_d5_symmetric_orbifold_package_via_assumption data.stringData h_string
   have h_qft_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.D1D5SymmetricProductOrbifoldLocusPackage
         data.qftData :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.d1_d5_symmetric_product_orbifold_locus_package
+    PhysicsLogic.QFT.CFT.TwoDimensional.d1_d5_symmetric_product_orbifold_locus_package_via_assumption
       data.qftData h_qft
   have h_string_pkg_full : D1D5SymmetricOrbifoldPackage data.stringData := h_string_pkg
   have h_qft_pkg_full :
@@ -155,7 +155,7 @@ def AdS3BosonicWzwBridgePackage
   data.stringData.radius = data.qftData.radius /\
   data.stringData.alphaPrime = data.qftData.alphaPrime
 
-/-- Assumed bridge package for bosonic AdS3 WZW level/radius data. -/
+/-- Assumption-discharge definition for bridge package for bosonic AdS3 WZW level/radius data. -/
 theorem ads3_bosonic_wzw_bridge_package
     (data : AdS3BosonicWzwBridgeData)
     (h_string : PhysicsAssumption
@@ -169,7 +169,7 @@ theorem ads3_bosonic_wzw_bridge_package
     (h_alpha : data.stringData.alphaPrime = data.qftData.alphaPrime) :
     AdS3BosonicWzwBridgePackage data := by
   have h_string_pkg : AdS3BosonicWZWLevelRadiusRelation data.stringData :=
-    ads3_bosonic_wzw_level_radius_relation data.stringData h_string
+    ads3_bosonic_wzw_level_radius_relation_via_assumption data.stringData h_string
   have h_qft_pkg : PhysicsLogic.QFT.CFT.TwoDimensional.AdS3Sl2BosonicWzwLevelRadiusRelation data.qftData :=
     PhysicsLogic.QFT.CFT.TwoDimensional.ads3_sl2_bosonic_wzw_level_radius_relation_via_assumption data.qftData h_qft
   exact ⟨h_string_pkg, h_qft_pkg, h_level, h_radius, h_alpha⟩
@@ -219,7 +219,7 @@ def AdS3SpectralMassShellOperatorBridgePackage
   data.stringMassShell.flowW = data.qftMassShell.flowW /\
   data.stringMassShell.j0Three = data.qftMassShell.j0Three
 
-/-- Assumed bridge package for AdS3 spectral-flow and mass-shell data. -/
+/-- Assumption-discharge definition for bridge package for AdS3 spectral-flow and mass-shell data. -/
 theorem ads3_spectral_mass_shell_bridge_package
     (data : AdS3SpectralMassShellBridgeData)
     (h_string_spectral : PhysicsAssumption
@@ -241,9 +241,9 @@ theorem ads3_spectral_mass_shell_bridge_package
     (h_j0 : data.stringMassShell.j0Three = data.qftMassShell.j0Three) :
     AdS3SpectralMassShellBridgePackage data := by
   have h_string_spectral_pkg : AdS3BosonicSpectralFlowPackage data.stringSpectral :=
-    ads3_bosonic_spectral_flow_package data.stringSpectral h_string_spectral
+    ads3_bosonic_spectral_flow_package_via_assumption data.stringSpectral h_string_spectral
   have h_string_mass_pkg : AdS3BosonicMassShellPackage data.stringMassShell :=
-    ads3_bosonic_mass_shell_package data.stringMassShell h_string_mass
+    ads3_bosonic_mass_shell_package_via_assumption data.stringMassShell h_string_mass
   have h_qft_spectral_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3Sl2SpectralFlowAutomorphism data.qftSpectral :=
     PhysicsLogic.QFT.CFT.TwoDimensional.ads3_sl2_spectral_flow_automorphism_via_assumption data.qftSpectral h_qft_spectral
@@ -253,7 +253,7 @@ theorem ads3_spectral_mass_shell_bridge_package
   exact ⟨h_string_spectral_pkg, h_string_mass_pkg, h_qft_spectral_pkg, h_qft_mass_pkg,
     h_k_spectral, h_k_mass, h_w_spectral, h_w_mass, h_j0⟩
 
-/-- Assumed operator-level bridge package for AdS3 spectral-flow and mass-shell data. -/
+/-- Assumption-discharge definition for operator-level bridge package for AdS3 spectral-flow and mass-shell data. -/
 theorem ads3_spectral_mass_shell_operator_bridge_package
     {H : Type*} [AddCommGroup H] [Module ℂ H]
     (data : AdS3SpectralMassShellOperatorBridgeData H)
@@ -276,9 +276,9 @@ theorem ads3_spectral_mass_shell_operator_bridge_package
     (h_j0 : data.stringMassShell.j0Three = data.qftMassShell.j0Three) :
     AdS3SpectralMassShellOperatorBridgePackage data := by
   have h_string_spectral_pkg : AdS3BosonicSpectralFlowOperatorPackage data.stringSpectral :=
-    ads3_bosonic_spectral_flow_operator_package data.stringSpectral h_string_spectral
+    ads3_bosonic_spectral_flow_operator_package_via_assumption data.stringSpectral h_string_spectral
   have h_string_mass_pkg : AdS3BosonicMassShellPackage data.stringMassShell :=
-    ads3_bosonic_mass_shell_package data.stringMassShell h_string_mass
+    ads3_bosonic_mass_shell_package_via_assumption data.stringMassShell h_string_mass
   have h_qft_spectral_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3Sl2SpectralFlowOperatorAutomorphism data.qftSpectral :=
     PhysicsLogic.QFT.CFT.TwoDimensional.ads3_sl2_spectral_flow_operator_automorphism_via_assumption
@@ -305,7 +305,7 @@ def AdS3NsnsWorldsheetBridgePackage
   data.stringData.alphaPrime = data.qftData.alphaPrime /\
   data.stringData.matterCentralCharge = data.qftData.totalMatterCentralCharge
 
-/-- Assumed bridge package for purely `(NS,NS)` AdS3 worldsheet data. -/
+/-- Assumption-discharge definition for bridge package for purely `(NS,NS)` AdS3 worldsheet data. -/
 theorem ads3_nsns_worldsheet_bridge_package
     (data : AdS3NsnsWorldsheetBridgeData)
     (h_string : PhysicsAssumption
@@ -320,7 +320,7 @@ theorem ads3_nsns_worldsheet_bridge_package
     (h_c : data.stringData.matterCentralCharge = data.qftData.totalMatterCentralCharge) :
     AdS3NsnsWorldsheetBridgePackage data := by
   have h_string_pkg : AdS3NSNSSuperstringBackgroundPackage data.stringData :=
-    ads3_nsns_superstring_background_package data.stringData h_string
+    ads3_nsns_superstring_background_package_via_assumption data.stringData h_string
   have h_qft_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3NsnsWorldsheetMatterScftPackage data.qftData :=
     PhysicsLogic.QFT.CFT.TwoDimensional.ads3_nsns_worldsheet_matter_scft_package_via_assumption data.qftData h_qft
@@ -347,7 +347,7 @@ def AdS3NsnsGsoBridgePackage
   data.stringData.matterCentralCharge = data.qftMatterData.totalMatterCentralCharge /\
   data.qftGsoData.supersymmetryCurrentCount = 16
 
-/-- Assumed bridge package for `(NS,NS)` AdS3 worldsheet and spin-field/GSO constraints. -/
+/-- Assumption-discharge definition for bridge package for `(NS,NS)` AdS3 worldsheet and spin-field/GSO constraints. -/
 theorem ads3_nsns_gso_bridge_package
     (data : AdS3NsnsGsoBridgeData)
     (h_string : PhysicsAssumption
@@ -367,7 +367,7 @@ theorem ads3_nsns_gso_bridge_package
     (h_c : data.stringData.matterCentralCharge = data.qftMatterData.totalMatterCentralCharge) :
     AdS3NsnsGsoBridgePackage data := by
   have h_string_pkg : AdS3NSNSSuperstringBackgroundPackage data.stringData :=
-    ads3_nsns_superstring_background_package data.stringData h_string
+    ads3_nsns_superstring_background_package_via_assumption data.stringData h_string
   have h_qft_matter_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3NsnsWorldsheetMatterScftPackage data.qftMatterData :=
     PhysicsLogic.QFT.CFT.TwoDimensional.ads3_nsns_worldsheet_matter_scft_package_via_assumption data.qftMatterData h_qft_matter
@@ -437,7 +437,7 @@ def AdS3NsnsMassShellOperatorBridgePackage
   data.stringMassShell.suSpin = data.qftMassShell.suSpin /\
   data.stringMassShell.j0Three = data.qftMassShell.j0Three
 
-/-- Assumed bridge package for `(NS,NS)` AdS3 supersymmetric spectral-flow/mass-shell data. -/
+/-- Assumption-discharge definition for bridge package for `(NS,NS)` AdS3 supersymmetric spectral-flow/mass-shell data. -/
 theorem ads3_nsns_mass_shell_bridge_package
     (data : AdS3NsnsMassShellBridgeData)
     (h_string_mass : PhysicsAssumption
@@ -462,7 +462,7 @@ theorem ads3_nsns_mass_shell_bridge_package
     (h_j0 : data.stringMassShell.j0Three = data.qftMassShell.j0Three) :
     AdS3NsnsMassShellBridgePackage data := by
   have h_string_mass_pkg : AdS3NSNSSuperstringMassShellPackage data.stringMassShell :=
-    ads3_nsns_superstring_mass_shell_package data.stringMassShell h_string_mass
+    ads3_nsns_superstring_mass_shell_package_via_assumption data.stringMassShell h_string_mass
   have h_qft_spectral_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3NsnsSl2SpectralFlowAutomorphism data.qftSpectral :=
     PhysicsLogic.QFT.CFT.TwoDimensional.ads3_nsns_sl2_spectral_flow_automorphism_via_assumption
@@ -474,7 +474,7 @@ theorem ads3_nsns_mass_shell_bridge_package
   exact ⟨h_string_mass_pkg, h_qft_spectral_pkg, h_qft_mass_pkg, h_k_mass, h_k_spectral,
     h_w_mass, h_w_spectral, h_j, h_m, h_n, h_nsu, h_hint, h_jprime, h_j0⟩
 
-/-- Assumed operator-level bridge package for `(NS,NS)` AdS3 supersymmetric
+/-- Assumption-discharge definition for operator-level bridge package for `(NS,NS)` AdS3 supersymmetric
 spectral-flow/mass-shell data. -/
 theorem ads3_nsns_mass_shell_operator_bridge_package
     {H : Type*} [AddCommGroup H] [Module ℂ H]
@@ -501,7 +501,7 @@ theorem ads3_nsns_mass_shell_operator_bridge_package
     (h_j0 : data.stringMassShell.j0Three = data.qftMassShell.j0Three) :
     AdS3NsnsMassShellOperatorBridgePackage data := by
   have h_string_mass_pkg : AdS3NSNSSuperstringMassShellPackage data.stringMassShell :=
-    ads3_nsns_superstring_mass_shell_package data.stringMassShell h_string_mass
+    ads3_nsns_superstring_mass_shell_package_via_assumption data.stringMassShell h_string_mass
   have h_qft_spectral_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3NsnsSl2SpectralFlowOperatorAutomorphism data.qftSpectral :=
     PhysicsLogic.QFT.CFT.TwoDimensional.ads3_nsns_sl2_spectral_flow_operator_automorphism_via_assumption
@@ -540,7 +540,7 @@ def AdS3MixedFluxBridgePackage
   data.stringPulsating.mu = data.qftPulsating.mu /\
   data.stringPulsating.delta = data.qftPulsating.delta
 
-/-- Assumed bridge package for AdS3 mixed-flux worldsheet and pulsating-spectrum data. -/
+/-- Assumption-discharge definition for bridge package for AdS3 mixed-flux worldsheet and pulsating-spectrum data. -/
 theorem ads3_mixed_flux_bridge_package
     (data : AdS3MixedFluxBridgeData)
     (h_string_flux : PhysicsAssumption
@@ -567,9 +567,9 @@ theorem ads3_mixed_flux_bridge_package
     (h_delta : data.stringPulsating.delta = data.qftPulsating.delta) :
     AdS3MixedFluxBridgePackage data := by
   have h_string_flux_pkg : AdS3MixedFluxPackage data.stringFlux :=
-    ads3_mixed_flux_package data.stringFlux h_string_flux
+    ads3_mixed_flux_package_via_assumption data.stringFlux h_string_flux
   have h_string_pulsating_pkg : AdS3MixedFluxPulsatingPackage data.stringPulsating :=
-    ads3_mixed_flux_pulsating_package data.stringPulsating h_string_pulsating
+    ads3_mixed_flux_pulsating_package_via_assumption data.stringPulsating h_string_pulsating
   have h_qft_flux_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3MixedFluxWorldsheetDeformationPackage data.qftFlux :=
     PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_worldsheet_deformation_package_via_assumption
@@ -600,7 +600,7 @@ def AdS3MixedFluxMuKDefinitionBridgePackage
   data.stringMuK.mu = data.qftMuK.mu /\
   data.stringMuK.levelK = data.qftMuK.levelK
 
-/-- Assumed bridge package for mixed-flux `mu`/`k` definition data. -/
+/-- Assumption-discharge definition for bridge package for mixed-flux `mu`/`k` definition data. -/
 theorem ads3_mixed_flux_mu_k_definition_bridge_package
     (data : AdS3MixedFluxMuKDefinitionBridgeData)
     (h_string : PhysicsAssumption
@@ -617,7 +617,7 @@ theorem ads3_mixed_flux_mu_k_definition_bridge_package
     (h_k : data.stringMuK.levelK = data.qftMuK.levelK) :
     AdS3MixedFluxMuKDefinitionBridgePackage data := by
   have h_string_pkg : AdS3MixedFluxMuKDefinitionPackage data.stringMuK :=
-    ads3_mixed_flux_mu_k_definition_package data.stringMuK h_string
+    ads3_mixed_flux_mu_k_definition_package_via_assumption data.stringMuK h_string
   have h_qft_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3MixedFluxMuKDefinitionCftPackage
         data.qftMuK :=
@@ -646,10 +646,10 @@ def AdS3MixedFluxPulsatingTurningPointBridgePackage
   data.stringTurningPoint.turningPointScalingDimension = data.qftTurningPoint.turningPointScalingDimension /\
   data.stringTurningPoint.radialVelocityAtTurningPoint =
     data.qftTurningPoint.radialVelocityAtTurningPoint /\
-  data.stringTurningPoint.maximalRadiusIsTurningPoint =
+  PhysicsLogic.SourceClaimAlignment data.stringTurningPoint.maximalRadiusIsTurningPoint
     data.qftTurningPoint.maximalRadiusIsTurningPoint
 
-/-- Assumed bridge package for mixed-flux pulsating turning-point data. -/
+/-- Assumption-discharge definition for bridge package for mixed-flux pulsating turning-point data. -/
 theorem ads3_mixed_flux_pulsating_turning_point_bridge_package
     (data : AdS3MixedFluxPulsatingTurningPointBridgeData)
     (h_string : PhysicsAssumption
@@ -668,12 +668,12 @@ theorem ads3_mixed_flux_pulsating_turning_point_bridge_package
       data.stringTurningPoint.radialVelocityAtTurningPoint =
         data.qftTurningPoint.radialVelocityAtTurningPoint)
     (h_turning :
-      data.stringTurningPoint.maximalRadiusIsTurningPoint =
+      PhysicsLogic.SourceClaimAlignment data.stringTurningPoint.maximalRadiusIsTurningPoint
         data.qftTurningPoint.maximalRadiusIsTurningPoint) :
     AdS3MixedFluxPulsatingTurningPointBridgePackage data := by
   have h_string_pkg :
       AdS3MixedFluxPulsatingTurningPointPackage data.stringTurningPoint :=
-    ads3_mixed_flux_pulsating_turning_point_package data.stringTurningPoint h_string
+    ads3_mixed_flux_pulsating_turning_point_package_via_assumption data.stringTurningPoint h_string
   have h_qft_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3MixedFluxPulsatingTurningPointCftPackage
         data.qftTurningPoint :=
@@ -700,11 +700,11 @@ def AdS3MixedFluxPulsatingIntegralQuantizationBridgePackage
   data.stringIntegral.excitationNumber = data.qftIntegral.excitationNumber /\
   data.stringIntegral.maximalRadius = data.qftIntegral.maximalRadius /\
   data.stringIntegral.bohrSommerfeldPeriod = data.qftIntegral.bohrSommerfeldPeriod /\
-  data.stringIntegral.bohrSommerfeldPeriodRepresentsTwoPi =
+  PhysicsLogic.SourceClaimAlignment data.stringIntegral.bohrSommerfeldPeriodRepresentsTwoPi
     data.qftIntegral.bohrSommerfeldPeriodRepresentsTwoPi /\
   data.stringIntegral.bohrSommerfeldIntegral = data.qftIntegral.bohrSommerfeldIntegral
 
-/-- Assumed bridge package for mixed-flux pulsating integral-quantization data. -/
+/-- Assumption-discharge definition for bridge package for mixed-flux pulsating integral-quantization data. -/
 theorem ads3_mixed_flux_pulsating_integral_quantization_bridge_package
     (data : AdS3MixedFluxPulsatingIntegralQuantizationBridgeData)
     (h_string : PhysicsAssumption
@@ -720,13 +720,13 @@ theorem ads3_mixed_flux_pulsating_integral_quantization_bridge_package
     (h_r0 : data.stringIntegral.maximalRadius = data.qftIntegral.maximalRadius)
     (h_period : data.stringIntegral.bohrSommerfeldPeriod = data.qftIntegral.bohrSommerfeldPeriod)
     (h_period_two_pi :
-      data.stringIntegral.bohrSommerfeldPeriodRepresentsTwoPi =
+      PhysicsLogic.SourceClaimAlignment data.stringIntegral.bohrSommerfeldPeriodRepresentsTwoPi
         data.qftIntegral.bohrSommerfeldPeriodRepresentsTwoPi)
     (h_integral :
       data.stringIntegral.bohrSommerfeldIntegral = data.qftIntegral.bohrSommerfeldIntegral) :
     AdS3MixedFluxPulsatingIntegralQuantizationBridgePackage data := by
   have h_string_pkg : AdS3MixedFluxPulsatingIntegralQuantizationPackage data.stringIntegral :=
-    ads3_mixed_flux_pulsating_integral_quantization_package data.stringIntegral h_string
+    ads3_mixed_flux_pulsating_integral_quantization_package_via_assumption data.stringIntegral h_string
   have h_qft_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3MixedFluxPulsatingIntegralQuantizationCftPackage
         data.qftIntegral :=
@@ -754,7 +754,7 @@ def AdS3MixedFluxPulsatingBohrSommerfeldBridgePackage
     { stringIntegral := data.stringBohr.integral
       qftIntegral := data.qftBohr.integral }
 
-/-- Assumed bridge package for mixed-flux pulsating Bohr-Sommerfeld data. -/
+/-- Assumption-discharge definition for bridge package for mixed-flux pulsating Bohr-Sommerfeld data. -/
 theorem ads3_mixed_flux_pulsating_bohr_sommerfeld_bridge_package
     (data : AdS3MixedFluxPulsatingBohrSommerfeldBridgeData)
     (h_string : PhysicsAssumption
@@ -778,7 +778,7 @@ theorem ads3_mixed_flux_pulsating_bohr_sommerfeld_bridge_package
       data.stringBohr.turningPoint.radialVelocityAtTurningPoint =
         data.qftBohr.turningPoint.radialVelocityAtTurningPoint)
     (h_turn_flag :
-      data.stringBohr.turningPoint.maximalRadiusIsTurningPoint =
+      PhysicsLogic.SourceClaimAlignment data.stringBohr.turningPoint.maximalRadiusIsTurningPoint
         data.qftBohr.turningPoint.maximalRadiusIsTurningPoint)
     (h_int_alpha :
       data.stringBohr.integral.alphaPrime = data.qftBohr.integral.alphaPrime)
@@ -791,13 +791,13 @@ theorem ads3_mixed_flux_pulsating_bohr_sommerfeld_bridge_package
     (h_int_period :
       data.stringBohr.integral.bohrSommerfeldPeriod = data.qftBohr.integral.bohrSommerfeldPeriod)
     (h_int_period_flag :
-      data.stringBohr.integral.bohrSommerfeldPeriodRepresentsTwoPi =
+      PhysicsLogic.SourceClaimAlignment data.stringBohr.integral.bohrSommerfeldPeriodRepresentsTwoPi
         data.qftBohr.integral.bohrSommerfeldPeriodRepresentsTwoPi)
     (h_int_integral :
       data.stringBohr.integral.bohrSommerfeldIntegral = data.qftBohr.integral.bohrSommerfeldIntegral) :
     AdS3MixedFluxPulsatingBohrSommerfeldBridgePackage data := by
   have h_string_pkg : AdS3MixedFluxPulsatingBohrSommerfeldPackage data.stringBohr :=
-    ads3_mixed_flux_pulsating_bohr_sommerfeld_package data.stringBohr h_string
+    ads3_mixed_flux_pulsating_bohr_sommerfeld_package_via_assumption data.stringBohr h_string
   have h_qft_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3MixedFluxPulsatingBohrSommerfeldCftPackage
         data.qftBohr :=
@@ -894,7 +894,7 @@ def AdS3MixedFluxPulsatingThresholdBridgePackage
   data.stringThreshold.nsnsLongStringThresholdDimension =
     data.qftThreshold.nsnsLongStringThresholdDimension
 
-/-- Assumed bridge package for mixed-flux pulsating-threshold data. -/
+/-- Assumption-discharge definition for bridge package for mixed-flux pulsating-threshold data. -/
 theorem ads3_mixed_flux_pulsating_threshold_bridge_package
     (data : AdS3MixedFluxPulsatingThresholdBridgeData)
     (h_string : PhysicsAssumption
@@ -919,7 +919,7 @@ theorem ads3_mixed_flux_pulsating_threshold_bridge_package
     AdS3MixedFluxPulsatingThresholdBridgePackage data := by
   have h_string_pkg :
       AdS3MixedFluxPulsatingThresholdPackage data.stringThreshold :=
-    ads3_mixed_flux_pulsating_threshold_package data.stringThreshold h_string
+    ads3_mixed_flux_pulsating_threshold_package_via_assumption data.stringThreshold h_string
   have h_qft_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3MixedFluxPulsatingThresholdCftPackage
         data.qftThreshold :=
@@ -941,15 +941,18 @@ def AdS3MixedFluxLongStringTransitionBridgePackage
   PhysicsLogic.QFT.CFT.TwoDimensional.AdS3MixedFluxWorldsheetDeformationPackage data.qftFlux /\
   data.stringTransition.nsFluxK5 = data.qftFlux.nsFluxK5 /\
   data.stringTransition.mu = data.qftFlux.mu /\
-  data.stringTransition.longStringContinuumPresent = data.qftFlux.longStringContinuumPresent /\
-  data.stringTransition.longStringSpectrumDiscrete = data.qftFlux.longStringSpectrumDiscrete /\
-  data.stringTransition.shortLongDistinctionSharp = data.qftFlux.shortLongDistinctionSharp /\
-  data.stringTransition.longStringsReachBoundaryAtFiniteEnergy =
+  PhysicsLogic.SourceClaimAlignment data.stringTransition.longStringContinuumPresent
+    data.qftFlux.longStringContinuumPresent /\
+  PhysicsLogic.SourceClaimAlignment data.stringTransition.longStringSpectrumDiscrete
+    data.qftFlux.longStringSpectrumDiscrete /\
+  PhysicsLogic.SourceClaimAlignment data.stringTransition.shortLongDistinctionSharp
+    data.qftFlux.shortLongDistinctionSharp /\
+  PhysicsLogic.SourceClaimAlignment data.stringTransition.longStringsReachBoundaryAtFiniteEnergy
     data.qftFlux.longStringsReachBoundaryAtFiniteEnergy /\
   data.stringTransition.nsnsLongStringThresholdDimension =
     data.qftFlux.nsnsLongStringThresholdDimension
 
-/-- Assumed bridge package for mixed-flux long-string transition data. -/
+/-- Assumption-discharge definition for bridge package for mixed-flux long-string transition data. -/
 theorem ads3_mixed_flux_long_string_transition_bridge_package
     (data : AdS3MixedFluxLongStringTransitionBridgeData)
     (h_string : PhysicsAssumption
@@ -962,13 +965,16 @@ theorem ads3_mixed_flux_long_string_transition_bridge_package
     (h_k5 : data.stringTransition.nsFluxK5 = data.qftFlux.nsFluxK5)
     (h_mu : data.stringTransition.mu = data.qftFlux.mu)
     (h_cont :
-      data.stringTransition.longStringContinuumPresent = data.qftFlux.longStringContinuumPresent)
+      PhysicsLogic.SourceClaimAlignment data.stringTransition.longStringContinuumPresent
+        data.qftFlux.longStringContinuumPresent)
     (h_disc :
-      data.stringTransition.longStringSpectrumDiscrete = data.qftFlux.longStringSpectrumDiscrete)
+      PhysicsLogic.SourceClaimAlignment data.stringTransition.longStringSpectrumDiscrete
+        data.qftFlux.longStringSpectrumDiscrete)
     (h_sharp :
-      data.stringTransition.shortLongDistinctionSharp = data.qftFlux.shortLongDistinctionSharp)
+      PhysicsLogic.SourceClaimAlignment data.stringTransition.shortLongDistinctionSharp
+        data.qftFlux.shortLongDistinctionSharp)
     (h_boundary :
-      data.stringTransition.longStringsReachBoundaryAtFiniteEnergy =
+      PhysicsLogic.SourceClaimAlignment data.stringTransition.longStringsReachBoundaryAtFiniteEnergy
         data.qftFlux.longStringsReachBoundaryAtFiniteEnergy)
     (h_threshold :
       data.stringTransition.nsnsLongStringThresholdDimension =
@@ -976,7 +982,7 @@ theorem ads3_mixed_flux_long_string_transition_bridge_package
     AdS3MixedFluxLongStringTransitionBridgePackage data := by
   have h_string_pkg :
       AdS3MixedFluxLongStringTransitionPackage data.stringTransition :=
-    ads3_mixed_flux_long_string_transition_package data.stringTransition h_string
+    ads3_mixed_flux_long_string_transition_package_via_assumption data.stringTransition h_string
   have h_qft_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3MixedFluxWorldsheetDeformationPackage
         data.qftFlux :=
@@ -1005,15 +1011,29 @@ def AdS3MixedFluxSftMassShiftBridgePackage
     data.qftMassShift /\
   data.stringSft.mu = data.qftSft.mu /\
   data.stringSft.levelK = data.qftSft.levelK /\
+  PhysicsLogic.SourceClaimAlignment data.stringSft.firstOrderRrVertex
+    data.qftSft.firstOrderRrVertex /\
+  PhysicsLogic.SourceClaimAlignment data.stringSft.projectedTwoStringBracketVanishesAtFiniteK
+    data.qftSft.projectedTwoStringBracketVanishesAtFiniteK /\
+  PhysicsLogic.SourceClaimAlignment data.stringSft.secondOrderFieldSetToZero
+    data.qftSft.secondOrderFieldSetToZero /\
+  PhysicsLogic.SourceClaimAlignment data.stringSft.secondOrderCorrectionUsesSiegelResolvent
+    data.qftSft.secondOrderCorrectionUsesSiegelResolvent /\
   data.stringSft.secondOrderEquationCoefficient = data.qftSft.secondOrderEquationCoefficient /\
+  PhysicsLogic.SourceClaimAlignment data.stringSft.largeKNormalizationMatching
+    data.qftSft.largeKNormalizationMatching /\
   data.stringMassShift.mu = data.qftMassShift.mu /\
   data.stringMassShift.alphaPrime = data.qftMassShift.alphaPrime /\
   data.stringMassShift.scalingDimensionMu = data.qftMassShift.scalingDimensionMu /\
   data.stringMassShift.scalingDimensionZero = data.qftMassShift.scalingDimensionZero /\
   data.stringMassShift.massSquaredShift = data.qftMassShift.massSquaredShift /\
-  data.stringMassShift.fourPointAmplitude = data.qftMassShift.fourPointAmplitude
+  data.stringMassShift.fourPointAmplitude = data.qftMassShift.fourPointAmplitude /\
+  PhysicsLogic.SourceClaimAlignment data.stringMassShift.noZeroWeightInWOneBracket
+    data.qftMassShift.noZeroWeightInWOneBracket /\
+  PhysicsLogic.SourceClaimAlignment data.stringMassShift.noZeroWeightInNestedBracket
+    data.qftMassShift.noZeroWeightInNestedBracket
 
-/-- Assumed bridge package for mixed-flux RR-deformation SFT recursion and mass-shift data. -/
+/-- Assumption-discharge definition for bridge package for mixed-flux RR-deformation SFT recursion and mass-shift data. -/
 theorem ads3_mixed_flux_sft_mass_shift_bridge_package
     (data : AdS3MixedFluxSftMassShiftBridgeData)
     (h_string_sft : PhysicsAssumption
@@ -1032,8 +1052,23 @@ theorem ads3_mixed_flux_sft_mass_shift_bridge_package
         data.qftMassShift))
     (h_mu_sft : data.stringSft.mu = data.qftSft.mu)
     (h_k_sft : data.stringSft.levelK = data.qftSft.levelK)
+    (h_first_vertex :
+      PhysicsLogic.SourceClaimAlignment data.stringSft.firstOrderRrVertex
+        data.qftSft.firstOrderRrVertex)
+    (h_projected_bracket :
+      PhysicsLogic.SourceClaimAlignment data.stringSft.projectedTwoStringBracketVanishesAtFiniteK
+        data.qftSft.projectedTwoStringBracketVanishesAtFiniteK)
+    (h_second_zero :
+      PhysicsLogic.SourceClaimAlignment data.stringSft.secondOrderFieldSetToZero
+        data.qftSft.secondOrderFieldSetToZero)
+    (h_siegel :
+      PhysicsLogic.SourceClaimAlignment data.stringSft.secondOrderCorrectionUsesSiegelResolvent
+        data.qftSft.secondOrderCorrectionUsesSiegelResolvent)
     (h_coeff :
       data.stringSft.secondOrderEquationCoefficient = data.qftSft.secondOrderEquationCoefficient)
+    (h_largek_sft :
+      PhysicsLogic.SourceClaimAlignment data.stringSft.largeKNormalizationMatching
+        data.qftSft.largeKNormalizationMatching)
     (h_mu_mass : data.stringMassShift.mu = data.qftMassShift.mu)
     (h_alpha : data.stringMassShift.alphaPrime = data.qftMassShift.alphaPrime)
     (h_delta_mu :
@@ -1041,12 +1076,18 @@ theorem ads3_mixed_flux_sft_mass_shift_bridge_package
     (h_delta_zero :
       data.stringMassShift.scalingDimensionZero = data.qftMassShift.scalingDimensionZero)
     (h_dm2 : data.stringMassShift.massSquaredShift = data.qftMassShift.massSquaredShift)
-    (h_a04 : data.stringMassShift.fourPointAmplitude = data.qftMassShift.fourPointAmplitude) :
+    (h_a04 : data.stringMassShift.fourPointAmplitude = data.qftMassShift.fourPointAmplitude)
+    (h_no_w1 :
+      PhysicsLogic.SourceClaimAlignment data.stringMassShift.noZeroWeightInWOneBracket
+        data.qftMassShift.noZeroWeightInWOneBracket)
+    (h_no_nested :
+      PhysicsLogic.SourceClaimAlignment data.stringMassShift.noZeroWeightInNestedBracket
+        data.qftMassShift.noZeroWeightInNestedBracket) :
     AdS3MixedFluxSftMassShiftBridgePackage data := by
   have h_string_sft_pkg : AdS3MixedFluxSftRrDeformationPackage data.stringSft :=
-    ads3_mixed_flux_sft_rr_deformation_package data.stringSft h_string_sft
+    ads3_mixed_flux_sft_rr_deformation_package_via_assumption data.stringSft h_string_sft
   have h_string_mass_pkg : AdS3MixedFluxMassShiftFromFourPointPackage data.stringMassShift :=
-    ads3_mixed_flux_mass_shift_from_four_point_package data.stringMassShift h_string_mass
+    ads3_mixed_flux_mass_shift_from_four_point_package_via_assumption data.stringMassShift h_string_mass
   have h_qft_sft_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3MixedFluxSftRrDeformationCftPackage data.qftSft :=
     PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_sft_rr_deformation_cft_package_via_assumption
@@ -1057,7 +1098,9 @@ theorem ads3_mixed_flux_sft_mass_shift_bridge_package
     PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_mass_shift_from_four_point_cft_package_via_assumption
       data.qftMassShift h_qft_mass
   exact ⟨h_string_sft_pkg, h_string_mass_pkg, h_qft_sft_pkg, h_qft_mass_pkg,
-    h_mu_sft, h_k_sft, h_coeff, h_mu_mass, h_alpha, h_delta_mu, h_delta_zero, h_dm2, h_a04⟩
+    h_mu_sft, h_k_sft, h_first_vertex, h_projected_bracket, h_second_zero, h_siegel,
+    h_coeff, h_largek_sft, h_mu_mass, h_alpha, h_delta_mu, h_delta_zero, h_dm2, h_a04,
+    h_no_w1, h_no_nested⟩
 
 /-- Cross-lane data for consistency between semiclassical pulsating shifts and
 RR four-point mass-shift relations. -/
@@ -1083,7 +1126,11 @@ def AdS3MixedFluxPulsatingMassShiftConsistencyBridgePackage
   data.stringConsistency.massShift.massSquaredShift =
     data.qftConsistency.massShift.massSquaredShift /\
   data.stringConsistency.massShift.fourPointAmplitude =
-    data.qftConsistency.massShift.fourPointAmplitude
+    data.qftConsistency.massShift.fourPointAmplitude /\
+  PhysicsLogic.SourceClaimAlignment data.stringConsistency.massShift.noZeroWeightInWOneBracket
+    data.qftConsistency.massShift.noZeroWeightInWOneBracket /\
+  PhysicsLogic.SourceClaimAlignment data.stringConsistency.massShift.noZeroWeightInNestedBracket
+    data.qftConsistency.massShift.noZeroWeightInNestedBracket
 
 /-- Assemble the cross-lane pulsating/mass-shift consistency bridge from lane
 packages and observable identifications. -/
@@ -1105,9 +1152,16 @@ theorem ads3_mixed_flux_pulsating_mass_shift_consistency_bridge_package
         data.qftConsistency.massShift.massSquaredShift)
     (h_a04 :
       data.stringConsistency.massShift.fourPointAmplitude =
-        data.qftConsistency.massShift.fourPointAmplitude) :
+        data.qftConsistency.massShift.fourPointAmplitude)
+    (h_no_w1 :
+      PhysicsLogic.SourceClaimAlignment data.stringConsistency.massShift.noZeroWeightInWOneBracket
+        data.qftConsistency.massShift.noZeroWeightInWOneBracket)
+    (h_no_nested :
+      PhysicsLogic.SourceClaimAlignment data.stringConsistency.massShift.noZeroWeightInNestedBracket
+        data.qftConsistency.massShift.noZeroWeightInNestedBracket) :
     AdS3MixedFluxPulsatingMassShiftConsistencyBridgePackage data := by
-  exact ⟨h_string, h_qft, h_n, h_k, h_mu, h_delta, h_delta_zero, h_dm2, h_a04⟩
+  exact ⟨h_string, h_qft, h_n, h_k, h_mu, h_delta, h_delta_zero, h_dm2, h_a04,
+    h_no_w1, h_no_nested⟩
 
 /-- Cross-lane data for finite-`k` WZW four-point reduction in mixed-flux AdS3. -/
 structure AdS3MixedFluxFiniteKWzwReductionBridgeData where
@@ -1127,10 +1181,22 @@ def AdS3MixedFluxFiniteKWzwReductionBridgePackage
   data.stringReduction.mu = data.qftReduction.mu /\
   data.stringReduction.slBosonicLevel = data.qftReduction.slBosonicLevel /\
   data.stringReduction.suBosonicLevel = data.qftReduction.suBosonicLevel /\
-  data.stringReduction.largeKFiniteNOverKAgreementWithSemiclassical =
+  PhysicsLogic.SourceClaimAlignment data.stringReduction.usesSlFundamentalPair
+    data.qftReduction.usesSlFundamentalPair /\
+  PhysicsLogic.SourceClaimAlignment data.stringReduction.usesSuFundamentalPair
+    data.qftReduction.usesSuFundamentalPair /\
+  PhysicsLogic.SourceClaimAlignment data.stringReduction.usesSlGenericPair
+    data.qftReduction.usesSlGenericPair /\
+  PhysicsLogic.SourceClaimAlignment data.stringReduction.usesSuGenericPair
+    data.qftReduction.usesSuGenericPair /\
+  PhysicsLogic.SourceClaimAlignment data.stringReduction.reductionToSlFourPointFunctions
+    data.qftReduction.reductionToSlFourPointFunctions /\
+  PhysicsLogic.SourceClaimAlignment data.stringReduction.reductionToSuFourPointFunctions
+    data.qftReduction.reductionToSuFourPointFunctions /\
+  PhysicsLogic.SourceClaimAlignment data.stringReduction.largeKFiniteNOverKAgreementWithSemiclassical
     data.qftReduction.largeKFiniteNOverKAgreementWithSemiclassical
 
-/-- Assumed bridge package for finite-`k` WZW four-point reduction data. -/
+/-- Assumption-discharge definition for bridge package for finite-`k` WZW four-point reduction data. -/
 theorem ads3_mixed_flux_finite_k_wzw_reduction_bridge_package
     (data : AdS3MixedFluxFiniteKWzwReductionBridgeData)
     (h_string : PhysicsAssumption
@@ -1144,18 +1210,37 @@ theorem ads3_mixed_flux_finite_k_wzw_reduction_bridge_package
     (h_mu : data.stringReduction.mu = data.qftReduction.mu)
     (h_sl : data.stringReduction.slBosonicLevel = data.qftReduction.slBosonicLevel)
     (h_su : data.stringReduction.suBosonicLevel = data.qftReduction.suBosonicLevel)
+    (h_sl_fund :
+      PhysicsLogic.SourceClaimAlignment data.stringReduction.usesSlFundamentalPair
+        data.qftReduction.usesSlFundamentalPair)
+    (h_su_fund :
+      PhysicsLogic.SourceClaimAlignment data.stringReduction.usesSuFundamentalPair
+        data.qftReduction.usesSuFundamentalPair)
+    (h_sl_generic :
+      PhysicsLogic.SourceClaimAlignment data.stringReduction.usesSlGenericPair
+        data.qftReduction.usesSlGenericPair)
+    (h_su_generic :
+      PhysicsLogic.SourceClaimAlignment data.stringReduction.usesSuGenericPair
+        data.qftReduction.usesSuGenericPair)
+    (h_sl_reduction :
+      PhysicsLogic.SourceClaimAlignment data.stringReduction.reductionToSlFourPointFunctions
+        data.qftReduction.reductionToSlFourPointFunctions)
+    (h_su_reduction :
+      PhysicsLogic.SourceClaimAlignment data.stringReduction.reductionToSuFourPointFunctions
+        data.qftReduction.reductionToSuFourPointFunctions)
     (h_largek :
-      data.stringReduction.largeKFiniteNOverKAgreementWithSemiclassical =
+      PhysicsLogic.SourceClaimAlignment data.stringReduction.largeKFiniteNOverKAgreementWithSemiclassical
         data.qftReduction.largeKFiniteNOverKAgreementWithSemiclassical) :
     AdS3MixedFluxFiniteKWzwReductionBridgePackage data := by
   have h_string_pkg : AdS3MixedFluxFiniteKWzwFourPointReductionPackage data.stringReduction :=
-    ads3_mixed_flux_finite_k_wzw_four_point_reduction_package data.stringReduction h_string
+    ads3_mixed_flux_finite_k_wzw_four_point_reduction_package_via_assumption data.stringReduction h_string
   have h_qft_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3MixedFluxFiniteKWzwFourPointReductionCftPackage
         data.qftReduction :=
     PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_finite_k_wzw_four_point_reduction_cft_package_via_assumption
       data.qftReduction h_qft
-  exact ⟨h_string_pkg, h_qft_pkg, h_k, h_mu, h_sl, h_su, h_largek⟩
+  exact ⟨h_string_pkg, h_qft_pkg, h_k, h_mu, h_sl, h_su, h_sl_fund, h_su_fund,
+    h_sl_generic, h_su_generic, h_sl_reduction, h_su_reduction, h_largek⟩
 
 /-- Cross-lane data for finite-`k` mixed-flux WZW OPE-constant normalization. -/
 structure AdS3MixedFluxWzwOpeConstantBridgeData where
@@ -1177,7 +1262,7 @@ def AdS3MixedFluxWzwOpeConstantBridgePackage
   data.stringOpe.cSuLargeKAsymptoticValue = data.qftOpe.cSuLargeKAsymptoticValue /\
   data.stringOpe.cSlLargeKAsymptoticValue = data.qftOpe.cSlLargeKAsymptoticValue
 
-/-- Assumed bridge package for finite-`k` mixed-flux WZW OPE-constant data. -/
+/-- Assumption-discharge definition for bridge package for finite-`k` mixed-flux WZW OPE-constant data. -/
 theorem ads3_mixed_flux_wzw_ope_constant_bridge_package
     (data : AdS3MixedFluxWzwOpeConstantBridgeData)
     (h_string : PhysicsAssumption
@@ -1201,7 +1286,7 @@ theorem ads3_mixed_flux_wzw_ope_constant_bridge_package
       data.stringOpe.cSlLargeKAsymptoticValue = data.qftOpe.cSlLargeKAsymptoticValue) :
     AdS3MixedFluxWzwOpeConstantBridgePackage data := by
   have h_string_pkg : AdS3MixedFluxWzwOpeStructureConstantPackage data.stringOpe :=
-    ads3_mixed_flux_wzw_ope_structure_constant_package data.stringOpe h_string
+    ads3_mixed_flux_wzw_ope_structure_constant_package_via_assumption data.stringOpe h_string
   have h_qft_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3MixedFluxWzwOpeStructureConstantCftPackage
         data.qftOpe :=
@@ -1232,10 +1317,10 @@ def AdS3MixedFluxRrTwoStringBracketBridgePackage
   data.stringBracket.suPower = data.qftBracket.suPower /\
   data.stringBracket.slRelativeSign = data.qftBracket.slRelativeSign /\
   data.stringBracket.suRelativeSign = data.qftBracket.suRelativeSign /\
-  data.stringBracket.projectedZeroWeightVanishesAtFiniteK =
+  PhysicsLogic.SourceClaimAlignment data.stringBracket.projectedZeroWeightVanishesAtFiniteK
     data.qftBracket.projectedZeroWeightVanishesAtFiniteK
 
-/-- Assumed bridge package for mixed-flux RR-deformation two-string-bracket data. -/
+/-- Assumption-discharge definition for bridge package for mixed-flux RR-deformation two-string-bracket data. -/
 theorem ads3_mixed_flux_rr_two_string_bracket_bridge_package
     (data : AdS3MixedFluxRrTwoStringBracketBridgeData)
     (h_string : PhysicsAssumption
@@ -1258,11 +1343,11 @@ theorem ads3_mixed_flux_rr_two_string_bracket_bridge_package
     (h_sign_sl : data.stringBracket.slRelativeSign = data.qftBracket.slRelativeSign)
     (h_sign_su : data.stringBracket.suRelativeSign = data.qftBracket.suRelativeSign)
     (h_proj :
-      data.stringBracket.projectedZeroWeightVanishesAtFiniteK =
+      PhysicsLogic.SourceClaimAlignment data.stringBracket.projectedZeroWeightVanishesAtFiniteK
         data.qftBracket.projectedZeroWeightVanishesAtFiniteK) :
     AdS3MixedFluxRrTwoStringBracketBridgePackage data := by
   have h_string_pkg : AdS3MixedFluxRrTwoStringBracketPackage data.stringBracket :=
-    ads3_mixed_flux_rr_two_string_bracket_package data.stringBracket h_string
+    ads3_mixed_flux_rr_two_string_bracket_package_via_assumption data.stringBracket h_string
   have h_qft_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3MixedFluxRrTwoStringBracketCftPackage
         data.qftBracket :=
@@ -1287,18 +1372,21 @@ def AdS3MixedFluxSftRrSecondOrderCompositionalBridgePackage
     data.qftSecondOrder /\
   data.stringSecondOrder.sft.mu = data.qftSecondOrder.sft.mu /\
   data.stringSecondOrder.sft.levelK = data.qftSecondOrder.sft.levelK /\
-  SourceClaimAlignment
+  PhysicsLogic.SourceClaimAlignment
     data.stringSecondOrder.sft.firstOrderRrVertex
     data.qftSecondOrder.sft.firstOrderRrVertex /\
-  data.stringSecondOrder.sft.projectedTwoStringBracketVanishesAtFiniteK =
+  PhysicsLogic.SourceClaimAlignment
+    data.stringSecondOrder.sft.projectedTwoStringBracketVanishesAtFiniteK
     data.qftSecondOrder.sft.projectedTwoStringBracketVanishesAtFiniteK /\
-  data.stringSecondOrder.sft.secondOrderFieldSetToZero =
+  PhysicsLogic.SourceClaimAlignment
+    data.stringSecondOrder.sft.secondOrderFieldSetToZero
     data.qftSecondOrder.sft.secondOrderFieldSetToZero /\
-  data.stringSecondOrder.sft.secondOrderCorrectionUsesSiegelResolvent =
+  PhysicsLogic.SourceClaimAlignment
+    data.stringSecondOrder.sft.secondOrderCorrectionUsesSiegelResolvent
     data.qftSecondOrder.sft.secondOrderCorrectionUsesSiegelResolvent /\
   data.stringSecondOrder.sft.secondOrderEquationCoefficient =
     data.qftSecondOrder.sft.secondOrderEquationCoefficient /\
-  SourceClaimAlignment
+  PhysicsLogic.SourceClaimAlignment
     data.stringSecondOrder.sft.largeKNormalizationMatching
     data.qftSecondOrder.sft.largeKNormalizationMatching
 
@@ -1311,18 +1399,21 @@ def AdS3MixedFluxSftRrSecondOrderBridgePackage
     data.qftSecondOrder.sft /\
   data.stringSecondOrder.sft.mu = data.qftSecondOrder.sft.mu /\
   data.stringSecondOrder.sft.levelK = data.qftSecondOrder.sft.levelK /\
-  SourceClaimAlignment
+  PhysicsLogic.SourceClaimAlignment
     data.stringSecondOrder.sft.firstOrderRrVertex
     data.qftSecondOrder.sft.firstOrderRrVertex /\
-  data.stringSecondOrder.sft.projectedTwoStringBracketVanishesAtFiniteK =
+  PhysicsLogic.SourceClaimAlignment
+    data.stringSecondOrder.sft.projectedTwoStringBracketVanishesAtFiniteK
     data.qftSecondOrder.sft.projectedTwoStringBracketVanishesAtFiniteK /\
-  data.stringSecondOrder.sft.secondOrderFieldSetToZero =
+  PhysicsLogic.SourceClaimAlignment
+    data.stringSecondOrder.sft.secondOrderFieldSetToZero
     data.qftSecondOrder.sft.secondOrderFieldSetToZero /\
-  data.stringSecondOrder.sft.secondOrderCorrectionUsesSiegelResolvent =
+  PhysicsLogic.SourceClaimAlignment
+    data.stringSecondOrder.sft.secondOrderCorrectionUsesSiegelResolvent
     data.qftSecondOrder.sft.secondOrderCorrectionUsesSiegelResolvent /\
   data.stringSecondOrder.sft.secondOrderEquationCoefficient =
     data.qftSecondOrder.sft.secondOrderEquationCoefficient /\
-  SourceClaimAlignment
+  PhysicsLogic.SourceClaimAlignment
     data.stringSecondOrder.sft.largeKNormalizationMatching
     data.qftSecondOrder.sft.largeKNormalizationMatching
 
@@ -1559,7 +1650,13 @@ def AdS3MixedFluxSemiclassicalQuantumMatchBridgePackage
   data.stringMatch.consistency.massShift.massSquaredShift =
     data.qftMatch.consistency.massShift.massSquaredShift /\
   data.stringMatch.consistency.massShift.fourPointAmplitude =
-    data.qftMatch.consistency.massShift.fourPointAmplitude
+    data.qftMatch.consistency.massShift.fourPointAmplitude /\
+  PhysicsLogic.SourceClaimAlignment
+    data.stringMatch.consistency.massShift.noZeroWeightInWOneBracket
+    data.qftMatch.consistency.massShift.noZeroWeightInWOneBracket /\
+  PhysicsLogic.SourceClaimAlignment
+    data.stringMatch.consistency.massShift.noZeroWeightInNestedBracket
+    data.qftMatch.consistency.massShift.noZeroWeightInNestedBracket
 
 /-- Derive cross-lane pulsating/mass-shift consistency from end-to-end
 semiclassical/quantum match packages. -/
@@ -1570,7 +1667,8 @@ theorem ads3_mixed_flux_semiclassical_quantum_match_bridge_consistency_package
       { stringConsistency := data.stringMatch.consistency
         qftConsistency := data.qftMatch.consistency } := by
   rcases h_match with
-    ⟨h_string_match, h_qft_match, h_n, h_k, h_mu, h_delta, h_delta_zero, h_dm2, h_a04⟩
+    ⟨h_string_match, h_qft_match, h_n, h_k, h_mu, h_delta, h_delta_zero, h_dm2, h_a04,
+      h_no_w1, h_no_nested⟩
   have h_string_cons :
       AdS3MixedFluxPulsatingMassShiftConsistencyPackage data.stringMatch.consistency :=
     ads3_mixed_flux_semiclassical_quantum_match_consistency_from_compositional
@@ -1583,7 +1681,7 @@ theorem ads3_mixed_flux_semiclassical_quantum_match_bridge_consistency_package
   exact ads3_mixed_flux_pulsating_mass_shift_consistency_bridge_package
     { stringConsistency := data.stringMatch.consistency
       qftConsistency := data.qftMatch.consistency }
-    h_string_cons h_qft_cons h_n h_k h_mu h_delta h_delta_zero h_dm2 h_a04
+    h_string_cons h_qft_cons h_n h_k h_mu h_delta h_delta_zero h_dm2 h_a04 h_no_w1 h_no_nested
 
 /-- Cross-lane data for end-to-end matching of semiclassical pulsating and
 quantum RR-spectrum correction packages sourced from second-order RR-SFT data. -/
@@ -1612,7 +1710,13 @@ def AdS3MixedFluxSemiclassicalQuantumMatchFromSecondOrderBridgePackage
   data.stringMatchFromSecondOrder.consistency.massShift.massSquaredShift =
     data.qftMatchFromSecondOrder.consistency.massShift.massSquaredShift /\
   data.stringMatchFromSecondOrder.consistency.massShift.fourPointAmplitude =
-    data.qftMatchFromSecondOrder.consistency.massShift.fourPointAmplitude
+    data.qftMatchFromSecondOrder.consistency.massShift.fourPointAmplitude /\
+  PhysicsLogic.SourceClaimAlignment
+    data.stringMatchFromSecondOrder.consistency.massShift.noZeroWeightInWOneBracket
+    data.qftMatchFromSecondOrder.consistency.massShift.noZeroWeightInWOneBracket /\
+  PhysicsLogic.SourceClaimAlignment
+    data.stringMatchFromSecondOrder.consistency.massShift.noZeroWeightInNestedBracket
+    data.qftMatchFromSecondOrder.consistency.massShift.noZeroWeightInNestedBracket
 
 /-- Convert end-to-end cross-lane mixed-flux semiclassical/quantum match data
 sourced from second-order RR-SFT blocks into the generic compositional
@@ -1640,7 +1744,8 @@ theorem ads3_mixed_flux_semiclassical_quantum_match_bridge_compositional_from_se
                 massShift := data.qftMatchFromSecondOrder.rrFromSecondOrder.massShift }
             consistency := data.qftMatchFromSecondOrder.consistency } } := by
   rcases h_match with
-    ⟨h_string_match, h_qft_match, h_n, h_k, h_mu, h_delta, h_delta_zero, h_dm2, h_a04⟩
+    ⟨h_string_match, h_qft_match, h_n, h_k, h_mu, h_delta, h_delta_zero, h_dm2, h_a04,
+      h_no_w1, h_no_nested⟩
   have h_string_comp :
       AdS3MixedFluxSemiclassicalQuantumMatchPackage
         { pulsatingCompositional := data.stringMatchFromSecondOrder.pulsatingCompositional
@@ -1665,7 +1770,8 @@ theorem ads3_mixed_flux_semiclassical_quantum_match_bridge_compositional_from_se
           consistency := data.qftMatchFromSecondOrder.consistency } :=
     PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_semiclassical_quantum_match_compositional_from_second_order_cft
       data.qftMatchFromSecondOrder h_qft_match
-  exact ⟨h_string_comp, h_qft_comp, h_n, h_k, h_mu, h_delta, h_delta_zero, h_dm2, h_a04⟩
+  exact ⟨h_string_comp, h_qft_comp, h_n, h_k, h_mu, h_delta, h_delta_zero, h_dm2, h_a04,
+    h_no_w1, h_no_nested⟩
 
 /-- Derive cross-lane pulsating/mass-shift consistency from end-to-end
 semiclassical/quantum match packages sourced from second-order RR-SFT data. -/
@@ -1676,7 +1782,8 @@ theorem ads3_mixed_flux_semiclassical_quantum_match_from_second_order_bridge_con
       { stringConsistency := data.stringMatchFromSecondOrder.consistency
         qftConsistency := data.qftMatchFromSecondOrder.consistency } := by
   rcases h_match with
-    ⟨h_string_match, h_qft_match, h_n, h_k, h_mu, h_delta, h_delta_zero, h_dm2, h_a04⟩
+    ⟨h_string_match, h_qft_match, h_n, h_k, h_mu, h_delta, h_delta_zero, h_dm2, h_a04,
+      h_no_w1, h_no_nested⟩
   have h_string_cons :
       AdS3MixedFluxPulsatingMassShiftConsistencyPackage
         data.stringMatchFromSecondOrder.consistency :=
@@ -1690,6 +1797,6 @@ theorem ads3_mixed_flux_semiclassical_quantum_match_from_second_order_bridge_con
   exact ads3_mixed_flux_pulsating_mass_shift_consistency_bridge_package
     { stringConsistency := data.stringMatchFromSecondOrder.consistency
       qftConsistency := data.qftMatchFromSecondOrder.consistency }
-    h_string_cons h_qft_cons h_n h_k h_mu h_delta h_delta_zero h_dm2 h_a04
+    h_string_cons h_qft_cons h_n h_k h_mu h_delta h_delta_zero h_dm2 h_a04 h_no_w1 h_no_nested
 
 end PhysicsLogic.StringTheory

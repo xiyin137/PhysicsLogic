@@ -21,7 +21,7 @@ correlations.
 2. **CHSH inequality** (fully proven): |S| ≤ 2 for any LHVT.
 3. **Quantum prediction** (computed): The singlet correlation E(a,b) = -cos(a-b) gives S = 2√2.
 4. **Bell's theorem** (fully proven): No finite LHVT reproduces -cos(a-b).
-5. **Connection to QM** (axiomatized via `singlet_pauli_correlation`): The function -cos(a-b)
+5. **Connection to QM** (axiomatized via `singlet_pauli_correlation_via_assumption`): The function -cos(a-b)
    is the quantum mechanical expectation value for spin measurements on the singlet state.
 
 ## Limitation
@@ -281,7 +281,7 @@ theorem bell_theorem :
 
 -- ========================================
 -- CONNECTION TO QUANTUM MECHANICS
--- (Axiomatized via singlet_pauli_correlation)
+-- (Axiomatized via singlet_pauli_correlation_via_assumption)
 -- ========================================
 
 /-- The singlet state density operator -/
@@ -294,7 +294,7 @@ noncomputable def singlet_density (basis : QubitBasis) (bell : BellState basis q
 
 /-- The correlation function -cos(a-b) is the quantum mechanical prediction for
     spin measurements on the singlet state along directions (θ=π/2, φ=a) and (θ=π/2, φ=b).
-    Depends on `singlet_pauli_correlation` in PhysicsLogic.Quantum.Measurement. -/
+    Depends on `singlet_pauli_correlation_via_assumption` in PhysicsLogic.Quantum.Measurement. -/
 theorem quantum_correlation_is_physical (basis : QubitBasis) (bell : BellState basis qubitTensorProduct)
     (paulis : PauliOperators) (a b : ℝ)
     (h_pauli_a : PhysicsLogic.MathSupportAssumption
@@ -313,7 +313,7 @@ theorem quantum_correlation_is_physical (basis : QubitBasis) (bell : BellState b
   expectation_value (singlet basis bell) tensorObs.obs := by
   unfold quantum_correlation_singlet
   symm
-  exact singlet_pauli_correlation basis bell paulis a b h_pauli_a h_pauli_b tensorObs h_phys
+  exact singlet_pauli_correlation_via_assumption basis bell paulis a b h_pauli_a h_pauli_b tensorObs h_phys
 
 /-- **Quantum mechanics violates local realism**: No LHVT can reproduce the quantum mechanical
     expectation values for tensor product observables on the singlet state.

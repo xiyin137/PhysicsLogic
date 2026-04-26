@@ -11,6 +11,7 @@ import PhysicsLogic.QFT.GaugeTheory.QCD
 import PhysicsLogic.QFT.CFT.TwoDimensional.CurrentAlgebras
 import PhysicsLogic.QFT.RG.WilsonianEffectiveAction
 import PhysicsLogic.Papers.AMPS
+import PhysicsLogic.Papers.BenchmarkStacks
 import PhysicsLogic.Papers.Bell
 import PhysicsLogic.Papers.Coleman2D
 import PhysicsLogic.Papers.cTheorem
@@ -344,6 +345,36 @@ example :
     ((_root_.AMPS.Meta.firewallHeader).id).canonical =
       some PhysicsLogic.Philosophy.CanonicalClaimId.ampsFirewallEntropyContradiction :=
   rfl
+
+example :
+    PhysicsLogic.Papers.BenchmarkStacks.AMPSStack.stack.HasClaim
+      (PhysicsLogic.Philosophy.mkCanonicalClaimId
+        PhysicsLogic.Philosophy.CanonicalClaimId.ampsFirewallEntropyContradiction) :=
+  ⟨PhysicsLogic.Papers.BenchmarkStacks.AMPSStack.claim,
+    by
+      simp [PhysicsLogic.Papers.BenchmarkStacks.AMPSStack.stack,
+        PhysicsLogic.Papers.BenchmarkStacks.singletonFormalizationStack],
+    rfl⟩
+
+example :
+    PhysicsLogic.Papers.BenchmarkStacks.ColemanStack.stack.HasClaim
+      (PhysicsLogic.Philosophy.mkCanonicalClaimId
+        PhysicsLogic.Philosophy.CanonicalClaimId.colemanNoContinuousSSB2D) :=
+  ⟨PhysicsLogic.Papers.BenchmarkStacks.ColemanStack.claim,
+    by
+      simp [PhysicsLogic.Papers.BenchmarkStacks.ColemanStack.stack,
+        PhysicsLogic.Papers.BenchmarkStacks.singletonFormalizationStack],
+    rfl⟩
+
+example :
+    PhysicsLogic.Papers.BenchmarkStacks.CTheoremStack.stack.HasClaim
+      (PhysicsLogic.Philosophy.mkCanonicalClaimId
+        PhysicsLogic.Philosophy.CanonicalClaimId.zamolodchikovCFunctionMonotone) :=
+  ⟨PhysicsLogic.Papers.BenchmarkStacks.CTheoremStack.claim,
+    by
+      simp [PhysicsLogic.Papers.BenchmarkStacks.CTheoremStack.stack,
+        PhysicsLogic.Papers.BenchmarkStacks.singletonFormalizationStack],
+    rfl⟩
 
 def frontierSmokeSupport : SupportId :=
   mkSupportId "test.frontier.numerical_bound"

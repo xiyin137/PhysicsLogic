@@ -27,8 +27,8 @@ def MatrixCanonicalCommutationRelation {N : ℕ}
     data.commutatorCoefficient a b c d =
       Complex.I * deltaFinComplex b c * deltaFinComplex a d
 
-/-- Assumed canonical commutation package for one-matrix quantum mechanics. -/
-theorem matrix_canonical_commutation_relation
+/-- Assumption-discharge definition for canonical commutation package for one-matrix quantum mechanics. -/
+def matrix_canonical_commutation_relation_via_assumption
     {N : ℕ}
     (data : MatrixCanonicalCommutationData N)
     (h_phys : PhysicsAssumption
@@ -53,8 +53,8 @@ def MatrixModelSingletReduction {N : ℕ}
   (∀ i j : Fin N, i ≠ j → data.interactionTerm i j = 0) ∧
   data.reducedHamiltonian = data.hPrime
 
-/-- Assumed gauged-singlet reduction to non-interacting fermions in the one-matrix model. -/
-theorem matrix_model_singlet_reduction
+/-- Assumption-discharge definition for gauged-singlet reduction to non-interacting fermions in the one-matrix model. -/
+def matrix_model_singlet_reduction_via_assumption
     {N : ℕ}
     (data : MatrixModelSingletReductionData N)
     (h_phys : PhysicsAssumption
@@ -71,8 +71,8 @@ structure COnePotentialData where
 def COneInvertedHarmonicPotential (data : COnePotentialData) : Prop :=
   ∀ lam : ScalingDimension, data.potential lam = -((1 / 2 : ℝ) * lam ^ (2 : ℕ))
 
-/-- Assumed inverted-harmonic potential relation for `c=1` MQM. -/
-theorem c_one_inverted_harmonic_potential
+/-- Assumption-discharge definition for inverted-harmonic potential relation for `c=1` MQM. -/
+def c_one_inverted_harmonic_potential_via_assumption
     (data : COnePotentialData)
     (h_phys : PhysicsAssumption
       AssumptionId.qftEuclideanMqmCOneInvertedPotential
@@ -103,8 +103,8 @@ def COneFermiSeaProfile (data : COneFermiSeaData) : Prop :=
     data.groundDensity lam =
       (1 / Real.pi) * Real.sqrt (lam ^ (2 : ℕ) - 2 * data.mu))
 
-/-- Assumed semiclassical Fermi-sea profile package for the `c=1` matrix model. -/
-theorem c_one_fermi_sea_profile
+/-- Assumption-discharge definition for semiclassical Fermi-sea profile package for the `c=1` matrix model. -/
+def c_one_fermi_sea_profile_via_assumption
     (data : COneFermiSeaData)
     (h_phys : PhysicsAssumption
       AssumptionId.qftEuclideanMqmFermiSeaProfile
@@ -128,8 +128,8 @@ def CollectiveFieldTauPackage (data : CollectiveFieldTauData) : Prop :=
     data.interactionPrefactor τ =
       Real.sqrt Real.pi / (12 * data.mu * (Real.sinh τ) ^ (2 : ℕ)))
 
-/-- Assumed collective-field/tau-coordinate package for `c=1` matrix model dynamics. -/
-theorem collective_field_tau_package
+/-- Assumption-discharge definition for collective-field/tau-coordinate package for `c=1` matrix model dynamics. -/
+def collective_field_tau_package_via_assumption
     (data : CollectiveFieldTauData)
     (h_phys : PhysicsAssumption
       AssumptionId.qftEuclideanMqmCollectiveTauHamiltonian
@@ -152,8 +152,8 @@ def CollectiveBornOneToTwoAmplitude (data : CollectiveBornOneToTwoData) : Prop :
   data.omega = data.omega1 + data.omega2 ∧
   data.amplitude = Complex.I * ((data.omega * data.omega1 * data.omega2 / data.mu) : ℂ)
 
-/-- Assumed Born-level `1 -> 2` collective-field amplitude relation. -/
-theorem collective_born_one_to_two_amplitude
+/-- Assumption-discharge definition for Born-level `1 -> 2` collective-field amplitude relation. -/
+def collective_born_one_to_two_amplitude_via_assumption
     (data : CollectiveBornOneToTwoData)
     (h_phys : PhysicsAssumption
       AssumptionId.qftEuclideanMqmCollectiveBornOneToTwo
@@ -170,8 +170,8 @@ structure ReflectionHoleData where
 def ReflectionHoleRelation (data : ReflectionHoleData) : Prop :=
   ∀ E : ScalingDimension, data.reflection E ≠ 0 ∧ data.holeReflection E = (data.reflection E)⁻¹
 
-/-- Assumed particle/hole reflection-amplitude relation in non-perturbative `c=1` MQM. -/
-theorem reflection_hole_relation
+/-- Assumption-discharge definition for particle/hole reflection-amplitude relation in non-perturbative `c=1` MQM. -/
+def reflection_hole_relation_via_assumption
     (data : ReflectionHoleData)
     (h_phys : PhysicsAssumption
       AssumptionId.qftEuclideanMqmReflectionHoleRelation
@@ -198,8 +198,8 @@ def COneInstantonOneToNCorrection {n : ℕ}
       Real.sinh (Real.pi * data.incomingOmega) *
       ∏ i : Fin n, Real.sinh (Real.pi * data.omegaOut i))) : ℂ)
 
-/-- Assumed leading `1 -> n` instanton correction relation in `c=1` MQM. -/
-theorem c_one_instanton_one_to_n_correction
+/-- Assumption-discharge definition for leading `1 -> n` instanton correction relation in `c=1` MQM. -/
+def c_one_instanton_one_to_n_correction_via_assumption
     {n : ℕ}
     (data : COneInstantonOneToNData n)
     (h_phys : PhysicsAssumption
@@ -224,8 +224,8 @@ def LongStringRenormalizedEnergyRelation
     data.bareEnergy.value - (data.cutoffL - 1) / Real.pi ∧
   data.waveProfile 0 = 0
 
-/-- Assumed long-string renormalized-energy relation in non-singlet `c=1` MQM sector. -/
-theorem long_string_renormalized_energy_relation
+/-- Assumption-discharge definition for long-string renormalized-energy relation in non-singlet `c=1` MQM sector. -/
+def long_string_renormalized_energy_relation_via_assumption
     (data : LongStringRenormalizedEnergyData)
     (h_phys : PhysicsAssumption
       AssumptionId.qftEuclideanMqmLongStringRenormalizedEnergy
@@ -242,8 +242,8 @@ structure LongStringIntegralEquationData where
 def LongStringIntegralEquationRelation (data : LongStringIntegralEquationData) : Prop :=
   ∀ τ : ScalingDimension, τ ≥ 0 → data.lhs τ = data.rhs τ
 
-/-- Assumed non-singlet long-string integral-equation relation from Appendix Q. -/
-theorem long_string_integral_equation_relation
+/-- Assumption-discharge definition for non-singlet long-string integral-equation relation from Appendix Q. -/
+def long_string_integral_equation_relation_via_assumption
     (data : LongStringIntegralEquationData)
     (h_phys : PhysicsAssumption
       AssumptionId.qftEuclideanMqmLongStringIntegralEquation

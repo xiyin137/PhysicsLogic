@@ -64,14 +64,14 @@ def SuperSftFieldSpacePackage (data : SuperSftFieldSpaceData) : Prop :=
     data.ramondAuxiliaryProjector ∧
   (∃ ψ : data.State, data.ramondAuxiliaryProjector ψ = ψ)
 
-/-- Assumed NS/R super-SFT field-space package from Section 10.1. -/
-theorem super_sft_field_space_package
+/-- Assumption-discharge definition for NS/R super-SFT field-space package from Section 10.1. -/
+def super_sft_field_space_package_via_assumption
     (data : SuperSftFieldSpaceData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperSftFieldSpaceNsrAuxiliary
       (SuperSftFieldSpacePackage data)) :
-    SuperSftFieldSpacePackage data := by
-  exact h_phys.proof
+    SuperSftFieldSpacePackage data :=
+  h_phys.proof
 
 /-- Off-shell superstring-amplitude chain data on `Q-hat_{h,n}`. -/
 structure SuperSftOffShellAmplitudeData where
@@ -105,14 +105,14 @@ def SuperSftOffShellAmplitudePackage
   data.verticalBoundaryOnly ∧
   data.coversAllSpinStructures
 
-/-- Assumed off-shell super-SFT chain package from Section 10.1. -/
-theorem super_sft_off_shell_amplitude_package
+/-- Assumption-discharge definition for off-shell super-SFT chain package from Section 10.1. -/
+def super_sft_off_shell_amplitude_package_via_assumption
     (data : SuperSftOffShellAmplitudeData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperSftOffShellAmplitudeChain
       (SuperSftOffShellAmplitudePackage data)) :
-    SuperSftOffShellAmplitudePackage data := by
-  exact h_phys.proof
+    SuperSftOffShellAmplitudePackage data :=
+  h_phys.proof
 
 /-- Degeneration/plumbing compatibility data for super-SFT chains with NS/R punctures. -/
 structure SuperSftPlumbingCompatibilityData where
@@ -130,14 +130,14 @@ def SuperSftPlumbingCompatibilityPackage
   data.degenerationCompatibilityHolds ∧
   data.spuriousSingularityAbsentInDegenerationLimit
 
-/-- Assumed Ramond plumbing/PCO compatibility package from Section 10.1. -/
-theorem super_sft_plumbing_compatibility_package
+/-- Assumption-discharge definition for Ramond plumbing/PCO compatibility package from Section 10.1. -/
+def super_sft_plumbing_compatibility_package_via_assumption
     (data : SuperSftPlumbingCompatibilityData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperSftRamondPlumbingPcoCompatibility
       (SuperSftPlumbingCompatibilityPackage data)) :
-    SuperSftPlumbingCompatibilityPackage data := by
-  exact h_phys.proof
+    SuperSftPlumbingCompatibilityPackage data :=
+  h_phys.proof
 
 /-- 1PI effective-action data with picture-adjusted propagator. -/
 structure SuperSftOnePiData where
@@ -154,14 +154,14 @@ def SuperSftOnePiPackage (data : SuperSftOnePiData) : Prop :=
   data.onePiActionMatchesFeynmanExpansion ∧
   data.legendreTransformRelationHolds
 
-/-- Assumed 1PI picture-adjusted propagator package from Section 10.2. -/
-theorem super_sft_one_pi_package
+/-- Assumption-discharge definition for 1PI picture-adjusted propagator package from Section 10.2. -/
+def super_sft_one_pi_package_via_assumption
     (data : SuperSftOnePiData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperSftOnePiPictureAdjustedPropagator
       (SuperSftOnePiPackage data)) :
-    SuperSftOnePiPackage data := by
-  exact h_phys.proof
+    SuperSftOnePiPackage data :=
+  h_phys.proof
 
 /-- Ramond picture-degeneracy control data in the super-SFT propagator sector. -/
 structure SuperSftRamondDegeneracyControlData where
@@ -177,14 +177,14 @@ def SuperSftRamondDegeneracyControlPackage
   data.pictureRaisingKillsAllButFiniteTower ∧
   data.propagatorContributionRemainsFinite
 
-/-- Assumed Ramond-tower regularization package from Section 10.2. -/
-theorem super_sft_ramond_degeneracy_control_package
+/-- Assumption-discharge definition for Ramond-tower regularization package from Section 10.2. -/
+def super_sft_ramond_degeneracy_control_package_via_assumption
     (data : SuperSftRamondDegeneracyControlData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperSftRamondTowerRegularization
       (SuperSftRamondDegeneracyControlPackage data)) :
-    SuperSftRamondDegeneracyControlPackage data := by
-  exact h_phys.proof
+    SuperSftRamondDegeneracyControlPackage data :=
+  h_phys.proof
 
 /-- BV quantum super-SFT data. -/
 structure SuperSftBvQuantumData where
@@ -202,14 +202,14 @@ def SuperSftBvQuantumPackage (data : SuperSftBvQuantumData) : Prop :=
   data.quantumMasterEquationHolds ∧
   data.ramondPlumbingIncludesPictureAdjustment
 
-/-- Assumed BV quantum-master package for closed super-SFT from Section 10.3. -/
-theorem super_sft_bv_quantum_package
+/-- Assumption-discharge definition for BV quantum-master package for closed super-SFT from Section 10.3. -/
+def super_sft_bv_quantum_package_via_assumption
     (data : SuperSftBvQuantumData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperSftBvQuantumMasterEquation
       (SuperSftBvQuantumPackage data)) :
-    SuperSftBvQuantumPackage data := by
-  exact h_phys.proof
+    SuperSftBvQuantumPackage data :=
+  h_phys.proof
 
 /-- RR kinetic-sector data in closed super-SFT. -/
 structure SuperSftRrKineticData where
@@ -229,14 +229,14 @@ def SuperSftRrKineticPackage (data : SuperSftRrKineticData) : Prop :=
   data.rrTwoPointFunctionMatchesSupergravityKinetics ∧
   data.typeIibFiveFormSelfDualProjectionHandled
 
-/-- Assumed RR kinetic-term matching package from Section 10.4. -/
-theorem super_sft_rr_kinetic_package
+/-- Assumption-discharge definition for RR kinetic-term matching package from Section 10.4. -/
+def super_sft_rr_kinetic_package_via_assumption
     (data : SuperSftRrKineticData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperSftRrKineticTermMatching
       (SuperSftRrKineticPackage data)) :
-    SuperSftRrKineticPackage data := by
-  exact h_phys.proof
+    SuperSftRrKineticPackage data :=
+  h_phys.proof
 
 /-- Superstring field-equation data from the 1PI effective action. -/
 structure SuperSftFieldEquationData (FieldResidual : Type*)
@@ -257,15 +257,15 @@ def SuperSftFieldEquationPackage
   data.bracketDefinedByAuxiliaryPairing ∧
   data.infinitesimalGaugeRedundancyPresent
 
-/-- Assumed super-SFT field-equation/bracket package from Section 10.5. -/
-theorem super_sft_field_equation_package
+/-- Assumption-discharge definition for super-SFT field-equation/bracket package from Section 10.5. -/
+def super_sft_field_equation_package_via_assumption
     {FieldResidual : Type*} [Add FieldResidual] [Zero FieldResidual]
     (data : SuperSftFieldEquationData FieldResidual)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperSftFieldEquationBracketPackage
       (SuperSftFieldEquationPackage data)) :
-    SuperSftFieldEquationPackage data := by
-  exact h_phys.proof
+    SuperSftFieldEquationPackage data :=
+  h_phys.proof
 
 /-- Flat-frame superstring-bracket construction data with vertical-correction terms. -/
 structure SuperSftFlatBracketData where
@@ -281,14 +281,14 @@ def SuperSftFlatBracketPackage (data : SuperSftFlatBracketData) : Prop :=
   data.threeStringBracketUsesVerticalCorrection ∧
   data.lInfinityCompatibilityMaintained
 
-/-- Assumed flat-bracket vertical-correction package from Section 10.5. -/
-theorem super_sft_flat_bracket_package
+/-- Assumption-discharge definition for flat-bracket vertical-correction package from Section 10.5. -/
+def super_sft_flat_bracket_package_via_assumption
     (data : SuperSftFlatBracketData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperSftFlatBracketVerticalCorrection
       (SuperSftFlatBracketPackage data)) :
-    SuperSftFlatBracketPackage data := by
-  exact h_phys.proof
+    SuperSftFlatBracketPackage data :=
+  h_phys.proof
 
 /-- pp-wave massless super-SFT solution data. -/
 structure SuperSftPpWaveSolutionData where
@@ -308,13 +308,13 @@ def SuperSftPpWaveSolutionPackage (data : SuperSftPpWaveSolutionData) : Prop :=
   data.boostSymmetryTruncatesHigherMasslessBrackets ∧
   data.solvesMasslessEquationAllOrders
 
-/-- Assumed pp-wave super-SFT solution package from Section 10.5. -/
-theorem super_sft_pp_wave_solution_package
+/-- Assumption-discharge definition for pp-wave super-SFT solution package from Section 10.5. -/
+def super_sft_pp_wave_solution_package_via_assumption
     (data : SuperSftPpWaveSolutionData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperSftPpWaveSolutionPackage
       (SuperSftPpWaveSolutionPackage data)) :
-    SuperSftPpWaveSolutionPackage data := by
-  exact h_phys.proof
+    SuperSftPpWaveSolutionPackage data :=
+  h_phys.proof
 
 end PhysicsLogic.StringTheory

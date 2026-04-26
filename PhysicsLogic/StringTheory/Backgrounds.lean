@@ -56,41 +56,41 @@ def BackgroundBetaSystemConsistency {Target : Type*}
     (system : BackgroundBetaSystem Target) : Prop :=
   WeylToSpacetimeEOM system.beta system.effectiveEom
 
-/-- Assumed vanishing of beta functions at a Weyl-invariant background. -/
-theorem string_background_weyl_beta_vanishing {Target : Type*}
+/-- Assumption-discharge definition for vanishing of beta functions at a Weyl-invariant background. -/
+def string_background_weyl_beta_vanishing_via_assumption {Target : Type*}
     (β : SigmaModelBetaData Target)
     (h_phys : PhysicsAssumption
       AssumptionId.stringBackgroundWeylBetaVanishing
       (WeylInvariantBackground β)) :
-    WeylInvariantBackground β := by
-  exact h_phys.proof
+    WeylInvariantBackground β :=
+  h_phys.proof
 
-/-- Assumed implication from vanishing worldsheet betas to spacetime effective equations. -/
-theorem string_background_beta_to_spacetime_eom {Target : Type*}
+/-- Assumption-discharge definition for implication from vanishing worldsheet betas to spacetime effective equations. -/
+def string_background_beta_to_spacetime_eom_via_assumption {Target : Type*}
     (β : SigmaModelBetaData Target)
     (eom : SpacetimeEffectiveEOMData Target)
     (h_phys : PhysicsAssumption
       AssumptionId.stringBackgroundBetaToSpacetimeEom
     (WeylToSpacetimeEOM β eom)) :
-    WeylToSpacetimeEOM β eom := by
-  exact h_phys.proof
+    WeylToSpacetimeEOM β eom :=
+  h_phys.proof
 
 /-- Section-03 canonical theorem wrapper for background beta-system consistency. -/
-theorem background_beta_system_consistency {Target : Type*}
+def background_beta_system_consistency_via_assumption {Target : Type*}
     (system : BackgroundBetaSystem Target)
     (h_phys : PhysicsAssumption
       AssumptionId.stringBackgroundBetaToSpacetimeEom
       (BackgroundBetaSystemConsistency system)) :
-    BackgroundBetaSystemConsistency system := by
-  exact h_phys.proof
+    BackgroundBetaSystemConsistency system :=
+  h_phys.proof
 
-/-- Assumed c=1 relation for the physical asymptotic scalar mode. -/
-theorem c_one_tachyon_massless
+/-- Assumption-discharge definition for c=1 relation for the physical asymptotic scalar mode. -/
+def c_one_tachyon_massless_via_assumption
     (k0 k1 : ℝ)
     (h_phys : PhysicsAssumption
       AssumptionId.stringBackgroundCOneTachyonMassless
       (COneTachyonMassless k0 k1)) :
-    COneTachyonMassless k0 k1 := by
-  exact h_phys.proof
+    COneTachyonMassless k0 k1 :=
+  h_phys.proof
 
 end PhysicsLogic.StringTheory

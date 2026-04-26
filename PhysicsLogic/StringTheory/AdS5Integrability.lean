@@ -31,14 +31,14 @@ def OneLoopSpinChainPackage (data : OneLoopSpinChainData) : Prop :=
       (∑ ℓ : Fin data.chainLength, (1 - data.permutationEigenvalue ℓ)) ∧
   data.anomalousDimension = data.tHooftCoupling * data.oneLoopHamiltonianEigenvalue
 
-/-- Assumed one-loop `SU(2)` Heisenberg spin-chain package in planar `N=4` SYM. -/
-theorem one_loop_spin_chain_package
+/-- Assumption-discharge definition for one-loop `SU(2)` Heisenberg spin-chain package in planar `N=4` SYM. -/
+def one_loop_spin_chain_package_via_assumption
     (data : OneLoopSpinChainData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdS5IntegrabilityOneLoopSpinChain
       (OneLoopSpinChainPackage data)) :
-    OneLoopSpinChainPackage data := by
-  exact h_phys.proof
+    OneLoopSpinChainPackage data :=
+  h_phys.proof
 
 /-- Single-magnon kinematics data on a periodic spin chain. -/
 structure SingleMagnonDispersionData where
@@ -57,14 +57,14 @@ def SingleMagnonDispersionPackage (data : SingleMagnonDispersionData) : Prop :=
   data.oneLoopEnergy =
     (1 / (2 * Real.pi ^ (2 : ℕ))) * Real.sin (data.momentum / 2) ^ (2 : ℕ)
 
-/-- Assumed one-loop single-magnon quantization/dispersion package. -/
-theorem single_magnon_dispersion_package
+/-- Assumption-discharge definition for one-loop single-magnon quantization/dispersion package. -/
+def single_magnon_dispersion_package_via_assumption
     (data : SingleMagnonDispersionData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdS5IntegrabilitySingleMagnonDispersion
       (SingleMagnonDispersionPackage data)) :
-    SingleMagnonDispersionPackage data := by
-  exact h_phys.proof
+    SingleMagnonDispersionPackage data :=
+  h_phys.proof
 
 /-- Bethe-root data for the one-loop Heisenberg chain. -/
 structure HeisenbergBetheRootsData where
@@ -87,14 +87,14 @@ def HeisenbergBetheRootsPackage (data : HeisenbergBetheRootsData) : Prop :=
   (∏ k : Fin data.magnonCount,
       (data.betheRoot k + Complex.I / 2) / (data.betheRoot k - Complex.I / 2)) = 1
 
-/-- Assumed one-loop Heisenberg Bethe-root package. -/
-theorem heisenberg_bethe_roots_package
+/-- Assumption-discharge definition for one-loop Heisenberg Bethe-root package. -/
+def heisenberg_bethe_roots_package_via_assumption
     (data : HeisenbergBetheRootsData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdS5IntegrabilityHeisenbergBetheRoots
       (HeisenbergBetheRootsPackage data)) :
-    HeisenbergBetheRootsPackage data := by
-  exact h_phys.proof
+    HeisenbergBetheRootsPackage data :=
+  h_phys.proof
 
 /-- BMN/pp-wave kinematics map data from global AdS charges. -/
 structure BmnPpWaveMapData where
@@ -113,14 +113,14 @@ def BmnPpWaveMapPackage (data : BmnPpWaveMapData) : Prop :=
   data.pPlus = -data.mu * data.deltaMinusJ ∧
   data.pMinus = -data.deltaPlusJ / (2 * data.mu * data.adsRadius ^ (2 : ℕ))
 
-/-- Assumed BMN/pp-wave lightcone-charge map package. -/
-theorem bmn_pp_wave_map_package
+/-- Assumption-discharge definition for BMN/pp-wave lightcone-charge map package. -/
+def bmn_pp_wave_map_package_via_assumption
     (data : BmnPpWaveMapData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdS5IntegrabilityBmnPpWaveMap
       (BmnPpWaveMapPackage data)) :
-    BmnPpWaveMapPackage data := by
-  exact h_phys.proof
+    BmnPpWaveMapPackage data :=
+  h_phys.proof
 
 /-- Lightcone pp-wave oscillator-spectrum data. -/
 structure PpWaveSpectrumData where
@@ -150,14 +150,14 @@ def PpWaveSpectrumPackage (data : PpWaveSpectrumData) : Prop :=
     ∑ i : Fin data.modeCount, data.modeNumber i * (data.occupationNumber i : ℤ) ∧
   data.levelMatchingCharge = 0
 
-/-- Assumed pp-wave lightcone oscillator-spectrum package. -/
-theorem pp_wave_spectrum_package
+/-- Assumption-discharge definition for pp-wave lightcone oscillator-spectrum package. -/
+def pp_wave_spectrum_package_via_assumption
     (data : PpWaveSpectrumData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdS5IntegrabilityPpWaveSpectrum
       (PpWaveSpectrumPackage data)) :
-    PpWaveSpectrumPackage data := by
-  exact h_phys.proof
+    PpWaveSpectrumPackage data :=
+  h_phys.proof
 
 /-- Magnon data for centrally extended `su(2|2)` kinematics. -/
 structure CentrallyExtendedMagnonData where
@@ -175,14 +175,14 @@ def CentrallyExtendedMagnonDispersion (data : CentrallyExtendedMagnonData) : Pro
         16 * data.interpolatingCoupling ^ (2 : ℕ) *
           Real.sin (data.momentum / 2) ^ (2 : ℕ))
 
-/-- Assumed centrally-extended all-order magnon dispersion package. -/
-theorem centrally_extended_magnon_dispersion
+/-- Assumption-discharge definition for centrally-extended all-order magnon dispersion package. -/
+def centrally_extended_magnon_dispersion_via_assumption
     (data : CentrallyExtendedMagnonData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdS5IntegrabilityMagnonDispersion
       (CentrallyExtendedMagnonDispersion data)) :
-    CentrallyExtendedMagnonDispersion data := by
-  exact h_phys.proof
+    CentrallyExtendedMagnonDispersion data :=
+  h_phys.proof
 
 /-- Weak-coupling map data for `h(lambda)`. -/
 structure WeakCouplingInterpolatingMapData where
@@ -196,14 +196,14 @@ def WeakCouplingInterpolatingMapPackage
   data.tHooftCoupling ≥ 0 ∧
   data.interpolatingCoupling = Real.sqrt data.tHooftCoupling / (4 * Real.pi)
 
-/-- Assumed weak-coupling matching of the magnon interpolating coupling. -/
-theorem weak_coupling_interpolating_map_package
+/-- Assumption-discharge definition for weak-coupling matching of the magnon interpolating coupling. -/
+def weak_coupling_interpolating_map_package_via_assumption
     (data : WeakCouplingInterpolatingMapData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdS5IntegrabilityWeakCouplingMap
       (WeakCouplingInterpolatingMapPackage data)) :
-    WeakCouplingInterpolatingMapPackage data := by
-  exact h_phys.proof
+    WeakCouplingInterpolatingMapPackage data :=
+  h_phys.proof
 
 /-- Zhukovsky-variable data for magnon kinematics. -/
 structure ZhukovskyVariablesData where
@@ -223,14 +223,14 @@ def ZhukovskyVariablesPackage (data : ZhukovskyVariablesData) : Prop :=
   data.xPlus + 1 / data.xPlus - data.xMinus - 1 / data.xMinus =
     Complex.I / (data.interpolatingCoupling : ℂ)
 
-/-- Assumed Zhukovsky-variable package for integrable magnon kinematics. -/
-theorem zhukovsky_variables_package
+/-- Assumption-discharge definition for Zhukovsky-variable package for integrable magnon kinematics. -/
+def zhukovsky_variables_package_via_assumption
     (data : ZhukovskyVariablesData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdS5IntegrabilityZhukovskyVariables
       (ZhukovskyVariablesPackage data)) :
-    ZhukovskyVariablesPackage data := by
-  exact h_phys.proof
+    ZhukovskyVariablesPackage data :=
+  h_phys.proof
 
 /-- Scalar-factor consistency data for magnon two-body scattering. -/
 structure MagnonSMatrixConsistencyData where
@@ -246,14 +246,14 @@ def MagnonSMatrixConsistencyPackage (data : MagnonSMatrixConsistencyData) : Prop
   data.scalarFactor12 * data.scalarFactor21 = 1 ∧
   data.scalarFactor12 * data.scalarFactorCrossed12 = data.crossingKernel
 
-/-- Assumed magnon scalar-factor unitarity/crossing package. -/
-theorem magnon_s_matrix_consistency_package
+/-- Assumption-discharge definition for magnon scalar-factor unitarity/crossing package. -/
+def magnon_s_matrix_consistency_package_via_assumption
     (data : MagnonSMatrixConsistencyData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdS5IntegrabilitySMatrixConsistency
       (MagnonSMatrixConsistencyPackage data)) :
-    MagnonSMatrixConsistencyPackage data := by
-  exact h_phys.proof
+    MagnonSMatrixConsistencyPackage data :=
+  h_phys.proof
 
 /-- Cusp-anomalous-dimension data in the BES/ABA framework. -/
 structure CuspAnomalousDimensionData where
@@ -269,14 +269,14 @@ def CuspAnomalousDimensionPackage (data : CuspAnomalousDimensionData) : Prop :=
     4 * data.interpolatingCoupling ^ (2 : ℕ) *
       (1 + 4 * data.interpolatingCoupling * data.besIntegralValue)
 
-/-- Assumed BES/ABA cusp-anomalous-dimension package. -/
-theorem cusp_anomalous_dimension_package
+/-- Assumption-discharge definition for BES/ABA cusp-anomalous-dimension package. -/
+def cusp_anomalous_dimension_package_via_assumption
     (data : CuspAnomalousDimensionData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdS5IntegrabilityCuspBesEquation
       (CuspAnomalousDimensionPackage data)) :
-    CuspAnomalousDimensionPackage data := by
-  exact h_phys.proof
+    CuspAnomalousDimensionPackage data :=
+  h_phys.proof
 
 /-- Strong-coupling asymptotic data for the cusp anomalous dimension. -/
 structure CuspStrongCouplingData where
@@ -293,14 +293,14 @@ def CuspStrongCouplingPackage (data : CuspStrongCouplingData) : Prop :=
     2 * data.interpolatingCoupling -
       (3 * Real.log 2) / (2 * Real.pi) + data.subleadingRemainder
 
-/-- Assumed strong-coupling cusp-anomalous-dimension asymptotic package. -/
-theorem cusp_strong_coupling_package
+/-- Assumption-discharge definition for strong-coupling cusp-anomalous-dimension asymptotic package. -/
+def cusp_strong_coupling_package_via_assumption
     (data : CuspStrongCouplingData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdS5IntegrabilityCuspStrongCoupling
       (CuspStrongCouplingPackage data)) :
-    CuspStrongCouplingPackage data := by
-  exact h_phys.proof
+    CuspStrongCouplingPackage data :=
+  h_phys.proof
 
 /-- Bethe-Yang data for factorized nested scattering on a periodic chain. -/
 structure BetheYangSystemData where
@@ -322,14 +322,14 @@ def BetheYangSystemPackage (data : BetheYangSystemData) : Prop :=
         (Finset.prod (Finset.univ.erase k) (fun j => data.levelIScatteringFactor j k)) *
           data.levelIILevelIIIFactor k
 
-/-- Assumed nested Bethe-Yang factorization package. -/
-theorem bethe_yang_system_package
+/-- Assumption-discharge definition for nested Bethe-Yang factorization package. -/
+def bethe_yang_system_package_via_assumption
     (data : BetheYangSystemData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdS5IntegrabilityBetheYangSystem
       (BetheYangSystemPackage data)) :
-    BetheYangSystemPackage data := by
-  exact h_phys.proof
+    BetheYangSystemPackage data :=
+  h_phys.proof
 
 /-- Bound-state magnon data. -/
 structure BoundStateDispersionData where
@@ -349,13 +349,13 @@ def BoundStateDispersionPackage (data : BoundStateDispersionData) : Prop :=
         16 * data.interpolatingCoupling ^ (2 : ℕ) *
           Real.sin (data.momentum / 2) ^ (2 : ℕ))
 
-/-- Assumed bound-state magnon dispersion package. -/
-theorem bound_state_dispersion_package
+/-- Assumption-discharge definition for bound-state magnon dispersion package. -/
+def bound_state_dispersion_package_via_assumption
     (data : BoundStateDispersionData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAdS5IntegrabilityBoundStateDispersion
       (BoundStateDispersionPackage data)) :
-    BoundStateDispersionPackage data := by
-  exact h_phys.proof
+    BoundStateDispersionPackage data :=
+  h_phys.proof
 
 end PhysicsLogic.StringTheory

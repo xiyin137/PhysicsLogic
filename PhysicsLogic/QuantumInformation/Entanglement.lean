@@ -69,7 +69,7 @@ structure LOCCTheory {H1 H2 : Type _}
 
     This is a fundamental distinction: discord ≠ entanglement. Werner states
     provide explicit examples of separable states with nonzero discord. -/
-theorem separable_discord_nonzero
+def separable_discord_nonzero_via_assumption
     (et : EntanglementTheory qubitTensorProduct)
     (bc : BipartiteCorrelations qubitTensorProduct (cm : CorrelationMeasures QubitPair))
     (h_phys : PhysicsAssumption AssumptionId.qiSeparableDiscordNonzero

@@ -26,8 +26,8 @@ def NlsmWeylAnomalyVanishing {Target : Type*}
   (∀ x y : Target, β.betaBField x y = 0) ∧
   (∀ x : Target, β.betaDilaton x = 0)
 
-/-- Assumed vanishing of hatted Weyl-anomaly coefficients at conformal points. -/
-theorem nlsm_weyl_anomaly_vanishing {Target : Type*}
+/-- Assumption-discharge definition for vanishing of hatted Weyl-anomaly coefficients at conformal points. -/
+def nlsm_weyl_anomaly_vanishing_via_assumption {Target : Type*}
     (β : HattedWeylAnomaly Target)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dNlsmWeylAnomalyVanishing
@@ -51,8 +51,8 @@ def BuscherRules {Base : Type*} (data : BuscherCircleData Base) : Prop :=
   (∀ x : Base, data.dualDilaton x =
     data.dilaton x - (1 / 2 : ℝ) * Real.log ((1 / data.alphaPrime) * data.metricCircle x))
 
-/-- Assumed Buscher-rule validity in the current abstraction layer. -/
-theorem buscher_rules {Base : Type*}
+/-- Assumption-discharge definition for Buscher-rule validity in the current abstraction layer. -/
+def buscher_rules_via_assumption {Base : Type*}
     (data : BuscherCircleData Base)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dBuscherRules
@@ -77,8 +77,8 @@ def GaugedWzwCosetFlow (data : GaugedWzwCosetData) : Prop :=
   data.radiusSq = data.alphaPrime * (data.level : ScalingDimension) ∧
   data.radiusSq > 0
 
-/-- Assumed gauged-WZW to coset-CFT flow relation. -/
-theorem gauged_wzw_coset_flow
+/-- Assumption-discharge definition for gauged-WZW to coset-CFT flow relation. -/
+def gauged_wzw_coset_flow_via_assumption
     (data : GaugedWzwCosetData)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dGaugedWzwCosetFlow
@@ -94,12 +94,12 @@ def LiouvilleMarginality (b Q : ScalingDimension) : Prop :=
 def LiouvilleCentralCharge (Q : ScalingDimension) (c : CentralCharge) : Prop :=
   c = 1 + 6 * Q ^ (2 : ℕ)
 
-/-- Assumed Liouville marginality/central-charge compatibility at conformal point. -/
+/-- Assumption-discharge definition for Liouville marginality/central-charge compatibility at conformal point. -/
 def LiouvilleMarginalityData (b Q : ScalingDimension) (c : CentralCharge) : Prop :=
   LiouvilleMarginality b Q ∧ LiouvilleCentralCharge Q c
 
-/-- Assumed Liouville marginality relation used in this abstraction layer. -/
-theorem liouville_marginality
+/-- Assumption-discharge definition for Liouville marginality relation used in this abstraction layer. -/
+def liouville_marginality_via_assumption
     (b Q : ScalingDimension) (c : CentralCharge)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dLiouvilleMarginality
@@ -115,8 +115,8 @@ def LiouvilleDozzRecursion
   ∀ P₁ P₂ P₃ : ScalingDimension,
     C (P₁ + b) P₂ P₃ ≠ 0 ↔ C P₁ P₂ P₃ ≠ 0
 
-/-- Assumed DOZZ-type recursion constraints from degenerate Liouville insertions. -/
-theorem liouville_dozz_recursion
+/-- Assumption-discharge definition for DOZZ-type recursion constraints from degenerate Liouville insertions. -/
+def liouville_dozz_recursion_via_assumption
     (C : ScalingDimension → ScalingDimension → ScalingDimension →
       ComplexAmplitude) (b : ScalingDimension)
     (h_phys : PhysicsAssumption

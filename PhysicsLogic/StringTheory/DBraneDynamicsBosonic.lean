@@ -39,14 +39,14 @@ def OpenClosedBosonicPerturbationPackage
   data.openChannelFactorizationPoleMatching /\
   data.momentumDeltaFactorSeparated
 
-/-- Assumed Section 13.1 open+closed perturbation package. -/
-theorem open_closed_bosonic_perturbation_package
+/-- Assumption-discharge definition for Section 13.1 open+closed perturbation package. -/
+def open_closed_bosonic_perturbation_package_via_assumption
     (data : OpenClosedBosonicPerturbationData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringDbraneDynamicsBosonicOpenClosedPerturbation
       (OpenClosedBosonicPerturbationPackage data)) :
-    OpenClosedBosonicPerturbationPackage data := by
-  exact h_phys.proof
+    OpenClosedBosonicPerturbationPackage data :=
+  h_phys.proof
 
 /-- Disc-level open-string tachyon amplitude data on a D-brane. -/
 structure DiscOpenTachyonAmplitudeData where
@@ -67,14 +67,14 @@ def DiscOpenTachyonAmplitudePackage (data : DiscOpenTachyonAmplitudeData) : Prop
   data.fourTachyonVenezianoChannelDecomposition /\
   data.tachyonCondensationInterpretationRetained
 
-/-- Assumed Section 13.2 disc tachyon-amplitude package. -/
-theorem disc_open_tachyon_amplitude_package
+/-- Assumption-discharge definition for Section 13.2 disc tachyon-amplitude package. -/
+def disc_open_tachyon_amplitude_package_via_assumption
     (data : DiscOpenTachyonAmplitudeData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringDbraneDynamicsBosonicDiscTachyonAmplitudes
       (DiscOpenTachyonAmplitudePackage data)) :
-    DiscOpenTachyonAmplitudePackage data := by
-  exact h_phys.proof
+    DiscOpenTachyonAmplitudePackage data :=
+  h_phys.proof
 
 /-- Chan-Paton and gauge-structure data from disc amplitudes. -/
 structure DiscChanPatonGaugeData where
@@ -96,14 +96,14 @@ def DiscChanPatonGaugePackage (data : DiscChanPatonGaugeData) : Prop :=
   data.nonAbelianCovariantDerivativeInEffectiveAction /\
   data.adjointTachyonRepresentation
 
-/-- Assumed Section 13.2 Chan-Paton/gauge package. -/
-theorem disc_chan_paton_gauge_package
+/-- Assumption-discharge definition for Section 13.2 Chan-Paton/gauge package. -/
+def disc_chan_paton_gauge_package_via_assumption
     (data : DiscChanPatonGaugeData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringDbraneDynamicsBosonicDiscChanPatonGaugeStructure
       (DiscChanPatonGaugePackage data)) :
-    DiscChanPatonGaugePackage data := by
-  exact h_phys.proof
+    DiscChanPatonGaugePackage data :=
+  h_phys.proof
 
 /-- Cylinder-amplitude data for bosonic D-brane dynamics. -/
 structure CylinderBosonicDbraneAmplitudeData where
@@ -128,14 +128,14 @@ def CylinderBosonicDbraneAmplitudePackage
   data.masslessClosedExchangeTermExtracted /\
   data.masslessClosedExchangeMultiplicity = 24
 
-/-- Assumed Section 13.3 cylinder-amplitude package. -/
-theorem cylinder_bosonic_dbrane_amplitude_package
+/-- Assumption-discharge definition for Section 13.3 cylinder-amplitude package. -/
+def cylinder_bosonic_dbrane_amplitude_package_via_assumption
     (data : CylinderBosonicDbraneAmplitudeData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringDbraneDynamicsBosonicCylinderOpenClosedDuality
       (CylinderBosonicDbraneAmplitudePackage data)) :
-    CylinderBosonicDbraneAmplitudePackage data := by
-  exact h_phys.proof
+    CylinderBosonicDbraneAmplitudePackage data :=
+  h_phys.proof
 
 /-- Nambu-Goto and tension-matching data for bosonic D-branes. -/
 structure DbraneNambuGotoTensionData where
@@ -162,14 +162,14 @@ def DbraneNambuGotoTensionPackage
   data.masslessNgBosonsMatchedToOpenStringModes /\
   data.tensionMatchedFromLowEnergyDiscAmplitude
 
-/-- Assumed Section 13.4 Nambu-Goto/tension package. -/
-theorem dbrane_nambu_goto_tension_package
+/-- Assumption-discharge definition for Section 13.4 Nambu-Goto/tension package. -/
+def dbrane_nambu_goto_tension_package_via_assumption
     (data : DbraneNambuGotoTensionData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringDbraneDynamicsBosonicNambuGotoTensionMatching
       (DbraneNambuGotoTensionPackage data)) :
-    DbraneNambuGotoTensionPackage data := by
-  exact h_phys.proof
+    DbraneNambuGotoTensionPackage data :=
+  h_phys.proof
 
 /-- Dilaton and T-duality data for bosonic D-brane effective actions. -/
 structure DbraneDilatonTDualityData where
@@ -195,14 +195,14 @@ def DbraneDilatonTDualityPackage (data : DbraneDilatonTDualityData) : Prop :=
   data.tensionDimensionalReductionRelation /\
   data.energyDensityMatchUnderTDuality
 
-/-- Assumed Section 13.4.1 dilaton/T-duality package. -/
-theorem dbrane_dilaton_t_duality_package
+/-- Assumption-discharge definition for Section 13.4.1 dilaton/T-duality package. -/
+def dbrane_dilaton_t_duality_package_via_assumption
     (data : DbraneDilatonTDualityData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringDbraneDynamicsBosonicDilatonTDualityRelations
       (DbraneDilatonTDualityPackage data)) :
-    DbraneDilatonTDualityPackage data := by
-  exact h_phys.proof
+    DbraneDilatonTDualityPackage data :=
+  h_phys.proof
 
 /-- Gauge-field and Born-Infeld data for bosonic D-branes. -/
 structure DbraneBornInfeldGaugeData where
@@ -223,14 +223,14 @@ def DbraneBornInfeldGaugePackage (data : DbraneBornInfeldGaugeData) : Prop :=
   data.bornInfeldSqrtDetStructureForSlowlyVaryingFields /\
   data.dbiActionIncludesDilatonAndPullbackBField
 
-/-- Assumed Section 13.4.2 Born-Infeld/gauge package. -/
-theorem dbrane_born_infeld_gauge_package
+/-- Assumption-discharge definition for Section 13.4.2 Born-Infeld/gauge package. -/
+def dbrane_born_infeld_gauge_package_via_assumption
     (data : DbraneBornInfeldGaugeData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringDbraneDynamicsBosonicBornInfeldGaugeInvariance
       (DbraneBornInfeldGaugePackage data)) :
-    DbraneBornInfeldGaugePackage data := by
-  exact h_phys.proof
+    DbraneBornInfeldGaugePackage data :=
+  h_phys.proof
 
 /-- Graviton/dilaton-exchange data for separated parallel bosonic D-branes. -/
 structure DbraneGravitonDilatonExchangeData where
@@ -259,14 +259,14 @@ def DbraneGravitonDilatonExchangePackage
   data.masslessExchangeMatchesCylinderConstantTerm /\
   data.kappaTensionNormalizationConsistencyChecked
 
-/-- Assumed Section 13.5 graviton/dilaton exchange package. -/
-theorem dbrane_graviton_dilaton_exchange_package
+/-- Assumption-discharge definition for Section 13.5 graviton/dilaton exchange package. -/
+def dbrane_graviton_dilaton_exchange_package_via_assumption
     (data : DbraneGravitonDilatonExchangeData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringDbraneDynamicsBosonicGravitonDilatonExchange
       (DbraneGravitonDilatonExchangePackage data)) :
-    DbraneGravitonDilatonExchangePackage data := by
-  exact h_phys.proof
+    DbraneGravitonDilatonExchangePackage data :=
+  h_phys.proof
 
 /-- `c=1` ZZ-brane and rolling-tachyon data. -/
 structure COneZzRollingTachyonData where
@@ -292,14 +292,14 @@ def COneZzRollingTachyonPackage (data : COneZzRollingTachyonData) : Prop :=
   data.rollingTachyonBoundaryDeformationExactlyMarginal /\
   data.rollingTachyonEnergyExpansionControlled
 
-/-- Assumed Section 13.6.1 ZZ/rolling-tachyon package. -/
-theorem cone_zz_rolling_tachyon_package
+/-- Assumption-discharge definition for Section 13.6.1 ZZ/rolling-tachyon package. -/
+def cone_zz_rolling_tachyon_package_via_assumption
     (data : COneZzRollingTachyonData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringDbraneDynamicsBosonicCOneZzRollingTachyon
       (COneZzRollingTachyonPackage data)) :
-    COneZzRollingTachyonPackage data := by
-  exact h_phys.proof
+    COneZzRollingTachyonPackage data :=
+  h_phys.proof
 
 /-- `c=1` FZZT-brane and long-string data. -/
 structure COneFzztLongStringData where
@@ -326,13 +326,13 @@ def COneFzztLongStringPackage (data : COneFzztLongStringData) : Prop :=
   data.longStringRenormalizedEnergyFinite /\
   data.adjointMqmDualityForLongStringScattering
 
-/-- Assumed Section 13.6.2 FZZT/long-string package. -/
-theorem cone_fzzt_long_string_package
+/-- Assumption-discharge definition for Section 13.6.2 FZZT/long-string package. -/
+def cone_fzzt_long_string_package_via_assumption
     (data : COneFzztLongStringData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringDbraneDynamicsBosonicCOneFzztLongStrings
       (COneFzztLongStringPackage data)) :
-    COneFzztLongStringPackage data := by
-  exact h_phys.proof
+    COneFzztLongStringPackage data :=
+  h_phys.proof
 
 end PhysicsLogic.StringTheory

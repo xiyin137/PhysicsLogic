@@ -84,8 +84,8 @@ def TorusOnePointModularCovariance
   (∀ τ τS : ModularParameter, τS.τ = -1 / τ.τ →
     onePoint τS = weightFactor τ * onePoint τ)
 
-/-- Assumed modular covariance package for torus one-point functions. -/
-theorem torus_one_point_modular_covariance
+/-- Assumption-discharge definition for modular covariance package for torus one-point functions. -/
+def torus_one_point_modular_covariance_via_assumption
     (onePoint : ModularParameter → ℂ)
     (weightFactor : ModularParameter → ℂ)
     (h_phys : PhysicsAssumption
@@ -112,8 +112,8 @@ structure HigherGenusPlumbingData where
 def HigherGenusPlumbingCoordinates (data : HigherGenusPlumbingData) : Prop :=
   2 ≤ data.gluedGenus → data.realModuliDimension = 6 * data.gluedGenus - 6
 
-/-- Assumed Appendix-F plumbing-coordinate/moduli package. -/
-theorem higher_genus_plumbing_coordinates
+/-- Assumption-discharge definition for Appendix-F plumbing-coordinate/moduli package. -/
+def higher_genus_plumbing_coordinates_via_assumption
     (data : HigherGenusPlumbingData)
     (h_phys : PhysicsAssumption
       AssumptionId.riemannSurfaceModuliPlumbingCoordinates
@@ -157,9 +157,9 @@ def ModularCrossingConsistency
     (higherGenusConsistency : Prop) : Prop :=
   sphereCrossing ∧ torusOnePointCovariance → higherGenusConsistency
 
-/-- Assumed Appendix-F consistency statement reducing higher-genus modular
+/-- Assumption-discharge definition for Appendix-F consistency statement reducing higher-genus modular
 consistency to sphere crossing and torus one-point modular covariance. -/
-theorem modular_crossing_consistency
+def modular_crossing_consistency_via_assumption
     (sphereCrossing : Prop)
     (torusOnePointCovariance : Prop)
     (higherGenusConsistency : Prop)

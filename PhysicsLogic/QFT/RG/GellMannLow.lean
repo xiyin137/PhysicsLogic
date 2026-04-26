@@ -305,7 +305,7 @@ noncomputable def qcdBeta1 (N_f : ℕ) : BetaFunctionValue :=
 
 /-- QCD one-loop coefficient is negative for `N_f < 33/2`
     in the `β(g) = β₀ g³ + O(g⁵)` convention. -/
-theorem qcd_asymptotic_freedom (N_f : ℕ) (_h_nf : N_f < 17)
+def qcd_asymptotic_freedom_via_assumption (N_f : ℕ) (_h_nf : N_f < 17)
     (h_phys :
       PhysicsLogic.PhysicsAssumption
         PhysicsLogic.AssumptionId.qcdAsymptoticFreedom

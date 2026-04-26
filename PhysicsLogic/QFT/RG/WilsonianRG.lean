@@ -168,7 +168,7 @@ structure ModeIntegration {d : ℕ} (rg : RGFramework d) where
     g(Λ_IR) ~ g(Λ_UV) · (Λ_IR/Λ_UV)^(Δ-d)
 
     This is a theorem about the RG flow, not an axiom. -/
-theorem irrelevant_suppression {d : ℕ} (rg : RGFramework d)
+def irrelevant_suppression_via_assumption {d : ℕ} (rg : RGFramework d)
     (mi : ModeIntegration rg)
     (O : rg.Operator) (_h : Irrelevant rg O)
     (h_phys :

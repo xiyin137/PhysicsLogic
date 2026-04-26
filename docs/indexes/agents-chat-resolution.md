@@ -566,3 +566,73 @@ Remaining debt:
 - migrate source-facing QFT/CFT `Prop` fields to `SourceClaim` where provenance
   becomes part of the logical interface;
 - build substantive FormalizationStack consumers beyond Bell.
+
+## StringTheory Discharge And Benchmark-Stack Follow-Up: 2026-04-26
+
+The latest pass resolves two of the largest remaining §33 concerns at code
+level:
+
+- 309 additional StringTheory pass-through declarations were migrated from
+  theorem-shaped exports to `def *_via_assumption`.
+- StringTheory bridge/composition call sites were updated to consume the new
+  names, and the renamed declarations now have matching
+  "Assumption-discharge definition" docstrings.
+- The targeted scan for `theorem .*via_assumption` and `exact h_phys.proof`
+  under `PhysicsLogic/StringTheory` now has zero matches.
+- `Papers/BenchmarkStacks.lean` adds paradigm-first
+  `FormalizationStack` / `SourceLinkedFormalizationStack` records for AMPS,
+  Coleman2D, and the c-theorem.  Paper metadata is used as provenance; the
+  stacks themselves start from paradigm premises and technical frameworks.
+- `PhysicsLogicTest.lean` checks that those stacks contain their canonical
+  theorem-carrier claims.
+
+Local validation:
+
+```text
+lake build PhysicsLogic.StringTheory
+lake build PhysicsLogic.Papers.BenchmarkStacks
+lake build PhysicsLogicTest
+```
+
+Remaining tracked concerns:
+
+- non-StringTheory `h_phys.proof` theorem-shaped pass-throughs;
+- per-site migration of physics-bearing `notes : String` content;
+- targeted audit of non-StringTheory QFT/CFT `Prop` fields;
+- deeper FormalizationStack coverage for WittenConstraints, Weinberg-Witten,
+  and the remaining benchmark files.
+
+## Repo-Wide Discharge And SourceClaim Follow-Up: 2026-04-26
+
+The next pass closes the two most concrete remaining implementation concerns:
+
+- 149 non-StringTheory theorem-shaped assumption discharges were migrated to
+  `def *_via_assumption`, with Lean call sites and assumption-registry
+  `replacementTarget` anchors updated.  Stable assumption-id string values were
+  preserved.
+- A declaration-block scan now reports zero theorem declarations whose proof is
+  merely `h_phys.proof`.
+- The mixed-flux AdS3 QFT/CFT current-algebra lane now uses `SourceClaim` for
+  source-facing long-string, turning-point, Bohr-Sommerfeld, RR-deformation,
+  mass-shift, WZW-reduction, and two-string-bracket inputs.
+- The AdS3 string/QFT bridge now relates those source inputs using
+  `SourceClaimAlignment`, so the logical bridge checks support identity and
+  statement equivalence rather than raw metadata equality.
+- `notes-policy.md` was refreshed with current counts and the post-audit
+  interpretation of the remaining 14 anonymous `field : Prop` declarations.
+
+Local validation:
+
+```text
+lake build PhysicsLogic
+lake build PhysicsLogicTest
+```
+
+Remaining tracked concerns:
+
+- finish the per-site audit of `notes : String` fields that may still carry
+  physics semantics in prose;
+- deepen WittenConstraints and Weinberg-Witten into full paradigm-first
+  FormalizationStacks;
+- continue promoting benchmark-specific scaffolds into reusable canonical
+  framework instances.

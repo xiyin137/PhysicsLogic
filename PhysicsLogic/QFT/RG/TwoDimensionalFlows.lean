@@ -32,8 +32,8 @@ def LandauGinzburgMinimalModelFlow
   Z2EvenPotential V ∧
   cIR = 1 - 6 / (m * (m + 1 : ℝ))
 
-/-- Assumed LG-to-minimal-model IR flow relation from Appendix K. -/
-theorem landau_ginzburg_minimal_model_flow
+/-- Assumption-discharge definition for LG-to-minimal-model IR flow relation from Appendix K. -/
+def landau_ginzburg_minimal_model_flow_via_assumption
     (V : PolynomialPotentialData) (m : ℕ) (cIR : CentralCharge)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dLandauGinzburgMinimalModelFlow
@@ -67,8 +67,8 @@ def N2LandauGinzburgIRPackage
   N2SuperpotentialNonRenormalized data W_eff ∧
     N2MinimalModelCentralCharge data c
 
-/-- Assumed `${\cal N}=2` LG non-renormalization and minimal-model IR package. -/
-theorem n2_landau_ginzburg_ir_package
+/-- Assumption-discharge definition for `${\cal N}=2` LG non-renormalization and minimal-model IR package. -/
+def n2_landau_ginzburg_ir_package_via_assumption
     (data : N2LandauGinzburgData) (W_eff : ℂ → ℂ) (c : CentralCharge)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dN2LandauGinzburgNonRenormalization
@@ -90,8 +90,8 @@ def AxialAnomalyThetaShift
     (data : GlsmChargeData) (theta theta' varphi : ThetaAngle) : Prop :=
   theta' = theta + (2 : ℝ) * (totalCharge data : ℝ) * varphi
 
-/-- Assumed axial-anomaly theta-angle shift in the Appendix-K GLSM setting. -/
-theorem axial_anomaly_theta_shift
+/-- Assumption-discharge definition for axial-anomaly theta-angle shift in the Appendix-K GLSM setting. -/
+def axial_anomaly_theta_shift_via_assumption
     (data : GlsmChargeData) (theta theta' varphi : ThetaAngle)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dGlsmAxialAnomalyThetaShift
@@ -105,8 +105,8 @@ def GlsmTwistedSuperpotentialOneLoop
   linearCoeff = Complex.I * data.t / 2 ∧
     logCoeff = -((totalCharge data : ℂ) / (4 * Real.pi))
 
-/-- Assumed one-loop GLSM twisted-superpotential coefficient constraints. -/
-theorem glsm_twisted_superpotential_one_loop
+/-- Assumption-discharge definition for one-loop GLSM twisted-superpotential coefficient constraints. -/
+def glsm_twisted_superpotential_one_loop_via_assumption
     (data : GlsmChargeData) (linearCoeff logCoeff : ℂ)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dGlsmTwistedSuperpotentialOneLoop
@@ -154,8 +154,8 @@ def CalabiYauLandauGinzburgPhasePackage
   CalabiYauLandauGinzburgPhaseFlow data ∧
     CalabiYauLandauGinzburgCentralCharge data cTotal
 
-/-- Assumed Appendix-K CY/LG phase-flow package in abelian GLSM. -/
-theorem calabi_yau_landau_ginzburg_phase_package
+/-- Assumption-discharge definition for Appendix-K CY/LG phase-flow package in abelian GLSM. -/
+def calabi_yau_landau_ginzburg_phase_package_via_assumption
     (data : CalabiYauLgPhaseData) (cTotal : CentralCharge)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dCalabiYauLandauGinzburgPhaseFlow
@@ -168,8 +168,8 @@ def AbelianDualityTwistedSuperpotentialMatch
     (W_dual W_vector : ℂ → ℂ) (a b : ℂ) : Prop :=
   ∀ sigma : ℂ, W_vector sigma = W_dual sigma + a * sigma + b
 
-/-- Assumed Appendix-K abelian-duality twisted-superpotential matching relation. -/
-theorem abelian_duality_twisted_superpotential_match
+/-- Assumption-discharge definition for Appendix-K abelian-duality twisted-superpotential matching relation. -/
+def abelian_duality_twisted_superpotential_match_via_assumption
     (W_dual W_vector : ℂ → ℂ) (a b : ℂ)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dAbelianDualityTwistedSuperpotentialMatch
@@ -190,8 +190,8 @@ def CigarLiouvilleMirrorDuality (data : CigarLiouvilleMirrorData) : Prop :=
   data.asymptoticKahlerCoeff = 1 / (8 * Real.pi * data.k) ∧
   data.cigarCentralCharge = data.liouvilleCentralCharge
 
-/-- Assumed Appendix-K mirror-duality relation between cigar and Liouville SCFT descriptions. -/
-theorem cigar_liouville_mirror_duality
+/-- Assumption-discharge definition for Appendix-K mirror-duality relation between cigar and Liouville SCFT descriptions. -/
+def cigar_liouville_mirror_duality_via_assumption
     (data : CigarLiouvilleMirrorData)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dCigarLiouvilleMirrorDuality

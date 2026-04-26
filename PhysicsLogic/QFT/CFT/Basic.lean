@@ -479,8 +479,8 @@ def RadialQuantizationOPEConvergence {d : ℕ}
     data.ope.opeConvergesInConfiguration φ_i φ_j x y other_insertions ∧
       ∃ (radius : LengthScale), radius > 0 ∧ euclideanDistance x y < radius
 
-/-- Assumed Appendix-D convergence package for radial-quantization/OPE expansions. -/
-theorem radial_quantization_ope_convergence {d : ℕ}
+/-- Assumption-discharge definition for Appendix-D convergence package for radial-quantization/OPE expansions. -/
+def radial_quantization_ope_convergence_via_assumption {d : ℕ}
     (data : RadialQuantizationOPEDecomposition d)
     (h_phys : PhysicsAssumption
       AssumptionId.cftRadialQuantizationOpeConvergence

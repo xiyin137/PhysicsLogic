@@ -73,8 +73,8 @@ def Superspace11DerivativeAlgebra {S : Type*} [AddGroup S]
   superAntiCommute ops.QθBar ops.Dθ ∧
   superAntiCommute ops.QθBar ops.DθBar
 
-/-- Assumed `(1,1)` superspace derivative/supercharge algebra from Appendix J. -/
-theorem superspace11_derivative_algebra {S : Type*} [AddGroup S]
+/-- Assumption-discharge definition for `(1,1)` superspace derivative/supercharge algebra from Appendix J. -/
+def superspace11_derivative_algebra_via_assumption {S : Type*} [AddGroup S]
     (ops : Superspace11Operators S)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dSuperspace11DerivativeAlgebra
@@ -116,8 +116,8 @@ def N1SuperconformalAlgebraPackage {H : Type*} [AddCommGroup H] [Module ℂ H]
     (data : N1SuperconformalData H) : Prop :=
   N1SuperconformalModeAlgebra data ∧ N1RamondCylinderRelation data
 
-/-- Assumed Appendix-J ${\cal N}=1$ superconformal algebra package. -/
-theorem n1_superconformal_algebra_package {H : Type*} [AddCommGroup H] [Module ℂ H]
+/-- Assumption-discharge definition for Appendix-J ${\cal N}=1$ superconformal algebra package. -/
+def n1_superconformal_algebra_package_via_assumption {H : Type*} [AddCommGroup H] [Module ℂ H]
     (data : N1SuperconformalData H)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dN1SuperconformalAlgebra
@@ -156,8 +156,8 @@ def Superspace22To11Reduction {S22 S11 : Type*} [Zero S22]
     data.DThetaBar11 (data.to11 Z) = data.pullbackDMinus Z ∧
       data.DTheta11 (data.to11 Z) = data.pullbackDBarPlus Z
 
-/-- Assumed `(2,2)` chiral-constraint and `(1,1)` reduction interface from Appendix J. -/
-theorem superspace22_to11_reduction {S22 S11 : Type*} [Zero S22]
+/-- Assumption-discharge definition for `(2,2)` chiral-constraint and `(1,1)` reduction interface from Appendix J. -/
+def superspace22_to11_reduction_via_assumption {S22 S11 : Type*} [Zero S22]
     (data : Superspace22ReductionData S22 S11)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dSuperspace22ChiralReduction
@@ -205,8 +205,8 @@ def N2SuperconformalModeAlgebra {H : Type*} [AddCommGroup H] [Module ℂ H]
       (((data.centralCharge : ℂ) / 3) * (m : ℂ) * kroneckerDelta m (-n))
         • (1 : Endomorphism H))
 
-/-- Assumed Appendix-J ${\cal N}=2$ superconformal mode algebra. -/
-theorem n2_superconformal_mode_algebra {H : Type*} [AddCommGroup H] [Module ℂ H]
+/-- Assumption-discharge definition for Appendix-J ${\cal N}=2$ superconformal mode algebra. -/
+def n2_superconformal_mode_algebra_via_assumption {H : Type*} [AddCommGroup H] [Module ℂ H]
     (data : N2SuperconformalData H)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dN2SuperconformalAlgebra
@@ -239,8 +239,8 @@ def N2SpectralFlowAutomorphism {H : Type*} [AddCommGroup H] [Module ℂ H]
       (((data.eta : ℂ) * data.base.centralCharge / 3) * kroneckerDelta n 0)
         • (1 : Endomorphism H))
 
-/-- Assumed Appendix-J ${\cal N}=2$ spectral-flow automorphism. -/
-theorem n2_spectral_flow_automorphism {H : Type*} [AddCommGroup H] [Module ℂ H]
+/-- Assumption-discharge definition for Appendix-J ${\cal N}=2$ spectral-flow automorphism. -/
+def n2_spectral_flow_automorphism_via_assumption {H : Type*} [AddCommGroup H] [Module ℂ H]
     (data : N2SpectralFlowData H)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dN2SpectralFlowAutomorphism
@@ -282,8 +282,8 @@ def SmallN4ModeAlgebra {H : Type*} [AddCommGroup H] [Module ℂ H]
   (∀ m : ℤ, ∀ r : ℚ, sectorCompatible data.sector r →
     opComm (data.J3 m) (data.Gminus r) = (-(1 / 2 : ℂ)) • data.Gminus (m + r))
 
-/-- Assumed Appendix-J small ${\cal N}=4$ SCA mode relations. -/
-theorem small_n4_mode_algebra {H : Type*} [AddCommGroup H] [Module ℂ H]
+/-- Assumption-discharge definition for Appendix-J small ${\cal N}=4$ SCA mode relations. -/
+def small_n4_mode_algebra_via_assumption {H : Type*} [AddCommGroup H] [Module ℂ H]
     (data : SmallN4SuperconformalData H)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dN4SmallSuperconformalAlgebra
@@ -320,8 +320,8 @@ def SmallN4SpectralFlow {H : Type*} [AddCommGroup H] [Module ℂ H]
   (∀ r : ℚ, data.GplusFlow r = data.base.Gplus (r + data.eta)) ∧
   (∀ r : ℚ, data.GminusFlow r = data.base.Gminus (r - data.eta))
 
-/-- Assumed Appendix-J small ${\cal N}=4$ spectral-flow inner automorphism. -/
-theorem small_n4_spectral_flow {H : Type*} [AddCommGroup H] [Module ℂ H]
+/-- Assumption-discharge definition for Appendix-J small ${\cal N}=4$ spectral-flow inner automorphism. -/
+def small_n4_spectral_flow_via_assumption {H : Type*} [AddCommGroup H] [Module ℂ H]
     (data : SmallN4SpectralFlowData H)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dN4SpectralFlowInnerAutomorphism

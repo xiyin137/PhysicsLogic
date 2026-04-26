@@ -19,8 +19,8 @@ def OrbifoldConformalManifoldDimensionFormula
   data.twistedSectorCount = data.orbifoldOrder - 1 /\
   data.exactlyMarginalCount = 4 * data.twistedSectorCount
 
-/-- Assumed `C^2/Z_k` conformal-manifold dimension counting package. -/
-theorem orbifold_conformal_manifold_dimension_formula
+/-- Assumption-discharge definition for `C^2/Z_k` conformal-manifold dimension counting package. -/
+def orbifold_conformal_manifold_dimension_formula_via_assumption
     (data : OrbifoldConformalManifoldData)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dOrbifoldConformalManifoldDimensionFormula
@@ -41,8 +41,8 @@ def ZamolodchikovMetricTwoPointNormalization {I : Type*}
     twoPoint i j z₁ z₂ =
       ((G i j : ℂ) / ((squaredDistance z₁ z₂ : ℂ) ^ (2 : Nat))))
 
-/-- Assumed Zamolodchikov-metric package from marginal-operator two-point normalization. -/
-theorem zamolodchikov_metric_two_point_normalization {I : Type*}
+/-- Assumption-discharge definition for Zamolodchikov-metric package from marginal-operator two-point normalization. -/
+def zamolodchikov_metric_two_point_normalization_via_assumption {I : Type*}
     (G : I → I → ℝ) (twoPoint : I → I → ℂ → ℂ → ℂ)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dZamolodchikovMetricTwoPointNormalization
@@ -69,8 +69,8 @@ def OrbifoldKTwoModuliFixedPointDistinction
   data.aleResolutionTripletDimension = 3 /\
   data.bFieldPeriodSingletDimension = 1
 
-/-- Assumed `k=2` orbifold conformal-manifold fixed-point distinction package. -/
-theorem orbifold_k_two_moduli_fixed_point_distinction
+/-- Assumption-discharge definition for `k=2` orbifold conformal-manifold fixed-point distinction package. -/
+def orbifold_k_two_moduli_fixed_point_distinction_via_assumption
     (data : OrbifoldKTwoConformalManifoldData)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dOrbifoldKTwoModuliFixedPointDistinction
@@ -98,8 +98,8 @@ def D1D5ConformalManifoldGeometryPackage
   data.moduliDimension = 20 /\
   data.moduliDimension = 4 * data.marginalMultipletCount
 
-/-- Assumed D1-D5 conformal-manifold geometry package in the 2D CFT lane. -/
-theorem d1_d5_conformal_manifold_geometry_package
+/-- Assumption-discharge definition for D1-D5 conformal-manifold geometry package in the 2D CFT lane. -/
+def d1_d5_conformal_manifold_geometry_package_via_assumption
     (data : D1D5ConformalManifoldGeometryData)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dD1D5ConformalManifoldQuaternionicQuotient
@@ -128,8 +128,8 @@ def D1D5AttractorTauGamma0Package
   data.gamma0Level * data.gcdCharge ^ (2 : Nat) = data.q1 * data.q5 /\
   data.tauTilde = ((data.q1 : ℂ) / (data.q5 : ℂ)) * data.tau
 
-/-- Assumed D1-D5 attractor/`Gamma_0(k)` package in the 2D CFT lane. -/
-theorem d1_d5_attractor_tau_gamma0_package
+/-- Assumption-discharge definition for D1-D5 attractor/`Gamma_0(k)` package in the 2D CFT lane. -/
+def d1_d5_attractor_tau_gamma0_package_via_assumption
     (data : D1D5AttractorTauData)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dD1D5AttractorTauGamma0Level
@@ -166,8 +166,8 @@ def D1D5SymmetricProductOrbifoldLocusPackage
       ((data.q1 : ℂ) * data.tau + (data.q5 : ℂ)) =
     ((1 / 2 : ℂ) + Complex.I * (1 / (data.gPrime : ℂ))))
 
-/-- Assumed D1-D5 symmetric-product-orbifold locus package in the 2D CFT lane. -/
-theorem d1_d5_symmetric_product_orbifold_locus_package
+/-- Assumption-discharge definition for D1-D5 symmetric-product-orbifold locus package in the 2D CFT lane. -/
+def d1_d5_symmetric_product_orbifold_locus_package_via_assumption
     (data : D1D5SymmetricProductOrbifoldData)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dD1D5SymmetricProductOrbifoldLocus

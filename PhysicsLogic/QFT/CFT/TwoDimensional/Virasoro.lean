@@ -79,9 +79,9 @@ def VirasoroFromStressTensorOPE {H : Type _} [AddCommGroup H] [Module ℂ H]
       ((centralCharge / 12) * ((n ^ (3 : ℕ) - n : ℤ) : ℂ) *
         (if n = -m then 1 else 0)) • ψ
 
-/-- Assumed Appendix-E derivation of Virasoro mode commutators from the
+/-- Assumption-discharge definition for Appendix-E derivation of Virasoro mode commutators from the
 stress-tensor OPE. -/
-theorem virasoro_from_stress_tensor_ope
+def virasoro_from_stress_tensor_ope_via_assumption
     {H : Type _} [AddCommGroup H] [Module ℂ H]
     (centralCharge : ℂ)
     (L : ℤ → H → H)
@@ -145,8 +145,8 @@ def WeylAnomalyFunctionalPackage (data : WeylAnomalyFunctional) : Prop :=
   data.partitionFunctionRatio data.selectedConfiguration =
     Complex.exp (-(data.anomalyActionFunctional.eval data.selectedConfiguration))
 
-/-- Assumed Appendix-E Weyl/Polyakov-anomaly functional package. -/
-theorem weyl_anomaly_polyakov_functional
+/-- Assumption-discharge definition for Appendix-E Weyl/Polyakov-anomaly functional package. -/
+def weyl_anomaly_polyakov_functional_via_assumption
     (data : WeylAnomalyFunctional)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dWeylAnomalyPolyakovFunctional
@@ -176,9 +176,9 @@ def VirasoroBlockRecurrencePackage (data : VirasoroBlockRecurrence) : Prop :=
         data.recurrenceCoefficient (r.1 + 2) (s.1 + 1) *
           data.shiftedBlock (r.1 + 2) (s.1 + 1) z
 
-/-- Assumed validity of the Appendix-E/Zamolodchikov recurrence package for
+/-- Assumption-discharge definition for validity of the Appendix-E/Zamolodchikov recurrence package for
 Virasoro conformal blocks in this abstraction layer. -/
-theorem virasoro_block_recurrence_validity
+def virasoro_block_recurrence_validity_via_assumption
     (data : VirasoroBlockRecurrence)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dZamolodchikovRecurrenceValidity
@@ -198,8 +198,8 @@ def CrossingAssociativity
     (sChannelValue tChannelValue : TwoDCrossRatios → ℂ) : Prop :=
   ∀ uv : TwoDCrossRatios, sChannelValue uv = tChannelValue uv
 
-/-- Assumed crossing-equation/associativity consistency package. -/
-theorem crossing_associativity
+/-- Assumption-discharge definition for crossing-equation/associativity consistency package. -/
+def crossing_associativity_via_assumption
     (sChannelValue tChannelValue : TwoDCrossRatios → ℂ)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dCrossingAssociativity

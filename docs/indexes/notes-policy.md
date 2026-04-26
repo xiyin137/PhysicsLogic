@@ -34,6 +34,13 @@ the note is carrying queryable semantics.  If so, add typed fields first:
 
 After typed data exists, the note may remain only as explanatory text.
 
-Current audit count: 157 default `notes : String := ""` fields under
-`PhysicsLogic/` on 2026-04-26.  This is migration debt, not a license to put
-new semantics in strings.
+Current audit count on 2026-04-26:
+
+- 161 default `notes : String := ""` fields under `PhysicsLogic/`;
+- 236 total `notes` field declarations/assignments under `PhysicsLogic/`.
+
+This is migration debt, not a license to put new semantics in strings.  The
+same audit pass reduced anonymous `field : Prop` declarations under
+`PhysicsLogic/` to 14; the remaining sites are generic formal carriers
+(`statement`, `premise`, `conclusion`, rigor gates, or abstract support
+predicates), not source-facing physics flags.

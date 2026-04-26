@@ -430,8 +430,8 @@ structure ProjectiveMeasurementData
   support : SupportId
   notes : String := ""
 
-/-- Physical observables have real expectation values (from Hermiticity) -/
-theorem expectation_real {H : Type*} [QuantumStateSpace H]
+/-- Assumption-discharge definition for physical observables having real expectation values (from Hermiticity) -/
+def expectation_real_via_assumption {H : Type*} [QuantumStateSpace H]
     (ψ : PureState H) (A : Observable H)
     (h_phys : MathSupportAssumption AssumptionId.quantumExpectationReal
       ((expectation ψ A).im = 0)) :
@@ -502,14 +502,14 @@ notation:100 A " ⊗ᴼ[" T "] " B => TensorObservable T A B
 -- BELL STATE SPIN CORRELATIONS
 -- ========================================
 
-/-- Singlet state spin correlation (standard QM calculation)
+/-- Assumption-discharge definition for singlet state spin correlation (standard QM calculation)
 
     For the singlet state |ψ⟩ = (|01⟩ - |10⟩)/√2,
     measuring spin along directions a and b gives:
     ⟨ψ| σ_a ⊗ σ_b |ψ⟩ = -cos(a - b)
 
     This is the famous quantum mechanical prediction for EPR pairs. -/
-theorem singlet_pauli_correlation (basis : QubitBasis)
+def singlet_pauli_correlation_via_assumption (basis : QubitBasis)
     (bell : BellState basis qubitTensorProduct)
     (paulis : PauliOperators) (a b : ℝ)
     (h_pauli_a : MathSupportAssumption AssumptionId.quantumPauliDirectionObservable

@@ -154,7 +154,7 @@ structure IsFerromagnetic {d : ℕ} (theory : QFT d) where
     Examples: φ⁴ with positive coupling in certain regimes, Ising model.
 
     This is a THEOREM (provable under ferromagnetic conditions), not an axiom. -/
-theorem ghs_inequality {d : ℕ} (theory : QFT d)
+def ghs_inequality_via_assumption {d : ℕ} (theory : QFT d)
   (h_ferromagnetic : IsFerromagnetic theory)
   (h_phys :
     PhysicsLogic.PhysicsAssumption

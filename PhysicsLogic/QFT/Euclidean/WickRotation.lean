@@ -32,9 +32,9 @@ def WightmanEuclideanAnalyticContinuationDomain {d : ℕ} [NeZero d]
     (domain : (Fin n → (Fin d → ℂ)) → Prop) : Prop :=
   domain = inForwardTube n
 
-/-- Assumed Appendix-D forward-tube domain identification for Wightman-to-Euclidean
+/-- Assumption-discharge definition for Appendix-D forward-tube domain identification for Wightman-to-Euclidean
 analytic continuation. -/
-theorem wightman_euclidean_analytic_continuation_domain {d : ℕ} [NeZero d]
+def wightman_euclidean_analytic_continuation_domain_via_assumption {d : ℕ} [NeZero d]
     (n : ℕ)
     (domain : (Fin n → (Fin d → ℂ)) → Prop)
     (h_phys : PhysicsLogic.PhysicsAssumption
@@ -100,7 +100,7 @@ def WightmanToEuclideanContinuation {d : ℕ} [NeZero d]
 
     The theorem guarantees existence of analytic Wightman functions that,
     when Wick rotated, reproduce the Schwinger functions. -/
-theorem os_reconstruction_theorem {d : ℕ} [NeZero d]
+def os_reconstruction_theorem_via_assumption {d : ℕ} [NeZero d]
   (theory : QFT d)
   (_os : OSAxioms theory)
   (wick : WickRotationData d)

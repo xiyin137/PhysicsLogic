@@ -27,7 +27,7 @@ def IsHalfIntegerSpin (s : ScalingDimension) : Prop :=
     T = time reversal (t → -t).
 
     This is a THEOREM (provable from W1-W4), not an axiom itself. -/
-theorem pct_theorem {H : Type _} [QuantumStateSpace H] {d : ℕ} [NeZero d]
+def pct_theorem_via_assumption {H : Type _} [QuantumStateSpace H] {d : ℕ} [NeZero d]
   (qft : WightmanQFT H d)
   (phi : FieldDistribution H d)
   (n : ℕ) (_hn : n > 0) (points : Fin n → (Fin d → ℝ))
@@ -54,7 +54,7 @@ theorem pct_theorem {H : Type _} [QuantumStateSpace H] {d : ℕ} [NeZero d]
     This is a deep consequence of Lorentz covariance + locality + spectrum condition.
 
     This is a THEOREM (provable from W1-W3), not an axiom itself. -/
-theorem spin_statistics {H : Type _} [QuantumStateSpace H] {d : ℕ} [NeZero d]
+def spin_statistics_via_assumption {H : Type _} [QuantumStateSpace H] {d : ℕ} [NeZero d]
   (qft : WightmanQFT H d)
   (phi : FieldDistribution H d)
   (spin : ScalingDimension)  -- Physical spin value; quantization imposed by predicates below.
@@ -100,7 +100,7 @@ theorem spin_statistics {H : Type _} [QuantumStateSpace H] {d : ℕ} [NeZero d]
     the free and interacting Hilbert spaces are unitarily inequivalent.
 
     This is a THEOREM (provable from W1-W4), not an axiom itself. -/
-theorem haag_theorem {H_free H_int : Type _}
+def haag_theorem_via_assumption {H_free H_int : Type _}
   [QuantumStateSpace H_free] [QuantumStateSpace H_int] {d : ℕ} [NeZero d]
   (qft_free : WightmanQFT H_free d)
   (qft_int : WightmanQFT H_int d)

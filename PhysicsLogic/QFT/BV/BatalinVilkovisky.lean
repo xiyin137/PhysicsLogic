@@ -385,7 +385,7 @@ def bvDifferential (ab : Antibracket) (S : BVAction) (F : BVFunctional) : BVFunc
 
     This follows from the graded Jacobi identity:
     s²F = (S,(S,F)) = ½((S,S),F) = 0 by Jacobi and CME. -/
-theorem bv_differential_nilpotent (ab : Antibracket) (S : BVAction)
+def bv_differential_nilpotent_via_assumption (ab : Antibracket) (S : BVAction)
     (_h : ClassicalMasterEquation ab S) (F : BVFunctional)
     (h_phys : MathSupportAssumption AssumptionId.bvDifferentialNilpotent
       ((bvDifferential ab S (bvDifferential ab S F)).functional = fun _ => 0)) :
@@ -400,7 +400,7 @@ def bvDifferentialN (ab : Antibracket) (S : BVAction) (n : ℕ) (F : BVFunctiona
   | n + 1 => bvDifferential ab S (bvDifferentialN ab S n F)
 
 /-- s^n = 0 for n ≥ 2 when CME holds -/
-theorem bvDifferentialN_zero (ab : Antibracket) (S : BVAction)
+def bvDifferentialN_zero_via_assumption (ab : Antibracket) (S : BVAction)
     (_h : ClassicalMasterEquation ab S) (F : BVFunctional) (n : ℕ) (_hn : n ≥ 2)
     (h_phys : MathSupportAssumption AssumptionId.bvDifferentialNZero
       ((bvDifferentialN ab S n F).functional = fun _ => 0)) :
@@ -493,7 +493,7 @@ noncomputable def gaugeFixedComplexBVAction (S : ComplexBVAction) (_L : Lagrangi
     The path integral Z = ∫_{L_Ψ} exp(iS/ℏ) is independent of Ψ.
 
     The difference of gauge-fixed actions is BV-exact. -/
-theorem bv_gauge_independence (S : BVAction) (ab : Antibracket)
+def bv_gauge_independence_via_assumption (S : BVAction) (ab : Antibracket)
     (_h : ClassicalMasterEquation ab S) (L₁ L₂ : LagrangianFromGF)
     (h_phys : PhysicsAssumption AssumptionId.bvGaugeIndependence
       (∃ F : BVFunctional,
@@ -515,8 +515,8 @@ structure FaddeevPopovGaugeSliceData (F : Type*) where
 def FaddeevPopovGaugeSliceRegular {F : Type*} (data : FaddeevPopovGaugeSliceData F) : Prop :=
   ∀ φ : F, data.gaugeSlice φ → data.fpJacobian φ ≠ 0
 
-/-- Assumed regularity of the Faddeev-Popov gauge slice. -/
-theorem faddeev_popov_gauge_slice_regular {F : Type*}
+/-- Assumption-discharge definition for regularity of the Faddeev-Popov gauge slice. -/
+def faddeev_popov_gauge_slice_regular_via_assumption {F : Type*}
     (data : FaddeevPopovGaugeSliceData F)
     (h_phys : PhysicsAssumption
       AssumptionId.bvFaddeevPopovGaugeSliceRegular
@@ -564,7 +564,7 @@ theorem gauge_orbit_quotient_path_integral_package {F : Type*}
     (h_norm : data.gaugeGroupVolume * data.quotientNormalizationFactor = 1) :
     GaugeOrbitQuotientPathIntegralPackage data := by
   exact ⟨h_vol, h_haar, h_norm,
-    faddeev_popov_gauge_slice_regular data.gaugeSliceData h_phys⟩
+    faddeev_popov_gauge_slice_regular_via_assumption data.gaugeSliceData h_phys⟩
 
 /-- Closure hierarchy interface from BV master-equation expansion. -/
 def MasterEquationClosureHierarchy
@@ -576,8 +576,8 @@ abbrev BVMasterEquationExpansion
     (gaugeInvariance closureOnShell generalizedJacobiOnShell : Prop) : Prop :=
   MasterEquationClosureHierarchy gaugeInvariance closureOnShell generalizedJacobiOnShell
 
-/-- Assumed closure hierarchy from BV-master-equation expansion. -/
-theorem bv_master_equation_closure_hierarchy
+/-- Assumption-discharge definition for closure hierarchy from BV-master-equation expansion. -/
+def bv_master_equation_closure_hierarchy_via_assumption
     (gaugeInvariance closureOnShell generalizedJacobiOnShell : Prop)
     (h_phys : PhysicsAssumption
       AssumptionId.bvMasterEquationClosureHierarchy
@@ -585,7 +585,7 @@ theorem bv_master_equation_closure_hierarchy
     MasterEquationClosureHierarchy gaugeInvariance closureOnShell generalizedJacobiOnShell := by
   exact h_phys.proof
 
-/-- Assumed BV master-equation expansion hierarchy in Appendix-C naming. -/
+/-- Assumption-discharge definition for BV master-equation expansion hierarchy in Appendix-C naming. -/
 theorem bv_master_equation_expansion
     (gaugeInvariance closureOnShell generalizedJacobiOnShell : Prop)
     (h_phys : PhysicsAssumption
@@ -593,7 +593,7 @@ theorem bv_master_equation_expansion
       (BVMasterEquationExpansion gaugeInvariance closureOnShell generalizedJacobiOnShell)) :
     BVMasterEquationExpansion gaugeInvariance closureOnShell generalizedJacobiOnShell := by
   simpa [BVMasterEquationExpansion] using
-    bv_master_equation_closure_hierarchy
+    bv_master_equation_closure_hierarchy_via_assumption
       gaugeInvariance closureOnShell generalizedJacobiOnShell h_phys
 
 /-- BRST recovery interface from BV gauge-fixing-fermion data. -/
@@ -606,8 +606,8 @@ abbrev BVGaugeFixingFromFermion
     (fromBV fromBRST : ExtendedFieldConfiguration → ActionScale) : Prop :=
   BVGaugeFixingRecoversBRST fromBV fromBRST
 
-/-- Assumed recovery of BRST gauge-fixed action from BV gauge-fixing data. -/
-theorem bv_gauge_fixing_fermion_recovers_brst
+/-- Assumption-discharge definition for recovery of BRST gauge-fixed action from BV gauge-fixing data. -/
+def bv_gauge_fixing_fermion_recovers_brst_via_assumption
     (fromBV fromBRST : ExtendedFieldConfiguration → ActionScale)
     (h_phys : PhysicsAssumption
       AssumptionId.bvGaugeFixingFermionRecoversBrst
@@ -615,7 +615,7 @@ theorem bv_gauge_fixing_fermion_recovers_brst
     BVGaugeFixingRecoversBRST fromBV fromBRST := by
   exact h_phys.proof
 
-/-- Assumed BV gauge-fixing-from-fermion package in Appendix-C naming. -/
+/-- Assumption-discharge definition for BV gauge-fixing-from-fermion package in Appendix-C naming. -/
 theorem bv_gauge_fixing_from_fermion
     (fromBV fromBRST : ExtendedFieldConfiguration → ActionScale)
     (h_phys : PhysicsAssumption
@@ -623,7 +623,7 @@ theorem bv_gauge_fixing_from_fermion
       (BVGaugeFixingFromFermion fromBV fromBRST)) :
     BVGaugeFixingFromFermion fromBV fromBRST := by
   simpa [BVGaugeFixingFromFermion] using
-    bv_gauge_fixing_fermion_recovers_brst fromBV fromBRST h_phys
+    bv_gauge_fixing_fermion_recovers_brst_via_assumption fromBV fromBRST h_phys
 
 /-- Wilsonian coarse-graining preserves the chosen BV master-consistency predicate. -/
 def WilsonianMasterEquationPreserved
@@ -637,8 +637,8 @@ abbrev WilsonianBVMasterPreservation
     (Suv Sir : BVAction) : Prop :=
   WilsonianMasterEquationPreserved masterConsistent Suv Sir
 
-/-- Assumed preservation of BV quantum-master equation under Wilsonian flow. -/
-theorem bv_wilsonian_master_equation_preserved
+/-- Assumption-discharge definition for preservation of BV quantum-master equation under Wilsonian flow. -/
+def bv_wilsonian_master_equation_preserved_via_assumption
     (masterConsistent : BVAction → Prop)
     (Suv Sir : BVAction)
     (h_phys : PhysicsAssumption
@@ -647,7 +647,7 @@ theorem bv_wilsonian_master_equation_preserved
     WilsonianMasterEquationPreserved masterConsistent Suv Sir := by
   exact h_phys.proof
 
-/-- Assumed Wilsonian BV-master preservation in Appendix-C naming. -/
+/-- Assumption-discharge definition for Wilsonian BV-master preservation in Appendix-C naming. -/
 theorem bv_wilsonian_master_preservation
     (masterConsistent : BVAction → Prop)
     (Suv Sir : BVAction)
@@ -656,7 +656,7 @@ theorem bv_wilsonian_master_preservation
       (WilsonianBVMasterPreservation masterConsistent Suv Sir)) :
     WilsonianBVMasterPreservation masterConsistent Suv Sir := by
   simpa [WilsonianBVMasterPreservation] using
-    bv_wilsonian_master_equation_preserved masterConsistent Suv Sir h_phys
+    bv_wilsonian_master_equation_preserved_via_assumption masterConsistent Suv Sir h_phys
 
 /- ============= BV LAPLACIAN AND QUANTUM MASTER EQUATION ============= -/
 
@@ -929,7 +929,7 @@ theorem brst_nilpotent_from_bv (bv : BRSTFromBV) (F : BVFunctional) :
     MathSupportAssumption AssumptionId.bvDifferentialNilpotent
       ((bv.brst_operator (bv.brst_operator F)).functional = fun _ => 0) →
     (bv.brst_operator (bv.brst_operator F)).functional = fun _ => 0 :=
-  bv_differential_nilpotent bv.ab bv.bv_action bv.cme F
+  bv_differential_nilpotent_via_assumption bv.ab bv.bv_action bv.cme F
 
 /-- The special Lagrangian submanifold φ* = 0
 

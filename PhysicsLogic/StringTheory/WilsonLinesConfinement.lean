@@ -37,14 +37,14 @@ def MaldacenaWilsonLoopSaddlePackage
         (((data.adsRadius / (2 * Real.pi * data.alphaPrime * data.cutoff)) *
             data.contourLength : LengthScale) : ℂ)))
 
-/-- Assumed strong-coupling saddle package for Maldacena-Wilson loops. -/
-theorem maldacena_wilson_loop_saddle_package
+/-- Assumption-discharge definition for strong-coupling saddle package for Maldacena-Wilson loops. -/
+def maldacena_wilson_loop_saddle_package_via_assumption
     (data : MaldacenaWilsonLoopSaddleData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringWilsonMaldacenaLoopSaddle
       (MaldacenaWilsonLoopSaddlePackage data)) :
-    MaldacenaWilsonLoopSaddlePackage data := by
-  exact h_phys.proof
+    MaldacenaWilsonLoopSaddlePackage data :=
+  h_phys.proof
 
 /-- Rectangular-loop quark-antiquark potential data in AdS5/CFT4. -/
 structure RectangularWilsonPotentialData where
@@ -64,14 +64,14 @@ def RectangularWilsonPotentialPackage
     -(4 * Real.pi * Real.sqrt data.tHooftCoupling) /
       (data.gammaQuarter ^ (4 : ℕ) * data.separation)
 
-/-- Assumed strong-coupling quark-antiquark potential package. -/
-theorem rectangular_wilson_potential_package
+/-- Assumption-discharge definition for strong-coupling quark-antiquark potential package. -/
+def rectangular_wilson_potential_package_via_assumption
     (data : RectangularWilsonPotentialData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringWilsonQuarkAntiquarkPotentialStrongCoupling
       (RectangularWilsonPotentialPackage data)) :
-    RectangularWilsonPotentialPackage data := by
-  exact h_phys.proof
+    RectangularWilsonPotentialPackage data :=
+  h_phys.proof
 
 /-- Cuspy Wilson-line data in the large Lorentzian-angle regime. -/
 structure CuspLargeAngleData where
@@ -91,14 +91,14 @@ def CuspLargeAnglePackage (data : CuspLargeAngleData) : Prop :=
   data.cuspyLineDimension =
     (1 / 2 : ℝ) * data.cuspAnomalousDimension * data.lorentzianAngle
 
-/-- Assumed large-angle cusp/Wilson-line relation package. -/
-theorem cusp_large_angle_package
+/-- Assumption-discharge definition for large-angle cusp/Wilson-line relation package. -/
+def cusp_large_angle_package_via_assumption
     (data : CuspLargeAngleData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringWilsonCuspLargeAngleRelation
       (CuspLargeAnglePackage data)) :
-    CuspLargeAnglePackage data := by
-  exact h_phys.proof
+    CuspLargeAnglePackage data :=
+  h_phys.proof
 
 /-- Bremsstrahlung-function data for small-angle cusps and radiation. -/
 structure BremsstrahlungFunctionData where
@@ -126,14 +126,14 @@ def BremsstrahlungFunctionPackage
     -data.bremsstrahlungFunction * data.smallDeflectionAngle ^ (2 : ℕ) ∧
   data.radiationCoefficient = 2 * Real.pi * data.bremsstrahlungFunction
 
-/-- Assumed bremsstrahlung-function package from cusp/radiation/localization matching. -/
-theorem bremsstrahlung_function_package
+/-- Assumption-discharge definition for bremsstrahlung-function package from cusp/radiation/localization matching. -/
+def bremsstrahlung_function_package_via_assumption
     (data : BremsstrahlungFunctionData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringWilsonBremsstrahlungFunction
       (BremsstrahlungFunctionPackage data)) :
-    BremsstrahlungFunctionPackage data := by
-  exact h_phys.proof
+    BremsstrahlungFunctionPackage data :=
+  h_phys.proof
 
 /-- Witten D4-circle compactification data for holographic confinement. -/
 structure WittenCompactificationData where
@@ -158,14 +158,14 @@ def WittenCompactificationPackage
   data.kkMass = 2 * Real.pi / data.circleLength ∧
   data.fermionsAreAntiperiodicOnCircle
 
-/-- Assumed Witten compactification package for the confinement model. -/
-theorem witten_compactification_package
+/-- Assumption-discharge definition for Witten compactification package for the confinement model. -/
+def witten_compactification_package_via_assumption
     (data : WittenCompactificationData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringWittenConfinementCircleData
       (WittenCompactificationPackage data)) :
-    WittenCompactificationPackage data := by
-  exact h_phys.proof
+    WittenCompactificationPackage data :=
+  h_phys.proof
 
 /-- Confining-string data in Witten's holographic model. -/
 structure WittenConfiningStringData where
@@ -196,14 +196,14 @@ def WittenConfiningStringPackage
     (2 * data.gaugeCoupling4d ^ (2 : ℕ) * (data.rankN : ℝ) / (27 * Real.pi)) *
       data.kkMass ^ (2 : ℕ)
 
-/-- Assumed confining-string package in Witten's holographic model. -/
-theorem witten_confining_string_package
+/-- Assumption-discharge definition for confining-string package in Witten's holographic model. -/
+def witten_confining_string_package_via_assumption
     (data : WittenConfiningStringData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringWittenConfiningStringTension
       (WittenConfiningStringPackage data)) :
-    WittenConfiningStringPackage data := by
-  exact h_phys.proof
+    WittenConfiningStringPackage data :=
+  h_phys.proof
 
 /-- D8-holonomy data encoding chiral flavor action in Sakai-Sugimoto. -/
 structure D8HolonomyChiralData (G : Type*) where
@@ -220,15 +220,15 @@ def D8HolonomyChiralPackage {G : Type*} [Group G]
     data.leftBoundaryElement * data.holonomy * data.rightBoundaryElement⁻¹ ∧
   data.hasDiagonalUNfUnbrokenSubgroup
 
-/-- Assumed Sakai-Sugimoto chiral-symmetry breaking package. -/
-theorem d8_holonomy_chiral_package
+/-- Assumption-discharge definition for Sakai-Sugimoto chiral-symmetry breaking package. -/
+def d8_holonomy_chiral_package_via_assumption
     {G : Type*} [Group G]
     (data : D8HolonomyChiralData G)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSakaiSugimotoChiralSymmetryBreaking
       (D8HolonomyChiralPackage data)) :
-    D8HolonomyChiralPackage data := by
-  exact h_phys.proof
+    D8HolonomyChiralPackage data :=
+  h_phys.proof
 
 /-- Pion/Skyrme effective-action coefficient data in Sakai-Sugimoto. -/
 structure SakaiSugimotoPionActionData where
@@ -254,14 +254,14 @@ def SakaiSugimotoPionActionPackage
   data.kineticCoefficient.value = data.effectivePrefactor.value * data.skyrmeA.value ∧
   data.kineticCoefficient = (1 / 4 : ℝ) * data.pionDecayConstant ^ (2 : ℕ)
 
-/-- Assumed Sakai-Sugimoto pion/Skyrme effective-action package. -/
-theorem sakai_sugimoto_pion_action_package
+/-- Assumption-discharge definition for Sakai-Sugimoto pion/Skyrme effective-action package. -/
+def sakai_sugimoto_pion_action_package_via_assumption
     (data : SakaiSugimotoPionActionData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSakaiSugimotoPionSkyrmeAction
       (SakaiSugimotoPionActionPackage data)) :
-    SakaiSugimotoPionActionPackage data := by
-  exact h_phys.proof
+    SakaiSugimotoPionActionPackage data :=
+  h_phys.proof
 
 /-- Eta-prime mass data in Sakai-Sugimoto holographic QCD. -/
 structure SakaiSugimotoEtaPrimeMassData where
@@ -284,14 +284,14 @@ def SakaiSugimotoEtaPrimeMassPackage
       ((data.flavorCount : ℝ) / (data.rankN : ℝ)) *
       data.kkMass ^ (2 : ℕ)
 
-/-- Assumed Sakai-Sugimoto eta-prime mass package. -/
-theorem sakai_sugimoto_eta_prime_mass_package
+/-- Assumption-discharge definition for Sakai-Sugimoto eta-prime mass package. -/
+def sakai_sugimoto_eta_prime_mass_package_via_assumption
     (data : SakaiSugimotoEtaPrimeMassData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSakaiSugimotoEtaPrimeMass
       (SakaiSugimotoEtaPrimeMassPackage data)) :
-    SakaiSugimotoEtaPrimeMassPackage data := by
-  exact h_phys.proof
+    SakaiSugimotoEtaPrimeMassPackage data :=
+  h_phys.proof
 
 /-- Low-lying scalar/vector meson data from D8 fluctuation spectra. -/
 structure SakaiSugimotoMesonSpectrumData where
@@ -319,14 +319,14 @@ def SakaiSugimotoMesonSpectrumPackage
   data.vectorMass1.value = data.vectorMass1Ratio.value * data.kkMass.value ∧
   data.vectorMass2.value = data.vectorMass2Ratio.value * data.kkMass.value
 
-/-- Assumed Sakai-Sugimoto hadron-spectrum package. -/
-theorem sakai_sugimoto_meson_spectrum_package
+/-- Assumption-discharge definition for Sakai-Sugimoto hadron-spectrum package. -/
+def sakai_sugimoto_meson_spectrum_package_via_assumption
     (data : SakaiSugimotoMesonSpectrumData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSakaiSugimotoMesonSpectrum
       (SakaiSugimotoMesonSpectrumPackage data)) :
-    SakaiSugimotoMesonSpectrumPackage data := by
-  exact h_phys.proof
+    SakaiSugimotoMesonSpectrumPackage data :=
+  h_phys.proof
 
 /-- Klebanov-Witten SCFT fixed-point data on the conifold branch. -/
 structure KlebanovWittenConifoldData where
@@ -345,14 +345,14 @@ def KlebanovWittenConifoldPackage
   data.superpotentialScalingDimension = 3 ∧
   data.liesOnKlebanovWittenExactlyMarginalFamily
 
-/-- Assumed Klebanov-Witten conifold fixed-point package. -/
-theorem klebanov_witten_conifold_package
+/-- Assumption-discharge definition for Klebanov-Witten conifold fixed-point package. -/
+def klebanov_witten_conifold_package_via_assumption
     (data : KlebanovWittenConifoldData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringKlebanovWittenMarginalConifoldData
       (KlebanovWittenConifoldPackage data)) :
-    KlebanovWittenConifoldPackage data := by
-  exact h_phys.proof
+    KlebanovWittenConifoldPackage data :=
+  h_phys.proof
 
 /-- AdS5 x T^{1,1} dual-geometry data for Klebanov-Witten theory. -/
 structure KlebanovWittenAdSDualData where
@@ -375,14 +375,14 @@ def KlebanovWittenAdSDualPackage
       data.alphaPrime ^ (2 : ℕ) *
       (Real.pi ^ (3 : ℕ) / data.volumeT11.value)
 
-/-- Assumed AdS5 x T^{1,1} geometric dictionary package. -/
-theorem klebanov_witten_ads_dual_package
+/-- Assumption-discharge definition for AdS5 x T^{1,1} geometric dictionary package. -/
+def klebanov_witten_ads_dual_package_via_assumption
     (data : KlebanovWittenAdSDualData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringKlebanovWittenAdS5T11Duality
       (KlebanovWittenAdSDualPackage data)) :
-    KlebanovWittenAdSDualPackage data := by
-  exact h_phys.proof
+    KlebanovWittenAdSDualPackage data :=
+  h_phys.proof
 
 /-- Klebanov-Tseytlin logarithmic effective-rank running data. -/
 structure KlebanovTseytlinRunningData where
@@ -404,14 +404,14 @@ def KlebanovTseytlinRunningPackage
       (3 / (2 * Real.pi)) * data.stringCoupling * data.fluxM ^ (2 : ℕ) *
         Real.log (data.radialScale / data.referenceScale)
 
-/-- Assumed Klebanov-Tseytlin effective-rank running package. -/
-theorem klebanov_tseytlin_running_package
+/-- Assumption-discharge definition for Klebanov-Tseytlin effective-rank running package. -/
+def klebanov_tseytlin_running_package_via_assumption
     (data : KlebanovTseytlinRunningData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringKlebanovTseytlinFluxRunning
       (KlebanovTseytlinRunningPackage data)) :
-    KlebanovTseytlinRunningPackage data := by
-  exact h_phys.proof
+    KlebanovTseytlinRunningPackage data :=
+  h_phys.proof
 
 /-- One cascade step of Seiberg-dual rank flow in conifold gauge theories. -/
 structure CascadeSeibergDualStepData where
@@ -430,14 +430,14 @@ def CascadeSeibergDualStepPackage
   data.uvTheoryHasRankPairNplusMAndN ∧
   data.irTheoryHasRankPairNAndNminusM
 
-/-- Assumed Seiberg-dual step package for the RG cascade. -/
-theorem cascade_seiberg_dual_step_package
+/-- Assumption-discharge definition for Seiberg-dual step package for the RG cascade. -/
+def cascade_seiberg_dual_step_package_via_assumption
     (data : CascadeSeibergDualStepData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringKlebanovCascadeSeibergDualStep
       (CascadeSeibergDualStepPackage data)) :
-    CascadeSeibergDualStepPackage data := by
-  exact h_phys.proof
+    CascadeSeibergDualStepPackage data :=
+  h_phys.proof
 
 /-- Warped-deformed-conifold confinement-scale data. -/
 structure KlebanovStrasslerConfinementData where
@@ -472,13 +472,13 @@ def KlebanovStrasslerConfinementPackage
       (Real.sqrt data.a0.value * data.stringCoupling * data.fluxM) ∧
   data.kkMass ^ (2 : ℕ) = data.kkMassToTensionFactor * data.tension
 
-/-- Assumed KS warped-conifold confinement package. -/
-theorem klebanov_strassler_confinement_package
+/-- Assumption-discharge definition for KS warped-conifold confinement package. -/
+def klebanov_strassler_confinement_package_via_assumption
     (data : KlebanovStrasslerConfinementData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringKlebanovStrasslerConfinement
       (KlebanovStrasslerConfinementPackage data)) :
-    KlebanovStrasslerConfinementPackage data := by
-  exact h_phys.proof
+    KlebanovStrasslerConfinementPackage data :=
+  h_phys.proof
 
 end PhysicsLogic.StringTheory

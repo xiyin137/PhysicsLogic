@@ -35,8 +35,8 @@ def BoundaryConformalInvariance (data : BoundaryConformalData) : Prop :=
   data.boundaryStressMismatch = 0 ∧
   data.centralChargeLeft = data.centralChargeRight
 
-/-- Assumed conformal boundary-condition package from Appendix P. -/
-theorem boundary_conformal_invariance
+/-- Assumption-discharge definition for conformal boundary-condition package from Appendix P. -/
+def boundary_conformal_invariance_via_assumption
     (data : BoundaryConformalData)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dBoundaryConformalInvariance
@@ -70,8 +70,8 @@ def BoundaryCorrelatorKinematics (data : BoundaryCorrelatorData) : Prop :=
   data.threePointCoeffABC = data.threePointCoeffBCA ∧
   data.threePointCoeffBCA = data.threePointCoeffCAB
 
-/-- Assumed boundary correlator kinematics from Appendix P. -/
-theorem boundary_correlator_kinematics
+/-- Assumption-discharge definition for boundary correlator kinematics from Appendix P. -/
+def boundary_correlator_kinematics_via_assumption
     (data : BoundaryCorrelatorData)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dBoundaryCorrelatorKinematics
@@ -91,8 +91,8 @@ structure BoundaryStateData (rank : ℕ) where
 def BoundaryStateGluing {rank : ℕ} (data : BoundaryStateData rank) : Prop :=
   ∀ n : ℤ, data.modeMismatch n = 0
 
-/-- Assumed Ishibashi/gluing condition package for boundary states from Appendix P. -/
-theorem boundary_state_gluing
+/-- Assumption-discharge definition for Ishibashi/gluing condition package for boundary states from Appendix P. -/
+def boundary_state_gluing_via_assumption
     {rank : ℕ}
     (data : BoundaryStateData rank)
     (h_phys : PhysicsAssumption
@@ -107,8 +107,8 @@ def BulkBoundaryOnePointRelation {rank : ℕ} (data : BoundaryStateData rank) : 
     data.bulkBoundaryCoeff i =
       ∑ j : Fin rank, data.bulkTwoPoint i j * data.onePointCoeff j
 
-/-- Assumed bulk-boundary one-point coefficient relation from Appendix P. -/
-theorem bulk_boundary_one_point_relation
+/-- Assumption-discharge definition for bulk-boundary one-point coefficient relation from Appendix P. -/
+def bulk_boundary_one_point_relation_via_assumption
     {rank : ℕ}
     (data : BoundaryStateData rank)
     (h_phys : PhysicsAssumption
@@ -132,8 +132,8 @@ def BoundaryCylinderModularDuality (data : BoundaryCylinderDualityData) : Prop :
   data.openChannelModulus > 0 ∧
   data.closedChannelAmplitude = data.openChannelTrace
 
-/-- Assumed cylinder modular-duality relation from Appendix P. -/
-theorem boundary_cylinder_modular_duality
+/-- Assumption-discharge definition for cylinder modular-duality relation from Appendix P. -/
+def boundary_cylinder_modular_duality_via_assumption
     (data : BoundaryCylinderDualityData)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dBoundaryCylinderModularDuality
@@ -160,8 +160,8 @@ def ChanPatonFactorization (data : ChanPatonBoundaryData) : Prop :=
     data.matrixProductCoeff i j k l =
       if j = k then 1 else 0)
 
-/-- Assumed Chan-Paton factorization/multiplication package from Appendix P. -/
-theorem chan_paton_factorization
+/-- Assumption-discharge definition for Chan-Paton factorization/multiplication package from Appendix P. -/
+def chan_paton_factorization_via_assumption
     (data : ChanPatonBoundaryData)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dBoundaryChanPatonFactorization
@@ -186,8 +186,8 @@ def FreeBosonNDBoundaryConditions (data : FreeBosonBoundaryData) : Prop :=
   data.dirichletDerivativeMismatch = 0 ∧
   data.boundaryXValue = data.dirichletPosition
 
-/-- Assumed free-boson Neumann/Dirichlet boundary-condition package from Appendix P. -/
-theorem free_boson_nd_boundary_conditions
+/-- Assumption-discharge definition for free-boson Neumann/Dirichlet boundary-condition package from Appendix P. -/
+def free_boson_nd_boundary_conditions_via_assumption
     (data : FreeBosonBoundaryData)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dBoundaryFreeBosonNdConditions
@@ -204,8 +204,8 @@ def FreeBosonBoundaryStateNormalization (data : FreeBosonBoundaryData) : Prop :=
   data.dirichletNorm ^ (2 : ℕ) =
     Real.pi * Real.sqrt (2 * data.alphaPrime)
 
-/-- Assumed free-boson boundary-state normalization relation from Appendix P. -/
-theorem free_boson_boundary_state_normalization
+/-- Assumption-discharge definition for free-boson boundary-state normalization relation from Appendix P. -/
+def free_boson_boundary_state_normalization_via_assumption
     (data : FreeBosonBoundaryData)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dBoundaryFreeBosonNormalization
@@ -231,8 +231,8 @@ def FreeFermionNDBoundaryConditions (data : FreeFermionBoundaryData) : Prop :=
   data.neumannBoundaryMismatch = 0 ∧
   data.dirichletBoundaryMismatch = 0
 
-/-- Assumed free-fermion Neumann/Dirichlet boundary-condition package from Appendix P. -/
-theorem free_fermion_nd_boundary_conditions
+/-- Assumption-discharge definition for free-fermion Neumann/Dirichlet boundary-condition package from Appendix P. -/
+def free_fermion_nd_boundary_conditions_via_assumption
     (data : FreeFermionBoundaryData)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dBoundaryFreeFermionNdConditions
@@ -247,8 +247,8 @@ def FreeFermionBoundaryStateCoefficients (data : FreeFermionBoundaryData) : Prop
   data.n2 ^ (4 : ℕ) = 1 / 2 ∧
   data.n3 = 1
 
-/-- Assumed free-fermion boundary-state coefficient package from Appendix P. -/
-theorem free_fermion_boundary_state_coefficients
+/-- Assumption-discharge definition for free-fermion boundary-state coefficient package from Appendix P. -/
+def free_fermion_boundary_state_coefficients_via_assumption
     (data : FreeFermionBoundaryData)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dBoundaryFreeFermionCoefficients
@@ -263,8 +263,8 @@ def FreeFermionBoundarySectorIdentification (data : FreeFermionBoundaryData) : P
   data.sectorNN = IsingBoundarySector.nsGsoProjected ∧
   data.sectorDD = IsingBoundarySector.nsUnprojected
 
-/-- Assumed Ising-boundary-sector identification from Appendix P. -/
-theorem free_fermion_boundary_sector_identification
+/-- Assumption-discharge definition for Ising-boundary-sector identification from Appendix P. -/
+def free_fermion_boundary_sector_identification_via_assumption
     (data : FreeFermionBoundaryData)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dBoundaryFreeFermionSectorIdentification

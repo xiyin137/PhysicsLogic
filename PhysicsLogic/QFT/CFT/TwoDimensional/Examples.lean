@@ -49,8 +49,8 @@ def FreeBosonVertexOperatorStateMap
   (∀ s : State, vertexToState (stateToVertex s) = s) ∧
     (∀ α : ScalingDimension, ∃ s : State, stateToVertex s = data.vertex α)
 
-/-- Assumed free-boson state/operator map for normal-ordered vertex operators. -/
-theorem free_boson_vertex_operator_state_map
+/-- Assumption-discharge definition for free-boson state/operator map for normal-ordered vertex operators. -/
+def free_boson_vertex_operator_state_map_via_assumption
     {VertexOp State : Type*}
     (data : NormalOrderedVertexOperators2D VertexOp)
     (stateToVertex : State → VertexOp)
@@ -76,8 +76,8 @@ def FreeBosonHigherGenusCorrelatorFormula {Point : Type*}
     (data : FreeBosonGenusHCorrelatorData Point) : Prop :=
   (∑ i : Fin data.insertionCount, data.momenta i) = 0
 
-/-- Assumed higher-genus free-boson correlator package. -/
-theorem free_boson_higher_genus_correlator_formula
+/-- Assumption-discharge definition for higher-genus free-boson correlator package. -/
+def free_boson_higher_genus_correlator_formula_via_assumption
     {Point : Type*}
     (data : FreeBosonGenusHCorrelatorData Point)
     (h_phys : PhysicsLogic.PhysicsAssumption
@@ -163,8 +163,8 @@ def FreeFermionNsRSectorConsistency
   (∀ r : ℚ, data.modeIndexPredicate r ↔ sectorCompatible data.sector r) ∧
     data.fermionCentralCharge = 1 / 2
 
-/-- Assumed NS/R sector consistency for the free-fermion package. -/
-theorem free_fermion_ns_r_sector_consistency
+/-- Assumption-discharge definition for NS/R sector consistency for the free-fermion package. -/
+def free_fermion_ns_r_sector_consistency_via_assumption
     (data : FreeFermionSectorData2D)
     (h_phys : PhysicsLogic.PhysicsAssumption
       PhysicsLogic.AssumptionId.cft2dFreeFermionNsRSectorConsistency
@@ -189,8 +189,8 @@ def SzegoKernelSpinStructurePropagator {Point : Type*}
     ((data.parity = SpinStructureParity.odd → data.fermionZeroModeDimension > 0) ∧
       (data.parity = SpinStructureParity.even → data.fermionZeroModeDimension = 0))
 
-/-- Assumed Szego-kernel spin-structure propagator package. -/
-theorem szego_kernel_spin_structure_propagator
+/-- Assumption-discharge definition for Szego-kernel spin-structure propagator package. -/
+def szego_kernel_spin_structure_propagator_via_assumption
     {Point : Type*}
     (data : SzegoKernelSpinStructureData Point)
     (h_phys : PhysicsLogic.PhysicsAssumption
@@ -215,8 +215,8 @@ def FreeFieldCentralChargeAssignmentsPackage
 def FreeFieldCentralCharges (data : FreeFieldCentralChargeAssignments) : Prop :=
   FreeFieldCentralChargeAssignmentsPackage data
 
-/-- Assumed canonical free-field central-charge package. -/
-theorem free_field_central_charges
+/-- Assumption-discharge definition for canonical free-field central-charge package. -/
+def free_field_central_charges_via_assumption
     (data : FreeFieldCentralChargeAssignments)
     (h_phys : PhysicsLogic.PhysicsAssumption
       PhysicsLogic.AssumptionId.cft2dFreeFieldCentralCharges

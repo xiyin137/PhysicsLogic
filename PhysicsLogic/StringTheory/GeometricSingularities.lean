@@ -31,14 +31,14 @@ def Ns5TaubNutDualityPackage (data : Ns5TaubNutDualityData) : Prop :=
   data.decompactificationLimitGivesC2Quotient /\
   data.normalizableMarginalDeformationsMatchBranePositions
 
-/-- Assumed Section 19.1 NS5/Taub-NUT duality package. -/
-theorem ns5_taub_nut_duality_package
+/-- Assumption-discharge definition for Section 19.1 NS5/Taub-NUT duality package. -/
+def ns5_taub_nut_duality_package_via_assumption
     (data : Ns5TaubNutDualityData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSingularityNs5TaubNutTDuality
       (Ns5TaubNutDualityPackage data)) :
-    Ns5TaubNutDualityPackage data := by
-  exact h_phys.proof
+    Ns5TaubNutDualityPackage data :=
+  h_phys.proof
 
 /-- `C^2/Z_k` orbifold twisted-sector and exactly marginal deformation data. -/
 structure OrbifoldTwistMarginalData where
@@ -61,14 +61,14 @@ def OrbifoldTwistMarginalPackage (data : OrbifoldTwistMarginalData) : Prop :=
   data.marginalDescendantsFromNFourSupercharges /\
   data.exactMarginalityFromBpsSelectionRules
 
-/-- Assumed Section 19.2.1 orbifold twist/marginal package. -/
-theorem orbifold_twist_marginal_package
+/-- Assumption-discharge definition for Section 19.2.1 orbifold twist/marginal package. -/
+def orbifold_twist_marginal_package_via_assumption
     (data : OrbifoldTwistMarginalData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSingularityOrbifoldNFourTwistMarginal
       (OrbifoldTwistMarginalPackage data)) :
-    OrbifoldTwistMarginalPackage data := by
-  exact h_phys.proof
+    OrbifoldTwistMarginalPackage data :=
+  h_phys.proof
 
 /-- `C^2/Z_k` conformal-manifold geometry data. -/
 structure OrbifoldConformalManifoldData where
@@ -90,14 +90,14 @@ def OrbifoldConformalManifoldPackage
   data.singularAndRegularFixedPointsDistinguished /\
   data.ns5RelativeModuliQuotientByPermutation
 
-/-- Assumed Section 19.2.2 orbifold conformal-manifold package. -/
-theorem orbifold_conformal_manifold_package
+/-- Assumption-discharge definition for Section 19.2.2 orbifold conformal-manifold package. -/
+def orbifold_conformal_manifold_package_via_assumption
     (data : OrbifoldConformalManifoldData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSingularityOrbifoldConformalManifoldSingularPoints
       (OrbifoldConformalManifoldPackage data)) :
-    OrbifoldConformalManifoldPackage data := by
-  exact h_phys.proof
+    OrbifoldConformalManifoldPackage data :=
+  h_phys.proof
 
 /-- Massless wrapped-brane and gauge-enhancement data near orbifold singular points. -/
 structure OrbifoldWrappedBraneGaugeEnhancementData where
@@ -116,14 +116,14 @@ def OrbifoldWrappedBraneGaugeEnhancementPackage
   data.sixDimensionalAbelianToSUkEnhancement /\
   data.wrappedD2IdentifiedWithWBoson
 
-/-- Assumed Section 19.2.3 singular-orbifold wrapped-brane package. -/
-theorem orbifold_wrapped_brane_gauge_enhancement_package
+/-- Assumption-discharge definition for Section 19.2.3 singular-orbifold wrapped-brane package. -/
+def orbifold_wrapped_brane_gauge_enhancement_package_via_assumption
     (data : OrbifoldWrappedBraneGaugeEnhancementData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSingularityOrbifoldWrappedDbraneGaugeEnhancement
       (OrbifoldWrappedBraneGaugeEnhancementPackage data)) :
-    OrbifoldWrappedBraneGaugeEnhancementPackage data := by
-  exact h_phys.proof
+    OrbifoldWrappedBraneGaugeEnhancementPackage data :=
+  h_phys.proof
 
 /-- D-branes in orbifold boundary-state/fractional-brane data. -/
 structure OrbifoldFractionalBraneData where
@@ -145,14 +145,14 @@ def OrbifoldFractionalBranePackage (data : OrbifoldFractionalBraneData) : Prop :
   data.fractionalMassOneOverKOfBulkDzero /\
   data.aleDeformationMapsFractionalDzeroToWrappedDtwo
 
-/-- Assumed Section 19.3 orbifold D-brane package. -/
-theorem orbifold_fractional_brane_package
+/-- Assumption-discharge definition for Section 19.3 orbifold D-brane package. -/
+def orbifold_fractional_brane_package_via_assumption
     (data : OrbifoldFractionalBraneData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSingularityOrbifoldFractionalBraneBoundaryState
       (OrbifoldFractionalBranePackage data)) :
-    OrbifoldFractionalBranePackage data := by
-  exact h_phys.proof
+    OrbifoldFractionalBranePackage data :=
+  h_phys.proof
 
 /-- DSLST double-scaling background and exact coset realization data. -/
 structure DslstDoubleScalingData where
@@ -173,14 +173,14 @@ def DslstDoubleScalingPackage (data : DslstDoubleScalingData) : Prop :=
   data.tDualCigarTimesBellWithZkQuotient /\
   data.exactSl2TimesSu2CosetQuotientDescription
 
-/-- Assumed Section 19.4 DSLST double-scaling/coset package. -/
-theorem dslst_double_scaling_package
+/-- Assumption-discharge definition for Section 19.4 DSLST double-scaling/coset package. -/
+def dslst_double_scaling_package_via_assumption
     (data : DslstDoubleScalingData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringDslstDoubleScalingCosetBackground
       (DslstDoubleScalingPackage data)) :
-    DslstDoubleScalingPackage data := by
-  exact h_phys.proof
+    DslstDoubleScalingPackage data :=
+  h_phys.proof
 
 /-- `N=2` supersymmetric `SU(2)_k/U(1)` coset data in DSLST. -/
 structure DslstSu2CosetData where
@@ -203,14 +203,14 @@ def DslstSu2CosetPackage (data : DslstSu2CosetData) : Prop :=
   data.modularInvariantSelectionRules /\
   data.emergentZkSymmetryFromStrongCoupling
 
-/-- Assumed Section 19.4.1 `SU(2)_k/U(1)` coset package. -/
-theorem dslst_su2_coset_package
+/-- Assumption-discharge definition for Section 19.4.1 `SU(2)_k/U(1)` coset package. -/
+def dslst_su2_coset_package_via_assumption
     (data : DslstSu2CosetData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringDslstSu2CosetNTwoStructure
       (DslstSu2CosetPackage data)) :
-    DslstSu2CosetPackage data := by
-  exact h_phys.proof
+    DslstSu2CosetPackage data :=
+  h_phys.proof
 
 /-- `N=2` supersymmetric `SL(2,R)_k/U(1)` coset data in DSLST. -/
 structure DslstSl2CosetData where
@@ -233,14 +233,14 @@ def DslstSl2CosetPackage (data : DslstSl2CosetData) : Prop :=
   data.spectralFlowConstraintsForCigarSpectrum /\
   data.exactCigarSigmaModelDictionary
 
-/-- Assumed Section 19.4.2 `SL(2,R)_k/U(1)` coset package. -/
-theorem dslst_sl2_coset_package
+/-- Assumption-discharge definition for Section 19.4.2 `SL(2,R)_k/U(1)` coset package. -/
+def dslst_sl2_coset_package_via_assumption
     (data : DslstSl2CosetData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringDslstSl2CosetCigarSpectrum
       (DslstSl2CosetPackage data)) :
-    DslstSl2CosetPackage data := by
-  exact h_phys.proof
+    DslstSl2CosetPackage data :=
+  h_phys.proof
 
 /-- Mirror relation between cigar coset and `N=2` Liouville data. -/
 structure DslstLiouvilleMirrorData where
@@ -261,14 +261,14 @@ def DslstLiouvilleMirrorPackage (data : DslstLiouvilleMirrorData) : Prop :=
   data.superspaceLiouvilleAction /\
   data.cigarLiouvilleMirrorEquivalence
 
-/-- Assumed Section 19.4.3 cigar/Liouville mirror package. -/
-theorem dslst_liouville_mirror_package
+/-- Assumption-discharge definition for Section 19.4.3 cigar/Liouville mirror package. -/
+def dslst_liouville_mirror_package_via_assumption
     (data : DslstLiouvilleMirrorData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringDslstCigarLiouvilleMirrorDuality
       (DslstLiouvilleMirrorPackage data)) :
-    DslstLiouvilleMirrorPackage data := by
-  exact h_phys.proof
+    DslstLiouvilleMirrorPackage data :=
+  h_phys.proof
 
 /-- DSLST physical-state spectrum and six-dimensional interpretation data. -/
 structure DslstMasslessSpectrumData where
@@ -291,14 +291,14 @@ def DslstMasslessSpectrumPackage (data : DslstMasslessSpectrumData) : Prop :=
   data.sixDimensionalRelativeNs5ModuliInterpretation /\
   data.littleStringLimitAtVanishingSeparation
 
-/-- Assumed Section 19.4.4 DSLST massless-spectrum package. -/
-theorem dslst_massless_spectrum_package
+/-- Assumption-discharge definition for Section 19.4.4 DSLST massless-spectrum package. -/
+def dslst_massless_spectrum_package_via_assumption
     (data : DslstMasslessSpectrumData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringDslstMasslessSpectrumSixDInterpretation
       (DslstMasslessSpectrumPackage data)) :
-    DslstMasslessSpectrumPackage data := by
-  exact h_phys.proof
+    DslstMasslessSpectrumPackage data :=
+  h_phys.proof
 
 /-- Conifold geometry data for singular, deformed, and resolved phases. -/
 structure ConifoldGeometryData where
@@ -323,14 +323,14 @@ def ConifoldGeometryPackage (data : ConifoldGeometryData) : Prop :=
   data.resolvedConifoldRicciFlatMetric /\
   data.flopTransitionExchangingTwoSpheres
 
-/-- Assumed Section 19.5.1 conifold geometry package. -/
-theorem conifold_geometry_package
+/-- Assumption-discharge definition for Section 19.5.1 conifold geometry package. -/
+def conifold_geometry_package_via_assumption
     (data : ConifoldGeometryData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringConifoldGeometryDeformedResolvedMetrics
       (ConifoldGeometryPackage data)) :
-    ConifoldGeometryPackage data := by
-  exact h_phys.proof
+    ConifoldGeometryPackage data :=
+  h_phys.proof
 
 /-- Type-IIB conifold transition data with wrapped D3-hypermultiplet resolution. -/
 structure ConifoldTypeIibTransitionData where
@@ -356,14 +356,14 @@ def ConifoldTypeIibTransitionPackage
   data.oneLoopHyperContributionReproducesLogPrepotentialTerm /\
   data.coulombAndHiggsBranchesMapToDeformedAndResolvedPhases
 
-/-- Assumed Section 19.5.2 type-IIB conifold transition package. -/
-theorem conifold_type_iib_transition_package
+/-- Assumption-discharge definition for Section 19.5.2 type-IIB conifold transition package. -/
+def conifold_type_iib_transition_package_via_assumption
     (data : ConifoldTypeIibTransitionData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringConifoldTypeIibTransitionWrappedD3Hypermultiplet
       (ConifoldTypeIibTransitionPackage data)) :
-    ConifoldTypeIibTransitionPackage data := by
-  exact h_phys.proof
+    ConifoldTypeIibTransitionPackage data :=
+  h_phys.proof
 
 /-- Type-IIA conifold transition data with complexified Kahler modulus and wrapped D2 states. -/
 structure ConifoldTypeIiaTransitionData where
@@ -387,14 +387,14 @@ def ConifoldTypeIiaTransitionPackage
   data.wrappedD2D0TowerRealization /\
   data.oneLoopHypermultipletShiftMatchesLogSingularity
 
-/-- Assumed Section 19.5.3 type-IIA conifold transition package. -/
-theorem conifold_type_iia_transition_package
+/-- Assumption-discharge definition for Section 19.5.3 type-IIA conifold transition package. -/
+def conifold_type_iia_transition_package_via_assumption
     (data : ConifoldTypeIiaTransitionData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringConifoldTypeIiaTransitionWrappedD2Hypermultiplet
       (ConifoldTypeIiaTransitionPackage data)) :
-    ConifoldTypeIiaTransitionPackage data := by
-  exact h_phys.proof
+    ConifoldTypeIiaTransitionPackage data :=
+  h_phys.proof
 
 /-- Worldsheet-instanton data for the resolved-conifold prepotential. -/
 structure ConifoldWorldsheetInstantonData where
@@ -426,14 +426,14 @@ def ConifoldWorldsheetInstantonPackage
   data.degreeKContributionWeightExpTwoPiIKt /\
   data.instantonCoefficientAkEqualsInverseKCube
 
-/-- Assumed Section 19.5.4 conifold worldsheet-instanton package. -/
-theorem conifold_worldsheet_instanton_package
+/-- Assumption-discharge definition for Section 19.5.4 conifold worldsheet-instanton package. -/
+def conifold_worldsheet_instanton_package_via_assumption
     (data : ConifoldWorldsheetInstantonData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringConifoldWorldsheetInstantonExpansion
       (ConifoldWorldsheetInstantonPackage data)) :
-    ConifoldWorldsheetInstantonPackage data := by
-  exact h_phys.proof
+    ConifoldWorldsheetInstantonPackage data :=
+  h_phys.proof
 
 /-- Singular-conifold CFT data from GLSM and effective Liouville limit. -/
 structure ConifoldSingularCftData where
@@ -453,14 +453,14 @@ def ConifoldSingularCftPackage (data : ConifoldSingularCftData) : Prop :=
   data.conifoldPointRunawayDirectionAndExtraLightModes /\
   data.nTwoLiouvilleInfraredDescriptionAtKOne
 
-/-- Assumed Section 19.5.5 singular-conifold CFT package. -/
-theorem conifold_singular_cft_package
+/-- Assumption-discharge definition for Section 19.5.5 singular-conifold CFT package. -/
+def conifold_singular_cft_package_via_assumption
     (data : ConifoldSingularCftData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringConifoldSingularCftGlsmLiouvilleLimit
       (ConifoldSingularCftPackage data)) :
-    ConifoldSingularCftPackage data := by
-  exact h_phys.proof
+    ConifoldSingularCftPackage data :=
+  h_phys.proof
 
 /-- M-theory orbifold-singularity data from the `C^2/Z_k` locus. -/
 structure MTheoryOrbifoldSingularityData where
@@ -486,14 +486,14 @@ def MTheoryOrbifoldSingularityPackage
   data.instantonStringToM2Identification /\
   data.m2TensionMatchesInstantonAction
 
-/-- Assumed Section 19.6.1 M-theory orbifold-singularity package. -/
-theorem m_theory_orbifold_singularity_package
+/-- Assumption-discharge definition for Section 19.6.1 M-theory orbifold-singularity package. -/
+def m_theory_orbifold_singularity_package_via_assumption
     (data : MTheoryOrbifoldSingularityData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMTheoryOrbifoldSingularityGaugeSector
       (MTheoryOrbifoldSingularityPackage data)) :
-    MTheoryOrbifoldSingularityPackage data := by
-  exact h_phys.proof
+    MTheoryOrbifoldSingularityPackage data :=
+  h_phys.proof
 
 /-- `G_2` cone smoothing data and three-branch geometric transition structure. -/
 structure MTheoryGTwoConeData where
@@ -519,14 +519,14 @@ def MTheoryGTwoConePackage (data : MTheoryGTwoConeData) : Prop :=
   data.complexModulusCombinesVolumeAndCThreePeriod /\
   data.m2InstantonActionAsMinusTwoPiIT
 
-/-- Assumed Section 19.6.2 `G_2` cone/branch package. -/
-theorem m_theory_g_two_cone_package
+/-- Assumption-discharge definition for Section 19.6.2 `G_2` cone/branch package. -/
+def m_theory_g_two_cone_package_via_assumption
     (data : MTheoryGTwoConeData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMTheoryGTwoConeBranchesAssociativeCycles
       (MTheoryGTwoConePackage data)) :
-    MTheoryGTwoConePackage data := by
-  exact h_phys.proof
+    MTheoryGTwoConePackage data :=
+  h_phys.proof
 
 /-- Quantum moduli-space data for asymptotically conical M-theory vacua. -/
 structure MTheoryQuantumModuliData where
@@ -550,13 +550,13 @@ def MTheoryQuantumModuliPackage (data : MTheoryQuantumModuliData) : Prop :=
   data.quantumCurveEquation /\
   data.smoothConnectionOfThreeSemiclassicalBranches
 
-/-- Assumed Section 19.6.3 M-theory quantum-moduli-curve package. -/
-theorem m_theory_quantum_moduli_package
+/-- Assumption-discharge definition for Section 19.6.3 M-theory quantum-moduli-curve package. -/
+def m_theory_quantum_moduli_package_via_assumption
     (data : MTheoryQuantumModuliData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringMTheoryQuantumModuliCurveTrialityInvariant
       (MTheoryQuantumModuliPackage data)) :
-    MTheoryQuantumModuliPackage data := by
-  exact h_phys.proof
+    MTheoryQuantumModuliPackage data :=
+  h_phys.proof
 
 end PhysicsLogic.StringTheory

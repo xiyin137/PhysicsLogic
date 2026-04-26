@@ -33,14 +33,14 @@ def TreeLevelSuperstringPcoPackage (data : TreeLevelSuperstringPcoData) : Prop :
   data.normalizationPhase = Complex.I ^ (data.externalCount - 3) ∧
   data.amplitude = data.normalizationPhase * data.contourIntegral
 
-/-- Assumed tree-level PCO-counting/amplitude package from Section 8.1. -/
-theorem tree_level_superstring_pco_package
+/-- Assumption-discharge definition for tree-level PCO-counting/amplitude package from Section 8.1. -/
+def tree_level_superstring_pco_package_via_assumption
     (data : TreeLevelSuperstringPcoData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperExplicitTreeLevelPcoAmplitude
       (TreeLevelSuperstringPcoPackage data)) :
-    TreeLevelSuperstringPcoPackage data := by
-  exact h_phys.proof
+    TreeLevelSuperstringPcoPackage data :=
+  h_phys.proof
 
 /-- Section-08 NSNS picture-raising data delegated to the 2D CFT state/operator
 layer (see `QFT/CFT/TwoDimensional/SuperstringVertices.lean`). -/
@@ -53,7 +53,7 @@ def NsnsPictureRaisingPackage {CftState : Type*} [Zero CftState] [SMul ℂ CftSt
     (data : NsnsPictureRaisingData CftState) : Prop :=
   PhysicsLogic.QFT.CFT.TwoDimensional.NsnsPictureRaisingStateOperatorPackage data
 
-/-- Assumed NS picture-raising package from Section 8.1. -/
+/-- Assumption-discharge definition for NS picture-raising package from Section 8.1. -/
 theorem nsns_picture_raising_package
     {CftState : Type*} [Zero CftState] [SMul ℂ CftState]
     (data : NsnsPictureRaisingData CftState)
@@ -61,7 +61,7 @@ theorem nsns_picture_raising_package
       AssumptionId.stringSuperExplicitNsnsPictureRaising
       (NsnsPictureRaisingPackage data)) :
     NsnsPictureRaisingPackage data := by
-  exact PhysicsLogic.QFT.CFT.TwoDimensional.nsns_picture_raising_state_operator_package data h_phys
+  exact PhysicsLogic.QFT.CFT.TwoDimensional.nsns_picture_raising_state_operator_package_via_assumption data h_phys
 
 /-- Tree-level three-point NSNS/supergravity matching data. -/
 structure NsnsThreePointSupergravityData where
@@ -80,14 +80,14 @@ def NsnsThreePointSupergravityPackage
   data.worldsheetThreePointAmplitude = data.einsteinHilbertKinematicValue ∧
   data.excludesR2R3AtTree
 
-/-- Assumed NSNS three-point supergravity-matching package from Section 8.1. -/
-theorem nsns_three_point_supergravity_package
+/-- Assumption-discharge definition for NSNS three-point supergravity-matching package from Section 8.1. -/
+def nsns_three_point_supergravity_package_via_assumption
     (data : NsnsThreePointSupergravityData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperExplicitNsnsThreePointSupergravity
       (NsnsThreePointSupergravityPackage data)) :
-    NsnsThreePointSupergravityPackage data := by
-  exact h_phys.proof
+    NsnsThreePointSupergravityPackage data :=
+  h_phys.proof
 
 /-- Tree-level four-point NSNS amplitude data. -/
 structure NsnsFourPointTreeData where
@@ -112,14 +112,14 @@ def NsnsFourPointTreePackage (data : NsnsFourPointTreeData) : Prop :=
         data.alphaPrime ^ (3 : ℕ) / 16 : ℝ) : ℂ) *
       data.nsKinematicTensor * data.gammaKernel)
 
-/-- Assumed NSNS four-point tree kernel package from Section 8.1. -/
-theorem nsns_four_point_tree_package
+/-- Assumption-discharge definition for NSNS four-point tree kernel package from Section 8.1. -/
+def nsns_four_point_tree_package_via_assumption
     (data : NsnsFourPointTreeData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperExplicitNsnsFourPointTreeKernel
       (NsnsFourPointTreePackage data)) :
-    NsnsFourPointTreePackage data := by
-  exact h_phys.proof
+    NsnsFourPointTreePackage data :=
+  h_phys.proof
 
 /-- Low-energy expansion data for the four-point gamma kernel. -/
 structure FourPointLowEnergyExpansionData where
@@ -144,14 +144,14 @@ def FourPointLowEnergyExpansionPackage
   data.gammaKernelConstantTerm = -2 * data.zeta3Coefficient ∧
   data.oneLoopThresholdNonanalytic
 
-/-- Assumed low-energy gamma-kernel expansion package from Section 8.1/8.5. -/
-theorem four_point_low_energy_expansion_package
+/-- Assumption-discharge definition for low-energy gamma-kernel expansion package from Section 8.1/8.5. -/
+def four_point_low_energy_expansion_package_via_assumption
     (data : FourPointLowEnergyExpansionData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperExplicitFourPointLowEnergyExpansion
       (FourPointLowEnergyExpansionPackage data)) :
-    FourPointLowEnergyExpansionPackage data := by
-  exact h_phys.proof
+    FourPointLowEnergyExpansionPackage data :=
+  h_phys.proof
 
 /-- Tree-level four-point RR amplitude data. -/
 structure RrFourPointTreeData where
@@ -176,14 +176,14 @@ def RrFourPointTreePackage (data : RrFourPointTreeData) : Prop :=
     (((-(Real.pi ^ (2 : ℕ)) * data.alphaPrime * data.stringCoupling ^ (2 : ℕ) : ℝ) : ℂ) *
       data.rrKinematicTensor * data.gammaKernel)
 
-/-- Assumed RR four-point tree kernel package from Section 8.1. -/
-theorem rr_four_point_tree_package
+/-- Assumption-discharge definition for RR four-point tree kernel package from Section 8.1. -/
+def rr_four_point_tree_package_via_assumption
     (data : RrFourPointTreeData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperExplicitRrFourPointTreeKernel
       (RrFourPointTreePackage data)) :
-    RrFourPointTreePackage data := by
-  exact h_phys.proof
+    RrFourPointTreePackage data :=
+  h_phys.proof
 
 /-- Genus-one NSNS spin-structure and contour data. -/
 structure OneLoopNsnsSpinStructureData where
@@ -205,14 +205,14 @@ def OneLoopNsnsSpinStructurePackage
   data.handlesZTwoRedundancy ∧
   data.oddOddUsesSeparatedPco
 
-/-- Assumed one-loop NSNS spin-structure contour package from Section 8.2. -/
-theorem one_loop_nsns_spin_structure_package
+/-- Assumption-discharge definition for one-loop NSNS spin-structure contour package from Section 8.2. -/
+def one_loop_nsns_spin_structure_package_via_assumption
     (data : OneLoopNsnsSpinStructureData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperExplicitOneLoopNsnsSpinStructure
       (OneLoopNsnsSpinStructurePackage data)) :
-    OneLoopNsnsSpinStructurePackage data := by
-  exact h_phys.proof
+    OneLoopNsnsSpinStructurePackage data :=
+  h_phys.proof
 
 /-- Vanishing data for low-multiplicity genus-one NSNS amplitudes. -/
 structure OneLoopNsnsLowMultiplicityVanishingData where
@@ -230,14 +230,14 @@ def OneLoopNsnsLowMultiplicityVanishingPackage
     data.transversality ∧
     data.oneLoopAmplitude = 0
 
-/-- Assumed low-multiplicity one-loop NSNS vanishing package from Section 8.2. -/
-theorem one_loop_nsns_low_multiplicity_vanishing_package
+/-- Assumption-discharge definition for low-multiplicity one-loop NSNS vanishing package from Section 8.2. -/
+def one_loop_nsns_low_multiplicity_vanishing_package_via_assumption
     (data : OneLoopNsnsLowMultiplicityVanishingData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperExplicitOneLoopNsnsVanishingLowMultiplicity
       (OneLoopNsnsLowMultiplicityVanishingPackage data)) :
-    OneLoopNsnsLowMultiplicityVanishingPackage data := by
-  exact h_phys.proof
+    OneLoopNsnsLowMultiplicityVanishingPackage data :=
+  h_phys.proof
 
 /-- One-loop four-point NSNS data near the leading low-energy term. -/
 structure OneLoopNsnsFourPointData where
@@ -259,14 +259,14 @@ def OneLoopNsnsFourPointPackage (data : OneLoopNsnsFourPointData) : Prop :=
         ((2 : ℝ) ^ (10 : ℕ) * Real.pi ^ (2 : ℕ) * data.alphaPrime) *
         data.leadingModularIntegral : ℝ) : ℂ) * data.nsKinematicTensor)
 
-/-- Assumed one-loop NSNS four-point leading package from Section 8.2. -/
-theorem one_loop_nsns_four_point_package
+/-- Assumption-discharge definition for one-loop NSNS four-point leading package from Section 8.2. -/
+def one_loop_nsns_four_point_package_via_assumption
     (data : OneLoopNsnsFourPointData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperExplicitOneLoopNsnsFourPointLeading
       (OneLoopNsnsFourPointPackage data)) :
-    OneLoopNsnsFourPointPackage data := by
-  exact h_phys.proof
+    OneLoopNsnsFourPointPackage data :=
+  h_phys.proof
 
 /-- One-loop four-point RR data. -/
 structure OneLoopRrFourPointData where
@@ -289,14 +289,14 @@ def OneLoopRrFourPointPackage (data : OneLoopRrFourPointData) : Prop :=
         (2 : ℝ) ^ (8 : ℕ) : ℝ) : ℂ) *
       data.rrKinematicTensor * data.bosonicIntegral)
 
-/-- Assumed one-loop RR four-point package from Section 8.3. -/
-theorem one_loop_rr_four_point_package
+/-- Assumption-discharge definition for one-loop RR four-point package from Section 8.3. -/
+def one_loop_rr_four_point_package_via_assumption
     (data : OneLoopRrFourPointData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperExplicitOneLoopRrFourPoint
       (OneLoopRrFourPointPackage data)) :
-    OneLoopRrFourPointPackage data := by
-  exact h_phys.proof
+    OneLoopRrFourPointPackage data :=
+  h_phys.proof
 
 /-- Higher-genus ghost-correlator data for `(b_λ,c_{1-λ})` and `βγ` systems. -/
 structure HigherGenusGhostCorrelatorData where
@@ -322,14 +322,14 @@ def HigherGenusGhostCorrelatorPackage
   data.thetaDenominator ≠ 0 ∧
   data.betaGammaDeltaCorrelator = 1 / data.thetaDenominator
 
-/-- Assumed higher-genus ghost-correlator package from Section 8.4. -/
-theorem higher_genus_ghost_correlator_package
+/-- Assumption-discharge definition for higher-genus ghost-correlator package from Section 8.4. -/
+def higher_genus_ghost_correlator_package_via_assumption
     (data : HigherGenusGhostCorrelatorData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperExplicitHigherGenusGhostCorrelators
       (HigherGenusGhostCorrelatorPackage data)) :
-    HigherGenusGhostCorrelatorPackage data := by
-  exact h_phys.proof
+    HigherGenusGhostCorrelatorPackage data :=
+  h_phys.proof
 
 /-- Higher-loop vacuum-amplitude data in the PCO contour formalism. -/
 structure HigherLoopVacuumVanishingData where
@@ -358,14 +358,14 @@ def HigherLoopVacuumVanishingPackage
   data.supersymmetryWardIdentity ∧
   data.vacuumAmplitude = 0
 
-/-- Assumed higher-loop vacuum-vanishing package from Section 8.5. -/
-theorem higher_loop_vacuum_vanishing_package
+/-- Assumption-discharge definition for higher-loop vacuum-vanishing package from Section 8.5. -/
+def higher_loop_vacuum_vanishing_package_via_assumption
     (data : HigherLoopVacuumVanishingData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperExplicitHigherLoopVacuumVanishing
       (HigherLoopVacuumVanishingPackage data)) :
-    HigherLoopVacuumVanishingPackage data := by
-  exact h_phys.proof
+    HigherLoopVacuumVanishingPackage data :=
+  h_phys.proof
 
 /-- Full four-supergraviton coupling-function data across perturbative orders. -/
 structure FourGravitonCouplingFunctionData where
@@ -396,13 +396,13 @@ def FourGravitonCouplingFunctionPackage
       (3 * (2 : ℝ) ^ (7 : ℕ) * Real.pi ^ (3 : ℕ) * data.alphaPrime ^ (4 : ℕ)) ∧
   data.higherLoopAZeroCorrectionAbsent
 
-/-- Assumed full four-supergraviton coupling-function package from Section 8.5. -/
-theorem four_graviton_coupling_function_package
+/-- Assumption-discharge definition for full four-supergraviton coupling-function package from Section 8.5. -/
+def four_graviton_coupling_function_package_via_assumption
     (data : FourGravitonCouplingFunctionData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperExplicitFourGravitonCouplingFunction
       (FourGravitonCouplingFunctionPackage data)) :
-    FourGravitonCouplingFunctionPackage data := by
-  exact h_phys.proof
+    FourGravitonCouplingFunctionPackage data :=
+  h_phys.proof
 
 end PhysicsLogic.StringTheory

@@ -1058,13 +1058,13 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
   else if entry.id = AssumptionId.conformalPreservesNull then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.SpaceTime.conformal_preserves_null
+      replacementTarget := some `PhysicsLogic.SpaceTime.conformal_preserves_null_via_assumption
       rationale :=
         "Causal preservation under positive conformal rescaling is quadratic-form algebra once the metric relation is stated." }
   else if entry.id = AssumptionId.conformalPreservesCausalStructure then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.SpaceTime.conformal_preserves_causal_structure
+      replacementTarget := some `PhysicsLogic.SpaceTime.conformal_preserves_causal_structure_via_assumption
       rationale :=
         "Causal preservation under positive conformal rescaling is quadratic-form algebra once the metric relation is stated." }
   else if entry.id = AssumptionId.symSpinorCliffordAlgebraRelation then
@@ -1076,13 +1076,13 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
   else if entry.id = AssumptionId.symSpinorEvenCliffordFockRelation then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.Symmetries.even_clifford_fock_relation
+      replacementTarget := some `PhysicsLogic.Symmetries.even_clifford_fock_relation_via_assumption
       rationale :=
         "These Clifford, Fock, and chirality identities are representation-theoretic mathematics and should be derived from the Mathlib CliffordAlgebra bridge or imported as mathematical support." }
   else if entry.id = AssumptionId.symSpinorChiralityEigenspaceDimensions then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.Symmetries.chirality_eigenspace_dimensions
+      replacementTarget := some `PhysicsLogic.Symmetries.chirality_eigenspace_dimensions_via_assumption
       rationale :=
         "These Clifford, Fock, and chirality identities are representation-theoretic mathematics and should be derived from the Mathlib CliffordAlgebra bridge or imported as mathematical support." }
   else if entry.id = AssumptionId.quantumPureToDensityAxioms then
@@ -1094,7 +1094,7 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
   else if entry.id = AssumptionId.quantumExpectationReal then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.Quantum.expectation_real
+      replacementTarget := some `PhysicsLogic.Quantum.expectation_real_via_assumption
       rationale :=
         "These are operator-algebra proof obligations for concrete quantum constructions, not independent physical premises." }
   else if entry.id = AssumptionId.quantumPauliDirectionObservable then
@@ -1112,13 +1112,13 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
   else if entry.id = AssumptionId.qiKleinInequality then
     { kind := AssumptionKind.importedMathematics
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.QuantumInformation.klein_inequality
+      replacementTarget := some `PhysicsLogic.QuantumInformation.klein_inequality_via_assumption
       rationale :=
         "These are mathematical theorems of quantum information theory; they may be imported temporarily but should not be classified as physics axioms." }
   else if entry.id = AssumptionId.qiArakiLieb then
     { kind := AssumptionKind.importedMathematics
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.QuantumInformation.araki_lieb
+      replacementTarget := some `PhysicsLogic.QuantumInformation.araki_lieb_via_assumption
       rationale :=
         "These are mathematical theorems of quantum information theory; they may be imported temporarily but should not be classified as physics axioms." }
   else if entry.id = AssumptionId.qiStrongSubadditivity then
@@ -1142,19 +1142,19 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
   else if entry.id = AssumptionId.brstExactImpliesClosed then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.QFT.BV.exact_implies_closed
+      replacementTarget := some `PhysicsLogic.QFT.BV.exact_implies_closed_via_assumption
       rationale :=
         "Nilpotence and grading identities in the BV complex should be derived from the BV operator definitions." }
   else if entry.id = AssumptionId.bvDifferentialNilpotent then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.QFT.BV.bv_differential_nilpotent
+      replacementTarget := some `PhysicsLogic.QFT.BV.bv_differential_nilpotent_via_assumption
       rationale :=
         "Nilpotence and grading identities in the BV complex should be derived from the BV operator definitions." }
   else if entry.id = AssumptionId.bvDifferentialNZero then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.QFT.BV.bvDifferentialN_zero
+      replacementTarget := some `PhysicsLogic.QFT.BV.bvDifferentialN_zero_via_assumption
       rationale :=
         "Nilpotence and grading identities in the BV complex should be derived from the BV operator definitions." }
   else if entry.id = AssumptionId.lszReductionFormula ∨

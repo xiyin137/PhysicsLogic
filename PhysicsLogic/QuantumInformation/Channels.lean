@@ -55,7 +55,7 @@ variable {H : Type _} [QuantumStateSpace H]
 /-- Holevo bound: classical capacity limited by von Neumann entropy.
 
     This is a THEOREM (provable from quantum information theory), not an axiom itself. -/
-theorem holevo_bound
+def holevo_bound_via_assumption
   (sct : SingleSpaceChannelTheory H)
   (h_phys :
     PhysicsLogic.PhysicsAssumption

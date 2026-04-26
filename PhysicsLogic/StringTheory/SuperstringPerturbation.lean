@@ -36,14 +36,14 @@ def SupermoduliGaugeFixingPackage (data : SupermoduliGaugeFixingData) : Prop :=
   data.oddModuliRealDim = 4 * (data.genus : ℤ) - 4 + 2 * (data.nsPunctures : ℤ) ∧
   data.connectedAmplitude = data.fpSuperJacobian * data.reducedCorrelator
 
-/-- Assumed supermoduli gauge-fixing/FP package from Section 7.1. -/
-theorem supermoduli_gauge_fixing_package
+/-- Assumption-discharge definition for supermoduli gauge-fixing/FP package from Section 7.1. -/
+def supermoduli_gauge_fixing_package_via_assumption
     (data : SupermoduliGaugeFixingData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperPerturbativeGaugeFixingSupermoduli
       (SupermoduliGaugeFixingPackage data)) :
-    SupermoduliGaugeFixingPackage data := by
-  exact h_phys.proof
+    SupermoduliGaugeFixingPackage data :=
+  h_phys.proof
 
 /-- Coordinate-change data for the super Riemann-surface formulation. -/
 structure SuperRiemannSurfaceTransitionData where
@@ -67,14 +67,14 @@ def SuperRiemannSurfaceTransitionPackage
   data.worldsheetReparameterizationInvariant ∧
   data.splitModelTransitionCompatible
 
-/-- Assumed SRS/reparameterization package from Section 7.2. -/
-theorem super_riemann_surface_transition_package
+/-- Assumption-discharge definition for SRS/reparameterization package from Section 7.2. -/
+def super_riemann_surface_transition_package_via_assumption
     (data : SuperRiemannSurfaceTransitionData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperPerturbativeSrsReparameterization
       (SuperRiemannSurfaceTransitionPackage data)) :
-    SuperRiemannSurfaceTransitionPackage data := by
-  exact h_phys.proof
+    SuperRiemannSurfaceTransitionPackage data :=
+  h_phys.proof
 
 /-- Odd-supermoduli counting data for NS punctures. -/
 structure SupermoduliOddDirectionsData where
@@ -92,14 +92,14 @@ def SupermoduliOddDirectionsPackage
   data.oddBeltramiInsertions = data.oddComplexDimension ∧
   data.pcoInsertions = data.oddComplexDimension
 
-/-- Assumed odd-supermoduli counting package from Sections 7.3-7.4. -/
-theorem supermoduli_odd_directions_package
+/-- Assumption-discharge definition for odd-supermoduli counting package from Sections 7.3-7.4. -/
+def supermoduli_odd_directions_package_via_assumption
     (data : SupermoduliOddDirectionsData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperPerturbativeOddModuliCounting
       (SupermoduliOddDirectionsPackage data)) :
-    SupermoduliOddDirectionsPackage data := by
-  exact h_phys.proof
+    SupermoduliOddDirectionsPackage data :=
+  h_phys.proof
 
 /-- Berezinian integration data on supermoduli space. -/
 structure SupermoduliBerezinianIntegrationData where
@@ -120,14 +120,14 @@ def SupermoduliBerezinianIntegrationPackage
   data.integratedAmplitude =
     data.localPatchContribution + data.codimensionOneCorrection
 
-/-- Assumed supermoduli Berezinian integration package from Section 7.4.2. -/
-theorem supermoduli_berezinian_integration_package
+/-- Assumption-discharge definition for supermoduli Berezinian integration package from Section 7.4.2. -/
+def supermoduli_berezinian_integration_package_via_assumption
     (data : SupermoduliBerezinianIntegrationData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperPerturbativeBerezinianIntegration
       (SupermoduliBerezinianIntegrationPackage data)) :
-    SupermoduliBerezinianIntegrationPackage data := by
-  exact h_phys.proof
+    SupermoduliBerezinianIntegrationPackage data :=
+  h_phys.proof
 
 /-- Superstring plumbing-fixture and unitarity-factorization data. -/
 structure SuperstringPlumbingFactorizationData where
@@ -158,14 +158,14 @@ def SuperstringPlumbingFactorizationPackage
   data.fullReducedAmplitude =
     data.leftReducedAmplitude * data.propagatorAtChannel * data.rightReducedAmplitude
 
-/-- Assumed superstring plumbing/factorization package from Section 7.5. -/
-theorem superstring_plumbing_factorization_package
+/-- Assumption-discharge definition for superstring plumbing/factorization package from Section 7.5. -/
+def superstring_plumbing_factorization_package_via_assumption
     (data : SuperstringPlumbingFactorizationData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperPerturbativePlumbingFactorization
       (SuperstringPlumbingFactorizationPackage data)) :
-    SuperstringPlumbingFactorizationPackage data := by
-  exact h_phys.proof
+    SuperstringPlumbingFactorizationPackage data :=
+  h_phys.proof
 
 /-- Picture-changing-operator formalism data. -/
 structure PictureChangingFormalismData where
@@ -184,14 +184,14 @@ def PictureChangingFormalismPackage
   data.brstClosedIntegrand ∧
   data.pcoPositionShiftBrstExact
 
-/-- Assumed PCO formalism package from Section 7.6. -/
-theorem picture_changing_formalism_package
+/-- Assumption-discharge definition for PCO formalism package from Section 7.6. -/
+def picture_changing_formalism_package_via_assumption
     (data : PictureChangingFormalismData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperPerturbativePcoFormalism
       (PictureChangingFormalismPackage data)) :
-    PictureChangingFormalismPackage data := by
-  exact h_phys.proof
+    PictureChangingFormalismPackage data :=
+  h_phys.proof
 
 /-- Spurious-singularity control data for the PCO description. -/
 structure SpuriousSingularityControlData where
@@ -209,14 +209,14 @@ def SpuriousSingularityControlPackage
     data.betaGammaDeterminant * data.numeratorCorrection / data.thetaDenominatorSection ∧
   data.spuriousPolesCanceled
 
-/-- Assumed spurious-singularity control package from Section 7.7. -/
-theorem spurious_singularity_control_package
+/-- Assumption-discharge definition for spurious-singularity control package from Section 7.7. -/
+def spurious_singularity_control_package_via_assumption
     (data : SpuriousSingularityControlData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperPerturbativeSpuriousSingularityControl
       (SpuriousSingularityControlPackage data)) :
-    SpuriousSingularityControlPackage data := by
-  exact h_phys.proof
+    SpuriousSingularityControlPackage data :=
+  h_phys.proof
 
 /-- Vertical-integration data for globally compatible PCO contours. -/
 structure VerticalIntegrationCompatibilityData where
@@ -238,13 +238,13 @@ def VerticalIntegrationCompatibilityPackage
   data.boundaryJump = data.brstExactBridge ∧
   data.compatibleWithPlumbing
 
-/-- Assumed vertical-integration compatibility package from Section 7.8. -/
-theorem vertical_integration_compatibility_package
+/-- Assumption-discharge definition for vertical-integration compatibility package from Section 7.8. -/
+def vertical_integration_compatibility_package_via_assumption
     (data : VerticalIntegrationCompatibilityData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperPerturbativeVerticalIntegration
       (VerticalIntegrationCompatibilityPackage data)) :
-    VerticalIntegrationCompatibilityPackage data := by
-  exact h_phys.proof
+    VerticalIntegrationCompatibilityPackage data :=
+  h_phys.proof
 
 end PhysicsLogic.StringTheory

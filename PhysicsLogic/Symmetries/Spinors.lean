@@ -153,8 +153,8 @@ theorem CliffordCoordinatePresentation.cliffordRelation {d : ℕ}
       (2 * data.eta mu nu) • (1 : Endomorphism H)
   rw [opAntiComm, CliffordModule.gamma_anticomm, data.eta_eq_polar]
 
-/-- Assumed Clifford-algebra representation relation from Appendix L. -/
-theorem clifford_algebra_relation {d : ℕ} {H : Type*} [AddCommGroup H] [Module ℂ H]
+/-- Assumption-discharge definition for Clifford-algebra representation relation from Appendix L. -/
+def clifford_algebra_relation_via_assumption {d : ℕ} {H : Type*} [AddCommGroup H] [Module ℂ H]
     (data : CliffordRepresentationData d H)
     (h_phys : MathSupportAssumption
       AssumptionId.symSpinorCliffordAlgebraRelation
@@ -180,8 +180,8 @@ def EvenCliffordFockRelation {n : ℕ} {H : Type*} [AddCommGroup H] [Module ℂ 
   (∀ a : Fin n, data.gammaMinus a data.vacuum = 0) ∧
   (data.chirality * data.chirality = 1)
 
-/-- Assumed even-dimensional Clifford/Fock construction package. -/
-theorem even_clifford_fock_relation {n : ℕ} {H : Type*} [AddCommGroup H] [Module ℂ H]
+/-- Assumption-discharge definition for even-dimensional Clifford/Fock construction package. -/
+def even_clifford_fock_relation_via_assumption {n : ℕ} {H : Type*} [AddCommGroup H] [Module ℂ H]
     (data : EvenCliffordFockData n H)
     (h_phys : MathSupportAssumption
       AssumptionId.symSpinorEvenCliffordFockRelation
@@ -193,8 +193,8 @@ theorem even_clifford_fock_relation {n : ℕ} {H : Type*} [AddCommGroup H] [Modu
 def ChiralityEigenspaceDimensions (n leftDim rightDim : ℕ) : Prop :=
   n > 0 → leftDim = 2 ^ (n - 1) ∧ rightDim = 2 ^ (n - 1)
 
-/-- Assumed chiral/anti-chiral dimension split for even-dimensional spinors. -/
-theorem chirality_eigenspace_dimensions
+/-- Assumption-discharge definition for chiral/anti-chiral dimension split for even-dimensional spinors. -/
+def chirality_eigenspace_dimensions_via_assumption
     (n leftDim rightDim : ℕ)
     (h_phys : MathSupportAssumption
       AssumptionId.symSpinorChiralityEigenspaceDimensions
@@ -206,8 +206,8 @@ theorem chirality_eigenspace_dimensions
 def MajoranaConditionAdmissibleEven (d : ℕ) : Prop :=
   d % 2 = 0 ∧ d % 8 ≠ 6
 
-/-- Assumed mod-8 Majorana admissibility condition in even dimensions. -/
-theorem majorana_condition_admissible_even
+/-- Assumption-discharge definition for mod-8 Majorana admissibility condition in even dimensions. -/
+def majorana_condition_admissible_even_via_assumption
     (d : ℕ)
     (h_phys : PhysicsAssumption
       AssumptionId.symSpinorMajoranaAdmissibleEven
@@ -219,8 +219,8 @@ theorem majorana_condition_admissible_even
 def MajoranaWeylAdmissible (d : ℕ) : Prop :=
   d % 8 = 2
 
-/-- Assumed mod-8 Majorana-Weyl admissibility condition. -/
-theorem majorana_weyl_admissible
+/-- Assumption-discharge definition for mod-8 Majorana-Weyl admissibility condition. -/
+def majorana_weyl_admissible_via_assumption
     (d : ℕ)
     (h_phys : PhysicsAssumption
       AssumptionId.symSpinorMajoranaWeylAdmissible
@@ -243,8 +243,8 @@ def ChargeConjugationRelation {d : ℕ} {H : Type*} [AddCommGroup H] [Module ℂ
   ∀ mu : Fin d,
     data.chargeConj * data.gamma mu * data.chargeConjInv = -data.gammaTranspose mu
 
-/-- Assumed charge-conjugation relation package for spinor conventions. -/
-theorem charge_conjugation_relation {d : ℕ} {H : Type*} [AddCommGroup H] [Module ℂ H]
+/-- Assumption-discharge definition for charge-conjugation relation package for spinor conventions. -/
+def charge_conjugation_relation_via_assumption {d : ℕ} {H : Type*} [AddCommGroup H] [Module ℂ H]
     (data : ChargeConjugationData d H)
     (h_phys : PhysicsAssumption
       AssumptionId.symSpinorChargeConjugationRelation
@@ -268,8 +268,8 @@ def So19ConventionPackage (data : So19SpinorConventionData) : Prop :=
       data.gammaLower m a c * data.gammaUpper m b d +
       data.gammaLower m a d * data.gammaUpper m b c = 0)
 
-/-- Assumed `so(1,9)` spinor convention package from Appendix L. -/
-theorem so19_convention_package
+/-- Assumption-discharge definition for `so(1,9)` spinor convention package from Appendix L. -/
+def so19_convention_package_via_assumption
     (data : So19SpinorConventionData)
     (h_phys : PhysicsAssumption
       AssumptionId.symSpinorSo19ConventionPackage
@@ -296,8 +296,8 @@ def So13ConventionPackage (data : So13SpinorConventionData) : Prop :=
     data.bilinearMajorana (data.fromWeyl chi1) (data.fromWeyl chi2) =
       data.bilinearWeyl chi1 chi2 + data.bilinearWeyl chi2 chi1)
 
-/-- Assumed `so(1,3)` spinor convention package from Appendix L. -/
-theorem so13_convention_package
+/-- Assumption-discharge definition for `so(1,3)` spinor convention package from Appendix L. -/
+def so13_convention_package_via_assumption
     (data : So13SpinorConventionData)
     (h_phys : PhysicsAssumption
       AssumptionId.symSpinorSo13ConventionPackage
@@ -316,8 +316,8 @@ def So12ConventionPackage (data : So12SpinorConventionData) : Prop :=
     star (data.gamma mu a b) = data.gamma mu a b) ∧
   (∀ mu : Fin 3, ∀ a b : Fin 2, data.gammaSym mu a b = data.gammaSym mu b a)
 
-/-- Assumed `so(1,2)` spinor convention package from Appendix L. -/
-theorem so12_convention_package
+/-- Assumption-discharge definition for `so(1,2)` spinor convention package from Appendix L. -/
+def so12_convention_package_via_assumption
     (data : So12SpinorConventionData)
     (h_phys : PhysicsAssumption
       AssumptionId.symSpinorSo12ConventionPackage
@@ -344,8 +344,8 @@ def D8TrialityRelations (data : D8TrialityData) : Prop :=
       data.C i b c * data.C i d a)) =
       2 * deltaFin a b * deltaFin c d)
 
-/-- Assumed Euclidean `d=8` triality gamma relations from Appendix L. -/
-theorem d8_triality_relations
+/-- Assumption-discharge definition for Euclidean `d=8` triality gamma relations from Appendix L. -/
+def d8_triality_relations_via_assumption
     (data : D8TrialityData)
     (h_phys : PhysicsAssumption
       AssumptionId.symSpinorEuclideanD8TrialityRelations
@@ -364,8 +364,8 @@ def D6Su4GammaIdentity (data : D6Su4GammaData) : Prop :=
     (∑ i : Fin 6, data.gammaLower i I J * data.gammaUpper i K L) =
       -2 * (deltaFin I K * deltaFin J L - deltaFin I L * deltaFin J K)
 
-/-- Assumed Euclidean `d=6` gamma-index identity from Appendix L. -/
-theorem d6_su4_gamma_identity
+/-- Assumption-discharge definition for Euclidean `d=6` gamma-index identity from Appendix L. -/
+def d6_su4_gamma_identity_via_assumption
     (data : D6Su4GammaData)
     (h_phys : PhysicsAssumption
       AssumptionId.symSpinorEuclideanD6Su4GammaIdentity

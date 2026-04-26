@@ -23,7 +23,7 @@ structure ConformalTransform (metric : SpacetimeMetric) where
   conformally_related : ConformallyRelated metric new_metric
 
 /-- Conformal transformation preserves null curves -/
-theorem conformal_preserves_null (g₁ g₂ : SpacetimeMetric)
+def conformal_preserves_null_via_assumption (g₁ g₂ : SpacetimeMetric)
     (_h : ConformallyRelated g₁ g₂) (x y : SpaceTimePoint)
     (h_phys :
       PhysicsLogic.MathSupportAssumption
@@ -33,7 +33,7 @@ theorem conformal_preserves_null (g₁ g₂ : SpacetimeMetric)
   exact h_phys.proof
 
 /-- Conformal transformation preserves causal structure -/
-theorem conformal_preserves_causal_structure (g₁ g₂ : SpacetimeMetric)
+def conformal_preserves_causal_structure_via_assumption (g₁ g₂ : SpacetimeMetric)
     (_h : ConformallyRelated g₁ g₂)
     (h_phys :
       PhysicsLogic.MathSupportAssumption

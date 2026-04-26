@@ -244,7 +244,7 @@ structure HaagRuelleData (H : Type*) [NormedAddCommGroup H] [Module ℂ H] where
 
     This is the consistency check: both methods give the same S-matrix,
     but Haag-Ruelle is more rigorous (no perturbation theory assumptions). -/
-theorem haag_ruelle_equals_lsz {H : Type*} [NormedAddCommGroup H] [Module ℂ H]
+def haag_ruelle_equals_lsz_via_assumption {H : Type*} [NormedAddCommGroup H] [Module ℂ H]
     (hr : HaagRuelleData H)
     (n k : ℕ)
     (p_in : Fin n → OnShellMomentum hr.mass)

@@ -77,43 +77,43 @@ def BosonicMassShell (alphaPrime : StringSlope) (massSq : MassSquaredScale) (N :
   BosonicMassSpectrumFormula alphaPrime massSq N
 
 /-- BRST cohomology identification for physical bosonic-string states. -/
-theorem brst_physical_states_cohomology
+def brst_physical_states_cohomology_via_assumption
     (data : BosonicBRSTData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringBosonicBrstPhysicalStatesCohomology
       (PhysicalStatesAsBRSTCohomology data)) :
-    PhysicalStatesAsBRSTCohomology data := by
-  exact h_phys.proof
+    PhysicalStatesAsBRSTCohomology data :=
+  h_phys.proof
 
 /-- Siegel constraints imply level matching (abstraction-level assumption). -/
-theorem siegel_implies_level_matching
+def siegel_implies_level_matching_via_assumption
     {State : Type*}
     (data : BosonicSiegelConstraintData State)
     (leftLevel rightLevel : ℕ)
     (h_phys : PhysicsAssumption
       AssumptionId.stringBosonicSiegelImpliesLevelMatching
       (SiegelImpliesLevelMatching data leftLevel rightLevel)) :
-    SiegelImpliesLevelMatching data leftLevel rightLevel := by
-  exact h_phys.proof
+    SiegelImpliesLevelMatching data leftLevel rightLevel :=
+  h_phys.proof
 
 /-- Bosonic closed-string mass formula assumption. -/
-theorem bosonic_mass_spectrum_formula
+def bosonic_mass_spectrum_formula_via_assumption
     (alphaPrime : StringSlope) (massSq : MassSquaredScale)
     (N : ℕ)
     (h_phys : PhysicsAssumption
       AssumptionId.stringBosonicMassSpectrumFormula
     (BosonicMassSpectrumFormula alphaPrime massSq N)) :
-    BosonicMassSpectrumFormula alphaPrime massSq N := by
-  exact h_phys.proof
+    BosonicMassSpectrumFormula alphaPrime massSq N :=
+  h_phys.proof
 
 /-- Section-03 canonical mass-shell theorem wrapper. -/
-theorem bosonic_mass_shell
+def bosonic_mass_shell_via_assumption
     (alphaPrime : StringSlope) (massSq : MassSquaredScale)
     (N : ℕ)
     (h_phys : PhysicsAssumption
       AssumptionId.stringBosonicMassSpectrumFormula
       (BosonicMassShell alphaPrime massSq N)) :
-    BosonicMassShell alphaPrime massSq N := by
-  exact h_phys.proof
+    BosonicMassShell alphaPrime massSq N :=
+  h_phys.proof
 
 end PhysicsLogic.StringTheory

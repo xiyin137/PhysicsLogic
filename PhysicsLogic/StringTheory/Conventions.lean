@@ -33,14 +33,14 @@ def BosonicNormalizationConventionPackage
   data.sphereCurvatureNormalization =
     8 * Real.pi / data.gravitationalCoupling ^ (2 : ℕ)
 
-/-- Assumed bosonic normalization convention package. -/
-theorem bosonic_normalization_convention_package
+/-- Assumption-discharge definition for bosonic normalization convention package. -/
+def bosonic_normalization_convention_package_via_assumption
     (data : BosonicNormalizationConventionData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringConventionsBosonicNormalizationPackage
       (BosonicNormalizationConventionPackage data)) :
-    BosonicNormalizationConventionPackage data := by
-  exact h_phys.proof
+    BosonicNormalizationConventionPackage data :=
+  h_phys.proof
 
 /-- Cross-theory string/gravitational-coupling conversion data. -/
 structure GravitationalCouplingConventionData where
@@ -73,14 +73,14 @@ def GravitationalCouplingConventionPackage
   data.heteroticYangMillsCoupling =
     2 * data.heteroticGravitationalCoupling / Real.sqrt data.alphaPrime
 
-/-- Assumed cross-theory coupling convention package. -/
-theorem gravitational_coupling_convention_package
+/-- Assumption-discharge definition for cross-theory coupling convention package. -/
+def gravitational_coupling_convention_package_via_assumption
     (data : GravitationalCouplingConventionData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringConventionsGravitationalCouplingRelations
       (GravitationalCouplingConventionPackage data)) :
-    GravitationalCouplingConventionPackage data := by
-  exact h_phys.proof
+    GravitationalCouplingConventionPackage data :=
+  h_phys.proof
 
 /-- Bosonic open/closed coupling and Dp-brane tension convention data. -/
 structure BosonicDbraneTensionConventionData where
@@ -109,14 +109,14 @@ def BosonicDbraneTensionConventionPackage
         (4 * Real.pi ^ (2 : ℕ) * data.alphaPrime)
         (11 - (data.braneDimension : ℝ)) 2
 
-/-- Assumed bosonic open/closed and Dp-tension convention package. -/
-theorem bosonic_dbrane_tension_convention_package
+/-- Assumption-discharge definition for bosonic open/closed and Dp-tension convention package. -/
+def bosonic_dbrane_tension_convention_package_via_assumption
     (data : BosonicDbraneTensionConventionData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringConventionsBosonicDpTensionRelations
       (BosonicDbraneTensionConventionPackage data)) :
-    BosonicDbraneTensionConventionPackage data := by
-  exact h_phys.proof
+    BosonicDbraneTensionConventionPackage data :=
+  h_phys.proof
 
 /-- Type-II Dp-brane tension convention data. -/
 structure TypeIIDbraneTensionConventionData where
@@ -137,14 +137,14 @@ def TypeIIDbraneTensionConventionPackage
         (4 * Real.pi ^ (2 : ℕ) * data.alphaPrime)
         (3 - (data.braneDimension : ℝ)) 2
 
-/-- Assumed type-II Dp-brane tension convention package. -/
-theorem typeII_dbrane_tension_convention_package
+/-- Assumption-discharge definition for type-II Dp-brane tension convention package. -/
+def typeII_dbrane_tension_convention_package_via_assumption
     (data : TypeIIDbraneTensionConventionData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringConventionsTypeIIDpTensionRelation
       (TypeIIDbraneTensionConventionPackage data)) :
-    TypeIIDbraneTensionConventionPackage data := by
-  exact h_phys.proof
+    TypeIIDbraneTensionConventionPackage data :=
+  h_phys.proof
 
 /-- Type-II dimensionless-coupling conversion data. -/
 structure TypeIIDimensionlessCouplingConventionData where
@@ -180,14 +180,14 @@ def TypeIIDimensionlessCouplingConventionPackage
     data.stringCoupling /
       (16 * positiveRealRationalPower Real.pi 5 2 * data.alphaPrime ^ (2 : ℕ))
 
-/-- Assumed type-II dimensionless-coupling convention package. -/
-theorem typeII_dimensionless_coupling_convention_package
+/-- Assumption-discharge definition for type-II dimensionless-coupling convention package. -/
+def typeII_dimensionless_coupling_convention_package_via_assumption
     (data : TypeIIDimensionlessCouplingConventionData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringConventionsTypeIIDimensionlessCouplings
       (TypeIIDimensionlessCouplingConventionPackage data)) :
-    TypeIIDimensionlessCouplingConventionPackage data := by
-  exact h_phys.proof
+    TypeIIDimensionlessCouplingConventionPackage data :=
+  h_phys.proof
 
 /-- M-theory Planck-scale and brane-tension convention data. -/
 structure MTheoryScaleTensionConventionData where
@@ -218,13 +218,13 @@ def MTheoryScaleTensionConventionPackage
   data.fivebraneTension =
     data.planckMass11 ^ (6 : ℕ) / (2 * Real.pi) ^ (5 : ℕ)
 
-/-- Assumed M-theory Planck/tension convention package. -/
-theorem m_theory_scale_tension_convention_package
+/-- Assumption-discharge definition for M-theory Planck/tension convention package. -/
+def m_theory_scale_tension_convention_package_via_assumption
     (data : MTheoryScaleTensionConventionData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringConventionsMTheoryScaleTensionRelations
       (MTheoryScaleTensionConventionPackage data)) :
-    MTheoryScaleTensionConventionPackage data := by
-  exact h_phys.proof
+    MTheoryScaleTensionConventionPackage data :=
+  h_phys.proof
 
 end PhysicsLogic.StringTheory

@@ -8650,3 +8650,140 @@ lake build PhysicsLogicTest
 
 The builds pass locally.  The broad test target still replays known older
 CFT/lattice unused-variable warnings; no CI was used.
+
+---
+
+## 34. Codex Follow-up: StringTheory Discharge Migration And Benchmark Stacks
+
+This pass addresses the newest request to take the §33 residual concerns
+seriously rather than leaving them as design notes.
+
+### 34.1 Resolved in Lean
+
+- **StringTheory theorem-shaped pass-throughs**:
+  every mechanically detectable StringTheory declaration of the form
+  `theorem ... := by exact h_phys.proof` has been migrated to
+  `def *_via_assumption`.  This covers 309 additional declarations across the
+  StringTheory lane.  The previous Heterotic pass remains included in the
+  zero-match scan.  Real StringTheory derivations, such as critical-dimension
+  consequences and compositional reconstruction theorems, remain theorem-shaped.
+- **StringTheory call sites**:
+  downstream StringTheory bridge and composition files were updated to call the
+  renamed `*_via_assumption` definitions.  The full
+  `lake build PhysicsLogic.StringTheory` target passes after the rename.
+- **Docstring alignment**:
+  renamed StringTheory declarations now use "Assumption-discharge definition"
+  language in their docstrings, so the source view no longer says "theorem" in
+  the declaration while the comment says only "assumed".
+- **FormalizationStack consumers beyond Bell**:
+  `Papers/BenchmarkStacks.lean` now supplies paradigm-first
+  `FormalizationStack` and `SourceLinkedFormalizationStack` records for AMPS,
+  Coleman2D, and Zamolodchikov's c-theorem.  These stacks are intentionally not
+  organized by paper internals: paper metadata is linked as provenance, while
+  the stack starts from a paradigm premise, then a technical framework, then a
+  detailed claim and argument.
+- **Smoke coverage**:
+  `PhysicsLogicTest.lean` now checks that the AMPS, Coleman2D, and c-theorem
+  stacks contain their canonical theorem-carrier claims.
+
+### 34.2 Audit result
+
+Clean targeted scan:
+
+```text
+rg -n '^theorem .*via_assumption|exact h_phys\.proof' \
+  PhysicsLogic/StringTheory --glob '*.lean'
+```
+
+The scan has zero matches after this pass.
+
+### 34.3 Still open after this pass
+
+- The non-StringTheory theorem-shaped pass-through migration remains open in
+  QFT, quantum information, GR, spacetime, and symmetry files.
+- The `notes : String` audit remains a per-site semantic migration.  This pass
+  did not pretend that commentary-only notes are logical content; the next
+  work should migrate only notes that actually encode assumptions, conjectures,
+  source status, or framework commitments.
+- Non-StringTheory QFT/CFT `Prop` fields still need a targeted audit.  The
+  rule remains: unresolved physics statements should be `Prop`, but
+  source-facing/literature-backed inputs should become `SourceClaim` once their
+  provenance is load-bearing.
+- WittenConstraints, Weinberg-Witten, and the remaining benchmark files still
+  need deeper FormalizationStack migration.  AMPS, Coleman2D, and c-theorem are
+  now the new non-Bell pattern.
+
+### 34.4 Local verification
+
+```text
+lake build PhysicsLogic.StringTheory
+lake build PhysicsLogic.Papers.BenchmarkStacks
+lake build PhysicsLogicTest
+```
+
+The builds pass locally.  No CI was used.
+
+---
+
+## 35. Codex Follow-up: Repo-Wide Discharge Rename And SourceClaim Audit
+
+This pass addresses the remaining concrete concerns left in §34.
+
+### 35.1 Resolved in Lean
+
+- **Repo-wide theorem-shaped assumption discharges**:
+  the non-StringTheory `theorem ... := by exact h_phys.proof` exports were
+  mechanically migrated to `def *_via_assumption`.  This covered 149
+  declarations across QFT, quantum information, GR, spacetime, and symmetry
+  lanes.  Assumption-id string values were kept stable; only Lean
+  `replacementTarget` anchors now point at the renamed definitions.
+- **No theorem-shaped pass-throughs remain**:
+  a declaration-block scan over `PhysicsLogic/**/*.lean` reports zero theorem
+  declarations whose proof body is just `h_phys.proof`.
+- **Source-facing QFT/CFT Prop fields**:
+  the QFT-side mixed-flux AdS3 current-algebra lane now promotes its
+  source-facing long-string, turning-point, Bohr-Sommerfeld, RR-deformation,
+  mass-shift, WZW-reduction, and two-string-bracket inputs from anonymous
+  `Prop` fields to proof-carrying `SourceClaim` fields.
+- **Cross-lane source alignment**:
+  `StringTheory/AdS3CFTBridge.lean` now uses `SourceClaimAlignment` for these
+  source inputs instead of raw proposition or record equality.  The bridge
+  asserts equality of support identity plus logical content, which is the
+  intended source/provenance criterion.
+- **Notes-field policy refreshed**:
+  `docs/indexes/notes-policy.md` now records the current counts and clarifies
+  that the remaining `field : Prop` scan hits are generic formal carriers
+  (`statement`, `premise`, `conclusion`, rigor gates, and abstract support
+  predicates), not source-facing physics flags.
+
+### 35.2 Audit result
+
+Clean targeted scans after this pass:
+
+- zero theorem-shaped assumption-discharge declarations;
+- zero string literals accidentally renamed to `*_via_assumption`;
+- 14 remaining anonymous `field : Prop` declarations, all generic formal
+  carriers rather than source-facing physics flags.
+
+### 35.3 Still open after this pass
+
+- `notes : String` remains a per-site commentary audit.  This does not defeat
+  formalization where the formal payload is already in `statement`,
+  `SourceClaim`, support ids, framework ids, and paradigm ids; it remains
+  migration debt for any note that still encodes load-bearing semantics.
+- WittenConstraints and Weinberg-Witten still need deeper, paradigm-first
+  `FormalizationStack` migrations comparable to the new AMPS/Coleman/c-theorem
+  benchmark stacks.
+- The broader canonical-instance program remains content work: the library is
+  now cleaner about assumed inputs, but more physics examples must be promoted
+  from benchmark scaffolds into reusable framework instances.
+
+### 35.4 Local verification
+
+```text
+lake build PhysicsLogic
+lake build PhysicsLogicTest
+```
+
+Both builds pass locally.  The known older unused-variable warnings in CFT and
+lattice files still replay.  No CI was used.

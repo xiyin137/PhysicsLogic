@@ -117,7 +117,7 @@ structure GNSRepresentation {d : ℕ} {net : AlgebraNet d}
     The existential witness is law-bearing: `GNSRepresentation` includes the
     cyclic vector, reconstruction equation, linearity, unit, multiplicativity,
     adjoint compatibility, and cyclicity laws. -/
-theorem gns_existence {d : ℕ} {net : AlgebraNet d}
+def gns_existence_via_assumption {d : ℕ} {net : AlgebraNet d}
     {O : Set (SpaceTimePointD d)} (state : StateOnAlgebra net O) :
     let P : Prop := Nonempty (GNSRepresentation state)
     PhysicsAssumption AssumptionId.aqftGnsExistence P → P := by
@@ -202,7 +202,7 @@ structure HasHaagDuality {d : ℕ} [NeZero d] (qft : HaagKastlerQFT d) where
     from a small region. The operators needed may have arbitrarily large norm.
 
     This is a THEOREM derivable from Haag-Kastler axioms (A1-A5). -/
-theorem reeh_schlieder {d : ℕ} [NeZero d]
+def reeh_schlieder_via_assumption {d : ℕ} [NeZero d]
     (qft : HaagKastlerQFT d)
     (vac : VacuumStateData qft)
     (O : Set (SpaceTimePointD d))
@@ -265,7 +265,7 @@ structure HasSplitProperty {d : ℕ} [NeZero d] (qft : HaagKastlerQFT d) where
     - Careful treatment of the adiabatic limit
 
     This is a THEOREM derivable from the Haag-Kastler axioms. -/
-theorem haag_theorem {d : ℕ} [NeZero d]
+def haag_theorem_via_assumption {d : ℕ} [NeZero d]
     (qft₁ qft₂ : HaagKastlerQFT d)
     (vac₁ : VacuumStateData qft₁) (vac₂ : VacuumStateData qft₂)
     (O : Set (SpaceTimePointD d))
@@ -356,7 +356,7 @@ def ModularDataExists {d : ℕ} [NeZero d] {qft : HaagKastlerQFT d}
     and separating for A(O).
 
     This is a THEOREM from von Neumann algebra theory. -/
-theorem tomita_takesaki {d : ℕ} [NeZero d]
+def tomita_takesaki_via_assumption {d : ℕ} [NeZero d]
     (qft : HaagKastlerQFT d) (vac : VacuumStateData qft)
     {O : Set (SpaceTimePointD d)}
     (gns : GNSRepresentation (vac.vacuumState O)) :
@@ -412,7 +412,7 @@ structure WedgeBoostActionData {d : ℕ} [NeZero d]
 
 /-- Bisognano-Wichmann theorem: for wedge regions, the modular automorphism
     group coincides with a geometric boost action. -/
-theorem bisognano_wichmann {d : ℕ} [NeZero d]
+def bisognano_wichmann_via_assumption {d : ℕ} [NeZero d]
     (qft : HaagKastlerQFT d) (vac : VacuumStateData qft)
     (h_dim : d ≥ 2)
     (gns : GNSRepresentation (vac.vacuumState (standardWedge d h_dim)))

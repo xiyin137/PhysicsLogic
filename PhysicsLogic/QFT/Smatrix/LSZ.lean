@@ -289,7 +289,7 @@ structure LSZData (d : ℕ) [NeZero d] where
     2. Relates physical S-matrix to time-ordered Green's functions
     3. Each external leg contributes √Z, Klein-Gordon operator, Fourier phase
     4. Valid for theories with mass gap, asymptotic completeness, cluster decomposition -/
-theorem lsz_reduction {d : ℕ} [NeZero d]
+def lsz_reduction_via_assumption {d : ℕ} [NeZero d]
     (lsz : LSZData d)
     (n m : ℕ)
     (mass : InvariantMass)

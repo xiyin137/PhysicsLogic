@@ -27,14 +27,14 @@ def NsrSectorGsoPackage (data : NsrSectorGsoData) : Prop :=
   data.hilbertSpaceDecompositionBySectors ∧
   data.chiralGsoProjectionModularInvariant
 
-/-- Assumed NSR/GSO sector package from Section 9.1. -/
-theorem nsr_sector_gso_package
+/-- Assumption-discharge definition for NSR/GSO sector package from Section 9.1. -/
+def nsr_sector_gso_package_via_assumption
     (data : NsrSectorGsoData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperBackgroundNsrHilbertGsoDecomposition
       (NsrSectorGsoPackage data)) :
-    NsrSectorGsoPackage data := by
-  exact h_phys.proof
+    NsrSectorGsoPackage data :=
+  h_phys.proof
 
 /-- NSNS worldsheet deformation data by integrated `(1,1)` superprimary insertions. -/
 structure NsnsScftDeformationData where
@@ -54,14 +54,14 @@ def NsnsScftDeformationPackage (data : NsnsScftDeformationData) : Prop :=
   data.preservesSuperconformalAtFirstOrder ∧
   data.higherOrderCountertermsNeeded
 
-/-- Assumed NSNS SCFT deformation package from Section 9.1. -/
-theorem nsns_scft_deformation_package
+/-- Assumption-discharge definition for NSNS SCFT deformation package from Section 9.1. -/
+def nsns_scft_deformation_package_via_assumption
     (data : NsnsScftDeformationData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperBackgroundNsnsScftDeformation
       (NsnsScftDeformationPackage data)) :
-    NsnsScftDeformationPackage data := by
-  exact h_phys.proof
+    NsnsScftDeformationPackage data :=
+  h_phys.proof
 
 /-- Supersymmetric NSNS sigma-model background data. -/
 structure SupersymmetricNsnsNlsmData where
@@ -86,14 +86,14 @@ def SupersymmetricNsnsNlsmPackage (data : SupersymmetricNsnsNlsmData) : Prop :=
   data.worldsheet11Supersymmetry ∧
   data.classicalWeylInvariance
 
-/-- Assumed supersymmetric NSNS NLSM package from Section 9.1. -/
-theorem supersymmetric_nsns_nlsm_package
+/-- Assumption-discharge definition for supersymmetric NSNS NLSM package from Section 9.1. -/
+def supersymmetric_nsns_nlsm_package_via_assumption
     (data : SupersymmetricNsnsNlsmData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperBackgroundNsnsNlsmSuperspaceAction
       (SupersymmetricNsnsNlsmPackage data)) :
-    SupersymmetricNsnsNlsmPackage data := by
-  exact h_phys.proof
+    SupersymmetricNsnsNlsmPackage data :=
+  h_phys.proof
 
 /-- Tree-level massless NSNS spacetime effective-action data in string frame. -/
 structure NsnsTreeEffectiveActionData where
@@ -115,14 +115,14 @@ def NsnsTreeEffectiveActionPackage (data : NsnsTreeEffectiveActionData) : Prop :
   data.noAlphaPrimeOrAlphaPrimeSqCorrections ∧
   data.hasAlphaPrimeCubeCorrection
 
-/-- Assumed NSNS tree-level effective-action package from Section 9.1. -/
-theorem nsns_tree_effective_action_package
+/-- Assumption-discharge definition for NSNS tree-level effective-action package from Section 9.1. -/
+def nsns_tree_effective_action_package_via_assumption
     (data : NsnsTreeEffectiveActionData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperBackgroundNsnsTreeEffectiveAction
       (NsnsTreeEffectiveActionPackage data)) :
-    NsnsTreeEffectiveActionPackage data := by
-  exact h_phys.proof
+    NsnsTreeEffectiveActionPackage data :=
+  h_phys.proof
 
 /-- Calabi-Yau `(2,2)` superconformal NLSM data. -/
 structure CalabiYauNlsmData where
@@ -142,14 +142,14 @@ def CalabiYauNlsmPackage (data : CalabiYauNlsmData) : Prop :=
   data.hasU1TimesU1RSymmetry ∧
   data.rCurrentSplittingHolomorphicAntiholomorphic
 
-/-- Assumed Calabi-Yau `(2,2)` NLSM package from Section 9.2. -/
-theorem calabi_yau_nlsm_package
+/-- Assumption-discharge definition for Calabi-Yau `(2,2)` NLSM package from Section 9.2. -/
+def calabi_yau_nlsm_package_via_assumption
     (data : CalabiYauNlsmData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperBackgroundCalabiYau22Structure
       (CalabiYauNlsmPackage data)) :
-    CalabiYauNlsmPackage data := by
-  exact h_phys.proof
+    CalabiYauNlsmPackage data :=
+  h_phys.proof
 
 /-- Calabi-Yau Ricci-flat/top-form data. -/
 structure CalabiYauRicciFlatData where
@@ -169,14 +169,14 @@ def CalabiYauRicciFlatPackage (data : CalabiYauRicciFlatData) : Prop :=
   data.yauExistenceUniquenessInKahlerClass ∧
   data.suHolonomyCovariantlyConstantSpinors
 
-/-- Assumed Calabi-Yau Ricci-flat/top-form package from Section 9.2. -/
-theorem calabi_yau_ricci_flat_package
+/-- Assumption-discharge definition for Calabi-Yau Ricci-flat/top-form package from Section 9.2. -/
+def calabi_yau_ricci_flat_package_via_assumption
     (data : CalabiYauRicciFlatData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperBackgroundCalabiYauRicciFlatTopForm
       (CalabiYauRicciFlatPackage data)) :
-    CalabiYauRicciFlatPackage data := by
-  exact h_phys.proof
+    CalabiYauRicciFlatPackage data :=
+  h_phys.proof
 
 /-- Flat-`B` worldsheet-instanton phase data in Calabi-Yau sigma models. -/
 structure CalabiYauInstantonBFieldData where
@@ -194,14 +194,14 @@ def CalabiYauInstantonBFieldPackage
   data.doesNotAffectPerturbativeAlphaPrimeExpansion ∧
   data.modifiesWorldsheetInstantonPhases
 
-/-- Assumed Calabi-Yau flat-`B`/instanton-phase package from Section 9.2. -/
-theorem calabi_yau_instanton_b_field_package
+/-- Assumption-discharge definition for Calabi-Yau flat-`B`/instanton-phase package from Section 9.2. -/
+def calabi_yau_instanton_b_field_package_via_assumption
     (data : CalabiYauInstantonBFieldData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperBackgroundCalabiYauInstantonBFieldPhase
       (CalabiYauInstantonBFieldPackage data)) :
-    CalabiYauInstantonBFieldPackage data := by
-  exact h_phys.proof
+    CalabiYauInstantonBFieldPackage data :=
+  h_phys.proof
 
 /-- Green-Schwarz flat-background action and symmetry data. -/
 structure GreenSchwarzFlatActionData where
@@ -219,14 +219,14 @@ def GreenSchwarzFlatActionPackage (data : GreenSchwarzFlatActionData) : Prop :=
   data.kappaSymmetryInvariant ∧
   data.kappaProjectsHalfFermions
 
-/-- Assumed Green-Schwarz flat-action/kappa package from Section 9.3. -/
-theorem green_schwarz_flat_action_package
+/-- Assumption-discharge definition for Green-Schwarz flat-action/kappa package from Section 9.3. -/
+def green_schwarz_flat_action_package_via_assumption
     (data : GreenSchwarzFlatActionData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperBackgroundGreenSchwarzKappaSymmetry
       (GreenSchwarzFlatActionPackage data)) :
-    GreenSchwarzFlatActionPackage data := by
-  exact h_phys.proof
+    GreenSchwarzFlatActionPackage data :=
+  h_phys.proof
 
 /-- Light-cone gauge-fixed Green-Schwarz spectrum data. -/
 structure GreenSchwarzLightConeGaugeData where
@@ -246,14 +246,14 @@ def GreenSchwarzLightConeGaugePackage
   data.freeLeftMovingFermionCount = 8 ∧
   data.freeRightMovingFermionCount = 8
 
-/-- Assumed Green-Schwarz light-cone gauge package from Section 9.3. -/
-theorem green_schwarz_light_cone_gauge_package
+/-- Assumption-discharge definition for Green-Schwarz light-cone gauge package from Section 9.3. -/
+def green_schwarz_light_cone_gauge_package_via_assumption
     (data : GreenSchwarzLightConeGaugeData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperBackgroundLightConeGaugeSpectrum
       (GreenSchwarzLightConeGaugePackage data)) :
-    GreenSchwarzLightConeGaugePackage data := by
-  exact h_phys.proof
+    GreenSchwarzLightConeGaugePackage data :=
+  h_phys.proof
 
 /-- Green-Schwarz superspace background-constraint data in general massless backgrounds. -/
 structure GreenSchwarzSuperspaceConstraintData where
@@ -277,13 +277,13 @@ def GreenSchwarzSuperspaceConstraintPackage
   data.kappaVariationCancelsInAction ∧
   data.describesOnShellTypeIISupergravityBackground
 
-/-- Assumed Green-Schwarz superspace-constraint package from Section 9.4. -/
-theorem green_schwarz_superspace_constraint_package
+/-- Assumption-discharge definition for Green-Schwarz superspace-constraint package from Section 9.4. -/
+def green_schwarz_superspace_constraint_package_via_assumption
     (data : GreenSchwarzSuperspaceConstraintData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperBackgroundSuperspaceTorsionHConstraints
       (GreenSchwarzSuperspaceConstraintPackage data)) :
-    GreenSchwarzSuperspaceConstraintPackage data := by
-  exact h_phys.proof
+    GreenSchwarzSuperspaceConstraintPackage data :=
+  h_phys.proof
 
 end PhysicsLogic.StringTheory

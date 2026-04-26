@@ -14,8 +14,8 @@ def IsingPrimaryWeights : Set (ℝ × ℝ) :=
 def IsingSigmaFourPointCrossing (sigmaSigmaEpsilon : ℝ) : Prop :=
   sigmaSigmaEpsilon = 1 / 2
 
-/-- Assumed crossing-consistent Ising spin-field structure constant. -/
-theorem ising_sigma_four_point_crossing
+/-- Assumption-discharge definition for crossing-consistent Ising spin-field structure constant. -/
+def ising_sigma_four_point_crossing_via_assumption
     (sigmaSigmaEpsilon : ℝ)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dIsingSigmaFourPointCrossing
@@ -42,8 +42,8 @@ the two reassociation-channel kernels agree for every label choice. -/
 def DefectFusionPentagonConsistency {L : Type*} (data : DefectFusionPentagonData L) : Prop :=
   ∀ a b c d e : L, data.leftPentagonKernel a b c d e = data.rightPentagonKernel a b c d e
 
-/-- Assumed pentagon-type consistency for topological defect lines. -/
-theorem defect_fusion_pentagon_consistency {L : Type*}
+/-- Assumption-discharge definition for pentagon-type consistency for topological defect lines. -/
+def defect_fusion_pentagon_consistency_via_assumption {L : Type*}
     (data : DefectFusionPentagonData L)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dDefectFusionPentagon
@@ -82,8 +82,8 @@ def OrbifoldConstructionModularInvariant {G : Type*}
   (∀ g h : G, OrbifoldTwistedSectorAdmissible groupData g h →
     Z g h = Z g (groupData.mul g h))
 
-/-- Assumed modular consistency for orbifold construction from symmetry-line sectors. -/
-theorem orbifold_construction_modular_invariant {G : Type*}
+/-- Assumption-discharge definition for modular consistency for orbifold construction from symmetry-line sectors. -/
+def orbifold_construction_modular_invariant_via_assumption {G : Type*}
     (groupData : OrbifoldGroupData G)
     (Z : G → G → ℂ)
     (h_phys : PhysicsAssumption
@@ -163,13 +163,13 @@ def NarainModularInvariantPartition (Γ : NarainLatticeData) (Z : ℂ → ℂ) :
   (∀ τ : ℂ, τ ≠ 0 → Z τ = Z (-1 / τ)) ∧
   (∀ τ : ℂ, Z (τ + 1) = Z τ)
 
-/-- Assumed implication: even/self-dual Narain data yields modular invariance. -/
+/-- Assumption-discharge definition for implication: even/self-dual Narain data yields modular invariance. -/
 def NarainEvenSelfDualModularInvariant
     (Γ : NarainLatticeData) (isDual : Γ.Point → Prop) (Z : ℂ → ℂ) : Prop :=
   NarainEven Γ ∧ NarainSelfDual Γ isDual → NarainModularInvariantPartition Γ Z
 
-/-- Assumed modular-invariance implication for even/self-dual Narain lattices. -/
-theorem narain_even_self_dual_modular_invariant
+/-- Assumption-discharge definition for modular-invariance implication for even/self-dual Narain lattices. -/
+def narain_even_self_dual_modular_invariant_via_assumption
     (Γ : NarainLatticeData) (isDual : Γ.Point → Prop) (Z : ℂ → ℂ)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dNarainEvenSelfDualModularInvariant
@@ -184,8 +184,8 @@ def NarainCocycleAssociative
     ε k₁ (Γ.add k₂ k₃) * ε k₂ k₃ =
       ε k₁ k₂ * ε (Γ.add k₁ k₂) k₃
 
-/-- Assumed associativity of Narain 2-cocycle phase data. -/
-theorem narain_cocycle_associative
+/-- Assumption-discharge definition for associativity of Narain 2-cocycle phase data. -/
+def narain_cocycle_associative_via_assumption
     (Γ : NarainLatticeData) (ε : Γ.Point → Γ.Point → ℂ)
     (h_phys : PhysicsAssumption
       AssumptionId.cft2dNarainCocycleAssociative

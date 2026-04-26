@@ -39,8 +39,8 @@ def CurvedSpinorGeometryCompatibility {d : ℕ}
     data.gammaCurved mu a b =
       ∑ i : Fin d, (data.inverseFrame i mu : ℂ) * data.gammaFlat i a b)
 
-/-- Assumed curved-space spinor/frame compatibility package from Appendix N. -/
-theorem curved_spinor_geometry_compatibility
+/-- Assumption-discharge definition for curved-space spinor/frame compatibility package from Appendix N. -/
+def curved_spinor_geometry_compatibility_via_assumption
     {d : ℕ}
     (data : CurvedSpinorGeometryData d)
     (h_phys : PhysicsAssumption
@@ -71,8 +71,8 @@ def ElevenDSugraCorePackage {FourForm : Type*} (data : ElevenDSugraData FourForm
   data.totalStates = 256 ∧
   data.G4 = data.dC3
 
-/-- Assumed 11D supergravity core package from Appendix N. -/
-theorem eleven_d_sugra_core_package
+/-- Assumption-discharge definition for 11D supergravity core package from Appendix N. -/
+def eleven_d_sugra_core_package_via_assumption
     {FourForm : Type*}
     (data : ElevenDSugraData FourForm)
     (h_phys : PhysicsAssumption
@@ -101,8 +101,8 @@ def TypeIIAFormRelations {TwoForm FourForm : Type*}
   data.F4 = data.dC3 ∧
   data.F4tilde = data.F4tildeFormulaRhs
 
-/-- Assumed type IIA field-strength relation package from Appendix N. -/
-theorem type_iia_form_relations
+/-- Assumption-discharge definition for type IIA field-strength relation package from Appendix N. -/
+def type_iia_form_relations_via_assumption
     {TwoForm FourForm : Type*}
     (data : TypeIIAFormData TwoForm FourForm)
     (h_phys : PhysicsAssumption
@@ -131,8 +131,8 @@ def TypeIIBPseudoActionConstraints {ThreeForm FiveForm : Type*}
   data.F5tilde = data.F5tildeFormulaRhs ∧
   data.hatF5 = data.dualHatF5
 
-/-- Assumed type IIB pseudo-action/self-duality constraints from Appendix N. -/
-theorem type_iib_pseudo_action_constraints
+/-- Assumption-discharge definition for type IIB pseudo-action/self-duality constraints from Appendix N. -/
+def type_iib_pseudo_action_constraints_via_assumption
     {ThreeForm FiveForm : Type*}
     (data : TypeIIBFormData ThreeForm FiveForm)
     (h_phys : PhysicsAssumption
@@ -154,8 +154,8 @@ def TypeIGreenSchwarzHatH (data : TypeISupergravityData) : Prop :=
   data.gYM ≠ 0 ∧
   data.Hhat = data.H3 - (data.kappa ^ (2 : ℕ) / data.gYM ^ (2 : ℕ)) * data.omegaAminusomegaL
 
-/-- Assumed type I Green-Schwarz-modified `Hhat` relation from Appendix N. -/
-theorem type_i_green_schwarz_hat_h
+/-- Assumption-discharge definition for type I Green-Schwarz-modified `Hhat` relation from Appendix N. -/
+def type_i_green_schwarz_hat_h_via_assumption
     (data : TypeISupergravityData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSupergravityTypeIGreenSchwarzHatH
@@ -175,8 +175,8 @@ def N2SpecialKahlerPotential (data : N2SpecialKahlerData) : Prop :=
   data.kahlerArgument > 0 ∧
   data.K = -(1 / data.kappa ^ (2 : ℕ)) * Real.log data.kahlerArgument
 
-/-- Assumed 4D `${\cal N}=2` special-Kahler potential relation from Appendix N. -/
-theorem n2_special_kahler_potential
+/-- Assumption-discharge definition for 4D `${\cal N}=2` special-Kahler potential relation from Appendix N. -/
+def n2_special_kahler_potential_via_assumption
     (data : N2SpecialKahlerData)
     (h_phys : PhysicsAssumption
       AssumptionId.grSupergravityN2SpecialKahlerPotential
@@ -194,8 +194,8 @@ structure QuaternionicKahlerData where
 def QuaternionicKahlerRicciRelation (data : QuaternionicKahlerData) : Prop :=
   data.ricciCoeff = -((data.nH + 2 : ℕ) : ℝ) * data.kappa ^ (2 : ℕ)
 
-/-- Assumed quaternionic-Kahler Ricci relation from Appendix N. -/
-theorem quaternionic_kahler_ricci_relation
+/-- Assumption-discharge definition for quaternionic-Kahler Ricci relation from Appendix N. -/
+def quaternionic_kahler_ricci_relation_via_assumption
     (data : QuaternionicKahlerData)
     (h_phys : PhysicsAssumption
       AssumptionId.grSupergravityN2QuaternionicRicciRelation
@@ -214,8 +214,8 @@ structure N2GaugedPotentialData where
 def N2GaugedScalarPotentialDecomposition (data : N2GaugedPotentialData) : Prop :=
   data.scalarPotential = data.momentMapTerm + data.hyperTerm + data.vectorTerm
 
-/-- Assumed 4D `${\cal N}=2` gauged scalar-potential decomposition from Appendix N. -/
-theorem n2_gauged_scalar_potential_decomposition
+/-- Assumption-discharge definition for 4D `${\cal N}=2` gauged scalar-potential decomposition from Appendix N. -/
+def n2_gauged_scalar_potential_decomposition_via_assumption
     (data : N2GaugedPotentialData)
     (h_phys : PhysicsAssumption
       AssumptionId.grSupergravityN2GaugedScalarPotential
@@ -242,8 +242,8 @@ def N1SupergravityGaugeAndPotentialPackage {GaugeKineticExpression : Type*}
   data.scalarPotential = data.fTermPotential + data.dTermPotential ∧
   data.gaugeKineticLhs = data.gaugeKineticRhs
 
-/-- Assumed 4D `${\cal N}=1` gauge/potential package from Appendix N. -/
-theorem n1_supergravity_gauge_and_potential_package
+/-- Assumption-discharge definition for 4D `${\cal N}=1` gauge/potential package from Appendix N. -/
+def n1_supergravity_gauge_and_potential_package_via_assumption
     {GaugeKineticExpression : Type*}
     (data : N1SupergravityData GaugeKineticExpression)
     (h_phys : PhysicsAssumption

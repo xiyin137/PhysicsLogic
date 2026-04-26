@@ -51,7 +51,7 @@ def DominantEnergyCondition (metric : SpacetimeMetric) (T : TensorField 4 4) : P
 
     This is a THEOREM (provable from perfect fluid form), not an axiom itself.
 -/
-theorem perfect_fluid_satisfies_energy_conditions
+def perfect_fluid_satisfies_energy_conditions_via_assumption
     (metric : SpacetimeMetric)
     (ρ p : SpaceTimePoint → ℝ)
     (u : SpaceTimePoint → Fin 4 → ℝ)

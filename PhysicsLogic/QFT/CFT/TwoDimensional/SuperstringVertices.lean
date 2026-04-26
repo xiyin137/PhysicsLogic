@@ -52,8 +52,8 @@ def NsnsPictureRaisingStateOperatorPackage {H : Type*} [Zero H] [SMul ℂ H]
     NsnsIntegratedVertexConversionEquation data ∧
     data.sphereCorrelator data.etaXiContribution = 0
 
-/-- Assumed Section-08 NSNS picture-raising package in state/operator form. -/
-theorem nsns_picture_raising_state_operator_package
+/-- Assumption-discharge definition for Section-08 NSNS picture-raising package in state/operator form. -/
+def nsns_picture_raising_state_operator_package_via_assumption
     {H : Type*} [Zero H] [SMul ℂ H]
     (data : NsnsPictureRaisingStateOperatorData H)
     (h_phys : PhysicsAssumption

@@ -30,15 +30,15 @@ def ClassicalBosonicOsftBvPackage
   data.vertexNormalizationRecursionSatisfied /\
   data.actionInterpretedAsFunctionalNotScalarObservable
 
-/-- Assumed Section 15.1.1 classical bosonic OSFT BV package. -/
-theorem classical_bosonic_osft_bv_package
+/-- Assumption-discharge definition for Section 15.1.1 classical bosonic OSFT BV package. -/
+def classical_bosonic_osft_bv_package_via_assumption
     {OpenField : Type*}
     (data : ClassicalBosonicOsftBvData OpenField)
     (h_phys : PhysicsAssumption
       AssumptionId.stringOsftClassicalBvAInfinityStructure
       (ClassicalBosonicOsftBvPackage data)) :
-    ClassicalBosonicOsftBvPackage data := by
-  exact h_phys.proof
+    ClassicalBosonicOsftBvPackage data :=
+  h_phys.proof
 
 /-- Classical bosonic OSFT equation/gauge-structure data. -/
 structure OsftEquationGaugeAInfinityData where
@@ -57,14 +57,14 @@ def OsftEquationGaugeAInfinityPackage
   data.qPsiNilpotencyEquivalentToEom /\
   data.gaugeAlgebraClosureEncodedByAInfinityRelations
 
-/-- Assumed Section 15.1.2 equation/gauge `A_infinity` package. -/
-theorem osft_equation_gauge_ainfinity_package
+/-- Assumption-discharge definition for Section 15.1.2 equation/gauge `A_infinity` package. -/
+def osft_equation_gauge_ainfinity_package_via_assumption
     (data : OsftEquationGaugeAInfinityData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringOsftEquationGaugeAInfinityRelations
       (OsftEquationGaugeAInfinityPackage data)) :
-    OsftEquationGaugeAInfinityPackage data := by
-  exact h_phys.proof
+    OsftEquationGaugeAInfinityPackage data :=
+  h_phys.proof
 
 /-- Witten cubic OSFT data and star-algebra properties. -/
 structure WittenCubicOsftData where
@@ -83,14 +83,14 @@ def WittenCubicOsftPackage (data : WittenCubicOsftData) : Prop :=
   data.starAssociativityHolds /\
   data.cubicEquationAndGaugeVariation
 
-/-- Assumed Section 15.1.3 Witten cubic OSFT package. -/
-theorem witten_cubic_osft_package
+/-- Assumption-discharge definition for Section 15.1.3 Witten cubic OSFT package. -/
+def witten_cubic_osft_package_via_assumption
     (data : WittenCubicOsftData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringOsftWittenCubicStarAlgebra
       (WittenCubicOsftPackage data)) :
-    WittenCubicOsftPackage data := by
-  exact h_phys.proof
+    WittenCubicOsftPackage data :=
+  h_phys.proof
 
 /-- Open-string tachyon-condensation level-truncation data. -/
 structure OsftTachyonCondensationLevelData where
@@ -111,14 +111,14 @@ def OsftTachyonCondensationLevelPackage
   data.higherLevelTruncationImprovesTensionCancellation /\
   data.exactTachyonVacuumExpectedToCancelFullBraneTension
 
-/-- Assumed Section 15.2 level-truncation tachyon-condensation package. -/
-theorem osft_tachyon_condensation_level_package
+/-- Assumption-discharge definition for Section 15.2 level-truncation tachyon-condensation package. -/
+def osft_tachyon_condensation_level_package_via_assumption
     (data : OsftTachyonCondensationLevelData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringOsftTachyonCondensationLevelTruncation
       (OsftTachyonCondensationLevelPackage data)) :
-    OsftTachyonCondensationLevelPackage data := by
-  exact h_phys.proof
+    OsftTachyonCondensationLevelPackage data :=
+  h_phys.proof
 
 /-- Wedge-state and `KBc` algebra data. -/
 structure KbcWedgeAlgebraData where
@@ -136,14 +136,14 @@ def KbcWedgeAlgebraPackage (data : KbcWedgeAlgebraData) : Prop :=
   data.cGeneratorDefinedAtMidpointFrame /\
   data.kbcAlgebraRelationsSatisfied
 
-/-- Assumed Section 15.2.1 wedge/`KBc` algebra package. -/
-theorem kbc_wedge_algebra_package
+/-- Assumption-discharge definition for Section 15.2.1 wedge/`KBc` algebra package. -/
+def kbc_wedge_algebra_package_via_assumption
     (data : KbcWedgeAlgebraData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringOsftKbcAlgebraWedgeStates
       (KbcWedgeAlgebraPackage data)) :
-    KbcWedgeAlgebraPackage data := by
-  exact h_phys.proof
+    KbcWedgeAlgebraPackage data :=
+  h_phys.proof
 
 /-- Tachyon-vacuum solution data in the `KBc` formulation. -/
 structure TachyonVacuumKbcData where
@@ -162,14 +162,14 @@ def TachyonVacuumKbcPackage (data : TachyonVacuumKbcData) : Prop :=
   data.noPhysicalOpenExcitationsAroundVacuum /\
   data.vacuumActionCancelsBraneTensionExactly
 
-/-- Assumed Section 15.2.2 tachyon-vacuum `KBc` package. -/
-theorem tachyon_vacuum_kbc_package
+/-- Assumption-discharge definition for Section 15.2.2 tachyon-vacuum `KBc` package. -/
+def tachyon_vacuum_kbc_package_via_assumption
     (data : TachyonVacuumKbcData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringOsftTachyonVacuumExactSolution
       (TachyonVacuumKbcPackage data)) :
-    TachyonVacuumKbcPackage data := by
-  exact h_phys.proof
+    TachyonVacuumKbcPackage data :=
+  h_phys.proof
 
 /-- Exactly-marginal-deformation solution data in bosonic OSFT. -/
 structure OsftMarginalDeformationData where
@@ -189,14 +189,14 @@ def OsftMarginalDeformationPackage
   data.regularizedNonintegrableOpePrescription /\
   data.boundaryStateInterpolationCaptured
 
-/-- Assumed Section 15.3.1 marginal-deformation OSFT package. -/
-theorem osft_marginal_deformation_package
+/-- Assumption-discharge definition for Section 15.3.1 marginal-deformation OSFT package. -/
+def osft_marginal_deformation_package_via_assumption
     (data : OsftMarginalDeformationData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringOsftMarginalDeformationKiermaierOkawa
       (OsftMarginalDeformationPackage data)) :
-    OsftMarginalDeformationPackage data := by
-  exact h_phys.proof
+    OsftMarginalDeformationPackage data :=
+  h_phys.proof
 
 /-- Rolling-tachyon OSFT data from covariant phase space. -/
 structure OsftRollingTachyonPhaseSpaceData where
@@ -216,14 +216,14 @@ def OsftRollingTachyonPhaseSpacePackage
   data.firstOrderSymplecticFormDeterminesEnergyVariation /\
   data.energyMatchesWorldsheetAndEllwoodInvariantExtraction
 
-/-- Assumed Section 15.3.2 rolling-tachyon phase-space OSFT package. -/
-theorem osft_rolling_tachyon_phase_space_package
+/-- Assumption-discharge definition for Section 15.3.2 rolling-tachyon phase-space OSFT package. -/
+def osft_rolling_tachyon_phase_space_package_via_assumption
     (data : OsftRollingTachyonPhaseSpaceData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringOsftRollingTachyonCovariantPhaseSpace
       (OsftRollingTachyonPhaseSpacePackage data)) :
-    OsftRollingTachyonPhaseSpacePackage data := by
-  exact h_phys.proof
+    OsftRollingTachyonPhaseSpacePackage data :=
+  h_phys.proof
 
 /-- Erler-Maccaferri intertwining-solution data. -/
 structure ErlerMaccaferriIntertwiningData where
@@ -243,14 +243,14 @@ def ErlerMaccaferriIntertwiningPackage
   data.flagStateConstructionOfIntertwiners /\
   data.multiBraneConfigurationsConstructedFromSingleBraneOsft
 
-/-- Assumed Section 15.3.3 Erler-Maccaferri package. -/
-theorem erler_maccaferri_intertwining_package
+/-- Assumption-discharge definition for Section 15.3.3 Erler-Maccaferri package. -/
+def erler_maccaferri_intertwining_package_via_assumption
     (data : ErlerMaccaferriIntertwiningData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringOsftErlerMaccaferriIntertwiningSolution
       (ErlerMaccaferriIntertwiningPackage data)) :
-    ErlerMaccaferriIntertwiningPackage data := by
-  exact h_phys.proof
+    ErlerMaccaferriIntertwiningPackage data :=
+  h_phys.proof
 
 /-- Quantum open+closed bosonic SFT BV data. -/
 structure QuantumOpenClosedBosonicBvData where
@@ -274,14 +274,14 @@ def QuantumOpenClosedBosonicBvPackage
   data.wittenCubicLimitRecoveredAtLargeOpenGeodesicLength /\
   data.actionFunctionalComplexValued
 
-/-- Assumed Section 15.4 quantum open+closed bosonic BV package. -/
-theorem quantum_open_closed_bosonic_bv_package
+/-- Assumption-discharge definition for Section 15.4 quantum open+closed bosonic BV package. -/
+def quantum_open_closed_bosonic_bv_package_via_assumption
     (data : QuantumOpenClosedBosonicBvData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringOsftQuantumOpenClosedBvVertices
       (QuantumOpenClosedBosonicBvPackage data)) :
-    QuantumOpenClosedBosonicBvPackage data := by
-  exact h_phys.proof
+    QuantumOpenClosedBosonicBvPackage data :=
+  h_phys.proof
 
 /-- Open+closed superstring field-theory BV data with auxiliary Ramond sectors. -/
 structure OpenClosedSuperSftBvData where
@@ -304,13 +304,13 @@ def OpenClosedSuperSftBvPackage (data : OpenClosedSuperSftBvData) : Prop :=
   data.linearizedClosedEquationIncludesBoundaryStateSource /\
   data.siegelGaugeSolutionExistsWhenNoMasslessTadpoleObstruction
 
-/-- Assumed Section 15.5 open+closed super-SFT BV package. -/
-theorem open_closed_super_sft_bv_package
+/-- Assumption-discharge definition for Section 15.5 open+closed super-SFT BV package. -/
+def open_closed_super_sft_bv_package_via_assumption
     (data : OpenClosedSuperSftBvData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringOsftOpenClosedSuperBvActionAndTadpoles
       (OpenClosedSuperSftBvPackage data)) :
-    OpenClosedSuperSftBvPackage data := by
-  exact h_phys.proof
+    OpenClosedSuperSftBvPackage data :=
+  h_phys.proof
 
 end PhysicsLogic.StringTheory

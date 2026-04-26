@@ -104,7 +104,7 @@ def selfStatistics {d : ℕ} {Sector : Type*}
     This is a THEOREM whose proof uses the topology of configuration spaces.
     In d ≥ 4, the fundamental group of the configuration space is the symmetric
     group S_n, whose only 1D representations are trivial and sign. -/
-theorem bose_fermi_alternative {d : ℕ} {Sector : Type*}
+def bose_fermi_alternative_via_assumption {d : ℕ} {Sector : Type*}
     (stats : StatisticsData d Sector)
     (_sectors : SuperselectionSectorData d Sector)
     (_h_dim : d ≥ 4) (ρ : Sector) :
@@ -122,7 +122,7 @@ theorem bose_fermi_alternative {d : ℕ} {Sector : Type*}
     - Fractional quantum Hall effect
     - Topological quantum computing
     - Chern-Simons theories -/
-theorem anyons_in_3d {Sector : Type*}
+def anyons_in_3d_via_assumption {Sector : Type*}
     (stats : StatisticsData 3 Sector) (ρ : Sector) :
     PhysicsAssumption AssumptionId.aqftAnyonsIn3d
       (∃ (θ : ℝ), 0 ≤ θ ∧ θ < 2 * Real.pi ∧
@@ -203,7 +203,7 @@ structure DoplicherRobertsData {d : ℕ} [NeZero d] (Sector : Type*)
     existential witness is law-bearing: `DoplicherRobertsData` includes
     gauge-action laws, observable gauge invariance, sector representation laws,
     and Peter-Weyl reconstruction data. -/
-theorem doplicher_roberts_reconstruction {d : ℕ} [NeZero d]
+def doplicher_roberts_reconstruction_via_assumption {d : ℕ} [NeZero d]
     (Sector : Type*) (qft : HaagKastlerQFT d)
     (_sectors : SuperselectionSectorData d Sector)
     (_stats : StatisticsData d Sector) :
@@ -239,7 +239,7 @@ structure SpinData (d : ℕ) (Sector : Type*) where
     - Positivity of energy (spectrum condition)
 
     This is a THEOREM derivable from the Haag-Kastler axioms + spin structure. -/
-theorem spin_statistics {d : ℕ} {Sector : Type*}
+def spin_statistics_via_assumption {d : ℕ} {Sector : Type*}
     (stats : StatisticsData d Sector)
     (spinData : SpinData d Sector)
     (_h_dim : d ≥ 4) (ρ : Sector) :

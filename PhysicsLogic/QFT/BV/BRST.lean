@@ -170,7 +170,7 @@ def BRSTExact (s : BRSTOperator GFS) (F : FieldFunctional GFS) : Prop :=
 /-- Exact functionals are closed (follows from nilpotency)
 
     If F = sG, then sF = s(sG) = 0 by nilpotency. -/
-theorem exact_implies_closed (s : BRSTOperator GFS) (F : FieldFunctional GFS)
+def exact_implies_closed_via_assumption (s : BRSTOperator GFS) (F : FieldFunctional GFS)
     (_h : BRSTExact s F)
     (h_phys : MathSupportAssumption AssumptionId.brstExactImpliesClosed
       (BRSTClosed s F)) :
@@ -248,7 +248,7 @@ def GaugeFixedAction.action (gf : GaugeFixedAction GFS) : FieldFunctional GFS :=
 
     This follows from gauge invariance of S_inv and nilpotency of s:
     s·S_gf = s·S_inv + s²·Ψ = 0 + 0 = 0 -/
-theorem gauge_fixed_brst_invariant (gf : GaugeFixedAction GFS) :
+def gauge_fixed_brst_invariant_via_assumption (gf : GaugeFixedAction GFS) :
     PhysicsAssumption AssumptionId.brstGaugeFixedInvariant
       (BRSTClosed gf.s gf.action) →
     BRSTClosed gf.s gf.action := by
@@ -260,7 +260,7 @@ theorem gauge_fixed_brst_invariant (gf : GaugeFixedAction GFS) :
     S_gf' - S_gf = s·(Ψ' - Ψ)
 
     This is the key fact ensuring gauge-fixing independence. -/
-theorem gauge_fixing_difference_exact (gf₁ gf₂ : GaugeFixedAction GFS)
+def gauge_fixing_difference_exact_via_assumption (gf₁ gf₂ : GaugeFixedAction GFS)
     (_h_same_inv : gf₁.invariant_action = gf₂.invariant_action)
     (_h_same_s : gf₁.s = gf₂.s)
     (h_phys : PhysicsAssumption AssumptionId.brstGaugeFixingDifferenceExact

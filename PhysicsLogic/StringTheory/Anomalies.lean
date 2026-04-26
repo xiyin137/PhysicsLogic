@@ -18,14 +18,14 @@ structure TypeIIBAnomalyData where
 def TypeIIBAnomalyCancellation (data : TypeIIBAnomalyData) : Prop :=
   -2 * data.i12Half + 2 * data.i12ThreeHalf + data.i12SelfDual = 0
 
-/-- Assumed type-IIB anomaly cancellation relation from Appendix O. -/
-theorem type_iib_anomaly_cancellation
+/-- Assumption-discharge definition for type-IIB anomaly cancellation relation from Appendix O. -/
+def type_iib_anomaly_cancellation_via_assumption
     (data : TypeIIBAnomalyData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAnomalyTypeIibCancellation
       (TypeIIBAnomalyCancellation data)) :
-    TypeIIBAnomalyCancellation data := by
-  exact h_phys.proof
+    TypeIIBAnomalyCancellation data :=
+  h_phys.proof
 
 /-- Type-I/heterotic factorization data for the 12-form anomaly polynomial. -/
 structure TypeIHeteroticAnomalyData where
@@ -45,14 +45,14 @@ def TypeIHeteroticFactorizedAnomaly
       data.x8 * (data.trR2 + (1 / (30 : ℂ)) * data.trAdjF2) ∧
   data.anomalyPolynomial = data.factorizedPolynomial
 
-/-- Assumed type-I/heterotic factorized anomaly-polynomial relation from Appendix O. -/
-theorem type_i_heterotic_factorized_anomaly
+/-- Assumption-discharge definition for type-I/heterotic factorized anomaly-polynomial relation from Appendix O. -/
+def type_i_heterotic_factorized_anomaly_via_assumption
     (data : TypeIHeteroticAnomalyData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAnomalyTypeIHeteroticFactorization
       (TypeIHeteroticFactorizedAnomaly data)) :
-    TypeIHeteroticFactorizedAnomaly data := by
-  exact h_phys.proof
+    TypeIHeteroticFactorizedAnomaly data :=
+  h_phys.proof
 
 /-- Green-Schwarz cancellation interface: quantum anomaly variation plus GS-term variation. -/
 structure GreenSchwarzCancellationData where
@@ -63,13 +63,13 @@ structure GreenSchwarzCancellationData where
 def GreenSchwarzCancellation (data : GreenSchwarzCancellationData) : Prop :=
   data.quantumVariation + data.greenSchwarzVariation = 0
 
-/-- Assumed Green-Schwarz cancellation relation from Appendix O. -/
-theorem green_schwarz_cancellation
+/-- Assumption-discharge definition for Green-Schwarz cancellation relation from Appendix O. -/
+def green_schwarz_cancellation_via_assumption
     (data : GreenSchwarzCancellationData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringAnomalyGreenSchwarzCancellation
       (GreenSchwarzCancellation data)) :
-    GreenSchwarzCancellation data := by
-  exact h_phys.proof
+    GreenSchwarzCancellation data :=
+  h_phys.proof
 
 end PhysicsLogic.StringTheory

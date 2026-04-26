@@ -9267,3 +9267,95 @@ lake build PhysicsLogic.StringTheory.HeteroticStringTheory \
   PhysicsLogic.StringTheory.AdS3CFTBridge
 lake build PhysicsLogicTest
 ```
+
+## StringTheory And Benchmark-Stack Delta: 2026-04-26
+
+The latest implementation pass turns two prior "next steps" into the current
+baseline:
+
+1. StringTheory no longer has theorem-shaped source/assumption pass-throughs
+   detectable by the strict `exact h_phys.proof` scan.  The pass migrated 309
+   additional declarations to `def *_via_assumption` and updated downstream
+   StringTheory call sites.
+2. AMPS, Coleman2D, and c-theorem now have non-Bell
+   `FormalizationStack` consumers in `Papers/BenchmarkStacks.lean`.  These are
+   source-linked stacks: PaperLogic carries citation/provenance metadata, while
+   the actual formalization begins at the Philosophy layer.
+3. `PhysicsLogicTest.lean` now checks that the new benchmark stacks contain
+   their canonical theorem-carrier claims.
+
+Updated development order:
+
+1. Continue the non-StringTheory assumption-discharge migration in domain
+   batches: Wightman/AQFT/LSZ, quantum information, spacetime/symmetry, then
+   GR.
+2. Extend `Papers/BenchmarkStacks.lean` to WittenConstraints and
+   Weinberg-Witten.  WittenConstraints should receive a richer multi-claim
+   stack only after reusable SUSY/QFT/gauge/RG concepts are placed outside the
+   paper file.
+3. Audit non-StringTheory QFT/CFT `Prop` fields.  Preserve genuine unresolved
+   propositions as `Prop`; migrate source-facing or literature-backed inputs to
+   `SourceClaim`.
+4. Continue the notes audit with typed replacements only where the note carries
+   semantics: source status, assumptions, conjectures, framework commitments,
+   or derivation status.
+5. Add local audit automation for the now-established rule: no new
+   theorem-shaped assumption discharges in StringTheory, and no new benchmark
+   theorem-carrier claim without a canonical claim id or audited rationale.
+
+Local validation for this delta:
+
+```text
+lake build PhysicsLogic.StringTheory
+lake build PhysicsLogic.Papers.BenchmarkStacks
+lake build PhysicsLogicTest
+```
+
+## Repo-Wide Discharge And SourceClaim Delta: 2026-04-26
+
+This pass updates the implementation baseline again:
+
+1. Repo-wide theorem-shaped assumption discharges are no longer present.  The
+   non-StringTheory migration converted 149 additional declarations to
+   `def *_via_assumption`, and the declaration-block scan for theorem proofs
+   consisting only of `h_phys.proof` is now empty.
+2. Stable assumption-id strings remain stable.  The rename updates Lean
+   declaration anchors and call sites, not the ontology/provenance ids used to
+   identify assumptions over time.
+3. The QFT/CFT mixed-flux AdS3 current-algebra lane now treats source-facing
+   inputs as `SourceClaim`, matching the StringTheory lane.  Long-string
+   transition flags, turning-point claims, Bohr-Sommerfeld period
+   identification, RR-deformation recursion facts, mass-shift exclusions,
+   finite-`k` WZW-reduction facts, and two-string-bracket vanishing are no
+   longer anonymous `Prop` fields.
+4. The AdS3 bridge now uses `SourceClaimAlignment` for those fields.  This
+   encodes the physically correct bridge condition: same support identity and
+   logically equivalent statement, without requiring irrelevant metadata fields
+   to be syntactically identical.
+5. The remaining bare `field : Prop` scan hits are generic formal carriers:
+   `statement`, `premise`, `conclusion`, rigor gates, and abstract support
+   predicates.  They are not source-facing physics flags.
+
+Updated development order:
+
+1. Continue the `notes : String` audit by touching sites when they are in the
+   edited physics surface.  Notes that carry source status, hidden assumptions,
+   conjecture status, or framework commitments must move to typed fields before
+   the note remains as commentary.
+2. Build deeper WittenConstraints and Weinberg-Witten `FormalizationStack`
+   migrations, importing paradigm and technical layers before paper-specific
+   claims.
+3. Promote reusable concepts discovered in benchmark work into the library
+   spine rather than leaving them paper-owned.
+4. Add local audit scripts or developer commands for the now-established
+   repository invariants: no theorem-shaped assumption discharges, no
+   source-facing bare `Prop` flags, no semantic commitments hidden only in
+   notes, and no benchmark theorem-carrier claim without canonical id or
+   audited rationale.
+
+Local validation for this delta:
+
+```text
+lake build PhysicsLogic
+lake build PhysicsLogicTest
+```

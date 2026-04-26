@@ -27,7 +27,7 @@ def OrbifoldSingularityCftBridgePackage
   PhysicsLogic.QFT.CFT.TwoDimensional.OrbifoldConstructionModularInvariant
     data.qftGroupData data.qftPartitionFunction
 
-/-- Assumed orbifold bridge package combining StringTheory-Section19 and QFT-2D orbifold inputs. -/
+/-- Assumption-discharge definition for orbifold bridge package combining StringTheory-Section19 and QFT-2D orbifold inputs. -/
 theorem orbifold_singularity_cft_bridge_package
     (data : OrbifoldSingularityCftBridgeData)
     (h_order_sync : data.orbifoldOrder = data.stringData.orbifoldOrder)
@@ -61,7 +61,7 @@ def OrbifoldConformalManifoldBridgePackage
     data.qftKTwoData.regularFixedPointCount = 1 /\
     data.qftKTwoData.singularFixedPointCount = 1)
 
-/-- Assumed orbifold conformal-manifold bridge:
+/-- Assumption-discharge definition for orbifold conformal-manifold bridge:
 string-theory orbifold package matched to QFT conformal-manifold counting and `k=2` fixed points. -/
 theorem orbifold_conformal_manifold_bridge_package
     (data : OrbifoldConformalManifoldBridgeData)
@@ -80,16 +80,16 @@ theorem orbifold_conformal_manifold_bridge_package
         data.qftKTwoData)) :
     OrbifoldConformalManifoldBridgePackage data := by
   have h_string_pkg : OrbifoldConformalManifoldPackage data.stringData :=
-    orbifold_conformal_manifold_package data.stringData h_string
+    orbifold_conformal_manifold_package_via_assumption data.stringData h_string
   have h_qft_count_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.OrbifoldConformalManifoldDimensionFormula
         data.qftCountData :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.orbifold_conformal_manifold_dimension_formula
+    PhysicsLogic.QFT.CFT.TwoDimensional.orbifold_conformal_manifold_dimension_formula_via_assumption
       data.qftCountData h_qft_count
   have h_qft_k2_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.OrbifoldKTwoModuliFixedPointDistinction
         data.qftKTwoData :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.orbifold_k_two_moduli_fixed_point_distinction
+    PhysicsLogic.QFT.CFT.TwoDimensional.orbifold_k_two_moduli_fixed_point_distinction_via_assumption
       data.qftKTwoData h_qft_k2
   rcases h_qft_count_pkg with ⟨_, h_twisted, h_exact⟩
   rcases h_qft_k2_pkg with ⟨_, h_fixed, h_regular, h_singular, _, _⟩
@@ -116,7 +116,7 @@ def DslstCosetCftBridgePackage (data : DslstCosetCftBridgeData) : Prop :=
   DslstDoubleScalingPackage data.stringData /\
   PhysicsLogic.QFT.CFT.TwoDimensional.GaugedWzwCosetFlow data.qftCosetData
 
-/-- Assumed DSLST coset bridge package combining StringTheory and QFT coset inputs. -/
+/-- Assumption-discharge definition for DSLST coset bridge package combining StringTheory and QFT coset inputs. -/
 theorem dslst_coset_cft_bridge_package
     (data : DslstCosetCftBridgeData)
     (h_string_level : data.cosetLevel = data.stringData.ns5Count)
@@ -145,7 +145,7 @@ def CigarLiouvilleMirrorBridgePackage
   PhysicsLogic.QFT.CFT.TwoDimensional.LiouvilleMarginalityData
     data.liouvilleB data.liouvilleQ data.liouvilleCentralCharge
 
-/-- Assumed cigar/Liouville mirror bridge package. -/
+/-- Assumption-discharge definition for cigar/Liouville mirror bridge package. -/
 theorem cigar_liouville_mirror_bridge_package
     (data : CigarLiouvilleMirrorBridgeData)
     (h_string : PhysicsAssumption
@@ -171,7 +171,7 @@ def ConifoldInstantonNlsmBridgePackage
   ConifoldWorldsheetInstantonPackage data.stringData /\
   PhysicsLogic.QFT.CFT.TwoDimensional.NlsmWeylAnomalyVanishing data.qftWeylAnomaly
 
-/-- Assumed conifold/NLSM bridge package. -/
+/-- Assumption-discharge definition for conifold/NLSM bridge package. -/
 theorem conifold_instanton_nlsm_bridge_package
     (data : ConifoldInstantonNlsmBridgeData)
     (h_string : PhysicsAssumption

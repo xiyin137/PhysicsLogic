@@ -69,7 +69,7 @@ noncomputable def totalAction
 
     This is a THEOREM (follows from contracted Bianchi identity), not an axiom itself.
 -/
-theorem bianchi_implies_conservation (consts : GRConstants)
+def bianchi_implies_conservation_via_assumption (consts : GRConstants)
     (conn : ConnectionTheory metric)
     (curv : CurvatureTheory metric)
     (T : TensorField 4 4)
