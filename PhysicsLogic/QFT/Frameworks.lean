@@ -202,6 +202,25 @@ structure QFTFramework where
   support : SupportId
   notes : String := ""
 
+/-- Canonical philosophy-layer view of an already-id-carrying QFT framework. -/
+def QFTFramework.toTheoryView
+    (framework : QFTFramework.{u, v, w, x}) :
+    PhysicsLogic.Philosophy.TheoryView where
+  id := framework.id
+  Theory := QFTFramework.{u, v, w, x}
+  theory := framework
+  validity := fun candidate =>
+    candidate.id = framework.id ∧
+      candidate.definitionMode = framework.definitionMode ∧
+      candidate.uvStatus = framework.uvStatus ∧
+      candidate.validityRegime = framework.validityRegime
+  validity_holds := ⟨rfl, rfl, rfl, rfl⟩
+  notes := framework.notes
+
+instance : PhysicsLogic.Philosophy.FrameworkToTheory
+    QFTFramework.{u, v, w, x} where
+  toTheoryView := QFTFramework.toTheoryView
+
 /-- The framework carries a nonperturbative definition in the sense selected
 by its status. -/
 def QFTFramework.IsNonPerturbativelyDefined

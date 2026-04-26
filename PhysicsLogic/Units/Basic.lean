@@ -284,6 +284,14 @@ instance : IsNaturalUnits naturalUnitSystem where
   reducedPlanck_eq_one := by
     simp [naturalUnitSystem, OfNat.ofNat]
 
+theorem naturalUnitSystem_speedOfLight_eq_one :
+    naturalUnitSystem.speedOfLight.value = 1 :=
+  (inferInstance : IsNaturalUnits naturalUnitSystem).speedOfLight_eq_one
+
+theorem naturalUnitSystem_reducedPlanck_eq_one :
+    naturalUnitSystem.reducedPlanckConstant.value = 1 :=
+  (inferInstance : IsNaturalUnits naturalUnitSystem).reducedPlanck_eq_one
+
 /-- Invariant-mass shell relation in `c = 1` normalization:
 `E^2 = p^2 + m^2`, where `m` is invariant/rest mass. -/
 def InvariantMassShell

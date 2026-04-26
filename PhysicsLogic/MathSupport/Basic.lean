@@ -47,4 +47,15 @@ deriving Repr
 def DeferredMathSupport.isDeferred (support : DeferredMathSupport) : Prop :=
   support.status = SupportStatus.deferred
 
+theorem DeferredMathSupport.status_eq_deferred_of_isDeferred
+    (support : DeferredMathSupport) (h : support.isDeferred) :
+    support.status = SupportStatus.deferred :=
+  h
+
+theorem DeferredMathSupport.isDeferred_of_status_eq_deferred
+    (support : DeferredMathSupport)
+    (h : support.status = SupportStatus.deferred) :
+    support.isDeferred :=
+  h
+
 end PhysicsLogic.MathSupport

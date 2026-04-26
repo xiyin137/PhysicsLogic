@@ -108,6 +108,34 @@ def WilsonianEffectiveActionFromNonperturbativeTheory.toQFTFramework
   support := action.support
   notes := action.notes
 
+/-- Canonical philosophy-layer view of a Wilsonian effective action descended
+from a nonperturbative microscopic theory. -/
+def WilsonianEffectiveActionFromNonperturbativeTheory.toTheoryView
+    {MicroscopicTheory : Type u} {EffectiveField : Type v} {Scale : Type w}
+    (action :
+      WilsonianEffectiveActionFromNonperturbativeTheory
+        MicroscopicTheory EffectiveField Scale) :
+    PhysicsLogic.Philosophy.TheoryView where
+  id := mkCanonicalFrameworkId .qftWilsonianRG
+  Theory :=
+    WilsonianEffectiveActionFromNonperturbativeTheory
+      MicroscopicTheory EffectiveField Scale
+  theory := action
+  validity := fun candidate =>
+    candidate.definitionMode =
+      QFTDefinitionMode.nonperturbativeWilsonianEffectiveAction ∧
+      candidate.rgRealization = action.rgRealization ∧
+      candidate.uvScale = action.uvScale ∧
+      candidate.irScale = action.irScale
+  validity_holds := ⟨rfl, rfl, rfl, rfl⟩
+  notes := action.notes
+
+instance {MicroscopicTheory : Type u} {EffectiveField : Type v} {Scale : Type w} :
+    PhysicsLogic.Philosophy.FrameworkToTheory
+      (WilsonianEffectiveActionFromNonperturbativeTheory
+        MicroscopicTheory EffectiveField Scale) where
+  toTheoryView := WilsonianEffectiveActionFromNonperturbativeTheory.toTheoryView
+
 /-- Forgetting to the philosophy-layer RG-flow shape once a monotone c-like
 quantity is supplied. -/
 def WilsonianEffectiveActionFromNonperturbativeTheory.toPhilosophyRGFlow

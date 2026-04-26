@@ -553,22 +553,122 @@ structure StandardModelRenormalizedPresentation
     couplingDefinitions ≠ [] ∨ operatorDefinitions ≠ []
   schemeSupport : SupportId
 
-/-- Classification of the Standard Model as a low-energy perturbative
-derivative-expansion EFT, while keeping the QCD sector's nonperturbative status
-separate.  This prevents the phrase "the Standard Model is an EFT" from
-collapsing QCD into merely perturbative derivative expansion data. -/
-structure StandardModelEFTClassification
+/-- Electroweak/Higgs/Yukawa sector as it appears in the perturbative
+derivative-expansion presentation of the Standard Model. -/
+structure StandardModelElectroweakSubsector
     {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
     (lagrangian : StandardModelBareLagrangianDensity G SpaceTime d) where
   derivativeExpansionEFT :
     PhysicsLogic.QFT.EFT.PerturbativeDerivativeEFT
       lagrangian.fieldConfiguration
+  frameworkId : FrameworkId
+  uvStatus : PhysicsLogic.QFT.UVCompletionStatus
+  uvStatus_eq :
+    uvStatus =
+      PhysicsLogic.QFT.UVCompletionStatus.perturbativeDerivativeExpansionOnly
+  support : SupportId
+  notes : String := ""
+
+/-- QCD as a distinguished Standard Model subsector: asymptotically free and
+nonperturbatively defined in its own right, not merely a derivative-expansion
+EFT term. -/
+structure StandardModelQCDSubsector where
   qcdSector : PhysicsLogic.QFT.GaugeTheory.QCD.QCDSector
-  higherDimensionalOperatorsOrganizedByDerivativeExpansion : SourceClaim
+  frameworkId : FrameworkId
+  uvStatus : PhysicsLogic.QFT.UVCompletionStatus
+  uvStatus_eq :
+    uvStatus =
+      PhysicsLogic.QFT.UVCompletionStatus.asymptoticallyFreeUVCompleteSector
+  latticeDefinitionSupport : SupportId
+  continuumLimitSupport : SupportId
+  notes : String := ""
+
+def StandardModelElectroweakSubsector.toQFTFramework
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
+    (sector : StandardModelElectroweakSubsector lagrangian) :
+    PhysicsLogic.QFT.QFTFramework :=
+  sector.derivativeExpansionEFT.toQFTFramework sector.frameworkId
+
+def StandardModelQCDSubsector.toQFTFramework
+    (sector : StandardModelQCDSubsector) :
+    PhysicsLogic.QFT.QFTFramework :=
+  sector.qcdSector.toQFTFramework sector.frameworkId
+
+theorem StandardModelElectroweakSubsector.toQFTFramework_uvStatus
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
+    (sector : StandardModelElectroweakSubsector lagrangian) :
+    sector.toQFTFramework.uvStatus =
+      PhysicsLogic.QFT.UVCompletionStatus.perturbativeDerivativeExpansionOnly :=
+  rfl
+
+theorem StandardModelQCDSubsector.toQFTFramework_uvStatus
+    (sector : StandardModelQCDSubsector) :
+    sector.toQFTFramework.uvStatus =
+      PhysicsLogic.QFT.UVCompletionStatus.asymptoticallyFreeUVCompleteSector :=
+  rfl
+
+theorem StandardModelQCDSubsector.not_derivativeEFT
+    (sector : StandardModelQCDSubsector) :
+    sector.qcdSector.definitionMode ≠
+      PhysicsLogic.QFT.QFTDefinitionMode.perturbativeDerivativeEFT :=
+  sector.qcdSector.not_perturbativeDerivativeEFT
+
+/-- Composite Standard Model framework: a perturbative electroweak/Higgs/Yukawa
+EFT sector together with a QCD subsector whose UV status is different. -/
+structure StandardModelCompositeFramework
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    (lagrangian : StandardModelBareLagrangianDensity G SpaceTime d) where
+  electroweakSubsector : StandardModelElectroweakSubsector lagrangian
+  qcdSubsector : StandardModelQCDSubsector
+  electroweakAndQCDShareStandardModelGaugeData : SourceClaim
   qcdSectorEmbeddedInStandardModel : SourceClaim
   qcdSectorNotMerelyPerturbativeEFT : SourceClaim
   support : SupportId
   notes : String := ""
+
+def StandardModelCompositeFramework.frameworkViews
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
+    (framework : StandardModelCompositeFramework lagrangian) :
+    List PhysicsLogic.QFT.QFTFramework :=
+  [framework.electroweakSubsector.toQFTFramework,
+    framework.qcdSubsector.toQFTFramework]
+
+theorem StandardModelCompositeFramework.has_distinct_uv_statuses
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
+    (framework : StandardModelCompositeFramework lagrangian) :
+    framework.electroweakSubsector.toQFTFramework.uvStatus ≠
+      framework.qcdSubsector.toQFTFramework.uvStatus := by
+  change
+    PhysicsLogic.QFT.UVCompletionStatus.perturbativeDerivativeExpansionOnly ≠
+      PhysicsLogic.QFT.UVCompletionStatus.asymptoticallyFreeUVCompleteSector
+  decide
+
+structure StandardModelEFTClassification
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    (lagrangian : StandardModelBareLagrangianDensity G SpaceTime d) where
+  compositeFramework : StandardModelCompositeFramework lagrangian
+  higherDimensionalOperatorsOrganizedByDerivativeExpansion : SourceClaim
+  support : SupportId
+  notes : String := ""
+
+def StandardModelEFTClassification.derivativeExpansionEFT
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
+    (classification : StandardModelEFTClassification lagrangian) :
+    PhysicsLogic.QFT.EFT.PerturbativeDerivativeEFT
+      lagrangian.fieldConfiguration :=
+  classification.compositeFramework.electroweakSubsector.derivativeExpansionEFT
+
+def StandardModelEFTClassification.qcdSector
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
+    (classification : StandardModelEFTClassification lagrangian) :
+    PhysicsLogic.QFT.GaugeTheory.QCD.QCDSector :=
+  classification.compositeFramework.qcdSubsector.qcdSector
 
 theorem StandardModelEFTClassification.derivativeExpansion_mode
     {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
@@ -585,5 +685,21 @@ theorem StandardModelEFTClassification.qcdSector_not_derivativeEFT
     classification.qcdSector.definitionMode ≠
       PhysicsLogic.QFT.QFTDefinitionMode.perturbativeDerivativeEFT :=
   classification.qcdSector.not_perturbativeDerivativeEFT
+
+theorem StandardModelEFTClassification.electroweak_uvStatus
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
+    (classification : StandardModelEFTClassification lagrangian) :
+    classification.compositeFramework.electroweakSubsector.toQFTFramework.uvStatus =
+      PhysicsLogic.QFT.UVCompletionStatus.perturbativeDerivativeExpansionOnly :=
+  rfl
+
+theorem StandardModelEFTClassification.qcd_uvStatus
+    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
+    (classification : StandardModelEFTClassification lagrangian) :
+    classification.compositeFramework.qcdSubsector.toQFTFramework.uvStatus =
+      PhysicsLogic.QFT.UVCompletionStatus.asymptoticallyFreeUVCompleteSector :=
+  rfl
 
 end PhysicsLogic.ParticlePhysics.StandardModel

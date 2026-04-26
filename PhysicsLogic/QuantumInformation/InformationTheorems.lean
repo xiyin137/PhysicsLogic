@@ -36,10 +36,33 @@ structure BlackHoleInformation where
   blackHoleEntropy : TimeScale → EntropyMeasure
   /-- Entanglement entropy of Hawking radiation as a function of time. -/
   radiationEntropy : TimeScale → EntropyMeasure
-  /-- Page time where the two entropies cross. -/
+  /-- Page time where the black-hole and radiation entropies cross. -/
   pageTime : TimeScale
+  /-- Early-time regime of the evaporation process. -/
+  earlyTime : TimeScale → Prop
+  /-- Late-time regime after the Page transition. -/
+  lateTime : TimeScale → Prop
+  /-- Completion regime in which the black hole has evaporated in the model. -/
+  evaporationComplete : TimeScale → Prop
+  /-- Early times are not after the Page time. -/
+  earlyTime_le_pageTime : ∀ t, earlyTime t → t ≤ pageTime
+  /-- Late times are not before the Page time. -/
+  pageTime_le_lateTime : ∀ t, lateTime t → pageTime ≤ t
+  /-- The radiation entropy grows along the early branch of the Page curve. -/
+  radiationEntropy_monotone_early :
+    ∀ t₁ t₂, earlyTime t₁ → earlyTime t₂ → t₁ ≤ t₂ →
+      radiationEntropy t₁ ≤ radiationEntropy t₂
+  /-- The radiation entropy decreases along the late branch of the Page curve. -/
+  radiationEntropy_antitone_late :
+    ∀ t₁ t₂, lateTime t₁ → lateTime t₂ → t₁ ≤ t₂ →
+      radiationEntropy t₂ ≤ radiationEntropy t₁
   /-- Entropy balance at the Page time. -/
-  entropy_balance_at_page : radiationEntropy pageTime = blackHoleEntropy pageTime
+  radiationEntropy_eq_blackHoleEntropy_at_pageTime :
+    radiationEntropy pageTime = blackHoleEntropy pageTime
+  /-- Unitary evaporation is represented by purified late radiation after
+      completion, not merely by a crossing point. -/
+  radiationEntropy_zero_after_evaporation :
+    ∀ t, evaporationComplete t → radiationEntropy t = 0
 
 /-- Teleportation classical cost (2 classical bits for qubits) -/
 def teleportation_classical_cost : EntropyMeasure := 2
@@ -60,10 +83,11 @@ structure StrongSubadditivityData {HA HB HC : Type _}
   /-- Entropy of the reduced state ρ_B. -/
   entropyB : DensityOperator T_A_BC.carrier → ℝ
 
-/-- Strong subadditivity (SSA).
+/-- Strong subadditivity as an imported mathematical-support handle.
 
-    This is a THEOREM (Lieb-Ruskai 1973), not an axiom itself. -/
-theorem strong_subadditivity {HA HB HC : Type _}
+    The theorem itself is not proved here; this definition marks the local
+    assumption discharge explicitly. -/
+def strong_subadditivity_via_assumption {HA HB HC : Type _}
   [QuantumStateSpace HA] [QuantumStateSpace HB] [QuantumStateSpace HC]
   (T_BC : TensorProductSpace HB HC)
   (T_A_BC : TensorProductSpace HA T_BC.carrier)
@@ -71,8 +95,8 @@ theorem strong_subadditivity {HA HB HC : Type _}
   (rho : DensityOperator T_A_BC.carrier)
   (h_phys : MathSupportAssumption AssumptionId.qiStrongSubadditivity
     (ssa.entropyABC rho + ssa.entropyB rho ≤ ssa.entropyAB rho + ssa.entropyBC rho)) :
-  ssa.entropyABC rho + ssa.entropyB rho ≤ ssa.entropyAB rho + ssa.entropyBC rho := by
-  exact h_phys.proof
+  ssa.entropyABC rho + ssa.entropyB rho ≤ ssa.entropyAB rho + ssa.entropyBC rho :=
+  h_phys.proof
 
 /-- No-cloning theorem (Wootters-Zurek 1982, Dieks 1982).
 
@@ -127,15 +151,15 @@ theorem no_universal_cloner_from_cross_terms
   exact hcross ((hclone (ψ + φ)).symm.trans
     (universal_cloner_superposition_obstruction T ip cloning ψ φ hclone))
 
-theorem no_cloning
+def no_cloning_via_assumption
   (T : TensorProductSpace H H)
   (ip : InformationProtocols H T)
   (h_phys : MathSupportAssumption AssumptionId.qiNoCloning
     (¬∃ (cloning : CloningMap H T),
       ∀ (psi : H), cloning.map (T.tensor psi ip.ancillaState.vec) = T.tensor psi psi)) :
   ¬∃ (cloning : CloningMap H T),
-    ∀ (psi : H), cloning.map (T.tensor psi ip.ancillaState.vec) = T.tensor psi psi := by
-  exact h_phys.proof
+    ∀ (psi : H), cloning.map (T.tensor psi ip.ancillaState.vec) = T.tensor psi psi :=
+  h_phys.proof
 
 /-- Linear deleting-channel candidates acting on two-copy inputs. -/
 structure DeletingMap (H : Type _) [QuantumStateSpace H]
@@ -145,17 +169,18 @@ structure DeletingMap (H : Type _) [QuantumStateSpace H]
   /-- Linearity constraint from quantum dynamics. -/
   linear : ∀ (a : ℂ) (ψ φ : T.carrier), map (a • ψ + φ) = a • map ψ + map φ
 
-/-- No-deleting theorem (Pati-Braunstein 2000).
+/-- No-deleting as an imported mathematical-support handle.
 
-    This is a THEOREM (provable from unitarity), not an axiom itself. -/
-theorem no_deleting
+    The theorem itself is not proved here; this definition marks the local
+    assumption discharge explicitly. -/
+def no_deleting_via_assumption
   (T : TensorProductSpace H H)
-  (h_phys : PhysicsAssumption AssumptionId.qiNoDeleting
+  (h_phys : MathSupportAssumption AssumptionId.qiNoDeleting
     (¬∃ (deleting : DeletingMap H T) (blank : H),
       ∀ (psi : H), deleting.map (T.tensor psi psi) = T.tensor psi blank)) :
   ¬∃ (deleting : DeletingMap H T) (blank : H),
-    ∀ (psi : H), deleting.map (T.tensor psi psi) = T.tensor psi blank := by
-  exact h_phys.proof
+    ∀ (psi : H), deleting.map (T.tensor psi psi) = T.tensor psi blank :=
+  h_phys.proof
 
 /-- No-broadcasting theorem (Barnum et al. 1996).
 
@@ -165,11 +190,15 @@ structure BroadcastingMap (H : Type _) [QuantumStateSpace H]
   /-- Candidate broadcasting map on density operators. -/
   map : DensityOperator H → DensityOperator T.carrier
 
-theorem no_broadcasting
+/-- No-broadcasting as an imported mathematical-support handle.
+
+    The theorem itself is not proved here; this definition marks the local
+    assumption discharge explicitly. -/
+def no_broadcasting_via_assumption
   (T : TensorProductSpace H H)
   (pt1 : PartialTrace1 T)
   (pt2 : PartialTrace2 T)
-  (h_phys : PhysicsAssumption AssumptionId.qiNoBroadcasting
+  (h_phys : MathSupportAssumption AssumptionId.qiNoBroadcasting
     (¬∃ (broadcast : BroadcastingMap H T),
       ∀ (rho : DensityOperator H),
         pt1.trace (broadcast.map rho) = rho ∧
@@ -177,7 +206,7 @@ theorem no_broadcasting
   ¬∃ (broadcast : BroadcastingMap H T),
     ∀ (rho : DensityOperator H),
       pt1.trace (broadcast.map rho) = rho ∧
-      pt2.trace (broadcast.map rho) = rho := by
-  exact h_phys.proof
+      pt2.trace (broadcast.map rho) = rho :=
+  h_phys.proof
 
 end PhysicsLogic.QuantumInformation

@@ -129,6 +129,28 @@ def PerturbativeDerivativeEFT.toQFTFramework
   support := eft.expansionSupport
   notes := eft.notes
 
+/-- Canonical philosophy-layer view of a perturbative derivative-expansion EFT.
+The canonical id records the framework role, not a claim that this object is
+the full Standard Model. -/
+def PerturbativeDerivativeEFT.toTheoryView
+    {FieldConfiguration : Type u}
+    (eft : PerturbativeDerivativeEFT.{u, v, w, x} FieldConfiguration) :
+    PhysicsLogic.Philosophy.TheoryView where
+  id := mkCanonicalFrameworkId .qftRenormalized
+  Theory := PerturbativeDerivativeEFT.{u, v, w, x} FieldConfiguration
+  theory := eft
+  validity := fun candidate =>
+    candidate.definitionMode = QFTDefinitionMode.perturbativeDerivativeEFT ∧
+      candidate.validityRegime = eft.validityRegime ∧
+      candidate.truncationOrder = eft.truncationOrder
+  validity_holds := ⟨rfl, rfl, rfl⟩
+  notes := eft.notes
+
+instance {FieldConfiguration : Type u} :
+    PhysicsLogic.Philosophy.FrameworkToTheory
+      (PerturbativeDerivativeEFT.{u, v, w, x} FieldConfiguration) where
+  toTheoryView := PerturbativeDerivativeEFT.toTheoryView
+
 /-- A matching bridge from a UV-complete local QFT to a perturbative
 derivative-expansion EFT.  This is the EFT relation relevant to the Standard
 Model when higher-dimensional operators are organized by power counting. -/

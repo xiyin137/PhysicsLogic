@@ -1124,7 +1124,19 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
   else if entry.id = AssumptionId.qiStrongSubadditivity then
     { kind := AssumptionKind.importedMathematics
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.QuantumInformation.strong_subadditivity
+      replacementTarget := some `PhysicsLogic.QuantumInformation.strong_subadditivity_via_assumption
+      rationale :=
+        "These are mathematical theorems of quantum information theory; they may be imported temporarily but should not be classified as physics axioms." }
+  else if entry.id = AssumptionId.qiNoDeleting then
+    { kind := AssumptionKind.importedMathematics
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.QuantumInformation.no_deleting_via_assumption
+      rationale :=
+        "No-deleting is a mathematical theorem of quantum information theory; it may be imported temporarily but should not be classified as a physics axiom." }
+  else if entry.id = AssumptionId.qiNoBroadcasting then
+    { kind := AssumptionKind.importedMathematics
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.QuantumInformation.no_broadcasting_via_assumption
       rationale :=
         "These are mathematical theorems of quantum information theory; they may be imported temporarily but should not be classified as physics axioms." }
   else if entry.id = AssumptionId.brstExactImpliesClosed then

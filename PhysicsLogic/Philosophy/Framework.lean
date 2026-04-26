@@ -66,4 +66,26 @@ def TechnicalFramework.HasConcept
     (framework : TechnicalFramework.{u}) (concept : ConceptId) : Prop :=
   ∃ c, c ∈ framework.concepts ∧ c.id = concept
 
+/-- A uniform theory-level view of a technical framework.
+
+This is deliberately small: it records the selected object, the framework id
+under which it is being used, and a validity predicate that must hold of that
+selected object.  Concrete physics frameworks can expose richer APIs while
+still having this common philosophical view. -/
+structure TheoryView where
+  id : FrameworkId
+  Theory : Type u
+  theory : Theory
+  validity : Theory -> Prop
+  validity_holds : validity theory
+  notes : String := ""
+
+/-- Typeclass for framework objects that carry a canonical theory-level view.
+
+The class is meant for structures with enough internal data to choose their own
+framework id.  Structures whose id is context-dependent should provide an
+explicit `toTheoryView` function taking a `FrameworkId` instead. -/
+class FrameworkToTheory (α : Type u) where
+  toTheoryView : α -> TheoryView.{u}
+
 end PhysicsLogic.Philosophy

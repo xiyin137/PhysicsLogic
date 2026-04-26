@@ -110,6 +110,27 @@ def QCDSector.toQFTFramework
   support := sector.continuumLimitSupport
   notes := sector.notes
 
+/-- Canonical philosophy-layer view of QCD as an asymptotically-free
+UV-complete sector. -/
+def QCDSector.toTheoryView
+    (sector : QCDSector.{u, v, w, x}) :
+    PhysicsLogic.Philosophy.TheoryView where
+  id := mkCanonicalFrameworkId .gaugeYangMills
+  Theory := QCDSector.{u, v, w, x}
+  theory := sector
+  validity := fun candidate =>
+    candidate.definitionMode =
+      QFTDefinitionMode.sectorUVCompleteInsideLargerEFT ∧
+      candidate.weakCouplingRadius = sector.weakCouplingRadius ∧
+      candidate.latticeDefinitionSupport = sector.latticeDefinitionSupport ∧
+      candidate.continuumLimitSupport = sector.continuumLimitSupport
+  validity_holds := ⟨rfl, rfl, rfl, rfl⟩
+  notes := sector.notes
+
+instance : PhysicsLogic.Philosophy.FrameworkToTheory
+    QCDSector.{u, v, w, x} where
+  toTheoryView := QCDSector.toTheoryView
+
 /-- A Wilsonian action derived from QCD's nonperturbative sector, rather than a
 standalone derivative-expansion EFT. -/
 structure QCDWilsonianEffectiveAction

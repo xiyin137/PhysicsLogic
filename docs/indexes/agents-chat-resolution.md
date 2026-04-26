@@ -489,3 +489,38 @@ The latest `agents_chat.md` concerns are now reflected in code and tests:
 - **Local validation**: `lake build PhysicsLogic.StringTheory`,
   `lake build PhysicsLogic.ParticlePhysics.StandardModel`, and
   `lake build PhysicsLogicTest` pass locally.
+
+## Framework/Frontier/QI Audit Follow-Up: 2026-04-26
+
+The §29.5 and §30 residual concerns are now reflected in code and tests:
+
+- `Philosophy.Framework` provides `TheoryView` and `FrameworkToTheory`;
+  QFT framework records, derivative EFTs, Wilsonian effective actions, and QCD
+  sectors expose canonical theory views.
+- `ConjecturePromotion` records the replaced conjecture and proof method, so
+  conjecture promotion is auditable.
+- `ParticlePhysics.StandardModel` is no longer only a monolithic EFT
+  classification: it now has typed electroweak and QCD subsectors with distinct
+  UV-completion statuses and a composite-framework theorem.
+- Quantum-information imported theorem handles now use
+  `*_via_assumption` definitions for SSA/no-cloning/no-deleting/no-broadcasting
+  assumption discharges, and no-deleting/no-broadcasting are classified as
+  mathematical support rather than generic physics assumptions.
+- `BlackHoleInformation` now includes Page-curve shape data rather than only
+  the Page-time entropy crossing.
+- The previously zero-theorem lanes now have theorem-bearing interface content:
+  ClassicalMechanics, ClassicalFieldTheory, MathSupport, and Units.
+
+Remaining tracked debt:
+
+- The full repo-wide assumption-discharge rename is still open.
+- FormalizationStack consumers beyond Bell remain paper-benchmark migration
+  work and must be substantive, not placeholder stacks.
+- The `notes : String` audit remains a per-site semantic migration.
+
+Local validation:
+
+```text
+lake build PhysicsLogic
+lake build PhysicsLogicTest
+```

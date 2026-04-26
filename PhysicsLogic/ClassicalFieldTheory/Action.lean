@@ -27,6 +27,12 @@ structure ActionTheory (F : Type*) where
   /-- Legendre transform: H = πφ̇ - L -/
   legendreTransform : ClassicalField F → Prop
 
+theorem ActionTheory.action_value_eq_lagrangian_integral
+    {F : Type*} (theory : ActionTheory F) (phi : ClassicalField F) :
+    (theory.Action phi).value =
+      ∫ x, (theory.lagrangianDensity phi x).value ∂theory.spacetimeMeasure :=
+  theory.action_eq_lagrangian_integral phi
+
 /-- Poisson bracket structure on a space of observables over field configurations. -/
 structure PoissonStructure (F : Type*) where
   /-- Type of classical observables on the field-configuration space. -/

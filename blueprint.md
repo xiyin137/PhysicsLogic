@@ -9165,3 +9165,53 @@ development-ready in the intended sense: a coherent architecture for faithfully
 representing the logical content of physics papers, with mathematical facts
 imported or assumed when needed and with the physics structure itself made
 explicit.
+
+## Post-Audit Implementation Delta: 2026-04-26
+
+The latest agent-audit concerns changed the near-term implementation baseline.
+The following items are now part of the current architecture rather than future
+design intent:
+
+- `Philosophy.Framework.TheoryView` and `FrameworkToTheory` are the common
+  bridge from concrete technical frameworks back to the paradigm-first spine.
+  `QFTFramework`, derivative EFTs, Wilsonian effective actions, and QCD sectors
+  already expose theory views.
+- `PaperLogic.Frontier.ConjecturePromotion` now records both the replaced
+  conjecture and the proof method.  Future paper-benchmark files should use
+  this for conjecture-to-claim transitions instead of replacing conjectures
+  silently.
+- `ParticlePhysics.StandardModel` is explicitly composite:
+  electroweak/Higgs/Yukawa derivative-EFT data and QCD UV-complete-sector data
+  are separate subsectors with distinct `UVCompletionStatus` values.
+- Quantum-information imported theorem handles use `*_via_assumption`
+  definitions for the audited SSA/no-cloning/no-deleting/no-broadcasting
+  pass-throughs, with no-deleting and no-broadcasting reclassified as
+  `MathSupportAssumption`.
+- `BlackHoleInformation` now encodes Page-curve branch data:
+  early monotone growth, late monotone decrease, Page-time equality, and
+  purification after modeled evaporation.
+- ClassicalMechanics, ClassicalFieldTheory, MathSupport, and Units now have
+  theorem-bearing interface projections, so they are no longer empty lanes in
+  the theorem-content audit.
+
+The next development cycle should therefore start from the following sharper
+state:
+
+1. Bulk-migrate remaining assumption discharges to non-theorem-shaped handles.
+2. Build substantive `FormalizationStack` consumers for AMPS, Coleman2D,
+   cTheorem, Weinberg-Witten, and WittenConstraints.  Do not use generic
+   placeholder stacks; each must begin with paradigm commitments, then
+   technical framework, then claims and arguments.
+3. Continue the `notes : String` semantic audit, replacing physics-bearing
+   notes with typed supports, source locators, claims, conjectures, or
+   framework fields.
+4. Extend the Standard Model composite design with representation content,
+   covariant derivatives, Higgs/Yukawa structure, and anomaly/BRST integration.
+5. Add more canonical concrete examples under the philosophy-to-framework spine.
+
+Local validation for this delta:
+
+```text
+lake build PhysicsLogic
+lake build PhysicsLogicTest
+```

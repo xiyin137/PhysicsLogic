@@ -58,6 +58,12 @@ def lorentzCancelEntry : AssumptionEntry :=
 def noCloningEntry : AssumptionEntry :=
   ⟨AssumptionId.qiNoCloning, "test entry"⟩
 
+def noDeletingEntry : AssumptionEntry :=
+  ⟨AssumptionId.qiNoDeleting, "test entry"⟩
+
+def noBroadcastingEntry : AssumptionEntry :=
+  ⟨AssumptionId.qiNoBroadcasting, "test entry"⟩
+
 example : bianchiEntry.classification.kind = AssumptionKind.mathematicalDebt := by
   native_decide
 
@@ -75,6 +81,22 @@ example :
 example :
     noCloningEntry.classification.replacementTarget =
       some `PhysicsLogic.QuantumInformation.no_universal_cloner_from_cross_terms := by
+  native_decide
+
+example : noDeletingEntry.classification.kind = AssumptionKind.importedMathematics := by
+  native_decide
+
+example :
+    noDeletingEntry.classification.replacementTarget =
+      some `PhysicsLogic.QuantumInformation.no_deleting_via_assumption := by
+  native_decide
+
+example : noBroadcastingEntry.classification.kind = AssumptionKind.importedMathematics := by
+  native_decide
+
+example :
+    noBroadcastingEntry.classification.replacementTarget =
+      some `PhysicsLogic.QuantumInformation.no_broadcasting_via_assumption := by
   native_decide
 
 def mathSupportToken : MathSupportAssumption "test.math_support" ((1 : Nat) = 1) :=
@@ -317,6 +339,16 @@ def frontierUnitBound : NumericalBound :=
 example : frontierUnitBound.lower ≤ frontierUnitBound.upper :=
   NumericalBound.lower_le_upper frontierUnitBound
 
+example {P : Prop} {conjecture : Conjecture P}
+    (promotion : ConjecturePromotion conjecture) :
+    promotion.replacedConjecture = conjecture :=
+  promotion.replacedConjecture_eq
+
+example {P : Prop} {conjecture : Conjecture P}
+    (promotion : ConjecturePromotion conjecture) :
+    ConjectureProofMethod :=
+  promotion.proofMethod
+
 example :
     su3SquaredU1Anomaly minimalHypercharges = 0 :=
   minimal_su3SquaredU1Anomaly_cancel
@@ -363,6 +395,10 @@ example {Theory : Type u}
     (qft.toQFTFramework (mkCanonicalFrameworkId .qftWightman))
     UVCompletionStatus.NonperturbativelyDefined.rigorousUVComplete
 
+example (framework : QFTFramework.{u, v, w, x}) :
+    framework.toTheoryView.id = framework.id :=
+  rfl
+
 example {FieldConfiguration : Type u}
     (eft : PerturbativeDerivativeEFT.{u, v, w, x} FieldConfiguration)
     {op : eft.OperatorBasis}
@@ -377,6 +413,11 @@ example {FieldConfiguration : Type u}
   QFTFramework.perturbative_of_status
     (eft.toQFTFramework (mkCanonicalFrameworkId .qftRenormalized))
     UVCompletionStatus.PerturbativeByDefinition.derivativeExpansion
+
+example {FieldConfiguration : Type u}
+    (eft : PerturbativeDerivativeEFT.{u, v, w, x} FieldConfiguration) :
+    eft.toTheoryView.id = mkCanonicalFrameworkId .qftRenormalized :=
+  rfl
 
 example (framework : QFTFramework.{u, v, w, x})
     (hstatus :
@@ -403,6 +444,14 @@ example {MicroscopicTheory : Type u} {EffectiveField : Type v}
     (action.toQFTFramework (mkCanonicalFrameworkId .qftWilsonianRG))
     UVCompletionStatus.NonperturbativelyDefined.wilsonianDescendant
 
+example {MicroscopicTheory : Type u} {EffectiveField : Type v}
+    {Scale : Type w}
+    (action :
+      PhysicsLogic.QFT.RG.WilsonianEffectiveActionFromNonperturbativeTheory
+        MicroscopicTheory EffectiveField Scale) :
+    action.toTheoryView.id = mkCanonicalFrameworkId .qftWilsonianRG :=
+  rfl
+
 example (sector : PhysicsLogic.QFT.GaugeTheory.QCD.QCDSector.{u, v, w, x}) :
     sector.definitionMode ≠ QFTDefinitionMode.perturbativeDerivativeEFT :=
   sector.not_perturbativeDerivativeEFT
@@ -413,6 +462,10 @@ example (sector : PhysicsLogic.QFT.GaugeTheory.QCD.QCDSector.{u, v, w, x}) :
   QFTFramework.nonperturbative_of_status
     (sector.toQFTFramework (mkCanonicalFrameworkId .gaugeYangMills))
     UVCompletionStatus.NonperturbativelyDefined.asymptoticallyFreeSector
+
+example (sector : PhysicsLogic.QFT.GaugeTheory.QCD.QCDSector.{u, v, w, x}) :
+    sector.toTheoryView.id = mkCanonicalFrameworkId .gaugeYangMills :=
+  rfl
 
 example {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
     (lagrangian : StandardModelBareLagrangianDensity G SpaceTime d)
@@ -458,6 +511,20 @@ example {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
     classification.qcdSector.definitionMode ≠
       QFTDefinitionMode.perturbativeDerivativeEFT :=
   classification.qcdSector_not_derivativeEFT
+
+example {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
+    (framework : StandardModelCompositeFramework lagrangian) :
+    framework.electroweakSubsector.toQFTFramework.uvStatus ≠
+      framework.qcdSubsector.toQFTFramework.uvStatus :=
+  framework.has_distinct_uv_statuses
+
+example {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
+    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
+    (classification : StandardModelEFTClassification lagrangian) :
+    classification.compositeFramework.qcdSubsector.toQFTFramework.uvStatus =
+      UVCompletionStatus.asymptoticallyFreeUVCompleteSector :=
+  classification.qcd_uvStatus
 
 example (data : HeteroticWorldsheetData) :
     SourceClaim :=

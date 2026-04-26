@@ -46,6 +46,15 @@ inductive ConjectureStatus where
   | refuted
 deriving DecidableEq, Repr
 
+/-- How a formerly conjectural claim is promoted or retired. -/
+inductive ConjectureProofMethod where
+  | rigorousLeanDerivation
+  | importedMathematicalTheorem
+  | sourceProofAcceptedAsPhysicsArgument
+  | numericalCertificate
+  | refutation
+deriving DecidableEq, Repr
+
 /-- A conjecture is a typed proposition with evidence, not a theorem. -/
 structure Conjecture (P : Prop) where
   header : ClaimHeader
@@ -57,10 +66,13 @@ structure Conjecture (P : Prop) where
 
 /-- Promotion path from a conjecture to a theorem/proof-carrying claim. -/
 structure ConjecturePromotion {P : Prop} (conjecture : Conjecture P) where
+  replacedConjecture : Conjecture P
+  replacedConjecture_eq : replacedConjecture = conjecture
+  proofMethod : ConjectureProofMethod
   proofAnchor : LeanAnchor
   proof : P
   promotedClaim : FormalClaim P
-  sameClaimId : promotedClaim.header.id = conjecture.header.id
+  sameClaimId : promotedClaim.header.id = replacedConjecture.header.id
 
 /-- A computed example with a machine-checkable validity predicate. -/
 structure ComputedExample (InputT : Type u) (OutputT : Type v) where

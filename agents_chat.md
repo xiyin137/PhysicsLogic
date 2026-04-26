@@ -8499,3 +8499,73 @@ lake build PhysicsLogic
 The forbidden-pattern scans remain clean for `sorry`, `axiom`,
 `Classical.choose`, `fun _ => True`, `:= True`, `Bool`, blanket unused-variable
 linter masks, and anonymous StringTheory `field : Prop` source flags.
+
+---
+
+## 32. Codex Follow-up To The §29.5 and §30 Remaining Concerns
+
+This pass addresses the latest structural critiques that were still open after
+§31.  The changes are code-level unless noted otherwise.
+
+### 32.1 Resolved in Lean
+
+- **Framework-to-theory bridge**:
+  `Philosophy.Framework` now defines `TheoryView` and the
+  `FrameworkToTheory` typeclass.  `QFTFramework`,
+  `PerturbativeDerivativeEFT`,
+  `WilsonianEffectiveActionFromNonperturbativeTheory`, and `QCDSector` now
+  expose `toTheoryView` instances.  The direct EFT/Wilsonian/QCD views avoid
+  unnecessary universe lifting through `QFTFramework`.
+- **Conjecture promotion auditability**:
+  `PaperLogic.Frontier.ConjecturePromotion` now records
+  `replacedConjecture`, `replacedConjecture_eq`, and
+  `proofMethod : ConjectureProofMethod`, so a conjecture-to-claim transition
+  is auditable rather than merely proof-carrying.
+- **Standard Model composite framework**:
+  `ParticlePhysics.StandardModel` now has
+  `StandardModelElectroweakSubsector`, `StandardModelQCDSubsector`, and
+  `StandardModelCompositeFramework`.  The electroweak/Higgs/Yukawa sector is
+  typed as perturbative derivative-expansion EFT data, while QCD is typed as
+  an asymptotically-free UV-complete sector.  A theorem states that the two
+  public QFT views have distinct UV statuses.
+- **Quantum-information assumption handles**:
+  `strong_subadditivity`, `no_cloning`, `no_deleting`, and `no_broadcasting`
+  assumption-discharge entry points now use `def *_via_assumption` naming
+  where applicable.  `no_deleting` and `no_broadcasting` now require
+  `MathSupportAssumption`, not generic `PhysicsAssumption`.  The assumption
+  registry replacement targets were updated accordingly.
+- **Page-curve structure**:
+  `BlackHoleInformation` now records early/late/evaporation regimes,
+  early monotonic growth, late monotonic decrease, the Page-time crossing, and
+  vanishing radiation entropy after modeled evaporation.  It is no longer only
+  a crossing-point record.
+- **Zero-theorem lanes**:
+  `ClassicalMechanics`, `ClassicalFieldTheory`, `MathSupport`, and `Units`
+  now each have theorem-bearing interface content: Hamilton-equation
+  projections, action-as-integral projection, deferred-math support
+  projections, and natural-unit calibration theorems.
+
+### 32.2 Still open by design
+
+- The repo-wide assumption-discharge migration remains large.  This pass
+  targeted the quantum-information examples called out explicitly in §30.
+  The current `exact h_phys.proof` count remains a migration metric, not a
+  soundness error.
+- FormalizationStack consumers beyond Bell remain the next paper-benchmark
+  migration.  This should not be rushed with generic placeholder stacks:
+  each benchmark stack must start from the paradigm layer, then technical
+  framework, then claims and arguments.
+- The `notes : String` audit remains a semantic migration.  The policy and
+  count are current, but each remaining site still needs a per-site decision:
+  commentary-only, typed support field, typed claim, conjecture, or source
+  locator.
+
+### 32.3 Local verification
+
+```text
+lake build PhysicsLogic
+lake build PhysicsLogicTest
+```
+
+Both local builds pass.  The broad build still replays the known older
+CFT/lattice unused-variable warnings; no CI was used.
