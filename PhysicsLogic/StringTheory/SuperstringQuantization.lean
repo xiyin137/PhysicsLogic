@@ -8,10 +8,6 @@ import Mathlib.Data.Real.Sqrt
 namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
-
-/-- Claim type used for unresolved physics statements in this module. -/
-abbrev SuperstringQuantizationClaim := Prop
 
 /-- Endomorphisms of a complex state space. -/
 abbrev Endomorphism (State : Type*) [AddCommGroup State] [Module ℂ State] := Module.End ℂ State
@@ -25,10 +21,14 @@ def opComm {State : Type*} [AddCommGroup State] [Module ℂ State]
 This abstracts the equations around `S[g, chi, X, psi]`, local worldsheet SUSY,
 super-Weyl symmetry, and the free `(X, psi)` CFT reduction. -/
 structure SuperPolyakovGaugeData (WorldsheetConfig : Type*) where
-  localSusyVariationCancels : SuperstringQuantizationClaim
-  superWeylVariationCancels : SuperstringQuantizationClaim
   conformalGaugeAction : QFT.PathIntegral.ComplexActionFunctional WorldsheetConfig
   freeMatterAction : QFT.PathIntegral.ComplexActionFunctional WorldsheetConfig
+  /-- Variation of the gauge-fixed action under local worldsheet supersymmetry. -/
+  localSusyVariation : WorldsheetConfig -> ComplexAmplitude
+  /-- Variation under super-Weyl transformations. -/
+  superWeylVariation : WorldsheetConfig -> ComplexAmplitude
+  localSusyVariationCancels : ∀ cfg, localSusyVariation cfg = 0
+  superWeylVariationCancels : ∀ cfg, superWeylVariation cfg = 0
   spacetimeDimension : ℕ
   matterCentralCharge : CentralCharge
 
@@ -37,8 +37,8 @@ local SUSY and super-Weyl invariance hold, conformal gauge reduces to free field
 and the matter central charge obeys `c_m = (3/2) D`. -/
 def SuperPolyakovGaugePackage {WorldsheetConfig : Type*}
     (data : SuperPolyakovGaugeData WorldsheetConfig) : Prop :=
-  data.localSusyVariationCancels ∧
-  data.superWeylVariationCancels ∧
+  (∀ cfg, data.localSusyVariation cfg = 0) ∧
+  (∀ cfg, data.superWeylVariation cfg = 0) ∧
   (∀ cfg : WorldsheetConfig,
     data.conformalGaugeAction.eval cfg = data.freeMatterAction.eval cfg) ∧
   data.matterCentralCharge = (3 / 2 : CentralCharge) * (data.spacetimeDimension : ℝ)
@@ -51,17 +51,18 @@ theorem super_polyakov_gauge_package
       AssumptionId.stringSuperstringPolyakovGaugePackage
       (SuperPolyakovGaugePackage data)) :
     SuperPolyakovGaugePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Superconformal-ghost data for the `(bc)(beta gamma)` system. -/
 structure SuperconformalGhostData (GhostConfig : Type*) where
   betaGammaAction : QFT.PathIntegral.ComplexActionFunctional GhostConfig
   flatGaugeAction : QFT.PathIntegral.ComplexActionFunctional GhostConfig
+  ghostSupercurrent : GhostConfig -> ComplexAmplitude
+  ghostSupercurrentNonzero : ∃ cfg, ghostSupercurrent cfg ≠ 0
   betaGammaOpeSign : ℤ
   bcCentralCharge : ℤ
   betaGammaCentralCharge : ℤ
   totalGhostCentralCharge : ℤ
-  ghostSupercurrentExists : SuperstringQuantizationClaim
 
 /-- Ghost-system package:
 flat-gauge action reduction, `beta(z) gamma(0) ~ -1/z`, and total ghost
@@ -73,7 +74,8 @@ def SuperconformalGhostPackage {GhostConfig : Type*}
   data.bcCentralCharge = -26 ∧
   data.betaGammaCentralCharge = 11 ∧
   data.totalGhostCentralCharge = data.bcCentralCharge + data.betaGammaCentralCharge ∧
-  data.totalGhostCentralCharge = -15
+  data.totalGhostCentralCharge = -15 ∧
+  (∃ cfg, data.ghostSupercurrent cfg ≠ 0)
 
 /-- Assumed superconformal-ghost package from Section 6.2. -/
 theorem superconformal_ghost_package
@@ -83,10 +85,11 @@ theorem superconformal_ghost_package
       AssumptionId.stringSuperstringGhostSystemPackage
       (SuperconformalGhostPackage data)) :
     SuperconformalGhostPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Picture-number and ghost-state data in the `(phi, eta, xi)` description. -/
 structure PictureNumberData (GhostState : Type*) where
+  [zero : Zero GhostState]
   genus : ℕ
   ghostChargeViolation : ℤ
   nsCanonicalPicture : ℤ
@@ -94,11 +97,15 @@ structure PictureNumberData (GhostState : Type*) where
   etaZeroMode : GhostState → GhostState
   selectedState : GhostState
   zeroState : GhostState
+  zeroState_eq_zero : zeroState = @Zero.zero GhostState zero
+
+attribute [instance] PictureNumberData.zero
 
 /-- Picture-number package:
 `eta_0`-constraint for `H'[A]`, anomaly `Delta q = 2g-2`,
 and canonical NS/R pictures `-1` and `-1/2`. -/
 def PictureNumberPackage {GhostState : Type*} (data : PictureNumberData GhostState) : Prop :=
+  data.zeroState = @Zero.zero GhostState data.zero ∧
   data.etaZeroMode data.selectedState = data.zeroState ∧
   data.ghostChargeViolation = 2 * (data.genus : ℤ) - 2 ∧
   data.nsCanonicalPicture = -1 ∧
@@ -112,7 +119,7 @@ theorem picture_number_package
       AssumptionId.stringSuperstringPictureNumberPackage
       (PictureNumberPackage data)) :
     PictureNumberPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Type-II choices for chiral GSO projection. -/
 inductive TypeIIVariant where
@@ -142,7 +149,7 @@ theorem type_ii_gso_projection_package
       AssumptionId.stringSuperstringTypeIIGsoProjection
       (TypeIIGsoProjectionPackage variant data)) :
     TypeIIGsoProjectionPackage variant data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- BRST current and mode-algebra data on a state space. -/
 structure SuperBRSTCurrentData (State : Type*) [AddCommGroup State] [Module ℂ State] where
@@ -169,48 +176,62 @@ theorem super_brst_current_package
       AssumptionId.stringSuperstringBrstCurrentPackage
       (SuperBRSTCurrentPackage data)) :
     SuperBRSTCurrentPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Abstract BRST complex used for superstring cohomology interfaces. -/
 structure SuperBRSTComplex where
   State : Type
-  zero : State
-  Q : State → State
+  [stateAdd : AddCommGroup State]
+  [stateModule : Module ℂ State]
+  Q : Endomorphism State
+  nilpotent : Q * Q = 0
+
+attribute [instance] SuperBRSTComplex.stateAdd
+attribute [instance] SuperBRSTComplex.stateModule
 
 /-- Nilpotency interface for `Q_B`. -/
 def SuperBRSTNilpotent (C : SuperBRSTComplex) : Prop :=
-  ∀ ψ : C.State, C.Q (C.Q ψ) = C.zero
+  C.Q * C.Q = 0
 
 /-- Super-Weyl central-charge cancellation package:
 matter and ghost contributions add to zero in the critical theory. -/
 structure SuperWeylCriticalityData (D : ℕ) where
   matterCentralCharge : CentralCharge
   ghostCentralCharge : CentralCharge
-  matter_c_formula : matterCentralCharge = (3 / 2 : CentralCharge) * (D : ℝ)
-  ghost_c_formula : ghostCentralCharge = -15
-  total_cancellation : matterCentralCharge + ghostCentralCharge = 0
+
+/-- Super-Weyl criticality package:
+matter central charge, superconformal ghost central charge, and total anomaly
+cancellation.  The dimension `D=10` is derived from this package rather than
+encoded as a definitional constant. -/
+def SuperWeylCriticalityPackage {D : ℕ}
+    (data : SuperWeylCriticalityData D) : Prop :=
+  data.matterCentralCharge = (3 / 2 : CentralCharge) * (D : ℝ) ∧
+  data.ghostCentralCharge = -15 ∧
+  data.matterCentralCharge + data.ghostCentralCharge = 0
 
 /-- Super-Weyl criticality implies the critical superstring spacetime dimension `D=10`. -/
 theorem SuperWeylCriticalityData.dimension_eq_ten
-    {D : ℕ} (data : SuperWeylCriticalityData D) : (D : ℝ) = 10 := by
+    {D : ℕ} (data : SuperWeylCriticalityData D)
+    (h_pkg : SuperWeylCriticalityPackage data) : (D : ℝ) = 10 := by
+  rcases h_pkg with ⟨h_matter, h_ghost, h_cancel_total⟩
   have h_cancel :
       (3 / 2 : ℝ) * (D : ℝ) - 15 = 0 := by
     calc
       (3 / 2 : ℝ) * (D : ℝ) - 15 = data.matterCentralCharge + data.ghostCentralCharge := by
-        rw [data.matter_c_formula, data.ghost_c_formula]
+        rw [h_matter, h_ghost]
         ring
-      _ = 0 := data.total_cancellation
+      _ = 0 := h_cancel_total
   nlinarith [h_cancel]
 
 /-- Proposition-level criticality condition for superstrings. -/
 def SuperCriticalDimensionCondition (D : ℕ) : Prop :=
-  Nonempty (SuperWeylCriticalityData D)
+  ∃ data : SuperWeylCriticalityData D, SuperWeylCriticalityPackage data
 
 /-- Nat-valued consequence of super-Weyl criticality: `D = 10`. -/
 theorem super_critical_dimension_nat_eq_10
     {D : ℕ} (h : SuperCriticalDimensionCondition D) : D = 10 := by
-  rcases h with ⟨data⟩
-  exact Nat.cast_injective (by simpa using data.dimension_eq_ten)
+  rcases h with ⟨data, h_pkg⟩
+  exact Nat.cast_injective (by simpa using data.dimension_eq_ten h_pkg)
 
 /-- Critical-dimension nilpotency condition:
 for super-Weyl-critical data, the BRST charge is nilpotent. -/
@@ -226,25 +247,30 @@ theorem super_brst_nilpotency_critical
       AssumptionId.stringSuperstringBrstNilpotencyCritical
       (SuperBRSTNilpotentInCriticalDimension dimension C)) :
     SuperBRSTNilpotentInCriticalDimension dimension C := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Siegel-constraint data for a candidate physical state, including Ramond
 `beta_0` conditions. The zero-mode objects are operators on state space rather
 than scalar values. -/
 structure SuperstringSiegelConstraintData (State : Type*) where
+  [zero : Zero State]
   b0Left : State → State
   b0Right : State → State
   beta0Left : State → State
   beta0Right : State → State
   state : State
   zeroState : State
-  inRamondLeftSector : SuperstringQuantizationClaim
-  inRamondRightSector : SuperstringQuantizationClaim
+  zeroState_eq_zero : zeroState = @Zero.zero State zero
+  inRamondLeftSector : Prop
+  inRamondRightSector : Prop
+
+attribute [instance] SuperstringSiegelConstraintData.zero
 
 /-- Superstring Siegel package:
 `b_0 = b~_0 = 0`, and `beta_0` constraints in Ramond sectors. -/
 def SuperstringSiegelConstraintPackage {State : Type*}
     (data : SuperstringSiegelConstraintData State) : Prop :=
+  data.zeroState = @Zero.zero State data.zero ∧
   data.b0Left data.state = data.zeroState ∧
   data.b0Right data.state = data.zeroState ∧
   (data.inRamondLeftSector → data.beta0Left data.state = data.zeroState) ∧
@@ -258,11 +284,11 @@ theorem superstring_siegel_constraint_package
       AssumptionId.stringSuperstringSiegelConstraintPackage
       (SuperstringSiegelConstraintPackage data)) :
     SuperstringSiegelConstraintPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- BRST closed/exact state predicates in the superstring complex. -/
 def SuperBRSTClosed (C : SuperBRSTComplex) (ψ : C.State) : Prop :=
-  C.Q ψ = C.zero
+  C.Q ψ = 0
 
 def SuperBRSTExact (C : SuperBRSTComplex) (ψ : C.State) : Prop :=
   ∃ χ : C.State, C.Q χ = ψ
@@ -290,7 +316,7 @@ theorem superstring_physical_cohomology_package
       AssumptionId.stringSuperstringPhysicalCohomologyPackage
       (SuperstringPhysicalCohomologyPackage data)) :
     SuperstringPhysicalCohomologyPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- OCQ representative data in NS and R sectors. -/
 structure SuperstringOcqRepresentativeData where
@@ -316,7 +342,7 @@ theorem superstring_ocq_representative_package
       AssumptionId.stringSuperstringOcqRepresentativePackage
       (SuperstringOcqRepresentativePackage data)) :
     SuperstringOcqRepresentativePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Superstring mass-shell data after GSO projection. -/
 structure SuperstringMassSpectrumData where
@@ -340,7 +366,7 @@ theorem superstring_mass_spectrum_package
       AssumptionId.stringSuperstringMassSpectrumPackage
       (SuperstringMassSpectrumPackage data)) :
     SuperstringMassSpectrumPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Massless `(NS,NS)` data. -/
 structure MasslessNSNSData (TransversalityResidual : Type*)
@@ -415,7 +441,7 @@ theorem superstring_massless_sector_package
       AssumptionId.stringSuperstringMasslessSectorPackage
       (SuperstringMasslessSectorPackage data)) :
     SuperstringMasslessSectorPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Compatibility data tying the level-zero mass formula to the massless sectors. -/
 structure SuperstringLevelZeroMasslessCompatibilityData
@@ -504,6 +530,8 @@ structure SuperstringQuantizationConsistencyData
     [Zero DiracResidual]
     [Zero ConstraintResidual] where
   spacetimeDimension : ℕ
+  /-- Explicit super-Weyl anomaly-cancellation data for the chosen worldsheet theory. -/
+  criticalityData : SuperWeylCriticalityData spacetimeDimension
   brstComplex : SuperBRSTComplex
   levelZeroCompatibility : SuperstringLevelZeroMasslessCompatibilityData
     TransversalityResidual DiracResidual ConstraintResidual
@@ -517,7 +545,7 @@ def SuperstringQuantizationConsistencyPackage
     [Zero ConstraintResidual]
     (data : SuperstringQuantizationConsistencyData
       TransversalityResidual DiracResidual ConstraintResidual) : Prop :=
-  SuperCriticalDimensionCondition data.spacetimeDimension ∧
+  SuperWeylCriticalityPackage data.criticalityData ∧
   SuperBRSTNilpotentInCriticalDimension data.spacetimeDimension data.brstComplex ∧
   SuperstringLevelZeroMasslessCompatibilityPackage data.levelZeroCompatibility
 
@@ -538,7 +566,7 @@ theorem superstring_quantization_consistency_consequences
     data.levelZeroCompatibility.massless.fermionic.momentumSq = 0 := by
   rcases h_pkg with ⟨h_critical_dim, h_brst_critical, h_level_pkg⟩
   have h_brst_nil : SuperBRSTNilpotent data.brstComplex := by
-    exact h_brst_critical h_critical_dim
+    exact h_brst_critical ⟨data.criticalityData, h_critical_dim⟩
   have h_shell :=
     superstring_level_zero_massless_shell_consistency data.levelZeroCompatibility h_level_pkg
   rcases h_shell with ⟨h_mass, h_nsns, h_rr, h_ferm⟩
@@ -574,6 +602,6 @@ theorem spacetime_supersymmetry_algebra_package
       AssumptionId.stringSuperstringSpacetimeSusyAlgebra
       (SpacetimeSupersymmetryAlgebraPackage data)) :
     SpacetimeSupersymmetryAlgebraPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.StringTheory

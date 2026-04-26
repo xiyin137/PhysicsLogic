@@ -1,6 +1,7 @@
 import PhysicsLogic.ClassicalMechanics.Hamiltonian
 import PhysicsLogic.ClassicalMechanics.CanonicalTransforms
 import PhysicsLogic.ClassicalMechanics.Integrable
+import Mathlib.Analysis.Calculus.FDeriv.Basic
 
 namespace PhysicsLogic.ClassicalMechanics
 
@@ -22,6 +23,18 @@ structure HamiltonJacobiTheory (n : ℕ) where
   intTheory : IntegrableSystemTheory n
   /-- Partial derivative of S with respect to coordinate -/
   partialS_q : HamiltonPrincipalFunction n → GeneralizedCoordinates n → ℝ → Fin n → ℝ
+  /-- Coordinate derivatives of Hamilton's principal function are Frechet
+      derivatives in the coordinate basis direction. -/
+  partialS_q_eq_fderiv :
+    ∀ (S : HamiltonPrincipalFunction n) (q : GeneralizedCoordinates n) (t : ℝ)
+      (i : Fin n),
+      partialS_q S q t i =
+        fderiv ℝ (fun q' => S q' t) q
+          (fun j : Fin n => if j = i then (1 : ℝ) else 0)
+  /-- The HJ construction's period/action integral associated to a separated
+      characteristic function, energy shell, cycle label, and trajectory. -/
+  actionIntegralFromCharacteristic :
+    HamiltonCharacteristicFunction n → ℝ → Fin n → PhaseSpaceTrajectory n → ActionScale
   /-- Solution of HJ equation gives canonical transformation -/
   hj_generates_canonical_transform :
     ∀ (S : HamiltonPrincipalFunction n)
@@ -49,7 +62,7 @@ structure HamiltonJacobiTheory (n : ℕ) where
       (_h : ∀ (q : GeneralizedCoordinates n) (alpha : Fin n → ℝ),
              lhSystem.H q (fun i => partialS_q (fun q' _ => W q' alpha) q 0 i) 0 = E)
       (i : Fin n) (γ : PhaseSpaceTrajectory n),
-    ∃ (integral : ℝ), intTheory.actionVariable i γ = integral
+    intTheory.actionVariable i γ = actionIntegralFromCharacteristic W E i γ
 
 /-- Hamilton-Jacobi equation: ∂S/∂t + H(q, ∂S/∂q, t) = 0 -/
 def satisfiesHamiltonJacobi

@@ -1,0 +1,403 @@
+# Agents Chat Resolution Ledger
+
+This ledger records the disposition of the Claude-agent audit in
+`agents_chat.md`. It is intentionally operational: each critique is either
+hardened in Lean, answered by an explicit compatibility/maturity boundary, or
+converted into a tracked development obligation.  The point is that no Claude
+item should remain an implicit problem.
+
+## Fresh Claude Audit Disposition: 2026-04-25
+
+| Fresh audit item | Disposition |
+| --- | --- |
+| Core build failed on stale `ThetaVacua.olean` artifact | Resolved by local rebuild: `lake build PhysicsLogic.Core` succeeds. This was an incremental artifact, not a source-level dependency error. |
+| Four paper-file `sorry` lines in Coleman/c-theorem benchmarks | Resolved in Lean. `Coleman2D.lean` now makes the unbounded massless-fluctuation input explicit, and `cTheorem.lean` proves the monotonicity step from Mathlib's derivative monotonicity theorem with explicit continuity/differentiability hypotheses on the RG path. |
+| Build graph let `Papers`/`StringTheory` pass independently of `Core` | Resolved at the root target. `PhysicsLogic.lean` now imports `Philosophy`, `MathSupport`, `Core`, `Papers`, and `StringTheory`, so `lake build PhysicsLogic` is the unified local health check. |
+| Triple-indirection in Philosophy/PaperLogic/Provenance IDs | Resolved by policy. `Provenance` is now a compatibility facade only; new architecture code imports `PhysicsLogic.Philosophy`, and new source/benchmark metadata may import `PhysicsLogic.PaperLogic` directly until PaperLogic-owned IDs are moved. |
+| Universe spaghetti | Addressed by policy and backlog. `docs/indexes/universe-policy.md` defines default universe expectations and flags files with more than four explicit universes for simplification when touched. |
+| Blueprint size/drift | Addressed by adding a concise stable spec. `blueprint.md` remains the comprehensive design log requested by the user; `docs/indexes/architecture-spec.md` is the short contributor entry point. |
+| No Lean test infrastructure | Resolved without CI. `PhysicsLogicTest` is a local Lean test library, with `PhysicsLogicTest.lean` checking audit-sensitive assumption classifications, the math/physics assumption-wrapper split, concrete validation examples, and benchmark theorem availability. |
+| Contributor documentation drift | Addressed by precedence. `AGENTS.md` is now marked canonical; `agent.md` and `.claude/CLAUDE.md` defer to it. |
+| Mathematical facts were still mixed into `PhysicsAssumption` | Addressed in Lean classification and wrappers. `PhysicsAxiomatization` and `MathSupportAssumption` are distinct proof-carrying tokens, and known mathematics-facing ids classify as `mathematicalDebt` or `importedMathematics`. |
+| Major structures still need canonical concrete examples | Initial Lean validation examples added. `PhysicsLogic.Examples.WightmanZero` instantiates `WightmanFunctionTheory`; `Examples.SchwarzschildBlackHole` instantiates `BlackHole` from `SchwarzschildTheory`; `Examples.SUSYQuantumMechanics` instantiates `Z2GradedStateSpace`, `SUSYQuantumMechanics`, and `WittenIndexData`. Full free Klein-Gordon and source-faithful Witten `T^3` examples remain later content work. |
+
+## Semantic Hardening Follow-Up: 2026-04-25
+
+The latest audit pass addressed additional placeholder-shaped definitions that
+were not part of the original nine-item closure list:
+
+- `MinimalityStatus.unknown` is now `notAssessed`, separating record maturity
+  from a physics claim about minimality.
+- Euclidean spectral decompositions now use `ContinuumMassGapStatus` with
+  positive `ContinuumMassGapData`, so `none` no longer conflates "not assessed"
+  with "gapless."
+- Source-specific constructors in physics-facing enums were renamed to
+  `paperDefined`/`sourceSupplied` where appropriate; the metadata-only
+  `ValidityRegimeKind.sourceSpecified` remains.
+- `SupersymmetryAlgebraData` ties `numberOfSupercharges` to the length of the
+  supplied supercharge list.
+- Vector-like gauge theories now require a chosen group-law-preserving
+  compatibility witness between fermion gauge carriers and the Yang-Mills gauge
+  group.
+- Conformal relatedness now includes positivity of the Weyl factor.
+- G-crossed defect data now assigns each displayed defect a fixed nontrivial
+  group sector, rather than existentially choosing a sector per braiding event.
+- CFT correlator/block data now ties two-, three-, and four-point forms to
+  operator-dependent coefficient functions and requires block expansions to
+  evaluate the actual four-point correlator.
+- Wightman smeared fields and locality domains now require dense, complex-linear
+  domains in addition to nonemptiness.
+- `PointwiseBoundaryValueRepresentative` is now indexed by the same Wightman
+  distribution whose pointwise notation it justifies; it no longer asks for a
+  limit law against an arbitrary unrelated distribution.
+- LOCC preservation of separability, LOCC monotonicity, and
+  `E_D <= E_F` are structural laws of `LOCCTheory`/`EntanglementTheory`, not
+  assumptions in the registry.
+
+## Positive Validation Examples Added: 2026-04-25
+
+Claude's concrete-instance criticism is now addressed at the Lean API level by
+non-paper-organized validation modules:
+
+- `PhysicsLogic.Examples.WightmanZero`: zero Schwartz function, zero smeared
+  field operator, zero field distribution, zero Wightman distribution, and a
+  `WightmanFunctionTheory` whose boundary-value representative is tied to that
+  distribution.
+- `PhysicsLogic.Examples.SUSYQuantumMechanics`: finite two-mode fermionic Fock
+  grading, the older zero-supercharge smoke path, and a finite paired-spectrum
+  model with a nonzero odd supercharge, Hamiltonian computed from `{Q,Q}`, an
+  unpaired bosonic zero mode, and Witten-index data computed from zero-mode
+  imbalance.
+- `PhysicsLogic.Examples.SchwarzschildBlackHole`: wrapper showing that a
+  `SchwarzschildTheory` with positive mass supplies a `BlackHole` via the zero
+  stress tensor and the theory's vacuum Einstein-equation proof.
+- `PhysicsLogicTest.lean`: local tests assert these examples and the
+  `PhysicsAxiomatization`/`MathSupportAssumption` split.  This remains a local
+  Lean target only; no CI is introduced.
+
+## Resolved In Lean
+
+| Audit concern | Resolution |
+| --- | --- |
+| `PureStateRay` was an arbitrary user predicate | `PhysicsLogic.Quantum.PureStateRay` is now a quotient of normalized vectors by unit complex phase. |
+| Measurement probabilities were free tables | `MeasurementProbabilityRule` and `FiniteMeasurementScheme` derive probabilities from outcome effects and expectation values; the general `MeasurementScheme` now also carries a total-probability functional and normalization law. |
+| Unbounded observables lacked domains | `UnboundedObservable` carries a dense domain, domain-aware linearity/symmetry, adjoint-domain graph characterization, and self-adjoint domain/action equality. |
+| Tensor product was only bilinear | `TensorProductSpace` now factors its elementary tensor through Mathlib's algebraic tensor product and enforces the elementary-tensor inner-product law; the preferred `HilbertTensorProductSpace` also requires dense algebraic range in a complete Hilbert carrier. |
+| Inner-product convention was undocumented | `Quantum/Basic.lean` documents Mathlib's conjugate-linear-first convention. |
+| Schwartz functions were placeholder predicates | Wightman test functions use Mathlib `SchwartzMap` through `MathSupport.FoundationalImports`. |
+| Actions and Lagrangian densities were independent | `ActionTheory`/path-integral data now carry integral/evaluation equalities. |
+| Field derivatives could be arbitrary functions | `FieldDerivatives` now carries a differentiable-field domain, Mathlib `DifferentiableAt` evidence, and agreement with `fderiv` on that domain. |
+| Poisson brackets lacked Poisson-algebra laws | `PoissonStructure` now includes commutative algebra operations, evaluation laws, bilinearity, antisymmetry, Jacobi, and Leibniz. |
+| Path integrals lacked measure-theoretic content | Regularized path-integral data now includes Mathlib measurable spaces/measures and integral equalities. |
+| `EFETheory` quantified over arbitrary stress tensors | `EFETheory` now has a selected stress tensor tied to the variational setup. |
+| Ricci tensor/scalar were independent fields | `CurvatureTheory` stores Riemann data; Ricci and Einstein tensors are computed definitions. |
+| Christoffel symbols were arbitrary tensors | `ConnectionTheory` now requires equality to `leviCivitaChristoffel` derived from the metric and coordinate partials. |
+| LSZ Klein-Gordon operator accepted any nonzero operator | `KleinGordonOperatorData` exposes the box operator and mass-term formula. |
+| Spinors ignored Mathlib Clifford algebra | `Symmetries/Spinors.lean` adds `CliffordModule`, whose gamma identities are proved from Mathlib `CliffordAlgebra`; `CliffordCoordinatePresentation` ties finite gamma matrices back to that module. |
+| Lie algebras were only ad hoc structure constants | `Symmetries/LieAlgebras.lean` adds Mathlib-backed Lorentz/Poincare Lie-algebra models plus matrix coordinate presentations that map into the semantic Lie algebras. |
+| TQFT ignored Mathlib category theory | `QFT/TQFT/Axioms.lean` includes both `FunctorialTQFTCore` and the preferred `SymmetricMonoidalTQFTCore` over Mathlib symmetric monoidal categories with a strong monoidal functor. |
+| Wightman objects were treated pointwise | The primary Wightman object is now a continuous multilinear functional on Mathlib Schwartz profiles; cluster decomposition is stated for smeared distributions. `PointwiseBoundaryValueRepresentative` makes point notation depend on a regularity domain and a distributional boundary-limit law. |
+| PaperLogic could look like the architecture layer | `PaperLogic` now aliases Philosophy-owned claim/framework/paradigm/bridge IDs; `Provenance` is only a compatibility facade; `SourceLinkedFormalizationStack` targets the actual Philosophy stack. |
+| `Lean.Name` anchors were unchecked labels | Claim, bridge, conflict, and misconception anchors now use proof-carrying `LeanAnchor`s, and `#check_physics_anchor` provides environment-resolution checks where the declaration is imported. |
+| Positive rigor gates used Boolean checklist fields | `PositiveRigorGate` now uses Prop-valued requirements and evidence-style satisfaction instead of `Bool` flags. |
+| Finite classical phase spaces hid coordinate instances | `ConfigurationSpace`, `PhaseSpace`, and `StateSpace` are transparent abbreviations over finite real coordinate spaces, so calculus/metric/vector-space instances are available where the interface claims to use them. |
+| Lagrangian action and partial derivatives were arbitrary functions | `LagrangianSystem` now requires `L = T - V`, action as the interval integral of `L(q,qdot,t)`, and coordinate/velocity partials as Frechet derivatives in coordinate basis directions. |
+| Hamiltonian partial derivatives were arbitrary functions | `HamiltonianSystem` now ties `partialH_q` and `partialH_p` to Frechet derivatives in coordinate and momentum basis directions. |
+| Integrability and KAM nondegeneracy were tautological | `isIntegrable` requires functional independence of conserved quantities, and KAM/nondegeneracy uses a substantive frequency-map injectivity condition. |
+| Poincare recurrence was stated pointwise | `ChaosTheory` now states recurrence as an almost-everywhere recurrent subset of a finite-measure measure-preserving region, and Poincare sections carry section set, first return time, return map, and landing laws. |
+| Perturbation theory ignored the perturbation parameter in the expansion | `canonicalPerturbationTheory` now depends on `ε`, with order-zero and first-order laws tied to the unperturbed and perturbed Hamiltonians. |
+| Hamilton-Jacobi action variables were tautological | `HamiltonJacobiTheory` ties `partialS_q` to Frechet derivatives and exposes an HJ action-integral functional instead of an unconstrained existential equality. |
+| Noether theorem was a vacuous constant-function existential | `SymmetryTheory` now uses one-parameter symmetries, an actual infinitesimal generator, transformed trajectories, a named Noether charge, and action-invariance hypotheses. |
+| Field-theory Noether theorem applied to every transformation | `ClassicalFieldTheory.NoetherTheory` now has a variational-symmetry predicate plus named time/spatial translations, so conservation requires symmetry input rather than arbitrary transformations. |
+| Field redefinitions documented a Jacobian but dropped it | Bosonic field redefinitions now carry pointwise Jacobian weights, transformed measures insert those weights, fermionic redefinitions insert the Berezinian, and unit-Jacobian invariance is stated only under a unit-weight hypothesis. |
+| Gauge groups/global forms were label-driven | `GaugeGroupData` has Mathlib-backed Lie algebra and center-embedding homomorphism laws; `GaugeGlobalFormData` now has typed simply connected cover, typed quotient center, homomorphism laws, surjectivity, and kernel support. |
+| Gauge observables could claim invariance without using their evaluator | `GaugeObservableData` now requires equality of evaluated observable values on gauge-equivalent configurations. |
+| Classical Yang-Mills gauge equivalence was underconstrained | The classical Yang-Mills shell now requires equivalence-relation laws and includes gauge-transform orbits in the equivalence relation. |
+| Vector-like fermions were just left/right labels | `FermionRepresentationPair` now carries typed gauge actions, representation action laws, a nondegenerate conjugate pairing, and gauge-invariance of that pairing. |
+| Unitful quantities were all undifferentiated scalars | `Units.Basic` now includes a typed `PhysicalDimension` exponent vector and `Quantity dimension` substrate for dimension-aware new interfaces. |
+| TQFT computability and SU(2)_k examples used unconstrained existentials | Chern-Simons data now names the selected WRT algorithm, and MTC data names the SU(2)_k modular category with a rank law. |
+| Haag-Ruelle/LSZ agreement assumed an existential equality of two numbers | The theorem now compares explicit Haag-Ruelle and LSZ amplitude functions at the selected external momenta. |
+| Berezin integration treated every odd element as normalized | `BerezinIntegral` now extracts a top coefficient and normalizes a chosen top monomial; general odd elements no longer integrate to `1` by definition. |
+| Grassmann algebra lacked algebraic laws | `GrassmannAlgebra` now records additive, multiplicative, scalar, grading, anticommutation, and nilpotence laws. |
+| Fermionic thermal boundary conditions were claim tags | `GrassmannPathIntegralData` now states anti-periodicity on a typed history space and models second-class constraints via a nondegenerate Dirac bracket. |
+| SUSY algebra anticommutators could be arbitrary operations | `SupersymmetryAlgebraData` now states that the anticommutator is `Q1 Q2 + Q2 Q1` before imposing the closure relation. |
+| Positive-energy Witten-index pairing could fail to pair bijectively | `PositiveEnergyPairingData` now preserves positive energy and is involutive on positive-energy states. |
+| Witten/graded trace formulas could be arbitrary propositions | `WittenIndexData` and `GradedTraceData` now relate trace expressions, trace evaluation, and index values by equality. |
+| SUSY boundary preserved-supercharge lists could be incomplete | Boundary-condition data now requires completeness of the preserved-supercharge list for the boundary action, and compactification data links boundary-manifold targets to the selected compact manifold. |
+| Nonperturbative path-integral packages used claim tags | Gaussian integration, collective coordinates, Witten-index deformation invariance, and thimble handling are now equations/typed sector data. |
+| Counterterms could still look external to the Lagrangian | `BareLagrangianPresentation` now requires the action to be the sum of its listed terms, so counterterms are terms in the bare Lagrangian/action. |
+| Coupling/operator renormalization could float away from selected data | Coupling renormalization now holds at the selected bare parameter, and operator renormalization constructs the physical operator from the bare insertion plus mixing data. |
+| Instanton and theta-vacuum predicates floated away from representatives | Instanton predicates are tied to representative configurations; theta angles carry equivalence laws and phase weights are complex values invariant under periodicity. |
+| Chern-Simons support used lawless groups | `LieGroupData`, `GaugeFieldData`, `FiniteGroupData`, and `GroupCohomologyClass` now carry group/action/finiteness/cocycle laws; Chern-Simons action has a gauge-shift law. |
+| AQFT local algebras were raw operations | `AlgebraNet` now records additive/vector-space laws, distributivity, adjoint conjugate-linearity, and inclusion homomorphism/functoriality laws. |
+| OS axioms remained pointwise | `FunctionalOSAxioms` now states reflection positivity and cluster behavior for smeared Schwinger distributions. |
+| `...Claim := Prop` aliases obscured source assumptions | The alias layer has been removed under `PhysicsLogic/`; unresolved source-lane assumptions are direct `Prop` fields and are tracked as maturity debt. |
+| Mathlib was pinned to moving branches | `lakefile.toml` and `lake-manifest.json` now use concrete revisions. |
+| Unused-variable linter was broadly masked | All blanket `set_option linter.unusedVariables false` lines under `PhysicsLogic/` were removed. |
+| Zero-reference assumptions polluted the registry | Zero-reference active assumptions were removed; the registry currently reports zero non-registry references missing. |
+| Assumption discharge still unfolded the old abbreviation | Remaining `simpa [PhysicsAssumption]` discharge sites were replaced by direct `h.proof` use. |
+
+## Complete Claude Issue Disposition Matrix
+
+This table maps every numbered critique in `agents_chat.md` to a concrete
+status. "Addressed with debt" means the sound interface or governing policy
+exists and new code must use it, while old names or deeper mathematical
+formalization remain as visible migration work.
+
+| Claude item | Status | Disposition |
+| --- | --- | --- |
+| 3.1 `PureStateRay` not a quotient | Resolved in Lean | `Quantum.Basic` uses a quotient by phase equivalence. |
+| 3.2 `MeasurementScheme` no Born rule | Resolved in Lean | Probabilities are derived from effects; finite schemes sum to `1`; general schemes require a total-probability normalization law. |
+| 3.3 `SchwartzFunction` bare propositions | Resolved in Lean | Wightman test functions wrap Mathlib `SchwartzMap`; smoothness/decay are inherited theorems. |
+| 3.4 Klein-Gordon operator arbitrary | Resolved in Lean | LSZ KG data exposes the d'Alembertian formula and mass-term equation. |
+| 3.5 Yang-Mills action arbitrary | Resolved in Lean | Yang-Mills action is tied to curvature-quadratic density and gauge-equivalence invariance. |
+| 3.6 Action/Lagrangian unrelated | Resolved in Lean | Classical field action carries the spacetime integral law; path-integral action presentations also expose local-action laws. |
+| 3.7 `FieldDerivatives.partialDerivative` arbitrary | Resolved in Lean | Partial derivatives agree with Mathlib `fderiv` on an explicit differentiable-field domain. |
+| 3.8 `PoissonStructure` no axioms | Resolved in Lean | The interface now states commutative algebra laws plus Poisson bilinearity, antisymmetry, Jacobi, and Leibniz. |
+| 3.9 `Z2GradedStateSpace` set-level | Resolved in Lean | SUSY grading is over a `QuantumStateSpace` with a self-adjoint involutive parity operator and sector eigenspace laws. |
+| 3.10 `SuperchargeData.odd` free proposition | Resolved in Lean | Oddness is anticommutation with parity plus sector exchange, not a user-filled flag. |
+| 3.11 SUSY algebra bare proposition | Resolved in Lean | Closure is an equality of state-space endomorphisms for listed supercharges, and the anticommutator operation itself is constrained to be `Q1 Q2 + Q2 Q1`. |
+| 3.12 EFE quantified over arbitrary `T` | Resolved in Lean | `EFETheory` has a selected stress tensor tied to the variational setup. |
+| 3.13 MathSupport name-tags | Resolved in Lean | spectral/trace support records now carry proposition-valued mathematical content, and graded trace data ties trace expressions to index values by equality. |
+| 3.14 Wightman point functions wrong level | Resolved in Lean | The primary API is smeared/distributional; pointwise notation now requires `PointwiseBoundaryValueRepresentative`, including regularity-domain data and a distributional boundary-limit law tied to the theory's own Wightman distribution. |
+| 4.1 bounded-only observables | Resolved in Lean | `UnboundedObservable` has dense domain data, adjoint-domain graph semantics, and self-adjoint domain/action equality; spectral theorem infrastructure remains separate support. |
+| 4.2 no quantum dynamics | Resolved in Lean | `UnitaryEvolution` and `TimeEvolution` record one-parameter unitary dynamics. |
+| 4.3 no antiunitaries | Resolved in Lean | `AntiUnitaryOp` and time-reversal-facing data exist. |
+| 4.4 tensor product lacks universal property | Resolved in Lean | Tensor products factor through Mathlib's algebraic tensor product; `HilbertTensorProductSpace` adds complete-Hilbert carrier semantics and dense algebraic range. Concrete canonical instances remain example work. |
+| 4.5 no functorial TQFT | Resolved in Lean | `SymmetricMonoidalTQFTCore` uses Mathlib categories, `MonoidalCategory`, `SymmetricCategory`, and `Functor.Monoidal`; the older `FunctorialTQFTCore` is now explicitly weaker compatibility data. |
+| 4.6 no measure-theoretic path integrals | Resolved in Lean | `MeasureTheoreticFieldMeasure` uses Mathlib measures and Bochner integrals; legacy `FieldMeasure` is only the forgetful formal integration adapter. |
+| 4.7 action is not integral | Resolved in Lean | Classical and path-integral action records carry integral/evaluation laws. |
+| 4.8 Ricci independent of Riemann | Resolved in Lean | Ricci, scalar curvature, and Einstein tensor are computed from Riemann and the metric. |
+| 5.1 Clifford reinvention | Resolved in Lean | `CliffordModule` uses Mathlib `CliffordAlgebra`; `CliffordCoordinatePresentation` is the preferred bridge for finite gamma conventions, and the old record is only its forgetful view. |
+| 5.2 Lie algebra reinvention | Resolved in Lean | Mathlib-backed Lie-algebra models exist; `LorentzMatrixCoordinatePresentation` and `PoincareMatrixCoordinatePresentation` tie matrix generators to semantic Lie algebras. |
+| 5.3 Schwartz reinvention | Resolved in Lean | Wightman uses Mathlib Schwartz profiles. |
+| 5.4 tensor product reinvention | Resolved in Lean | Mathlib algebraic tensor product is used, and `HilbertTensorProductSpace` records the completion-aware dense-range interface needed by physics code. |
+| 5.5 derivatives reinvention | Resolved in Lean | Flat field derivatives and mechanics derivatives are tied to Mathlib `fderiv`/`deriv`. |
+| 5.6 Christoffel user-supplied | Addressed with example debt | `ConnectionTheory` requires equality with metric-derived `leviCivitaChristoffel`; Schwarzschild concrete derivation is tracked as an example/benchmark obligation. |
+| 5.7 no CategoryTheory | Resolved in Lean | The TQFT core now imports and uses Mathlib category, symmetric monoidal category, and strong monoidal functor APIs. |
+| 5.8 no MeasureTheory | Resolved in Lean | Path-integral and action interfaces import/use Mathlib measure and integral APIs. |
+| 6.1 PaperLogic/Philosophy parallel namespaces | Resolved in Lean | IDs are Philosophy-owned, `PaperLogic` aliases them for existing code, and `PhysicsLogic.Provenance` is only a compatibility facade rather than a required new import hop. |
+| 6.2 blueprint too long/contradictory | Addressed by design policy | The user explicitly requested a comprehensive implementation blueprint. Contradiction risk is handled by precedence notes, this disposition ledger, and the index atlas rather than by truncating the working design record during the rewrite. |
+| 6.3 missing `docs/indexes` | Resolved | The promised atlas exists: `claims.md`, `papers.md`, `frameworks.md`, `paradigms.md`, `supports.md`, `bridges.md`, `conflicts.md`, `paper-coverage.md`, plus this ledger. |
+| 6.4 Mathlib pinned to `master` | Resolved | Lake files pin concrete revisions. |
+| 6.5 core build broken | Resolved | Local focused and broad builds pass; the fresh stale-cache report was cleared by rebuilding `PhysicsLogic.Core`. |
+| 6.6 linter masking | Resolved | Blanket unused-variable linter suppressions under `PhysicsLogic/` were removed. |
+| 6.7 `PhysicsAssumption` admits math facts | Addressed by assumption governance | Assumptions are proof-carrying, classified, searchable, and zero-reference active assumptions were removed; remaining abbreviation-style discharge sites were replaced by direct proof extraction. `PhysicsAxiomatization` and `MathSupportAssumption` now separate irreducible physics input from imported/deferred mathematics, while the registry records replacement targets and priorities. |
+| 6.8 decorative imports | Addressed by import governance | Key Mathlib imports now feed real structures in Schwartz, Clifford, Lie, tensor, category, measure, and derivative APIs; remaining import hygiene is cleanup, not a blocker to the physics architecture. |
+| 6.9 working tree uncommitted | Addressed by user-instruction policy | No commit was made because the user has not requested one and the worktree contains broad ongoing edits. This is an operational policy item, not an unresolved library-design flaw. |
+| 6.10 contributor-doc drift | Addressed by live ledgers | `TODO`, `blueprint.md`, `agents_chat.md`, and this ledger now point to the current Claude-audit disposition. Further doc consolidation is normal maintenance. |
+
+## Policy Dispositions
+
+Some Claude recommendations were not implemented literally because they
+conflict with the user's active direction or with repository safety rules.
+
+- The blueprint was not cut to 1500-2000 lines because the user requested a
+  comprehensive rewrite-ready design document.  The mitigation is to keep
+  canonical navigation in `docs/indexes/` and to treat `blueprint.md` as a
+  detailed design log until the architecture stabilizes enough for a concise
+  spec extraction.
+- No commit was created because commits require a direct user request in this
+  workspace.  The resolution artifact is therefore this tracked ledger plus
+  local build/scan evidence, not a git-history boundary.
+- Paper benchmarks may import analytic or mathematical support when the proof is
+  outside this repository's scope, but they must expose that support as an
+  explicit hypothesis or support record. Current paper benchmark files no
+  longer contain `sorry` declarations.
+
+## Compatibility Debt
+
+These remain in the tree for existing code, but new work should prefer the
+hardened interfaces above.
+
+| Area | Status |
+| --- | --- |
+| Legacy `CliffordRepresentationData` | Kept as a forgetful finite-index view; new code should build `CliffordCoordinatePresentation` over a `CliffordModule`. |
+| Legacy `LorentzLieAlgebra` / `PoincareLieAlgebra` | Kept as forgetful coordinate records; new code should build `LorentzMatrixCoordinatePresentation` / `PoincareMatrixCoordinatePresentation`. |
+| Legacy `Dimful` aliases | Kept so the existing broad library keeps building; new code should prefer `Quantity dimension`, and old aliases should be migrated when touched. |
+| `PaperLogic` import path | Kept for existing files; new source/benchmark metadata may import `PhysicsLogic.PaperLogic` directly while architecture lives in `PhysicsLogic.Philosophy`. `PhysicsLogic.Provenance` remains only for compatibility. |
+
+## Tracked Development Debt
+
+| Item | Why it remains tracked |
+| --- | --- |
+| Continuous spectral-measure/POVM infrastructure | Needs deeper Mathlib spectral-measure integration. |
+| Spectral theorem and operator calculus support | `UnboundedObservable` now has dense-domain and adjoint-graph semantics; spectral measures and functional calculus should be imported or built separately. |
+| Full-strength free Klein-Gordon, infinite-dimensional SUSY oscillator, Hilbert tensor-product, and Witten `T^3` instances | Initial API validation examples now exist, and SUSY-QM now has a finite nonzero paired-spectrum model; these richer canonical examples remain content work for validating analytic and source-faithful layers. |
+| Witten `T^3` twisted-boundary benchmark | The benchmark is honest input data now; the source-reviewed calculation remains to be encoded. |
+| Global-form quotient kernel proofs | The kernel/quotient relation is explicit Prop/support data; concrete group instances should eventually prove it. |
+| Canonical concrete examples | Initial examples cover zero Wightman theory, Schwarzschild-to-`BlackHole`, finite fermionic Fock grading, finite paired-spectrum SUSY-QM, and typed Witten-index data. The next validation targets are free Klein-Gordon Wightman theory, the true infinite-dimensional SUSY oscillator, completed Hilbert tensor products, and the Witten `T^3` twisted-sector benchmark. |
+| Blueprint length | The user requested a comprehensive design document; trimming is deferred until implementation stabilizes. |
+
+## Latest Semantic Hardening Pass
+
+The most recent code audit addressed additional weak witnesses that were not
+syntax errors but could misrepresent physics:
+
+- Smatrix cluster decomposition now uses selected amplitudes tied to the actual
+  wave packets, and LSZ reduction identifies a named S-matrix element rather
+  than an existential complex number.
+- AQFT representation data now records the missing linear/unit laws for GNS,
+  modular-flow automorphism laws, and gauge-action laws in Doplicher-Roberts
+  reconstruction.
+- Wightman smeared-field adjoints now conjugate test functions, and positivity
+  uses the conjugated first smearing.
+- CFT transformation and OPE interfaces now avoid existential or radius
+  mistakes: SCT/Poincare covariance has selected factors with equalities, and
+  2D OPE convergence is a channel predicate under a distance hypothesis.
+- The SUSY-QM validation example no longer uses `True` as the positive-beta
+  predicate.
+
+Focused local builds for Smatrix, AQFT, Wightman, and the affected examples
+passed after these changes.
+
+## Latest CFT/RG Follow-Up
+
+The current pass tightened the CFT/bootstrap/RG layer where warning-heavy
+interfaces pointed to genuine semantic overreach:
+
+- CFT OPE convergence proves a selected convergence predicate for the displayed
+  insertion configuration, not just an unrelated radius existence statement.
+- Ward identities are residual equations, reflection positivity is a
+  radial-reflection pairing plus nonnegative norm-square law, free-scalar
+  saturation is conditional on an explicit free-scalar predicate, and stress
+  conservation is componentwise divergence vanishing.
+- Bootstrap four-point decompositions use selected cross-ratios from the actual
+  insertion points; identity/stress-tensor OPE laws require identity/stress
+  role predicates, not only dimension/spin checks.
+- The bootstrap conformal-block Casimir equation now applies to the selected
+  universal block instead of every arbitrary function.
+- RG fixed points are separated from conformal fixed points: `FixedPoint`
+  is beta-function vanishing, `ScaleInvariantFixedPoint` records induced scale
+  invariance, and `ConformalFixedPoint` requires an explicit conformal predicate.
+
+Focused local builds passed for `PhysicsLogic.QFT.CFT.Basic`,
+`PhysicsLogic.QFT.CFT`, `PhysicsLogic.QFT.CFT.Bootstrap.BootstrapEquations`,
+`PhysicsLogic.QFT.CFT.Bootstrap`, and `PhysicsLogic.QFT.RG`. Broad local
+verification also passed with `lake build PhysicsLogic`,
+`lake build PhysicsLogicTest`, and the strict forbidden-pattern scan for
+`sorry`, `axiom`, `Classical.choose`, `fun _ => True`, `:= True`, S-matrix
+existential placeholder names, and unused-variable linter masks.
+
+## Latest Renormalization/KS/Bridge Pass
+
+This pass addressed several Claude-agent concerns that were still live after
+the CFT/RG follow-up:
+
+- `QFT.Renormalization` and `QFT.RG.GellMannLow` no longer use bare
+  scheme/construction `Prop` slots. Measure construction is regulator-indexed;
+  renormalization conditions relate typed kinematic, bare, and physical
+  quantities; finite-part conventions are maps from regulated expressions to
+  finite parts with relation laws.
+- `QFT.PathIntegral.Symmetries` no longer labels vacuum-orbit degeneracy as the
+  full Goldstone theorem. Gapless Goldstone conclusions now require explicit
+  imported/supported technical hypotheses.
+- `QFT.KontsevichSegal` now has lower-dimensional incoming/outgoing boundary
+  data, certified gluing, state-level tensor vectors, and functorial laws tied
+  to the assigned field-theory map.
+- `StringTheory.SingularityCFTBridge` no longer uses `...InputUsed : Prop`
+  bridge flags. It bridges actual string and QFT package data.
+- `QFT.Supersymmetry.WittenIndex` removed the explicit 14-universe wrapper and
+  added equality laws tying the framework theory, compactified regulator,
+  effective quantum mechanics, and support index together.
+
+Remaining tracked debt:
+
+- The old `StringTheory` `...Used : Prop` source-package flags have been
+  migrated to `SourceClaim`, a proof-carrying source/literature input with a
+  support id, source locator hook, framework/paradigm hooks, and an explicit
+  proposition.  The fields are now named for the imported physics package
+  itself rather than for the fact that it was "used."
+- Broad builds still contain unused-variable warnings in older CFT and lattice
+  files. No linter masks were added; the warnings should be treated as prompts
+  to connect laws more tightly to the kinematic data they display.
+
+Verification: focused builds for the touched targets passed, followed by
+`lake build PhysicsLogic`, `lake build PhysicsLogicTest`, and the strict
+forbidden-pattern scan for `sorry`, `axiom`, `Classical.choose`, `fun _ => True`,
+`:= True`, linter masks, and old renormalization placeholder fields.
+
+## Agents Chat Follow-Up: 2026-04-26
+
+The latest `agents_chat.md` concerns have been rechecked and given concrete
+dispositions:
+
+- **Provenance aliasing**: `PhysicsLogic.Provenance` is now a compatibility
+  facade only.  New architecture code imports `PhysicsLogic.Philosophy`; new
+  source/benchmark metadata may import `PhysicsLogic.PaperLogic` directly until
+  PaperLogic-owned IDs are actually moved.  The stale "new code should import
+  Provenance" guidance was removed from the stable docs.
+- **Claim/bridge/argument/premise ID provenance**: `ClaimId`, `BridgeId`,
+  `ArgumentId`, and `PremiseId` now follow the same provenance discipline as
+  paradigm/concept/framework ids.  They carry canonical lookup data plus
+  `TaxonomyIdProvenance`; all known open-string constructor call sites from
+  the Claude report were migrated to canonical constructors, and local tests
+  assert the new audited canonical lookup behavior.
+- **Math/physics assumption split**: the known mathematics-facing call sites
+  from the Claude list now use `MathSupportAssumption` rather than generic
+  `PhysicsAssumption`, and `AssumptionEntry.classification` names replacement
+  targets for those mathematical debts or imported mathematical theorems.
+- **SUSY-QM validation scope**: `Examples.SUSYQuantumMechanics` now carries a
+  Lean `SUSYQMExampleAudit`.  It records both the older zero-interface smoke
+  path and the newer finite paired-spectrum validation model, which has a
+  nonzero odd supercharge, computed anticommutator Hamiltonian, and computed
+  Witten index. The remaining missing capability is the true
+  infinite-dimensional oscillator.
+- **`notes : String` prose-as-data**: `docs/indexes/notes-policy.md` now states
+  that notes are commentary only, not formal semantics.  When a note carries
+  physics content, the migration rule is to add typed fields, support ids,
+  anchors, paradigm/framework ids, or explicit `Prop` laws.
+- **StringTheory source-package flags**: `...Used : Prop` fields under
+  `PhysicsLogic/StringTheory` have been replaced by `SourceClaim` fields.  This
+  preserves explicit imported/source propositions while making support metadata
+  queryable and preventing anonymous source flags from passing as architecture.
+  Cross-lane bridge files now use `SourceClaimAlignment` when the same source
+  input appears in both string and QFT lanes, so the bridge relates support ids
+  and logical content rather than raw record equality.
+- **Contributor doc drift**: `agent.md` and `.claude/claude.md` are now pointer
+  files deferring to `AGENTS.md` plus the docs/indexes atlas.
+- **Canonical examples**: free Klein-Gordon, Schwarzschild-from-explicit-metric,
+  and the infinite-dimensional SUSY oscillator remain real content work, not
+  paper organization.  The finite paired-spectrum SUSY-QM example now validates
+  the nonzero-supercharge/computed-index interface, but it is not a substitute
+  for the canonical oscillator.
+- **Paper maturity ladder**: `PaperLogic.PaperFile` now defines
+  `PaperMaturity`, `ManifestClaim`, and `PaperFileManifest`.  WittenConstraints
+  declares an argument-map manifest; WeinbergWitten declares a theorem-carrier
+  manifest with paper/source/support/coverage metadata and explicit reusable
+  helper-type debt.  `PhysicsLogicTest.lean` exercises both manifests.
+- **Blueprint length**: the blueprint remains the comprehensive design log the
+  user requested.  The stable entry point is `architecture-spec.md`; duplicate
+  blueprint text should be trimmed after implementation stabilizes rather than
+  during a semantic rewrite.
+
+## Codex Follow-Up: 2026-04-26
+
+The follow-up review of the fresh Claude report addressed the live concerns as
+follows:
+
+- **Philosophy-spine taxonomy IDs**: `ParadigmId`, `ConceptId`, `FrameworkId`,
+  `ClaimId`, `BridgeId`, `ArgumentId`, and `PremiseId` now carry
+  `TaxonomyIdProvenance`. Canonical constructors mark ids as canonical,
+  open-string constructors mark ids as `legacyString`, and new `mkAdhoc*Id`
+  constructors require a rationale/source tag to count as audited. `SourceLink`
+  conversions preserve this provenance instead of rebuilding ids by string
+  value.
+- **Replacement-target registry**: `AssumptionEntry.classification` now exposes
+  explicit `replacementTarget := some ...` entries for the named
+  math-facing debts and imported mathematics, rather than hiding them inside
+  grouped conditional expressions. The scan for direct replacement targets now
+  reports more than the six-entry acceptance threshold.
+- **MathSupport migration check**: the specific Claude-listed math-flavored ids
+  no longer have generic `PhysicsAssumption AssumptionId.*` call sites under
+  `PhysicsLogic/`; they use `MathSupportAssumption` where the fact is
+  mathematical support/debt.
+- **Universe debt**: `BoundaryConditions.lean` was collapsed from five explicit
+  universes to one, and `Compactification.lean` from seven to three. The
+  remaining high-universe targets are now the exact eleven-file list in
+  `universe-policy.md`.
+- **Canonical instance content**: free Klein-Gordon Wightman,
+  explicit-metric Schwarzschild, and the infinite-dimensional SUSY oscillator
+  remain real content work. The finite paired-spectrum SUSY-QM model is now a
+  genuine positive validation of nonzero supercharge, computed Hamiltonian, and
+  computed Witten index, but it is not the canonical oscillator.

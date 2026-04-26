@@ -10,7 +10,6 @@ namespace PhysicsLogic.QFT.Smatrix
 
 open SpaceTime Complex
 
-set_option linter.unusedVariables false
 
 /-!
 # Haag-Ruelle Scattering Theory
@@ -51,6 +50,10 @@ structure MomentumSpaceWavePacket (m : InvariantMass) where
   amplitude_bound_nonneg : amplitude_bound_scale ≥ 0
   /-- Amplitude bound (Schwartz-like decay). -/
   amplitude_bound : ∀ p : Fin 3 → ℝ, ‖f p‖ ≤ amplitude_bound_scale
+  /-- Compact momentum support: outside the declared cutoff, the wave packet
+      vanishes. -/
+  support_within_cutoff : ∀ p : Fin 3 → ℝ,
+    f p ≠ 0 → ‖p‖ ≤ momentum_cutoff.value
   /-- Normalization bound (ensures L² integrability) -/
   norm_bound : ℝ
   norm_positive : norm_bound > 0
@@ -67,6 +70,9 @@ structure PositionSpaceSmearing where
   amplitude_bound_nonneg : amplitude_bound_scale ≥ 0
   /-- Amplitude bound. -/
   amplitude_bound : ∀ x : Fin 3 → ℝ, ‖g x‖ ≤ amplitude_bound_scale
+  /-- Compact spatial support for equal-time smearing. -/
+  support_within_radius : ∀ x : Fin 3 → ℝ,
+    g x ≠ 0 → ‖x‖ ≤ support_radius.value
 
 /- ============= HAAG-RUELLE THEORY DATA ============= -/
 
@@ -119,6 +125,9 @@ structure HaagRuelleData (H : Type*) [NormedAddCommGroup H] [Module ℂ H] where
   haagRuelleCreation : MomentumSpaceWavePacket mass → ℝ → (H → H)
   /-- Haag-Ruelle annihilation operator (adjoint of creation) -/
   haagRuelleAnnihilation : MomentumSpaceWavePacket mass → ℝ → (H → H)
+  /-- One-particle wave-packet pairing used in the asymptotic CCR. -/
+  wavePacketInnerProduct :
+    MomentumSpaceWavePacket mass → MomentumSpaceWavePacket mass → ℂ
 
   /- === Asymptotic limits (Haag-Ruelle theorem) === -/
 
@@ -146,17 +155,15 @@ structure HaagRuelleData (H : Type*) [NormedAddCommGroup H] [Module ℂ H] where
       This means asymptotic in-states form a Fock space of free particles! -/
   asymptotic_in_ccr : ∀ (f g : MomentumSpaceWavePacket mass)
     (a_in_f a_in_dag_g : H → H),
-    ∃ (inner_product : ℂ),
-      ∀ (ψ : H),
-        (a_in_f ∘ a_in_dag_g) ψ - (a_in_dag_g ∘ a_in_f) ψ =
-          inner_product • ψ
+    ∀ (ψ : H),
+      (a_in_f ∘ a_in_dag_g) ψ - (a_in_dag_g ∘ a_in_f) ψ =
+        wavePacketInnerProduct f g • ψ
   /-- Asymptotic out-operators satisfy CCR -/
   asymptotic_out_ccr : ∀ (f g : MomentumSpaceWavePacket mass)
     (a_out_f a_out_dag_g : H → H),
-    ∃ (inner_product : ℂ),
-      ∀ (ψ : H),
-        (a_out_f ∘ a_out_dag_g) ψ - (a_out_dag_g ∘ a_out_f) ψ =
-          inner_product • ψ
+    ∀ (ψ : H),
+      (a_out_f ∘ a_out_dag_g) ψ - (a_out_dag_g ∘ a_out_f) ψ =
+        wavePacketInnerProduct f g • ψ
 
   /- === Fock spaces and Møller operators === -/
 
@@ -195,19 +202,29 @@ structure HaagRuelleData (H : Type*) [NormedAddCommGroup H] [Module ℂ H] where
   smatrix_unitary : ∀ (ψ φ : InFock),
     inner_H (moller_wave_out (smatrix ψ)) (moller_wave_out (smatrix φ)) =
     inner_H (moller_wave_in ψ) (moller_wave_in φ)
+  /-- Amplitude for two separated scattering clusters. -/
+  separatedClusterAmplitude : ℕ → ℕ → LengthScale → ℂ
+  /-- Amplitude of the left cluster by itself. -/
+  leftClusterAmplitude : ℕ → ℂ
+  /-- Amplitude of the right cluster by itself. -/
+  rightClusterAmplitude : ℕ → ℂ
   /-- S-matrix cluster decomposition: factorizes for separated groups -/
   smatrix_cluster : ∀ (n k : ℕ) (_ : k < n),
     ∀ (ε : ℝ), ε > 0 →
       ∃ (R_min : LengthScale), R_min > 0 ∧
         ∀ (separation : LengthScale), separation > R_min →
-          ∃ (S_combined S_1 S_2 : ℂ), ‖S_combined - S_1 * S_2‖ < ε
+          ‖separatedClusterAmplitude k (n - k) separation -
+            leftClusterAmplitude k * rightClusterAmplitude (n - k)‖ < ε
 
   /- === Completeness and cluster property === -/
 
   /-- Cluster property: correlation functions factorize at large separations.
       This follows from Wightman cluster decomposition axiom. -/
   cluster_property : ∀ (n m : ℕ) (ε : ℝ), ε > 0 →
-    ∃ (R : LengthScale), R > 0
+    ∃ (R : LengthScale), R > 0 ∧
+      ∀ (separation : LengthScale), separation > R →
+        ‖separatedClusterAmplitude n m separation -
+          leftClusterAmplitude n * rightClusterAmplitude m‖ < ε
   /-- Asymptotic completeness: every state is scattering or bound.
 
       ℋ = Range(Ω₊) ⊕ ℋ_bound
@@ -232,12 +249,14 @@ theorem haag_ruelle_equals_lsz {H : Type*} [NormedAddCommGroup H] [Module ℂ H]
     (n k : ℕ)
     (p_in : Fin n → OnShellMomentum hr.mass)
     (p_out : Fin k → OnShellMomentum hr.mass)
+    (haagRuelleAmplitude lszAmplitude :
+      (Fin n → OnShellMomentum hr.mass) →
+        (Fin k → OnShellMomentum hr.mass) → ℂ)
     (h_phys :
       PhysicsLogic.PhysicsAssumption
         PhysicsLogic.AssumptionId.haagRuelleEqualsLsz
-        (∃ (S_haag_ruelle S_lsz : ℂ), S_haag_ruelle = S_lsz)) :
-  ∃ (S_haag_ruelle S_lsz : ℂ),
-    S_haag_ruelle = S_lsz := by
-  exact h_phys
+        (haagRuelleAmplitude p_in p_out = lszAmplitude p_in p_out)) :
+  haagRuelleAmplitude p_in p_out = lszAmplitude p_in p_out := by
+  exact h_phys.proof
 
 end PhysicsLogic.QFT.Smatrix

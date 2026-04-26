@@ -6,10 +6,157 @@ namespace PhysicsLogic.Units
 
 set_option autoImplicit false
 
+/-- Integer exponent vector for the base physical dimensions used by the
+library's lightweight dimensional-analysis layer. This is not a unit system:
+it records dimensions such as `M L^2 T^-1`, while a `UnitSystem` records a
+numerical calibration such as `c = 1` or SI values. -/
+structure PhysicalDimension where
+  massExp : ℤ
+  lengthExp : ℤ
+  timeExp : ℤ
+  chargeExp : ℤ
+  temperatureExp : ℤ
+deriving DecidableEq, Repr
+
+namespace PhysicalDimension
+
+instance : Zero PhysicalDimension :=
+  ⟨{ massExp := 0, lengthExp := 0, timeExp := 0, chargeExp := 0,
+      temperatureExp := 0 }⟩
+
+instance : Add PhysicalDimension :=
+  ⟨fun d₁ d₂ =>
+    { massExp := d₁.massExp + d₂.massExp
+      lengthExp := d₁.lengthExp + d₂.lengthExp
+      timeExp := d₁.timeExp + d₂.timeExp
+      chargeExp := d₁.chargeExp + d₂.chargeExp
+      temperatureExp := d₁.temperatureExp + d₂.temperatureExp }⟩
+
+instance : Neg PhysicalDimension :=
+  ⟨fun d =>
+    { massExp := -d.massExp
+      lengthExp := -d.lengthExp
+      timeExp := -d.timeExp
+      chargeExp := -d.chargeExp
+      temperatureExp := -d.temperatureExp }⟩
+
+instance : Sub PhysicalDimension :=
+  ⟨fun d₁ d₂ => d₁ + (-d₂)⟩
+
+def dimensionless : PhysicalDimension := 0
+def mass : PhysicalDimension :=
+  { massExp := 1, lengthExp := 0, timeExp := 0, chargeExp := 0,
+    temperatureExp := 0 }
+def length : PhysicalDimension :=
+  { massExp := 0, lengthExp := 1, timeExp := 0, chargeExp := 0,
+    temperatureExp := 0 }
+def time : PhysicalDimension :=
+  { massExp := 0, lengthExp := 0, timeExp := 1, chargeExp := 0,
+    temperatureExp := 0 }
+def charge : PhysicalDimension :=
+  { massExp := 0, lengthExp := 0, timeExp := 0, chargeExp := 1,
+    temperatureExp := 0 }
+def temperature : PhysicalDimension :=
+  { massExp := 0, lengthExp := 0, timeExp := 0, chargeExp := 0,
+    temperatureExp := 1 }
+def energy : PhysicalDimension :=
+  { massExp := 1, lengthExp := 2, timeExp := -2, chargeExp := 0,
+    temperatureExp := 0 }
+def momentum : PhysicalDimension :=
+  { massExp := 1, lengthExp := 1, timeExp := -1, chargeExp := 0,
+    temperatureExp := 0 }
+def action : PhysicalDimension := energy + time
+def speed : PhysicalDimension := length - time
+def area : PhysicalDimension := length + length
+def volume : PhysicalDimension := area + length
+def frequency : PhysicalDimension := -time
+def curvature : PhysicalDimension := -(length + length)
+def massSquared : PhysicalDimension := mass + mass
+def momentumSquared : PhysicalDimension := momentum + momentum
+def stringSlope : PhysicalDimension := area
+def tension : PhysicalDimension := action - volume
+def density : PhysicalDimension := energy - volume
+
+end PhysicalDimension
+
+/-- Dimension-tagged physical quantity. This is the preferred substrate for new
+interfaces. The older `Dimful` wrapper remains as a compatibility layer for
+files that have not yet been upgraded. -/
+structure Quantity (dimension : PhysicalDimension) where
+  value : ℝ
+deriving Inhabited
+
+namespace Quantity
+
+instance {dimension : PhysicalDimension} : CoeOut (Quantity dimension) ℝ :=
+  ⟨Quantity.value⟩
+
+instance {dimension : PhysicalDimension} : Zero (Quantity dimension) := ⟨⟨0⟩⟩
+instance {dimension : PhysicalDimension} : Neg (Quantity dimension) :=
+  ⟨fun q => ⟨-q.value⟩⟩
+instance {dimension : PhysicalDimension} : Add (Quantity dimension) :=
+  ⟨fun q₁ q₂ => ⟨q₁.value + q₂.value⟩⟩
+instance {dimension : PhysicalDimension} : Sub (Quantity dimension) :=
+  ⟨fun q₁ q₂ => ⟨q₁.value - q₂.value⟩⟩
+instance {dimension : PhysicalDimension} : LT (Quantity dimension) :=
+  ⟨fun q₁ q₂ => q₁.value < q₂.value⟩
+instance {dimension : PhysicalDimension} : LE (Quantity dimension) :=
+  ⟨fun q₁ q₂ => q₁.value ≤ q₂.value⟩
+
+def ofReal {dimension : PhysicalDimension} (value : ℝ) : Quantity dimension := ⟨value⟩
+
+def mul {d₁ d₂ : PhysicalDimension}
+    (q₁ : Quantity d₁) (q₂ : Quantity d₂) : Quantity (d₁ + d₂) :=
+  ⟨q₁.value * q₂.value⟩
+
+noncomputable def div {d₁ d₂ : PhysicalDimension}
+    (q₁ : Quantity d₁) (q₂ : Quantity d₂) : Quantity (d₁ - d₂) :=
+  ⟨q₁.value / q₂.value⟩
+
+def square {dimension : PhysicalDimension}
+    (q : Quantity dimension) : Quantity (dimension + dimension) :=
+  ⟨q.value ^ (2 : Nat)⟩
+
+@[simp] lemma value_zero {dimension : PhysicalDimension} :
+    (0 : Quantity dimension).value = 0 := rfl
+@[simp] lemma value_add {dimension : PhysicalDimension}
+    (q₁ q₂ : Quantity dimension) : (q₁ + q₂).value = q₁.value + q₂.value := rfl
+@[simp] lemma value_sub {dimension : PhysicalDimension}
+    (q₁ q₂ : Quantity dimension) : (q₁ - q₂).value = q₁.value - q₂.value := rfl
+@[simp] lemma value_mul {d₁ d₂ : PhysicalDimension}
+    (q₁ : Quantity d₁) (q₂ : Quantity d₂) :
+    (mul q₁ q₂).value = q₁.value * q₂.value := rfl
+@[simp] lemma value_div {d₁ d₂ : PhysicalDimension}
+    (q₁ : Quantity d₁) (q₂ : Quantity d₂) :
+    (div q₁ q₂).value = q₁.value / q₂.value := rfl
+
+end Quantity
+
+abbrev DimensionlessQuantity := Quantity PhysicalDimension.dimensionless
+abbrev TypedMassScale := Quantity PhysicalDimension.mass
+abbrev TypedMassSquaredScale := Quantity PhysicalDimension.massSquared
+abbrev TypedMomentumScale := Quantity PhysicalDimension.momentum
+abbrev TypedMomentumSquaredScale := Quantity PhysicalDimension.momentumSquared
+abbrev TypedEnergy := Quantity PhysicalDimension.energy
+abbrev TypedLengthScale := Quantity PhysicalDimension.length
+abbrev TypedTimeScale := Quantity PhysicalDimension.time
+abbrev TypedFrequencyScale := Quantity PhysicalDimension.frequency
+abbrev TypedActionScale := Quantity PhysicalDimension.action
+abbrev TypedSpeedScale := Quantity PhysicalDimension.speed
+abbrev TypedChargeScale := Quantity PhysicalDimension.charge
+abbrev TypedTemperatureScale := Quantity PhysicalDimension.temperature
+abbrev TypedAreaScale := Quantity PhysicalDimension.area
+abbrev TypedVolumeScale := Quantity PhysicalDimension.volume
+abbrev TypedStringSlope := Quantity PhysicalDimension.stringSlope
+abbrev TypedTensionScale := Quantity PhysicalDimension.tension
+abbrev TypedDensityScale := Quantity PhysicalDimension.density
+
 /-- Dimensionful scalar quantity.
 
 This is intentionally lightweight: it prevents direct `: ℝ` declarations for
-unit-bearing interfaces while still allowing arithmetic-heavy interface formulas. -/
+unit-bearing interfaces while still allowing arithmetic-heavy legacy formulas.
+New framework code should prefer `Quantity dimension` when dimensional
+compatibility is part of the logical content. -/
 structure Dimful where
   value : ℝ
 deriving Inhabited
@@ -161,6 +308,27 @@ def PositiveBranchInvariantMassShell
 end PhysicsLogic.Units
 
 namespace PhysicsLogic
+
+abbrev PhysicalDimension := Units.PhysicalDimension
+abbrev Quantity := Units.Quantity
+abbrev DimensionlessQuantity := Units.DimensionlessQuantity
+abbrev TypedMassScale := Units.TypedMassScale
+abbrev TypedMassSquaredScale := Units.TypedMassSquaredScale
+abbrev TypedMomentumScale := Units.TypedMomentumScale
+abbrev TypedMomentumSquaredScale := Units.TypedMomentumSquaredScale
+abbrev TypedEnergy := Units.TypedEnergy
+abbrev TypedLengthScale := Units.TypedLengthScale
+abbrev TypedTimeScale := Units.TypedTimeScale
+abbrev TypedFrequencyScale := Units.TypedFrequencyScale
+abbrev TypedActionScale := Units.TypedActionScale
+abbrev TypedSpeedScale := Units.TypedSpeedScale
+abbrev TypedChargeScale := Units.TypedChargeScale
+abbrev TypedTemperatureScale := Units.TypedTemperatureScale
+abbrev TypedAreaScale := Units.TypedAreaScale
+abbrev TypedVolumeScale := Units.TypedVolumeScale
+abbrev TypedStringSlope := Units.TypedStringSlope
+abbrev TypedTensionScale := Units.TypedTensionScale
+abbrev TypedDensityScale := Units.TypedDensityScale
 
 abbrev Dimful := Units.Dimful
 abbrev Dimless := Units.Dimless

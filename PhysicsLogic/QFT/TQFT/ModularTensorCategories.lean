@@ -9,7 +9,6 @@ import Mathlib.Data.Matrix.Basic
 
 namespace PhysicsLogic.QFT.TQFT
 
-set_option linter.unusedVariables false
 
 /- ============= MODULAR TENSOR CATEGORIES ============= -/
 
@@ -217,9 +216,11 @@ structure MTCData (md : StandaloneManifoldData) (cs : ChernSimonsData md) where
 
   /- === Relationship to Chern-Simons === -/
 
+  /-- Modular tensor category associated to SU(2) at level `k`. -/
+  su2LevelMTC : (k : ℕ) → k ≥ 1 → ModularTensorCategory
   /-- SU(2) at level k gives MTC with rank k+1 -/
-  su2_level_k_rank : ∀ (k : ℕ) (_ : k ≥ 1),
-    ∃ (MTC : ModularTensorCategory), mtcRank MTC = k + 1
+  su2_level_k_rank : ∀ (k : ℕ) (hk : k ≥ 1),
+    mtcRank (su2LevelMTC k hk) = k + 1
   /-- The MTC from SU(2)_k reproduces Witten's Chern-Simons theory -/
   su2_chernsimons_equivalence : ∀ (k : ℕ) (_ : k ≥ 1)
     (MTC : ModularTensorCategory) (_ : mtcRank MTC = k + 1),

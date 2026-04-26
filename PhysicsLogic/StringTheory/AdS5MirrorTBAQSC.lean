@@ -11,9 +11,7 @@ namespace PhysicsLogic.StringTheory
 open scoped BigOperators
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
-abbrev AdS5MirrorClaim := Prop
 
 /-- Double-Wick map data relating physical and mirror magnon kinematics. -/
 structure MirrorDoubleWickData where
@@ -35,7 +33,7 @@ theorem mirror_double_wick_map_package
       AssumptionId.stringAdS5MirrorDoubleWickMap
       (MirrorDoubleWickMapPackage data)) :
     MirrorDoubleWickMapPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Mirror-magnon dispersion data. -/
 structure MirrorMagnonDispersionData where
@@ -57,7 +55,7 @@ theorem mirror_magnon_dispersion_package
       AssumptionId.stringAdS5MirrorMagnonDispersion
       (MirrorMagnonDispersionPackage data)) :
     MirrorMagnonDispersionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- One-species TBA data. -/
 structure OneSpeciesMirrorTBAData where
@@ -83,7 +81,7 @@ theorem one_species_mirror_tba_package
       AssumptionId.stringAdS5MirrorSingleSpeciesTba
       (OneSpeciesMirrorTBAPackage data)) :
     OneSpeciesMirrorTBAPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Excited-state TBA data with defect rapidities. -/
 structure MirrorExcitedStateTBAData where
@@ -112,7 +110,7 @@ theorem mirror_excited_state_quantization_package
       AssumptionId.stringAdS5MirrorExcitedStateQuantization
       (MirrorExcitedStateQuantizationPackage data)) :
     MirrorExcitedStateQuantizationPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Generic mirror Bethe-Yang factorization data. -/
 structure MirrorBetheYangFactorizationData (Excitation : Type*) where
@@ -139,15 +137,15 @@ theorem mirror_bethe_yang_factorization_package
       AssumptionId.stringAdS5MirrorBetheYangSystem
       (MirrorBetheYangFactorizationPackage data)) :
     MirrorBetheYangFactorizationPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Mirror Bethe-string classification data. -/
 structure MirrorBetheStringData where
   interpolatingCoupling : DimensionlessCoupling
   zhukovsky : ComplexSpectralParameter → ComplexSpectralParameter
-  hasLevelIQParticleFamily : AdS5MirrorClaim
-  hasLevelIIYParticleAndYwStringFamilies : AdS5MirrorClaim
-  hasLevelIIIWStringFamily : AdS5MirrorClaim
+  hasLevelIQParticleFamily : Prop
+  hasLevelIIYParticleAndYwStringFamilies : Prop
+  hasLevelIIIWStringFamily : Prop
 
 /-- Mirror Bethe-string package:
 branch-cut Zhukovsky relation and level-I/II/III string-family tags. -/
@@ -166,7 +164,7 @@ theorem mirror_bethe_string_package
       AssumptionId.stringAdS5MirrorBetheStrings
       (MirrorBetheStringPackage data)) :
     MirrorBetheStringPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Multi-species mirror-TBA data. -/
 structure MirrorMultiSpeciesTBAData (Species : Type*) where
@@ -194,7 +192,7 @@ theorem mirror_multi_species_tba_package
       AssumptionId.stringAdS5MirrorTbaEquationSystem
       (MirrorMultiSpeciesTBAPackage data)) :
     MirrorMultiSpeciesTBAPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Y-system/Hirota data on a T-hook-like index set. -/
 structure MirrorYSystemData where
@@ -226,7 +224,7 @@ theorem mirror_y_system_package
       AssumptionId.stringAdS5MirrorYSystemHirota
       (MirrorYSystemPackage data)) :
     MirrorYSystemPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Finite-volume mirror-energy data for excited states. -/
 structure FiniteVolumeMirrorEnergyData where
@@ -250,7 +248,7 @@ theorem finite_volume_mirror_energy_package
       AssumptionId.stringAdS5MirrorFiniteVolumeEnergy
       (FiniteVolumeMirrorEnergyPackage data)) :
     FiniteVolumeMirrorEnergyPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Konishi wrapping-correction data in the mirror-TBA framework. -/
 structure KonishiWrappingData where
@@ -272,7 +270,7 @@ theorem konishi_wrapping_correction_package
       AssumptionId.stringAdS5MirrorKonishiWrapping
       (KonishiWrappingCorrectionPackage data)) :
     KonishiWrappingCorrectionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 private def idx1 : Fin 4 := ⟨0, by decide⟩
 private def idx2 : Fin 4 := ⟨1, by decide⟩
@@ -310,7 +308,7 @@ theorem quantum_spectral_curve_pmu_package
       AssumptionId.stringAdS5MirrorQuantumSpectralCurvePMu
       (QuantumSpectralCurvePMuPackage data)) :
     QuantumSpectralCurvePMuPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Large-`u` asymptotic data for the `Pmu` system. -/
 structure PMuAsymptoticData where
@@ -360,7 +358,7 @@ theorem p_mu_asymptotic_package
       AssumptionId.stringAdS5MirrorPMuAsymptotics
       (PMuAsymptoticPackage data)) :
     PMuAsymptoticPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Weak-coupling Baxter-reduction data for the `Pmu` system. -/
 structure WeakCouplingBaxterData where
@@ -390,7 +388,7 @@ theorem weak_coupling_baxter_package
       AssumptionId.stringAdS5MirrorWeakCouplingBaxter
       (WeakCouplingBaxterPackage data)) :
     WeakCouplingBaxterPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Small-spin expansion data for solving the `Pmu` system. -/
 structure SmallSpinExpansionData where
@@ -424,6 +422,6 @@ theorem small_spin_expansion_package
       AssumptionId.stringAdS5MirrorSmallSpinExpansion
       (SmallSpinExpansionPackage data)) :
     SmallSpinExpansionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.StringTheory

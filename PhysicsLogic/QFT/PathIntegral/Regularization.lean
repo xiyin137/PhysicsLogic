@@ -5,15 +5,19 @@
 -- Regularization introduces a UV cutoff to make it finite:
 --   Z(Λ) = ∫_{|k|<Λ} Dφ e^{iS[φ]}
 --
--- Renormalization tunes the bare parameters as Λ → ∞ to obtain
--- finite physical predictions (when possible).
+-- Renormalization defines physical parameters and operators relative to
+-- regularized bare data. Terms often called "counterterms" are represented as
+-- terms in the bare action, not as separate additions to an already-defined
+-- action.
 import PhysicsLogic.QFT.PathIntegral.PathIntegrals
+import PhysicsLogic.PaperLogic.Support
 import PhysicsLogic.Units
 import Mathlib.Data.Complex.Basic
 
 namespace PhysicsLogic.QFT.PathIntegral
 
-set_option linter.unusedVariables false
+open PhysicsLogic.PaperLogic
+
 
 /- ============= REGULARIZATION SCHEMES ============= -/
 
@@ -35,6 +39,8 @@ structure RegularizationScheme (F : Type*) where
   regularized_integral : UVCutoff → FieldMeasure F
   /-- The regularized action -/
   regularized_action : UVCutoff → ActionFunctional F
+  /-- Support for the construction of the regularized measure/action pair. -/
+  regularizationSupport : SupportId
 
 /-- Lattice regularization: replace spacetime continuum by a discrete lattice.
     Field configurations become functions on lattice sites.
@@ -71,7 +77,7 @@ structure ContinuumLimitData (F : Type*) where
   fixed_point_couplings : List ScalingDimension
   /-- The couplings converge to the fixed point as lattice spacing → 0:
       for each coupling component i, |g_i(a) - g_i*| → 0 as a → 0 -/
-  approaches_fixed_point : ∀ (i : ℕ) (hi : i < fixed_point_couplings.length)
+  approaches_fixed_point : ∀ (i : ℕ) (_hi : i < fixed_point_couplings.length)
       (ε : ScalingDimension),
     ε > 0 → ∃ a₀ > 0,
     ∀ (a : LatticeRegularization), a.spacing < a₀ →
@@ -94,31 +100,78 @@ structure DimensionalRegularizationData (F : Type*) where
 structure PauliVillarsRegularization where
   /-- Regulator masses (heavy auxiliary fields) -/
   regulator_masses : List PhysicsLogic.Units.MassScale
+  /-- At least one regulator field is supplied. -/
+  regulator_masses_nonempty : regulator_masses ≠ []
   /-- Signs of the regulator fields (alternating to cancel divergences) -/
   signs : List ℤ
+  /-- One sign per regulator field. -/
+  signs_match_masses : signs.length = regulator_masses.length
   /-- Signs are ±1 -/
   sign_constraint : ∀ i : Fin signs.length, signs[i] = 1 ∨ signs[i] = -1
 
 /- ============= RENORMALIZATION ============= -/
 
-/-- Counterterm structure: to cancel divergences, add counterterms to the action.
-    S_renormalized = S_bare + δS where δS cancels UV divergences.
+inductive BareActionTermRole where
+  | kinetic
+  | interaction
+  | source
+  | gaugeFixing
+  | ghost
+  | regulator
+deriving DecidableEq, Repr
 
-    The key insight of renormalizability: only finitely many counterterms
-    (corresponding to relevant and marginal operators) are needed. -/
-structure CountertermData (F : Type*) where
-  /-- Bare action at cutoff Λ (running bare couplings). -/
+/-- A term in the bare action used with a regulator. "Counterterm" is a role
+    that a bare-action term may play only relative to a renormalization
+    prescription; it is therefore recorded by `BareActionPresentation.countertermTerms`,
+    not as an intrinsic ontology of the term itself. -/
+structure BareActionTermData (F : Type*) where
+  id : String
+  role : BareActionTermRole
+  termAction : UVCutoff -> ActionFunctional F
+  support : SupportId
+  notes : String := ""
+
+/-- Bare action presentation for a regularized path integral. The bare action
+    includes every term used in the regularized definition, including terms
+    whose role is called `counterterm`. -/
+structure BareActionPresentation (F : Type*) where
+  terms : List (BareActionTermData F)
+  termsNonempty : terms ≠ []
   bare_action : UVCutoff → ActionFunctional F
-  /-- Counterterms (divergent parts to be subtracted) -/
-  counterterms : UVCutoff → ActionFunctional F
-  /-- Renormalized action extracted at cutoff Λ. -/
-  renormalized_action : UVCutoff → ActionFunctional F
-  /-- Renormalized = bare + counterterms at fixed cutoff. -/
-  renormalization_relation : ∀ (φ : F) (Λ : UVCutoff),
-    (renormalized_action Λ).eval φ = (bare_action Λ).eval φ + (counterterms Λ).eval φ
-  /-- Physical renormalized action is cutoff independent along the chosen scheme. -/
-  renormalized_cutoff_independent : ∀ (φ : F) (Λ₁ Λ₂ : UVCutoff),
-    (renormalized_action Λ₁).eval φ = (renormalized_action Λ₂).eval φ
+  countertermTerms : List (BareActionTermData F)
+  countertermTermsAreTerms :
+    ∀ term, term ∈ countertermTerms -> term ∈ terms
+  support : SupportId
+  notes : String := ""
+
+structure PhysicalParameterDefinition (BareParameter PhysicalParameter : Type*) where
+  bareParameterAtCutoff : UVCutoff -> BareParameter
+  physicalParameter : PhysicalParameter
+  relation : UVCutoff -> BareParameter -> PhysicalParameter -> Prop
+  prescriptionSupport : SupportId
+  notes : String := ""
+
+structure PhysicalOperatorDefinition (F BareOperator PhysicalOperator : Type*) where
+  bareInsertion : BareOperator -> F -> ComplexAmplitude
+  physicalOperator : PhysicalOperator
+  relationToBareInsertion : BareOperator -> PhysicalOperator -> Prop
+  normalizationSupport : SupportId
+  notes : String := ""
+
+/-- Regularized path-integral presentation plus the prescriptions that define
+    physical parameters and operators from bare data. -/
+structure RenormalizedPathIntegralPresentation
+    (F BareParameter PhysicalParameter BareOperator PhysicalOperator : Type*) where
+  regularization : RegularizationScheme F
+  bareAction : BareActionPresentation F
+  parameterDefinitions :
+    List (PhysicalParameterDefinition BareParameter PhysicalParameter)
+  operatorDefinitions :
+    List (PhysicalOperatorDefinition F BareOperator PhysicalOperator)
+  renormalizationContentNonempty :
+    parameterDefinitions ≠ [] ∨ operatorDefinitions ≠ []
+  schemeSupport : SupportId
+  notes : String := ""
 
 /- ============= MEASURE THEORY FOR PATH INTEGRALS ============= -/
 

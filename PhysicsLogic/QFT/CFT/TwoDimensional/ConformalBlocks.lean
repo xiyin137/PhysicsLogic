@@ -7,7 +7,6 @@ namespace PhysicsLogic.QFT.CFT.TwoDimensional
 
 open CFT Complex
 
-set_option linter.unusedVariables false
 
 /- ============= CONFORMAL BLOCKS ============= -/
 
@@ -31,7 +30,7 @@ structure FourPointBlockTerm where
 structure ConformalBlock2DTheory where
   /-- Conformal blocks are holomorphic: differentiable at z ∈ ℂ \ {0,1} -/
   conformal_block_holomorphic : ∀ (block : ConformalBlock2D)
-    (z : ℂ) (hz : z ≠ 0 ∧ z ≠ 1),
+    (z : ℂ) (_hz : z ≠ 0 ∧ z ≠ 1),
     DifferentiableAt ℂ block.eval z
   /-- Explicit four-point block-expansion terms:
       each term stores left/right OPE coefficients and holomorphic/antiholomorphic
@@ -124,7 +123,7 @@ structure ConformalBlockODETheory where
     (kac_theory : KacDeterminantTheory)
     (block : ConformalBlock2D)
     (level : ℕ)
-    (h_null : kac_theory.kacDeterminant block.central_charge block.internal_weight level = 0),
+    (_h_null : kac_theory.kacDeterminant block.central_charge block.internal_weight level = 0),
     bpzDifferentialOrder kac_theory block level = level
 
 /- ============= RECURSION RELATIONS ============= -/

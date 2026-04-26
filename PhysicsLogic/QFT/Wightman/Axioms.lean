@@ -31,12 +31,44 @@ def spacelikeSeparated {d : ℕ} [NeZero d] (R₁ R₂ : Set (Fin d → ℝ)) : 
 structure TestFunctionSupportOps (d : ℕ) where
   /-- Test function support is contained in a region -/
   testFunctionSupport : SchwartzFunction d → Set (Fin d → ℝ)
+  /-- The support operation is compatible with the nonzero locus of the test function. -/
+  support_contains_nonzero : ∀ (f : SchwartzFunction d) (x : Fin d → ℝ),
+    f.eval x ≠ 0 → x ∈ testFunctionSupport f
 
 /-- Shared dimension-generic Poincaré transformation alias. -/
 abbrev PoincareTransformGen := SpaceTime.PoincareTransformGen
 
 /-- Shared proper-orthochronous Lorentz marker alias. -/
 abbrev RestrictedLorentzTransformGen := SpaceTime.RestrictedLorentzTransformGen
+
+/-- Transformations of Schwartz test functions induced by spacetime symmetries.
+The output is again a Mathlib-backed `SchwartzFunction`; the pointwise formula
+records the pullback representative used by covariance statements. -/
+structure TestFunctionTransformOps (d : ℕ) [NeZero d] where
+  /-- Pull back a test function along the affine Poincare action. -/
+  poincarePullback :
+    LorentzTransformGen d → (Fin d → ℝ) → SchwartzFunction d → SchwartzFunction d
+  /-- Pointwise pullback formula for the chosen representative. -/
+  poincarePullback_eval : ∀ (Lambda : LorentzTransformGen d)
+    (a : Fin d → ℝ) (f : SchwartzFunction d) (x : Fin d → ℝ),
+    (poincarePullback Lambda a f).eval x =
+      f.eval (fun μ => ∑ ν, Lambda.matrix μ ν * x ν + a μ)
+
+/-- Distribution-level W1 covariance.  This is the preferred Wightman
+covariance interface because Wightman objects are tempered distributions, not
+ordinary point-valued functions. -/
+structure SmearedRelativisticCovariance
+    (H : Type _) [QuantumStateSpace H] (d : ℕ) [NeZero d]
+    (wft : WightmanFunctionTheory H d)
+    (transformOps : TestFunctionTransformOps d) where
+  /-- Wightman distributions are invariant under Poincare pullback of every
+  Schwartz test-function argument. -/
+  relativistic_covariance : ∀ (phi : FieldDistribution H d)
+    (Lambda : LorentzTransformGen d) (a : Fin d → ℝ),
+    ∀ (n : ℕ) (testFunctions : Fin n → SchwartzFunction d),
+      wft.wightmanFunctional phi n
+        (fun i => transformOps.poincarePullback Lambda a (testFunctions i)) =
+      wft.wightmanFunctional phi n testFunctions
 
 /-- Wightman Axiom W1: Relativistic covariance (Poincaré invariance).
     The Wightman functions are Poincaré invariant:
@@ -51,8 +83,8 @@ structure RelativisticCovariance (H : Type _) [QuantumStateSpace H] (d : ℕ) [N
   relativistic_covariance : ∀ (phi : FieldDistribution H d)
     (Lambda : LorentzTransformGen d) (a : Fin d → ℝ),
     ∀ (n : ℕ) (points : Fin n → (Fin d → ℝ)),
-      wft.wightmanFunction phi n (fun i μ => ∑ ν, Lambda.matrix μ ν * points i ν + a μ) =
-      wft.wightmanFunction phi n points
+      wft.pointwiseBoundaryValue phi n (fun i μ => ∑ ν, Lambda.matrix μ ν * points i ν + a μ) =
+      wft.pointwiseBoundaryValue phi n points
 
 /-- Covariance phrased on bundled Poincaré elements `(Λ,a)`. -/
 theorem RelativisticCovariance.poincare_covariance
@@ -63,16 +95,16 @@ theorem RelativisticCovariance.poincare_covariance
     (g : PoincareTransformGen d)
     (n : ℕ)
     (points : Fin n → (Fin d → ℝ)) :
-    wft.wightmanFunction phi n (fun i => g.apply (points i)) =
-    wft.wightmanFunction phi n points := by
+    wft.pointwiseBoundaryValue phi n (fun i => g.apply (points i)) =
+    wft.pointwiseBoundaryValue phi n points := by
   have h_cov_raw :
-      wft.wightmanFunction phi n
+      wft.pointwiseBoundaryValue phi n
         (fun i μ => ∑ ν, g.lorentz.matrix μ ν * points i ν + g.translation μ) =
-      wft.wightmanFunction phi n points :=
+      wft.pointwiseBoundaryValue phi n points :=
     h_cov.relativistic_covariance phi g.lorentz g.translation n points
   have h_rewrite :
-      wft.wightmanFunction phi n (fun i => g.apply (points i)) =
-      wft.wightmanFunction phi n
+      wft.pointwiseBoundaryValue phi n (fun i => g.apply (points i)) =
+      wft.pointwiseBoundaryValue phi n
         (fun i μ => ∑ ν, g.lorentz.matrix μ ν * points i ν + g.translation μ) := by
     rfl
   exact h_rewrite.trans h_cov_raw
@@ -87,12 +119,12 @@ theorem RelativisticCovariance.translation_covariance
     (a : Fin d → ℝ)
     (n : ℕ)
     (points : Fin n → (Fin d → ℝ)) :
-    wft.wightmanFunction phi n (fun i μ => points i μ + a μ) =
-    wft.wightmanFunction phi n points := by
+    wft.pointwiseBoundaryValue phi n (fun i μ => points i μ + a μ) =
+    wft.pointwiseBoundaryValue phi n points := by
   have h_raw :
-      wft.wightmanFunction phi n
+      wft.pointwiseBoundaryValue phi n
         (fun i μ => ∑ ν, (LorentzTransformGen.id d).matrix μ ν * points i ν + a μ) =
-      wft.wightmanFunction phi n points :=
+      wft.pointwiseBoundaryValue phi n points :=
     h_cov.relativistic_covariance phi (LorentzTransformGen.id d) a n points
   simpa [LorentzTransformGen.id] using h_raw
 
@@ -106,8 +138,8 @@ theorem RelativisticCovariance.lorentz_covariance_zero_translation
     (Lambda : LorentzTransformGen d)
     (n : ℕ)
     (points : Fin n → (Fin d → ℝ)) :
-    wft.wightmanFunction phi n (fun i μ => ∑ ν, Lambda.matrix μ ν * points i ν) =
-    wft.wightmanFunction phi n points := by
+    wft.pointwiseBoundaryValue phi n (fun i μ => ∑ ν, Lambda.matrix μ ν * points i ν) =
+    wft.pointwiseBoundaryValue phi n points := by
   simpa using h_cov.relativistic_covariance phi Lambda (fun _ => 0) n points
 
 /-- W1 covariance restricted to proper-orthochronous Lorentz transformations.
@@ -118,9 +150,9 @@ structure RestrictedRelativisticCovariance
   relativistic_covariance : ∀ (phi : FieldDistribution H d)
     (Lambda : RestrictedLorentzTransformGen d) (a : Fin d → ℝ),
     ∀ (n : ℕ) (points : Fin n → (Fin d → ℝ)),
-      wft.wightmanFunction phi n
+      wft.pointwiseBoundaryValue phi n
         (fun i μ => ∑ ν, Lambda.toLorentz.matrix μ ν * points i ν + a μ) =
-      wft.wightmanFunction phi n points
+      wft.pointwiseBoundaryValue phi n points
 
 /-- Full Lorentz covariance implies the restricted proper-orthochronous version. -/
 def restricted_relativistic_covariance_of_relativistic_covariance
@@ -147,8 +179,8 @@ structure LocalFieldPoincareCovariance
   covariance : ∀ (phi : FieldDistribution H d)
     (Lambda : LorentzTransformGen d) (a : Fin d → ℝ),
     ∀ (n : ℕ) (points : Fin n → (Fin d → ℝ)),
-      wft.wightmanFunction phi n (fun i => poincarePointAction Lambda a (points i)) =
-      wft.wightmanFunction phi n points
+      wft.pointwiseBoundaryValue phi n (fun i => poincarePointAction Lambda a (points i)) =
+      wft.pointwiseBoundaryValue phi n points
 
 /-- Repackage local-field covariance on bundled Poincaré elements `(Λ,a)`. -/
 theorem LocalFieldPoincareCovariance.poincare_covariance
@@ -159,9 +191,9 @@ theorem LocalFieldPoincareCovariance.poincare_covariance
     (g : PoincareTransformGen d)
     (n : ℕ)
     (points : Fin n → (Fin d → ℝ)) :
-    wft.wightmanFunction phi n
+    wft.pointwiseBoundaryValue phi n
       (fun i => h_cov.poincarePointAction g.lorentz g.translation (points i)) =
-    wft.wightmanFunction phi n points := by
+    wft.pointwiseBoundaryValue phi n points := by
   exact h_cov.covariance phi g.lorentz g.translation n points
 
 /-- Build the Appendix-D local-field Poincaré-covariance interface from the
@@ -208,14 +240,19 @@ structure Locality (H : Type _) [QuantumStateSpace H] (d : ℕ) [NeZero d]
   domain : Set H
   /-- Domain is nonempty -/
   domain_nonempty : domain.Nonempty
+  /-- The common locality domain is dense. -/
+  domain_dense : closure domain = Set.univ
+  /-- The common locality domain is closed under complex-linear combinations. -/
+  domain_smul_add :
+    ∀ (a : ℂ) (ψ χ : H), ψ ∈ domain -> χ ∈ domain -> a • ψ + χ ∈ domain
   /-- Fields at spacelike separation commute on the domain -/
-  locality : ∀ (phi psi : SmearedFieldOperator H d)
+  locality : ∀ (phi psi : FieldDistribution H d)
     (f g : SchwartzFunction d)
     (_h_spacelike : spacelikeSeparated (supportOps.testFunctionSupport f)
                                       (supportOps.testFunctionSupport g))
     (state : H) (_h_domain : state ∈ domain),
-    (ops.smear phi f).apply ((ops.smear psi g).apply state) =
-    (ops.smear psi g).apply ((ops.smear phi f).apply state)
+    (phi.toSmeared f).apply ((psi.toSmeared g).apply state) =
+    (psi.toSmeared g).apply ((phi.toSmeared f).apply state)
 
 /-- Appendix-D microcausality commutator interface:
 spacelike-separated smeared fields commute on a specified dense domain. -/
@@ -224,13 +261,16 @@ structure MicrocausalityCommutator
     (ops : FieldOperatorOps H d) (supportOps : TestFunctionSupportOps d) where
   domain : Set H
   domain_nonempty : domain.Nonempty
-  commutator_vanishes : ∀ (phi psi : SmearedFieldOperator H d)
+  domain_dense : closure domain = Set.univ
+  domain_smul_add :
+    ∀ (a : ℂ) (ψ χ : H), ψ ∈ domain -> χ ∈ domain -> a • ψ + χ ∈ domain
+  commutator_vanishes : ∀ (phi psi : FieldDistribution H d)
     (f g : SchwartzFunction d)
     (_h_spacelike : spacelikeSeparated (supportOps.testFunctionSupport f)
                                       (supportOps.testFunctionSupport g))
     (state : H) (_h_domain : state ∈ domain),
-    (ops.smear phi f).apply ((ops.smear psi g).apply state) =
-    (ops.smear psi g).apply ((ops.smear phi f).apply state)
+    (phi.toSmeared f).apply ((psi.toSmeared g).apply state) =
+    (psi.toSmeared g).apply ((phi.toSmeared f).apply state)
 
 /-- Build the Appendix-D microcausality commutator interface from the core
 locality axiom. -/
@@ -242,6 +282,8 @@ def microcausality_commutator_of_locality
   exact
     { domain := h_loc.domain
       domain_nonempty := h_loc.domain_nonempty
+      domain_dense := h_loc.domain_dense
+      domain_smul_add := h_loc.domain_smul_add
       commutator_vanishes := h_loc.locality }
 
 /-- Structure for applying fields to vacuum -/
@@ -250,7 +292,7 @@ structure VacuumFieldOps (H : Type _) [QuantumStateSpace H] (d : ℕ) where
   vacuum : H
   /-- Apply a sequence of smeared field operators to the vacuum:
       φ(f₁) φ(f₂) ... φ(fₙ) |0⟩ -/
-  applyFieldsToVacuum : SmearedFieldOperator H d → (n : ℕ) → (Fin n → SchwartzFunction d) → H
+  applyFieldsToVacuum : FieldDistribution H d → (n : ℕ) → (Fin n → SchwartzFunction d) → H
 
 /-- Wightman Axiom W4: Vacuum properties.
     - There is a unitary representation of the Poincaré group
@@ -285,7 +327,7 @@ structure VacuumPropertiesAxiom (H : Type _) [QuantumStateSpace H] (d : ℕ) [Ne
     ∃ (c : ℂ), ψ = c • vfo.vacuum
   /-- Cyclicity: there exists a field whose polynomial algebra on vacuum is dense in H.
       The span of {φ(f₁)...φ(fₙ)|0⟩ : n ∈ ℕ, fᵢ ∈ S(ℝᵈ)} is dense in H. -/
-  vacuum_cyclicity : ∃ (phi : SmearedFieldOperator H d),
+  vacuum_cyclicity : ∃ (phi : FieldDistribution H d),
     ∀ (state : H) (ε : ℝ), ε > 0 →
     ∃ (n : ℕ) (test_funcs : Fin n → SchwartzFunction d),
       ‖state - vfo.applyFieldsToVacuum phi n test_funcs‖ < ε
@@ -298,12 +340,16 @@ structure WightmanQFT (H : Type _) [QuantumStateSpace H] (d : ℕ) [NeZero d] wh
   ops : FieldOperatorOps H d
   /-- Test function support operations -/
   supportOps : TestFunctionSupportOps d
+  /-- Test function transformations induced by spacetime symmetries. -/
+  transformOps : TestFunctionTransformOps d
   /-- Vacuum field operations -/
   vacuumFieldOps : VacuumFieldOps H d
   /-- Distribution to smeared operations -/
   distOps : DistributionToSmearedOps H d
   /-- W1: Relativistic covariance -/
   covariance : RelativisticCovariance H d wft
+  /-- W1 at the distributional/smeared level. -/
+  smearedCovariance : SmearedRelativisticCovariance H d wft transformOps
   /-- W2: Spectrum condition -/
   spectrum : SpectrumCondition H d
   /-- W3: Locality -/
@@ -311,7 +357,7 @@ structure WightmanQFT (H : Type _) [QuantumStateSpace H] (d : ℕ) [NeZero d] wh
   /-- W4: Vacuum properties (includes Poincaré representation) -/
   vacuumProps : VacuumPropertiesAxiom H d vacuumFieldOps
   /-- Wightman positivity -/
-  positivity : WightmanPositivity H d wft
+  positivity : WightmanPositivity H d wft ops.testOps
   /-- Cluster decomposition -/
   cluster : ClusterDecomposition H d wft
 
@@ -323,7 +369,7 @@ structure WightmanQFT (H : Type _) [QuantumStateSpace H] (d : ℕ) [NeZero d] wh
     This is a THEOREM (provable from W1-W4), not an axiom itself. -/
 theorem reeh_schlieder {H : Type _} [QuantumStateSpace H] {d : ℕ} [NeZero d]
   (qft : WightmanQFT H d)
-  (phi : SmearedFieldOperator H d)
+  (phi : FieldDistribution H d)
   (O : Set (Fin d → ℝ))
   (_h_bounded : ∃ R : ℝ, ∀ x ∈ O, ‖x‖ < R)
   (_h_nonempty : O.Nonempty)
@@ -336,7 +382,7 @@ theorem reeh_schlieder {H : Type _} [QuantumStateSpace H] {d : ℕ} [NeZero d]
     ∃ (n : ℕ) (test_funcs : Fin n → SchwartzFunction d),
       (∀ i, qft.supportOps.testFunctionSupport (test_funcs i) ⊆ O) ∧
       ‖state - qft.vacuumFieldOps.applyFieldsToVacuum phi n test_funcs‖ < ε := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Temperedness: Wightman functions are tempered distributions.
     They satisfy polynomial growth bounds: |W_n(x)| ≤ C(1 + |x|)^N.
@@ -351,10 +397,10 @@ theorem temperedness {H : Type _} [QuantumStateSpace H] {d : ℕ} [NeZero d]
   (n : ℕ) :
   PhysicsAssumption AssumptionId.wightmanTemperedness
     (∃ (C N : ℝ), ∀ (points : Fin n → (Fin d → ℝ)),
-      ‖qft.wft.wightmanFunction phi n points‖ ≤ C * (1 + ∑ i, ‖points i‖)^N) →
+      ‖qft.wft.pointwiseBoundaryValue phi n points‖ ≤ C * (1 + ∑ i, ‖points i‖)^N) →
   ∃ (C N : ℝ), ∀ (points : Fin n → (Fin d → ℝ)),
-    ‖qft.wft.wightmanFunction phi n points‖ ≤ C * (1 + ∑ i, ‖points i‖)^N := by
+    ‖qft.wft.pointwiseBoundaryValue phi n points‖ ≤ C * (1 + ∑ i, ‖points i‖)^N := by
   intro h_phys
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.QFT.Wightman

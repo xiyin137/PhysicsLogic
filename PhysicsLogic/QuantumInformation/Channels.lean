@@ -64,6 +64,6 @@ theorem holevo_bound
         Real.log sct.stateDimension)) :
   sct.theory.classicalCapacity sct.identityChannel ≤
       Real.log sct.stateDimension := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.QuantumInformation

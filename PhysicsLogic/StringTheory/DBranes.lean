@@ -7,25 +7,25 @@ import Mathlib.Data.Real.Basic
 namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
-abbrev DbraneClaim := Prop
 
 /-- Bosonic D-brane boundary-condition data. -/
 structure BosonicDbraneBoundaryData where
   spacetimeDimension : Nat
+  /-- Explicit anomaly-cancellation data for the ambient bosonic background. -/
+  criticalityData : BosonicWeylCriticalityData spacetimeDimension
   braneSpatialDimension : Nat
-  conformalStressTensorBoundaryCondition : DbraneClaim
-  ghostBoundaryConditionsPreserveBrst : DbraneClaim
-  neumannDirichletSplitImplemented : DbraneClaim
-  doublingTrickAnalyticContinuation : DbraneClaim
-  worldsheetDiffeomorphismInvariantBoundary : DbraneClaim
+  conformalStressTensorBoundaryCondition : Prop
+  ghostBoundaryConditionsPreserveBrst : Prop
+  neumannDirichletSplitImplemented : Prop
+  doublingTrickAnalyticContinuation : Prop
+  worldsheetDiffeomorphismInvariantBoundary : Prop
 
 /-- Bosonic D-brane boundary package:
 conformal/BRST-preserving boundary conditions with ND split and doubling-trick
 realization in a bosonic Weyl-anomaly-canceling background. -/
 def BosonicDbraneBoundaryPackage (data : BosonicDbraneBoundaryData) : Prop :=
-  BosonicWeylAnomalyCancellation data.spacetimeDimension /\
+  BosonicWeylCriticalityPackage data.criticalityData /\
   data.braneSpatialDimension < data.spacetimeDimension /\
   data.conformalStressTensorBoundaryCondition /\
   data.ghostBoundaryConditionsPreserveBrst /\
@@ -39,7 +39,7 @@ theorem BosonicDbraneBoundaryPackage.spacetime_dimension_eq_26
     (data : BosonicDbraneBoundaryData)
     (h : BosonicDbraneBoundaryPackage data) :
     data.spacetimeDimension = 26 :=
-  bosonic_weyl_anomaly_cancellation_implies_dimension_26 h.1
+  Int.ofNat.inj (data.criticalityData.dimension_eq_26 h.1)
 
 /-- Assumed bosonic D-brane boundary-condition package from Section 12.1. -/
 theorem bosonic_dbrane_boundary_package
@@ -48,15 +48,15 @@ theorem bosonic_dbrane_boundary_package
       AssumptionId.stringDbraneBosonicBoundaryConditions
       (BosonicDbraneBoundaryPackage data)) :
     BosonicDbraneBoundaryPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Bosonic D-brane boundary-state data. -/
 structure BosonicDbraneBoundaryStateData where
-  boundaryStateExists : DbraneClaim
-  oscillatorGluingConditionsSatisfied : DbraneClaim
-  ghostGluingConditionsSatisfied : DbraneClaim
-  cylinderOpenClosedDualityFixesNormalization : DbraneClaim
-  momentumZeroModeLocalizationOnTransversePosition : DbraneClaim
+  boundaryStateExists : Prop
+  oscillatorGluingConditionsSatisfied : Prop
+  ghostGluingConditionsSatisfied : Prop
+  cylinderOpenClosedDualityFixesNormalization : Prop
+  momentumZeroModeLocalizationOnTransversePosition : Prop
 
 /-- Bosonic D-brane boundary-state package:
 boundary-state gluing conditions and normalization fixed by cylinder
@@ -76,7 +76,7 @@ theorem bosonic_dbrane_boundary_state_package
       AssumptionId.stringDbraneBosonicBoundaryStateNormalization
       (BosonicDbraneBoundaryStatePackage data)) :
     BosonicDbraneBoundaryStatePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Open-bosonic-string spectrum data on a D-brane. -/
 structure OpenBosonicDbraneSpectrumData where
@@ -84,11 +84,11 @@ structure OpenBosonicDbraneSpectrumData where
   momentumParallelSq : MomentumSquaredScale
   oscillatorLevel : Nat
   massShellResidual : Dimless
-  siegelConstraintUsed : DbraneClaim
-  brstCohomologyUsed : DbraneClaim
-  levelZeroTachyonPresent : DbraneClaim
-  levelOneVectorAndScalarsPresent : DbraneClaim
-  levelOneGaugeRedundancyPresent : DbraneClaim
+  siegelConstraint : SourceClaim
+  brstCohomology : SourceClaim
+  levelZeroTachyonPresent : Prop
+  levelOneVectorAndScalarsPresent : Prop
+  levelOneGaugeRedundancyPresent : Prop
 
 /-- Open bosonic D-brane spectrum package:
 mass-shell relation `alpha' k_parallel^2 + N - 1 = 0`, tachyon at level zero,
@@ -99,8 +99,8 @@ def OpenBosonicDbraneSpectrumPackage
   data.massShellResidual =
     data.alphaPrime * data.momentumParallelSq + (data.oscillatorLevel : ScalingDimension) - 1 /\
   data.massShellResidual = 0 /\
-  data.siegelConstraintUsed /\
-  data.brstCohomologyUsed /\
+  data.siegelConstraint /\
+  data.brstCohomology /\
   data.levelZeroTachyonPresent /\
   data.levelOneVectorAndScalarsPresent /\
   data.levelOneGaugeRedundancyPresent
@@ -112,15 +112,15 @@ theorem open_bosonic_dbrane_spectrum_package
       AssumptionId.stringDbraneOpenBosonicSpectrum
       (OpenBosonicDbraneSpectrumPackage data)) :
     OpenBosonicDbraneSpectrumPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Boundary-marginal open-string deformation data on a D-brane worldvolume. -/
 structure DbraneWorldvolumeDeformationData where
-  gaugeBoundaryCouplingPresent : DbraneClaim
-  transverseScalarBoundaryCouplingPresent : DbraneClaim
-  linearizedBoundaryMarginalityConstraintsUsed : DbraneClaim
-  constantScalarBackgroundShiftsBranePosition : DbraneClaim
-  openStringEndpointCarriesOppositeCharges : DbraneClaim
+  gaugeBoundaryCouplingPresent : Prop
+  transverseScalarBoundaryCouplingPresent : Prop
+  linearizedBoundaryMarginalityConstraints : SourceClaim
+  constantScalarBackgroundShiftsBranePosition : Prop
+  openStringEndpointCarriesOppositeCharges : Prop
 
 /-- D-brane worldvolume deformation package:
 massless open-string modes induce gauge/scalar boundary deformations, with
@@ -129,7 +129,7 @@ def DbraneWorldvolumeDeformationPackage
     (data : DbraneWorldvolumeDeformationData) : Prop :=
   data.gaugeBoundaryCouplingPresent /\
   data.transverseScalarBoundaryCouplingPresent /\
-  data.linearizedBoundaryMarginalityConstraintsUsed /\
+  data.linearizedBoundaryMarginalityConstraints /\
   data.constantScalarBackgroundShiftsBranePosition /\
   data.openStringEndpointCarriesOppositeCharges
 
@@ -140,7 +140,7 @@ theorem dbrane_worldvolume_deformation_package
       AssumptionId.stringDbraneBoundaryMarginalDeformations
       (DbraneWorldvolumeDeformationPackage data)) :
     DbraneWorldvolumeDeformationPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Chan-Paton and gauge-enhancement data for multiple D-branes. -/
 structure DbraneChanPatonData where
@@ -148,9 +148,9 @@ structure DbraneChanPatonData where
   alphaPrime : StringSlope
   transverseSeparationNorm : LengthScale
   wBosonMass : InvariantMass
-  chanPatonMatrixFactorization : DbraneClaim
-  stretchedStringsCarryBifundamentalCharges : DbraneClaim
-  coincidentLimitEnhancesGaugeGroupToUStackSize : DbraneClaim
+  chanPatonMatrixFactorization : Prop
+  stretchedStringsCarryBifundamentalCharges : Prop
+  coincidentLimitEnhancesGaugeGroupToUStackSize : Prop
 
 /-- Chan-Paton package:
 `H_(B^n,B^n) ~ H_(B,B) tensor Mat(n)` and W-boson mass
@@ -170,16 +170,16 @@ theorem dbrane_chan_paton_package
       AssumptionId.stringDbraneChanPatonGaugeEnhancement
       (DbraneChanPatonPackage data)) :
     DbraneChanPatonPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- BPS type-II D-brane boundary-condition and supersymmetry data. -/
 structure TypeIIBpsDbraneBoundaryData where
   braneSpatialDimension : Nat
-  superconformalBoundaryConditionsSatisfied : DbraneClaim
-  worldsheetFermionGluingSatisfied : DbraneClaim
-  ramondSpinFieldBoundaryConditionChosen : DbraneClaim
-  iiaOrIibParityConstraintSatisfied : DbraneClaim
-  preservesHalfSpacetimeSupercharges : DbraneClaim
+  superconformalBoundaryConditionsSatisfied : Prop
+  worldsheetFermionGluingSatisfied : Prop
+  ramondSpinFieldBoundaryConditionChosen : Prop
+  iiaOrIibParityConstraintSatisfied : Prop
+  preservesHalfSpacetimeSupercharges : Prop
 
 /-- Type-II BPS D-brane boundary package:
 superconformal gluing plus Ramond-sector boundary conditions preserving half of
@@ -200,7 +200,7 @@ theorem type_ii_bps_dbrane_boundary_package
       AssumptionId.stringDbraneTypeIIBpsBoundarySupersymmetry
       (TypeIIBpsDbraneBoundaryPackage data)) :
     TypeIIBpsDbraneBoundaryPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Open-superstring spectrum data on a BPS type-II D-brane. -/
 structure OpenSuperstringDbraneSpectrumData where
@@ -208,10 +208,10 @@ structure OpenSuperstringDbraneSpectrumData where
   momentumParallelSq : MomentumSquaredScale
   oscillatorWeight : Nat
   massShellResidual : Dimless
-  nsMasslessVectorAndTransverseScalarsPresent : DbraneClaim
-  rMasslessGoldstinoMultipletPresent : DbraneClaim
-  gsoProjectionRemovesNsTachyon : DbraneClaim
-  brstAndSiegelConstraintsUsed : DbraneClaim
+  nsMasslessVectorAndTransverseScalarsPresent : Prop
+  rMasslessGoldstinoMultipletPresent : Prop
+  gsoProjectionRemovesNsTachyon : Prop
+  brstAndSiegelConstraints : SourceClaim
 
 /-- Open superstring D-brane spectrum package:
 mass shell `alpha' k^2 + N = 0` with GSO projection removing the NS tachyon and
@@ -225,7 +225,7 @@ def OpenSuperstringDbraneSpectrumPackage
   data.nsMasslessVectorAndTransverseScalarsPresent /\
   data.rMasslessGoldstinoMultipletPresent /\
   data.gsoProjectionRemovesNsTachyon /\
-  data.brstAndSiegelConstraintsUsed
+  data.brstAndSiegelConstraints
 
 /-- Assumed open-superstring D-brane spectrum package from Section 12.2.1. -/
 theorem open_superstring_dbrane_spectrum_package
@@ -234,16 +234,16 @@ theorem open_superstring_dbrane_spectrum_package
       AssumptionId.stringDbraneOpenSuperstringSpectrum
       (OpenSuperstringDbraneSpectrumPackage data)) :
     OpenSuperstringDbraneSpectrumPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Boundary-state and RR-charge data for BPS type-II D-branes. -/
 structure BpsDbraneBoundaryStateRrData where
-  nsnsBoundaryStateComponentPresent : DbraneClaim
-  rrBoundaryStateComponentPresent : DbraneClaim
-  spinStructureAverageImposesGso : DbraneClaim
-  rrChargeNonzeroForBpsDbrane : DbraneClaim
-  antiDbraneFlipsRrChargeSign : DbraneClaim
-  cylinderModularCrossingRelationsSatisfied : DbraneClaim
+  nsnsBoundaryStateComponentPresent : Prop
+  rrBoundaryStateComponentPresent : Prop
+  spinStructureAverageImposesGso : Prop
+  rrChargeNonzeroForBpsDbrane : Prop
+  antiDbraneFlipsRrChargeSign : Prop
+  cylinderModularCrossingRelationsSatisfied : Prop
 
 /-- BPS boundary-state RR package:
 BPS D-branes carry NSNS and RR boundary-state components, satisfy modular
@@ -264,16 +264,16 @@ theorem bps_dbrane_boundary_state_rr_package
       AssumptionId.stringDbraneBpsBoundaryStateRrCharge
       (BpsDbraneBoundaryStateRrPackage data)) :
     BpsDbraneBoundaryStateRrPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Non-BPS D-brane construction data from brane-antibrane sectors. -/
 structure NonBpsDbraneConstructionData where
-  oppositeGsoProjectionInBraneAntibraneSector : DbraneClaim
-  braneAntibraneOpenStringTachyonPresent : DbraneClaim
-  projectedNonBpsBoundaryStatePureNsns : DbraneClaim
-  nonBpsDbraneRrChargeVanishes : DbraneClaim
-  allSpacetimeSupersymmetriesBroken : DbraneClaim
-  openStringTachyonSignalsClassicalInstability : DbraneClaim
+  oppositeGsoProjectionInBraneAntibraneSector : Prop
+  braneAntibraneOpenStringTachyonPresent : Prop
+  projectedNonBpsBoundaryStatePureNsns : Prop
+  nonBpsDbraneRrChargeVanishes : Prop
+  allSpacetimeSupersymmetriesBroken : Prop
+  openStringTachyonSignalsClassicalInstability : Prop
 
 /-- Non-BPS D-brane package:
 brane-antibrane projection yields non-BPS D-branes with no RR charge, full SUSY
@@ -294,16 +294,16 @@ theorem non_bps_dbrane_construction_package
       AssumptionId.stringDbraneNonBpsConstruction
       (NonBpsDbraneConstructionPackage data)) :
     NonBpsDbraneConstructionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Intersecting D-brane spectrum and supersymmetry data. -/
 structure IntersectingDbraneNdData where
   alphaPrime : StringSlope
   ndDirectionCount : Nat
   nsIntersectionMassSq : MassSquaredScale
-  rIntersectionFermionsMassless : DbraneClaim
-  ndCongruentZeroModFourPreservesQuarterBps : DbraneClaim
-  ndCongruentTwoModFourBreaksSupersymmetry : DbraneClaim
+  rIntersectionFermionsMassless : Prop
+  ndCongruentZeroModFourPreservesQuarterBps : Prop
+  ndCongruentTwoModFourBreaksSupersymmetry : Prop
 
 /-- Intersecting D-brane ND package:
 `m_NS^2 = ((d_ND/8)-1/2)/alpha'` with massless R fermions at intersections, and
@@ -325,7 +325,7 @@ theorem intersecting_dbrane_nd_package
       AssumptionId.stringDbraneIntersectingNdSpectrum
       (IntersectingDbraneNdPackage data)) :
     IntersectingDbraneNdPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- D-branes-at-angles data for low-lying open-string modes and BPS condition. -/
 structure DbranesAtAnglesData where
@@ -335,8 +335,8 @@ structure DbranesAtAnglesData where
   d1d1PrimeLowestNsMassSq : MassSquaredScale
   d2d2PrimeModeOneMassSq : MassSquaredScale
   d2d2PrimeModeTwoMassSq : MassSquaredScale
-  equalAnglesImpliesNoTachyon : DbraneClaim
-  equalAnglesImpliesQuarterBps : DbraneClaim
+  equalAnglesImpliesNoTachyon : Prop
+  equalAnglesImpliesQuarterBps : Prop
 
 /-- D-branes-at-angles package:
 for D1-D1' the lowest NS mode has `m^2 = -theta/(2 pi alpha')`; for D2-D2'
@@ -362,6 +362,6 @@ theorem dbranes_at_angles_package
       AssumptionId.stringDbraneAtAnglesStabilityBpsCondition
       (DbranesAtAnglesPackage data)) :
     DbranesAtAnglesPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.StringTheory

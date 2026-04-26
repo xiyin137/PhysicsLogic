@@ -55,7 +55,6 @@ See `BRSTFromBV` for the precise embedding.
 
 open BRST
 
-set_option linter.unusedVariables false
 
 /- ============= ANTIFIELDS ============= -/
 
@@ -387,11 +386,11 @@ def bvDifferential (ab : Antibracket) (S : BVAction) (F : BVFunctional) : BVFunc
     This follows from the graded Jacobi identity:
     s²F = (S,(S,F)) = ½((S,S),F) = 0 by Jacobi and CME. -/
 theorem bv_differential_nilpotent (ab : Antibracket) (S : BVAction)
-    (h : ClassicalMasterEquation ab S) (F : BVFunctional)
-    (h_phys : PhysicsAssumption AssumptionId.bvDifferentialNilpotent
+    (_h : ClassicalMasterEquation ab S) (F : BVFunctional)
+    (h_phys : MathSupportAssumption AssumptionId.bvDifferentialNilpotent
       ((bvDifferential ab S (bvDifferential ab S F)).functional = fun _ => 0)) :
   (bvDifferential ab S (bvDifferential ab S F)).functional = fun _ => 0 := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Apply BV differential n times -/
 def bvDifferentialN (ab : Antibracket) (S : BVAction) (n : ℕ) (F : BVFunctional) :
@@ -402,11 +401,11 @@ def bvDifferentialN (ab : Antibracket) (S : BVAction) (n : ℕ) (F : BVFunctiona
 
 /-- s^n = 0 for n ≥ 2 when CME holds -/
 theorem bvDifferentialN_zero (ab : Antibracket) (S : BVAction)
-    (h : ClassicalMasterEquation ab S) (F : BVFunctional) (n : ℕ) (hn : n ≥ 2)
-    (h_phys : PhysicsAssumption AssumptionId.bvDifferentialNZero
+    (_h : ClassicalMasterEquation ab S) (F : BVFunctional) (n : ℕ) (_hn : n ≥ 2)
+    (h_phys : MathSupportAssumption AssumptionId.bvDifferentialNZero
       ((bvDifferentialN ab S n F).functional = fun _ => 0)) :
     (bvDifferentialN ab S n F).functional = fun _ => 0 := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- BV differential raises ghost number by 1 -/
 theorem bvDifferential_ghost (ab : Antibracket) (S : BVAction) (F : BVFunctional) :
@@ -479,12 +478,12 @@ structure BVPathIntegral where
     S_gf[φ] = S[φ, φ*]|_{φ*_A = ∂Ψ/∂φ^A}
 
     This is what appears in the exponent of the path integral. -/
-noncomputable def gaugeFixedBVAction (S : BVAction) (L : LagrangianFromGF) :
+noncomputable def gaugeFixedBVAction (S : BVAction) (_L : LagrangianFromGF) :
     ExtendedFieldConfiguration → ℝ :=
   S.action.functional
 
 /-- Complex-valued gauge-fixed action from a complex BV action. -/
-noncomputable def gaugeFixedComplexBVAction (S : ComplexBVAction) (L : LagrangianFromGF) :
+noncomputable def gaugeFixedComplexBVAction (S : ComplexBVAction) (_L : LagrangianFromGF) :
     ExtendedFieldConfiguration → ℂ :=
   S.action.functional
 
@@ -495,7 +494,7 @@ noncomputable def gaugeFixedComplexBVAction (S : ComplexBVAction) (L : Lagrangia
 
     The difference of gauge-fixed actions is BV-exact. -/
 theorem bv_gauge_independence (S : BVAction) (ab : Antibracket)
-    (h : ClassicalMasterEquation ab S) (L₁ L₂ : LagrangianFromGF)
+    (_h : ClassicalMasterEquation ab S) (L₁ L₂ : LagrangianFromGF)
     (h_phys : PhysicsAssumption AssumptionId.bvGaugeIndependence
       (∃ F : BVFunctional,
         (fun s => gaugeFixedBVAction S L₂ s - gaugeFixedBVAction S L₁ s) =
@@ -503,7 +502,7 @@ theorem bv_gauge_independence (S : BVAction) (ab : Antibracket)
   ∃ F : BVFunctional,
     (fun s => gaugeFixedBVAction S L₂ s - gaugeFixedBVAction S L₁ s) =
     (bvDifferential ab S F).functional := by
-  exact h_phys
+  exact h_phys.proof
 
 /- ============= APPENDIX-C QUANTIZATION INTERFACES ============= -/
 
@@ -523,24 +522,34 @@ theorem faddeev_popov_gauge_slice_regular {F : Type*}
       AssumptionId.bvFaddeevPopovGaugeSliceRegular
       (FaddeevPopovGaugeSliceRegular data)) :
     FaddeevPopovGaugeSliceRegular data := by
-  exact h_phys
-
-/-- Claim alias for Appendix-C gauge-orbit path-integral consistency statements. -/
-abbrev BVQuantizationClaim := Prop
+  exact h_phys.proof
 
 /-- Gauge-orbit quotient path-integral interface:
 gauge-slice data plus explicit `vol(G)` normalization and Haar-measure
 bookkeeping. -/
 structure GaugeOrbitQuotientPathIntegral (F : Type*) where
   gaugeSliceData : FaddeevPopovGaugeSliceData F
+  /-- Gauge transformations acting on field configurations. -/
+  GaugeTransformation : Type
+  /-- Gauge action on field configurations. -/
+  gaugeAction : GaugeTransformation → F → F
   gaugeGroupVolume : ℝ
-  haarMeasureNormalizationIncluded : BVQuantizationClaim
+  /-- Total Haar measure assigned to the gauge group. -/
+  haarMeasureTotal : ℝ
+  /-- Normalization factor used when dividing by the gauge orbit volume. -/
+  quotientNormalizationFactor : ℝ
+  /-- The Haar total is the declared gauge-group volume. -/
+  haarMeasureTotal_eq_groupVolume : haarMeasureTotal = gaugeGroupVolume
+  /-- The quotient normalization removes exactly the gauge-group volume. -/
+  quotientNormalizationFactor_removes_volume :
+    gaugeGroupVolume * quotientNormalizationFactor = 1
 
 /-- Consistency package for gauge-orbit quotient path-integral data. -/
 def GaugeOrbitQuotientPathIntegralPackage {F : Type*}
     (data : GaugeOrbitQuotientPathIntegral F) : Prop :=
   data.gaugeGroupVolume > 0 ∧
-  data.haarMeasureNormalizationIncluded ∧
+  data.haarMeasureTotal = data.gaugeGroupVolume ∧
+  data.gaugeGroupVolume * data.quotientNormalizationFactor = 1 ∧
   FaddeevPopovGaugeSliceRegular data.gaugeSliceData
 
 /-- Build gauge-orbit quotient path-integral consistency from regular
@@ -551,9 +560,10 @@ theorem gauge_orbit_quotient_path_integral_package {F : Type*}
       AssumptionId.bvFaddeevPopovGaugeSliceRegular
       (FaddeevPopovGaugeSliceRegular data.gaugeSliceData))
     (h_vol : data.gaugeGroupVolume > 0)
-    (h_haar : data.haarMeasureNormalizationIncluded) :
+    (h_haar : data.haarMeasureTotal = data.gaugeGroupVolume)
+    (h_norm : data.gaugeGroupVolume * data.quotientNormalizationFactor = 1) :
     GaugeOrbitQuotientPathIntegralPackage data := by
-  exact ⟨h_vol, h_haar,
+  exact ⟨h_vol, h_haar, h_norm,
     faddeev_popov_gauge_slice_regular data.gaugeSliceData h_phys⟩
 
 /-- Closure hierarchy interface from BV master-equation expansion. -/
@@ -573,7 +583,7 @@ theorem bv_master_equation_closure_hierarchy
       AssumptionId.bvMasterEquationClosureHierarchy
       (MasterEquationClosureHierarchy gaugeInvariance closureOnShell generalizedJacobiOnShell)) :
     MasterEquationClosureHierarchy gaugeInvariance closureOnShell generalizedJacobiOnShell := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Assumed BV master-equation expansion hierarchy in Appendix-C naming. -/
 theorem bv_master_equation_expansion
@@ -603,7 +613,7 @@ theorem bv_gauge_fixing_fermion_recovers_brst
       AssumptionId.bvGaugeFixingFermionRecoversBrst
       (BVGaugeFixingRecoversBRST fromBV fromBRST)) :
     BVGaugeFixingRecoversBRST fromBV fromBRST := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Assumed BV gauge-fixing-from-fermion package in Appendix-C naming. -/
 theorem bv_gauge_fixing_from_fermion
@@ -635,7 +645,7 @@ theorem bv_wilsonian_master_equation_preserved
       AssumptionId.bvWilsonianMasterEquationPreserved
       (WilsonianMasterEquationPreserved masterConsistent Suv Sir)) :
     WilsonianMasterEquationPreserved masterConsistent Suv Sir := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Assumed Wilsonian BV-master preservation in Appendix-C naming. -/
 theorem bv_wilsonian_master_preservation
@@ -916,7 +926,7 @@ def BRSTFromBV.brst_operator (bv : BRSTFromBV) : BVFunctional → BVFunctional :
 
     Proof: s²F = (S,(S,F)) = ½((S,S),F) = 0 by Jacobi and CME. -/
 theorem brst_nilpotent_from_bv (bv : BRSTFromBV) (F : BVFunctional) :
-    PhysicsAssumption AssumptionId.bvDifferentialNilpotent
+    MathSupportAssumption AssumptionId.bvDifferentialNilpotent
       ((bv.brst_operator (bv.brst_operator F)).functional = fun _ => 0) →
     (bv.brst_operator (bv.brst_operator F)).functional = fun _ => 0 :=
   bv_differential_nilpotent bv.ab bv.bv_action bv.cme F

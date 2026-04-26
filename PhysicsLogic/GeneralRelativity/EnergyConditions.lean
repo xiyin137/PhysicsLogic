@@ -64,6 +64,6 @@ theorem perfect_fluid_satisfies_energy_conditions
          NullEnergyCondition metric (perfectFluidStressEnergy metric ρ p u))) :
   WeakEnergyCondition metric (perfectFluidStressEnergy metric ρ p u) ∧
   NullEnergyCondition metric (perfectFluidStressEnergy metric ρ p u) := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.GeneralRelativity

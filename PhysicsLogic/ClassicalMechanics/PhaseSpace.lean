@@ -4,8 +4,15 @@ import Mathlib.Analysis.Calculus.Deriv.Basic
 
 namespace PhysicsLogic.ClassicalMechanics
 
-/-- Configuration space for n degrees of freedom -/
-def ConfigurationSpace (n : ℕ) := Fin n → ℝ
+/-- Configuration space for n degrees of freedom.
+
+At this layer we use finite-dimensional coordinate charts rather than an
+abstract manifold. This is intentionally an abbreviation, so the vector-space,
+topological, metric, and calculus instances on `Fin n → ℝ` remain available to
+the mechanics interfaces. More general phase spaces should be introduced by a
+separate charted/manifold interface instead of hiding coordinates behind an
+opaque type synonym. -/
+abbrev ConfigurationSpace (n : ℕ) := Fin n → ℝ
 
 /-- Generalized coordinates q -/
 abbrev GeneralizedCoordinates (n : ℕ) := ConfigurationSpace n
@@ -16,11 +23,11 @@ abbrev GeneralizedVelocities (n : ℕ) := Fin n → ℝ
 /-- Generalized momenta p -/
 abbrev GeneralizedMomenta (n : ℕ) := Fin n → ℝ
 
-/-- Phase space (q, p) - THE fundamental structure of classical mechanics -/
-def PhaseSpace (n : ℕ) := (Fin n → ℝ) × (Fin n → ℝ)
+/-- Phase space `(q, p)` in canonical finite-dimensional coordinates. -/
+abbrev PhaseSpace (n : ℕ) := (Fin n → ℝ) × (Fin n → ℝ)
 
 /-- State space (q, q̇) - for Lagrangian formulation -/
-def StateSpace (n : ℕ) := (Fin n → ℝ) × (Fin n → ℝ)
+abbrev StateSpace (n : ℕ) := (Fin n → ℝ) × (Fin n → ℝ)
 
 /-- Position component of phase space point -/
 def position {n : ℕ} (x : PhaseSpace n) : GeneralizedCoordinates n := x.1

@@ -90,6 +90,16 @@ structure GNSRepresentation {d : ℕ} {net : AlgebraNet d}
   /-- GNS reconstruction: ω(A) = ⟨Ω|π(A)|Ω⟩ -/
   reconstruction : ∀ A : net.Algebra O,
     state.omega A = @inner ℂ HilbertSpace _ cyclic_vector (representation A cyclic_vector)
+  /-- π is linear over the algebra addition. -/
+  respects_add : ∀ (A B : net.Algebra O) (ψ : HilbertSpace),
+    representation (net.add A B) ψ =
+      representation A ψ + representation B ψ
+  /-- π respects scalar multiplication. -/
+  respects_smul : ∀ (c : ℂ) (A : net.Algebra O) (ψ : HilbertSpace),
+    representation (net.smul c A) ψ = c • representation A ψ
+  /-- π maps the algebra unit to the identity operator. -/
+  respects_one : ∀ ψ : HilbertSpace,
+    representation net.one ψ = ψ
   /-- π is a *-homomorphism: π(AB) = π(A)π(B) -/
   respects_mul : ∀ (A B : net.Algebra O) (ψ : HilbertSpace),
     representation (net.mul A B) ψ = representation A (representation B ψ)
@@ -102,13 +112,17 @@ structure GNSRepresentation {d : ℕ} {net : AlgebraNet d}
     ∃ (A : net.Algebra O), ‖ψ - representation A cyclic_vector‖ < ε
 
 /-- GNS theorem: every state on a C*-algebra admits a GNS representation.
-    This is a fundamental theorem of C*-algebra theory. -/
+    This is a fundamental theorem of C*-algebra theory.
+
+    The existential witness is law-bearing: `GNSRepresentation` includes the
+    cyclic vector, reconstruction equation, linearity, unit, multiplicativity,
+    adjoint compatibility, and cyclicity laws. -/
 theorem gns_existence {d : ℕ} {net : AlgebraNet d}
     {O : Set (SpaceTimePointD d)} (state : StateOnAlgebra net O) :
     let P : Prop := Nonempty (GNSRepresentation state)
     PhysicsAssumption AssumptionId.aqftGnsExistence P → P := by
   intro P h_phys
-  simpa [PhysicsAssumption] using h_phys
+  exact h_phys.proof
 
 /- ============= CAUSAL STRUCTURE ============= -/
 
@@ -204,7 +218,7 @@ theorem reeh_schlieder {d : ℕ} [NeZero d]
       ∃ (A : qft.net.Algebra O),
         ‖ψ - gns.representation A gns.cyclic_vector‖ < ε := by
   intro h_phys
-  simpa [PhysicsAssumption] using h_phys
+  exact h_phys.proof
 
 /- ============= SPLIT PROPERTY ============= -/
 
@@ -270,7 +284,7 @@ theorem haag_theorem {d : ℕ} [NeZero d]
     ∀ (A₁ : qft₁.net.Algebra O) (A₂ : qft₂.net.Algebra O),
       (vac₁.vacuumState O).omega A₁ = (vac₂.vacuumState O).omega A₂ := by
   intro h_phys
-  simpa [PhysicsAssumption] using h_phys
+  exact h_phys.proof
 
 /- ============= MODULAR THEORY (TOMITA-TAKESAKI) ============= -/
 
@@ -301,9 +315,24 @@ structure ModularData {d : ℕ} [NeZero d] {qft : HaagKastlerQFT d}
   delta_positive : letI := gns.quantumStructure
     ∀ ψ : gns.HilbertSpace,
     (@inner ℂ gns.HilbertSpace _ ψ (modular_operator ψ)).re ≥ 0
+  /-- Δ is symmetric/self-adjoint at this abstraction level. -/
+  delta_self_adjoint : letI := gns.quantumStructure
+    ∀ ψ φ : gns.HilbertSpace,
+      @inner ℂ gns.HilbertSpace _ ψ (modular_operator φ) =
+        @inner ℂ gns.HilbertSpace _ (modular_operator ψ) φ
   /-- J is an involution: J² = id -/
   J_involution : ∀ ψ : gns.HilbertSpace,
     modular_conjugation (modular_conjugation ψ) = ψ
+  /-- J is conjugate-linear. -/
+  J_conjugate_linear : letI := gns.quantumStructure
+    ∀ (a : ℂ) (ψ φ : gns.HilbertSpace),
+      modular_conjugation (a • ψ + φ) =
+        (starRingEnd ℂ a) • modular_conjugation ψ + modular_conjugation φ
+  /-- J is antiunitary: it reverses the order of the inner product. -/
+  J_antiunitary : letI := gns.quantumStructure
+    ∀ ψ φ : gns.HilbertSpace,
+      @inner ℂ gns.HilbertSpace _ (modular_conjugation ψ) (modular_conjugation φ) =
+        @inner ℂ gns.HilbertSpace _ φ ψ
   /-- Modular automorphism flow `σ_t` on the local algebra. -/
   modular_flow : ℝ → qft.net.Algebra O → qft.net.Algebra O
   /-- One-parameter group identity: σ₀ = id. -/
@@ -314,6 +343,12 @@ structure ModularData {d : ℕ} [NeZero d] {qft : HaagKastlerQFT d}
   /-- Each `σ_t` is multiplicative. -/
   flow_respects_mul : ∀ (t : ℝ) (A B : qft.net.Algebra O),
     modular_flow t (qft.net.mul A B) = qft.net.mul (modular_flow t A) (modular_flow t B)
+  /-- Each `σ_t` is additive. -/
+  flow_respects_add : ∀ (t : ℝ) (A B : qft.net.Algebra O),
+    modular_flow t (qft.net.add A B) = qft.net.add (modular_flow t A) (modular_flow t B)
+  /-- Each `σ_t` respects complex scalar multiplication. -/
+  flow_respects_smul : ∀ (t : ℝ) (c : ℂ) (A : qft.net.Algebra O),
+    modular_flow t (qft.net.smul c A) = qft.net.smul c (modular_flow t A)
   /-- Each `σ_t` respects adjoint. -/
   flow_respects_adjoint : ∀ (t : ℝ) (A : qft.net.Algebra O),
     modular_flow t (qft.net.adjoint A) = qft.net.adjoint (modular_flow t A)
@@ -321,6 +356,14 @@ structure ModularData {d : ℕ} [NeZero d] {qft : HaagKastlerQFT d}
   flow_respects_unit : ∀ (t : ℝ), modular_flow t qft.net.one = qft.net.one
   /-- Each `σ_t` is bijective (automorphism). -/
   flow_bijective : ∀ t : ℝ, Function.Bijective (modular_flow t)
+
+/-- Explicit modular-data existence proposition, exposing the modular-flow
+witness rather than hiding it behind `Nonempty`. -/
+def ModularDataExists {d : ℕ} [NeZero d] {qft : HaagKastlerQFT d}
+    {vac : VacuumStateData qft} {O : Set (SpaceTimePointD d)}
+    (gns : GNSRepresentation (vac.vacuumState O)) : Prop :=
+  ∃ modular : @ModularData d _ qft vac O gns,
+    ∀ A : qft.net.Algebra O, modular.modular_flow 0 A = A
 
 /-- Tomita-Takesaki theorem: modular data exists for any local algebra
     with respect to the vacuum state, provided the vacuum is cyclic
@@ -332,10 +375,10 @@ theorem tomita_takesaki {d : ℕ} [NeZero d]
     {O : Set (SpaceTimePointD d)}
     (gns : GNSRepresentation (vac.vacuumState O)) :
     PhysicsAssumption AssumptionId.aqftTomitaTakesaki
-      (Nonempty (@ModularData d _ qft vac O gns)) →
-    Nonempty (@ModularData d _ qft vac O gns) := by
+      (ModularDataExists gns) →
+    ModularDataExists gns := by
   intro h_phys
-  simpa [PhysicsAssumption] using h_phys
+  exact h_phys.proof
 
 /- ============= WEDGE REGIONS ============= -/
 
@@ -396,7 +439,7 @@ theorem bisognano_wichmann {d : ℕ} [NeZero d]
       ∀ (t : ℝ) (A : qft.net.Algebra (standardWedge d h_dim)),
         modular.modular_flow t A = bw.boost_action t A := by
   intro h_phys
-  simpa [PhysicsAssumption] using h_phys
+  exact h_phys.proof
 
 /- ============= COMPLETE AQFT STRUCTURE ============= -/
 

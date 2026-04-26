@@ -6,9 +6,7 @@ import Mathlib.Data.Real.Basic
 namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
-abbrev SuperBackgroundClaim := Prop
 
 /-- NSR-sector state-space and GSO decomposition data in general superstring backgrounds. -/
 structure NsrSectorGsoData where
@@ -16,8 +14,8 @@ structure NsrSectorGsoData where
   totalMatterCentralChargeRight : CentralCharge
   pictureNumberNS : PictureNumber
   pictureNumberR : PictureNumber
-  hilbertSpaceDecompositionBySectors : SuperBackgroundClaim
-  chiralGsoProjectionModularInvariant : SuperBackgroundClaim
+  hilbertSpaceDecompositionBySectors : Prop
+  chiralGsoProjectionModularInvariant : Prop
 
 /-- NSR/GSO package:
 `c_m = c~_m = 15`, NS and R canonical pictures `-1` and `-1/2`,
@@ -37,7 +35,7 @@ theorem nsr_sector_gso_package
       AssumptionId.stringSuperBackgroundNsrHilbertGsoDecomposition
       (NsrSectorGsoPackage data)) :
     NsrSectorGsoPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- NSNS worldsheet deformation data by integrated `(1,1)` superprimary insertions. -/
 structure NsnsScftDeformationData where
@@ -46,8 +44,8 @@ structure NsnsScftDeformationData where
   deformedActionFunctional : QFT.PathIntegral.ComplexActionFunctional Configuration
   matterWeightLeft : ScalingDimension
   matterWeightRight : ScalingDimension
-  preservesSuperconformalAtFirstOrder : SuperBackgroundClaim
-  higherOrderCountertermsNeeded : SuperBackgroundClaim
+  preservesSuperconformalAtFirstOrder : Prop
+  higherOrderCountertermsNeeded : Prop
 
 /-- NSNS SCFT-deformation package:
 deformation by integrated superfield descendant with matter weight `(1/2,1/2)`,
@@ -65,19 +63,19 @@ theorem nsns_scft_deformation_package
       AssumptionId.stringSuperBackgroundNsnsScftDeformation
       (NsnsScftDeformationPackage data)) :
     NsnsScftDeformationPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Supersymmetric NSNS sigma-model background data. -/
 structure SupersymmetricNsnsNlsmData where
   Configuration : Type
   actionFunctional : QFT.PathIntegral.ComplexActionFunctional Configuration
   alphaPrime : StringSlope
-  hasMetricBackground : SuperBackgroundClaim
-  hasBFieldBackground : SuperBackgroundClaim
-  hasDilatonBackground : SuperBackgroundClaim
-  hFieldIsExteriorDerivativeOfB : SuperBackgroundClaim
-  worldsheet11Supersymmetry : SuperBackgroundClaim
-  classicalWeylInvariance : SuperBackgroundClaim
+  hasMetricBackground : Prop
+  hasBFieldBackground : Prop
+  hasDilatonBackground : Prop
+  hFieldIsExteriorDerivativeOfB : Prop
+  worldsheet11Supersymmetry : Prop
+  classicalWeylInvariance : Prop
 
 /-- Supersymmetric NSNS sigma-model package:
 worldsheet `(1,1)` supersymmetry, NSNS background fields `(G,B,Φ)`,
@@ -98,7 +96,7 @@ theorem supersymmetric_nsns_nlsm_package
       AssumptionId.stringSuperBackgroundNsnsNlsmSuperspaceAction
       (SupersymmetricNsnsNlsmPackage data)) :
     SupersymmetricNsnsNlsmPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Tree-level massless NSNS spacetime effective-action data in string frame. -/
 structure NsnsTreeEffectiveActionData where
@@ -107,8 +105,8 @@ structure NsnsTreeEffectiveActionData where
   hSquaredCoefficient : ℚ
   dilatonKineticCoefficient : ℚ
   dilatonExponentialWeight : ℤ
-  noAlphaPrimeOrAlphaPrimeSqCorrections : SuperBackgroundClaim
-  hasAlphaPrimeCubeCorrection : SuperBackgroundClaim
+  noAlphaPrimeOrAlphaPrimeSqCorrections : Prop
+  hasAlphaPrimeCubeCorrection : Prop
 
 /-- Tree-level NSNS effective-action package:
 `e^{-2Φ}(R - H^2/12 + 4(∂Φ)^2)` structure with expected correction pattern. -/
@@ -128,16 +126,16 @@ theorem nsns_tree_effective_action_package
       AssumptionId.stringSuperBackgroundNsnsTreeEffectiveAction
       (NsnsTreeEffectiveActionPackage data)) :
     NsnsTreeEffectiveActionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Calabi-Yau `(2,2)` superconformal NLSM data. -/
 structure CalabiYauNlsmData where
   complexDimension : ℕ
-  targetIsKahler : SuperBackgroundClaim
-  kahlerMetricFromPotential : SuperBackgroundClaim
-  has22SuperconformalSymmetry : SuperBackgroundClaim
-  hasU1TimesU1RSymmetry : SuperBackgroundClaim
-  rCurrentSplittingHolomorphicAntiholomorphic : SuperBackgroundClaim
+  targetIsKahler : Prop
+  kahlerMetricFromPotential : Prop
+  has22SuperconformalSymmetry : Prop
+  hasU1TimesU1RSymmetry : Prop
+  rCurrentSplittingHolomorphicAntiholomorphic : Prop
 
 /-- Calabi-Yau `(2,2)` package:
 Kahler-target NLSM admits `(2,2)` superconformal structure and `U(1)×U(1)` R symmetry. -/
@@ -156,16 +154,16 @@ theorem calabi_yau_nlsm_package
       AssumptionId.stringSuperBackgroundCalabiYau22Structure
       (CalabiYauNlsmPackage data)) :
     CalabiYauNlsmPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Calabi-Yau Ricci-flat/top-form data. -/
 structure CalabiYauRicciFlatData where
-  ricciFlatCondition : SuperBackgroundClaim
-  logDetMetricLocalForm : SuperBackgroundClaim
-  nowhereVanishingHolomorphicTopForm : SuperBackgroundClaim
-  firstChernClassVanishing : SuperBackgroundClaim
-  yauExistenceUniquenessInKahlerClass : SuperBackgroundClaim
-  suHolonomyCovariantlyConstantSpinors : SuperBackgroundClaim
+  ricciFlatCondition : Prop
+  logDetMetricLocalForm : Prop
+  nowhereVanishingHolomorphicTopForm : Prop
+  firstChernClassVanishing : Prop
+  yauExistenceUniquenessInKahlerClass : Prop
+  suHolonomyCovariantlyConstantSpinors : Prop
 
 /-- Calabi-Yau Ricci-flat package:
 Ricci-flat Kahler condition, holomorphic top form, `c1=0`, and Yau/holonomy consequences. -/
@@ -184,14 +182,14 @@ theorem calabi_yau_ricci_flat_package
       AssumptionId.stringSuperBackgroundCalabiYauRicciFlatTopForm
       (CalabiYauRicciFlatPackage data)) :
     CalabiYauRicciFlatPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Flat-`B` worldsheet-instanton phase data in Calabi-Yau sigma models. -/
 structure CalabiYauInstantonBFieldData where
-  hFieldStrengthVanishes : SuperBackgroundClaim
-  bFieldCouplingTopological : SuperBackgroundClaim
-  doesNotAffectPerturbativeAlphaPrimeExpansion : SuperBackgroundClaim
-  modifiesWorldsheetInstantonPhases : SuperBackgroundClaim
+  hFieldStrengthVanishes : Prop
+  bFieldCouplingTopological : Prop
+  doesNotAffectPerturbativeAlphaPrimeExpansion : Prop
+  modifiesWorldsheetInstantonPhases : Prop
 
 /-- Calabi-Yau flat-`B` package:
 `H=0` makes the `B` coupling topological; perturbative `α'` dynamics unchanged
@@ -210,16 +208,16 @@ theorem calabi_yau_instanton_b_field_package
       AssumptionId.stringSuperBackgroundCalabiYauInstantonBFieldPhase
       (CalabiYauInstantonBFieldPackage data)) :
     CalabiYauInstantonBFieldPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Green-Schwarz flat-background action and symmetry data. -/
 structure GreenSchwarzFlatActionData where
   Configuration : Type
   actionFunctional : QFT.PathIntegral.ComplexActionFunctional Configuration
-  decomposesAsSOnePlusSTwo : SuperBackgroundClaim
-  spacetimeSupersymmetryInvariant : SuperBackgroundClaim
-  kappaSymmetryInvariant : SuperBackgroundClaim
-  kappaProjectsHalfFermions : SuperBackgroundClaim
+  decomposesAsSOnePlusSTwo : Prop
+  spacetimeSupersymmetryInvariant : Prop
+  kappaSymmetryInvariant : Prop
+  kappaProjectsHalfFermions : Prop
 
 /-- Green-Schwarz flat-background package:
 `S = S1 + S2`, spacetime supersymmetry, and kappa symmetry removing half fermions. -/
@@ -236,12 +234,12 @@ theorem green_schwarz_flat_action_package
       AssumptionId.stringSuperBackgroundGreenSchwarzKappaSymmetry
       (GreenSchwarzFlatActionPackage data)) :
     GreenSchwarzFlatActionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Light-cone gauge-fixed Green-Schwarz spectrum data. -/
 structure GreenSchwarzLightConeGaugeData where
-  kappaGaugeGammaPlusThetaZero : SuperBackgroundClaim
-  lightConeGaugeFixed : SuperBackgroundClaim
+  kappaGaugeGammaPlusThetaZero : Prop
+  lightConeGaugeFixed : Prop
   freeTransverseBosonCount : ℕ
   freeLeftMovingFermionCount : ℕ
   freeRightMovingFermionCount : ℕ
@@ -263,17 +261,17 @@ theorem green_schwarz_light_cone_gauge_package
       AssumptionId.stringSuperBackgroundLightConeGaugeSpectrum
       (GreenSchwarzLightConeGaugePackage data)) :
     GreenSchwarzLightConeGaugePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Green-Schwarz superspace background-constraint data in general massless backgrounds. -/
 structure GreenSchwarzSuperspaceConstraintData where
-  superspaceCoordinatesInclude1032 : SuperBackgroundClaim
-  supermetricFromVielbein : SuperBackgroundClaim
-  superBFieldStrengthDefined : SuperBackgroundClaim
-  torsionConstraintsSatisfied : SuperBackgroundClaim
-  hFieldConstraintsSatisfied : SuperBackgroundClaim
-  kappaVariationCancelsInAction : SuperBackgroundClaim
-  describesOnShellTypeIISupergravityBackground : SuperBackgroundClaim
+  superspaceCoordinatesInclude1032 : Prop
+  supermetricFromVielbein : Prop
+  superBFieldStrengthDefined : Prop
+  torsionConstraintsSatisfied : Prop
+  hFieldConstraintsSatisfied : Prop
+  kappaVariationCancelsInAction : Prop
+  describesOnShellTypeIISupergravityBackground : Prop
 
 /-- Green-Schwarz superspace package:
 super-vielbein metric relation, torsion/`H` constraint set, and resulting kappa invariance
@@ -295,6 +293,6 @@ theorem green_schwarz_superspace_constraint_package
       AssumptionId.stringSuperBackgroundSuperspaceTorsionHConstraints
       (GreenSchwarzSuperspaceConstraintPackage data)) :
     GreenSchwarzSuperspaceConstraintPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.StringTheory

@@ -7,7 +7,6 @@ namespace PhysicsLogic.QFT.Euclidean
 
 open Real PhysicsLogic.QFT.Euclidean
 
-set_option linter.unusedVariables false
 
 /-- Bare coupling constants on the lattice (depend on lattice spacing a).
     In renormalizable theories, these must be tuned as a → 0 to reach a continuum limit. -/
@@ -170,6 +169,6 @@ theorem ghs_inequality {d : ℕ} (theory : QFT d)
     theory.schwinger 2 (fun i => if i = 0 then z else w) ≤
     theory.schwinger 2 (fun i => if i = 0 then x else w) *
     theory.schwinger 2 (fun i => if i = 0 then y else z) := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.QFT.Euclidean

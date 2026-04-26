@@ -1,4 +1,5 @@
 import PhysicsLogic.ClassicalMechanics.Lagrangian
+import Mathlib.Analysis.Calculus.FDeriv.Basic
 
 namespace PhysicsLogic.ClassicalMechanics
 
@@ -20,8 +21,22 @@ structure HamiltonianSystem (n : ℕ) where
   H : Hamiltonian n
   /-- Partial derivative ∂H/∂qᵢ -/
   partialH_q : GeneralizedCoordinates n → GeneralizedMomenta n → ℝ → Fin n → ℝ
+  /-- Coordinate partial derivatives of `H` agree with Frechet derivatives in
+      the coordinate basis direction. -/
+  partialH_q_eq_fderiv :
+    ∀ (q : GeneralizedCoordinates n) (p : GeneralizedMomenta n) (t : ℝ) (i : Fin n),
+      partialH_q q p t i =
+        fderiv ℝ (fun q' => H q' p t) q
+          (fun j : Fin n => if j = i then (1 : ℝ) else 0)
   /-- Partial derivative ∂H/∂pᵢ -/
   partialH_p : GeneralizedCoordinates n → GeneralizedMomenta n → ℝ → Fin n → ℝ
+  /-- Momentum partial derivatives of `H` agree with Frechet derivatives in the
+      momentum coordinate basis direction. -/
+  partialH_p_eq_fderiv :
+    ∀ (q : GeneralizedCoordinates n) (p : GeneralizedMomenta n) (t : ℝ) (i : Fin n),
+      partialH_p q p t i =
+        fderiv ℝ (fun p' => H q p' t) p
+          (fun j : Fin n => if j = i then (1 : ℝ) else 0)
   /-- Poisson bracket {f,g} = Σᵢ(∂f/∂qᵢ ∂g/∂pᵢ - ∂f/∂pᵢ ∂g/∂qᵢ) -/
   poissonBracket : (PhaseSpace n → ℝ) → (PhaseSpace n → ℝ) → PhaseSpace n → ℝ
   /-- Poisson bracket is antisymmetric -/

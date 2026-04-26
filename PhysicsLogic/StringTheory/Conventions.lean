@@ -7,7 +7,6 @@ import Mathlib.Data.Real.Sqrt
 namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
 /-- Positive real power represented via logarithm/exponential. -/
 noncomputable def positiveRealRationalPower (x : ℝ) (num den : ℝ) : ℝ :=
@@ -41,7 +40,7 @@ theorem bosonic_normalization_convention_package
       AssumptionId.stringConventionsBosonicNormalizationPackage
       (BosonicNormalizationConventionPackage data)) :
     BosonicNormalizationConventionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Cross-theory string/gravitational-coupling conversion data. -/
 structure GravitationalCouplingConventionData where
@@ -81,7 +80,7 @@ theorem gravitational_coupling_convention_package
       AssumptionId.stringConventionsGravitationalCouplingRelations
       (GravitationalCouplingConventionPackage data)) :
     GravitationalCouplingConventionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Bosonic open/closed coupling and Dp-brane tension convention data. -/
 structure BosonicDbraneTensionConventionData where
@@ -117,7 +116,7 @@ theorem bosonic_dbrane_tension_convention_package
       AssumptionId.stringConventionsBosonicDpTensionRelations
       (BosonicDbraneTensionConventionPackage data)) :
     BosonicDbraneTensionConventionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Type-II Dp-brane tension convention data. -/
 structure TypeIIDbraneTensionConventionData where
@@ -145,7 +144,7 @@ theorem typeII_dbrane_tension_convention_package
       AssumptionId.stringConventionsTypeIIDpTensionRelation
       (TypeIIDbraneTensionConventionPackage data)) :
     TypeIIDbraneTensionConventionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Type-II dimensionless-coupling conversion data. -/
 structure TypeIIDimensionlessCouplingConventionData where
@@ -188,7 +187,7 @@ theorem typeII_dimensionless_coupling_convention_package
       AssumptionId.stringConventionsTypeIIDimensionlessCouplings
       (TypeIIDimensionlessCouplingConventionPackage data)) :
     TypeIIDimensionlessCouplingConventionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- M-theory Planck-scale and brane-tension convention data. -/
 structure MTheoryScaleTensionConventionData where
@@ -226,6 +225,6 @@ theorem m_theory_scale_tension_convention_package
       AssumptionId.stringConventionsMTheoryScaleTensionRelations
       (MTheoryScaleTensionConventionPackage data)) :
     MTheoryScaleTensionConventionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.StringTheory

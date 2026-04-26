@@ -63,7 +63,7 @@ theorem string_background_weyl_beta_vanishing {Target : Type*}
       AssumptionId.stringBackgroundWeylBetaVanishing
       (WeylInvariantBackground β)) :
     WeylInvariantBackground β := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Assumed implication from vanishing worldsheet betas to spacetime effective equations. -/
 theorem string_background_beta_to_spacetime_eom {Target : Type*}
@@ -73,7 +73,7 @@ theorem string_background_beta_to_spacetime_eom {Target : Type*}
       AssumptionId.stringBackgroundBetaToSpacetimeEom
     (WeylToSpacetimeEOM β eom)) :
     WeylToSpacetimeEOM β eom := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Section-03 canonical theorem wrapper for background beta-system consistency. -/
 theorem background_beta_system_consistency {Target : Type*}
@@ -82,7 +82,7 @@ theorem background_beta_system_consistency {Target : Type*}
       AssumptionId.stringBackgroundBetaToSpacetimeEom
       (BackgroundBetaSystemConsistency system)) :
     BackgroundBetaSystemConsistency system := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Assumed c=1 relation for the physical asymptotic scalar mode. -/
 theorem c_one_tachyon_massless
@@ -91,6 +91,6 @@ theorem c_one_tachyon_massless
       AssumptionId.stringBackgroundCOneTachyonMassless
       (COneTachyonMassless k0 k1)) :
     COneTachyonMassless k0 k1 := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.StringTheory

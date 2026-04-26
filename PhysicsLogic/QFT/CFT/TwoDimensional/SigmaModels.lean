@@ -6,7 +6,6 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 namespace PhysicsLogic.QFT.CFT.TwoDimensional
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
 /-- Nonlinear-sigma-model background couplings in a 2D CFT interface. -/
 structure SigmaModelBackground (Target : Type*) where
@@ -34,7 +33,7 @@ theorem nlsm_weyl_anomaly_vanishing {Target : Type*}
       AssumptionId.cft2dNlsmWeylAnomalyVanishing
       (NlsmWeylAnomalyVanishing β)) :
     NlsmWeylAnomalyVanishing β := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Minimal Buscher-T-duality data along one isometry circle direction. -/
 structure BuscherCircleData (Base : Type*) where
@@ -59,7 +58,7 @@ theorem buscher_rules {Base : Type*}
       AssumptionId.cft2dBuscherRules
       (BuscherRules data)) :
     BuscherRules data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Minimal gauged-WZW/coset-flow package. -/
 structure GaugedWzwCosetData where
@@ -67,14 +66,16 @@ structure GaugedWzwCosetData where
   level : ℕ
   radiusSq : StringSlope
   irCosetTheory : Type*
+  /-- Distinguished vacuum/state object of the IR coset theory. This witness
+      prevents the coset target from being merely a nonempty type label. -/
+  cosetVacuum : irCosetTheory
 
 /-- IR-flow interface from gauged WZW description to a conformal coset model. -/
 def GaugedWzwCosetFlow (data : GaugedWzwCosetData) : Prop :=
   data.alphaPrime > 0 ∧
   data.level > 0 ∧
   data.radiusSq = data.alphaPrime * (data.level : ScalingDimension) ∧
-  data.radiusSq > 0 ∧
-  Nonempty data.irCosetTheory
+  data.radiusSq > 0
 
 /-- Assumed gauged-WZW to coset-CFT flow relation. -/
 theorem gauged_wzw_coset_flow
@@ -83,7 +84,7 @@ theorem gauged_wzw_coset_flow
       AssumptionId.cft2dGaugedWzwCosetFlow
       (GaugedWzwCosetFlow data)) :
     GaugedWzwCosetFlow data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Liouville background-charge relation for marginal exponential interaction. -/
 def LiouvilleMarginality (b Q : ScalingDimension) : Prop :=
@@ -104,7 +105,7 @@ theorem liouville_marginality
       AssumptionId.cft2dLiouvilleMarginality
       (LiouvilleMarginalityData b Q c)) :
     LiouvilleMarginalityData b Q c := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Degenerate-field bootstrap recursion interface for Liouville structure constants. -/
 def LiouvilleDozzRecursion
@@ -122,6 +123,6 @@ theorem liouville_dozz_recursion
       AssumptionId.cft2dLiouvilleDozzRecursion
       (LiouvilleDozzRecursion C b)) :
     LiouvilleDozzRecursion C b := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.QFT.CFT.TwoDimensional

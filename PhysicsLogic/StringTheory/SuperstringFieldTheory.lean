@@ -1,30 +1,68 @@
 import PhysicsLogic.Assumptions
+import Mathlib.Algebra.Module.Basic
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Real.Basic
 
 namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
-abbrev SuperSftClaim := Prop
+/-- Complex-linear endomorphism used for BRST, gauge, and picture operators. -/
+abbrev SftEndomorphism (State : Type*) [AddCommGroup State] [Module ℂ State] :=
+  Module.End ℂ State
 
 /-- NS/R closed-superstring-field-space data, including auxiliary Ramond picture assignments. -/
 structure SuperSftFieldSpaceData where
-  brstNilpotent : SuperSftClaim
-  totalCentralChargeZero : SuperSftClaim
-  b0MinusAndL0MinusConstraints : SuperSftClaim
-  chiralGsoProjected : SuperSftClaim
-  auxiliaryRamondPictureMinusThreeHalfIncluded : SuperSftClaim
+  State : Type
+  [stateAdd : AddCommGroup State]
+  [stateModule : Module ℂ State]
+  zeroState : State
+  zeroState_eq_zero : zeroState = 0
+  brstOperator : SftEndomorphism State
+  b0Minus : SftEndomorphism State
+  l0Minus : SftEndomorphism State
+  gsoProjector : SftEndomorphism State
+  ramondAuxiliaryProjector : SftEndomorphism State
+  totalMatterCentralCharge : CentralCharge
+  totalGhostCentralCharge : CentralCharge
+  /-- BRST nilpotence `Q^2 = 0`, not merely a label saying BRST exists. -/
+  brstNilpotent : brstOperator * brstOperator = 0
+  /-- Vanishing total central charge of matter plus ghosts. -/
+  totalCentralChargeZero : totalMatterCentralCharge + totalGhostCentralCharge = 0
+  /-- Level-matching and Siegel-style constraints are kernels of the displayed operators. -/
+  physicalState : State -> Prop
+  physicalState_iff_constraints :
+    ∀ ψ : State,
+      physicalState ψ ↔ b0Minus ψ = zeroState ∧ l0Minus ψ = zeroState
+  /-- Chiral GSO projection is an actual idempotent projection. -/
+  gsoProjector_idempotent : gsoProjector * gsoProjector = gsoProjector
+  /-- Physical states are fixed by the GSO projection. -/
+  physicalState_gso_fixed :
+    ∀ ψ : State, physicalState ψ -> gsoProjector ψ = ψ
+  /-- The auxiliary Ramond picture sector is represented by an idempotent
+      projector rather than by a bare existence flag. -/
+  ramondAuxiliaryProjector_idempotent :
+    ramondAuxiliaryProjector * ramondAuxiliaryProjector = ramondAuxiliaryProjector
+  auxiliaryRamondSectorNonempty :
+    ∃ ψ : State, ramondAuxiliaryProjector ψ = ψ
+
+attribute [instance] SuperSftFieldSpaceData.stateAdd
+attribute [instance] SuperSftFieldSpaceData.stateModule
 
 /-- Super-SFT field-space package:
 `H_0` constraints with GSO projection and auxiliary `-3/2` Ramond picture sector. -/
 def SuperSftFieldSpacePackage (data : SuperSftFieldSpaceData) : Prop :=
-  data.brstNilpotent ∧
-  data.totalCentralChargeZero ∧
-  data.b0MinusAndL0MinusConstraints ∧
-  data.chiralGsoProjected ∧
-  data.auxiliaryRamondPictureMinusThreeHalfIncluded
+  data.zeroState = 0 ∧
+  data.brstOperator * data.brstOperator = 0 ∧
+  data.totalMatterCentralCharge + data.totalGhostCentralCharge = 0 ∧
+  (∀ ψ : data.State,
+    data.physicalState ψ ↔
+      data.b0Minus ψ = data.zeroState ∧ data.l0Minus ψ = data.zeroState) ∧
+  data.gsoProjector * data.gsoProjector = data.gsoProjector ∧
+  (∀ ψ : data.State, data.physicalState ψ -> data.gsoProjector ψ = ψ) ∧
+  data.ramondAuxiliaryProjector * data.ramondAuxiliaryProjector =
+    data.ramondAuxiliaryProjector ∧
+  (∃ ψ : data.State, data.ramondAuxiliaryProjector ψ = ψ)
 
 /-- Assumed NS/R super-SFT field-space package from Section 10.1. -/
 theorem super_sft_field_space_package
@@ -33,7 +71,7 @@ theorem super_sft_field_space_package
       AssumptionId.stringSuperSftFieldSpaceNsrAuxiliary
       (SuperSftFieldSpacePackage data)) :
     SuperSftFieldSpacePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Off-shell superstring-amplitude chain data on `Q-hat_{h,n}`. -/
 structure SuperSftOffShellAmplitudeData where
@@ -49,8 +87,8 @@ structure SuperSftOffShellAmplitudeData where
   normalization : ComplexAmplitude
   contourIntegral : ComplexAmplitude
   offShellAmplitude : ComplexAmplitude
-  verticalBoundaryOnly : SuperSftClaim
-  coversAllSpinStructures : SuperSftClaim
+  verticalBoundaryOnly : Prop
+  coversAllSpinStructures : Prop
 
 /-- Off-shell super-SFT amplitude package:
 `dim S = 6h-6+2n`, NS/R-dependent PCO counting, and vertical-slit chain boundary data. -/
@@ -74,14 +112,14 @@ theorem super_sft_off_shell_amplitude_package
       AssumptionId.stringSuperSftOffShellAmplitudeChain
       (SuperSftOffShellAmplitudePackage data)) :
     SuperSftOffShellAmplitudePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Degeneration/plumbing compatibility data for super-SFT chains with NS/R punctures. -/
 structure SuperSftPlumbingCompatibilityData where
-  nsPlumbingPreservesPcoCount : SuperSftClaim
-  ramondPlumbingAddsAveragePco : SuperSftClaim
-  degenerationCompatibilityHolds : SuperSftClaim
-  spuriousSingularityAbsentInDegenerationLimit : SuperSftClaim
+  nsPlumbingPreservesPcoCount : Prop
+  ramondPlumbingAddsAveragePco : Prop
+  degenerationCompatibilityHolds : Prop
+  spuriousSingularityAbsentInDegenerationLimit : Prop
 
 /-- Super-SFT plumbing compatibility package:
 Ramond plumbing adds averaged PCO insertions while preserving degeneration compatibility. -/
@@ -99,14 +137,14 @@ theorem super_sft_plumbing_compatibility_package
       AssumptionId.stringSuperSftRamondPlumbingPcoCompatibility
       (SuperSftPlumbingCompatibilityPackage data)) :
     SuperSftPlumbingCompatibilityPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- 1PI effective-action data with picture-adjusted propagator. -/
 structure SuperSftOnePiData where
-  pictureAdjustingOperatorActsBySector : SuperSftClaim
-  siegelPropagatorHasPictureAdjustment : SuperSftClaim
-  onePiActionMatchesFeynmanExpansion : SuperSftClaim
-  legendreTransformRelationHolds : SuperSftClaim
+  pictureAdjustingOperatorActsBySector : Prop
+  siegelPropagatorHasPictureAdjustment : Prop
+  onePiActionMatchesFeynmanExpansion : Prop
+  legendreTransformRelationHolds : Prop
 
 /-- Super-SFT 1PI package:
 `(b_0^+ b_0^- / L_0^+) G` propagator and equivalent 1PI/Legendre formulations. -/
@@ -123,13 +161,13 @@ theorem super_sft_one_pi_package
       AssumptionId.stringSuperSftOnePiPictureAdjustedPropagator
       (SuperSftOnePiPackage data)) :
     SuperSftOnePiPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Ramond picture-degeneracy control data in the super-SFT propagator sector. -/
 structure SuperSftRamondDegeneracyControlData where
-  infiniteBZeroTowerPresent : SuperSftClaim
-  pictureRaisingKillsAllButFiniteTower : SuperSftClaim
-  propagatorContributionRemainsFinite : SuperSftClaim
+  infiniteBZeroTowerPresent : Prop
+  pictureRaisingKillsAllButFiniteTower : Prop
+  propagatorContributionRemainsFinite : Prop
 
 /-- Ramond degeneracy-control package:
 `X_0` maps only finitely many states in each degenerate `B_0^n` family to nonzero modes. -/
@@ -146,14 +184,14 @@ theorem super_sft_ramond_degeneracy_control_package
       AssumptionId.stringSuperSftRamondTowerRegularization
       (SuperSftRamondDegeneracyControlPackage data)) :
     SuperSftRamondDegeneracyControlPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- BV quantum super-SFT data. -/
 structure SuperSftBvQuantumData where
-  bvSymplecticPairingCanonical : SuperSftClaim
-  geometricMasterEquationHolds : SuperSftClaim
-  quantumMasterEquationHolds : SuperSftClaim
-  ramondPlumbingIncludesPictureAdjustment : SuperSftClaim
+  bvSymplecticPairingCanonical : Prop
+  geometricMasterEquationHolds : Prop
+  quantumMasterEquationHolds : Prop
+  ramondPlumbingIncludesPictureAdjustment : Prop
 
 /-- BV quantum super-SFT package:
 canonical BV pairing, geometric master equation, and quantum master equation with
@@ -171,15 +209,15 @@ theorem super_sft_bv_quantum_package
       AssumptionId.stringSuperSftBvQuantumMasterEquation
       (SuperSftBvQuantumPackage data)) :
     SuperSftBvQuantumPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- RR kinetic-sector data in closed super-SFT. -/
 structure SuperSftRrKineticData where
   stringCoupling : DimensionlessCoupling
-  rrFieldStrengthUnconstrainedOffShell : SuperSftClaim
-  auxiliaryFieldsIncludedInKineticSector : SuperSftClaim
-  rrTwoPointFunctionMatchesSupergravityKinetics : SuperSftClaim
-  typeIibFiveFormSelfDualProjectionHandled : SuperSftClaim
+  rrFieldStrengthUnconstrainedOffShell : Prop
+  auxiliaryFieldsIncludedInKineticSector : Prop
+  rrTwoPointFunctionMatchesSupergravityKinetics : Prop
+  typeIibFiveFormSelfDualProjectionHandled : Prop
 
 /-- RR kinetic package:
 auxiliary-field kinetic structure yields the RR two-point function consistent with
@@ -198,7 +236,7 @@ theorem super_sft_rr_kinetic_package
       AssumptionId.stringSuperSftRrKineticTermMatching
       (SuperSftRrKineticPackage data)) :
     SuperSftRrKineticPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Superstring field-equation data from the 1PI effective action. -/
 structure SuperSftFieldEquationData (FieldResidual : Type*)
@@ -206,8 +244,8 @@ structure SuperSftFieldEquationData (FieldResidual : Type*)
   brstTerm : FieldResidual
   higherBracketTerm : FieldResidual
   equationResidual : FieldResidual
-  bracketDefinedByAuxiliaryPairing : SuperSftClaim
-  infinitesimalGaugeRedundancyPresent : SuperSftClaim
+  bracketDefinedByAuxiliaryPairing : Prop
+  infinitesimalGaugeRedundancyPresent : Prop
 
 /-- Super-SFT field-equation package:
 `Q_B Ψ + Σ (1/n!)[Ψ^n] = 0` with bracket defined by 1PI auxiliary pairing data. -/
@@ -227,13 +265,13 @@ theorem super_sft_field_equation_package
       AssumptionId.stringSuperSftFieldEquationBracketPackage
       (SuperSftFieldEquationPackage data)) :
     SuperSftFieldEquationPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Flat-frame superstring-bracket construction data with vertical-correction terms. -/
 structure SuperSftFlatBracketData where
-  twoStringBracketUsesPictureAdjuster : SuperSftClaim
-  threeStringBracketUsesVerticalCorrection : SuperSftClaim
-  lInfinityCompatibilityMaintained : SuperSftClaim
+  twoStringBracketUsesPictureAdjuster : Prop
+  threeStringBracketUsesVerticalCorrection : Prop
+  lInfinityCompatibilityMaintained : Prop
 
 /-- Flat superstring-bracket package:
 `G`-adjusted 2-string bracket and vertically corrected 3-string bracket preserve
@@ -250,15 +288,15 @@ theorem super_sft_flat_bracket_package
       AssumptionId.stringSuperSftFlatBracketVerticalCorrection
       (SuperSftFlatBracketPackage data)) :
     SuperSftFlatBracketPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- pp-wave massless super-SFT solution data. -/
 structure SuperSftPpWaveSolutionData where
   deformationParameter : DimensionlessCoupling
-  rrFiveFormFluxTurnedOn : SuperSftClaim
-  nsnsMetricBackreactionIncluded : SuperSftClaim
-  boostSymmetryTruncatesHigherMasslessBrackets : SuperSftClaim
-  solvesMasslessEquationAllOrders : SuperSftClaim
+  rrFiveFormFluxTurnedOn : Prop
+  nsnsMetricBackreactionIncluded : Prop
+  boostSymmetryTruncatesHigherMasslessBrackets : Prop
+  solvesMasslessEquationAllOrders : Prop
 
 /-- pp-wave super-SFT solution package:
 RR-flux plus NSNS metric deformation solves the massless SFT equation to all orders
@@ -277,6 +315,6 @@ theorem super_sft_pp_wave_solution_package
       AssumptionId.stringSuperSftPpWaveSolutionPackage
       (SuperSftPpWaveSolutionPackage data)) :
     SuperSftPpWaveSolutionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.StringTheory

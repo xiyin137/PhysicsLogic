@@ -6,9 +6,7 @@ import Mathlib.Data.Real.Sqrt
 namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
-abbrev MTheoryHolographyClaim := Prop
 
 /-- Near-horizon package for coincident M2-branes. -/
 structure M2NearHorizonData where
@@ -34,7 +32,7 @@ theorem m2_near_horizon_package
       AssumptionId.stringMTheoryM2NearHorizonPackage
       (M2NearHorizonPackage data)) :
     M2NearHorizonPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Near-horizon package for coincident M5-branes. -/
 structure M5NearHorizonData where
@@ -60,7 +58,7 @@ theorem m5_near_horizon_package
       AssumptionId.stringMTheoryM5NearHorizonPackage
       (M5NearHorizonPackage data)) :
     M5NearHorizonPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- D2/M-theory coupling-map data used in the 3D N=8 SYM decoupling argument. -/
 structure D2GaugeCouplingData where
@@ -89,15 +87,15 @@ theorem d2_gauge_coupling_relation
       AssumptionId.stringMTheoryD2GaugeCouplingRelation
       (D2GaugeCouplingRelation data)) :
     D2GaugeCouplingRelation data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Minimal infrared fixed-point package for 3D N=8 SYM. -/
 structure N8SymIrFixedPointData where
   /-- Scaling dimension `[gYM]` (equal to `1/2` in the 3D SYM package used here). -/
   gaugeCouplingScalingDimension : ScalingDimension
-  uvRSymmetryIsSo7 : MTheoryHolographyClaim
-  irRSymmetryEnhancedToSo8 : MTheoryHolographyClaim
-  hasOsp84SuperconformalAlgebra : MTheoryHolographyClaim
+  uvRSymmetryIsSo7 : Prop
+  irRSymmetryEnhancedToSo8 : Prop
+  hasOsp84SuperconformalAlgebra : Prop
 
 /-- IR fixed-point package:
 3D coupling dimension `1/2`, `so(7)->so(8)` enhancement, and `osp(8|4)`. -/
@@ -114,14 +112,14 @@ theorem n8_sym_ir_fixed_point_package
       AssumptionId.stringMTheoryN8SymIrFixedPointPackage
       (N8SymIrFixedPointPackage data)) :
     N8SymIrFixedPointPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Coulomb-branch quotient data for the `SU(2)` N=8 SYM effective theory. -/
 structure N8SymCoulombBranchSU2Data (VacuumPoint : Type*) where
   yangMillsCouplingSq : CouplingScale
   sigmaPeriod : CouplingScale
   z2Action : VacuumPoint → VacuumPoint
-  moduliSpaceMatchesS1R7Quotient : MTheoryHolographyClaim
+  moduliSpaceMatchesS1R7Quotient : Prop
 
 /-- Coulomb-branch package for the `SU(2)` theory:
 periodicity `sigma ~ sigma + gYM^2` and a `Z2` quotient involution. -/
@@ -140,12 +138,12 @@ theorem n8_sym_coulomb_branch_su2_package
       AssumptionId.stringMTheoryN8SymCoulombBranchSU2
       (N8SymCoulombBranchSU2Package data)) :
     N8SymCoulombBranchSU2Package data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Coulomb-branch package for `U(N)` 3D N=8 SYM. -/
 structure N8SymCoulombBranchUNData where
   rankN : ℕ
-  moduliSpaceMatchesS1R7SymmetricQuotient : MTheoryHolographyClaim
+  moduliSpaceMatchesS1R7SymmetricQuotient : Prop
 
 /-- General-rank Coulomb-branch quotient relation. -/
 def N8SymCoulombBranchUNPackage (data : N8SymCoulombBranchUNData) : Prop :=
@@ -159,7 +157,7 @@ theorem n8_sym_coulomb_branch_u_n_package
       AssumptionId.stringMTheoryN8SymCoulombBranchUN
       (N8SymCoulombBranchUNPackage data)) :
     N8SymCoulombBranchUNPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- ABJM Chern-Simons level-quantization data. -/
 structure ABJMLevelQuantizationData where
@@ -178,7 +176,7 @@ theorem abjm_level_quantization_package
       AssumptionId.stringMTheoryAbjmLevelQuantization
       (ABJMLevelQuantizationPackage data)) :
     ABJMLevelQuantizationPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- ABJM/M-theory holographic-map data. -/
 structure ABJMHolographicMapData where
@@ -189,7 +187,7 @@ structure ABJMHolographicMapData where
   tHooftCoupling : DimensionlessCoupling
   stringCoupling : DimensionlessCoupling
   stringLength : StringLength
-  geometryIsAdS4TimesS7Orbifold : MTheoryHolographyClaim
+  geometryIsAdS4TimesS7Orbifold : Prop
 
 /-- ABJM holographic-map package:
 `AdS4 x S7/Z_k`, `R^6 M11^6 = 32 pi^2 kN`, `lambda = N/k`,
@@ -215,13 +213,13 @@ theorem abjm_holographic_map_package
       AssumptionId.stringMTheoryAbjmAdS4OrbifoldDuality
       (ABJMHolographicMapPackage data)) :
     ABJMHolographicMapPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- ABJM moduli-space package data. -/
 structure ABJMVacuumModuliData where
   rankN : ℕ
   levelK : ℕ
-  moduliSpaceMatchesC4ZkSymmetricQuotient : MTheoryHolographyClaim
+  moduliSpaceMatchesC4ZkSymmetricQuotient : Prop
 
 /-- ABJM vacuum moduli-space relation:
 `M = (C^4/Z_k)^N / S_N`. -/
@@ -237,14 +235,14 @@ theorem abjm_vacuum_moduli_package
       AssumptionId.stringMTheoryAbjmVacuumModuliSpace
       (ABJMVacuumModuliPackage data)) :
     ABJMVacuumModuliPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- ABJM supersymmetry-enhancement data for low levels `k=1,2`. -/
 structure ABJMKOneTwoEnhancementData where
   levelK : ℕ
-  genericHasOsp64SuperconformalAlgebra : MTheoryHolographyClaim
-  lowLevelEnhancedToOsp84 : MTheoryHolographyClaim
-  hasTopologicalU1T : MTheoryHolographyClaim
+  genericHasOsp64SuperconformalAlgebra : Prop
+  lowLevelEnhancedToOsp84 : Prop
+  hasTopologicalU1T : Prop
 
 /-- ABJM enhancement package:
 generic `osp(6|4)`, and for `k=1,2` enhancement to `osp(8|4)`. -/
@@ -262,13 +260,13 @@ theorem abjm_k_one_two_enhancement_package
       AssumptionId.stringMTheoryAbjmKOneTwoEnhancement
       (ABJMKOneTwoEnhancementPackage data)) :
     ABJMKOneTwoEnhancementPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- 6D `(0,2)` superconformal representation data. -/
 structure SixDZeroTwoSuperconformalData where
-  hasOsp264SuperconformalAlgebra : MTheoryHolographyClaim
-  hasStressTensorMultipletD02 : MTheoryHolographyClaim
-  hasKkMultipletFamilyD0kForKGeTwo : MTheoryHolographyClaim
+  hasOsp264SuperconformalAlgebra : Prop
+  hasStressTensorMultipletD02 : Prop
+  hasKkMultipletFamilyD0kForKGeTwo : Prop
   primaryScalingDimension : ℕ → ScalingDimension
 
 /-- Scaling dimension of the stress-tensor-multiplet primary in a 6D `(0,2)` package.
@@ -292,7 +290,7 @@ theorem six_d_zero_two_superconformal_package
       AssumptionId.stringMTheorySixD02SuperconformalMultiplets
       (SixDZeroTwoSuperconformalPackage data)) :
     SixDZeroTwoSuperconformalPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- In the 6D `(0,2)` multiplet package, the stress-tensor primary has scaling
 dimension `Delta=4`, derived from the `D[0,k]` law at `k=2`. -/
@@ -328,13 +326,13 @@ theorem six_d_zero_two_to_five_d_package
       AssumptionId.stringMTheorySixD02ToFiveDCompactification
       (SixDZeroTwoToFiveDPackage data)) :
     SixDZeroTwoToFiveDPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Moduli-space package for the interacting `A_(N-1)` sector of the 6D `(0,2)` theory. -/
 structure SixDZeroTwoVacuumModuliData where
   rankN : ℕ
   effectiveTensorMultipletCount : ℕ
-  moduliSpaceMatchesCenterOfMassQuotient : MTheoryHolographyClaim
+  moduliSpaceMatchesCenterOfMassQuotient : Prop
 
 /-- Vacuum-moduli package:
 center-of-mass quotient and `N-1` interacting tensor multiplets at generic vacua. -/
@@ -350,6 +348,6 @@ theorem six_d_zero_two_vacuum_moduli_package
       AssumptionId.stringMTheorySixD02VacuumModuli
       (SixDZeroTwoVacuumModuliPackage data)) :
     SixDZeroTwoVacuumModuliPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.StringTheory

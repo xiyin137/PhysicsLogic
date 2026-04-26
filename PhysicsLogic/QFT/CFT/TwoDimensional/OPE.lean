@@ -7,7 +7,6 @@ namespace PhysicsLogic.QFT.CFT.TwoDimensional
 
 open CFT
 
-set_option linter.unusedVariables false
 
 /- ============= OPERATOR PRODUCT EXPANSION (OPE) ============= -/
 
@@ -25,19 +24,25 @@ structure OPE2DTheory where
     (φ_i φ_j : Primary2D H)
     (z w : ℂ),
     List (ℂ × Primary2D H)
-  /-- OPE coefficient (3-point function coefficient) -/
-  opeCoeff2D : ℕ → ℕ → ℕ → ℂ
+  /-- OPE coefficient (3-point function coefficient) for a chosen triple of
+      primary fields. -/
+  opeCoeff2D : ∀ {H : Type _}, Primary2D H → Primary2D H → Primary2D H → ℂ
   /-- Convergence radius for the local OPE channel of two primaries. -/
   convergenceRadius : ∀ {H : Type _}
     (φ_i φ_j : Primary2D H), ℝ
   /-- Convergence radius is strictly positive. -/
   convergenceRadius_pos : ∀ {H : Type _}
     (φ_i φ_j : Primary2D H), convergenceRadius φ_i φ_j > 0
+  /-- Convergence predicate for the displayed local OPE channel. -/
+  opeConvergesInChannel : ∀ {H : Type _}
+    (φ_i φ_j : Primary2D H)
+    (z w : ℂ), Prop
   /-- OPE expansion converges inside the selected radius. -/
   ope_convergence_in_disc : ∀ {H : Type _}
     (φ_i φ_j : Primary2D H)
     (z w : ℂ),
-    ‖z - w‖ < convergenceRadius φ_i φ_j
+    ‖z - w‖ < convergenceRadius φ_i φ_j →
+      opeConvergesInChannel φ_i φ_j z w
   /-- Left-nested OPE channel `(φ_i φ_j) φ_k`. -/
   leftNestedOPE2D : ∀ {H : Type _}
     (φ_i φ_j φ_k : Primary2D H)

@@ -1287,8 +1287,9 @@ def AdS3MixedFluxSftRrSecondOrderCompositionalBridgePackage
     data.qftSecondOrder /\
   data.stringSecondOrder.sft.mu = data.qftSecondOrder.sft.mu /\
   data.stringSecondOrder.sft.levelK = data.qftSecondOrder.sft.levelK /\
-  data.stringSecondOrder.sft.firstOrderRrVertexUsed =
-    data.qftSecondOrder.sft.firstOrderRrVertexUsed /\
+  SourceClaimAlignment
+    data.stringSecondOrder.sft.firstOrderRrVertex
+    data.qftSecondOrder.sft.firstOrderRrVertex /\
   data.stringSecondOrder.sft.projectedTwoStringBracketVanishesAtFiniteK =
     data.qftSecondOrder.sft.projectedTwoStringBracketVanishesAtFiniteK /\
   data.stringSecondOrder.sft.secondOrderFieldSetToZero =
@@ -1297,8 +1298,9 @@ def AdS3MixedFluxSftRrSecondOrderCompositionalBridgePackage
     data.qftSecondOrder.sft.secondOrderCorrectionUsesSiegelResolvent /\
   data.stringSecondOrder.sft.secondOrderEquationCoefficient =
     data.qftSecondOrder.sft.secondOrderEquationCoefficient /\
-  data.stringSecondOrder.sft.largeKNormalizationMatchingUsed =
-    data.qftSecondOrder.sft.largeKNormalizationMatchingUsed
+  SourceClaimAlignment
+    data.stringSecondOrder.sft.largeKNormalizationMatching
+    data.qftSecondOrder.sft.largeKNormalizationMatching
 
 /-- Bridge package for mixed-flux RR-deformation SFT second-order data, built
 from the compositional second-order units in both lanes. -/
@@ -1309,8 +1311,9 @@ def AdS3MixedFluxSftRrSecondOrderBridgePackage
     data.qftSecondOrder.sft /\
   data.stringSecondOrder.sft.mu = data.qftSecondOrder.sft.mu /\
   data.stringSecondOrder.sft.levelK = data.qftSecondOrder.sft.levelK /\
-  data.stringSecondOrder.sft.firstOrderRrVertexUsed =
-    data.qftSecondOrder.sft.firstOrderRrVertexUsed /\
+  SourceClaimAlignment
+    data.stringSecondOrder.sft.firstOrderRrVertex
+    data.qftSecondOrder.sft.firstOrderRrVertex /\
   data.stringSecondOrder.sft.projectedTwoStringBracketVanishesAtFiniteK =
     data.qftSecondOrder.sft.projectedTwoStringBracketVanishesAtFiniteK /\
   data.stringSecondOrder.sft.secondOrderFieldSetToZero =
@@ -1319,8 +1322,9 @@ def AdS3MixedFluxSftRrSecondOrderBridgePackage
     data.qftSecondOrder.sft.secondOrderCorrectionUsesSiegelResolvent /\
   data.stringSecondOrder.sft.secondOrderEquationCoefficient =
     data.qftSecondOrder.sft.secondOrderEquationCoefficient /\
-  data.stringSecondOrder.sft.largeKNormalizationMatchingUsed =
-    data.qftSecondOrder.sft.largeKNormalizationMatchingUsed
+  SourceClaimAlignment
+    data.stringSecondOrder.sft.largeKNormalizationMatching
+    data.qftSecondOrder.sft.largeKNormalizationMatching
 
 /-- Reconstruct the mixed-flux RR-deformation SFT second-order bridge package
 from compositional second-order units. -/

@@ -41,6 +41,8 @@ def VacuumEFE (consts : GRConstants) (curv : CurvatureTheory metric) : Prop :=
 
 /-- Structure for Einstein field equation theory -/
 structure EFETheory (consts : GRConstants) (metric : SpacetimeMetric) where
+  /-- Stress-energy tensor selected by the matter action and variational setup. -/
+  stressEnergy : TensorField 4 4
   /-- Connection theory for this metric -/
   connection : ConnectionTheory metric
   /-- Curvature theory for this metric -/
@@ -50,15 +52,17 @@ structure EFETheory (consts : GRConstants) (metric : SpacetimeMetric) where
   einsteinHilbertActionFunctional : ActionFunctional SpacetimeMetric
   /-- Matter action functional `S_matter[g, T]` in this abstraction layer. -/
   matterActionFunctional : ActionFunctional (TensorField 4 4 × SpacetimeMetric)
-  /-- EFE from variational principle: δS/δg_μν = 0 -/
-  efe_from_variational_principle : ∀ (T : TensorField 4 4),
-    satisfiesEFE consts curvature T
+  /-- EFE from variational principle for the stress tensor associated with the
+      chosen matter action. This must not quantify over arbitrary `T`; the
+      curvature and metric determine only the stress tensor selected by the
+      variational problem. -/
+  efe_from_variational_principle : satisfiesEFE consts curvature stressEnergy
 
 /-- Total action: S = S_EH + S_matter -/
 noncomputable def totalAction
-    (efe : EFETheory consts metric) (T : TensorField 4 4) : ActionScale :=
+    (efe : EFETheory consts metric) : ActionScale :=
   efe.einsteinHilbertActionFunctional.eval metric +
-    efe.matterActionFunctional.eval (T, metric)
+    efe.matterActionFunctional.eval (efe.stressEnergy, metric)
 
 /-- Contracted Bianchi identity implies energy-momentum conservation:
     ∇_μ G^μν = 0  ⟹  ∇_μ T^μν = 0
@@ -72,10 +76,10 @@ theorem bianchi_implies_conservation (consts : GRConstants)
     (_hEFE : satisfiesEFE consts curv T)
     (x : SpaceTimePoint) (nu : Fin 4)
     (h_phys :
-      PhysicsLogic.PhysicsAssumption
+      PhysicsLogic.MathSupportAssumption
         PhysicsLogic.AssumptionId.bianchiImpliesConservation
         ((∑ mu, conn.covariantDerivativeScalar (fun y => T y mu nu) mu x) = 0)) :
   ∑ mu, conn.covariantDerivativeScalar (fun y => T y mu nu) mu x = 0 := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.GeneralRelativity

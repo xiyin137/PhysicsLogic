@@ -138,7 +138,7 @@ noncomputable def z3_modular
       · omega
       · omega
     · rfl
-  pentagon := h_phys.pentagon
+  pentagon := h_phys.proof.pentagon
   -- R-symbols
   R := z3_R
   R_support := by
@@ -148,24 +148,24 @@ noncomputable def z3_modular
     intro a b c h
     simp only [z3_R, h, ↓reduceIte]
     exact pow_ne_zero _ (exp_ne_zero _)
-  hexagon_I := h_phys.hexagon_I
-  hexagon_II := h_phys.hexagon_II
+  hexagon_I := h_phys.proof.hexagon_I
+  hexagon_II := h_phys.proof.hexagon_II
   -- Twist
   theta := z3_theta
   theta_unit := by simp [z3_theta, pow_zero]
-  theta_phase := h_phys.theta_phase
-  theta_dual := h_phys.theta_dual
-  twist_braiding := h_phys.twist_braiding
+  theta_phase := h_phys.proof.theta_phase
+  theta_dual := h_phys.proof.theta_dual
+  twist_braiding := h_phys.proof.twist_braiding
   -- S-matrix
   S := z3_S
   S_symm := by
     intro i j
     simp [z3_S, mul_comm i.val j.val]
-  S_qdim := h_phys.S_qdim
-  S_00_pos := h_phys.S_00_pos
-  S_unitary := h_phys.S_unitary
-  S_nondegenerate := h_phys.S_nondegenerate
-  verlinde := h_phys.verlinde
+  S_qdim := h_phys.proof.S_qdim
+  S_00_pos := h_phys.proof.S_00_pos
+  S_unitary := h_phys.proof.S_unitary
+  S_nondegenerate := h_phys.proof.S_nondegenerate
+  verlinde := h_phys.proof.verlinde
   -- Total dimension
   total_dim_sq := 3
   total_dim_sq_pos := by norm_num
@@ -254,7 +254,7 @@ noncomputable def su24_fusion
     all_goals (try norm_num)
   qdim_unit := by simp [su24_qdim]
   qdim_dual := fun _ => rfl
-  fusion_qdim := h_phys.fusion_qdim
+  fusion_qdim := h_phys.proof.fusion_qdim
   -- F-symbols: quantum 6j-symbols of SU(2) at q = e^{iπ/6}
   -- These have known closed-form expressions (Racah-Wigner formula)
   -- but require dedicated quantum group infrastructure to compute.
@@ -262,7 +262,7 @@ noncomputable def su24_fusion
   F_support := by
     intro a b c d e f h
     simp [su24_F, h]
-  pentagon := h_phys.pentagon
+  pentagon := h_phys.proof.pentagon
 
 /- ============= ISING MODULAR CATEGORY ============= -/
 
@@ -429,33 +429,33 @@ noncomputable def ising_modular
     all_goals (try norm_num)
   qdim_unit := by simp [ising_qdim]
   qdim_dual := fun _ => rfl
-  fusion_qdim := h_phys.fusion_qdim
+  fusion_qdim := h_phys.proof.fusion_qdim
   F := ising_F
   F_support := by
     intro a b c d e f h
     simp only [ising_F]
     rcases h with h1 | h2 | h3 | h4 <;> simp_all
-  pentagon := h_phys.pentagon
+  pentagon := h_phys.proof.pentagon
   R := ising_R
   R_support := by intro a b c h; simp [ising_R, h]
-  R_nonzero := h_phys.R_nonzero
-  hexagon_I := h_phys.hexagon_I
-  hexagon_II := h_phys.hexagon_II
+  R_nonzero := h_phys.proof.R_nonzero
+  hexagon_I := h_phys.proof.hexagon_I
+  hexagon_II := h_phys.proof.hexagon_II
   theta := ising_theta
   theta_unit := by simp [ising_theta]
-  theta_phase := h_phys.theta_phase
+  theta_phase := h_phys.proof.theta_phase
   theta_dual := fun _ => rfl
-  twist_braiding := h_phys.twist_braiding
+  twist_braiding := h_phys.proof.twist_braiding
   S := ising_S
-  S_symm := h_phys.S_symm
-  S_qdim := h_phys.S_qdim
-  S_00_pos := h_phys.S_00_pos
-  S_unitary := h_phys.S_unitary
-  S_nondegenerate := h_phys.S_nondegenerate
-  verlinde := h_phys.verlinde
+  S_symm := h_phys.proof.S_symm
+  S_qdim := h_phys.proof.S_qdim
+  S_00_pos := h_phys.proof.S_00_pos
+  S_unitary := h_phys.proof.S_unitary
+  S_nondegenerate := h_phys.proof.S_nondegenerate
+  verlinde := h_phys.proof.verlinde
   total_dim_sq := 4
   total_dim_sq_pos := by norm_num
-  total_dim_sq_eq := h_phys.total_dim_sq_eq
+  total_dim_sq_eq := h_phys.proof.total_dim_sq_eq
 
 /- ============= CONVENIENCE LEMMAS ============= -/
 

@@ -21,7 +21,7 @@ theorem ising_sigma_four_point_crossing
       AssumptionId.cft2dIsingSigmaFourPointCrossing
       (IsingSigmaFourPointCrossing sigmaSigmaEpsilon)) :
     IsingSigmaFourPointCrossing sigmaSigmaEpsilon := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Fusion multiplicities for topological defect lines. -/
 abbrev DefectFusionMultiplicity (L : Type*) := L → L → L → ℕ
@@ -49,7 +49,7 @@ theorem defect_fusion_pentagon_consistency {L : Type*}
       AssumptionId.cft2dDefectFusionPentagon
       (DefectFusionPentagonConsistency data)) :
     DefectFusionPentagonConsistency data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Group-like structure used to organize orbifold twisted sectors. -/
 structure OrbifoldGroupData (G : Type*) where
@@ -90,7 +90,7 @@ theorem orbifold_construction_modular_invariant {G : Type*}
       AssumptionId.cft2dOrbifoldConstructionModularInvariant
       (OrbifoldConstructionModularInvariant groupData Z)) :
     OrbifoldConstructionModularInvariant groupData Z := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Crossing-phase package for symmetry lines:
 `θ(g₁,g₂,g₃)` in the defect-junction reassociation relation. -/
@@ -175,7 +175,7 @@ theorem narain_even_self_dual_modular_invariant
       AssumptionId.cft2dNarainEvenSelfDualModularInvariant
       (NarainEvenSelfDualModularInvariant Γ isDual Z)) :
     NarainEvenSelfDualModularInvariant Γ isDual Z := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Associative 2-cocycle condition used for Narain-vertex operator phases. -/
 def NarainCocycleAssociative
@@ -191,6 +191,6 @@ theorem narain_cocycle_associative
       AssumptionId.cft2dNarainCocycleAssociative
       (NarainCocycleAssociative Γ ε)) :
     NarainCocycleAssociative Γ ε := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.QFT.CFT.TwoDimensional

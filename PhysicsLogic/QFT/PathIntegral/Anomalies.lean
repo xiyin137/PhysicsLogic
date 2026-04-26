@@ -11,7 +11,6 @@ namespace PhysicsLogic.QFT.PathIntegral
 open scoped BigOperators
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
 /-- 2D axial-anomaly data for a massless Dirac fermion coupled to a background `U(1)` field. -/
 structure TwoDAxialAnomalyData where
@@ -29,7 +28,7 @@ theorem two_d_axial_current_anomaly
       AssumptionId.qftAnomalyAxial2dCurrentDivergence
       (TwoDAxialCurrentAnomaly data)) :
     TwoDAxialCurrentAnomaly data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- 4D axial-anomaly data for a massless Dirac fermion in a background Abelian field. -/
 structure FourDAxialAnomalyData where
@@ -48,7 +47,7 @@ theorem four_d_axial_current_anomaly
       AssumptionId.qftAnomalyAxial4dCurrentDivergence
       (FourDAxialCurrentAnomaly data)) :
     FourDAxialCurrentAnomaly data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- 4D `U(1)` chiral-gauge anomaly data (`δ_ζ Γ` against `ζ F∧F`). -/
 structure U1ChiralGaugeAnomalyData where
@@ -71,7 +70,7 @@ theorem u1_chiral_gauge_variation_anomaly
       AssumptionId.qftAnomalyGaugeU1ChiralVariation
       (U1ChiralGaugeVariationAnomaly data)) :
     U1ChiralGaugeVariationAnomaly data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Multi-`U(1)` chiral-fermion charge data and cubic-anomaly coefficients. -/
 structure MultiU1ChargeData (nFermions nU1 : ℕ) where
@@ -94,33 +93,35 @@ theorem multi_u1_cubic_anomaly_coefficients
       AssumptionId.qftAnomalyGaugeU1CubicCoefficient
       (MultiU1CubicAnomalyCoefficients data)) :
     MultiU1CubicAnomalyCoefficients data := by
-  exact h_phys
+  exact h_phys.proof
 
-/-- Counterterm-shift data for multi-`U(1)` gauge-anomaly coefficients. -/
-structure MultiU1CountertermData (nU1 : ℕ) where
+/-- Local-functional ambiguity data for multi-`U(1)` gauge-anomaly coefficients.
+The local functional is part of a chosen bare/effective presentation; it is not
+modeled as an external term added to an already-defined theory. -/
+structure MultiU1LocalFunctionalShiftData (nU1 : ℕ) where
   baseDCoeff : Fin nU1 → Fin nU1 → Fin nU1 → ScalingDimension
   shiftedDCoeff : Fin nU1 → Fin nU1 → Fin nU1 → ScalingDimension
   hCoeff : Fin nU1 → Fin nU1 → Fin nU1 → ScalingDimension
 
-/-- Counterterm ambiguity relation:
+/-- Local-functional ambiguity relation:
 `d'_{abc} = d_{abc} + 1/2 (h_{ab,c} + h_{ac,b})` with `h_{ab,c} = -h_{ba,c}`. -/
-def MultiU1CountertermShift {nU1 : ℕ}
-    (data : MultiU1CountertermData nU1) : Prop :=
+def MultiU1LocalFunctionalShift {nU1 : ℕ}
+    (data : MultiU1LocalFunctionalShiftData nU1) : Prop :=
   (∀ a b c : Fin nU1, data.hCoeff a b c = -data.hCoeff b a c) ∧
   (∀ a b c : Fin nU1,
     data.shiftedDCoeff a b c =
       data.baseDCoeff a b c +
         (1 / 2 : ℝ) * (data.hCoeff a b c + data.hCoeff a c b))
 
-/-- Assumed multi-`U(1)` counterterm-shift relation from Appendix O. -/
-theorem multi_u1_counterterm_shift
+/-- Assumed multi-`U(1)` local-functional shift relation from Appendix O. -/
+theorem multi_u1_local_functional_shift
     {nU1 : ℕ}
-    (data : MultiU1CountertermData nU1)
+    (data : MultiU1LocalFunctionalShiftData nU1)
     (h_phys : PhysicsAssumption
       AssumptionId.qftAnomalyGaugeU1CountertermShift
-      (MultiU1CountertermShift data)) :
-    MultiU1CountertermShift data := by
-  exact h_phys
+      (MultiU1LocalFunctionalShift data)) :
+    MultiU1LocalFunctionalShift data := by
+  exact h_phys.proof
 
 /-- General gauge-anomaly descent data in even spacetime dimension `d`. -/
 structure GaugeDescentData where
@@ -147,7 +148,7 @@ theorem gauge_descent_relations
       AssumptionId.qftAnomalyGaugeDescentRelations
       (GaugeDescentRelations data)) :
     GaugeDescentRelations data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Chiral-fermion gauge-anomaly-polynomial data in even spacetime dimension `d`. -/
 structure ChiralFermionGaugeAnomalyPolynomialData where
@@ -173,7 +174,7 @@ theorem chiral_fermion_gauge_anomaly_polynomial
       AssumptionId.qftAnomalyGaugeChiralFermionPolynomial
       (ChiralFermionGaugeAnomalyPolynomial data)) :
     ChiralFermionGaugeAnomalyPolynomial data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Gravitational-anomaly descent data in `d = 4k+2` dimensions. -/
 structure GravitationalDescentData where
@@ -197,7 +198,7 @@ theorem gravitational_descent_relations
       AssumptionId.qftAnomalyGravitationalDescent4kPlus2
       (GravitationalDescentRelations data)) :
     GravitationalDescentRelations data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Gravitational-anomaly-polynomial data for a complex Weyl fermion in `d = 4k+2`. -/
 structure GravitationalAnomalyPolynomialData where
@@ -219,7 +220,7 @@ theorem gravitational_anomaly_polynomial
       AssumptionId.qftAnomalyGravitationalAhatPolynomial
       (GravitationalAnomalyPolynomial data)) :
     GravitationalAnomalyPolynomial data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Explicit 10D Majorana-Weyl gravitational anomaly-polynomial coefficient data. -/
 structure D10MajoranaWeylAnomalyData where
@@ -244,6 +245,6 @@ theorem d10_majorana_weyl_anomaly_polynomial
       AssumptionId.qftAnomalyGravitationalD10MwPolynomial
       (D10MajoranaWeylAnomalyPolynomial data)) :
     D10MajoranaWeylAnomalyPolynomial data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.QFT.PathIntegral

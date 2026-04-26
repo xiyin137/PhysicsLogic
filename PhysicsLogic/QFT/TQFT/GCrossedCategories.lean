@@ -73,17 +73,23 @@ structure GActionOnCategory (n : ℕ) (hn : n ≥ 1)
       sends a to ρ(g, a) — the anyon is permuted by the symmetry
     - Equal total dimension in each sector: D²_g = D²₀ for all g
 
-    We encode the common case where each nontrivial defect sector has
-    a single type of defect object (one simple object per sector). -/
+    This finite interface records a common presentation with a single defect
+    label type. Each defect object still has a fixed nontrivial group sector,
+    so the crossed braiding cannot silently choose a different group element
+    for different base anyons. -/
 structure GCrossedBraidedData (n : ℕ) (hn : n ≥ 1)
     (G_order : ℕ) (hG : G_order ≥ 1)
     (base : FusionCategoryData n hn)
     (action : GActionOnCategory n hn G_order hG base) where
-  /-- Number of simple defect objects per nontrivial sector.
-      For simplicity, we assume all nontrivial sectors have the
-      same number of simple objects. -/
+  /-- Number of simple defect objects in the displayed finite defect label type. -/
   defect_count : ℕ
   defect_count_pos : defect_count > 0
+
+  /-- Group sector containing each displayed defect object. -/
+  defect_sector : Fin defect_count → Fin G_order
+  /-- Displayed defects are extrinsic/nontrivial sectors, not base-sector anyons. -/
+  defect_sector_nontrivial :
+    ∀ σ : Fin defect_count, defect_sector σ ≠ ⟨0, by omega⟩
 
   /-- Quantum dimension of defect objects -/
   defect_qdim : Fin defect_count → ℝ
@@ -116,7 +122,7 @@ structure GCrossedBraidedData (n : ℕ) (hn : n ≥ 1)
       c_{a,σ} : a ⊗ σ → σ ⊗ ρ(g, a) -/
   gcrossed_braiding : Fin n → Fin defect_count → Fin n
   gcrossed_braiding_eq : ∀ (a : Fin n) (σ : Fin defect_count),
-    ∃ (g : Fin G_order), gcrossed_braiding a σ = action.rho g a
+    gcrossed_braiding a σ = action.rho (defect_sector σ) a
 
 /- ============= ANYON CONDENSATION ============= -/
 

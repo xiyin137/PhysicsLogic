@@ -34,14 +34,14 @@ theorem pct_theorem {H : Type _} [QuantumStateSpace H] {d : ℕ} [NeZero d]
   (h_phys :
     PhysicsLogic.PhysicsAssumption
       PhysicsLogic.AssumptionId.wightmanPctTheorem
-      (qft.wft.wightmanFunction phi n
+      (qft.wft.pointwiseBoundaryValue phi n
         (fun i μ => -points (⟨n - 1 - i.val, by omega⟩) μ) =
-      (starRingEnd ℂ) (qft.wft.wightmanFunction phi n points))) :
+      (starRingEnd ℂ) (qft.wft.pointwiseBoundaryValue phi n points))) :
   -- PCT: W_n(-xₙ,...,-x₁) = conj(W_n(x₁,...,xₙ))
-  qft.wft.wightmanFunction phi n
+  qft.wft.pointwiseBoundaryValue phi n
     (fun i μ => -points (⟨n - 1 - i.val, by omega⟩) μ) =
-  (starRingEnd ℂ) (qft.wft.wightmanFunction phi n points) := by
-  exact h_phys
+  (starRingEnd ℂ) (qft.wft.pointwiseBoundaryValue phi n points) := by
+  exact h_phys.proof
 
 /-- Spin-statistics theorem: In a Wightman QFT, fields of integer spin must
     satisfy Bose commutation relations (commute) at spacelike separation,
@@ -56,7 +56,7 @@ theorem pct_theorem {H : Type _} [QuantumStateSpace H] {d : ℕ} [NeZero d]
     This is a THEOREM (provable from W1-W3), not an axiom itself. -/
 theorem spin_statistics {H : Type _} [QuantumStateSpace H] {d : ℕ} [NeZero d]
   (qft : WightmanQFT H d)
-  (phi : SmearedFieldOperator H d)
+  (phi : FieldDistribution H d)
   (spin : ScalingDimension)  -- Physical spin value; quantization imposed by predicates below.
   (_h_nonneg : spin ≥ 0)
   (_h_quantized : IsIntegerSpin spin ∨ IsHalfIntegerSpin spin)
@@ -68,23 +68,23 @@ theorem spin_statistics {H : Type _} [QuantumStateSpace H] {d : ℕ} [NeZero d]
       PhysicsLogic.AssumptionId.wightmanSpinStatistics
       ((IsIntegerSpin spin →
         ∀ state ∈ qft.locality.domain,
-          (qft.ops.smear phi f).apply ((qft.ops.smear phi g).apply state) =
-          (qft.ops.smear phi g).apply ((qft.ops.smear phi f).apply state)) ∧
+          (phi.toSmeared f).apply ((phi.toSmeared g).apply state) =
+          (phi.toSmeared g).apply ((phi.toSmeared f).apply state)) ∧
       (IsHalfIntegerSpin spin →
         ∀ state ∈ qft.locality.domain,
-          (qft.ops.smear phi f).apply ((qft.ops.smear phi g).apply state) =
-          -((qft.ops.smear phi g).apply ((qft.ops.smear phi f).apply state))))) :
+          (phi.toSmeared f).apply ((phi.toSmeared g).apply state) =
+          -((phi.toSmeared g).apply ((phi.toSmeared f).apply state))))) :
   -- Integer spin → bosonic commutation at spacelike separation
   (IsIntegerSpin spin →
     ∀ state ∈ qft.locality.domain,
-      (qft.ops.smear phi f).apply ((qft.ops.smear phi g).apply state) =
-      (qft.ops.smear phi g).apply ((qft.ops.smear phi f).apply state)) ∧
+      (phi.toSmeared f).apply ((phi.toSmeared g).apply state) =
+      (phi.toSmeared g).apply ((phi.toSmeared f).apply state)) ∧
   -- Half-integer spin → fermionic anticommutation at spacelike separation
   (IsHalfIntegerSpin spin →
     ∀ state ∈ qft.locality.domain,
-      (qft.ops.smear phi f).apply ((qft.ops.smear phi g).apply state) =
-      -((qft.ops.smear phi g).apply ((qft.ops.smear phi f).apply state))) := by
-  exact h_phys
+      (phi.toSmeared f).apply ((phi.toSmeared g).apply state) =
+      -((phi.toSmeared g).apply ((phi.toSmeared f).apply state))) := by
+  exact h_phys.proof
 
 /-- Haag's theorem: In relativistic QFT, the free and interacting field theories
     cannot be unitarily equivalent in a way that preserves both the vacuum and
@@ -106,8 +106,8 @@ theorem haag_theorem {H_free H_int : Type _}
   (qft_int : WightmanQFT H_int d)
   (phi_free : FieldDistribution H_free d)
   (phi_int : FieldDistribution H_int d)
-  (_h_distinct : qft_free.wft.wightmanFunction phi_free ≠
-                qft_int.wft.wightmanFunction phi_int)
+  (_h_distinct : qft_free.wft.pointwiseBoundaryValue phi_free ≠
+                qft_int.wft.pointwiseBoundaryValue phi_int)
   (h_phys :
     PhysicsLogic.PhysicsAssumption
       PhysicsLogic.AssumptionId.wightmanHaagTheorem
@@ -115,8 +115,8 @@ theorem haag_theorem {H_free H_int : Type _}
         (∀ ψ φ : H_free, innerProduct (V ψ) (V φ) = innerProduct ψ φ) ∧
         V qft_free.vacuumFieldOps.vacuum = qft_int.vacuumFieldOps.vacuum ∧
         (∀ (n : ℕ) (points : Fin n → (Fin d → ℝ)),
-          qft_free.wft.wightmanFunction phi_free n points =
-          qft_int.wft.wightmanFunction phi_int n points))) :
+          qft_free.wft.pointwiseBoundaryValue phi_free n points =
+          qft_int.wft.pointwiseBoundaryValue phi_int n points))) :
   ¬∃ (V : H_free → H_int),
     -- V is unitary (inner product preserving)
     (∀ ψ φ : H_free, innerProduct (V ψ) (V φ) = innerProduct ψ φ) ∧
@@ -124,8 +124,8 @@ theorem haag_theorem {H_free H_int : Type _}
     V qft_free.vacuumFieldOps.vacuum = qft_int.vacuumFieldOps.vacuum ∧
     -- V intertwines the Wightman functions (makes them agree)
     (∀ (n : ℕ) (points : Fin n → (Fin d → ℝ)),
-      qft_free.wft.wightmanFunction phi_free n points =
-      qft_int.wft.wightmanFunction phi_int n points) := by
-  exact h_phys
+      qft_free.wft.pointwiseBoundaryValue phi_free n points =
+      qft_int.wft.pointwiseBoundaryValue phi_int n points) := by
+  exact h_phys.proof
 
 end PhysicsLogic.QFT.Wightman

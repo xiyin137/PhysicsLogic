@@ -9,9 +9,6 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 namespace PhysicsLogic.QFT.RG
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
-
-abbrev TwoDimensionalFlowClaim := Prop
 
 /-- Polynomial scalar potential data for 2D Landau-Ginzburg deformations. -/
 structure PolynomialPotentialData where
@@ -42,7 +39,7 @@ theorem landau_ginzburg_minimal_model_flow
       AssumptionId.cft2dLandauGinzburgMinimalModelFlow
       (LandauGinzburgMinimalModelFlow V m cIR)) :
     LandauGinzburgMinimalModelFlow V m cIR := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Basic `${\cal N}=2` LG superpotential package `W(X)=g X^k`. -/
 structure N2LandauGinzburgData where
@@ -77,7 +74,7 @@ theorem n2_landau_ginzburg_ir_package
       AssumptionId.cft2dN2LandauGinzburgNonRenormalization
       (N2LandauGinzburgIRPackage data W_eff c)) :
     N2LandauGinzburgIRPackage data W_eff c := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Charge/FI-theta data for abelian `(2,2)` GLSM analyses. -/
 structure GlsmChargeData where
@@ -100,7 +97,7 @@ theorem axial_anomaly_theta_shift
       AssumptionId.cft2dGlsmAxialAnomalyThetaShift
       (AxialAnomalyThetaShift data theta theta' varphi)) :
     AxialAnomalyThetaShift data theta theta' varphi := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- One-loop twisted-superpotential coefficient constraints for abelian GLSM. -/
 def GlsmTwistedSuperpotentialOneLoop
@@ -115,7 +112,7 @@ theorem glsm_twisted_superpotential_one_loop
       AssumptionId.cft2dGlsmTwistedSuperpotentialOneLoop
       (GlsmTwistedSuperpotentialOneLoop data linearCoeff logCoeff)) :
     GlsmTwistedSuperpotentialOneLoop data linearCoeff logCoeff := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- IR phase labels for the GLSM FI-parameter regimes. -/
 inductive GlsmIRPhase where
@@ -131,14 +128,20 @@ structure CalabiYauLgPhaseData where
   theta : ThetaAngle
   totalCharge : ℤ
   irPhase : GlsmIRPhase
-  coulombLifted : TwoDimensionalFlowClaim
+  /-- Coulomb-branch vacua/critical points in the GLSM effective description. -/
+  CoulombBranchVacuum : Type
+  /-- Predicate saying that the Coulomb branch is lifted at a theta angle. -/
+  coulombBranchLiftedAtTheta : ThetaAngle → Prop
+  /-- Nonzero theta lifts the Coulomb branch in the phase-flow regime. -/
+  coulombBranchLiftedAtNonzeroTheta :
+    ∀ θ, θ ≠ 0 → coulombBranchLiftedAtTheta θ
 
 /-- Phase-flow interface between CY and LG orbifold regimes (including `θ`-lifting at `r=0`). -/
 def CalabiYauLandauGinzburgPhaseFlow (data : CalabiYauLgPhaseData) : Prop :=
   data.totalCharge = 0 ∧
   (0 < data.r → data.irPhase = GlsmIRPhase.calabiYau) ∧
   (data.r < 0 → data.irPhase = GlsmIRPhase.landauGinzburgOrbifold) ∧
-  (data.r = 0 ∧ data.theta ≠ 0 → data.coulombLifted)
+  (data.r = 0 ∧ data.theta ≠ 0 → data.coulombBranchLiftedAtTheta data.theta)
 
 /-- Central-charge agreement interface for the CY/LG phase pair (`c = 3(k-2)`). -/
 def CalabiYauLandauGinzburgCentralCharge
@@ -158,7 +161,7 @@ theorem calabi_yau_landau_ginzburg_phase_package
       AssumptionId.cft2dCalabiYauLandauGinzburgPhaseFlow
       (CalabiYauLandauGinzburgPhasePackage data cTotal)) :
     CalabiYauLandauGinzburgPhasePackage data cTotal := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Abelian-duality constraint: twisted superpotentials match up to linear/constant redefinition. -/
 def AbelianDualityTwistedSuperpotentialMatch
@@ -172,7 +175,7 @@ theorem abelian_duality_twisted_superpotential_match
       AssumptionId.cft2dAbelianDualityTwistedSuperpotentialMatch
       (AbelianDualityTwistedSuperpotentialMatch W_dual W_vector a b)) :
     AbelianDualityTwistedSuperpotentialMatch W_dual W_vector a b := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Minimal data for the `${\cal N}=2` cigar/Liouville mirror pair. -/
 structure CigarLiouvilleMirrorData where
@@ -194,6 +197,6 @@ theorem cigar_liouville_mirror_duality
       AssumptionId.cft2dCigarLiouvilleMirrorDuality
       (CigarLiouvilleMirrorDuality data)) :
     CigarLiouvilleMirrorDuality data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.QFT.RG

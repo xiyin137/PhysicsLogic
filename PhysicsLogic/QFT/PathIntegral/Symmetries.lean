@@ -9,10 +9,10 @@
 -- - Spontaneous symmetry breaking: action invariant, vacuum not
 -- - Anomalies: classical symmetry broken by quantum effects (measure)
 import PhysicsLogic.QFT.PathIntegral.PathIntegrals
+import Mathlib.Algebra.Group.Basic
 
 namespace PhysicsLogic.QFT.PathIntegral
 
-set_option linter.unusedVariables false
 
 /- ============= SYMMETRY TRANSFORMATIONS ============= -/
 
@@ -31,9 +31,22 @@ structure SymmetryGroup (F : Type*) where
   inverse : SymmetryTransform F → SymmetryTransform F
   /-- Identity acts trivially -/
   identity_transform : ∀ (φ : F), identity.transform φ = φ
+  /-- Composition is associative as an action on field configurations. -/
+  assoc : ∀ (σ τ υ : SymmetryTransform F) (φ : F),
+    (compose (compose σ τ) υ).transform φ =
+      (compose σ (compose τ υ)).transform φ
+  /-- Identity is also a left identity for composition. -/
+  left_identity : ∀ (σ : SymmetryTransform F) (φ : F),
+    (compose identity σ).transform φ = σ.transform φ
+  /-- Identity is a right identity for composition. -/
+  right_identity : ∀ (σ : SymmetryTransform F) (φ : F),
+    (compose σ identity).transform φ = σ.transform φ
   /-- Inverse is left inverse -/
   left_inv : ∀ (σ : SymmetryTransform F) (φ : F),
     (compose (inverse σ) σ).transform φ = identity.transform φ
+  /-- Inverse is right inverse. -/
+  right_inv : ∀ (σ : SymmetryTransform F) (φ : F),
+    (compose σ (inverse σ)).transform φ = identity.transform φ
 
 /-- Action is invariant under symmetry: S[σ(φ)] = S[φ] for all φ -/
 def ActionInvariant {F : Type*} (S : ActionFunctional F) (σ : SymmetryTransform F) : Prop :=
@@ -134,9 +147,11 @@ structure NoetherCurrentData (F : Type*) (M : Type*) (d : ℕ)
 
 /-- Internal symmetry: acts on field values, not spacetime coordinates.
     φ(x) → R(g) · φ(x) where g is a group element and R is a representation. -/
-structure InternalSymmetry (V : Type*) (G : Type*) where
+structure InternalSymmetry (V : Type*) (G : Type*) [Group G] where
   /-- Group action on the field value space -/
   action : G → V → V
+  identity_action : ∀ v, action 1 v = v
+  compatible_mul : ∀ g h v, action (g * h) v = action g (action h v)
 
 /-- Gauge symmetry: local version of internal symmetry.
     The group element g(x) can vary from point to point.
@@ -144,17 +159,22 @@ structure InternalSymmetry (V : Type*) (G : Type*) where
 
     φ(x) → g(x) · φ(x)    (matter field transforms)
     A_μ → g A_μ g⁻¹ + g ∂_μ g⁻¹    (gauge field transforms) -/
-structure GaugeSymmetryData (M V G : Type*) where
+structure GaugeSymmetryData (M V G : Type*) [Group G] where
   /-- Internal symmetry data -/
   internal : InternalSymmetry V G
   /-- Local gauge transformations: spacetime-dependent group elements -/
   local_transform : (M → G) → FieldConfig M V → FieldConfig M V
+  local_identity :
+    ∀ φ, local_transform (fun _ => 1) φ = φ
+  local_compatible_mul :
+    ∀ g h φ,
+      local_transform (fun x => g x * h x) φ =
+        local_transform g (local_transform h φ)
 
 /-- Spontaneous symmetry breaking: the action is invariant but the vacuum
-    state is NOT. This leads to:
-    - Goldstone bosons (massless particles for each broken generator)
-    - Higgs mechanism (when combined with gauge symmetry)
-    - Order parameters (distinguishing broken from unbroken phase) -/
+    state is not invariant. Goldstone conclusions require additional analytic
+    and spectral hypotheses; they are represented separately below rather than
+    silently inferred from this field-theoretic slogan. -/
 structure SpontaneouslyBrokenSymmetry (F : Type*)
     (S : ActionFunctional F) where
   /-- The symmetry transformation -/
@@ -164,26 +184,50 @@ structure SpontaneouslyBrokenSymmetry (F : Type*)
   /-- There exists a vacuum that breaks the symmetry -/
   vacuum_not_invariant : ∃ φ_vac : F, toSymmetryTransform.transform φ_vac ≠ φ_vac
 
-/-- Goldstone theorem: each spontaneously broken continuous symmetry generator
-    gives a massless boson (Nambu-Goldstone boson).
-
-    Number of Goldstone bosons = dim(G) - dim(H)
-    where G is the full symmetry group and H is the unbroken subgroup.
-
-    Formalized as: for a spontaneously broken continuous symmetry, there exists
-    a field configuration (the Goldstone mode) that is a zero-energy excitation
-    about the symmetry-breaking vacuum. -/
-theorem goldstone_theorem {F : Type*}
+/-- A broken continuous symmetry produces a nontrivial action-degenerate point
+    on the vacuum orbit. This is the path-integral symmetry statement available
+    from the data above; it is not the full Goldstone theorem. -/
+theorem broken_continuous_symmetry_orbit_degeneracy {F : Type*}
     (S : ActionFunctional F)
     (sbs : SpontaneouslyBrokenSymmetry F S)
     (cs : ContinuousSymmetry F S)
     (h_family_breaks : ∃ t : ℝ, t ≠ 0 ∧
       (cs.family t).transform = sbs.toSymmetryTransform.transform) :
-    -- The symmetry-rotated vacuum has the same action (massless excitation)
+    -- The symmetry-rotated vacuum has the same action.
     ∃ (φ_vac : F), sbs.toSymmetryTransform.transform φ_vac ≠ φ_vac ∧
       S.eval (sbs.toSymmetryTransform.transform φ_vac) = S.eval φ_vac := by
+  obtain ⟨t, _h_t_nonzero, h_family_eq⟩ := h_family_breaks
   obtain ⟨φ_vac, h_neq⟩ := sbs.vacuum_not_invariant
-  exact ⟨φ_vac, h_neq, sbs.action_invariant φ_vac⟩
+  have h_action := cs.action_invariant t φ_vac
+  exact ⟨φ_vac, h_neq, by simpa [h_family_eq] using h_action⟩
+
+/-- Supported Goldstone-mode conclusion data.
+
+    The full Goldstone theorem is not derived merely from the definition of a
+    broken symmetry. It requires locality/current hypotheses, spectral
+    positivity or Hilbert-space input, and a distinction between genuine global
+    symmetry and gauge redundancy. This structure records those extra
+    hypotheses explicitly and packages the imported or assumed conclusion. -/
+structure GoldstoneModeConclusion (F Mode : Type*) (S : ActionFunctional F) where
+  continuousSymmetry : ContinuousSymmetry F S
+  brokenSymmetry : SpontaneouslyBrokenSymmetry F S
+  brokenGeneratorInFamily : ∃ t : ℝ, t ≠ 0 ∧
+    (continuousSymmetry.family t).transform =
+      brokenSymmetry.toSymmetryTransform.transform
+  technicalHypotheses : Prop
+  technicalHypotheses_hold : technicalHypotheses
+  mode : Mode
+  energyGap : Mode -> ℝ
+  generatedByBrokenCurrent : Mode -> Prop
+  mode_generatedByBrokenCurrent : generatedByBrokenCurrent mode
+  gapless_mode : energyGap mode = 0
+
+/-- Projection of the imported/supported Goldstone conclusion. -/
+theorem goldstone_mode_conclusion {F Mode : Type*} {S : ActionFunctional F}
+    (data : GoldstoneModeConclusion F Mode S) :
+    ∃ mode : Mode,
+      data.generatedByBrokenCurrent mode ∧ data.energyGap mode = 0 :=
+  ⟨data.mode, data.mode_generatedByBrokenCurrent, data.gapless_mode⟩
 
 /- ============= ANOMALIES ============= -/
 

@@ -1,0 +1,11 @@
+import PhysicsLogic.Examples.SchwarzschildBlackHole
+import PhysicsLogic.Examples.SUSYQuantumMechanics
+import PhysicsLogic.Examples.WightmanZero
+
+/-!
+# PhysicsLogic Validation Examples
+
+Concrete, non-paper-organized examples that exercise the library interfaces.
+Paper formalizations may use these as sanity checks, but they are not
+benchmarks for any specific paper.
+-/

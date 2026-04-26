@@ -41,7 +41,7 @@ theorem wightman_euclidean_analytic_continuation_domain {d : ℕ} [NeZero d]
       PhysicsLogic.AssumptionId.wightmanEuclideanAnalyticContinuationDomain
       (WightmanEuclideanAnalyticContinuationDomain n domain)) :
     WightmanEuclideanAnalyticContinuationDomain n domain := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- A Wightman function with analytic continuation to the forward tube.
 
@@ -114,6 +114,6 @@ theorem os_reconstruction_theorem {d : ℕ} [NeZero d]
   ∀ (n : ℕ), ∃ (W : AnalyticWightmanFunction d n),
     ∀ euclidean_points : Fin n → EuclideanPoint d,
       (theory.schwinger n euclidean_points : ℂ) = wick.wickRotation n W euclidean_points := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.QFT.Euclidean

@@ -7,7 +7,6 @@ namespace PhysicsLogic.QFT.CFT.Bootstrap
 
 open CFT
 
-set_option linter.unusedVariables false
 
 /- ============= BOOTSTRAP DATA PACKAGE ============= -/
 
@@ -16,6 +15,10 @@ structure BootstrapData where
   scalingDimensions : List ScalingDimension
   spinLabels : List SpinLabel
   opeCoefficients : List ℂ
+  /-- Dimension and spin lists describe the same candidate spectrum. -/
+  spectrum_lengths_match : scalingDimensions.length = spinLabels.length
+  /-- OPE data is not empty; otherwise bootstrap consistency would be vacuous. -/
+  opeCoefficients_nonempty : opeCoefficients ≠ []
 
 /- ============= OPERATOR PRODUCT EXPANSION IN d DIMENSIONS ============= -/
 
@@ -167,14 +170,17 @@ structure SelectionRulesTheory (ope : OPECoefficientTheory) where
     (h_violation : parity φ_i * parity φ_j * parity φ_k ≠ 1),
     ope.structure_constant φ_i φ_j φ_k = 0
   /-- Global symmetry selection: C_{ijk} = 0 unless representations are compatible.
-      The tensor product rep(φ_i) ⊗ rep(φ_j) must contain rep(φ_k). -/
+      The tensor product rep(φ_i) ⊗ rep(φ_j) must contain rep(φ_k).
+      Representation content is modeled by explicit labels and a compatibility
+      relation rather than `Nonempty (rep φ)`, which would only say that some
+      carrier type exists and would not encode the selection rule. -/
   global_symmetry_selection : ∀ {d : ℕ} {H : Type _}
     (φ_i φ_j φ_k : QuasiPrimary d H)
-    (G : Type)
-    (rep : QuasiPrimary d H → Type)
-    (h_incompatible : ∀ (a b c : QuasiPrimary d H),
-      ope.structure_constant a b c ≠ 0 → Nonempty (rep c)),
-    ope.structure_constant φ_i φ_j φ_k = 0 ∨ Nonempty (rep φ_k)
+    (RepLabel : Type)
+    (rep : QuasiPrimary d H → RepLabel)
+    (tensorProductContains : RepLabel → RepLabel → RepLabel → Prop)
+    (h_incompatible : ¬ tensorProductContains (rep φ_i) (rep φ_j) (rep φ_k)),
+    ope.structure_constant φ_i φ_j φ_k = 0
 
 /- ============= ASSOCIATIVITY ============= -/
 
@@ -222,6 +228,12 @@ structure FourPointFunctionTheory where
   blockExpansion : ∀ {d : ℕ} {H : Type _},
     QuasiPrimary d H → QuasiPrimary d H → QuasiPrimary d H → QuasiPrimary d H →
       List (ℂ × ℂ × (CrossRatios → ℂ))
+  /-- Cross-ratios selected from the concrete insertion points of a four-point
+      function. The block expansion law must use this kinematic data, not an
+      arbitrary external `uv`. -/
+  crossRatiosForPoints : ∀ {d : ℕ} {H : Type _}
+    (φ₁ φ₂ φ₃ φ₄ : QuasiPrimary d H)
+    (x₁ x₂ x₃ x₄ : Fin d → ℝ), CrossRatios
   /-- Evaluated four-point correlator for chosen external operators and insertion points. -/
   fourPointValue : ∀ {d : ℕ} {H : Type _}
     (φ₁ φ₂ φ₃ φ₄ : QuasiPrimary d H)
@@ -232,11 +244,11 @@ structure FourPointFunctionTheory where
       ⟨φ₁φ₂φ₃φ₄⟩ = ∑_p C_{12p} C_{34p} g_p(u,v) -/
   fourpoint_from_double_ope : ∀ {d : ℕ} {H : Type _}
     (φ₁ φ₂ φ₃ φ₄ : QuasiPrimary d H)
-    (x₁ x₂ x₃ x₄ : Fin d → ℝ)
-    (uv : CrossRatios),
+    (x₁ x₂ x₃ x₄ : Fin d → ℝ),
     fourPointValue φ₁ φ₂ φ₃ φ₄ x₁ x₂ x₃ x₄ =
         (blockExpansion φ₁ φ₂ φ₃ φ₄).foldl
-          (fun acc term => acc + evaluateBlockTerm uv term) 0
+          (fun acc term => acc + evaluateBlockTerm
+            (crossRatiosForPoints φ₁ φ₂ φ₃ φ₄ x₁ x₂ x₃ x₄) term) 0
   /-- Canonical conformal block associated to an exchanged family. -/
   blockFromFamily : ∀ {d : ℕ} {H : Type _},
     (Δ_ext : Fin 4 → ScalingDimension) → (Δ_p : ScalingDimension) → (ℓ_p : SpinLabel) →
@@ -281,18 +293,27 @@ structure BootstrapPhilosophyTheory where
   /-- OPE coefficient for identical-external operators and exchanged family. -/
   selfOPECoefficient : ∀ {d : ℕ} {H : Type _},
     QuasiPrimary d H → QuasiPrimary d H → ℂ
+  /-- Predicate identifying the actual identity operator in a theory. Dimension
+      zero and spin zero are necessary checks, not by themselves the identity
+      structure. -/
+  IsIdentityOperator : ∀ {d : ℕ} {H : Type _}, QuasiPrimary d H → Prop
+  /-- Predicate identifying the actual stress tensor. Dimension `d` and spin
+      two are necessary checks, but the Ward-identity role is extra structure. -/
+  IsStressTensor : ∀ {d : ℕ} {H : Type _}, QuasiPrimary d H → Prop
   /-- Identity always appears in the OPE: C_{φφ𝟙} ≠ 0 by normalization.
       This is the leading term in the identity channel. -/
   identity_in_ope : ∀ {d : ℕ} {H : Type _}
     (φ oneOp : QuasiPrimary d H)
-    (h_identity : oneOp.scaling_dim = 0 ∧ oneOp.spin = 0),
+    (_h_identity_quantum_numbers : oneOp.scaling_dim = 0 ∧ oneOp.spin = 0)
+    (_h_identity_role : IsIdentityOperator oneOp),
     selfOPECoefficient φ oneOp ≠ 0
   /-- Stress tensor appears in OPE of any operator with itself:
       C_{φφT} ≠ 0 (from conformal Ward identity). -/
   stress_tensor_in_ope : ∀ {d : ℕ} {H : Type _}
     (φ T : QuasiPrimary d H)
-    (h_phi_scalar : φ.spin = 0)
-    (h_stress : T.scaling_dim = d ∧ T.spin = 2),
+    (_h_phi_scalar : φ.spin = 0)
+    (_h_stress_quantum_numbers : T.scaling_dim = d ∧ T.spin = 2)
+    (_h_stress_role : IsStressTensor T),
     selfOPECoefficient φ T ≠ 0
 
 end PhysicsLogic.QFT.CFT.Bootstrap

@@ -71,6 +71,12 @@ structure DHREndomorphism {d : ℕ} (net : AlgebraNet d)
     (O : Set (SpaceTimePointD d)) where
   /-- The endomorphism ρ : A(O) → A(O) -/
   endo : net.Algebra O → net.Algebra O
+  /-- ρ respects addition. -/
+  respects_add : ∀ (A B : net.Algebra O),
+    endo (net.add A B) = net.add (endo A) (endo B)
+  /-- ρ respects complex scalar multiplication. -/
+  respects_smul : ∀ (c : ℂ) (A : net.Algebra O),
+    endo (net.smul c A) = net.smul c (endo A)
   /-- ρ is a *-homomorphism: respects multiplication -/
   respects_mul : ∀ (A B : net.Algebra O),
     endo (net.mul A B) = net.mul (endo A) (endo B)
@@ -120,7 +126,7 @@ theorem bose_fermi_alternative {d : ℕ} {Sector : Type*}
       (selfStatistics stats ρ = 1 ∨ selfStatistics stats ρ = -1) →
     selfStatistics stats ρ = 1 ∨ selfStatistics stats ρ = -1 := by
   intro h_phys
-  simpa [PhysicsAssumption] using h_phys
+  exact h_phys.proof
 
 /-- In d = 3, anyonic statistics are possible: ε(ρ,ρ) = e^{iθ} for any θ.
 
@@ -138,7 +144,7 @@ theorem anyons_in_3d {Sector : Type*}
     ∃ (θ : ℝ), 0 ≤ θ ∧ θ < 2 * Real.pi ∧
       selfStatistics stats ρ = Complex.exp (Complex.I * θ) := by
   intro h_phys
-  simpa [PhysicsAssumption] using h_phys
+  exact h_phys.proof
 
 /- ============= DOPLICHER-ROBERTS RECONSTRUCTION ============= -/
 
@@ -166,6 +172,11 @@ structure DoplicherRobertsData {d : ℕ} [NeZero d] (Sector : Type*)
   [gaugeGroupStructure : Group GaugeGroup]
   /-- Gauge group acts on field algebra -/
   gaugeAction : GaugeGroup → FieldAlgebra → FieldAlgebra
+  /-- The identity gauge transformation acts trivially. -/
+  gauge_action_one : ∀ f : FieldAlgebra, gaugeAction 1 f = f
+  /-- Gauge action respects group multiplication. -/
+  gauge_action_mul : ∀ (g h : GaugeGroup) (f : FieldAlgebra),
+    gaugeAction (g * h) f = gaugeAction g (gaugeAction h f)
   /-- Observable projection map from fields to local observables. -/
   observableOfField : (O : Set (SpaceTimePointD d)) → FieldAlgebra → qft.net.Algebra O
   /-- Observable projection is gauge invariant: gauge orbits map to one observable. -/
@@ -202,7 +213,10 @@ structure DoplicherRobertsData {d : ℕ} [NeZero d] (Sector : Type*)
     for any Haag-Kastler QFT with finitely many superselection sectors satisfying
     the DHR analysis.
 
-    This is a deep THEOREM from the theory of compact group duals. -/
+    This is a deep THEOREM from the theory of compact group duals.  The
+    existential witness is law-bearing: `DoplicherRobertsData` includes
+    gauge-action laws, observable gauge invariance, sector representation laws,
+    and Peter-Weyl reconstruction data. -/
 theorem doplicher_roberts_reconstruction {d : ℕ} [NeZero d]
     (Sector : Type*) (qft : HaagKastlerQFT d)
     (_sectors : SuperselectionSectorData d Sector)
@@ -210,7 +224,7 @@ theorem doplicher_roberts_reconstruction {d : ℕ} [NeZero d]
     let P : Prop := Nonempty (DoplicherRobertsData Sector qft)
     PhysicsAssumption AssumptionId.aqftDoplicherRobertsReconstruction P → P := by
   intro P h_phys
-  simpa [PhysicsAssumption] using h_phys
+  exact h_phys.proof
 
 /- ============= SPIN-STATISTICS THEOREM ============= -/
 
@@ -253,7 +267,7 @@ theorem spin_statistics {d : ℕ} {Sector : Type*}
     ((∃ n : ℤ, spinData.spin ρ = (n : ScalingDimension) + (1 / 2 : ScalingDimension)) →
       selfStatistics stats ρ = -1) := by
   intro h_phys
-  simpa [PhysicsAssumption] using h_phys
+  exact h_phys.proof
 
 /- ============= COMPLETE DHR SUPERSELECTION STRUCTURE ============= -/
 

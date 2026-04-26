@@ -257,9 +257,10 @@ def HaagKastlerQFT.restrictedCovarianceData (qft : HaagKastlerQFT d)
       respects_unit := full.respects_unit
       isometric := full.isometric }
 
-/- ============= LEGACY 4D ALIASES ============= -/
+/- ============= 4D CONVENIENCE ALIASES ============= -/
 
--- For backward compatibility. TODO: Remove once all code is updated.
+/-- Convenience alias for four-dimensional AQFT examples. Dimension-generic
+formalizations should prefer `SpacelikeSeparatedD`. -/
 abbrev SpacelikeSeparated := @SpacelikeSeparatedD 4
 
 end PhysicsLogic.QFT.AQFT

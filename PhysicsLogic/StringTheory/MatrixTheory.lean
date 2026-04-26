@@ -11,9 +11,7 @@ namespace PhysicsLogic.StringTheory
 open scoped BigOperators
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
-abbrev MatrixTheoryClaim := Prop
 
 /-- Positive real power represented via logarithm/exponential. -/
 noncomputable def realPowerRatio (x : ℝ) (num den : ℝ) : ℝ :=
@@ -51,7 +49,7 @@ theorem bfss_uplift_parameter_package
       AssumptionId.stringMatrixBfssUpliftParameters
       (BFSSUpliftParameterPackage data)) :
     BFSSUpliftParameterPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Near-horizon harmonic-profile data for D0/M-wave geometry. -/
 structure BFSSNearHorizonData where
@@ -79,7 +77,7 @@ theorem bfss_near_horizon_package
       AssumptionId.stringMatrixBfssNearHorizonDuality
       (BFSSNearHorizonPackage data)) :
     BFSSNearHorizonPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Thermal near-extremal D0 black-hole data in BFSS regime. -/
 structure BFSSBlackHoleThermalData where
@@ -109,7 +107,7 @@ theorem bfss_black_hole_thermal_package
       AssumptionId.stringMatrixBfssBlackHoleThermodynamics
       (BFSSBlackHoleThermalPackage data)) :
     BFSSBlackHoleThermalPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Canonical and microcanonical entropy-scaling data in BFSS thermodynamics. -/
 structure BFSSMicrocanonicalEntropyData where
@@ -146,7 +144,7 @@ theorem bfss_microcanonical_entropy_package
       AssumptionId.stringMatrixBfssMicrocanonicalEntropyScaling
       (BFSSMicrocanonicalEntropyPackage data)) :
     BFSSMicrocanonicalEntropyPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Momentum/energy map data between D0 labels and asymptotic supergraviton kinematics. -/
 structure BFSSMomentumMapData where
@@ -177,7 +175,7 @@ theorem bfss_momentum_map_package
       AssumptionId.stringMatrixBfssMomentumMap
       (BFSSMomentumMapPackage data)) :
     BFSSMomentumMapPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- BFSS conjecture data: reduced amplitudes in gravity and MQM channels. -/
 structure BFSSSmatrixConjectureData where
@@ -200,7 +198,7 @@ theorem bfss_smatrix_conjecture_package
       AssumptionId.stringMatrixBfssSmatrixConjecture
       (BFSSSmatrixConjecturePackage data)) :
     BFSSSmatrixConjecturePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Matrix-string gauge-coupling map data after S/T duality chain. -/
 structure MatrixStringGaugeCouplingData where
@@ -225,7 +223,7 @@ theorem matrix_string_gauge_coupling_package
       AssumptionId.stringMatrixGaugeCouplingDuality
       (MatrixStringGaugeCouplingPackage data)) :
     MatrixStringGaugeCouplingPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Symmetric-product orbifold sector data in the matrix-string IR limit. -/
 structure MatrixStringSymmetricOrbifoldData where
@@ -233,7 +231,7 @@ structure MatrixStringSymmetricOrbifoldData where
   maxCycleLength : ℕ
   cycleMultiplicity : ℕ → ℕ
   partitionTotal : ℕ
-  moduliSpaceIsSymmetricProductR8 : MatrixTheoryClaim
+  moduliSpaceIsSymmetricProductR8 : Prop
 
 /-- Symmetric-product orbifold package:
 `M = Sym^N(R^8)` and cycle decomposition `N = Σ_K n_K K` up to a cutoff. -/
@@ -253,7 +251,7 @@ theorem matrix_string_symmetric_orbifold_package
       AssumptionId.stringMatrixSymmetricOrbifoldIrLimit
       (MatrixStringSymmetricOrbifoldPackage data)) :
     MatrixStringSymmetricOrbifoldPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- DVV twist-field deformation data. -/
 structure DVVTwistDeformationData where
@@ -279,7 +277,7 @@ theorem dvv_twist_deformation_package
       AssumptionId.stringMatrixDvvTwistDeformation
       (DVVTwistDeformationPackage data)) :
     DVVTwistDeformationPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- DVV-coupling normalization data. -/
 structure DVVCoefficientNormalizationData where
@@ -299,7 +297,7 @@ theorem dvv_coefficient_normalization_package
       AssumptionId.stringMatrixDvvCoefficientNormalization
       (DVVCoefficientNormalizationPackage data)) :
     DVVCoefficientNormalizationPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Matrix-string to covariant-string tree-level amplitude matching data. -/
 structure MatrixStringTreeAmplitudeData where
@@ -337,7 +335,7 @@ theorem matrix_string_tree_amplitude_package
       AssumptionId.stringMatrixTreeAmplitudeMatching
       (MatrixStringTreeAmplitudePackage data)) :
     MatrixStringTreeAmplitudePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Matrix-string conjecture data for connected amplitudes in the large-`N` limit. -/
 structure MatrixStringLargeNConjectureData where
@@ -364,6 +362,6 @@ theorem matrix_string_large_n_conjecture_package
       AssumptionId.stringMatrixStringConjectureLargeN
       (MatrixStringLargeNConjecturePackage data)) :
     MatrixStringLargeNConjecturePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.StringTheory

@@ -89,7 +89,7 @@ noncomputable def lorentzCompose (Λ₁ Λ₂ : LorentzTransform) :
     (Λ⁻¹)^μ_ν = η^{μμ} Λ^ν_μ η_{νν} = sign(μ) · Λ^ν_μ · sign(ν) -/
 noncomputable def lorentzInverse (Λ : LorentzTransform)
     (h_phys :
-      PhysicsLogic.PhysicsAssumption
+      PhysicsLogic.MathSupportAssumption
         PhysicsLogic.AssumptionId.lorentzInversePreservesMetric
         (LorentzInversePreservesMetric Λ)) :
     LorentzTransform where
@@ -98,7 +98,7 @@ noncomputable def lorentzInverse (Λ : LorentzTransform)
     let s_ν : ℝ := if ν = (0 : Fin 4) then -1 else 1
     s_μ * Λ.matrix ν μ * s_ν
   preserves_metric := by
-    exact h_phys
+    exact h_phys.proof
 
 noncomputable def lorentzMul :
     LorentzTransform → LorentzTransform → LorentzTransform :=
@@ -135,7 +135,7 @@ theorem lorentz_mul_one (a : LorentzTransform) :
 
 noncomputable def lorentzInv
     (h_inv : ∀ Λ,
-      PhysicsLogic.PhysicsAssumption
+      PhysicsLogic.MathSupportAssumption
         PhysicsLogic.AssumptionId.lorentzInversePreservesMetric
         (LorentzInversePreservesMetric Λ)) :
     LorentzTransform → LorentzTransform :=
@@ -144,11 +144,11 @@ noncomputable def lorentzInv
 /-- Lorentz group structure -/
 noncomputable def lorentzGroup
     (h_inv : ∀ Λ,
-      PhysicsLogic.PhysicsAssumption
+      PhysicsLogic.MathSupportAssumption
         PhysicsLogic.AssumptionId.lorentzInversePreservesMetric
         (LorentzInversePreservesMetric Λ))
     (h_inv_mul_cancel :
-      PhysicsLogic.PhysicsAssumption
+      PhysicsLogic.MathSupportAssumption
         PhysicsLogic.AssumptionId.lorentzGroupInvMulCancel
         (∀ a : LorentzTransform, lorentzMul (lorentzInv h_inv a) a = LorentzTransform.id)) :
     Group LorentzTransform where

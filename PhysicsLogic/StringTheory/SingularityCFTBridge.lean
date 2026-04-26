@@ -1,40 +1,45 @@
 import PhysicsLogic.Assumptions
 import PhysicsLogic.StringTheory.GeometricSingularities
 import PhysicsLogic.QFT.CFT.TwoDimensional.ConformalManifolds
+import PhysicsLogic.QFT.CFT.TwoDimensional.DefectsOrbifolds
+import PhysicsLogic.QFT.CFT.TwoDimensional.SigmaModels
 
 namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
-abbrev SingularityBridgeClaim := Prop
 
 /-- Cross-lane interface data tying orbifold singularity structure to 2D CFT orbifold axioms. -/
 structure OrbifoldSingularityCftBridgeData where
   orbifoldOrder : Nat
-  stringOrbifoldTwistMarginalInputUsed : SingularityBridgeClaim
-  qftOrbifoldModularInvariantInputUsed : SingularityBridgeClaim
+  stringData : OrbifoldTwistMarginalData
+  OrbifoldGroup : Type
+  qftGroupData :
+    PhysicsLogic.QFT.CFT.TwoDimensional.OrbifoldGroupData OrbifoldGroup
+  qftPartitionFunction : OrbifoldGroup → OrbifoldGroup → ℂ
 
 /-- Orbifold bridge package:
 Section-19 twisted-marginal orbifold input + 2D-CFT modular-orbifold input. -/
 def OrbifoldSingularityCftBridgePackage
     (data : OrbifoldSingularityCftBridgeData) : Prop :=
-  data.orbifoldOrder > 1 /\
-  data.stringOrbifoldTwistMarginalInputUsed /\
-  data.qftOrbifoldModularInvariantInputUsed
+  data.orbifoldOrder = data.stringData.orbifoldOrder /\
+  OrbifoldTwistMarginalPackage data.stringData /\
+  PhysicsLogic.QFT.CFT.TwoDimensional.OrbifoldConstructionModularInvariant
+    data.qftGroupData data.qftPartitionFunction
 
 /-- Assumed orbifold bridge package combining StringTheory-Section19 and QFT-2D orbifold inputs. -/
 theorem orbifold_singularity_cft_bridge_package
     (data : OrbifoldSingularityCftBridgeData)
-    (h_order : data.orbifoldOrder > 1)
+    (h_order_sync : data.orbifoldOrder = data.stringData.orbifoldOrder)
     (h_string : PhysicsAssumption
       AssumptionId.stringSingularityOrbifoldNFourTwistMarginal
-      (data.stringOrbifoldTwistMarginalInputUsed))
+      (OrbifoldTwistMarginalPackage data.stringData))
     (h_qft : PhysicsAssumption
       AssumptionId.cft2dOrbifoldConstructionModularInvariant
-      (data.qftOrbifoldModularInvariantInputUsed)) :
+      (PhysicsLogic.QFT.CFT.TwoDimensional.OrbifoldConstructionModularInvariant
+        data.qftGroupData data.qftPartitionFunction)) :
     OrbifoldSingularityCftBridgePackage data := by
-  exact ⟨h_order, h_string, h_qft⟩
+  exact ⟨h_order_sync, h_string.proof, h_qft.proof⟩
 
 /-- Cross-lane data tying Section-19 orbifold conformal-manifold structure
 to QFT 2D-CFT conformal-manifold packages. -/
@@ -100,75 +105,83 @@ theorem orbifold_conformal_manifold_bridge_package
 /-- Cross-lane interface data for DSLST coset construction and gauged-WZW/coset flow. -/
 structure DslstCosetCftBridgeData where
   cosetLevel : Nat
-  stringDslstCosetBackgroundInputUsed : SingularityBridgeClaim
-  qftGaugedWzwCosetFlowInputUsed : SingularityBridgeClaim
+  stringData : DslstDoubleScalingData
+  qftCosetData : PhysicsLogic.QFT.CFT.TwoDimensional.GaugedWzwCosetData
 
 /-- DSLST coset bridge package:
 exact DSLST coset background + QFT gauged-WZW/coset-flow assumption. -/
 def DslstCosetCftBridgePackage (data : DslstCosetCftBridgeData) : Prop :=
-  data.cosetLevel > 1 /\
-  data.stringDslstCosetBackgroundInputUsed /\
-  data.qftGaugedWzwCosetFlowInputUsed
+  data.cosetLevel = data.stringData.ns5Count /\
+  data.cosetLevel = data.qftCosetData.level /\
+  DslstDoubleScalingPackage data.stringData /\
+  PhysicsLogic.QFT.CFT.TwoDimensional.GaugedWzwCosetFlow data.qftCosetData
 
 /-- Assumed DSLST coset bridge package combining StringTheory and QFT coset inputs. -/
 theorem dslst_coset_cft_bridge_package
     (data : DslstCosetCftBridgeData)
-    (h_level : data.cosetLevel > 1)
+    (h_string_level : data.cosetLevel = data.stringData.ns5Count)
+    (h_qft_level : data.cosetLevel = data.qftCosetData.level)
     (h_string : PhysicsAssumption
       AssumptionId.stringDslstDoubleScalingCosetBackground
-      (data.stringDslstCosetBackgroundInputUsed))
+      (DslstDoubleScalingPackage data.stringData))
     (h_qft : PhysicsAssumption
       AssumptionId.cft2dGaugedWzwCosetFlow
-      (data.qftGaugedWzwCosetFlowInputUsed)) :
+      (PhysicsLogic.QFT.CFT.TwoDimensional.GaugedWzwCosetFlow data.qftCosetData)) :
     DslstCosetCftBridgePackage data := by
-  exact ⟨h_level, h_string, h_qft⟩
+  exact ⟨h_string_level, h_qft_level, h_string.proof, h_qft.proof⟩
 
 /-- Cross-lane interface data for cigar/Liouville mirror structure. -/
 structure CigarLiouvilleMirrorBridgeData where
-  stringMirrorInputUsed : SingularityBridgeClaim
-  qftMirrorInputUsed : SingularityBridgeClaim
+  stringData : DslstLiouvilleMirrorData
+  liouvilleB : ScalingDimension
+  liouvilleQ : ScalingDimension
+  liouvilleCentralCharge : CentralCharge
 
 /-- Mirror bridge package:
 string-theory cigar/Liouville mirror input + 2D-CFT mirror-duality input. -/
 def CigarLiouvilleMirrorBridgePackage
     (data : CigarLiouvilleMirrorBridgeData) : Prop :=
-  data.stringMirrorInputUsed /\
-  data.qftMirrorInputUsed
+  DslstLiouvilleMirrorPackage data.stringData /\
+  PhysicsLogic.QFT.CFT.TwoDimensional.LiouvilleMarginalityData
+    data.liouvilleB data.liouvilleQ data.liouvilleCentralCharge
 
 /-- Assumed cigar/Liouville mirror bridge package. -/
 theorem cigar_liouville_mirror_bridge_package
     (data : CigarLiouvilleMirrorBridgeData)
     (h_string : PhysicsAssumption
       AssumptionId.stringDslstCigarLiouvilleMirrorDuality
-      (data.stringMirrorInputUsed))
+      (DslstLiouvilleMirrorPackage data.stringData))
     (h_qft : PhysicsAssumption
-      AssumptionId.cft2dCigarLiouvilleMirrorDuality
-      (data.qftMirrorInputUsed)) :
+      AssumptionId.cft2dLiouvilleMarginality
+      (PhysicsLogic.QFT.CFT.TwoDimensional.LiouvilleMarginalityData
+        data.liouvilleB data.liouvilleQ data.liouvilleCentralCharge)) :
     CigarLiouvilleMirrorBridgePackage data := by
-  exact ⟨h_string, h_qft⟩
+  exact ⟨h_string.proof, h_qft.proof⟩
 
 /-- Cross-lane interface data for conifold worldsheet instantons and 2D NLSM conformality assumptions. -/
 structure ConifoldInstantonNlsmBridgeData where
-  stringConifoldInstantonInputUsed : SingularityBridgeClaim
-  qftNlsmConformalInputUsed : SingularityBridgeClaim
+  stringData : ConifoldWorldsheetInstantonData
+  Target : Type
+  qftWeylAnomaly : PhysicsLogic.QFT.CFT.TwoDimensional.HattedWeylAnomaly Target
 
 /-- Conifold/NLSM bridge package:
 worldsheet-instanton conifold input + 2D NLSM Weyl-anomaly-vanishing input. -/
 def ConifoldInstantonNlsmBridgePackage
     (data : ConifoldInstantonNlsmBridgeData) : Prop :=
-  data.stringConifoldInstantonInputUsed /\
-  data.qftNlsmConformalInputUsed
+  ConifoldWorldsheetInstantonPackage data.stringData /\
+  PhysicsLogic.QFT.CFT.TwoDimensional.NlsmWeylAnomalyVanishing data.qftWeylAnomaly
 
 /-- Assumed conifold/NLSM bridge package. -/
 theorem conifold_instanton_nlsm_bridge_package
     (data : ConifoldInstantonNlsmBridgeData)
     (h_string : PhysicsAssumption
       AssumptionId.stringConifoldWorldsheetInstantonExpansion
-      (data.stringConifoldInstantonInputUsed))
+      (ConifoldWorldsheetInstantonPackage data.stringData))
     (h_qft : PhysicsAssumption
       AssumptionId.cft2dNlsmWeylAnomalyVanishing
-      (data.qftNlsmConformalInputUsed)) :
+      (PhysicsLogic.QFT.CFT.TwoDimensional.NlsmWeylAnomalyVanishing
+        data.qftWeylAnomaly)) :
     ConifoldInstantonNlsmBridgePackage data := by
-  exact ⟨h_string, h_qft⟩
+  exact ⟨h_string.proof, h_qft.proof⟩
 
 end PhysicsLogic.StringTheory

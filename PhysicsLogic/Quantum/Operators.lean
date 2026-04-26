@@ -28,28 +28,27 @@ noncomputable def pureToDensityOp {H : Type _} [QuantumStateSpace H]
 
 /-- Assumptions for pure-state density operator proof obligations. -/
 structure PureToDensityAssumptions {H : Type _} [QuantumStateSpace H]
-    (ψ : PureState H) : Prop where
+    (ψ : PureState H) (traceFunctional : (H → H) → ℝ) : Prop where
   self_adjoint : ∀ (φ₁ φ₂ : H),
     @inner ℂ H _ φ₁ (pureToDensityOp ψ φ₂) =
     @inner ℂ H _ (pureToDensityOp ψ φ₁) φ₂
   positive : ∀ (φ : H), 0 ≤ (@inner ℂ H _ φ (pureToDensityOp ψ φ)).re
-  trace_one : ∃ (traceFunctional : (H → H) → ℝ),
-    traceFunctional (pureToDensityOp ψ) = 1
+  trace_one : traceFunctional (pureToDensityOp ψ) = 1
 
 /-- Convert pure state to density operator: ρ = |ψ⟩⟨ψ| -/
 noncomputable def pureToDensity {H : Type _} [QuantumStateSpace H]
-    (ψ : PureState H)
-    (h_phys : PhysicsAssumption AssumptionId.quantumPureToDensityAxioms
-      (PureToDensityAssumptions ψ)) :
+    (ψ : PureState H) (traceFunctional : (H → H) → ℝ)
+    (h_phys : MathSupportAssumption AssumptionId.quantumPureToDensityAxioms
+      (PureToDensityAssumptions ψ traceFunctional)) :
     DensityOperator H where
   op := pureToDensityOp ψ
   linear := by
     intros a φ₁ φ₂
     simp [pureToDensityOp, inner_add_right, inner_smul_right, add_smul, smul_smul]
-  self_adjoint := h_phys.self_adjoint
-  positive := h_phys.positive
-  traceFunctional := Classical.choose h_phys.trace_one
-  trace_one := Classical.choose_spec h_phys.trace_one
+  self_adjoint := h_phys.proof.self_adjoint
+  positive := h_phys.proof.positive
+  traceFunctional := traceFunctional
+  trace_one := h_phys.proof.trace_one
 
 /-- Unitary operator preserves inner products.
     U is unitary if ⟨Uψ|Uφ⟩ = ⟨ψ|φ⟩ for all ψ, φ. -/
@@ -64,6 +63,28 @@ structure UnitaryOp (H : Type _) [QuantumStateSpace H] where
 /-- Apply unitary operator to a state -/
 def applyUnitary {H : Type _} [QuantumStateSpace H] (U : UnitaryOp H) (ψ : H) : H :=
   U.op ψ
+
+/-- Antiunitary operator on a quantum state space.
+
+Time reversal, CPT/PCT, and Tomita-Takesaki modular conjugation are antilinear,
+not unitary-linear, operations. Keeping this as a separate structure prevents
+the library from silently encoding antiunitary symmetries as ordinary unitary
+maps. -/
+structure AntiUnitaryOp (H : Type _) [QuantumStateSpace H] where
+  /-- The antiunitary operator as a function. -/
+  op : H → H
+  /-- Antilinearity over complex scalars. -/
+  antilinear :
+    ∀ (a : ℂ) (ψ φ : H), op (a • ψ + φ) = (starRingEnd ℂ a) • op ψ + op φ
+  /-- Antiunitarity: inner products are complex-conjugated. -/
+  antiunitary :
+    ∀ (ψ φ : H), @inner ℂ H _ (op ψ) (op φ) =
+      (starRingEnd ℂ) (@inner ℂ H _ ψ φ)
+
+/-- Apply an antiunitary operator to a state. -/
+def applyAntiUnitary {H : Type _} [QuantumStateSpace H]
+    (A : AntiUnitaryOp H) (ψ : H) : H :=
+  A.op ψ
 
 /-- Unitary operators preserve norms -/
 theorem unitary_preserves_norm {H : Type _} [QuantumStateSpace H]
@@ -106,5 +127,21 @@ structure TimeEvolution (H : Type _) [QuantumStateSpace H] where
 def TimeEvolution.evolve {H : Type _} [QuantumStateSpace H]
     (T : TimeEvolution H) (t : TimeScale) (ψ : H) : H :=
   (T.U t).op ψ
+
+/-- Dimensionless one-parameter unitary evolution.
+
+This is the Stone-theorem-facing structural object: a real-parameter group of
+unitaries. The Hamiltonian/generator may be imported later as mathematical
+support; the group law itself is part of the physics interface. -/
+structure UnitaryEvolution (H : Type _) [QuantumStateSpace H] where
+  evolution : ℝ → UnitaryOp H
+  at_zero : ∀ ψ : H, (evolution 0).op ψ = ψ
+  composition : ∀ (s t : ℝ) (ψ : H),
+    (evolution (s + t)).op ψ = (evolution s).op ((evolution t).op ψ)
+
+/-- Apply a one-parameter unitary evolution to a state. -/
+def UnitaryEvolution.evolve {H : Type _} [QuantumStateSpace H]
+    (U : UnitaryEvolution H) (t : ℝ) (ψ : H) : H :=
+  (U.evolution t).op ψ
 
 end PhysicsLogic.Quantum

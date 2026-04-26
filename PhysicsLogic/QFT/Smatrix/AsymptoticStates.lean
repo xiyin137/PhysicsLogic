@@ -9,7 +9,6 @@ namespace PhysicsLogic.QFT.Smatrix
 
 open SpaceTime
 
-set_option linter.unusedVariables false
 
 /-!
 # Scattering Theory: Asymptotic States
@@ -112,6 +111,14 @@ structure ScatteringTheoryData where
   hilbertToDistribution : H → DistSp
   /-- Pairing ⟨·|·⟩ : Φ* × Φ → ℂ -/
   pairing : DistSp → TestSp → ℂ
+  /-- Physical Hilbert-space distance used for approximation statements.
+      This may be induced by `innerProduct`, but it is kept explicit because
+      the structure does not require a concrete Hilbert carrier typeclass. -/
+  stateDistance : H → H → ℝ
+  /-- Distance is nonnegative. -/
+  stateDistance_nonneg : ∀ ψ φ : H, 0 ≤ stateDistance ψ φ
+  /-- Distance from a state to itself vanishes. -/
+  stateDistance_self : ∀ ψ : H, stateDistance ψ ψ = 0
   /-- Vacuum state |0⟩ ∈ ℋ -/
   vacuum : H
   /-- Vacuum has unit norm -/
@@ -154,7 +161,7 @@ structure ScatteringTheoryData where
   momentumEigenstateOut : (m : InvariantMass) → OnShellMomentum m → DistSp
   /-- Orthogonality in distributional sense -/
   momentum_orthogonality : ∀ (m : InvariantMass) (p p' : OnShellMomentum m)
-    (h_distinct : p.p ≠ p'.p) (f : TestSp),
+    (_h_distinct : p.p ≠ p'.p) (f : TestSp),
     pairing (momentumEigenstateIn m p) f ≠ pairing (momentumEigenstateIn m p') f ∨
     pairing (momentumEigenstateIn m p) f = 0
 
@@ -179,6 +186,17 @@ structure ScatteringTheoryData where
   /-- Multi-wave packet to out-state -/
   multiWavePacketToOut : ∀ {n : ℕ} {masses : Fin n → InvariantMass},
     MultiWavePacket n masses → OutH
+  /-- Amplitude for a pair of separated wave-packet clusters at finite
+      separation.  This is selected scattering data tied to the actual
+      wave-packet inputs, not a scalar chosen after the cluster statement. -/
+  separatedWavePacketAmplitude :
+    {n m : ℕ} → {masses1 : Fin n → InvariantMass} →
+      {masses2 : Fin m → InvariantMass} →
+      MultiWavePacket n masses1 → MultiWavePacket m masses2 → LengthScale → ℂ
+  /-- Amplitude of a single isolated wave-packet cluster. -/
+  isolatedWavePacketAmplitude :
+    {n : ℕ} → {masses : Fin n → InvariantMass} →
+      MultiWavePacket n masses → ℂ
 
   /- === Asymptotic completeness === -/
 
@@ -187,14 +205,12 @@ structure ScatteringTheoryData where
       Every state in ℋ can be approximated by in-states.
       Bound states (if any) live in the orthogonal complement of Range(Ω₊). -/
   asymptotic_completeness_in :
-    ∀ (ψ : H) (ε : ProbabilityWeight), ε > 0 →
-      ∃ (φ : InH), ‖innerProduct ψ ψ - innerProduct (moller_in φ) (moller_in φ)‖ < ε ∧
-                      ‖innerProduct ψ (moller_in φ)‖ > ‖innerProduct ψ ψ‖ - ε
+    ∀ (ψ : H) (ε : ℝ), ε > 0 →
+      ∃ (φ : InH), stateDistance ψ (moller_in φ) < ε
   /-- Asymptotic completeness for out-states: Ω₋ has dense range -/
   asymptotic_completeness_out :
-    ∀ (ψ : H) (ε : ProbabilityWeight), ε > 0 →
-      ∃ (φ : OutH), ‖innerProduct ψ ψ - innerProduct (moller_out φ) (moller_out φ)‖ < ε ∧
-                       ‖innerProduct ψ (moller_out φ)‖ > ‖innerProduct ψ ψ‖ - ε
+    ∀ (ψ : H) (ε : ℝ), ε > 0 →
+      ∃ (φ : OutH), stateDistance ψ (moller_out φ) < ε
 
   /- === Cluster decomposition === -/
 
@@ -213,7 +229,7 @@ structure ScatteringTheoryData where
     ∀ (ε : ProbabilityWeight), ε > 0 →
       ∃ (R_min : LengthScale), R_min > 0 ∧
         ∀ (separation : LengthScale), separation > R_min →
-          ∃ (amp1 amp2 amp_combined : ℂ),
-            ‖amp_combined - amp1 * amp2‖ < ε
+          ‖separatedWavePacketAmplitude wp1 wp2 separation -
+            isolatedWavePacketAmplitude wp1 * isolatedWavePacketAmplitude wp2‖ < ε
 
 end PhysicsLogic.QFT.Smatrix

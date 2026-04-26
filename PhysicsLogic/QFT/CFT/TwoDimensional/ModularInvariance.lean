@@ -8,7 +8,6 @@ namespace PhysicsLogic.QFT.CFT.TwoDimensional
 
 open CFT Complex Matrix
 
-set_option linter.unusedVariables false
 
 /- ============= TORUS PARTITION FUNCTION ============= -/
 
@@ -93,7 +92,7 @@ theorem torus_one_point_modular_covariance
       AssumptionId.cftTorusOnePointModularCovariance
       (TorusOnePointModularCovariance onePoint weightFactor)) :
     TorusOnePointModularCovariance onePoint weightFactor := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Higher-genus plumbing-fixture package:
 `w=q/z` gluing data and real-moduli counting `6h-6` for `h ≥ 2`. -/
@@ -120,7 +119,7 @@ theorem higher_genus_plumbing_coordinates
       AssumptionId.riemannSurfaceModuliPlumbingCoordinates
       (HigherGenusPlumbingCoordinates data)) :
     HigherGenusPlumbingCoordinates data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Period-matrix transformation package under a symplectic cycle-basis change. -/
 structure PeriodMatrixSymplecticTransform where
@@ -168,18 +167,27 @@ theorem modular_crossing_consistency
       AssumptionId.cftHigherGenusPantsDecompositionConsistency
       (ModularCrossingConsistency sphereCrossing torusOnePointCovariance higherGenusConsistency)) :
     ModularCrossingConsistency sphereCrossing torusOnePointCovariance higherGenusConsistency := by
-  exact h_phys
+  exact h_phys.proof
+
+inductive ModularGenerator where
+  | s
+  | t
+deriving DecidableEq, Repr
+
+def ModularGenerator.toTransform : ModularGenerator -> ModularTransform
+  | ModularGenerator.s => sTransform
+  | ModularGenerator.t => tTransform
 
 /-- Modular group theory: SL(2,ℤ) action and modular invariance -/
 structure ModularGroupTheory where
   /-- Composition of modular transformations -/
   compose : ModularTransform → ModularTransform → ModularTransform
   /-- S and T generate SL(2,ℤ): any element can be written as a word in S and T.
-      The word encodes a sequence of elementary transformations (True = S, False = T)
-      that composes to give the modular transformation m. -/
+      The word records a sequence of elementary transformations that composes to
+      the modular transformation `m`. -/
   modular_generators : ∀ (m : ModularTransform),
-    ∃ (word : List Bool),
-      word.foldl (fun acc b => compose acc (if b then sTransform else tTransform))
+    ∃ (word : List ModularGenerator),
+      word.foldl (fun acc generator => compose acc generator.toTransform)
         (ModularTransform.mk 1 0 0 1 (by norm_num)) = m
   /-- Partition function is modular invariant:
       Z(τ,τ̄) = Z((aτ+b)/(cτ+d), (aτ̄+b̄)/(cτ̄+d̄)) -/

@@ -1,10 +1,12 @@
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 import PhysicsLogic.Units
 
 namespace PhysicsLogic.QFT.Euclidean
 
 open Real
+open scoped SchwartzMap
 
 /-- Euclidean spacetime point in d dimensions -/
 abbrev EuclideanPoint (d : ℕ) := Fin d → ℝ
@@ -19,6 +21,52 @@ noncomputable def euclideanDistance {d : ℕ} (x y : EuclideanPoint d) : LengthS
 /-- Orthogonal matrix in `d` Euclidean dimensions. -/
 def IsOrthogonal {d : ℕ} (R : Fin d → Fin d → ℝ) : Prop :=
   ∀ μ ν, ∑ ρ, R μ ρ * R ν ρ = if μ = ν then 1 else 0
+
+/-- Mathlib Schwartz test function on Euclidean `d`-space. -/
+abbrev EuclideanSchwartzFunction (d : ℕ) :=
+  SchwartzMap (Fin d → ℝ) ℂ
+
+/-- Distributional Schwinger-function interface.
+
+This is the preferred Euclidean-QFT semantic object: Schwinger functions are
+tempered distributions, so their primary evaluation is on Schwartz test
+functions. The pointwise `QFT` record below is retained as a boundary-value
+representative for examples that justify point evaluation. -/
+structure SchwingerFunctionalTheory (d : ℕ) where
+  /-- `n`-point Schwinger distribution evaluated on `n` Schwartz test functions. -/
+  schwingerFunctional :
+    (n : ℕ) →
+      ContinuousMultilinearMap ℝ
+        (fun _ : Fin n => EuclideanSchwartzFunction d) ℂ
+  /-- Pullback of test functions by Euclidean translation. -/
+  translationPullback :
+    EuclideanPoint d → EuclideanSchwartzFunction d → EuclideanSchwartzFunction d
+  /-- Pointwise representative of translation pullback. -/
+  translationPullback_eval : ∀ (a : EuclideanPoint d)
+    (f : EuclideanSchwartzFunction d) (x : EuclideanPoint d),
+      translationPullback a f x = f (fun μ => x μ + a μ)
+  /-- Pullback of test functions by an orthogonal transformation. -/
+  rotationPullback :
+    (R : Fin d → Fin d → ℝ) → IsOrthogonal R →
+      EuclideanSchwartzFunction d → EuclideanSchwartzFunction d
+  /-- Pointwise representative of rotational pullback. -/
+  rotationPullback_eval : ∀ (R : Fin d → Fin d → ℝ) (hR : IsOrthogonal R)
+    (f : EuclideanSchwartzFunction d) (x : EuclideanPoint d),
+      rotationPullback R hR f x = f (fun μ => ∑ ν, R μ ν * x ν)
+  /-- Translation covariance at the distributional level. -/
+  translation_invariant : ∀ n (tests : Fin n → EuclideanSchwartzFunction d)
+    (a : EuclideanPoint d),
+    schwingerFunctional n (fun i => translationPullback a (tests i)) =
+      schwingerFunctional n tests
+  /-- Rotation covariance at the distributional level. -/
+  rotation_invariant : ∀ n (tests : Fin n → EuclideanSchwartzFunction d)
+    (R : Fin d → Fin d → ℝ) (hR : IsOrthogonal R),
+    schwingerFunctional n (fun i => rotationPullback R hR (tests i)) =
+      schwingerFunctional n tests
+  /-- Bosonic permutation symmetry at the distributional level. -/
+  permutation_symmetric : ∀ n (tests : Fin n → EuclideanSchwartzFunction d)
+    (σ : Equiv.Perm (Fin n)),
+    schwingerFunctional n (tests ∘ σ) = schwingerFunctional n tests
 
 /-- Radial distance from origin -/
 noncomputable def radialDistance {d : ℕ} (x : EuclideanPoint d) : LengthScale :=
@@ -229,6 +277,20 @@ structure IsolatedMass {d : ℕ} (K : MassiveKernelData) (spec : SpectralDensity
   pole_contribution_formula : ∀ (x : EuclideanPoint d),
     poleContribution x = residue * K.kernel d m₀ (radialDistance x)
 
+/-- Positive continuum mass threshold data. Keeping positivity inside the data
+prevents a `some m` marker from being mistaken for a physical mass gap. -/
+structure ContinuumMassGapData where
+  gap : MassScale
+  gap_pos : gap > 0
+
+/-- Status of the continuum contribution in a spectral decomposition. `notAssessed`
+means the current source/benchmark does not assert a gap statement; `gapless`
+is an explicit gapless claim; `gapped` carries the positive threshold. -/
+inductive ContinuumMassGapStatus where
+  | notAssessed
+  | gapless
+  | gapped (data : ContinuumMassGapData)
+
 /-- Spectral decomposition: correlation function splits into isolated poles + continuum.
     For a theory with isolated masses, the 2-point function is:
     ⟨φ(x)φ(0)⟩ = Σᵢ Zᵢ·K(mᵢ, |x|) + ∫_continuum ρ(m²)·K(m, |x|) dm²
@@ -240,12 +302,14 @@ structure SpectralDecomposition {d : ℕ} (theory : QFT d)
     (spec : HasSpectralRepresentation theory) where
   /-- Contribution from continuum (multi-particle states and higher-mass single particles) -/
   continuum_part : EuclideanPoint d → ℝ
-  /-- If the continuum has a mass gap m_gap > 0 (i.e., ρ(m²) = 0 for 0 < m² < m_gap²),
-      then it decays exponentially. This holds when all isolated poles are at discrete masses. -/
-  has_mass_gap : Option MassScale
-  /-- If has_mass_gap = some(m_gap) with m_gap > 0, then continuum decays exponentially -/
-  continuum_decay_with_gap : ∀ m_gap : MassScale, has_mass_gap = some m_gap → m_gap > 0 →
+  /-- Explicit status of the continuum threshold. This is intentionally not an
+      `Option`: absence of a supplied gap is different from a gapless continuum. -/
+  massGapStatus : ContinuumMassGapStatus
+  /-- If the continuum has a positive mass threshold, then its contribution
+      obeys an exponential bound. -/
+  continuum_decay_with_gap : ∀ gapData : ContinuumMassGapData,
+    massGapStatus = ContinuumMassGapStatus.gapped gapData →
     ∃ C > 0, ∀ x : EuclideanPoint d,
-    |continuum_part x| ≤ C * exp (-(m_gap * radialDistance x).value)
+    |continuum_part x| ≤ C * exp (-(gapData.gap * radialDistance x).value)
 
 end PhysicsLogic.QFT.Euclidean

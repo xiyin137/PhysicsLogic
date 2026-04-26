@@ -70,7 +70,7 @@ noncomputable def su24_ribbon
     (h_phys : PhysicsAssumption AssumptionId.tqftSu24RibbonAxioms SU24RibbonAssumptions) :
     RibbonCategoryData 5 (by omega) where
   toFusionCategoryData := su24_fusion h_fusion
-  -- R-symbols: assumption-backed placeholder profile at this abstraction layer.
+  -- R-symbols: assumption-backed channel profile at this abstraction layer.
   R := su24_R
   R_support := by
     intro a b c h
@@ -81,14 +81,14 @@ noncomputable def su24_ribbon
     change su24_N a b c ≥ 1 at h
     have hne : su24_N a b c ≠ 0 := by omega
     simpa [su24_R, hne] using su24_R_phase_ne_zero a b c
-  hexagon_I := h_phys.hexagon_I
-  hexagon_II := h_phys.hexagon_II
+  hexagon_I := h_phys.proof.hexagon_I
+  hexagon_II := h_phys.proof.hexagon_II
   -- Topological twist
   theta := su24_theta
   theta_unit := by simp [su24_theta]
-  theta_phase := h_phys.theta_phase
+  theta_phase := h_phys.proof.theta_phase
   theta_dual := fun _ => rfl  -- dual = id for SU(2)
-  twist_braiding := h_phys.twist_braiding
+  twist_braiding := h_phys.proof.twist_braiding
 
 /- ============= Z₂ ACTION ON Z₃ ============= -/
 
@@ -147,6 +147,11 @@ noncomputable def z2_gcrossed_z3
       (z3_modular h_z3).toFusionCategoryData (z2_action_on_z3 h_z3) where
   defect_count := 1
   defect_count_pos := by omega
+  defect_sector := fun _ => ⟨1, by omega⟩
+  defect_sector_nontrivial := by
+    intro σ h
+    have hval : (1 : Nat) = 0 := congrArg Fin.val h
+    omega
   defect_qdim := fun _ => Real.sqrt 3
   defect_qdim_pos := fun _ => Real.sqrt_pos_of_pos (by norm_num)
   D_sq_0 := 3
@@ -166,7 +171,7 @@ noncomputable def z2_gcrossed_z3
   gcrossed_braiding := fun a _ => z3_dual a
   gcrossed_braiding_eq := by
     intro a σ
-    exact ⟨⟨1, by omega⟩, rfl⟩
+    rfl
 
 /- ============= SU(2)₄ → Z₃ CONDENSATION ============= -/
 

@@ -13,7 +13,6 @@ namespace PhysicsLogic.QFT.PathIntegral
 open SpaceTime
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
 /- ============= FIELD CONFIGURATIONS ============= -/
 

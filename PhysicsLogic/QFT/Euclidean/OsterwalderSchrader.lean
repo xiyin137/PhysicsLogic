@@ -27,7 +27,49 @@ def combinePoints {d : ℕ} {n m : ℕ}
   fun i => if h : i.val < n then points_x ⟨i.val, h⟩
            else points_y ⟨i.val - n, Nat.sub_lt_left_of_lt_add (Nat.not_lt.mp h) i.isLt⟩
 
+/-- Combine two lists of Euclidean test functions into one `(n+m)`-tuple. -/
+def combineEuclideanTests {d n m : ℕ}
+    (tests_x : Fin n → EuclideanSchwartzFunction d)
+    (tests_y : Fin m → EuclideanSchwartzFunction d) :
+    Fin (n + m) → EuclideanSchwartzFunction d :=
+  fun i => if h : i.val < n then tests_x ⟨i.val, h⟩
+           else tests_y ⟨i.val - n, Nat.sub_lt_left_of_lt_add (Nat.not_lt.mp h) i.isLt⟩
+
 /- ============= OSTERWALDER-SCHRADER AXIOMS ============= -/
+
+/-- Distributional/test-function version of the Osterwalder-Schrader axioms.
+
+This is the preferred interface for Euclidean QFT. The pointwise `OSAxioms`
+record below is a boundary-value specialization useful for examples, but OS
+reflection positivity is fundamentally a positivity statement for smeared
+Schwinger distributions on positive-time test functions. -/
+structure FunctionalOSAxioms {d : ℕ} [NeZero d] (theory : SchwingerFunctionalTheory d) where
+  /-- Time-reflection plus conjugation operation on Euclidean test functions. -/
+  osReflectTest : EuclideanSchwartzFunction d → EuclideanSchwartzFunction d
+  /-- Predicate selecting test functions supported in positive Euclidean time. -/
+  positiveTimeSupported : EuclideanSchwartzFunction d → Prop
+  /-- OS reflection positivity for finite sums of smeared field monomials. -/
+  reflection_positivity : ∀ (N : ℕ)
+    (configs : Fin N → (Σ n : ℕ, Fin n → EuclideanSchwartzFunction d))
+    (_h_support : ∀ i j, positiveTimeSupported ((configs i).2 j))
+    (coeffs : Fin N → ℂ),
+    0 ≤ (∑ i : Fin N, ∑ j : Fin N,
+      (starRingEnd ℂ (coeffs i)) * coeffs j *
+        theory.schwingerFunctional ((configs i).1 + (configs j).1)
+          (combineEuclideanTests
+            (fun k => osReflectTest ((configs i).2 k))
+            (fun k => (configs j).2 k))).re
+  /-- Distributional cluster property for translated test-function clusters. -/
+  cluster_property : ∀ (n m : ℕ)
+    (tests_x : Fin n → EuclideanSchwartzFunction d)
+    (tests_y : Fin m → EuclideanSchwartzFunction d)
+    (separation : EuclideanPoint d),
+    ∀ ε > 0, ∃ R : ℝ, ∀ a > R,
+      let shifted_y : Fin m → EuclideanSchwartzFunction d :=
+        fun i => theory.translationPullback (fun μ => a * separation μ) (tests_y i)
+      let combined := combineEuclideanTests tests_x shifted_y
+      ‖theory.schwingerFunctional (n + m) combined -
+        theory.schwingerFunctional n tests_x * theory.schwingerFunctional m shifted_y‖ < ε
 
 /-- The Osterwalder-Schrader axioms for a Euclidean QFT.
     A QFT satisfying these axioms can be analytically continued to a

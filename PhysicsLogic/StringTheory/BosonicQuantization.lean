@@ -1,4 +1,6 @@
 import PhysicsLogic.Assumptions
+import Mathlib.Algebra.Module.Basic
+import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Real.Basic
 
 namespace PhysicsLogic.StringTheory
@@ -8,12 +10,17 @@ set_option autoImplicit false
 /-- Abstract BRST complex interface for bosonic-string quantization. -/
 structure BRSTComplex where
   State : Type
-  zero : State
-  Q : State → State
+  [stateAdd : AddCommGroup State]
+  [stateModule : Module ℂ State]
+  Q : Module.End ℂ State
+  nilpotent : Q * Q = 0
+
+attribute [instance] BRSTComplex.stateAdd
+attribute [instance] BRSTComplex.stateModule
 
 /-- Closed and exact states in an abstract BRST complex. -/
 def BRSTClosed (C : BRSTComplex) (ψ : C.State) : Prop :=
-  C.Q ψ = C.zero
+  C.Q ψ = 0
 
 def BRSTExact (C : BRSTComplex) (ψ : C.State) : Prop :=
   ∃ χ : C.State, C.Q χ = ψ
@@ -30,15 +37,20 @@ def PhysicalStatesAsBRSTCohomology (data : BosonicBRSTData) : Prop :=
 
 /-- Siegel-constraint and level-matching proxy conditions. -/
 structure BosonicSiegelConstraintData (State : Type*) where
+  [zero : Zero State]
   b0Left : State → State
   b0Right : State → State
   state : State
   zeroState : State
+  zeroState_eq_zero : zeroState = @Zero.zero State zero
+
+attribute [instance] BosonicSiegelConstraintData.zero
 
 /-- Siegel-constraint and level-matching proxy conditions.
 `b_0` zero modes act as operators on state space, not scalar values. -/
 def SatisfiesSiegelConstraint {State : Type*}
     (data : BosonicSiegelConstraintData State) : Prop :=
+  data.zeroState = @Zero.zero State data.zero ∧
   data.b0Left data.state = data.zeroState ∧
   data.b0Right data.state = data.zeroState
 
@@ -71,7 +83,7 @@ theorem brst_physical_states_cohomology
       AssumptionId.stringBosonicBrstPhysicalStatesCohomology
       (PhysicalStatesAsBRSTCohomology data)) :
     PhysicalStatesAsBRSTCohomology data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Siegel constraints imply level matching (abstraction-level assumption). -/
 theorem siegel_implies_level_matching
@@ -82,7 +94,7 @@ theorem siegel_implies_level_matching
       AssumptionId.stringBosonicSiegelImpliesLevelMatching
       (SiegelImpliesLevelMatching data leftLevel rightLevel)) :
     SiegelImpliesLevelMatching data leftLevel rightLevel := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Bosonic closed-string mass formula assumption. -/
 theorem bosonic_mass_spectrum_formula
@@ -92,7 +104,7 @@ theorem bosonic_mass_spectrum_formula
       AssumptionId.stringBosonicMassSpectrumFormula
     (BosonicMassSpectrumFormula alphaPrime massSq N)) :
     BosonicMassSpectrumFormula alphaPrime massSq N := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Section-03 canonical mass-shell theorem wrapper. -/
 theorem bosonic_mass_shell
@@ -102,6 +114,6 @@ theorem bosonic_mass_shell
       AssumptionId.stringBosonicMassSpectrumFormula
       (BosonicMassShell alphaPrime massSq N)) :
     BosonicMassShell alphaPrime massSq N := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.StringTheory

@@ -7,7 +7,6 @@ namespace PhysicsLogic.QFT.CFT.Bootstrap
 
 open CFT
 
-set_option linter.unusedVariables false
 
 /- ============= CROSS-RATIOS ============= -/
 
@@ -48,22 +47,30 @@ noncomputable def crossRatiosFrom4Points {d : ℕ}
   let x₃₄ := euclideanDistance x₃ x₄
   { u := (x₁₂ * x₃₄) / (x₁₃ * x₂₄)
     v := (x₁₄ * x₂₃) / (x₁₃ * x₂₄)
-    positive := h_phys }
+    positive := h_phys.proof }
 
 /- ============= THREE OPE CHANNELS ============= -/
 
+/-- OPE channel for a four-point function. These are semantic cases, not
+strings: downstream bootstrap data should reason by channel, not by label. -/
+inductive OPEChannel where
+  | s
+  | t
+  | u
+deriving DecidableEq, Repr
+
 /-- s-channel: (12)(34) decomposition
     Expand φ₁(x₁)φ₂(x₂) first, then multiply by φ₃(x₃)φ₄(x₄) -/
-def SChannel {d : ℕ} : String := "(12)(34)"
+def SChannel : OPEChannel := OPEChannel.s
 
 /-- t-channel: (14)(23) decomposition
     Obtained by permuting 2 ↔ 3
     Uses cross-ratios (v, u) instead of (u, v) -/
-def TChannel {d : ℕ} : String := "(14)(23)"
+def TChannel : OPEChannel := OPEChannel.t
 
 /-- u-channel: (13)(24) decomposition
     Obtained by permuting 2 ↔ 4 -/
-def UChannel {d : ℕ} : String := "(13)(24)"
+def UChannel : OPEChannel := OPEChannel.u
 
 /- ============= CONFORMAL BLOCK DECOMPOSITION ============= -/
 
@@ -86,7 +93,7 @@ structure ConformalBlockDecompositionTheory where
       - Sum is over primary operators O with dimension Δ and spin ℓ -/
   fourpoint_decomposition : ∀ {d : ℕ} {H : Type _}
     (φ : QuasiPrimary d H)
-    (h_scalar : φ.spin = 0)
+    (_h_scalar : φ.spin = 0)
     (uv : CrossRatios),
     reducedCorrelator φ uv = sChannelValue φ uv
   /-- The same 4-point function expanded in different channels:
@@ -95,7 +102,7 @@ structure ConformalBlockDecompositionTheory where
       Crossing symmetry: these must be equal! -/
   crossing_symmetry_identity : ∀ {d : ℕ} {H : Type _}
     (φ : QuasiPrimary d H)
-    (h_scalar : φ.spin = 0)
+    (_h_scalar : φ.spin = 0)
     (uv : CrossRatios),
     sChannelValue φ uv = tChannelValue φ uv
   /-- Crossing kernel F: relates s-channel to t-channel blocks
@@ -122,7 +129,7 @@ structure BootstrapEquationTheory where
       With positivity p_{Δ,ℓ} ≥ 0, this strongly constrains allowed CFTs -/
   bootstrap_constraint : ∀ {d : ℕ} {H : Type _}
     (φ : QuasiPrimary d H)
-    (h_scalar : φ.spin = 0)
+    (_h_scalar : φ.spin = 0)
     (uv : CrossRatios),
     crossingResidual φ uv = 0
   /-- Positivity: OPE coefficients squared are non-negative
@@ -159,9 +166,9 @@ structure ConformalBlocksBootstrapTheory where
   conformal_block_differential_equation : ∀ (d : ℕ)
     (Δ_ext Δ_int : ScalingDimension)
     (ℓ : SpinLabel)
-    (block : CrossRatios → ℂ)
     (uv : CrossRatios),
-    casimirOperator d Δ_ext Δ_int ℓ block uv = 0
+    casimirOperator d Δ_ext Δ_int ℓ
+      (conformalBlocksUniversal d Δ_ext Δ_int ℓ) uv = 0
   /-- Identity block: exchanging the identity operator gives trivial block
       g_{0,0}(u,v) = 1 for all cross-ratios -/
   identity_block_value : ∀ (d : ℕ) (Δ_ext : ScalingDimension) (uv : CrossRatios),

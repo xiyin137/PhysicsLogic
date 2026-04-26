@@ -6,7 +6,6 @@ import Mathlib.Data.Real.Basic
 namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
 abbrev StringFieldOperator (StringField : Type*) := StringField → StringField
 abbrev StringFieldPairing (StringField : Type*) := StringField → StringField → ComplexAmplitude
@@ -34,7 +33,7 @@ theorem closed_string_field_kinematic_package
       AssumptionId.stringSftClosedFieldSpaceHZero
       (ClosedStringFieldKinematicPackage data)) :
     ClosedStringFieldKinematicPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Off-shell amplitude data from integration over a cycle in `P̂_{h,n}`. -/
 structure OffShellAmplitudeCycleData where
@@ -59,7 +58,7 @@ theorem off_shell_amplitude_cycle_package
       AssumptionId.stringSftOffShellAmplitudeCycle
       (OffShellAmplitudeCyclePackage data)) :
     OffShellAmplitudeCyclePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- BRST variation data for the off-shell differential form `Ω[Ψ]`. -/
 structure BrstExteriorDerivativeData (FormValue : Type*) [Neg FormValue] where
@@ -81,7 +80,7 @@ theorem brst_exterior_derivative_package
       AssumptionId.stringSftBrstExteriorDerivativeIdentity
       (BrstExteriorDerivativePackage data)) :
     BrstExteriorDerivativePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Plumbing-fixture compatibility data for cycles near a degeneration boundary. -/
 structure PlumbingCycleCompatibilityData where
@@ -104,7 +103,7 @@ theorem plumbing_cycle_compatibility_package
       AssumptionId.stringSftPlumbingCycleCompatibility
       (PlumbingCycleCompatibilityPackage data)) :
     PlumbingCycleCompatibilityPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Siegel-gauge propagator data for internal closed-string lines.
 `b_0^+`, `b_0^-`, and `(L_0^+)^{-1}` are represented as operators on the
@@ -131,7 +130,7 @@ theorem siegel_gauge_propagator_package
       AssumptionId.stringSftSiegelGaugePropagator
       (SiegelGaugePropagatorPackage data)) :
     SiegelGaugePropagatorPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- 1PI effective-action data in the Siegel gauge. -/
 structure OnePIEffectiveActionSiegelData (StringField : Type*) where
@@ -155,7 +154,7 @@ theorem one_pi_effective_action_siegel_package
       AssumptionId.stringSftOnePiEffectiveActionSiegel
       (OnePIEffectiveActionSiegelPackage data)) :
     OnePIEffectiveActionSiegelPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Classical closed-SFT equation-of-motion data. -/
 structure ClassicalStringFieldEquationData
@@ -183,7 +182,7 @@ theorem classical_string_field_equation_package
       AssumptionId.stringSftClassicalEquationWithBrackets
       (ClassicalStringFieldEquationPackage data)) :
     ClassicalStringFieldEquationPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Data for the string-bracket duality pairing with the `(n+1)`-string vertex. -/
 structure StringBracketDualityData (StringField : Type*) where
@@ -207,7 +206,7 @@ theorem string_bracket_duality_package
       AssumptionId.stringSftStringBracketDuality
       (StringBracketDualityPackage data)) :
     StringBracketDualityPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Data encoding the geometric-master-equation / homotopy-Lie identity balance. -/
 structure LInfinityHomotopyIdentityData
@@ -236,7 +235,7 @@ theorem l_infinity_homotopy_identity_package
       AssumptionId.stringSftLInfinityHomotopyIdentity
       (LInfinityHomotopyIdentityPackage data)) :
     LInfinityHomotopyIdentityPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Massless-sector field-dictionary data in the flat-bracket frame.
 Fields are represented as coordinate-dependent components rather than
@@ -277,7 +276,7 @@ theorem massless_field_dictionary_package
       AssumptionId.stringSftMasslessFieldDictionary
       (MasslessFieldDictionaryPackage data)) :
     MasslessFieldDictionaryPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Background-independence data for infinitesimal maps between SFTs on nearby CFT backgrounds. -/
 structure BackgroundIndependenceMapData where
@@ -300,6 +299,6 @@ theorem background_independence_map_package
       AssumptionId.stringSftBackgroundIndependenceMap
       (BackgroundIndependenceMapPackage data)) :
     BackgroundIndependenceMapPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.StringTheory

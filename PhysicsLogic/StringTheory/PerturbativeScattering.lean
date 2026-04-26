@@ -7,7 +7,6 @@ import Mathlib.Data.Real.Basic
 namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
 /-- Gauge-fixed perturbative string-amplitude data on `M_{h,n}`. -/
 structure ModuliGaugeFixedAmplitudeData where
@@ -33,7 +32,7 @@ theorem moduli_gauge_fixed_amplitude_package
       AssumptionId.stringPerturbativeGaugeFixedModuliAmplitude
       (ModuliGaugeFixedAmplitudePackage data)) :
     ModuliGaugeFixedAmplitudePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Beltrami-differential versus contour-representation data for `b`-ghost insertions. -/
 structure BeltramiGhostInsertionData where
@@ -52,7 +51,7 @@ theorem beltrami_ghost_insertion_package
       AssumptionId.stringPerturbativeBeltramiBInsertion
       (BeltramiGhostInsertionPackage data)) :
     BeltramiGhostInsertionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Ghost-number anomaly data for `bc` and `\tilde b \tilde c` systems on genus-`h` worldsheets. -/
 structure GhostNumberAnomalyData where
@@ -76,7 +75,7 @@ theorem ghost_number_anomaly_package
       AssumptionId.stringPerturbativeGhostNumberAnomaly
       (GhostNumberAnomalyPackage data)) :
     GhostNumberAnomalyPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- BRST variation data for moduli-space forms. -/
 structure BrstBoundaryVariationData where
@@ -97,7 +96,7 @@ theorem brst_boundary_variation_package
       AssumptionId.stringPerturbativeBrstBoundaryVariation
       (BrstBoundaryVariationPackage data)) :
     BrstBoundaryVariationPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Plumbing-fixture degeneration data for a pinching worldsheet channel. -/
 structure PlumbingFixtureDegenerationData where
@@ -123,7 +122,7 @@ theorem plumbing_fixture_degeneration_package
       AssumptionId.stringPerturbativePlumbingFixtureDegeneration
       (PlumbingFixtureDegenerationPackage data)) :
     PlumbingFixtureDegenerationPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Tree-level channel-factorization data for reduced amplitudes. -/
 structure TreeUnitarityFactorizationData where
@@ -151,7 +150,7 @@ theorem tree_unitarity_factorization_package
       AssumptionId.stringPerturbativeTreeUnitarityFactorization
       (TreeUnitarityFactorizationPackage data)) :
     TreeUnitarityFactorizationPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Normalization-recursion data from channel factorization. -/
 structure PerturbativeNormalizationRecursionData where
@@ -180,7 +179,7 @@ theorem perturbative_normalization_recursion_package
       AssumptionId.stringPerturbativeNormalizationRecursion
       (PerturbativeNormalizationRecursionPackage data)) :
     PerturbativeNormalizationRecursionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Four-tachyon Virasoro-Shapiro data. -/
 structure VirasoroShapiroAmplitudeData where
@@ -212,7 +211,7 @@ theorem virasoro_shapiro_amplitude_package
       AssumptionId.stringPerturbativeVirasoroShapiroKernel
       (VirasoroShapiroAmplitudePackage data)) :
     VirasoroShapiroAmplitudePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- One-loop torus-moduli data for closed-string perturbation theory. -/
 structure OneLoopTorusMeasureData where
@@ -243,7 +242,7 @@ theorem one_loop_torus_measure_package
       AssumptionId.stringPerturbativeOneLoopTorusMeasure
       (OneLoopTorusMeasurePackage data)) :
     OneLoopTorusMeasurePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- `c=1` thermal-circle T-duality data in the one-loop vacuum sector. -/
 structure COneThermalDualityData where
@@ -271,6 +270,6 @@ theorem c_one_thermal_duality_package
       AssumptionId.stringPerturbativeCOneThermalDuality
       (COneThermalDualityPackage data)) :
     COneThermalDualityPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.StringTheory

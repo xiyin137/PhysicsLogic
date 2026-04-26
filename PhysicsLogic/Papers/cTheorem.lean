@@ -6,6 +6,7 @@ import PhysicsLogic.QFT.Wightman.Operators
 import PhysicsLogic.Quantum
 import PhysicsLogic.SpaceTime.Basic
 import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Complex.Basic
 
@@ -377,6 +378,12 @@ structure RGFlowSetup (H : Type _) [QuantumStateSpace H] where
   path : ℝ → CTheoremSetup H
   /-- The number of couplings is constant along the flow -/
   n_constant : ∀ s, (path s).theory.n_couplings = n
+  /-- The c-function along the RG trajectory is continuous on the unit interval. -/
+  cFunctionContinuousOnUnitInterval :
+    ContinuousOn (fun t => (path t).c_function) (Set.Icc 0 1)
+  /-- The c-function along the RG trajectory is differentiable in the interior. -/
+  cFunctionDifferentiableOnOpenUnitInterval :
+    DifferentiableOn ℝ (fun t => (path t).c_function) (Set.Ioo 0 1)
   /-- Multivariable chain rule for c-function along the RG trajectory.
       For a path g(t) in coupling space:
       dc/dt = ∑ᵢ (dgᵢ/dt) · (∂c/∂gᵢ) = ∑ᵢ βᵢ · (∂c/∂gᵢ) -/
@@ -402,22 +409,33 @@ theorem zamolodchikov_c_theorem
 
 /-- Fundamental theorem of calculus for decreasing functions:
     If f'(t) ≤ 0 on [a,b], then f(b) ≤ f(a).
-    (Provable from Mathlib's mean value theorem; sorry'd here.) -/
+    This proof imports Mathlib's derivative monotonicity theorem. -/
 theorem fundamental_calculus_monotone
   (f : ℝ → ℝ) (a b : ℝ) (h_order : a < b)
+  (h_continuous : ContinuousOn f (Set.Icc a b))
+  (h_differentiable : DifferentiableOn ℝ f (Set.Ioo a b))
   (h_decreasing : ∀ t ∈ Set.Icc a b, deriv f t ≤ 0) :
   f b ≤ f a := by
-  sorry
+  have h_antitone : AntitoneOn f (Set.Icc a b) := by
+    refine antitoneOn_of_deriv_nonpos (convex_Icc a b) h_continuous ?_ ?_
+    · simpa [interior_Icc] using h_differentiable
+    · intro t ht
+      exact h_decreasing t (interior_subset ht)
+  exact h_antitone ⟨le_rfl, le_of_lt h_order⟩ ⟨le_of_lt h_order, le_rfl⟩
+    (le_of_lt h_order)
 
 /-- If there exists a monotone decreasing path from c_UV to c_IR, then c_UV ≥ c_IR -/
 theorem c_UV_greater_equal_c_IR
   (c_UV c_IR : ℝ)
   (h_exists_flow : ∃ (c : ℝ → ℝ),
-    c 0 = c_UV ∧ c 1 = c_IR ∧ ∀ t ∈ Set.Icc 0 1, deriv c t ≤ 0) :
+    c 0 = c_UV ∧ c 1 = c_IR ∧
+      ContinuousOn c (Set.Icc 0 1) ∧
+      DifferentiableOn ℝ c (Set.Ioo 0 1) ∧
+      ∀ t ∈ Set.Icc 0 1, deriv c t ≤ 0) :
   c_UV ≥ c_IR := by
-  obtain ⟨c, h_start, h_end, h_mono⟩ := h_exists_flow
+  obtain ⟨c, h_start, h_end, h_continuous, h_differentiable, h_mono⟩ := h_exists_flow
   have h_dec : c 1 ≤ c 0 :=
-    fundamental_calculus_monotone c 0 1 (by norm_num) h_mono
+    fundamental_calculus_monotone c 0 1 (by norm_num) h_continuous h_differentiable h_mono
   rw [←h_end, ←h_start]; exact h_dec
 
 /-- Irreversibility theorem: c_UV ≥ c_IR for any RG flow.
@@ -442,11 +460,13 @@ theorem irreversibility_theorem
   rw [h_UV_central, h_IR_central]
   apply c_UV_greater_equal_c_IR
   use (fun t => (flow.path t).c_function)
-  refine ⟨?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · show (flow.path 0).c_function = theory_UV.c_function
     rw [h_UV_endpoint]
   · show (flow.path 1).c_function = theory_IR.c_function
     rw [h_IR_endpoint]
+  · exact flow.cFunctionContinuousOnUnitInterval
+  · exact flow.cFunctionDifferentiableOnOpenUnitInterval
   · intro t _; exact zamolodchikov_c_theorem flow t
 
 end PhysicsLogic.Papers.Zamolodchikov1986

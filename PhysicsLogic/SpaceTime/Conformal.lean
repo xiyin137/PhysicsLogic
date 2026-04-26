@@ -8,6 +8,7 @@ namespace PhysicsLogic.SpaceTime
 /-- Conformally related metrics: g₂ = Ω² g₁ -/
 def ConformallyRelated (g₁ g₂ : SpacetimeMetric) : Prop :=
   ∃ Ω : SpaceTimePoint → Dimless,
+    (∀ x, Ω x > 0) ∧
     ∀ x μ ν, g₂.g x μ ν = (Ω x)^2 * g₁.g x μ ν
 
 /-- Conformal transformation (Weyl transformation) -/
@@ -15,23 +16,27 @@ structure ConformalTransform (metric : SpacetimeMetric) where
   conformal_factor : SpaceTimePoint → Dimless
   positive : ∀ x, conformal_factor x > 0
   new_metric : SpacetimeMetric
+  /-- The stored conformal factor is the one relating the metrics.  This avoids
+      a fake conformal transform whose factor is unrelated to `new_metric`. -/
+  new_metric_formula : ∀ x μ ν,
+    new_metric.g x μ ν = (conformal_factor x)^2 * metric.g x μ ν
   conformally_related : ConformallyRelated metric new_metric
 
 /-- Conformal transformation preserves null curves -/
 theorem conformal_preserves_null (g₁ g₂ : SpacetimeMetric)
     (_h : ConformallyRelated g₁ g₂) (x y : SpaceTimePoint)
     (h_phys :
-      PhysicsLogic.PhysicsAssumption
+      PhysicsLogic.MathSupportAssumption
         PhysicsLogic.AssumptionId.conformalPreservesNull
         (Lightlike g₁ x y → Lightlike g₂ x y)) :
   Lightlike g₁ x y → Lightlike g₂ x y := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Conformal transformation preserves causal structure -/
 theorem conformal_preserves_causal_structure (g₁ g₂ : SpacetimeMetric)
     (_h : ConformallyRelated g₁ g₂)
     (h_phys :
-      PhysicsLogic.PhysicsAssumption
+      PhysicsLogic.MathSupportAssumption
         PhysicsLogic.AssumptionId.conformalPreservesCausalStructure
         ((∀ x y, Timelike g₁ x y ↔ Timelike g₂ x y) ∧
          (∀ x y, Spacelike g₁ x y ↔ Spacelike g₂ x y) ∧
@@ -39,7 +44,7 @@ theorem conformal_preserves_causal_structure (g₁ g₂ : SpacetimeMetric)
   (∀ x y, Timelike g₁ x y ↔ Timelike g₂ x y) ∧
   (∀ x y, Spacelike g₁ x y ↔ Spacelike g₂ x y) ∧
   (∀ x y, Lightlike g₁ x y ↔ Lightlike g₂ x y) := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Conformally flat: locally conformally equivalent to Minkowski -/
 def ConformallyFlat (metric : SpacetimeMetric) : Prop :=
@@ -51,7 +56,13 @@ def ConformallyFlat (metric : SpacetimeMetric) : Prop :=
 structure PenroseDiagram (metric : SpacetimeMetric) where
   compactified_space : Type _
   conformal_embedding : SpaceTimePoint → compactified_space
+  /-- Physical spacetime embeds faithfully into the compactified space. -/
+  embedding_injective : Function.Injective conformal_embedding
   boundary : Set compactified_space
+  /-- The conformal boundary is not part of the physical image. -/
+  boundary_disjoint_from_image : ∀ x : SpaceTimePoint, conformal_embedding x ∉ boundary
+  /-- The compactification has a genuine boundary. -/
+  boundary_nonempty : boundary.Nonempty
 
 variable {metric : SpacetimeMetric}
 
@@ -90,6 +101,22 @@ structure AsymptoticStructure (metric : SpacetimeMetric) where
   pastTimelikeInfinity : SpaceTimePoint
   /-- Conformal boundary at infinity -/
   conformalBoundary : Set SpaceTimePoint
+  /-- Future null infinity is part of null infinity. -/
+  future_subset_null : futureNullInfinity ⊆ nullInfinity
+  /-- Past null infinity is part of null infinity. -/
+  past_subset_null : pastNullInfinity ⊆ nullInfinity
+  /-- Null infinity is part of the conformal boundary. -/
+  null_subset_boundary : nullInfinity ⊆ conformalBoundary
+  /-- Spatial infinity is part of the conformal boundary. -/
+  spatial_subset_boundary : spatialInfinity ⊆ conformalBoundary
+  /-- Timelike infinities are boundary points. -/
+  timelike_subset_boundary :
+    futureTimelikeInfinity ∈ conformalBoundary ∧
+      pastTimelikeInfinity ∈ conformalBoundary
+  /-- Future and past null infinity are distinguished components, not merely
+      duplicate names for the same unconstrained set. -/
+  future_past_disjoint :
+    Disjoint futureNullInfinity pastNullInfinity
 
 /-- Asymptotically flat: approaches Minkowski at infinity
 

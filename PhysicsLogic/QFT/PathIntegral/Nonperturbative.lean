@@ -8,7 +8,6 @@ namespace PhysicsLogic.QFT.PathIntegral
 
 set_option autoImplicit false
 
-abbrev NonperturbativeClaim := Prop
 open scoped BigOperators
 
 /-- Regulator-removal statement: discretized approximants converge to a continuum amplitude. -/
@@ -21,14 +20,17 @@ finite-step approximants, continuum amplitude, and Gaussian momentum
 integration to the Lagrangian form. -/
 structure DiscretizedPhaseSpacePathIntegral where
   approximant : ℕ → ComplexAmplitude
+  lagrangianApproximant : ℕ → ComplexAmplitude
   continuumAmplitude : ComplexAmplitude
-  gaussianMomentumIntegrationUsed : NonperturbativeClaim
+  /-- Gaussian momentum integration relates each phase-space approximant to its
+      Lagrangian-form approximant. -/
+  gaussianMomentumIntegration : ∀ N, approximant N = lagrangianApproximant N
 
 /-- Package for discretized phase-space path integral with continuum limit. -/
 def DiscretizedPhaseSpacePathIntegralPackage
     (data : DiscretizedPhaseSpacePathIntegral) : Prop :=
   DiscretizedPathIntegralConverges data.approximant data.continuumAmplitude ∧
-  data.gaussianMomentumIntegrationUsed
+  ∀ N, data.approximant N = data.lagrangianApproximant N
 
 /-- Assumed continuum limit for a discretized path-integral family. -/
 theorem discretized_path_integral_continuum_limit
@@ -37,7 +39,7 @@ theorem discretized_path_integral_continuum_limit
       AssumptionId.pathIntegralDiscretizedContinuumLimit
       (DiscretizedPathIntegralConverges approx continuum)) :
     DiscretizedPathIntegralConverges approx continuum := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Build the discretized phase-space package from the continuum-limit
 assumption plus Gaussian momentum-integration bookkeeping. -/
@@ -46,7 +48,7 @@ theorem discretized_phase_space_path_integral_package
     (h_phys : PhysicsAssumption
       AssumptionId.pathIntegralDiscretizedContinuumLimit
       (DiscretizedPathIntegralConverges data.approximant data.continuumAmplitude))
-    (h_gauss : data.gaussianMomentumIntegrationUsed) :
+    (h_gauss : ∀ N, data.approximant N = data.lagrangianApproximant N) :
     DiscretizedPhaseSpacePathIntegralPackage data := by
   exact ⟨discretized_path_integral_continuum_limit data.approximant data.continuumAmplitude h_phys,
     h_gauss⟩
@@ -68,12 +70,19 @@ structure InstantonSaddleData where
   oneLoopPrefactor : ComplexAmplitude
   amplitude : ComplexAmplitude
   zeroModeCount : ℕ
-  collectiveCoordinateMeasureIncluded : NonperturbativeClaim
+  /-- Weight assigned to each normalized zero-mode collective coordinate. -/
+  collectiveCoordinateWeight : Fin zeroModeCount → ComplexAmplitude
+  /-- Total collective-coordinate measure contribution. -/
+  collectiveCoordinateMeasure : ComplexAmplitude
+  /-- The collective-coordinate contribution is the explicit zero-mode sum. -/
+  collectiveCoordinateMeasureIncluded :
+    collectiveCoordinateMeasure = ∑ i : Fin zeroModeCount, collectiveCoordinateWeight i
 
 /-- Instanton-saddle consistency package. -/
 def InstantonSaddlePackage (data : InstantonSaddleData) : Prop :=
   data.euclideanActionFunctional.eval data.saddleConfiguration > 0 ∧
-  data.collectiveCoordinateMeasureIncluded ∧
+  data.collectiveCoordinateMeasure =
+    ∑ i : Fin data.zeroModeCount, data.collectiveCoordinateWeight i ∧
   InstantonSemiclassicalWeight
     (data.euclideanActionFunctional.eval data.saddleConfiguration)
     data.hbar data.oneLoopPrefactor data.amplitude
@@ -86,7 +95,7 @@ theorem instanton_semiclassical_weight
       AssumptionId.pathIntegralInstantonSemiclassicalWeight
       (InstantonSemiclassicalWeight euclideanActionValue hbar oneLoopPrefactor amplitude)) :
     InstantonSemiclassicalWeight euclideanActionValue hbar oneLoopPrefactor amplitude := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Build the instanton-saddle package from semiclassical weighting plus
 explicit positivity/zero-mode-measure assumptions. -/
@@ -98,7 +107,9 @@ theorem instanton_saddle_package
         (data.euclideanActionFunctional.eval data.saddleConfiguration)
         data.hbar data.oneLoopPrefactor data.amplitude))
     (h_action : data.euclideanActionFunctional.eval data.saddleConfiguration > 0)
-    (h_zero_modes : data.collectiveCoordinateMeasureIncluded) :
+    (h_zero_modes :
+      data.collectiveCoordinateMeasure =
+        ∑ i : Fin data.zeroModeCount, data.collectiveCoordinateWeight i) :
     InstantonSaddlePackage data := by
   exact ⟨h_action, h_zero_modes,
     instanton_semiclassical_weight
@@ -118,8 +129,9 @@ def WittenIndexMorseComplex (wittenIndex : ℤ) (morseIndices : List ℕ) : Prop
 Morse-complex data. -/
 def WittenIndexTopologicalInvariance
     (wittenIndex : ℤ) (morseIndices : List ℕ)
-    (qExactDeformationPreservesIndex : NonperturbativeClaim) : Prop :=
-  qExactDeformationPreservesIndex ∧
+    (indexAlongQExactDeformation : DimensionlessCoupling → ℤ) : Prop :=
+  indexAlongQExactDeformation 0 = wittenIndex ∧
+  (∀ t, indexAlongQExactDeformation t = wittenIndex) ∧
   WittenIndexMorseComplex wittenIndex morseIndices
 
 /-- Assumed Witten-index/Morse-complex identification. -/
@@ -129,81 +141,21 @@ theorem witten_index_morse_complex
       AssumptionId.pathIntegralWittenIndexMorseComplex
       (WittenIndexMorseComplex wittenIndex morseIndices)) :
     WittenIndexMorseComplex wittenIndex morseIndices := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Build the Witten-index topological-invariance interface from
 Witten-index/Morse-complex assumptions and Q-exact deformation tagging. -/
 theorem witten_index_topological_invariance
     (wittenIndex : ℤ) (morseIndices : List ℕ)
-    (qExactDeformationPreservesIndex : NonperturbativeClaim)
+    (indexAlongQExactDeformation : DimensionlessCoupling → ℤ)
     (h_phys : PhysicsAssumption
       AssumptionId.pathIntegralWittenIndexMorseComplex
       (WittenIndexMorseComplex wittenIndex morseIndices))
-    (h_q_exact : qExactDeformationPreservesIndex) :
+    (h_initial : indexAlongQExactDeformation 0 = wittenIndex)
+    (h_q_exact : ∀ t, indexAlongQExactDeformation t = wittenIndex) :
     WittenIndexTopologicalInvariance
-      wittenIndex morseIndices qExactDeformationPreservesIndex := by
-  exact ⟨h_q_exact, witten_index_morse_complex wittenIndex morseIndices h_phys⟩
-
-/-- Sokal-Watson-style factorial remainder bound for a perturbative expansion. -/
-def SokalWatsonRemainderBound
-    (f : DimensionlessCoupling → ComplexAmplitude)
-    (coeff : ℕ → ComplexAmplitude) (A σ : ScalingDimension) : Prop :=
-  ∀ (N : ℕ) (g : DimensionlessCoupling), 0 < g →
-    ‖f g - (∑ n ∈ Finset.range (N + 1), coeff n * (g : ℂ) ^ n)‖ ≤
-      A * (Nat.factorial N : ℝ) * (σ * g) ^ N
-
-/-- Borel-summability interface: factorial remainder control + equality with Borel reconstruction. -/
-def BorelSokalWatsonCriterion
-    (f borelResummed : DimensionlessCoupling → ComplexAmplitude)
-    (coeff : ℕ → ComplexAmplitude) (A σ : ScalingDimension) : Prop :=
-  SokalWatsonRemainderBound f coeff A σ ∧
-  ∀ g : DimensionlessCoupling, 0 < g → f g = borelResummed g
-
-/-- Borel-resummation data with explicit saddle bookkeeping. -/
-structure BorelResummationData where
-  asymptoticSeries : DimensionlessCoupling → ComplexAmplitude
-  borelResummed : DimensionlessCoupling → ComplexAmplitude
-  coefficients : ℕ → ComplexAmplitude
-  remainderBoundA : ScalingDimension
-  remainderScaleSigma : ScalingDimension
-  additionalSaddlesHandledByThimbleDecomposition : NonperturbativeClaim
-
-/-- Package for Borel reconstruction plus remainder control. -/
-def BorelResummationPackage (data : BorelResummationData) : Prop :=
-  data.remainderBoundA > 0 ∧
-  data.remainderScaleSigma > 0 ∧
-  data.additionalSaddlesHandledByThimbleDecomposition ∧
-  BorelSokalWatsonCriterion
-    data.asymptoticSeries data.borelResummed
-    data.coefficients data.remainderBoundA data.remainderScaleSigma
-
-/-- Assumed Sokal-Watson/Borel criterion in the current abstraction layer. -/
-theorem borel_sokal_watson_criterion
-    (f borelResummed : DimensionlessCoupling → ComplexAmplitude)
-    (coeff : ℕ → ComplexAmplitude) (A σ : ScalingDimension)
-    (h_phys : PhysicsAssumption
-      AssumptionId.pathIntegralBorelSokalWatsonCriterion
-      (BorelSokalWatsonCriterion f borelResummed coeff A σ)) :
-    BorelSokalWatsonCriterion f borelResummed coeff A σ := by
-  exact h_phys
-
-/-- Build the Borel-resummation package from the Sokal-Watson criterion and
-explicit positivity/saddle-bookkeeping constraints. -/
-theorem borel_resummation_package
-    (data : BorelResummationData)
-    (h_phys : PhysicsAssumption
-      AssumptionId.pathIntegralBorelSokalWatsonCriterion
-      (BorelSokalWatsonCriterion
-        data.asymptoticSeries data.borelResummed
-        data.coefficients data.remainderBoundA data.remainderScaleSigma))
-    (h_A : data.remainderBoundA > 0)
-    (h_sigma : data.remainderScaleSigma > 0)
-    (h_thimble : data.additionalSaddlesHandledByThimbleDecomposition) :
-    BorelResummationPackage data := by
-  exact ⟨h_A, h_sigma, h_thimble,
-    borel_sokal_watson_criterion
-      data.asymptoticSeries data.borelResummed
-      data.coefficients data.remainderBoundA data.remainderScaleSigma h_phys⟩
+      wittenIndex morseIndices indexAlongQExactDeformation := by
+  exact ⟨h_initial, h_q_exact, witten_index_morse_complex wittenIndex morseIndices h_phys⟩
 
 /-- One Lefschetz-thimble sector contribution label. -/
 structure LefschetzSector where
@@ -237,6 +189,68 @@ def LefschetzThimbleDecomposition
   LefschetzThimbleExpansion amplitude sectors ∧
   ∀ sector ∈ sectors, sector.coefficient ≠ 0
 
+/-- Sokal-Watson-style factorial remainder bound for a perturbative expansion. -/
+def SokalWatsonRemainderBound
+    (f : DimensionlessCoupling → ComplexAmplitude)
+    (coeff : ℕ → ComplexAmplitude) (A σ : ScalingDimension) : Prop :=
+  ∀ (N : ℕ) (g : DimensionlessCoupling), 0 < g →
+    ‖f g - (∑ n ∈ Finset.range (N + 1), coeff n * (g : ℂ) ^ n)‖ ≤
+      A * (Nat.factorial N : ℝ) * (σ * g) ^ N
+
+/-- Borel-summability interface: factorial remainder control + equality with Borel reconstruction. -/
+def BorelSokalWatsonCriterion
+    (f borelResummed : DimensionlessCoupling → ComplexAmplitude)
+    (coeff : ℕ → ComplexAmplitude) (A σ : ScalingDimension) : Prop :=
+  SokalWatsonRemainderBound f coeff A σ ∧
+  ∀ g : DimensionlessCoupling, 0 < g → f g = borelResummed g
+
+/-- Borel-resummation data with explicit saddle bookkeeping. -/
+structure BorelResummationData where
+  asymptoticSeries : DimensionlessCoupling → ComplexAmplitude
+  borelResummed : DimensionlessCoupling → ComplexAmplitude
+  coefficients : ℕ → ComplexAmplitude
+  remainderBoundA : ScalingDimension
+  remainderScaleSigma : ScalingDimension
+  additionalSaddlesAmplitude : ComplexAmplitude
+  thimbleSectors : List LefschetzSector
+
+/-- Package for Borel reconstruction plus remainder control. -/
+def BorelResummationPackage (data : BorelResummationData) : Prop :=
+  data.remainderBoundA > 0 ∧
+  data.remainderScaleSigma > 0 ∧
+  LefschetzThimbleExpansion data.additionalSaddlesAmplitude data.thimbleSectors ∧
+  BorelSokalWatsonCriterion
+    data.asymptoticSeries data.borelResummed
+    data.coefficients data.remainderBoundA data.remainderScaleSigma
+
+/-- Assumed Sokal-Watson/Borel criterion in the current abstraction layer. -/
+theorem borel_sokal_watson_criterion
+    (f borelResummed : DimensionlessCoupling → ComplexAmplitude)
+    (coeff : ℕ → ComplexAmplitude) (A σ : ScalingDimension)
+    (h_phys : PhysicsAssumption
+      AssumptionId.pathIntegralBorelSokalWatsonCriterion
+      (BorelSokalWatsonCriterion f borelResummed coeff A σ)) :
+    BorelSokalWatsonCriterion f borelResummed coeff A σ := by
+  exact h_phys.proof
+
+/-- Build the Borel-resummation package from the Sokal-Watson criterion and
+explicit positivity/saddle-bookkeeping constraints. -/
+theorem borel_resummation_package
+    (data : BorelResummationData)
+    (h_phys : PhysicsAssumption
+      AssumptionId.pathIntegralBorelSokalWatsonCriterion
+      (BorelSokalWatsonCriterion
+        data.asymptoticSeries data.borelResummed
+        data.coefficients data.remainderBoundA data.remainderScaleSigma))
+    (h_A : data.remainderBoundA > 0)
+    (h_sigma : data.remainderScaleSigma > 0)
+    (h_thimble : LefschetzThimbleExpansion data.additionalSaddlesAmplitude data.thimbleSectors) :
+    BorelResummationPackage data := by
+  exact ⟨h_A, h_sigma, h_thimble,
+    borel_sokal_watson_criterion
+      data.asymptoticSeries data.borelResummed
+      data.coefficients data.remainderBoundA data.remainderScaleSigma h_phys⟩
+
 /-- Assumed Lefschetz-thimble decomposition relation. -/
 theorem lefschetz_thimble_expansion
     (amplitude : ComplexAmplitude) (sectors : List LefschetzSector)
@@ -244,7 +258,7 @@ theorem lefschetz_thimble_expansion
       AssumptionId.pathIntegralLefschetzThimbleExpansion
       (LefschetzThimbleExpansion amplitude sectors)) :
     LefschetzThimbleExpansion amplitude sectors := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Build the Lefschetz-thimble decomposition interface from the assumed
 thimble expansion relation. -/

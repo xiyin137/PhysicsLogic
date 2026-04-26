@@ -6,7 +6,6 @@ namespace PhysicsLogic.QFT.CFT.Bootstrap
 
 open CFT
 
-set_option linter.unusedVariables false
 
 /- ============= UNITARITY BOUNDS ============= -/
 
@@ -43,26 +42,26 @@ structure UnitarityBoundsTheory where
   /-- Unitarity bound for scalar operators: Δ ≥ (d-2)/2
       This is saturated by free scalar fields -/
   unitarity_bound_scalar : ∀ (d : ℕ) {H : Type _} (φ : QuasiPrimary d H)
-    (h_scalar : φ.spin = 0),
+    (_h_scalar : φ.spin = 0),
     φ.scaling_dim ≥ (d - 2 : ℝ) / 2
   /-- Unitarity bound for symmetric traceless tensors: Δ ≥ ℓ + (d-2)/2
       This applies to operators in symmetric traceless tensor representations -/
   unitarity_bound_symmetric_traceless : ∀ (d : ℕ) {H : Type _}
     (O : QuasiPrimary d H) (ℓ : ℕ)
-    (h_st : IsSymmetricTraceless O ℓ)
-    (h_spin : O.spin = ℓ),
+    (_h_st : IsSymmetricTraceless O ℓ)
+    (_h_spin : O.spin = ℓ),
     O.scaling_dim ≥ ℓ + (d - 2 : ℝ) / 2
   /-- Conserved currents saturate bound: Δ = d - 1 for spin 1 -/
   conserved_current_saturation : ∀ (d : ℕ) {H : Type _}
     (J : QuasiPrimary d H)
-    (h_spin_1 : J.spin = 1)
-    (h_conserved : IsConserved J),
+    (_h_spin_1 : J.spin = 1)
+    (_h_conserved : IsConserved J),
     J.scaling_dim = d - 1
   /-- Stress tensor: Δ = d for spin 2 -/
   stress_tensor_saturation : ∀ (d : ℕ) {H : Type _}
     (T : QuasiPrimary d H)
-    (h_spin_2 : T.spin = 2)
-    (h_stress : IsStressTensor T),
+    (_h_spin_2 : T.spin = 2)
+    (_h_stress : IsStressTensor T),
     T.scaling_dim = d
 
 /- ============= SHORTENING CONDITIONS ============= -/

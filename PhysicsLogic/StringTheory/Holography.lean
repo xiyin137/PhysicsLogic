@@ -10,7 +10,6 @@ open scoped BigOperators
 open PhysicsLogic.QFT.PathIntegral
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
 /-- Scalar boundary-condition data for EAdS/CFT:
 `boundaryLimit x` models `lim_{z→0} z^(Δ-d) φ(x,z)`. -/
@@ -35,7 +34,7 @@ theorem scalar_standard_boundary_condition
       AssumptionId.stringHolographyScalarBoundaryCondition
       (ScalarStandardBoundaryCondition data)) :
     ScalarStandardBoundaryCondition data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Scalar two-point data in the holographic normalization convention. -/
 structure ScalarTwoPointData (Boundary : Type*) where
@@ -63,7 +62,7 @@ theorem scalar_two_point_function
       AssumptionId.stringHolographyScalarTwoPointFunction
       (ScalarTwoPointFunction data)) :
     ScalarTwoPointFunction data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Dictionary data for a bulk `U(1)` gauge field and boundary conserved current. -/
 structure GaugeCurrentDictionaryData (Boundary CurrentIndex : Type*) where
@@ -88,7 +87,7 @@ theorem gauge_current_dictionary
       AssumptionId.stringHolographyGaugeCurrentDictionary
       (GaugeCurrentDictionary data)) :
     GaugeCurrentDictionary data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Dictionary data for bulk graviton source and boundary stress tensor. -/
 structure GravityStressTensorDictionaryData (Boundary TensorIndex : Type*) where
@@ -113,7 +112,7 @@ theorem gravity_stress_tensor_dictionary
       AssumptionId.stringHolographyGravityStressTensorDictionary
       (GravityStressTensorDictionary data)) :
     GravityStressTensorDictionary data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Regularized AdS gravity action data:
 Einstein-Hilbert bulk term + Gibbons-Hawking term + local counterterm. -/
@@ -139,7 +138,7 @@ theorem regulated_ads_gravity_action
       AssumptionId.stringHolographyRegulatedGravityAction
       (RegulatedAdSGravityAction data)) :
     RegulatedAdSGravityAction data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Cubic scalar Witten-diagram data for the boundary three-point function. -/
 structure ScalarCubicWittenData (Boundary : Type*) where
@@ -165,7 +164,7 @@ theorem scalar_cubic_witten_three_point
       AssumptionId.stringHolographyWittenCubicThreePoint
       (ScalarCubicWittenThreePoint data)) :
     ScalarCubicWittenThreePoint data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Mellin-variable data for an `n`-point scalar correlator. -/
 structure MellinVariableData (n : ℕ) where
@@ -187,7 +186,7 @@ theorem mellin_constraint_system
       AssumptionId.stringHolographyMellinConstraints
       (MellinConstraintSystem data)) :
     MellinConstraintSystem data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Contact-diagram Mellin-amplitude data. -/
 structure ContactMellinAmplitudeData (n : ℕ) where
@@ -206,7 +205,7 @@ theorem contact_mellin_amplitude_is_unity
       AssumptionId.stringHolographyMellinContactAmplitudeUnity
       (ContactMellinAmplitudeIsUnity data)) :
     ContactMellinAmplitudeIsUnity data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Exchange-channel Mellin pole data. -/
 structure MellinExchangePoleData where
@@ -228,7 +227,7 @@ theorem mellin_exchange_pole_series
       AssumptionId.stringHolographyMellinExchangePoleSeries
       (MellinExchangePoleSeries data)) :
     MellinExchangePoleSeries data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Mellin flat-space-limit data (Penedones transform interface). -/
 structure MellinFlatSpaceLimitData where
@@ -252,6 +251,6 @@ theorem mellin_flat_space_limit_relation
       AssumptionId.stringHolographyMellinFlatSpaceLimit
       (MellinFlatSpaceLimitRelation data)) :
     MellinFlatSpaceLimitRelation data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.StringTheory

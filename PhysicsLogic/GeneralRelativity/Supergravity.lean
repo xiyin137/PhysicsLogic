@@ -8,9 +8,9 @@ import Mathlib.Data.Real.Basic
 namespace PhysicsLogic.GeneralRelativity
 
 open scoped BigOperators
+open PhysicsLogic.PaperLogic
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
 /-- Kronecker delta on finite indices (real-valued). -/
 def deltaFinReal {n : ℕ} (i j : Fin n) : ℝ :=
@@ -47,85 +47,99 @@ theorem curved_spinor_geometry_compatibility
       AssumptionId.grSupergravityCurvedSpinorGeometry
       (CurvedSpinorGeometryCompatibility data)) :
     CurvedSpinorGeometryCompatibility data := by
-  exact h_phys
+  exact h_phys.proof
 
-/-- 11D supergravity multiplet/form package. -/
-structure ElevenDSugraData where
+/-- 11D supergravity multiplet/form package. The four-form field strength and
+`dC₃` are typed fields; their relation is carried as a proposition rather than
+by pretending differential forms are complex numbers. -/
+structure ElevenDSugraData (FourForm : Type*) where
   symmetricTracelessDim : ℕ
   threeFormDim : ℕ
   gravitinoDim : ℕ
   totalStates : ℕ
-  G4 : ℂ
-  dC3 : ℂ
+  G4 : FourForm
+  dC3 : FourForm
+  fourFormRelation : G4 = dC3
+  fourFormRelationSupport : SupportId
 
 /-- Core 11D supergravity multiplet content and 4-form field-strength relation. -/
-def ElevenDSugraCorePackage (data : ElevenDSugraData) : Prop :=
+def ElevenDSugraCorePackage {FourForm : Type*} (data : ElevenDSugraData FourForm) : Prop :=
   data.symmetricTracelessDim = 44 ∧
   data.threeFormDim = 84 ∧
   data.gravitinoDim = 128 ∧
   data.totalStates = data.symmetricTracelessDim + data.threeFormDim + data.gravitinoDim ∧
   data.totalStates = 256 ∧
-  data.G4 = 4 * data.dC3
+  data.G4 = data.dC3
 
 /-- Assumed 11D supergravity core package from Appendix N. -/
 theorem eleven_d_sugra_core_package
-    (data : ElevenDSugraData)
+    {FourForm : Type*}
+    (data : ElevenDSugraData FourForm)
     (h_phys : PhysicsAssumption
       AssumptionId.grSupergravity11dCorePackage
       (ElevenDSugraCorePackage data)) :
     ElevenDSugraCorePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Type IIA supergravity form-data package. -/
-structure TypeIIAFormData where
-  F2 : ℂ
-  dC1 : ℂ
-  F4 : ℂ
-  dC3 : ℂ
-  F4tilde : ℂ
-  C1wedgeH3 : ℂ
+structure TypeIIAFormData (TwoForm FourForm : Type*) where
+  F2 : TwoForm
+  dC1 : TwoForm
+  F4 : FourForm
+  dC3 : FourForm
+  F4tilde : FourForm
+  F4tildeFormulaRhs : FourForm
+  f2Relation : F2 = dC1
+  f4Relation : F4 = dC3
+  f4TildeRelation : F4tilde = F4tildeFormulaRhs
+  relationSupport : SupportId
 
 /-- Type IIA field-strength relations used in this abstraction layer. -/
-def TypeIIAFormRelations (data : TypeIIAFormData) : Prop :=
+def TypeIIAFormRelations {TwoForm FourForm : Type*}
+    (data : TypeIIAFormData TwoForm FourForm) : Prop :=
   data.F2 = data.dC1 ∧
   data.F4 = data.dC3 ∧
-  data.F4tilde = data.F4 - data.C1wedgeH3
+  data.F4tilde = data.F4tildeFormulaRhs
 
 /-- Assumed type IIA field-strength relation package from Appendix N. -/
 theorem type_iia_form_relations
-    (data : TypeIIAFormData)
+    {TwoForm FourForm : Type*}
+    (data : TypeIIAFormData TwoForm FourForm)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSupergravityTypeIIAFormRelations
       (TypeIIAFormRelations data)) :
     TypeIIAFormRelations data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Type IIB pseudo-action form-data package. -/
-structure TypeIIBFormData where
-  F3tilde : ℂ
-  F3 : ℂ
-  C0H3 : ℂ
-  F5tilde : ℂ
-  F5 : ℂ
-  C2H3Half : ℂ
-  B2F3Half : ℂ
-  hatF5 : ℂ
-  dualHatF5 : ℂ
+structure TypeIIBFormData (ThreeForm FiveForm : Type*) where
+  F3tilde : ThreeForm
+  F3tildeFormulaRhs : ThreeForm
+  F5tilde : FiveForm
+  F5tildeFormulaRhs : FiveForm
+  hatF5 : FiveForm
+  dualHatF5 : FiveForm
+  f3TildeRelation : F3tilde = F3tildeFormulaRhs
+  f5TildeRelation : F5tilde = F5tildeFormulaRhs
+  selfDualityRelation : hatF5 = dualHatF5
+  relationSupport : SupportId
 
 /-- Type IIB pseudo-action constraints (modified forms and self-dual five-form condition). -/
-def TypeIIBPseudoActionConstraints (data : TypeIIBFormData) : Prop :=
-  data.F3tilde = data.F3 - data.C0H3 ∧
-  data.F5tilde = data.F5 - data.C2H3Half + data.B2F3Half ∧
+def TypeIIBPseudoActionConstraints {ThreeForm FiveForm : Type*}
+    (data : TypeIIBFormData ThreeForm FiveForm) : Prop :=
+  data.F3tilde = data.F3tildeFormulaRhs ∧
+  data.F5tilde = data.F5tildeFormulaRhs ∧
   data.hatF5 = data.dualHatF5
 
 /-- Assumed type IIB pseudo-action/self-duality constraints from Appendix N. -/
 theorem type_iib_pseudo_action_constraints
-    (data : TypeIIBFormData)
+    {ThreeForm FiveForm : Type*}
+    (data : TypeIIBFormData ThreeForm FiveForm)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSupergravityTypeIIBPseudoActionConstraints
       (TypeIIBPseudoActionConstraints data)) :
     TypeIIBPseudoActionConstraints data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Type I supergravity `H`-field package with Green-Schwarz completion. -/
 structure TypeISupergravityData where
@@ -147,7 +161,7 @@ theorem type_i_green_schwarz_hat_h
       AssumptionId.stringSupergravityTypeIGreenSchwarzHatH
       (TypeIGreenSchwarzHatH data)) :
     TypeIGreenSchwarzHatH data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- 4D `${\cal N}=2` special-Kahler potential data. -/
 structure N2SpecialKahlerData where
@@ -168,7 +182,7 @@ theorem n2_special_kahler_potential
       AssumptionId.grSupergravityN2SpecialKahlerPotential
       (N2SpecialKahlerPotential data)) :
     N2SpecialKahlerPotential data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Quaternionic-Kahler Ricci-curvature package for 4D `${\cal N}=2` hypermultiplet geometry. -/
 structure QuaternionicKahlerData where
@@ -187,7 +201,7 @@ theorem quaternionic_kahler_ricci_relation
       AssumptionId.grSupergravityN2QuaternionicRicciRelation
       (QuaternionicKahlerRicciRelation data)) :
     QuaternionicKahlerRicciRelation data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- 4D `${\cal N}=2` gauged-supergravity scalar-potential decomposition data. -/
 structure N2GaugedPotentialData where
@@ -207,29 +221,35 @@ theorem n2_gauged_scalar_potential_decomposition
       AssumptionId.grSupergravityN2GaugedScalarPotential
       (N2GaugedScalarPotentialDecomposition data)) :
     N2GaugedScalarPotentialDecomposition data := by
-  exact h_phys
+  exact h_phys.proof
 
-/-- 4D `${\cal N}=1` supergravity gauge/potential package. -/
-structure N1SupergravityData where
+/-- 4D `${\cal N}=1` supergravity gauge/potential package. The gauge-kinetic
+relation is a proposition over typed gauge-kinetic data, not an equality between
+raw complex placeholders. -/
+structure N1SupergravityData (GaugeKineticExpression : Type*) where
   scalarPotential : PotentialScale
   fTermPotential : PotentialScale
   dTermPotential : PotentialScale
-  gaugeKineticLhs : ℂ
-  gaugeKineticRhs : ℂ
-  gaugeShift : ℂ
+  gaugeKineticLhs : GaugeKineticExpression
+  gaugeKineticRhs : GaugeKineticExpression
+  gaugeShift : GaugeKineticExpression
+  gaugeKineticShiftRelation : gaugeKineticLhs = gaugeKineticRhs
+  gaugeKineticSupport : SupportId
 
 /-- 4D `${\cal N}=1` scalar potential decomposition plus gauge-kinetic shift relation interface. -/
-def N1SupergravityGaugeAndPotentialPackage (data : N1SupergravityData) : Prop :=
+def N1SupergravityGaugeAndPotentialPackage {GaugeKineticExpression : Type*}
+    (data : N1SupergravityData GaugeKineticExpression) : Prop :=
   data.scalarPotential = data.fTermPotential + data.dTermPotential ∧
-  data.gaugeKineticLhs = data.gaugeKineticRhs + data.gaugeShift
+  data.gaugeKineticLhs = data.gaugeKineticRhs
 
 /-- Assumed 4D `${\cal N}=1` gauge/potential package from Appendix N. -/
 theorem n1_supergravity_gauge_and_potential_package
-    (data : N1SupergravityData)
+    {GaugeKineticExpression : Type*}
+    (data : N1SupergravityData GaugeKineticExpression)
     (h_phys : PhysicsAssumption
       AssumptionId.grSupergravityN1GaugeAndPotentialPackage
       (N1SupergravityGaugeAndPotentialPackage data)) :
     N1SupergravityGaugeAndPotentialPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.GeneralRelativity

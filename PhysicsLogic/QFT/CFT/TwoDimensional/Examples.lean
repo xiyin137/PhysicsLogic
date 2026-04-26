@@ -10,7 +10,6 @@ namespace PhysicsLogic.QFT.CFT.TwoDimensional
 open CFT
 open scoped BigOperators
 
-set_option linter.unusedVariables false
 
 /- ============= FREE BOSON ============= -/
 
@@ -58,7 +57,7 @@ theorem free_boson_vertex_operator_state_map
       PhysicsLogic.AssumptionId.cft2dFreeBosonVertexOperatorStateMap
       (FreeBosonVertexOperatorStateMap data stateToVertex vertexToState)) :
     FreeBosonVertexOperatorStateMap data stateToVertex vertexToState := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Free-boson correlator data on a genus-`h` Riemann surface:
 Green-function/prime-form/period-matrix ingredients plus momentum conservation. -/
@@ -83,7 +82,7 @@ theorem free_boson_higher_genus_correlator_formula
       PhysicsLogic.AssumptionId.cft2dFreeBosonHigherGenusCorrelatorFormula
       (FreeBosonHigherGenusCorrelatorFormula data)) :
     FreeBosonHigherGenusCorrelatorFormula data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Free boson central charge is always c = 1 -/
 def free_boson_central_charge : CentralCharge := 1
@@ -130,7 +129,7 @@ noncomputable def t_dual {H : Type _} (fb : FreeBosonCFT H)
   primary := fun n m => fb.primary m n  -- T-duality swaps momentum and winding
   primary_weights := by
     intro n m
-    simpa using h_phys n m
+    simpa using h_phys.proof n m
 
 /-- Self-dual radius where R = 1/R -/
 def self_dual_radius : ScalingDimension := 1
@@ -169,7 +168,7 @@ theorem free_fermion_ns_r_sector_consistency
       PhysicsLogic.AssumptionId.cft2dFreeFermionNsRSectorConsistency
       (FreeFermionNsRSectorConsistency data)) :
     FreeFermionNsRSectorConsistency data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Szego-kernel spin-structure interface for genus-dependent fermion propagators. -/
 structure SzegoKernelSpinStructureData (Point : Type*) where
@@ -196,7 +195,7 @@ theorem szego_kernel_spin_structure_propagator
       PhysicsLogic.AssumptionId.cft2dSzegoKernelSpinStructurePropagator
       (SzegoKernelSpinStructurePropagator data)) :
     SzegoKernelSpinStructurePropagator data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Canonical free-field central-charge assignments from Appendix G:
 one free boson has `c=1`, one Majorana free fermion has `c=1/2`. -/
@@ -221,7 +220,7 @@ theorem free_field_central_charges
       PhysicsLogic.AssumptionId.cft2dFreeFieldCentralCharges
       (FreeFieldCentralCharges data)) :
     FreeFieldCentralCharges data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- One free boson + one Majorana fermion has total central charge `3/2`. -/
 theorem free_boson_plus_majorana_total_c
@@ -355,9 +354,12 @@ structure WZWModel (G : Type) (H : Type _) where
 noncomputable def wzw_c (level group_dim dual_coxeter : ℕ) : CentralCharge :=
   (level * group_dim : ℝ) / (level + dual_coxeter)
 
-/-- SU(2)_k WZW model data -/
-structure SU2WZWData (H : Type _) where
-  wzw : WZWModel Unit H
+/-- SU(2)_k WZW model data. The group carrier is a parameter, not `Unit`;
+the `su2Realization` field records the claim that this carrier has the intended
+compact `SU(2)` global form at the level of the surrounding formalization. -/
+structure SU2WZWData (G H : Type _) where
+  wzw : WZWModel G H
+  su2Realization : Prop
   level_val : wzw.level > 0
   group_dim_eq : wzw.group_dim = 3
   dual_coxeter_eq : wzw.dual_coxeter = 2

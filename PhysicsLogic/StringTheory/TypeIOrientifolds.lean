@@ -6,18 +6,16 @@ import Mathlib.Data.Real.Basic
 namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
-abbrev TypeIOrientifoldClaim := Prop
 
 /-- Unoriented-string worldsheet parity and spectrum-projection data. -/
 structure UnorientedWorldsheetParityData where
-  orientationReversingDiffeomorphismsGauged : TypeIOrientifoldClaim
-  worldsheetParityOmegaDefinedOnCylinderAndPlane : TypeIOrientifoldClaim
-  physicalStatesProjectedToOmegaInvariantSubspace : TypeIOrientifoldClaim
-  nsnsBFieldProjectedOutByParity : TypeIOrientifoldClaim
-  eulerCharacteristicWithCrosscapsUsed : TypeIOrientifoldClaim
-  unorientedSurfaceDescribedByOrientedDoubleCover : TypeIOrientifoldClaim
+  orientationReversingDiffeomorphismsGauged : Prop
+  worldsheetParityOmegaDefinedOnCylinderAndPlane : Prop
+  physicalStatesProjectedToOmegaInvariantSubspace : Prop
+  nsnsBFieldProjectedOutByParity : Prop
+  eulerCharacteristicWithCrosscaps : SourceClaim
+  unorientedSurfaceDescribedByOrientedDoubleCover : Prop
 
 /-- Section 17.1 package:
 unoriented-string construction via gauged orientation reversal and
@@ -28,7 +26,7 @@ def UnorientedWorldsheetParityPackage
   data.worldsheetParityOmegaDefinedOnCylinderAndPlane /\
   data.physicalStatesProjectedToOmegaInvariantSubspace /\
   data.nsnsBFieldProjectedOutByParity /\
-  data.eulerCharacteristicWithCrosscapsUsed /\
+  data.eulerCharacteristicWithCrosscaps /\
   data.unorientedSurfaceDescribedByOrientedDoubleCover
 
 /-- Assumed Section 17.1 unoriented-worldsheet parity package. -/
@@ -38,18 +36,18 @@ theorem unoriented_worldsheet_parity_package
       AssumptionId.stringTypeIUnorientedWorldsheetParityProjection
       (UnorientedWorldsheetParityPackage data)) :
     UnorientedWorldsheetParityPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Bosonic crosscap-state and Klein-bottle modular-crossing data. -/
 structure CrosscapStateBosonicData where
   alphaPrime : StringSlope
-  crosscapBoundaryIdentificationImposed : TypeIOrientifoldClaim
-  oscillatorGluingConditionsSolved : TypeIOrientifoldClaim
-  explicitCrosscapStateExponentialFormUsed : TypeIOrientifoldClaim
-  kleinBottleCrossChannelRelationUsed : TypeIOrientifoldClaim
-  crosscapNormalizationMagnitudeDetermined : TypeIOrientifoldClaim
-  mobiusComparisonFixesSignChoice : TypeIOrientifoldClaim
-  crosscapSourcesMasslessTadpoleWithoutBraneCancellation : TypeIOrientifoldClaim
+  crosscapBoundaryIdentificationImposed : Prop
+  oscillatorGluingConditionsSolved : Prop
+  explicitCrosscapStateExponentialForm : SourceClaim
+  kleinBottleCrossChannelRelation : SourceClaim
+  crosscapNormalizationMagnitudeDetermined : Prop
+  mobiusComparisonFixesSignChoice : Prop
+  crosscapSourcesMasslessTadpoleWithoutBraneCancellation : Prop
 
 /-- Section 17.2 package:
 crosscap-state construction, modular crossing, and normalization/sign data. -/
@@ -57,8 +55,8 @@ def CrosscapStateBosonicPackage (data : CrosscapStateBosonicData) : Prop :=
   data.alphaPrime > 0 /\
   data.crosscapBoundaryIdentificationImposed /\
   data.oscillatorGluingConditionsSolved /\
-  data.explicitCrosscapStateExponentialFormUsed /\
-  data.kleinBottleCrossChannelRelationUsed /\
+  data.explicitCrosscapStateExponentialForm /\
+  data.kleinBottleCrossChannelRelation /\
   data.crosscapNormalizationMagnitudeDetermined /\
   data.mobiusComparisonFixesSignChoice /\
   data.crosscapSourcesMasslessTadpoleWithoutBraneCancellation
@@ -70,18 +68,18 @@ theorem crosscap_state_bosonic_package
       AssumptionId.stringTypeICrosscapStateAndKleinBottleDuality
       (CrosscapStateBosonicPackage data)) :
     CrosscapStateBosonicPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Type-I open/closed `Omega`-projection data from type-IIB parent theory. -/
 structure TypeIClosedOpenProjectionData where
-  startedFromTypeIIBWithParityInvariantGso : TypeIOrientifoldClaim
-  omegaActionOnMatterGhostSuperghostSpecified : TypeIOrientifoldClaim
-  omegaSquaredMatchesFParityInClosedSector : TypeIOrientifoldClaim
-  rrProjectionRetainsOnlyTwoFormPotential : TypeIOrientifoldClaim
-  openStripOmegaActionAndDoublingTrickUsed : TypeIOrientifoldClaim
-  chanPatonOmegaActionUsesCMatrixConstraint : TypeIOrientifoldClaim
-  openMasslessGaugeBosonsFormSoOrSpAlgebra : TypeIOrientifoldClaim
-  typeIConsistencySelectsSo32Candidate : TypeIOrientifoldClaim
+  startedFromTypeIIBWithParityInvariantGso : Prop
+  omegaActionOnMatterGhostSuperghostSpecified : Prop
+  omegaSquaredMatchesFParityInClosedSector : Prop
+  rrProjectionRetainsOnlyTwoFormPotential : Prop
+  openStripOmegaActionAndDoublingTrick : SourceClaim
+  chanPatonOmegaActionUsesCMatrixConstraint : Prop
+  openMasslessGaugeBosonsFormSoOrSpAlgebra : Prop
+  typeIConsistencySelectsSo32Candidate : Prop
 
 /-- Section 17.3 package:
 type-I projection from type-IIB with `Omega` action in open/closed sectors and
@@ -92,7 +90,7 @@ def TypeIClosedOpenProjectionPackage
   data.omegaActionOnMatterGhostSuperghostSpecified /\
   data.omegaSquaredMatchesFParityInClosedSector /\
   data.rrProjectionRetainsOnlyTwoFormPotential /\
-  data.openStripOmegaActionAndDoublingTrickUsed /\
+  data.openStripOmegaActionAndDoublingTrick /\
   data.chanPatonOmegaActionUsesCMatrixConstraint /\
   data.openMasslessGaugeBosonsFormSoOrSpAlgebra /\
   data.typeIConsistencySelectsSo32Candidate
@@ -104,18 +102,18 @@ theorem type_i_closed_open_projection_package
       AssumptionId.stringTypeIClosedOpenOmegaProjectionSpectrum
       (TypeIClosedOpenProjectionPackage data)) :
     TypeIClosedOpenProjectionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Type-I tadpole-cancellation data with crosscap and D9 boundary states. -/
 structure TypeITadpoleCancellationData where
   d9BraneCount : Nat
-  crosscapStateBuiltInNsnsAndRrSectors : TypeIOrientifoldClaim
-  kleinBottleCrossChannelNormalizationsComputed : TypeIOrientifoldClaim
-  mobiusComparisonWithD9BoundaryStatePerformed : TypeIOrientifoldClaim
-  nsnsTadpoleCancellationVerified : TypeIOrientifoldClaim
-  rrTadpoleCancellationVerified : TypeIOrientifoldClaim
-  soTypeChanPatonSelectionRequired : TypeIOrientifoldClaim
-  orientifoldInterpretedAsClosedStringSource : TypeIOrientifoldClaim
+  crosscapStateBuiltInNsnsAndRrSectors : Prop
+  kleinBottleCrossChannelNormalizationsComputed : Prop
+  mobiusComparisonWithD9BoundaryStatePerformed : Prop
+  nsnsTadpoleCancellationVerified : Prop
+  rrTadpoleCancellationVerified : Prop
+  soTypeChanPatonSelectionRequired : Prop
+  orientifoldInterpretedAsClosedStringSource : Prop
 
 /-- Section 17.4 package:
 massless tadpole cancellation in type-I requires the `SO(32)` D9 system. -/
@@ -137,25 +135,25 @@ theorem type_i_tadpole_cancellation_package
       AssumptionId.stringTypeITadpoleCancellationSO32
       (TypeITadpoleCancellationPackage data)) :
     TypeITadpoleCancellationPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Type-I amplitude normalization data on oriented+unoriented open+closed supermoduli. -/
 structure TypeIAmplitudeNormalizationData where
-  orientedAndUnorientedWorldsheetClassesIncluded : TypeIOrientifoldClaim
-  pcoAndSpinStructureFiberBundleIntegrationUsed : TypeIOrientifoldClaim
-  unitarityFixesEulerCharacteristicNormalization : TypeIOrientifoldClaim
-  omegaInvariantIntermediateStateFactorizationUsed : TypeIOrientifoldClaim
-  openPropagatorNormalizationConstraintApplied : TypeIOrientifoldClaim
-  omegaInvariantOpenClosedSftExtensionWithCrosscapsAvailable : TypeIOrientifoldClaim
+  orientedAndUnorientedWorldsheetClassesIncluded : Prop
+  pcoAndSpinStructureFiberBundleIntegration : SourceClaim
+  unitarityFixesEulerCharacteristicNormalization : Prop
+  omegaInvariantIntermediateStateFactorization : SourceClaim
+  openPropagatorNormalizationConstraintApplied : Prop
+  omegaInvariantOpenClosedSftExtensionWithCrosscapsAvailable : Prop
 
 /-- Section 17.5 package:
 type-I open+closed amplitude normalization on oriented/unoriented moduli space. -/
 def TypeIAmplitudeNormalizationPackage
     (data : TypeIAmplitudeNormalizationData) : Prop :=
   data.orientedAndUnorientedWorldsheetClassesIncluded /\
-  data.pcoAndSpinStructureFiberBundleIntegrationUsed /\
+  data.pcoAndSpinStructureFiberBundleIntegration /\
   data.unitarityFixesEulerCharacteristicNormalization /\
-  data.omegaInvariantIntermediateStateFactorizationUsed /\
+  data.omegaInvariantIntermediateStateFactorization /\
   data.openPropagatorNormalizationConstraintApplied /\
   data.omegaInvariantOpenClosedSftExtensionWithCrosscapsAvailable
 
@@ -166,24 +164,24 @@ theorem type_i_amplitude_normalization_package
       AssumptionId.stringTypeIAmplitudeNormalizationUnorientedOpenClosed
       (TypeIAmplitudeNormalizationPackage data)) :
     TypeIAmplitudeNormalizationPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Type-I one-loop vacuum-topology and cancellation data. -/
 structure TypeIVacuumAmplitudeData where
-  torusKleinBottleCylinderMobiusTopologiesIncluded : TypeIOrientifoldClaim
-  closedOneLoopOmegaInvariantInterpretationUsed : TypeIOrientifoldClaim
-  openOneLoopOmegaInvariantInterpretationUsed : TypeIOrientifoldClaim
-  uvDivergenceAsMasslessClosedExchangeIdentified : TypeIOrientifoldClaim
-  tadpoleCancellationRemovesMasslessExchangeDivergences : TypeIOrientifoldClaim
-  supersymmetryImpliesTotalVacuumAmplitudeVanishing : TypeIOrientifoldClaim
+  torusKleinBottleCylinderMobiusTopologiesIncluded : Prop
+  closedOneLoopOmegaInvariantInterpretation : SourceClaim
+  openOneLoopOmegaInvariantInterpretation : SourceClaim
+  uvDivergenceAsMasslessClosedExchangeIdentified : Prop
+  tadpoleCancellationRemovesMasslessExchangeDivergences : Prop
+  supersymmetryImpliesTotalVacuumAmplitudeVanishing : Prop
 
 /-- Section 17.5.1 package:
 vacuum amplitude from the four one-loop topologies and tadpole-controlled
 consistency. -/
 def TypeIVacuumAmplitudePackage (data : TypeIVacuumAmplitudeData) : Prop :=
   data.torusKleinBottleCylinderMobiusTopologiesIncluded /\
-  data.closedOneLoopOmegaInvariantInterpretationUsed /\
-  data.openOneLoopOmegaInvariantInterpretationUsed /\
+  data.closedOneLoopOmegaInvariantInterpretation /\
+  data.openOneLoopOmegaInvariantInterpretation /\
   data.uvDivergenceAsMasslessClosedExchangeIdentified /\
   data.tadpoleCancellationRemovesMasslessExchangeDivergences /\
   data.supersymmetryImpliesTotalVacuumAmplitudeVanishing
@@ -195,7 +193,7 @@ theorem type_i_vacuum_amplitude_package
       AssumptionId.stringTypeIVacuumAmplitudeTopologyAndCancellation
       (TypeIVacuumAmplitudePackage data)) :
     TypeIVacuumAmplitudePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Type-I spacetime effective-action data with gauge/gravity couplings. -/
 structure TypeIEffectiveActionData (FieldConfig : Type*) where
@@ -204,11 +202,11 @@ structure TypeIEffectiveActionData (FieldConfig : Type*) where
   gravitationalCoupling : CouplingScale
   yangMillsCouplingSq : CouplingScale
   effectiveActionFunctional : QFT.PathIntegral.ComplexActionFunctional FieldConfig
-  sphereAndDiscDilatonWeightsIncluded : TypeIOrientifoldClaim
-  gravityAndGaugeCouplingsMatchedToThreePointAmplitudes : TypeIOrientifoldClaim
-  rrChernSimonsCouplingsToGaugeFieldsIncluded : TypeIOrientifoldClaim
-  greenSchwarzAnomalyCouplingsPresent : TypeIOrientifoldClaim
-  actionInterpretedAsFunctionalNotScalarObservable : TypeIOrientifoldClaim
+  sphereAndDiscDilatonWeightsIncluded : Prop
+  gravityAndGaugeCouplingsMatchedToThreePointAmplitudes : Prop
+  rrChernSimonsCouplingsToGaugeFieldsIncluded : Prop
+  greenSchwarzAnomalyCouplingsPresent : Prop
+  actionInterpretedAsFunctionalNotScalarObservable : Prop
 
 /-- Section 17.5.2 package:
 type-I massless effective action with gauge/gravity coupling dictionary and
@@ -233,17 +231,17 @@ theorem type_i_effective_action_package
       AssumptionId.stringTypeIEffectiveActionGaugeGravityCouplings
       (TypeIEffectiveActionPackage data)) :
     TypeIEffectiveActionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Type-I BPS D1/D5 brane-spectrum and Chan-Paton-projection data. -/
 structure TypeIBpsD1D5Data where
-  d1AndD5AllowedByOmegaConsistencyCondition : TypeIOrientifoldClaim
-  d1ChanPatonProjectionUsesSymmetricMatrix : TypeIOrientifoldClaim
-  d5ChanPatonProjectionUsesAntisymmetricMatrix : TypeIOrientifoldClaim
-  d1MasslessWorldvolumeModesAndChiralRamondSpectrumIdentified : TypeIOrientifoldClaim
-  d1d9SectorHasChiralMasslessFermionsInSo32Vector : TypeIOrientifoldClaim
-  d5d5SectorCarriesSpGaugeMultipletData : TypeIOrientifoldClaim
-  d5d9SectorCarriesSixDimensionalHypermultipletData : TypeIOrientifoldClaim
+  d1AndD5AllowedByOmegaConsistencyCondition : Prop
+  d1ChanPatonProjectionUsesSymmetricMatrix : Prop
+  d5ChanPatonProjectionUsesAntisymmetricMatrix : Prop
+  d1MasslessWorldvolumeModesAndChiralRamondSpectrumIdentified : Prop
+  d1d9SectorHasChiralMasslessFermionsInSo32Vector : Prop
+  d5d5SectorCarriesSpGaugeMultipletData : Prop
+  d5d9SectorCarriesSixDimensionalHypermultipletData : Prop
 
 /-- Section 17.6.1 package:
 BPS D1/D5 branes in type-I from `Omega` projections of type-IIB D-brane sectors. -/
@@ -263,17 +261,17 @@ theorem type_i_bps_d1_d5_package
       AssumptionId.stringTypeIBpsD1D5BraneSpectrum
       (TypeIBpsD1D5Package data)) :
     TypeIBpsD1D5Package data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Type-I non-BPS D0-brane projection/stability data. -/
 structure TypeINonBpsD0Data where
-  constructedFromTypeIibNonBpsBoundaryCondition : TypeIOrientifoldClaim
-  omegaProjectionRemovesOpenStringTachyon : TypeIOrientifoldClaim
-  bosonicCollectiveCoordinateModesRetained : TypeIOrientifoldClaim
-  ramondGoldstinoModesPartiallyRetained : TypeIOrientifoldClaim
+  constructedFromTypeIibNonBpsBoundaryCondition : Prop
+  omegaProjectionRemovesOpenStringTachyon : Prop
+  bosonicCollectiveCoordinateModesRetained : Prop
+  ramondGoldstinoModesPartiallyRetained : Prop
   d0d9MasslessFermionCount : Nat
-  residualZTwoGaugeSymmetryRetained : TypeIOrientifoldClaim
-  classicallyStableAfterProjection : TypeIOrientifoldClaim
+  residualZTwoGaugeSymmetryRetained : Prop
+  classicallyStableAfterProjection : Prop
 
 /-- Section 17.6.2 package:
 type-I non-BPS D0-brane with tachyon projection and `SO(32)` spinor-state
@@ -294,18 +292,18 @@ theorem type_i_non_bps_d0_package
       AssumptionId.stringTypeINonBpsD0StabilityAndFermions
       (TypeINonBpsD0Package data)) :
     TypeINonBpsD0Package data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Orientifold-plane crosscap/charge dictionary data. -/
 structure OrientifoldPlaneData where
   p : Nat
-  omegaTimesInvolutionQuotientDefined : TypeIOrientifoldClaim
-  typeIIBEvenPAndTypeIIAOddPCompatibilityUsed : TypeIOrientifoldClaim
-  opCrosscapStatesDefinedInNsnsAndRrSectors : TypeIOrientifoldClaim
-  opNormalizationFixedByKleinBottleAndMobiusMatching : TypeIOrientifoldClaim
-  opPlusMinusFamiliesFromSoSpChoiceIdentified : TypeIOrientifoldClaim
-  opTensionAndRrChargeRelativeToDpDetermined : TypeIOrientifoldClaim
-  tDualityMapFromO9ToTwoO8PlanesUsed : TypeIOrientifoldClaim
+  omegaTimesInvolutionQuotientDefined : Prop
+  typeIIBEvenPAndTypeIIAOddPCompatibility : SourceClaim
+  opCrosscapStatesDefinedInNsnsAndRrSectors : Prop
+  opNormalizationFixedByKleinBottleAndMobiusMatching : Prop
+  opPlusMinusFamiliesFromSoSpChoiceIdentified : Prop
+  opTensionAndRrChargeRelativeToDpDetermined : Prop
+  tDualityMapFromO9ToTwoO8Planes : SourceClaim
 
 /-- Section 17.7 package:
 orientifold-plane construction from `Omega * I`, crosscap normalization, and
@@ -313,12 +311,12 @@ orientifold-plane construction from `Omega * I`, crosscap normalization, and
 def OrientifoldPlanePackage (data : OrientifoldPlaneData) : Prop :=
   data.p ≤ 9 /\
   data.omegaTimesInvolutionQuotientDefined /\
-  data.typeIIBEvenPAndTypeIIAOddPCompatibilityUsed /\
+  data.typeIIBEvenPAndTypeIIAOddPCompatibility /\
   data.opCrosscapStatesDefinedInNsnsAndRrSectors /\
   data.opNormalizationFixedByKleinBottleAndMobiusMatching /\
   data.opPlusMinusFamiliesFromSoSpChoiceIdentified /\
   data.opTensionAndRrChargeRelativeToDpDetermined /\
-  data.tDualityMapFromO9ToTwoO8PlanesUsed
+  data.tDualityMapFromO9ToTwoO8Planes
 
 /-- Assumed Section 17.7 orientifold-plane package. -/
 theorem orientifold_plane_package
@@ -327,6 +325,6 @@ theorem orientifold_plane_package
       AssumptionId.stringOrientifoldPlaneCrosscapChargeDictionary
       (OrientifoldPlanePackage data)) :
     OrientifoldPlanePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.StringTheory

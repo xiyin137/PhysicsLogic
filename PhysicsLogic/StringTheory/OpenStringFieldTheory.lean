@@ -7,19 +7,17 @@ import Mathlib.Data.Real.Basic
 namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
-abbrev OpenSftClaim := Prop
 
 /-- Classical bosonic OSFT BV package data from open-string off-shell geometry. -/
 structure ClassicalBosonicOsftBvData (OpenField : Type*) where
-  openFieldSpaceSplitIntoFieldAndAntifieldSectors : OpenSftClaim
-  dualBasesAndOddSymplecticPairingSpecified : OpenSftClaim
-  cyclicOpenVerticesFromBoundaryModuliChains : OpenSftClaim
-  geometricMasterEquationForOpenVerticesUsed : OpenSftClaim
-  vertexNormalizationRecursionSatisfied : OpenSftClaim
+  openFieldSpaceSplitIntoFieldAndAntifieldSectors : Prop
+  dualBasesAndOddSymplecticPairingSpecified : Prop
+  cyclicOpenVerticesFromBoundaryModuliChains : Prop
+  geometricMasterEquationForOpenVertices : SourceClaim
+  vertexNormalizationRecursionSatisfied : Prop
   classicalActionFunctional : QFT.PathIntegral.ComplexActionFunctional OpenField
-  actionInterpretedAsFunctionalNotScalarObservable : OpenSftClaim
+  actionInterpretedAsFunctionalNotScalarObservable : Prop
 
 /-- Section 15.1.1 package:
 BV formulation of classical bosonic OSFT with cyclic vertices, odd symplectic
@@ -29,7 +27,7 @@ def ClassicalBosonicOsftBvPackage
   data.openFieldSpaceSplitIntoFieldAndAntifieldSectors /\
   data.dualBasesAndOddSymplecticPairingSpecified /\
   data.cyclicOpenVerticesFromBoundaryModuliChains /\
-  data.geometricMasterEquationForOpenVerticesUsed /\
+  data.geometricMasterEquationForOpenVertices /\
   data.vertexNormalizationRecursionSatisfied /\
   data.actionInterpretedAsFunctionalNotScalarObservable
 
@@ -41,15 +39,15 @@ theorem classical_bosonic_osft_bv_package
       AssumptionId.stringOsftClassicalBvAInfinityStructure
       (ClassicalBosonicOsftBvPackage data)) :
     ClassicalBosonicOsftBvPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Classical bosonic OSFT equation/gauge-structure data. -/
 structure OsftEquationGaugeAInfinityData where
-  brstOperatorAndHigherBracketsDefineAInfinityStructure : OpenSftClaim
-  classicalEquationOfMotionUsesOpenBrackets : OpenSftClaim
-  gaugeTransformationGeneratedByQPsi : OpenSftClaim
-  qPsiNilpotencyEquivalentToEom : OpenSftClaim
-  gaugeAlgebraClosureEncodedByAInfinityRelations : OpenSftClaim
+  brstOperatorAndHigherBracketsDefineAInfinityStructure : Prop
+  classicalEquationOfMotionUsesOpenBrackets : Prop
+  gaugeTransformationGeneratedByQPsi : Prop
+  qPsiNilpotencyEquivalentToEom : Prop
+  gaugeAlgebraClosureEncodedByAInfinityRelations : Prop
 
 /-- Section 15.1.2 package:
 OSFT equations, gauge transformations, and `A_infinity` consistency. -/
@@ -68,15 +66,15 @@ theorem osft_equation_gauge_ainfinity_package
       AssumptionId.stringOsftEquationGaugeAInfinityRelations
       (OsftEquationGaugeAInfinityPackage data)) :
     OsftEquationGaugeAInfinityPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Witten cubic OSFT data and star-algebra properties. -/
 structure WittenCubicOsftData where
-  quadraticDifferentialDecompositionIntoStrips : OpenSftClaim
-  cubicVerticesAloneCoverTreeOpenModuli : OpenSftClaim
-  starProductDefinedFromThreeStringVertex : OpenSftClaim
-  starAssociativityHolds : OpenSftClaim
-  cubicEquationAndGaugeVariationUsed : OpenSftClaim
+  quadraticDifferentialDecompositionIntoStrips : Prop
+  cubicVerticesAloneCoverTreeOpenModuli : Prop
+  starProductDefinedFromThreeStringVertex : Prop
+  starAssociativityHolds : Prop
+  cubicEquationAndGaugeVariation : SourceClaim
 
 /-- Section 15.1.3 package:
 Witten cubic OSFT with associative star product and cubic interaction. -/
@@ -85,7 +83,7 @@ def WittenCubicOsftPackage (data : WittenCubicOsftData) : Prop :=
   data.cubicVerticesAloneCoverTreeOpenModuli /\
   data.starProductDefinedFromThreeStringVertex /\
   data.starAssociativityHolds /\
-  data.cubicEquationAndGaugeVariationUsed
+  data.cubicEquationAndGaugeVariation
 
 /-- Assumed Section 15.1.3 Witten cubic OSFT package. -/
 theorem witten_cubic_osft_package
@@ -94,15 +92,15 @@ theorem witten_cubic_osft_package
       AssumptionId.stringOsftWittenCubicStarAlgebra
       (WittenCubicOsftPackage data)) :
     WittenCubicOsftPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Open-string tachyon-condensation level-truncation data. -/
 structure OsftTachyonCondensationLevelData where
-  tachyonModeIncludedInOpenStringFieldAnsatz : OpenSftClaim
-  levelZeroPotentialHasNontrivialLocalExtremum : OpenSftClaim
+  tachyonModeIncludedInOpenStringFieldAnsatz : Prop
+  levelZeroPotentialHasNontrivialLocalExtremum : Prop
   levelZeroEnergyFractionCancellation : Dimless
-  higherLevelTruncationImprovesTensionCancellation : OpenSftClaim
-  exactTachyonVacuumExpectedToCancelFullBraneTension : OpenSftClaim
+  higherLevelTruncationImprovesTensionCancellation : Prop
+  exactTachyonVacuumExpectedToCancelFullBraneTension : Prop
 
 /-- Section 15.2 package:
 level-truncation evidence for open-string tachyon condensation and tension
@@ -123,21 +121,21 @@ theorem osft_tachyon_condensation_level_package
       AssumptionId.stringOsftTachyonCondensationLevelTruncation
       (OsftTachyonCondensationLevelPackage data)) :
     OsftTachyonCondensationLevelPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Wedge-state and `KBc` algebra data. -/
 structure KbcWedgeAlgebraData where
-  wedgeSemigroupUnderStarProduct : OpenSftClaim
-  sliverFrameRepresentationUsed : OpenSftClaim
-  kAndBDefinedAsStripInsertions : OpenSftClaim
-  cGeneratorDefinedAtMidpointFrame : OpenSftClaim
-  kbcAlgebraRelationsSatisfied : OpenSftClaim
+  wedgeSemigroupUnderStarProduct : Prop
+  sliverFrameRepresentation : SourceClaim
+  kAndBDefinedAsStripInsertions : Prop
+  cGeneratorDefinedAtMidpointFrame : Prop
+  kbcAlgebraRelationsSatisfied : Prop
 
 /-- Section 15.2.1 package:
 wedge states and `KBc` algebra relations used in analytic OSFT solutions. -/
 def KbcWedgeAlgebraPackage (data : KbcWedgeAlgebraData) : Prop :=
   data.wedgeSemigroupUnderStarProduct /\
-  data.sliverFrameRepresentationUsed /\
+  data.sliverFrameRepresentation /\
   data.kAndBDefinedAsStripInsertions /\
   data.cGeneratorDefinedAtMidpointFrame /\
   data.kbcAlgebraRelationsSatisfied
@@ -149,21 +147,21 @@ theorem kbc_wedge_algebra_package
       AssumptionId.stringOsftKbcAlgebraWedgeStates
       (KbcWedgeAlgebraPackage data)) :
     KbcWedgeAlgebraPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Tachyon-vacuum solution data in the `KBc` formulation. -/
 structure TachyonVacuumKbcData where
-  explicitKbcTachyonVacuumSolutionUsed : OpenSftClaim
-  solutionSatisfiesCubicEquation : OpenSftClaim
-  homotopyOperatorShowsTrivialCohomology : OpenSftClaim
-  noPhysicalOpenExcitationsAroundVacuum : OpenSftClaim
-  vacuumActionCancelsBraneTensionExactly : OpenSftClaim
+  explicitKbcTachyonVacuumSolution : SourceClaim
+  solutionSatisfiesCubicEquation : Prop
+  homotopyOperatorShowsTrivialCohomology : Prop
+  noPhysicalOpenExcitationsAroundVacuum : Prop
+  vacuumActionCancelsBraneTensionExactly : Prop
 
 /-- Section 15.2.2 package:
 analytic `KBc` tachyon-vacuum solution with trivial open-string cohomology and
 exact brane-tension cancellation. -/
 def TachyonVacuumKbcPackage (data : TachyonVacuumKbcData) : Prop :=
-  data.explicitKbcTachyonVacuumSolutionUsed /\
+  data.explicitKbcTachyonVacuumSolution /\
   data.solutionSatisfiesCubicEquation /\
   data.homotopyOperatorShowsTrivialCohomology /\
   data.noPhysicalOpenExcitationsAroundVacuum /\
@@ -176,15 +174,15 @@ theorem tachyon_vacuum_kbc_package
       AssumptionId.stringOsftTachyonVacuumExactSolution
       (TachyonVacuumKbcPackage data)) :
     TachyonVacuumKbcPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Exactly-marginal-deformation solution data in bosonic OSFT. -/
 structure OsftMarginalDeformationData where
-  perturbativeStringFieldExpansionInLambda : OpenSftClaim
-  kiermaierOkawaLeftRightSolutionsConstructed : OpenSftClaim
-  realityConditionRecoveredByGaugeTransformAndUSquareRoot : OpenSftClaim
-  regularizedNonintegrableOpePrescriptionUsed : OpenSftClaim
-  boundaryStateInterpolationCaptured : OpenSftClaim
+  perturbativeStringFieldExpansionInLambda : Prop
+  kiermaierOkawaLeftRightSolutionsConstructed : Prop
+  realityConditionRecoveredByGaugeTransformAndUSquareRoot : Prop
+  regularizedNonintegrableOpePrescription : SourceClaim
+  boundaryStateInterpolationCaptured : Prop
 
 /-- Section 15.3.1 package:
 Kiermaier-Okawa exactly-marginal-deformation solutions, including regularized
@@ -194,7 +192,7 @@ def OsftMarginalDeformationPackage
   data.perturbativeStringFieldExpansionInLambda /\
   data.kiermaierOkawaLeftRightSolutionsConstructed /\
   data.realityConditionRecoveredByGaugeTransformAndUSquareRoot /\
-  data.regularizedNonintegrableOpePrescriptionUsed /\
+  data.regularizedNonintegrableOpePrescription /\
   data.boundaryStateInterpolationCaptured
 
 /-- Assumed Section 15.3.1 marginal-deformation OSFT package. -/
@@ -204,15 +202,15 @@ theorem osft_marginal_deformation_package
       AssumptionId.stringOsftMarginalDeformationKiermaierOkawa
       (OsftMarginalDeformationPackage data)) :
     OsftMarginalDeformationPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Rolling-tachyon OSFT data from covariant phase space. -/
 structure OsftRollingTachyonPhaseSpaceData where
-  rollingTachyonRepresentedAsTimeDependentOsftSolution : OpenSftClaim
-  covariantPresymplecticConstructionAppliedToOsft : OpenSftClaim
-  midpointProjectorRegularizationOfSymplecticOperatorUsed : OpenSftClaim
-  firstOrderSymplecticFormDeterminesEnergyVariation : OpenSftClaim
-  energyMatchesWorldsheetAndEllwoodInvariantExtraction : OpenSftClaim
+  rollingTachyonRepresentedAsTimeDependentOsftSolution : Prop
+  covariantPresymplecticConstructionAppliedToOsft : Prop
+  midpointProjectorRegularizationOfSymplecticOperator : SourceClaim
+  firstOrderSymplecticFormDeterminesEnergyVariation : Prop
+  energyMatchesWorldsheetAndEllwoodInvariantExtraction : Prop
 
 /-- Section 15.3.2 package:
 rolling-tachyon dynamics from OSFT covariant phase space and Ellwood-invariant
@@ -221,7 +219,7 @@ def OsftRollingTachyonPhaseSpacePackage
     (data : OsftRollingTachyonPhaseSpaceData) : Prop :=
   data.rollingTachyonRepresentedAsTimeDependentOsftSolution /\
   data.covariantPresymplecticConstructionAppliedToOsft /\
-  data.midpointProjectorRegularizationOfSymplecticOperatorUsed /\
+  data.midpointProjectorRegularizationOfSymplecticOperator /\
   data.firstOrderSymplecticFormDeterminesEnergyVariation /\
   data.energyMatchesWorldsheetAndEllwoodInvariantExtraction
 
@@ -232,15 +230,15 @@ theorem osft_rolling_tachyon_phase_space_package
       AssumptionId.stringOsftRollingTachyonCovariantPhaseSpace
       (OsftRollingTachyonPhaseSpacePackage data)) :
     OsftRollingTachyonPhaseSpacePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Erler-Maccaferri intertwining-solution data. -/
 structure ErlerMaccaferriIntertwiningData where
-  backgroundIndependenceImplementedViaIntertwiningFields : OpenSftClaim
-  solutionBuiltFromTwoTachyonVacuaAndIntertwiners : OpenSftClaim
-  homotopyOperatorsUsedToEstablishSigmaBarSigmaIdentity : OpenSftClaim
-  flagStateConstructionOfIntertwinersUsed : OpenSftClaim
-  multiBraneConfigurationsConstructedFromSingleBraneOsft : OpenSftClaim
+  backgroundIndependenceImplementedViaIntertwiningFields : Prop
+  solutionBuiltFromTwoTachyonVacuaAndIntertwiners : Prop
+  homotopyOperatorsUsedToEstablishSigmaBarSigmaIdentity : Prop
+  flagStateConstructionOfIntertwiners : SourceClaim
+  multiBraneConfigurationsConstructedFromSingleBraneOsft : Prop
 
 /-- Section 15.3.3 package:
 Erler-Maccaferri solutions interpolating between BCFT backgrounds via
@@ -250,7 +248,7 @@ def ErlerMaccaferriIntertwiningPackage
   data.backgroundIndependenceImplementedViaIntertwiningFields /\
   data.solutionBuiltFromTwoTachyonVacuaAndIntertwiners /\
   data.homotopyOperatorsUsedToEstablishSigmaBarSigmaIdentity /\
-  data.flagStateConstructionOfIntertwinersUsed /\
+  data.flagStateConstructionOfIntertwiners /\
   data.multiBraneConfigurationsConstructedFromSingleBraneOsft
 
 /-- Assumed Section 15.3.3 Erler-Maccaferri package. -/
@@ -260,17 +258,17 @@ theorem erler_maccaferri_intertwining_package
       AssumptionId.stringOsftErlerMaccaferriIntertwiningSolution
       (ErlerMaccaferriIntertwiningPackage data)) :
     ErlerMaccaferriIntertwiningPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Quantum open+closed bosonic SFT BV data. -/
 structure QuantumOpenClosedBosonicBvData where
-  fieldSpaceIncludesClosedAndOpenStringSectors : OpenSftClaim
-  quantumBvActionWithGenusBoundaryVerticesUsed : OpenSftClaim
-  exceptionalDiscOnePointVertexTreatmentIncluded : OpenSftClaim
-  geometricMasterEquationForOpenClosedVerticesUsed : OpenSftClaim
-  hyperbolicVertexConstructionConditionsApplied : OpenSftClaim
-  wittenCubicLimitRecoveredAtLargeOpenGeodesicLength : OpenSftClaim
-  actionFunctionalComplexValued : OpenSftClaim
+  fieldSpaceIncludesClosedAndOpenStringSectors : Prop
+  quantumBvActionWithGenusBoundaryVertices : SourceClaim
+  exceptionalDiscOnePointVertexTreatmentIncluded : Prop
+  geometricMasterEquationForOpenClosedVertices : SourceClaim
+  hyperbolicVertexConstructionConditionsApplied : Prop
+  wittenCubicLimitRecoveredAtLargeOpenGeodesicLength : Prop
+  actionFunctionalComplexValued : Prop
 
 /-- Section 15.4 package:
 BV formulation of quantum open+closed bosonic SFT with geometric/hyperbolic
@@ -278,9 +276,9 @@ vertex constructions and exceptional disc one-point treatment. -/
 def QuantumOpenClosedBosonicBvPackage
     (data : QuantumOpenClosedBosonicBvData) : Prop :=
   data.fieldSpaceIncludesClosedAndOpenStringSectors /\
-  data.quantumBvActionWithGenusBoundaryVerticesUsed /\
+  data.quantumBvActionWithGenusBoundaryVertices /\
   data.exceptionalDiscOnePointVertexTreatmentIncluded /\
-  data.geometricMasterEquationForOpenClosedVerticesUsed /\
+  data.geometricMasterEquationForOpenClosedVertices /\
   data.hyperbolicVertexConstructionConditionsApplied /\
   data.wittenCubicLimitRecoveredAtLargeOpenGeodesicLength /\
   data.actionFunctionalComplexValued
@@ -292,17 +290,17 @@ theorem quantum_open_closed_bosonic_bv_package
       AssumptionId.stringOsftQuantumOpenClosedBvVertices
       (QuantumOpenClosedBosonicBvPackage data)) :
     QuantumOpenClosedBosonicBvPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Open+closed superstring field-theory BV data with auxiliary Ramond sectors. -/
 structure OpenClosedSuperSftBvData where
-  openSuperstringFieldSpaceIncludesNsAndRamondPictures : OpenSftClaim
-  auxiliaryRamondPictureFieldSpaceIntroduced : OpenSftClaim
-  bVSymplecticPairingAcrossPhysicalAndAuxiliaryFields : OpenSftClaim
-  fullOpenClosedSuperBvActionWithDiscOnePointAuxiliaryTerm : OpenSftClaim
-  superstringVerticesUsePcoFiberChainsAndGeometricMasterRelations : OpenSftClaim
-  linearizedClosedEquationIncludesBoundaryStateSource : OpenSftClaim
-  siegelGaugeSolutionExistsWhenNoMasslessTadpoleObstruction : OpenSftClaim
+  openSuperstringFieldSpaceIncludesNsAndRamondPictures : Prop
+  auxiliaryRamondPictureFieldSpaceIntroduced : Prop
+  bVSymplecticPairingAcrossPhysicalAndAuxiliaryFields : Prop
+  fullOpenClosedSuperBvActionWithDiscOnePointAuxiliaryTerm : Prop
+  superstringVerticesUsePcoFiberChainsAndGeometricMasterRelations : Prop
+  linearizedClosedEquationIncludesBoundaryStateSource : Prop
+  siegelGaugeSolutionExistsWhenNoMasslessTadpoleObstruction : Prop
 
 /-- Section 15.5 package:
 BV open+closed superstring field theory with auxiliary Ramond sectors, PCO
@@ -323,6 +321,6 @@ theorem open_closed_super_sft_bv_package
       AssumptionId.stringOsftOpenClosedSuperBvActionAndTadpoles
       (OpenClosedSuperSftBvPackage data)) :
     OpenClosedSuperSftBvPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.StringTheory

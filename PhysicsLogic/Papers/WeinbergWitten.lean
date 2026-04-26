@@ -1,4 +1,5 @@
 import PhysicsLogic.Assumptions
+import PhysicsLogic.PaperLogic
 import PhysicsLogic.Symmetries.Lorentz
 import PhysicsLogic.Symmetries.Poincare
 import PhysicsLogic.Symmetries.Representations
@@ -56,9 +57,73 @@ namespace PhysicsLogic.Paper.WeinbergWitten
 
 open PhysicsLogic PhysicsLogic.Symmetries PhysicsLogic.Quantum SpaceTime
 open PhysicsLogic.QFT.Smatrix PhysicsLogic.QFT.Wightman PhysicsLogic.QFT.PathIntegral
+open PhysicsLogic.PaperLogic
 open scoped ComplexConjugate
 
 set_option autoImplicit false
+
+/-! ## Paper metadata -/
+
+def paperId : PaperId :=
+  mkPaperId "paper.weinberg_witten.massless_particles.1980"
+
+def paper : PaperRecord :=
+  { id := paperId
+    citationKey := { value := "WeinbergWitten1980" }
+    title := "Limits on Massless Particles"
+    authors := ["Steven Weinberg", "Edward Witten"]
+    year := 1980
+    venue := some "Physics Letters B"
+    sourcePath :=
+      some "references/papers/weinberg-witten-1980-massless-particles/weinberg-witten-1980-massless-particles.pdf"
+    summary :=
+      "No-go theorem constraining massless particles carrying Lorentz-covariant conserved currents or stress tensors." }
+
+def currentBranchLocator : SourceLocator :=
+  sourceSection paperId SourceRelation.normalizedFormalStatement
+    "current branch"
+    "Normalized locator for the Lorentz-covariant conserved-current branch of the Weinberg-Witten theorem."
+
+def stressBranchLocator : SourceLocator :=
+  sourceSection paperId SourceRelation.normalizedFormalStatement
+    "stress-tensor branch"
+    "Normalized locator for the Lorentz-covariant conserved-stress-tensor branch of the Weinberg-Witten theorem."
+
+def currentBranchSupport : SupportHeader :=
+  { id := mkSupportId "support.weinberg_witten.current_branch_no_go_input"
+    origin := SupportOrigin.technicalFramework
+    status := SupportStatus.active
+    source := some currentBranchLocator
+    frameworks :=
+      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_wightman,
+        PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_smatrix ]
+    paradigms := [PhysicsLogic.PaperLogic.Catalog.Paradigms.locality_microcausality]
+    summary :=
+      "Current-branch boost/scaling input used as an explicit, traceable assumption in this formalization." }
+
+def stressRotationSupport : SupportHeader :=
+  { id := mkSupportId "support.weinberg_witten.stress_rotation_argument"
+    origin := SupportOrigin.technicalFramework
+    status := SupportStatus.active
+    source := some stressBranchLocator
+    frameworks :=
+      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_wightman,
+        PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_smatrix ]
+    paradigms := [PhysicsLogic.PaperLogic.Catalog.Paradigms.locality_microcausality]
+    summary :=
+      "Lean-proved off-forward rotation-weight argument for the stress-tensor branch." }
+
+def stressForwardLimitSupport : SupportHeader :=
+  { id := mkSupportId "support.weinberg_witten.stress_forward_limit_bridge"
+    origin := SupportOrigin.technicalFramework
+    status := SupportStatus.provisional
+    source := some stressBranchLocator
+    frameworks :=
+      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_wightman,
+        PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_smatrix ]
+    paradigms := [PhysicsLogic.PaperLogic.Catalog.Paradigms.locality_microcausality]
+    summary :=
+      "Forward-limit continuity and momentum-normalization bridge for promoting the off-forward stress argument to the local stress-tensor no-go theorem." }
 
 /-! ## Massless one-particle states -/
 
@@ -661,7 +726,7 @@ theorem current_branch_helicity_bound
     |setup.state.helicity| ≤ (1 / 2 : ℝ) := by
   by_contra h_not_bound
   have h_high : (1 / 2 : ℝ) < |setup.state.helicity| := lt_of_not_ge h_not_bound
-  exact h_charge (h_no_go h_high)
+  exact h_charge (h_no_go.proof h_high)
 
 /-- Under the current-branch no-go claim, spin is bounded by `1/2`. -/
 theorem current_branch_spin_bound
@@ -904,5 +969,171 @@ theorem spin_two_no_local_stress_tensor
     (h_spin_two : bridge.targetState.spin = 2) :
     False :=
   no_local_stress_tensor_for_spin_gt_one bridge (by linarith)
+
+/-- Claim header for the current-branch spin bound no-go form. -/
+def noCurrentChargeHeader : ClaimHeader :=
+  { id := mkCanonicalClaimId .weinbergWittenNoCurrentChargeSpinGtHalf
+    paper := paperId
+    source := currentBranchLocator
+    role := ClaimRole.noGo
+    status := ClaimStatus.formalized
+    faithfulness := FaithfulnessStatus.normalized
+    levels := [level_math, level_framework]
+    frameworks :=
+      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_wightman,
+        PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_smatrix ]
+    paradigms := [PhysicsLogic.PaperLogic.Catalog.Paradigms.locality_microcausality]
+    supports := [currentBranchSupport.id]
+    summary :=
+      "Massless particles with spin greater than 1/2 cannot carry a nonzero Lorentz-covariant conserved current charge." }
+
+def spinOneNoCurrentChargeHeader : ClaimHeader :=
+  { id := mkCanonicalClaimId .weinbergWittenSpinOneNoCurrentCharge
+    paper := paperId
+    source := currentBranchLocator
+    role := ClaimRole.corollary
+    status := ClaimStatus.formalized
+    faithfulness := FaithfulnessStatus.normalized
+    levels := [level_math, level_framework]
+    frameworks :=
+      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_wightman,
+        PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_smatrix ]
+    paradigms := [PhysicsLogic.PaperLogic.Catalog.Paradigms.locality_microcausality]
+    supports := [currentBranchSupport.id]
+    dependencies := [noCurrentChargeHeader.id]
+    summary :=
+      "Massless spin-one particles cannot carry the nonzero current charge described by the current branch." }
+
+def noLocalStressTensorHeader : ClaimHeader :=
+  { id := mkCanonicalClaimId .weinbergWittenNoLocalStressTensorSpinGtOne
+    paper := paperId
+    source := stressBranchLocator
+    role := ClaimRole.noGo
+    status := ClaimStatus.formalized
+    faithfulness := FaithfulnessStatus.normalized
+    levels := [level_math, level_framework]
+    frameworks :=
+      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_wightman,
+        PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_smatrix ]
+    paradigms := [PhysicsLogic.PaperLogic.Catalog.Paradigms.locality_microcausality]
+    supports := [stressRotationSupport.id, stressForwardLimitSupport.id]
+    summary :=
+      "Massless particles with spin greater than one cannot realize the local stress-tensor forward-limit data." }
+
+def spinTwoNoLocalStressTensorHeader : ClaimHeader :=
+  { id := mkCanonicalClaimId .weinbergWittenSpinTwoNoLocalStressTensor
+    paper := paperId
+    source := stressBranchLocator
+    role := ClaimRole.corollary
+    status := ClaimStatus.formalized
+    faithfulness := FaithfulnessStatus.normalized
+    levels := [level_math, level_framework]
+    frameworks :=
+      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_wightman,
+        PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_smatrix ]
+    paradigms := [PhysicsLogic.PaperLogic.Catalog.Paradigms.locality_microcausality]
+    supports := [stressRotationSupport.id, stressForwardLimitSupport.id]
+    dependencies := [noLocalStressTensorHeader.id]
+    summary :=
+      "Massless spin-two particles cannot realize the local stress-tensor forward-limit data." }
+
+def dependencyGraph : DependencyGraph :=
+  { nodes :=
+      [ DependencyEndpoint.claim noCurrentChargeHeader.id,
+        DependencyEndpoint.claim spinOneNoCurrentChargeHeader.id,
+        DependencyEndpoint.claim noLocalStressTensorHeader.id,
+        DependencyEndpoint.claim spinTwoNoLocalStressTensorHeader.id,
+        DependencyEndpoint.support currentBranchSupport.id,
+        DependencyEndpoint.support stressRotationSupport.id,
+        DependencyEndpoint.support stressForwardLimitSupport.id ]
+    edges :=
+      [ { source := DependencyEndpoint.claim noCurrentChargeHeader.id
+          target := DependencyEndpoint.support currentBranchSupport.id
+          kind := DependencyKind.assumes },
+        { source := DependencyEndpoint.claim spinOneNoCurrentChargeHeader.id
+          target := DependencyEndpoint.claim noCurrentChargeHeader.id
+          kind := DependencyKind.uses },
+        { source := DependencyEndpoint.claim noLocalStressTensorHeader.id
+          target := DependencyEndpoint.support stressRotationSupport.id
+          kind := DependencyKind.uses },
+        { source := DependencyEndpoint.claim noLocalStressTensorHeader.id
+          target := DependencyEndpoint.support stressForwardLimitSupport.id
+          kind := DependencyKind.assumes },
+        { source := DependencyEndpoint.claim spinTwoNoLocalStressTensorHeader.id
+          target := DependencyEndpoint.claim noLocalStressTensorHeader.id
+          kind := DependencyKind.uses } ]
+    notes :=
+      "Weinberg-Witten theorem-carrier graph: current branch uses one explicit QFT assumption; stress branch has a Lean-proved rotation step plus a typed forward-limit bridge." }
+
+def coverage : PaperCoverage :=
+  { paper := paperId
+    maturity := Maturity.logicComplete
+    sections :=
+      [ { locator := currentBranchLocator
+          representedClaims :=
+            [ noCurrentChargeHeader.id,
+              spinOneNoCurrentChargeHeader.id ]
+          representedSupports := [currentBranchSupport.id]
+          maturity := Maturity.logicComplete },
+        { locator := stressBranchLocator
+          representedClaims :=
+            [ noLocalStressTensorHeader.id,
+              spinTwoNoLocalStressTensorHeader.id ]
+          representedSupports :=
+            [ stressRotationSupport.id,
+              stressForwardLimitSupport.id ]
+          maturity := Maturity.logicComplete } ]
+    claims :=
+      [ noCurrentChargeHeader.id,
+        spinOneNoCurrentChargeHeader.id,
+        noLocalStressTensorHeader.id,
+        spinTwoNoLocalStressTensorHeader.id ]
+    supports :=
+      [ currentBranchSupport.id,
+        stressRotationSupport.id,
+        stressForwardLimitSupport.id ]
+    frameworks :=
+      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_wightman,
+        PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_smatrix ]
+    paradigms := [PhysicsLogic.PaperLogic.Catalog.Paradigms.locality_microcausality]
+    omittedMaterial :=
+      [ "Page-level source locator refinement against the cached PDF.",
+        "Migration of reusable one-particle-state and stress-rotation helper types into QFT/Smatrix modules." ]
+    notes :=
+      "Theorem-carrier benchmark with typed manifest; reusable helper-type migration remains explicit debt." }
+
+def manifest : PaperFileManifest :=
+  { paper := paper
+    maturity := PaperMaturity.theoremCarrier
+    coverage := coverage
+    claims :=
+      [ { header := noCurrentChargeHeader
+          statementAnchor := some `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half },
+        { header := spinOneNoCurrentChargeHeader
+          statementAnchor := some `PhysicsLogic.Paper.WeinbergWitten.spin_one_no_current_charge },
+        { header := noLocalStressTensorHeader
+          statementAnchor := some `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one },
+        { header := spinTwoNoLocalStressTensorHeader
+          statementAnchor := some `PhysicsLogic.Paper.WeinbergWitten.spin_two_no_local_stress_tensor } ]
+    bridges := []
+    graph := dependencyGraph
+    reusableTypeDebt :=
+      [ `PhysicsLogic.Paper.WeinbergWitten.MomentumHelicityEigenstateData,
+        `PhysicsLogic.Paper.WeinbergWitten.MasslessOneParticleState,
+        `PhysicsLogic.Paper.WeinbergWitten.StressBranchSetup,
+        `PhysicsLogic.Paper.WeinbergWitten.StressForwardLimitBridge,
+        `PhysicsLogic.Paper.WeinbergWitten.TensorRotationMode,
+        `PhysicsLogic.Paper.WeinbergWitten.TensorRotationEigenmode,
+        `PhysicsLogic.Paper.WeinbergWitten.StateRotationAction ]
+    theorems :=
+      [ `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half,
+        `PhysicsLogic.Paper.WeinbergWitten.spin_one_no_current_charge,
+        `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one,
+        `PhysicsLogic.Paper.WeinbergWitten.spin_two_no_local_stress_tensor ]
+    claims_listed_in_coverage := by
+      rfl
+    theoremCarrier_claim_anchors_listed := by
+      intro _
+      rfl }
 
 end PhysicsLogic.Paper.WeinbergWitten

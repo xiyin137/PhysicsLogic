@@ -11,7 +11,6 @@ import PhysicsLogic.QFT.PathIntegral.PathIntegrals
 
 namespace PhysicsLogic.QFT.PathIntegral
 
-set_option linter.unusedVariables false
 
 /- ============= SEMICLASSICAL DATA ============= -/
 

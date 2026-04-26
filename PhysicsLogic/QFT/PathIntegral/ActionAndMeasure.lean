@@ -10,10 +10,12 @@ import PhysicsLogic.QFT.PathIntegral.FieldConfigurations
 import PhysicsLogic.QFT.PathIntegral.Supergeometry
 import PhysicsLogic.Units
 import Mathlib.Data.Complex.Basic
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 namespace PhysicsLogic.QFT.PathIntegral
 
-set_option linter.unusedVariables false
+open MeasureTheory
+
 
 /- ============= ACTION FUNCTIONAL ============= -/
 
@@ -86,6 +88,30 @@ structure WickRotationData (F : Type*) where
 structure FieldMeasure (F : Type*) where
   /-- Integration functional: ∫ Dφ f(φ) -/
   integrate : (F → ℂ) → ℂ
+
+/-- Measure-theoretic field measure.
+
+This is the preferred interface for regularized or otherwise rigorous path
+integrals: the integration functional is explicitly identified with a Mathlib
+Bochner integral against a measure on field configuration space. The older
+`FieldMeasure` is retained as a lightweight formal interface for contexts where
+the measure construction is only imported as physics/analysis support. -/
+structure MeasureTheoreticFieldMeasure (F : Type*) where
+  measurableSpace : MeasurableSpace F
+  measure : @Measure F measurableSpace
+  integralFunctional : (F → ℂ) → ℂ
+  integral_eq_measure_integral :
+    ∀ insertion,
+      integralFunctional insertion =
+        letI : MeasurableSpace F := measurableSpace
+        ∫ φ, insertion φ ∂measure
+
+/-- Forget the Mathlib measure while keeping the same integration functional.
+Use this only at interfaces that have not yet been upgraded to the rigorous
+measure-theoretic path-integral API. -/
+def MeasureTheoreticFieldMeasure.toFieldMeasure {F : Type*}
+    (μ : MeasureTheoreticFieldMeasure F) : FieldMeasure F where
+  integrate := μ.integralFunctional
 
 /-- Fermionic measure: uses Berezin integration.
     Key property: sign change under exchange of fermionic variables.

@@ -16,7 +16,6 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 
 namespace PhysicsLogic.QFT.PathIntegral
 
-set_option linter.unusedVariables false
 
 /- ============= PATH INTEGRAL ============= -/
 
@@ -53,18 +52,40 @@ noncomputable def pathIntegralComplex {F : Type*} (pid : ComplexPathIntegralData
   pid.measure.integrate (fun φ =>
     Complex.exp (Complex.I * (pid.action.eval φ / (ℏ.value : ℂ))))
 
-/-- Expectation value ⟨O⟩ = ∫ Dφ O(φ) e^{iS[φ]/ℏ} (unnormalized).
-    To get the physical expectation value, divide by Z. -/
+/-- Unnormalized insertion integral
+    `∫ Dφ O(φ) e^{iS[φ]/ℏ}`. This is not yet the physical expectation value;
+    physical correlators require division by the partition function when that
+    normalization is well-defined. -/
 noncomputable def expectationValue {F : Type*}
     (pid : PathIntegralData F) (O : F → ℂ) (ℏ : ActionScale) : ℂ :=
   pid.measure.integrate (fun φ =>
     O φ * Complex.exp (Complex.I * (((pid.action.eval φ).value / ℏ.value : ℝ) : ℂ)))
 
-/-- Complex-action expectation value ⟨O⟩ = ∫ Dφ O(φ) exp(i S[φ]/ℏ) (unnormalized). -/
+/-- Explicit alias for the unnormalized insertion integral. -/
+noncomputable def unnormalizedExpectationValue {F : Type*}
+    (pid : PathIntegralData F) (O : F → ℂ) (ℏ : ActionScale) : ℂ :=
+  expectationValue pid O ℏ
+
+/-- Normalized expectation value, defined only with an explicit nonzero
+partition-function witness. -/
+noncomputable def normalizedExpectationValue {F : Type*}
+    (pid : PathIntegralData F) (O : F → ℂ) (ℏ : ActionScale)
+    (_hZ : pathIntegral pid ℏ ≠ 0) : ℂ :=
+  expectationValue pid O ℏ / pathIntegral pid ℏ
+
+/-- Complex-action insertion integral
+    `∫ Dφ O(φ) exp(i S[φ]/ℏ)` before partition-function normalization. -/
 noncomputable def expectationValueComplex {F : Type*}
     (pid : ComplexPathIntegralData F) (O : F → ℂ) (ℏ : ActionScale) : ℂ :=
   pid.measure.integrate (fun φ =>
     O φ * Complex.exp (Complex.I * (pid.action.eval φ / (ℏ.value : ℂ))))
+
+/-- Normalized complex-action expectation value with an explicit nonzero
+partition-function witness. -/
+noncomputable def normalizedExpectationValueComplex {F : Type*}
+    (pid : ComplexPathIntegralData F) (O : F → ℂ) (ℏ : ActionScale)
+    (_hZ : pathIntegralComplex pid ℏ ≠ 0) : ℂ :=
+  expectationValueComplex pid O ℏ / pathIntegralComplex pid ℏ
 
 /-- Euclidean path integral Z_E = ∫ Dφ e^{-S_E[φ]}
     (better convergence due to damping instead of oscillation). -/
@@ -86,11 +107,20 @@ structure CorrelationFunctionData (F : Type*) (M : Type*) where
   field_eval : F → M → ℂ
 
 /-- n-point correlation function -/
-noncomputable def correlationFunction {F M : Type*}
+noncomputable def unnormalizedCorrelationFunction {F M : Type*}
     (cfd : CorrelationFunctionData F M)
     (n : ℕ) (points : Fin n → M) (ℏ : ActionScale) : ℂ :=
   expectationValue cfd.pid
     (fun φ => ∏ i : Fin n, cfd.field_eval φ (points i)) ℏ
+
+/-- Normalized n-point correlation function with an explicit nonzero
+partition-function witness. -/
+noncomputable def correlationFunction {F M : Type*}
+    (cfd : CorrelationFunctionData F M)
+    (n : ℕ) (points : Fin n → M) (ℏ : ActionScale)
+    (hZ : pathIntegral cfd.pid ℏ ≠ 0) : ℂ :=
+  normalizedExpectationValue cfd.pid
+    (fun φ => ∏ i : Fin n, cfd.field_eval φ (points i)) ℏ hZ
 
 /- ============= GENERATING FUNCTIONALS ============= -/
 
@@ -139,36 +169,24 @@ structure EffectiveActionData (F : Type*) where
 
 /- ============= FIELD REDEFINITION INVARIANCE ============= -/
 
-/-- Path integral transforms under bosonic field redefinition with Jacobian.
-    ∫ Dφ e^{iS[φ]} = ∫ Dφ' |det(δφ'/δφ)| e^{iS[φ(φ')]}
+/-- Path integral under a bosonic field redefinition with unit Jacobian.
 
-    This is a THEOREM of the path integral formalism, provable from
-    the change-of-variables formula. -/
+The transformed measure already contains the Jacobian weight. Therefore a
+literal equality with the original integral follows only after assuming the
+weight is identically one (or after adding a separate compensation/anomaly
+argument elsewhere). -/
 theorem path_integral_bosonic_redef {F₁ F₂ : Type*}
     (pid : PathIntegralData F₁)
     (f : BosonicFieldRedefinition F₁ F₂)
     (ℏ : ActionScale)
-    (h_jacobian : f.jacobian = 1) :
+    (h_jacobian : ∀ φ, f.jacobian φ = 1) :
     pathIntegral pid ℏ =
-    f.jacobian * pathIntegral ⟨action_bosonic_redef pid.action f,
-                                measure_bosonic_redef pid.measure f⟩ ℏ := by
-  have h_pullback :
-      pathIntegral pid ℏ =
       pathIntegral ⟨action_bosonic_redef pid.action f,
                     measure_bosonic_redef pid.measure f⟩ ℏ := by
-    unfold pathIntegral measure_bosonic_redef action_bosonic_redef
-    refine congrArg pid.measure.integrate ?_
-    funext φ
-    simp [Function.comp, f.left_inv]
-  calc
-    pathIntegral pid ℏ
-        = pathIntegral ⟨action_bosonic_redef pid.action f,
-                        measure_bosonic_redef pid.measure f⟩ ℏ := h_pullback
-    _   = 1 * pathIntegral ⟨action_bosonic_redef pid.action f,
-                            measure_bosonic_redef pid.measure f⟩ ℏ := by simp
-    _   = f.jacobian * pathIntegral ⟨action_bosonic_redef pid.action f,
-                                     measure_bosonic_redef pid.measure f⟩ ℏ := by
-            simp [h_jacobian]
+  unfold pathIntegral measure_bosonic_redef action_bosonic_redef
+  refine congrArg pid.measure.integrate ?_
+  funext φ
+  simp [Function.comp, f.left_inv, h_jacobian φ]
 
 /- ============= SCHWINGER-DYSON EQUATIONS ============= -/
 

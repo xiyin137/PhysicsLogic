@@ -8,9 +8,6 @@ namespace PhysicsLogic.QFT.CFT.TwoDimensional
 
 set_option autoImplicit false
 
-/-- Named proposition type for structural physics claims in current-algebra data. -/
-abbrev CftClaim := Prop
-
 /-- Endomorphism algebra used for operator-valued CFT mode interfaces. -/
 abbrev ModeEndomorphism (H : Type*) [AddCommGroup H] [Module ℂ H] := Module.End ℂ H
 
@@ -40,7 +37,7 @@ theorem ads3_sl2_bosonic_wzw_level_radius_relation
       AssumptionId.cft2dAds3BosonicWzwLevelRadius
       (AdS3Sl2BosonicWzwLevelRadiusRelation data)) :
     AdS3Sl2BosonicWzwLevelRadiusRelation data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- AdS3 `SL(2,R)` spectral-flow data for affine currents and Sugawara Virasoro modes. -/
 structure AdS3Sl2SpectralFlowData where
@@ -81,7 +78,7 @@ theorem ads3_sl2_spectral_flow_automorphism
       AssumptionId.cft2dAds3Sl2SpectralFlowAutomorphism
       (AdS3Sl2SpectralFlowAutomorphism data)) :
     AdS3Sl2SpectralFlowAutomorphism data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Operator-valued AdS3 `SL(2,R)` spectral-flow data:
 affine-current and Virasoro modes act on a CFT state space. -/
@@ -127,7 +124,7 @@ theorem ads3_sl2_spectral_flow_operator_automorphism
       AssumptionId.cft2dAds3Sl2SpectralFlowAutomorphism
       (AdS3Sl2SpectralFlowOperatorAutomorphism data)) :
     AdS3Sl2SpectralFlowOperatorAutomorphism data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- AdS3 representation-window data for discrete/continuous spectral-flow sectors. -/
 structure AdS3Sl2RepresentationSpectrumData where
@@ -161,7 +158,7 @@ theorem ads3_sl2_representation_spectrum_package
       AssumptionId.cft2dAds3Sl2RepresentationSpectrum
       (AdS3Sl2RepresentationSpectrumPackage data)) :
     AdS3Sl2RepresentationSpectrumPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- AdS3 bosonic mass-shell and spacetime scaling-data in the 2D CFT lane. -/
 structure AdS3Sl2MassShellData where
@@ -199,7 +196,7 @@ theorem ads3_sl2_mass_shell_energy_relation
       AssumptionId.cft2dAds3Sl2MassShellEnergyRelation
       (AdS3Sl2MassShellEnergyRelation data)) :
     AdS3Sl2MassShellEnergyRelation data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Purely `(NS,NS)` AdS3xS3xM4 worldsheet matter-SCFT data. -/
 structure AdS3NsnsWorldsheetMatterData where
@@ -235,15 +232,15 @@ theorem ads3_nsns_worldsheet_matter_scft_package
       AssumptionId.cft2dAds3NsnsWorldsheetMatterScft
       (AdS3NsnsWorldsheetMatterScftPackage data)) :
     AdS3NsnsWorldsheetMatterScftPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Bosonic-level shifts used in supersymmetric AdS3/S3 WZW current-algebra construction. -/
 structure AdS3NsnsAffineLevelShiftData where
   levelK : ScalingDimension
   slBosonicLevel : ScalingDimension
   suBosonicLevel : ScalingDimension
-  slCurrentShiftByFermionBilinearUsed : CftClaim
-  suCurrentShiftByFermionBilinearUsed : CftClaim
+  slCurrentShiftByFermionBilinear : SourceClaim
+  suCurrentShiftByFermionBilinear : SourceClaim
 
 /-- `(NS,NS)` affine-level-shift package:
 `sl` bosonic level `k+2`, `su` bosonic level `k-2`, and superconformal-current
@@ -253,8 +250,8 @@ def AdS3NsnsAffineLevelShiftPackage
   data.levelK > 2 /\
   data.slBosonicLevel = data.levelK + 2 /\
   data.suBosonicLevel = data.levelK - 2 /\
-  data.slCurrentShiftByFermionBilinearUsed /\
-  data.suCurrentShiftByFermionBilinearUsed
+  data.slCurrentShiftByFermionBilinear /\
+  data.suCurrentShiftByFermionBilinear
 
 /-- Assumed `(NS,NS)` affine-level-shift package in the 2D CFT lane. -/
 theorem ads3_nsns_affine_level_shift_package
@@ -263,7 +260,7 @@ theorem ads3_nsns_affine_level_shift_package
       AssumptionId.cft2dAds3NsnsAffineLevelShift
       (AdS3NsnsAffineLevelShiftPackage data)) :
     AdS3NsnsAffineLevelShiftPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Sign assignment data for Ramond spin fields in the AdS3/S3/T4 worldsheet SCFT. -/
 structure AdS3NsnsSpinFieldGsoData where
@@ -299,7 +296,7 @@ theorem ads3_nsns_spin_field_gso_constraint_package
       AssumptionId.cft2dAds3NsnsSpinFieldGsoConstraints
       (AdS3NsnsSpinFieldGsoConstraintPackage data)) :
     AdS3NsnsSpinFieldGsoConstraintPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Spectral-flow data for the supersymmetric `hatSL(2)_k` algebra in the `(NS,NS)` sector. -/
 structure AdS3NsnsSl2SpectralFlowData where
@@ -358,7 +355,7 @@ theorem ads3_nsns_sl2_spectral_flow_automorphism
       AssumptionId.cft2dAds3NsnsSl2SpectralFlowAutomorphism
       (AdS3NsnsSl2SpectralFlowAutomorphism data)) :
     AdS3NsnsSl2SpectralFlowAutomorphism data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Operator-valued spectral-flow data for the supersymmetric `hatSL(2)_k` algebra. -/
 structure AdS3NsnsSl2SpectralFlowOperatorData
@@ -418,7 +415,7 @@ theorem ads3_nsns_sl2_spectral_flow_operator_automorphism
       AssumptionId.cft2dAds3NsnsSl2SpectralFlowAutomorphism
       (AdS3NsnsSl2SpectralFlowOperatorAutomorphism data)) :
     AdS3NsnsSl2SpectralFlowOperatorAutomorphism data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- `(NS,NS)` superstring mass-shell/BPS data in the AdS3/S3/M4 worldsheet SCFT. -/
 structure AdS3NsnsSuperstringMassShellData where
@@ -460,7 +457,7 @@ theorem ads3_nsns_superstring_mass_shell_bps_package
       AssumptionId.cft2dAds3NsnsSuperstringMassShellBps
       (AdS3NsnsSuperstringMassShellBpsPackage data)) :
     AdS3NsnsSuperstringMassShellBpsPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Mixed `(NS,NS)`/`(R,R)` AdS3 worldsheet deformation data in the 2D-CFT lane. -/
 structure AdS3MixedFluxWorldsheetData where
@@ -470,10 +467,10 @@ structure AdS3MixedFluxWorldsheetData where
   rrFluxQ5 : ℕ
   radius : LengthScale
   mu : ScalingDimension
-  longStringContinuumPresent : CftClaim
-  longStringSpectrumDiscrete : CftClaim
-  shortLongDistinctionSharp : CftClaim
-  longStringsReachBoundaryAtFiniteEnergy : CftClaim
+  longStringContinuumPresent : Prop
+  longStringSpectrumDiscrete : Prop
+  shortLongDistinctionSharp : Prop
+  longStringsReachBoundaryAtFiniteEnergy : Prop
   nsnsLongStringThresholdDimension : ScalingDimension
 
 /-- Mixed-flux worldsheet deformation package:
@@ -509,7 +506,7 @@ theorem ads3_mixed_flux_worldsheet_deformation_package
       AssumptionId.cft2dAds3MixedFluxWorldsheetDeformation
       (AdS3MixedFluxWorldsheetDeformationPackage data)) :
     AdS3MixedFluxWorldsheetDeformationPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Data for the mixed-flux parameter-definition block `mu = g_B Q5 / K5`, `k = K5`
 in the QFT lane. -/
@@ -538,7 +535,7 @@ theorem ads3_mixed_flux_mu_k_definition_cft_package
       AssumptionId.cft2dAds3MixedFluxMuKDefinition
       (AdS3MixedFluxMuKDefinitionCftPackage data)) :
     AdS3MixedFluxMuKDefinitionCftPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Data for the mixed-flux pulsating turning-point relation in the QFT lane. -/
 structure AdS3MixedFluxPulsatingTurningPointCftData where
@@ -548,7 +545,7 @@ structure AdS3MixedFluxPulsatingTurningPointCftData where
   maximalRadius : LengthScale
   turningPointScalingDimension : ScalingDimension
   radialVelocityAtTurningPoint : VelocitySquared
-  maximalRadiusIsTurningPoint : CftClaim
+  maximalRadiusIsTurningPoint : Prop
 
 /-- Mixed-flux pulsating turning-point package in the QFT lane:
 `r0` is maximal radius of oscillatory motion, with turning-point condition
@@ -574,7 +571,7 @@ theorem ads3_mixed_flux_pulsating_turning_point_cft_package
       AssumptionId.cft2dAds3MixedFluxPulsatingTurningPoint
       (AdS3MixedFluxPulsatingTurningPointCftPackage data)) :
     AdS3MixedFluxPulsatingTurningPointCftPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Data for mixed-flux pulsating integral quantization in the QFT lane. -/
 structure AdS3MixedFluxPulsatingIntegralQuantizationCftData where
@@ -583,7 +580,7 @@ structure AdS3MixedFluxPulsatingIntegralQuantizationCftData where
   excitationNumber : ℤ
   maximalRadius : LengthScale
   bohrSommerfeldPeriod : Angle
-  bohrSommerfeldPeriodRepresentsTwoPi : CftClaim
+  bohrSommerfeldPeriodRepresentsTwoPi : Prop
   bohrSommerfeldIntegral : Angle
 
 /-- Mixed-flux pulsating integral-quantization package in the QFT lane:
@@ -607,7 +604,7 @@ theorem ads3_mixed_flux_pulsating_integral_quantization_cft_package
       AssumptionId.cft2dAds3MixedFluxPulsatingIntegralQuantization
       (AdS3MixedFluxPulsatingIntegralQuantizationCftPackage data)) :
     AdS3MixedFluxPulsatingIntegralQuantizationCftPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Data for mixed-flux pulsating Bohr-Sommerfeld quantization in the QFT lane. -/
 structure AdS3MixedFluxPulsatingBohrSommerfeldCftData where
@@ -632,7 +629,7 @@ theorem ads3_mixed_flux_pulsating_bohr_sommerfeld_cft_package
       AssumptionId.cft2dAds3MixedFluxPulsatingBohrSommerfeld
       (AdS3MixedFluxPulsatingBohrSommerfeldCftPackage data)) :
     AdS3MixedFluxPulsatingBohrSommerfeldCftPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Semiclassical circular-pulsating spectrum data in mixed-flux AdS3 backgrounds. -/
 structure AdS3MixedFluxPulsatingSpectrumData where
@@ -663,7 +660,7 @@ theorem ads3_mixed_flux_pulsating_spectrum_package
       AssumptionId.cft2dAds3MixedFluxPulsatingSpectrumShift
       (AdS3MixedFluxPulsatingSpectrumPackage data)) :
     AdS3MixedFluxPulsatingSpectrumPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Data for compositional reconstruction of the mixed-flux small-`mu`
 circular-pulsating spectrum from the `mu`/`k` definition and Bohr-Sommerfeld
@@ -753,18 +750,18 @@ theorem ads3_mixed_flux_pulsating_threshold_cft_package
       AssumptionId.cft2dAds3MixedFluxPulsatingThresholdPole
       (AdS3MixedFluxPulsatingThresholdCftPackage data)) :
     AdS3MixedFluxPulsatingThresholdCftPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- `(NS,NS)/(R,R)` mixed-flux RR-deformation data in the worldsheet-SFT/CFT lane. -/
 structure AdS3MixedFluxSftRrDeformationCftData where
   mu : ScalingDimension
   levelK : ScalingDimension
-  firstOrderRrVertexUsed : CftClaim
-  projectedTwoStringBracketVanishesAtFiniteK : CftClaim
-  secondOrderFieldSetToZero : CftClaim
-  secondOrderCorrectionUsesSiegelResolvent : CftClaim
+  firstOrderRrVertex : SourceClaim
+  projectedTwoStringBracketVanishesAtFiniteK : Prop
+  secondOrderFieldSetToZero : Prop
+  secondOrderCorrectionUsesSiegelResolvent : Prop
   secondOrderEquationCoefficient : ScalingDimension
-  largeKNormalizationMatchingUsed : CftClaim
+  largeKNormalizationMatching : SourceClaim
 
 /-- Worldsheet-SFT RR-deformation package for mixed-flux AdS3 backgrounds:
 `Q_B W^(2) = -(1/2) P^+ [W^(1) ⊗ W^(1)]`, finite-`k` vanishing of projected
@@ -773,12 +770,12 @@ def AdS3MixedFluxSftRrDeformationCftPackage
     (data : AdS3MixedFluxSftRrDeformationCftData) : Prop :=
   data.mu >= 0 /\
   data.levelK > 0 /\
-  data.firstOrderRrVertexUsed /\
+  data.firstOrderRrVertex /\
   data.projectedTwoStringBracketVanishesAtFiniteK /\
   data.secondOrderFieldSetToZero /\
   data.secondOrderCorrectionUsesSiegelResolvent /\
   data.secondOrderEquationCoefficient = (-(1 / 2 : ℝ)) /\
-  data.largeKNormalizationMatchingUsed
+  data.largeKNormalizationMatching
 
 /-- Assumed mixed-flux RR-deformation SFT package in the 2D CFT lane. -/
 theorem ads3_mixed_flux_sft_rr_deformation_cft_package
@@ -787,7 +784,7 @@ theorem ads3_mixed_flux_sft_rr_deformation_cft_package
       AssumptionId.cft2dAds3MixedFluxSftRrDeformation
       (AdS3MixedFluxSftRrDeformationCftPackage data)) :
     AdS3MixedFluxSftRrDeformationCftPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Mass-shift data from RR-deformation four-point amplitudes in mixed-flux AdS3. -/
 structure AdS3MixedFluxMassShiftFromFourPointCftData where
@@ -797,8 +794,8 @@ structure AdS3MixedFluxMassShiftFromFourPointCftData where
   scalingDimensionZero : ScalingDimension
   massSquaredShift : MassSquaredScale
   fourPointAmplitude : ScalingDimension
-  noZeroWeightInWOneBracket : CftClaim
-  noZeroWeightInNestedBracket : CftClaim
+  noZeroWeightInWOneBracket : Prop
+  noZeroWeightInNestedBracket : Prop
 
 /-- RR-deformation mass-shift package:
 `Delta(mu) = Delta(0) - (alpha'/2) delta m^2` and
@@ -822,7 +819,7 @@ theorem ads3_mixed_flux_mass_shift_from_four_point_cft_package
       AssumptionId.cft2dAds3MixedFluxMassShiftFromFourPoint
       (AdS3MixedFluxMassShiftFromFourPointCftPackage data)) :
     AdS3MixedFluxMassShiftFromFourPointCftPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Data for consistency between mixed-flux semiclassical circular-pulsating
 shifts and RR four-point mass-shift relations in the QFT lane. -/
@@ -912,13 +909,13 @@ structure AdS3MixedFluxFiniteKWzwFourPointReductionCftData where
   mu : ScalingDimension
   slBosonicLevel : ScalingDimension
   suBosonicLevel : ScalingDimension
-  usesSlFundamentalPair : CftClaim
-  usesSuFundamentalPair : CftClaim
-  usesSlGenericPair : CftClaim
-  usesSuGenericPair : CftClaim
-  reductionToSlFourPointFunctions : CftClaim
-  reductionToSuFourPointFunctions : CftClaim
-  largeKFiniteNOverKAgreementWithSemiclassical : CftClaim
+  usesSlFundamentalPair : Prop
+  usesSuFundamentalPair : Prop
+  usesSlGenericPair : Prop
+  usesSuGenericPair : Prop
+  reductionToSlFourPointFunctions : Prop
+  reductionToSuFourPointFunctions : Prop
+  largeKFiniteNOverKAgreementWithSemiclassical : Prop
 
 /-- Finite-`k` mixed-flux WZW reduction package in the QFT lane:
 RR-deformation mass-shift data reduced to bosonic
@@ -945,7 +942,7 @@ theorem ads3_mixed_flux_finite_k_wzw_four_point_reduction_cft_package
       AssumptionId.cft2dAds3MixedFluxFiniteKWzwFourPointReduction
       (AdS3MixedFluxFiniteKWzwFourPointReductionCftPackage data)) :
     AdS3MixedFluxFiniteKWzwFourPointReductionCftPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Finite-`k` WZW OPE-constant normalization data in the mixed-flux AdS3 QFT lane. -/
 structure AdS3MixedFluxWzwOpeStructureConstantCftData where
@@ -979,7 +976,7 @@ theorem ads3_mixed_flux_wzw_ope_structure_constant_cft_package
       AssumptionId.cft2dAds3MixedFluxWzwOpeStructureConstants
       (AdS3MixedFluxWzwOpeStructureConstantCftPackage data)) :
     AdS3MixedFluxWzwOpeStructureConstantCftPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Data for the explicit mixed-flux RR-deformation two-string bracket in the QFT lane. -/
 structure AdS3MixedFluxRrTwoStringBracketCftData where
@@ -994,7 +991,7 @@ structure AdS3MixedFluxRrTwoStringBracketCftData where
   suPower : ScalingDimension
   slRelativeSign : ℤ
   suRelativeSign : ℤ
-  projectedZeroWeightVanishesAtFiniteK : CftClaim
+  projectedZeroWeightVanishesAtFiniteK : Prop
 
 /-- Mixed-flux RR-deformation two-string-bracket package in the QFT lane:
 `[W^(1) ⊗ W^(1)]` split into `SL(2)`/`SU(2)` adjoint channels with opposite
@@ -1022,7 +1019,7 @@ theorem ads3_mixed_flux_rr_two_string_bracket_cft_package
       AssumptionId.cft2dAds3MixedFluxRrTwoStringBracketStructure
       (AdS3MixedFluxRrTwoStringBracketCftPackage data)) :
     AdS3MixedFluxRrTwoStringBracketCftPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Data for compositional reconstruction of the mixed-flux RR-deformation SFT
 second-order block from explicit two-string-bracket data in the QFT lane. -/
@@ -1041,11 +1038,11 @@ def AdS3MixedFluxSftRrSecondOrderCompositionalCftPackage
   data.sft.mu = data.bracket.mu /\
   data.sft.projectedTwoStringBracketVanishesAtFiniteK =
     data.bracket.projectedZeroWeightVanishesAtFiniteK /\
-  data.sft.firstOrderRrVertexUsed /\
+  data.sft.firstOrderRrVertex /\
   data.sft.secondOrderFieldSetToZero /\
   data.sft.secondOrderCorrectionUsesSiegelResolvent /\
   data.sft.secondOrderEquationCoefficient = (-(1 / 2 : ℝ)) /\
-  data.sft.largeKNormalizationMatchingUsed
+  data.sft.largeKNormalizationMatching
 
 /-- Reconstruct the mixed-flux RR-deformation SFT package in the QFT lane from
 the compositional second-order bracket block. -/

@@ -10,7 +10,6 @@ namespace PhysicsLogic.Symmetries.SuperPoincare
 open scoped BigOperators
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
 /-- Endomorphisms of a complex representation space. -/
 abbrev Endomorphism (H : Type*) [AddCommGroup H] [Module ℂ H] := Module.End ℂ H
@@ -57,7 +56,7 @@ theorem n_extended_super_poincare_relation
       AssumptionId.symSuperPoincareAlgebra
       (NExtendedSuperPoincareRelation data)) :
     NExtendedSuperPoincareRelation data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Massless supermultiplet state-count relation in terms of `N` and minimal spinor dimension `K`. -/
 def MasslessSupermultipletDimension (N K multipletDim : ℕ) : Prop :=
@@ -70,7 +69,7 @@ theorem massless_supermultiplet_dimension
       AssumptionId.symSuperPoincareMasslessMultipletDimension
       (MasslessSupermultipletDimension N K multipletDim)) :
     MasslessSupermultipletDimension N K multipletDim := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- BPS bound/saturation package for central-charge-extended supersymmetry. -/
 def BpsBoundSaturation (mass centralAbs : MassScale) (preservedSupercharges : ℕ) : Prop :=
@@ -83,7 +82,7 @@ theorem bps_bound_saturation
       AssumptionId.symSuperPoincareBpsBound
       (BpsBoundSaturation mass centralAbs preservedSupercharges)) :
     BpsBoundSaturation mass centralAbs preservedSupercharges := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- 4D `${\cal N}=1` superspace differential-operator data (`Q`, `D`, and translations). -/
 structure N1SuperspaceData (H : Type*) [AddCommGroup H] [Module ℂ H] where
@@ -120,7 +119,7 @@ theorem n1_superspace_algebra
       AssumptionId.symSuperspaceN1Algebra4d
       (N1SuperspaceAlgebra data)) :
     N1SuperspaceAlgebra data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Chiral/anti-chiral superfield constraint package in 4D `${\cal N}=1` superspace. -/
 structure N1ChiralConstraintData (H : Type*) [AddCommGroup H] [Module ℂ H] where
@@ -143,7 +142,7 @@ theorem n1_chiral_constraints
       AssumptionId.symSuperspaceN1ChiralConstraint
       (N1ChiralConstraints data)) :
     N1ChiralConstraints data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Abelian 4D `${\cal N}=1` vector-superfield gauge package. -/
 structure N1VectorGaugeData (H : Type*) [AddCommGroup H] [Module ℂ H] where
@@ -172,7 +171,7 @@ theorem n1_vector_gauge_field_strength_package
       AssumptionId.symSuperspaceN1VectorFieldStrengthGaugeInvariant
       (N1VectorGaugeFieldStrengthPackage data)) :
     N1VectorGaugeFieldStrengthPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Holomorphic one-loop exact beta-function interface for 4D `${\cal N}=1` Wilsonian coupling. -/
 def N1HolomorphicOneLoopBeta
@@ -186,7 +185,7 @@ theorem n1_holomorphic_one_loop_beta
       AssumptionId.qftSusyN1HolomorphicOneLoopBeta
       (N1HolomorphicOneLoopBeta beta)) :
     N1HolomorphicOneLoopBeta beta := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- NSVZ beta-function relation interface for canonically normalized coupling. -/
 def NsvzBetaRelation
@@ -206,7 +205,7 @@ theorem nsvz_beta_relation
       AssumptionId.qftSusyN1NsvzBetaRelation
       (NsvzBetaRelation N sumCasimir anomalousWeight gCanonical lhs)) :
     NsvzBetaRelation N sumCasimir anomalousWeight gCanonical lhs := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- 4D `${\cal N}=2` prepotential package (`K` and `tau_{ij}` from one holomorphic `F`). -/
 structure N2PrepotentialData (r : ℕ) where
@@ -236,7 +235,7 @@ theorem n2_prepotential_constraints
       AssumptionId.qftSusyN2PrepotentialConstraints
       (N2PrepotentialConstraints data)) :
     N2PrepotentialConstraints data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- 3D `${\cal N}=2` Chern-Simons-matter `D`-term elimination interface. -/
 def ThreeDN2SigmaDtermRelation (k sigma source : ScalingDimension) : Prop :=
@@ -249,7 +248,7 @@ theorem three_d_n2_sigma_dterm_relation
       AssumptionId.qftSusy3dN2SigmaDtermRelation
       (ThreeDN2SigmaDtermRelation k sigma source)) :
     ThreeDN2SigmaDtermRelation k sigma source := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- 3D `${\cal N}=3` quartic superpotential relation after integrating out auxiliary adjoint chiral field. -/
 def ThreeDN3QuarticSuperpotential
@@ -263,6 +262,6 @@ theorem three_d_n3_quartic_superpotential
       AssumptionId.qftSusy3dN3QuarticSuperpotential
       (ThreeDN3QuarticSuperpotential k bilinear W)) :
     ThreeDN3QuarticSuperpotential k bilinear W := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.Symmetries.SuperPoincare

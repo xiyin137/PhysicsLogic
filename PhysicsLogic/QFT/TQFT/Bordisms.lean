@@ -4,7 +4,6 @@ import Mathlib.Data.Complex.Basic
 
 namespace PhysicsLogic.QFT.TQFT
 
-set_option linter.unusedVariables false
 
 /- ============= MANIFOLDS ============= -/
 
@@ -20,6 +19,13 @@ structure ManifoldTheory (n : ℕ) where
   emptyManifold : Manifold
   /-- Disjoint union of manifolds M ⊔ N -/
   disjointUnion : Manifold → Manifold → Manifold
+  /-- Disjoint union is associative at the chosen quotient/strictification level. -/
+  disjointUnion_assoc : ∀ M N P,
+    disjointUnion (disjointUnion M N) P = disjointUnion M (disjointUnion N P)
+  /-- Empty manifold is a left unit for disjoint union. -/
+  empty_disjointUnion : ∀ M, disjointUnion emptyManifold M = M
+  /-- Empty manifold is a right unit for disjoint union. -/
+  disjointUnion_empty : ∀ M, disjointUnion M emptyManifold = M
 
 /-- Structure for manifold theory with boundary relation to lower dimension -/
 structure ManifoldTheoryWithBoundary (n : ℕ) where
@@ -69,6 +75,9 @@ structure TQFTBordismTheory (n : ℕ) (mt : ManifoldTheory n) (mt_lower : Manifo
   bordismBoundary : Bordism → mt_lower.Manifold × mt_lower.Manifold
   /-- Disjoint union of bordisms W ⊔ W' -/
   disjointUnion : Bordism → Bordism → Bordism
+  /-- Disjoint union of bordisms is associative at the chosen quotient/strictification level. -/
+  disjointUnion_assoc : ∀ W₁ W₂ W₃,
+    disjointUnion (disjointUnion W₁ W₂) W₃ = disjointUnion W₁ (disjointUnion W₂ W₃)
   /-- Identity bordism (cylinder) M × [0,1]: M → M -/
   identityBordism : mt_lower.Manifold → Bordism
   /-- Identity bordism has correct boundary -/

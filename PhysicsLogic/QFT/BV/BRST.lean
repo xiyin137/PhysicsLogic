@@ -172,10 +172,10 @@ def BRSTExact (s : BRSTOperator GFS) (F : FieldFunctional GFS) : Prop :=
     If F = sG, then sF = s(sG) = 0 by nilpotency. -/
 theorem exact_implies_closed (s : BRSTOperator GFS) (F : FieldFunctional GFS)
     (_h : BRSTExact s F)
-    (h_phys : PhysicsAssumption AssumptionId.brstExactImpliesClosed
+    (h_phys : MathSupportAssumption AssumptionId.brstExactImpliesClosed
       (BRSTClosed s F)) :
     BRSTClosed s F := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- BRST cohomology H(s) = ker(s)/im(s)
 
@@ -253,7 +253,7 @@ theorem gauge_fixed_brst_invariant (gf : GaugeFixedAction GFS) :
       (BRSTClosed gf.s gf.action) →
     BRSTClosed gf.s gf.action := by
   intro h_phys
-  exact h_phys
+  exact h_phys.proof
 
 /-- Difference of gauge-fixed actions with same S_inv is BRST-exact
 
@@ -270,7 +270,7 @@ theorem gauge_fixing_difference_exact (gf₁ gf₂ : GaugeFixedAction GFS)
   ∃ Δ : FieldFunctional GFS,
     (fun φ => gf₂.action.functional φ - gf₁.action.functional φ) =
     (gf₁.s.action Δ).functional := by
-  exact h_phys
+  exact h_phys.proof
 
 /- ============= PHYSICAL STATE SPACE ============= -/
 

@@ -2,12 +2,83 @@
 -- Atiyah-Segal axioms for Topological Quantum Field Theory
 import PhysicsLogic.QFT.TQFT.Bordisms
 import Mathlib.Data.Complex.Basic
+import Mathlib.CategoryTheory.Functor.Basic
+import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
 namespace PhysicsLogic.QFT.TQFT
 
-set_option linter.unusedVariables false
+
+universe u v w x
 
 /- ============= TARGET CATEGORY (FINITE-DIMENSIONAL VECTOR SPACES) ============= -/
+
+/-- Category-backed TQFT core.
+
+The Atiyah-Segal definition is functorial: a TQFT is a functor from a bordism
+category to a target category of state spaces. The historical `TQFTAxioms`
+record below is retained for existing benchmark files, but new interfaces
+should use this Mathlib-category-backed skeleton and add monoidal/symmetric
+structure as that support is hardened. -/
+structure FunctorialTQFTCore (n : ℕ) where
+  BordismObject : Type u
+  bordismCategory : CategoryTheory.Category.{v} BordismObject
+  TargetObject : Type w
+  targetCategory : CategoryTheory.Category.{x} TargetObject
+  stateSpaceFunctor :
+    letI : CategoryTheory.Category BordismObject := bordismCategory
+    letI : CategoryTheory.Category TargetObject := targetCategory
+    CategoryTheory.Functor BordismObject TargetObject
+  notes : String := ""
+
+/-- Symmetric monoidal TQFT core.
+
+This is the preferred Atiyah-Segal-facing interface.  The bordism side and the
+target side are Mathlib categories with symmetric monoidal structure, and the
+state-space assignment is a strong monoidal functor in Mathlib's sense.  The
+older `FunctorialTQFTCore` is useful only for categorical functoriality; it is
+not sufficient to express disjoint union mapping to tensor product. -/
+structure SymmetricMonoidalTQFTCore (n : ℕ) where
+  BordismObject : Type u
+  bordismCategory : CategoryTheory.Category.{v} BordismObject
+  bordismMonoidal :
+    letI : CategoryTheory.Category BordismObject := bordismCategory
+    CategoryTheory.MonoidalCategory BordismObject
+  bordismSymmetric :
+    letI : CategoryTheory.Category BordismObject := bordismCategory
+    letI : CategoryTheory.MonoidalCategory BordismObject := bordismMonoidal
+    CategoryTheory.SymmetricCategory BordismObject
+  TargetObject : Type w
+  targetCategory : CategoryTheory.Category.{x} TargetObject
+  targetMonoidal :
+    letI : CategoryTheory.Category TargetObject := targetCategory
+    CategoryTheory.MonoidalCategory TargetObject
+  targetSymmetric :
+    letI : CategoryTheory.Category TargetObject := targetCategory
+    letI : CategoryTheory.MonoidalCategory TargetObject := targetMonoidal
+    CategoryTheory.SymmetricCategory TargetObject
+  stateSpaceFunctor :
+    letI : CategoryTheory.Category BordismObject := bordismCategory
+    letI : CategoryTheory.Category TargetObject := targetCategory
+    CategoryTheory.Functor BordismObject TargetObject
+  stateSpaceFunctorMonoidal :
+    letI : CategoryTheory.Category BordismObject := bordismCategory
+    letI : CategoryTheory.MonoidalCategory BordismObject := bordismMonoidal
+    letI : CategoryTheory.Category TargetObject := targetCategory
+    letI : CategoryTheory.MonoidalCategory TargetObject := targetMonoidal
+    stateSpaceFunctor.Monoidal
+  /-- Optional source-specific compatibility or finiteness side conditions. -/
+  notes : String := ""
+
+/-- Forget the monoidal structure when only categorical functoriality is needed. -/
+def SymmetricMonoidalTQFTCore.toFunctorialCore {n : ℕ}
+    (Z : SymmetricMonoidalTQFTCore.{u, v, w, x} n) :
+    FunctorialTQFTCore.{u, v, w, x} n where
+  BordismObject := Z.BordismObject
+  bordismCategory := Z.bordismCategory
+  TargetObject := Z.TargetObject
+  targetCategory := Z.targetCategory
+  stateSpaceFunctor := Z.stateSpaceFunctor
+  notes := Z.notes
 
 /-- Structure for target category (finite-dimensional complex vector spaces) -/
 structure TargetCategory where
@@ -111,7 +182,7 @@ structure TQFTAxioms (n : ℕ)
   empty_manifold_unit : vectorSpace mtb.boundaryTheory.emptyManifold = target.groundField
   /-- TQFT Axiom T7: Topological invariance -/
   topological_invariance : ∀ (M N : ClosedManifold' mtb)
-    (h : homeo.Homeomorphic M.val N.val),
+    (_h : homeo.Homeomorphic M.val N.val),
     partitionFunction M = partitionFunction N
   /-- TQFT Axiom T8: Identity bordism maps to identity morphism -/
   identity_axiom : ∀ (M : mtb.boundaryTheory.Manifold),

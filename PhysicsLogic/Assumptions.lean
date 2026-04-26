@@ -1,12 +1,178 @@
 import PhysicsLogic.Units
+import PhysicsLogic.PaperLogic.Support
 
 namespace PhysicsLogic
 
 /-- Explicit, labeled physics assumption.
 
-`PhysicsAssumption id P` carries no extra proof power; it is definitionally `P`.
-Its role is traceability: every non-derived physical premise should have a stable id. -/
-abbrev PhysicsAssumption (_id : String) (P : Prop) : Prop := P
+Unlike the earlier compatibility abbreviation, this is a real proof-carrying
+token.  The proposition still has no extra proof power: a token contains only a
+proof of `P`.  The assumption id nevertheless remains part of the elaborated
+type, so two different assumption labels are no longer definitionally the same
+object after compilation. -/
+structure PhysicsAssumption (_id : String) (P : Prop) : Prop where
+  /-- The proposition justified by this labeled assumption. -/
+  proof : P
+
+namespace PhysicsAssumption
+
+instance {id : String} {P : Prop} : CoeOut (PhysicsAssumption id P) P where
+  coe h := h.proof
+
+@[simp] theorem proof_coe {id : String} {P : Prop}
+    (h : PhysicsAssumption id P) : (h : P) = h.proof :=
+  rfl
+
+/-- Discharge a labeled assumption into the proposition it supports. -/
+theorem discharge {id : String} {P : Prop} (h : PhysicsAssumption id P) : P :=
+  h.proof
+
+end PhysicsAssumption
+
+/-- Explicit, labeled irreducible physics axiom.
+
+This is narrower than `PhysicsAssumption`: it is meant for premises that encode
+physical input or modeling commitments, not missing mathematical lemmas. -/
+structure PhysicsAxiomatization (_id : String) (P : Prop) : Prop where
+  /-- The proposition supplied by the declared physics axiom. -/
+  proof : P
+
+namespace PhysicsAxiomatization
+
+instance {id : String} {P : Prop} : CoeOut (PhysicsAxiomatization id P) P where
+  coe h := h.proof
+
+@[simp] theorem proof_coe {id : String} {P : Prop}
+    (h : PhysicsAxiomatization id P) : (h : P) = h.proof :=
+  rfl
+
+/-- Discharge a physics axiom into the proposition it supports. -/
+theorem discharge {id : String} {P : Prop} (h : PhysicsAxiomatization id P) : P :=
+  h.proof
+
+/-- Legacy compatibility: a narrowed physics axiom can still feed older APIs
+that currently expect a generic `PhysicsAssumption`. -/
+theorem toPhysicsAssumption {id : String} {P : Prop}
+    (h : PhysicsAxiomatization id P) : PhysicsAssumption id P :=
+  ⟨h.proof⟩
+
+end PhysicsAxiomatization
+
+/-- Explicit, labeled imported mathematical support or mathematical debt.
+
+Use this wrapper for theorem-like facts that should eventually be proved or
+imported from the mathematical layer.  Its classification and replacement
+target are tracked in `AssumptionEntry.classification`, keeping the Lean token
+itself proof-carrying while the registry carries audit metadata. -/
+structure MathSupportAssumption (_id : String) (P : Prop) : Prop where
+  /-- The proposition supplied by mathematical support. -/
+  proof : P
+
+namespace MathSupportAssumption
+
+instance {id : String} {P : Prop} : CoeOut (MathSupportAssumption id P) P where
+  coe h := h.proof
+
+@[simp] theorem proof_coe {id : String} {P : Prop}
+    (h : MathSupportAssumption id P) : (h : P) = h.proof :=
+  rfl
+
+/-- Discharge mathematical support into the proposition it supports. -/
+theorem discharge {id : String} {P : Prop} (h : MathSupportAssumption id P) : P :=
+  h.proof
+
+/-- Legacy compatibility: mathematical support can feed older APIs still using
+the generic assumption wrapper while the library is migrated. -/
+theorem toPhysicsAssumption {id : String} {P : Prop}
+    (h : MathSupportAssumption id P) : PhysicsAssumption id P :=
+  ⟨h.proof⟩
+
+end MathSupportAssumption
+
+/-- Proof-carrying source or literature claim.
+
+This is for source-facing packages, especially benchmark/string-theory lanes,
+where a paper, textbook section, or imported physics construction supplies a
+specific technical input.  It replaces bare fields named like `...Used : Prop`:
+the field should be named for the claim itself and carry a support id plus the
+proposition it contributes. -/
+structure SourceClaim where
+  /-- Queryable support/provenance id for this source-level input. -/
+  id : PaperLogic.SupportId
+  /-- The actual physics or mathematical-physics statement supplied. -/
+  statement : Prop
+  /-- Evidence for the statement in the current formalization context. -/
+  evidence : statement
+  /-- Source-like origin classification. -/
+  origin : PaperLogic.SupportOrigin := PaperLogic.SupportOrigin.sourcePremise
+  /-- Optional source locator when the paper/book section is known. -/
+  source : Option PaperLogic.SourceLocator := none
+  /-- Frameworks whose source-facing package uses this input. -/
+  frameworks : List PaperLogic.FrameworkId := []
+  /-- Paradigm commitments touched by this input, if already catalogued. -/
+  paradigms : List PaperLogic.ParadigmId := []
+  /-- Commentary only; not a substitute for the `statement`. -/
+  notes : String := ""
+  /-- Guard against using this as an unclassified free-form assumption bucket. -/
+  origin_source_like :
+      origin = PaperLogic.SupportOrigin.sourcePremise ∨
+      origin = PaperLogic.SupportOrigin.physicsLiterature ∨
+      origin = PaperLogic.SupportOrigin.technicalFramework ∨
+      origin = PaperLogic.SupportOrigin.mathematicalSupport := by
+    simp
+
+namespace SourceClaim
+
+instance : CoeSort SourceClaim Prop where
+  coe claim := claim.statement
+
+/-- Discharge a proof-carrying source claim into its proposition. -/
+theorem discharge (claim : SourceClaim) : claim :=
+  claim.evidence
+
+def toSupportHeader (claim : SourceClaim) (summary : String) :
+    PaperLogic.SupportHeader :=
+  { id := claim.id
+    origin := claim.origin
+    status := PaperLogic.SupportStatus.active
+    source := claim.source
+    frameworks := claim.frameworks
+    paradigms := claim.paradigms
+    summary := summary
+    notes := claim.notes }
+
+end SourceClaim
+
+/-- Alignment relation for the same source/literature input appearing in two
+lanes.  Bridges should use this instead of raw `SourceClaim` equality, because
+the physics requirement is equality of support identity plus logical content,
+not necessarily syntactic equality of all metadata fields. -/
+structure SourceClaimAlignment (left right : SourceClaim) : Prop where
+  support_eq : left.id = right.id
+  statement_iff : left.statement ↔ right.statement
+
+inductive AssumptionKind where
+  | irreduciblePhysicsPremise
+  | importedPhysicsTheorem
+  | importedMathematics
+  | mathematicalDebt
+  | conventionPackage
+  | benchmarkDebt
+deriving DecidableEq, Repr
+
+inductive ProofPriority where
+  | low
+  | medium
+  | high
+  | mustProve
+deriving DecidableEq, Repr
+
+structure AssumptionClassification where
+  kind : AssumptionKind
+  priority : ProofPriority
+  replacementTarget : Option Lean.Name := none
+  rationale : String
+deriving Repr
 
 /- Stable identifiers for project-level physical assumptions.
    Keep these ids stable so grep/CI history stays meaningful. -/
@@ -18,9 +184,6 @@ def holevoBound : String := "qi.holevo_bound"
 def qiArakiLieb : String := "qi.araki_lieb"
 def qiKleinInequality : String := "qi.klein_inequality"
 def qiSeparableDiscordNonzero : String := "qi.separable_discord_nonzero"
-def qiDistillationLessThanFormation : String := "qi.distillation_le_formation"
-def qiLoccMonotone : String := "qi.locc_monotone"
-def qiLoccPreservesSeparability : String := "qi.locc_preserves_separability"
 def qiStrongSubadditivity : String := "qi.strong_subadditivity"
 def qiNoCloning : String := "qi.no_cloning"
 def qiNoDeleting : String := "qi.no_deleting"
@@ -73,7 +236,6 @@ def bvGaugeFixingFermionRecoversBrst : String :=
   "qft.bv.gauge_fixing_fermion_recovers_brst"
 def bvWilsonianMasterEquationPreserved : String :=
   "qft.bv.wilsonian_master_equation_preserved"
-def tqftModularRelation : String := "qft.tqft.modular_relation"
 def tqftZ3ModularAxioms : String := "qft.tqft.z3_modular_axioms"
 def tqftSu24FusionAxioms : String := "qft.tqft.su24_fusion_axioms"
 def tqftSu24RibbonAxioms : String := "qft.tqft.su24_ribbon_axioms"
@@ -107,15 +269,8 @@ def spatialRotationPreservesMetric : String := "spacetime.spatial_rotation_prese
 def metricPerturbationWellFormed : String := "gr.metric_perturbation_well_formed"
 def reissnerNordstromMetricWellFormed : String := "gr.reissner_nordstrom_metric_well_formed"
 def flrwMetricWellFormed : String := "gr.flrw_metric_well_formed"
-def lorentzComposePreservesMetric : String := "sym.lorentz.compose_preserves_metric"
 def lorentzInversePreservesMetric : String := "sym.lorentz.inverse_preserves_metric"
-def lorentzGroupMulAssoc : String := "sym.lorentz.group.mul_assoc"
-def lorentzGroupOneMul : String := "sym.lorentz.group.one_mul"
-def lorentzGroupMulOne : String := "sym.lorentz.group.mul_one"
 def lorentzGroupInvMulCancel : String := "sym.lorentz.group.inv_mul_cancel"
-def poincareGroupMulAssoc : String := "sym.poincare.group.mul_assoc"
-def poincareGroupOneMul : String := "sym.poincare.group.one_mul"
-def poincareGroupMulOne : String := "sym.poincare.group.mul_one"
 def poincareGroupInvMulCancel : String := "sym.poincare.group.inv_mul_cancel"
 def symSpinorCliffordAlgebraRelation : String := "sym.spinor.clifford_algebra_relation"
 def symSpinorEvenCliffordFockRelation : String := "sym.spinor.even_clifford_fock_relation"
@@ -275,7 +430,6 @@ def grSupergravityN2GaugedScalarPotential : String :=
   "gr.supergravity.n2.gauged_scalar_potential"
 def grSupergravityN1GaugeAndPotentialPackage : String :=
   "gr.supergravity.n1.gauge_and_potential_package"
-def lszKleinGordonOperatorExists : String := "qft.smatrix.lsz.klein_gordon_operator_exists"
 def lszReductionFormula : String := "qft.smatrix.lsz.reduction_formula"
 def haagRuelleEqualsLsz : String := "qft.smatrix.haag_ruelle_equals_lsz"
 def wightmanPctTheorem : String := "qft.wightman.pct_theorem"
@@ -811,6 +965,198 @@ structure AssumptionEntry where
   id : String
   description : String
 
+def AssumptionEntry.supportId (entry : AssumptionEntry) : PaperLogic.SupportId :=
+  PaperLogic.mkSupportId entry.id
+
+structure AssumptionRegistryEntry where
+  entry : AssumptionEntry
+  origin : PaperLogic.SupportOrigin := PaperLogic.SupportOrigin.technicalFramework
+  status : PaperLogic.SupportStatus := PaperLogic.SupportStatus.active
+  source : Option PaperLogic.SourceLocator := none
+  frameworks : List PaperLogic.FrameworkId := []
+  paradigms : List PaperLogic.ParadigmId := []
+  notes : String := ""
+
+def AssumptionRegistryEntry.toSupportHeader
+    (entry : AssumptionRegistryEntry) : PaperLogic.SupportHeader :=
+  { id := entry.entry.supportId
+    origin := entry.origin
+    status := entry.status
+    source := entry.source
+    frameworks := entry.frameworks
+    paradigms := entry.paradigms
+    summary := entry.entry.description
+    notes := entry.notes }
+
+def AssumptionEntry.toRegistryEntry
+    (entry : AssumptionEntry) : AssumptionRegistryEntry :=
+  { entry := entry }
+
+def AssumptionEntry.classification (entry : AssumptionEntry) :
+    AssumptionClassification :=
+  if entry.id = AssumptionId.bianchiImpliesConservation then
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.GeneralRelativity.stress_energy_conservation_from_efe
+      rationale :=
+        "The contracted Bianchi identity and the resulting conservation law are differential-geometric mathematics; they should be imported or proved from the curvature/connection layer, not treated as a physics postulate." }
+  else if entry.id = AssumptionId.lorentzGroupInvMulCancel then
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.mustProve
+      replacementTarget := some `PhysicsLogic.Symmetries.lorentzGroup
+      rationale :=
+        "Group laws and inverse-cancellation are mathematics and should be proved from the concrete group construction or imported from Mathlib." }
+  else if entry.id = AssumptionId.poincareGroupInvMulCancel then
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.mustProve
+      replacementTarget := some `PhysicsLogic.Symmetries.poincareGroup
+      rationale :=
+        "Group laws and inverse-cancellation are mathematics and should be proved from the concrete group construction or imported from Mathlib." }
+  else if entry.id = AssumptionId.lorentzBoostPreservesMetric then
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.SpaceTime.lorentzBoost
+      rationale :=
+        "Metric-preservation of explicit Lorentz transformations is linear algebra, not an irreducible physics postulate." }
+  else if entry.id = AssumptionId.spatialRotationPreservesMetric then
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.SpaceTime.spatialRotation
+      rationale :=
+        "Metric-preservation of explicit Lorentz transformations is linear algebra, not an irreducible physics postulate." }
+  else if entry.id = AssumptionId.lorentzInversePreservesMetric then
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.Symmetries.lorentzInverse
+      rationale :=
+        "Metric-preservation of explicit Lorentz transformations is linear algebra, not an irreducible physics postulate." }
+  else if entry.id = AssumptionId.conformalPreservesNull then
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.SpaceTime.conformal_preserves_null
+      rationale :=
+        "Causal preservation under positive conformal rescaling is quadratic-form algebra once the metric relation is stated." }
+  else if entry.id = AssumptionId.conformalPreservesCausalStructure then
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.SpaceTime.conformal_preserves_causal_structure
+      rationale :=
+        "Causal preservation under positive conformal rescaling is quadratic-form algebra once the metric relation is stated." }
+  else if entry.id = AssumptionId.symSpinorCliffordAlgebraRelation then
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.Symmetries.clifford_algebra_relation_from_coordinate_presentation
+      rationale :=
+        "These Clifford, Fock, and chirality identities are representation-theoretic mathematics and should be derived from the Mathlib CliffordAlgebra bridge or imported as mathematical support." }
+  else if entry.id = AssumptionId.symSpinorEvenCliffordFockRelation then
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.Symmetries.even_clifford_fock_relation
+      rationale :=
+        "These Clifford, Fock, and chirality identities are representation-theoretic mathematics and should be derived from the Mathlib CliffordAlgebra bridge or imported as mathematical support." }
+  else if entry.id = AssumptionId.symSpinorChiralityEigenspaceDimensions then
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.Symmetries.chirality_eigenspace_dimensions
+      rationale :=
+        "These Clifford, Fock, and chirality identities are representation-theoretic mathematics and should be derived from the Mathlib CliffordAlgebra bridge or imported as mathematical support." }
+  else if entry.id = AssumptionId.quantumPureToDensityAxioms then
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.Quantum.pureToDensity
+      rationale :=
+        "These are operator-algebra proof obligations for concrete quantum constructions, not independent physical premises." }
+  else if entry.id = AssumptionId.quantumExpectationReal then
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.Quantum.expectation_real
+      rationale :=
+        "These are operator-algebra proof obligations for concrete quantum constructions, not independent physical premises." }
+  else if entry.id = AssumptionId.quantumPauliDirectionObservable then
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.Quantum.pauli_direction
+      rationale :=
+        "These are operator-algebra proof obligations for concrete quantum constructions, not independent physical premises." }
+  else if entry.id = AssumptionId.qiNoCloning then
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.mustProve
+      replacementTarget := some `PhysicsLogic.QuantumInformation.no_universal_cloner_from_cross_terms
+      rationale :=
+        "No-cloning is a mathematical consequence of linearity and tensor-product cross terms. The library now proves the core superposition obstruction; the remaining assumption is legacy compatibility debt." }
+  else if entry.id = AssumptionId.qiKleinInequality then
+    { kind := AssumptionKind.importedMathematics
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.QuantumInformation.klein_inequality
+      rationale :=
+        "These are mathematical theorems of quantum information theory; they may be imported temporarily but should not be classified as physics axioms." }
+  else if entry.id = AssumptionId.qiArakiLieb then
+    { kind := AssumptionKind.importedMathematics
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.QuantumInformation.araki_lieb
+      rationale :=
+        "These are mathematical theorems of quantum information theory; they may be imported temporarily but should not be classified as physics axioms." }
+  else if entry.id = AssumptionId.qiStrongSubadditivity then
+    { kind := AssumptionKind.importedMathematics
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.QuantumInformation.strong_subadditivity
+      rationale :=
+        "These are mathematical theorems of quantum information theory; they may be imported temporarily but should not be classified as physics axioms." }
+  else if entry.id = AssumptionId.brstExactImpliesClosed then
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.QFT.BV.exact_implies_closed
+      rationale :=
+        "Nilpotence and grading identities in the BV complex should be derived from the BV operator definitions." }
+  else if entry.id = AssumptionId.bvDifferentialNilpotent then
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.QFT.BV.bv_differential_nilpotent
+      rationale :=
+        "Nilpotence and grading identities in the BV complex should be derived from the BV operator definitions." }
+  else if entry.id = AssumptionId.bvDifferentialNZero then
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.QFT.BV.bvDifferentialN_zero
+      rationale :=
+        "Nilpotence and grading identities in the BV complex should be derived from the BV operator definitions." }
+  else if entry.id = AssumptionId.lszReductionFormula ∨
+          entry.id = AssumptionId.haagRuelleEqualsLsz ∨
+          entry.id = AssumptionId.wightmanPctTheorem ∨
+          entry.id = AssumptionId.wightmanSpinStatistics ∨
+          entry.id = AssumptionId.wightmanHaagTheorem ∨
+          entry.id = AssumptionId.wightmanReehSchlieder then
+    { kind := AssumptionKind.importedPhysicsTheorem
+      priority := ProofPriority.medium
+      replacementTarget := none
+      rationale :=
+        "These are deep physics/mathematical-physics theorems that may remain imported while the framework matures." }
+  else
+    { kind := AssumptionKind.irreduciblePhysicsPremise
+      priority := ProofPriority.medium
+      replacementTarget := none
+      rationale :=
+        "Default classification pending audit; this should be refined before using the assumption in a hardened theorem." }
+
+def AssumptionEntry.isMathematicalDebt (entry : AssumptionEntry) : Prop :=
+  entry.classification.kind = AssumptionKind.mathematicalDebt
+
+def AssumptionEntry.isMathematicalSupport (entry : AssumptionEntry) : Prop :=
+  entry.classification.kind = AssumptionKind.mathematicalDebt ∨
+    entry.classification.kind = AssumptionKind.importedMathematics
+
+def AssumptionEntry.mustBeProved (entry : AssumptionEntry) : Prop :=
+  entry.classification.priority = ProofPriority.mustProve
+
+def mathematicalDebtAssumptions (registry : List AssumptionEntry) : List AssumptionEntry :=
+  registry.filter fun entry =>
+    entry.classification.kind == AssumptionKind.mathematicalDebt
+
+def mathematicalSupportAssumptions (registry : List AssumptionEntry) : List AssumptionEntry :=
+  registry.filter fun entry =>
+    entry.classification.kind == AssumptionKind.mathematicalDebt ||
+      entry.classification.kind == AssumptionKind.importedMathematics
+
 /-- Central registry for tracked physical assumptions used in non-Papers modules. -/
 def assumptionRegistry : List AssumptionEntry :=
   [ ⟨AssumptionId.bianchiImpliesConservation,
@@ -825,12 +1171,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "Klein inequality equality condition for relative entropy is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.qiSeparableDiscordNonzero,
       "Existence of separable states with nonzero quantum discord is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.qiDistillationLessThanFormation,
-      "Distillable entanglement is bounded above by entanglement of formation in this abstraction layer."⟩
-  , ⟨AssumptionId.qiLoccMonotone,
-      "LOCC monotonicity of entanglement of formation is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.qiLoccPreservesSeparability,
-      "LOCC operations preserve separability in this abstraction layer."⟩
   , ⟨AssumptionId.qiStrongSubadditivity,
       "Strong subadditivity inequality is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.qiNoCloning,
@@ -897,8 +1237,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "Recovery of a BRST gauge-fixed action from BV gauge-fixing-fermion data is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.bvWilsonianMasterEquationPreserved,
       "Preservation of the BV quantum master equation along Wilsonian coarse-graining is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.tqftModularRelation,
-      "The modular relation connecting S and T matrices is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.tqftZ3ModularAxioms,
       "Coherence and modularity proof obligations for the explicit Z3 modular-category instance are assumed in this abstraction layer."⟩
   , ⟨AssumptionId.tqftSu24FusionAxioms,
@@ -945,24 +1283,10 @@ def assumptionRegistry : List AssumptionEntry :=
       "Reissner-Nordstrom metric data is treated as a valid Lorentzian metric package in this abstraction layer."⟩
   , ⟨AssumptionId.flrwMetricWellFormed,
       "FLRW metric data is treated as a valid Lorentzian metric package in this abstraction layer."⟩
-  , ⟨AssumptionId.lorentzComposePreservesMetric,
-      "Composition of Lorentz transformations preserves the Minkowski inner product."⟩
   , ⟨AssumptionId.lorentzInversePreservesMetric,
       "The explicit Lorentz inverse construction preserves the Minkowski inner product."⟩
-  , ⟨AssumptionId.lorentzGroupMulAssoc,
-      "Lorentz multiplication is associative in the chosen abstraction."⟩
-  , ⟨AssumptionId.lorentzGroupOneMul,
-      "Lorentz identity is a left unit in the chosen abstraction."⟩
-  , ⟨AssumptionId.lorentzGroupMulOne,
-      "Lorentz identity is a right unit in the chosen abstraction."⟩
   , ⟨AssumptionId.lorentzGroupInvMulCancel,
       "Lorentz inverse is a left inverse in the chosen abstraction."⟩
-  , ⟨AssumptionId.poincareGroupMulAssoc,
-      "Poincare multiplication is associative in the chosen abstraction."⟩
-  , ⟨AssumptionId.poincareGroupOneMul,
-      "Poincare identity is a left unit in the chosen abstraction."⟩
-  , ⟨AssumptionId.poincareGroupMulOne,
-      "Poincare identity is a right unit in the chosen abstraction."⟩
   , ⟨AssumptionId.poincareGroupInvMulCancel,
       "Poincare inverse is a left inverse in the chosen abstraction."⟩
   , ⟨AssumptionId.symSpinorCliffordAlgebraRelation,
@@ -1185,8 +1509,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "The 4D N=2 gauged-supergravity scalar-potential decomposition interface is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.grSupergravityN1GaugeAndPotentialPackage,
       "The 4D N=1 supergravity scalar-potential decomposition and gauge-kinetic shift package is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.lszKleinGordonOperatorExists,
-      "A suitable Klein-Gordon operator action is available in the abstract LSZ functional setting."⟩
   , ⟨AssumptionId.lszReductionFormula,
       "The LSZ reduction identity for amplitudes is assumed in the current abstraction layer."⟩
   , ⟨AssumptionId.haagRuelleEqualsLsz,

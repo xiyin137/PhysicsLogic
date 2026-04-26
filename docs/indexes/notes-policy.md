@@ -1,0 +1,39 @@
+# Notes Field Policy
+
+`notes : String := ""` is allowed only as commentary.  It must not carry the
+physics semantics of a reusable library object.
+
+## Allowed Uses
+
+- Audit history and migration comments on registry or metadata records.
+- Human-readable source comments when typed source identifiers already exist.
+- Transitional warnings that point to a typed field, support id, theorem, or
+  benchmark obligation in the same record.
+
+## Disallowed Uses
+
+- Encoding whether a construction is valid, derived, canonical, anomalous, or
+  source-supported only in prose.
+- Replacing a `Prop` law, equality, support record, `ParadigmId`,
+  `FrameworkId`, `SupportId`, or `LeanAnchor`.
+- Distinguishing trivial validation examples from canonical physics examples
+  only by a sentence in a string.
+
+## Migration Rule
+
+When touching a physics-facing structure with a `notes` field, check whether
+the note is carrying queryable semantics.  If so, add typed fields first:
+
+- source/provenance semantics -> `SupportId`, paper id, section id, or
+  `LeanAnchor`;
+- source/literature input packages -> `SourceClaim`, with a support id and an
+  explicit proposition;
+- paradigm/technical context -> `ParadigmId`, `FrameworkId`, or bridge data;
+- validation scope -> a small Lean enum or audit structure;
+- unresolved physics -> explicit `Prop` field or classified assumption token.
+
+After typed data exists, the note may remain only as explanatory text.
+
+Current audit count: 137 default `notes : String := ""` fields under
+`PhysicsLogic/` on 2026-04-26.  This is migration debt, not a license to put
+new semantics in strings.

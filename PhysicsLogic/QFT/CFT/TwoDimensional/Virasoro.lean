@@ -9,7 +9,6 @@ namespace PhysicsLogic.QFT.CFT.TwoDimensional
 
 open CFT PhysicsLogic.QFT.PathIntegral
 
-set_option linter.unusedVariables false
 
 /- ============= COMPLEX COORDINATES ============= -/
 
@@ -90,7 +89,7 @@ theorem virasoro_from_stress_tensor_ope
       AssumptionId.cft2dStressTensorOPEDefinesVirasoro
       (VirasoroFromStressTensorOPE (H := H) centralCharge L)) :
     VirasoroFromStressTensorOPE (H := H) centralCharge L := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Cylinder energy/momentum Casimir shifts from the exponential map:
 `H = L₀ + L̄₀ - (c+c̄)/24`, `P = L₀ - L̄₀ - (c-c̄)/24`. -/
@@ -153,7 +152,7 @@ theorem weyl_anomaly_polyakov_functional
       AssumptionId.cft2dWeylAnomalyPolyakovFunctional
       (WeylAnomalyFunctionalPackage data)) :
     WeylAnomalyFunctionalPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Truncated Zamolodchikov-style recurrence interface for Virasoro blocks:
 global block plus residue contributions from shifted internal channels. -/
@@ -185,7 +184,7 @@ theorem virasoro_block_recurrence_validity
       AssumptionId.cft2dZamolodchikovRecurrenceValidity
       (VirasoroBlockRecurrencePackage data)) :
     VirasoroBlockRecurrencePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Crossing/associativity interface for sphere four-point conformal-block
 decompositions (equality of distinct OPE-channel reconstructions). -/
@@ -206,7 +205,7 @@ theorem crossing_associativity
       AssumptionId.cft2dCrossingAssociativity
       (CrossingAssociativity sChannelValue tChannelValue)) :
     CrossingAssociativity sChannelValue tChannelValue := by
-  exact h_phys
+  exact h_phys.proof
 
 /- ============= VIRASORO ALGEBRA ============= -/
 

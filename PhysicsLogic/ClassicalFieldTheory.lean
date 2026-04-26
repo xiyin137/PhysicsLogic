@@ -7,4 +7,5 @@ import PhysicsLogic.ClassicalFieldTheory.EnergyMomentum
 import PhysicsLogic.ClassicalFieldTheory.Scalar
 import PhysicsLogic.ClassicalFieldTheory.Electromagnetic
 import PhysicsLogic.ClassicalFieldTheory.YangMills
+import PhysicsLogic.ClassicalFieldTheory.GaugeTheory
 import PhysicsLogic.ClassicalFieldTheory.Solitons

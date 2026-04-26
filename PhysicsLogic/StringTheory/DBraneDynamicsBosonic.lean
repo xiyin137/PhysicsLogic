@@ -7,9 +7,7 @@ import Mathlib.Data.Real.Sqrt
 namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
-abbrev DbraneBosonicClaim := Prop
 
 /-- Open+closed perturbative bosonic-string data in the presence of D-brane boundaries. -/
 structure OpenClosedBosonicPerturbationData where
@@ -17,14 +15,14 @@ structure OpenClosedBosonicPerturbationData where
   openStringNormalizationKo : ScalingDimension
   representativeAmplitude : ComplexAmplitude
   representativeReducedAmplitude : ComplexAmplitude
-  moduliIntegralAmplitudeFunctionalComplex : DbraneBosonicClaim
-  openClosedAmplitudeHasGenusBoundaryExpansion : DbraneBosonicClaim
-  moduliDimensionRuleApplied : DbraneBosonicClaim
-  boundaryOrientationConventionFixed : DbraneBosonicClaim
-  bpzStripConjugationDefined : DbraneBosonicClaim
-  openPlumbingFixtureMapUsed : DbraneBosonicClaim
-  openChannelFactorizationPoleMatching : DbraneBosonicClaim
-  momentumDeltaFactorSeparated : DbraneBosonicClaim
+  moduliIntegralAmplitudeFunctionalComplex : Prop
+  openClosedAmplitudeHasGenusBoundaryExpansion : Prop
+  moduliDimensionRuleApplied : Prop
+  boundaryOrientationConventionFixed : Prop
+  bpzStripConjugationDefined : Prop
+  openPlumbingFixtureMap : SourceClaim
+  openChannelFactorizationPoleMatching : Prop
+  momentumDeltaFactorSeparated : Prop
 
 /-- Section 13.1 package:
 open+closed amplitudes as moduli-space integrals with boundary orientation,
@@ -38,7 +36,7 @@ def OpenClosedBosonicPerturbationPackage
   data.moduliDimensionRuleApplied /\
   data.boundaryOrientationConventionFixed /\
   data.bpzStripConjugationDefined /\
-  data.openPlumbingFixtureMapUsed /\
+  data.openPlumbingFixtureMap /\
   data.openChannelFactorizationPoleMatching /\
   data.momentumDeltaFactorSeparated
 
@@ -49,17 +47,17 @@ theorem open_closed_bosonic_perturbation_package
       AssumptionId.stringDbraneDynamicsBosonicOpenClosedPerturbation
       (OpenClosedBosonicPerturbationPackage data)) :
     OpenClosedBosonicPerturbationPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Disc-level open-string tachyon amplitude data on a D-brane. -/
 structure DiscOpenTachyonAmplitudeData where
   alphaPrime : StringSlope
   openCoupling : DimensionlessCoupling
   reducedThreeTachyonAmplitude : ScalingDimension
-  discGhostMatterNormalizationFixed : DbraneBosonicClaim
-  tachyonCubicEffectiveInteractionMatchesThreePoint : DbraneBosonicClaim
-  fourTachyonVenezianoChannelDecomposition : DbraneBosonicClaim
-  tachyonCondensationInterpretationRetained : DbraneBosonicClaim
+  discGhostMatterNormalizationFixed : Prop
+  tachyonCubicEffectiveInteractionMatchesThreePoint : Prop
+  fourTachyonVenezianoChannelDecomposition : Prop
+  tachyonCondensationInterpretationRetained : Prop
 
 /-- Section 13.2 disc-amplitude package:
 3-point tachyon coupling and 4-point Veneziano channel structure on the disc. -/
@@ -78,27 +76,27 @@ theorem disc_open_tachyon_amplitude_package
       AssumptionId.stringDbraneDynamicsBosonicDiscTachyonAmplitudes
       (DiscOpenTachyonAmplitudePackage data)) :
     DiscOpenTachyonAmplitudePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Chan-Paton and gauge-structure data from disc amplitudes. -/
 structure DiscChanPatonGaugeData where
   stackSize : Nat
-  chanPatonFactorizationUsed : DbraneBosonicClaim
-  threeTachyonAmplitudeHasTraceOrdering : DbraneBosonicClaim
-  gaugeBosonTwoTachyonAmplitudeCommutatorStructure : DbraneBosonicClaim
-  nonAbelianCovariantDerivativeInEffectiveAction : DbraneBosonicClaim
-  adjointTachyonRepresentationUsed : DbraneBosonicClaim
+  chanPatonFactorization : SourceClaim
+  threeTachyonAmplitudeHasTraceOrdering : Prop
+  gaugeBosonTwoTachyonAmplitudeCommutatorStructure : Prop
+  nonAbelianCovariantDerivativeInEffectiveAction : Prop
+  adjointTachyonRepresentation : SourceClaim
 
 /-- Section 13.2 Chan-Paton package:
 disc amplitudes on coincident D-branes produce nonabelian trace/commutator
 structures and adjoint tachyon couplings. -/
 def DiscChanPatonGaugePackage (data : DiscChanPatonGaugeData) : Prop :=
   data.stackSize > 0 /\
-  data.chanPatonFactorizationUsed /\
+  data.chanPatonFactorization /\
   data.threeTachyonAmplitudeHasTraceOrdering /\
   data.gaugeBosonTwoTachyonAmplitudeCommutatorStructure /\
   data.nonAbelianCovariantDerivativeInEffectiveAction /\
-  data.adjointTachyonRepresentationUsed
+  data.adjointTachyonRepresentation
 
 /-- Assumed Section 13.2 Chan-Paton/gauge package. -/
 theorem disc_chan_paton_gauge_package
@@ -107,16 +105,16 @@ theorem disc_chan_paton_gauge_package
       AssumptionId.stringDbraneDynamicsBosonicDiscChanPatonGaugeStructure
       (DiscChanPatonGaugePackage data)) :
     DiscChanPatonGaugePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Cylinder-amplitude data for bosonic D-brane dynamics. -/
 structure CylinderBosonicDbraneAmplitudeData where
-  cylinderOpenTraceRepresentation : DbraneBosonicClaim
-  cylinderClosedBoundaryStateRepresentation : DbraneBosonicClaim
-  openClosedChannelModularCrossingUsed : DbraneBosonicClaim
-  twoBoundaryInteractionPotentialInterpretation : DbraneBosonicClaim
-  tachyonExchangeIrDivergenceIdentified : DbraneBosonicClaim
-  masslessClosedExchangeTermExtracted : DbraneBosonicClaim
+  cylinderOpenTraceRepresentation : Prop
+  cylinderClosedBoundaryStateRepresentation : Prop
+  openClosedChannelModularCrossing : SourceClaim
+  twoBoundaryInteractionPotentialInterpretation : Prop
+  tachyonExchangeIrDivergenceIdentified : Prop
+  masslessClosedExchangeTermExtracted : Prop
   masslessClosedExchangeMultiplicity : Nat
 
 /-- Section 13.3 package:
@@ -126,7 +124,7 @@ def CylinderBosonicDbraneAmplitudePackage
     (data : CylinderBosonicDbraneAmplitudeData) : Prop :=
   data.cylinderOpenTraceRepresentation /\
   data.cylinderClosedBoundaryStateRepresentation /\
-  data.openClosedChannelModularCrossingUsed /\
+  data.openClosedChannelModularCrossing /\
   data.twoBoundaryInteractionPotentialInterpretation /\
   data.tachyonExchangeIrDivergenceIdentified /\
   data.masslessClosedExchangeTermExtracted /\
@@ -139,18 +137,18 @@ theorem cylinder_bosonic_dbrane_amplitude_package
       AssumptionId.stringDbraneDynamicsBosonicCylinderOpenClosedDuality
       (CylinderBosonicDbraneAmplitudePackage data)) :
     CylinderBosonicDbraneAmplitudePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Nambu-Goto and tension-matching data for bosonic D-branes. -/
 structure DbraneNambuGotoTensionData where
   alphaPrime : StringSlope
   openCoupling : DimensionlessCoupling
   braneTension : TensionScale
-  worldvolumeReparameterizationGaugeRedundancy : DbraneBosonicClaim
-  inducedMetricFromEmbeddingFields : DbraneBosonicClaim
-  staticGaugeExpansionToQuarticDerivativeOrder : DbraneBosonicClaim
-  masslessNgBosonsMatchedToOpenStringModes : DbraneBosonicClaim
-  tensionMatchedFromLowEnergyDiscAmplitude : DbraneBosonicClaim
+  worldvolumeReparameterizationGaugeRedundancy : Prop
+  inducedMetricFromEmbeddingFields : Prop
+  staticGaugeExpansionToQuarticDerivativeOrder : Prop
+  masslessNgBosonsMatchedToOpenStringModes : Prop
+  tensionMatchedFromLowEnergyDiscAmplitude : Prop
 
 /-- Section 13.4 package:
 Nambu-Goto worldvolume dynamics and low-energy matching of D-brane tension to
@@ -174,7 +172,7 @@ theorem dbrane_nambu_goto_tension_package
       AssumptionId.stringDbraneDynamicsBosonicNambuGotoTensionMatching
       (DbraneNambuGotoTensionPackage data)) :
     DbraneNambuGotoTensionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Dilaton and T-duality data for bosonic D-brane effective actions. -/
 structure DbraneDilatonTDualityData where
@@ -183,10 +181,10 @@ structure DbraneDilatonTDualityData where
   dualRadius : LengthScale
   stringCoupling : DimensionlessCoupling
   dualStringCoupling : DimensionlessCoupling
-  dilatonExponentialPrefactorInAction : DbraneBosonicClaim
-  leftRightReflectionInDualCoordinate : DbraneBosonicClaim
-  tensionDimensionalReductionRelationUsed : DbraneBosonicClaim
-  energyDensityMatchUnderTDuality : DbraneBosonicClaim
+  dilatonExponentialPrefactorInAction : Prop
+  leftRightReflectionInDualCoordinate : Prop
+  tensionDimensionalReductionRelation : SourceClaim
+  energyDensityMatchUnderTDuality : Prop
 
 /-- Section 13.4.1 package:
 dilaton prefactor and T-duality relations for radius/coupling and tension
@@ -198,7 +196,7 @@ def DbraneDilatonTDualityPackage (data : DbraneDilatonTDualityData) : Prop :=
   data.dualStringCoupling = Real.sqrt data.alphaPrime / data.compactRadius * data.stringCoupling /\
   data.dilatonExponentialPrefactorInAction /\
   data.leftRightReflectionInDualCoordinate /\
-  data.tensionDimensionalReductionRelationUsed /\
+  data.tensionDimensionalReductionRelation /\
   data.energyDensityMatchUnderTDuality
 
 /-- Assumed Section 13.4.1 dilaton/T-duality package. -/
@@ -208,16 +206,16 @@ theorem dbrane_dilaton_t_duality_package
       AssumptionId.stringDbraneDynamicsBosonicDilatonTDualityRelations
       (DbraneDilatonTDualityPackage data)) :
     DbraneDilatonTDualityPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Gauge-field and Born-Infeld data for bosonic D-branes. -/
 structure DbraneBornInfeldGaugeData where
-  worldsheetBoundaryCouplingIncludesBandA : DbraneBosonicClaim
-  bFieldGaugeVariationCompensatedByWorldvolumeGaugeShift : DbraneBosonicClaim
-  gaugeInvariantCombinationBplusTwoPiAlphaPrimeF : DbraneBosonicClaim
-  tDualityDerivationOfFieldStrengthDependence : DbraneBosonicClaim
-  bornInfeldSqrtDetStructureForSlowlyVaryingFields : DbraneBosonicClaim
-  dbiActionIncludesDilatonAndPullbackBField : DbraneBosonicClaim
+  worldsheetBoundaryCouplingIncludesBandA : Prop
+  bFieldGaugeVariationCompensatedByWorldvolumeGaugeShift : Prop
+  gaugeInvariantCombinationBplusTwoPiAlphaPrimeF : Prop
+  tDualityDerivationOfFieldStrengthDependence : Prop
+  bornInfeldSqrtDetStructureForSlowlyVaryingFields : Prop
+  dbiActionIncludesDilatonAndPullbackBField : Prop
 
 /-- Section 13.4.2 package:
 gauge invariance and T-duality determine the DBI dependence on
@@ -237,19 +235,19 @@ theorem dbrane_born_infeld_gauge_package
       AssumptionId.stringDbraneDynamicsBosonicBornInfeldGaugeInvariance
       (DbraneBornInfeldGaugePackage data)) :
     DbraneBornInfeldGaugePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Graviton/dilaton-exchange data for separated parallel bosonic D-branes. -/
 structure DbraneGravitonDilatonExchangeData where
   alphaPrime : StringSlope
   kappa : CouplingScale
   braneTension : TensionScale
-  einsteinFrameRescalingUsed : DbraneBosonicClaim
-  linearizedBraneCouplingsExtracted : DbraneBosonicClaim
-  deDonderGaugeFixingUsed : DbraneBosonicClaim
-  gravitonAndDilatonPropagatorsUsed : DbraneBosonicClaim
-  masslessExchangeMatchesCylinderConstantTerm : DbraneBosonicClaim
-  kappaTensionNormalizationConsistencyChecked : DbraneBosonicClaim
+  einsteinFrameRescaling : SourceClaim
+  linearizedBraneCouplingsExtracted : Prop
+  deDonderGaugeFixing : SourceClaim
+  gravitonAndDilatonPropagators : SourceClaim
+  masslessExchangeMatchesCylinderConstantTerm : Prop
+  kappaTensionNormalizationConsistencyChecked : Prop
 
 /-- Section 13.5 package:
 effective-theory graviton/dilaton exchange between D-branes matches the
@@ -260,10 +258,10 @@ def DbraneGravitonDilatonExchangePackage
   data.alphaPrime > 0 /\
   data.kappa ≠ 0 /\
   data.braneTension > 0 /\
-  data.einsteinFrameRescalingUsed /\
+  data.einsteinFrameRescaling /\
   data.linearizedBraneCouplingsExtracted /\
-  data.deDonderGaugeFixingUsed /\
-  data.gravitonAndDilatonPropagatorsUsed /\
+  data.deDonderGaugeFixing /\
+  data.gravitonAndDilatonPropagators /\
   data.masslessExchangeMatchesCylinderConstantTerm /\
   data.kappaTensionNormalizationConsistencyChecked
 
@@ -274,18 +272,18 @@ theorem dbrane_graviton_dilaton_exchange_package
       AssumptionId.stringDbraneDynamicsBosonicGravitonDilatonExchange
       (DbraneGravitonDilatonExchangePackage data)) :
     DbraneGravitonDilatonExchangePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- `c=1` ZZ-brane and rolling-tachyon data. -/
 structure COneZzRollingTachyonData where
   alphaPrime : StringSlope
   stringCoupling : DimensionlessCoupling
   zzBraneMass : InvariantMass
-  zzBoundaryStateFromCylinderCrossing : DbraneBosonicClaim
-  zzOpenSpectrumContainsTachyon : DbraneBosonicClaim
-  zzMassMatchesMqmFermionThreshold : DbraneBosonicClaim
-  rollingTachyonBoundaryDeformationExactlyMarginal : DbraneBosonicClaim
-  rollingTachyonEnergyExpansionControlled : DbraneBosonicClaim
+  zzBoundaryStateFromCylinderCrossing : Prop
+  zzOpenSpectrumContainsTachyon : Prop
+  zzMassMatchesMqmFermionThreshold : Prop
+  rollingTachyonBoundaryDeformationExactlyMarginal : Prop
+  rollingTachyonEnergyExpansionControlled : Prop
 
 /-- Section 13.6.1 package:
 ZZ-brane boundary-state normalization, open-string tachyon instability, and
@@ -308,19 +306,19 @@ theorem cone_zz_rolling_tachyon_package
       AssumptionId.stringDbraneDynamicsBosonicCOneZzRollingTachyon
       (COneZzRollingTachyonPackage data)) :
     COneZzRollingTachyonPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- `c=1` FZZT-brane and long-string data. -/
 structure COneFzztLongStringData where
   alphaPrime : StringSlope
   sParameter : Real
   zzFzztOpenStringEnergy : Energy
-  fzztBoundaryWavefunctionFromCylinderCrossing : DbraneBosonicClaim
-  fzztUnitaryRangeConstraintUsed : DbraneBosonicClaim
-  fzztStableRangeWithoutRelevantBoundaryDeformation : DbraneBosonicClaim
-  longStringDoubleScalingLimitUsed : DbraneBosonicClaim
-  longStringRenormalizedEnergyFinite : DbraneBosonicClaim
-  adjointMqmDualityForLongStringScattering : DbraneBosonicClaim
+  fzztBoundaryWavefunctionFromCylinderCrossing : Prop
+  fzztUnitaryRangeConstraint : SourceClaim
+  fzztStableRangeWithoutRelevantBoundaryDeformation : Prop
+  longStringDoubleScalingLimit : SourceClaim
+  longStringRenormalizedEnergyFinite : Prop
+  adjointMqmDualityForLongStringScattering : Prop
 
 /-- Section 13.6.2 package:
 FZZT boundary data, stability range, ZZ-FZZT stretched-string energy relation,
@@ -330,9 +328,9 @@ def COneFzztLongStringPackage (data : COneFzztLongStringData) : Prop :=
   data.sParameter >= 0 /\
   data.zzFzztOpenStringEnergy = data.sParameter / Real.sqrt data.alphaPrime /\
   data.fzztBoundaryWavefunctionFromCylinderCrossing /\
-  data.fzztUnitaryRangeConstraintUsed /\
+  data.fzztUnitaryRangeConstraint /\
   data.fzztStableRangeWithoutRelevantBoundaryDeformation /\
-  data.longStringDoubleScalingLimitUsed /\
+  data.longStringDoubleScalingLimit /\
   data.longStringRenormalizedEnergyFinite /\
   data.adjointMqmDualityForLongStringScattering
 
@@ -343,6 +341,6 @@ theorem cone_fzzt_long_string_package
       AssumptionId.stringDbraneDynamicsBosonicCOneFzztLongStrings
       (COneFzztLongStringPackage data)) :
     COneFzztLongStringPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.StringTheory

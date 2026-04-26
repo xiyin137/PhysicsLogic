@@ -43,7 +43,7 @@ noncomputable def poincareIdentity : PoincareTransform where
 /-- Poincaré inverse -/
 noncomputable def poincareInverse
     (h_lorentz_inv : ∀ Λ,
-      PhysicsLogic.PhysicsAssumption
+      PhysicsLogic.MathSupportAssumption
         PhysicsLogic.AssumptionId.lorentzInversePreservesMetric
         (LorentzInversePreservesMetric Λ))
     (P : PoincareTransform) : PoincareTransform where
@@ -113,7 +113,7 @@ theorem poincare_mul_assoc (a b c : PoincareTransform) :
 
 noncomputable def poincareInv
     (h_lorentz_inv : ∀ Λ,
-      PhysicsLogic.PhysicsAssumption
+      PhysicsLogic.MathSupportAssumption
         PhysicsLogic.AssumptionId.lorentzInversePreservesMetric
         (LorentzInversePreservesMetric Λ)) :
     PoincareTransform → PoincareTransform :=
@@ -122,11 +122,11 @@ noncomputable def poincareInv
 /-- Poincaré group structure -/
 noncomputable def poincareGroup
     (h_lorentz_inv : ∀ Λ,
-      PhysicsLogic.PhysicsAssumption
+      PhysicsLogic.MathSupportAssumption
         PhysicsLogic.AssumptionId.lorentzInversePreservesMetric
         (LorentzInversePreservesMetric Λ))
     (h_inv_mul_cancel :
-      PhysicsLogic.PhysicsAssumption
+      PhysicsLogic.MathSupportAssumption
         PhysicsLogic.AssumptionId.poincareGroupInvMulCancel
         (∀ a : PoincareTransform, poincareMul (poincareInv h_lorentz_inv a) a = poincareIdentity)) :
     Group PoincareTransform where

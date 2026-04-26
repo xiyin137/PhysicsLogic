@@ -47,7 +47,7 @@ theorem weinberg_witten_no_local_stress_tensor
       AssumptionId.stringPrologueWeinbergWittenNoLocalStressTensor
       (WeinbergWittenCompatibility hasLocalStressTensor hasMasslessSpinTwo)) :
     WeinbergWittenCompatibility hasLocalStressTensor hasMasslessSpinTwo := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Large-N Yang-Mills flux strings are modeled as weakly interacting strings. -/
 theorem largeN_ym_weakly_coupled_flux_strings
@@ -57,7 +57,7 @@ theorem largeN_ym_weakly_coupled_flux_strings
       AssumptionId.stringPrologueLargeNYmWeaklyCoupledFluxStrings
       (LargeNFluxStringSuppression N splittingAmplitude)) :
     LargeNFluxStringSuppression N splittingAmplitude := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Section-01 canonical large-`N` flux-string package from separate
 splitting/joining suppression assumptions. -/

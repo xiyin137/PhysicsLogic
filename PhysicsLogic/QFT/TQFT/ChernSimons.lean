@@ -1,10 +1,10 @@
 import PhysicsLogic.QFT.TQFT.Axioms
 import PhysicsLogic.Units
 import Mathlib.Data.Complex.Basic
+import Mathlib.Data.Fintype.Basic
 
 namespace PhysicsLogic.QFT.TQFT
 
-set_option linter.unusedVariables false
 
 /- ============= LIE GROUPS AND GAUGE THEORY ============= -/
 
@@ -20,6 +20,16 @@ structure LieGroupData (G : Type) where
   one : G
   /-- Inverse -/
   inv : G → G
+  /-- Multiplication is associative. -/
+  mul_assoc : ∀ g h k, mul (mul g h) k = mul g (mul h k)
+  /-- Identity is a left unit. -/
+  one_mul : ∀ g, mul one g = g
+  /-- Identity is a right unit. -/
+  mul_one : ∀ g, mul g one = g
+  /-- Inverse is a left inverse. -/
+  inv_mul : ∀ g, mul (inv g) g = one
+  /-- Inverse is a right inverse. -/
+  mul_inv : ∀ g, mul g (inv g) = one
 
 /-- Gauge field (connection on principal G-bundle over a 3-manifold).
 
@@ -31,8 +41,19 @@ structure GaugeFieldData (G : Type) where
   ConnectionSpace : Type
   /-- Gauge transformation group -/
   GaugeGroup : Type
+  /-- Group structure on gauge transformations. -/
+  gaugeGroupData : LieGroupData GaugeGroup
   /-- Action of gauge group on connections -/
   gaugeAction : GaugeGroup → ConnectionSpace → ConnectionSpace
+  /-- Gauge transformations in the component of the identity. -/
+  gaugeConnectedToIdentity : GaugeGroup → Prop
+  /-- The identity gauge transformation is connected to the identity. -/
+  gaugeConnectedToIdentity_one : gaugeConnectedToIdentity gaugeGroupData.one
+  /-- The identity gauge transformation acts trivially. -/
+  gaugeAction_one : ∀ A, gaugeAction gaugeGroupData.one A = A
+  /-- Gauge transformations act by the group law. -/
+  gaugeAction_mul : ∀ g h A,
+    gaugeAction (gaugeGroupData.mul g h) A = gaugeAction g (gaugeAction h A)
 
 /-- Link: a collection of disjointly embedded circles in S³.
 
@@ -65,15 +86,39 @@ structure SU2Data where
 
 /-- Finite group data for Dijkgraaf-Witten theory. -/
 structure FiniteGroupData (G : Type) where
+  /-- Group structure. -/
+  groupData : LieGroupData G
+  /-- Finiteness as a Lean `Fintype`, not just a cardinality label. -/
+  fintype : Fintype G
   /-- Group is finite -/
   card : ℕ
+  /-- The declared cardinality is the actual finite cardinality. -/
+  card_eq : @Fintype.card G fintype = card
   /-- Cardinality is positive -/
   card_pos : card > 0
 
 /-- Group cohomology class (for DW theory from cocycles). -/
 structure GroupCohomologyClass (G : Type) (n : ℕ) where
-  /-- Abstract cohomology class identifier -/
-  CocycleSpace : Type
+  /-- Cochains of degree `n`. -/
+  Cochain : Type
+  /-- Cocycle condition for degree-`n` cochains. -/
+  isCocycle : Cochain → Prop
+  /-- Coboundary equivalence relation on cocycles. -/
+  cohomologous : Cochain → Cochain → Prop
+  /-- Coboundary equivalence is reflexive. -/
+  cohomologous_refl : ∀ c, cohomologous c c
+  /-- Coboundary equivalence is symmetric. -/
+  cohomologous_symm : ∀ c d, cohomologous c d → cohomologous d c
+  /-- Coboundary equivalence is transitive. -/
+  cohomologous_trans : ∀ c d e, cohomologous c d → cohomologous d e → cohomologous c e
+  /-- The representative cocycle for this class. -/
+  representative : Cochain
+  /-- The representative satisfies the cocycle condition. -/
+  representative_cocycle : isCocycle representative
+  /-- Normalization condition appropriate to the chosen cochain model. -/
+  normalized : Cochain → Prop
+  /-- Dijkgraaf-Witten theories use normalized cocycle representatives. -/
+  representative_normalized : normalized representative
 
 /-- HyperKähler manifold data (for Rozansky-Witten theory). -/
 structure HyperKahlerData where
@@ -132,6 +177,12 @@ structure ChernSimonsData (md : StandaloneManifoldData) where
   /-- Chern-Simons action functional -/
   chernSimonsAction :
     (G : Type) → (gf : GaugeFieldData G) → ℤ → gf.ConnectionSpace → md.ManifoldOf 3 → ActionScale
+  /-- Shift of the Chern-Simons action under a possibly large gauge transformation.
+      For small gauge transformations this is zero; for large transformations it
+      records the quantized winding shift that makes the exponentiated action
+      well-defined at integral level. -/
+  chernSimonsActionGaugeShift :
+    (G : Type) → (gf : GaugeFieldData G) → ℤ → gf.GaugeGroup → md.ManifoldOf 3 → ActionScale
   /-- Witten-Reshetikhin-Turaev invariant -/
   WRTinvariant : ℤ → md.ClosedManifoldOf 3 → ComplexAmplitude
   /-- Surgery invariant -/
@@ -143,10 +194,21 @@ structure ChernSimonsData (md : StandaloneManifoldData) where
   wrt_surgery_formula : ∀ (k : ℤ) (L : Link) (framing : Link → ℤ),
     WRTinvariant k ⟨surgery (md.sphereOf 3) L framing, surgery_closed L framing⟩ =
     surgeryInvariant k L framing
+  /-- Chern-Simons action transforms by the declared gauge shift. -/
+  chernSimonsAction_gauge_transform : ∀ (G : Type) (gf : GaugeFieldData G)
+    (k : ℤ) (g : gf.GaugeGroup) (A : gf.ConnectionSpace) (M : md.ManifoldOf 3),
+    chernSimonsAction G gf k (gf.gaugeAction g A) M =
+      chernSimonsAction G gf k A M + chernSimonsActionGaugeShift G gf k g M
+  /-- Gauge transformations connected to the identity leave the Chern-Simons
+      action invariant, not merely the exponentiated action. -/
+  chernSimonsAction_small_gauge_invariant : ∀ (G : Type) (gf : GaugeFieldData G)
+    (k : ℤ) (g : gf.GaugeGroup) (_hg : gf.gaugeConnectedToIdentity g)
+    (M : md.ManifoldOf 3),
+    chernSimonsActionGaugeShift G gf k g M = 0
   /-- TQFT invariants respect Kirby equivalence -/
   tqft_kirby_invariance : ∀ (Z : md.TQFTTypeOf 3) (L L' : Link)
     (framing : Link → ℤ) (framing' : Link → ℤ)
-    (h : kirbyEquivalent L L'),
+    (_h : kirbyEquivalent L L'),
     Z ⟨surgery (md.sphereOf 3) L framing, surgery_closed L framing⟩ =
     Z ⟨surgery (md.sphereOf 3) L' framing', surgery_closed L' framing'⟩
 
@@ -177,9 +239,13 @@ structure ChernSimonsData (md : StandaloneManifoldData) where
 
   /-- Run algorithm to get complex number -/
   runAlgorithm : Algorithm → ComplexAmplitude
+  /-- Algorithm selected for the WRT invariant from level, manifold, and
+      triangulation input. -/
+  wrtAlgorithm : (k : ℤ) → (M : md.ClosedManifoldOf 3) →
+    md.TriangulationOf (md.toManifoldOf 3 M.val) → Algorithm
   /-- WRT invariant is algorithmically computable from triangulation -/
   wrt_computable : ∀ (k : ℤ) (M : md.ClosedManifoldOf 3)
     (tri : md.TriangulationOf (md.toManifoldOf 3 M.val)),
-    ∃ (alg : Algorithm), WRTinvariant k M = runAlgorithm alg
+    WRTinvariant k M = runAlgorithm (wrtAlgorithm k M tri)
 
 end PhysicsLogic.QFT.TQFT

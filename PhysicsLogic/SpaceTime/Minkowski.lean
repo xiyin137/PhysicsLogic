@@ -275,7 +275,7 @@ noncomputable def lorentzBoostMatrix (v : ℝ) : Fin 4 → Fin 4 → ℝ :=
 /-- Lorentz boost in x-direction -/
 noncomputable def lorentzBoost (v : ℝ) (_h : ValidBoostVelocity v)
     (h_phys :
-      PhysicsLogic.PhysicsAssumption
+      PhysicsLogic.MathSupportAssumption
         PhysicsLogic.AssumptionId.lorentzBoostPreservesMetric
         (∀ x y : SpaceTimePoint,
           minkowskiInnerProduct x y = minkowskiInnerProduct
@@ -284,7 +284,7 @@ noncomputable def lorentzBoost (v : ℝ) (_h : ValidBoostVelocity v)
     LorentzTransform where
   matrix := lorentzBoostMatrix v
   preserves_metric := by
-    simpa [lorentzBoostMatrix] using h_phys
+    simpa [lorentzBoostMatrix] using h_phys.proof
 
 /-- Matrix entries for a spatial rotation around the z-axis. -/
 noncomputable def spatialRotationMatrix (θ : ℝ) : Fin 4 → Fin 4 → ℝ :=
@@ -301,7 +301,7 @@ noncomputable def spatialRotationMatrix (θ : ℝ) : Fin 4 → Fin 4 → ℝ :=
 /-- Spatial rotation around z-axis -/
 noncomputable def spatialRotation (θ : ℝ)
     (h_phys :
-      PhysicsLogic.PhysicsAssumption
+      PhysicsLogic.MathSupportAssumption
         PhysicsLogic.AssumptionId.spatialRotationPreservesMetric
         (∀ x y : SpaceTimePoint,
           minkowskiInnerProduct x y = minkowskiInnerProduct
@@ -310,6 +310,6 @@ noncomputable def spatialRotation (θ : ℝ)
     LorentzTransform where
   matrix := spatialRotationMatrix θ
   preserves_metric := by
-    simpa [spatialRotationMatrix] using h_phys
+    simpa [spatialRotationMatrix] using h_phys.proof
 
 end PhysicsLogic.SpaceTime

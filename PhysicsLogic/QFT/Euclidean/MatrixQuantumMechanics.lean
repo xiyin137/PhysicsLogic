@@ -9,7 +9,6 @@ namespace PhysicsLogic.QFT.Euclidean
 open scoped BigOperators
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
 /-- Kronecker delta on finite indices (complex-valued). -/
 def deltaFinComplex {n : ℕ} (i j : Fin n) : ComplexDimensionless :=
@@ -36,7 +35,7 @@ theorem matrix_canonical_commutation_relation
       AssumptionId.qftEuclideanMqmCanonicalCommutation
       (MatrixCanonicalCommutationRelation data)) :
     MatrixCanonicalCommutationRelation data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Singlet-sector reduction data for the gauged one-matrix model. -/
 structure MatrixModelSingletReductionData (N : ℕ) where
@@ -62,7 +61,7 @@ theorem matrix_model_singlet_reduction
       AssumptionId.qftEuclideanMqmSingletReduction
       (MatrixModelSingletReduction data)) :
     MatrixModelSingletReduction data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Potential data for the `c=1` matrix quantum mechanics model. -/
 structure COnePotentialData where
@@ -79,7 +78,7 @@ theorem c_one_inverted_harmonic_potential
       AssumptionId.qftEuclideanMqmCOneInvertedPotential
       (COneInvertedHarmonicPotential data)) :
     COneInvertedHarmonicPotential data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Semiclassical Fermi-sea profile data in the `c=1` matrix model. -/
 structure COneFermiSeaData where
@@ -111,7 +110,7 @@ theorem c_one_fermi_sea_profile
       AssumptionId.qftEuclideanMqmFermiSeaProfile
       (COneFermiSeaProfile data)) :
     COneFermiSeaProfile data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Collective-field/tau-coordinate data for the `c=1` matrix model. -/
 structure CollectiveFieldTauData where
@@ -136,7 +135,7 @@ theorem collective_field_tau_package
       AssumptionId.qftEuclideanMqmCollectiveTauHamiltonian
       (CollectiveFieldTauPackage data)) :
     CollectiveFieldTauPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Born-approximation data for the collective-field `1 -> 2` amplitude. -/
 structure CollectiveBornOneToTwoData where
@@ -160,7 +159,7 @@ theorem collective_born_one_to_two_amplitude
       AssumptionId.qftEuclideanMqmCollectiveBornOneToTwo
       (CollectiveBornOneToTwoAmplitude data)) :
     CollectiveBornOneToTwoAmplitude data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Reflection-amplitude data for particle/hole scattering in `c=1` MQM. -/
 structure ReflectionHoleData where
@@ -178,7 +177,7 @@ theorem reflection_hole_relation
       AssumptionId.qftEuclideanMqmReflectionHoleRelation
       (ReflectionHoleRelation data)) :
     ReflectionHoleRelation data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Instanton-correction data for the `1 -> n` amplitude in `c=1` MQM. -/
 structure COneInstantonOneToNData (n : ℕ) where
@@ -207,7 +206,7 @@ theorem c_one_instanton_one_to_n_correction
       AssumptionId.qftEuclideanMqmInstantonOneToN
       (COneInstantonOneToNCorrection data)) :
     COneInstantonOneToNCorrection data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Long-string renormalized-energy data from non-singlet matrix-model sector. -/
 structure LongStringRenormalizedEnergyData where
@@ -232,7 +231,7 @@ theorem long_string_renormalized_energy_relation
       AssumptionId.qftEuclideanMqmLongStringRenormalizedEnergy
       (LongStringRenormalizedEnergyRelation data)) :
     LongStringRenormalizedEnergyRelation data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Integral-equation interface for non-singlet long-string wave profiles. -/
 structure LongStringIntegralEquationData where
@@ -250,6 +249,6 @@ theorem long_string_integral_equation_relation
       AssumptionId.qftEuclideanMqmLongStringIntegralEquation
       (LongStringIntegralEquationRelation data)) :
     LongStringIntegralEquationRelation data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.QFT.Euclidean

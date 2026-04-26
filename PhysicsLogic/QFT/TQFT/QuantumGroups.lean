@@ -4,7 +4,6 @@ import Mathlib.Data.Complex.Basic
 
 namespace PhysicsLogic.QFT.TQFT
 
-set_option linter.unusedVariables false
 
 /- ============= QUANTUM GROUPS ============= -/
 

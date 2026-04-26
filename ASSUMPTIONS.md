@@ -1,8 +1,60 @@
 # Physics Assumptions Report
 
-- Registered assumptions: `260`
-- Assumptions referenced in non-Papers modules: `252`
-- Assumptions with zero references outside registry: `8`
+- Registered assumptions in the Lean registry: `514`
+- Assumptions referenced in non-Papers modules: registry scan pending after the latest structural hardening pass.
+- Assumptions with zero references outside registry: `0`
+
+## Classification Note
+
+`PhysicsAssumption` is a labeled proof-carrying premise mechanism, not a claim
+that every listed premise is irreducible physics. Lean-side classification in
+`PhysicsLogic.Assumptions` now distinguishes `mathematicalDebt` and
+`importedMathematics` from genuine physics premises.
+
+The code also provides two narrower proof-carrying wrappers:
+`PhysicsAxiomatization id P` for irreducible modeling/physics input and
+`MathSupportAssumption id P` for imported or deferred mathematical facts.  Both
+can feed legacy `PhysicsAssumption` APIs during migration, while the registry
+classification records priorities and replacement targets.
+
+Known mathematics-facing assumptions flagged by the current Claude audit are
+classified as mathematical support/debt, including:
+
+- `bianchiImpliesConservation`
+- `lorentzGroupInvMulCancel`
+- `poincareGroupInvMulCancel`
+- `lorentzInversePreservesMetric`
+- `lorentzBoostPreservesMetric`
+- `spatialRotationPreservesMetric`
+- `conformalPreservesNull`
+- `conformalPreservesCausalStructure`
+- `symSpinorCliffordAlgebraRelation`
+- `symSpinorEvenCliffordFockRelation`
+- `symSpinorChiralityEigenspaceDimensions`
+- `brstExactImpliesClosed`
+- `bvDifferentialNilpotent`
+- `bvDifferentialNZero`
+- `quantumPureToDensityAxioms`
+- `quantumExpectationReal`
+- `quantumPauliDirectionObservable`
+- `qiNoCloning`
+- `qiKleinInequality`
+- `qiArakiLieb`
+- `qiStrongSubadditivity`
+
+These should be imported or proved as mathematical infrastructure over time;
+they must not be presented as philosophical or physical postulates.
+
+The latest semantic hardening pass moved LOCC preservation of separability,
+LOCC monotonicity of entanglement of formation, and the inequality
+`E_D <= E_F` out of the assumption registry and into the
+`EntanglementTheory`/`LOCCTheory` interfaces as structural laws.
+
+Update 2026-04-26: the main call sites for the known mathematics-facing ids
+listed above have been migrated from generic `PhysicsAssumption` parameters to
+`MathSupportAssumption` parameters, and the registry classification names
+replacement targets for the corresponding future Lean/imported derivations.
+This does not discharge the mathematics; it makes the debt type-visible.
 
 | AssumptionId | Payload | Core refs | Papers refs | Total refs | Description |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -73,31 +125,20 @@
 | `haagRuelleEqualsLsz` | `qft.smatrix.haag_ruelle_equals_lsz` | 1 | 0 | 1 | Haag-Ruelle and LSZ constructions give identical scattering amplitudes in the current abstraction layer. |
 | `holevoBound` | `qi.holevo_bound` | 1 | 0 | 1 | Classical capacity of the identity channel is bounded by log(dim) in this abstract channel model. |
 | `lorentzBoostPreservesMetric` | `spacetime.lorentz_boost_preserves_metric` | 1 | 0 | 1 | The explicit x-direction boost matrix preserves the Minkowski inner product. |
-| `lorentzComposePreservesMetric` | `sym.lorentz.compose_preserves_metric` | 0 | 0 | 0 | Composition of Lorentz transformations preserves the Minkowski inner product. |
 | `lorentzGroupInvMulCancel` | `sym.lorentz.group.inv_mul_cancel` | 1 | 0 | 1 | Lorentz inverse is a left inverse in the chosen abstraction. |
-| `lorentzGroupMulAssoc` | `sym.lorentz.group.mul_assoc` | 0 | 0 | 0 | Lorentz multiplication is associative in the chosen abstraction. |
-| `lorentzGroupMulOne` | `sym.lorentz.group.mul_one` | 0 | 0 | 0 | Lorentz identity is a right unit in the chosen abstraction. |
-| `lorentzGroupOneMul` | `sym.lorentz.group.one_mul` | 0 | 0 | 0 | Lorentz identity is a left unit in the chosen abstraction. |
 | `lorentzInversePreservesMetric` | `sym.lorentz.inverse_preserves_metric` | 6 | 0 | 6 | The explicit Lorentz inverse construction preserves the Minkowski inner product. |
-| `lszKleinGordonOperatorExists` | `qft.smatrix.lsz.klein_gordon_operator_exists` | 1 | 0 | 1 | A suitable Klein-Gordon operator action is available in the abstract LSZ functional setting. |
 | `lszReductionFormula` | `qft.smatrix.lsz.reduction_formula` | 1 | 0 | 1 | The LSZ reduction identity for amplitudes is assumed in the current abstraction layer. |
 | `metricPerturbationWellFormed` | `gr.metric_perturbation_well_formed` | 1 | 0 | 1 | First-order perturbed metric data is treated as a valid Lorentzian metric package in this linearized model. |
 | `osReconstruction` | `euclidean.os_reconstruction` | 1 | 0 | 1 | OS axioms provide analytic continuation to Wightman data in this abstract reconstruction interface. |
 | `perfectFluidEnergyConditions` | `gr.perfect_fluid_energy_conditions` | 1 | 0 | 1 | Perfect-fluid stress tensor satisfies WEC and NEC under the declared equation-of-state bounds. |
 | `poincareGroupInvMulCancel` | `sym.poincare.group.inv_mul_cancel` | 1 | 0 | 1 | Poincare inverse is a left inverse in the chosen abstraction. |
-| `poincareGroupMulAssoc` | `sym.poincare.group.mul_assoc` | 0 | 0 | 0 | Poincare multiplication is associative in the chosen abstraction. |
-| `poincareGroupMulOne` | `sym.poincare.group.mul_one` | 0 | 0 | 0 | Poincare identity is a right unit in the chosen abstraction. |
-| `poincareGroupOneMul` | `sym.poincare.group.one_mul` | 0 | 0 | 0 | Poincare identity is a left unit in the chosen abstraction. |
 | `qcdAsymptoticFreedom` | `rg.gellmannlow.qcd_asymptotic_freedom` | 1 | 0 | 1 | One-loop QCD coefficient has the asymptotic-freedom sign in the Nf < 17 regime under the chosen convention. |
 | `qftSusy3dN2SigmaDtermRelation` | `qft.susy.3d.n2.sigma_dterm_relation` | 1 | 0 | 1 | The 3D N=2 Chern-Simons-matter D-term elimination relation for sigma is assumed in this abstraction layer. |
 | `qftSusyN1HolomorphicOneLoopBeta` | `qft.susy.n1.holomorphic_one_loop_beta` | 1 | 0 | 1 | Holomorphic one-loop exact Wilsonian beta-function structure for 4D N=1 gauge coupling is assumed in this abstraction layer. |
 | `qftSusyN1NsvzBetaRelation` | `qft.susy.n1.nsvz_beta_relation` | 1 | 0 | 1 | The NSVZ beta-function relation for canonically normalized 4D N=1 gauge coupling is assumed in this abstraction layer. |
 | `qftSusyN2PrepotentialConstraints` | `qft.susy.n2.prepotential_constraints` | 1 | 0 | 1 | The N=2 prepotential constraints determining Kahler potential and gauge kinetic matrix are assumed in this abstraction layer. |
 | `qiArakiLieb` | `qi.araki_lieb` | 1 | 0 | 1 | Araki-Lieb entropy triangle inequality is assumed in this abstraction layer. |
-| `qiDistillationLessThanFormation` | `qi.distillation_le_formation` | 1 | 0 | 1 | Distillable entanglement is bounded above by entanglement of formation in this abstraction layer. |
 | `qiKleinInequality` | `qi.klein_inequality` | 1 | 0 | 1 | Klein inequality equality condition for relative entropy is assumed in this abstraction layer. |
-| `qiLoccMonotone` | `qi.locc_monotone` | 1 | 0 | 1 | LOCC monotonicity of entanglement of formation is assumed in this abstraction layer. |
-| `qiLoccPreservesSeparability` | `qi.locc_preserves_separability` | 1 | 0 | 1 | LOCC operations preserve separability in this abstraction layer. |
 | `qiNoBroadcasting` | `qi.no_broadcasting` | 1 | 0 | 1 | No-broadcasting impossibility statement is assumed in this abstraction layer. |
 | `qiNoCloning` | `qi.no_cloning` | 1 | 0 | 1 | No-cloning impossibility statement is assumed in this abstraction layer. |
 | `qiNoDeleting` | `qi.no_deleting` | 1 | 0 | 1 | No-deleting impossibility statement is assumed in this abstraction layer. |
@@ -255,7 +296,6 @@
 | `symSuperspaceN1Algebra4d` | `sym.superspace.n1_algebra_4d` | 1 | 0 | 1 | The 4D N=1 superspace supercharge/superderivative anticommutator algebra is assumed in this abstraction layer. |
 | `symSuperspaceN1ChiralConstraint` | `sym.superspace.n1_chiral_constraint` | 1 | 0 | 1 | The 4D N=1 chiral/anti-chiral superfield constraints are assumed in this abstraction layer. |
 | `tqftIsingModularAxioms` | `qft.tqft.ising_modular_axioms` | 1 | 0 | 1 | Coherence and modularity proof obligations for the explicit Ising modular-category instance are assumed in this abstraction layer. |
-| `tqftModularRelation` | `qft.tqft.modular_relation` | 0 | 0 | 0 | The modular relation connecting S and T matrices is assumed in this abstraction layer. |
 | `tqftSu24FusionAxioms` | `qft.tqft.su24_fusion_axioms` | 3 | 0 | 3 | Coherence proof obligations for the explicit SU(2)_4 fusion-category instance are assumed in this abstraction layer. |
 | `tqftSu24RibbonAxioms` | `qft.tqft.su24_ribbon_axioms` | 2 | 0 | 2 | Braiding/twist coherence proof obligations for the explicit SU(2)_4 ribbon-category instance are assumed in this abstraction layer. |
 | `tqftZ3ModularAxioms` | `qft.tqft.z3_modular_axioms` | 6 | 2 | 8 | Coherence and modularity proof obligations for the explicit Z3 modular-category instance are assumed in this abstraction layer. |

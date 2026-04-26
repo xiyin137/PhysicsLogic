@@ -7,9 +7,7 @@ import Mathlib.Data.Real.Basic
 namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
-abbrev SuperstringExplicitClaim := Prop
 
 /-- Tree-level superstring data in the PCO contour formulation. -/
 structure TreeLevelSuperstringPcoData where
@@ -42,22 +40,22 @@ theorem tree_level_superstring_pco_package
       AssumptionId.stringSuperExplicitTreeLevelPcoAmplitude
       (TreeLevelSuperstringPcoPackage data)) :
     TreeLevelSuperstringPcoPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Section-08 NSNS picture-raising data delegated to the 2D CFT state/operator
 layer (see `QFT/CFT/TwoDimensional/SuperstringVertices.lean`). -/
-abbrev NsnsPictureRaisingData (CftState : Type*) [SMul ℂ CftState] :=
+abbrev NsnsPictureRaisingData (CftState : Type*) [Zero CftState] [SMul ℂ CftState] :=
   PhysicsLogic.QFT.CFT.TwoDimensional.NsnsPictureRaisingStateOperatorData CftState
 
 /-- NS picture-raising package in Section 8.1, expressed using the 2D CFT
 state/operator interface. -/
-def NsnsPictureRaisingPackage {CftState : Type*} [SMul ℂ CftState]
+def NsnsPictureRaisingPackage {CftState : Type*} [Zero CftState] [SMul ℂ CftState]
     (data : NsnsPictureRaisingData CftState) : Prop :=
   PhysicsLogic.QFT.CFT.TwoDimensional.NsnsPictureRaisingStateOperatorPackage data
 
 /-- Assumed NS picture-raising package from Section 8.1. -/
 theorem nsns_picture_raising_package
-    {CftState : Type*} [SMul ℂ CftState]
+    {CftState : Type*} [Zero CftState] [SMul ℂ CftState]
     (data : NsnsPictureRaisingData CftState)
     (h_phys : PhysicsAssumption
       AssumptionId.stringSuperExplicitNsnsPictureRaising
@@ -71,7 +69,7 @@ structure NsnsThreePointSupergravityData where
   gravitationalCoupling : CouplingScale
   worldsheetThreePointAmplitude : ComplexAmplitude
   einsteinHilbertKinematicValue : ComplexAmplitude
-  excludesR2R3AtTree : SuperstringExplicitClaim
+  excludesR2R3AtTree : Prop
 
 /-- Three-point NSNS package:
 `κ = (π/2) g_s`, worldsheet three-point amplitude matches Einstein-Hilbert kinematics,
@@ -90,7 +88,7 @@ theorem nsns_three_point_supergravity_package
       AssumptionId.stringSuperExplicitNsnsThreePointSupergravity
       (NsnsThreePointSupergravityPackage data)) :
     NsnsThreePointSupergravityPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Tree-level four-point NSNS amplitude data. -/
 structure NsnsFourPointTreeData where
@@ -122,7 +120,7 @@ theorem nsns_four_point_tree_package
       AssumptionId.stringSuperExplicitNsnsFourPointTreeKernel
       (NsnsFourPointTreePackage data)) :
     NsnsFourPointTreePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Low-energy expansion data for the four-point gamma kernel. -/
 structure FourPointLowEnergyExpansionData where
@@ -133,7 +131,7 @@ structure FourPointLowEnergyExpansionData where
   zeta3Coefficient : DimensionlessCoefficient
   gammaKernelLeadingPole : DimensionlessCoefficient
   gammaKernelConstantTerm : DimensionlessCoefficient
-  oneLoopThresholdNonanalytic : SuperstringExplicitClaim
+  oneLoopThresholdNonanalytic : Prop
 
 /-- Low-energy expansion package:
 leading supergravity pole term and the tree-level `ζ(3) α'^3 R^4` constant piece. -/
@@ -155,7 +153,7 @@ theorem four_point_low_energy_expansion_package
       AssumptionId.stringSuperExplicitFourPointLowEnergyExpansion
       (FourPointLowEnergyExpansionPackage data)) :
     FourPointLowEnergyExpansionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Tree-level four-point RR amplitude data. -/
 structure RrFourPointTreeData where
@@ -167,7 +165,7 @@ structure RrFourPointTreeData where
   rrKinematicTensor : ComplexAmplitude
   gammaKernel : ComplexAmplitude
   reducedAmplitude : ComplexAmplitude
-  sphereFourRamondNeedsNoPco : SuperstringExplicitClaim
+  sphereFourRamondNeedsNoPco : Prop
 
 /-- Four-point RR tree package:
 for four Ramond punctures on the sphere no PCO insertion is needed, and
@@ -188,7 +186,7 @@ theorem rr_four_point_tree_package
       AssumptionId.stringSuperExplicitRrFourPointTreeKernel
       (RrFourPointTreePackage data)) :
     RrFourPointTreePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Genus-one NSNS spin-structure and contour data. -/
 structure OneLoopNsnsSpinStructureData where
@@ -197,8 +195,8 @@ structure OneLoopNsnsSpinStructureData where
   spinStructurePrefactor : ComplexAmplitude
   contourIntegral : ComplexAmplitude
   oneLoopAmplitude : ComplexAmplitude
-  handlesZTwoRedundancy : SuperstringExplicitClaim
-  oddOddUsesSeparatedPco : SuperstringExplicitClaim
+  handlesZTwoRedundancy : Prop
+  oddOddUsesSeparatedPco : Prop
 
 /-- Genus-one NSNS contour package:
 `dim S_{1,n,ε} = 2n`, amplitude prefactor `(i^n)/4`, plus the torus `Z_2` puncture
@@ -218,13 +216,13 @@ theorem one_loop_nsns_spin_structure_package
       AssumptionId.stringSuperExplicitOneLoopNsnsSpinStructure
       (OneLoopNsnsSpinStructurePackage data)) :
     OneLoopNsnsSpinStructurePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Vanishing data for low-multiplicity genus-one NSNS amplitudes. -/
 structure OneLoopNsnsLowMultiplicityVanishingData where
   externalCount : ℕ
-  jacobiIdentitiesUsed : SuperstringExplicitClaim
-  transversalityUsed : SuperstringExplicitClaim
+  jacobiIdentities : SourceClaim
+  transversality : SourceClaim
   oneLoopAmplitude : ComplexAmplitude
 
 /-- Low-multiplicity one-loop NSNS package:
@@ -232,8 +230,8 @@ for `n ≤ 3`, Jacobi-theta identities and transversality imply vanishing amplit
 def OneLoopNsnsLowMultiplicityVanishingPackage
     (data : OneLoopNsnsLowMultiplicityVanishingData) : Prop :=
   data.externalCount ≤ 3 →
-    data.jacobiIdentitiesUsed ∧
-    data.transversalityUsed ∧
+    data.jacobiIdentities ∧
+    data.transversality ∧
     data.oneLoopAmplitude = 0
 
 /-- Assumed low-multiplicity one-loop NSNS vanishing package from Section 8.2. -/
@@ -243,7 +241,7 @@ theorem one_loop_nsns_low_multiplicity_vanishing_package
       AssumptionId.stringSuperExplicitOneLoopNsnsVanishingLowMultiplicity
       (OneLoopNsnsLowMultiplicityVanishingPackage data)) :
     OneLoopNsnsLowMultiplicityVanishingPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- One-loop four-point NSNS data near the leading low-energy term. -/
 structure OneLoopNsnsFourPointData where
@@ -272,7 +270,7 @@ theorem one_loop_nsns_four_point_package
       AssumptionId.stringSuperExplicitOneLoopNsnsFourPointLeading
       (OneLoopNsnsFourPointPackage data)) :
     OneLoopNsnsFourPointPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- One-loop four-point RR data. -/
 structure OneLoopRrFourPointData where
@@ -281,7 +279,7 @@ structure OneLoopRrFourPointData where
   rrKinematicTensor : ComplexAmplitude
   bosonicIntegral : ComplexAmplitude
   reducedAmplitude : ComplexAmplitude
-  ramondThetaIdentityUsed : SuperstringExplicitClaim
+  ramondThetaIdentity : SourceClaim
 
 /-- One-loop RR four-point package:
 spin-structure sums simplify by Ramond theta identities and produce
@@ -289,7 +287,7 @@ the expected RR tensor structure times the bosonic torus integral. -/
 def OneLoopRrFourPointPackage (data : OneLoopRrFourPointData) : Prop :=
   data.stringCoupling > 0 ∧
   data.alphaPrime > 0 ∧
-  data.ramondThetaIdentityUsed ∧
+  data.ramondThetaIdentity ∧
   data.reducedAmplitude =
     (((data.stringCoupling ^ (4 : ℕ) * data.alphaPrime ^ (2 : ℕ) /
         (2 : ℝ) ^ (8 : ℕ) : ℝ) : ℂ) *
@@ -302,7 +300,7 @@ theorem one_loop_rr_four_point_package
       AssumptionId.stringSuperExplicitOneLoopRrFourPoint
       (OneLoopRrFourPointPackage data)) :
     OneLoopRrFourPointPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Higher-genus ghost-correlator data for `(b_λ,c_{1-λ})` and `βγ` systems. -/
 structure HigherGenusGhostCorrelatorData where
@@ -335,7 +333,7 @@ theorem higher_genus_ghost_correlator_package
       AssumptionId.stringSuperExplicitHigherGenusGhostCorrelators
       (HigherGenusGhostCorrelatorPackage data)) :
     HigherGenusGhostCorrelatorPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Higher-loop vacuum-amplitude data in the PCO contour formalism. -/
 structure HigherLoopVacuumVanishingData where
@@ -345,9 +343,9 @@ structure HigherLoopVacuumVanishingData where
   correctedIntegrandBoundaryContribution : ComplexAmplitude
   boundaryIntegral : ComplexAmplitude
   vacuumAmplitude : ComplexAmplitude
-  boundaryIsVerticalSlitsOnly : SuperstringExplicitClaim
-  xiPeriodIntegralZero : SuperstringExplicitClaim
-  supersymmetryWardIdentityUsed : SuperstringExplicitClaim
+  boundaryIsVerticalSlitsOnly : Prop
+  xiPeriodIntegralZero : Prop
+  supersymmetryWardIdentity : SourceClaim
 
 /-- Higher-loop vacuum package:
 for genus `h≥2`, `2h-2` PCOs per chirality, contour reduction to vertical slits,
@@ -361,7 +359,7 @@ def HigherLoopVacuumVanishingPackage
   data.vacuumAmplitude = data.boundaryIntegral ∧
   data.boundaryIsVerticalSlitsOnly ∧
   data.xiPeriodIntegralZero ∧
-  data.supersymmetryWardIdentityUsed ∧
+  data.supersymmetryWardIdentity ∧
   data.vacuumAmplitude = 0
 
 /-- Assumed higher-loop vacuum-vanishing package from Section 8.5. -/
@@ -371,7 +369,7 @@ theorem higher_loop_vacuum_vanishing_package
       AssumptionId.stringSuperExplicitHigherLoopVacuumVanishing
       (HigherLoopVacuumVanishingPackage data)) :
     HigherLoopVacuumVanishingPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Full four-supergraviton coupling-function data across perturbative orders. -/
 structure FourGravitonCouplingFunctionData where
@@ -384,7 +382,7 @@ structure FourGravitonCouplingFunctionData where
   couplingFunction : Dimless
   fullAmplitude : ComplexAmplitude
   oneLoopAZeroShift : ℝ
-  higherLoopAZeroCorrectionAbsent : SuperstringExplicitClaim
+  higherLoopAZeroCorrectionAbsent : Prop
 
 /-- Full four-supergraviton package:
 `A_4 = const * K_NS * f(s,t;g_s)`, with the perturbative `α'^0` one-loop shift and
@@ -410,6 +408,6 @@ theorem four_graviton_coupling_function_package
       AssumptionId.stringSuperExplicitFourGravitonCouplingFunction
       (FourGravitonCouplingFunctionPackage data)) :
     FourGravitonCouplingFunctionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.StringTheory

@@ -12,9 +12,7 @@ namespace PhysicsLogic.StringTheory
 open scoped BigOperators
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
-abbrev AdSCFTClaim := Prop
 
 /-- Low-energy decoupling-limit control parameters for D3-brane holography. -/
 structure D3DecouplingLimitData where
@@ -38,7 +36,7 @@ theorem d3_decoupling_limit
       AssumptionId.stringAdSCftD3DecouplingLimit
       (D3DecouplingLimit data)) :
     D3DecouplingLimit data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- AdS/CFT parameter map data for the D3-brane system. -/
 structure AdSCFTParameterMapData where
@@ -65,14 +63,14 @@ theorem ads_cft_parameter_map
       AssumptionId.stringAdSCftParameterMap
       (AdSCFTParameterMap data)) :
     AdSCFTParameterMap data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Minimal package for `N=4` SYM conformal/superconformal structure.
 The trace of the stress tensor is represented operatorially (not as a scalar). -/
 structure NFourSYMConformalData (State : Type*) [Zero State] where
   betaFunctionValue : BetaFunctionValue
   traceStressTensorOperator : (Fin 4 → ℝ) → State → State
-  hasPsu224SuperconformalSymmetry : AdSCFTClaim
+  hasPsu224SuperconformalSymmetry : Prop
 
 /-- `N=4` SYM conformal package:
 vanishing beta, operator-level tracelessness, and `psu(2,2|4)` label. -/
@@ -90,12 +88,12 @@ theorem n_four_sym_conformal_package
       AssumptionId.stringAdSCftN4SymConformalPackage
       (NFourSYMConformalPackage data)) :
     NFourSYMConformalPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Coulomb-branch vacuum data for diagonalized scalar vevs. -/
 structure CoulombBranchVacuumData (N : ℕ) where
   scalarVEV : Fin N → Fin 6 → ℝ
-  moduliSpaceMatchesR6PowerNQuotient : AdSCFTClaim
+  moduliSpaceMatchesR6PowerNQuotient : Prop
   wBosonMass : Fin N → Fin N → MassScale
 
 /-- Squared Euclidean distance in the six scalar-vev directions. -/
@@ -119,7 +117,7 @@ theorem coulomb_branch_vacuum_package
       AssumptionId.stringAdSCftCoulombBranchVacuumPackage
       (CoulombBranchVacuumPackage data)) :
     CoulombBranchVacuumPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Probe-D3 and Coulomb-branch EFT matching data. -/
 structure ProbeD3CoulombMatchingData (FieldConfig : Type*) where
@@ -140,7 +138,7 @@ theorem probe_d3_coulomb_matching
       AssumptionId.stringAdSCftProbeD3CoulombMatching
       (ProbeD3CoulombMatching data)) :
     ProbeD3CoulombMatching data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Coordinate data for the Poincare-to-global Euclidean AdS map. -/
 structure PoincareGlobalCoordinateData where
@@ -166,7 +164,7 @@ theorem poincare_global_coordinate_map
       AssumptionId.stringAdSCftPoincareGlobalCoordinateMap
       (PoincareGlobalCoordinateMap data)) :
     PoincareGlobalCoordinateMap data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- State/operator map data for global AdS energy (in AdS units) and CFT dimension. -/
 structure StateOperatorMapData where
@@ -184,7 +182,7 @@ theorem state_operator_map_relation
       AssumptionId.stringAdSCftStateOperatorMap
       (StateOperatorMapRelation data)) :
     StateOperatorMapRelation data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Global holographic-dictionary data at generating-functional level. -/
 structure AdSCFTDictionaryData (Source : Type*) where
@@ -204,14 +202,14 @@ theorem ads_cft_dictionary_relation
       AssumptionId.stringAdSCftDictionary
       (AdSCFTDictionaryRelation data)) :
     AdSCFTDictionaryRelation data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Supergraviton chiral-primary package data in `N=4` SYM. -/
 structure SupergravitonChiralPrimaryData where
   n : ℕ
   conformalWeight : ScalingDimension
   rSymmetryDynkin : ℕ × ℕ × ℕ
-  halfBpsProtected : AdSCFTClaim
+  halfBpsProtected : Prop
 
 /-- Chiral-primary package:
 `[0,n,0]` with `Δ = n` and protected (`1/2-BPS`) label. -/
@@ -227,7 +225,7 @@ theorem supergraviton_chiral_primary_package
       AssumptionId.stringAdSCftSupergravitonChiralPrimaries
       (SupergravitonChiralPrimaryPackage data)) :
     SupergravitonChiralPrimaryPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Massive-string scaling data at large 't Hooft coupling. -/
 structure MassiveStringScalingData where
@@ -249,7 +247,7 @@ theorem massive_string_strong_coupling_scaling
       AssumptionId.stringAdSCftMassiveStringScaling
       (MassiveStringStrongCouplingScaling data)) :
     MassiveStringStrongCouplingScaling data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Large-spin folded-string twist data. -/
 structure SpinningStringTwistData where
@@ -274,7 +272,7 @@ theorem spinning_string_large_spin_twist
       AssumptionId.stringAdSCftSpinningStringTwist
       (SpinningStringLargeSpinTwist data)) :
     SpinningStringLargeSpinTwist data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Giant-graviton data for BPS relation and operator dual. -/
 structure GiantGravitonData where
@@ -282,8 +280,8 @@ structure GiantGravitonData where
   angularMomentum : ScalingDimension
   energy : ScalingDimension
   polarAngle : Angle
-  maximalGiantMatchesDeterminantOperator : AdSCFTClaim
-  submaximalGiantMatchesSubdeterminantOperator : AdSCFTClaim
+  maximalGiantMatchesDeterminantOperator : Prop
+  submaximalGiantMatchesSubdeterminantOperator : Prop
 
 /-- Giant-graviton package:
 `Δ = J = N sin^2 θ` with determinant/sub-determinant operator dual label. -/
@@ -302,7 +300,7 @@ theorem giant_graviton_duality_package
       AssumptionId.stringAdSCftGiantGravitonDuality
       (GiantGravitonDualityPackage data)) :
     GiantGravitonDualityPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Hawking-Page thermodynamic saddle data in AdS5. -/
 structure HawkingPageTransitionData where
@@ -336,7 +334,7 @@ theorem hawking_page_transition_package
       AssumptionId.stringAdSCftHawkingPageTransition
       (HawkingPageTransitionPackage data)) :
     HawkingPageTransitionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Strong-coupling thermal free-energy coefficient data for `N=4` SYM. -/
 structure NFourThermalStrongCouplingData where
@@ -353,6 +351,6 @@ theorem n_four_thermal_strong_coupling_limit
       AssumptionId.stringAdSCftThermalStrongCoupling
       (NFourThermalStrongCouplingLimit data)) :
     NFourThermalStrongCouplingLimit data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.StringTheory

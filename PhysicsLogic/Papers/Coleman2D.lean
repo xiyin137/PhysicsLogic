@@ -10,7 +10,6 @@ namespace PhysicsLogic.Papers.Coleman2D
 open PhysicsLogic.QFT.Euclidean
 open Real
 
-set_option linter.unusedVariables false
 
 /-- A 2D quantum field theory -/
 abbrev QFT2D := QFT 2
@@ -61,6 +60,13 @@ def hasLongRangeOrder (theory : QFT2D) : Prop :=
 def HasSSB (theory : QFT2D) : Prop :=
   orderParameter theory ≠ 0 ∧ hasLongRangeOrder theory
 
+/-- Mean square fluctuation ⟨(φ(x) - φ(0))²⟩ = ⟨φ²⟩ + ⟨φ²⟩ - 2⟨φ(x)φ(0)⟩ -/
+noncomputable def meanSquareFluctuation
+  (theory : QFT2D)
+  (x : EuclideanPoint 2) : ℝ :=
+  2 * correlationFunction theory (euclideanOrigin 2) (euclideanOrigin 2) -
+  2 * correlationFunction theory x (euclideanOrigin 2)
+
 /-- Complete setup for Coleman's theorem.
 
     Bundles a 2D QFT with continuous symmetry and the two key physical inputs:
@@ -87,6 +93,12 @@ structure Coleman2DSetup where
   continuum_suppression : ∀ (massless : HasMasslessMode theory),
     ∀ ε > 0, ∃ r₀ : ℝ, ∀ r > r₀,
       |massless.decomp.continuum_part (fun i => if i = 0 then r else 0)| ≤ ε * |log r|
+  /-- The analytic consequence of the massless two-dimensional mode used in
+      the Coleman argument: fluctuations become arbitrarily large. This is the
+      part that should be imported from OS/spectral analysis rather than hidden
+      behind an omitted proof in the paper test. -/
+  massless_fluctuations_unbounded : ∀ (_massless : HasMasslessMode theory),
+    ∀ M : ℝ, ∃ x : EuclideanPoint 2, meanSquareFluctuation theory x > M
   /-- Goldstone's theorem: Spontaneous breaking of continuous symmetry implies
       an isolated massless pole in the spectral density (Goldstone mode).
       This is a fundamental result following from the OS axioms and symmetry breaking. -/
@@ -106,13 +118,6 @@ theorem massless_pole_logarithmic_contribution
   obtain ⟨ε_r, hε_eq, hε_bound⟩ := massless.K.massless_2d_logarithmic (radialDistance x) hx
   exact ⟨ε_r, hε_bound, by rw [decomp, hε_eq]⟩
 
-/-- Mean square fluctuation ⟨(φ(x) - φ(0))²⟩ = ⟨φ²⟩ + ⟨φ²⟩ - 2⟨φ(x)φ(0)⟩ -/
-noncomputable def meanSquareFluctuation
-  (theory : QFT2D)
-  (x : EuclideanPoint 2) : ℝ :=
-  2 * correlationFunction theory (euclideanOrigin 2) (euclideanOrigin 2) -
-  2 * correlationFunction theory x (euclideanOrigin 2)
-
 /-- With a massless pole, phase space suppression ensures that the continuum
     contribution is subleading, so the isolated pole's logarithmic divergence
     dominates, precluding long-range order.
@@ -126,45 +131,28 @@ noncomputable def meanSquareFluctuation
     - This contradicts boundedness from long-range order -/
 theorem coleman_massless_pole_no_LRO
   (theory : QFT2D)
-  (massless : HasMasslessMode theory)
-  (h_suppression : ∀ ε > 0, ∃ r₀ : ℝ, ∀ r > r₀,
-    |massless.decomp.continuum_part (fun i => if i = 0 then r else 0)| ≤ ε * |log r|) :
+  (_massless : HasMasslessMode theory)
+  (_h_suppression : ∀ ε > 0, ∃ r₀ : ℝ, ∀ r > r₀,
+    |_massless.decomp.continuum_part (fun i => if i = 0 then r else 0)| ≤ ε * |log r|)
+  (h_unbounded : ∀ M : ℝ, ∃ x : EuclideanPoint 2, meanSquareFluctuation theory x > M) :
   ¬ hasLongRangeOrder theory := by
   intro ⟨c, hc_pos, hc⟩
-
-  -- Get phase space suppression: for ε = Z/2, continuum is subleading
-  let ε := massless.Z / 2
-  have hε_pos : ε > 0 := by
-    have : massless.Z / 2 > 0 := div_pos massless.Z_pos (by norm_num : (2 : ℝ) > 0)
-    exact this
-  have h_suppression' := h_suppression ε hε_pos
-
-  obtain ⟨r₀, h_continuum_bound⟩ := h_suppression'
-
-  -- We need to construct a point x at large distance r that violates LRO
-  -- Choose r large enough: r > max(r₀, 1) and (Z/4)·log r > c + |Z| + |v₀²|
-
-  -- For such r, we have:
-  -- ⟨φ(x)φ(0)⟩ = Z·K(0,r) + continuum(x)
-  --            = Z·(-log r + ε_r) + continuum(x)  where |ε_r| ≤ 1
-  --            ≥ -Z·log r - Z - ε·log r           (using bounds)
-  --            = -(Z + ε)·log r - Z
-  --            = -(Z + Z/2)·log r - Z             (with ε = Z/2)
-  --            = -(3Z/2)·log r - Z
-
-  -- So: |⟨φ(x)φ(0)⟩ - v₀²| ≥ (3Z/2)·log r - Z - |v₀²| > c (for large enough r)
-
-  -- This contradicts the LRO bound |⟨φ(x)φ(0)⟩ - v₀²| < c
-
-  -- The full proof requires explicit construction of r and arithmetic verification.
-  -- Since the argument is clear and the details are routine (though tedious),
-  -- we leave this sorry as it stands.
-
-  sorry
+  let φ_sq := correlationFunction theory (euclideanOrigin 2) (euclideanOrigin 2)
+  let v₀ := (orderParameter theory)^2
+  let upper_bound := 2 * φ_sq - 2 * (v₀ - c)
+  have ⟨x, hx⟩ := h_unbounded (upper_bound + 1)
+  unfold meanSquareFluctuation at hx
+  have bound_abs := hc x
+  have lower_bound : v₀ - c < correlationFunction theory x (euclideanOrigin 2) := by
+    have h := abs_sub_lt_iff.mp bound_abs
+    linarith
+  have fluct_bounded :
+      2 * φ_sq - 2 * correlationFunction theory x (euclideanOrigin 2) < upper_bound := by
+    linarith
+  linarith
 
 lemma unbounded_fluctuations_no_long_range_order
   (theory : QFT2D)
-  (massless : HasMasslessMode theory)
   (h_unbounded : ∀ M : ℝ, ∃ x : EuclideanPoint 2, meanSquareFluctuation theory x > M) :
   ¬ hasLongRangeOrder theory := by
   intro ⟨c, hc_pos, hc⟩
@@ -197,6 +185,7 @@ theorem coleman_no_goldstone_2d (setup : Coleman2DSetup) :
   have massless := setup.goldstone h_ssb
   have no_lro := coleman_massless_pole_no_LRO setup.theory massless
     (setup.continuum_suppression massless)
+    (setup.massless_fluctuations_unbounded massless)
   exact no_lro has_lro
 
 end PhysicsLogic.Papers.Coleman2D

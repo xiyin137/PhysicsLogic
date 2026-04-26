@@ -9,7 +9,6 @@ import PhysicsLogic.QFT.PathIntegral.ActionAndMeasure
 
 namespace PhysicsLogic.QFT.PathIntegral
 
-set_option linter.unusedVariables false
 
 /- ============= FIELD REDEFINITIONS ============= -/
 
@@ -26,11 +25,14 @@ structure FieldRedefinition (F₁ F₂ : Type*) where
   right_inv : ∀ φ', map (inverse φ') = φ'
 
 /-- Bosonic field redefinition: ordinary Jacobian determinant.
-    J = det(δφ'ⁱ/δφʲ) -/
+
+`jacobian φ` is the determinant weight attached to the forward map
+`φ ↦ φ'`. It is pointwise, because local field redefinitions and anomalous
+transformations need not have constant Jacobian. -/
 structure BosonicFieldRedefinition (F₁ F₂ : Type*) extends
   FieldRedefinition F₁ F₂ where
-  /-- Jacobian determinant of the transformation -/
-  jacobian : ℂ
+  /-- Jacobian determinant/Bosonic change-of-variables weight. -/
+  jacobian : F₁ → ℂ
 
 /-- Fermionic field redefinition: Berezinian (superdeterminant).
     For transformation of Grassmann variables. -/
@@ -62,11 +64,23 @@ def action_fermionic_redef {F₁ F₂ : Type*}
   eval := S.eval ∘ f.inverse
 
 /-- Measure transforms under bosonic field redefinition.
-    ∫ Dφ f(φ) = ∫ Dφ' |J|⁻¹ f(g(φ')) where g = f⁻¹ -/
+    The transformed measure is the weighted pushforward:
+    `∫ Dφ' O(φ') = ∫ Dφ J(φ) O(f φ)`.
+
+    Invariance of a path integral is therefore not obtained by silently
+    dropping the Jacobian; it requires either a unit Jacobian, cancellation by
+    the transformed action, or an anomaly/counterterm account elsewhere. -/
 def measure_bosonic_redef {F₁ F₂ : Type*}
     (μ : FieldMeasure F₁) (f : BosonicFieldRedefinition F₁ F₂) :
     FieldMeasure F₂ where
-  integrate := fun obs => μ.integrate (obs ∘ f.map)
+  integrate := fun obs => μ.integrate (fun φ => f.jacobian φ * obs (f.map φ))
+
+/-- Fermionic measure transforms with the Berezinian weight. -/
+def measure_fermionic_redef {F₁ F₂ : Type*}
+    (μ : FieldMeasure F₁) (f : FermionicFieldRedefinition F₁ F₂) :
+    FieldMeasure F₂ where
+  integrate := fun obs =>
+    μ.integrate (fun φ => berezinianEval f.berezinian * obs (f.map φ))
 
 /-- Observable transforms under bosonic field redefinition by pullback:
     O'(φ') = O(f⁻¹(φ')) -/
@@ -97,7 +111,7 @@ theorem action_redef_eval_fermionic {F₁ F₂ : Type*}
 
 /-- Evaluate bosonic Jacobian -/
 def bosonicJacobianEval {F₁ F₂ : Type*}
-    (f : BosonicFieldRedefinition F₁ F₂) : ℂ := f.jacobian
+    (f : BosonicFieldRedefinition F₁ F₂) (φ : F₁) : ℂ := f.jacobian φ
 
 /-- Evaluate fermionic Berezinian -/
 noncomputable def fermionicBerezinianEval {F₁ F₂ : Type*}
@@ -113,7 +127,7 @@ def composeBosonic {F₁ F₂ F₃ : Type*}
   inverse := f.inverse ∘ g.inverse
   left_inv := fun φ => by simp [f.left_inv, g.left_inv]
   right_inv := fun φ' => by simp [f.right_inv, g.right_inv]
-  jacobian := f.jacobian * g.jacobian
+  jacobian := fun φ => f.jacobian φ * g.jacobian (f.map φ)
 
 /-- Compose two fermionic field redefinitions -/
 def composeFermionic {F₁ F₂ F₃ : Type*}
@@ -131,7 +145,7 @@ def idBosonic (F : Type*) : BosonicFieldRedefinition F F where
   inverse := id
   left_inv := fun _ => rfl
   right_inv := fun _ => rfl
-  jacobian := 1
+  jacobian := fun _ => 1
 
 /-- Identity fermionic field redefinition -/
 def idFermionic (F : Type*) : FermionicFieldRedefinition F F where
@@ -143,17 +157,17 @@ def idFermionic (F : Type*) : FermionicFieldRedefinition F F where
 
 /-- Inverse of bosonic field redefinition -/
 noncomputable def inverseBosonic {F₁ F₂ : Type*}
-    (f : BosonicFieldRedefinition F₁ F₂) (h : f.jacobian ≠ 0) :
+    (f : BosonicFieldRedefinition F₁ F₂) (_h : ∀ φ, f.jacobian φ ≠ 0) :
     BosonicFieldRedefinition F₂ F₁ where
   map := f.inverse
   inverse := f.map
   left_inv := f.right_inv
   right_inv := f.left_inv
-  jacobian := f.jacobian⁻¹
+  jacobian := fun φ' => (f.jacobian (f.inverse φ'))⁻¹
 
 /-- Inverse of fermionic field redefinition -/
 noncomputable def inverseFermionic {F₁ F₂ : Type*}
-    (f : FermionicFieldRedefinition F₁ F₂) (h : f.berezinian.val ≠ 0) :
+    (f : FermionicFieldRedefinition F₁ F₂) (_h : f.berezinian.val ≠ 0) :
     FermionicFieldRedefinition F₂ F₁ where
   map := f.inverse
   inverse := f.map
@@ -165,9 +179,10 @@ noncomputable def inverseFermionic {F₁ F₂ : Type*}
 
 /-- Bosonic Jacobian is multiplicative under composition -/
 theorem jacobian_composition {F₁ F₂ F₃ : Type*}
-    (f : BosonicFieldRedefinition F₁ F₂) (g : BosonicFieldRedefinition F₂ F₃) :
-    bosonicJacobianEval (composeBosonic f g) =
-    bosonicJacobianEval f * bosonicJacobianEval g := rfl
+    (f : BosonicFieldRedefinition F₁ F₂) (g : BosonicFieldRedefinition F₂ F₃)
+    (φ : F₁) :
+    bosonicJacobianEval (composeBosonic f g) φ =
+    bosonicJacobianEval f φ * bosonicJacobianEval g (f.map φ) := rfl
 
 /-- Fermionic Berezinian is multiplicative -/
 theorem fermionic_berezinian_composition {F₁ F₂ F₃ : Type*}
@@ -177,17 +192,21 @@ theorem fermionic_berezinian_composition {F₁ F₂ F₃ : Type*}
 
 /-- Identity transformation has Jacobian 1 -/
 theorem jacobian_identity_bosonic {F : Type*} :
-    bosonicJacobianEval (idBosonic F) = 1 := rfl
+    ∀ φ : F, bosonicJacobianEval (idBosonic F) φ = 1 := fun _ => rfl
 
 theorem jacobian_identity_fermionic {F : Type*} :
     fermionicBerezinianEval (idFermionic F) = 1 := rfl
 
 /-- Inverse transformation has inverse Jacobian -/
 theorem jacobian_inverse_bosonic {F₁ F₂ : Type*}
-    (f : BosonicFieldRedefinition F₁ F₂) (h : f.jacobian ≠ 0) :
-    bosonicJacobianEval f * bosonicJacobianEval (inverseBosonic f h) = 1 := by
+    (f : BosonicFieldRedefinition F₁ F₂) (h : ∀ φ, f.jacobian φ ≠ 0) :
+    ∀ φ : F₁,
+      bosonicJacobianEval f φ *
+        bosonicJacobianEval (inverseBosonic f h) (f.map φ) = 1 := by
+  intro φ
   simp only [bosonicJacobianEval, inverseBosonic]
-  exact mul_inv_cancel₀ h
+  rw [f.left_inv]
+  exact mul_inv_cancel₀ (h φ)
 
 theorem jacobian_inverse_fermionic {F₁ F₂ : Type*}
     (f : FermionicFieldRedefinition F₁ F₂) (h : f.berezinian.val ≠ 0) :

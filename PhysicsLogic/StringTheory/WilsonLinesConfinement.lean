@@ -9,9 +9,7 @@ import Mathlib.Data.Real.Sqrt
 namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
-abbrev WilsonConfinementClaim := Prop
 
 /-- Maldacena-Wilson loop saddle-point data at strong coupling. -/
 structure MaldacenaWilsonLoopSaddleData where
@@ -46,7 +44,7 @@ theorem maldacena_wilson_loop_saddle_package
       AssumptionId.stringWilsonMaldacenaLoopSaddle
       (MaldacenaWilsonLoopSaddlePackage data)) :
     MaldacenaWilsonLoopSaddlePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Rectangular-loop quark-antiquark potential data in AdS5/CFT4. -/
 structure RectangularWilsonPotentialData where
@@ -73,7 +71,7 @@ theorem rectangular_wilson_potential_package
       AssumptionId.stringWilsonQuarkAntiquarkPotentialStrongCoupling
       (RectangularWilsonPotentialPackage data)) :
     RectangularWilsonPotentialPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Cuspy Wilson-line data in the large Lorentzian-angle regime. -/
 structure CuspLargeAngleData where
@@ -100,7 +98,7 @@ theorem cusp_large_angle_package
       AssumptionId.stringWilsonCuspLargeAngleRelation
       (CuspLargeAnglePackage data)) :
     CuspLargeAnglePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Bremsstrahlung-function data for small-angle cusps and radiation. -/
 structure BremsstrahlungFunctionData where
@@ -135,7 +133,7 @@ theorem bremsstrahlung_function_package
       AssumptionId.stringWilsonBremsstrahlungFunction
       (BremsstrahlungFunctionPackage data)) :
     BremsstrahlungFunctionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Witten D4-circle compactification data for holographic confinement. -/
 structure WittenCompactificationData where
@@ -145,7 +143,7 @@ structure WittenCompactificationData where
   gaugeCoupling5d : CouplingScale
   gaugeCoupling4d : DimensionlessCoupling
   kkMass : InvariantMass
-  fermionsAreAntiperiodicOnCircle : WilsonConfinementClaim
+  fermionsAreAntiperiodicOnCircle : Prop
 
 /-- Witten compactification package:
 `L=(4π/3) R^(3/2) r0^(-1/2)`, `g4=g5/sqrt(L)`, `M_KK=2π/L`,
@@ -168,7 +166,7 @@ theorem witten_compactification_package
       AssumptionId.stringWittenConfinementCircleData
       (WittenCompactificationPackage data)) :
     WittenCompactificationPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Confining-string data in Witten's holographic model. -/
 structure WittenConfiningStringData where
@@ -206,7 +204,7 @@ theorem witten_confining_string_package
       AssumptionId.stringWittenConfiningStringTension
       (WittenConfiningStringPackage data)) :
     WittenConfiningStringPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- D8-holonomy data encoding chiral flavor action in Sakai-Sugimoto. -/
 structure D8HolonomyChiralData (G : Type*) where
@@ -214,7 +212,7 @@ structure D8HolonomyChiralData (G : Type*) where
   leftBoundaryElement : G
   rightBoundaryElement : G
   transformedHolonomy : G
-  hasDiagonalUNfUnbrokenSubgroup : WilsonConfinementClaim
+  hasDiagonalUNfUnbrokenSubgroup : Prop
 
 /-- Sakai-Sugimoto chiral package:
 `U -> g_+ U g_-^{-1}` and diagonal `U(N_f)` unbroken subgroup tag. -/
@@ -232,7 +230,7 @@ theorem d8_holonomy_chiral_package
       AssumptionId.stringSakaiSugimotoChiralSymmetryBreaking
       (D8HolonomyChiralPackage data)) :
     D8HolonomyChiralPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Pion/Skyrme effective-action coefficient data in Sakai-Sugimoto. -/
 structure SakaiSugimotoPionActionData where
@@ -265,7 +263,7 @@ theorem sakai_sugimoto_pion_action_package
       AssumptionId.stringSakaiSugimotoPionSkyrmeAction
       (SakaiSugimotoPionActionPackage data)) :
     SakaiSugimotoPionActionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Eta-prime mass data in Sakai-Sugimoto holographic QCD. -/
 structure SakaiSugimotoEtaPrimeMassData where
@@ -295,7 +293,7 @@ theorem sakai_sugimoto_eta_prime_mass_package
       AssumptionId.stringSakaiSugimotoEtaPrimeMass
       (SakaiSugimotoEtaPrimeMassPackage data)) :
     SakaiSugimotoEtaPrimeMassPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Low-lying scalar/vector meson data from D8 fluctuation spectra. -/
 structure SakaiSugimotoMesonSpectrumData where
@@ -330,7 +328,7 @@ theorem sakai_sugimoto_meson_spectrum_package
       AssumptionId.stringSakaiSugimotoMesonSpectrum
       (SakaiSugimotoMesonSpectrumPackage data)) :
     SakaiSugimotoMesonSpectrumPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Klebanov-Witten SCFT fixed-point data on the conifold branch. -/
 structure KlebanovWittenConifoldData where
@@ -338,7 +336,7 @@ structure KlebanovWittenConifoldData where
   operatorScalingDimension : ScalingDimension
   superpotentialRCharge : ScalingDimension
   superpotentialScalingDimension : ScalingDimension
-  liesOnKlebanovWittenExactlyMarginalFamily : WilsonConfinementClaim
+  liesOnKlebanovWittenExactlyMarginalFamily : Prop
 
 /-- Klebanov-Witten fixed-point package:
 `gamma_AB = -1/2`, quartic chiral operator dimension `3`, and exact marginality. -/
@@ -357,7 +355,7 @@ theorem klebanov_witten_conifold_package
       AssumptionId.stringKlebanovWittenMarginalConifoldData
       (KlebanovWittenConifoldPackage data)) :
     KlebanovWittenConifoldPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- AdS5 x T^{1,1} dual-geometry data for Klebanov-Witten theory. -/
 structure KlebanovWittenAdSDualData where
@@ -387,7 +385,7 @@ theorem klebanov_witten_ads_dual_package
       AssumptionId.stringKlebanovWittenAdS5T11Duality
       (KlebanovWittenAdSDualPackage data)) :
     KlebanovWittenAdSDualPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Klebanov-Tseytlin logarithmic effective-rank running data. -/
 structure KlebanovTseytlinRunningData where
@@ -416,15 +414,15 @@ theorem klebanov_tseytlin_running_package
       AssumptionId.stringKlebanovTseytlinFluxRunning
       (KlebanovTseytlinRunningPackage data)) :
     KlebanovTseytlinRunningPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- One cascade step of Seiberg-dual rank flow in conifold gauge theories. -/
 structure CascadeSeibergDualStepData where
   initialLargeRank : ℕ
   initialSmallRank : ℕ
   rankShift : ℕ
-  uvTheoryHasRankPairNplusMAndN : WilsonConfinementClaim
-  irTheoryHasRankPairNAndNminusM : WilsonConfinementClaim
+  uvTheoryHasRankPairNplusMAndN : Prop
+  irTheoryHasRankPairNAndNminusM : Prop
 
 /-- Cascade-step package:
 rank map `(N+M,N) -> (N,N-M)` with `N>M`, encoded at label/rank level. -/
@@ -443,7 +441,7 @@ theorem cascade_seiberg_dual_step_package
       AssumptionId.stringKlebanovCascadeSeibergDualStep
       (CascadeSeibergDualStepPackage data)) :
     CascadeSeibergDualStepPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Warped-deformed-conifold confinement-scale data. -/
 structure KlebanovStrasslerConfinementData where
@@ -485,6 +483,6 @@ theorem klebanov_strassler_confinement_package
       AssumptionId.stringKlebanovStrasslerConfinement
       (KlebanovStrasslerConfinementPackage data)) :
     KlebanovStrasslerConfinementPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.StringTheory

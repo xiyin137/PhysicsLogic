@@ -25,9 +25,10 @@ structure EntropyTheory (H : Type _) [QuantumStateSpace H] where
   vonNeumann_nonneg : ∀ (rho : DensityOperator H), vonNeumannEntropy rho ≥ 0
   /-- Pure states have zero entropy -/
   pure_zero_entropy : ∀ (psi : PureState H)
-    (h_psi : PhysicsAssumption AssumptionId.quantumPureToDensityAxioms
-      (PureToDensityAssumptions psi)),
-    vonNeumannEntropy (pureToDensity psi h_psi) = 0
+    (traceFunctional : (H → H) → ℝ)
+    (h_psi : MathSupportAssumption AssumptionId.quantumPureToDensityAxioms
+      (PureToDensityAssumptions psi traceFunctional)),
+    vonNeumannEntropy (pureToDensity psi traceFunctional h_psi) = 0
   /-- Entropy upper bound set by the model's Hilbert-space dimension. -/
   maxmixed_max_entropy : ∀ (rho : DensityOperator H),
     vonNeumannEntropy rho ≤ Real.log stateDimension
@@ -44,9 +45,10 @@ structure EntropyTheory (H : Type _) [QuantumStateSpace H] where
     1 / (stateDimension : ℝ) ≤ purity rho ∧ purity rho ≤ 1
   /-- Pure states have purity 1 -/
   pure_has_purity_one : ∀ (psi : PureState H)
-    (h_psi : PhysicsAssumption AssumptionId.quantumPureToDensityAxioms
-      (PureToDensityAssumptions psi)),
-    purity (pureToDensity psi h_psi) = 1
+    (traceFunctional : (H → H) → ℝ)
+    (h_psi : MathSupportAssumption AssumptionId.quantumPureToDensityAxioms
+      (PureToDensityAssumptions psi traceFunctional)),
+    purity (pureToDensity psi traceFunctional h_psi) = 1
 
 /-- Structure for entropy theory on composite systems -/
 structure CompositeEntropyTheory {H1 H2 : Type _}
@@ -75,21 +77,21 @@ theorem araki_lieb {H1 H2 : Type _} [QuantumStateSpace H1] [QuantumStateSpace H2
   (et1 : EntropyTheory H1) (et2 : EntropyTheory H2) (etC : EntropyTheory T.carrier)
   (cet : CompositeEntropyTheory T et1 et2 etC)
   (rho : DensityOperator T.carrier)
-  (h_phys : PhysicsAssumption AssumptionId.qiArakiLieb
+  (h_phys : MathSupportAssumption AssumptionId.qiArakiLieb
     (|et1.vonNeumannEntropy (cet.pt2.trace rho) - et2.vonNeumannEntropy (cet.pt1.trace rho)| ≤
       etC.vonNeumannEntropy rho)) :
   |et1.vonNeumannEntropy (cet.pt2.trace rho) - et2.vonNeumannEntropy (cet.pt1.trace rho)| ≤
   etC.vonNeumannEntropy rho := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Klein's inequality: D(ρ||σ) = 0 iff ρ = σ.
 
     This is a THEOREM (provable from operator theory), not an axiom itself. -/
 theorem klein_inequality (et : EntropyTheory H) (rho sigma : DensityOperator H) :
-  (h_phys : PhysicsAssumption AssumptionId.qiKleinInequality
+  (h_phys : MathSupportAssumption AssumptionId.qiKleinInequality
     (et.relativeEntropy rho sigma = 0 ↔ rho = sigma)) →
   et.relativeEntropy rho sigma = 0 ↔ rho = sigma := by
   intro h_phys
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.QuantumInformation

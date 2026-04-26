@@ -6,7 +6,6 @@ import Mathlib.Data.Real.Basic
 namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
 /-- Type IIB 10D anomaly-polynomial contribution data. -/
 structure TypeIIBAnomalyData where
@@ -26,7 +25,7 @@ theorem type_iib_anomaly_cancellation
       AssumptionId.stringAnomalyTypeIibCancellation
       (TypeIIBAnomalyCancellation data)) :
     TypeIIBAnomalyCancellation data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Type-I/heterotic factorization data for the 12-form anomaly polynomial. -/
 structure TypeIHeteroticAnomalyData where
@@ -53,7 +52,7 @@ theorem type_i_heterotic_factorized_anomaly
       AssumptionId.stringAnomalyTypeIHeteroticFactorization
       (TypeIHeteroticFactorizedAnomaly data)) :
     TypeIHeteroticFactorizedAnomaly data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Green-Schwarz cancellation interface: quantum anomaly variation plus GS-term variation. -/
 structure GreenSchwarzCancellationData where
@@ -71,6 +70,6 @@ theorem green_schwarz_cancellation
       AssumptionId.stringAnomalyGreenSchwarzCancellation
       (GreenSchwarzCancellation data)) :
     GreenSchwarzCancellation data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.StringTheory

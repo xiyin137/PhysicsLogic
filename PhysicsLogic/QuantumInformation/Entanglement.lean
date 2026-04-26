@@ -22,9 +22,30 @@ structure EntanglementTheory {H1 H2 : Type _}
   logarithmicNegativity : DensityOperator T.carrier → ℝ
   /-- The set of separable states is nonempty -/
   separable_nonempty : ∃ (rho : DensityOperator T.carrier), Separable rho
+  /-- Entanglement measures are nonnegative on density operators. -/
+  entanglementOfFormation_nonnegative :
+    ∀ rho : DensityOperator T.carrier, 0 ≤ entanglementOfFormation rho
+  entanglementOfDistillation_nonnegative :
+    ∀ rho : DensityOperator T.carrier, 0 ≤ entanglementOfDistillation rho
+  squashedEntanglement_nonnegative :
+    ∀ rho : DensityOperator T.carrier, 0 ≤ squashedEntanglement rho
+  logarithmicNegativity_nonnegative :
+    ∀ rho : DensityOperator T.carrier, 0 ≤ logarithmicNegativity rho
   /-- Separable states have zero EoF -/
   separable_zero_entanglement : ∀ (rho : DensityOperator T.carrier),
     Separable rho → entanglementOfFormation rho = 0
+  /-- Separable states have zero distillable entanglement. -/
+  separable_zero_distillable : ∀ (rho : DensityOperator T.carrier),
+    Separable rho → entanglementOfDistillation rho = 0
+  /-- Separable states have zero squashed entanglement. -/
+  separable_zero_squashed : ∀ (rho : DensityOperator T.carrier),
+    Separable rho → squashedEntanglement rho = 0
+  /-- Separable states have zero logarithmic negativity. -/
+  separable_zero_logarithmicNegativity : ∀ (rho : DensityOperator T.carrier),
+    Separable rho → logarithmicNegativity rho = 0
+  /-- Distillable entanglement is bounded by entanglement of formation. -/
+  distillation_le_formation : ∀ (rho : DensityOperator T.carrier),
+    entanglementOfDistillation rho ≤ entanglementOfFormation rho
 
 /-- Structure for LOCC operations on bipartite systems -/
 structure LOCCTheory {H1 H2 : Type _}
@@ -35,6 +56,14 @@ structure LOCCTheory {H1 H2 : Type _}
   LOCC : Type _
   /-- Apply LOCC operation -/
   applyLOCC : LOCC → DensityOperator T.carrier → DensityOperator T.carrier
+  /-- LOCC operations cannot create entanglement from separable input states. -/
+  separable_preserving :
+    ∀ (op : LOCC) (rho : DensityOperator T.carrier),
+      et.Separable rho -> et.Separable (applyLOCC op rho)
+  /-- Entanglement of formation is monotone under LOCC. -/
+  entanglementOfFormation_monotone :
+    ∀ (op : LOCC) (rho : DensityOperator T.carrier),
+      et.entanglementOfFormation (applyLOCC op rho) ≤ et.entanglementOfFormation rho
 
 /-- Separable states can have nonzero quantum discord.
 
@@ -48,7 +77,7 @@ theorem separable_discord_nonzero
         et.Separable rho ∧ bc.quantumDiscord rho > 0)) :
     ∃ (rho : DensityOperator QubitPair),
       et.Separable rho ∧ bc.quantumDiscord rho > 0 := by
-  exact h_phys
+  exact h_phys.proof
 
 -- Note: Bound entanglement does NOT exist for 2×2 systems (qubit pairs).
 -- The PPT criterion is necessary and sufficient for 2×2 and 2×3 systems
@@ -64,11 +93,9 @@ variable {H1 H2 : Type _} [QuantumStateSpace H1] [QuantumStateSpace H2]
 theorem distillation_less_than_formation
   (T : TensorProductSpace H1 H2)
   (et : EntanglementTheory T)
-  (rho : DensityOperator T.carrier)
-  (h_phys : PhysicsAssumption AssumptionId.qiDistillationLessThanFormation
-    (et.entanglementOfDistillation rho ≤ et.entanglementOfFormation rho)) :
+  (rho : DensityOperator T.carrier) :
   et.entanglementOfDistillation rho ≤ et.entanglementOfFormation rho := by
-  exact h_phys
+  exact et.distillation_le_formation rho
 
 /-- LOCC cannot increase entanglement (monotonicity).
 
@@ -78,11 +105,9 @@ theorem locc_monotone
   (et : EntanglementTheory T)
   (lt : LOCCTheory T et)
   (rho : DensityOperator T.carrier)
-  (locc_op : lt.LOCC)
-  (h_phys : PhysicsAssumption AssumptionId.qiLoccMonotone
-    (et.entanglementOfFormation (lt.applyLOCC locc_op rho) ≤ et.entanglementOfFormation rho)) :
+  (locc_op : lt.LOCC) :
   et.entanglementOfFormation (lt.applyLOCC locc_op rho) ≤ et.entanglementOfFormation rho := by
-  exact h_phys
+  exact lt.entanglementOfFormation_monotone locc_op rho
 
 /-- LOCC cannot create entanglement from separable states.
 
@@ -92,11 +117,9 @@ theorem locc_preserves_separability
   (et : EntanglementTheory T)
   (lt : LOCCTheory T et)
   (rho : DensityOperator T.carrier)
-  (_h : et.Separable rho)
-  (locc_op : lt.LOCC)
-  (h_phys : PhysicsAssumption AssumptionId.qiLoccPreservesSeparability
-    (et.Separable (lt.applyLOCC locc_op rho))) :
+  (h : et.Separable rho)
+  (locc_op : lt.LOCC) :
   et.Separable (lt.applyLOCC locc_op rho) := by
-  exact h_phys
+  exact lt.separable_preserving locc_op rho h
 
 end PhysicsLogic.QuantumInformation

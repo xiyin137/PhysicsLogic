@@ -2,7 +2,6 @@ import Mathlib.Data.Complex.Basic
 
 namespace PhysicsLogic.QFT.KontsevichSegal
 
-set_option linter.unusedVariables false
 
 /- ============= BORDISM CATEGORY ============= -/
 
@@ -10,8 +9,6 @@ set_option linter.unusedVariables false
 structure BordismTheory (d : ℕ) where
   /-- Bordism (d-dimensional manifold with boundary) -/
   Bordism : Type _
-  /-- Boundary of bordism: list of connected components with orientations -/
-  bordismBoundary : Bordism → List Bordism
   /-- Empty bordism (unit for disjoint union) -/
   emptyBordism : Bordism
   /-- Disjoint union of bordisms (monoidal product) -/
@@ -31,22 +28,83 @@ structure BordismTheory (d : ℕ) where
   /-- Orientation reversal is involutive -/
   reverseOrientation_involutive : ∀ (M : Bordism),
     reverseOrientation (reverseOrientation M) = M
+  /-- Diffeomorphism/equivalence relation on bordisms. This is not definitional
+      equality: field-theory assignments should be invariant under this
+      relation. -/
+  diffeomorphic : Bordism → Bordism → Prop
+  diffeomorphic_refl : ∀ (M : Bordism), diffeomorphic M M
+
+/-- Boundary data for d-dimensional bordisms. The boundary components are
+    (d-1)-dimensional bordisms/manifolds, not objects of the same dimension as
+    the bulk bordism. -/
+structure BordismBoundary (d : ℕ)
+    (bt : BordismTheory d) (bt_lower : BordismTheory (d-1)) where
+  incomingBoundary : bt.Bordism → List bt_lower.Bordism
+  outgoingBoundary : bt.Bordism → List bt_lower.Bordism
+  empty_incoming : incomingBoundary bt.emptyBordism = []
+  empty_outgoing : outgoingBoundary bt.emptyBordism = []
+  disjoint_incoming : ∀ M₁ M₂ : bt.Bordism,
+    incomingBoundary (bt.disjointUnion M₁ M₂) =
+      incomingBoundary M₁ ++ incomingBoundary M₂
+  disjoint_outgoing : ∀ M₁ M₂ : bt.Bordism,
+    outgoingBoundary (bt.disjointUnion M₁ M₂) =
+      outgoingBoundary M₁ ++ outgoingBoundary M₂
+  reverse_incoming : ∀ M : bt.Bordism,
+    incomingBoundary (bt.reverseOrientation M) =
+      (outgoingBoundary M).map bt_lower.reverseOrientation
+  reverse_outgoing : ∀ M : bt.Bordism,
+    outgoingBoundary (bt.reverseOrientation M) =
+      (incomingBoundary M).map bt_lower.reverseOrientation
 
 /-- Structure for closed manifolds as special bordisms -/
-structure ClosedManifoldTheory (d : ℕ) (bt : BordismTheory d) where
+structure ClosedManifoldTheory (d : ℕ)
+    (bt : BordismTheory d) (bt_lower : BordismTheory (d-1))
+    (boundary : BordismBoundary d bt bt_lower) where
   /-- Closed manifold (no boundary) -/
   ClosedManifold : Type _
   /-- Coercion from closed manifold to bordism -/
   closedToBordism : ClosedManifold → bt.Bordism
-  /-- Closed manifolds have no boundary -/
-  closed_no_boundary : ∀ (M : ClosedManifold),
-    bt.bordismBoundary (closedToBordism M) = []
+  /-- Closed manifolds have no incoming boundary. -/
+  closed_no_incoming_boundary : ∀ (M : ClosedManifold),
+    boundary.incomingBoundary (closedToBordism M) = []
+  /-- Closed manifolds have no outgoing boundary. -/
+  closed_no_outgoing_boundary : ∀ (M : ClosedManifold),
+    boundary.outgoingBoundary (closedToBordism M) = []
 
 /-- Structure for bordism gluing operations -/
-structure BordismGluing (d : ℕ) (bt : BordismTheory d) (bt_lower : BordismTheory (d-1)) where
+structure BordismGluing (d : ℕ)
+    (bt : BordismTheory d) (bt_lower : BordismTheory (d-1))
+    (boundary : BordismBoundary d bt bt_lower) where
   /-- Cylinder (identity bordism) M × [0,1] -/
   cylinder : bt_lower.Bordism → bt.Bordism
-  /-- Gluing of bordisms along common boundary -/
-  glueBordisms : bt.Bordism → bt.Bordism → bt_lower.Bordism → bt.Bordism
+  cylinder_incoming : ∀ SigmaBoundary : bt_lower.Bordism,
+    boundary.incomingBoundary (cylinder SigmaBoundary) = [SigmaBoundary]
+  cylinder_outgoing : ∀ SigmaBoundary : bt_lower.Bordism,
+    boundary.outgoingBoundary (cylinder SigmaBoundary) = [SigmaBoundary]
+  /-- Predicate that two bordisms can be glued along the indicated common
+      boundary component. -/
+  gluable : bt.Bordism → bt.Bordism → bt_lower.Bordism → Prop
+  gluable_implies_left_outgoing :
+    ∀ {M₁ M₂ : bt.Bordism} {SigmaBoundary : bt_lower.Bordism},
+      gluable M₁ M₂ SigmaBoundary ->
+        SigmaBoundary ∈ boundary.outgoingBoundary M₁
+  gluable_implies_right_incoming :
+    ∀ {M₁ M₂ : bt.Bordism} {SigmaBoundary : bt_lower.Bordism},
+      gluable M₁ M₂ SigmaBoundary ->
+        SigmaBoundary ∈ boundary.incomingBoundary M₂
+  /-- Gluing of bordisms along a certified common boundary. -/
+  glueBordisms :
+    (M₁ M₂ : bt.Bordism) -> (SigmaBoundary : bt_lower.Bordism) ->
+      gluable M₁ M₂ SigmaBoundary -> bt.Bordism
+  glued_incoming_boundary :
+    ∀ (M₁ M₂ : bt.Bordism) (SigmaBoundary : bt_lower.Bordism)
+      (h : gluable M₁ M₂ SigmaBoundary),
+      boundary.incomingBoundary (glueBordisms M₁ M₂ SigmaBoundary h) =
+        boundary.incomingBoundary M₁
+  glued_outgoing_boundary :
+    ∀ (M₁ M₂ : bt.Bordism) (SigmaBoundary : bt_lower.Bordism)
+      (h : gluable M₁ M₂ SigmaBoundary),
+      boundary.outgoingBoundary (glueBordisms M₁ M₂ SigmaBoundary h) =
+        boundary.outgoingBoundary M₂
 
 end PhysicsLogic.QFT.KontsevichSegal

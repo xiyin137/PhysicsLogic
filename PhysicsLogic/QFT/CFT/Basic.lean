@@ -15,7 +15,6 @@ namespace PhysicsLogic.QFT.CFT
 
 open SpaceTime Symmetries Real Complex
 
-set_option linter.unusedVariables false
 
 /- ============= CONFORMAL GROUP AS COORDINATE TRANSFORMATIONS =============
 
@@ -123,26 +122,42 @@ structure ConformalTransformationTheory (d : ℕ) where
     (state : H),
     φ.field (D.applyGen x) state =
       ((D.scale : ℂ) ^ ((-φ.scaling_dim : ℝ) : ℂ)) • φ.field x state
+  /-- Selected positive conformal factor for a special conformal transformation. -/
+  sctConformalFactor : SCTParameter d → (Fin d → ℝ) → ScalingDimension
+  /-- The SCT conformal factor is positive on the displayed patch. -/
+  sctConformalFactor_pos : ∀ (param : SCTParameter d) (x : Fin d → ℝ),
+    sctConformalFactor param x > 0
   /-- Special conformal transformation covariance.
       Under SCT x → x', the quasi-primary transforms as:
       φ'(x') = Ω(x)^Δ · φ(x) where Ω(x) is the conformal factor.
-      We assert the existence of a positive conformal factor. -/
+      The conformal factor is selected data, not chosen after the equality. -/
   sct_covariance : ∀ {H : Type _} [SMul ℂ H]
     (φ : QuasiPrimary d H)
     (param : SCTParameter d)
     (x : Fin d → ℝ)
     (state : H),
-    ∃ (conformal_factor : ScalingDimension), conformal_factor > 0
-      ∧ φ.field (applySCT param x) state =
-          ((conformal_factor : ℂ) ^ ((-φ.scaling_dim : ℝ) : ℂ)) • φ.field x state
+    φ.field (applySCT param x) state =
+      (((sctConformalFactor param x) : ℂ) ^ ((-φ.scaling_dim : ℝ) : ℂ)) •
+        φ.field x state
+  /-- Selected Poincaré transformation factor for a four-dimensional
+      quasi-primary.  For scalar primaries this can be `1`; spinning fields can
+      use the relevant finite-dimensional Lorentz representation matrix element. -/
+  poincareTransformFactor : ∀ {H : Type _},
+    QuasiPrimary 4 H → PoincareTransform → (Fin 4 → ℝ) → ComplexAmplitude
+  /-- Poincaré transformation factor is nonzero in the chosen representation. -/
+  poincareTransformFactor_nonzero : ∀ {H : Type _}
+    (φ : QuasiPrimary 4 H)
+    (P : PoincareTransform)
+    (x : Fin 4 → ℝ),
+    poincareTransformFactor φ P x ≠ 0
   /-- Poincaré covariance (for d=4): translations and Lorentz rotations
       preserve the field up to a representation matrix factor. -/
-  poincare_covariance : ∀ {H : Type _}
+  poincare_covariance : ∀ {H : Type _} [AddCommGroup H] [Module ℂ H]
     (φ : QuasiPrimary 4 H)
     (P : PoincareTransform)
     (x : Fin 4 → ℝ)
     (state : H),
-    ∃ (transform_factor : ComplexAmplitude), transform_factor ≠ 0
+    φ.field (P.apply x) state = (poincareTransformFactor φ P x) • φ.field x state
 
 /- ============= OPERATOR PRODUCT EXPANSION ============= -/
 
@@ -163,13 +178,22 @@ structure OPETheory (d : ℕ) where
     (φ_i φ_j : QuasiPrimary d H)
     (x y : Fin d → ℝ),
     List (OPECoefficient d × QuasiPrimary d H)
+  /-- Predicate that the selected OPE channel converges for this insertion
+      configuration. The following convergence law proves this predicate from
+      the usual separated-insertions domain instead of merely producing an
+      unrelated positive radius. -/
+  opeConvergesInConfiguration : ∀ {H : Type _}
+    (φ_i φ_j : QuasiPrimary d H)
+    (x y : Fin d → ℝ)
+    (other_insertions : List (Fin d → ℝ)), Prop
   /-- OPE convergence: the expansion converges when |x-y| < |y-z| for any other operator at z -/
   ope_convergence : ∀ {H : Type _}
     (φ_i φ_j : QuasiPrimary d H)
     (x y : Fin d → ℝ)
     (other_insertions : List (Fin d → ℝ))
     (h_separated : ∀ z ∈ other_insertions, euclideanDistance x y < euclideanDistance y z),
-    ∃ (radius : LengthScale), radius > 0 ∧ euclideanDistance x y < radius
+    opeConvergesInConfiguration φ_i φ_j x y other_insertions ∧
+      ∃ (radius : LengthScale), radius > 0 ∧ euclideanDistance x y < radius
   /-- Left-nested OPE channel `(φ_i φ_j) φ_k` in the overlap region. -/
   leftNestedOPE : ∀ {H : Type _}
     (φ_i φ_j φ_k : QuasiPrimary d H)
@@ -206,50 +230,91 @@ structure CorrelationFunctionTheory (d : ℕ) where
     (n : ℕ)
     (operators : Fin n → QuasiPrimary d H)
     (points : Fin n → (Fin d → ℝ)), ComplexAmplitude
+  /-- Operator-dependent normalization of the two-point conformal form. -/
+  twopointCoefficient : ∀ {H : Type _}, QuasiPrimary d H -> ComplexAmplitude
   /-- 2-point function: ⟨φ(x)φ(y)⟩ = C/|x-y|^(2Δ) -/
   twopoint_conformal_form : ∀ {H : Type _}
     (φ : QuasiPrimary d H)
     (x y : Fin d → ℝ),
-    ∃ (C : ComplexAmplitude),
-      correlationFunction 2 (![φ, φ]) (![x, y]) =
-      C * ((euclideanDistance x y : ℂ) ^ (-(2 * φ.scaling_dim : ℂ)))
+    correlationFunction 2 (![φ, φ]) (![x, y]) =
+      twopointCoefficient φ *
+        ((euclideanDistance x y : ℂ) ^ (-(2 * φ.scaling_dim : ℂ)))
+  /-- Operator-dependent coefficient of the three-point conformal form. -/
+  threepointCoefficient : ∀ {H : Type _},
+    QuasiPrimary d H -> QuasiPrimary d H -> QuasiPrimary d H -> ComplexAmplitude
+  /-- Operator-dependent exponents appearing in the three-point conformal form. -/
+  threepointExponents : ∀ {H : Type _},
+    QuasiPrimary d H -> QuasiPrimary d H -> QuasiPrimary d H ->
+      ScalingDimension × ScalingDimension × ScalingDimension
   /-- 3-point function fixed by conformal symmetry up to one constant -/
   threepoint_conformal_form : ∀ {H : Type _}
     (φ_i φ_j φ_k : QuasiPrimary d H)
     (x_i x_j x_k : Fin d → ℝ),
-    ∃ (C_ijk : ComplexAmplitude) (a b c : ScalingDimension),
-      correlationFunction 3 (![φ_i, φ_j, φ_k]) (![x_i, x_j, x_k]) =
-      C_ijk * ((euclideanDistance x_i x_j : ℂ) ^ (-a : ℂ)) *
-              ((euclideanDistance x_j x_k : ℂ) ^ (-b : ℂ)) *
-              ((euclideanDistance x_i x_k : ℂ) ^ (-c : ℂ))
+    let exponents := threepointExponents φ_i φ_j φ_k
+    correlationFunction 3 (![φ_i, φ_j, φ_k]) (![x_i, x_j, x_k]) =
+      threepointCoefficient φ_i φ_j φ_k *
+        ((euclideanDistance x_i x_j : ℂ) ^ (-exponents.1 : ℂ)) *
+        ((euclideanDistance x_j x_k : ℂ) ^ (-exponents.2.1 : ℂ)) *
+        ((euclideanDistance x_i x_k : ℂ) ^ (-exponents.2.2 : ℂ))
+  /-- Cross-ratios assigned to a concrete four-point configuration. -/
+  fourpointCrossRatiosOf : ∀ {H : Type _},
+    (operators : Fin 4 → QuasiPrimary d H) ->
+    (points : Fin 4 → (Fin d → ℝ)) ->
+      CrossRatios d
+  /-- Operator-family function of cross-ratios. -/
+  fourpointFunctionOfCrossRatios : ∀ {H : Type _},
+    (operators : Fin 4 → QuasiPrimary d H) ->
+      CrossRatios d -> ComplexAmplitude
   /-- 4-point function depends on cross-ratios -/
   fourpoint_cross_ratios : ∀ {H : Type _}
     (operators : Fin 4 → QuasiPrimary d H)
     (points : Fin 4 → (Fin d → ℝ)),
-    ∃ (cr : CrossRatios d) (g : CrossRatios d → ComplexAmplitude),
-      correlationFunction 4 operators points = g cr
+    correlationFunction 4 operators points =
+      fourpointFunctionOfCrossRatios operators
+        (fourpointCrossRatiosOf operators points)
 
 /- ============= CONFORMAL WARD IDENTITIES ============= -/
 
 /-- Structure for conformal Ward identities -/
 structure ConformalWardIdentities (d : ℕ) where
-  /-- Ward identity for translations -/
+  /-- Residual of the translation Ward identity. Vanishing expresses
+      conservation of the translation current, including contact terms. -/
+  translationWardResidual : ∀ {H : Type _}
+    (n : ℕ)
+    (operators : Fin n → QuasiPrimary d H)
+    (points : Fin n → (Fin d → ℝ))
+    (μ : Fin d), ComplexAmplitude
+  /-- Ward identity for translations. -/
   translation_ward : ∀ {H : Type _}
     (n : ℕ)
     (operators : Fin n → QuasiPrimary d H)
     (points : Fin n → (Fin d → ℝ))
-    (μ : Fin d), Prop
-  /-- Ward identity for dilatations -/
+    (μ : Fin d),
+    translationWardResidual n operators points μ = 0
+  /-- Residual of the dilatation Ward identity. -/
+  dilatationWardResidual : ∀ {H : Type _}
+    (n : ℕ)
+    (operators : Fin n → QuasiPrimary d H)
+    (points : Fin n → (Fin d → ℝ)), ComplexAmplitude
+  /-- Ward identity for dilatations. -/
   dilatation_ward : ∀ {H : Type _}
     (n : ℕ)
     (operators : Fin n → QuasiPrimary d H)
-    (points : Fin n → (Fin d → ℝ)), Prop
-  /-- Ward identity for special conformal transformations -/
+    (points : Fin n → (Fin d → ℝ)),
+    dilatationWardResidual n operators points = 0
+  /-- Residual of the special-conformal Ward identity. -/
+  sctWardResidual : ∀ {H : Type _}
+    (n : ℕ)
+    (operators : Fin n → QuasiPrimary d H)
+    (points : Fin n → (Fin d → ℝ))
+    (μ : Fin d), ComplexAmplitude
+  /-- Ward identity for special conformal transformations. -/
   sct_ward : ∀ {H : Type _}
     (n : ℕ)
     (operators : Fin n → QuasiPrimary d H)
     (points : Fin n → (Fin d → ℝ))
-    (μ : Fin d), Prop
+    (μ : Fin d),
+    sctWardResidual n operators points μ = 0
 
 /- ============= UNITARITY ============= -/
 
@@ -258,14 +323,33 @@ structure UnitarityTheory (d : ℕ) where
   /-- Unitarity bound: Δ ≥ (d-2)/2 + ℓ for spin ℓ -/
   unitarity_bound : ∀ {H : Type _} (φ : QuasiPrimary d H),
     φ.scaling_dim ≥ φ.spin + (d - 2 : ℝ) / 2
-  /-- Free fields saturate unitarity bound -/
-  free_field_saturates :
-    ∃ (H : Type _) (φ : QuasiPrimary d H),
+  /-- Predicate saying that a displayed quasi-primary is a free scalar in this
+      CFT package. A generic CFT need not contain such a field. -/
+  IsFreeScalar : ∀ {H : Type _}, QuasiPrimary d H → Prop
+  /-- Free scalar fields saturate the scalar unitarity bound when they are
+      present; the structure does not assert that every CFT has one. -/
+  free_scalar_saturates : ∀ {H : Type _}
+    (φ : QuasiPrimary d H),
+    IsFreeScalar φ →
       φ.scaling_dim = (d - 2 : ℝ) / 2 ∧ φ.spin = 0
-  /-- Reflection positivity (Euclidean signature) -/
+  /-- Radial-reflection pairing used for Euclidean reflection positivity. -/
+  reflectionPairing : ∀ {H : Type _},
+    QuasiPrimary d H → QuasiPrimary d H → ComplexAmplitude
+  /-- Norm square induced by the reflection pairing. -/
+  reflectionNormSq : ∀ {H : Type _}, QuasiPrimary d H → ℝ
+  /-- The selected norm square is the real part of the diagonal pairing. -/
+  reflectionNormSq_eq_pairing : ∀ {H : Type _}
+    (φ : QuasiPrimary d H),
+    reflectionNormSq φ = (reflectionPairing φ φ).re
+  /-- Hermiticity of the reflection pairing. -/
+  reflectionPairing_hermitian : ∀ {H : Type _}
+    (φ ψ : QuasiPrimary d H),
+    starRingEnd ℂ (reflectionPairing φ ψ) = reflectionPairing ψ φ
+  /-- Reflection positivity (Euclidean signature): radial-reflection norm
+      squares are nonnegative. -/
   reflection_positivity : ∀ {H : Type _}
-    (φ_i φ_j φ_k : QuasiPrimary d H)
-    (C : OPECoefficient d), Prop
+    (φ : QuasiPrimary d H),
+    0 ≤ reflectionNormSq φ
 
 /- ============= STRESS-ENERGY TENSOR ============= -/
 
@@ -281,14 +365,23 @@ abbrev StressTensor (d : ℕ) (H : Type _) := StressTensorElement d H
 /-- Structure for stress tensor theory -/
 structure StressTensorTheory (d : ℕ) where
   /-- Stress tensor as quasi-primary: dimension d, spin 2 -/
-  stress_as_quasiprimary : ∀ (H : Type _) (T : StressTensor d H),
+  stress_as_quasiprimary : ∀ (H : Type _) (_T : StressTensor d H),
     ∃ (φ_T : QuasiPrimary d H), φ_T.scaling_dim = d ∧ φ_T.spin = 2
-  /-- Conservation: ∂^μ T_μν = 0 -/
-  stress_conservation : ∀ (H : Type _) (T : StressTensor d H), Prop
+  /-- Divergence of the stress tensor, acting on a state. -/
+  stressDivergence : ∀ (H : Type _) [Zero H]
+    (T : StressTensor d H),
+    (Fin d → ℝ) → Fin d → H → H
+  /-- Conservation: `∂^μ T_μν = 0` as componentwise vanishing of the selected
+      divergence operator. -/
+  stress_conservation : ∀ (H : Type _) [Zero H]
+    (T : StressTensor d H),
+    ∀ x ν state, stressDivergence H T x ν state = 0
   /-- Symmetry: T_μν = T_νμ -/
-  stress_symmetry : ∀ (H : Type _) (T : StressTensor d H), Prop
+  stress_symmetry : ∀ (H : Type _) (T : StressTensor d H),
+    ∀ x μ ν state, T.component x μ ν state = T.component x ν μ state
   /-- Tracelessness: T^μ_μ = 0 (classically, may be anomalous quantum mechanically) -/
-  stress_traceless : ∀ (H : Type _) (T : StressTensor d H), Prop
+  stress_traceless : ∀ (H : Type _) [AddCommMonoid H] (T : StressTensor d H),
+    ∀ x state, ∑ μ : Fin d, T.component x μ μ state = 0
 
 /-- Appendix-D naming for the stress-tensor/conformal-current interface. -/
 structure StressTensorConformalCurrents (d : ℕ) where
@@ -316,13 +409,22 @@ abbrev ConformalBlock (d : ℕ) := ConformalBlockElement d
 
 /-- Structure for conformal block theory -/
 structure ConformalBlockTheory (d : ℕ) where
+  /-- Correlators whose four-point functions are expanded by this block package. -/
+  correlations : CorrelationFunctionTheory d
+  /-- Evaluation of a finite conformal-block expansion at the selected cross-ratios. -/
+  evaluateBlockExpansion :
+    List (OPECoefficient d × OPECoefficient d × ConformalBlock d) ->
+      CrossRatios d -> ComplexAmplitude
   /-- 4-point function = sum over conformal blocks.
       Each term has two OPE coefficients C_{12k} C_{34k} and a conformal block g_k. -/
   conformal_block_expansion : ∀ {H : Type _}
     (operators : Fin 4 → QuasiPrimary d H)
     (points : Fin 4 → (Fin d → ℝ)),
     ∃ (terms : List (OPECoefficient d × OPECoefficient d × ConformalBlock d)),
-      terms ≠ []
+      terms ≠ [] ∧
+        correlations.correlationFunction 4 operators points =
+          evaluateBlockExpansion terms
+            (correlations.fourpointCrossRatiosOf operators points)
   /-- Conformal blocks are uniquely determined by conformal symmetry:
       given external and exchanged quantum numbers, the block function is unique. -/
   blocks_unique : ∀ (b₁ b₂ : ConformalBlock d),
@@ -344,11 +446,20 @@ structure StateOperatorCorrespondence (d : ℕ) where
   operator_creates_state : ∀ {H : Type _}
     (φ : QuasiPrimary d H)
     (vacuum : H)
-    (h_nontriv : φ.scaling_dim > 0),
+    (_h_nontriv : φ.scaling_dim > 0),
     stateOperatorMap φ ≠ vacuum
-  /-- Completeness: Hilbert space is spanned by states created by local operators -/
-  hilbert_completeness : ∀ {H : Type _}
-    (operators : List (QuasiPrimary d H)), Prop
+  /-- Selected finite approximation/reconstruction of a state from local
+      operator-created states. This is intentionally a data field: exact
+      finite spanning is not automatic in infinite-dimensional CFT Hilbert
+      spaces, while benchmark formalizations can choose finite truncations or
+      complete bases appropriate to the context. -/
+  stateExpansion : ∀ {H : Type _} [AddCommMonoid H] [Module ℂ H],
+    List (QuasiPrimary d H) → H → H
+  /-- The selected operator list reconstructs the displayed state. -/
+  hilbert_completeness : ∀ {H : Type _} [AddCommMonoid H] [Module ℂ H]
+    (operators : List (QuasiPrimary d H))
+    (state : H),
+    stateExpansion operators state = state
 
 /-- Radial-quantization/OPE decomposition interface: combines state-operator
 correspondence data with OPE expansion/convergence data. -/
@@ -365,7 +476,8 @@ def RadialQuantizationOPEConvergence {d : ℕ}
     (x y : Fin d → ℝ)
     (other_insertions : List (Fin d → ℝ)),
     (∀ z ∈ other_insertions, euclideanDistance x y < euclideanDistance y z) →
-    ∃ (radius : LengthScale), radius > 0 ∧ euclideanDistance x y < radius
+    data.ope.opeConvergesInConfiguration φ_i φ_j x y other_insertions ∧
+      ∃ (radius : LengthScale), radius > 0 ∧ euclideanDistance x y < radius
 
 /-- Assumed Appendix-D convergence package for radial-quantization/OPE expansions. -/
 theorem radial_quantization_ope_convergence {d : ℕ}
@@ -374,7 +486,7 @@ theorem radial_quantization_ope_convergence {d : ℕ}
       AssumptionId.cftRadialQuantizationOpeConvergence
       (RadialQuantizationOPEConvergence data)) :
     RadialQuantizationOPEConvergence data := by
-  exact h_phys
+  exact h_phys.proof
 
 /- ============= COMPLETE CFT STRUCTURE ============= -/
 
@@ -398,6 +510,8 @@ structure CFTTheory (d : ℕ) where
   stressTensor : StressTensorTheory d
   /-- Conformal blocks -/
   conformalBlocks : ConformalBlockTheory d
+  /-- The block package expands the same correlators carried by the CFT theory. -/
+  conformalBlocks_correlations : conformalBlocks.correlations = correlations
   /-- State-operator correspondence -/
   stateOperator : StateOperatorCorrespondence d
 

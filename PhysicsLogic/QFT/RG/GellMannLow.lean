@@ -32,7 +32,8 @@ functions and coupling constants depend on the renormalization scale μ.
 
 open PhysicsLogic.QFT.RG
 
-set_option linter.unusedVariables false
+universe u v w
+
 
 /- ============= RENORMALIZATION SCALE ============= -/
 
@@ -45,6 +46,57 @@ structure RenormScale where
   μ : Scale
   positive : μ > 0
 
+/-- Custom renormalization scheme data.
+
+    A custom scheme is not a prose label: it must specify the subtraction and
+    finite-part conventions that define the renormalized parameters. -/
+structure SchemeDefiningCondition where
+  id : String
+  /-- Subtraction or normalization point, such as a momentum point, mass shell,
+      or reference observable. -/
+  KinematicDatum : Type u
+  /-- Quantity before the scheme's finite part or normalization convention is
+      applied. -/
+  BareQuantity : Type v
+  /-- Quantity defined by the scheme. -/
+  RenormalizedQuantity : Type w
+  renormalizationPoint : KinematicDatum
+  bareQuantity : BareQuantity
+  renormalizedQuantity : RenormalizedQuantity
+  /-- Scheme-defining relation at the chosen renormalization point. -/
+  condition : KinematicDatum -> BareQuantity -> RenormalizedQuantity -> Prop
+  condition_holds :
+    condition renormalizationPoint bareQuantity renormalizedQuantity
+  support : PhysicsLogic.PaperLogic.SupportId
+  notes : String := ""
+
+/-- Finite-part conventions are explicit supported conditions, since different
+choices define different renormalized couplings/operators even when the same
+bare presentation is used. -/
+structure FinitePartConvention where
+  id : String
+  /-- Regulated expression whose finite part is selected by this convention. -/
+  RegulatedExpression : Type u
+  /-- Type of the selected finite part. -/
+  FinitePart : Type v
+  selectedExpressions : List RegulatedExpression
+  selectedExpressionsNonempty : selectedExpressions ≠ []
+  finitePart : RegulatedExpression -> FinitePart
+  finitePartRelation : RegulatedExpression -> FinitePart -> Prop
+  finitePart_satisfies_relation :
+    ∀ expression, expression ∈ selectedExpressions ->
+      finitePartRelation expression (finitePart expression)
+  support : PhysicsLogic.PaperLogic.SupportId
+  notes : String := ""
+
+structure CustomRenormScheme where
+  id : String
+  subtractionConditions : List SchemeDefiningCondition
+  subtractionConditionsNonempty : subtractionConditions ≠ []
+  finitePartConventions : List FinitePartConvention
+  finitePartConventionsNonempty : finitePartConventions ≠ []
+  schemeSupport : PhysicsLogic.PaperLogic.SupportId
+
 /-- Renormalization scheme
 
     Different schemes give different finite parts of counterterms.
@@ -53,7 +105,7 @@ inductive RenormScheme where
   | MSbar : RenormScheme
   | OnShell : RenormScheme
   | MomentumSubtraction : RenormScheme
-  | Other : String → RenormScheme
+  | Custom : CustomRenormScheme → RenormScheme
 
 /-- MS-bar scheme (most common in dimensional regularization) -/
 def MSbar : RenormScheme := RenormScheme.MSbar
@@ -129,7 +181,7 @@ def AsymptoticallySlave (beta : PerturbativeBeta) : Prop :=
     Indicates breakdown of perturbation theory, not necessarily of the theory. -/
 noncomputable def landauPole
     (β₀ : BetaFunctionValue) (g₀ : DimensionlessCoupling) (μ₀ : RenormScale)
-    (h : β₀ > 0) : Scale :=
+    (_h : β₀ > 0) : Scale :=
   μ₀.μ * Real.exp (1 / (2 * β₀ * g₀^2))
 
 /-- Dimensional transmutation: Λ_QCD
@@ -259,7 +311,7 @@ theorem qcd_asymptotic_freedom (N_f : ℕ) (_h_nf : N_f < 17)
         PhysicsLogic.AssumptionId.qcdAsymptoticFreedom
         (qcdBeta0 N_f < 0)) :
     qcdBeta0 N_f < 0 := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Running strong coupling α_s(μ) = g²/(4π)
 

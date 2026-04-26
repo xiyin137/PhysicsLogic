@@ -8,10 +8,6 @@ import Mathlib.Data.Real.Sqrt
 namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
-
-/-- Named proposition type for structural physics claims in AdS3/CFT2 data packages. -/
-abbrev AdS3CftClaim := Prop
 
 /-- Endomorphism algebra used for operator-valued worldsheet mode interfaces. -/
 abbrev ModeEndomorphism (H : Type*) [AddCommGroup H] [Module ℂ H] := Module.End ℂ H
@@ -45,14 +41,14 @@ theorem d1_d5_instanton_charge_map
       AssumptionId.stringAdS3D1D5InstantonChargeMap
       (D1D5InstantonChargeMap data)) :
     D1D5InstantonChargeMap data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Low-energy branch-structure data for the 2D `(4,4)` D1-D5 gauge theory. -/
 structure D1D5BranchStructureData where
   fiDeformationScale : MassSquaredScale
-  coulombBranchLifted : AdS3CftClaim
-  higgsBranchFromDTermQuotient : AdS3CftClaim
-  higgsBranchMatchesAdhmInstantonModuli : AdS3CftClaim
+  coulombBranchLifted : Prop
+  higgsBranchFromDTermQuotient : Prop
+  higgsBranchMatchesAdhmInstantonModuli : Prop
 
 /-- Branch-structure package:
 FI deformation lifts the Coulomb branch and Higgs branch matches ADHM data. -/
@@ -68,7 +64,7 @@ theorem d1_d5_branch_structure_package
       AssumptionId.stringAdS3D1D5BranchStructure
       (D1D5BranchStructurePackage data)) :
     D1D5BranchStructurePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Dimension data for the D1-D5 Higgs-branch instanton moduli space. -/
 structure D1D5InstantonModuliDimensionData where
@@ -94,7 +90,7 @@ theorem d1_d5_instanton_moduli_dimension_package
       AssumptionId.stringAdS3D1D5InstantonModuliDimension
       (D1D5InstantonModuliDimensionPackage data)) :
     D1D5InstantonModuliDimensionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Near-horizon geometric parameter data for the D1-D5 black-brane system. -/
 structure D1D5NearHorizonData where
@@ -105,8 +101,8 @@ structure D1D5NearHorizonData where
   q5 : ℕ
   r1Sq : AreaScale
   r5Sq : AreaScale
-  geometryIsAdS3TimesS3TimesM4 : AdS3CftClaim
-  fluxQuantizationMatchesQ5Q1Charges : AdS3CftClaim
+  geometryIsAdS3TimesS3TimesM4 : Prop
+  fluxQuantizationMatchesQ5Q1Charges : Prop
 
 /-- D1-D5 near-horizon package:
 `R1^2 = g Q1 α' (2π sqrt(α'))^4 / V4`, `R5^2 = g Q5 α'`, and
@@ -131,7 +127,7 @@ theorem d1_d5_near_horizon_package
       AssumptionId.stringAdS3D1D5NearHorizonGeometry
       (D1D5NearHorizonPackage data)) :
     D1D5NearHorizonPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Brown-Henneaux central-charge data for the D1-D5 AdS3 dual pair. -/
 structure D1D5CentralChargeData where
@@ -153,7 +149,7 @@ theorem d1_d5_central_charge_package
       AssumptionId.stringAdS3D1D5CentralCharge
       (D1D5CentralChargePackage data)) :
     D1D5CentralChargePackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Conformal-manifold/U-duality data for D1-D5 CFT moduli. -/
 structure D1D5ConformalManifoldData where
@@ -163,8 +159,8 @@ structure D1D5ConformalManifoldData where
   invariantK : ℕ
   tau : ℂ
   tauTilde : ℂ
-  moduliSpaceMatchesQuaternionicCoset : AdS3CftClaim
-  gamma0SubgroupActsOnTau : AdS3CftClaim
+  moduliSpaceMatchesQuaternionicCoset : Prop
+  gamma0SubgroupActsOnTau : Prop
 
 /-- Conformal-manifold/U-duality package:
 `Q1 Q5 = k (gcd(Q1,Q5))^2`, attractor `τ~ = (Q1/Q5) τ`,
@@ -185,16 +181,16 @@ theorem d1_d5_conformal_manifold_package
       AssumptionId.stringAdS3D1D5ConformalManifoldUduality
       (D1D5ConformalManifoldPackage data)) :
     D1D5ConformalManifoldPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Symmetric-product orbifold locus data in the D1-D5 conformal manifold. -/
 structure D1D5SymmetricOrbifoldData where
   q1 : ℕ
   q5 : ℕ
   fiDeformationScale : MassSquaredScale
-  orbifoldIsSymmetricProductT4 : AdS3CftClaim
-  orbifoldSymmetricLocusAtReTauHalf : AdS3CftClaim
-  coulombBranchLifted : AdS3CftClaim
+  orbifoldIsSymmetricProductT4 : Prop
+  orbifoldSymmetricLocusAtReTauHalf : Prop
+  coulombBranchLifted : Prop
 
 /-- Symmetric-orbifold package:
 `Sym^(Q1 Q5)(T^4)` locus and FI deformation lifting of the Coulomb branch. -/
@@ -212,7 +208,7 @@ theorem d1_d5_symmetric_orbifold_package
       AssumptionId.stringAdS3D1D5SymmetricOrbifoldLocus
       (D1D5SymmetricOrbifoldPackage data)) :
     D1D5SymmetricOrbifoldPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Bosonic AdS3 WZW parameter data. -/
 structure AdS3BosonicWZWData where
@@ -234,7 +230,7 @@ theorem ads3_bosonic_wzw_level_radius_relation
       AssumptionId.stringAdS3BosonicWzwLevelRadius
       (AdS3BosonicWZWLevelRadiusRelation data)) :
     AdS3BosonicWZWLevelRadiusRelation data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Bosonic `SL(2,R)` spectral-flow mode-eigenvalue data. -/
 structure AdS3BosonicSpectralFlowData where
@@ -266,7 +262,7 @@ theorem ads3_bosonic_spectral_flow_package
       AssumptionId.stringAdS3BosonicSpectralFlow
       (AdS3BosonicSpectralFlowPackage data)) :
     AdS3BosonicSpectralFlowPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Bosonic `SL(2,R)` spectral-flow data in operator form on a CFT state space. -/
 structure AdS3BosonicSpectralFlowOperatorData
@@ -304,7 +300,7 @@ theorem ads3_bosonic_spectral_flow_operator_package
       AssumptionId.stringAdS3BosonicSpectralFlow
       (AdS3BosonicSpectralFlowOperatorPackage data)) :
     AdS3BosonicSpectralFlowOperatorPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- AdS3 bosonic-string representation-space data. -/
 structure AdS3BosonicPhysicalSpectrumData where
@@ -312,8 +308,8 @@ structure AdS3BosonicPhysicalSpectrumData where
   jDiscrete : ScalingDimension
   jContinuousRealPart : ScalingDimension
   continuousParameter : ScalingDimension
-  includesDiscreteSpectralFlowedRepresentations : AdS3CftClaim
-  includesContinuousSpectralFlowedRepresentations : AdS3CftClaim
+  includesDiscreteSpectralFlowedRepresentations : Prop
+  includesContinuousSpectralFlowedRepresentations : Prop
 
 /-- Allowed representation package:
 discrete `1/2 < j < (k-1)/2`, continuous `j = 1/2 + i s`,
@@ -335,7 +331,7 @@ theorem ads3_bosonic_physical_spectrum_package
       AssumptionId.stringAdS3BosonicPhysicalSpectrum
       (AdS3BosonicPhysicalSpectrumPackage data)) :
     AdS3BosonicPhysicalSpectrumPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Bosonic AdS3 string mass-shell/spacetime-energy data. -/
 structure AdS3BosonicMassShellData where
@@ -368,7 +364,7 @@ theorem ads3_bosonic_mass_shell_package
       AssumptionId.stringAdS3BosonicMassShell
       (AdS3BosonicMassShellPackage data)) :
     AdS3BosonicMassShellPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Purely `(NS,NS)` AdS3xS3xM4 superstring background data. -/
 structure AdS3NSNSSuperstringBackgroundData where
@@ -376,7 +372,7 @@ structure AdS3NSNSSuperstringBackgroundData where
   radius : LengthScale
   alphaPrime : StringSlope
   matterCentralCharge : CentralCharge
-  worldsheetMatterFactorizationClaim : AdS3CftClaim
+  worldsheetMatterFactorizationClaim : Prop
 
 /-- NSNS superstring worldsheet package:
 `R^2 = k α'`, worldsheet SCFT
@@ -397,7 +393,7 @@ theorem ads3_nsns_superstring_background_package
       AssumptionId.stringAdS3NsnsSuperstringWorldsheet
       (AdS3NSNSSuperstringBackgroundPackage data)) :
     AdS3NSNSSuperstringBackgroundPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- `(NS,NS)` AdS3 superstring mass-shell/BPS data. -/
 structure AdS3NSNSSuperstringMassShellData where
@@ -434,7 +430,7 @@ theorem ads3_nsns_superstring_mass_shell_package
       AssumptionId.stringAdS3NsnsSuperstringMassShell
       (AdS3NSNSSuperstringMassShellPackage data)) :
     AdS3NSNSSuperstringMassShellPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Mixed `(NS,NS)`/`(R,R)` flux parameterization data in AdS3xS3xM4. -/
 structure AdS3MixedFluxData where
@@ -467,16 +463,16 @@ theorem ads3_mixed_flux_package
       AssumptionId.stringAdS3MixedFluxParameterization
       (AdS3MixedFluxPackage data)) :
     AdS3MixedFluxPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Long-string transition data across `(NS,NS)` and mixed `(NS,NS)/(R,R)` AdS3 fluxes. -/
 structure AdS3MixedFluxLongStringTransitionData where
   nsFluxK5 : ℕ
   mu : ScalingDimension
-  longStringContinuumPresent : AdS3CftClaim
-  longStringSpectrumDiscrete : AdS3CftClaim
-  shortLongDistinctionSharp : AdS3CftClaim
-  longStringsReachBoundaryAtFiniteEnergy : AdS3CftClaim
+  longStringContinuumPresent : Prop
+  longStringSpectrumDiscrete : Prop
+  shortLongDistinctionSharp : Prop
+  longStringsReachBoundaryAtFiniteEnergy : Prop
   nsnsLongStringThresholdDimension : ScalingDimension
 
 /-- Long-string transition package in mixed-flux AdS3:
@@ -505,7 +501,7 @@ theorem ads3_mixed_flux_long_string_transition_package
       AssumptionId.stringAdS3MixedFluxLongStringSpectrumTransition
       (AdS3MixedFluxLongStringTransitionPackage data)) :
     AdS3MixedFluxLongStringTransitionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Data for the mixed-flux parameter-definition block `mu = g_B Q5 / K5`, `k = K5`. -/
 structure AdS3MixedFluxMuKDefinitionData where
@@ -533,7 +529,7 @@ theorem ads3_mixed_flux_mu_k_definition_package
       AssumptionId.stringAdS3MixedFluxMuKDefinition
       (AdS3MixedFluxMuKDefinitionPackage data)) :
     AdS3MixedFluxMuKDefinitionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Data for the mixed-flux pulsating turning-point relation in AdS3. -/
 structure AdS3MixedFluxPulsatingTurningPointData where
@@ -543,7 +539,7 @@ structure AdS3MixedFluxPulsatingTurningPointData where
   maximalRadius : LengthScale
   turningPointScalingDimension : ScalingDimension
   radialVelocityAtTurningPoint : VelocitySquared
-  maximalRadiusIsTurningPoint : AdS3CftClaim
+  maximalRadiusIsTurningPoint : Prop
 
 /-- Mixed-flux pulsating turning-point package:
 `r0` is the maximal radius of oscillatory motion, with turning-point
@@ -569,7 +565,7 @@ theorem ads3_mixed_flux_pulsating_turning_point_package
       AssumptionId.stringAdS3MixedFluxPulsatingTurningPoint
       (AdS3MixedFluxPulsatingTurningPointPackage data)) :
     AdS3MixedFluxPulsatingTurningPointPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Data for mixed-flux pulsating integral quantization in AdS3. -/
 structure AdS3MixedFluxPulsatingIntegralQuantizationData where
@@ -578,7 +574,7 @@ structure AdS3MixedFluxPulsatingIntegralQuantizationData where
   excitationNumber : ℤ
   maximalRadius : LengthScale
   bohrSommerfeldPeriod : Angle
-  bohrSommerfeldPeriodRepresentsTwoPi : AdS3CftClaim
+  bohrSommerfeldPeriodRepresentsTwoPi : Prop
   bohrSommerfeldIntegral : Angle
 
 /-- Mixed-flux pulsating integral-quantization package:
@@ -602,7 +598,7 @@ theorem ads3_mixed_flux_pulsating_integral_quantization_package
       AssumptionId.stringAdS3MixedFluxPulsatingIntegralQuantization
       (AdS3MixedFluxPulsatingIntegralQuantizationPackage data)) :
     AdS3MixedFluxPulsatingIntegralQuantizationPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Data for the mixed-flux pulsating Bohr-Sommerfeld quantization package in AdS3. -/
 structure AdS3MixedFluxPulsatingBohrSommerfeldData where
@@ -627,7 +623,7 @@ theorem ads3_mixed_flux_pulsating_bohr_sommerfeld_package
       AssumptionId.stringAdS3MixedFluxPulsatingBohrSommerfeld
       (AdS3MixedFluxPulsatingBohrSommerfeldPackage data)) :
     AdS3MixedFluxPulsatingBohrSommerfeldPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Circular pulsating-string energy-shift data at small mixed-flux parameter `mu`. -/
 structure AdS3MixedFluxPulsatingData where
@@ -656,7 +652,7 @@ theorem ads3_mixed_flux_pulsating_package
       AssumptionId.stringAdS3MixedFluxPulsatingShift
       (AdS3MixedFluxPulsatingPackage data)) :
     AdS3MixedFluxPulsatingPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Data for compositional reconstruction of the mixed-flux small-`mu`
 pulsating spectrum from the `mu`/`k` definition and Bohr-Sommerfeld units. -/
@@ -741,18 +737,18 @@ theorem ads3_mixed_flux_pulsating_threshold_package
       AssumptionId.stringAdS3MixedFluxPulsatingThresholdPole
       (AdS3MixedFluxPulsatingThresholdPackage data)) :
     AdS3MixedFluxPulsatingThresholdPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- RR-deformation SFT recursion data in mixed-flux AdS3xS3xM4 backgrounds. -/
 structure AdS3MixedFluxSftRrDeformationData where
   mu : ScalingDimension
   levelK : ScalingDimension
-  firstOrderRrVertexUsed : AdS3CftClaim
-  projectedTwoStringBracketVanishesAtFiniteK : AdS3CftClaim
-  secondOrderFieldSetToZero : AdS3CftClaim
-  secondOrderCorrectionUsesSiegelResolvent : AdS3CftClaim
+  firstOrderRrVertex : SourceClaim
+  projectedTwoStringBracketVanishesAtFiniteK : Prop
+  secondOrderFieldSetToZero : Prop
+  secondOrderCorrectionUsesSiegelResolvent : Prop
   secondOrderEquationCoefficient : ScalingDimension
-  largeKNormalizationMatchingUsed : AdS3CftClaim
+  largeKNormalizationMatching : SourceClaim
 
 /-- Mixed-flux RR-deformation SFT package:
 `Q_B W^(2) = -(1/2) P^+[W^(1)⊗W^(1)]`, finite-`k` vanishing of projected
@@ -761,12 +757,12 @@ def AdS3MixedFluxSftRrDeformationPackage
     (data : AdS3MixedFluxSftRrDeformationData) : Prop :=
   data.mu >= 0 ∧
   data.levelK > 0 ∧
-  data.firstOrderRrVertexUsed ∧
+  data.firstOrderRrVertex ∧
   data.projectedTwoStringBracketVanishesAtFiniteK ∧
   data.secondOrderFieldSetToZero ∧
   data.secondOrderCorrectionUsesSiegelResolvent ∧
   data.secondOrderEquationCoefficient = (-(1 / 2 : ℝ)) ∧
-  data.largeKNormalizationMatchingUsed
+  data.largeKNormalizationMatching
 
 /-- Assumed mixed-flux RR-deformation SFT package. -/
 theorem ads3_mixed_flux_sft_rr_deformation_package
@@ -775,7 +771,7 @@ theorem ads3_mixed_flux_sft_rr_deformation_package
       AssumptionId.stringAdS3MixedFluxSftRrDeformation
       (AdS3MixedFluxSftRrDeformationPackage data)) :
     AdS3MixedFluxSftRrDeformationPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- RR-deformation mass-shift data from four-string amplitudes in mixed-flux AdS3. -/
 structure AdS3MixedFluxMassShiftFromFourPointData where
@@ -785,8 +781,8 @@ structure AdS3MixedFluxMassShiftFromFourPointData where
   scalingDimensionZero : ScalingDimension
   massSquaredShift : MassSquaredScale
   fourPointAmplitude : ScalingDimension
-  noZeroWeightInWOneBracket : AdS3CftClaim
-  noZeroWeightInNestedBracket : AdS3CftClaim
+  noZeroWeightInWOneBracket : Prop
+  noZeroWeightInNestedBracket : Prop
 
 /-- RR-deformation mass-shift package:
 `Delta(mu) = Delta(0) - (alpha'/2) delta m^2` and
@@ -810,7 +806,7 @@ theorem ads3_mixed_flux_mass_shift_from_four_point_package
       AssumptionId.stringAdS3MixedFluxMassShiftFromFourPoint
       (AdS3MixedFluxMassShiftFromFourPointPackage data)) :
     AdS3MixedFluxMassShiftFromFourPointPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Data for consistency between semiclassical pulsating shifts and RR
 four-point mass-shift relations in mixed-flux AdS3. -/
@@ -898,13 +894,13 @@ structure AdS3MixedFluxFiniteKWzwFourPointReductionData where
   mu : ScalingDimension
   slBosonicLevel : ScalingDimension
   suBosonicLevel : ScalingDimension
-  usesSlFundamentalPair : AdS3CftClaim
-  usesSuFundamentalPair : AdS3CftClaim
-  usesSlGenericPair : AdS3CftClaim
-  usesSuGenericPair : AdS3CftClaim
-  reductionToSlFourPointFunctions : AdS3CftClaim
-  reductionToSuFourPointFunctions : AdS3CftClaim
-  largeKFiniteNOverKAgreementWithSemiclassical : AdS3CftClaim
+  usesSlFundamentalPair : Prop
+  usesSuFundamentalPair : Prop
+  usesSlGenericPair : Prop
+  usesSuGenericPair : Prop
+  reductionToSlFourPointFunctions : Prop
+  reductionToSuFourPointFunctions : Prop
+  largeKFiniteNOverKAgreementWithSemiclassical : Prop
 
 /-- Finite-`k` mixed-flux WZW reduction package:
 the RR-deformation mass-shift equation reduces to bosonic
@@ -932,7 +928,7 @@ theorem ads3_mixed_flux_finite_k_wzw_four_point_reduction_package
       AssumptionId.stringAdS3MixedFluxFiniteKWzwFourPointReduction
       (AdS3MixedFluxFiniteKWzwFourPointReductionPackage data)) :
     AdS3MixedFluxFiniteKWzwFourPointReductionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Finite-`k` WZW OPE-constant normalization data for mixed-flux AdS3 RR deformation. -/
 structure AdS3MixedFluxWzwOpeStructureConstantData where
@@ -966,7 +962,7 @@ theorem ads3_mixed_flux_wzw_ope_structure_constant_package
       AssumptionId.stringAdS3MixedFluxWzwOpeStructureConstants
       (AdS3MixedFluxWzwOpeStructureConstantPackage data)) :
     AdS3MixedFluxWzwOpeStructureConstantPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Data for the explicit mixed-flux RR-deformation two-string bracket `[W^(1) ⊗ W^(1)]`. -/
 structure AdS3MixedFluxRrTwoStringBracketData where
@@ -981,7 +977,7 @@ structure AdS3MixedFluxRrTwoStringBracketData where
   suPower : ScalingDimension
   slRelativeSign : ℤ
   suRelativeSign : ℤ
-  projectedZeroWeightVanishesAtFiniteK : AdS3CftClaim
+  projectedZeroWeightVanishesAtFiniteK : Prop
 
 /-- Mixed-flux RR-deformation two-string-bracket package:
 `[W^(1) ⊗ W^(1)]` splits into `SL(2)` and `SU(2)` adjoint channels with
@@ -1010,7 +1006,7 @@ theorem ads3_mixed_flux_rr_two_string_bracket_package
       AssumptionId.stringAdS3MixedFluxRrTwoStringBracketStructure
       (AdS3MixedFluxRrTwoStringBracketPackage data)) :
     AdS3MixedFluxRrTwoStringBracketPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Data for compositional reconstruction of the mixed-flux RR-deformation SFT
 second-order block from explicit two-string-bracket data. -/
@@ -1029,11 +1025,11 @@ def AdS3MixedFluxSftRrSecondOrderCompositionalPackage
   data.sft.mu = data.bracket.mu ∧
   data.sft.projectedTwoStringBracketVanishesAtFiniteK =
     data.bracket.projectedZeroWeightVanishesAtFiniteK ∧
-  data.sft.firstOrderRrVertexUsed ∧
+  data.sft.firstOrderRrVertex ∧
   data.sft.secondOrderFieldSetToZero ∧
   data.sft.secondOrderCorrectionUsesSiegelResolvent ∧
   data.sft.secondOrderEquationCoefficient = (-(1 / 2 : ℝ)) ∧
-  data.sft.largeKNormalizationMatchingUsed
+  data.sft.largeKNormalizationMatching
 
 /-- Reconstruct the mixed-flux RR-deformation SFT package from the compositional
 second-order bracket block. -/

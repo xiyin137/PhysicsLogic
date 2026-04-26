@@ -1,5 +1,7 @@
 import PhysicsLogic.SpaceTime.Basic
 import PhysicsLogic.SpaceTime.Metrics
+import Mathlib.Analysis.Calculus.FDeriv.Basic
+import Mathlib.Analysis.InnerProductSpace.PiL2
 
 namespace PhysicsLogic.ClassicalFieldTheory
 
@@ -27,10 +29,33 @@ structure SpinorTypes where
   /-- Dirac spinor type -/
   DiracSpinor : Type*
 
-/-- Structure for derivative operations on fields -/
-structure FieldDerivatives (F : Type*) where
+/-- Structure for derivative operations on fields.
+
+The partial derivative is not an arbitrary operation: it is required to agree
+with Mathlib's Frechet derivative in the coordinate basis direction. Covariant
+and Lie derivatives remain framework data because their exact form depends on
+the connection/representation carried by the model, but the flat partial
+derivative is fixed by calculus rather than by user choice. -/
+structure FieldDerivatives (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F] where
+  /-- Fields on which this derivative package is meant to operate
+      analytically.  Outside this domain the total `partialDerivative` function
+      is only a convenience value; physics claims should carry membership in
+      this domain. -/
+  differentiableField : ClassicalField F -> Prop
+  /-- Domain membership supplies the Mathlib differentiability fact needed to
+      interpret the Frechet derivative. -/
+  differentiableAt :
+    ∀ (phi : ClassicalField F), differentiableField phi -> ∀ x : SpaceTimePoint,
+      DifferentiableAt ℝ phi x
   /-- Partial derivative ∂_μ φ -/
   partialDerivative : ClassicalField F → Fin 4 → ClassicalField F
+  /-- Partial derivatives are directional Frechet derivatives in the μ-th
+      coordinate basis direction on the differentiable-field domain. -/
+  partialDerivative_eq_fderiv :
+    ∀ (phi : ClassicalField F) (_hphi : differentiableField phi)
+      (mu : Fin 4) (x : SpaceTimePoint),
+      partialDerivative phi mu x =
+        fderiv ℝ phi x (fun nu : Fin 4 => if nu = mu then (1 : ℝ) else 0)
   /-- Covariant derivative ∇_μ (uses metric connection) -/
   covariantDerivative : SpacetimeMetric → ClassicalField F → Fin 4 → ClassicalField F
   /-- Lie derivative along vector field -/

@@ -6,7 +6,6 @@ import Mathlib.Algebra.Algebra.Basic
 namespace PhysicsLogic.QFT.CFT.TwoDimensional
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
 /-- Neveu-Schwarz / Ramond choice for supercurrent mode indexing. -/
 inductive NSRSector where
@@ -81,7 +80,7 @@ theorem superspace11_derivative_algebra {S : Type*} [AddGroup S]
       AssumptionId.cft2dSuperspace11DerivativeAlgebra
       (Superspace11DerivativeAlgebra ops)) :
     Superspace11DerivativeAlgebra ops := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Holomorphic ${\cal N}=1$ superconformal mode data. -/
 structure N1SuperconformalData (H : Type*) [AddCommGroup H] [Module ℂ H] where
@@ -124,7 +123,7 @@ theorem n1_superconformal_algebra_package {H : Type*} [AddCommGroup H] [Module �
       AssumptionId.cft2dN1SuperconformalAlgebra
       (N1SuperconformalAlgebraPackage data)) :
     N1SuperconformalAlgebraPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- `(2,2)` superspace derivative package. -/
 structure Superspace22Operators (S : Type*) where
@@ -164,7 +163,7 @@ theorem superspace22_to11_reduction {S22 S11 : Type*} [Zero S22]
       AssumptionId.cft2dSuperspace22ChiralReduction
       (Superspace22To11Reduction data)) :
     Superspace22To11Reduction data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Holomorphic ${\cal N}=2$ superconformal mode data. -/
 structure N2SuperconformalData (H : Type*) [AddCommGroup H] [Module ℂ H] where
@@ -213,7 +212,7 @@ theorem n2_superconformal_mode_algebra {H : Type*} [AddCommGroup H] [Module ℂ 
       AssumptionId.cft2dN2SuperconformalAlgebra
       (N2SuperconformalModeAlgebra data)) :
     N2SuperconformalModeAlgebra data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Data for ${\cal N}=2$ spectral-flow automorphism. -/
 structure N2SpectralFlowData (H : Type*) [AddCommGroup H] [Module ℂ H] where
@@ -247,7 +246,7 @@ theorem n2_spectral_flow_automorphism {H : Type*} [AddCommGroup H] [Module ℂ H
       AssumptionId.cft2dN2SpectralFlowAutomorphism
       (N2SpectralFlowAutomorphism data)) :
     N2SpectralFlowAutomorphism data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Small ${\cal N}=4$ SCA mode package used in this abstraction layer. -/
 structure SmallN4SuperconformalData (H : Type*) [AddCommGroup H] [Module ℂ H] where
@@ -290,7 +289,7 @@ theorem small_n4_mode_algebra {H : Type*} [AddCommGroup H] [Module ℂ H]
       AssumptionId.cft2dN4SmallSuperconformalAlgebra
       (SmallN4ModeAlgebra data)) :
     SmallN4ModeAlgebra data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Data for small ${\cal N}=4$ spectral-flow inner automorphism. -/
 structure SmallN4SpectralFlowData (H : Type*) [AddCommGroup H] [Module ℂ H] where
@@ -328,6 +327,6 @@ theorem small_n4_spectral_flow {H : Type*} [AddCommGroup H] [Module ℂ H]
       AssumptionId.cft2dN4SpectralFlowInnerAutomorphism
       (SmallN4SpectralFlow data)) :
     SmallN4SpectralFlow data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.QFT.CFT.TwoDimensional

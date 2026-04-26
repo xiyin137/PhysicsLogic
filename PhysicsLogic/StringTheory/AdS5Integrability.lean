@@ -12,7 +12,6 @@ namespace PhysicsLogic.StringTheory
 open scoped BigOperators
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
 /-- One-loop planar spin-chain data in the `SU(2)` sector. -/
 structure OneLoopSpinChainData where
@@ -39,7 +38,7 @@ theorem one_loop_spin_chain_package
       AssumptionId.stringAdS5IntegrabilityOneLoopSpinChain
       (OneLoopSpinChainPackage data)) :
     OneLoopSpinChainPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Single-magnon kinematics data on a periodic spin chain. -/
 structure SingleMagnonDispersionData where
@@ -65,7 +64,7 @@ theorem single_magnon_dispersion_package
       AssumptionId.stringAdS5IntegrabilitySingleMagnonDispersion
       (SingleMagnonDispersionPackage data)) :
     SingleMagnonDispersionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Bethe-root data for the one-loop Heisenberg chain. -/
 structure HeisenbergBetheRootsData where
@@ -95,7 +94,7 @@ theorem heisenberg_bethe_roots_package
       AssumptionId.stringAdS5IntegrabilityHeisenbergBetheRoots
       (HeisenbergBetheRootsPackage data)) :
     HeisenbergBetheRootsPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- BMN/pp-wave kinematics map data from global AdS charges. -/
 structure BmnPpWaveMapData where
@@ -121,7 +120,7 @@ theorem bmn_pp_wave_map_package
       AssumptionId.stringAdS5IntegrabilityBmnPpWaveMap
       (BmnPpWaveMapPackage data)) :
     BmnPpWaveMapPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Lightcone pp-wave oscillator-spectrum data. -/
 structure PpWaveSpectrumData where
@@ -158,7 +157,7 @@ theorem pp_wave_spectrum_package
       AssumptionId.stringAdS5IntegrabilityPpWaveSpectrum
       (PpWaveSpectrumPackage data)) :
     PpWaveSpectrumPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Magnon data for centrally extended `su(2|2)` kinematics. -/
 structure CentrallyExtendedMagnonData where
@@ -183,7 +182,7 @@ theorem centrally_extended_magnon_dispersion
       AssumptionId.stringAdS5IntegrabilityMagnonDispersion
       (CentrallyExtendedMagnonDispersion data)) :
     CentrallyExtendedMagnonDispersion data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Weak-coupling map data for `h(lambda)`. -/
 structure WeakCouplingInterpolatingMapData where
@@ -204,7 +203,7 @@ theorem weak_coupling_interpolating_map_package
       AssumptionId.stringAdS5IntegrabilityWeakCouplingMap
       (WeakCouplingInterpolatingMapPackage data)) :
     WeakCouplingInterpolatingMapPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Zhukovsky-variable data for magnon kinematics. -/
 structure ZhukovskyVariablesData where
@@ -231,7 +230,7 @@ theorem zhukovsky_variables_package
       AssumptionId.stringAdS5IntegrabilityZhukovskyVariables
       (ZhukovskyVariablesPackage data)) :
     ZhukovskyVariablesPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Scalar-factor consistency data for magnon two-body scattering. -/
 structure MagnonSMatrixConsistencyData where
@@ -254,7 +253,7 @@ theorem magnon_s_matrix_consistency_package
       AssumptionId.stringAdS5IntegrabilitySMatrixConsistency
       (MagnonSMatrixConsistencyPackage data)) :
     MagnonSMatrixConsistencyPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Cusp-anomalous-dimension data in the BES/ABA framework. -/
 structure CuspAnomalousDimensionData where
@@ -277,7 +276,7 @@ theorem cusp_anomalous_dimension_package
       AssumptionId.stringAdS5IntegrabilityCuspBesEquation
       (CuspAnomalousDimensionPackage data)) :
     CuspAnomalousDimensionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Strong-coupling asymptotic data for the cusp anomalous dimension. -/
 structure CuspStrongCouplingData where
@@ -301,7 +300,7 @@ theorem cusp_strong_coupling_package
       AssumptionId.stringAdS5IntegrabilityCuspStrongCoupling
       (CuspStrongCouplingPackage data)) :
     CuspStrongCouplingPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Bethe-Yang data for factorized nested scattering on a periodic chain. -/
 structure BetheYangSystemData where
@@ -330,7 +329,7 @@ theorem bethe_yang_system_package
       AssumptionId.stringAdS5IntegrabilityBetheYangSystem
       (BetheYangSystemPackage data)) :
     BetheYangSystemPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Bound-state magnon data. -/
 structure BoundStateDispersionData where
@@ -357,6 +356,6 @@ theorem bound_state_dispersion_package
       AssumptionId.stringAdS5IntegrabilityBoundStateDispersion
       (BoundStateDispersionPackage data)) :
     BoundStateDispersionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.StringTheory

@@ -5,7 +5,10 @@ defaultTargets = ["PhysicsLogic"]
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "master"
+rev = "276043628cd576ace3c4f19fbdc2369568517dc5"
 
 [[lean_lib]]
 name = "PhysicsLogic"
+
+[[lean_lib]]
+name = "PhysicsLogicTest"

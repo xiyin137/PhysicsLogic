@@ -6,10 +6,6 @@ import Mathlib.Data.Real.Basic
 namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
-
-/-- Named proposition type for superstring perturbative claims. -/
-abbrev SuperPerturbativeClaim := Prop
 
 /-- Spin-structure parity on the reduced worldsheet. -/
 inductive WorldsheetSpinParity
@@ -47,18 +43,18 @@ theorem supermoduli_gauge_fixing_package
       AssumptionId.stringSuperPerturbativeGaugeFixingSupermoduli
       (SupermoduliGaugeFixingPackage data)) :
     SupermoduliGaugeFixingPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Coordinate-change data for the super Riemann-surface formulation. -/
 structure SuperRiemannSurfaceTransitionData where
   distributionEvenRank : ℕ
   distributionOddRank : ℕ
   spinParity : WorldsheetSpinParity
-  nonIntegrabilityBracketGeneratesEvenTangent : SuperPerturbativeClaim
-  preservesSuperconformalDistribution : SuperPerturbativeClaim
-  worldsheetDiffeomorphismInvariant : SuperPerturbativeClaim
-  worldsheetReparameterizationInvariant : SuperPerturbativeClaim
-  splitModelTransitionCompatible : SuperPerturbativeClaim
+  nonIntegrabilityBracketGeneratesEvenTangent : Prop
+  preservesSuperconformalDistribution : Prop
+  worldsheetDiffeomorphismInvariant : Prop
+  worldsheetReparameterizationInvariant : Prop
+  splitModelTransitionCompatible : Prop
 
 /-- SRS transition package:
 superconformal distribution and worldsheet gauge symmetries are preserved. -/
@@ -79,7 +75,7 @@ theorem super_riemann_surface_transition_package
       AssumptionId.stringSuperPerturbativeSrsReparameterization
       (SuperRiemannSurfaceTransitionPackage data)) :
     SuperRiemannSurfaceTransitionPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Odd-supermoduli counting data for NS punctures. -/
 structure SupermoduliOddDirectionsData where
@@ -104,7 +100,7 @@ theorem supermoduli_odd_directions_package
       AssumptionId.stringSuperPerturbativeOddModuliCounting
       (SupermoduliOddDirectionsPackage data)) :
     SupermoduliOddDirectionsPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Berezinian integration data on supermoduli space. -/
 structure SupermoduliBerezinianIntegrationData where
@@ -132,7 +128,7 @@ theorem supermoduli_berezinian_integration_package
       AssumptionId.stringSuperPerturbativeBerezinianIntegration
       (SupermoduliBerezinianIntegrationPackage data)) :
     SupermoduliBerezinianIntegrationPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Superstring plumbing-fixture and unitarity-factorization data. -/
 structure SuperstringPlumbingFactorizationData where
@@ -170,15 +166,15 @@ theorem superstring_plumbing_factorization_package
       AssumptionId.stringSuperPerturbativePlumbingFactorization
       (SuperstringPlumbingFactorizationPackage data)) :
     SuperstringPlumbingFactorizationPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Picture-changing-operator formalism data. -/
 structure PictureChangingFormalismData where
   oddComplexDimension : ℤ
   insertedPcos : ℤ
-  derivedFromXiBracket : SuperPerturbativeClaim
-  brstClosedIntegrand : SuperPerturbativeClaim
-  pcoPositionShiftBrstExact : SuperPerturbativeClaim
+  derivedFromXiBracket : Prop
+  brstClosedIntegrand : Prop
+  pcoPositionShiftBrstExact : Prop
 
 /-- PCO formalism package:
 PCO count matches odd-moduli dimension, with BRST-closed integrand and
@@ -197,7 +193,7 @@ theorem picture_changing_formalism_package
       AssumptionId.stringSuperPerturbativePcoFormalism
       (PictureChangingFormalismPackage data)) :
     PictureChangingFormalismPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Spurious-singularity control data for the PCO description. -/
 structure SpuriousSingularityControlData where
@@ -205,7 +201,7 @@ structure SpuriousSingularityControlData where
   thetaDenominatorSection : ComplexAmplitude
   numeratorCorrection : ComplexAmplitude
   regularizedIntegrand : ComplexAmplitude
-  spuriousPolesCanceled : SuperPerturbativeClaim
+  spuriousPolesCanceled : Prop
 
 /-- Spurious-singularity package:
 determinant/`theta`-section corrected integrand and cancellation of unphysical poles. -/
@@ -223,7 +219,7 @@ theorem spurious_singularity_control_package
       AssumptionId.stringSuperPerturbativeSpuriousSingularityControl
       (SpuriousSingularityControlPackage data)) :
     SpuriousSingularityControlPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Vertical-integration data for globally compatible PCO contours. -/
 structure VerticalIntegrationCompatibilityData where
@@ -232,7 +228,7 @@ structure VerticalIntegrationCompatibilityData where
   boundaryJump : ComplexAmplitude
   brstExactBridge : ComplexAmplitude
   totalAmplitude : ComplexAmplitude
-  compatibleWithPlumbing : SuperPerturbativeClaim
+  compatibleWithPlumbing : Prop
 
 /-- Vertical-integration package:
 horizontal and vertical contour pieces combine to a global amplitude, with
@@ -253,6 +249,6 @@ theorem vertical_integration_compatibility_package
       AssumptionId.stringSuperPerturbativeVerticalIntegration
       (VerticalIntegrationCompatibilityPackage data)) :
     VerticalIntegrationCompatibilityPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.StringTheory

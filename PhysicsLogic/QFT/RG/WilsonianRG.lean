@@ -20,7 +20,6 @@ generating an effective action S_Λ[φ] that depends on the cutoff Λ.
 
 open PhysicsLogic.QFT.RG
 
-set_option linter.unusedVariables false
 
 /- ============= WILSONIAN EFFECTIVE ACTION ============= -/
 
@@ -171,7 +170,7 @@ structure ModeIntegration {d : ℕ} (rg : RGFramework d) where
     This is a theorem about the RG flow, not an axiom. -/
 theorem irrelevant_suppression {d : ℕ} (rg : RGFramework d)
     (mi : ModeIntegration rg)
-    (O : rg.Operator) (h : Irrelevant rg O)
+    (O : rg.Operator) (_h : Irrelevant rg O)
     (h_phys :
       PhysicsLogic.PhysicsAssumption
         PhysicsLogic.AssumptionId.wilsonianIrrelevantSuppression
@@ -181,7 +180,7 @@ theorem irrelevant_suppression {d : ℕ} (rg : RGFramework d)
   ∃ C : ℝ, |wilsonCoeff mi.ir_action O| ≤
     C * |wilsonCoeff mi.uv_action O| *
     (mi.ir_action.cutoff.Λ / mi.uv_action.cutoff.Λ) ^ (rg.massDimension O - d) := by
-  exact h_phys
+  exact h_phys.proof
 
 /- ============= UNIVERSALITY ============= -/
 

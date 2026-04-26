@@ -1,5 +1,8 @@
 -- Strict core aggregator (non-Papers modules only)
 
+import PhysicsLogic.Philosophy
+import PhysicsLogic.Provenance
+import PhysicsLogic.MathSupport
 import PhysicsLogic.SpaceTime
 import PhysicsLogic.Symmetries
 import PhysicsLogic.ClassicalMechanics

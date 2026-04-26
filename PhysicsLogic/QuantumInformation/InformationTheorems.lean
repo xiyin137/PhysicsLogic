@@ -69,10 +69,10 @@ theorem strong_subadditivity {HA HB HC : Type _}
   (T_A_BC : TensorProductSpace HA T_BC.carrier)
   (ssa : StrongSubadditivityData T_BC T_A_BC)
   (rho : DensityOperator T_A_BC.carrier)
-  (h_phys : PhysicsAssumption AssumptionId.qiStrongSubadditivity
+  (h_phys : MathSupportAssumption AssumptionId.qiStrongSubadditivity
     (ssa.entropyABC rho + ssa.entropyB rho ≤ ssa.entropyAB rho + ssa.entropyBC rho)) :
   ssa.entropyABC rho + ssa.entropyB rho ≤ ssa.entropyAB rho + ssa.entropyBC rho := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- No-cloning theorem (Wootters-Zurek 1982, Dieks 1982).
 
@@ -85,15 +85,57 @@ structure CloningMap (H : Type _) [QuantumStateSpace H]
   /-- Linearity constraint from quantum dynamics. -/
   linear : ∀ (a : ℂ) (ψ φ : T.carrier), map (a • ψ + φ) = a • map ψ + map φ
 
+/-- A universal linear cloner would map a superposed input to the incoherent
+sum of the cloned basis inputs. This is the algebraic obstruction behind the
+no-cloning theorem; a genuine tensor product then contradicts this equality for
+generic superpositions because cross terms are missing. -/
+theorem universal_cloner_superposition_obstruction
+  (T : TensorProductSpace H H)
+  (ip : InformationProtocols H T)
+  (cloning : CloningMap H T)
+  (ψ φ : H)
+  (hclone : ∀ psi : H,
+    cloning.map (T.tensor psi ip.ancillaState.vec) = T.tensor psi psi) :
+  cloning.map (T.tensor (ψ + φ) ip.ancillaState.vec) =
+    T.tensor ψ ψ + T.tensor φ φ := by
+  calc
+    cloning.map (T.tensor (ψ + φ) ip.ancillaState.vec)
+        = cloning.map (T.tensor ψ ip.ancillaState.vec +
+            T.tensor φ ip.ancillaState.vec) := by
+          rw [T.tensor_add_left]
+    _ = cloning.map (T.tensor ψ ip.ancillaState.vec) +
+          cloning.map (T.tensor φ ip.ancillaState.vec) := by
+          simpa using
+            (cloning.linear (1 : ℂ)
+              (T.tensor ψ ip.ancillaState.vec)
+              (T.tensor φ ip.ancillaState.vec))
+    _ = T.tensor ψ ψ + T.tensor φ φ := by
+          rw [hclone ψ, hclone φ]
+
+/-- Concrete no-cloning contradiction once a pair of states has nonzero
+superposition cross terms in the chosen tensor-product model. -/
+theorem no_universal_cloner_from_cross_terms
+  (T : TensorProductSpace H H)
+  (ip : InformationProtocols H T)
+  (ψ φ : H)
+  (hcross :
+    T.tensor (ψ + φ) (ψ + φ) ≠ T.tensor ψ ψ + T.tensor φ φ) :
+  ¬∃ (cloning : CloningMap H T),
+    ∀ (psi : H), cloning.map (T.tensor psi ip.ancillaState.vec) = T.tensor psi psi := by
+  intro h
+  rcases h with ⟨cloning, hclone⟩
+  exact hcross ((hclone (ψ + φ)).symm.trans
+    (universal_cloner_superposition_obstruction T ip cloning ψ φ hclone))
+
 theorem no_cloning
   (T : TensorProductSpace H H)
   (ip : InformationProtocols H T)
-  (h_phys : PhysicsAssumption AssumptionId.qiNoCloning
+  (h_phys : MathSupportAssumption AssumptionId.qiNoCloning
     (¬∃ (cloning : CloningMap H T),
       ∀ (psi : H), cloning.map (T.tensor psi ip.ancillaState.vec) = T.tensor psi psi)) :
   ¬∃ (cloning : CloningMap H T),
     ∀ (psi : H), cloning.map (T.tensor psi ip.ancillaState.vec) = T.tensor psi psi := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Linear deleting-channel candidates acting on two-copy inputs. -/
 structure DeletingMap (H : Type _) [QuantumStateSpace H]
@@ -113,7 +155,7 @@ theorem no_deleting
       ∀ (psi : H), deleting.map (T.tensor psi psi) = T.tensor psi blank)) :
   ¬∃ (deleting : DeletingMap H T) (blank : H),
     ∀ (psi : H), deleting.map (T.tensor psi psi) = T.tensor psi blank := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- No-broadcasting theorem (Barnum et al. 1996).
 
@@ -136,6 +178,6 @@ theorem no_broadcasting
     ∀ (rho : DensityOperator H),
       pt1.trace (broadcast.map rho) = rho ∧
       pt2.trace (broadcast.map rho) = rho := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.QuantumInformation

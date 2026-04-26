@@ -1,6 +1,8 @@
 import PhysicsLogic.ClassicalMechanics.PhaseSpace
 import PhysicsLogic.Units
 import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.Calculus.FDeriv.Basic
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 namespace PhysicsLogic.ClassicalMechanics
 
@@ -15,12 +17,40 @@ structure LagrangianSystem (n : ℕ) where
   kineticEnergy : GeneralizedCoordinates n → GeneralizedVelocities n → ℝ
   /-- Potential energy V(q, t) -/
   potentialEnergy : GeneralizedCoordinates n → ℝ → ℝ
+  /-- The displayed kinetic and potential energies actually reconstruct the
+      Lagrangian in this natural-coordinate presentation. If a paper needs
+      velocity-dependent potentials or magnetic terms, it should expose those
+      terms explicitly rather than leave `kineticEnergy`/`potentialEnergy`
+      unrelated to `L`. -/
+  lagrangian_decomposition :
+    ∀ q v t, L q v t = kineticEnergy q v - potentialEnergy q t
   /-- Action functional S[q] = ∫_{t₁}^{t₂} L(q, q̇, t) dt -/
   action : Trajectory n → TimeScale → TimeScale → ActionScale
+  /-- The action is the interval integral of the Lagrangian along the
+      trajectory. -/
+  action_eq_time_integral :
+    ∀ (q : Trajectory n) (t₁ t₂ : TimeScale),
+      (action q t₁ t₂).value =
+        ∫ t in t₁.value..t₂.value,
+          L (q t) (fun i => trajectoryDerivative q t i) t
   /-- Partial derivative ∂L/∂qᵢ -/
   partialL_q : GeneralizedCoordinates n → GeneralizedVelocities n → ℝ → Fin n → ℝ
+  /-- Coordinate partial derivatives are Frechet derivatives in the coordinate
+      basis direction, not arbitrary supplied functions. -/
+  partialL_q_eq_fderiv :
+    ∀ (q : GeneralizedCoordinates n) (v : GeneralizedVelocities n) (t : ℝ) (i : Fin n),
+      partialL_q q v t i =
+        fderiv ℝ (fun q' => L q' v t) q
+          (fun j : Fin n => if j = i then (1 : ℝ) else 0)
   /-- Partial derivative ∂L/∂q̇ᵢ -/
   partialL_v : GeneralizedCoordinates n → GeneralizedVelocities n → ℝ → Fin n → ℝ
+  /-- Velocity partial derivatives are Frechet derivatives in the velocity
+      coordinate basis direction. -/
+  partialL_v_eq_fderiv :
+    ∀ (q : GeneralizedCoordinates n) (v : GeneralizedVelocities n) (t : ℝ) (i : Fin n),
+      partialL_v q v t i =
+        fderiv ℝ (fun v' => L q v' t) v
+          (fun j : Fin n => if j = i then (1 : ℝ) else 0)
   /-- Generalized force Qᵢ (non-conservative) -/
   generalizedForce : GeneralizedCoordinates n → ℝ → Fin n → ℝ
   /-- Principle of stationary action (Hamilton's principle) -/

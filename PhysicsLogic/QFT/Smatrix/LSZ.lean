@@ -4,15 +4,18 @@ import PhysicsLogic.QFT.Smatrix.AsymptoticStates
 import PhysicsLogic.QFT.Wightman
 import PhysicsLogic.QFT.Euclidean
 import PhysicsLogic.Assumptions
+import PhysicsLogic.PaperLogic.Support
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Complex.Basic
+import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 namespace PhysicsLogic.QFT.Smatrix
 
 open SpaceTime Complex Euclidean Real
+open PhysicsLogic.PaperLogic
+open scoped BigOperators
 
-set_option linter.unusedVariables false
 
 /-!
 # Lehmann-Symanzik-Zimmermann (LSZ) Reduction Formula
@@ -37,21 +40,69 @@ Green's functions. It is the bridge between correlation functions
 
 /- ============= KLEIN-GORDON OPERATOR ============= -/
 
+/-- Scalar test fields on `d`-dimensional coordinate space. -/
+abbrev ScalarTestField (d : ℕ) : Type := (Fin d → ℝ) → ℂ
+
+/-- Abstract scalar differential operator on test fields.
+
+The LSZ layer does not build differential calculus from scratch. It receives
+the operator action as framework data, with support documenting the analytic
+construction used in the relevant paper or imported mathematical layer. -/
+abbrev ScalarDifferentialOperator (d : ℕ) : Type :=
+  ScalarTestField d → ScalarTestField d
+
 /-- Klein-Gordon operator: (□ + m²) where □ = ∂_μ ∂^μ is the d'Alembertian
 
-    In Minkowski signature (+,-,-,-): □ = ∂²/∂t² - ∇² -/
-def KleinGordonOperatorExists (m : InvariantMass) (d : ℕ) : Prop :=
-  ∃ op : (((Fin d → ℝ) → ℂ) → ((Fin d → ℝ) → ℂ)),
-    ∃ testField : (Fin d → ℝ) → ℂ, op testField ≠ 0
+    In Minkowski signature (+,-,-,-): □ = ∂²/∂t² - ∇².
 
-noncomputable def kleinGordonOp (m : InvariantMass) {d : ℕ}
-    (h_phys :
-      PhysicsLogic.PhysicsAssumption
-        PhysicsLogic.AssumptionId.lszKleinGordonOperatorExists
-        (KleinGordonOperatorExists m d)) :
-    ((Fin d → ℝ) → ℂ) → ((Fin d → ℝ) → ℂ) := by
-  classical
-  exact Classical.choose h_phys
+    This is data, not an existential witness to be chosen. Code that uses the
+    LSZ operator should accept this structure explicitly so the analytic
+    construction and support remain visible. -/
+structure KleinGordonOperatorData (m : InvariantMass) (d : ℕ) where
+  /-- Second partial derivative operator used to build the d'Alembertian. -/
+  secondPartialDerivative :
+    ScalarTestField d -> Fin d -> Fin d -> ScalarTestField d
+  /-- Diagonal inverse-metric/signature coefficients in the chosen inertial
+      coordinate presentation. -/
+  metricSignature : Fin d -> ℝ
+  boxOperator : ScalarDifferentialOperator d
+  boxOperatorFormula :
+    ∀ testField x,
+      boxOperator testField x =
+        ∑ mu : Fin d,
+          ((metricSignature mu : ℝ) : ℂ) *
+            secondPartialDerivative testField mu mu x
+  op : ScalarDifferentialOperator d
+  massTermFormula :
+    ∀ testField x,
+      op testField x =
+        boxOperator testField x + ((m.value ^ (2 : ℕ) : ℝ) : ℂ) * testField x
+  boxSupport : SupportId
+  signatureSupport : SupportId
+  nontrivial : ∃ testField : ScalarTestField d, op testField ≠ 0
+  nontrivialSupport : SupportId
+  support : SupportId
+  notes : String := ""
+
+/-- Validity predicate for a specified Klein-Gordon operator data object.
+    The data object remains explicit, so LSZ clients do not hide the
+    differential operator behind a bare existential. -/
+def KleinGordonOperatorData.Valid {m : InvariantMass} {d : ℕ}
+    (kg : KleinGordonOperatorData m d) : Prop :=
+  (∀ testField x,
+    kg.boxOperator testField x =
+      ∑ mu : Fin d,
+        ((kg.metricSignature mu : ℝ) : ℂ) *
+          kg.secondPartialDerivative testField mu mu x) ∧
+  (∀ testField x,
+    kg.op testField x =
+      kg.boxOperator testField x + ((m.value ^ (2 : ℕ) : ℝ) : ℂ) * testField x) ∧
+  ∃ testField : ScalarTestField d, kg.op testField ≠ 0
+
+/-- Projection of the explicitly supplied Klein-Gordon operator action. -/
+def kleinGordonOp {m : InvariantMass} {d : ℕ}
+    (kg : KleinGordonOperatorData m d) : ScalarDifferentialOperator d :=
+  kg.op
 
 /- ============= LSZ DATA ============= -/
 
@@ -69,18 +120,62 @@ noncomputable def kleinGordonOp (m : InvariantMass) {d : ℕ}
 structure LSZData (d : ℕ) [NeZero d] where
   /- === Correlation functions === -/
 
-  /-- n-point Wightman function W_n(x₁,...,xₙ) = ⟨0|φ(x₁)...φ(xₙ)|0⟩
+  /-- n-point Wightman distribution evaluated on Schwartz test functions.
+
+      This is the primary object; pointwise boundary values below are
+      representative notation used only where a paper works away from
+      singular support. -/
+  wightmanDistribution : (n : ℕ) → (Fin n → Wightman.SchwartzFunction d) → ℂ
+  /-- Time-ordered Green distribution evaluated on Schwartz test functions. -/
+  greenDistribution : (n : ℕ) → (Fin n → Wightman.SchwartzFunction d) → ℂ
+
+  /-- Pointwise boundary-value representative of the n-point Wightman
+      distribution, used in LSZ formulas only under the stated regularity and
+      non-coincidence assumptions.
 
       Operator-ordered (NOT time-ordered). -/
-  wightmanFunction : (n : ℕ) → (Fin n → (Fin d → ℝ)) → ℂ
-  /-- Time-ordered (Green) function G_n(x₁,...,xₙ) = ⟨0|T φ(x₁)...φ(xₙ)|0⟩
+  wightmanBoundaryValue : (n : ℕ) → (Fin n → (Fin d → ℝ)) → ℂ
+  /-- Locus where the Wightman boundary-value representative is justified. -/
+  wightmanBoundaryRegular : (n : ℕ) → Set (Fin n → (Fin d → ℝ))
+  /-- Schwartz approximants realizing the Wightman boundary value. -/
+  wightmanBoundaryApproximants :
+    (n : ℕ) → (Fin n → (Fin d → ℝ)) → ℕ → Fin n → Wightman.SchwartzFunction d
+  /-- Wightman boundary values are limits of the smeared distribution, not an
+      independent pointwise function. -/
+  wightman_boundary_limit : ∀ (n : ℕ) (points : Fin n → (Fin d → ℝ)),
+    points ∈ wightmanBoundaryRegular n →
+      Filter.Tendsto
+        (fun k : ℕ =>
+          wightmanDistribution n
+            (fun i => wightmanBoundaryApproximants n points k i))
+        Filter.atTop
+        (nhds (wightmanBoundaryValue n points))
+  /-- Pointwise boundary-value representative of the time-ordered Green
+      distribution G_n(x₁,...,xₙ) = ⟨0|T φ(x₁)...φ(xₙ)|0⟩
 
       T arranges fields in decreasing time order. -/
-  greenFunction : (n : ℕ) → (Fin n → (Fin d → ℝ)) → ℂ
-  /-- Green = Wightman when times are already ordered -/
+  greenBoundaryValue : (n : ℕ) → (Fin n → (Fin d → ℝ)) → ℂ
+  /-- Locus where the time-ordered Green boundary-value representative is justified. -/
+  greenBoundaryRegular : (n : ℕ) → Set (Fin n → (Fin d → ℝ))
+  /-- Schwartz approximants realizing the time-ordered boundary value. -/
+  greenBoundaryApproximants :
+    (n : ℕ) → (Fin n → (Fin d → ℝ)) → ℕ → Fin n → Wightman.SchwartzFunction d
+  /-- Green boundary values are limits of the smeared Green distribution. -/
+  green_boundary_limit : ∀ (n : ℕ) (points : Fin n → (Fin d → ℝ)),
+    points ∈ greenBoundaryRegular n →
+      Filter.Tendsto
+        (fun k : ℕ =>
+          greenDistribution n
+            (fun i => greenBoundaryApproximants n points k i))
+        Filter.atTop
+        (nhds (greenBoundaryValue n points))
+  /-- Green = Wightman when times are already ordered and both representatives
+      are valid at the displayed configuration. -/
   green_equals_wightman_when_ordered : ∀ (n : ℕ) (points : Fin n → (Fin d → ℝ))
+    (_ : points ∈ greenBoundaryRegular n)
+    (_ : points ∈ wightmanBoundaryRegular n)
     (_ : ∀ i j : Fin n, i ≤ j → points i ⟨0, NeZero.pos d⟩ ≥ points j ⟨0, NeZero.pos d⟩),
-    greenFunction n points = wightmanFunction n points
+    greenBoundaryValue n points = wightmanBoundaryValue n points
 
   /-- Connected Green's function G_n^conn
 
@@ -120,10 +215,12 @@ structure LSZData (d : ℕ) [NeZero d] where
       Physical pole: physical_mass² = m₀² + Σ(physical_mass²) -/
   self_energy : MomentumSquaredScale → ℂ
 
-  /-- Z = [1 - dΣ/dp²|_{p²=m²}]⁻¹ -/
+  /-- Selected derivative of the self-energy at the physical pole. -/
+  self_energy_derivative_at_mass : ScalingDimension
+  /-- Z = [1 - dΣ/dp²|_{p²=m²}]⁻¹. The derivative is selected data, not an
+      existential scalar chosen after the fact. -/
   field_strength_from_self_energy :
-    ∃ (deriv_self_energy : ScalingDimension),
-      field_strength_Z = 1 / (1 - deriv_self_energy)
+    field_strength_Z = 1 / (1 - self_energy_derivative_at_mass)
 
   /- === Spectral representation === -/
 
@@ -138,26 +235,32 @@ structure LSZData (d : ℕ) [NeZero d] where
       - Z δ(μ² - m²): single-particle contribution
       - ρ_cont(μ²): multi-particle continuum -/
   kallen_lehmann : ∀ (x y : Fin d → ℝ),
+    (fun i : Fin 2 => if i = 0 then x else y) ∈ wightmanBoundaryRegular 2 →
     ∃ (spectral : SpectralDensity d),
-      wightmanFunction 2 (fun i => if i = 0 then x else y) =
+      wightmanBoundaryValue 2 (fun i => if i = 0 then x else y) =
         spectral_integral spectral x y
 
   /- === LSZ asymptotic conditions === -/
+
+  /-- Selected in-limit amplitude for each on-shell momentum. -/
+  lszInLimitAmplitude :
+    (m : InvariantMass) → (h : m > 0) → OnShellMomentum m → ℂ
+  /-- Selected out-limit amplitude for each on-shell momentum. -/
+  lszOutLimitAmplitude :
+    (m : InvariantMass) → (h : m > 0) → OnShellMomentum m → ℂ
 
   /-- LSZ asymptotic condition (in): acting with (□ + m²) on a field
       in a Green's function and integrating against momentum eigenstates
       yields an in-state amplitude.
 
       √Z lim_{x⁰ → -∞} ∫ d⁴x e^{ip·x} (□_x + m²) φ(x) |0⟩ ∝ |p, in⟩ -/
-  lsz_in_condition : ∀ (m : InvariantMass) (_ : m > 0) (p : OnShellMomentum m),
-    ∃ (limit_amplitude : ℂ),
-      ‖limit_amplitude‖ = sqrt field_strength_Z ∧
-      limit_amplitude ≠ 0
+  lsz_in_condition : ∀ (m : InvariantMass) (h : m > 0) (p : OnShellMomentum m),
+    ‖lszInLimitAmplitude m h p‖ = sqrt field_strength_Z ∧
+      lszInLimitAmplitude m h p ≠ 0
   /-- LSZ asymptotic condition (out): similar, t → +∞ -/
-  lsz_out_condition : ∀ (m : InvariantMass) (_ : m > 0) (p : OnShellMomentum m),
-    ∃ (limit_amplitude : ℂ),
-      ‖limit_amplitude‖ = sqrt field_strength_Z ∧
-      limit_amplitude ≠ 0
+  lsz_out_condition : ∀ (m : InvariantMass) (h : m > 0) (p : OnShellMomentum m),
+    ‖lszOutLimitAmplitude m h p‖ = sqrt field_strength_Z ∧
+      lszOutLimitAmplitude m h p ≠ 0
 
   /- === LSZ integral === -/
 
@@ -166,6 +269,12 @@ structure LSZData (d : ℕ) [NeZero d] where
       ∏ᵢ ∫d⁴xᵢ e^{ipᵢ·xᵢ} (□ᵢ + m²) ∏ⱼ ∫d⁴yⱼ e^{-ip'ⱼ·yⱼ} (□ⱼ + m²)
       × ⟨0| T φ(y₁)...φ(yₘ) φ(x₁)...φ(xₙ) |0⟩ -/
   integral_of_green_function : (n m : ℕ) → (mass : InvariantMass) →
+    (Fin n → OnShellMomentum mass) → (Fin m → OnShellMomentum mass) → ℂ
+  /-- Physical S-matrix element selected by the asymptotic scattering
+      framework.  The LSZ theorem below identifies this named amplitude with
+      the amputated Green-function expression; it is not introduced
+      existentially after the formula is stated. -/
+  smatrixElement : (n m : ℕ) → (mass : InvariantMass) →
     (Fin n → OnShellMomentum mass) → (Fin m → OnShellMomentum mass) → ℂ
 
 /- ============= LSZ REDUCTION THEOREM ============= -/
@@ -189,15 +298,13 @@ theorem lsz_reduction {d : ℕ} [NeZero d]
     (h_phys :
       PhysicsLogic.PhysicsAssumption
         PhysicsLogic.AssumptionId.lszReductionFormula
-        (∃ (S_amplitude : ℂ),
-          S_amplitude =
-            (lsz.field_strength_Z ^ ((n + m) / 2 : ℕ)) *
-            (lsz.integral_of_green_function n m mass p_in p_out))) :
-  ∃ (S_amplitude : ℂ),
-    S_amplitude =
+        (lsz.smatrixElement n m mass p_in p_out =
+          (lsz.field_strength_Z ^ ((n + m) / 2 : ℕ)) *
+          (lsz.integral_of_green_function n m mass p_in p_out))) :
+  lsz.smatrixElement n m mass p_in p_out =
       (lsz.field_strength_Z ^ ((n + m) / 2 : ℕ)) *
       (lsz.integral_of_green_function n m mass p_in p_out) := by
-  exact h_phys
+  exact h_phys.proof
 
 /- ============= VALIDITY CONDITIONS ============= -/
 
@@ -226,6 +333,6 @@ structure LSZValidityData {d : ℕ} [NeZero d] (lsz : LSZData d) (st : Scatterin
   asymptotic_completeness :
     ∀ (ψ : st.H) (ε : ℝ), ε > 0 →
       ∃ (φ_in : st.InH),
-        ‖st.innerProduct ψ ψ‖ - ‖st.innerProduct ψ (st.moller_in φ_in)‖ < ε
+        st.stateDistance ψ (st.moller_in φ_in) < ε
 
 end PhysicsLogic.QFT.Smatrix

@@ -84,7 +84,7 @@ theorem nambu_goto_polyakov_equivalence {D : ℕ}
       AssumptionId.stringEffectiveNgPolyakovEquivalence
       (NambuGotoPolyakovEquivalent ng poly)) :
     NambuGotoPolyakovEquivalent ng poly := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Effective-string assumption: classical Regge trajectory relation. -/
 theorem regge_trajectory
@@ -93,34 +93,43 @@ theorem regge_trajectory
       AssumptionId.stringEffectiveReggeTrajectory
       (ReggeTrajectory tension energy spin)) :
     ReggeTrajectory tension energy spin := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Data-level Weyl-anomaly cancellation condition in bosonic string quantization. -/
 structure BosonicWeylCriticalityData (D : ℕ) where
   matterCentralCharge : ℤ
   ghostCentralCharge : ℤ
-  matter_charge : matterCentralCharge = (D : ℤ)
-  ghost_charge : ghostCentralCharge = -26
-  total_charge_cancel : matterCentralCharge + ghostCentralCharge = 0
+
+/-- Bosonic Weyl-criticality package:
+free-boson matter central charge, `bc` ghost central charge, and total anomaly
+cancellation.  The critical dimension is then a theorem, not a hard-coded
+constant or a hidden `Nonempty` witness. -/
+def BosonicWeylCriticalityPackage {D : ℕ}
+    (data : BosonicWeylCriticalityData D) : Prop :=
+  data.matterCentralCharge = (D : ℤ) ∧
+  data.ghostCentralCharge = -26 ∧
+  data.matterCentralCharge + data.ghostCentralCharge = 0
 
 /-- In bosonic quantization, central-charge cancellation with the `bc` ghost sector
 forces the matter central charge to 26, hence `D = 26` for free bosons. -/
 theorem BosonicWeylCriticalityData.dimension_eq_26
-    {D : ℕ} (data : BosonicWeylCriticalityData D) : (D : ℤ) = 26 := by
+    {D : ℕ} (data : BosonicWeylCriticalityData D)
+    (h_pkg : BosonicWeylCriticalityPackage data) : (D : ℤ) = 26 := by
+  rcases h_pkg with ⟨h_matter_charge, h_ghost_charge, h_cancel⟩
   have h_matter :
       data.matterCentralCharge = -data.ghostCentralCharge :=
-    eq_neg_of_add_eq_zero_left data.total_charge_cancel
-  rw [data.ghost_charge] at h_matter
+    eq_neg_of_add_eq_zero_left h_cancel
+  rw [h_ghost_charge] at h_matter
   have h_matter26 : data.matterCentralCharge = 26 := by
     simpa using h_matter
   calc
-    (D : ℤ) = data.matterCentralCharge := by simp [data.matter_charge]
+    (D : ℤ) = data.matterCentralCharge := by simp [h_matter_charge]
     _ = 26 := h_matter26
 
 /-- Weyl-anomaly cancellation package for bosonic string quantization.
 This is modeled as consistency data, not as a hard-coded numeric definition. -/
 def BosonicWeylAnomalyCancellation (D : ℕ) : Prop :=
-  Nonempty (BosonicWeylCriticalityData D)
+  ∃ data : BosonicWeylCriticalityData D, BosonicWeylCriticalityPackage data
 
 /-- Section-02 canonical criticality interface: bosonic Weyl-anomaly cancellation
 as a consistency package (not a hard-coded dimension value). -/
@@ -131,8 +140,8 @@ def CriticalBosonicCondition (D : ℕ) : Prop :=
 as a theorem, not as a definitional abbreviation. -/
 theorem bosonic_weyl_anomaly_cancellation_implies_dimension_eq_26
     {D : ℕ} (h : BosonicWeylAnomalyCancellation D) : (D : ℤ) = 26 := by
-  rcases h with ⟨data⟩
-  exact data.dimension_eq_26
+  rcases h with ⟨data, h_pkg⟩
+  exact data.dimension_eq_26 h_pkg
 
 /-- Nat-valued form of bosonic criticality consequence: `D = 26`. -/
 theorem bosonic_weyl_anomaly_cancellation_implies_dimension_26
@@ -146,7 +155,7 @@ theorem bosonic_weyl_anomaly_cancellation
       AssumptionId.stringBosonicCriticalDimension
     (BosonicWeylAnomalyCancellation D)) :
     BosonicWeylAnomalyCancellation D := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Section-02 canonical criticality theorem wrapper. -/
 theorem critical_bosonic_condition
@@ -155,6 +164,6 @@ theorem critical_bosonic_condition
       AssumptionId.stringBosonicCriticalDimension
       (CriticalBosonicCondition D)) :
     CriticalBosonicCondition D := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.StringTheory

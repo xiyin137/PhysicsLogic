@@ -1,0 +1,45 @@
+import PhysicsLogic.GeneralRelativity.BlackHoles
+
+/-!
+# Schwarzschild Black-Hole Validation Example
+
+This module connects the abstract `BlackHole` structure to the existing
+Schwarzschild spacetime data.  It does not reprove the Schwarzschild solution:
+the imported `SchwarzschildTheory` supplies the vacuum Einstein-equation proof,
+and this file verifies that the black-hole interface consumes that proof in a
+physically faithful way.
+-/
+
+set_option autoImplicit false
+
+namespace PhysicsLogic.Examples.SchwarzschildBlackHole
+
+open PhysicsLogic.GeneralRelativity
+open PhysicsLogic.SpaceTime
+open PhysicsLogic.ClassicalFieldTheory
+
+/-- A Schwarzschild spacetime with positive mass gives a black-hole package.
+The stress tensor used in `satisfies_efe` is the zero tensor, justified by the
+vacuum Einstein-equation field of `SchwarzschildTheory`. -/
+noncomputable def SchwarzschildTheory.toBlackHole
+    {consts : GRConstants} {M : MassScale} {hM : M > 0}
+    (st : SchwarzschildTheory consts M hM) : BlackHole consts where
+  metric := schwarzschildMetric consts M hM st.metric_well_formed
+  connection := st.connection
+  curvature := st.curvature
+  mass := M
+  mass_pos := hM
+  satisfies_efe := by
+    refine ⟨fun _ _ _ => 0, ?_⟩
+    intro x μ ν
+    dsimp [satisfiesEFE]
+    rw [st.solves_vacuum_efe x μ ν]
+    simp
+
+theorem SchwarzschildTheory.toBlackHole_mass
+    {consts : GRConstants} {M : MassScale} {hM : M > 0}
+    (st : SchwarzschildTheory consts M hM) :
+    (SchwarzschildTheory.toBlackHole st).mass = M :=
+  rfl
+
+end PhysicsLogic.Examples.SchwarzschildBlackHole

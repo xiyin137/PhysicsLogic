@@ -10,7 +10,6 @@ namespace PhysicsLogic.QFT.CFT.TwoDimensional
 open scoped BigOperators
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
 /-- Boundary spin-structure sign choice in fermionic boundary conditions. -/
 inductive BoundarySpinStructure where
@@ -43,7 +42,7 @@ theorem boundary_conformal_invariance
       AssumptionId.cft2dBoundaryConformalInvariance
       (BoundaryConformalInvariance data)) :
     BoundaryConformalInvariance data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Kinematic data for boundary two-point and three-point functions. -/
 structure BoundaryCorrelatorData where
@@ -78,7 +77,7 @@ theorem boundary_correlator_kinematics
       AssumptionId.cft2dBoundaryCorrelatorKinematics
       (BoundaryCorrelatorKinematics data)) :
     BoundaryCorrelatorKinematics data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Finite-rank boundary-state data (`|B⟩` expansion coefficients and gluing mismatch). -/
 structure BoundaryStateData (rank : ℕ) where
@@ -100,7 +99,7 @@ theorem boundary_state_gluing
       AssumptionId.cft2dBoundaryStateIshibashiGluing
       (BoundaryStateGluing data)) :
     BoundaryStateGluing data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Bulk-boundary one-point relation `R_{i0} = D_{ij} U_B^j` (finite-rank interface). -/
 def BulkBoundaryOnePointRelation {rank : ℕ} (data : BoundaryStateData rank) : Prop :=
@@ -116,7 +115,7 @@ theorem bulk_boundary_one_point_relation
       AssumptionId.cft2dBoundaryBulkBoundaryOnePoint
       (BulkBoundaryOnePointRelation data)) :
     BulkBoundaryOnePointRelation data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Cylinder modular-duality data between closed-channel and strip-channel descriptions. -/
 structure BoundaryCylinderDualityData where
@@ -140,7 +139,7 @@ theorem boundary_cylinder_modular_duality
       AssumptionId.cft2dBoundaryCylinderModularDuality
       (BoundaryCylinderModularDuality data)) :
     BoundaryCylinderModularDuality data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Chan-Paton enhancement data for boundary-condition sums. -/
 structure ChanPatonBoundaryData where
@@ -168,7 +167,7 @@ theorem chan_paton_factorization
       AssumptionId.cft2dBoundaryChanPatonFactorization
       (ChanPatonFactorization data)) :
     ChanPatonFactorization data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Free-boson (`X`) Neumann/Dirichlet boundary-condition data. -/
 structure FreeBosonBoundaryData where
@@ -194,7 +193,7 @@ theorem free_boson_nd_boundary_conditions
       AssumptionId.cft2dBoundaryFreeBosonNdConditions
       (FreeBosonNDBoundaryConditions data)) :
     FreeBosonNDBoundaryConditions data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Free-boson boundary-state normalization package.
 The interface tracks the Appendix-P normalizations through squared magnitudes. -/
@@ -212,7 +211,7 @@ theorem free_boson_boundary_state_normalization
       AssumptionId.cft2dBoundaryFreeBosonNormalization
       (FreeBosonBoundaryStateNormalization data)) :
     FreeBosonBoundaryStateNormalization data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Free-fermion boundary-state data for Ising/diagonal-GSO boundary conditions. -/
 structure FreeFermionBoundaryData where
@@ -239,7 +238,7 @@ theorem free_fermion_nd_boundary_conditions
       AssumptionId.cft2dBoundaryFreeFermionNdConditions
       (FreeFermionNDBoundaryConditions data)) :
     FreeFermionNDBoundaryConditions data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Free-fermion boundary-state coefficient package from Appendix P.
 `N_1 = 1/sqrt(2)`, `N_2 = ±2^{-1/4}` (tracked by `N_2^4 = 1/2`), `N_3 = 1`. -/
@@ -255,7 +254,7 @@ theorem free_fermion_boundary_state_coefficients
       AssumptionId.cft2dBoundaryFreeFermionCoefficients
       (FreeFermionBoundaryStateCoefficients data)) :
     FreeFermionBoundaryStateCoefficients data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Ising-boundary-sector identification package (`NN` projected NS, `DD` unprojected NS). -/
 def FreeFermionBoundarySectorIdentification (data : FreeFermionBoundaryData) : Prop :=
@@ -271,6 +270,6 @@ theorem free_fermion_boundary_sector_identification
       AssumptionId.cft2dBoundaryFreeFermionSectorIdentification
       (FreeFermionBoundarySectorIdentification data)) :
     FreeFermionBoundarySectorIdentification data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.QFT.CFT.TwoDimensional

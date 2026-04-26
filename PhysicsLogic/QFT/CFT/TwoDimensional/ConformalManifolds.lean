@@ -26,7 +26,7 @@ theorem orbifold_conformal_manifold_dimension_formula
       AssumptionId.cft2dOrbifoldConformalManifoldDimensionFormula
       (OrbifoldConformalManifoldDimensionFormula data)) :
     OrbifoldConformalManifoldDimensionFormula data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Squared complex distance `|z₁-z₂|²` used in two-point normalization formulas. -/
 def squaredDistance (z₁ z₂ : ℂ) : ℝ :=
@@ -48,7 +48,7 @@ theorem zamolodchikov_metric_two_point_normalization {I : Type*}
       AssumptionId.cft2dZamolodchikovMetricTwoPointNormalization
       (ZamolodchikovMetricTwoPointNormalization G twoPoint)) :
     ZamolodchikovMetricTwoPointNormalization G twoPoint := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Distinguishing regular/singular fixed points on the `k=2` orbifold conformal manifold. -/
 structure OrbifoldKTwoConformalManifoldData where
@@ -76,7 +76,7 @@ theorem orbifold_k_two_moduli_fixed_point_distinction
       AssumptionId.cft2dOrbifoldKTwoModuliFixedPointDistinction
       (OrbifoldKTwoModuliFixedPointDistinction data)) :
     OrbifoldKTwoModuliFixedPointDistinction data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- D1-D5 conformal-manifold/U-duality arithmetic data for the 2D `(4,4)` CFT. -/
 structure D1D5ConformalManifoldGeometryData where
@@ -105,7 +105,7 @@ theorem d1_d5_conformal_manifold_geometry_package
       AssumptionId.cft2dD1D5ConformalManifoldQuaternionicQuotient
       (D1D5ConformalManifoldGeometryPackage data)) :
     D1D5ConformalManifoldGeometryPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Axion-dilaton attractor/U-duality data on the D1-D5 conformal-manifold subspace. -/
 structure D1D5AttractorTauData where
@@ -135,7 +135,7 @@ theorem d1_d5_attractor_tau_gamma0_package
       AssumptionId.cft2dD1D5AttractorTauGamma0Level
       (D1D5AttractorTauGamma0Package data)) :
     D1D5AttractorTauGamma0Package data := by
-  exact h_phys
+  exact h_phys.proof
 
 /-- Symmetric-product orbifold locus data inside the D1-D5 conformal manifold. -/
 structure D1D5SymmetricProductOrbifoldData where
@@ -173,6 +173,6 @@ theorem d1_d5_symmetric_product_orbifold_locus_package
       AssumptionId.cft2dD1D5SymmetricProductOrbifoldLocus
       (D1D5SymmetricProductOrbifoldLocusPackage data)) :
     D1D5SymmetricProductOrbifoldLocusPackage data := by
-  exact h_phys
+  exact h_phys.proof
 
 end PhysicsLogic.QFT.CFT.TwoDimensional
