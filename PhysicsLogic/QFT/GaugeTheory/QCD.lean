@@ -33,7 +33,6 @@ structure QCDColorGaugeData where
       fundamentalMatrix g * fundamentalMatrix h
   fundamental_unitary : ∀ g, star (fundamentalMatrix g) * fundamentalMatrix g = 1
   support : SupportId
-  notes : String := ""
 
 attribute [instance] QCDColorGaugeData.colorGroup
 
@@ -55,7 +54,6 @@ structure QCDSector where
     ∀ g, 0 < g -> g < weakCouplingRadius -> betaFunction g < 0
   latticeDefinitionSupport : SupportId
   continuumLimitSupport : SupportId
-  notes : String := ""
 
 def QCDSector.definitionMode (_sector : QCDSector.{u, v, w, x}) :
     QFTDefinitionMode :=
@@ -108,7 +106,6 @@ def QCDSector.toQFTFramework
   modeAgreement := QFTFrameworkModeAgreement.asymptoticallyFreeSector
   validityAgreement := QFTFrameworkValidityAgreement.asymptoticallyFreeContinuumLimit
   support := sector.continuumLimitSupport
-  notes := sector.notes
 
 /-- Canonical philosophy-layer view of QCD as an asymptotically-free
 UV-complete sector. -/
@@ -125,7 +122,7 @@ def QCDSector.toTheoryView
       candidate.latticeDefinitionSupport = sector.latticeDefinitionSupport ∧
       candidate.continuumLimitSupport = sector.continuumLimitSupport
   validity_holds := ⟨rfl, rfl, rfl, rfl⟩
-  notes := sector.notes
+  notes := ""
 
 instance : PhysicsLogic.Philosophy.FrameworkToTheory
     QCDSector.{u, v, w, x} where
@@ -142,7 +139,6 @@ structure QCDWilsonianEffectiveAction
       sector.Theory EffectiveField Scale
   action_source_eq_qcd : action.microscopicTheory = sector.uvComplete.theory
   support : SupportId
-  notes : String := ""
 
 theorem QCDWilsonianEffectiveAction.not_derivative_eft
     {sector : QCDSector.{u, v, w, x}}

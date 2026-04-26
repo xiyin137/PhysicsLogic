@@ -29,7 +29,6 @@ structure DerivativeExpansionOperator (FieldConfiguration : Type u) where
   massDimension : ScalingDimension
   symmetryAllowed : Prop
   support : SupportId
-  notes : String := ""
 
 /-- A perturbative derivative-expansion EFT: cutoff/validity scale, operator
 basis, truncation, matching, and perturbative expansion data. -/
@@ -65,7 +64,6 @@ structure PerturbativeDerivativeEFT (FieldConfiguration : Type u) where
   perturbativeExpansionParameter : Type x
   perturbativeExpansion : perturbativeExpansionParameter -> Prop
   expansionSupport : SupportId
-  notes : String := ""
 
 def PerturbativeDerivativeEFT.definitionMode
     {FieldConfiguration : Type u}
@@ -127,7 +125,6 @@ def PerturbativeDerivativeEFT.toQFTFramework
     QFTFrameworkValidityAgreement.of_derivativeEFT_validity
       eft.validity_is_perturbative_or_lowEnergy
   support := eft.expansionSupport
-  notes := eft.notes
 
 /-- Canonical philosophy-layer view of a perturbative derivative-expansion EFT.
 The canonical id records the framework role, not a claim that this object is
@@ -140,11 +137,11 @@ def PerturbativeDerivativeEFT.toTheoryView
   Theory := PerturbativeDerivativeEFT.{u, v, w, x} FieldConfiguration
   theory := eft
   validity := fun candidate =>
-    candidate.definitionMode = QFTDefinitionMode.perturbativeDerivativeEFT ∧
+      candidate.definitionMode = QFTDefinitionMode.perturbativeDerivativeEFT ∧
       candidate.validityRegime = eft.validityRegime ∧
       candidate.truncationOrder = eft.truncationOrder
   validity_holds := ⟨rfl, rfl, rfl⟩
-  notes := eft.notes
+  notes := ""
 
 instance {FieldConfiguration : Type u} :
     PhysicsLogic.Philosophy.FrameworkToTheory
@@ -172,6 +169,5 @@ structure UVToDerivativeEFTMatching
       (hincluded : eft.includedAtTruncation op eft.truncationOrder),
         predictionAgreement obs op hmatch hincluded
   support : SupportId
-  notes : String := ""
 
 end PhysicsLogic.QFT.EFT

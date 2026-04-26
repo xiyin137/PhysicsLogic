@@ -42,7 +42,6 @@ structure WilsonianEffectiveActionFromNonperturbativeTheory
     rgRealization = RGFlowRealizationKind.exactRenormalizationGroup ∨
     rgRealization = RGFlowRealizationKind.latticeContinuumTuning
   support : SupportId
-  notes : String := ""
 
 def WilsonianEffectiveActionFromNonperturbativeTheory.definitionMode
     {MicroscopicTheory : Type u} {EffectiveField : Type v} {Scale : Type w}
@@ -106,7 +105,6 @@ def WilsonianEffectiveActionFromNonperturbativeTheory.toQFTFramework
   modeAgreement := QFTFrameworkModeAgreement.wilsonianDescendant
   validityAgreement := QFTFrameworkValidityAgreement.wilsonianEffective
   support := action.support
-  notes := action.notes
 
 /-- Canonical philosophy-layer view of a Wilsonian effective action descended
 from a nonperturbative microscopic theory. -/
@@ -128,7 +126,7 @@ def WilsonianEffectiveActionFromNonperturbativeTheory.toTheoryView
       candidate.uvScale = action.uvScale ∧
       candidate.irScale = action.irScale
   validity_holds := ⟨rfl, rfl, rfl, rfl⟩
-  notes := action.notes
+  notes := ""
 
 instance {MicroscopicTheory : Type u} {EffectiveField : Type v} {Scale : Type w} :
     PhysicsLogic.Philosophy.FrameworkToTheory

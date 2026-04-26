@@ -567,7 +567,6 @@ structure StandardModelElectroweakSubsector
     uvStatus =
       PhysicsLogic.QFT.UVCompletionStatus.perturbativeDerivativeExpansionOnly
   support : SupportId
-  notes : String := ""
 
 /-- QCD as a distinguished Standard Model subsector: asymptotically free and
 nonperturbatively defined in its own right, not merely a derivative-expansion
@@ -581,7 +580,6 @@ structure StandardModelQCDSubsector where
       PhysicsLogic.QFT.UVCompletionStatus.asymptoticallyFreeUVCompleteSector
   latticeDefinitionSupport : SupportId
   continuumLimitSupport : SupportId
-  notes : String := ""
 
 def StandardModelElectroweakSubsector.toQFTFramework
     {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
@@ -626,7 +624,6 @@ structure StandardModelCompositeFramework
   qcdSectorEmbeddedInStandardModel : SourceClaim
   qcdSectorNotMerelyPerturbativeEFT : SourceClaim
   support : SupportId
-  notes : String := ""
 
 def StandardModelCompositeFramework.frameworkViews
     {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
@@ -653,7 +650,6 @@ structure StandardModelEFTClassification
   compositeFramework : StandardModelCompositeFramework lagrangian
   higherDimensionalOperatorsOrganizedByDerivativeExpansion : SourceClaim
   support : SupportId
-  notes : String := ""
 
 def StandardModelEFTClassification.derivativeExpansionEFT
     {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}

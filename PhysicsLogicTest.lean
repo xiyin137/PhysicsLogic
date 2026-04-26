@@ -521,6 +521,18 @@ example (framework : QFTFramework.{u, v, w, x})
     framework.definitionMode ≠ QFTDefinitionMode.perturbativeDerivativeEFT :=
   framework.mode_ne_perturbativeDerivativeEFT_of_nonperturbativeStatus hstatus
 
+example (framework : QFTFramework.{u, v, w, x})
+    (hstatus :
+      UVCompletionStatus.NonperturbativelyDefined framework.uvStatus) :
+    ¬ UVCompletionStatus.PerturbativeByDefinition framework.uvStatus :=
+  framework.not_perturbativeByDefinition_of_nonperturbativeStatus hstatus
+
+example (framework : QFTFramework.{u, v, w, x})
+    (hstatus :
+      UVCompletionStatus.NonperturbativelyDefined framework.uvStatus) :
+    ¬ framework.IsPerturbative :=
+  framework.not_IsPerturbative_of_nonperturbativeStatus hstatus
+
 example {MicroscopicTheory : Type u} {EffectiveField : Type v}
     {Scale : Type w}
     (action :

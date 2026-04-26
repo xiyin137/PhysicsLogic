@@ -75,7 +75,6 @@ structure UVCompleteLocalQFT (Theory : Type u) where
   covarianceOrFunctoriality : Theory -> Prop
   covarianceOrFunctoriality_holds : covarianceOrFunctoriality theory
   support : SupportId
-  notes : String := ""
 
 def UVCompleteLocalQFT.definitionMode
     {Theory : Type u} (_qft : UVCompleteLocalQFT.{u, v, w, x} Theory) :
@@ -111,7 +110,6 @@ structure QFTFrameworkBridge where
   regimeOfValidity : Source -> Target -> Prop
   regime_holds : regimeOfValidity source target
   support : SupportId
-  notes : String := ""
 
 def QFTFrameworkBridge.isBetween
     (bridge : QFTFrameworkBridge.{u, v})

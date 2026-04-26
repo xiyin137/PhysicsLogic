@@ -8964,3 +8964,62 @@ the broad test aggregate.  No CI was used.
   conjectural status, or omitted derivation status.
 - Add the next non-paper canonical instance so substantive physics content
   continues to grow alongside governance hardening.
+
+---
+
+## 39. Codex Follow-up: QFT Framework Notes Removal And Status Separation
+
+This pass addresses the framework-level version of the same concern: the
+UV-complete/local QFT versus perturbative derivative-EFT versus
+nonperturbative Wilsonian distinction should be carried by typed data and
+theorems, not by explanatory strings.
+
+### 39.1 Resolved in Lean
+
+- Removed `notes` fields from `UVCompleteLocalQFT`, `QFTFrameworkBridge`, and
+  the public `QFTFramework` package.
+- Removed `notes` fields from derivative-expansion EFT operator/EFT/matching
+  structures.
+- Removed `notes` fields from
+  `WilsonianEffectiveActionFromNonperturbativeTheory`.
+- Removed `notes` fields from QCD color data, QCD sector data, and
+  QCD-derived Wilsonian action data.
+- Removed `notes` fields from the Standard Model electroweak derivative-EFT
+  subsector, QCD subsector, composite framework, and EFT classification.
+- Added theorem-facing separation:
+  `UVCompletionStatus.NonperturbativelyDefined.not_perturbativeByDefinition`,
+  `QFTFramework.not_perturbativeByDefinition_of_nonperturbativeStatus`, and
+  `QFTFramework.not_IsPerturbative_of_nonperturbativeStatus`.
+- Added smoke tests for the new separation theorems.
+
+### 39.2 Audit Budget Lowered
+
+- `docs/indexes/notes-policy.md` now records 129 default
+  `notes : String := ""` fields and 201 total notes declarations/assignments
+  under `PhysicsLogic/`.
+- `scripts/audit_physicslogic.sh` enforces the new lower budgets.
+- `docs/indexes/audit-commands.md` documents the new numbers.
+
+### 39.3 Local verification
+
+```text
+lake build PhysicsLogic.QFT.Frameworks \
+  PhysicsLogic.QFT.EFT.DerivativeExpansion \
+  PhysicsLogic.QFT.RG.WilsonianEffectiveAction \
+  PhysicsLogic.QFT.GaugeTheory.QCD \
+  PhysicsLogic.ParticlePhysics.StandardModel \
+  PhysicsLogicTest
+scripts/audit_physicslogic.sh --skip-build
+scripts/audit_physicslogic.sh
+```
+
+The targeted build, fast audit, and full local audit pass.  Existing
+CFT/lattice warnings still replay through the broad test aggregate.  No CI was
+used.
+
+### 39.4 Still open after this pass
+
+- Continue the remaining notes migration in paper-facing metadata and older
+  math-support/gauge-support structures.
+- Add a non-paper canonical instance next; after two governance/semantics
+  hardening passes, the library needs another concrete physics object.

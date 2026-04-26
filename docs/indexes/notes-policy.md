@@ -36,8 +36,8 @@ After typed data exists, the note may remain only as explanatory text.
 
 Current audit count on 2026-04-26:
 
-- 143 default `notes : String := ""` fields under `PhysicsLogic/`;
-- 219 total `notes` field declarations/assignments under `PhysicsLogic/`.
+- 129 default `notes : String := ""` fields under `PhysicsLogic/`;
+- 201 total `notes` field declarations/assignments under `PhysicsLogic/`.
 
 This is migration debt, not a license to put new semantics in strings.  The
 same audit pass reduced anonymous `field : Prop` declarations under
@@ -54,3 +54,9 @@ renormalization and path-integral regularization core.  These structures now
 encode regulator, bare-action, scheme, coupling, and operator semantics through
 typed fields only; any future explanatory prose must point back to such typed
 data instead of becoming a load-bearing carrier.
+
+The second reduction removed notes fields from the QFT framework taxonomy,
+derivative-expansion EFT, nonperturbative Wilsonian, QCD-sector, and Standard
+Model EFT-classification layer.  In those modules the UV/completion status,
+validity regime, support ids, source claims, and mode/coherence theorems are
+the semantic carriers.

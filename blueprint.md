@@ -10208,3 +10208,76 @@ scripts/audit_physicslogic.sh --skip-build
 
 The targeted build and fast local audit pass.  Existing CFT/lattice warnings
 still replay through `PhysicsLogicTest`.  No CI is used.
+
+## Sprint 1 Development Update: QFT Framework Notes Removal
+
+This pass applies the same anti-placeholder standard to the framework layer
+that distinguishes UV-complete/local QFTs, perturbative derivative-expansion
+EFTs, nonperturbative Wilsonian descendants, and QCD-like UV-complete sectors
+inside a larger EFT.
+
+### Core Design Change
+
+The following structures no longer carry free-text notes fields:
+
+- `QFT.UVCompleteLocalQFT`
+- `QFT.QFTFrameworkBridge`
+- `QFT.QFTFramework`
+- `QFT.EFT.DerivativeExpansionOperator`
+- `QFT.EFT.PerturbativeDerivativeEFT`
+- `QFT.EFT.UVToDerivativeEFTMatching`
+- `QFT.RG.WilsonianEffectiveActionFromNonperturbativeTheory`
+- `QFT.GaugeTheory.QCD.QCDColorGaugeData`
+- `QFT.GaugeTheory.QCD.QCDSector`
+- `QFT.GaugeTheory.QCD.QCDWilsonianEffectiveAction`
+- `ParticlePhysics.StandardModel.StandardModelElectroweakSubsector`
+- `ParticlePhysics.StandardModel.StandardModelQCDSubsector`
+- `ParticlePhysics.StandardModel.StandardModelCompositeFramework`
+- `ParticlePhysics.StandardModel.StandardModelEFTClassification`
+
+These definitions already contain the proper semantic fields: definition mode,
+UV/completion status, rigorous construction approach, local observables,
+states, localization/commutativity, validity regime, support id, source
+claims, matching data, QCD asymptotic-freedom data, and framework-coherence
+proofs.  Keeping extra prose fields in these objects would invite the exact
+failure mode the library is meant to avoid: hiding whether a theory is
+UV-complete, merely perturbative, Wilsonian-effective, or a UV-complete sector
+inside the word "effective."
+
+### New Theorem-Facing Separation
+
+`QFT.Frameworks` now exposes:
+
+```lean
+UVCompletionStatus.NonperturbativelyDefined.not_perturbativeByDefinition
+QFTFramework.not_perturbativeByDefinition_of_nonperturbativeStatus
+QFTFramework.not_IsPerturbative_of_nonperturbativeStatus
+```
+
+The point is stronger than saying the mode is not
+`perturbativeDerivativeEFT`: a nonperturbatively defined status is not
+perturbative by definition.  This protects the QCD and Wilsonian cases from
+being collapsed into the Standard-Model-as-derivative-EFT classification.
+
+### Audit Budget Lowered Again
+
+The local audit budget is now:
+
+- 129 default `notes : String := ""` fields under `PhysicsLogic/`;
+- 201 total `notes` declarations/assignments under `PhysicsLogic/`.
+
+### Verification
+
+```text
+lake build PhysicsLogic.QFT.Frameworks \
+  PhysicsLogic.QFT.EFT.DerivativeExpansion \
+  PhysicsLogic.QFT.RG.WilsonianEffectiveAction \
+  PhysicsLogic.QFT.GaugeTheory.QCD \
+  PhysicsLogic.ParticlePhysics.StandardModel \
+  PhysicsLogicTest
+scripts/audit_physicslogic.sh --skip-build
+scripts/audit_physicslogic.sh
+```
+
+The targeted build, fast audit, and full local audit pass locally.  Existing
+CFT/lattice warnings still replay through `PhysicsLogicTest`.  No CI is used.
