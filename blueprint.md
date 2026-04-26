@@ -9359,3 +9359,671 @@ Local validation for this delta:
 lake build PhysicsLogic
 lake build PhysicsLogicTest
 ```
+
+## Comprehensive Next-Step Development Program: Post-Discharge Baseline
+
+This section is the current implementation blueprint after the repo-wide
+assumption-discharge cleanup and the first SourceClaim alignment pass.  It
+supersedes the shorter "updated development order" lists above.  The goal is
+not to grow paper metadata.  The goal is to turn PhysicsLogic into a coherent
+physics-logic library whose paper files are only benchmarks and stress tests.
+
+The current baseline is:
+
+1. There are no theorem-shaped assumption discharges left in `PhysicsLogic/`.
+2. Source-facing mixed-flux AdS3 inputs in the QFT/CFT lane are represented as
+   `SourceClaim`, not anonymous `Prop` flags.
+3. AMPS, Coleman2D, and the c-theorem monotonicity claim have paradigm-first
+   benchmark stacks.
+4. `notes : String` is explicitly commentary only, but many sites still require
+   per-site review.
+5. WittenConstraints and Weinberg-Witten still need full paradigm-first stack
+   migrations.
+
+The next development cycle should move from discipline cleanup to load-bearing
+physics architecture.
+
+### Guiding Architecture
+
+Every new substantive formalization should follow this import and dependency
+order:
+
+```lean
+import PhysicsLogic.Philosophy
+import PhysicsLogic.<TechnicalFrameworks>
+import PhysicsLogic.<ReusablePhysicsObjects>
+import PhysicsLogic.Papers.<BenchmarkMetadata> -- only at the benchmark edge
+```
+
+The formal shape is:
+
+```lean
+namespace PhysicsLogic
+
+structure PhysicsArchitectureSlice where
+  paradigm : Philosophy.ParadigmContext
+  framework : Philosophy.TechnicalFramework
+  reusableConcepts : List Philosophy.TechnicalConcept
+  claims : List Philosophy.DetailedClaim
+  arguments : List Philosophy.ClaimArgument
+  stack : Philosophy.FormalizationStack
+  sourceLinks : Option Philosophy.SourceLinkedFormalizationStack
+
+end PhysicsLogic
+```
+
+This structure is schematic.  The implementation should use the existing
+`FormalizationStack`, `SourceLinkedFormalizationStack`, `TechnicalFramework`,
+`DetailedClaim`, and `ClaimArgument` types unless a real missing abstraction is
+found.  Paper files must not own reusable physics definitions.  They may own
+paper metadata, source locators, benchmark-specific theorem wrappers, and
+source-linked stacks.
+
+### Non-Negotiable Invariants
+
+The next work must preserve these invariants:
+
+1. No theorem whose proof body is only `h_phys.proof`.
+2. No `Bool` fields for physics claims.
+3. No source-facing bare `field : Prop` when a `SourceClaim` is appropriate.
+4. No semantic commitments hidden only in `notes : String`.
+5. No new reusable physics type introduced under `PhysicsLogic/Papers`.
+6. No fake source locators or placeholder pages.
+7. No trivial constants presented as physics definitions.
+8. No paper benchmark stack that starts from the paper rather than from the
+   paradigm and technical framework.
+9. No CI requirement.  All gates are local commands.
+
+Recommended local audit command set:
+
+```bash
+lake build PhysicsLogic
+lake build PhysicsLogicTest
+git diff --check
+rg -n '^\s*(axiom|sorry)\b|\bClassical\.choose\b|fun\s+_+\s*=>\s*True|:=\s*True\b|set_option linter\.unusedVariables false' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+rg -n '\bBool\b' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+rg -n '^theorem .*via_assumption|exact h_phys\.proof' PhysicsLogic --glob '*.lean'
+rg -n '"[^"]*_via_assumption[^"]*"' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+rg -n '^\s+[A-Za-z_][A-Za-z0-9_]*\s*:\s*Prop\s*$' PhysicsLogic --glob '*.lean'
+```
+
+The third `rg` is intentionally strict and should stay empty.  The final bare
+`Prop` scan may contain generic carriers such as `statement`, `premise`, and
+`conclusion`; each non-generic hit must be reviewed.
+
+### Workstream A: Local Audit Tooling
+
+Create local-only audit helpers.  Do not introduce CI.
+
+Target files:
+
+- `scripts/audit_physicslogic.sh`
+- `docs/indexes/audit-commands.md`
+- optional Lean smoke assertions in `PhysicsLogicTest.lean`
+
+The script should run the command set above and print classified results:
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+lake build PhysicsLogic
+lake build PhysicsLogicTest
+
+rg -n '^theorem .*via_assumption|exact h_phys\.proof' \
+  PhysicsLogic --glob '*.lean' && exit 1 || true
+
+rg -n '"[^"]*_via_assumption[^"]*"' \
+  PhysicsLogic PhysicsLogicTest.lean --glob '*.lean' && exit 1 || true
+```
+
+Acceptance:
+
+- The script passes locally.
+- It is documented as a local developer command, not as CI.
+- It treats known generic `statement : Prop` carriers differently from
+  source-facing anonymous flags.
+
+### Workstream B: Notes Audit Sprint
+
+The goal is not to delete all notes.  The goal is to ensure every note is
+commentary only.
+
+Introduce a typed audit vocabulary before migrating sites:
+
+```lean
+namespace PhysicsLogic.PaperLogic
+
+inductive NoteSemanticClass where
+  | commentaryOnly
+  | sourceStatus
+  | hiddenAssumption
+  | conjectureStatus
+  | frameworkCommitment
+  | validationScope
+  | derivationStatus
+deriving DecidableEq, Repr
+
+structure NotesAuditRecord where
+  target : Lean.Name
+  classification : NoteSemanticClass
+  typedReplacement : Option Lean.Name
+  reviewedBy : String := ""
+  reviewedOn : String := ""
+
+end PhysicsLogic.PaperLogic
+```
+
+Do not use this as another prose catalog.  Each non-commentary classification
+must name a typed replacement: `SupportId`, `SourceLocator`, `SourceClaim`,
+`Conjecture`, `FrameworkId`, `ParadigmId`, `LeanAnchor`, or a specific field in
+the same record.
+
+Priority order:
+
+1. `PhysicsLogic/Papers/*.lean`, because benchmark files are most likely to
+   hide source-status and omitted-material semantics in notes.
+2. `PhysicsLogic/Examples/*.lean`, because validation scope must be typed.
+3. `PhysicsLogic/QFT/Renormalization.lean`,
+   `PhysicsLogic/QFT/PathIntegral/Regularization.lean`, and
+   `PhysicsLogic/QFT/Frameworks.lean`, because these are paradigm-sensitive.
+4. `PhysicsLogic/Philosophy/*.lean` and `PhysicsLogic/PaperLogic/*.lean`, but
+   only after the physics-facing notes have been handled.
+
+Migration pattern:
+
+```lean
+structure ValidationExampleMetadata where
+  scope : PaperLogic.ValidityRegimeKind
+  support : PaperLogic.SupportId
+  isCanonicalPhysicsInstance : Prop
+  notes : String := "" -- commentary only
+```
+
+Acceptance:
+
+- No new `notes : String := ""` field is added without a typed semantic field
+  beside it.
+- The count of default notes is monotone non-increasing after this sprint.
+- `docs/indexes/notes-policy.md` is refreshed after the migration.
+
+### Workstream C: WittenConstraints As The Main Argument-Map Benchmark
+
+WittenConstraints should remain a benchmark, not the architecture.  Its job is
+to stress-test whether reusable SUSY, gauge theory, compactification, index,
+and regulator concepts are expressive enough.
+
+Target reusable files before touching the paper stack:
+
+- `PhysicsLogic/QFT/Supersymmetry/SYM4d.lean`
+- `PhysicsLogic/QFT/Supersymmetry/WittenIndex.lean`
+- `PhysicsLogic/QFT/Supersymmetry/Compactification.lean`
+- `PhysicsLogic/QFT/Supersymmetry/BoundaryConditions.lean`
+- `PhysicsLogic/QFT/GaugeTheory/GlobalForms.lean`
+- `PhysicsLogic/QFT/GaugeTheory/ThetaVacua.lean`
+- `PhysicsLogic/ClassicalFieldTheory/GaugeTheory/Holonomy.lean`
+- `PhysicsLogic/ClassicalFieldTheory/GaugeTheory/BoundaryConditions.lean`
+- `PhysicsLogic/MathSupport/Torus.lean`
+- `PhysicsLogic/MathSupport/Spectral.lean`
+
+The paper stack should then be placed in either
+`PhysicsLogic/Papers/BenchmarkStacks.lean` or, if size becomes unwieldy,
+`PhysicsLogic/Papers/WittenConstraintsStack.lean`.  It must be imported by
+`PhysicsLogic/Papers.lean`.
+
+Required reusable concept layer:
+
+```lean
+namespace PhysicsLogic.QFT.Supersymmetry
+
+structure FourDimensionalN1SYMFramework where
+  gaugeData : GaugeTheory.PureYangMillsData
+  globalForm : GaugeTheory.GaugeGlobalFormData
+  fermionParity : FermionParityData
+  superchargeData : SupersymmetryAlgebraData
+  thetaVacuumData : GaugeTheory.ThetaVacuumData
+  support : List PaperLogic.SupportId
+  support_nonempty : support <> []
+  notes : String := ""
+
+structure ThreeTorusRegulatedSYM where
+  source : FourDimensionalN1SYMFramework
+  torus : MathSupport.FlatThreeTorusData
+  spinBoundary : SUSYBoundaryConditionData
+  gaugeHolonomySectors : GaugeTheory.GaugeSectorFamily
+  regulatorPreservesSupersymmetry : SourceClaim
+  finiteVolumeHamiltonianHasDiscreteSpectrum : SourceClaim
+  notes : String := ""
+
+structure WittenIndexArgumentData where
+  regulatedSystem : ThreeTorusRegulatedSYM
+  indexData : WittenIndexData
+  positiveEnergyPairing : PositiveEnergyPairingData
+  indexBetaIndependent : SourceClaim
+  smallTorusWeakCouplingReduction : SourceClaim
+  twistedBoundaryConditionSectorComplete : SourceClaim
+  zeroEnergyVacuaCount : SourceClaim
+  notes : String := ""
+
+end PhysicsLogic.QFT.Supersymmetry
+```
+
+The hidden assumptions must be explicit:
+
+- regulator preserves the relevant supercharge;
+- the regulated Hilbert space has a well-defined fermion parity trace;
+- the spectrum near zero is discrete in the regulated system;
+- positive-energy boson/fermion pairing applies in the regulated framework;
+- index invariance under changes of beta, volume, and coupling is justified by
+  typed support, not by a slogan;
+- the small-torus semiclassical reduction is a framework bridge, not the same
+  object as the four-dimensional continuum theory;
+- twisted boundary conditions are gauge/global-form data, not a prose remark;
+- counting of zero-energy sectors is separated from the general index
+  obstruction statement.
+
+Required WittenConstraints stack shape:
+
+```lean
+namespace PhysicsLogic.Papers.WittenConstraintsStack
+
+def paradigmPremise : Philosophy.ParadigmPremise := ...
+
+def paradigm : Philosophy.ParadigmContext := ...
+
+def symIndexConcept : Philosophy.TechnicalConcept := ...
+def t3RegulatorConcept : Philosophy.TechnicalConcept := ...
+def globalFormConcept : Philosophy.TechnicalConcept := ...
+
+def framework : Philosophy.TechnicalFramework := ...
+
+def betaIndependenceClaim : Philosophy.DetailedClaim := ...
+def regulatorBridgeClaim : Philosophy.DetailedClaim := ...
+def zeroModeCountingClaim : Philosophy.DetailedClaim := ...
+def susyBreakingObstructionClaim : Philosophy.DetailedClaim := ...
+
+def argument : Philosophy.ClaimArgument := ...
+
+def stack : Philosophy.FormalizationStack := ...
+
+def sourceLinkedStack : Philosophy.SourceLinkedFormalizationStack := ...
+
+end PhysicsLogic.Papers.WittenConstraintsStack
+```
+
+Acceptance:
+
+- `stack.paradigm` is not paper-specific.
+- Every detailed claim uses at least one reusable technical concept.
+- Every hidden assumption is represented as `SourceClaim`,
+  `MathSupportAssumption`, or a named framework field.
+- The paper file does not introduce new reusable gauge, SUSY, or torus types.
+- `PhysicsLogicTest.lean` checks that the stack contains all main canonical
+  WittenConstraints claims.
+
+### Workstream D: Weinberg-Witten As Theorem-Carrier Benchmark
+
+Weinberg-Witten is the opposite benchmark shape from WittenConstraints.  It
+should remain theorem-carrier first: the Lean proof content is meaningful and
+should be connected to the paradigm layer without diluting it into metadata.
+
+Target reusable files:
+
+- `PhysicsLogic/QFT/Smatrix/WeinbergWitten.lean`
+- `PhysicsLogic/QFT/Smatrix/AsymptoticStates.lean`
+- `PhysicsLogic/QFT/Wightman/Axioms.lean`
+- `PhysicsLogic/Symmetries/Poincare.lean`
+- `PhysicsLogic/Symmetries/Lorentz.lean`
+
+Required stack concepts:
+
+- massless one-particle representation;
+- helicity as representation data, not a scalar label with no action;
+- Lorentz-covariant conserved current or stress tensor;
+- forward-limit matrix element support;
+- tensor/vector rotation weights;
+- no-go conclusion as incompatibility between representation and operator
+  covariance assumptions.
+
+Lean shape:
+
+```lean
+namespace PhysicsLogic.Papers.WeinbergWittenStack
+
+def noGoParadigm : Philosophy.ParadigmContext := ...
+
+def masslessRepresentationConcept : Philosophy.TechnicalConcept := ...
+def covariantStressTensorConcept : Philosophy.TechnicalConcept := ...
+def forwardLimitConcept : Philosophy.TechnicalConcept := ...
+
+def framework : Philosophy.TechnicalFramework := ...
+
+def stressBranchClaim : Philosophy.DetailedClaim :=
+  { statement := PhysicsLogic.Papers.WeinbergWitten.stressBranchTheoremStatement
+    ... }
+
+def currentBranchClaim : Philosophy.DetailedClaim := ...
+
+def stack : Philosophy.FormalizationStack := ...
+
+end PhysicsLogic.Papers.WeinbergWittenStack
+```
+
+Acceptance:
+
+- The existing algebraic rotation-phase theorem remains a real theorem.
+- Assumed analytic forward-limit input remains a typed assumption/source input.
+- The stack distinguishes theorem-proved content from source/imported analytic
+  support.
+- Tests assert both theorem-carrier claims are present in the stack.
+
+### Workstream E: Canonical Physics Instances
+
+The library needs canonical instances that prove the architecture is useful
+without relying on paper files.  These should live under `Examples/` or the
+domain modules, not under `Papers/`.
+
+Priority instances:
+
+1. **Schwarzschild from coordinates**:
+   metric -> Christoffel -> Riemann -> Ricci -> Einstein tensor, with
+   assumptions only where differential-geometry infrastructure is missing.
+2. **Finite SUSY quantum mechanics**:
+   nonzero supercharge, explicit Hamiltonian, positive-energy pairing, Witten
+   index computed from spectrum.
+3. **Free Klein-Gordon/Wightman seed**:
+   field distribution, two-point function, spectrum condition support,
+   locality support, and bridge to AQFT where appropriate.
+4. **Maxwell on Minkowski**:
+   field strength, gauge redundancy, gauge-invariant observables,
+   stress-energy data, and Lorentz covariance.
+5. **Gaussian path integral**:
+   regularized measure, action functional, source insertion, generating
+   functional relation, and operator insertion interpretation.
+6. **Simple RG/universality example**:
+   a finite or lattice-controlled model showing the difference between
+   microscopic description, Wilsonian effective action, and universality class.
+
+Canonical instance template:
+
+```lean
+structure CanonicalPhysicsInstance where
+  name : Lean.Name
+  paradigm : Philosophy.ParadigmContext
+  framework : Philosophy.TechnicalFramework
+  construction : Type
+  mainClaim : Prop
+  mainClaimEvidence : mainClaim
+  assumptions : List AssumptionId
+  sourceClaims : List SourceClaim
+  notes : String := ""
+```
+
+Acceptance:
+
+- At least two new canonical instances land before further large catalog
+  growth.
+- Each instance has a smoke assertion in `PhysicsLogicTest.lean`.
+- The instance imports no paper file.
+
+### Workstream F: Technical Framework Hardening
+
+The framework layer should encode the distinctions the user identified:
+
+- UV-complete/local QFT frameworks;
+- perturbative derivative-expansion EFT;
+- Wilsonian effective action of a nonperturbatively defined system;
+- asymptotically free sectors such as QCD;
+- open nonperturbative existence status;
+- regularized path integral with bare Lagrangian/action and operator
+  insertions;
+- physical coupling/operator definitions as maps from bare data plus scheme,
+  not as "adding counterterms later."
+
+Renormalization/path-integral shape:
+
+```lean
+namespace PhysicsLogic.QFT.Renormalization
+
+structure BarePresentation where
+  Regulator : Type
+  FieldConfiguration : Type
+  bareAction : Regulator -> PathIntegral.ComplexActionFunctional FieldConfiguration
+  bareOperator : Type
+  insertedFunctional : bareOperator ->
+    Regulator -> PathIntegral.ComplexActionFunctional FieldConfiguration
+  measure : Regulator -> PathIntegral.RegularizedMeasure FieldConfiguration
+  notes : String := ""
+
+structure RenormalizationPrescription (P : BarePresentation) where
+  Scheme : Type
+  physicalCoupling : P.Regulator -> Scheme -> Type
+  physicalOperator : P.bareOperator -> P.Regulator -> Scheme -> Type
+  correlationEquivalence : SourceClaim
+  schemeChangeMap : SourceClaim
+  notes : String := ""
+
+end PhysicsLogic.QFT.Renormalization
+```
+
+This is the intended correction to the common counterterm misconception:
+counterterms are terms in the bare action.  Renormalization is the relation
+between bare data, regulator, scheme, physical couplings, and physical
+operators.
+
+RG/phases/universality shape:
+
+```lean
+namespace PhysicsLogic.QFT.RG
+
+inductive MicroscopicStatus where
+  | nonperturbativelyDefined
+  | perturbativeDerivativeExpansion
+  | asymptoticallyFreeUVComplete
+  | openNonperturbativeExistence
+
+structure TheoryPresentation where
+  status : MicroscopicStatus
+  theoryView : Philosophy.TheoryView
+  regulatorData : Option PaperLogic.SupportId
+  notes : String := ""
+
+structure WilsonianEffectiveAction where
+  microscopicTheory : TheoryPresentation
+  coarseGrainingMap : SourceClaim
+  cutoffScale : RenormScale
+  effectiveAction : PathIntegral.ComplexActionFunctional
+    microscopicTheory.theoryView.State
+  validityRegime : PaperLogic.ValidityRegimeKind
+  notes : String := ""
+
+structure UniversalityClass where
+  representatives : List TheoryPresentation
+  sharedInfraredData : List Philosophy.ConceptId
+  equivalenceRelation : PaperLogic.EquivalenceRelationKind
+  rgBasinSupport : SourceClaim
+  notes : String := ""
+
+end PhysicsLogic.QFT.RG
+```
+
+Acceptance:
+
+- Standard Model electroweak/Higgs/Yukawa sector remains typed as EFT.
+- QCD remains typed as asymptotically-free UV-complete sector.
+- Wilsonian effective actions for Ising/QCD-like systems are not conflated
+  with perturbative EFT.
+- Misconception records point to these typed declarations, not just prose.
+
+### Workstream G: Philosophy Layer Expansion
+
+The top layer must remain paradigm-level.  Add only relations that clarify
+physics logic, not generic ontology for its own sake.
+
+Priority paradigms:
+
+- observables as operational/algebraic structures;
+- measurement as protocol plus update rule, not just observable eigenvalues;
+- gauge redundancy versus physical global symmetry;
+- regularization and renormalization as framework-relative construction;
+- naturalness as a heuristic/paradigmatic criterion, not a theorem forcing
+  parameter values;
+- emergence/universality as equivalence of infrared structures;
+- no-go theorems as incompatibility packages with explicit escape hatches.
+
+Potential Lean shape:
+
+```lean
+namespace PhysicsLogic.Philosophy
+
+inductive ParadigmRelationKind where
+  | refines
+  | correctsMisconception
+  | suppliesInterpretation
+  | limitsScope
+  | exposesHiddenAssumption
+  | relatesOperationalToStructural
+deriving DecidableEq, Repr
+
+structure ParadigmRelation where
+  source : ParadigmId
+  target : ParadigmId
+  kind : ParadigmRelationKind
+  support : List PaperLogic.SupportId
+  support_nonempty : support <> []
+  statement : Prop
+  evidence : statement
+  notes : String := ""
+
+end PhysicsLogic.Philosophy
+```
+
+Acceptance:
+
+- Relations are used by at least WittenConstraints, Weinberg-Witten, Bell,
+  AMPS, and a renormalization example.
+- Misconception records are anchored to formal declarations or proposition
+  pairs.
+- No misconception is only human-language text without formal payload.
+
+### Workstream H: Paper-Benchmark Hygiene
+
+Paper files are tests.  Keep them structurally thin.
+
+Rules:
+
+1. A paper file may define `PaperRecord`, `PaperCoverage`, source locators,
+   benchmark theorem statements, and source-linked stacks.
+2. A paper file may instantiate reusable framework data for the paper.
+3. A paper file must not define reusable theory concepts unless the concept is
+   immediately moved to a domain module in the same patch.
+4. Paper stacks should be split when they become large:
+   `Papers/BenchmarkStacks.lean` for small stacks;
+   `Papers/<PaperName>Stack.lean` for WittenConstraints-scale stacks.
+5. Every mature benchmark claim should use `CanonicalClaimId`; ad-hoc ids need
+   a rationale and a migration target.
+
+Acceptance:
+
+- `Papers.lean` imports every benchmark stack file.
+- `PhysicsLogicTest.lean` has `HasClaim` smoke checks for each benchmark
+  stack.
+- WittenConstraints and Weinberg-Witten no longer appear structurally
+  incomparable: they may remain different benchmark types, but both connect to
+  the same paradigm-first stack interface.
+
+### Workstream I: Test And Validation Policy
+
+Tests should be local smoke checks for architecture and representative
+derivations.  They should not become CI policy.
+
+Add tests for:
+
+- no benchmark stack missing its canonical claim;
+- source-linked stack claim links target stack claims;
+- WittenConstraints hidden assumptions have source/support ids;
+- Weinberg-Witten theorem-carrier claims are connected to theorem statements;
+- canonical instances expose their framework and paradigm ids;
+- misconception records have formal anchors.
+
+Example test shape:
+
+```lean
+example :
+    WittenConstraintsStack.stack.HasClaim
+      (mkCanonicalClaimId .wittenConstraintsIndexObstructsBreaking) := by
+  simp [WittenConstraintsStack.stack]
+
+example :
+    WeinbergWittenStack.stack.HasClaim
+      (mkCanonicalClaimId .weinbergWittenStressTensorNoGo) := by
+  simp [WeinbergWittenStack.stack]
+```
+
+Acceptance:
+
+- `lake build PhysicsLogicTest` passes locally.
+- Tests validate stack wiring and canonical ids, not merely import success.
+
+### Sprint Plan
+
+Sprint 1: audit tooling and WittenConstraints prerequisites
+
+- Add local audit script and documentation.
+- Add or harden reusable SUSY/SYM/T3/global-form structures needed by
+  WittenConstraints.
+- Start the notes audit in `Papers/WittenConstraints.lean`.
+- Acceptance: audit script passes; WittenConstraints imports no new
+  paper-owned reusable physics type.
+
+Sprint 2: WittenConstraints stack
+
+- Add WittenConstraints paradigm/context/framework/concept/claim/argument stack.
+- Attach source locators and hidden-assumption `SourceClaim`s.
+- Add `PhysicsLogicTest` stack checks.
+- Acceptance: WittenConstraints has a multi-claim `SourceLinkedFormalizationStack`.
+
+Sprint 3: Weinberg-Witten stack
+
+- Add Weinberg-Witten no-go paradigm and framework concepts.
+- Connect existing theorem statements to detailed claims.
+- Keep analytic support inputs typed as assumptions/source claims.
+- Acceptance: stress/current branch claims appear in a source-linked stack.
+
+Sprint 4: canonical instance 1 and notes tranche 1
+
+- Implement one canonical instance outside `Papers/`.
+- Migrate at least one cluster of notes from prose to typed fields.
+- Acceptance: notes count decreases; canonical instance has a smoke test.
+
+Sprint 5: renormalization/RG hardening
+
+- Implement bare-presentation/renormalization-prescription structures.
+- Point misconception catalog entries to these declarations.
+- Add one simple regularized path-integral or RG example.
+- Acceptance: counterterm/renormalization misconception is backed by typed
+  structures and a source or support claim.
+
+Sprint 6: consolidation
+
+- Re-run all audits.
+- Update `agents_chat.md`, `docs/indexes/agents-chat-resolution.md`, and this
+  blueprint with actual counts and completed claims.
+- Commit a local checkpoint.
+
+### Definition Of Done
+
+The next program is complete when:
+
+1. Local audit script passes.
+2. `lake build PhysicsLogic` passes locally.
+3. `lake build PhysicsLogicTest` passes locally.
+4. WittenConstraints and Weinberg-Witten both have paradigm-first stacks.
+5. At least one new canonical instance exists outside `Papers/`.
+6. The notes count has moved downward, with no new semantic notes added.
+7. No source-facing bare `Prop` flags are introduced.
+8. No paper file owns reusable physics definitions.
+9. The renormalization framework represents counterterms as terms in the bare
+   action and physical couplings/operators as scheme/regulator-relative maps.
+10. Misconception records have formal payloads, not only human-language
+    corrections.
