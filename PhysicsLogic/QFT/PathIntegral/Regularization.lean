@@ -148,7 +148,6 @@ structure BareActionTermData (F : Type*) where
   role : BareActionTermRole
   termAction : UVCutoff -> ActionFunctional F
   support : SupportId
-  notes : String := ""
 
 /-- Bare action presentation for a regularized path integral. The bare action
     includes every term used in the regularized definition, including terms
@@ -161,7 +160,6 @@ structure BareActionPresentation (F : Type*) where
   countertermTermsAreTerms :
     ∀ term, term ∈ countertermTerms -> term ∈ terms
   support : SupportId
-  notes : String := ""
 
 def BareActionPresentation.CountertermTermsAreTerms
     {F : Type*} (presentation : BareActionPresentation F) : Prop :=
@@ -184,14 +182,12 @@ structure PhysicalParameterDefinition (BareParameter PhysicalParameter : Type*) 
   physicalParameter : PhysicalParameter
   relation : UVCutoff -> BareParameter -> PhysicalParameter -> Prop
   prescriptionSupport : SupportId
-  notes : String := ""
 
 structure PhysicalOperatorDefinition (F BareOperator PhysicalOperator : Type*) where
   bareInsertion : BareOperator -> F -> ComplexAmplitude
   physicalOperator : PhysicalOperator
   relationToBareInsertion : BareOperator -> PhysicalOperator -> Prop
   normalizationSupport : SupportId
-  notes : String := ""
 
 /-- Regularized path-integral presentation plus the prescriptions that define
     physical parameters and operators from bare data. -/
@@ -206,7 +202,6 @@ structure RenormalizedPathIntegralPresentation
   renormalizationContentNonempty :
     parameterDefinitions ≠ [] ∨ operatorDefinitions ≠ []
   schemeSupport : SupportId
-  notes : String := ""
 
 /- ============= MEASURE THEORY FOR PATH INTEGRALS ============= -/
 

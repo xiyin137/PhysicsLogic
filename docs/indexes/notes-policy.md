@@ -36,8 +36,8 @@ After typed data exists, the note may remain only as explanatory text.
 
 Current audit count on 2026-04-26:
 
-- 161 default `notes : String := ""` fields under `PhysicsLogic/`;
-- 237 total `notes` field declarations/assignments under `PhysicsLogic/`.
+- 143 default `notes : String := ""` fields under `PhysicsLogic/`;
+- 219 total `notes` field declarations/assignments under `PhysicsLogic/`.
 
 This is migration debt, not a license to put new semantics in strings.  The
 same audit pass reduced anonymous `field : Prop` declarations under
@@ -48,3 +48,9 @@ predicates), not source-facing physics flags.
 The local audit script treats these counts as non-increase budgets.  A later
 pass may lower the budget after migrating notes into typed fields, but new
 semantic content should not raise it.
+
+The first notes-budget reduction removed commentary fields from the
+renormalization and path-integral regularization core.  These structures now
+encode regulator, bare-action, scheme, coupling, and operator semantics through
+typed fields only; any future explanatory prose must point back to such typed
+data instead of becoming a load-bearing carrier.

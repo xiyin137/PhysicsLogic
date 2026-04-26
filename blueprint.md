@@ -10145,3 +10145,66 @@ scripts/audit_physicslogic.sh --skip-build
 
 The commands pass locally.  Existing CFT/lattice warnings still replay.  No CI
 is used.
+
+## Sprint 1 Development Update: Renormalization Notes Budget Reduction
+
+This pass starts the promised monotone migration of `notes : String` debt by
+removing it from the core renormalization and path-integral regularization
+interfaces rather than only documenting the policy.
+
+### Core Structures Hardened
+
+The following physics-facing structures no longer carry free-text `notes`
+fields:
+
+- `QFT.Renormalization.RegulatorData`
+- `QFT.Renormalization.MeasureConstructionData`
+- `QFT.Renormalization.RegularizedMeasureData`
+- `QFT.Renormalization.LagrangianTerm`
+- `QFT.Renormalization.BareLagrangianPresentation`
+- `QFT.Renormalization.RegularizedPathIntegralData`
+- `QFT.Renormalization.RenormalizationCondition`
+- `QFT.Renormalization.SubtractionConvention`
+- `QFT.Renormalization.RenormalizationScheme`
+- `QFT.Renormalization.CouplingRenormalization`
+- `QFT.Renormalization.OperatorInsertion`
+- `QFT.Renormalization.OperatorRenormalization`
+- `QFT.Renormalization.RenormalizedTheoryPresentation`
+- `QFT.PathIntegral.BareActionTermData`
+- `QFT.PathIntegral.BareActionPresentation`
+- `QFT.PathIntegral.PhysicalParameterDefinition`
+- `QFT.PathIntegral.PhysicalOperatorDefinition`
+- `QFT.PathIntegral.RenormalizedPathIntegralPresentation`
+
+This is a design decision, not just a cosmetic cleanup.  Renormalization is one
+of the places where hidden prose most easily smuggles in incorrect physics:
+counterterms as a separate ontology, physical couplings as untracked numbers,
+or renormalized operators as unnamed replacements for bare insertions.  These
+objects now force the semantics to live in explicit fields: regulator family,
+limit parameter, measure construction, action terms, scheme id, condition id,
+bare parameter relation, bare insertion relation, and scheme-coherence laws.
+
+### Audit Budget Lowered
+
+The local audit budget is now:
+
+- 143 default `notes : String := ""` fields under `PhysicsLogic/`;
+- 219 total `notes` declarations/assignments under `PhysicsLogic/`.
+
+`PhysicsLogic/QFT/Renormalization.lean` and
+`PhysicsLogic/QFT/PathIntegral/Regularization.lean` now have no `notes` field
+declarations or assignments.  Future renormalization commentary should be
+represented by typed source/support objects when it is semantic, or by ordinary
+Lean/doc comments when it is purely explanatory.
+
+### Verification
+
+```text
+lake build PhysicsLogic.QFT.Renormalization \
+  PhysicsLogic.QFT.PathIntegral.Regularization \
+  PhysicsLogicTest
+scripts/audit_physicslogic.sh --skip-build
+```
+
+The targeted build and fast local audit pass.  Existing CFT/lattice warnings
+still replay through `PhysicsLogicTest`.  No CI is used.

@@ -8914,3 +8914,53 @@ was used.
 - The next physics-content pass should add a non-paper canonical instance or
   migrate a real semantic notes cluster into typed fields, lowering the audit
   budget.
+
+---
+
+## 38. Codex Follow-up: First Notes-Budget Reduction In QFT Core
+
+This pass addresses the outstanding criticism that `notes : String` governance
+had been guarded but not yet reduced.
+
+### 38.1 Resolved in Lean
+
+- Removed all `notes` fields from `QFT.Renormalization` core structures:
+  regulator data, measure construction, regularized measure, Lagrangian terms,
+  bare Lagrangian presentation, regularized path integral data, renormalization
+  conditions, subtraction conventions, schemes, coupling definitions, operator
+  insertions, operator definitions, and renormalized theory presentations.
+- Removed all `notes` fields from the older
+  `QFT.PathIntegral.Regularization` presentation layer: bare action terms,
+  bare action presentations, physical parameter definitions, physical operator
+  definitions, and renormalized path-integral presentations.
+- These modules now have no prose-bearing `notes` declarations or assignments;
+  renormalization semantics must be represented by explicit regulator,
+  measure, bare-action, scheme, coupling, operator, and coherence fields.
+
+### 38.2 Audit Budget Lowered
+
+- `docs/indexes/notes-policy.md` now records 143 default
+  `notes : String := ""` fields and 219 total notes declarations/assignments
+  under `PhysicsLogic/`.
+- `scripts/audit_physicslogic.sh` enforces those lower budgets.
+- `docs/indexes/audit-commands.md` documents the new local-audit numbers.
+
+### 38.3 Local verification
+
+```text
+lake build PhysicsLogic.QFT.Renormalization \
+  PhysicsLogic.QFT.PathIntegral.Regularization \
+  PhysicsLogicTest
+scripts/audit_physicslogic.sh --skip-build
+```
+
+The commands pass locally.  Existing CFT/lattice warnings still replay through
+the broad test aggregate.  No CI was used.
+
+### 38.4 Still open after this pass
+
+- Continue the notes migration in paper-facing and framework-facing clusters,
+  especially where prose still encodes validation scope, source support,
+  conjectural status, or omitted derivation status.
+- Add the next non-paper canonical instance so substantive physics content
+  continues to grow alongside governance hardening.

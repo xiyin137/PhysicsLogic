@@ -67,8 +67,8 @@ check_no_matches "no theorem pass-through naming" '^\s*theorem\s+[^:\s]*_via_ass
 check_no_matches "no Bool checklist fields" '\bBool\b' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
 
 section "Notes field drift budget"
-max_default_notes=161
-max_total_notes=237
+max_default_notes=143
+max_total_notes=219
 default_notes="$(count_matches '\bnotes\s*:\s*String\s*:=\s*""' PhysicsLogic --glob '*.lean')"
 total_notes="$(count_matches '\bnotes\s*(:=|:)\s*' PhysicsLogic --glob '*.lean')"
 printf 'default notes fields: %s / %s\n' "$default_notes" "$max_default_notes"

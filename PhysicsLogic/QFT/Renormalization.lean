@@ -40,7 +40,6 @@ structure RegulatorData (Regulator : Type u) (ScaleParameter : Type v) where
   brokenInvariances : List InvarianceKind
   supports : List SupportId
   supportsNonempty : supports ≠ []
-  notes : String := ""
 
 inductive LagrangianTermRole where
   | kinetic
@@ -90,7 +89,6 @@ structure MeasureConstructionData
   compatibilitySupport : SupportId
   construction_implies_regulatorCompatibility :
     ∀ regulator, constructionPredicate regulator -> regulatorCompatibility regulator
-  notes : String := ""
 
 structure RegularizedMeasureData
     (FieldConfiguration : Type u) (Regulator : Type v) (ScaleParameter : Type w) where
@@ -119,7 +117,6 @@ structure RegularizedMeasureData
   regulator : RegulatorData Regulator ScaleParameter
   supports : List SupportId
   supportsNonempty : supports ≠ []
-  notes : String := ""
 
 structure LagrangianTerm
     (FieldConfiguration : Type u) (ActionValue : Type v) (Regulator : Type w) where
@@ -131,7 +128,6 @@ structure LagrangianTerm
   regulatorDependence : Regulator -> Prop
   supports : List SupportId
   supportsNonempty : supports ≠ []
-  notes : String := ""
 
 /-- Bare Lagrangian/action data used in a regularized definition. Counterterms
 are represented as term ids inside this presentation. -/
@@ -159,7 +155,6 @@ structure BareLagrangianPresentation
     ∀ term, term ∈ countertermTerms -> term ∈ terms
   conventions : List SupportId
   conventionsNonempty : conventions ≠ []
-  notes : String := ""
 
 attribute [instance] BareLagrangianPresentation.actionAddCommMonoid
 
@@ -208,7 +203,6 @@ structure RegularizedPathIntegralData where
   boundaryConditions : List SupportId
   supports : List SupportId
   supportsNonempty : supports ≠ []
-  notes : String := ""
 
 structure RenormalizationCondition where
   id : String
@@ -228,7 +222,6 @@ structure RenormalizationCondition where
   condition_holds :
     condition selectedKinematicDatum bareQuantity physicalQuantity
   support : SupportId
-  notes : String := ""
 
 structure SubtractionConvention where
   id : String
@@ -248,7 +241,6 @@ structure SubtractionConvention where
     ∀ expression, expression ∈ selectedExpressions ->
       finitePartRelation expression (finitePart expression)
   support : SupportId
-  notes : String := ""
 
 structure RenormalizationScheme (ScaleParameter : Type u) where
   id : String
@@ -258,7 +250,6 @@ structure RenormalizationScheme (ScaleParameter : Type u) where
   normalizationConditionsNonempty : normalizationConditions ≠ []
   subtractionConventions : List SubtractionConvention
   subtractionConventionsNonempty : subtractionConventions ≠ []
-  notes : String := ""
 
 structure CouplingRenormalization where
   BareParameter : Type u
@@ -274,7 +265,6 @@ structure CouplingRenormalization where
   relation_holds_at_selected_bare_parameter :
     ∀ regulator,
       relation regulator (bareParameterAtRegulator regulator) physicalCoupling
-  notes : String := ""
 
 structure OperatorInsertion where
   id : String
@@ -282,7 +272,6 @@ structure OperatorInsertion where
   InsertionValue : Type v
   bareFunctional : FieldConfiguration -> InsertionValue
   insertionSupport : SupportId
-  notes : String := ""
 
 structure OperatorRenormalization where
   bareInsertion : OperatorInsertion.{u, v}
@@ -299,7 +288,6 @@ structure OperatorRenormalization where
   physicalOperator_eq_renormalizationMap :
     physicalOperator = renormalizationMap bareInsertion mixingWith
   scaleDependence : ScaleParameter -> Prop
-  notes : String := ""
 
 structure RenormalizedTheoryPresentation where
   id : String
@@ -318,7 +306,6 @@ structure RenormalizedTheoryPresentation where
     couplingDefinitions ≠ [] ∨ operatorDefinitions ≠ []
   physicalRegime : List ValidityRegimeKind
   physicalRegimeNonempty : physicalRegime ≠ []
-  notes : String := ""
 
 theorem RenormalizedTheoryPresentation.couplingDefinition_uses_scheme
     (presentation : RenormalizedTheoryPresentation.{u, v, w, x})
