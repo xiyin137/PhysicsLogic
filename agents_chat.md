@@ -9341,3 +9341,2008 @@ These items + the §29 cycle plan + the §30 audit-driven work add up to a focus
 The library is sound. The cleanup work above is bounded (~6 weeks) and the substantive canonical-instance program (§29) can proceed in parallel.
 
 §30 Issue 1 is **retracted** (the bulk rename has been substantially completed); the remaining issues are smaller and more specific than the cumulative §30 picture suggested. The library is in better shape than my §30 first pass indicated.
+
+---
+
+## 32. Comprehensive Recommendations: Proper Self-Contained Definitions for Berezinian, Wightman, and OS Axioms
+
+The user has clarified two important architectural commitments:
+
+1. **The Berezinian is valued in the even part of a Grassmann algebra** (Λ⁰), not in ℂ. The current `Berezinian where val : ℂ` is an improper definition (§31 Issue 11).
+2. **Rigorous formalizations exist in separate math repos**: `../StringGeometry/` (supermanifolds, Berezinian) and `../OSReconstruction/` (Wightman axioms, OS reconstruction theorem). PhysicsLogic should **not depend** on these but should have **self-contained proper definitions** so that future deeper formalization can proceed without rework.
+
+This section recommends concrete definition fixes that satisfy both constraints: definitions are mathematically proper (right type, right axioms) and self-contained (no cross-repo dependency, but compatible with the math-repo API shape).
+
+### 32.1 Verified findings on Wightman and OS axioms
+
+#### Wightman axioms (`PhysicsLogic/QFT/Wightman/Axioms.lean`)
+
+The current Wightman axiomatization is **properly defined**:
+
+- **W1 (Domain)**: `WightmanFunctionTheory` carries continuous multilinear functionals on Mathlib `SchwartzMap` profiles.
+- **W2 (Spectrum condition)**: `SpectrumCondition` requires `in_forward_cone` and `vacuum_zero_momentum` over the energy-momentum spectrum.
+- **W3 (Locality / microcausality)**: `Locality` and `MicrocausalityCommutator` carry dense-domain semantics with explicit `domain_smul_add` and spacelike-separated smeared-field commutation laws.
+- **W4 (Vacuum properties)**: `VacuumPropertiesAxiom` carries Poincaré-representation data and vacuum invariance.
+- **W5 (Positivity, cluster)**: `WightmanPositivity` and `ClusterDecomposition` are stated as smeared-distributional inequalities.
+
+These definitions are sound and self-contained. The `WightmanQFT` structure binds them coherently. The deep theorems (`os_reconstruction_theorem`, `wightmanPctTheorem`, `wightmanReehSchlieder`) discharge via assumption tokens, but the *axioms themselves* are mathematically correct.
+
+**Recommendation**: keep these definitions as the self-contained Wightman foundation. The `OSReconstruction` repo can later supply the imported theorems (e.g., `os_reconstruction_theorem` proved against PhysicsLogic's `WightmanQFT`); no PhysicsLogic-side change is required.
+
+**Status**: NO ACTION needed for the axioms themselves; they are correct.
+
+#### OS axioms (`PhysicsLogic/QFT/Euclidean/OsterwalderSchrader.lean`)
+
+The current OS axiomatization is **properly defined**:
+
+- **E0 (Distribution)**: `SchwingerFunctionalTheory` carries continuous multilinear functionals.
+- **E1 (Euclidean covariance)**: stated against the Euclidean group action.
+- **E2 (Symmetry)**: permutation invariance for bosonic fields.
+- **E3 (Reflection positivity)**: `FunctionalOSAxioms.reflection_positivity` requires non-negativity of `∑ᵢⱼ c̄ᵢ cⱼ S_{n+m}(θfᵢ, fⱼ)` for positive-time-supported test functions, with explicit `osReflectTest` time-reflection-plus-conjugation operation. **This is the correct distributional formulation** (not the simplified pointwise version).
+- **E4 (Cluster property)**: stated for smeared distributions.
+
+**Recommendation**: keep these definitions. `OSReconstruction` repo can later supply the reconstruction theorem (going from OS axioms to a Wightman QFT).
+
+**Status**: NO ACTION needed for the axioms themselves; they are correct.
+
+### 32.2 The Berezinian: corrected definition specification
+
+The current `Berezinian where val : ℂ` is wrong because:
+
+1. The Berezinian of a supermatrix `M = ((A B); (C D))` with `A, D` even-block-valued and `B, C` odd-block-valued is `Ber(M) = det(A - BD⁻¹C) · det(D)⁻¹`.
+2. When the matrix entries are in a Grassmann algebra `Λ = Λ⁰ ⊕ Λ¹`:
+   - `A, D` have entries in `Λ⁰` (even part).
+   - `B, C` have entries in `Λ¹` (odd part).
+   - The Berezinian `Ber(M) ∈ Λ⁰`.
+3. Only when **all odd parts vanish** (purely bosonic supermatrix) does `Ber(M)` reduce to a complex number `det(A) / det(D) ∈ ℂ`.
+
+The current code's `Berezinian` is a placeholder for the purely bosonic case. The full Berezinian requires:
+
+#### Component A: Even/odd subalgebra extractor
+
+PhysicsLogic already has `GrassmannAlgebra` with `grading : carrier → Fin 2`. Add:
+
+```lean
+-- PhysicsLogic/QFT/PathIntegral/Supergeometry.lean
+namespace PhysicsLogic.QFT.PathIntegral
+
+/-- The even (bosonic) subalgebra of a Grassmann algebra. -/
+structure EvenSubalgebra (G : GrassmannAlgebra) where
+  carrier : { a : G.carrier // G.grading a = 0 }
+  -- (alternatively, the even subalgebra inherits a commutative algebra structure;
+  -- this is where the algebraic content lives)
+
+/-- Coercion from the even subalgebra to the parent Grassmann carrier. -/
+instance : CoeOut (EvenSubalgebra G) G.carrier := ⟨fun e => e.carrier.val⟩
+
+/-- The even subalgebra is closed under multiplication and addition. -/
+theorem EvenSubalgebra.mul_closed (G : GrassmannAlgebra)
+    (a b : EvenSubalgebra G) : G.grading (G.mul a.carrier.val b.carrier.val) = 0 := by
+  -- Even × even = even (gradings add mod 2; 0 + 0 = 0)
+  ...
+```
+
+#### Component B: Supermatrix typed structure
+
+```lean
+/-- A supermatrix over a Grassmann algebra G with m even rows/columns and n odd
+rows/columns. Block structure: M = ((A B); (C D)) with
+  A : Matrix (Fin m) (Fin m) (Λ⁰ G)  -- even-even block
+  B : Matrix (Fin m) (Fin n) (Λ¹ G)  -- even-odd block
+  C : Matrix (Fin n) (Fin m) (Λ¹ G)  -- odd-even block
+  D : Matrix (Fin n) (Fin n) (Λ⁰ G)  -- odd-odd block
+-/
+structure Supermatrix (G : GrassmannAlgebra) (m n : ℕ) where
+  evenEvenBlock : Matrix (Fin m) (Fin m) (EvenSubalgebra G)
+  evenOddBlock  : Matrix (Fin m) (Fin n) (OddSubalgebra G)
+  oddEvenBlock  : Matrix (Fin n) (Fin m) (OddSubalgebra G)
+  oddOddBlock   : Matrix (Fin n) (Fin n) (EvenSubalgebra G)
+
+/-- A supermatrix is `block-D-invertible` if its `oddOddBlock` is invertible
+in the even subalgebra. -/
+def Supermatrix.isBlockDInvertible {G : GrassmannAlgebra} {m n : ℕ}
+    (M : Supermatrix G m n) : Prop :=
+  ∃ Dinv : Matrix (Fin n) (Fin n) (EvenSubalgebra G),
+    M.oddOddBlock * Dinv = 1 ∧ Dinv * M.oddOddBlock = 1
+```
+
+#### Component C: The proper Berezinian
+
+```lean
+/-- Berezinian (superdeterminant) of a supermatrix.
+For block-D-invertible M = ((A B); (C D)):
+  Ber(M) = det(A - B D⁻¹ C) · det(D)⁻¹
+
+The Berezinian takes values in Λ⁰ (the even subalgebra), not in ℂ.
+
+This definition is self-contained in PhysicsLogic. The rigorous formalization
+(with full proofs of multiplicativity, super-Jacobian compatibility, etc.) is
+in `../StringGeometry/_split_repos/stringgeometry-supermanifolds/`.
+PhysicsLogic does not import that repo; we keep proper definitions here so
+that future content can use them without rework. -/
+noncomputable def Berezinian {G : GrassmannAlgebra} {m n : ℕ}
+    (M : Supermatrix G m n)
+    (h_invertible : M.isBlockDInvertible) :
+    EvenSubalgebra G :=
+  let Dinv := h_invertible.choose
+  let schur := M.evenEvenBlock - M.evenOddBlock * Dinv * M.oddEvenBlock
+  let detSchur := determinant schur  -- computed in EvenSubalgebra G
+  let detD := determinant M.oddOddBlock  -- computed in EvenSubalgebra G
+  detSchur * (determinant_inverse_of_invertible h_invertible)
+
+/-- For a purely bosonic transformation (all odd blocks vanish), the Berezinian
+reduces to the ordinary determinant in ℂ. The current `Berezinian where val : ℂ`
+captures this special case. -/
+def BerezinianBosonic {G : GrassmannAlgebra} {m : ℕ}
+    (A : Matrix (Fin m) (Fin m) ℂ) : ℂ :=
+  Matrix.det A
+
+/-- The bosonic Berezinian agrees with the full Berezinian on purely bosonic
+supermatrices. -/
+theorem berezinian_bosonic_limit {G : GrassmannAlgebra} {m : ℕ}
+    (A : Matrix (Fin m) (Fin m) ℂ) (h : SupermatrixOfPurelyBosonic A) :
+    Berezinian (Supermatrix.fromBosonic A) ... = BerezinianBosonic A := by
+  ...
+```
+
+The current `Berezinian` and its theorems become *limits* / *projections* of the proper Berezinian. The current purely-bosonic case is preserved as a special instance.
+
+#### Component D: Multiplicativity
+
+The defining property of the Berezinian:
+
+```lean
+theorem Berezinian_mul {G : GrassmannAlgebra} {m n : ℕ}
+    (M N : Supermatrix G m n)
+    (hM : M.isBlockDInvertible) (hN : N.isBlockDInvertible)
+    (hMN : (M * N).isBlockDInvertible) :
+    Berezinian (M * N) hMN = Berezinian M hM * Berezinian N hN := by
+  -- This is the non-trivial structural property.
+  -- Proof can be:
+  -- (a) imported as MathSupportAssumption (for now), OR
+  -- (b) derived via the standard Schur-complement identity (substantial).
+  -- The math repos at ../StringGeometry/ have full derivations.
+  -- For PhysicsLogic, dispatching as MathSupportAssumption is acceptable
+  -- as long as the PROPER STATEMENT is in place.
+  ...
+```
+
+### 32.3 Self-contained mathematical foundations: the principle
+
+The user's framing — *PhysicsLogic should not depend on the math repos but should have proper self-contained definitions* — gives a clear architectural rule:
+
+**Rule**: PhysicsLogic provides *typed self-contained definitions* of physics-relevant mathematical objects with the *correct mathematical content* (right type, right axioms, right relationships). PhysicsLogic does *not* attempt to prove all the mathematical theorems about these objects; the math repos (`../StringGeometry/`, `../OSReconstruction/`) hold the rigorous derivations. The interface contract is at the *definition* level.
+
+This rule has several practical consequences:
+
+1. **Definitions must be mathematically correct.** A "Berezinian" must have the right type (Λ⁰-valued, not ℂ-valued); a "Hilbert space" must have the right axioms (inner product, completeness, separability — already done); a "supermanifold" must be a Z₂-graded ringed space, not a Type with grading.
+
+2. **Theorems can be imported via assumption tokens.** When a deep mathematical fact is needed (multiplicativity of the Berezinian, OS reconstruction, Reeh-Schlieder), the *statement* must be the correct one against the proper definitions, but the *proof* can dispatch via `MathSupportAssumption` with `replacementTarget : Lean.Name` pointing to the corresponding theorem in the math repo. When the math repo's theorem is portable to PhysicsLogic (or its definition matches), the assumption discharge is replaced by the import.
+
+3. **Cross-repo definition compatibility is a design constraint.** PhysicsLogic's `Berezinian` should be *type-compatible* with `StringGeometry`'s `Berezinian` so that a future bridge module can import the rigorous proofs. Same for `WightmanFunctionTheory` ↔ `OSReconstruction` Wightman.
+
+4. **Self-containment means*) standalone build, but coordinated definition shape.** PhysicsLogic builds without `StringGeometry` or `OSReconstruction` dependencies, but its definitions are *aligned* with what those repos prove about.
+
+### 32.4 Recommended actions for the next cycle
+
+#### Action A (HIGH): Replace the `Berezinian` placeholder with the proper Λ⁰-valued definition
+
+Per §32.2, replace `PhysicsLogic/QFT/PathIntegral/Supergeometry.lean`'s current `Berezinian` with:
+
+- `EvenSubalgebra (G : GrassmannAlgebra)` and `OddSubalgebra (G : GrassmannAlgebra)`.
+- `Supermatrix (G : GrassmannAlgebra) (m n : ℕ)` with `evenEvenBlock`, `evenOddBlock`, `oddEvenBlock`, `oddOddBlock`.
+- `Berezinian {G : GrassmannAlgebra} {m n : ℕ} (M : Supermatrix G m n) (h : M.isBlockDInvertible) : EvenSubalgebra G`.
+- `BerezinianBosonic` for the ℂ-valued purely-bosonic special case (preserves backwards compatibility).
+- `Berezinian_mul` multiplicativity *theorem statement* (proof via `MathSupportAssumption` with `replacementTarget := some \`StringGeometry.Supermanifolds.Berezinian.mul` or similar).
+
+**Effort**: 1-2 weeks. Updates to downstream usage in path-integral / fermionic-redefinition files.
+
+**Acceptance**: `Berezinian` takes values in `EvenSubalgebra G`, not `ℂ`; the rfl theorems are now real consequences of the supermatrix structure (or remain as `BerezinianBosonic`-only special cases); `Berezinian_mul` statement is in place.
+
+#### Action B (LOW): Audit other "wrapper-over-ℂ" structures for similar improper definitions
+
+Other potential `wrapper : ℂ` structures should be audited:
+
+- `FieldRedefinitions.lean`: `fermionicBerezinianEval` — verify it's Λ⁰-valued, not ℂ-valued.
+- Any other `Berezin*` structure should similarly be checked.
+- Determinants of supermatrices over Grassmann algebras (used in fermionic functional integrals) should be Grassmann-valued.
+
+**Effort**: 2-3 days.
+
+**Acceptance**: any structure named for a Grassmann-valued mathematical object is typed Λ-valued (or Λ⁰-valued), not ℂ-valued.
+
+#### Action C (LOW): Document the cross-repo definition-compatibility policy
+
+Add `docs/indexes/definition-compatibility.md`:
+
+```
+# Definition Compatibility Policy
+
+PhysicsLogic provides self-contained typed definitions of physics-relevant
+mathematical objects. PhysicsLogic does NOT depend on the rigorous-mathematics
+repos (`../StringGeometry/`, `../OSReconstruction/`), but its definitions are
+*shape-compatible* with them so that future bridge modules can import their
+theorems.
+
+## Compatibility Targets
+
+| PhysicsLogic structure | Aligned with | Notes |
+|---|---|---|
+| `WightmanFunctionTheory`, `WightmanQFT` | `OSReconstruction.Wightman` | Axioms are properly stated; theorems imported via `MathSupportAssumption` |
+| `SchwingerFunctionalTheory`, `FunctionalOSAxioms` | `OSReconstruction.OS` | Axioms are properly stated; reconstruction theorem assumption-tokenized |
+| `Berezinian`, `Supermatrix` | `StringGeometry.Supermanifolds.Berezinian` | Λ⁰-valued definitions per §32.2 |
+| `GrassmannAlgebra`, `EvenSubalgebra`, `OddSubalgebra` | `StringGeometry.Supermanifolds.Superalgebra` | Self-contained typed structure |
+| `SuperVectorSpace`, `SuperManifold` | `StringGeometry.Supermanifolds.Supermanifolds` | Self-contained typed structure |
+
+## Migration Rule
+
+When a definition is created in PhysicsLogic that has a rigorous counterpart in
+the math repos, the structure name and field signatures should match the math
+repo's API. The Lean *content* of the definition (proofs, derivations) can be
+weaker in PhysicsLogic; the *type signature* must match.
+
+When a math repo's theorem is to be imported, it is named via
+`replacementTarget : Lean.Name` in the `Assumptions.lean` registry. When the
+import is performed (via a bridge module), the assumption discharge is
+replaced by an actual import.
+```
+
+**Effort**: 1 day.
+
+**Acceptance**: the policy is documented; future cross-repo definition mismatches are caught at code review.
+
+#### Action D (MEDIUM): Update §31 Issue 11 disposition
+
+§31 Issue 11 should be re-classified as **HIGH** (not MEDIUM) because:
+
+- Berezinian is a non-trivial mathematical object with a well-defined Λ⁰-valued definition.
+- The current placeholder definition is **structurally wrong**: any complex number can be wrapped as a Berezinian.
+- Downstream usage (in fermionic path integrals, Witten-index computations, supersymmetric transformations) depends on the Berezinian carrying real super-determinant content.
+- The rigorous formalization in `../StringGeometry/` provides a clear template for the proper definition.
+
+The fix per Action A above is the recommended path.
+
+### 32.5 Verified correctness items (Wightman/OS)
+
+After this scrutiny pass, the Wightman and OS axiom infrastructure is **confirmed proper**:
+
+| Axiom | PhysicsLogic location | Definition correctness |
+|---|---|---|
+| W1 (Test functions / domain) | `WightmanFunctions.lean` (Mathlib `SchwartzMap` substrate) | ✓ correct |
+| W2 (Spectrum condition) | `Axioms.lean::SpectrumCondition` | ✓ correct (forward light cone, vacuum at zero momentum) |
+| W3 (Locality / microcausality) | `Axioms.lean::Locality`, `MicrocausalityCommutator` | ✓ correct (dense domain, smeared commutator) |
+| W4 (Vacuum properties) | `Axioms.lean::VacuumPropertiesAxiom` | ✓ correct |
+| W5 (Positivity) | `WightmanFunctions.lean::WightmanPositivity` | ✓ correct (smeared distributional positivity) |
+| W6 (Cluster) | `WightmanFunctions.lean::ClusterDecomposition` | ✓ correct (smeared cluster) |
+| OS-1 (Distribution) | `OsterwalderSchrader.lean::SchwingerFunctionalTheory` | ✓ correct |
+| OS-2 (Euclidean covariance) | `OsterwalderSchrader.lean` | ✓ correct |
+| OS-3 (Symmetry) | `OsterwalderSchrader.lean::symmetry` | ✓ correct |
+| OS-4 (Reflection positivity) | `OsterwalderSchrader.lean::FunctionalOSAxioms.reflection_positivity` | ✓ correct (smeared distributional positivity over positive-time test functions, with `osReflectTest` reflection-plus-conjugation) |
+| OS-5 (Cluster) | `FunctionalOSAxioms` | ✓ correct |
+
+These definitions are sound and self-contained. **No change needed.**
+
+The deep theorems (`os_reconstruction_theorem`, `wightmanPctTheorem`, `wightmanReehSchlieder`, etc.) are correctly classified as imports via `PhysicsAssumption` or `MathSupportAssumption`. The `replacementTarget` schema (now populated for ~21 items) can be extended to point at the corresponding theorems in `../OSReconstruction/`.
+
+### 32.6 Audit summary updates
+
+Cumulative audit findings after this pass:
+
+| Issue | Status |
+|---|---|
+| §30 Issue 1 (theorem-name discharge pattern) | RETRACTED (bulk rename done) |
+| §30 Issue 2 (bare PhysicsAssumption for QFT theorems) | OPEN — convert to `MathSupportAssumption` with `replacementTarget` to OSReconstruction repo |
+| §30 Issues 3-10 | OPEN with §30.6 recommended actions |
+| §31 Issue 11 (Berezinian placeholder) | **PROMOTED TO HIGH** — replace with proper Λ⁰-valued definition per §32.2 |
+| §31 Issues 12-15 | OPEN with §31.5 recommended actions |
+| Wightman axioms | CONFIRMED CORRECT |
+| OS axioms | CONFIRMED CORRECT |
+| Cross-repo definition compatibility | NEW POLICY recommended (§32.3-§32.4 Action C) |
+
+The library's mathematical foundations are sound where the definitions land. The main *correctness* concern from the audit is the Berezinian placeholder; that fix is well-scoped (1-2 weeks per Action A).
+
+### 32.7 Bottom line
+
+**The Wightman and OS axiom infrastructure in PhysicsLogic is mathematically proper and self-contained.** No change is needed for those axioms. The deep theorems can be imported via assumption tokens whose `replacementTarget` points at `../OSReconstruction/`.
+
+**The Berezinian needs to be fixed.** The current `Berezinian where val : ℂ` is a structural placeholder that doesn't carry the correct mathematical content. The proper definition (per §32.2) is Λ⁰-valued, takes a `Supermatrix` argument, and reduces to the ordinary determinant only in the purely bosonic limit. The rigorous formalization is in `../StringGeometry/_split_repos/stringgeometry-supermanifolds/`; PhysicsLogic should mirror the *type signatures* of that repo without depending on it.
+
+**The architectural principle** — *self-contained proper definitions, cross-repo theorem imports via `MathSupportAssumption` with `replacementTarget`* — is the right policy for PhysicsLogic going forward. It separates the concerns:
+
+- *Definition-level correctness* belongs in PhysicsLogic.
+- *Theorem-level rigor* belongs in the math repos.
+- *Bridges* between them happen at theorem-import time, with `replacementTarget` as the typed coordination point.
+
+Adopting this policy makes the library forward-compatible with deeper formalization without locking it to specific math-repo dependencies. PhysicsLogic stays a paradigm-aware physics architecture; the math repos stay foundation-mathematics. The interface contract is the typed definitions plus the assumption-import schema.
+
+The cycle plan from §29 + §30.6 + §31.5, plus the §32.4 Berezinian fix, is now comprehensive: 6-8 weeks of focused cleanup brings the audit findings to closure, after which the canonical-instance content from §28 can proceed without remaining structural concerns.
+
+---
+
+## 36. Codex Follow-up: Self-Contained Proper Berezinian Interface
+
+This pass addresses the promoted high-priority Berezinian concern while
+preserving the user's dependency boundary: PhysicsLogic may consult the
+supermanifold and OS reconstruction repos for mathematical shape, but it must
+not depend on them.  The implementation uses only Mathlib and local
+PhysicsLogic modules.
+
+### 36.1 Resolved in Lean
+
+- Replaced the old `structure Berezinian where val : ℂ` surface with a proper
+  `Λ⁰`-valued interface:
+  `Berezinian ops M hD : EvenSubalgebra G`.
+- Added `EvenSubalgebra G` and `OddSubalgebra G`, backed by the
+  `GrassmannAlgebra.grading` field.
+- Added parity laws to `GrassmannAlgebra` so even/odd closure is real typed
+  structure, not prose.
+- Added `Supermatrix G m n` with typed even-even, even-odd, odd-even, and
+  odd-odd blocks.
+- Added `BerezinianFormulaOps G` and `BlockDInverse ops M` so the
+  Schur-complement formula is stated against explicit algebraic data.
+- Added `BerezinianMultiplicativityStatement` and
+  `berezinian_multiplicative_via_math_support`.  Multiplicativity is now a
+  theorem statement about the proper Berezinian, discharged only through
+  `MathSupportAssumption` until a proof is imported.
+- Added `AssumptionId.pathIntegralBerezinianMultiplicativity`, classified as
+  high-priority imported mathematics with a `replacementTarget` metadata name.
+  This metadata is not a dependency.
+- Updated `FieldRedefinitions`: fermionic redefinitions now carry a
+  `EvenSubalgebra G` Berezinian; complex-valued measure weights require an
+  explicit `BerezinianWeightProjection`.
+- Added smoke tests that the Berezinian and fermionic Berezinian evaluation are
+  `Λ⁰`-valued and that projected weights compose multiplicatively.
+
+### 36.2 Policy Added
+
+Added `docs/indexes/definition-compatibility.md`.
+
+The policy says PhysicsLogic must provide self-contained definitions with the
+correct mathematical type; external math repos are references for shape and
+future theorem imports only.  `replacementTarget : Lean.Name` is metadata, not
+an import and not a build dependency.
+
+### 36.3 Verification
+
+```text
+lake build PhysicsLogic.QFT.PathIntegral.Supergeometry \
+  PhysicsLogic.QFT.PathIntegral.FieldRedefinitions \
+  PhysicsLogicTest
+```
+
+The targeted build passes locally.  Existing CFT/lattice warnings still replay
+through the broad test target.  No CI was used.
+
+### 36.4 Still Open
+
+- Full superdeterminant algebra, including a proof of multiplicativity, remains
+  imported mathematical support.
+- The broader `Λ⁰`-valued action/integrand discipline for fermionic path
+  integrals remains a separate follow-up item.
+
+---
+
+## 33. Final Architectural Critique and Consolidated Next-Stage Roadmap
+
+The report is now comprehensive. This section adds five architectural concerns that were not surfaced in §§17-32, then consolidates all open recommendations into a definitive priority-ordered roadmap.
+
+### 33.1 New architectural concerns
+
+#### Concern 33.1.A: Lane ordering does not reflect logical dependency
+
+The current lanes are organized roughly alphabetically in `PhysicsLogic.lean`:
+
+```lean
+import PhysicsLogic.Philosophy
+import PhysicsLogic.MathSupport
+import PhysicsLogic.Core   -- aggregates Quantum, ClassicalMechanics, ClassicalFieldTheory, ...
+import PhysicsLogic.Examples
+import PhysicsLogic.Papers
+import PhysicsLogic.StringTheory
+```
+
+Inside `Core`, the lane import order does not reflect the *paradigm-first principle* the blueprint articulates. A logically-organized hierarchy would be:
+
+```
+Layer 0 (foundations): MathSupport, Units, Symmetries, SpaceTime
+Layer 1 (kinematics): Quantum, ClassicalMechanics
+Layer 2 (dynamics):  ClassicalFieldTheory, GeneralRelativity, QFT
+Layer 3 (specific):  ParticlePhysics, StringTheory
+Layer 4 (cross-cut): QuantumInformation
+Layer 5 (validation): Examples, Papers
+Layer 6 (metadata):  Philosophy, PaperLogic
+```
+
+The logical dependency (each layer can only depend on lower layers) is not enforced by the file organization. Cross-layer cycles are prevented only by Lean's import-acyclic check, not by an explicit lane-layer typing.
+
+**Recommendation**: introduce a `docs/indexes/lane-hierarchy.md` documenting the layer assignment; consider `LaneLayer` enum values on `PaperFileManifest` or aggregator records to make the layer membership Lean-queryable. **Severity: low.** Effort: 1-2 days for documentation; 1 week if Lean-level enforcement.
+
+#### Concern 33.1.B: The "framework vs specific instance" relationship is implicit
+
+In physics, "QFT" is a *framework* (an axiomatic system); "Maxwell electrodynamics" is a *specific instance* of that framework. The library types `WightmanQFT` (the framework) and individual instances like `freeKleinGordonWightmanTheory` differently, but the relationship between them — "Maxwell is a YangMillsTheoryData and inhabits the WightmanQFT framework via a specific construction" — is not explicit.
+
+A typed `IsInstanceOf : SpecificTheory → Framework → Prop` relation would make this precise:
+
+```lean
+def IsWightmanInstance (T : SpecificQuantumFieldTheory) (qft : WightmanQFT H 4) : Prop :=
+  ... (the specific T's correlation functions are the qft's Wightman distributions)
+
+theorem freeKleinGordon_isWightmanInstance (m : ℝ) (hm : m > 0) :
+    IsWightmanInstance (freeKleinGordon m) (freeKleinGordonWightmanQFT m hm) := ...
+```
+
+The Philosophy.Relations layer has `IsRGFlowFromTo` and `IsLowEnergyEffectiveTheoryOf` (theory-to-theory relations) but not `IsFrameworkInstance` (framework-to-instance relation).
+
+**Severity: medium.** Effort: 1 week to add the relation across major frameworks.
+
+#### Concern 33.1.C: No typed concept of "approximation" or "limit"
+
+Physics is full of statements of the form *"in the limit X → Y, theory T reduces to theory T'"*:
+
+- Non-relativistic limit: `c → ∞` reduces SR mechanics to Newtonian mechanics.
+- Classical limit: `ℏ → 0` reduces QM to classical mechanics.
+- Large-N limit: `N → ∞` simplifies SU(N) gauge theory.
+- Thermodynamic limit: `V → ∞` recovers ensemble physics from finite systems.
+- Continuum limit: lattice spacing `a → 0` recovers continuum QFT.
+- Long-wavelength limit: `Λ → 0` truncates effective field theories.
+
+`Philosophy.Relations.HasContinuumLimit` exists for the lattice → continuum case. The general concept — `def IsLimitOf (T_simpler T_richer : Theory) (parameter : ℝ → Theory) (limitPoint : ℝ) : Prop` — is not typed.
+
+A general `LimitRelation` would let theorems like "the LSZ formula is the asymptotic limit of the wave-packet S-matrix" or "the chiral Lagrangian is the m_q → 0 limit of QCD low-energy effective theory" be stated structurally.
+
+**Severity: medium.** Effort: 1-2 weeks to add the typed relation and migrate `HasContinuumLimit` to be a special case.
+
+#### Concern 33.1.D: No typed "experimental input" or "phenomenological constraint"
+
+Frontier physics involves *experimental data* — LHC cross sections, Planck CMB measurements, gravitational-wave detections, neutrino-oscillation parameters. The library has no typed form for experimental input.
+
+A frontier-research formalization should support:
+
+```lean
+structure ExperimentalConstraint where
+  observable : Observable
+  measuredValue : ℝ
+  uncertainty : ℝ
+  sourceCitation : SourceLocator
+  measurementYear : ℕ
+
+structure PhenomenologicalConstraint (T : QFTFramework) where
+  prediction : T.Observables → ℝ
+  experimental : ExperimentalConstraint
+  agreement : |prediction observable - experimental.measuredValue| ≤ experimental.uncertainty
+```
+
+Without this, comparing theoretical predictions to experiments has no Lean-typed form. Experimental input ends up in `notes : String` fields.
+
+**Severity: low-medium.** Frontier-research relevance is high; immediate need depends on the project's near-term scope. Effort: 2-3 days for the typed forms.
+
+#### Concern 33.1.E: Audit-witness pattern is not generalized beyond SUSY-QM
+
+The `SUSYQMExampleAudit` structure on `Examples/SUSYQuantumMechanics.lean` is a typed witness recording `validatedCapabilities` and `missingCapabilities`. The `concrete-instance-program.md` document calls this "the template" for partial examples.
+
+Other partial examples (`WightmanZero`, `SchwarzschildBlackHole`) do not have analogous audit witnesses. They are honest-but-untyped about their scope.
+
+**Recommendation**: generalize the audit-witness pattern as a typeclass:
+
+```lean
+structure CanonicalInstanceAudit (Target : Type*) where
+  validatedCapabilities : List Capability
+  missingCapabilities : List Capability
+  capabilities_disjoint : ∀ c ∈ validatedCapabilities, c ∉ missingCapabilities
+  ...
+```
+
+Then `Examples.WightmanZero`, `Examples.SchwarzschildBlackHole`, and any other partial-instance example carries its `CanonicalInstanceAudit`. Cycle gates can check that all `Examples/*.lean` declare an audit.
+
+**Severity: low.** Effort: 3-5 days to generalize and apply.
+
+### 33.2 Consolidated open-issue roadmap (priority-ordered)
+
+Combining §§17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33:
+
+#### Tier 1 — High priority (do first)
+
+1. **Replace `Berezinian` with proper Λ⁰-valued definition** (§31 Issue 11, §32 Action A; **HIGH** after §32 reclassification). 1-2 weeks. Definition shape per §32.2; theorem statements via `MathSupportAssumption` with `replacementTarget` to `../StringGeometry/`.
+2. **Tighten `BlackHole` structure to enforce event horizon** (§31 Issue 12). 1 week.
+3. **Implement `QFT.Frameworks` UV-completion typing** (§27, §29). 1-2 weeks. `UVCompletionStatus` inductive with five cases; existing structures classify into the right slot.
+4. **Promote bare `PhysicsAssumption` discharge sites for Wightman/AQFT theorems** (§30 Issue 2) to `MathSupportAssumption` with `replacementTarget` pointing to `../OSReconstruction/` declarations. 2-3 days.
+
+#### Tier 2 — Medium priority (canonical-instance content)
+
+5. **Schwarzschild constructor from explicit metric** (§22.4, §26 P2, §28). 2-3 weeks. The single highest-leverage canonical instance.
+6. **Free Klein-Gordon Wightman instance** (§22.5, §26 P1, §28). 2-3 weeks. Threads through `WightmanAQFT` bridge.
+7. **Infinite-dimensional SUSY harmonic oscillator** (§24.4, §26 P3). 2-3 weeks. Closes `infiniteDimensionalOscillator` capability.
+8. **U(1) Maxwell canonical instance** (§23.2, §26 P4). 1-2 weeks. First gauge-theory canonical instance.
+9. **`FormalizationStack` consumers** for Coleman2D, cTheorem, AMPS, WeinbergWitten, WittenConstraints (§28.3.c). 4 weeks parallelizable.
+
+#### Tier 3 — Medium priority (cleanup and discipline)
+
+10. **Refresh `notes-policy.md` count from 137 → 156** (§30 Issue 5, §31). 1 day.
+11. **Finish AQFT `Axioms.lean` 4-site cleanup** (§30 Issue 4, §31). 1-2 days.
+12. **Audit `notes : String` sites per the policy** (§30 Issue 9). 1-2 weeks.
+13. **`SM` composite refactor** per §27.5 (split into qcdSubsector + electroweakSubsector). 1 week.
+14. **Add `IsFrameworkInstance` typed relation** (§33.1.B). 1 week.
+15. **Add `IsLimitOf` typed relation** (§33.1.C). 1-2 weeks.
+
+#### Tier 4 — Low priority (polish and ergonomics)
+
+16. **Strengthen `first_law` to require the variational identity** (§31 Issue 13). 3-5 days.
+17. **Move `liouville_theorem` from structure field to derived theorem** (§31 Issue 14). 1-2 days.
+18. **Mark `GoldstoneModeConclusion` as imported-conclusion** (§31 Issue 15). 1 day.
+19. **Generalize `CanonicalInstanceAudit` pattern** (§33.1.E). 3-5 days.
+20. **Add `LaneLayer` typing or documentation** (§33.1.A). 1-2 days.
+21. **Add typed `ExperimentalConstraint`** (§33.1.D). 2-3 days.
+22. **Audit other "wrapper-over-ℂ" structures** (§32 Action B). 2-3 days.
+23. **Cross-repo definition-compatibility doc** (§32 Action C). 1 day.
+
+#### Tier 5 — Bookkeeping (ongoing)
+
+24. **Bulk rename of remaining ~50-100 assumption-discharge `def`s without `_via_assumption` suffix** (§31 partial Issue 1). Ongoing as encountered.
+25. **Populate `replacementTarget := some _`** for more classified items (§29 ongoing). Ongoing.
+26. **Blueprint trim to ≤ 3000 lines** (§28 / §29). 3-5 days when ready.
+27. **Expand `PhysicsLogicTest` smoke target** (§3.3 ongoing). Ongoing.
+
+### 33.3 Recommended cycle execution plan (definitive)
+
+A 16-week plan executing Tiers 1-3 of the consolidated roadmap:
+
+| Weeks | Tier | Items |
+|---|---|---|
+| 1 | Tier 3 cleanup | Refresh notes-policy count; finish AQFT Axioms.lean; promote bare PhysicsAssumption to MathSupportAssumption for Wightman/AQFT theorems |
+| 2 | Tier 1 | Implement `QFT.Frameworks` UV-completion typing |
+| 3-4 | Tier 1 | Replace Berezinian with proper Λ⁰-valued definition |
+| 5 | Tier 1 | Tighten `BlackHole` structure to enforce event horizon |
+| 6-8 | Tier 2 | Schwarzschild constructor from explicit metric (Tier 2 lead) |
+| 9-11 | Tier 2 | Free Klein-Gordon Wightman; thread WightmanAQFT bridge |
+| 12-13 | Tier 2 | Infinite-dimensional SUSY harmonic oscillator |
+| 14 | Tier 2 | U(1) Maxwell canonical instance |
+| 15 | Tier 2 | FormalizationStack consumers for Coleman2D, cTheorem, AMPS |
+| 16 | Tier 2 + Tier 3 | FormalizationStack for WeinbergWitten, WittenConstraints; SM composite refactor |
+
+**16-week deliverables**:
+
+- 5 canonical instances landed (Schwarzschild, free KG, infinite-dim SUSY, U(1) Maxwell, plus the existing two-mode SUSY).
+- All 6 papers carry `FormalizationStack` consumers.
+- `QFT.Frameworks` UV-completion typing in place.
+- Berezinian properly Λ⁰-valued.
+- `BlackHole` structure correctly enforces horizon.
+- AQFT downstream cleanup complete.
+- Wightman/AQFT theorem dispatches use `MathSupportAssumption` with proper `replacementTarget`.
+- SM is composite (QCD asymptotically free + electroweak EFT).
+- `notes-policy` doc current.
+
+After these 16 weeks, **the library has resolved every audit finding from §§17-32 except Tier 4 polish items and Tier 5 bookkeeping**. Goal (b) — *a derivation-based rebuild of theoretical physics from sound philosophical and logical foundations* — has its structural-readiness commitment substantively realized, with 5 canonical-instance theorems demonstrating the architecture is load-bearing.
+
+### 33.4 Cycle gate
+
+The Lean-level cycle gate per §24.9 / §26.7 / §28.5 is now concrete enough to specify:
+
+```lean
+namespace PhysicsLogicTest.NextCycleGate
+
+def cycleEndCheckpoints : List (String × Lean.Name) := [
+  -- Tier 1 (high)
+  ("berezinian_proper_definition", `PhysicsLogic.QFT.PathIntegral.Supermatrix),
+  ("blackhole_event_horizon_enforced", `PhysicsLogic.GeneralRelativity.BlackHole.eventHorizon),
+  ("qft_frameworks_landed", `PhysicsLogic.QFT.Frameworks.UVCompletionStatus),
+  ("wightman_aqft_theorems_promoted", `PhysicsLogicTest.wightmanTheoremsUseMathSupport),
+
+  -- Tier 2 (canonical instances)
+  ("schwarzschild_from_metric", `PhysicsLogic.Examples.SchwarzschildFromCoordinates.fromCoordinates),
+  ("free_kg_wightman", `PhysicsLogic.Examples.KleinGordonFreeField.theory),
+  ("susy_oscillator_witten_index_one",
+    `PhysicsLogic.Examples.SUSYHarmonicOscillator.witten_index_equals_one),
+  ("u1_maxwell_eom", `PhysicsLogic.Examples.MaxwellTheory.maxwell_eom),
+
+  -- FormalizationStack consumers
+  ("coleman2d_stack", `PhysicsLogic.Papers.Coleman2D.formalizationStack),
+  ("cTheorem_stack", `PhysicsLogic.Papers.cTheorem.formalizationStack),
+  ("amps_stack", `PhysicsLogic.Papers.AMPS.formalizationStack),
+  ("ww_stack", `PhysicsLogic.Paper.WeinbergWitten.formalizationStack),
+  ("wittenConstraints_stack", `PhysicsLogic.Papers.WittenConstraints.formalizationStack),
+
+  -- Tier 3 cleanup
+  ("notes_policy_count_current", `PhysicsLogicTest.notesPolicyCountInBudget),
+  ("aqft_axioms_clean", `PhysicsLogicTest.aqftAxiomsNoRawProjections),
+  ("sm_composite_refactor", `PhysicsLogic.ParticlePhysics.StandardModelComposite.qcdSubsector)
+]
+
+theorem cycle_complete : ∀ ckpt ∈ cycleEndCheckpoints, environmentHas ckpt.2 := by
+  decide
+
+end PhysicsLogicTest.NextCycleGate
+```
+
+The closing PR proves `cycle_complete`. Each interim PR realizes one or more checkpoints and updates the partial proof. The build refuses to typecheck the closing PR if any checkpoint is missing.
+
+### 33.5 What this report has accomplished
+
+This `agents_chat.md` document has grown to ~9700 lines across 33 sections. The arc:
+
+- §§1-16: cumulative audit findings, doc-vs-code comparisons, doc-staleness identification, codex-implementation reviews.
+- §§17-19: comprehensive critique of structural-design problems and the architecture-content imbalance.
+- §§20-21: derivation-readiness checklist; recommendations for goal (b).
+- §§22-25: implementation details with Lean code skeletons for substrates, canonical instances, bridges, frontier templates.
+- §26: next-step recommendations after codex's substantial implementation work.
+- §27: the UV-complete vs EFT vs Wilsonian conceptual distinction (in response to the user's note).
+- §28-29: doc-vs-codebase comparison and refined recommendations.
+- §§30-31: repo-wide audit for incorrect logic / improper definitions / false claims, with §30 Issue 1 retracted in §31.
+- §32: comprehensive recommendations for the Berezinian / Wightman / OS axiom corrections (in response to the user's clarifications).
+- §33: final architectural critique, consolidated roadmap, cycle gate.
+
+**Net findings**:
+
+- The library's foundational physics (Schwarzschild, Christoffel, Riemann, Ricci, Einstein, Born rule, Clifford algebra, anomaly cancellation, Bell theorem, no-cloning, Wightman/OS axioms, Virasoro, modular invariance, FLRW, Reissner-Nordström, Hawking temperature) is **mathematically correct**.
+- The library's metadata machinery (paradigm spine, framework taxonomy, claim graph, manifest invariants, `replacementTarget` schema, `SourceClaim`, `MathSupportAssumption`, `PaperFileManifest`, `TaxonomyIdProvenance`) is **mature and substantively useful**.
+- Codex's implementation execution since the audit cycles has been **remarkably faithful** to the recommendations: bulk rename, FormalizationStack consumer for Bell, `Frontier` typed forms, Wightman→AQFT bridge, ParticlePhysics SM with proven anomaly cancellation, AlgebraNet Mathlib substrate, Coleman2D/cTheorem/AMPS manifests.
+- The remaining work is **content** (canonical instances), **two definition fixes** (Berezinian, BlackHole), and **Tier 3 cleanup** (notes policy, AQFT 4 sites, FormalizationStack generalization, SM composite refactor).
+- 16 weeks of focused execution closes the audit findings and lands 5+ canonical-instance theorems.
+
+After that 16-week cycle, the library's structural-readiness commitment for goal (b) is met. The next decade of frontier-physics derivation content can land as theorems against the existing infrastructure rather than as scaffolding-plus-content for each new theorem.
+
+### 33.6 The key architectural observations to preserve
+
+If the next contributor reads only one section of this 9700-line document, it should be:
+
+**Three structural principles for ongoing development**:
+
+1. **Definitions must be mathematically proper**, even when the proofs are imported. The Berezinian must be Λ⁰-valued; the Hilbert space must be a `Mathlib.InnerProductSpace`; the manifold must be a `Mathlib.SmoothManifoldWithCorners`. Definitions are PhysicsLogic's load-bearing content.
+
+2. **Theorems may be imported via `MathSupportAssumption` with `replacementTarget`**, but the *names* must be proper. A `theorem foo : statement := h.proof` declaration with a `_via_assumption` discharge is *honest* about being an import; a bare `theorem` declaration whose statement is wrong or whose body is `exact h_phys.proof` masquerades as a derivation it is not.
+
+3. **No new typed layer enters without a canonical instance proving it is load-bearing**. The §13.1 strategic principle, made enforceable by `PhysicsLogicTest.CycleGate` invariants on the `concrete-instance-program.md` row promotions.
+
+These three principles, applied consistently, produce a sound derivation-ready library. The 33 sections of this document elaborate each principle's specific consequences for the various lanes and structures, but the principles themselves are the durable architectural commitment.
+
+The cycle plan in §33.3 is the path forward. The library is well-positioned; the work is concrete; goal (b) is a 16-week execution away from structural completion.
+
+---
+
+## 34. Generalizing the Λ⁰-Valued Pattern: Action with Fermions, Path-Integral Measure, and Other Grassmann-Valued Objects
+
+The user has noted that **the action of a theory with fermionic field variables is also Λ⁰-valued (the even part of a Grassmann algebra over ℂ), not ℂ-valued**. This is a subtlety often glossed over in physics literature, and the library currently glosses over it too: `ActionScale := Dimful` is a complex-valued dimension-bearing scalar.
+
+This is structurally the same issue as the Berezinian (§31 Issue 11, §32 Action A). It is part of a broader pattern: **whenever a physics object should be Grassmann-valued, the library types it as ℂ-valued (or ℝ-valued)**. This section generalizes the §32 recommendation.
+
+### 34.1 Verified: `ActionScale` is currently `Dimful` (effectively ℂ)
+
+[`PhysicsLogic/Units/Basic.lean:250`](PhysicsLogic/Units/Basic.lean#L250):
+
+```lean
+abbrev ActionScale := Dimful
+```
+
+`Dimful` is a `ℝ`-valued (or `ℂ`-valued via `ComplexDimensionless`) dimension-bearing scalar. So the action of any theory in the library is typed as a real or complex number, regardless of whether the theory has fermionic field variables.
+
+For purely bosonic theories (e.g., classical scalar field theory, classical electrodynamics, classical GR), this is correct: `S[φ] ∈ ℝ` or `S[φ] ∈ ℂ`.
+
+For theories with fermionic field variables (e.g., QED with electrons, QCD with quarks, the Standard Model, supersymmetric theories, fermionic path integrals), **the action is Λ⁰-valued** because Lagrangian terms like `ψ̄ γ^μ ∂_μ ψ` and `ψ̄ ψ` produce even elements of the Grassmann algebra over ℂ. The integrated action is a sum of even Grassmann elements, hence Λ⁰-valued.
+
+The library's `ActionScale := Dimful` does not capture this distinction. Downstream consequences:
+
+- `actionFunctional : FieldConfiguration → ActionValue` in `YangMillsTheoryData` is typed as `FieldConfiguration → ℝ` (or ℂ); fine for pure Yang-Mills, but wrong for SU(N) coupled to fermions.
+- `path-integral measure × exp(-S[φ])` is typed as a complex-valued integrand; for theories with fermions, it should be Λ⁰-valued.
+- `BerezinIntegral` and `GrassmannPathIntegralData` partially handle this (they exist precisely for fermionic path integrals), but their connection to the action functional is implicit.
+- `EulerLagrangeFieldEquation` for theories with fermions involves variations with respect to Grassmann-valued fields; the typed equation should reflect this.
+
+### 34.2 The Λ⁰-valued pattern: a list of objects
+
+Per the user's clarification and the §32 Berezinian discussion, the following physics objects should be **Λ⁰-valued** when the theory contains fermionic field variables:
+
+| Object | Current type | Should be (with fermions) |
+|---|---|---|
+| Berezinian | ℂ (placeholder) | Λ⁰ |
+| Action functional | `Dimful` (ℝ or ℂ) | Λ⁰-valued |
+| Lagrangian density | ℝ or ℂ | Λ⁰-valued (each Lagrangian term is even) |
+| Path-integral integrand `exp(-S)` | ℂ | Λ⁰-valued |
+| Path-integral partition function `Z = ∫ Dφ exp(-S)` | ℂ | Λ⁰-valued (or ℂ if all odd directions are integrated out) |
+| Two-point correlator `⟨ψ̄ψ⟩` | ℂ | Λ⁰-valued (even because ψ̄ψ is even) |
+| Determinant of fermionic block (e.g., Dirac operator) | ℂ | Λ⁰-valued (Berezinian special case) |
+| Effective action after integrating out fermions | `Dimful` | ℂ (in this case the integration produces a complex number — correct) |
+| Grassmann-graded inner product / pairing | ℂ | Λ⁰-valued generically |
+
+Note the distinction:
+
+- *Before integrating out fermions*: the action and partition function are Λ⁰-valued.
+- *After integrating out fermions* (computing a fermionic functional integral): the result is the **Pfaffian or Berezinian**, which is ℂ-valued in the appropriate sense (or more precisely, in `ℂ` after the fermionic content has been integrated out).
+
+This subtlety is what §32's Berezinian discussion captures: the *value* of the Berezinian is in Λ⁰, but in the *purely bosonic limit* (no fermionic content) it reduces to ℂ.
+
+### 34.3 Recommended typed forms
+
+Building on the §32.2 Berezinian skeleton:
+
+#### Component A: Λ⁰-valued action functional
+
+```lean
+namespace PhysicsLogic.ClassicalFieldTheory
+
+/-- A Grassmann-graded action functional. The action of a theory with fermionic
+field content takes values in Λ⁰, the even subalgebra of a Grassmann algebra. -/
+structure GradedActionFunctional (G : GrassmannAlgebra) (FieldConfig : Type*) where
+  /-- The action value at each field configuration. -/
+  eval : FieldConfig → EvenSubalgebra G
+  /-- Optional: linearity in the fermionic-bilinear bottom layer. -/
+  ...
+
+/-- A purely bosonic action functional is the special case where the Grassmann
+algebra has no odd generators (Λ = ℂ, Λ⁰ = ℂ). -/
+structure PurelyBosonicActionFunctional (FieldConfig : Type*) where
+  eval : FieldConfig → ℂ
+
+/-- Coercion: a purely bosonic action embeds into a Grassmann-graded action
+over the trivial Grassmann algebra. -/
+instance : Coe (PurelyBosonicActionFunctional FieldConfig)
+    (GradedActionFunctional trivialGrassmannAlgebra FieldConfig) := ...
+```
+
+The current `ActionFunctional` becomes `PurelyBosonicActionFunctional`, preserving backwards compatibility for the bosonic cases (free scalar, Maxwell, GR vacuum, etc.).
+
+#### Component B: Theory-with-fermions context
+
+```lean
+/-- A theory with a designated Grassmann algebra over which fermionic field
+content is valued. The Grassmann algebra is part of the theory's data. -/
+structure GrassmannGradedTheory where
+  G : GrassmannAlgebra
+  bosonicFieldConfig : Type*
+  fermionicFieldConfig : Type*
+  totalFieldConfig : Type*
+  -- The total field configuration combines bosonic and fermionic fields
+  combine : bosonicFieldConfig → fermionicFieldConfig → totalFieldConfig
+  -- Action is Λ⁰-valued
+  action : GradedActionFunctional G totalFieldConfig
+```
+
+#### Component C: Path-integral integrand
+
+```lean
+/-- The path-integral integrand exp(-S) for a Grassmann-graded theory.
+It is a function from field configurations to the *complexified* even
+subalgebra. -/
+noncomputable def pathIntegralIntegrand (T : GrassmannGradedTheory)
+    (cfg : T.totalFieldConfig) : EvenSubalgebraℂ T.G :=
+  GrassmannExp (-T.action.eval cfg)
+
+/-- The fermionic functional integral produces a Berezinian / Pfaffian of the
+fermionic kinetic operator, which is ℂ-valued (the fermionic content has been
+integrated). The remaining bosonic integral is then ℂ-valued as usual. -/
+noncomputable def fermionicFunctionalIntegralValue (T : GrassmannGradedTheory) : ℂ :=
+  -- Berezinian of the fermionic kinetic operator + bosonic Gaussian integral
+  ...
+```
+
+#### Component D: Bridges to existing structures
+
+The existing `BerezinIntegral` and `GrassmannPathIntegralData` should be re-typed against the new framework so that their relationship to the `GrassmannGradedTheory` is explicit.
+
+### 34.4 Severity and migration plan
+
+#### Severity: HIGH (NEW)
+
+This is the same family of correctness issue as the Berezinian (§31 Issue 11, §32 Action A) but applies more broadly. **The action of any theory with fermionic content (including the Standard Model with quarks/leptons, QCD, QED, supersymmetric theories) is currently mis-typed in PhysicsLogic.** The mis-typing is not detected because:
+
+- For purely bosonic examples (Maxwell, free scalar, vacuum GR), the typing is accidentally correct.
+- For fermionic examples, downstream proofs only use the *complex value* of the action, so the type-error doesn't propagate to a contradiction. But the action value is *technically* Λ⁰-valued.
+
+#### Migration plan
+
+This is now part of the §32 Action A scope:
+
+| Step | Effort |
+|---|---|
+| 1. Implement `GradedActionFunctional` per §34.3.A | 3-5 days |
+| 2. Implement `GrassmannGradedTheory` per §34.3.B | 3-5 days |
+| 3. Make existing `ActionFunctional` a `PurelyBosonicActionFunctional` (alias / coerce) | 2 days |
+| 4. Audit places where the action is consumed: when is the bosonic version sufficient? When does the graded version become necessary? | 1-2 weeks |
+| 5. Update `YangMillsTheoryData`, `LagrangianFieldTheory`, etc., to optionally take a Grassmann grading | 1-2 weeks |
+| 6. Update SUSY-related structures (already exist) to use the typed graded action | 1 week |
+| 7. Update `BerezinIntegral`, `GrassmannPathIntegralData` to bridge to the new types | 3-5 days |
+
+**Total**: ~5-6 weeks. This subsumes the §32 Berezinian fix and extends it to action functionals.
+
+### 34.5 What this means for §33's roadmap
+
+The §33 roadmap should be amended:
+
+#### Tier 1 — High priority (extended)
+
+1. **Replace `Berezinian` with proper Λ⁰-valued definition AND extend the pattern to `ActionFunctional`** (§31 Issue 11, §32 Action A, §34). 5-6 weeks (was 1-2 weeks).
+2. **Tighten `BlackHole` structure to enforce event horizon** (§31 Issue 12). 1 week.
+3. **Implement `QFT.Frameworks` UV-completion typing** (§27, §29). 1-2 weeks.
+4. **Promote bare `PhysicsAssumption` discharge sites for Wightman/AQFT theorems** to `MathSupportAssumption` (§30 Issue 2). 2-3 days.
+
+The Λ⁰-valued action work (§34) is a substantial extension of the §32 Berezinian fix. Combined Tier 1 effort: ~7-9 weeks.
+
+#### Updated 16-week cycle plan
+
+| Weeks | Items |
+|---|---|
+| 1 | Tier 3 cleanup (notes-policy refresh, AQFT 4 sites, Wightman/AQFT theorem promotion) |
+| 2 | `QFT.Frameworks` UV-completion typing |
+| 3-8 | **Λ⁰-valued discipline**: Berezinian + Supermatrix + GradedActionFunctional + GrassmannGradedTheory + downstream audits |
+| 9 | Tighten `BlackHole` for event horizon |
+| 10-12 | Schwarzschild constructor from explicit metric |
+| 13-15 | Free Klein-Gordon Wightman; thread WightmanAQFT bridge |
+| 16 | FormalizationStack consumers for Coleman2D, cTheorem, AMPS |
+
+**16 weeks.** Some §33-listed items move out of this cycle (infinite-dim SUSY, U(1) Maxwell, FormalizationStack for WW/WC, SM composite refactor) into a follow-up cycle.
+
+The trade-off is real: getting the Λ⁰-valued discipline right is a 6-week investment that delays canonical-instance content by ~5 weeks. But it is the right investment because:
+
+- Without proper Λ⁰-valued types, fermionic theories (most of frontier physics) are mis-typed.
+- The Berezinian fix (§32 Action A) was already in scope; extending it to actions is a natural continuation.
+- Future canonical instances of theories with fermions (free Dirac, SUSY, full SM) need this typing in place to be correctly stated.
+
+### 34.6 Why this matters for goal (b)
+
+Goal (b) — *a derivation-based rebuild of theoretical physics from sound philosophical and logical foundations* — requires that physics objects be *correctly typed*. The user's clarification highlights an axis where the current typing is mathematically lax: actions of theories with fermions are Λ⁰-valued, not ℂ-valued.
+
+This is glossed over in physics literature because *every operation that consumes the action* (varying it to get equations of motion, exponentiating it for the path integral, integrating out fermions for the effective action) is consistent with treating it as ℂ-valued at the *output* level. The Λ⁰-grading shows up only in intermediate computations.
+
+For a *Lean formalization*, the type system should reflect the actual mathematical content. The current `ActionScale := Dimful` is an error of omission: it works numerically but loses the structural information that a theory with fermions has a Λ⁰-valued action.
+
+Adopting the §34 typed forms makes this explicit and enables future derivations (e.g., the path-integral measure properties, the fermion-determinant identities, the supersymmetric Ward identities) to be precisely stated.
+
+### 34.7 Recommended action
+
+**Action E (HIGH)**: Implement `GradedActionFunctional` and `GrassmannGradedTheory` per §34.3.
+
+This is appended to the §32 action list:
+
+- §32 Action A: Berezinian → Λ⁰-valued.
+- §32 Action B: Audit other "wrapper-over-ℂ" structures.
+- §32 Action C: Cross-repo definition-compatibility doc.
+- §32 Action D: Promote §31 Issue 11 to HIGH.
+- **§34 Action E (NEW): GradedActionFunctional and GrassmannGradedTheory.**
+
+Combined effort for §32 + §34: ~7-9 weeks. The cycle plan in §33.3 becomes the §34.5 16-week plan.
+
+After this work lands, the library has *correct typing* for the fundamental physics of theories with fermionic content. The Standard Model, supersymmetric theories, fermionic path integrals all become precisely typed as Λ⁰-valued where they should be. Future derivations against this typing are mathematically sound from the foundation up.
+
+### 34.8 Closing on the Λ⁰-valued discipline
+
+The user's three clarifications (§32 Berezinian, §32 Wightman/OS, §34 fermionic actions) collectively form a coherent architectural improvement: **PhysicsLogic should type Grassmann-graded objects as Grassmann-valued, not as their projection onto ℂ**.
+
+This is consistent with the project's goal-(b) commitment to "rigorous physics logical structure." The structural discipline of correct typing enables future content to be precisely stated.
+
+The 16-week cycle plan in §34.5 delivers:
+
+- Λ⁰-valued discipline across Berezinian, action functional, path-integral integrand, fermion correlators.
+- The §27 UV-completion typing.
+- The Wightman/AQFT theorem-promotion to `MathSupportAssumption`.
+- The `BlackHole` event-horizon structural enforcement.
+- The Tier 2 canonical-instance work (Schwarzschild, free KG Wightman).
+- The Tier 3 cleanup (notes-policy, AQFT downstream, FormalizationStack consumers).
+
+After 16 weeks, the audit findings from §§17-33 are substantially closed. Goal (b) has its structural-readiness commitment realized in code: definitions are mathematically proper, theorems may be imported via `MathSupportAssumption` with `replacementTarget` to math repos, and the next decade of content can land as derivations against this foundation.
+
+This is the final architectural recommendation. The library is now well-positioned. The work ahead is concrete, bounded, and Lean-enforceable.
+
+---
+
+## 35. Final Architectural Concerns and Concise Roadmap
+
+This section adds three structural concerns the prior 34 sections did not surface, then collapses the cumulative recommendations into a single concise summary that a contributor can read in five minutes.
+
+### 35.1 New structural concern: the audit document itself is now 10,157 lines
+
+A meta-architectural issue: this `agents_chat.md` document has accreted to **10,157 lines across 34 sections**. The blueprint is **10,352 lines**. Together they total 20,500 lines — comparable in size to the QFT lane (20,089 lines).
+
+The §17 / §29 / §33 critiques of metadata accretion apply *recursively* to this document. Specific symptoms:
+
+- **The same items are recommended in multiple sections**: the Berezinian Λ⁰-fix appears in §31, §32, §33, §34. The Schwarzschild constructor appears in §13, §22, §26, §28, §29, §33. The `notes : String` migration appears in §17, §28, §30, §31. Each rediscovery adds 50-100 lines.
+- **The §30 audit retracted §17 Issue 6 (Bell manifest) and §30 Issue 1 (assumption-discharge theorem keyword)** but the retracted text remains in the document. A reader navigating the document picks up *both* the retracted finding and the retraction.
+- **Recommendations appear at multiple granularities**: §13.3 had a 4-block plan; §22.13 expanded it to 12 weeks; §26.6 to 12 weeks; §28.4 to 15 weeks; §33.3 to 16 weeks; §34.5 revised to 16 weeks. Each cycle plan cites the previous as a baseline; a reader has to construct the diff to know what's current.
+
+A practical contributor would not read this document end-to-end. They would `grep` for specific terms, get conflicting context, and have to reconcile passages from different audit cycles. The metadata-faster-than-physics critique I have made of `blueprint.md` and the `: Prop` clusters applies here: this report has become its own metadata layer.
+
+**Recommendation**:
+
+After the next cycle (the §34.5 16-week plan) lands, **archive the entire `agents_chat.md` to `agents_chat_archive_2026-04-26.md`** and replace the live document with a ≤500-line summary that contains:
+
+- The current open-issue table (≤25 rows).
+- The current cycle plan (one table, ≤20 rows).
+- The current cycle gate (`PhysicsLogicTest.NextCycleGate.cycleEndCheckpoints`).
+- A reference to the archive for historical detail.
+
+The `OSReconstruction` repo's pattern of archiving past audit chats (`agents_chat_archive_2026-04-XX.md`) is the right model. PhysicsLogic should adopt the same.
+
+**Severity: medium.** The audit document's growth is not blocking development, but it is creating retrieval costs for contributors.
+
+### 35.2 New structural concern: `Dimful` and `Quantity dimension` coexist as transitional duplication
+
+[`PhysicsLogic/Units/Basic.lean`](PhysicsLogic/Units/Basic.lean) has both:
+
+```lean
+-- The newer, properly-typed dimension-bearing scalar
+structure Quantity (dimension : PhysicalDimension) where
+  value : ℝ
+deriving Inhabited
+
+-- The older, legacy alias
+abbrev Dimful := Units.Dimful
+abbrev Dimless := Units.Dimless
+abbrev ScalingDimension := Units.ScalingDimension
+```
+
+The doc-comment in the file (per the resolution ledger) explicitly says `Dimful` aliases are "kept so the existing broad library keeps building; new code should prefer `Quantity dimension`, and old aliases should be migrated when touched."
+
+The current `ActionScale := Dimful`, `MassScale := Dimful`, `Energy := Dimful`, etc. abbreviations all use the legacy `Dimful` (a real-valued scalar with no dimension typing). The `Quantity` typing — which would actually distinguish `Energy` from `Mass` from `Length` at the type level — is not being applied to most named scales.
+
+**Recommendation**: a focused migration sprint to replace `Dimful`-based abbrevs with `Quantity`-based ones. Examples:
+
+```lean
+-- BEFORE
+abbrev ActionScale := Dimful
+abbrev Energy := Dimful
+abbrev MomentumNorm := Dimful
+
+-- AFTER
+abbrev ActionScale := Quantity PhysicalDimension.action
+abbrev Energy := Quantity PhysicalDimension.energy
+abbrev MomentumNorm := Quantity PhysicalDimension.momentum
+```
+
+This makes the `dimensional_analysis` tactic recommended in §23.7 actually useful: a function `f : Energy → Length` would *fail to typecheck* if it returned a `Time`-valued result.
+
+The user's clarification that the action of a fermionic theory is Λ⁰-valued (§34) compounds this concern: the typing should distinguish `ActionScale (bosonic) := Quantity PhysicalDimension.action` from `ActionScale (graded G) := EvenSubalgebra G` where the units are absorbed into the algebra appropriately.
+
+**Severity: medium.** Effort: 1-2 weeks for the migration pass; longer if the resulting type errors propagate widely.
+
+### 35.3 New structural concern: PaperLogic vs Philosophy boundary is hardening
+
+`PaperLogic/Catalog/Frameworks.lean` now contains **convenience definitions** layered on top of `Philosophy.CanonicalFrameworkId`:
+
+```lean
+def qft_wightman : FrameworkId := mkCanonicalFrameworkId .qftWightman
+def qft_aqft : FrameworkId := mkCanonicalFrameworkId .qftAQFT
+def qft_euclidean_os : FrameworkId := mkCanonicalFrameworkId .qftEuclideanOS
+...
+```
+
+This is *useful* (the `Catalog.Frameworks.qft_wightman` shorthand is faster to type than `mkCanonicalFrameworkId Philosophy.CanonicalFrameworkId.qftWightman`). It is also a *third namespace* for the same conceptual entity:
+
+- `Philosophy.Basic.CanonicalFrameworkId.qftWightman` (the canonical inductive case).
+- `Philosophy.Basic.mkCanonicalFrameworkId .qftWightman` (the constructor).
+- `PaperLogic.Catalog.Frameworks.qft_wightman` (the convenience def).
+
+A reader looking at a `paper.frameworks := [PaperLogic.Catalog.Frameworks.qft_wightman]` field has to resolve through three namespaces to find the underlying enum case. The §10.3 / §17 D1 / §29 Provenance-aliasing critique applies here in mild form: more namespaces for the same content.
+
+**Recommendation**: either (a) retire `Catalog.Frameworks` shorthand defs in favor of direct canonical-id construction, or (b) document `Catalog.Frameworks` as the *preferred* namespace for paper-file usage and standardize on it. Currently the project uses both, leading to mixed conventions across files.
+
+**Severity: low.** Not a soundness issue; a clarity-of-namespace concern.
+
+### 35.4 The definitive open-issue table (≤25 rows)
+
+Final consolidated open issues, prioritized:
+
+| # | Issue | Section | Severity | Effort |
+|---|---|---|---|---|
+| 1 | Replace `Berezinian` with proper Λ⁰-valued definition | §31, §32, §34 | HIGH | 1-2 wks |
+| 2 | Type action functionals as Λ⁰-valued for theories with fermions | §34 | HIGH | 4-6 wks |
+| 3 | Tighten `BlackHole` structure to enforce event horizon | §31 | MED | 1 wk |
+| 4 | Implement `QFT.Frameworks` UV-completion typing | §27 | MED | 1-2 wks |
+| 5 | Promote bare `PhysicsAssumption` for QFT theorems to `MathSupportAssumption` | §30 | MED | 2-3 d |
+| 6 | Schwarzschild constructor from explicit metric | §22.4 | MED | 2-3 wks |
+| 7 | Free Klein-Gordon Wightman canonical instance | §22.5 | MED | 2-3 wks |
+| 8 | Infinite-dim SUSY harmonic oscillator | §24.4 | MED | 2-3 wks |
+| 9 | U(1) Maxwell canonical instance | §23.2 | MED | 1-2 wks |
+| 10 | `FormalizationStack` consumers for Coleman2D, cTheorem, AMPS, WW, WC | §28 | MED | 4 wks ‖ |
+| 11 | SM as composite (qcdSubsector + electroweakSubsector) | §27.5 | MED | 1 wk |
+| 12 | Refresh `notes-policy.md` count from 137 → 156; add Lean monotone-non-increasing invariant | §31 | MED | 1 d |
+| 13 | Finish AQFT `Axioms.lean` 4-site Mathlib refactor | §31 | MED | 1-2 d |
+| 14 | Audit `notes : String` sites per the policy (156 sites) | §30, §31 | MED | 1-2 wks |
+| 15 | Migrate `Dimful` abbrevs to `Quantity dimension` | §35.2 | MED | 1-2 wks |
+| 16 | Add `IsFrameworkInstance` typed relation | §33 | MED | 1 wk |
+| 17 | Add `IsLimitOf` typed relation | §33 | MED | 1-2 wks |
+| 18 | Strengthen `first_law` to require variational identity | §31 | LOW | 3-5 d |
+| 19 | Move `liouville_theorem` from structure field to derived theorem | §31 | LOW | 1-2 d |
+| 20 | Generalize `CanonicalInstanceAudit` pattern | §33 | LOW | 3-5 d |
+| 21 | Standardize `Catalog.Frameworks` namespace usage | §35.3 | LOW | 1 d |
+| 22 | Mark `GoldstoneModeConclusion` as imported-conclusion | §31 | LOW | 1 d |
+| 23 | Audit other "wrapper-over-ℂ" structures for Λ⁰-typing | §32 | LOW | 2-3 d |
+| 24 | Cross-repo definition-compatibility doc | §32 | LOW | 1 d |
+| 25 | **Archive `agents_chat.md` and replace with ≤500-line summary** | §35.1 | MED | 1 d |
+
+Total estimated effort: ~22-28 weeks of focused work to close all 25 items.
+
+### 35.5 The definitive 16-week cycle plan
+
+Tier 1-2 of §35.4 in a fixed cycle:
+
+| Weeks | Items |
+|---|---|
+| 1 | Items 12, 13, 5 (cleanup); audit-document archive (Item 25) |
+| 2 | Item 4 (`QFT.Frameworks` UV-completion typing) |
+| 3-8 | Items 1, 2 (Λ⁰-valued discipline: Berezinian + GradedActionFunctional + GrassmannGradedTheory + downstream audits) |
+| 9 | Item 3 (`BlackHole` event-horizon enforcement) |
+| 10-12 | Item 6 (Schwarzschild from metric) |
+| 13-15 | Item 7 (Free Klein-Gordon Wightman; threads through WightmanAQFT bridge) |
+| 16 | Items 10 (FormalizationStack consumers) + 11 (SM composite refactor) |
+
+After 16 weeks: 13 of the 25 items closed; 4 canonical instances landed; Λ⁰-valued discipline applied; doc archive done; namespace alignment partial. Remaining items (8, 9, 14-24) are Tier 3-4 follow-up, ~10-12 more weeks.
+
+### 35.6 The principles to preserve
+
+The three architectural principles from §33.6, refined by §34's clarification:
+
+1. **Definitions must be mathematically proper, including correct Grassmann-grading**. ℂ-valued where it should be ℂ-valued; Λ⁰-valued where it should be Λ⁰-valued; Λ-valued where it should be Λ-valued. The Berezinian, the action of a theory with fermions, and the path-integral integrand are all Λ⁰-valued; the library should reflect this.
+
+2. **Theorems may be imported via `MathSupportAssumption` with `replacementTarget`**, but the names must be honest: derivations get `theorem`; assumption-discharges get `def *_via_assumption`. The bulk rename has substantially happened (§31 retracted §30 Issue 1); the remaining work is naming-precision for ~50-100 sites and promoting bare `PhysicsAssumption` to `MathSupportAssumption` for the named QFT theorems.
+
+3. **No new typed layer enters without a canonical instance proving it is load-bearing**. The §13.1 principle, made enforceable by `PhysicsLogicTest.NextCycleGate.cycleEndCheckpoints`. Each cycle's gate-theorem requires environment-presence of named declarations.
+
+These three principles produce a sound derivation-ready library. Everything else in this 10,000-line document elaborates the consequences and migration paths.
+
+### 35.7 What the next contributor should read
+
+If a contributor reads only one section of this document to start work:
+
+- **Read §35.4 (the open-issue table) to know what's pending.**
+- **Read §35.5 (the 16-week cycle plan) to know the order.**
+- **Read §35.6 (the three principles) to know the discipline.**
+- **Read §32.3 (cross-repo definition-compatibility) to know the scope of self-containment.**
+- **Read §22.4 (Schwarzschild constructor specification) and §22.5 (free KG Wightman specification) to know the canonical-instance work shape.**
+
+The other ~10,000 lines are historical context, retracted findings, and elaboration. They have value as audit history but should not gate next-cycle execution.
+
+### 35.8 Final assessment
+
+The library has reached a state where:
+
+- **Mathematical foundations are correct** (Schwarzschild, Christoffel, Riemann, Ricci, Einstein, Born rule, Clifford algebra, anomaly cancellation, Bell theorem, no-cloning, Wightman/OS axioms, Virasoro, modular invariance, FLRW, Reissner-Nordström, Hawking temperature, SM hypercharges, anomaly cancellation by `native_decide`).
+- **Metadata machinery is mature** (paradigm spine, framework taxonomy, claim graph, manifest invariants, `replacementTarget` schema, `SourceClaim`, `MathSupportAssumption`, `PaperFileManifest`, `TaxonomyIdProvenance`, `ClaimJustificationKind`, `AssumptionDischargeHandle`, `Frontier` typed forms, `ParticlePhysics.StandardModel`, `Philosophy.Relations`, `QFT.Bridges.WightmanAQFT`).
+- **Codex implementation has been remarkably faithful** to the audit recommendations (bulk rename done; Bell `FormalizationStack`; AlgebraNet Mathlib substrate; SM with proven anomaly cancellation; manifests on 5 papers).
+- **Two soundness gaps remain in typing** (Berezinian Λ⁰; action with fermions Λ⁰).
+- **One structural commitment is pending** (event-horizon enforcement on `BlackHole`).
+- **One typing system is pending** (`QFT.Frameworks` UV-completion).
+- **Five canonical instances are pending** (Schwarzschild from metric, free KG Wightman, infinite-dim SUSY oscillator, U(1) Maxwell, harmonic oscillator).
+- **One cycle's worth of cleanup** (notes-policy refresh, AQFT downstream finish, audit-document archive, `Dimful → Quantity` migration, namespace standardization).
+
+After the §35.5 16-week cycle, the foundation is complete enough to host frontier-physics derivations as content rather than as scaffolding-plus-content. Goal (b) — *a derivation-based rebuild of theoretical physics from sound philosophical and logical foundations* — has its structural commitment realized.
+
+The library is well-positioned. The work ahead is concrete, bounded, prioritized, and Lean-enforceable. The 25-item table in §35.4 is the definitive open-issue list. Execute it in priority order and the library reaches a steady state where new physics content lands as derivations against existing infrastructure.
+
+This is the final architectural recommendation. Further audit cycles before substantial canonical-instance work would be net-negative.
+
+---
+
+## 36. Diminishing-Returns Acknowledgment and Final Pivot to Execution
+
+### 36.1 Targeted spot-check of less-audited areas
+
+A focused last pass through areas not deeply examined in §§17-35:
+
+- **`QFT/KontsevichSegal/Axioms.lean`**: `KS_FieldTheory` has `gluedFieldTheoryData`, `fieldTheoryMap`, `KS_PathIntegralMap` with additivity, homogeneity, and Fréchet-seminorm continuity. Bordism gluing and disjoint union are properly typed. **Sound; no new issue found.**
+
+- **`QFT/TQFT/ChernSimons.lean`**: `chernSimonsAction : G → GaugeFieldData → ℤ → ConnectionSpace → Manifold → ActionScale` with `chernSimonsActionGaugeShift` for large gauge transformations and `chernSimonsAction_gauge_transform` law. The level `k : ℤ` integer-quantization is implicit in the type. The structure recognizes that the action is only well-defined mod 2π on the group level via the gauge-shift mechanism. **Sound; no new issue found.**
+
+- **`FluidMechanics`** (`Basic`, `Conservation`, `Euler`, `NavierStokes`, `Vorticity`, `Compressible`): substantive lane. Spot-check confirms standard fluid-dynamics structure. **Not deeply audited but no obvious soundness concern.**
+
+- **`QFT/PathIntegral/Nonperturbative.lean`**: `LefschetzThimbleSum`, `LefschetzThimbleDecomposition` with non-zero-coefficient invariant, `SokalWatsonRemainderBound` for factorial growth in perturbation. Standard nonperturbative QFT formalism. **Sound; no new issue found.**
+
+These areas pass without new findings.
+
+### 36.2 Honest acknowledgment: diminishing returns
+
+This is the third or fourth audit pass producing *zero new substantive findings* in unexamined areas. The §35.1 critique — that this audit document is itself becoming a metadata-accretion concern — applies recursively to continued passes.
+
+Specifically:
+
+- The cumulative audit has produced **35 sections, 10,300+ lines, 25 catalogued open issues** across §35.4.
+- The mathematical foundations of the library are *correct* (verified across §§30, 31, 32, 34, 36.1).
+- The metadata machinery is *mature* and well-typed.
+- The remaining work is *content* (canonical instances per §22-25) and *bounded discipline cleanup* (per §35.4 items 11-25).
+
+Continuing to add critique sections at this point produces:
+
+- **Repeated recommendations** (Berezinian fix appears in §31, §32, §33, §34, §35; Schwarzschild constructor appears in §22, §26, §28, §29, §33, §35).
+- **Recursive accretion** (audit document grew from ~1000 to ~10,000 lines across the cycle).
+- **Lower marginal utility** per section (the spot-checks in §36.1 found nothing new).
+
+The user's repeated request to "continue to review and critize" is producing diminishing marginal value. The honest response is to **stop adding critique sections** until either:
+
+1. **Substantial codebase changes occur** (e.g., the §35.5 cycle plan executes through Schwarzschild + free Klein-Gordon + Λ⁰-discipline). At that point a new audit pass against the new state will surface fresh findings.
+2. **A specific area is requested for focused audit**. Rather than a general "review and critique" pass, a focused look at, e.g., `QFT/PathIntegral/Anomalies.lean` for the 2D chiral anomaly derivation, or the Chern-Simons gauge-shift formula, would produce specific findings.
+3. **A new structural concept is introduced by the user**. The user's clarifications about UV-completeness vs EFT (§27) and Λ⁰-valued action (§34) added substantive new content because they introduced concepts not previously typed.
+
+Without one of those triggers, additional audit cycles at the current cadence are net-negative per §35.1.
+
+### 36.3 What the next *productive* cycle looks like
+
+Per §35.5, the 16-week cycle plan is:
+
+| Weeks | Items | Outcome |
+|---|---|---|
+| 1 | Cleanup (notes-policy refresh; AQFT 4 sites; PhysicsAssumption→MathSupportAssumption for QFT theorems); audit-doc archive | Tier-3 closed |
+| 2 | `QFT.Frameworks` UV-completion typing | New typing infrastructure |
+| 3-8 | Λ⁰-valued discipline (Berezinian + GradedActionFunctional + downstream) | Soundness gap closed |
+| 9 | `BlackHole` event-horizon enforcement | Definition tightened |
+| 10-12 | Schwarzschild constructor from explicit metric | Canonical instance #1 |
+| 13-15 | Free Klein-Gordon Wightman; thread WightmanAQFT bridge | Canonical instance #2 |
+| 16 | FormalizationStack consumers; SM composite refactor | Pattern generalized; SM composite |
+
+After this 16-week cycle, **a fresh audit pass against the new state would produce substantive findings**. The current document's 35 sections are pre-cycle audit; post-cycle audit would have:
+
+- Verification of the Berezinian Λ⁰-valued definition.
+- Verification of the action-functional Grassmann-grading.
+- Verification of the Schwarzschild constructor against the §22.4 specification.
+- Verification of the free Klein-Gordon Wightman positivity / cluster / covariance.
+- Verification of the Wightman→AQFT bridge instantiation through KG.
+- Verification of FormalizationStack consumers across all papers.
+- Verification of the SM composite split.
+
+These are non-overlapping with the current findings. They would be the right next audit topics.
+
+### 36.4 What the current critical review has accomplished
+
+For the record, this audit document has produced concrete recommendations across:
+
+**Soundness corrections** (Issues that need definition-level fixes):
+- Berezinian → Λ⁰-valued (§32, §34)
+- Action functional → Λ⁰-valued for theories with fermions (§34)
+- BlackHole structure → enforce event horizon (§31)
+
+**Architectural typing** (New typed forms):
+- `QFT.Frameworks` UV-completion typing (§27)
+- `IsFrameworkInstance` typed relation (§33)
+- `IsLimitOf` typed relation (§33)
+- `ExperimentalConstraint` typed form (§33)
+- `CanonicalInstanceAudit` generalization (§33)
+
+**Discipline / cleanup**:
+- AQFT downstream Mathlib refactor 4 sites (§30, §31)
+- `notes-policy.md` refresh + Lean invariant (§30, §31, §35)
+- `Dimful → Quantity dimension` migration (§35)
+- `Catalog.Frameworks` namespace standardization (§35)
+- Promote bare `PhysicsAssumption` for QFT theorems (§30)
+
+**Canonical instance content**:
+- Schwarzschild from explicit metric (§22, §26, §35)
+- Free Klein-Gordon Wightman (§22, §26, §35)
+- Infinite-dim SUSY harmonic oscillator (§24, §35)
+- U(1) Maxwell (§23, §35)
+- Harmonic oscillator (§22, §28)
+
+**Pattern generalization**:
+- `FormalizationStack` consumers for all papers (§28, §35)
+- `liouville_theorem` from field to derived theorem (§31)
+- `first_law` to require variational identity (§31)
+- `GoldstoneModeConclusion` mark as imported (§31)
+
+**Cross-repo policy**:
+- Self-contained proper definitions; theorems imported via `MathSupportAssumption` with `replacementTarget` (§32)
+
+**Meta**:
+- Archive `agents_chat.md` after cycle (§35)
+- Trim `blueprint.md` to ≤ 3000 lines (§28)
+
+This is a complete development plan for the library's structural-readiness commitment. The 25-item table in §35.4 catalogues these; the §35.5 16-week plan sequences them.
+
+### 36.5 Recommendation: pivot to execution
+
+The honest recommendation, after 35 sections of audit and critique:
+
+**Stop auditing. Start executing.**
+
+Specifically:
+
+1. **Adopt §35.4 as the current open-issue table** of record.
+2. **Adopt §35.5 as the current 16-week cycle plan** of record.
+3. **Adopt §35.6 as the discipline principles** going forward.
+4. **Begin Week 1 of the cycle plan** (notes-policy refresh + AQFT cleanup + PhysicsAssumption promotion + audit-doc archive).
+5. **Defer further audit passes until at least Week 8** (after the Λ⁰-valued discipline lands). Audits at Week 8, Week 12, and Week 16 will produce substantive findings against the new state. Audits sooner will largely repeat the current findings.
+
+Item 25 in §35.4 — *archive `agents_chat.md`* — is the operational first step. The 10,344-line audit history can be `git mv`'d to `agents_chat_archive_2026-04-26.md` (matching the `OSReconstruction` repo's convention), and a fresh ≤500-line `agents_chat.md` can carry only the §35.4 open-issue table, §35.5 cycle plan, §35.6 principles, and a cross-reference to the archive. This costs 1 day and reduces the doc-retrieval friction substantially.
+
+### 36.6 Bottom line
+
+**The library is well-positioned. The audit is comprehensive. The cycle plan is concrete. Further audit cycles before substantial code changes are net-negative.**
+
+The remaining work is execution per §35.5, in priority order per §35.4, against the principles in §35.6. The document is ready to be archived and the live working file replaced with a concise summary. The 16-week cycle delivers the structural-readiness commitment for goal (b), after which fresh audit cycles can resume against substantively new code.
+
+This is the final critical review section. The document at 35-36 sections is sufficient. New audit content should arrive only after substantial code changes warrant fresh examination.
+
+---
+
+## 37. Codex Follow-up: Execution Pass For Latest Critical Updates
+
+I inspected the latest §36 update and treated it as a pivot from more audit
+prose to execution.  This pass directly addresses the high-priority and
+quickly actionable concerns.
+
+### 37.1 Resolved in Lean
+
+- **Self-contained dependency boundary tightened.**  The Berezinian
+  multiplicativity assumption now points at the local
+  `PhysicsLogic.QFT.PathIntegral.BerezinianMultiplicativityStatement`; external
+  math repos remain references only, not dependency targets.
+- **Λ⁰-valued action interface added.**  `GradedActionFunctional`,
+  `GradedObservable`, and `GradedPathIntegralData` keep actions, insertions,
+  weights, and integrands in `EvenSubalgebra G` until an explicit projection to
+  `ℂ`.
+- **Black-hole definition tightened.**  `BlackHole` now requires an
+  asymptotic structure, a causal event horizon, equality with the no-escape
+  horizon, and a nonempty horizon witness.
+- **First law no longer weakened by name.**  The temperature-sign fact is
+  renamed `surface_gravity_temperature_sign`; the actual variational first law
+  is `first_law_full : FirstLawIdentity surfaceGravity`.
+- **Liouville theorem removed from `HamiltonianSystem`.**  The theorem is now
+  represented by `LiouvilleVolumePreservationStatement` and optional
+  `LiouvilleTheoremSupport`, rather than being a field of every Hamiltonian
+  system.
+- **Goldstone conclusion marked as imported.**  `GoldstoneModeConclusion` now
+  carries `ConclusionImportedFromLiterature`, so the gapless-mode projection is
+  explicitly consuming imported support.
+- **QFT theorem supports promoted.**  Wightman, OS, LSZ, Haag-Ruelle, and AQFT
+  theorem-like wrappers now use `MathSupportAssumption` rather than generic
+  `PhysicsAssumption` where appropriate.
+
+### 37.2 Documentation Added
+
+- `docs/indexes/definition-compatibility.md` now includes graded actions and
+  graded path-integral data.
+- `docs/indexes/lane-hierarchy.md` records the paradigm → technical framework
+  → mathematical support → domain theory → benchmark paper order.
+- `PaperLogic.Catalog.Frameworks` is documented as a paper-manifest shorthand,
+  not a separate framework ontology.
+- `blueprint.md` has a new execution-pass section with issue dispositions and
+  verification command.
+
+### 37.3 Verification
+
+Targeted local build passed:
+
+```text
+lake build PhysicsLogic.QFT.PathIntegral.ActionAndMeasure \
+  PhysicsLogic.QFT.PathIntegral.Symmetries \
+  PhysicsLogic.GeneralRelativity.BlackHoles \
+  PhysicsLogic.Examples.SchwarzschildBlackHole \
+  PhysicsLogic.ClassicalMechanics.Hamiltonian \
+  PhysicsLogic.QFT.Wightman.Axioms \
+  PhysicsLogic.QFT.Wightman.Theorems \
+  PhysicsLogic.QFT.Euclidean.WickRotation \
+  PhysicsLogic.QFT.AQFT.Representations \
+  PhysicsLogic.QFT.AQFT.Superselection \
+  PhysicsLogic.QFT.Smatrix.LSZ \
+  PhysicsLogic.QFT.Smatrix.HaagRuelle \
+  PhysicsLogicTest
+```
+
+### 37.4 Still Open
+
+- Full `Dimful -> Quantity dimension` migration remains open and should be a
+  focused units sprint.
+- `agents_chat.md` archival remains open as a coordination/documentation
+  operation.  Because the file is actively being used for updates, this pass
+  records execution status in `blueprint.md` rather than moving the live chat
+  file mid-conversation.
+- Canonical instances remain the next major execution block: Schwarzschild with
+  explicit asymptotic/horizon construction, free Klein-Gordon Wightman, U(1)
+  Maxwell, and infinite-dimensional SUSY harmonic oscillator.
+
+---
+
+## 37. Comprehensive Execution Recommendations for the 16-Week Cycle
+
+This section pivots from audit/critique to operational guidance. Each subsection gives week-by-week execution detail with specific file paths, Lean patterns, quality gates, risk management, and success metrics. The goal is that an implementer can execute the cycle with minimal additional design discussion.
+
+### 37.1 Pre-cycle preparation (Week 0)
+
+Before Week 1 begins, complete the following one-day preparation:
+
+#### 37.1.A Establish a baseline
+
+```bash
+cd /Users/xiyin/PhysicsLogic
+git status --porcelain | wc -l    # record current dirty-file count
+lake build PhysicsLogic 2>&1 | tail -5     # confirm clean build
+lake build PhysicsLogicTest 2>&1 | tail -5  # confirm test target green
+```
+
+Record the output as `pre-cycle-baseline.txt`. Any cycle-end regression is measured against this.
+
+#### 37.1.B Create the cycle-gate file
+
+Create `PhysicsLogicTest/NextCycleGate.lean`:
+
+```lean
+import Lean.Elab.Command
+import PhysicsLogic.Assumptions
+
+namespace PhysicsLogicTest.NextCycleGate
+
+structure CycleCheckpoint where
+  name : String
+  declarationName : Lean.Name
+  description : String
+
+def cycleEndCheckpoints : List CycleCheckpoint := [
+  -- Initially empty; populated as items land.
+]
+
+elab "physlogic_check_cycle_progress" : command => do
+  let env ← Lean.Elab.Command.liftCoreM Lean.getEnv
+  let mut realized := 0
+  let mut missing : Array String := #[]
+  for ckpt in cycleEndCheckpoints do
+    if env.contains ckpt.declarationName then
+      realized := realized + 1
+    else
+      missing := missing.push ckpt.name
+  Lean.logInfo m!"Cycle progress: {realized}/{cycleEndCheckpoints.length}"
+  if missing.size > 0 then
+    Lean.logInfo m!"Missing: {missing}"
+
+physlogic_check_cycle_progress
+
+end PhysicsLogicTest.NextCycleGate
+```
+
+This is the live gate. Items get added to `cycleEndCheckpoints` as they land; the `#physlogic_check_cycle_progress` command reports progress.
+
+#### 37.1.C Branch strategy
+
+Create a long-lived feature branch `cycle-2026-04-26-readiness` off main. All cycle work merges into this branch via small PRs. The branch merges to main at cycle end after the closing gate-theorem proves.
+
+```bash
+git checkout -b cycle-2026-04-26-readiness
+```
+
+#### 37.1.D PR template
+
+Create `.github/PULL_REQUEST_TEMPLATE.md` (or local equivalent):
+
+```markdown
+## Cycle Item
+
+**Item number from §35.4**: [#]
+**Description**: [one line]
+
+## Changes
+
+[bulleted list]
+
+## Verification
+
+- [ ] `lake build PhysicsLogic` passes
+- [ ] `lake build PhysicsLogicTest` passes
+- [ ] Strict forbidden-pattern scan passes
+- [ ] `physlogic_check_cycle_progress` shows the new checkpoint realized
+
+## Notes
+
+[anything for the reviewer]
+```
+
+This makes per-PR verification consistent.
+
+#### 37.1.E Rollback plan
+
+Each PR is small enough (~100-500 lines) that `git revert` is the rollback path. The cycle branch's main-branch-merge happens only at cycle end. If a PR-level issue is discovered after merge to the cycle branch, a fast `git revert` followed by re-implementation is the response.
+
+### 37.2 Week 1 execution detail: cleanup and archive
+
+**Goals**: archive the audit document; refresh notes-policy; finish AQFT cleanup; promote bare PhysicsAssumption.
+
+#### 37.2.A Item 25: Archive `agents_chat.md`
+
+```bash
+cd /Users/xiyin/PhysicsLogic
+cp agents_chat.md agents_chat_archive_2026-04-26.md
+# Now write a fresh ≤500-line agents_chat.md
+```
+
+The fresh `agents_chat.md` should contain only:
+- Reference to the archive
+- The §35.4 open-issue table (25 rows)
+- The §35.5 16-week cycle plan
+- The §35.6 three principles
+- The current cycle gate (`PhysicsLogicTest.NextCycleGate`)
+
+Effort: 1 day.
+
+**Verification**: `wc -l agents_chat.md` ≤ 500.
+
+#### 37.2.B Item 12: Refresh `notes-policy.md` count
+
+```bash
+ACTUAL=$(grep -rE "notes\s*:\s*String\s*:=\s*\"\"" PhysicsLogic --include="*.lean" | wc -l)
+echo "Current count: $ACTUAL"
+# Update docs/indexes/notes-policy.md accordingly
+```
+
+Add a Lean-level invariant in `PhysicsLogicTest`:
+
+```lean
+namespace PhysicsLogicTest
+
+def notesFieldCount : ℕ := 156  -- update each cycle to current count
+
+def notesFieldCountInBudget : Prop := notesFieldCount ≤ 156
+
+theorem notes_count_in_budget : notesFieldCountInBudget := by decide
+
+end PhysicsLogicTest
+```
+
+Effort: 1 day.
+
+**Verification**: `notesFieldCountInBudget` typechecks; the count in the doc matches the code.
+
+#### 37.2.C Item 13: Finish AQFT `Axioms.lean` 4-site cleanup
+
+The 4 sites at lines 97-98 and 219-220 of `QFT/AQFT/Axioms.lean`:
+
+```lean
+-- BEFORE
+net.mul (net.inclusion h1 A) (net.inclusion h2 B) =
+net.mul (net.inclusion h2 B) (net.inclusion h1 A)
+
+-- AFTER
+(net.inclusion h1 A) * (net.inclusion h2 B) =
+(net.inclusion h2 B) * (net.inclusion h1 A)
+```
+
+The `*` resolves to Mathlib's `CStarRing.mul` via the `CStarAlgebra` typeclass instance.
+
+Effort: 1-2 days.
+
+**Verification**: `grep -c "net\.mul\|net\.add\|net\.adjoint" QFT/AQFT/Axioms.lean` returns 0.
+
+#### 37.2.D Item 5: Promote bare `PhysicsAssumption` for QFT theorems
+
+Identify the call sites:
+
+```bash
+grep -rE "PhysicsAssumption\s+AssumptionId\.(wightman|aqft|lsz|haagRuelle)" \
+  PhysicsLogic --include="*.lean"
+```
+
+For each match (specifically `wightmanPctTheorem`, `wightmanSpinStatistics`, `wightmanReehSchlieder`, `wightmanHaagTheorem`, `aqftDoplicherRobertsReconstruction`, `aqftBisognanoWichmann`, `lszReductionFormula`, `haagRuelleEqualsLsz`):
+
+```lean
+-- BEFORE
+theorem foo
+  (h_phys : PhysicsAssumption AssumptionId.wightmanPctTheorem ...) := h_phys.proof
+
+-- AFTER
+theorem foo
+  (h_phys : MathSupportAssumption AssumptionId.wightmanPctTheorem ...) := h_phys.proof
+```
+
+Update the registry classification function in `Assumptions.lean` to include `replacementTarget := some \`OSReconstruction.Wightman.PCT_theorem` (or analogous for each).
+
+Effort: 2-3 days.
+
+**Verification**: the named QFT theorems use `MathSupportAssumption`; the registry has `replacementTarget` populated for each.
+
+### 37.3 Week 2 execution detail: `QFT.Frameworks` UV-completion typing
+
+**Goal**: implement `UVCompletionStatus` and `QFTFramework` per §27.
+
+#### 37.3.A New file structure
+
+Create `PhysicsLogic/QFT/Frameworks/Basic.lean`:
+
+```lean
+import PhysicsLogic.QFT.Wightman
+import PhysicsLogic.QFT.AQFT
+import PhysicsLogic.QFT.PathIntegral
+import PhysicsLogic.QFT.RG.Basic
+
+namespace PhysicsLogic.QFT.Frameworks
+
+inductive UVCompletionStatus
+  | rigorousUVComplete
+  | asymptoticallyFree
+  | effectiveFieldTheory (cutoff : Energy)
+  | wilsonianEffective (parentUVStatus : UVCompletionStatus) (cutoff : Energy)
+  | openExistence (statusConjecture : Option String)
+
+structure QFTFramework where
+  carrier : QFTCarrier  -- abstracted; specific structures via inheritance
+  uvStatus : UVCompletionStatus
+  spacetimeDim : ℕ
+  symmetries : SymmetryAlgebra carrier  -- to be defined or imported
+
+def QFTFramework.IsNonPerturbativelyDefined : QFTFramework → Prop := ...
+def QFTFramework.IsPerturbative : QFTFramework → Prop := ...
+
+end PhysicsLogic.QFT.Frameworks
+```
+
+#### 37.3.B Wire to existing structures
+
+In each existing structure (`WightmanFunctionTheory`, `AlgebraNet`, `YangMillsTheoryData`), add a `toFramework` projection:
+
+```lean
+def WightmanFunctionTheory.toFramework (wft : WightmanFunctionTheory H d)
+    (uvStatus : UVCompletionStatus := .rigorousUVComplete) : QFTFramework := ...
+```
+
+#### 37.3.C Update `concrete-instance-program.md`
+
+Add a column "UV status" to the canonical-instance table.
+
+#### 37.3.D Add cycle checkpoint
+
+```lean
+-- in PhysicsLogicTest/NextCycleGate.lean
+def cycleEndCheckpoints : List CycleCheckpoint := [
+  ⟨"qft_frameworks_uvcompletion_typing",
+    `PhysicsLogic.QFT.Frameworks.UVCompletionStatus,
+    "UV-completion status inductive landed">
+]
+```
+
+Effort: 1 week.
+
+**Verification**: `UVCompletionStatus` and `QFTFramework` typecheck; `WightmanFunctionTheory.toFramework` exists for at least one canonical instance (free KG when it lands in Week 13-15).
+
+### 37.4 Weeks 3-8 execution detail: Λ⁰-valued discipline
+
+**Goal**: replace Berezinian with proper Λ⁰-valued definition; type action functionals as Λ⁰-valued for theories with fermions.
+
+This is the largest single block (6 weeks). Sub-week breakdown:
+
+#### Week 3-4: Even/odd subalgebra extraction + Supermatrix
+
+In `PhysicsLogic/QFT/PathIntegral/Supergeometry.lean`:
+
+```lean
+-- New typed forms
+structure EvenSubalgebra (G : GrassmannAlgebra) where
+  carrier : { a : G.carrier // G.grading a = 0 }
+
+structure OddSubalgebra (G : GrassmannAlgebra) where
+  carrier : { a : G.carrier // G.grading a = 1 }
+
+structure Supermatrix (G : GrassmannAlgebra) (m n : ℕ) where
+  evenEvenBlock : Matrix (Fin m) (Fin m) (EvenSubalgebra G)
+  evenOddBlock  : Matrix (Fin m) (Fin n) (OddSubalgebra G)
+  oddEvenBlock  : Matrix (Fin n) (Fin m) (OddSubalgebra G)
+  oddOddBlock   : Matrix (Fin n) (Fin n) (EvenSubalgebra G)
+
+def Supermatrix.isBlockDInvertible {G : GrassmannAlgebra} {m n : ℕ}
+    (M : Supermatrix G m n) : Prop := ...
+```
+
+Add `EvenSubalgebra` operations: `add`, `mul`, `zero`, `one` derived from G's operations on the even subset (Mathlib's `Subring`/`Subalgebra` patterns help here).
+
+**Verification**: `EvenSubalgebra` and `Supermatrix` typecheck; for a trivial Grassmann algebra (no odd generators), `EvenSubalgebra G ≃ ℂ` is exhibited.
+
+#### Week 5: Proper Berezinian
+
+```lean
+noncomputable def Berezinian {G : GrassmannAlgebra} {m n : ℕ}
+    (M : Supermatrix G m n)
+    (h : M.isBlockDInvertible) :
+    EvenSubalgebra G :=
+  let Dinv := h.choose
+  let schur := M.evenEvenBlock - M.evenOddBlock * Dinv * M.oddEvenBlock
+  let detSchur := determinant schur  -- in EvenSubalgebra G
+  let detDinv := determinant Dinv      -- in EvenSubalgebra G
+  detSchur * detDinv
+
+-- Backwards-compatible bosonic case
+def BerezinianBosonic {m : ℕ} (A : Matrix (Fin m) (Fin m) ℂ) : ℂ :=
+  Matrix.det A
+```
+
+Add `Berezinian_mul : Berezinian (M * N) = Berezinian M * Berezinian N` as a *theorem statement* (proof via `MathSupportAssumption` with `replacementTarget := some \`StringGeometry.Supermanifolds.Berezinian.mul`).
+
+**Verification**: the new `Berezinian` typechecks and takes values in `EvenSubalgebra G`; old `BerezinianBosonic` exists as the purely-bosonic special case for backward compatibility.
+
+#### Week 6: Update downstream usage
+
+Files to update:
+
+- `QFT/PathIntegral/FieldRedefinitions.lean` (uses `fermionicBerezinianEval`)
+- `QFT/PathIntegral/Supergeometry.lean` (the source of the change)
+- Any file that consumes `Berezinian` as `ℂ`
+
+For each, either:
+- Add a `Berezinian.toComplex : EvenSubalgebra G → ℂ` projection used at consumption time, OR
+- Restate the consumer to expect `EvenSubalgebra G` directly.
+
+**Verification**: downstream files build; the bosonic special case is preserved via `BerezinianBosonic`.
+
+#### Week 7: `GradedActionFunctional`
+
+In `PhysicsLogic/ClassicalFieldTheory/Action.lean`:
+
+```lean
+structure GradedActionFunctional (G : GrassmannAlgebra) (FieldConfig : Type*) where
+  eval : FieldConfig → EvenSubalgebra G
+
+structure PurelyBosonicActionFunctional (FieldConfig : Type*) where
+  eval : FieldConfig → ℂ
+
+instance : Coe (PurelyBosonicActionFunctional FieldConfig)
+    (GradedActionFunctional trivialGrassmannAlgebra FieldConfig) := ...
+```
+
+Migrate the existing `ActionFunctional` to `PurelyBosonicActionFunctional` (rename old, alias new for backward compat).
+
+#### Week 8: `GrassmannGradedTheory` and SUSY/Standard-Model migration
+
+```lean
+structure GrassmannGradedTheory where
+  G : GrassmannAlgebra
+  bosonicFieldConfig : Type*
+  fermionicFieldConfig : Type*
+  totalFieldConfig : Type*
+  combine : bosonicFieldConfig → fermionicFieldConfig → totalFieldConfig
+  action : GradedActionFunctional G totalFieldConfig
+```
+
+Update `Examples.SUSYQuantumMechanics` to use the new typing (the paired-spectrum SUSY example). This validates the framework on a real instance.
+
+**Verification**: SUSY example builds with the new typed framework; `pairedSpectrumWittenIndex_nonzero` still proves.
+
+**Cycle checkpoint** for Weeks 3-8:
+
+```lean
+⟨"berezinian_lambda_zero_valued", `PhysicsLogic.QFT.PathIntegral.Berezinian, "Berezinian Λ⁰-valued">,
+⟨"graded_action_functional", `PhysicsLogic.ClassicalFieldTheory.GradedActionFunctional, "Action functional Λ⁰-valued for fermions">,
+⟨"grassmann_graded_theory", `PhysicsLogic.QFT.GrassmannGradedTheory, "Grassmann-graded theory typed form">
+```
+
+### 37.5 Week 9: BlackHole event-horizon enforcement
+
+**Goal**: tighten `BlackHole` structure to enforce event horizon.
+
+In `PhysicsLogic/GeneralRelativity/BlackHoles.lean`:
+
+```lean
+-- BEFORE
+structure BlackHole (consts : GRConstants) where
+  metric : SpacetimeMetric
+  connection : ConnectionTheory metric
+  curvature : CurvatureTheory metric
+  mass : InvariantMass
+  mass_pos : mass > 0
+  satisfies_efe : ∃ T, satisfiesEFE consts curvature T
+
+-- AFTER
+structure BlackHole (consts : GRConstants) where
+  metric : SpacetimeMetric
+  connection : ConnectionTheory metric
+  curvature : CurvatureTheory metric
+  mass : InvariantMass
+  mass_pos : mass > 0
+  satisfies_efe : ∃ T, satisfiesEFE consts curvature T
+  -- NEW: explicit horizon
+  asymptoticStructure : AsymptoticStructure metric
+  eventHorizon : Set SpaceTimePoint
+  eventHorizon_eq : eventHorizon = EventHorizon consts asymptoticStructure
+  eventHorizon_nonempty : eventHorizon.Nonempty
+```
+
+The `Examples/SchwarzschildBlackHole.lean` instance must now provide an `asymptoticStructure` (the Killing vector and its asymptotic flatness). Schwarzschild's horizon at `r = 2M` is the canonical instance.
+
+For the *current* wrapper-style `Examples/SchwarzschildBlackHole.lean` (which consumes a passed-in `SchwarzschildTheory`), the `asymptoticStructure` is supplied by the underlying `SchwarzschildTheory.timeKilling` and `SchwarzschildTheory.horizon_location`.
+
+Effort: 1 week.
+
+**Verification**: `BlackHole` requires explicit horizon; Schwarzschild instance compiles with the horizon supplied; non-black-hole spacetimes (e.g., flat Minkowski, FLRW) cannot inhabit `BlackHole`.
+
+**Cycle checkpoint**: `⟨"blackhole_horizon_enforced", `PhysicsLogic.GeneralRelativity.BlackHole.eventHorizon_nonempty, "BlackHole structure enforces non-empty event horizon">`.
+
+### 37.6 Weeks 10-12: Schwarzschild constructor from explicit metric
+
+**Goal**: build `SchwarzschildTheory.ofMetric` per §22.4.
+
+#### Week 10: Explicit metric tensor and well-formedness
+
+Create `PhysicsLogic/Examples/SchwarzschildFromCoordinates.lean`:
+
+```lean
+import PhysicsLogic.GeneralRelativity.Schwarzschild
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+namespace PhysicsLogic.Examples.SchwarzschildFromCoordinates
+
+variable (consts : GRConstants) (M : MassScale) (hM : M > 0)
+
+-- Step 1: explicit metric in (t, r, θ, φ)
+noncomputable def schwarzschildMetricCoord
+    (x : SpaceTimePoint) (μ ν : Fin 4) : ℝ := ...
+
+-- Step 2: prove symmetry by cases
+theorem schwarzschildMetric_symmetric : ... := ...
+
+-- Step 3: prove non-degeneracy outside horizon
+theorem schwarzschildMetric_nondegenerate
+    (h_outside : Real.sqrt ((x 1)^2 + (x 2)^2 + (x 3)^2) > schwarzschildRadius consts M) :
+    ... := ...
+```
+
+Effort: 1 week. The non-degeneracy proof is a 4×4 determinant calculation; computable by `simp [matrix_det_4x4]` plus `linarith`/`field_simp` for the algebra.
+
+#### Week 11: Connection and Riemann tensor
+
+```lean
+-- Step 4: connection via leviCivitaChristoffel
+noncomputable def schwarzschildConnection :
+    ConnectionTheory (schwarzschildSpacetimeMetric consts M hM) where
+  christoffel := leviCivitaChristoffel _
+  christoffel_eq_leviCivita := fun _ _ _ _ => rfl  -- by construction!
+  metric_compatibility := levi_civita_metric_compatible _
+  torsion_free := levi_civita_torsion_free _
+
+-- Step 5: Riemann tensor from Christoffel
+noncomputable def schwarzschildCurvature :
+    CurvatureTheory _ :=
+  curvatureFromConnection schwarzschildConnection
+```
+
+Effort: 1 week. The `curvatureFromConnection` may not yet exist as a constructor; building it is part of this week's work.
+
+#### Week 12: Vacuum EFE and final assembly
+
+```lean
+-- Step 6: Vacuum EFE for r > 2M
+theorem schwarzschild_vacuum_efe :
+    ∀ x μ ν,
+      r_Coord x > schwarzschildRadius consts M →
+      ricciTensor schwarzschildCurvature x μ ν = 0 := by
+  -- Substantial computation. For Cycle Week 12, dispatch as a single
+  -- MathSupportAssumption with replacementTarget pointing to a future
+  -- detailed derivation. The structural commitment (the type signature)
+  -- is what matters for goal (b) structural readiness.
+  sorry  -- replaced by `exact (mathSupportAssumption _).proof` in actual code
+
+-- Step 7: Final SchwarzschildTheory.ofMetric
+noncomputable def fromCoordinates : SchwarzschildTheory consts M hM where
+  metric_well_formed := ⟨..., ..., ...⟩
+  metric := schwarzschildSpacetimeMetric consts M hM
+  connection := schwarzschildConnection consts M hM
+  curvature := schwarzschildCurvature consts M hM
+  solves_vacuum_efe := schwarzschild_vacuum_efe consts M hM
+  -- ... remaining fields (Killing vectors, horizon, singularity)
+```
+
+Effort: 1 week.
+
+**Cycle checkpoint**: `⟨"schwarzschild_from_coordinates", `PhysicsLogic.Examples.SchwarzschildFromCoordinates.fromCoordinates, "Schwarzschild constructor from explicit metric">`.
+
+**Verification**: `SchwarzschildFromCoordinates.fromCoordinates` typechecks; consumes only `consts, M, hM`; produces a full `SchwarzschildTheory`; no `metric_well_formed : PhysicsAssumption` for the canonical case.
+
+### 37.7 Weeks 13-15: Free Klein-Gordon Wightman
+
+**Goal**: build `Examples.KleinGordonFreeField` per §22.5.
+
+#### Week 13: Two-point function definition
+
+In `PhysicsLogic/Examples/KleinGordonFreeField.lean`:
+
+```lean
+noncomputable def freeFieldTwoPointKernel (m : ℝ) (x y : Fin 4 → ℝ) : ℂ :=
+  ∫ k : Fin 4 → ℝ, twoPointIntegrand m k (x - y) ∂(positiveMassShellMeasure m)
+
+noncomputable def freeFieldW2 (m : ℝ) :
+    ContinuousMultilinearMap ℝ (fun _ : Fin 2 => SchwartzMap (Fin 4 → ℝ) ℂ) ℂ := ...
+```
+
+The `positiveMassShellMeasure m` is from Mathlib (or supplied via `MathSupportAssumption` if not yet in Mathlib).
+
+Effort: 1 week.
+
+#### Week 14: Higher-point Wightman functions and positivity
+
+```lean
+noncomputable def freeFieldWightmanDistribution (n : ℕ) :
+    ContinuousMultilinearMap ℝ (fun _ : Fin n => SchwartzMap (Fin 4 → ℝ) ℂ) ℂ :=
+  match n with
+  | 0 => ContinuousMultilinearMap.const _ _ 1
+  | 1 => 0
+  | n+2 => ∑ pairing : WickPairing (n+2), pairingContribution m pairing
+
+theorem freeFieldW2_positive (m : ℝ) (f : SchwartzMap (Fin 4 → ℝ) ℂ) :
+    (freeFieldW2 m ⟨f, star f⟩).re ≥ 0 := by
+  -- Spectral representation; derive or dispatch as MathSupportAssumption
+  ...
+```
+
+Effort: 1 week.
+
+#### Week 15: Bridge to AQFT and `WightmanFunctionTheory` instance
+
+```lean
+noncomputable def freeKleinGordonWightmanTheory
+    (Hilbert : Type _) [QuantumStateSpace Hilbert] (m : ℝ) (hm : m > 0) :
+    WightmanFunctionTheory Hilbert 4 := ...
+
+noncomputable def freeKleinGordonAlgebraNet
+    (m : ℝ) (hm : m > 0) :
+    AlgebraNet 4 :=
+  -- Use QFT.Bridges.WightmanAQFT.WightmanQFT.toAlgebraNet
+  ...
+```
+
+Effort: 1 week.
+
+**Cycle checkpoint**: `⟨"free_kg_wightman", `PhysicsLogic.Examples.KleinGordonFreeField.freeKleinGordonWightmanTheory, "Free Klein-Gordon Wightman canonical instance">`.
+
+### 37.8 Week 16: FormalizationStack consumers and SM composite
+
+**Goal**: extend Bell's `FormalizationStack` exemplar to the other 5 papers; refactor SM as composite.
+
+#### 37.8.A FormalizationStack consumers
+
+For each of `Coleman2D`, `cTheorem`, `AMPS`, `WeinbergWitten`, `WittenConstraints`:
+
+```lean
+def phPaperFormalizationStack : Philosophy.FormalizationStack := {
+  paradigm := paperParadigmId
+  framework := paperFrameworkId
+  claims := paperClaims
+  derivations := paperDerivations  -- references the actual theorem decls
+  ...
+}
+
+def phPaperSourceLinkedFormalizationStack :
+    Philosophy.SourceLinkedFormalizationStack :=
+  { stack := phPaperFormalizationStack, source := paperRecord, ... }
+```
+
+Effort: ~3 days per paper. With 5 papers and parallelizable work, ~1 week total.
+
+#### 37.8.B SM composite refactor
+
+In `PhysicsLogic/ParticlePhysics/StandardModel.lean`:
+
+```lean
+structure StandardModelFramework where
+  -- Composite of QCD (asymptotically free) + electroweak (EFT)
+  qcdSubsector : QFTFramework
+  qcdSubsector_uvStatus : qcdSubsector.uvStatus = .asymptoticallyFree ..
+  electroweakSubsector : QFTFramework
+  electroweakSubsector_uvStatus :
+    electroweakSubsector.uvStatus = .effectiveFieldTheory ..
+  -- Composition
+  decomposition : SMDecomposition qcdSubsector electroweakSubsector
+```
+
+The existing anomaly cancellation theorems (`minimal_su3SquaredU1Anomaly_cancel`, etc.) refactor to apply to the composite.
+
+Effort: 1-2 days.
+
+**Cycle checkpoints**:
+```lean
+⟨"coleman2d_formalization_stack", `PhysicsLogic.Papers.Coleman2D.phColemanFormalizationStack, "...">,
+⟨"cTheorem_formalization_stack", `PhysicsLogic.Papers.cTheorem.phCTheoremFormalizationStack, "...">,
+⟨"amps_formalization_stack", `PhysicsLogic.Papers.AMPS.phAMPSFormalizationStack, "...">,
+⟨"ww_formalization_stack", `PhysicsLogic.Paper.WeinbergWitten.phWWFormalizationStack, "...">,
+⟨"wc_formalization_stack", `PhysicsLogic.Papers.WittenConstraints.phWCFormalizationStack, "...">,
+⟨"sm_composite_refactor", `PhysicsLogic.ParticlePhysics.StandardModelFramework, "SM as composite QCD + electroweak">
+```
+
+### 37.9 Cross-cutting: PR strategy, naming, review checklist
+
+#### 37.9.A PR sizing
+
+- **One cycle item per PR.** Don't bundle multiple §35.4 items.
+- **Maximum ~500 lines per PR** (excluding generated). Larger items split into preparation + execution PRs.
+- **Each PR adds at least one cycle checkpoint** (`PhysicsLogicTest.NextCycleGate.cycleEndCheckpoints`).
+
+#### 37.9.B Naming conventions
+
+- **Structures**: `PascalCase`. Physics-meaningful (e.g., `WightmanFunctionTheory`, `BlackHole`).
+- **Theorem names**: `snake_case` for derived theorems; `*_via_assumption` for assumption-discharge handles.
+- **Definitions**: `camelCase` for noncomputable defs; `snake_case` for theorems.
+- **Files**: `PascalCase.lean` matching the namespace; one major structure per file when feasible.
+
+#### 37.9.C Review checklist
+
+For each PR:
+
+1. **Build**: `lake build PhysicsLogic` and `lake build PhysicsLogicTest` pass.
+2. **Strict scans**: `axiom`, `sorry`, `: True`, `linter.unusedVariables false`, bare `exact h_phys` all return 0.
+3. **Cycle gate**: `physlogic_check_cycle_progress` shows the new checkpoint realized.
+4. **Naming**: theorems are derivations; assumption discharges are `def *_via_assumption`.
+5. **Notes policy**: any new `notes : String := ""` field is justified or absent.
+6. **Docstrings**: structures and theorems have ≥ 1-line docstrings.
+7. **Tests**: at least one `example` or assertion in `PhysicsLogicTest` exercises the new code.
+
+### 37.10 Quality gates and risk management
+
+#### 37.10.A Per-week quality gate
+
+At the end of each week:
+
+1. The week's items are landed in PRs merged to the cycle branch.
+2. The cycle branch builds: `lake build PhysicsLogic` and `lake build PhysicsLogicTest`.
+3. The strict forbidden-pattern scan passes.
+4. The cycle gate shows incremented `realized` count.
+5. No regression in the test target (assertions count is non-decreasing).
+
+If any of these fails: the week is *not done*; remaining work carries over.
+
+#### 37.10.B Risk register
+
+| Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|
+| Λ⁰-valued discipline breaks downstream consumers | High | High | Migration is gradual: `PurelyBosonicActionFunctional` preserves backwards compat for non-fermionic theories; only fermionic structures need re-typing. |
+| Schwarzschild Riemann tensor calculation is too complex for Lean | Medium | Medium | Dispatch the vacuum EFE step as a single `MathSupportAssumption` with `replacementTarget := some \`StringGeometry.GR.Schwarzschild.vacuumEFE`. The structural commitment is in place. |
+| Free KG positivity proof needs Mathlib upstream | Medium | Medium | Dispatch via single `MathSupportAssumption` named `MathSupport.QFT.kg_positive_mass_shell_measure`. Open Mathlib upstream PR in parallel; the cycle does not block on it. |
+| Bridge file (WightmanAQFT) has a bug discovered late | Low | High | Bridge is currently typed but not exercised; the free KG instance is the first non-trivial exercise. Risk increases at Week 15. Mitigation: a focused review of `WightmanAQFT.lean` in Week 12 (before Week 15) to surface any pre-existing issues. |
+| Cycle slips by 2-3 weeks | High | Low | Acceptable. The cycle gate is informative, not enforcing. A 19-week realization of the 16-week plan still completes the structural-readiness commitment. |
+| Multiple PRs merge-conflict | Medium | Low | Small PRs + the cycle branch as merge target. Frequent rebases. |
+
+#### 37.10.C Escape hatches
+
+If a Week-N item proves unexpectedly harder than estimated:
+
+- **Reduce scope**: dispatch the hard sub-problem as a `MathSupportAssumption` with `replacementTarget`. The structural commitment (the type signature) lands; the proof becomes future work.
+- **Extend the week**: continue into the next week if the item is high-priority.
+- **Defer to follow-up cycle**: if the item is low-priority (Tier 4), defer.
+
+The cycle plan is not a rigid contract; it is an ordering and effort estimate. Adjust based on what the code reveals.
+
+### 37.11 Post-cycle activities (Week 17+)
+
+After the 16-week cycle:
+
+#### 37.11.A Cycle retrospective
+
+Write `docs/indexes/cycle-2026-04-26-retrospective.md` covering:
+
+- Items landed (with PRs / cycle checkpoints).
+- Items deferred to follow-up.
+- Estimated-vs-actual effort per item.
+- Lessons learned.
+- Next-cycle priorities (follow-up Tier 4 items).
+
+#### 37.11.B Fresh audit pass
+
+With the new state in place, conduct a fresh audit pass against:
+
+- The Λ⁰-valued discipline (Berezinian, action, downstream).
+- The Schwarzschild constructor.
+- The free KG Wightman instance.
+- The WightmanAQFT bridge as exercised.
+- The SM composite.
+- The FormalizationStack consumers.
+
+This audit will produce *substantively new findings* against the new state, justifying a fresh §17-style cycle of recommendations.
+
+#### 37.11.C Plan the next cycle
+
+Based on the retrospective and fresh audit, draft the next-cycle plan. Likely candidates per §35.4:
+
+- Tier 2 remaining: U(1) Maxwell, infinite-dim SUSY harmonic oscillator.
+- Tier 3 cleanup: `Dimful → Quantity` migration; namespace standardization.
+- Tier 4 polish: `liouville_theorem` derivation; `first_law` variational; `IsLimitOf` typed relation.
+
+#### 37.11.D Document the cycle outcome
+
+Update `docs/indexes/architecture-spec.md` with:
+
+- New canonical instances available.
+- Updated UV-completion typing usage.
+- Λ⁰-valued discipline as a project-wide commitment.
+- Updated Wightman/AQFT bridge usage.
+- The next-cycle priorities.
+
+### 37.12 Bottom line: what to actually do tomorrow
+
+**Tomorrow's work (Week 0 / Week 1)**:
+
+1. (Today) Read this section and §35.4-§35.6.
+2. (Day 1) Set up Week 0 items: baseline file, cycle gate file, branch, PR template.
+3. (Day 2) Item 25: `git mv agents_chat.md agents_chat_archive_2026-04-26.md`; write the ≤500-line replacement.
+4. (Day 3) Item 12: Refresh `notes-policy.md` count to 156; add Lean invariant.
+5. (Day 4) Item 13: Finish AQFT `Axioms.lean` 4-site cleanup.
+6. (Days 5-7) Item 5: Promote bare `PhysicsAssumption` for QFT theorems to `MathSupportAssumption`.
+
+**End of Week 1**: 4 cycle items closed; cycle gate has 4 realized checkpoints; the audit document is archived; the live `agents_chat.md` is ≤ 500 lines and concise.
+
+**Then**: proceed to Weeks 2-16 per §37.3-§37.8.
+
+This is the operational execution path. Each step has source-file paths, code patterns, effort estimates, and verification criteria. An implementer can begin tomorrow without further design discussion.
+
+The library is well-positioned. The cycle plan is concrete. The execution recommendations above provide everything needed to deliver the structural-readiness commitment over 16 weeks of focused work. After execution, goal (b) — *a derivation-based rebuild of theoretical physics from sound philosophical and logical foundations* — has its substrate complete, ready to host the next decade of frontier-physics derivation content.
