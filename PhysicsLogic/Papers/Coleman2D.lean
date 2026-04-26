@@ -225,10 +225,8 @@ def analyticSupport : SupportHeader :=
 
 def noGoldstoneHeader : ClaimHeader :=
   { id :=
-      mkAdhocClaimId
-        "claim.coleman_1973.no_continuous_ssb_2d"
-        "Coleman 2D benchmark claim not yet in the canonical claim-id enumeration."
-        "Papers.Coleman2D"
+      mkCanonicalClaimId
+        PhysicsLogic.Philosophy.CanonicalClaimId.colemanNoContinuousSSB2D
     paper := paperId
     source := theoremLocator
     role := ClaimRole.noGo

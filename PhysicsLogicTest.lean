@@ -8,6 +8,7 @@ import PhysicsLogic.QFT.EFT
 import PhysicsLogic.QFT.FrameworkTaxonomy
 import PhysicsLogic.QFT.Frameworks
 import PhysicsLogic.QFT.GaugeTheory.QCD
+import PhysicsLogic.QFT.CFT.TwoDimensional.CurrentAlgebras
 import PhysicsLogic.QFT.RG.WilsonianEffectiveAction
 import PhysicsLogic.Papers.AMPS
 import PhysicsLogic.Papers.Bell
@@ -292,6 +293,11 @@ example :
     PhysicsLogic.Papers.Coleman2D.Meta.manifest]
 
 example :
+    ((PhysicsLogic.Papers.Coleman2D.Meta.noGoldstoneHeader).id).canonical =
+      some PhysicsLogic.Philosophy.CanonicalClaimId.colemanNoContinuousSSB2D :=
+  rfl
+
+example :
     PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest.maturity =
       PaperMaturity.theoremCarrier :=
   rfl
@@ -307,10 +313,20 @@ example :
     PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest]
 
 example :
+    ((PhysicsLogic.Papers.Zamolodchikov1986.Meta.monotonicityHeader).id).canonical =
+      some PhysicsLogic.Philosophy.CanonicalClaimId.zamolodchikovCFunctionMonotone :=
+  rfl
+
+example :
     PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest.HasTheorem
       `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem := by
   simp [PaperFileManifest.HasTheorem,
     PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest]
+
+example :
+    ((PhysicsLogic.Papers.Zamolodchikov1986.Meta.irreversibilityHeader).id).canonical =
+      some PhysicsLogic.Philosophy.CanonicalClaimId.zamolodchikovRGIrreversibility :=
+  rfl
 
 example :
     _root_.AMPS.Meta.manifest.maturity = PaperMaturity.theoremCarrier :=
@@ -323,6 +339,11 @@ example :
 example :
     _root_.AMPS.Meta.manifest.HasTheorem `AMPS.amps_firewall_paradox := by
   simp [PaperFileManifest.HasTheorem, _root_.AMPS.Meta.manifest]
+
+example :
+    ((_root_.AMPS.Meta.firewallHeader).id).canonical =
+      some PhysicsLogic.Philosophy.CanonicalClaimId.ampsFirewallEntropyContradiction :=
+  rfl
 
 def frontierSmokeSupport : SupportId :=
   mkSupportId "test.frontier.numerical_bound"
@@ -530,6 +551,21 @@ example (data : HeteroticWorldsheetData) :
     SourceClaim :=
   data.localChiralSupersymmetry
 
+example (data : HeteroticWorldsheetData)
+    (h_phys : PhysicsAssumption
+      AssumptionId.stringHeteroticWorldsheetChiralSupersymmetry
+      (HeteroticWorldsheetPackage data)) :
+    HeteroticWorldsheetPackage data :=
+  heterotic_worldsheet_package_via_assumption data h_phys
+
+example (data : PhysicsLogic.QFT.CFT.TwoDimensional.AdS3Sl2BosonicWzwData)
+    (h_phys : PhysicsAssumption
+      AssumptionId.cft2dAds3BosonicWzwLevelRadius
+      (PhysicsLogic.QFT.CFT.TwoDimensional.AdS3Sl2BosonicWzwLevelRadiusRelation data)) :
+    PhysicsLogic.QFT.CFT.TwoDimensional.AdS3Sl2BosonicWzwLevelRadiusRelation data :=
+  PhysicsLogic.QFT.CFT.TwoDimensional.ads3_sl2_bosonic_wzw_level_radius_relation_via_assumption
+    data h_phys
+
 example {d : Nat} (net : AlgebraNet d) (O : Set (SpaceTimePointD d)) :
     CStarAlgebra (net.Algebra O) :=
   inferInstance
@@ -639,15 +675,6 @@ example (state : twoModeFockGrading.State) :
       twoModeFockGrading.parityOperator state = state :=
   twoModeFockGrading.bosonicSector_iff_fixed state
 
-example : WittenIndexDefined trivialWittenIndexData :=
-  trivialWittenIndex_defined
-
-example : WittenIndexBetaIndependent trivialWittenIndexData :=
-  trivialWittenIndex_betaIndependent
-
-example : WittenIndexNonzero trivialWittenIndexData :=
-  trivialWittenIndex_nonzero
-
 example : pairedOddSupercharge.action
     (PhysicsLogic.Examples.SUSYQuantumMechanics.unpairedBosonicZeroMode) = 0 :=
   unpairedBosonicZeroMode_superchargeAnnihilated
@@ -723,13 +750,6 @@ example :
     SUSYQMValidationCapability.computedWittenIndexTrace ∈
       twoModeSUSYQMExampleAudit.missingCapabilities :=
   twoModeSUSYQM_missing_computed_index
-
-example : trivialSUSYQuantumMechanics.algebra.numberOfSupercharges = 1 :=
-  rfl
-
-example :
-    trivialVacuumCriterion.HasVacuum := by
-  refine ⟨0, rfl⟩
 
 example {consts : GRConstants} {M : MassScale} {hM : M > 0}
     (st : SchwarzschildTheory consts M hM) :

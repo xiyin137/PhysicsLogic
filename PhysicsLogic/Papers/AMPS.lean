@@ -257,10 +257,8 @@ def entropySupport : SupportHeader :=
 
 def firewallHeader : ClaimHeader :=
   { id :=
-      mkAdhocClaimId
-        "claim.amps_2012.firewall_entropy_contradiction"
-        "AMPS firewall benchmark claim not yet in the canonical claim-id enumeration."
-        "Papers.AMPS"
+      mkCanonicalClaimId
+        PhysicsLogic.Philosophy.CanonicalClaimId.ampsFirewallEntropyContradiction
     paper := paperId
     source := paradoxLocator
     role := ClaimRole.noGo

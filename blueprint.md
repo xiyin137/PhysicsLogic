@@ -9215,3 +9215,55 @@ Local validation for this delta:
 lake build PhysicsLogic
 lake build PhysicsLogicTest
 ```
+
+## Current Audit Delta: 2026-04-26
+
+The latest implementation pass sharpens the "papers are benchmarks, not the
+architecture" rule and begins the large assumption-discharge naming migration.
+
+New baseline commitments:
+
+1. Main theorem-carrier paper claims should enter the canonical taxonomy once
+   they are mature benchmark anchors.  AMPS, Coleman2D, and cTheorem now do
+   this through `CanonicalClaimId`; ad-hoc claim ids are reserved for genuinely
+   temporary or externally unclassified claims with an explicit rationale.
+2. Source-review limitations must not be encoded as fake pages or prose that
+   looks like a locator.  If a source is an image scan or lacks page-level
+   segmentation, the limitation belongs in typed paper coverage until refined.
+3. Trivial validation examples must not be promoted by smoke tests as if they
+   were substantive physics instances.  The finite paired-spectrum SUSY-QM
+   model is the current positive Witten-index validation; the zero-supercharge
+   examples are regression fixtures only.
+4. Assumption/source pass-throughs should be definitions named
+   `*_via_assumption`, not theorem-shaped exports.  This pattern has now been
+   applied to:
+   - `StringTheory/HeteroticStringTheory.lean`;
+   - `QFT/CFT/TwoDimensional/CurrentAlgebras.lean`;
+   - consuming calls in `StringTheory/AdS3CFTBridge.lean`.
+5. Real derivations should remain theorem-shaped.  The heterotic critical-count
+   consequences and the mixed-flux compositional reconstruction theorems are
+   examples of the intended distinction.
+
+The next implementation cycle should continue from this stricter state:
+
+1. Migrate remaining `exact h_phys.proof` theorem-shaped pass-throughs by
+   domain, preserving theorem names only for real derivations.
+2. Add local checks that prevent new theorem-shaped pass-throughs from entering
+   high-risk benchmark/string/QFT lanes.
+3. Audit non-StringTheory QFT/CFT `Prop` fields.  Keep genuine unresolved
+   propositions as `Prop`; promote source-facing or literature-backed inputs to
+   `SourceClaim` when provenance is part of the semantics.
+4. Continue the notes audit with the same rule: commentary may stay in `notes`,
+   but physics commitments, source status, assumptions, or conjectures need
+   typed fields.
+5. Build FormalizationStack consumers for the theorem-carrier benchmarks using
+   the paradigm-first import spine.
+
+Local validation added in this pass:
+
+```text
+lake build PhysicsLogic.StringTheory.HeteroticStringTheory \
+  PhysicsLogic.QFT.CFT.TwoDimensional.CurrentAlgebras \
+  PhysicsLogic.StringTheory.AdS3CFTBridge
+lake build PhysicsLogicTest
+```

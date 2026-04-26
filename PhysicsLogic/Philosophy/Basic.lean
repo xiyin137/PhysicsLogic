@@ -189,6 +189,10 @@ inductive CanonicalClaimId where
   | witten1982IndexDefinition
   | witten1982IndexBetaIndependence
   | witten1982NonzeroIndexObstructsSUSYBreaking
+  | ampsFirewallEntropyContradiction
+  | colemanNoContinuousSSB2D
+  | zamolodchikovCFunctionMonotone
+  | zamolodchikovRGIrreversibility
   | weinbergWittenNoCurrentChargeSpinGtHalf
   | weinbergWittenSpinOneNoCurrentCharge
   | weinbergWittenNoLocalStressTensorSpinGtOne
@@ -245,6 +249,14 @@ def CanonicalClaimId.value : CanonicalClaimId -> String
       "claim.witten1982.index_beta_independence"
   | .witten1982NonzeroIndexObstructsSUSYBreaking =>
       "claim.witten1982.nonzero_index_obstructs_susy_breaking"
+  | .ampsFirewallEntropyContradiction =>
+      "claim.amps_2012.firewall_entropy_contradiction"
+  | .colemanNoContinuousSSB2D =>
+      "claim.coleman_1973.no_continuous_ssb_2d"
+  | .zamolodchikovCFunctionMonotone =>
+      "claim.zamolodchikov_1986.c_function_monotone"
+  | .zamolodchikovRGIrreversibility =>
+      "claim.zamolodchikov_1986.rg_irreversibility"
   | .weinbergWittenNoCurrentChargeSpinGtHalf =>
       "claim.weinberg_witten.no_current_charge_spin_gt_half"
   | .weinbergWittenSpinOneNoCurrentCharge =>

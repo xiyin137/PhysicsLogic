@@ -8569,3 +8569,84 @@ lake build PhysicsLogicTest
 
 Both local builds pass.  The broad build still replays the known older
 CFT/lattice unused-variable warnings; no CI was used.
+
+---
+
+## 33. Codex Follow-up: Canonical Claim IDs And Representative Discharge Rename
+
+This follow-up continues the definition-by-definition audit discipline from
+§30-§32 and addresses several concrete drift points found by grep and local
+build inspection.
+
+### 33.1 Resolved in Lean
+
+- **Theorem-carrier benchmark claim IDs**:
+  `Papers.AMPS`, `Papers.Coleman2D`, and `Papers.cTheorem` no longer use
+  `mkAdhocClaimId` for their main theorem-carrier claims.  The AMPS firewall
+  entropy contradiction, Coleman's no-continuous-SSB theorem in two dimensions,
+  Zamolodchikov c-function monotonicity, and Zamolodchikov RG irreversibility
+  now have canonical `CanonicalClaimId` constructors and smoke tests in
+  `PhysicsLogicTest.lean`.
+- **WittenConstraints source-locator hygiene**:
+  the image-scan locator is no longer encoded as a fake page named
+  `manual-review-needed`, and stale page-review prose was removed from notes.
+  The remaining limitation is represented through typed paper coverage rather
+  than pretending that a page-level citation exists.
+- **Trivial SUSY-QM smoke-test demotion**:
+  `PhysicsLogicTest.lean` no longer treats the zero-supercharge/trivial
+  Witten-index examples as positive semantic validation.  The paired-spectrum
+  finite model remains the tested validation surface.
+- **Representative assumption-discharge migration**:
+  `StringTheory/HeteroticStringTheory.lean` and
+  `QFT/CFT/TwoDimensional/CurrentAlgebras.lean` now expose source/assumption
+  pass-throughs as `def *_via_assumption`, not theorem-shaped exports.  Real
+  derived results in those files, such as critical heterotic count consequences
+  and mixed-flux compositional reconstructions, remain `theorem`s.
+- **Bridge call-site update**:
+  `StringTheory/AdS3CFTBridge.lean` now calls the QFT-side
+  `*_via_assumption` definitions.  The bridge still expresses the same
+  string/QFT alignment; it no longer depends on theorem-shaped assumed inputs.
+
+### 33.2 Audit scans
+
+Clean targeted scans after this pass:
+
+- no remaining paper benchmark `mkAdhocClaimId` / `mkClaimId "claim.*"` sites
+  under `PhysicsLogic/Papers` or `PhysicsLogic/Examples`;
+- no fake `manual-review-needed` / `page-level source review` markers in Lean
+  notes;
+- no `sorry`, `axiom`, `Classical.choose`, `Bool` claim fields,
+  `fun _ => True`, `:= True`, blanket unused-variable linter masks, or
+  anonymous StringTheory `field : Prop` source flags in the audited scan set;
+- no `theorem .*via_assumption` or `exact h_phys.proof` sites remain in the two
+  representative files migrated in this pass.
+
+### 33.3 Still open
+
+- The repo-wide assumption-discharge rename remains the largest naming-precision
+  migration.  This pass proves the pattern on Heterotic string theory and one
+  2D CFT/current-algebra bridge, but many other files still have
+  `exact h_phys.proof` theorem-shaped pass-throughs.
+- `notes : String` fields still need the per-site semantic audit described in
+  §30.  Notes that carry physics commitments should be migrated to typed
+  support, source, claim, conjecture, or framework fields.
+- Some non-StringTheory QFT/CFT records intentionally keep unresolved physics
+  statements as `Prop` fields.  That is consistent with the modeling rule
+  "unresolved physics statements are `Prop`, not `Bool`", but source-facing
+  claims should still be promoted to `SourceClaim` when provenance becomes
+  load-bearing.
+- FormalizationStack consumers beyond Bell remain open and must begin from the
+  philosophy/paradigm layer before technical framework and paper-specific
+  claims.
+
+### 33.4 Local verification
+
+```text
+lake build PhysicsLogic.StringTheory.HeteroticStringTheory \
+  PhysicsLogic.QFT.CFT.TwoDimensional.CurrentAlgebras \
+  PhysicsLogic.StringTheory.AdS3CFTBridge
+lake build PhysicsLogicTest
+```
+
+The builds pass locally.  The broad test target still replays known older
+CFT/lattice unused-variable warnings; no CI was used.

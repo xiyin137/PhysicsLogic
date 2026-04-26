@@ -44,8 +44,8 @@ def paper : PaperRecord :=
       "Introduces and uses the supersymmetric index to constrain supersymmetry breaking." }
 
 def sourceScanNote : SourceLocator :=
-  sourcePage paperId SourceRelation.formalizerInterpretation
-    "manual-review-needed"
+  sourceSection paperId SourceRelation.formalizerInterpretation
+    "source-locator refinement"
     "The cached 1982 source is an image-based PDF scan; locators must be refined by manual review."
 
 def indexDefinitionLocator : SourceLocator :=
@@ -70,7 +70,7 @@ def indexDefinitionSupport : SupportHeader :=
     source := some indexDefinitionLocator
     frameworks := [PhysicsLogic.PaperLogic.Catalog.Frameworks.susy_quantum_mechanics]
     summary := "The Witten index is represented by a supersymmetric trace with fermion parity."
-    notes := "Needs page-level source review against the 1982 scan." }
+    notes := "" }
 
 def betaIndependenceSupport : SupportHeader :=
   { id := mkSupportId "support.witten1982.beta_independence"
@@ -734,7 +734,7 @@ def dependencyGraph : DependencyGraph :=
         { source := DependencyEndpoint.bridge regulatorBridgeHeader.id
           target := DependencyEndpoint.support regulatorToSYMSupport.id
           kind := DependencyKind.assumes } ]
-    notes := "Initial Witten 1982 graph at representation-test maturity; page-level source review remains open." }
+    notes := "" }
 
 def coverage : PaperCoverage :=
   { paper := paperId

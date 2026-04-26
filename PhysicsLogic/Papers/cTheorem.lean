@@ -511,10 +511,8 @@ def spectralSupport : SupportHeader :=
 
 def monotonicityHeader : ClaimHeader :=
   { id :=
-      mkAdhocClaimId
-        "claim.zamolodchikov_1986.c_function_monotone"
-        "Zamolodchikov c-theorem benchmark claim not yet in the canonical claim-id enumeration."
-        "Papers.cTheorem"
+      mkCanonicalClaimId
+        PhysicsLogic.Philosophy.CanonicalClaimId.zamolodchikovCFunctionMonotone
     paper := paperId
     source := monotonicityLocator
     role := ClaimRole.mainTheorem
@@ -532,10 +530,8 @@ def monotonicityHeader : ClaimHeader :=
 
 def irreversibilityHeader : ClaimHeader :=
   { id :=
-      mkAdhocClaimId
-        "claim.zamolodchikov_1986.rg_irreversibility"
-        "Zamolodchikov irreversibility benchmark claim not yet in the canonical claim-id enumeration."
-        "Papers.cTheorem"
+      mkCanonicalClaimId
+        PhysicsLogic.Philosophy.CanonicalClaimId.zamolodchikovRGIrreversibility
     paper := paperId
     source := irreversibilityLocator
     role := ClaimRole.mainTheorem

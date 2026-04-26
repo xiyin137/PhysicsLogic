@@ -524,3 +524,45 @@ Local validation:
 lake build PhysicsLogic
 lake build PhysicsLogicTest
 ```
+
+## Canonical-Claim And Discharge-Rename Follow-Up: 2026-04-26
+
+The latest audit pass resolved another set of concrete issues from the Claude
+agent report and the repo-wide placeholder scans:
+
+- AMPS, Coleman2D, and cTheorem theorem-carrier benchmark claims now use
+  canonical `CanonicalClaimId` constructors instead of audited ad-hoc ids.
+  `PhysicsLogicTest.lean` checks the canonical claim ids for the AMPS firewall
+  claim, Coleman's two-dimensional no-SSB theorem, and both Zamolodchikov
+  c-theorem claims.
+- `Papers/WittenConstraints.lean` no longer encodes source-review debt as a
+  fake `manual-review-needed` page or stale page-review note.  Remaining
+  source limitations stay in typed coverage.
+- `PhysicsLogicTest.lean` no longer counts the zero-supercharge/trivial
+  Witten-index examples as positive validation; the paired-spectrum finite
+  SUSY-QM model remains the smoke-tested validation example.
+- `StringTheory/HeteroticStringTheory.lean` and
+  `QFT/CFT/TwoDimensional/CurrentAlgebras.lean` migrated assumption/source
+  pass-through exports to `def *_via_assumption`.  Derived results in those
+  files remain theorem-shaped.
+- `StringTheory/AdS3CFTBridge.lean` was updated to consume the QFT-side
+  `*_via_assumption` definitions, preserving the bridge while making the
+  assumed inputs explicit.
+
+Representative local validation:
+
+```text
+lake build PhysicsLogic.StringTheory.HeteroticStringTheory \
+  PhysicsLogic.QFT.CFT.TwoDimensional.CurrentAlgebras \
+  PhysicsLogic.StringTheory.AdS3CFTBridge
+lake build PhysicsLogicTest
+```
+
+Remaining debt:
+
+- complete the repo-wide `exact h_phys.proof` theorem-shaped pass-through
+  migration;
+- continue the per-site `notes : String` semantic audit;
+- migrate source-facing QFT/CFT `Prop` fields to `SourceClaim` where provenance
+  becomes part of the logical interface;
+- build substantive FormalizationStack consumers beyond Bell.

@@ -171,7 +171,7 @@ theorem ads3_bosonic_wzw_bridge_package
   have h_string_pkg : AdS3BosonicWZWLevelRadiusRelation data.stringData :=
     ads3_bosonic_wzw_level_radius_relation data.stringData h_string
   have h_qft_pkg : PhysicsLogic.QFT.CFT.TwoDimensional.AdS3Sl2BosonicWzwLevelRadiusRelation data.qftData :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_sl2_bosonic_wzw_level_radius_relation data.qftData h_qft
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_sl2_bosonic_wzw_level_radius_relation_via_assumption data.qftData h_qft
   exact ⟨h_string_pkg, h_qft_pkg, h_level, h_radius, h_alpha⟩
 
 /-- Cross-lane data for AdS3 spectral-flow and mass-shell matching. -/
@@ -246,10 +246,10 @@ theorem ads3_spectral_mass_shell_bridge_package
     ads3_bosonic_mass_shell_package data.stringMassShell h_string_mass
   have h_qft_spectral_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3Sl2SpectralFlowAutomorphism data.qftSpectral :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_sl2_spectral_flow_automorphism data.qftSpectral h_qft_spectral
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_sl2_spectral_flow_automorphism_via_assumption data.qftSpectral h_qft_spectral
   have h_qft_mass_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3Sl2MassShellEnergyRelation data.qftMassShell :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_sl2_mass_shell_energy_relation data.qftMassShell h_qft_mass
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_sl2_mass_shell_energy_relation_via_assumption data.qftMassShell h_qft_mass
   exact ⟨h_string_spectral_pkg, h_string_mass_pkg, h_qft_spectral_pkg, h_qft_mass_pkg,
     h_k_spectral, h_k_mass, h_w_spectral, h_w_mass, h_j0⟩
 
@@ -281,11 +281,11 @@ theorem ads3_spectral_mass_shell_operator_bridge_package
     ads3_bosonic_mass_shell_package data.stringMassShell h_string_mass
   have h_qft_spectral_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3Sl2SpectralFlowOperatorAutomorphism data.qftSpectral :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_sl2_spectral_flow_operator_automorphism
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_sl2_spectral_flow_operator_automorphism_via_assumption
       data.qftSpectral h_qft_spectral
   have h_qft_mass_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3Sl2MassShellEnergyRelation data.qftMassShell :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_sl2_mass_shell_energy_relation data.qftMassShell h_qft_mass
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_sl2_mass_shell_energy_relation_via_assumption data.qftMassShell h_qft_mass
   exact ⟨h_string_spectral_pkg, h_string_mass_pkg, h_qft_spectral_pkg, h_qft_mass_pkg,
     h_k_spectral, h_k_mass, h_w_spectral, h_w_mass, h_j0⟩
 
@@ -323,7 +323,7 @@ theorem ads3_nsns_worldsheet_bridge_package
     ads3_nsns_superstring_background_package data.stringData h_string
   have h_qft_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3NsnsWorldsheetMatterScftPackage data.qftData :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_nsns_worldsheet_matter_scft_package data.qftData h_qft
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_nsns_worldsheet_matter_scft_package_via_assumption data.qftData h_qft
   exact ⟨h_string_pkg, h_qft_pkg, h_level, h_radius, h_alpha, h_c⟩
 
 /-- Cross-lane data for `(NS,NS)` AdS3 worldsheet affine-shift and spin-field/GSO constraints. -/
@@ -370,13 +370,13 @@ theorem ads3_nsns_gso_bridge_package
     ads3_nsns_superstring_background_package data.stringData h_string
   have h_qft_matter_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3NsnsWorldsheetMatterScftPackage data.qftMatterData :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_nsns_worldsheet_matter_scft_package data.qftMatterData h_qft_matter
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_nsns_worldsheet_matter_scft_package_via_assumption data.qftMatterData h_qft_matter
   have h_qft_affine_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3NsnsAffineLevelShiftPackage data.qftAffineData :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_nsns_affine_level_shift_package data.qftAffineData h_qft_affine
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_nsns_affine_level_shift_package_via_assumption data.qftAffineData h_qft_affine
   have h_qft_gso_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3NsnsSpinFieldGsoConstraintPackage data.qftGsoData :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_nsns_spin_field_gso_constraint_package data.qftGsoData h_qft_gso
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_nsns_spin_field_gso_constraint_package_via_assumption data.qftGsoData h_qft_gso
   have h_qft_gso_pkg_full :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3NsnsSpinFieldGsoConstraintPackage data.qftGsoData := h_qft_gso_pkg
   rcases h_qft_gso_pkg with ⟨_, _, _, _, _, _, _, h_susy_count⟩
@@ -465,11 +465,11 @@ theorem ads3_nsns_mass_shell_bridge_package
     ads3_nsns_superstring_mass_shell_package data.stringMassShell h_string_mass
   have h_qft_spectral_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3NsnsSl2SpectralFlowAutomorphism data.qftSpectral :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_nsns_sl2_spectral_flow_automorphism
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_nsns_sl2_spectral_flow_automorphism_via_assumption
       data.qftSpectral h_qft_spectral
   have h_qft_mass_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3NsnsSuperstringMassShellBpsPackage data.qftMassShell :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_nsns_superstring_mass_shell_bps_package
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_nsns_superstring_mass_shell_bps_package_via_assumption
       data.qftMassShell h_qft_mass
   exact ⟨h_string_mass_pkg, h_qft_spectral_pkg, h_qft_mass_pkg, h_k_mass, h_k_spectral,
     h_w_mass, h_w_spectral, h_j, h_m, h_n, h_nsu, h_hint, h_jprime, h_j0⟩
@@ -504,11 +504,11 @@ theorem ads3_nsns_mass_shell_operator_bridge_package
     ads3_nsns_superstring_mass_shell_package data.stringMassShell h_string_mass
   have h_qft_spectral_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3NsnsSl2SpectralFlowOperatorAutomorphism data.qftSpectral :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_nsns_sl2_spectral_flow_operator_automorphism
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_nsns_sl2_spectral_flow_operator_automorphism_via_assumption
       data.qftSpectral h_qft_spectral
   have h_qft_mass_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3NsnsSuperstringMassShellBpsPackage data.qftMassShell :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_nsns_superstring_mass_shell_bps_package
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_nsns_superstring_mass_shell_bps_package_via_assumption
       data.qftMassShell h_qft_mass
   exact ⟨h_string_mass_pkg, h_qft_spectral_pkg, h_qft_mass_pkg, h_k_mass, h_k_spectral,
     h_w_mass, h_w_spectral, h_j, h_m, h_n, h_nsu, h_hint, h_jprime, h_j0⟩
@@ -572,11 +572,11 @@ theorem ads3_mixed_flux_bridge_package
     ads3_mixed_flux_pulsating_package data.stringPulsating h_string_pulsating
   have h_qft_flux_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3MixedFluxWorldsheetDeformationPackage data.qftFlux :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_worldsheet_deformation_package
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_worldsheet_deformation_package_via_assumption
       data.qftFlux h_qft_flux
   have h_qft_pulsating_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3MixedFluxPulsatingSpectrumPackage data.qftPulsating :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_pulsating_spectrum_package
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_pulsating_spectrum_package_via_assumption
       data.qftPulsating h_qft_pulsating
   exact ⟨h_string_flux_pkg, h_string_pulsating_pkg, h_qft_flux_pkg, h_qft_pulsating_pkg,
     h_g, h_alpha, h_k5, h_q5, h_r, h_mu_flux, h_n, h_k, h_mu_pulsating, h_delta⟩
@@ -621,7 +621,7 @@ theorem ads3_mixed_flux_mu_k_definition_bridge_package
   have h_qft_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3MixedFluxMuKDefinitionCftPackage
         data.qftMuK :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_mu_k_definition_cft_package
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_mu_k_definition_cft_package_via_assumption
       data.qftMuK h_qft
   exact ⟨h_string_pkg, h_qft_pkg, h_g, h_q5, h_k5, h_mu, h_k⟩
 
@@ -677,7 +677,7 @@ theorem ads3_mixed_flux_pulsating_turning_point_bridge_package
   have h_qft_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3MixedFluxPulsatingTurningPointCftPackage
         data.qftTurningPoint :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_pulsating_turning_point_cft_package
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_pulsating_turning_point_cft_package_via_assumption
       data.qftTurningPoint h_qft
   exact ⟨h_string_pkg, h_qft_pkg, h_alpha, h_r2, h_k5, h_r0, h_delta, h_rdot, h_turning⟩
 
@@ -730,7 +730,7 @@ theorem ads3_mixed_flux_pulsating_integral_quantization_bridge_package
   have h_qft_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3MixedFluxPulsatingIntegralQuantizationCftPackage
         data.qftIntegral :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_pulsating_integral_quantization_cft_package
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_pulsating_integral_quantization_cft_package_via_assumption
       data.qftIntegral h_qft
   exact ⟨h_string_pkg, h_qft_pkg, h_alpha, h_r2, h_n, h_r0, h_period, h_period_two_pi, h_integral⟩
 
@@ -801,7 +801,7 @@ theorem ads3_mixed_flux_pulsating_bohr_sommerfeld_bridge_package
   have h_qft_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3MixedFluxPulsatingBohrSommerfeldCftPackage
         data.qftBohr :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_pulsating_bohr_sommerfeld_cft_package
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_pulsating_bohr_sommerfeld_cft_package_via_assumption
       data.qftBohr h_qft
   have h_string_bohr_pkg : AdS3MixedFluxPulsatingBohrSommerfeldPackage data.stringBohr :=
     h_string_pkg
@@ -923,7 +923,7 @@ theorem ads3_mixed_flux_pulsating_threshold_bridge_package
   have h_qft_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3MixedFluxPulsatingThresholdCftPackage
         data.qftThreshold :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_pulsating_threshold_cft_package
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_pulsating_threshold_cft_package_via_assumption
       data.qftThreshold h_qft
   exact ⟨h_string_pkg, h_qft_pkg, h_n, h_k, h_npole, h_den, h_energy, h_threshold⟩
 
@@ -980,7 +980,7 @@ theorem ads3_mixed_flux_long_string_transition_bridge_package
   have h_qft_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3MixedFluxWorldsheetDeformationPackage
         data.qftFlux :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_worldsheet_deformation_package
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_worldsheet_deformation_package_via_assumption
       data.qftFlux h_qft
   exact ⟨h_string_pkg, h_qft_pkg, h_k5, h_mu, h_cont, h_disc, h_sharp, h_boundary,
     h_threshold⟩
@@ -1049,12 +1049,12 @@ theorem ads3_mixed_flux_sft_mass_shift_bridge_package
     ads3_mixed_flux_mass_shift_from_four_point_package data.stringMassShift h_string_mass
   have h_qft_sft_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3MixedFluxSftRrDeformationCftPackage data.qftSft :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_sft_rr_deformation_cft_package
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_sft_rr_deformation_cft_package_via_assumption
       data.qftSft h_qft_sft
   have h_qft_mass_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3MixedFluxMassShiftFromFourPointCftPackage
         data.qftMassShift :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_mass_shift_from_four_point_cft_package
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_mass_shift_from_four_point_cft_package_via_assumption
       data.qftMassShift h_qft_mass
   exact ⟨h_string_sft_pkg, h_string_mass_pkg, h_qft_sft_pkg, h_qft_mass_pkg,
     h_mu_sft, h_k_sft, h_coeff, h_mu_mass, h_alpha, h_delta_mu, h_delta_zero, h_dm2, h_a04⟩
@@ -1153,7 +1153,7 @@ theorem ads3_mixed_flux_finite_k_wzw_reduction_bridge_package
   have h_qft_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3MixedFluxFiniteKWzwFourPointReductionCftPackage
         data.qftReduction :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_finite_k_wzw_four_point_reduction_cft_package
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_finite_k_wzw_four_point_reduction_cft_package_via_assumption
       data.qftReduction h_qft
   exact ⟨h_string_pkg, h_qft_pkg, h_k, h_mu, h_sl, h_su, h_largek⟩
 
@@ -1205,7 +1205,7 @@ theorem ads3_mixed_flux_wzw_ope_constant_bridge_package
   have h_qft_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3MixedFluxWzwOpeStructureConstantCftPackage
         data.qftOpe :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_wzw_ope_structure_constant_cft_package
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_wzw_ope_structure_constant_cft_package_via_assumption
       data.qftOpe h_qft
   exact ⟨h_string_pkg, h_qft_pkg, h_k, h_c_su, h_c_sl, h_su_id, h_sl_id, h_asym_su, h_asym_sl⟩
 
@@ -1266,7 +1266,7 @@ theorem ads3_mixed_flux_rr_two_string_bracket_bridge_package
   have h_qft_pkg :
       PhysicsLogic.QFT.CFT.TwoDimensional.AdS3MixedFluxRrTwoStringBracketCftPackage
         data.qftBracket :=
-    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_rr_two_string_bracket_cft_package
+    PhysicsLogic.QFT.CFT.TwoDimensional.ads3_mixed_flux_rr_two_string_bracket_cft_package_via_assumption
       data.qftBracket h_qft
   exact ⟨h_string_pkg, h_qft_pkg, h_k, h_mu, h_z0, h_n1, h_coeff, h_c_sl, h_c_su,
     h_pow_sl, h_pow_su, h_sign_sl, h_sign_su, h_proj⟩

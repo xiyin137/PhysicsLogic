@@ -84,14 +84,15 @@ theorem HeteroticWorldsheetData.left_moving_fermion_count_nat_eq_thirty_two
     (data : HeteroticWorldsheetData) : data.leftMovingFermionCount = 32 := by
   exact Nat.cast_injective (by simpa using data.left_moving_fermion_count_eq_thirty_two)
 
-/-- Assumed heterotic worldsheet/chiral-supersymmetry package from Section 11.1. -/
-theorem heterotic_worldsheet_package
+/-- Assumption-discharge definition for the heterotic worldsheet/chiral-supersymmetry
+package from Section 11.1. -/
+def heterotic_worldsheet_package_via_assumption
     (data : HeteroticWorldsheetData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringHeteroticWorldsheetChiralSupersymmetry
       (HeteroticWorldsheetPackage data)) :
-    HeteroticWorldsheetPackage data := by
-  exact h_phys.proof
+    HeteroticWorldsheetPackage data :=
+  h_phys.proof
 
 /-- Worldsheet package consequences: the critical heterotic field-content counts
 follow from left/right central-charge cancellation bookkeeping. -/
@@ -129,14 +130,15 @@ def HeteroticLambdaGsoPackage (data : HeteroticLambdaGsoData) : Prop :=
   data.narainGamma8PlusGamma8Realization ∧
   data.modularInvariantProjection
 
-/-- Assumed heterotic `λ`-sector GSO/current-algebra package from Section 11.1. -/
-theorem heterotic_lambda_gso_package
+/-- Assumption-discharge definition for the heterotic `λ`-sector
+GSO/current-algebra package from Section 11.1. -/
+def heterotic_lambda_gso_package_via_assumption
     (data : HeteroticLambdaGsoData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringHeteroticLambdaGsoCurrentAlgebras
       (HeteroticLambdaGsoPackage data)) :
-    HeteroticLambdaGsoPackage data := by
-  exact h_phys.proof
+    HeteroticLambdaGsoPackage data :=
+  h_phys.proof
 
 /-- Physical-state and spectrum data for the heterotic BRST construction. -/
 structure HeteroticSpectrumData where
@@ -164,14 +166,15 @@ def HeteroticSpectrumPackage (data : HeteroticSpectrumData) : Prop :=
   data.masslessNOneSupergravityMultipletPresent ∧
   data.masslessGaugeMultipletPresent
 
-/-- Assumed heterotic physical-spectrum package from Section 11.1. -/
-theorem heterotic_spectrum_package
+/-- Assumption-discharge definition for the heterotic physical-spectrum package
+from Section 11.1. -/
+def heterotic_spectrum_package_via_assumption
     (data : HeteroticSpectrumData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringHeteroticPhysicalSpectrumCohomology
       (HeteroticSpectrumPackage data)) :
-    HeteroticSpectrumPackage data := by
-  exact h_phys.proof
+    HeteroticSpectrumPackage data :=
+  h_phys.proof
 
 /-- Perturbative heterotic amplitude prescription data. -/
 structure HeteroticAmplitudePrescriptionData where
@@ -198,14 +201,15 @@ def HeteroticAmplitudePrescriptionPackage
   data.spuriousSingularitiesControlled ∧
   data.amplitude = data.normalizationPrefactor * data.contourIntegral
 
-/-- Assumed perturbative heterotic amplitude prescription from Section 11.2. -/
-theorem heterotic_amplitude_prescription_package
+/-- Assumption-discharge definition for the perturbative heterotic amplitude
+prescription from Section 11.2. -/
+def heterotic_amplitude_prescription_package_via_assumption
     (data : HeteroticAmplitudePrescriptionData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringHeteroticPerturbativeAmplitudePrescription
       (HeteroticAmplitudePrescriptionPackage data)) :
-    HeteroticAmplitudePrescriptionPackage data := by
-  exact h_phys.proof
+    HeteroticAmplitudePrescriptionPackage data :=
+  h_phys.proof
 
 /-- Tree-level coupling data in the 10D heterotic effective description. -/
 structure HeteroticTreeEffectiveCouplingData where
@@ -234,14 +238,15 @@ def HeteroticTreeEffectiveCouplingPackage
   data.gaugeThreePointMatchesYangMillsWithoutFcube ∧
   data.lowEnergyCompletionIsTenDimensionalNOneSupergravity
 
-/-- Assumed heterotic tree-level effective-coupling package from Section 11.2. -/
-theorem heterotic_tree_effective_coupling_package
+/-- Assumption-discharge definition for the heterotic tree-level
+effective-coupling package from Section 11.2. -/
+def heterotic_tree_effective_coupling_package_via_assumption
     (data : HeteroticTreeEffectiveCouplingData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringHeteroticTreeLevelEffectiveCouplings
       (HeteroticTreeEffectiveCouplingPackage data)) :
-    HeteroticTreeEffectiveCouplingPackage data := by
-  exact h_phys.proof
+    HeteroticTreeEffectiveCouplingPackage data :=
+  h_phys.proof
 
 /-- Green-Schwarz anomaly-cancellation data in heterotic perturbation theory. -/
 structure HeteroticGreenSchwarzData where
@@ -260,14 +265,15 @@ def HeteroticGreenSchwarzPackage (data : HeteroticGreenSchwarzData) : Prop :=
   data.oneLoopBfFourExtractionConsistent ∧
   data.anomalyCancellationByBFieldVariation
 
-/-- Assumed heterotic Green-Schwarz anomaly-coupling package from Section 11.2. -/
-theorem heterotic_green_schwarz_package
+/-- Assumption-discharge definition for the heterotic Green-Schwarz
+anomaly-coupling package from Section 11.2. -/
+def heterotic_green_schwarz_package_via_assumption
     (data : HeteroticGreenSchwarzData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringHeteroticGreenSchwarzAnomalyCoupling
       (HeteroticGreenSchwarzPackage data)) :
-    HeteroticGreenSchwarzPackage data := by
-  exact h_phys.proof
+    HeteroticGreenSchwarzPackage data :=
+  h_phys.proof
 
 /-- Data for non-BPS `SO(32)` spinor-state mass renormalization. -/
 structure HeteroticNonBpsSpinorMassRenormalizationData where
@@ -295,14 +301,15 @@ def HeteroticNonBpsSpinorMassRenormalizationPackage
   data.offShellOnePiFrameworkRequired ∧
   data.torusTwoPointAmplitudeControlsShift
 
-/-- Assumed heterotic non-BPS spinor mass-renormalization package from Section 11.3. -/
-theorem heterotic_non_bps_spinor_mass_renormalization_package
+/-- Assumption-discharge definition for the heterotic non-BPS spinor
+mass-renormalization package from Section 11.3. -/
+def heterotic_non_bps_spinor_mass_renormalization_package_via_assumption
     (data : HeteroticNonBpsSpinorMassRenormalizationData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringHeteroticNonBpsSpinorMassRenormalization
       (HeteroticNonBpsSpinorMassRenormalizationPackage data)) :
-    HeteroticNonBpsSpinorMassRenormalizationPackage data := by
-  exact h_phys.proof
+    HeteroticNonBpsSpinorMassRenormalizationPackage data :=
+  h_phys.proof
 
 /-- Background-field `(0,1)` sigma-model data for heterotic strings. -/
 structure HeteroticBackgroundNlsmData where
@@ -335,14 +342,15 @@ def HeteroticBackgroundNlsmPackage (data : HeteroticBackgroundNlsmData) : Prop :
   data.oneLoopGaugeBetaIsCovariantDivergence ∧
   data.twoLoopMetricBetaIncludesRiemannSqAndFSq
 
-/-- Assumed heterotic background `(0,1)` sigma-model package from Section 11.4. -/
-theorem heterotic_background_nlsm_package
+/-- Assumption-discharge definition for the heterotic background `(0,1)`
+sigma-model package from Section 11.4. -/
+def heterotic_background_nlsm_package_via_assumption
     (data : HeteroticBackgroundNlsmData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringHeteroticBackgroundNlsmGaugeLorentzAnomaly
       (HeteroticBackgroundNlsmPackage data)) :
-    HeteroticBackgroundNlsmPackage data := by
-  exact h_phys.proof
+    HeteroticBackgroundNlsmPackage data :=
+  h_phys.proof
 
 /-- Calabi-Yau compactification with gauge-bundle data in heterotic strings. -/
 structure HeteroticCalabiYauGaugeBundleData where
@@ -368,14 +376,15 @@ def HeteroticCalabiYauGaugeBundlePackage
   data.preservesFourDimensionalNOneSupersymmetry ∧
   data.unbrokenGaugeGroupSO26TimesU1OrE6TimesE8
 
-/-- Assumed heterotic Calabi-Yau standard-embedding package from Section 11.5. -/
-theorem heterotic_calabi_yau_gauge_bundle_package
+/-- Assumption-discharge definition for the heterotic Calabi-Yau
+standard-embedding package from Section 11.5. -/
+def heterotic_calabi_yau_gauge_bundle_package_via_assumption
     (data : HeteroticCalabiYauGaugeBundleData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringHeteroticCalabiYauStandardEmbedding
       (HeteroticCalabiYauGaugeBundlePackage data)) :
-    HeteroticCalabiYauGaugeBundlePackage data := by
-  exact h_phys.proof
+    HeteroticCalabiYauGaugeBundlePackage data :=
+  h_phys.proof
 
 /-- Strominger-system data for heterotic supersymmetric backgrounds. -/
 structure HeteroticStromingerSystemData where
@@ -403,14 +412,15 @@ def HeteroticStromingerSystemPackage
   data.torsionalConnectionHasSU3Holonomy ∧
   data.expMinusTwoPhiOmegaClosedAndHolomorphic
 
-/-- Assumed heterotic Strominger-system package from Section 11.5. -/
-theorem heterotic_strominger_system_package
+/-- Assumption-discharge definition for the heterotic Strominger-system package
+from Section 11.5. -/
+def heterotic_strominger_system_package_via_assumption
     (data : HeteroticStromingerSystemData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringHeteroticStromingerSystem
       (HeteroticStromingerSystemPackage data)) :
-    HeteroticStromingerSystemPackage data := by
-  exact h_phys.proof
+    HeteroticStromingerSystemPackage data :=
+  h_phys.proof
 
 /-- 4D effective-theory/FI-potential data in quantum-corrected heterotic vacua. -/
 structure HeteroticFourDEffectiveTheoryData where
@@ -440,14 +450,15 @@ def HeteroticFourDEffectiveTheoryPackage
   data.axionShiftCancelsUOneAnomaly ∧
   data.dilatonInChiralMultiplet
 
-/-- Assumed heterotic 4D effective/FI package from Section 11.6.1. -/
-theorem heterotic_four_d_effective_theory_package
+/-- Assumption-discharge definition for the heterotic 4D effective/FI package
+from Section 11.6.1. -/
+def heterotic_four_d_effective_theory_package_via_assumption
     (data : HeteroticFourDEffectiveTheoryData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringHeteroticFourDEffectiveFiPotential
       (HeteroticFourDEffectiveTheoryPackage data)) :
-    HeteroticFourDEffectiveTheoryPackage data := by
-  exact h_phys.proof
+    HeteroticFourDEffectiveTheoryPackage data :=
+  h_phys.proof
 
 /-- One-loop Fayet-Iliopoulos mass-term data for charged heterotic scalars. -/
 structure HeteroticOneLoopFiMassTermData where
@@ -475,14 +486,15 @@ def HeteroticOneLoopFiMassTermPackage
   data.oddSpinStructureContributionVanishes ∧
   data.ramondIndexTraceDeterminesIntegral
 
-/-- Assumed heterotic one-loop FI mass package from Section 11.6.2. -/
-theorem heterotic_one_loop_fi_mass_term_package
+/-- Assumption-discharge definition for the heterotic one-loop FI mass package
+from Section 11.6.2. -/
+def heterotic_one_loop_fi_mass_term_package_via_assumption
     (data : HeteroticOneLoopFiMassTermData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringHeteroticOneLoopFiMassTerm
       (HeteroticOneLoopFiMassTermPackage data)) :
-    HeteroticOneLoopFiMassTermPackage data := by
-  exact h_phys.proof
+    HeteroticOneLoopFiMassTermPackage data :=
+  h_phys.proof
 
 /-- Two-loop vacuum-energy data in the quantum-corrected heterotic vacuum analysis. -/
 structure HeteroticTwoLoopVacuumEnergyData where
@@ -501,14 +513,15 @@ def HeteroticTwoLoopVacuumEnergyPackage
   data.factorizesIntoTorusCurrentIntegrals ∧
   (data.anomalyCoefficient ≠ 0 → data.twoLoopVacuumAmplitude ≠ 0)
 
-/-- Assumed heterotic two-loop vacuum-energy package from Section 11.6.3. -/
-theorem heterotic_two_loop_vacuum_energy_package
+/-- Assumption-discharge definition for the heterotic two-loop vacuum-energy
+package from Section 11.6.3. -/
+def heterotic_two_loop_vacuum_energy_package_via_assumption
     (data : HeteroticTwoLoopVacuumEnergyData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringHeteroticTwoLoopVacuumEnergyFromBoundary
       (HeteroticTwoLoopVacuumEnergyPackage data)) :
-    HeteroticTwoLoopVacuumEnergyPackage data := by
-  exact h_phys.proof
+    HeteroticTwoLoopVacuumEnergyPackage data :=
+  h_phys.proof
 
 /-- Shifted-vacuum data for quantum restoration of supersymmetry. -/
 structure HeteroticShiftedVacuumData where
@@ -527,13 +540,14 @@ def HeteroticShiftedVacuumPackage (data : HeteroticShiftedVacuumData) : Prop :=
   data.nonzeroChargedScalarVevCancelsDTerm ∧
   data.supersymmetryRestoredInShiftedVacuum
 
-/-- Assumed shifted-vacuum supersymmetry-restoration package from Section 11.6.4. -/
-theorem heterotic_shifted_vacuum_package
+/-- Assumption-discharge definition for the shifted-vacuum
+supersymmetry-restoration package from Section 11.6.4. -/
+def heterotic_shifted_vacuum_package_via_assumption
     (data : HeteroticShiftedVacuumData)
     (h_phys : PhysicsAssumption
       AssumptionId.stringHeteroticShiftedVacuumSupersymmetryRestoration
       (HeteroticShiftedVacuumPackage data)) :
-    HeteroticShiftedVacuumPackage data := by
-  exact h_phys.proof
+    HeteroticShiftedVacuumPackage data :=
+  h_phys.proof
 
 end PhysicsLogic.StringTheory
