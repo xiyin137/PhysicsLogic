@@ -37,7 +37,7 @@ analytic continuation. -/
 def wightman_euclidean_analytic_continuation_domain_via_assumption {d : ℕ} [NeZero d]
     (n : ℕ)
     (domain : (Fin n → (Fin d → ℂ)) → Prop)
-    (h_phys : PhysicsLogic.PhysicsAssumption
+    (h_phys : PhysicsLogic.MathSupportAssumption
       PhysicsLogic.AssumptionId.wightmanEuclideanAnalyticContinuationDomain
       (WightmanEuclideanAnalyticContinuationDomain n domain)) :
     WightmanEuclideanAnalyticContinuationDomain n domain := by

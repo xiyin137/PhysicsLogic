@@ -253,7 +253,7 @@ def haag_ruelle_equals_lsz_via_assumption {H : Type*} [NormedAddCommGroup H] [Mo
       (Fin n → OnShellMomentum hr.mass) →
         (Fin k → OnShellMomentum hr.mass) → ℂ)
     (h_phys :
-      PhysicsLogic.PhysicsAssumption
+      PhysicsLogic.MathSupportAssumption
         PhysicsLogic.AssumptionId.haagRuelleEqualsLsz
         (haagRuelleAmplitude p_in p_out = lszAmplitude p_in p_out)) :
   haagRuelleAmplitude p_in p_out = lszAmplitude p_in p_out := by

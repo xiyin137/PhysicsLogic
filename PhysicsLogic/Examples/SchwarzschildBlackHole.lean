@@ -23,7 +23,12 @@ The stress tensor used in `satisfies_efe` is the zero tensor, justified by the
 vacuum Einstein-equation field of `SchwarzschildTheory`. -/
 noncomputable def SchwarzschildTheory.toBlackHole
     {consts : GRConstants} {M : MassScale} {hM : M > 0}
-    (st : SchwarzschildTheory consts M hM) : BlackHole consts where
+    (st : SchwarzschildTheory consts M hM)
+    (asymp :
+      AsymptoticStructure
+        (schwarzschildMetric consts M hM st.metric_well_formed))
+    (h_horizon_nonempty : ∃ x, x ∈ CausalEventHorizon st.connection asymp) :
+    BlackHole consts where
   metric := schwarzschildMetric consts M hM st.metric_well_formed
   connection := st.connection
   curvature := st.curvature
@@ -35,11 +40,19 @@ noncomputable def SchwarzschildTheory.toBlackHole
     dsimp [satisfiesEFE]
     rw [st.solves_vacuum_efe x μ ν]
     simp
+  asymptoticStructure := asymp
+  eventHorizon := CausalEventHorizon st.connection asymp
+  eventHorizon_eq_causal := rfl
+  eventHorizon_nonempty := h_horizon_nonempty
 
 theorem SchwarzschildTheory.toBlackHole_mass
     {consts : GRConstants} {M : MassScale} {hM : M > 0}
-    (st : SchwarzschildTheory consts M hM) :
-    (SchwarzschildTheory.toBlackHole st).mass = M :=
+    (st : SchwarzschildTheory consts M hM)
+    (asymp :
+      AsymptoticStructure
+        (schwarzschildMetric consts M hM st.metric_well_formed))
+    (h_horizon_nonempty : ∃ x, x ∈ CausalEventHorizon st.connection asymp) :
+    (SchwarzschildTheory.toBlackHole st asymp h_horizon_nonempty).mass = M :=
   rfl
 
 end PhysicsLogic.Examples.SchwarzschildBlackHole

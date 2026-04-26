@@ -19,12 +19,29 @@ open MeasureTheory
 
 /- ============= ACTION FUNCTIONAL ============= -/
 
-/-- Real-action interface S[φ] on field configurations.
-    The codomain is `ActionScale` rather than raw `ℝ` to keep unit semantics explicit
-    in path-integral formulas. -/
+/-- Real-action interface `S[φ]` on field configurations.
+
+    This is the purely bosonic, or already body-projected, action interface.
+    The codomain is `ActionScale` rather than raw `ℝ` to keep unit semantics
+    explicit in path-integral formulas. Theories with fermionic field variables
+    should use `GradedActionFunctional`, whose action is valued in the even
+    sector of a Grassmann algebra before any projection to `ℂ`. -/
 structure ActionFunctional (F : Type*) where
-  /-- Evaluation: S[φ] -/
+  /-- Evaluation: `S[φ]`. -/
   eval : F → ActionScale
+
+/-- Backwards-compatible name for the bosonic action interface. -/
+abbrev PurelyBosonicActionFunctional (F : Type*) := ActionFunctional F
+
+/-- Grassmann-even action functional for theories with fermionic variables.
+
+    In a path integral with fermionic fields the bare action is not naturally a
+    scalar complex number. It is an even element of the Grassmann algebra. A
+    complex action only appears after choosing an explicit body/augmentation
+    projection. -/
+structure GradedActionFunctional (G : GrassmannAlgebra) (F : Type*) where
+  /-- Evaluation: `S[φ] ∈ Λ⁰`. -/
+  eval : F → EvenSubalgebra G
 
 /-- Complex-valued action functional.
 
@@ -39,6 +56,25 @@ def ActionFunctional.toComplex {F : Type*} (S : ActionFunctional F) :
     ComplexActionFunctional F where
   eval φ := (S.eval φ : ℂ)
 
+namespace GradedActionFunctional
+
+/-- Project a Grassmann-even action to a complex-valued action using an
+    explicitly supplied body/augmentation map. -/
+noncomputable def toComplex {G : GrassmannAlgebra} {F : Type*}
+    {ops : BerezinianFormulaOps G}
+    (projection : BerezinianWeightProjection G ops)
+    (S : GradedActionFunctional G F) : ComplexActionFunctional F where
+  eval φ := projection.toComplex (S.eval φ)
+
+end GradedActionFunctional
+
+/-- Grassmann-even observable insertion. Fermionic correlators are obtained by
+    inserting even composites, not by silently coercing Grassmann expressions to
+    complex numbers. -/
+structure GradedObservable (G : GrassmannAlgebra) (F : Type*) where
+  /-- Observable evaluation in `Λ⁰`. -/
+  eval : F → EvenSubalgebra G
+
 /-- An action functional is local if it can be written as the integral of a
     Lagrangian density: S[φ] = ∫ d^d x L(φ, ∂φ, ..., x).
     Locality is a fundamental principle of relativistic QFT. -/
@@ -46,6 +82,15 @@ structure LocalAction (F : Type*) extends ActionFunctional F where
   /-- The Lagrangian density as a functional -/
   lagrangian_density : F → ActionScale
   /-- The action is the integral of the Lagrangian density -/
+  action_from_lagrangian : ∀ (φ : F), eval φ = lagrangian_density φ
+
+/-- Local Grassmann-even action for a theory with fermionic variables. -/
+structure GradedLocalAction (G : GrassmannAlgebra) (F : Type*)
+    extends GradedActionFunctional G F where
+  /-- The Grassmann-even local functional after regularized spacetime
+      integration has been represented at this abstraction level. -/
+  lagrangian_density : F → EvenSubalgebra G
+  /-- The action is represented by that even local functional. -/
   action_from_lagrangian : ∀ (φ : F), eval φ = lagrangian_density φ
 
 /-- Euclidean action S_E (obtained by Wick rotation t → -iτ).
@@ -124,6 +169,56 @@ structure FermionicMeasure (F : Type*) (G : GrassmannAlgebra) where
   integrate : (F → ℂ) → ℂ
   /-- Berezin integration structure -/
   berezin : BerezinIntegral G
+
+/-- Path-integral data for a theory whose action and insertions are
+    Grassmann-even before projection.
+
+    The regularized fermionic measure still integrates complex-valued
+    functions, so this record makes the projection boundary explicit:
+    `evenIntegrand` is the faithful `Λ⁰` object, while `projectedIntegrand` is
+    what the current measure interface consumes. -/
+structure GradedPathIntegralData
+    (G : GrassmannAlgebra) (ops : BerezinianFormulaOps G)
+    (projection : BerezinianWeightProjection G ops) (F : Type*) where
+  /-- Grassmann-even bare action. -/
+  action : GradedActionFunctional G F
+  /-- Fermionic/Berezin integration data. -/
+  measure : FermionicMeasure F G
+  /-- Observable labels available in this regularized theory. -/
+  observables : Type*
+  /-- Grassmann-even observable insertion associated to each label. -/
+  observable : observables → GradedObservable G F
+  /-- Grassmann-even exponential or Boltzmann/Feynman weight associated to the
+      action. The exponential map in the Grassmann algebra is theory-specific,
+      so the weight is carried as data rather than faked by a complex
+      exponential. -/
+  actionWeight : F → EvenSubalgebra G
+
+namespace GradedPathIntegralData
+
+/-- The faithful Grassmann-even integrand before any body projection. -/
+def evenIntegrand {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
+    {projection : BerezinianWeightProjection G ops} {F : Type*}
+    (data : GradedPathIntegralData G ops projection F)
+    (O : data.observables) (φ : F) : EvenSubalgebra G :=
+  ops.evenMul ((data.observable O).eval φ) (data.actionWeight φ)
+
+/-- The projected complex integrand consumed by the present measure interface. -/
+noncomputable def projectedIntegrand {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
+    {projection : BerezinianWeightProjection G ops} {F : Type*}
+    (data : GradedPathIntegralData G ops projection F)
+    (O : data.observables) : F → ℂ :=
+  fun φ => projection.toComplex (data.evenIntegrand O φ)
+
+/-- Projected correlation functional for a Grassmann-even observable. -/
+noncomputable def projectedCorrelation {G : GrassmannAlgebra}
+    {ops : BerezinianFormulaOps G}
+    {projection : BerezinianWeightProjection G ops} {F : Type*}
+    (data : GradedPathIntegralData G ops projection F)
+    (O : data.observables) : ℂ :=
+  data.measure.integrate (data.projectedIntegrand O)
+
+end GradedPathIntegralData
 
 /-- Gaussian measure: the rigorous measure for free field theories.
     The Gaussian measure μ_C with covariance C satisfies:

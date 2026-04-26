@@ -3,8 +3,12 @@ import PhysicsLogic.PaperLogic.Framework
 /-!
 # Framework ID Catalog
 
-First-pass shared framework identifiers. Full framework records should be added
-only when paper tests need the extra metadata.
+Preferred shorthand namespace for paper manifests and benchmark files.
+
+Core physics modules should use the canonical framework identifiers from the
+philosophy/framework layers directly. Paper files may use this catalog to keep
+manifest declarations compact, but this namespace must remain a thin alias
+layer over canonical IDs rather than a third source of framework semantics.
 -/
 
 set_option autoImplicit false

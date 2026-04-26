@@ -204,6 +204,16 @@ theorem broken_continuous_symmetry_orbit_degeneracy {F : Type*}
   have h_action := cs.action_invariant t φ_vac
   exact ⟨φ_vac, h_neq, by simpa [h_family_eq] using h_action⟩
 
+/-- Marker for a conclusion imported from the literature or a deeper theorem
+    layer rather than derived from the immediately preceding structure fields. -/
+structure ConclusionImportedFromLiterature where
+  /-- Bibliographic or benchmark support for the imported conclusion. -/
+  sourceSupport : SupportId
+  /-- The exact proposition imported from the support. -/
+  statement : Prop
+  /-- Proof token for the imported proposition. -/
+  proof : statement
+
 /-- Supported Goldstone-mode conclusion data.
 
     The full Goldstone theorem is not derived merely from the definition of a
@@ -217,7 +227,6 @@ structure GoldstoneModeConclusion (F Mode : Type*) (S : ActionFunctional F) wher
   brokenGeneratorInFamily : ∃ t : ℝ, t ≠ 0 ∧
     (continuousSymmetry.family t).transform =
       brokenSymmetry.toSymmetryTransform.transform
-  mode : Mode
   energyGap : Mode -> ℝ
   generatedByBrokenCurrent : Mode -> Prop
   /-- Local current/operator hypothesis used by the imported Goldstone result. -/
@@ -231,15 +240,23 @@ structure GoldstoneModeConclusion (F Mode : Type*) (S : ActionFunctional F) wher
   /-- Spectral positivity is data-dependent: every candidate mode has
       non-negative energy gap in the selected representation. -/
   spectral_positivity : ∀ candidate : Mode, energyGap candidate ≥ 0
-  mode_generatedByBrokenCurrent : generatedByBrokenCurrent mode
-  gapless_mode : energyGap mode = 0
+  /-- Imported Goldstone conclusion, with source support kept explicit. -/
+  importedConclusion : ConclusionImportedFromLiterature
+  /-- The imported conclusion is exactly the gapless-current-generated mode
+      statement used by this interface. -/
+  importedConclusion_statement :
+    importedConclusion.statement =
+      (∃ mode : Mode, generatedByBrokenCurrent mode ∧ energyGap mode = 0)
 
 /-- Projection of the imported/supported Goldstone conclusion. -/
 theorem goldstone_mode_conclusion {F Mode : Type*} {S : ActionFunctional F}
     (data : GoldstoneModeConclusion F Mode S) :
     ∃ mode : Mode,
       data.generatedByBrokenCurrent mode ∧ data.energyGap mode = 0 :=
-  ⟨data.mode, data.mode_generatedByBrokenCurrent, data.gapless_mode⟩
+by
+  have h := data.importedConclusion.proof
+  rw [data.importedConclusion_statement] at h
+  exact h
 
 /- ============= ANOMALIES ============= -/
 

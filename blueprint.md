@@ -10282,6 +10282,142 @@ scripts/audit_physicslogic.sh
 The targeted build, fast audit, and full local audit pass locally.  Existing
 CFT/lattice warnings still replay through `PhysicsLogicTest`.  No CI is used.
 
+## Sprint 1 Development Update: Agents-Chat Execution Pass
+
+This pass responds to the latest `agents_chat.md` guidance that general audit
+has reached diminishing returns and that the repo should execute the highest
+priority structural fixes.
+
+### Closed Or Hardened In Lean
+
+- `Berezinian` remains self-contained and `Λ⁰`-valued.  Its
+  `replacementTarget` metadata now points to the local PhysicsLogic
+  multiplicativity statement, not to an external repository name.
+- `GradedActionFunctional G F` was added for theories with fermionic field
+  variables.  Such actions evaluate to `EvenSubalgebra G`, not to `ℂ` or a
+  legacy scalar.
+- `GradedObservable` and `GradedPathIntegralData` were added so observable
+  insertions, action weights, and integrands remain `Λ⁰`-valued until an
+  explicit `BerezinianWeightProjection` maps them to a complex measure
+  integrand.
+- `BlackHole` now carries an `AsymptoticStructure`, an event horizon, a proof
+  that the horizon is the causal no-escape horizon, and a proof that it is
+  nonempty.  Positive mass plus the Einstein equations alone no longer inhabits
+  the black-hole type.
+- `BlackHoleThermodynamics.first_law` was split into
+  `surface_gravity_temperature_sign` and a full `first_law_full :
+  FirstLawIdentity surfaceGravity`, where the latter states the variational
+  identity `δM = κδA/(8πG) + ΩδJ + ΦδQ`.
+- `HamiltonianSystem` no longer carries Liouville's theorem as a structure
+  field.  The volume-preservation statement is now theorem-level support via
+  `LiouvilleVolumePreservationStatement` and `LiouvilleTheoremSupport`.
+- `GoldstoneModeConclusion` now marks the gapless-mode conclusion with
+  `ConclusionImportedFromLiterature`; the projection theorem consumes that
+  explicit imported-conclusion token rather than pretending the conclusion
+  follows from broken-symmetry data alone.
+- Wightman, OS, LSZ, Haag-Ruelle, and AQFT theorem-like support wrappers were
+  promoted from generic `PhysicsAssumption` to `MathSupportAssumption` where
+  they represent imported mathematical or mathematical-physics theorems.
+- `AssumptionEntry.classification` now classifies the corresponding Wightman,
+  OS, LSZ, Haag-Ruelle, and AQFT theorem IDs as imported theorem/mathematics
+  rather than default irreducible physics premises.
+
+### Documentation And Architecture
+
+- `docs/indexes/definition-compatibility.md` now records the graded-action and
+  graded-integrand boundary.
+- `docs/indexes/lane-hierarchy.md` records the intended logical ordering:
+  philosophy/paradigm layer, technical framework layer, mathematical support
+  layer, domain theory layer, and benchmark-paper layer.
+- `PaperLogic.Catalog.Frameworks` is documented as the preferred shorthand
+  namespace for paper manifests only; it is not a separate framework ontology.
+
+### Still Open
+
+- The broad `Dimful -> Quantity dimension` migration remains open because it
+  touches many arithmetic-heavy modules.  The present pass adds the correct
+  graded-action interface without destabilizing the legacy unit layer.
+- Archiving `agents_chat.md` remains a documentation operation.  Because the
+  file is still being used as an active coordination channel, this pass records
+  the execution status here in the blueprint rather than moving the live file
+  mid-conversation.
+- Canonical-instance work remains open: Schwarzschild from explicit asymptotic
+  data, free Klein-Gordon Wightman, U(1) Maxwell, and infinite-dimensional
+  SUSY harmonic oscillator.
+
+### Verification
+
+```text
+lake build PhysicsLogic.QFT.PathIntegral.ActionAndMeasure \
+  PhysicsLogic.QFT.PathIntegral.Symmetries \
+  PhysicsLogic.GeneralRelativity.BlackHoles \
+  PhysicsLogic.Examples.SchwarzschildBlackHole \
+  PhysicsLogic.ClassicalMechanics.Hamiltonian \
+  PhysicsLogic.QFT.Wightman.Axioms \
+  PhysicsLogic.QFT.Wightman.Theorems \
+  PhysicsLogic.QFT.Euclidean.WickRotation \
+  PhysicsLogic.QFT.AQFT.Representations \
+  PhysicsLogic.QFT.AQFT.Superselection \
+  PhysicsLogic.QFT.Smatrix.LSZ \
+  PhysicsLogic.QFT.Smatrix.HaagRuelle \
+  PhysicsLogicTest
+```
+
+The targeted build passes locally.  Existing CFT/lattice warnings still replay
+through `PhysicsLogicTest`.  No CI is used.
+
+## Sprint 1 Development Update: Proper Self-Contained Berezinian Interface
+
+This pass addresses the high-priority audit concern that the path-integral
+`Berezinian` was only a wrapper around `ℂ`.
+
+### Design Boundary
+
+PhysicsLogic remains self-contained.  It may consult `../StringGeometry/` or
+`../OSReconstruction/` for correct mathematical shape, but it does not import
+or depend on those repositories.  Assumption `replacementTarget` entries should
+point at local PhysicsLogic declarations; cross-repo theorem names belong only
+in prose compatibility notes or in future optional bridge packages outside the
+core library.
+
+The new `docs/indexes/definition-compatibility.md` records this policy.
+
+### Implemented Lean Change
+
+`PhysicsLogic.QFT.PathIntegral.Supergeometry` now defines:
+
+- `EvenSubalgebra G` and `OddSubalgebra G`, extracting the `Λ⁰` and `Λ¹`
+  homogeneous pieces of a `GrassmannAlgebra`;
+- extra Grassmann grading laws for parity-preserving addition, negation, and
+  parity-additive multiplication;
+- `Supermatrix G m n` with even-even/even-odd/odd-even/odd-odd typed blocks;
+- `BerezinianFormulaOps G`, the local algebraic interface needed for
+  Schur-complement Berezinian formulas;
+- `BlockDInverse ops M`, carrying the two-sided inverse of the odd-odd block;
+- `Berezinian ops M hD : EvenSubalgebra G`, the proper `Λ⁰`-valued
+  Berezinian;
+- `BerezinianMultiplicativityStatement` and
+  `berezinian_multiplicative_via_math_support`, so multiplicativity is stated
+  against the correct definition while the deep proof remains imported
+  mathematical support;
+- `BerezinianWeightProjection`, an explicit augmentation/body map from `Λ⁰`
+  to `ℂ` for legacy complex-valued field-measure interfaces.
+
+`FieldRedefinitions` no longer stores a complex-valued Berezinian.  Fermionic
+field redefinitions carry a `Λ⁰` Berezinian, and complex measure weights are
+obtained only via `fermionicBerezinianWeight`.
+
+### Verification
+
+```text
+lake build PhysicsLogic.QFT.PathIntegral.Supergeometry \
+  PhysicsLogic.QFT.PathIntegral.FieldRedefinitions \
+  PhysicsLogicTest
+```
+
+The targeted build passes locally.  Existing CFT/lattice warnings still replay
+through `PhysicsLogicTest`.  No CI is used.
+
 ## Sprint 1 Development Update: Nonzero Integrated Wightman Validation Model
 
 This pass starts moving the concrete-example lane beyond the degenerate

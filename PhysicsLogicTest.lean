@@ -3,6 +3,7 @@ import PhysicsLogic.Examples
 import PhysicsLogic.Philosophy.Relations
 import PhysicsLogic.PaperLogic.Frontier
 import PhysicsLogic.ParticlePhysics.StandardModel
+import PhysicsLogic.ClassicalMechanics.Hamiltonian
 import PhysicsLogic.QFT.AQFT
 import PhysicsLogic.QFT.EFT
 import PhysicsLogic.QFT.FrameworkTaxonomy
@@ -43,6 +44,7 @@ open PhysicsLogic.PaperLogic
 open PhysicsLogic.ParticlePhysics.StandardModel
 open PhysicsLogic.QFT
 open PhysicsLogic.QFT.EFT
+open PhysicsLogic.QFT.PathIntegral
 open PhysicsLogic.StringTheory
 
 universe u v w x
@@ -655,6 +657,59 @@ example {F : Type*}
     term ∈ presentation.terms :=
   presentation.counterterm_is_term hterm
 
+noncomputable example {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
+    {m n : ℕ} (M : Supermatrix G m n)
+    (hD : BlockDInverse ops M) :
+    EvenSubalgebra G :=
+  Berezinian ops M hD
+
+example {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
+    {projection : BerezinianWeightProjection G ops}
+    {F₁ F₂ : Type*}
+    (f : FermionicFieldRedefinition G ops projection F₁ F₂) :
+    EvenSubalgebra G :=
+  fermionicBerezinianEval f
+
+example {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
+    {projection : BerezinianWeightProjection G ops}
+    {F₁ F₂ F₃ : Type*}
+    (f : FermionicFieldRedefinition G ops projection F₁ F₂)
+    (g : FermionicFieldRedefinition G ops projection F₂ F₃) :
+    fermionicBerezinianWeight (composeFermionic f g) =
+      fermionicBerezinianWeight f * fermionicBerezinianWeight g :=
+  fermionic_berezinian_composition f g
+
+example :
+    (AssumptionEntry.classification
+      ⟨AssumptionId.pathIntegralBerezinianMultiplicativity, "test entry"⟩).kind =
+      AssumptionKind.importedMathematics :=
+  rfl
+
+noncomputable example {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
+    {projection : BerezinianWeightProjection G ops}
+    {F : Type*} (S : GradedActionFunctional G F) :
+    ComplexActionFunctional F :=
+  S.toComplex projection
+
+example {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
+    {projection : BerezinianWeightProjection G ops}
+    {F : Type*} (data : GradedPathIntegralData G ops projection F)
+    (O : data.observables) (φ : F) :
+    EvenSubalgebra G :=
+  data.evenIntegrand O φ
+
+example :
+    (AssumptionEntry.classification
+      ⟨AssumptionId.aqftGnsExistence, "test entry"⟩).kind =
+      AssumptionKind.importedMathematics :=
+  rfl
+
+example :
+    (AssumptionEntry.classification
+      ⟨AssumptionId.wightmanReehSchlieder, "test entry"⟩).kind =
+      AssumptionKind.importedPhysicsTheorem :=
+  rfl
+
 example {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
     {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
     (brstData : StandardModelBRSTStructure lagrangian) :
@@ -912,10 +967,29 @@ example :
       twoModeSUSYQMExampleAudit.missingCapabilities :=
   twoModeSUSYQM_missing_computed_index
 
+example {consts : GRConstants} (bh : BlackHole consts) :
+    ∃ x, x ∈ bh.eventHorizon :=
+  bh.eventHorizon_nonempty
+
+example {consts : GRConstants} (bh : BlackHole consts) :
+    bh.eventHorizon = EventHorizon consts bh bh.asymptoticStructure :=
+  bh.eventHorizon_eq_EventHorizon
+
+example {n : ℕ} (sys : PhysicsLogic.ClassicalMechanics.HamiltonianSystem n)
+    (support : PhysicsLogic.ClassicalMechanics.LiouvilleTheoremSupport sys) :
+    PhysicsLogic.ClassicalMechanics.LiouvilleVolumePreservationStatement sys :=
+  PhysicsLogic.ClassicalMechanics.liouville_theorem_via_support support
+
 example {consts : GRConstants} {M : MassScale} {hM : M > 0}
-    (st : SchwarzschildTheory consts M hM) :
-    (PhysicsLogic.Examples.SchwarzschildBlackHole.SchwarzschildTheory.toBlackHole st).mass = M :=
-  PhysicsLogic.Examples.SchwarzschildBlackHole.SchwarzschildTheory.toBlackHole_mass st
+    (st : SchwarzschildTheory consts M hM)
+    (asymp :
+      PhysicsLogic.SpaceTime.AsymptoticStructure
+        (schwarzschildMetric consts M hM st.metric_well_formed))
+    (h_horizon_nonempty : ∃ x, x ∈ CausalEventHorizon st.connection asymp) :
+    (PhysicsLogic.Examples.SchwarzschildBlackHole.SchwarzschildTheory.toBlackHole
+      st asymp h_horizon_nonempty).mass = M :=
+  PhysicsLogic.Examples.SchwarzschildBlackHole.SchwarzschildTheory.toBlackHole_mass
+    st asymp h_horizon_nonempty
 
 #check PhysicsLogic.Papers.Coleman2D.coleman_no_goldstone_2d
 #check PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem

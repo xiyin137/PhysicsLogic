@@ -65,12 +65,6 @@ structure HamiltonianSystem (n : ℕ) where
     -- Total time derivative along trajectory = Poisson bracket + explicit time derivative
     deriv (fun s => f (γ s) s) t =
       poissonBracket (f · t) (fun x => H x.1 x.2 t) (γ t) + deriv (fun s => f (γ t) s) t
-  /-- Liouville's theorem: phase space volume is conserved -/
-  liouville_theorem : ∀ (flow : ℝ → PhaseSpace n → PhaseSpace n)
-    (volume : Set (PhaseSpace n) → ℝ) (U : Set (PhaseSpace n)) t,
-    (∀ x, (∀ i t', trajectoryDerivative (fun s => (flow s x).1) t' i = partialH_p (flow t' x).1 (flow t' x).2 t' i) ∧
-          (∀ i t', deriv (fun s => (flow s x).2 i) t' = -partialH_q (flow t' x).1 (flow t' x).2 t' i)) →
-    volume U = volume {flow t x | x ∈ U}
 
 variable {n : ℕ}
 
@@ -97,6 +91,38 @@ theorem satisfiesHamiltonEquations_momentum
     deriv (fun s => (γ s).2 i) t =
       -sys.partialH_q (γ t).1 (γ t).2 t i :=
   h.2 i t
+
+/-- A flow solves Hamilton's equations for every initial phase-space point. -/
+def HamiltonianFlowFor (sys : HamiltonianSystem n)
+    (flow : ℝ → PhaseSpace n → PhaseSpace n) : Prop :=
+  ∀ x,
+    (∀ i t',
+      trajectoryDerivative (fun s => (flow s x).1) t' i =
+        sys.partialH_p (flow t' x).1 (flow t' x).2 t' i) ∧
+    (∀ i t',
+      deriv (fun s => (flow s x).2 i) t' =
+        -sys.partialH_q (flow t' x).1 (flow t' x).2 t' i)
+
+/-- The Liouville volume-preservation statement for a Hamiltonian system.
+    This is deliberately theorem-level support, not a field of
+    `HamiltonianSystem`. -/
+def LiouvilleVolumePreservationStatement (sys : HamiltonianSystem n) : Prop :=
+  ∀ (flow : ℝ → PhaseSpace n → PhaseSpace n)
+    (volume : Set (PhaseSpace n) → ℝ) (U : Set (PhaseSpace n)) t,
+    HamiltonianFlowFor sys flow →
+    volume U = volume {flow t x | x ∈ U}
+
+/-- Optional mathematical support for Liouville's theorem.  Future work can
+    replace this proof token by a derivation from symplectic volume. -/
+structure LiouvilleTheoremSupport (sys : HamiltonianSystem n) where
+  proof : LiouvilleVolumePreservationStatement sys
+
+/-- Discharge explicit Liouville support without making it part of the
+    definition of a Hamiltonian system. -/
+def liouville_theorem_via_support {sys : HamiltonianSystem n}
+    (support : LiouvilleTheoremSupport sys) :
+    LiouvilleVolumePreservationStatement sys :=
+  support.proof
 
 /-- Combined Lagrangian-Hamiltonian system with Legendre transform -/
 structure LagrangianHamiltonianSystem (n : ℕ) extends LagrangianSystem n, HamiltonianSystem n where

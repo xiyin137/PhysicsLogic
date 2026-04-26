@@ -373,7 +373,7 @@ def reeh_schlieder_via_assumption {H : Type _} [QuantumStateSpace H] {d : ℕ} [
   (O : Set (Fin d → ℝ))
   (_h_bounded : ∃ R : ℝ, ∀ x ∈ O, ‖x‖ < R)
   (_h_nonempty : O.Nonempty)
-  (h_phys : PhysicsAssumption AssumptionId.wightmanReehSchlieder
+  (h_phys : MathSupportAssumption AssumptionId.wightmanReehSchlieder
     (∀ (state : H) (ε : ℝ), ε > 0 →
       ∃ (n : ℕ) (test_funcs : Fin n → SchwartzFunction d),
         (∀ i, qft.supportOps.testFunctionSupport (test_funcs i) ⊆ O) ∧
@@ -395,7 +395,7 @@ def temperedness_via_assumption {H : Type _} [QuantumStateSpace H] {d : ℕ} [Ne
   (qft : WightmanQFT H d)
   (phi : FieldDistribution H d)
   (n : ℕ) :
-  PhysicsAssumption AssumptionId.wightmanTemperedness
+  MathSupportAssumption AssumptionId.wightmanTemperedness
     (∃ (C N : ℝ), ∀ (points : Fin n → (Fin d → ℝ)),
       ‖qft.wft.pointwiseBoundaryValue phi n points‖ ≤ C * (1 + ∑ i, ‖points i‖)^N) →
   ∃ (C N : ℝ), ∀ (points : Fin n → (Fin d → ℝ)),

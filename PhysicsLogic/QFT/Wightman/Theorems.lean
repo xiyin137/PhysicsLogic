@@ -32,7 +32,7 @@ def pct_theorem_via_assumption {H : Type _} [QuantumStateSpace H] {d : ℕ} [NeZ
   (phi : FieldDistribution H d)
   (n : ℕ) (_hn : n > 0) (points : Fin n → (Fin d → ℝ))
   (h_phys :
-    PhysicsLogic.PhysicsAssumption
+    PhysicsLogic.MathSupportAssumption
       PhysicsLogic.AssumptionId.wightmanPctTheorem
       (qft.wft.pointwiseBoundaryValue phi n
         (fun i μ => -points (⟨n - 1 - i.val, by omega⟩) μ) =
@@ -64,7 +64,7 @@ def spin_statistics_via_assumption {H : Type _} [QuantumStateSpace H] {d : ℕ} 
   (_h_spacelike : spacelikeSeparated (qft.supportOps.testFunctionSupport f)
                                     (qft.supportOps.testFunctionSupport g))
   (h_phys :
-    PhysicsLogic.PhysicsAssumption
+    PhysicsLogic.MathSupportAssumption
       PhysicsLogic.AssumptionId.wightmanSpinStatistics
       ((IsIntegerSpin spin →
         ∀ state ∈ qft.locality.domain,
@@ -109,7 +109,7 @@ def haag_theorem_via_assumption {H_free H_int : Type _}
   (_h_distinct : qft_free.wft.pointwiseBoundaryValue phi_free ≠
                 qft_int.wft.pointwiseBoundaryValue phi_int)
   (h_phys :
-    PhysicsLogic.PhysicsAssumption
+    PhysicsLogic.MathSupportAssumption
       PhysicsLogic.AssumptionId.wightmanHaagTheorem
       (¬∃ (V : H_free → H_int),
         (∀ ψ φ : H_free, innerProduct (V ψ) (V φ) = innerProduct ψ φ) ∧

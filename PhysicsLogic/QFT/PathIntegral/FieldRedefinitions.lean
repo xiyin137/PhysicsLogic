@@ -34,19 +34,57 @@ structure BosonicFieldRedefinition (F₁ F₂ : Type*) extends
   /-- Jacobian determinant/Bosonic change-of-variables weight. -/
   jacobian : F₁ → ℂ
 
-/-- Fermionic field redefinition: Berezinian (superdeterminant).
-    For transformation of Grassmann variables. -/
-structure FermionicFieldRedefinition (F₁ F₂ : Type*) extends
+/-- Fermionic field redefinition with a properly typed Berezinian weight.
+
+The Berezinian is an element of the even Grassmann subalgebra `Λ⁰`, not a
+complex number.  A complex projection/augmentation is supplied only for legacy
+interfaces whose measures integrate complex-valued observables. -/
+structure FermionicFieldRedefinition
+    (G : GrassmannAlgebra) (ops : BerezinianFormulaOps G)
+    (projection : BerezinianWeightProjection G ops)
+    (F₁ F₂ : Type*) extends
   FieldRedefinition F₁ F₂ where
-  /-- Berezinian of the transformation -/
-  berezinian : Berezinian
+  /-- Λ⁰-valued Berezinian of the transformation. -/
+  berezinian : EvenSubalgebra G
 
 /-- General field redefinition with mixed bosonic/fermionic variables.
     Uses the full Berezinian for the supermatrix of derivatives. -/
-structure SuperFieldRedefinition (F₁ F₂ : Type*) extends
+structure SuperFieldRedefinition
+    (G : GrassmannAlgebra) (ops : BerezinianFormulaOps G)
+    (projection : BerezinianWeightProjection G ops)
+    (m n : ℕ) (F₁ F₂ : Type*) extends
   FieldRedefinition F₁ F₂ where
-  /-- Berezinian of the full super-Jacobian -/
-  super_jacobian : Berezinian
+  /-- The block-graded super-Jacobian of the field redefinition. -/
+  superJacobian : Supermatrix G m n
+  /-- Block-`D` inverse data used by the Schur-complement Berezinian formula. -/
+  blockDInverse : BlockDInverse ops superJacobian
+
+namespace SuperFieldRedefinition
+
+/-- Compute the Λ⁰-valued Berezinian of the super-Jacobian. -/
+noncomputable def berezinian
+    {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
+    {projection : BerezinianWeightProjection G ops}
+    {m n : ℕ} {F₁ F₂ : Type*}
+    (f : SuperFieldRedefinition G ops projection m n F₁ F₂) :
+    EvenSubalgebra G :=
+  Berezinian ops f.superJacobian f.blockDInverse
+
+/-- Forget the explicit supermatrix while retaining the computed Λ⁰ Berezinian
+for interfaces that only need the change-of-variables weight. -/
+noncomputable def toFermionicFieldRedefinition
+    {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
+    {projection : BerezinianWeightProjection G ops}
+    {m n : ℕ} {F₁ F₂ : Type*}
+    (f : SuperFieldRedefinition G ops projection m n F₁ F₂) :
+    FermionicFieldRedefinition G ops projection F₁ F₂ where
+  map := f.map
+  inverse := f.inverse
+  left_inv := f.left_inv
+  right_inv := f.right_inv
+  berezinian := f.berezinian
+
+end SuperFieldRedefinition
 
 /- ============= PULLBACK OF ACTION AND MEASURE ============= -/
 
@@ -59,7 +97,10 @@ def action_bosonic_redef {F₁ F₂ : Type*}
 
 /-- Action transforms under fermionic field redefinition by pullback -/
 def action_fermionic_redef {F₁ F₂ : Type*}
-    (S : ActionFunctional F₁) (f : FermionicFieldRedefinition F₁ F₂) :
+    {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
+    {projection : BerezinianWeightProjection G ops}
+    (S : ActionFunctional F₁)
+    (f : FermionicFieldRedefinition G ops projection F₁ F₂) :
     ActionFunctional F₂ where
   eval := S.eval ∘ f.inverse
 
@@ -77,10 +118,13 @@ def measure_bosonic_redef {F₁ F₂ : Type*}
 
 /-- Fermionic measure transforms with the Berezinian weight. -/
 def measure_fermionic_redef {F₁ F₂ : Type*}
-    (μ : FieldMeasure F₁) (f : FermionicFieldRedefinition F₁ F₂) :
+    {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
+    {projection : BerezinianWeightProjection G ops}
+    (μ : FieldMeasure F₁)
+    (f : FermionicFieldRedefinition G ops projection F₁ F₂) :
     FieldMeasure F₂ where
   integrate := fun obs =>
-    μ.integrate (fun φ => berezinianEval f.berezinian * obs (f.map φ))
+    μ.integrate (fun φ => projection.toComplex f.berezinian * obs (f.map φ))
 
 /-- Observable transforms under bosonic field redefinition by pullback:
     O'(φ') = O(f⁻¹(φ')) -/
@@ -90,7 +134,10 @@ def observable_bosonic_redef {F₁ F₂ : Type*}
 
 /-- Observable transforms under fermionic field redefinition by pullback -/
 def observable_fermionic_redef {F₁ F₂ : Type*}
-    (O : F₁ → ℂ) (f : FermionicFieldRedefinition F₁ F₂) : F₂ → ℂ :=
+    {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
+    {projection : BerezinianWeightProjection G ops}
+    (O : F₁ → ℂ)
+    (f : FermionicFieldRedefinition G ops projection F₁ F₂) : F₂ → ℂ :=
   O ∘ f.inverse
 
 /-- Action evaluated on redefined field returns original value -/
@@ -102,7 +149,10 @@ theorem action_redef_eval_bosonic {F₁ F₂ : Type*}
 
 /-- Action evaluated on redefined field returns original value (fermionic) -/
 theorem action_redef_eval_fermionic {F₁ F₂ : Type*}
-    (S : ActionFunctional F₁) (f : FermionicFieldRedefinition F₁ F₂)
+    {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
+    {projection : BerezinianWeightProjection G ops}
+    (S : ActionFunctional F₁)
+    (f : FermionicFieldRedefinition G ops projection F₁ F₂)
     (φ : F₁) :
     (action_fermionic_redef S f).eval (f.map φ) = S.eval φ := by
   simp [action_fermionic_redef, Function.comp, f.left_inv]
@@ -113,9 +163,21 @@ theorem action_redef_eval_fermionic {F₁ F₂ : Type*}
 def bosonicJacobianEval {F₁ F₂ : Type*}
     (f : BosonicFieldRedefinition F₁ F₂) (φ : F₁) : ℂ := f.jacobian φ
 
-/-- Evaluate fermionic Berezinian -/
-noncomputable def fermionicBerezinianEval {F₁ F₂ : Type*}
-    (f : FermionicFieldRedefinition F₁ F₂) : ℂ := berezinianEval f.berezinian
+/-- Evaluate the fermionic Berezinian as a Λ⁰-valued object. -/
+def fermionicBerezinianEval {F₁ F₂ : Type*}
+    {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
+    {projection : BerezinianWeightProjection G ops}
+    (f : FermionicFieldRedefinition G ops projection F₁ F₂) : EvenSubalgebra G :=
+  f.berezinian
+
+/-- Project the Λ⁰-valued fermionic Berezinian to a complex scalar weight.
+This is the only place where the formal complex-valued measure interface sees
+a scalar. -/
+def fermionicBerezinianWeight {F₁ F₂ : Type*}
+    {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
+    {projection : BerezinianWeightProjection G ops}
+    (f : FermionicFieldRedefinition G ops projection F₁ F₂) : ℂ :=
+  projection.toComplex f.berezinian
 
 /- ============= COMPOSITION OF FIELD REDEFINITIONS ============= -/
 
@@ -131,13 +193,20 @@ def composeBosonic {F₁ F₂ F₃ : Type*}
 
 /-- Compose two fermionic field redefinitions -/
 def composeFermionic {F₁ F₂ F₃ : Type*}
-    (f : FermionicFieldRedefinition F₁ F₂)
-    (g : FermionicFieldRedefinition F₂ F₃) : FermionicFieldRedefinition F₁ F₃ where
+    {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
+    {projection : BerezinianWeightProjection G ops}
+    (f : FermionicFieldRedefinition G ops projection F₁ F₂)
+    (g : FermionicFieldRedefinition G ops projection F₂ F₃) :
+    FermionicFieldRedefinition G ops projection F₁ F₃ where
   map := g.map ∘ f.map
   inverse := f.inverse ∘ g.inverse
-  left_inv := fun φ => by simp [f.left_inv, g.left_inv]
-  right_inv := fun φ' => by simp [f.right_inv, g.right_inv]
-  berezinian := berezinianCompose f.berezinian g.berezinian
+  left_inv := fun φ => by
+    simp only [Function.comp_apply]
+    rw [g.left_inv, f.left_inv]
+  right_inv := fun φ' => by
+    simp only [Function.comp_apply]
+    rw [f.right_inv, g.right_inv]
+  berezinian := ops.evenMul f.berezinian g.berezinian
 
 /-- Identity bosonic field redefinition -/
 def idBosonic (F : Type*) : BosonicFieldRedefinition F F where
@@ -147,13 +216,16 @@ def idBosonic (F : Type*) : BosonicFieldRedefinition F F where
   right_inv := fun _ => rfl
   jacobian := fun _ => 1
 
-/-- Identity fermionic field redefinition -/
-def idFermionic (F : Type*) : FermionicFieldRedefinition F F where
+/-- Identity fermionic field redefinition. -/
+def idFermionic
+    (G : GrassmannAlgebra) (ops : BerezinianFormulaOps G)
+    (projection : BerezinianWeightProjection G ops)
+    (F : Type*) : FermionicFieldRedefinition G ops projection F F where
   map := id
   inverse := id
   left_inv := fun _ => rfl
   right_inv := fun _ => rfl
-  berezinian := berezinianId
+  berezinian := ops.evenOne
 
 /-- Inverse of bosonic field redefinition -/
 noncomputable def inverseBosonic {F₁ F₂ : Type*}
@@ -165,15 +237,18 @@ noncomputable def inverseBosonic {F₁ F₂ : Type*}
   right_inv := f.left_inv
   jacobian := fun φ' => (f.jacobian (f.inverse φ'))⁻¹
 
-/-- Inverse of fermionic field redefinition -/
+/-- Inverse of fermionic field redefinition. -/
 noncomputable def inverseFermionic {F₁ F₂ : Type*}
-    (f : FermionicFieldRedefinition F₁ F₂) (_h : f.berezinian.val ≠ 0) :
-    FermionicFieldRedefinition F₂ F₁ where
+    {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
+    {projection : BerezinianWeightProjection G ops}
+    (f : FermionicFieldRedefinition G ops projection F₁ F₂)
+    (_h : projection.toComplex f.berezinian ≠ 0) :
+    FermionicFieldRedefinition G ops projection F₂ F₁ where
   map := f.inverse
   inverse := f.map
   left_inv := f.right_inv
   right_inv := f.left_inv
-  berezinian := berezinianInv f.berezinian
+  berezinian := ops.evenInv f.berezinian
 
 /- ============= JACOBIAN PROPERTIES ============= -/
 
@@ -186,16 +261,23 @@ theorem jacobian_composition {F₁ F₂ F₃ : Type*}
 
 /-- Fermionic Berezinian is multiplicative -/
 theorem fermionic_berezinian_composition {F₁ F₂ F₃ : Type*}
-    (f : FermionicFieldRedefinition F₁ F₂) (g : FermionicFieldRedefinition F₂ F₃) :
-    fermionicBerezinianEval (composeFermionic f g) =
-    fermionicBerezinianEval f * fermionicBerezinianEval g := rfl
+    {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
+    {projection : BerezinianWeightProjection G ops}
+    (f : FermionicFieldRedefinition G ops projection F₁ F₂)
+    (g : FermionicFieldRedefinition G ops projection F₂ F₃) :
+    fermionicBerezinianWeight (composeFermionic f g) =
+    fermionicBerezinianWeight f * fermionicBerezinianWeight g :=
+  projection.toComplex_mul f.berezinian g.berezinian
 
 /-- Identity transformation has Jacobian 1 -/
 theorem jacobian_identity_bosonic {F : Type*} :
     ∀ φ : F, bosonicJacobianEval (idBosonic F) φ = 1 := fun _ => rfl
 
-theorem jacobian_identity_fermionic {F : Type*} :
-    fermionicBerezinianEval (idFermionic F) = 1 := rfl
+theorem jacobian_identity_fermionic
+    {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
+    {projection : BerezinianWeightProjection G ops} {F : Type*} :
+    fermionicBerezinianWeight (idFermionic G ops projection F) = 1 :=
+  projection.toComplex_one
 
 /-- Inverse transformation has inverse Jacobian -/
 theorem jacobian_inverse_bosonic {F₁ F₂ : Type*}
@@ -209,8 +291,13 @@ theorem jacobian_inverse_bosonic {F₁ F₂ : Type*}
   exact mul_inv_cancel₀ (h φ)
 
 theorem jacobian_inverse_fermionic {F₁ F₂ : Type*}
-    (f : FermionicFieldRedefinition F₁ F₂) (h : f.berezinian.val ≠ 0) :
-    fermionicBerezinianEval f * fermionicBerezinianEval (inverseFermionic f h) = 1 :=
-  berezinian_inverse f.berezinian h
+    {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
+    {projection : BerezinianWeightProjection G ops}
+    (f : FermionicFieldRedefinition G ops projection F₁ F₂)
+    (h : projection.toComplex f.berezinian ≠ 0) :
+    fermionicBerezinianWeight f *
+      fermionicBerezinianWeight (inverseFermionic f h) = 1 := by
+  simp [fermionicBerezinianWeight, inverseFermionic, projection.toComplex_inv]
+  exact mul_inv_cancel₀ h
 
 end PhysicsLogic.QFT.PathIntegral

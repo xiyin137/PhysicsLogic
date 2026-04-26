@@ -11,6 +11,8 @@ source of truth.
 - [Stable architecture spec](architecture-spec.md)
 - [Universe policy](universe-policy.md)
 - [Notes field policy](notes-policy.md)
+- [Definition compatibility policy](definition-compatibility.md)
+- [Lane hierarchy](lane-hierarchy.md)
 - [Concrete instance program](concrete-instance-program.md)
 - [Claims](claims.md)
 - [Papers](papers.md)

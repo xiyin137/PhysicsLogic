@@ -230,6 +230,8 @@ def pathIntegralBorelSokalWatsonCriterion : String :=
   "qft.path_integral.borel_sokal_watson_criterion"
 def pathIntegralLefschetzThimbleExpansion : String :=
   "qft.path_integral.lefschetz_thimble_expansion"
+def pathIntegralBerezinianMultiplicativity : String :=
+  "qft.path_integral.berezinian_multiplicativity"
 def qftAnomalyAxial2dCurrentDivergence : String :=
   "qft.anomaly.axial_2d_current_divergence"
 def qftAnomalyAxial4dCurrentDivergence : String :=
@@ -1157,17 +1159,40 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
       replacementTarget := some `PhysicsLogic.QFT.BV.bvDifferentialN_zero_via_assumption
       rationale :=
         "Nilpotence and grading identities in the BV complex should be derived from the BV operator definitions." }
+  else if entry.id = AssumptionId.pathIntegralBerezinianMultiplicativity then
+    { kind := AssumptionKind.importedMathematics
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.QFT.PathIntegral.BerezinianMultiplicativityStatement
+      rationale :=
+        "Berezinian multiplicativity is a theorem of superlinear algebra. PhysicsLogic states it against the local even-Grassmann-valued supermatrix definition and imports the proof as mathematical support until the statement is proved in the self-contained PhysicsLogic interface." }
   else if entry.id = AssumptionId.lszReductionFormula ∨
           entry.id = AssumptionId.haagRuelleEqualsLsz ∨
+          entry.id = AssumptionId.osReconstruction ∨
           entry.id = AssumptionId.wightmanPctTheorem ∨
           entry.id = AssumptionId.wightmanSpinStatistics ∨
           entry.id = AssumptionId.wightmanHaagTheorem ∨
-          entry.id = AssumptionId.wightmanReehSchlieder then
+          entry.id = AssumptionId.wightmanReehSchlieder ∨
+          entry.id = AssumptionId.wightmanTemperedness ∨
+          entry.id = AssumptionId.wightmanEuclideanAnalyticContinuationDomain ∨
+          entry.id = AssumptionId.aqftReehSchlieder ∨
+          entry.id = AssumptionId.aqftHaagTheorem ∨
+          entry.id = AssumptionId.aqftBisognanoWichmann ∨
+          entry.id = AssumptionId.aqftBoseFermiAlternative ∨
+          entry.id = AssumptionId.aqftAnyonsIn3d ∨
+          entry.id = AssumptionId.aqftSpinStatistics then
     { kind := AssumptionKind.importedPhysicsTheorem
       priority := ProofPriority.medium
       replacementTarget := none
       rationale :=
         "These are deep physics/mathematical-physics theorems that may remain imported while the framework matures." }
+  else if entry.id = AssumptionId.aqftGnsExistence ∨
+          entry.id = AssumptionId.aqftTomitaTakesaki ∨
+          entry.id = AssumptionId.aqftDoplicherRobertsReconstruction then
+    { kind := AssumptionKind.importedMathematics
+      priority := ProofPriority.medium
+      replacementTarget := none
+      rationale :=
+        "These are mathematical operator-algebra or category-theoretic existence/reconstruction theorems used by the AQFT layer, not irreducible physics premises." }
   else
     { kind := AssumptionKind.irreduciblePhysicsPremise
       priority := ProofPriority.medium
@@ -1240,6 +1265,8 @@ def assumptionRegistry : List AssumptionEntry :=
       "Sokal-Watson style Borel-summability criterion is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.pathIntegralLefschetzThimbleExpansion,
       "Decomposition of path integrals into Lefschetz-thimble sectors is assumed in this abstraction layer."⟩
+  , ⟨AssumptionId.pathIntegralBerezinianMultiplicativity,
+      "Multiplicativity of the proper even-Grassmann-valued Berezinian for block-invertible supermatrices is stated locally and imported as mathematical support."⟩
   , ⟨AssumptionId.qftAnomalyAxial2dCurrentDivergence,
       "The 2D axial-current divergence relation ∂_μ j_A^μ = (1/2π) ε^{μν} F_{μν} is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.qftAnomalyAxial4dCurrentDivergence,

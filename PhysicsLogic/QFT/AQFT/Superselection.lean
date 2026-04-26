@@ -108,7 +108,7 @@ def bose_fermi_alternative_via_assumption {d : ℕ} {Sector : Type*}
     (stats : StatisticsData d Sector)
     (_sectors : SuperselectionSectorData d Sector)
     (_h_dim : d ≥ 4) (ρ : Sector) :
-    PhysicsAssumption AssumptionId.aqftBoseFermiAlternative
+    MathSupportAssumption AssumptionId.aqftBoseFermiAlternative
       (selfStatistics stats ρ = 1 ∨ selfStatistics stats ρ = -1) →
     selfStatistics stats ρ = 1 ∨ selfStatistics stats ρ = -1 := by
   intro h_phys
@@ -124,7 +124,7 @@ def bose_fermi_alternative_via_assumption {d : ℕ} {Sector : Type*}
     - Chern-Simons theories -/
 def anyons_in_3d_via_assumption {Sector : Type*}
     (stats : StatisticsData 3 Sector) (ρ : Sector) :
-    PhysicsAssumption AssumptionId.aqftAnyonsIn3d
+    MathSupportAssumption AssumptionId.aqftAnyonsIn3d
       (∃ (θ : ℝ), 0 ≤ θ ∧ θ < 2 * Real.pi ∧
         selfStatistics stats ρ = Complex.exp (Complex.I * θ)) →
     ∃ (θ : ℝ), 0 ≤ θ ∧ θ < 2 * Real.pi ∧
@@ -208,7 +208,7 @@ def doplicher_roberts_reconstruction_via_assumption {d : ℕ} [NeZero d]
     (_sectors : SuperselectionSectorData d Sector)
     (_stats : StatisticsData d Sector) :
     let P : Prop := Nonempty (DoplicherRobertsData Sector qft)
-    PhysicsAssumption AssumptionId.aqftDoplicherRobertsReconstruction P → P := by
+    MathSupportAssumption AssumptionId.aqftDoplicherRobertsReconstruction P → P := by
   intro P h_phys
   exact h_phys.proof
 
@@ -243,7 +243,7 @@ def spin_statistics_via_assumption {d : ℕ} {Sector : Type*}
     (stats : StatisticsData d Sector)
     (spinData : SpinData d Sector)
     (_h_dim : d ≥ 4) (ρ : Sector) :
-    PhysicsAssumption AssumptionId.aqftSpinStatistics
+    MathSupportAssumption AssumptionId.aqftSpinStatistics
       (((∃ n : ℤ, spinData.spin ρ = (n : ScalingDimension)) → selfStatistics stats ρ = 1) ∧
       ((∃ n : ℤ, spinData.spin ρ = (n : ScalingDimension) + (1 / 2 : ScalingDimension)) →
         selfStatistics stats ρ = -1)) →

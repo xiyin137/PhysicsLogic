@@ -120,7 +120,7 @@ structure GNSRepresentation {d : ℕ} {net : AlgebraNet d}
 def gns_existence_via_assumption {d : ℕ} {net : AlgebraNet d}
     {O : Set (SpaceTimePointD d)} (state : StateOnAlgebra net O) :
     let P : Prop := Nonempty (GNSRepresentation state)
-    PhysicsAssumption AssumptionId.aqftGnsExistence P → P := by
+    MathSupportAssumption AssumptionId.aqftGnsExistence P → P := by
   intro P h_phys
   exact h_phys.proof
 
@@ -208,7 +208,7 @@ def reeh_schlieder_via_assumption {d : ℕ} [NeZero d]
     (O : Set (SpaceTimePointD d))
     (_h_nonempty : O.Nonempty)
     (gns : GNSRepresentation (vac.vacuumState O)) :
-    PhysicsAssumption AssumptionId.aqftReehSchlieder
+    MathSupportAssumption AssumptionId.aqftReehSchlieder
       (letI := gns.quantumStructure
       ∀ (ψ : gns.HilbertSpace) (ε : ℝ), ε > 0 →
         ∃ (A : qft.net.Algebra O),
@@ -277,7 +277,7 @@ def haag_theorem_via_assumption {d : ℕ} [NeZero d]
     (_h_intertwines : ∀ (A₁ : qft₁.net.Algebra O) (A₂ : qft₂.net.Algebra O)
       (ψ : gns₁.HilbertSpace),
       U (gns₁.representation A₁ ψ) = gns₂.representation A₂ (U ψ)) :
-    PhysicsAssumption AssumptionId.aqftHaagTheorem
+    MathSupportAssumption AssumptionId.aqftHaagTheorem
       (∀ (A₁ : qft₁.net.Algebra O) (A₂ : qft₂.net.Algebra O),
         (vac₁.vacuumState O).omega A₁ = (vac₂.vacuumState O).omega A₂) →
     /- Then the expectation values agree -/
@@ -360,7 +360,7 @@ def tomita_takesaki_via_assumption {d : ℕ} [NeZero d]
     (qft : HaagKastlerQFT d) (vac : VacuumStateData qft)
     {O : Set (SpaceTimePointD d)}
     (gns : GNSRepresentation (vac.vacuumState O)) :
-    PhysicsAssumption AssumptionId.aqftTomitaTakesaki
+    MathSupportAssumption AssumptionId.aqftTomitaTakesaki
       (ModularDataExists gns) →
     ModularDataExists gns := by
   intro h_phys
@@ -417,7 +417,7 @@ def bisognano_wichmann_via_assumption {d : ℕ} [NeZero d]
     (h_dim : d ≥ 2)
     (gns : GNSRepresentation (vac.vacuumState (standardWedge d h_dim)))
     (modular : @ModularData d _ qft vac _ gns) :
-    PhysicsAssumption AssumptionId.aqftBisognanoWichmann
+    MathSupportAssumption AssumptionId.aqftBisognanoWichmann
       (∃ bw : WedgeBoostActionData qft h_dim,
         ∀ (t : ℝ) (A : qft.net.Algebra (standardWedge d h_dim)),
           modular.modular_flow t A = bw.boost_action t A) →

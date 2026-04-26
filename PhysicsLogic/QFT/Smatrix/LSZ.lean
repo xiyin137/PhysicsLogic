@@ -296,7 +296,7 @@ def lsz_reduction_via_assumption {d : ℕ} [NeZero d]
     (p_in : Fin n → OnShellMomentum mass)
     (p_out : Fin m → OnShellMomentum mass)
     (h_phys :
-      PhysicsLogic.PhysicsAssumption
+      PhysicsLogic.MathSupportAssumption
         PhysicsLogic.AssumptionId.lszReductionFormula
         (lsz.smatrixElement n m mass p_in p_out =
           (lsz.field_strength_Z ^ ((n + m) / 2 : ℕ)) *

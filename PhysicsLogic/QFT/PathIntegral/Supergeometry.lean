@@ -7,7 +7,10 @@
 -- - Berezin integration (integration over Grassmann variables)
 -- - Supermanifolds (geometric structure of mixed bosonic/fermionic spaces)
 -- - Berezinian (superdeterminant, replaces Jacobian for fermions)
+import PhysicsLogic.Assumptions
 import Mathlib.Data.Complex.Basic
+import Mathlib.Data.Matrix.Basic
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import PhysicsLogic.Units
 
 namespace PhysicsLogic.QFT.PathIntegral
@@ -78,11 +81,112 @@ structure GrassmannAlgebra where
   grading_one : grading one = 0
   /-- The additive zero is even. -/
   grading_zero : grading zero = 0
+  /-- Homogeneous addition preserves parity when the two summands have the same parity. -/
+  grading_add_homogeneous : ∀ (a b : carrier) (p : Fin 2),
+    grading a = p → grading b = p → grading (add a b) = p
+  /-- Negation preserves parity. -/
+  grading_neg : ∀ (a : carrier), grading (neg a) = grading a
+  /-- Multiplication adds parities modulo two. -/
+  grading_mul : ∀ (a b : carrier), grading (mul a b) = grading a + grading b
   /-- Anticommutativity: θᵢθⱼ = -θⱼθᵢ for odd elements -/
   anticommute : ∀ (θ₁ θ₂ : carrier),
     grading θ₁ = 1 → grading θ₂ = 1 → mul θ₁ θ₂ = neg (mul θ₂ θ₁)
   /-- Nilpotency: θ² = 0 for fermionic generators -/
   nilpotent : ∀ (θ : carrier), grading θ = 1 → mul θ θ = zero
+
+/- ============= HOMOGENEOUS PARTS OF A GRASSMANN ALGEBRA ============= -/
+
+/-- The even, bosonic part `Λ⁰` of a Grassmann algebra. -/
+structure EvenSubalgebra (G : GrassmannAlgebra) where
+  val : G.carrier
+  parity : G.grading val = 0
+
+/-- The odd, fermionic part `Λ¹` of a Grassmann algebra. -/
+structure OddSubalgebra (G : GrassmannAlgebra) where
+  val : G.carrier
+  parity : G.grading val = 1
+
+namespace EvenSubalgebra
+
+instance {G : GrassmannAlgebra} : CoeOut (EvenSubalgebra G) G.carrier where
+  coe e := e.val
+
+@[ext] theorem ext {G : GrassmannAlgebra} {a b : EvenSubalgebra G}
+    (h : a.val = b.val) : a = b := by
+  cases a
+  cases b
+  simp at h
+  subst h
+  rfl
+
+/-- The zero element is even. -/
+def zero (G : GrassmannAlgebra) : EvenSubalgebra G where
+  val := G.zero
+  parity := G.grading_zero
+
+/-- The unit element is even. -/
+def one (G : GrassmannAlgebra) : EvenSubalgebra G where
+  val := G.one
+  parity := G.grading_one
+
+/-- Addition in the even subalgebra. -/
+def add {G : GrassmannAlgebra} (a b : EvenSubalgebra G) : EvenSubalgebra G where
+  val := G.add a.val b.val
+  parity := G.grading_add_homogeneous a.val b.val 0 a.parity b.parity
+
+/-- Negation in the even subalgebra. -/
+def neg {G : GrassmannAlgebra} (a : EvenSubalgebra G) : EvenSubalgebra G where
+  val := G.neg a.val
+  parity := (G.grading_neg a.val).trans a.parity
+
+/-- Multiplication in the even subalgebra. -/
+def mul {G : GrassmannAlgebra} (a b : EvenSubalgebra G) : EvenSubalgebra G where
+  val := G.mul a.val b.val
+  parity := by
+    rw [G.grading_mul, a.parity, b.parity]
+    rfl
+
+theorem mul_closed {G : GrassmannAlgebra} (a b : EvenSubalgebra G) :
+    G.grading (G.mul a.val b.val) = 0 :=
+  (mul a b).parity
+
+end EvenSubalgebra
+
+namespace OddSubalgebra
+
+instance {G : GrassmannAlgebra} : CoeOut (OddSubalgebra G) G.carrier where
+  coe o := o.val
+
+@[ext] theorem ext {G : GrassmannAlgebra} {a b : OddSubalgebra G}
+    (h : a.val = b.val) : a = b := by
+  cases a
+  cases b
+  simp at h
+  subst h
+  rfl
+
+/-- Addition in the odd subspace. -/
+def add {G : GrassmannAlgebra} (a b : OddSubalgebra G) : OddSubalgebra G where
+  val := G.add a.val b.val
+  parity := G.grading_add_homogeneous a.val b.val 1 a.parity b.parity
+
+/-- Negation in the odd subspace. -/
+def neg {G : GrassmannAlgebra} (a : OddSubalgebra G) : OddSubalgebra G where
+  val := G.neg a.val
+  parity := (G.grading_neg a.val).trans a.parity
+
+/-- Product of two odd elements lands in the even part. -/
+def mulToEven {G : GrassmannAlgebra} (a b : OddSubalgebra G) : EvenSubalgebra G where
+  val := G.mul a.val b.val
+  parity := by
+    rw [G.grading_mul, a.parity, b.parity]
+    rfl
+
+theorem odd_mul_even {G : GrassmannAlgebra} (a b : OddSubalgebra G) :
+    G.grading (G.mul a.val b.val) = 0 :=
+  (mulToEven a b).parity
+
+end OddSubalgebra
 
 /-- Berezin integration: integration over Grassmann variables.
     Key properties (OPPOSITE to ordinary integration!):
@@ -201,60 +305,124 @@ structure Supermanifold (m n : ℕ) extends LocallyRingedSpace where
 
 /- ============= BEREZINIAN (SUPERDETERMINANT) ============= -/
 
-/-- Berezinian (superdeterminant): replaces the ordinary determinant for supermatrices.
-    For a supermatrix [[A,B],[C,D]] where A,D are even and B,C are odd blocks:
+/-- A supermatrix over a Grassmann algebra with `m` even and `n` odd
+coordinates.  The block parities are part of the type:
+`A,D : Λ⁰`, `B,C : Λ¹`. -/
+structure Supermatrix (G : GrassmannAlgebra) (m n : ℕ) where
+  evenEvenBlock : Matrix (Fin m) (Fin m) (EvenSubalgebra G)
+  evenOddBlock : Matrix (Fin m) (Fin n) (OddSubalgebra G)
+  oddEvenBlock : Matrix (Fin n) (Fin m) (OddSubalgebra G)
+  oddOddBlock : Matrix (Fin n) (Fin n) (EvenSubalgebra G)
 
-    Ber = det(A - BD⁻¹C) / det(D)
+/-- Algebraic operations needed to state the Berezinian formula without making
+PhysicsLogic depend on a full supercommutative-algebra development.  The
+definitions live here with the right types; deep determinant and Schur-complement
+theorems can be imported later from the dedicated mathematics repos. -/
+structure BerezinianFormulaOps (G : GrassmannAlgebra) where
+  evenMul : EvenSubalgebra G → EvenSubalgebra G → EvenSubalgebra G
+  evenInv : EvenSubalgebra G → EvenSubalgebra G
+  evenOne : EvenSubalgebra G
+  identityMatrix : (k : ℕ) → Matrix (Fin k) (Fin k) (EvenSubalgebra G)
+  evenMatrixMul : {a b c : ℕ} →
+    Matrix (Fin a) (Fin b) (EvenSubalgebra G) →
+    Matrix (Fin b) (Fin c) (EvenSubalgebra G) →
+    Matrix (Fin a) (Fin c) (EvenSubalgebra G)
+  supermatrixMul : {m n : ℕ} → Supermatrix G m n → Supermatrix G m n → Supermatrix G m n
+  schurComplementD : {m n : ℕ} →
+    Supermatrix G m n → Matrix (Fin n) (Fin n) (EvenSubalgebra G) →
+      Matrix (Fin m) (Fin m) (EvenSubalgebra G)
+  determinant : {k : ℕ} → Matrix (Fin k) (Fin k) (EvenSubalgebra G) → EvenSubalgebra G
+  evenMul_one_left : ∀ a, evenMul evenOne a = a
+  evenMul_one_right : ∀ a, evenMul a evenOne = a
 
-    The Berezinian is the correct Jacobian for change of variables
-    involving both bosonic and fermionic coordinates:
-    - Bosonic-only: Ber = det (ordinary Jacobian)
-    - Fermionic-only: Ber = 1/det (inverse!)
-    - Mixed: full Berezinian formula -/
-structure Berezinian where
-  /-- The complex value of the Berezinian -/
-  val : ℂ
+/-- Data proving that the odd-odd block `D` of a supermatrix has a two-sided
+inverse in the even subalgebra. -/
+structure BlockDInverse {G : GrassmannAlgebra} {m n : ℕ}
+    (ops : BerezinianFormulaOps G) (M : Supermatrix G m n) where
+  inverse : Matrix (Fin n) (Fin n) (EvenSubalgebra G)
+  left_inverse :
+    ops.evenMatrixMul M.oddOddBlock inverse = ops.identityMatrix n
+  right_inverse :
+    ops.evenMatrixMul inverse M.oddOddBlock = ops.identityMatrix n
 
-/-- Evaluate a Berezinian to its complex value -/
-def berezinianEval (B : Berezinian) : ℂ := B.val
+/-- Predicate form of block-`D` invertibility, for interfaces that only need to
+state existence.  Computations use the bundled `BlockDInverse` witness. -/
+def Supermatrix.isBlockDInvertible {G : GrassmannAlgebra} {m n : ℕ}
+    (ops : BerezinianFormulaOps G) (M : Supermatrix G m n) : Prop :=
+  ∃ _hD : BlockDInverse ops M, True
 
-/-- Identity Berezinian (for identity transformation): Ber(id) = 1 -/
-def berezinianId : Berezinian := ⟨1⟩
+/-- The proper Berezinian value of a block-`D`-invertible supermatrix:
+`Ber(M) = det(A - B D⁻¹ C) * det(D)⁻¹`.
 
-/-- Compose two Berezinians (for composed transformations): Ber(fg) = Ber(f)·Ber(g) -/
-def berezinianCompose (B₁ B₂ : Berezinian) : Berezinian := ⟨B₁.val * B₂.val⟩
+The result lives in `Λ⁰`, the even subalgebra of the Grassmann algebra.  A
+separate projection/augmentation is required before this can be used as a
+complex scalar weight in an ordinary complex-valued path-integral measure. -/
+noncomputable def Berezinian {G : GrassmannAlgebra} {m n : ℕ}
+    (ops : BerezinianFormulaOps G) (M : Supermatrix G m n)
+    (hD : BlockDInverse ops M) : EvenSubalgebra G :=
+  ops.evenMul
+    (ops.determinant (ops.schurComplementD M hD.inverse))
+    (ops.evenInv (ops.determinant M.oddOddBlock))
 
-/-- Inverse Berezinian (for inverse transformation): Ber(f⁻¹) = 1/Ber(f) -/
-noncomputable def berezinianInv (B : Berezinian) : Berezinian := ⟨B.val⁻¹⟩
+/-- The Schur-complement formula is the definition of the PhysicsLogic
+Berezinian interface.  The nontrivial mathematics is proving that this formula
+has the usual invariance and multiplicativity properties. -/
+theorem berezinian_formula {G : GrassmannAlgebra} {m n : ℕ}
+    (ops : BerezinianFormulaOps G) (M : Supermatrix G m n)
+    (hD : BlockDInverse ops M) :
+    Berezinian ops M hD =
+      ops.evenMul
+        (ops.determinant (ops.schurComplementD M hD.inverse))
+        (ops.evenInv (ops.determinant M.oddOddBlock)) :=
+  rfl
 
-/-- Berezinian of identity is 1 -/
-theorem berezinian_identity : berezinianEval berezinianId = 1 := rfl
+/-- Multiplicativity statement for the proper Berezinian.  This is a
+mathematical theorem about the superdeterminant, not a definitional unwrapping
+of complex numbers. -/
+def BerezinianMultiplicativityStatement {G : GrassmannAlgebra} {m n : ℕ}
+    (ops : BerezinianFormulaOps G) (M N : Supermatrix G m n)
+    (hM : BlockDInverse ops M) (hN : BlockDInverse ops N)
+    (hMN : BlockDInverse ops (ops.supermatrixMul M N)) : Prop :=
+  Berezinian ops (ops.supermatrixMul M N) hMN =
+    ops.evenMul (Berezinian ops M hM) (Berezinian ops N hN)
 
-/-- Berezinian is multiplicative under composition: Ber(AB) = Ber(A)·Ber(B) -/
-theorem berezinian_multiplicative (B₁ B₂ : Berezinian) :
-  berezinianEval (berezinianCompose B₁ B₂) = berezinianEval B₁ * berezinianEval B₂ := rfl
+/-- Assumption-discharge interface for Berezinian multiplicativity.  The
+statement is now against the proper `Λ⁰`-valued supermatrix definition; the
+proof may be imported later from a dedicated supergeometry formalization. -/
+def berezinian_multiplicative_via_math_support
+    {G : GrassmannAlgebra} {m n : ℕ}
+    (ops : BerezinianFormulaOps G) (M N : Supermatrix G m n)
+    (hM : BlockDInverse ops M) (hN : BlockDInverse ops N)
+    (hMN : BlockDInverse ops (ops.supermatrixMul M N))
+    (h_math : MathSupportAssumption
+      AssumptionId.pathIntegralBerezinianMultiplicativity
+      (BerezinianMultiplicativityStatement ops M N hM hN hMN)) :
+    BerezinianMultiplicativityStatement ops M N hM hN hMN :=
+  h_math.proof
 
-/-- Berezinian of inverse: Ber(A⁻¹) = 1/Ber(A) -/
-theorem berezinian_inverse (B : Berezinian) (h : B.val ≠ 0) :
-  berezinianEval B * berezinianEval (berezinianInv B) = 1 := by
-  simp only [berezinianEval, berezinianInv]
-  exact mul_inv_cancel₀ h
+/-- Purely bosonic determinant special case.  This is the old complex-valued
+behavior, now explicitly named as the bosonic limit rather than the Berezinian
+itself. -/
+noncomputable def BerezinianBosonic {m : ℕ}
+    (A : Matrix (Fin m) (Fin m) ℂ) : ℂ :=
+  Matrix.det A
 
-/-- Construct Berezinian from a purely bosonic determinant.
-    For a purely bosonic transformation, Ber = det. -/
-def berezinianFromDet (det : ℂ) : Berezinian := ⟨det⟩
+/-- Purely fermionic determinant special case: the Berezinian weight is the
+inverse ordinary determinant. -/
+noncomputable def BerezinianFermionicBosonicProjection {n : ℕ}
+    (D : Matrix (Fin n) (Fin n) ℂ) : ℂ :=
+  (Matrix.det D)⁻¹
 
-/-- Purely bosonic Berezinian equals the determinant -/
-theorem berezinian_bosonic_limit (det : ℂ) :
-  berezinianEval (berezinianFromDet det) = det := rfl
-
-/-- Construct Berezinian from a purely fermionic determinant.
-    For a purely fermionic transformation, Ber = 1/det. -/
-noncomputable def berezinianFromFermionicDet (det : ℂ) (_h : det ≠ 0) : Berezinian :=
-  ⟨det⁻¹⟩
-
-/-- Fermionic Berezinian equals inverse of determinant -/
-theorem berezinian_fermionic_limit (det : ℂ) (h : det ≠ 0) :
-  berezinianEval (berezinianFromFermionicDet det h) = det⁻¹ := rfl
+/-- A projection/augmentation from the even Grassmann subalgebra to complex
+numbers.  Complex-valued formal path-integral measures must name this map
+explicitly instead of silently treating a `Λ⁰`-valued Berezinian as a scalar. -/
+structure BerezinianWeightProjection (G : GrassmannAlgebra)
+    (ops : BerezinianFormulaOps G) where
+  toComplex : EvenSubalgebra G → ℂ
+  toComplex_one : toComplex ops.evenOne = 1
+  toComplex_mul : ∀ a b,
+    toComplex (ops.evenMul a b) = toComplex a * toComplex b
+  toComplex_inv : ∀ a,
+    toComplex (ops.evenInv a) = (toComplex a)⁻¹
 
 end PhysicsLogic.QFT.PathIntegral
