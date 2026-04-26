@@ -120,6 +120,25 @@ inductive BareActionTermRole where
   | regulator
 deriving DecidableEq, Repr
 
+namespace BareActionTermRole
+
+/-- Intrinsic bare-action roles do not include a separate counterterm ontology.
+
+Counterterm status is a relation between a bare-action term and a
+renormalization prescription, represented below by membership in
+`BareActionPresentation.countertermTerms`.
+-/
+theorem exhaustive_without_intrinsic_counterterm (role : BareActionTermRole) :
+    role = BareActionTermRole.kinetic ∨
+    role = BareActionTermRole.interaction ∨
+    role = BareActionTermRole.source ∨
+    role = BareActionTermRole.gaugeFixing ∨
+    role = BareActionTermRole.ghost ∨
+    role = BareActionTermRole.regulator := by
+  cases role <;> simp
+
+end BareActionTermRole
+
 /-- A term in the bare action used with a regulator. "Counterterm" is a role
     that a bare-action term may play only relative to a renormalization
     prescription; it is therefore recorded by `BareActionPresentation.countertermTerms`,
@@ -143,6 +162,22 @@ structure BareActionPresentation (F : Type*) where
     ∀ term, term ∈ countertermTerms -> term ∈ terms
   support : SupportId
   notes : String := ""
+
+def BareActionPresentation.CountertermTermsAreTerms
+    {F : Type*} (presentation : BareActionPresentation F) : Prop :=
+  ∀ term, term ∈ presentation.countertermTerms -> term ∈ presentation.terms
+
+theorem BareActionPresentation.counterterm_is_term
+    {F : Type*} (presentation : BareActionPresentation F)
+    {term : BareActionTermData F}
+    (hterm : term ∈ presentation.countertermTerms) :
+    term ∈ presentation.terms :=
+  presentation.countertermTermsAreTerms term hterm
+
+theorem BareActionPresentation.counterterms_have_no_separate_ontology
+    {F : Type*} (presentation : BareActionPresentation F) :
+    presentation.CountertermTermsAreTerms :=
+  presentation.countertermTermsAreTerms
 
 structure PhysicalParameterDefinition (BareParameter PhysicalParameter : Type*) where
   bareParameterAtCutoff : UVCutoff -> BareParameter

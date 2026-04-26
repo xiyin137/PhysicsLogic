@@ -2,6 +2,8 @@ import PhysicsLogic.Philosophy.SourceLink
 import PhysicsLogic.Papers.AMPS
 import PhysicsLogic.Papers.Coleman2D
 import PhysicsLogic.Papers.cTheorem
+import PhysicsLogic.Papers.WeinbergWitten
+import PhysicsLogic.Papers.WittenConstraints
 
 /-!
 # Benchmark Formalization Stacks
@@ -16,7 +18,7 @@ set_option autoImplicit false
 namespace PhysicsLogic.Papers.BenchmarkStacks
 
 
-universe u
+universe u v w x a b c
 
 def singletonFormalizationStack
     (paradigm : PhysicsLogic.Philosophy.ParadigmContext)
@@ -605,5 +607,383 @@ def sourceLinkedStack : PhysicsLogic.Philosophy.SourceLinkedFormalizationStack :
     "PaperLogic keeps c-theorem provenance; the stack states the paradigm-first content."
 
 end CTheoremStack
+
+namespace WittenConstraintsStack
+
+def premiseId : PhysicsLogic.Philosophy.PremiseId :=
+  PhysicsLogic.Philosophy.mkAdhocPremiseId
+    "premise.stack.witten1982.index_obstruction"
+    "Witten 1982 premise: the index obstruction is meaningful only with explicit regulator, vacuum, and gauge-sector supports."
+    "Papers.BenchmarkStacks.WittenConstraints"
+
+def conceptId : PhysicsLogic.Philosophy.ConceptId :=
+  PhysicsLogic.Philosophy.mkAdhocConceptId
+    "concept.stack.witten1982.supported_witten_index_obstruction"
+    "Witten-index obstruction concept with finite-volume, regulator-bridge, and nonzero-index supports exposed."
+    "Papers.BenchmarkStacks.WittenConstraints"
+
+def argumentId : PhysicsLogic.Philosophy.ArgumentId :=
+  PhysicsLogic.Philosophy.mkAdhocArgumentId
+    "argument.stack.witten1982.regulated_index_obstruction"
+    "Argument-map wrapper for the Witten 1982 regulated-index obstruction claim."
+    "Papers.BenchmarkStacks.WittenConstraints"
+
+def claimId : PhysicsLogic.Philosophy.ClaimId :=
+  PhysicsLogic.Philosophy.mkCanonicalClaimId
+    PhysicsLogic.Philosophy.CanonicalClaimId.witten1982NonzeroIndexObstructsSUSYBreaking
+
+def paradigmId : PhysicsLogic.Philosophy.ParadigmId :=
+  PhysicsLogic.Philosophy.mkCanonicalParadigmId
+    PhysicsLogic.Philosophy.CanonicalParadigmId.observablesOperator
+
+def frameworkId : PhysicsLogic.Philosophy.FrameworkId :=
+  PhysicsLogic.Philosophy.mkCanonicalFrameworkId
+    PhysicsLogic.Philosophy.CanonicalFrameworkId.qftFourDN1SYM
+
+def supportStatement : Prop :=
+  PhysicsLogic.Papers.WittenConstraints.obstructionHeader.supports =
+    [ PhysicsLogic.Papers.WittenConstraints.nonzeroIndexSupport.id,
+      PhysicsLogic.Papers.WittenConstraints.obstructionSupport.id,
+      PhysicsLogic.Papers.WittenConstraints.regulatorToSYMSupport.id ]
+
+theorem supportStatement_verified : supportStatement := by
+  rfl
+
+def theoremStatement : Prop :=
+  ∀ data : PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    data.nonzeroIndexSupport =
+      PhysicsLogic.Papers.WittenConstraints.nonzeroIndexSupport.id ->
+    data.obstructionSupport =
+      PhysicsLogic.Papers.WittenConstraints.obstructionSupport.id ->
+    PhysicsLogic.QFT.Supersymmetry.IndexObstructsSUSYBreaking data
+
+def premise : PhysicsLogic.Philosophy.ParadigmPremise :=
+  { id := premiseId
+    axis := PhysicsLogic.Philosophy.ParadigmAxis.observable
+    subject := conceptId
+    ontologicalStatus := PhysicsLogic.Philosophy.OntologicalStatus.frameworkRelative
+    statement := theoremStatement
+    summary :=
+      "The Witten index is used as an operator/trace observable whose obstruction meaning depends on explicit regulator and vacuum supports."
+    summary_nonempty := by simp }
+
+def paradigm : PhysicsLogic.Philosophy.ParadigmContext :=
+  { id := paradigmId
+    name :=
+      { short := "Witten index observable"
+        full := "Operator-observable paradigm for Witten's supersymmetric index obstruction" }
+    commitments := [premise]
+    nonemptyCommitments := by decide
+    commitmentsSubstantive := by
+      intro p hp
+      simp [premise, PhysicsLogic.Philosophy.ParadigmPremise.Substantive] at hp ⊢
+      rcases hp with rfl
+      simp
+    acceptedEquivalences := []
+    primitiveConcepts := [conceptId]
+    nonemptyPrimitiveConcepts := by decide
+    rejectedConflations := [] }
+
+def usesPremise : paradigm.UsesPremise premiseId := by
+  exact ⟨premise, by simp [paradigm], rfl⟩
+
+def concept : PhysicsLogic.Philosophy.TechnicalConcept.{1} :=
+  { id := conceptId
+    kind := PhysicsLogic.Philosophy.TechnicalConceptKind.observable
+    carrier := PUnit
+    meaning := fun _ => supportStatement
+    nonemptyMeaning := ⟨PUnit.unit, supportStatement_verified⟩
+    compatibleWithParadigm := fun context => context.UsesPremise premiseId
+    paradigmPremisesUsed := [premiseId]
+    paradigmPremisesUsed_nonempty := by decide
+    paradigmPremisesInContext := by
+      intro context used hcompatible hused
+      simp at hused
+      rcases hused with rfl
+      exact hcompatible
+    summary :=
+      "Main Witten-index obstruction support package: nonzero index plus regulator-to-SYM bridge."
+    summary_nonempty := by simp }
+
+def framework : PhysicsLogic.Philosophy.TechnicalFramework :=
+  { id := frameworkId
+    name :=
+      { short := "4d N=1 SYM index"
+        full := "Four-dimensional N=1 SYM Witten-index obstruction framework" }
+    paradigm := paradigm
+    concepts := [concept]
+    nonemptyConcepts := by decide
+    conceptsCompatible := by
+      intro c hc
+      simp [concept] at hc ⊢
+      rcases hc with rfl
+      exact usesPremise
+    assumptions := [premise]
+    assumptionsSubstantive := by
+      intro p hp
+      exact paradigm.commitmentsSubstantive p hp }
+
+def hasConcept : framework.HasConcept conceptId := by
+  exact ⟨concept, by simp [framework], rfl⟩
+
+def claim : PhysicsLogic.Philosophy.DetailedClaim :=
+  { id := claimId
+    role := PhysicsLogic.Philosophy.ClaimRole.noGoStatement
+    framework := framework
+    usesConcepts := [conceptId]
+    nonemptyConceptUse := by decide
+    conceptsInFramework := by
+      intro used hused
+      simp at hused
+      rcases hused with rfl
+      exact hasConcept
+    usesParadigmPremises := [premiseId]
+    nonemptyPremiseUse := by decide
+    premisesInParadigm := by
+      intro used hused
+      simp at hused
+      rcases hused with rfl
+      exact usesPremise
+    statement := theoremStatement
+    summary :=
+      "A nonzero Witten index obstructs spontaneous supersymmetry breaking for the explicitly regulated 4d N=1 SYM benchmark data."
+    summary_nonempty := by simp }
+
+def step : PhysicsLogic.Philosophy.ArgumentStep claim :=
+  { kind := PhysicsLogic.Philosophy.ArgumentStepKind.bridgeUse
+    usesConcepts := [conceptId]
+    usesConcepts_nonempty := by decide
+    conceptsInClaimFramework := by
+      intro used hused
+      simp at hused
+      rcases hused with rfl
+      exact hasConcept
+    premise := theoremStatement
+    conclusion := theoremStatement
+    conclusionMatchesClaim := by intro h; exact h
+    summary :=
+      "Records the regulator-to-SYM bridge as a load-bearing step rather than a paper-local slogan."
+    summary_nonempty := by simp }
+
+def argument : PhysicsLogic.Philosophy.ClaimArgument claim :=
+  { id := argumentId
+    steps := [step]
+    nonemptySteps := by decide
+    establishesClaim := theoremStatement
+    soundForClaim := by intro h; exact h }
+
+def stack : PhysicsLogic.Philosophy.FormalizationStack :=
+  singletonFormalizationStack paradigm framework rfl claim rfl argument
+    "Witten 1982 argument-map benchmark imported through the paradigm-first stack."
+
+def sourceLinkedStack : PhysicsLogic.Philosophy.SourceLinkedFormalizationStack :=
+  sourceLinkedSingletonStack stack PhysicsLogic.Papers.WittenConstraints.paper
+    { philosophyParadigm := paradigmId
+      paperParadigm := PhysicsLogic.PaperLogic.Catalog.Paradigms.observables_operator
+      supports :=
+        [ PhysicsLogic.Papers.WittenConstraints.nonzeroIndexSupport.id,
+          PhysicsLogic.Papers.WittenConstraints.regulatorToSYMSupport.id ] }
+    rfl
+    { philosophyFramework := frameworkId
+      paperFramework := PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_four_d_n1_sym
+      supports :=
+        [ PhysicsLogic.Papers.WittenConstraints.finiteVolumeRegulatorSupport.id,
+          PhysicsLogic.Papers.WittenConstraints.regulatorToSYMSupport.id,
+          PhysicsLogic.Papers.WittenConstraints.obstructionSupport.id ] }
+    rfl
+    { philosophyClaim := claimId
+      paperClaim := PhysicsLogic.Papers.WittenConstraints.obstructionHeader.id
+      source := PhysicsLogic.Papers.WittenConstraints.obstructionLocator
+      supports :=
+        [ PhysicsLogic.Papers.WittenConstraints.nonzeroIndexSupport.id,
+          PhysicsLogic.Papers.WittenConstraints.obstructionSupport.id,
+          PhysicsLogic.Papers.WittenConstraints.regulatorToSYMSupport.id ] }
+    ⟨claim, by simp [stack, singletonFormalizationStack], rfl⟩
+    "PaperLogic keeps Witten provenance; the stack states the paradigm-first obstruction content."
+
+end WittenConstraintsStack
+
+namespace WeinbergWittenStack
+
+def premiseId : PhysicsLogic.Philosophy.PremiseId :=
+  PhysicsLogic.Philosophy.mkAdhocPremiseId
+    "premise.stack.weinberg_witten.local_stress_tensor_covariance"
+    "Weinberg-Witten premise tying locality, Lorentz covariance, and stress-tensor matrix elements."
+    "Papers.BenchmarkStacks.WeinbergWitten"
+
+def conceptId : PhysicsLogic.Philosophy.ConceptId :=
+  PhysicsLogic.Philosophy.mkAdhocConceptId
+    "concept.stack.weinberg_witten.stress_tensor_forward_limit"
+    "Stress-tensor forward-limit bridge used by the Weinberg-Witten spin-greater-than-one branch."
+    "Papers.BenchmarkStacks.WeinbergWitten"
+
+def argumentId : PhysicsLogic.Philosophy.ArgumentId :=
+  PhysicsLogic.Philosophy.mkAdhocArgumentId
+    "argument.stack.weinberg_witten.no_local_stress_tensor"
+    "Argument wrapper around the Lean Weinberg-Witten local stress-tensor no-go theorem."
+    "Papers.BenchmarkStacks.WeinbergWitten"
+
+def claimId : PhysicsLogic.Philosophy.ClaimId :=
+  PhysicsLogic.Philosophy.mkCanonicalClaimId
+    PhysicsLogic.Philosophy.CanonicalClaimId.weinbergWittenNoLocalStressTensorSpinGtOne
+
+def paradigmId : PhysicsLogic.Philosophy.ParadigmId :=
+  PhysicsLogic.Philosophy.mkCanonicalParadigmId
+    PhysicsLogic.Philosophy.CanonicalParadigmId.localityMicrocausality
+
+def frameworkId : PhysicsLogic.Philosophy.FrameworkId :=
+  PhysicsLogic.Philosophy.mkCanonicalFrameworkId
+    PhysicsLogic.Philosophy.CanonicalFrameworkId.qftWightman
+
+def theoremStatement : Prop :=
+  ∀ {H : Type} [PhysicsLogic.Quantum.QuantumStateSpace H]
+    (bridge : PhysicsLogic.QFT.Smatrix.StressForwardLimitBridge.{0, 0} H),
+    bridge.targetState.spin > (1 : ℝ) -> False
+
+theorem theoremStatement_verified : theoremStatement := by
+  intro H hH bridge hspin
+  exact PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one
+    bridge hspin
+
+def premise : PhysicsLogic.Philosophy.ParadigmPremise :=
+  { id := premiseId
+    axis := PhysicsLogic.Philosophy.ParadigmAxis.locality
+    subject := conceptId
+    ontologicalStatus := PhysicsLogic.Philosophy.OntologicalStatus.frameworkRelative
+    statement := theoremStatement
+    summary :=
+      "Local Lorentz-covariant stress-tensor matrix elements impose a spin bound once the forward-limit bridge is supplied."
+    summary_nonempty := by decide }
+
+def paradigm : PhysicsLogic.Philosophy.ParadigmContext :=
+  { id := paradigmId
+    name :=
+      { short := "WW locality"
+        full := "Locality and Lorentz-covariant observables in the Weinberg-Witten stress branch" }
+    commitments := [premise]
+    nonemptyCommitments := by decide
+    commitmentsSubstantive := by
+      intro p hp
+      simp [premise, PhysicsLogic.Philosophy.ParadigmPremise.Substantive] at hp ⊢
+      rcases hp with rfl
+      decide
+    acceptedEquivalences := []
+    primitiveConcepts := [conceptId]
+    nonemptyPrimitiveConcepts := by decide
+    rejectedConflations := [] }
+
+def usesPremise : paradigm.UsesPremise premiseId := by
+  exact ⟨premise, by simp [paradigm], rfl⟩
+
+def concept : PhysicsLogic.Philosophy.TechnicalConcept.{1} :=
+  { id := conceptId
+    kind := PhysicsLogic.Philosophy.TechnicalConceptKind.scattering
+    carrier := PUnit
+    meaning := fun _ => theoremStatement
+    nonemptyMeaning := ⟨PUnit.unit, theoremStatement_verified⟩
+    compatibleWithParadigm := fun context => context.UsesPremise premiseId
+    paradigmPremisesUsed := [premiseId]
+    paradigmPremisesUsed_nonempty := by decide
+    paradigmPremisesInContext := by
+      intro context used hcompatible hused
+      simp at hused
+      rcases hused with rfl
+      exact hcompatible
+    summary :=
+      "Forward-limit stress-tensor bridge plus rotation-weight no-go for massless spin greater than one."
+    summary_nonempty := by decide }
+
+def framework : PhysicsLogic.Philosophy.TechnicalFramework :=
+  { id := frameworkId
+    name :=
+      { short := "WW stress branch"
+        full := "Wightman/S-matrix stress-tensor branch of the Weinberg-Witten theorem" }
+    paradigm := paradigm
+    concepts := [concept]
+    nonemptyConcepts := by decide
+    conceptsCompatible := by
+      intro c hc
+      simp [concept] at hc ⊢
+      rcases hc with rfl
+      exact usesPremise
+    assumptions := [premise]
+    assumptionsSubstantive := by
+      intro p hp
+      exact paradigm.commitmentsSubstantive p hp }
+
+def hasConcept : framework.HasConcept conceptId := by
+  exact ⟨concept, by simp [framework], rfl⟩
+
+def claim : PhysicsLogic.Philosophy.DetailedClaim :=
+  { id := claimId
+    role := PhysicsLogic.Philosophy.ClaimRole.noGoStatement
+    framework := framework
+    usesConcepts := [conceptId]
+    nonemptyConceptUse := by decide
+    conceptsInFramework := by
+      intro used hused
+      simp at hused
+      rcases hused with rfl
+      exact hasConcept
+    usesParadigmPremises := [premiseId]
+    nonemptyPremiseUse := by decide
+    premisesInParadigm := by
+      intro used hused
+      simp at hused
+      rcases hused with rfl
+      exact usesPremise
+    statement := theoremStatement
+    summary :=
+      "A massless particle with spin greater than one cannot realize the local stress-tensor forward-limit data."
+    summary_nonempty := by decide }
+
+def step : PhysicsLogic.Philosophy.ArgumentStep claim :=
+  { kind := PhysicsLogic.Philosophy.ArgumentStepKind.mathematicalDerivation
+    usesConcepts := [conceptId]
+    usesConcepts_nonempty := by decide
+    conceptsInClaimFramework := by
+      intro used hused
+      simp at hused
+      rcases hused with rfl
+      exact hasConcept
+    premise := theoremStatement
+    conclusion := theoremStatement
+    conclusionMatchesClaim := by intro h; exact h
+    summary := "Wraps the Lean Weinberg-Witten stress-tensor no-go theorem."
+    summary_nonempty := by decide }
+
+def argument : PhysicsLogic.Philosophy.ClaimArgument claim :=
+  { id := argumentId
+    steps := [step]
+    nonemptySteps := by decide
+    establishesClaim := theoremStatement
+    soundForClaim := by intro h; exact h }
+
+def stack : PhysicsLogic.Philosophy.FormalizationStack :=
+  singletonFormalizationStack paradigm framework rfl claim rfl argument
+    "Weinberg-Witten theorem-carrier benchmark imported through the paradigm-first stack."
+
+def sourceLinkedStack : PhysicsLogic.Philosophy.SourceLinkedFormalizationStack :=
+  sourceLinkedSingletonStack stack PhysicsLogic.Paper.WeinbergWitten.paper
+    { philosophyParadigm := paradigmId
+      paperParadigm := PhysicsLogic.PaperLogic.Catalog.Paradigms.locality_microcausality
+      supports := [PhysicsLogic.Paper.WeinbergWitten.stressRotationSupport.id] }
+    rfl
+    { philosophyFramework := frameworkId
+      paperFramework := PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_wightman
+      supports :=
+        [ PhysicsLogic.Paper.WeinbergWitten.stressRotationSupport.id,
+          PhysicsLogic.Paper.WeinbergWitten.stressForwardLimitSupport.id ] }
+    rfl
+    { philosophyClaim := claimId
+      paperClaim := PhysicsLogic.Paper.WeinbergWitten.noLocalStressTensorHeader.id
+      source := PhysicsLogic.Paper.WeinbergWitten.stressBranchLocator
+      supports :=
+        [ PhysicsLogic.Paper.WeinbergWitten.stressRotationSupport.id,
+          PhysicsLogic.Paper.WeinbergWitten.stressForwardLimitSupport.id ] }
+    ⟨claim, by simp [stack, singletonFormalizationStack], rfl⟩
+    "PaperLogic keeps Weinberg-Witten provenance; the stack states the paradigm-first stress no-go content."
+
+end WeinbergWittenStack
 
 end PhysicsLogic.Papers.BenchmarkStacks

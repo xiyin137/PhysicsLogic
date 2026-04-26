@@ -8,6 +8,7 @@ import PhysicsLogic.QFT.EFT
 import PhysicsLogic.QFT.FrameworkTaxonomy
 import PhysicsLogic.QFT.Frameworks
 import PhysicsLogic.QFT.GaugeTheory.QCD
+import PhysicsLogic.QFT.Renormalization
 import PhysicsLogic.QFT.CFT.TwoDimensional.CurrentAlgebras
 import PhysicsLogic.QFT.RG.WilsonianEffectiveAction
 import PhysicsLogic.Papers.AMPS
@@ -399,6 +400,26 @@ example :
         PhysicsLogic.Papers.BenchmarkStacks.singletonFormalizationStack],
     rfl⟩
 
+example :
+    PhysicsLogic.Papers.BenchmarkStacks.WittenConstraintsStack.stack.HasClaim
+      (PhysicsLogic.Philosophy.mkCanonicalClaimId
+        PhysicsLogic.Philosophy.CanonicalClaimId.witten1982NonzeroIndexObstructsSUSYBreaking) :=
+  ⟨PhysicsLogic.Papers.BenchmarkStacks.WittenConstraintsStack.claim,
+    by
+      simp [PhysicsLogic.Papers.BenchmarkStacks.WittenConstraintsStack.stack,
+        PhysicsLogic.Papers.BenchmarkStacks.singletonFormalizationStack],
+    rfl⟩
+
+example :
+    PhysicsLogic.Papers.BenchmarkStacks.WeinbergWittenStack.stack.HasClaim
+      (PhysicsLogic.Philosophy.mkCanonicalClaimId
+        PhysicsLogic.Philosophy.CanonicalClaimId.weinbergWittenNoLocalStressTensorSpinGtOne) :=
+  ⟨PhysicsLogic.Papers.BenchmarkStacks.WeinbergWittenStack.claim,
+    by
+      simp [PhysicsLogic.Papers.BenchmarkStacks.WeinbergWittenStack.stack,
+        PhysicsLogic.Papers.BenchmarkStacks.singletonFormalizationStack],
+    rfl⟩
+
 def frontierSmokeSupport : SupportId :=
   mkSupportId "test.frontier.numerical_bound"
 
@@ -555,6 +576,42 @@ example {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
       lagrangian.ghostTerm Φ x +
       lagrangian.countertermContribution Φ x :=
   lagrangian.counterterms_are_terms Φ x
+
+example (role : PhysicsLogic.QFT.Renormalization.LagrangianTermRole) :
+    role = PhysicsLogic.QFT.Renormalization.LagrangianTermRole.kinetic ∨
+    role = PhysicsLogic.QFT.Renormalization.LagrangianTermRole.interaction ∨
+    role = PhysicsLogic.QFT.Renormalization.LagrangianTermRole.source ∨
+    role = PhysicsLogic.QFT.Renormalization.LagrangianTermRole.gaugeFixing ∨
+    role = PhysicsLogic.QFT.Renormalization.LagrangianTermRole.ghost ∨
+    role = PhysicsLogic.QFT.Renormalization.LagrangianTermRole.regulator :=
+  PhysicsLogic.QFT.Renormalization.LagrangianTermRole.exhaustive_without_intrinsic_counterterm role
+
+example (role : PhysicsLogic.QFT.PathIntegral.BareActionTermRole) :
+    role = PhysicsLogic.QFT.PathIntegral.BareActionTermRole.kinetic ∨
+    role = PhysicsLogic.QFT.PathIntegral.BareActionTermRole.interaction ∨
+    role = PhysicsLogic.QFT.PathIntegral.BareActionTermRole.source ∨
+    role = PhysicsLogic.QFT.PathIntegral.BareActionTermRole.gaugeFixing ∨
+    role = PhysicsLogic.QFT.PathIntegral.BareActionTermRole.ghost ∨
+    role = PhysicsLogic.QFT.PathIntegral.BareActionTermRole.regulator :=
+  PhysicsLogic.QFT.PathIntegral.BareActionTermRole.exhaustive_without_intrinsic_counterterm role
+
+example {FieldConfiguration Regulator : Type*}
+    (lagrangian :
+      PhysicsLogic.QFT.Renormalization.BareLagrangianPresentation
+        FieldConfiguration Regulator)
+    (term :
+      PhysicsLogic.QFT.Renormalization.LagrangianTerm
+        FieldConfiguration lagrangian.ActionValue Regulator)
+    (hterm : term ∈ lagrangian.countertermTerms) :
+    term ∈ lagrangian.terms :=
+  lagrangian.counterterm_is_term term hterm
+
+example {F : Type*}
+    (presentation : PhysicsLogic.QFT.PathIntegral.BareActionPresentation F)
+    {term : PhysicsLogic.QFT.PathIntegral.BareActionTermData F}
+    (hterm : term ∈ presentation.countertermTerms) :
+    term ∈ presentation.terms :=
+  presentation.counterterm_is_term hterm
 
 example {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
     {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}

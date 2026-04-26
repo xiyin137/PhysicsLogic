@@ -8853,3 +8853,64 @@ used.
 - The notes budget is now guarded against growth; it has not yet decreased.
   The next tranche should migrate a real cluster of semantic notes into typed
   fields and lower the budget.
+
+---
+
+## 37. Codex Follow-up: Renormalization Semantics And Benchmark Stack Alignment
+
+This pass continues the user's requested definition-by-definition audit with
+physics logic as the priority.
+
+### 37.1 Resolved in Lean
+
+- **Counterterms are terms, not external appendages**:
+  `QFT.Renormalization.LagrangianTermRole` now has
+  `exhaustive_without_intrinsic_counterterm`, making the absence of an
+  intrinsic `counterterm` role a theorem-facing API point.  Counterterm status
+  is represented by membership in `BareLagrangianPresentation.countertermTerms`.
+- **Older path-integral regularization interface aligned**:
+  `QFT.PathIntegral.BareActionTermRole` now has the same
+  `exhaustive_without_intrinsic_counterterm` theorem.  The older
+  `BareActionPresentation` also exposes `counterterm_is_term` and
+  `counterterms_have_no_separate_ontology`.
+- **Reusable bare-Lagrangian theorem API**:
+  `BareLagrangianPresentation.counterterm_is_term` and
+  `counterterms_have_no_separate_ontology` are now available directly from the
+  central renormalization module.
+- **Renormalized-presentation scheme coherence**:
+  `RenormalizedTheoryPresentation` now requires every coupling and operator
+  definition in the package to use the presentation's scheme id.  This prevents
+  physical couplings/operators from being bundled with an unrelated
+  renormalization scheme.
+- **Witten/Weinberg benchmark stack alignment**:
+  `Papers/BenchmarkStacks.lean` now includes `WittenConstraintsStack` and
+  `WeinbergWittenStack`.  Witten remains an argument-map benchmark and
+  Weinberg-Witten remains a theorem-carrier benchmark, but both are now exposed
+  through the same paradigm-first `FormalizationStack` /
+  `SourceLinkedFormalizationStack` interface.
+- **Smoke tests**:
+  `PhysicsLogicTest.lean` checks the counterterm-role exhaustiveness theorem,
+  the counterterm-is-term theorem in both renormalization APIs, and the new
+  Witten/Weinberg stack claims.
+
+### 37.2 Audit result
+
+```text
+lake build PhysicsLogic.QFT.Renormalization \
+  PhysicsLogic.QFT.PathIntegral.Regularization \
+  PhysicsLogic.Papers.BenchmarkStacks \
+  PhysicsLogicTest
+scripts/audit_physicslogic.sh --skip-build
+```
+
+The commands pass locally.  Existing CFT/lattice warnings still replay.  No CI
+was used.
+
+### 37.3 Still open after this pass
+
+- The notes budget is still guarded but not yet reduced.
+- WittenConstraints now has a stack, but its core obstruction statement remains
+  an argument-map/source-support package rather than a theorem-carrier claim.
+- The next physics-content pass should add a non-paper canonical instance or
+  migrate a real semantic notes cluster into typed fields, lowering the audit
+  budget.

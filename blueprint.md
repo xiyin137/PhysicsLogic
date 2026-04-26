@@ -10085,3 +10085,63 @@ unused-variable warnings in CFT/lattice/bootstrap files.  No CI is used.
    structurally comparable.
 4. Start one non-paper canonical instance so `PaperLogic` growth does not
    outpace physics-content growth.
+
+## Sprint 1 Development Update: Renormalization Semantics And Benchmark Stacks
+
+This pass continues the definition-level audit with two physics-first fixes.
+
+### Renormalization Layer Hardening
+
+The renormalization API now exposes theorem-facing structure for the
+counterterm point:
+
+- `QFT.Renormalization.LagrangianTermRole` has an exhaustive theorem showing
+  that intrinsic bare-Lagrangian roles do not include a separate `counterterm`
+  ontology.
+- `QFT.PathIntegral.BareActionTermRole` has the same exhaustive theorem for
+  the older path-integral regularization interface.
+- `BareLagrangianPresentation.counterterm_is_term` and
+  `BareActionPresentation.counterterm_is_term` make the slogan
+  "counterterms are terms" reusable as Lean API.
+- `RenormalizedTheoryPresentation` now requires coupling and operator
+  definitions to use the presentation's scheme id, preventing a renormalized
+  theory package from silently mixing unrelated scheme data.
+
+This is deliberately not a theorem proving the analytic existence of
+renormalized QFTs.  It is infrastructure for representing the construction
+faithfully: the regularized path integral is defined using a measure and the
+bare action; physical couplings and physical operators are then definitions
+relative to bare parameters, bare insertions, regulator data, and scheme
+choices.
+
+### Witten/Weinberg Stack Alignment
+
+`Papers/BenchmarkStacks.lean` now includes:
+
+- `WittenConstraintsStack`, a paradigm-first stack for the Witten 1982
+  index-obstruction benchmark.
+- `WeinbergWittenStack`, a paradigm-first stack for the
+  Weinberg-Witten stress-tensor no-go branch.
+
+The two benchmark files are no longer structurally incomparable at the stack
+level.  They still differ in maturity:
+
+- WittenConstraints remains an argument-map benchmark with explicit support
+  and bridge debt.
+- Weinberg-Witten remains a theorem-carrier benchmark for the stress branch.
+
+That difference is now represented through the same architecture rather than
+through unrelated paper-local parsing styles.
+
+### Verification
+
+```text
+lake build PhysicsLogic.QFT.Renormalization \
+  PhysicsLogic.QFT.PathIntegral.Regularization \
+  PhysicsLogic.Papers.BenchmarkStacks \
+  PhysicsLogicTest
+scripts/audit_physicslogic.sh --skip-build
+```
+
+The commands pass locally.  Existing CFT/lattice warnings still replay.  No CI
+is used.

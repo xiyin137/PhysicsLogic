@@ -51,6 +51,25 @@ inductive LagrangianTermRole where
   | regulator
 deriving DecidableEq, Repr
 
+namespace LagrangianTermRole
+
+/-- Exhaustive role split for intrinsic bare-Lagrangian terms.
+
+There is intentionally no `counterterm` constructor here.  A term may be used
+as a counterterm only relative to a renormalization prescription, and that
+status is recorded by membership in `BareLagrangianPresentation.countertermTerms`.
+-/
+theorem exhaustive_without_intrinsic_counterterm (role : LagrangianTermRole) :
+    role = LagrangianTermRole.kinetic ∨
+    role = LagrangianTermRole.interaction ∨
+    role = LagrangianTermRole.source ∨
+    role = LagrangianTermRole.gaugeFixing ∨
+    role = LagrangianTermRole.ghost ∨
+    role = LagrangianTermRole.regulator := by
+  cases role <;> simp
+
+end LagrangianTermRole
+
 /-- A regularized measure over typed field configurations. The measure is still
 abstract, but the field-configuration space is not a string placeholder. -/
 structure MeasureConstructionData
@@ -154,6 +173,23 @@ def BareLagrangianPresentation.CountertermTermsAreTerms
     {FieldConfiguration : Type u} {Regulator : Type w}
     (lagrangian : BareLagrangianPresentation.{u, v, w, x} FieldConfiguration Regulator) : Prop :=
   ∀ term, term ∈ lagrangian.countertermTerms -> term ∈ lagrangian.terms
+
+/-- Counterterm status never creates a second Lagrangian outside the bare one. -/
+theorem BareLagrangianPresentation.counterterm_is_term
+    {FieldConfiguration : Type u} {Regulator : Type w}
+    (lagrangian : BareLagrangianPresentation.{u, v, w, x} FieldConfiguration Regulator)
+    (term : LagrangianTerm.{u, v, w, x} FieldConfiguration lagrangian.ActionValue Regulator)
+    (hterm : term ∈ lagrangian.countertermTerms) :
+    term ∈ lagrangian.terms :=
+  lagrangian.countertermTermsAreTerms term hterm
+
+/-- The bare Lagrangian presentation satisfies its own no-separate-counterterm
+ontology predicate. -/
+theorem BareLagrangianPresentation.counterterms_have_no_separate_ontology
+    {FieldConfiguration : Type u} {Regulator : Type w}
+    (lagrangian : BareLagrangianPresentation.{u, v, w, x} FieldConfiguration Regulator) :
+    lagrangian.CountertermTermsAreTerms :=
+  lagrangian.countertermTermsAreTerms
 
 /-- A regularized path integral consists of a typed field space, a regularized
 measure, the bare Lagrangian/action used with that measure, and typed operator
@@ -272,10 +308,30 @@ structure RenormalizedTheoryPresentation where
   scheme : RenormalizationScheme ScaleParameter
   couplingDefinitions : List CouplingRenormalization
   operatorDefinitions : List OperatorRenormalization
+  couplingDefinitionsUseScheme :
+    ∀ couplingDefinition, couplingDefinition ∈ couplingDefinitions ->
+      couplingDefinition.scheme.id = scheme.id
+  operatorDefinitionsUseScheme :
+    ∀ operatorDefinition, operatorDefinition ∈ operatorDefinitions ->
+      operatorDefinition.scheme.id = scheme.id
   renormalizationDefinitionsNonempty :
     couplingDefinitions ≠ [] ∨ operatorDefinitions ≠ []
   physicalRegime : List ValidityRegimeKind
   physicalRegimeNonempty : physicalRegime ≠ []
   notes : String := ""
+
+theorem RenormalizedTheoryPresentation.couplingDefinition_uses_scheme
+    (presentation : RenormalizedTheoryPresentation.{u, v, w, x})
+    {definition : CouplingRenormalization}
+    (hdefinition : definition ∈ presentation.couplingDefinitions) :
+    definition.scheme.id = presentation.scheme.id :=
+  presentation.couplingDefinitionsUseScheme definition hdefinition
+
+theorem RenormalizedTheoryPresentation.operatorDefinition_uses_scheme
+    (presentation : RenormalizedTheoryPresentation.{u, v, w, x})
+    {definition : OperatorRenormalization}
+    (hdefinition : definition ∈ presentation.operatorDefinitions) :
+    definition.scheme.id = presentation.scheme.id :=
+  presentation.operatorDefinitionsUseScheme definition hdefinition
 
 end PhysicsLogic.QFT.Renormalization
