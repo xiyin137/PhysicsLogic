@@ -789,6 +789,58 @@ def coverage : PaperCoverage :=
         "Companion comparison with Witten 2000 TeX source." ]
     notes := "Benchmark paper test for hidden assumptions in physics-logic representation." }
 
+/-- Semantic audit of Witten benchmark prose notes.
+
+The records below classify notes that would be dangerous if left as free prose:
+spectral hypotheses, regulator bridges, source-reviewed gauge data, global-form
+dependence, and finite-volume/T^3 support debt. Each non-commentary note points
+at a declaration carrying the typed replacement. The final coverage note is
+classified as commentary because its physics payload is already in `coverage`.
+-/
+def notesAudit : List ClosedNotesAuditRecord :=
+  [ ClosedNotesAuditRecord.withTypedReplacement
+      `PhysicsLogic.Papers.WittenConstraints.betaIndependenceSupport
+      `PhysicsLogic.Papers.WittenConstraints.betaIndependenceSupport
+      NoteSemanticClass.hiddenAssumption,
+    ClosedNotesAuditRecord.withTypedReplacement
+      `PhysicsLogic.Papers.WittenConstraints.regulatorToSYMSupport
+      `PhysicsLogic.Papers.WittenConstraints.regulatorBridgeHeader
+      NoteSemanticClass.hiddenAssumption,
+    ClosedNotesAuditRecord.withTypedReplacement
+      `PhysicsLogic.Papers.WittenConstraints.susyQM
+      `PhysicsLogic.Papers.WittenConstraints.WittenRegulatedSystemInput
+      NoteSemanticClass.validationScope,
+    ClosedNotesAuditRecord.withTypedReplacement
+      `PhysicsLogic.Papers.WittenConstraints.indexPairingSupport
+      `PhysicsLogic.QFT.Supersymmetry.WittenIndexPairingSupport
+      NoteSemanticClass.frameworkCommitment,
+    ClosedNotesAuditRecord.withTypedReplacement
+      `PhysicsLogic.Papers.WittenConstraints.symGaugeGroup
+      `PhysicsLogic.Papers.WittenConstraints.SYMSourceTheoryInput
+      NoteSemanticClass.sourceStatus,
+    ClosedNotesAuditRecord.withTypedReplacement
+      `PhysicsLogic.Papers.WittenConstraints.symYangMillsTheory
+      `PhysicsLogic.Papers.WittenConstraints.SYMSourceTheoryInput
+      NoteSemanticClass.sourceStatus,
+    ClosedNotesAuditRecord.withTypedReplacement
+      `PhysicsLogic.Papers.WittenConstraints.symGlobalForm
+      `PhysicsLogic.Papers.WittenConstraints.SYMSourceTheoryInput
+      NoteSemanticClass.frameworkCommitment,
+    ClosedNotesAuditRecord.withTypedReplacement
+      `PhysicsLogic.Papers.WittenConstraints.symGaugeSectors
+      `PhysicsLogic.Papers.WittenConstraints.SYMGaugeSector
+      NoteSemanticClass.hiddenAssumption,
+    ClosedNotesAuditRecord.withTypedReplacement
+      `PhysicsLogic.Papers.WittenConstraints.fourDimensionalSYM
+      `PhysicsLogic.Papers.WittenConstraints.SYMSourceTheoryInput
+      NoteSemanticClass.frameworkCommitment,
+    ClosedNotesAuditRecord.withTypedReplacement
+      `PhysicsLogic.Papers.WittenConstraints.compactifiedRegulator
+      `PhysicsLogic.Papers.WittenConstraints.regulatorBridgeHeader
+      NoteSemanticClass.hiddenAssumption,
+    ClosedNotesAuditRecord.commentary
+      `PhysicsLogic.Papers.WittenConstraints.coverage ]
+
 /-- Typed paper-file manifest for the Witten 1982 benchmark.  The file is an
 argument map: it exposes source locators, supports, claims, bridges, and
 dependency graph, but deliberately does not claim theorem-carrier maturity. -/

@@ -145,6 +145,29 @@ example {P : Prop} (claim : FormalClaim P)
     claim.IsAssumptionDischarge :=
   h
 
+def commentaryNoteAudit : NotesAuditRecord :=
+  NotesAuditRecord.commentary `PhysicsLogicTest.commentaryNoteAudit
+
+example : commentaryNoteAudit.SemanticallyClosed :=
+  NotesAuditRecord.commentary_semanticallyClosed
+    `PhysicsLogicTest.commentaryNoteAudit
+
+def typedNoteAudit : NotesAuditRecord :=
+  NotesAuditRecord.withTypedReplacement
+    `PhysicsLogicTest.typedNoteAudit
+    `PhysicsLogicTest.sourceClaimToken
+    NoteSemanticClass.hiddenAssumption
+
+example : typedNoteAudit.SemanticallyClosed :=
+  NotesAuditRecord.withTypedReplacement_semanticallyClosed
+    `PhysicsLogicTest.typedNoteAudit
+    `PhysicsLogicTest.sourceClaimToken
+    NoteSemanticClass.hiddenAssumption
+
+example : typedNoteAudit.HasTypedReplacement := by
+  simp [typedNoteAudit, NotesAuditRecord.HasTypedReplacement,
+    NotesAuditRecord.withTypedReplacement]
+
 example {Experiment : Type u} {Outcome : Type v}
     (theory : PhysicsLogic.Philosophy.OperationalTheory Experiment Outcome) :
     PhysicsLogic.Philosophy.IsPhysicallyEquivalent theory theory :=
@@ -637,6 +660,14 @@ example :
 example :
     PhysicsLogic.Papers.WittenConstraints.manifest.WithinUniverseBudget :=
   PhysicsLogic.Papers.WittenConstraints.manifest.declaredUniverseCount_within_maturity
+
+example : PhysicsLogic.Papers.WittenConstraints.notesAudit.length = 11 :=
+  rfl
+
+example (entry : ClosedNotesAuditRecord)
+    (_h : entry ∈ PhysicsLogic.Papers.WittenConstraints.notesAudit) :
+    entry.record.SemanticallyClosed :=
+  entry.semanticallyClosed
 
 example :
     PhysicsLogic.Paper.WeinbergWitten.manifest.maturity =

@@ -360,6 +360,119 @@ inductive ValidityRegimeKind where
   | other
 deriving DecidableEq, Repr
 
+/-- Classification for prose notes found during paper formalization audits.
+
+The point is not to keep important physics in strings. A note may remain
+ordinary commentary only when it carries no independent source status,
+assumption, framework commitment, validation restriction, or derivational
+content. Anything else should be paired with a typed Lean replacement and then
+migrated into the library surface.
+-/
+inductive NoteSemanticClass where
+  | commentaryOnly
+  | sourceStatus
+  | hiddenAssumption
+  | conjectureStatus
+  | frameworkCommitment
+  | validationScope
+  | derivationStatus
+deriving DecidableEq, Repr
+
+namespace NoteSemanticClass
+
+/-- Non-commentary notes carry formal content and therefore require a typed replacement. -/
+def RequiresTypedReplacement : NoteSemanticClass → Prop
+  | .commentaryOnly => False
+  | _ => True
+
+end NoteSemanticClass
+
+/-- Audit record for prose notes whose semantic status has been reviewed.
+
+`typedReplacement` names the declaration that now carries the formal content of
+a non-commentary note. The `SemanticallyClosed` predicate below is the local
+gate used by audit scripts and review notes: commentary-only entries are
+allowed to remain prose; all other classes should point at a Lean declaration.
+-/
+structure NotesAuditRecord where
+  target : Lean.Name
+  classification : NoteSemanticClass
+  typedReplacement : Option Lean.Name := none
+  reviewedBy : String := ""
+  reviewedOn : String := ""
+deriving Repr
+
+namespace NotesAuditRecord
+
+/-- The record has a named declaration carrying the audited content. -/
+def HasTypedReplacement (record : NotesAuditRecord) : Prop :=
+  record.typedReplacement ≠ none
+
+/-- A prose-note audit is closed once substantive content has a typed Lean home. -/
+def SemanticallyClosed (record : NotesAuditRecord) : Prop :=
+  ¬ record.classification.RequiresTypedReplacement ∨ record.HasTypedReplacement
+
+/-- Constructor for notes that are genuinely prose-only. -/
+def commentary (target : Lean.Name) (reviewedBy reviewedOn : String := "") : NotesAuditRecord where
+  target := target
+  classification := .commentaryOnly
+  reviewedBy := reviewedBy
+  reviewedOn := reviewedOn
+
+/-- Constructor for substantive notes after their content has been migrated to Lean. -/
+def withTypedReplacement
+    (target replacement : Lean.Name)
+    (classification : NoteSemanticClass)
+    (reviewedBy reviewedOn : String := "") : NotesAuditRecord where
+  target := target
+  classification := classification
+  typedReplacement := some replacement
+  reviewedBy := reviewedBy
+  reviewedOn := reviewedOn
+
+theorem commentary_semanticallyClosed
+    (target : Lean.Name) (reviewedBy reviewedOn : String := "") :
+    (commentary target reviewedBy reviewedOn).SemanticallyClosed := by
+  simp [SemanticallyClosed, commentary, NoteSemanticClass.RequiresTypedReplacement]
+
+theorem withTypedReplacement_semanticallyClosed
+    (target replacement : Lean.Name)
+    (classification : NoteSemanticClass)
+    (reviewedBy reviewedOn : String := "") :
+    (withTypedReplacement target replacement classification reviewedBy reviewedOn).SemanticallyClosed := by
+  simp [SemanticallyClosed, HasTypedReplacement, withTypedReplacement]
+
+end NotesAuditRecord
+
+/-- A notes-audit entry whose semantic-closure obligation is carried in the type. -/
+structure ClosedNotesAuditRecord where
+  record : NotesAuditRecord
+  semanticallyClosed : record.SemanticallyClosed
+deriving Repr
+
+namespace ClosedNotesAuditRecord
+
+/-- Closed audit entry for prose-only commentary. -/
+def commentary (target : Lean.Name) (reviewedBy reviewedOn : String := "") :
+    ClosedNotesAuditRecord :=
+  { record := NotesAuditRecord.commentary target reviewedBy reviewedOn
+    semanticallyClosed :=
+      NotesAuditRecord.commentary_semanticallyClosed target reviewedBy reviewedOn }
+
+/-- Closed audit entry for substantive notes after typed migration. -/
+def withTypedReplacement
+    (target replacement : Lean.Name)
+    (classification : NoteSemanticClass)
+    (reviewedBy reviewedOn : String := "") : ClosedNotesAuditRecord :=
+  { record :=
+      NotesAuditRecord.withTypedReplacement
+        target replacement classification reviewedBy reviewedOn
+    semanticallyClosed :=
+      NotesAuditRecord.withTypedReplacement_semanticallyClosed
+        target replacement classification reviewedBy reviewedOn }
+
+end ClosedNotesAuditRecord
+
 structure ModuleContract where
   moduleName : Lean.Name
   lane : LibraryLane

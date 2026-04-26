@@ -10027,3 +10027,61 @@ The next program is complete when:
    action and physical couplings/operators as scheme/regulator-relative maps.
 10. Misconception records have formal payloads, not only human-language
     corrections.
+
+## Sprint 1 Implementation Baseline: Local Audits And Witten Notes
+
+This checkpoint implements the first part of Sprint 1 and converts several
+previously prose-only governance rules into local, repeatable checks.
+
+### Implemented
+
+- Added `scripts/audit_physicslogic.sh`.
+- Added `docs/indexes/audit-commands.md`.
+- Added `NoteSemanticClass`, `NotesAuditRecord`, and
+  `ClosedNotesAuditRecord` to `PaperLogic.Basic`.
+- Added smoke tests for commentary-only and typed-replacement notes audits.
+- Added notes-field drift budgets to the local audit script:
+  161 default `notes : String := ""` fields and 237 total notes
+  declarations/assignments under `PhysicsLogic/`.
+- Refreshed `docs/indexes/notes-policy.md` to match the current total notes
+  count and to make the budget non-increasing.
+- Added `Papers.WittenConstraints.notesAudit`, a closed typed audit for the
+  benchmark's load-bearing prose notes.
+
+### Design Consequence
+
+The misconception and notes question now has a Lean-level answer:
+human-language notes are allowed only as commentary or as readable indexes into
+typed declarations.  If a note carries source status, a hidden assumption, a
+conjectural status, a framework commitment, a validation scope, or a
+derivation-status claim, it must be represented by a `NotesAuditRecord` with a
+typed replacement.  A `ClosedNotesAuditRecord` carries the semantic closure
+proof in the object itself.
+
+For Witten's "Constraints on Supersymmetry Breaking", the first audited notes
+classify the spectral hypotheses, regulator-to-SYM bridge, source-reviewed
+gauge data, global-form dependence, gauge-sector split, and compactification
+debt.  The coverage note is classified as commentary because its physics
+payload is already in `coverage`.
+
+### Current Local Verification
+
+```text
+lake build PhysicsLogic.Papers.WittenConstraints PhysicsLogicTest
+scripts/audit_physicslogic.sh --skip-build
+scripts/audit_physicslogic.sh
+```
+
+All commands pass locally.  The broad build still replays the known older
+unused-variable warnings in CFT/lattice/bootstrap files.  No CI is used.
+
+### Immediate Next Edits
+
+1. Lower the notes-field budget only after migrating a real cluster of notes
+   into typed fields.
+2. Build a source-linked WittenConstraints stack using the existing
+   `FormalizationStack` interface.
+3. Add the matching Weinberg-Witten stack so the two benchmark files become
+   structurally comparable.
+4. Start one non-paper canonical instance so `PaperLogic` growth does not
+   outpace physics-content growth.

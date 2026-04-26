@@ -8787,3 +8787,69 @@ lake build PhysicsLogicTest
 
 Both builds pass locally.  The known older unused-variable warnings in CFT and
 lattice files still replay.  No CI was used.
+
+---
+
+## 36. Codex Follow-up: Local Audit Tooling And Witten Notes Closure
+
+This pass starts the Sprint 1 development program from the end of
+`blueprint.md` and addresses the live notes-policy concern in a way that is
+enforced locally rather than only described in prose.
+
+### 36.1 Resolved in Lean
+
+- **Typed notes audit vocabulary**:
+  `PhysicsLogic.PaperLogic.Basic` now defines `NoteSemanticClass`,
+  `NotesAuditRecord`, and `ClosedNotesAuditRecord`.  Commentary-only notes are
+  permitted, but notes carrying source status, hidden assumptions, conjectural
+  status, framework commitments, validation scope, or derivation status must
+  point to a typed replacement declaration.
+- **Closed audit records**:
+  `ClosedNotesAuditRecord` carries the semantic-closure proof in the object.
+  This prevents the notes audit from being just another prose ledger.
+- **Witten benchmark notes audit**:
+  `PhysicsLogic.Papers.WittenConstraints.notesAudit` classifies 11 notes.  The
+  load-bearing notes point to typed declarations for spectral assumptions,
+  regulator bridges, source-reviewed gauge data, global-form dependence,
+  gauge-sector structure, and compactification support debt.  The coverage note
+  is explicitly commentary-only.
+- **Smoke tests**:
+  `PhysicsLogicTest.lean` checks the new notes-audit constructors and verifies
+  that Witten's notes-audit list has the expected length and type-level closure
+  proof.
+
+### 36.2 Local audit tooling
+
+- Added `scripts/audit_physicslogic.sh`.
+- Added `docs/indexes/audit-commands.md`.
+- The script runs local builds unless `--skip-build` is passed, then checks
+  patch hygiene, placeholder forms, theorem-shaped assumption discharges, pure
+  assumption pass-through theorem bodies, bare `Prop` fields, and notes-field
+  drift budgets.
+- `docs/indexes/notes-policy.md` now reports the current 237 total notes
+  declarations/assignments and records that the local audit treats the notes
+  counts as non-increase budgets.
+
+### 36.3 Current audit result
+
+Clean fast audit after the targeted build:
+
+```text
+lake build PhysicsLogic.Papers.WittenConstraints PhysicsLogicTest
+scripts/audit_physicslogic.sh --skip-build
+scripts/audit_physicslogic.sh
+```
+
+The commands pass locally.  The known older unused-variable warnings in
+CFT/lattice/bootstrap files still replay during the broad build.  No CI was
+used.
+
+### 36.4 Still open after this pass
+
+- WittenConstraints still needs a full source-linked `FormalizationStack`, not
+  only a notes audit and paper-file manifest.
+- Weinberg-Witten still needs the comparable stack migration so the benchmark
+  files share one structural interface.
+- The notes budget is now guarded against growth; it has not yet decreased.
+  The next tranche should migrate a real cluster of semantic notes into typed
+  fields and lower the budget.
