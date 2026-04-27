@@ -41,6 +41,7 @@ open PhysicsLogic.QFT.AQFT
 open PhysicsLogic.GeneralRelativity
 open PhysicsLogic.Examples.IntegratedOneModeWightman
 open PhysicsLogic.Examples.WightmanZero
+open PhysicsLogic.Examples.SUSYHarmonicOscillator
 open PhysicsLogic.Examples.SUSYQuantumMechanics
 open PhysicsLogic.PaperLogic
 open PhysicsLogic.ParticlePhysics.StandardModel
@@ -1341,6 +1342,23 @@ example :
     0 < pairedSpectrumFiniteBlockPairedSpectrum.bosonicZeroModes ∨
       0 < pairedSpectrumFiniteBlockPairedSpectrum.fermionicZeroModes :=
   pairedSpectrum_nonzeroIndex_zeroMode_present
+
+def oscillatorBetaOne : PositiveOscillatorBeta :=
+  ⟨1, by norm_num⟩
+
+example (cutoff : ℕ) :
+    cutoffSupertrace oscillatorBetaOne cutoff = 1 :=
+  cutoffSupertrace_eq_one oscillatorBetaOne cutoff
+
+example (cutoff : ℕ) :
+    ∃ index : Int, cutoffSupertrace oscillatorBetaOne cutoff = (index : ℝ) :=
+  cutoffSupertrace_integerValued oscillatorBetaOne cutoff
+
+example (cutoff : ℕ) :
+    ((cutoffBlockPairedSpectrum cutoff).toFinitePairedSpectrum).gradedTraceReal
+        oscillatorBetaOne =
+      (1 : ℝ) :=
+  cutoffBlockPairedSpectrum_trace_eq_one oscillatorBetaOne cutoff
 
 example :
     SUSYQMValidationCapability.nonzeroOddSupercharge ∈

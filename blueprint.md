@@ -91,6 +91,10 @@ These recent improvements should not be undone:
   pairing block tied to the displayed supercharge and Hamiltonian action; this
   is the finite-model seed for B1, not a substitute for the full
   harmonic-oscillator or SU(N) T3 derivations.
+- `Examples.SUSYHarmonicOscillator` proves the exact finite-cutoff
+  supertrace cancellation for the SUSY oscillator spectrum and packages each
+  cutoff as a block-paired finite spectrum.  It is not yet the full analytic
+  infinite-trace theorem.
 - `WittenConstraints.lean` no longer uses the old single-case compactification
   enums; T3 geometry, boundary condition, spin structure, gauge twist,
   finite-volume regulator, and preserved supercharge selection are typed.
@@ -245,7 +249,8 @@ The WC benchmark demand-pulls the following library work:
   boson/fermion pairing from the supercharge/Hamiltonian structure rather than
   treating multiplicity equality as primitive.
 - B2: SUSY harmonic oscillator canonical instance with computed Witten index
-  `1`.
+  `1`.  The finite-cutoff cancellation theorem now exists; the infinite
+  convergence and cutoff-limit theorem remains future work.
 - B3: zero-mode signature theorem: Witten index equals bosonic zero modes minus
   fermionic zero modes, with nonzero index implying a supersymmetric ground
   state.

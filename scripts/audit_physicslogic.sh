@@ -164,6 +164,15 @@ check_has_matches "Block-derived PairedSpectrum inherits finite trace integralit
 check_has_matches "SUSY-QM example applies finite trace integrality theorem" \
   'theorem\s+pairedSpectrumFiniteTrace_integerValued\b' \
   PhysicsLogic/Examples/SUSYQuantumMechanics.lean
+check_has_matches "SUSY harmonic oscillator cutoff trace theorem exists" \
+  'theorem\s+cutoffSupertrace_eq_one\b' \
+  PhysicsLogic/Examples/SUSYHarmonicOscillator.lean
+check_has_matches "SUSY harmonic oscillator cutoff uses block-paired spectrum" \
+  'def\s+cutoffBlockPairedSpectrum\b' \
+  PhysicsLogic/Examples/SUSYHarmonicOscillator.lean
+check_has_matches "SUSY harmonic oscillator cutoff block trace theorem exists" \
+  'theorem\s+cutoffBlockPairedSpectrum_trace_eq_one\b' \
+  PhysicsLogic/Examples/SUSYHarmonicOscillator.lean
 
 section "Faithfulness ledger gates"
 check_has_matches "FaithfulnessLedger infrastructure exists" 'structure\s+FaithfulnessLedger\b' PhysicsLogic/PaperLogic/FaithfulnessLedger.lean
