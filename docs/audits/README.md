@@ -8,3 +8,9 @@ first-pass mechanical scan over structures, classes, and inductives, not a
 final quality judgment. Rows marked `fix` or `needs-review` seed the human
 soundness audit for faithfulness, non-vacuity, coherence, honest gaps, and
 reader usefulness.
+
+`declaration_classification.csv` is the Pass 1 four-layer inventory over every
+Lean declaration in `PhysicsLogic/`. It classifies declarations as primitives,
+instances, formulas, substantive/coherence theorems, wrappers, theatre, or
+typed-gap discharges. Rows with `layer_violation = yes` are candidates for
+deletion, derivation, or replacement by an honest support boundary.

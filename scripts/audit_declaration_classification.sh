@@ -1,0 +1,393 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+
+MODE="${1:-csv}"
+
+ruby - "$MODE" <<'RUBY'
+require "csv"
+
+mode = ARGV[0] || "csv"
+
+Record = Struct.new(
+  :file, :line, :name, :kind, :layer, :proof_or_def_kind, :classification,
+  :layer_violation, :action, :reason, keyword_init: true
+)
+
+DECL_RE = /^\s*(?:(?:private|protected|noncomputable|unsafe|partial)\s+)*(structure|class|inductive|def|abbrev|theorem|lemma)\s+([A-Za-z0-9_'.]+)\b/
+BOUNDARY_RE = /^\s*(?:(?:private|protected|noncomputable|unsafe|partial)\s+)*(structure|class|inductive|def|abbrev|theorem|lemma)\s+/
+
+RESULT_NAME_RE = /
+  central|charge|radius|area|weight|dimension|beta|coefficient|horizon|
+  entropy|index|temperature|mass|anomaly|critical|fixed|exponent|
+  coupling|density|amplitude|trace|spectrum|energy|curvature|scale
+/x
+
+HIGH_RISK_LITERAL_RE = /
+  phi4|oneloop|one_loop|beta|centralcharge|central_charge|minimalmodel|
+  minimal_model|ising|schwarzschild|horizonarea|horizon_area|
+  photonsphere|photon_sphere|isco|wittenindex|witten_index|
+  anomaly|hawkingtemperature|hawking_temperature|admmass|adm_mass
+/x
+
+THEOREMISH_NAME_RE = /
+  theorem|lemma|implies|obstruction|bound|monotone|positive|
+  negative|nonzero|non_zero|no_|vanish|unbroken|
+  invariant|equal|_eq|count|card|fixed|derive|forces|unique
+/x
+
+SUBSTANTIVE_PROOF_RE = /
+  \b(calc|have|suffices|linarith|nlinarith|ring_nf|ring|field_simp|
+  induction|cases|fin_cases|by_cases|constructor|ext|rw|nth_rewrite|
+  exact_mod_cast|norm_num\s+at|tendsto|Filter\.Tendsto|HasDerivAt|
+  Differentiable|Continuous|Finset\.sum|Fintype\.card|Equiv|Bijective|
+  inner_smul|star_|map_add|map_smul)\b
+/x
+
+SIMPLE_THEATRE_RE = /\b(rfl|decide|norm_num|native_decide)\b/
+GAP_RE = /\b(MathSupportAssumption|PhysicsAssumption|SourceClaim|SupportId|AssumptionId|replacementTarget)\b/
+
+def active_code_lines(path)
+  lines = File.readlines(path, chomp: true)
+  active = []
+  depth = 0
+  lines.each do |line|
+    stripped = line.dup
+    if depth.positive?
+      depth += stripped.scan(%r{/-}).length
+      depth -= stripped.scan(%r{-/}).length
+      depth = 0 if depth.negative?
+      active << nil
+      next
+    end
+
+    if stripped =~ %r{/-}
+      before = stripped.split(%r{/-}, 2).first
+      depth += stripped.scan(%r{/-}).length
+      depth -= stripped.scan(%r{-/}).length
+      depth = 0 if depth.negative?
+      active << before
+    else
+      active << stripped
+    end
+  end
+  [lines, active]
+end
+
+def namespace_stack(active, idx)
+  stack = []
+  (0..idx).each do |i|
+    line = active[i]
+    next if line.nil?
+
+    if line =~ /^\s*namespace\s+(.+?)\s*$/
+      stack.concat(Regexp.last_match(1).split(/\s+/))
+    elsif line =~ /^\s*end(?:\s+(.+?))?\s*$/
+      name = Regexp.last_match(1)
+      if name && !name.empty?
+        count = name.split(/\s+/).length
+        stack = stack[0, [stack.length - count, 0].max]
+      else
+        stack.pop
+      end
+    end
+  end
+  stack
+end
+
+def full_name(active, idx, local_name)
+  ([*namespace_stack(active, idx), local_name]).join(".")
+end
+
+def decl_block(lines, active, start)
+  block = []
+  i = start
+  while i < lines.length
+    line = active[i]
+    if i > start && line && (line =~ BOUNDARY_RE || line =~ /^\s*(namespace|section|end)\b/)
+      break
+    end
+    block << lines[i]
+    i += 1
+  end
+  [block, i]
+end
+
+def compact_body(text)
+  text.lines.map { |line| line.sub(/--.*$/, "").strip }.reject(&:empty?).join(" ")
+end
+
+def body_after_assignment(text)
+  if text.include?(":=")
+    text.split(":=", 2).last.to_s
+  elsif text =~ /\bby\b/
+    text.split(/\bby\b/, 2).last.to_s
+  else
+    ""
+  end
+end
+
+def short_block?(text)
+  text.lines.reject { |line| line.strip.empty? || line.strip.start_with?("--") }.length <= 4
+end
+
+def record_constructor?(text)
+  text =~ /\bwhere\b/ || text =~ /:=\s*\{/
+end
+
+def prop_definition?(text)
+  text =~ /:\s*Prop\s*:=/
+end
+
+def literal_physics_result?(name, text)
+  down = name.downcase
+  return false if down =~ /(timeindex|xindex|yindex|zindex)$/
+  return false unless down =~ RESULT_NAME_RE
+  return false if record_constructor?(text)
+
+  signature = text.split(/:=|\bwhere\b/, 2).first.to_s
+  has_parameters = signature =~ /(\([^)]*:\s*[^)]*\)|\{[^}]*:\s*[^}]*\}|\[[^\]]*\])/
+  return false if has_parameters && down !~ HIGH_RISK_LITERAL_RE
+
+  rhs = body_after_assignment(text)
+  return false if rhs.empty?
+  short_block?(text) && rhs =~ /(\b\d+\b|Real\.pi|Complex\.I|Complex\.exp|Real\.sqrt|\/|\^)/
+end
+
+def formula_def?(name, text)
+  down = name.downcase
+  return true if down =~ RESULT_NAME_RE
+  return true if text =~ /:\s*(ℝ|ℂ|Nat|Int|CentralCharge|ScalingDimension|LengthScale|AreaScale|MassScale|EntropyMeasure)\b/
+  body_after_assignment(text) =~ /(\+|\-|\*|\/|\^|Real\.|Complex\.|Finset\.sum|∫|deriv|exp|log|sqrt)/
+end
+
+def metadata_support?(file, name, text)
+  file.include?("/PaperLogic/") ||
+    name =~ /(Ledger|Manifest|Coverage|Header|Record|Reconstruction|Status|Claim|Support)/ ||
+    text =~ /\b(FaithfulnessLedger|ReaderReconstructionTest|PaperRecord|SupportHeader|ClaimHeader|BridgeHeader|PaperCoverage)\b/
+end
+
+def instance_def?(name, text)
+  down = name.downcase
+  record_constructor?(text) ||
+    down =~ /(example|canonical|model|instance|theory|setup|data|bridge|spectrum|carrier|sector|ledger|record|claim|support|framework)/
+end
+
+def one_line_delegation?(text)
+  body = compact_body(body_after_assignment(text))
+  return false if body.empty?
+  return false if body =~ /\b(where|fun|match|if|then|else|calc|have|suffices|constructor|cases|induction)\b/
+  return false unless short_block?(text)
+  return true if body =~ /\Aby\s+(?:exact|apply)\s+[A-Za-z_][A-Za-z0-9_'.]*(?:\s|$)/
+  return false if body =~ /\Aby\s+/
+  body =~ /\A[A-Za-z_][A-Za-z0-9_'.]*(?:\s|$)/
+end
+
+def theorem_gap_discharge?(text)
+  text =~ GAP_RE && text =~ /\b(exact|apply|\.proof\b|\.evidence\b|discharge\b)/
+end
+
+def theatre_theorem?(text)
+  body = compact_body(body_after_assignment(text))
+  return true if short_block?(text) && body =~ SIMPLE_THEATRE_RE
+  return true if short_block?(text) && body =~ /\A(?:by\s+)?simp(?:\s|$)/
+  false
+end
+
+def substantive_theorem?(text)
+  text =~ SUBSTANTIVE_PROOF_RE && !short_block?(text)
+end
+
+records = []
+Dir.glob("PhysicsLogic/**/*.lean").sort.each do |file|
+  lines, active = active_code_lines(file)
+  i = 0
+  while i < lines.length
+    line = active[i]
+    if line && line =~ DECL_RE
+      kind = Regexp.last_match(1)
+      local = Regexp.last_match(2)
+      block, next_i = decl_block(lines, active, i)
+      text = block.join("\n")
+      fq = full_name(active, i, local)
+      down = fq.downcase
+
+      layer = "needs-review"
+      proof_or_def_kind = "needs-review"
+      classification = "NeedsReview"
+      layer_violation = "review"
+      action = "review"
+      reason = "first-pass declaration classifier; human review required"
+
+      case kind
+      when "structure", "class", "inductive"
+        layer = "L1-primitive"
+        proof_or_def_kind = kind
+        if metadata_support?(file, fq, text)
+          classification = "MetadataSupport"
+          layer_violation = "no"
+          action = "keep-if-reader-useful"
+          reason = "typed support/provenance object; verify it exposes gaps or reader value"
+        elsif kind == "inductive" && text.scan(/^\s*\|/).length == 1
+          classification = "SingleConstructorType"
+          layer_violation = "review"
+          action = "review-or-replace"
+          reason = "single-constructor inductive may be a label enum rather than physics data"
+        else
+          classification = "PrimitiveType"
+          layer_violation = "review"
+          action = "review-for-soundness"
+          reason = "Layer 1 typed primitive; check object semantics, laws, and intended inhabitants"
+        end
+      when "def", "abbrev"
+        if prop_definition?(text)
+          layer = "L1-primitive"
+          proof_or_def_kind = "prop-definition"
+          classification = "PropStatementDef"
+          if down =~ THEOREMISH_NAME_RE && text !~ GAP_RE
+            layer_violation = "review"
+            action = "derive-or-turn-into-explicit-gap"
+            reason = "theorem-shaped Prop definition is not a derivation"
+          else
+            layer_violation = "review"
+            action = "review-claim-boundary"
+            reason = "Prop-valued definition may be a legitimate predicate or an unproved theorem statement"
+          end
+        elsif literal_physics_result?(fq, text)
+          layer = "L3-formula"
+          proof_or_def_kind = "literal-physics-result"
+          classification = "LiteralPhysicsResult"
+          layer_violation = "yes"
+          action = "replace-with-primitives-formula-and-derived-theorem-or-gap"
+          reason = "physics result appears assigned as a literal/formula definition"
+        elsif metadata_support?(file, fq, text)
+          layer = "support-metadata"
+          proof_or_def_kind = "metadata"
+          classification = "MetadataSupport"
+          layer_violation = "no"
+          action = "keep-if-reader-useful"
+          reason = "metadata/support declaration; it must remain subordinate to Lean content"
+        elsif instance_def?(fq, text)
+          layer = "L2-instance"
+          proof_or_def_kind = "record-or-instance"
+          classification = "ConcreteInstance"
+          layer_violation = "review"
+          action = "review-instance-faithfulness"
+          reason = "candidate concrete instance or structured data; verify fields are derived or honest gaps"
+        elsif formula_def?(fq, text)
+          layer = "L3-formula"
+          proof_or_def_kind = "formula"
+          classification = "Formula"
+          layer_violation = "review"
+          action = "review-formula-source"
+          reason = "formula/computable quantity; verify it is not substituting for a missing derivation"
+        else
+          layer = "L2-instance"
+          proof_or_def_kind = "definition"
+          classification = "Definition"
+          layer_violation = "review"
+          action = "review"
+          reason = "general definition; classify manually if physics-facing"
+        end
+      when "theorem", "lemma"
+        if theorem_gap_discharge?(text)
+          layer = "typed-gap"
+          proof_or_def_kind = "assumption-discharge"
+          classification = "GapDischarge"
+          layer_violation = "review"
+          action = "review-gap-honesty"
+          reason = "theorem consumes an explicit support/assumption boundary; verify it is not advertised as derived physics"
+        elsif theatre_theorem?(text)
+          layer = "Theatre"
+          proof_or_def_kind = "literal-or-simple-tactic"
+          classification = "Theatre"
+          layer_violation = "yes"
+          action = "delete-or-replace-with-substantive-derivation"
+          reason = "short proof by definitional or literal simplification"
+        elsif one_line_delegation?(text)
+          layer = "Wrapper"
+          proof_or_def_kind = "delegation"
+          classification = "Wrapper"
+          layer_violation = "yes"
+          action = "delete-or-inline-underlying-result"
+          reason = "short theorem delegates to an existing declaration without adding derivation"
+        elsif substantive_theorem?(text)
+          layer = "L4-substantive"
+          proof_or_def_kind = "multi-step-proof"
+          classification = "SubstantiveTheorem"
+          layer_violation = "no"
+          action = "keep"
+          reason = "multi-step proof signal present; review physics fidelity"
+        else
+          layer = "L4-coherence"
+          proof_or_def_kind = "coherence-or-structural-proof"
+          classification = "CoherenceTheorem"
+          layer_violation = "review"
+          action = "review-for-theatre-or-keep-as-coherence"
+          reason = "structural/coherence theorem candidate; verify it does not advertise paper content"
+        end
+      end
+
+      records << Record.new(
+        file: file,
+        line: i + 1,
+        name: fq,
+        kind: kind,
+        layer: layer,
+        proof_or_def_kind: proof_or_def_kind,
+        classification: classification,
+        layer_violation: layer_violation,
+        action: action,
+        reason: reason
+      )
+      i = [next_i, i + 1].max
+    else
+      i += 1
+    end
+  end
+end
+
+if mode == "--summary"
+  puts "declaration classification audit"
+  puts "total declarations: #{records.length}"
+  puts
+  puts "by kind:"
+  records.group_by(&:kind).sort.each do |kind, items|
+    puts "  #{kind}: #{items.length}"
+  end
+  puts
+  puts "by layer:"
+  records.group_by(&:layer).sort.each do |layer, items|
+    puts "  #{layer}: #{items.length}"
+  end
+  puts
+  puts "by classification:"
+  records.group_by(&:classification).sort.each do |classification, items|
+    puts "  #{classification}: #{items.length}"
+  end
+  puts
+  puts "layer-violation signal:"
+  records.group_by(&:layer_violation).sort.each do |signal, items|
+    puts "  #{signal}: #{items.length}"
+  end
+  flagged = records.select { |r| r.layer_violation == "yes" }
+  puts
+  puts "first layer-violation candidates:"
+  flagged.first(25).each do |r|
+    puts "  #{r.file}:#{r.line}: #{r.kind} #{r.name} [#{r.classification}] -> #{r.action}"
+  end
+else
+  csv = CSV.generate do |out|
+    out << %w[file line name kind layer proof_or_def_kind classification layer_violation action reason]
+    records.each do |r|
+      out << [
+        r.file, r.line, r.name, r.kind, r.layer, r.proof_or_def_kind,
+        r.classification, r.layer_violation, r.action, r.reason
+      ]
+    end
+  end
+  print csv
+end
+RUBY

@@ -118,6 +118,25 @@ else
   note_fail "definition-soundness inventory generated"
 fi
 
+section "Declaration classification audit"
+if scripts/audit_declaration_classification.sh --summary; then
+  note_ok "declaration-classification summary generated"
+else
+  note_fail "declaration-classification summary generated"
+fi
+declaration_tmp="$(mktemp)"
+if scripts/audit_declaration_classification.sh > "$declaration_tmp"; then
+  if [[ -f docs/audits/declaration_classification.csv ]] &&
+      cmp -s "$declaration_tmp" docs/audits/declaration_classification.csv; then
+    note_ok "declaration-classification inventory is current"
+  else
+    note_fail "declaration-classification inventory is current"
+  fi
+else
+  note_fail "declaration-classification inventory generated"
+fi
+rm -f "$declaration_tmp"
+
 section "Rejected Witten wrapper gates"
 check_no_matches "Witten benchmark has no rejected paired-trace wrapper hooks" \
   'theorem\s+(finite_paired_witten_trace_eq_zeroModeIndex|finite_paired_witten_trace_betaIndependent|finite_paired_derived_trace_real_eq_index)\b' \
@@ -343,9 +362,9 @@ check_has_matches "ClassicalFieldTheory derives affine Maxwell gauge invariance"
 check_has_matches "Maxwell U1 example computes electric field strength" \
   'theorem\s+constantElectricX_fieldStrength_time_x\b' \
   PhysicsLogic/Examples/MaxwellU1.lean
-check_has_matches "Maxwell U1 example proves source-free equation" \
-  'theorem\s+constantElectricX_sourceFreeMaxwell\b' \
-  PhysicsLogic/Examples/MaxwellU1.lean
+check_has_matches "ClassicalFieldTheory derives affine source-free Maxwell equation" \
+  'theorem\s+sourceFreeMaxwell_of_affine\b' \
+  PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean
 check_has_matches "Vector-like gauge theory has positive Euclidean weight theorem" \
   'theorem\s+PositiveEuclideanWeight\.totalWeight_pos\b' \
   PhysicsLogic/QFT/GaugeTheory/VectorLike.lean

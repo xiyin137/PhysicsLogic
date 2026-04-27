@@ -61,16 +61,4 @@ theorem constantElectricX_fieldStrength_gaugeInvariant
   rw [AffineEMPotential.fieldStrength_gaugeTransform]
   exact constantElectricX_fieldStrength_time_x E
 
-/-- The constant-field configuration satisfies the source-free inhomogeneous
-Maxwell equation. -/
-theorem constantElectricX_sourceFreeMaxwell (E : ℝ) :
-    AffineEMPotential.sourceFreeMaxwell (constantElectricXPotential E) :=
-  AffineEMPotential.sourceFreeMaxwell_of_affine _
-
-/-- The same configuration also satisfies the homogeneous Maxwell/Bianchi
-identity. -/
-theorem constantElectricX_bianchiIdentity (E : ℝ) :
-    AffineEMPotential.bianchiIdentity (constantElectricXPotential E) :=
-  AffineEMPotential.bianchiIdentity_of_affine _
-
 end PhysicsLogic.Examples.MaxwellU1

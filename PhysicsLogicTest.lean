@@ -1208,11 +1208,7 @@ example (E : ℝ) (lambda : AffineEMPotential.QuadraticGaugeParameter) :
 
 example (E : ℝ) :
     AffineEMPotential.sourceFreeMaxwell (constantElectricXPotential E) :=
-  constantElectricX_sourceFreeMaxwell E
-
-example (E : ℝ) :
-    AffineEMPotential.bianchiIdentity (constantElectricXPotential E) :=
-  constantElectricX_bianchiIdentity E
+  AffineEMPotential.sourceFreeMaxwell_of_affine _
 
 example (M : ℝ) :
     ∃ r : ℝ, 0 < r ∧ masslessFreeBosonLogFluctuation r > M :=
