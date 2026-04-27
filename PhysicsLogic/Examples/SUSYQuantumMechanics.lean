@@ -247,16 +247,6 @@ noncomputable def trivialWittenIndexData : WittenIndexData.{0, 0, 0, 0} where
   positiveEnergyPairingSupport := mkSupportId "examples.susy_qm.trivial_pairing"
   notes := "Validation instance for typed Witten-index data."
 
-theorem trivialWittenIndex_defined :
-    WittenIndexDefined trivialWittenIndexData := by
-  intro b hb
-  rfl
-
-theorem trivialWittenIndex_betaIndependent :
-    WittenIndexBetaIndependent trivialWittenIndexData := by
-  intro b₁ b₂ hb₁ hb₂
-  rfl
-
 theorem trivialWittenIndex_nonzero :
     WittenIndexNonzero trivialWittenIndexData := by
   refine ⟨validationBetaOne, validationBetaOne.positive, ?_⟩
@@ -661,16 +651,6 @@ def pairedSpectrumTraceExpressionAt (beta : ValidationBeta) :
     fermionicZeroModes := 0
     positiveBosonFermionPairs := 1 }
 
-theorem pairedSpectrumPositivePairCancels (beta : ValidationBeta) :
-    (pairedSpectrumTraceExpressionAt beta).positivePairContribution = 0 := by
-  simp [pairedSpectrumTraceExpressionAt,
-    FiniteWittenTraceExpression.positivePairContribution]
-
-theorem pairedSpectrumIndexContribution_eq_one (beta : ValidationBeta) :
-    (pairedSpectrumTraceExpressionAt beta).indexContribution = 1 := by
-  simp [pairedSpectrumTraceExpressionAt,
-    FiniteWittenTraceExpression.indexContribution]
-
 theorem pairedSpectrumTraceValue_eq_one (beta : ValidationBeta) :
     (pairedSpectrumTraceExpressionAt beta).signedTraceContribution = 1 := by
   simp [pairedSpectrumTraceExpressionAt,
@@ -703,19 +683,16 @@ noncomputable def pairedSpectrumWittenIndexData :
   positiveEnergyPairingSupport := mkSupportId "examples.susy_qm.paired_spectrum_pairing"
   notes := "Finite-spectrum Witten index from one bosonic zero mode, no fermionic zero modes, and one cancelling positive boson/fermion pair."
 
-theorem pairedSpectrumWittenIndex_defined :
-    WittenIndexDefined pairedSpectrumWittenIndexData := by
-  intro b hb
-  rfl
-
 theorem pairedSpectrumWittenIndex_betaIndependent :
     WittenIndexBetaIndependent pairedSpectrumWittenIndexData := by
   intro b₁ b₂ hb₁ hb₂
   calc
-    (pairedSpectrumTraceExpressionAt b₁).indexContribution = 1 :=
-      pairedSpectrumIndexContribution_eq_one b₁
-    _ = (pairedSpectrumTraceExpressionAt b₂).indexContribution :=
-      (pairedSpectrumIndexContribution_eq_one b₂).symm
+    (pairedSpectrumTraceExpressionAt b₁).indexContribution = 1 := by
+      simp [pairedSpectrumTraceExpressionAt,
+        FiniteWittenTraceExpression.indexContribution]
+    _ = (pairedSpectrumTraceExpressionAt b₂).indexContribution := by
+      simp [pairedSpectrumTraceExpressionAt,
+        FiniteWittenTraceExpression.indexContribution]
 
 theorem pairedSpectrumWittenIndex_nonzero :
     WittenIndexNonzero pairedSpectrumWittenIndexData := by
@@ -728,7 +705,7 @@ the generic trace-to-index theorem. -/
 theorem pairedSpectrumWittenIndex_nonzero_from_traceValue :
     WittenIndexNonzero pairedSpectrumWittenIndexData := by
   apply WittenIndexDefined.nonzero_of_traceValue_ne_zero
-    pairedSpectrumWittenIndexData pairedSpectrumWittenIndex_defined
+    pairedSpectrumWittenIndexData pairedSpectrumWittenIndexData.traceFormula
     validationBetaOne validationBetaOne.positive
   change (pairedSpectrumTraceExpressionAt validationBetaOne).signedTraceContribution ≠ 0
   rw [pairedSpectrumTraceValue_eq_one]
@@ -817,13 +794,6 @@ theorem pairedSpectrumFinitePairedSpectrum_trace_eq_index
       (pairedSpectrumFinitePairedSpectrum.zeroModeIndex : ℝ) :=
   pairedSpectrumFinitePairedSpectrum.gradedTraceReal_eq_zeroModeIndex beta
 
-/-- The concrete finite block-derived trace is integer-valued because the
-positive-energy block cancels, leaving the zero-mode index. -/
-theorem pairedSpectrumFiniteTrace_integerValued (beta : ValidationBeta) :
-    ∃ index : Int,
-      pairedSpectrumFinitePairedSpectrum.gradedTraceReal beta = (index : ℝ) :=
-  pairedSpectrumFiniteBlockPairedSpectrum.gradedTraceReal_integerValued_from_blocks beta
-
 theorem pairedSpectrumFinitePairedSpectrum_betaIndependent
     (beta₁ beta₂ : ValidationBeta) :
     pairedSpectrumFinitePairedSpectrum.gradedTraceReal beta₁ =
@@ -843,16 +813,6 @@ noncomputable def pairedSpectrumDerivedWittenIndexData :
     (mkSupportId "examples.susy_qm.paired_spectrum.derived_trace")
     (mkSupportId "examples.susy_qm.paired_spectrum.beta_independence")
     (mkSupportId "examples.susy_qm.paired_spectrum.positive_pairing")
-
-theorem pairedSpectrumDerivedWittenIndex_defined :
-    WittenIndexDefined pairedSpectrumDerivedWittenIndexData := by
-  intro beta _h_beta
-  rfl
-
-theorem pairedSpectrumDerivedWittenIndex_betaIndependent :
-    WittenIndexBetaIndependent pairedSpectrumDerivedWittenIndexData := by
-  intro beta₁ beta₂ _h₁ _h₂
-  rfl
 
 theorem pairedSpectrumDerivedWittenTrace_real_eq_index
     (beta : ValidationBeta) :
@@ -1010,41 +970,6 @@ def pairedSpectrumSUSYQMCanonicalAudit :
     CanonicalInstanceAudit SUSYQMValidationCapability SUSYQMValidationCapability :=
   pairedSpectrumSUSYQMExampleAudit.toCanonicalInstanceAudit
 
-theorem twoModeSUSYQM_validates_grading :
-    SUSYQMValidationCapability.z2Grading ∈
-      twoModeSUSYQMExampleAudit.validatedCapabilities :=
-  twoModeSUSYQMExampleAudit.gradingValidated
-
-theorem twoModeSUSYQM_missing_nonzero_supercharge :
-    SUSYQMValidationCapability.nonzeroOddSupercharge ∈
-      twoModeSUSYQMExampleAudit.missingCapabilities :=
-  by simp [twoModeSUSYQMExampleAudit]
-
-theorem twoModeSUSYQM_missing_computed_index :
-    SUSYQMValidationCapability.computedWittenIndexTrace ∈
-      twoModeSUSYQMExampleAudit.missingCapabilities :=
-  by simp [twoModeSUSYQMExampleAudit]
-
-theorem pairedSpectrumSUSYQM_validates_nonzero_supercharge :
-    SUSYQMValidationCapability.nonzeroOddSupercharge ∈
-      pairedSpectrumSUSYQMExampleAudit.validatedCapabilities :=
-  by simp [pairedSpectrumSUSYQMExampleAudit]
-
-theorem pairedSpectrumSUSYQM_validates_computed_index :
-    SUSYQMValidationCapability.computedWittenIndexTrace ∈
-      pairedSpectrumSUSYQMExampleAudit.validatedCapabilities :=
-  by simp [pairedSpectrumSUSYQMExampleAudit]
-
-theorem pairedSpectrumSUSYQM_validates_ground_state_bridge :
-    SUSYQMValidationCapability.nonzeroIndexGroundStateBridge ∈
-      pairedSpectrumSUSYQMExampleAudit.validatedCapabilities :=
-  by simp [pairedSpectrumSUSYQMExampleAudit]
-
-theorem pairedSpectrumSUSYQM_missing_infinite_oscillator :
-    SUSYQMValidationCapability.infiniteDimensionalOscillator ∈
-      pairedSpectrumSUSYQMExampleAudit.missingCapabilities :=
-  by simp [pairedSpectrumSUSYQMExampleAudit]
-
 /-- The audit entry for a nonzero odd supercharge is tied to the concrete
 supercharge proof, so the audit cannot remain valid if the supercharge is
 weakened to the zero map. -/
@@ -1052,7 +977,7 @@ theorem pairedSpectrumSUSYQM_nonzero_supercharge_sound :
     SUSYQMValidationCapability.nonzeroOddSupercharge ∈
         pairedSpectrumSUSYQMExampleAudit.validatedCapabilities ∧
       ∃ state : TwoModeFockState, pairedOddSupercharge.action state ≠ 0 := by
-  exact ⟨pairedSpectrumSUSYQM_validates_nonzero_supercharge,
+  exact ⟨by simp [pairedSpectrumSUSYQMExampleAudit],
     ⟨basisState idx0, pairedOddSupercharge_nonzero⟩⟩
 
 /-- The audit entry for a computed Hamiltonian is tied to the displayed
@@ -1075,8 +1000,8 @@ theorem pairedSpectrumSUSYQM_computedIndex_sound :
       WittenIndexDefined pairedSpectrumWittenIndexData ∧
       WittenIndexBetaIndependent pairedSpectrumWittenIndexData ∧
       WittenIndexNonzero pairedSpectrumWittenIndexData := by
-  exact ⟨pairedSpectrumSUSYQM_validates_computed_index,
-    pairedSpectrumWittenIndex_defined,
+  exact ⟨by simp [pairedSpectrumSUSYQMExampleAudit],
+    pairedSpectrumWittenIndexData.traceFormula,
     pairedSpectrumWittenIndex_betaIndependent,
     pairedSpectrumWittenIndex_nonzero⟩
 
@@ -1089,7 +1014,7 @@ theorem pairedSpectrumSUSYQM_groundStateBridge_sound :
         pairedSpectrumSUSYAlgebra.hamiltonian state = 0 ∧
           (twoModeFockGrading.bosonicSector state ∨
             twoModeFockGrading.fermionicSector state) := by
-  exact ⟨pairedSpectrumSUSYQM_validates_ground_state_bridge,
+  exact ⟨by simp [pairedSpectrumSUSYQMExampleAudit],
     pairedSpectrum_nonzeroIndex_zeroEnergyState⟩
 
 end PhysicsLogic.Examples.SUSYQuantumMechanics

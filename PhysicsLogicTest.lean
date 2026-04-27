@@ -1430,7 +1430,7 @@ example :
 
 example :
     WittenIndexDefined pairedSpectrumWittenIndexData :=
-  pairedSpectrumWittenIndex_defined
+  pairedSpectrumWittenIndexData.traceFormula
 
 example :
     WittenIndexBetaIndependent pairedSpectrumWittenIndexData :=
@@ -1456,7 +1456,7 @@ example (beta : ValidationBeta) :
 example (beta : ValidationBeta) :
     ∃ index : Int,
       pairedSpectrumFinitePairedSpectrum.gradedTraceReal beta = (index : ℝ) :=
-  pairedSpectrumFiniteTrace_integerValued beta
+  pairedSpectrumFiniteBlockPairedSpectrum.gradedTraceReal_integerValued_from_blocks beta
 
 example (beta₁ beta₂ : ValidationBeta) :
     pairedSpectrumFinitePairedSpectrum.gradedTraceReal beta₁ =
@@ -1471,11 +1471,13 @@ example (beta : ValidationBeta) :
 
 example :
     WittenIndexDefined pairedSpectrumDerivedWittenIndexData :=
-  pairedSpectrumDerivedWittenIndex_defined
+  pairedSpectrumDerivedWittenIndexData.traceFormula
 
 example :
     WittenIndexBetaIndependent pairedSpectrumDerivedWittenIndexData :=
-  pairedSpectrumDerivedWittenIndex_betaIndependent
+  by
+    intro beta₁ beta₂ _h₁ _h₂
+    rfl
 
 example :
     WittenIndexNonzero pairedSpectrumDerivedWittenIndexData :=
@@ -1547,17 +1549,17 @@ example (cutoff : ℕ) :
 example :
     SUSYQMValidationCapability.nonzeroOddSupercharge ∈
       pairedSpectrumSUSYQMExampleAudit.validatedCapabilities :=
-  pairedSpectrumSUSYQM_validates_nonzero_supercharge
+  by simp [pairedSpectrumSUSYQMExampleAudit]
 
 example :
     SUSYQMValidationCapability.computedWittenIndexTrace ∈
       pairedSpectrumSUSYQMExampleAudit.validatedCapabilities :=
-  pairedSpectrumSUSYQM_validates_computed_index
+  by simp [pairedSpectrumSUSYQMExampleAudit]
 
 example :
     SUSYQMValidationCapability.infiniteDimensionalOscillator ∈
       pairedSpectrumSUSYQMExampleAudit.missingCapabilities :=
-  pairedSpectrumSUSYQM_missing_infinite_oscillator
+  by simp [pairedSpectrumSUSYQMExampleAudit]
 
 example :
     SUSYQMValidationCapability.nonzeroOddSupercharge ∈
@@ -1594,32 +1596,38 @@ example :
 example :
     pairedSpectrumSUSYQMCanonicalAudit.Validates
       SUSYQMValidationCapability.nonzeroOddSupercharge :=
-  pairedSpectrumSUSYQM_validates_nonzero_supercharge
+  by
+    simp [CanonicalInstanceAudit.Validates, pairedSpectrumSUSYQMCanonicalAudit,
+      SUSYQMExampleAudit.toCanonicalInstanceAudit, pairedSpectrumSUSYQMExampleAudit]
 
 example :
     pairedSpectrumSUSYQMCanonicalAudit.MissingCanonical
       SUSYQMValidationCapability.infiniteDimensionalOscillator :=
-  pairedSpectrumSUSYQM_missing_infinite_oscillator
+  by
+    simp [CanonicalInstanceAudit.MissingCanonical, pairedSpectrumSUSYQMCanonicalAudit,
+      SUSYQMExampleAudit.toCanonicalInstanceAudit, pairedSpectrumSUSYQMExampleAudit]
 
 example :
     twoModeSUSYQMCanonicalAudit.MissingCanonical
       SUSYQMValidationCapability.nonzeroOddSupercharge :=
-  twoModeSUSYQM_missing_nonzero_supercharge
+  by
+    simp [CanonicalInstanceAudit.MissingCanonical, twoModeSUSYQMCanonicalAudit,
+      SUSYQMExampleAudit.toCanonicalInstanceAudit, twoModeSUSYQMExampleAudit]
 
 example :
     SUSYQMValidationCapability.z2Grading ∈
       twoModeSUSYQMExampleAudit.validatedCapabilities :=
-  twoModeSUSYQM_validates_grading
+  twoModeSUSYQMExampleAudit.gradingValidated
 
 example :
     SUSYQMValidationCapability.nonzeroOddSupercharge ∈
       twoModeSUSYQMExampleAudit.missingCapabilities :=
-  twoModeSUSYQM_missing_nonzero_supercharge
+  by simp [twoModeSUSYQMExampleAudit]
 
 example :
     SUSYQMValidationCapability.computedWittenIndexTrace ∈
       twoModeSUSYQMExampleAudit.missingCapabilities :=
-  twoModeSUSYQM_missing_computed_index
+  by simp [twoModeSUSYQMExampleAudit]
 
 example {consts : GRConstants} (bh : BlackHole consts) :
     ∃ x, x ∈ bh.eventHorizon :=

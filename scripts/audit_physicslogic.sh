@@ -140,12 +140,12 @@ require "csv"
 
 path = ARGV.fetch(0)
 budgets = {
-  "Theatre" => 62,
-  "Wrapper" => 21,
+  "Theatre" => 50,
+  "Wrapper" => 19,
   "LiteralPhysicsResult" => 39,
 }
 layer_budgets = {
-  "yes" => 122,
+  "yes" => 108,
 }
 
 classification_counts = Hash.new(0)
@@ -251,7 +251,7 @@ check_has_matches "PairedSpectrum proves finite trace integrality from cancellat
 check_has_matches "Block-derived PairedSpectrum inherits finite trace integrality" \
   'theorem\s+gradedTraceReal_integerValued_from_blocks\b' \
   PhysicsLogic/QFT/Supersymmetry/PairedSpectrum.lean
-check_has_matches "SUSY-QM example applies finite trace integrality theorem" \
+check_no_matches "SUSY-QM example has no finite trace integrality wrapper" \
   'theorem\s+pairedSpectrumFiniteTrace_integerValued\b' \
   PhysicsLogic/Examples/SUSYQuantumMechanics.lean
 check_has_matches "SUSY harmonic oscillator cutoff trace theorem exists" \
