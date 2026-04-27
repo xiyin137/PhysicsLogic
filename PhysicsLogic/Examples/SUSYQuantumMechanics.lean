@@ -454,6 +454,117 @@ theorem pairedSpectrumHamiltonian_computed :
         pairedSpectrumSUSYAlgebra.hamiltonian state := by
   exact pairedHamiltonian_eq_anticommutator
 
+/-- The single positive-energy bosonic direction in the finite model. -/
+abbrev PositiveBosonicMode := PUnit
+
+/-- The single positive-energy fermionic direction in the finite model. -/
+abbrev PositiveFermionicMode := PUnit
+
+noncomputable def positiveBosonicModeState (_ : PositiveBosonicMode) :
+    TwoModeFockState :=
+  basisState idx0
+
+noncomputable def positiveFermionicModeState (_ : PositiveFermionicMode) :
+    TwoModeFockState :=
+  basisState idx1
+
+/-- The displayed Hamiltonian gives the positive bosonic mode energy `2`. -/
+theorem pairedPositiveBosonicMode_energy_two
+    (mode : PositiveBosonicMode) :
+    pairedSpectrumSUSYAlgebra.hamiltonian (positiveBosonicModeState mode) =
+      (2 : ℂ) • positiveBosonicModeState mode := by
+  change pairedHamiltonian (basisState idx0) = (2 : ℂ) • basisState idx0
+  ext i
+  fin_cases i <;>
+    simp [pairedHamiltonian, basisState, EuclideanSpace.single_apply, idx0, idx1]
+
+/-- The displayed Hamiltonian gives the positive fermionic mode energy `2`. -/
+theorem pairedPositiveFermionicMode_energy_two
+    (mode : PositiveFermionicMode) :
+    pairedSpectrumSUSYAlgebra.hamiltonian (positiveFermionicModeState mode) =
+      (2 : ℂ) • positiveFermionicModeState mode := by
+  change pairedHamiltonian (basisState idx1) = (2 : ℂ) • basisState idx1
+  ext i
+  fin_cases i <;>
+    simp [pairedHamiltonian, basisState, EuclideanSpace.single_apply, idx0, idx1]
+
+/-- The concrete supercharge sends the positive bosonic mode to its fermionic
+partner. -/
+theorem pairedPositiveBoson_supercharge_to_fermion
+    (mode : PositiveBosonicMode) :
+    pairedOddSupercharge.action (positiveBosonicModeState mode) =
+      positiveFermionicModeState PUnit.unit := by
+  change pairedSuperchargeAction (basisState idx0) = basisState idx1
+  ext i
+  fin_cases i <;>
+    simp [pairedSuperchargeAction, basisState, EuclideanSpace.single_apply,
+      idx0, idx1]
+
+/-- The concrete supercharge sends the positive fermionic mode back to its
+bosonic partner. -/
+theorem pairedPositiveFermion_supercharge_to_boson
+    (mode : PositiveFermionicMode) :
+    pairedOddSupercharge.action (positiveFermionicModeState mode) =
+      positiveBosonicModeState PUnit.unit := by
+  change pairedSuperchargeAction (basisState idx1) = basisState idx0
+  ext i
+  fin_cases i <;>
+    simp [pairedSuperchargeAction, basisState, EuclideanSpace.single_apply,
+      idx0, idx1]
+
+/-- The concrete positive-energy block extracted from the finite model.  Its
+maps are witnessed above by the actual supercharge action on the displayed
+basis states. -/
+noncomputable def pairedPositiveEnergyBlock :
+    NonzeroEnergySUSYPairingBlock where
+  BosonicEigenspace := PositiveBosonicMode
+  FermionicEigenspace := PositiveFermionicMode
+  bosonicFintype := inferInstance
+  fermionicFintype := inferInstance
+  energy := 2
+  energy_ne_zero := by norm_num
+  superchargeMap := fun _ => PUnit.unit
+  adjointSuperchargeMap := fun _ => PUnit.unit
+  adjoint_supercharge_left_inverse := by
+    intro mode
+    cases mode
+    rfl
+  supercharge_adjoint_left_inverse := by
+    intro mode
+    cases mode
+    rfl
+
+/-- The pairing block's forward map is the concrete model supercharge on the
+positive-energy bosonic mode. -/
+theorem pairedPositiveEnergyBlock_supercharge_matches_model
+    (mode : PositiveBosonicMode) :
+    pairedOddSupercharge.action (positiveBosonicModeState mode) =
+      positiveFermionicModeState
+        (pairedPositiveEnergyBlock.superchargeMap mode) := by
+  cases mode
+  exact pairedPositiveBoson_supercharge_to_fermion PUnit.unit
+
+/-- The pairing block's inverse map is the concrete model supercharge on the
+positive-energy fermionic mode. -/
+theorem pairedPositiveEnergyBlock_adjoint_matches_model
+    (mode : PositiveFermionicMode) :
+    pairedOddSupercharge.action (positiveFermionicModeState mode) =
+      positiveBosonicModeState
+        (pairedPositiveEnergyBlock.adjointSuperchargeMap mode) := by
+  cases mode
+  exact pairedPositiveFermion_supercharge_to_boson PUnit.unit
+
+/-- The concrete positive-energy block derives equal bosonic and fermionic
+multiplicities from the reusable SUSY algebra theorem. -/
+theorem pairedPositiveEnergyBlock_multiplicities_equal :
+    letI : Fintype pairedPositiveEnergyBlock.BosonicEigenspace :=
+      pairedPositiveEnergyBlock.bosonicFintype
+    letI : Fintype pairedPositiveEnergyBlock.FermionicEigenspace :=
+      pairedPositiveEnergyBlock.fermionicFintype
+    Fintype.card pairedPositiveEnergyBlock.BosonicEigenspace =
+      Fintype.card pairedPositiveEnergyBlock.FermionicEigenspace :=
+  pairedPositiveEnergyBlock.bosonic_card_eq_fermionic
+
 /-- The unpaired bosonic zero mode used by the finite-spectrum Witten-index
 calculation. -/
 noncomputable def unpairedBosonicZeroMode : TwoModeFockState :=

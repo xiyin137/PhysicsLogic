@@ -1,7 +1,14 @@
+import Mathlib.Data.Fintype.Card
 import PhysicsLogic.QFT.Supersymmetry.Basic
 
 /-!
-# Supersymmetry Algebra Metadata
+# Supersymmetry Algebra
+
+This file must carry theorem-bearing SUSY substrate, not only records of
+paper metadata.  The finite nonzero-energy block below is the first reusable
+piece of the Witten-index pairing argument: once a supercharge and its adjoint
+are supplied as inverse maps between the bosonic and fermionic eigenspaces of
+a fixed nonzero energy, the multiplicities are derived to be equal.
 -/
 
 set_option autoImplicit false
@@ -79,5 +86,74 @@ structure SupersymmetryAlgebraData (space : Z2GradedStateSpace.{u}) where
   centralChargeSlots : List CentralChargeSlot
   centralChargeSupport : SupportId
   notes : String := ""
+
+/-- A finite nonzero-energy SUSY pairing block.
+
+The maps should ultimately be derived from the relations `Q² = 0` and
+`H = (1 / 2) {Q, Q†}` on a concrete Hilbert-space model.  This structure is a
+strictly smaller and theorem-bearing boundary: it records the two inverse maps
+between one positive-energy bosonic eigenspace and its fermionic partner, and
+the theorems below derive equality of multiplicities from those maps. -/
+structure NonzeroEnergySUSYPairingBlock where
+  BosonicEigenspace : Type u
+  FermionicEigenspace : Type v
+  bosonicFintype : Fintype BosonicEigenspace
+  fermionicFintype : Fintype FermionicEigenspace
+  energy : ℝ
+  energy_ne_zero : energy ≠ 0
+  superchargeMap : BosonicEigenspace -> FermionicEigenspace
+  adjointSuperchargeMap : FermionicEigenspace -> BosonicEigenspace
+  adjoint_supercharge_left_inverse :
+    ∀ b, adjointSuperchargeMap (superchargeMap b) = b
+  supercharge_adjoint_left_inverse :
+    ∀ f, superchargeMap (adjointSuperchargeMap f) = f
+
+namespace NonzeroEnergySUSYPairingBlock
+
+/-- The supercharge map in a nonzero-energy block is injective because the
+adjoint supercharge is a left inverse on the block. -/
+theorem supercharge_injective (block : NonzeroEnergySUSYPairingBlock.{u, v}) :
+    Function.Injective block.superchargeMap := by
+  intro x y hxy
+  calc
+    x = block.adjointSuperchargeMap (block.superchargeMap x) :=
+      (block.adjoint_supercharge_left_inverse x).symm
+    _ = block.adjointSuperchargeMap (block.superchargeMap y) := by rw [hxy]
+    _ = y := block.adjoint_supercharge_left_inverse y
+
+/-- The supercharge map in a nonzero-energy block is surjective because every
+fermionic eigenstate has an adjoint-supercharge preimage. -/
+theorem supercharge_surjective (block : NonzeroEnergySUSYPairingBlock.{u, v}) :
+    Function.Surjective block.superchargeMap := by
+  intro f
+  exact ⟨block.adjointSuperchargeMap f, block.supercharge_adjoint_left_inverse f⟩
+
+/-- The paired supercharge maps are a bijection between the two eigenspaces. -/
+theorem supercharge_bijective (block : NonzeroEnergySUSYPairingBlock.{u, v}) :
+    Function.Bijective block.superchargeMap :=
+  ⟨block.supercharge_injective, block.supercharge_surjective⟩
+
+/-- The nonzero-energy SUSY block determines an equivalence of bosonic and
+fermionic eigenspaces. -/
+noncomputable def superchargeEquiv (block : NonzeroEnergySUSYPairingBlock.{u, v}) :
+    block.BosonicEigenspace ≃ block.FermionicEigenspace where
+  toFun := block.superchargeMap
+  invFun := block.adjointSuperchargeMap
+  left_inv := block.adjoint_supercharge_left_inverse
+  right_inv := block.supercharge_adjoint_left_inverse
+
+/-- Nonzero-energy paired SUSY multiplets contribute equal bosonic and
+fermionic multiplicities. -/
+theorem bosonic_card_eq_fermionic
+    (block : NonzeroEnergySUSYPairingBlock.{u, v}) :
+    letI : Fintype block.BosonicEigenspace := block.bosonicFintype
+    letI : Fintype block.FermionicEigenspace := block.fermionicFintype
+    Fintype.card block.BosonicEigenspace =
+      Fintype.card block.FermionicEigenspace := by
+  letI : Fintype block.BosonicEigenspace := block.bosonicFintype
+  letI : Fintype block.FermionicEigenspace := block.fermionicFintype
+  exact Fintype.card_congr block.superchargeEquiv
+
+end NonzeroEnergySUSYPairingBlock
 
 end PhysicsLogic.QFT.Supersymmetry

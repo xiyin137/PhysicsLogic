@@ -1007,22 +1007,8 @@ example :
   PhysicsLogic.Papers.WittenConstraints.manifest.declaredUniverseCount_within_maturity
 
 example :
-    PhysicsLogic.Papers.WittenConstraints.manifest.HasTheorem
-      `PhysicsLogic.Papers.WittenConstraints.witten1982_obstruction_from_regulated_index := by
-  simp [PaperFileManifest.HasTheorem,
-    PhysicsLogic.Papers.WittenConstraints.manifest]
-
-example (beta : ValidationBeta) :
-    PhysicsLogic.Papers.WittenConstraints.finite_paired_witten_trace_eq_zeroModeIndex
-      pairedSpectrumFinitePairedSpectrum beta =
-        pairedSpectrumFinitePairedSpectrum_trace_eq_index beta :=
-  rfl
-
-example (beta₁ beta₂ : ValidationBeta) :
-    pairedSpectrumFinitePairedSpectrum.gradedTraceReal beta₁ =
-      pairedSpectrumFinitePairedSpectrum.gradedTraceReal beta₂ :=
-  PhysicsLogic.Papers.WittenConstraints.finite_paired_witten_trace_betaIndependent
-    pairedSpectrumFinitePairedSpectrum beta₁ beta₂
+    PhysicsLogic.Papers.WittenConstraints.manifest.theorems = [] :=
+  by simp [PhysicsLogic.Papers.WittenConstraints.manifest]
 
 example :
     PhysicsLogic.Papers.WittenConstraints.finitePairedSpectrumFaithfulnessLedger.HasGapCapture
@@ -1234,6 +1220,45 @@ example :
 
 example : twoModeSUSYAlgebra.supercharges.length = 1 :=
   rfl
+
+example
+    (block :
+      PhysicsLogic.QFT.Supersymmetry.NonzeroEnergySUSYPairingBlock) :
+    Function.Bijective block.superchargeMap :=
+  block.supercharge_bijective
+
+example
+    (block :
+      PhysicsLogic.QFT.Supersymmetry.NonzeroEnergySUSYPairingBlock) :
+    letI : Fintype block.BosonicEigenspace := block.bosonicFintype
+    letI : Fintype block.FermionicEigenspace := block.fermionicFintype
+    Fintype.card block.BosonicEigenspace =
+      Fintype.card block.FermionicEigenspace :=
+  block.bosonic_card_eq_fermionic
+
+example :
+    pairedPositiveEnergyBlock.energy = 2 :=
+  rfl
+
+example (mode : PositiveBosonicMode) :
+    pairedOddSupercharge.action (positiveBosonicModeState mode) =
+      positiveFermionicModeState
+        (pairedPositiveEnergyBlock.superchargeMap mode) :=
+  pairedPositiveEnergyBlock_supercharge_matches_model mode
+
+example (mode : PositiveBosonicMode) :
+    pairedSpectrumSUSYAlgebra.hamiltonian (positiveBosonicModeState mode) =
+      (2 : ℂ) • positiveBosonicModeState mode :=
+  pairedPositiveBosonicMode_energy_two mode
+
+example :
+    letI : Fintype pairedPositiveEnergyBlock.BosonicEigenspace :=
+      pairedPositiveEnergyBlock.bosonicFintype
+    letI : Fintype pairedPositiveEnergyBlock.FermionicEigenspace :=
+      pairedPositiveEnergyBlock.fermionicFintype
+    Fintype.card pairedPositiveEnergyBlock.BosonicEigenspace =
+      Fintype.card pairedPositiveEnergyBlock.FermionicEigenspace :=
+  pairedPositiveEnergyBlock_multiplicities_equal
 
 example : ∃ state, twoModeFockGrading.bosonicSector state :=
   twoModeFockGrading.bosonicSector_substantive

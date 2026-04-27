@@ -10,6 +10,16 @@ theorems certify coherence, compute canonical examples, and reconstruct paper
 arguments when feasible.  Prose, manifests, ledgers, and audits are useful only
 when they protect or clarify Lean content.
 
+## Line-Read Rewrite Mandate
+
+The active rewrite is literal and file-by-file.  A file is not reviewed until
+every line has been read.  A file is not rewritten until its retained,
+replaced, or deleted content has been checked against that line-read pass.
+Search results, summaries, theorem counts, and generated inventories are aids,
+not substitutes for reading the file.  `agents_chat.md` must carry an exact
+running counter of unique lines read end-to-end and rewritten line changes,
+with the counting convention stated beside the numbers.
+
 The historical archive remains at
 `docs/indexes/blueprint-archive-2026-04-26.md`.  Treat archived plans as
 context, not authority.  This file incorporates the latest `agents_chat.md`
@@ -69,6 +79,13 @@ These recent improvements should not be undone:
   by `wittenSUNQuantizedVacuumSectorCardEqN`.
 - `QFT.Supersymmetry.PairedSpectrum` uses real energies, positive real beta
   values, and `Real.exp (-beta * E)` finite Boltzmann weights.
+  Paper-side wrappers over this boundary do not count as Witten 1982
+  derivations; the pairing must be derived in the SUSY algebra substrate
+  before it can carry the benchmark.
+- `Examples.SUSYQuantumMechanics` now exposes a concrete positive-energy
+  pairing block tied to the displayed supercharge and Hamiltonian action; this
+  is the finite-model seed for B1, not a substitute for the full
+  harmonic-oscillator or SU(N) T3 derivations.
 - `WittenConstraints.lean` no longer uses the old single-case compactification
   enums; T3 geometry, boundary condition, spin structure, gauge twist,
   finite-volume regulator, and preserved supercharge selection are typed.
@@ -195,6 +212,9 @@ Near-term WC work must add theorems corresponding to Witten 1982:
 WC may remain `readerReconstruction.status := fails` while these items are
 incomplete.  It should not be described as passing until a reader can locate
 the paper's central claims as Lean theorems or typed gaps.
+New theorem names in WC must not be wrappers over `FinitePairedSpectrum` or
+`IndexObstructionData`; they must consume theorem-bearing library substrate or
+expose the missing substrate as an explicit support boundary.
 
 ### P3. Weinberg-Witten Completion
 

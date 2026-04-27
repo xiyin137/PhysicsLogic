@@ -26,6 +26,9 @@ rather than more metadata.
 
 - Treat `agents_chat_archive_2026-04-26.md` as the absorbed historical audit
   ledger and fresh `agents_chat.md` as the active coordination line.
+- The complete rewrite mandate is literal: every file must be read line by line
+  before it is marked reviewed or rewritten, and `agents_chat.md` must maintain
+  exact counters for unique lines read and rewritten line changes.
 - Prefer execution over another broad audit pass until substantial new code
   lands.
 - Do not add a new architectural layer unless it is tied to a canonical

@@ -89,6 +89,14 @@ else
   note_fail "git diff --check"
 fi
 
+section "Line-read rewrite mandate"
+check_has_matches "AGENTS carries line-read rewrite mandate" \
+  '^## Line-Read Rewrite Mandate\b' AGENTS.md
+check_has_matches "blueprint carries line-read rewrite mandate" \
+  '^## Line-Read Rewrite Mandate\b' blueprint.md
+check_has_matches "agents chat carries exact line-read counter" \
+  '^## 2026-04-27: Line-Read Rewrite Counter\b' agents_chat.md
+
 section "Forbidden placeholder forms"
 check_no_matches "no sorry or axiom declarations" '^\s*(sorry|axiom)\b' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
 check_no_matches "no theorem pass-through naming" '^\s*theorem\s+[^:\s]*_via_assumption\b' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
@@ -110,19 +118,28 @@ else
   note_fail "definition-soundness inventory generated"
 fi
 
-section "Paper benchmark theorem-provider gates"
-check_has_matches "Witten benchmark exposes paired trace theorem" \
-  'theorem\s+finite_paired_witten_trace_eq_zeroModeIndex\b' \
+section "Rejected Witten wrapper gates"
+check_no_matches "Witten benchmark has no rejected paired-trace wrapper hooks" \
+  'theorem\s+(finite_paired_witten_trace_eq_zeroModeIndex|finite_paired_witten_trace_betaIndependent|finite_paired_derived_trace_real_eq_index)\b' \
   PhysicsLogic/Papers/WittenConstraints.lean
-check_has_matches "Witten benchmark exposes beta-independence theorem" \
-  'theorem\s+finite_paired_witten_trace_betaIndependent\b' \
+check_no_matches "Witten benchmark has no rejected finite-spectrum index wrappers" \
+  'theorem\s+(witten_index_data_from_finite_paired_spectrum_defined|witten_index_data_from_finite_paired_spectrum_betaIndependent|witten1982_obstruction_from_regulated_index|witten1982_obstruction_from_finite_paired_spectrum)\b' \
   PhysicsLogic/Papers/WittenConstraints.lean
-check_has_matches "Witten benchmark exposes regulated obstruction theorem" \
-  'theorem\s+witten1982_obstruction_from_regulated_index\b' \
-  PhysicsLogic/Papers/WittenConstraints.lean
-check_has_matches "Witten benchmark exposes finite-spectrum obstruction theorem" \
-  'theorem\s+witten1982_obstruction_from_finite_paired_spectrum\b' \
-  PhysicsLogic/Papers/WittenConstraints.lean
+check_has_matches "Supersymmetry algebra has finite nonzero-energy pairing block" \
+  'structure\s+NonzeroEnergySUSYPairingBlock\b' \
+  PhysicsLogic/QFT/Supersymmetry/Algebra.lean
+check_has_matches "Supersymmetry algebra derives block multiplicity equality" \
+  'theorem\s+bosonic_card_eq_fermionic\b' \
+  PhysicsLogic/QFT/Supersymmetry/Algebra.lean
+check_has_matches "SUSY-QM example has concrete positive-energy pairing block" \
+  'def\s+pairedPositiveEnergyBlock\b' \
+  PhysicsLogic/Examples/SUSYQuantumMechanics.lean
+check_has_matches "SUSY-QM example ties pairing block to model supercharge" \
+  'theorem\s+pairedPositiveEnergyBlock_supercharge_matches_model\b' \
+  PhysicsLogic/Examples/SUSYQuantumMechanics.lean
+check_has_matches "SUSY-QM example derives positive bosonic energy" \
+  'theorem\s+pairedPositiveBosonicMode_energy_two\b' \
+  PhysicsLogic/Examples/SUSYQuantumMechanics.lean
 
 section "Faithfulness ledger gates"
 check_has_matches "FaithfulnessLedger infrastructure exists" 'structure\s+FaithfulnessLedger\b' PhysicsLogic/PaperLogic/FaithfulnessLedger.lean

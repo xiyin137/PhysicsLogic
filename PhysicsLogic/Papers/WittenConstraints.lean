@@ -249,85 +249,6 @@ def indexData (regulated : WittenRegulatedSystemInput.{u, v, a, b, c}) :
     positiveEnergyPairingSupport := positiveEnergyPairingSupport.id
     notes := regulated.notes }
 
-/-- Witten's finite paired-spectrum cancellation step.
-
-For a regulated finite spectrum whose positive-energy bosonic and fermionic
-multiplicities are paired, the real graded Boltzmann trace equals the
-zero-mode index.  This is the paper-client theorem corresponding to the
-`Tr((-1)^F e^{-βH})` cancellation argument for finite regulated data. -/
-theorem finite_paired_witten_trace_eq_zeroModeIndex
-    {Beta : Type a}
-    (spectrum : FinitePairedSpectrum.{u, a} Beta)
-    (beta : Beta) :
-    spectrum.gradedTraceReal beta =
-      (spectrum.zeroModeIndex : ℝ) :=
-  spectrum.gradedTraceReal_eq_zeroModeIndex beta
-
-/-- Witten's beta-independence step for finite paired spectra.
-
-The proof is not a metadata edge: it invokes the finite spectral cancellation
-theorem twice, so all beta dependence in nonzero-energy paired multiplets
-cancels and only the zero-mode index remains. -/
-theorem finite_paired_witten_trace_betaIndependent
-    {Beta : Type a}
-    (spectrum : FinitePairedSpectrum.{u, a} Beta)
-    (beta₁ beta₂ : Beta) :
-    spectrum.gradedTraceReal beta₁ =
-      spectrum.gradedTraceReal beta₂ :=
-  spectrum.gradedTraceReal_betaIndependent beta₁ beta₂
-
-/-- The derived finite trace expression carries the paper's equality between
-the real regulated trace and the integer index. -/
-theorem finite_paired_derived_trace_real_eq_index
-    {Beta : Type a}
-    (spectrum : FinitePairedSpectrum.{u, a} Beta)
-    (beta : Beta) :
-    (spectrum.derivedTraceExpression beta).realTrace =
-      ((spectrum.derivedTraceExpression beta).index : ℝ) :=
-  (spectrum.derivedTraceExpression beta).realTrace_eq_index
-
-/-- A regulated Witten input built from finite paired-spectrum data satisfies
-the Witten-index definition claim. -/
-theorem witten_index_data_from_finite_paired_spectrum_defined
-    {Beta : Type a} {RegulatorParameter : Type c}
-    (stateSpace : Z2GradedStateSpace.{u})
-    (algebra : SupersymmetryAlgebraData.{u, v} stateSpace)
-    (vacuumCriterion : SupersymmetricVacuumCriterion stateSpace)
-    (positiveEnergyPairingData : PositiveEnergyPairingData stateSpace)
-    (spectrum : FinitePairedSpectrum.{u, a} Beta)
-    (positiveBeta_nonempty : ∃ beta, spectrum.positiveBeta beta)
-    (regulatorParameter : RegulatorParameter)
-    (traceClassSupport discreteSpectrumSupport : SupportId) :
-    WittenIndexDefined
-      (indexData
-        (WittenRegulatedSystemInput.ofFinitePairedSpectrum
-          stateSpace algebra vacuumCriterion positiveEnergyPairingData
-          spectrum positiveBeta_nonempty regulatorParameter
-          traceClassSupport discreteSpectrumSupport)) := by
-  intro beta _h_beta
-  rfl
-
-/-- The finite paired-spectrum construction gives a beta-independent Witten
-index datum for the regulated system. -/
-theorem witten_index_data_from_finite_paired_spectrum_betaIndependent
-    {Beta : Type a} {RegulatorParameter : Type c}
-    (stateSpace : Z2GradedStateSpace.{u})
-    (algebra : SupersymmetryAlgebraData.{u, v} stateSpace)
-    (vacuumCriterion : SupersymmetricVacuumCriterion stateSpace)
-    (positiveEnergyPairingData : PositiveEnergyPairingData stateSpace)
-    (spectrum : FinitePairedSpectrum.{u, a} Beta)
-    (positiveBeta_nonempty : ∃ beta, spectrum.positiveBeta beta)
-    (regulatorParameter : RegulatorParameter)
-    (traceClassSupport discreteSpectrumSupport : SupportId) :
-    WittenIndexBetaIndependent
-      (indexData
-        (WittenRegulatedSystemInput.ofFinitePairedSpectrum
-          stateSpace algebra vacuumCriterion positiveEnergyPairingData
-          spectrum positiveBeta_nonempty regulatorParameter
-          traceClassSupport discreteSpectrumSupport)) := by
-  intro beta₁ beta₂ _h₁ _h₂
-  rfl
-
 def indexSupport (regulated : WittenRegulatedSystemInput.{u, v, a, b, c}) :
     WittenIndexSupport :=
   { index := indexData regulated
@@ -802,92 +723,6 @@ def obstructionData
     obstructionSupport := obstructionSupport.id
     targetStatement := "nonzero Witten index obstructs spontaneous supersymmetry breaking" }
 
-/-- Witten's obstruction route as a paper-client theorem.
-
-Given the regulated index datum, the T3 regulator-preservation gap, the
-regulated-spectrum analytic-control gap, and the continuum/vacuum bridge gap,
-a nonzero Witten index rules out spontaneous supersymmetry breaking in the
-four-dimensional target theory. -/
-theorem witten1982_obstruction_from_regulated_index
-    (input : SYMSourceTheoryInput.{u, v})
-    (regulated : WittenRegulatedSystemInput.{u, v, a, b, c})
-    (regulatorPreservesSUSY :
-      MathSupportAssumption AssumptionId.wittenT3RegulatorPreservesSUSY
-        (T3RegulatorPreservesSupersymmetry
-          (indexFramework input regulated)))
-    (spectrumDiscrete :
-      MathSupportAssumption AssumptionId.wittenT3SpectrumDiscrete
-        (RegulatedWittenIndexAnalyticControl
-          (indexFramework input regulated)))
-    (continuumLimit :
-      MathSupportAssumption
-        AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent
-        (ContinuumIndexVacuumBridge
-          (indexFramework input regulated)))
-    (h_nonzero : WittenIndexNonzero (indexData regulated)) :
-    ¬ SupersymmetrySpontaneouslyBroken (fourDimensionalSYM input regulated) := by
-  exact
-    (IndexObstructionData.obstructsSUSYBreaking
-      (obstructionData input regulated regulatorPreservesSUSY
-        spectrumDiscrete continuumLimit)) h_nonzero
-
-/-- Finite paired spectra feed Witten's obstruction theorem once the three
-paper-level regulator/continuum gap tokens and a nonzero zero-mode index are
-supplied.  This is still not the SU(N) T3 computation; it is the finite
-regulated spectral route that WC can now expose as a theorem. -/
-theorem witten1982_obstruction_from_finite_paired_spectrum
-    {Beta : Type a} {RegulatorParameter : Type c}
-    (input : SYMSourceTheoryInput.{u, v})
-    (stateSpace : Z2GradedStateSpace.{u})
-    (algebra : SupersymmetryAlgebraData.{u, v} stateSpace)
-    (vacuumCriterion : SupersymmetricVacuumCriterion stateSpace)
-    (positiveEnergyPairingData : PositiveEnergyPairingData stateSpace)
-    (spectrum : FinitePairedSpectrum.{u, a} Beta)
-    (positiveBeta_nonempty : ∃ beta, spectrum.positiveBeta beta)
-    (regulatorParameter : RegulatorParameter)
-    (traceClassSupport discreteSpectrumSupport : SupportId)
-    (regulatorPreservesSUSY :
-      MathSupportAssumption AssumptionId.wittenT3RegulatorPreservesSUSY
-        (T3RegulatorPreservesSupersymmetry
-          (indexFramework input
-            (WittenRegulatedSystemInput.ofFinitePairedSpectrum
-              stateSpace algebra vacuumCriterion positiveEnergyPairingData
-              spectrum positiveBeta_nonempty regulatorParameter
-              traceClassSupport discreteSpectrumSupport))))
-    (spectrumDiscrete :
-      MathSupportAssumption AssumptionId.wittenT3SpectrumDiscrete
-        (RegulatedWittenIndexAnalyticControl
-          (indexFramework input
-            (WittenRegulatedSystemInput.ofFinitePairedSpectrum
-              stateSpace algebra vacuumCriterion positiveEnergyPairingData
-              spectrum positiveBeta_nonempty regulatorParameter
-              traceClassSupport discreteSpectrumSupport))))
-    (continuumLimit :
-      MathSupportAssumption
-        AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent
-        (ContinuumIndexVacuumBridge
-          (indexFramework input
-            (WittenRegulatedSystemInput.ofFinitePairedSpectrum
-              stateSpace algebra vacuumCriterion positiveEnergyPairingData
-              spectrum positiveBeta_nonempty regulatorParameter
-              traceClassSupport discreteSpectrumSupport))))
-    (h_nonzero : spectrum.zeroModeIndex ≠ 0) :
-    ¬ SupersymmetrySpontaneouslyBroken
-      (fourDimensionalSYM input
-        (WittenRegulatedSystemInput.ofFinitePairedSpectrum
-          stateSpace algebra vacuumCriterion positiveEnergyPairingData
-          spectrum positiveBeta_nonempty regulatorParameter
-          traceClassSupport discreteSpectrumSupport)) := by
-  apply witten1982_obstruction_from_regulated_index
-      input
-      (WittenRegulatedSystemInput.ofFinitePairedSpectrum
-        stateSpace algebra vacuumCriterion positiveEnergyPairingData
-        spectrum positiveBeta_nonempty regulatorParameter
-        traceClassSupport discreteSpectrumSupport)
-      regulatorPreservesSUSY spectrumDiscrete continuumLimit
-  obtain ⟨beta, h_beta⟩ := positiveBeta_nonempty
-  exact ⟨beta, h_beta, h_nonzero⟩
-
 def indexDefinitionHeader : ClaimHeader :=
   { id := mkCanonicalClaimId .witten1982IndexDefinition
     paper := paperId
@@ -1200,8 +1035,10 @@ def notesAudit : List ClosedNotesAuditRecord :=
 /-- Typed paper-file manifest for the Witten 1982 benchmark.
 
 The file is still below theorem-carrier maturity: it exposes source locators,
-supports, claims, bridges, and the first finite-spectrum/obstruction theorems,
-but the full SU(N) T3 Witten-index computation remains open. -/
+supports, claims, and bridges.  It deliberately lists no paper-client
+theorems yet: wrappers over `FinitePairedSpectrum` or `IndexObstructionData`
+do not count as Witten 1982 derivations until the SUSY-algebra pairing and
+the SU(N) T3 vacuum computation are derived upstream. -/
 def manifest : PaperFileManifest :=
   { paper := paper
     maturity := PaperMaturity.argumentMap
@@ -1220,14 +1057,7 @@ def manifest : PaperFileManifest :=
     bridges := [regulatorBridgeHeader]
     graph := dependencyGraph
     reusableTypeDebt := []
-    theorems :=
-      [ `PhysicsLogic.Papers.WittenConstraints.finite_paired_witten_trace_eq_zeroModeIndex,
-        `PhysicsLogic.Papers.WittenConstraints.finite_paired_witten_trace_betaIndependent,
-        `PhysicsLogic.Papers.WittenConstraints.finite_paired_derived_trace_real_eq_index,
-        `PhysicsLogic.Papers.WittenConstraints.witten_index_data_from_finite_paired_spectrum_defined,
-        `PhysicsLogic.Papers.WittenConstraints.witten_index_data_from_finite_paired_spectrum_betaIndependent,
-        `PhysicsLogic.Papers.WittenConstraints.witten1982_obstruction_from_regulated_index,
-        `PhysicsLogic.Papers.WittenConstraints.witten1982_obstruction_from_finite_paired_spectrum ]
+    theorems := []
     claims_listed_in_coverage := by
       rfl
     declaredUniverseCount_within_maturity := by
@@ -1239,13 +1069,13 @@ def manifest : PaperFileManifest :=
       intro h
       cases h }
 
-/-- Faithfulness ledger for the reusable finite paired-spectrum cancellation
-theorem used by the Witten-index route.
+/-- Faithfulness ledger for the finite paired-spectrum cancellation boundary.
 
 This is not the full Witten 1982 SU(N) computation.  It records the component
-of the paper argument already absorbed into the reusable SUSY library:
-positive-energy paired states cancel from the graded trace and only zero modes
-contribute. -/
+of the paper argument currently isolated in the reusable SUSY library:
+positive-energy paired states cancel from the graded trace once the pairing
+has already been supplied.  The derivation of that pairing from the SUSY
+algebra is still library work, not a theorem in this file. -/
 def finitePairedSpectrumFaithfulnessLedger : FaithfulnessLedger :=
   { libraryTheorem :=
       `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.gradedTraceReal_eq_zeroModeIndex
@@ -1269,7 +1099,7 @@ def finitePairedSpectrumFaithfulnessLedger : FaithfulnessLedger :=
           capturedAs := .sourceClaim betaIndependenceSupport.id
           paperLocation := "Witten-index trace construction"
           closedBy := none },
-        { description := "Positive-energy pairing is represented by the finite paired-spectrum fields and cancellation theorem."
+        { description := "Positive-energy pairing is still supplied at the finite paired-spectrum boundary; it is not yet derived here from the SUSY algebra."
           capturedAs :=
             .theoremBoundary
               `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.positive_level_contribution_zero
@@ -1291,12 +1121,13 @@ def finitePairedSpectrumFaithfulnessLedger : FaithfulnessLedger :=
             `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.toWittenIndexData_nonzero
           kind := SiblingKind.corollary } ] }
 
-/-- Faithfulness ledger for the reusable nonzero-index obstruction theorem.
+/-- Faithfulness ledger for the reusable nonzero-index obstruction boundary.
 
-The theorem is now a real Lean implication from the three named Witten gap
-tokens: the T3 regulator preserves supersymmetry, the regulated spectrum has
-the analytic control needed for the index trace, and the integer beta-
-independent regulated index controls the target continuum vacuum statement. -/
+This is an honest implication boundary, not a Witten 1982 paper derivation by
+itself.  It consumes the three named Witten gap tokens: the T3 regulator
+preserves supersymmetry, the regulated spectrum has the analytic control
+needed for the index trace, and the integer beta-independent regulated index
+controls the target continuum vacuum statement. -/
 def indexObstructionFaithfulnessLedger : FaithfulnessLedger :=
   { libraryTheorem :=
       `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.obstructsSUSYBreaking
@@ -1351,7 +1182,7 @@ def indexObstructionFaithfulnessLedger : FaithfulnessLedger :=
           capturedAs := .assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN
           paperLocation := "Semiclassical flat-sector count"
           closedBy := none },
-        { description := "The nonzero-index obstruction theorem consumes the three explicit Witten gap tokens, not a baked-in conclusion."
+        { description := "The nonzero-index obstruction boundary consumes the three explicit Witten gap tokens; it does not derive the T3 regulator, spectrum, or continuum facts."
           capturedAs :=
             .theoremBoundary
               `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData
