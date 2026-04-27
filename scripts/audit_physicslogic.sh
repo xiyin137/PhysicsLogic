@@ -197,6 +197,18 @@ check_has_matches "SUSY harmonic oscillator cutoff uses block-paired spectrum" \
 check_has_matches "SUSY harmonic oscillator cutoff block trace theorem exists" \
   'theorem\s+cutoffBlockPairedSpectrum_trace_eq_one\b' \
   PhysicsLogic/Examples/SUSYHarmonicOscillator.lean
+check_has_matches "SUSY harmonic oscillator cutoff has explicit state carrier" \
+  'inductive\s+CutoffOscillatorState\b' \
+  PhysicsLogic/Examples/SUSYHarmonicOscillator.lean
+check_has_matches "SUSY harmonic oscillator cutoff has unique zero-energy theorem" \
+  'theorem\s+cutoffZeroEnergy_unique\b' \
+  PhysicsLogic/Examples/SUSYHarmonicOscillator.lean
+check_has_matches "SUSY harmonic oscillator cutoff has ground-state bridge" \
+  'def\s+cutoffGroundStateSpectrum\b' \
+  PhysicsLogic/Examples/SUSYHarmonicOscillator.lean
+check_has_matches "SUSY harmonic oscillator cutoff derives zero-energy state from index" \
+  'theorem\s+cutoffBlockSpectrum_nonzeroIndex_zeroEnergyState\b' \
+  PhysicsLogic/Examples/SUSYHarmonicOscillator.lean
 
 section "Faithfulness ledger gates"
 check_has_matches "FaithfulnessLedger infrastructure exists" 'structure\s+FaithfulnessLedger\b' PhysicsLogic/PaperLogic/FaithfulnessLedger.lean

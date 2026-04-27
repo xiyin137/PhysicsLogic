@@ -68,6 +68,68 @@ theorem cutoffSupertrace_integerValued
     ∃ index : Int, cutoffSupertrace beta cutoff = (index : ℝ) := by
   exact ⟨1, by simpa using cutoffSupertrace_eq_one beta cutoff⟩
 
+/-- Finite cutoff oscillator states: the unpaired bosonic vacuum plus one
+bosonic and one fermionic state for each positive level below the cutoff. -/
+inductive CutoffOscillatorState (cutoff : ℕ) where
+  | zeroBoson : CutoffOscillatorState cutoff
+  | positiveBoson : Fin cutoff -> CutoffOscillatorState cutoff
+  | positiveFermion : Fin cutoff -> CutoffOscillatorState cutoff
+deriving DecidableEq, Repr
+
+/-- Energy of a finite cutoff oscillator state. -/
+def cutoffStateEnergy {cutoff : ℕ} :
+    CutoffOscillatorState cutoff -> ℝ
+  | .zeroBoson => 0
+  | .positiveBoson level => (level.val + 1 : ℝ)
+  | .positiveFermion level => (level.val + 1 : ℝ)
+
+/-- Bosonic sector of the finite cutoff oscillator. -/
+inductive CutoffBosonicSector {cutoff : ℕ} :
+    CutoffOscillatorState cutoff -> Prop where
+  | zero : CutoffBosonicSector CutoffOscillatorState.zeroBoson
+  | positive (level : Fin cutoff) :
+      CutoffBosonicSector (CutoffOscillatorState.positiveBoson level)
+
+/-- Fermionic sector of the finite cutoff oscillator. -/
+inductive CutoffFermionicSector {cutoff : ℕ} :
+    CutoffOscillatorState cutoff -> Prop where
+  | positive (level : Fin cutoff) :
+      CutoffFermionicSector (CutoffOscillatorState.positiveFermion level)
+
+/-- The finite cutoff oscillator has exactly one zero-energy state, the
+unpaired bosonic vacuum. -/
+theorem cutoffStateEnergy_eq_zero_iff {cutoff : ℕ}
+    (state : CutoffOscillatorState cutoff) :
+    cutoffStateEnergy state = 0 ↔
+      state = CutoffOscillatorState.zeroBoson := by
+  cases state with
+  | zeroBoson =>
+      simp [cutoffStateEnergy]
+  | positiveBoson level =>
+      constructor
+      · intro h
+        have hpos : 0 < ((level.val + 1 : ℕ) : ℝ) := by
+          exact_mod_cast Nat.succ_pos level.val
+        exfalso
+        exact (ne_of_gt hpos) (by simpa [cutoffStateEnergy] using h)
+      · intro h
+        cases h
+  | positiveFermion level =>
+      constructor
+      · intro h
+        have hpos : 0 < ((level.val + 1 : ℕ) : ℝ) := by
+          exact_mod_cast Nat.succ_pos level.val
+        exfalso
+        exact (ne_of_gt hpos) (by simpa [cutoffStateEnergy] using h)
+      · intro h
+        cases h
+
+theorem cutoffZeroEnergy_unique (cutoff : ℕ) :
+    ∃! state : CutoffOscillatorState cutoff, cutoffStateEnergy state = 0 := by
+  refine ⟨CutoffOscillatorState.zeroBoson, rfl, ?_⟩
+  intro state h_zero
+  exact (cutoffStateEnergy_eq_zero_iff state).mp h_zero
+
 /-- One paired positive oscillator level as a finite SUSY pairing block. -/
 private noncomputable def cutoffPairingBlock
     (level : ℕ) : NonzeroEnergySUSYPairingBlock where
@@ -97,7 +159,7 @@ finite spectral data.
 This is a cutoff object, not the full analytic harmonic oscillator trace. -/
 noncomputable def cutoffBlockPairedSpectrum
     (cutoff : ℕ) :
-    FiniteBlockPairedSpectrum.{0, 0} PositiveOscillatorBeta where
+    FiniteBlockPairedSpectrum.{0, 0, 0, 0} PositiveOscillatorBeta where
   PositiveLevel := Fin cutoff
   fintypePositiveLevel := inferInstance
   BosonicZeroMode := PUnit
@@ -118,6 +180,33 @@ noncomputable def cutoffBlockPairedSpectrum
   support :=
     mkSupportId "examples.susy_harmonic_oscillator.cutoff_block_spectrum"
 
+/-- Ground-state interpretation of the finite cutoff spectrum.  The unique
+zero-mode sector is mapped to the explicit bosonic vacuum state. -/
+noncomputable def cutoffGroundStateSpectrum
+    (cutoff : ℕ) :
+    FiniteBlockGroundStateSpectrum.{0, 0, 0, 0} PositiveOscillatorBeta where
+  toFiniteBlockPairedSpectrum := cutoffBlockPairedSpectrum cutoff
+  State := CutoffOscillatorState cutoff
+  bosonicSector := fun state => CutoffBosonicSector state
+  fermionicSector := fun state => CutoffFermionicSector state
+  zeroEnergyState := fun state => cutoffStateEnergy state = 0
+  bosonicZeroModeState := fun _ => CutoffOscillatorState.zeroBoson
+  fermionicZeroModeState := fun mode => Fin.elim0 mode
+  bosonicZeroMode_isBosonic := by
+    intro mode
+    cases mode
+    exact CutoffBosonicSector.zero
+  fermionicZeroMode_isFermionic := by
+    intro mode
+    exact Fin.elim0 mode
+  bosonicZeroMode_zeroEnergy := by
+    intro mode
+    cases mode
+    rfl
+  fermionicZeroMode_zeroEnergy := by
+    intro mode
+    exact Fin.elim0 mode
+
 /-- The block-paired finite-spectrum machinery also computes each cutoff trace
 as the integer index `1`. -/
 theorem cutoffBlockPairedSpectrum_trace_eq_one
@@ -133,5 +222,24 @@ theorem cutoffBlockPairedSpectrum_trace_eq_one
         FiniteBlockPairedSpectrum.toFinitePairedSpectrum,
         FiniteBlockPairedSpectrum.bosonicZeroModes,
         FiniteBlockPairedSpectrum.fermionicZeroModes]
+
+/-- The nonzero cutoff index produces an actual zero-energy oscillator state
+in the bosonic sector. -/
+theorem cutoffBlockSpectrum_nonzeroIndex_zeroEnergyState
+    (cutoff : ℕ) :
+    ∃ state : CutoffOscillatorState cutoff,
+      cutoffStateEnergy state = 0 ∧
+        (CutoffBosonicSector state ∨ CutoffFermionicSector state) := by
+  let spectrum : FiniteBlockPairedSpectrum.{0, 0, 0, 0} PositiveOscillatorBeta :=
+    cutoffBlockPairedSpectrum cutoff
+  let ground : FiniteBlockGroundStateSpectrum.{0, 0, 0, 0} PositiveOscillatorBeta :=
+    cutoffGroundStateSpectrum cutoff
+  have h_nonzero :
+      (spectrum.toFinitePairedSpectrum).zeroModeIndex ≠ 0 := by
+    change (1 : Int) ≠ 0
+    norm_num
+  exact
+    FiniteBlockGroundStateSpectrum.zeroModeIndex_nonzero_implies_zeroEnergyState
+      ground h_nonzero
 
 end PhysicsLogic.Examples.SUSYHarmonicOscillator

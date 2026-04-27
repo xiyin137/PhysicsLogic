@@ -1372,6 +1372,16 @@ example (cutoff : ℕ) :
       (1 : ℝ) :=
   cutoffBlockPairedSpectrum_trace_eq_one oscillatorBetaOne cutoff
 
+example (cutoff : ℕ) :
+    ∃! state : CutoffOscillatorState cutoff, cutoffStateEnergy state = 0 :=
+  cutoffZeroEnergy_unique cutoff
+
+example (cutoff : ℕ) :
+    ∃ state : CutoffOscillatorState cutoff,
+      cutoffStateEnergy state = 0 ∧
+        (CutoffBosonicSector state ∨ CutoffFermionicSector state) :=
+  cutoffBlockSpectrum_nonzeroIndex_zeroEnergyState cutoff
+
 example :
     SUSYQMValidationCapability.nonzeroOddSupercharge ∈
       pairedSpectrumSUSYQMExampleAudit.validatedCapabilities :=
