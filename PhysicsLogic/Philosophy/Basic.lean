@@ -538,69 +538,6 @@ def ArgumentId.IsLegacyString (id : ArgumentId) : Prop :=
 def PremiseId.IsLegacyString (id : PremiseId) : Prop :=
   id.provenance.IsLegacyString
 
-theorem mkParadigmId_isLegacyString (s : String) :
-    (mkParadigmId s).IsLegacyString :=
-  rfl
-
-theorem mkConceptId_isLegacyString (s : String) :
-    (mkConceptId s).IsLegacyString :=
-  rfl
-
-theorem mkFrameworkId_isLegacyString (s : String) :
-    (mkFrameworkId s).IsLegacyString :=
-  rfl
-
-theorem mkBridgeId_isLegacyString (s : String) :
-    (mkBridgeId s).IsLegacyString :=
-  rfl
-
-theorem mkClaimId_isLegacyString (s : String) :
-    (mkClaimId s).IsLegacyString :=
-  rfl
-
-theorem mkArgumentId_isLegacyString (s : String) :
-    (mkArgumentId s).IsLegacyString :=
-  rfl
-
-theorem mkPremiseId_isLegacyString (s : String) :
-    (mkPremiseId s).IsLegacyString :=
-  rfl
-
-theorem mkCanonicalParadigmId_isAudited (id : CanonicalParadigmId) :
-    (mkCanonicalParadigmId id).IsAudited := by
-  left
-  rfl
-
-theorem mkCanonicalConceptId_isAudited (id : CanonicalConceptId) :
-    (mkCanonicalConceptId id).IsAudited := by
-  left
-  rfl
-
-theorem mkCanonicalFrameworkId_isAudited (id : CanonicalFrameworkId) :
-    (mkCanonicalFrameworkId id).IsAudited := by
-  left
-  rfl
-
-theorem mkCanonicalBridgeId_isAudited (id : CanonicalBridgeId) :
-    (mkCanonicalBridgeId id).IsAudited := by
-  left
-  rfl
-
-theorem mkCanonicalClaimId_isAudited (id : CanonicalClaimId) :
-    (mkCanonicalClaimId id).IsAudited := by
-  left
-  rfl
-
-theorem mkCanonicalArgumentId_isAudited (id : CanonicalArgumentId) :
-    (mkCanonicalArgumentId id).IsAudited := by
-  left
-  rfl
-
-theorem mkCanonicalPremiseId_isAudited (id : CanonicalPremiseId) :
-    (mkCanonicalPremiseId id).IsAudited := by
-  left
-  rfl
-
 theorem mkAdhocParadigmId_isAudited (s rationale sourceTag : String)
     (hRationale : rationale ≠ "") (hSourceTag : sourceTag ≠ "") :
     (mkAdhocParadigmId s rationale sourceTag).IsAudited := by

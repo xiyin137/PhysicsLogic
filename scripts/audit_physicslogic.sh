@@ -140,12 +140,12 @@ require "csv"
 
 path = ARGV.fetch(0)
 budgets = {
-  "Theatre" => 38,
+  "Theatre" => 24,
   "Wrapper" => 17,
   "LiteralPhysicsResult" => 4,
 }
 layer_budgets = {
-  "yes" => 59,
+  "yes" => 45,
 }
 
 classification_counts = Hash.new(0)
@@ -518,6 +518,9 @@ check_no_matches "critical trim: no QFT definition-mode enum theorem wrappers" \
   PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
 check_no_matches "critical trim: no two-point path-integral eval wrapper theorems" \
   'theorem\s+(twoPointEvenWitness_eval_zero|twoPointEvenWitness_eval_one|twoPointBosonicAction_eval_zero|twoPointBosonicAction_eval_one)\b' \
+  PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+check_no_matches "critical trim: no Philosophy ID constructor theorem wrappers" \
+  'theorem\s+(mkParadigmId_isLegacyString|mkConceptId_isLegacyString|mkFrameworkId_isLegacyString|mkBridgeId_isLegacyString|mkClaimId_isLegacyString|mkArgumentId_isLegacyString|mkPremiseId_isLegacyString|mkCanonicalParadigmId_isAudited|mkCanonicalConceptId_isAudited|mkCanonicalFrameworkId_isAudited|mkCanonicalBridgeId_isAudited|mkCanonicalClaimId_isAudited|mkCanonicalArgumentId_isAudited|mkCanonicalPremiseId_isAudited)\b' \
   PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
 
 paper_benchmark_files=(

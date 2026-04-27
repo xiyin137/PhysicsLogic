@@ -367,13 +367,13 @@ example {Cutoff : Type u} {Observable : Type v}
 example :
     (PhysicsLogic.Philosophy.mkParadigmId
       "test.legacy_paradigm").IsLegacyString :=
-  PhysicsLogic.Philosophy.mkParadigmId_isLegacyString "test.legacy_paradigm"
+  rfl
 
 example :
     (PhysicsLogic.Philosophy.mkCanonicalParadigmId
-      PhysicsLogic.Philosophy.CanonicalParadigmId.gaugeRedundancy).IsAudited :=
-  PhysicsLogic.Philosophy.mkCanonicalParadigmId_isAudited
-    PhysicsLogic.Philosophy.CanonicalParadigmId.gaugeRedundancy
+      PhysicsLogic.Philosophy.CanonicalParadigmId.gaugeRedundancy).IsAudited := by
+  left
+  rfl
 
 example :
     (PhysicsLogic.Philosophy.mkAdhocFrameworkId
@@ -402,7 +402,7 @@ example :
 example :
     (PhysicsLogic.Philosophy.mkClaimId
       "claim.test.legacy").IsLegacyString :=
-  PhysicsLogic.Philosophy.mkClaimId_isLegacyString "claim.test.legacy"
+  rfl
 
 example :
     (PhysicsLogic.Philosophy.mkCanonicalClaimId
@@ -414,36 +414,36 @@ example :
 example :
     (PhysicsLogic.Philosophy.mkCanonicalClaimId
       PhysicsLogic.Philosophy.CanonicalClaimId.bellChshInequalityFiniteLHVT
-    ).IsAudited :=
-  PhysicsLogic.Philosophy.mkCanonicalClaimId_isAudited
-    PhysicsLogic.Philosophy.CanonicalClaimId.bellChshInequalityFiniteLHVT
+    ).IsAudited := by
+  left
+  rfl
 
 example :
     (PhysicsLogic.PaperLogic.mkCanonicalClaimId
       PhysicsLogic.Philosophy.CanonicalClaimId.dualityIsStructuredEquivalence
-    ).IsAudited :=
-  PhysicsLogic.Philosophy.mkCanonicalClaimId_isAudited
-    PhysicsLogic.Philosophy.CanonicalClaimId.dualityIsStructuredEquivalence
+    ).IsAudited := by
+  left
+  rfl
 
 example :
     (PhysicsLogic.Philosophy.mkCanonicalBridgeId
       PhysicsLogic.Philosophy.CanonicalBridgeId.witten1982RegulatorToSym
-    ).IsAudited :=
-  PhysicsLogic.Philosophy.mkCanonicalBridgeId_isAudited
-    PhysicsLogic.Philosophy.CanonicalBridgeId.witten1982RegulatorToSym
+    ).IsAudited := by
+  left
+  rfl
 
 example :
     (PhysicsLogic.Philosophy.mkCanonicalArgumentId
-      PhysicsLogic.Philosophy.CanonicalArgumentId.stackBellChsh).IsAudited :=
-  PhysicsLogic.Philosophy.mkCanonicalArgumentId_isAudited
-    PhysicsLogic.Philosophy.CanonicalArgumentId.stackBellChsh
+      PhysicsLogic.Philosophy.CanonicalArgumentId.stackBellChsh).IsAudited := by
+  left
+  rfl
 
 example :
     (PhysicsLogic.Philosophy.mkCanonicalPremiseId
       PhysicsLogic.Philosophy.CanonicalPremiseId.bellMeasurementIndependence
-    ).IsAudited :=
-  PhysicsLogic.Philosophy.mkCanonicalPremiseId_isAudited
-    PhysicsLogic.Philosophy.CanonicalPremiseId.bellMeasurementIndependence
+    ).IsAudited := by
+  left
+  rfl
 
 example :
     PhysicsLogic.PaperLogic.Catalog.Misconceptions.allCorrectedClaimsAudited :=
