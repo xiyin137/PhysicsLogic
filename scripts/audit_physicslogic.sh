@@ -642,20 +642,20 @@ check_has_matches "Weinberg-Witten stress-tensor misconception is catalogued" 'w
 section "StringTheory source-attribution gates"
 check_has_matches "StringSourceClaim infrastructure exists" 'structure\s+StringSourceClaim\b' PhysicsLogic/StringTheory/SourceClaims.lean
 check_has_matches "StringSourceClaim discharges through SourceClaim evidence" 'claim\.evidence' PhysicsLogic/StringTheory/SourceClaims.lean
-string_theory_physics_assumption_allowlist=(
-  AdS3CFT2.lean
-  AdS3CFTBridge.lean
+declare -a string_theory_physics_assumption_allowlist=(
 )
 string_theory_audited_files=()
 while IFS= read -r file; do
   base="${file##*/}"
   allowed=0
-  for allowed_base in "${string_theory_physics_assumption_allowlist[@]}"; do
-    if [[ "$base" == "$allowed_base" ]]; then
-      allowed=1
-      break
-    fi
-  done
+  if (( ${#string_theory_physics_assumption_allowlist[@]} > 0 )); then
+    for allowed_base in "${string_theory_physics_assumption_allowlist[@]}"; do
+      if [[ "$base" == "$allowed_base" ]]; then
+        allowed=1
+        break
+      fi
+    done
+  fi
   if [[ "$allowed" == 0 ]]; then
     string_theory_audited_files+=("$file")
   fi
@@ -664,16 +664,18 @@ printf 'StringTheory PhysicsAssumption allow-list: %s files\n' \
   "${#string_theory_physics_assumption_allowlist[@]}"
 check_no_matches "StringTheory files outside allow-list have no raw PhysicsAssumption parameters" \
   '\bPhysicsAssumption\b' "${string_theory_audited_files[@]}"
-for allowed_base in "${string_theory_physics_assumption_allowlist[@]}"; do
-  allowed_file="PhysicsLogic/StringTheory/$allowed_base"
-  if [[ ! -f "$allowed_file" ]]; then
-    note_fail "StringTheory allow-list entry exists: $allowed_base"
-  elif rg -q '\bPhysicsAssumption\b' "$allowed_file"; then
-    note_ok "StringTheory allow-list entry still carries raw PhysicsAssumption: $allowed_base"
-  else
-    note_fail "StringTheory allow-list entry should be removed: $allowed_base"
-  fi
-done
+if (( ${#string_theory_physics_assumption_allowlist[@]} > 0 )); then
+  for allowed_base in "${string_theory_physics_assumption_allowlist[@]}"; do
+    allowed_file="PhysicsLogic/StringTheory/$allowed_base"
+    if [[ ! -f "$allowed_file" ]]; then
+      note_fail "StringTheory allow-list entry exists: $allowed_base"
+    elif rg -q '\bPhysicsAssumption\b' "$allowed_file"; then
+      note_ok "StringTheory allow-list entry still carries raw PhysicsAssumption: $allowed_base"
+    else
+      note_fail "StringTheory allow-list entry should be removed: $allowed_base"
+    fi
+  done
+fi
 check_has_matches "EffectiveString packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/EffectiveString.lean
 check_has_matches "Anomaly packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Anomalies.lean
 check_has_matches "Convention packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Conventions.lean
@@ -701,6 +703,8 @@ check_has_matches "Singularity/CFT bridge consumes established packages" '_from_
 check_has_matches "AdS5 integrability packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/AdS5Integrability.lean
 check_has_matches "AdS5 mirror/TBA/QSC packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/AdS5MirrorTBAQSC.lean
 check_has_matches "Geometric singularity packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/GeometricSingularities.lean
+check_has_matches "AdS3/CFT2 packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/AdS3CFT2.lean
+check_has_matches "AdS3/CFT2 bridge consumes established packages" '_from_packages' PhysicsLogic/StringTheory/AdS3CFTBridge.lean
 
 section "Notes field drift budget"
 max_default_notes=129
