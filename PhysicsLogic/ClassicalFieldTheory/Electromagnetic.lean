@@ -36,15 +36,6 @@ def partialDerivative (A : AffineEMPotential) (ρ μ : Fin 4) : ℝ :=
 def fieldStrength (A : AffineEMPotential) (μ ν : Fin 4) : ℝ :=
   partialDerivative A μ ν - partialDerivative A ν μ
 
-theorem fieldStrength_eq_skew_derivative
-    (A : AffineEMPotential) (μ ν : Fin 4) :
-    fieldStrength A μ ν = A.linear ν μ - A.linear μ ν :=
-  rfl
-
-theorem fieldStrength_antisymm (A : AffineEMPotential) (μ ν : Fin 4) :
-    fieldStrength A μ ν = -fieldStrength A ν μ := by
-  simp [fieldStrength, partialDerivative]
-
 theorem fieldStrength_self (A : AffineEMPotential) (μ : Fin 4) :
     fieldStrength A μ μ = 0 := by
   simp [fieldStrength, partialDerivative]

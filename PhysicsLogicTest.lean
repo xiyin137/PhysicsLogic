@@ -452,7 +452,7 @@ example :
 
 example (record : MisconceptionRecord) :
     record.FormalAnchorNamed :=
-  MisconceptionRecord.formalAnchor_named record
+  record.formalAnchor.nonanonymous
 
 example :
     Bell.Meta.manifest.maturity = PaperMaturity.theoremCarrier :=
@@ -711,12 +711,12 @@ example :
 example :
     integratedOneModeCanonicalAudit.Validates
       IntegratedOneModeValidatedCapability.nonzeroDistributionalTwoPoint :=
-  integratedOneModeCanonicalAudit_validates_nonzero_two_point
+  integratedOneModeAudit.validatesNonzeroTwoPoint
 
 example :
     integratedOneModeCanonicalAudit.MissingCanonical
       IntegratedOneModeMissingCanonicalCapability.kleinGordonEquation :=
-  integratedOneModeCanonicalAudit_missing_klein_gordon
+  integratedOneModeAudit.recordsMissingKleinGordon
 
 example {Theory : Type u}
     (qft : UVCompleteLocalQFT.{u, v, w, x} Theory) :

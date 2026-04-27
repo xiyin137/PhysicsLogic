@@ -223,16 +223,6 @@ def integratedOneModeCanonicalAudit :
     cases h
   support := mkSupportId "examples.integrated_one_mode_wightman.scope_audit"
 
-theorem integratedOneModeCanonicalAudit_validates_nonzero_two_point :
-    integratedOneModeCanonicalAudit.Validates
-      IntegratedOneModeValidatedCapability.nonzeroDistributionalTwoPoint :=
-  integratedOneModeAudit.validatesNonzeroTwoPoint
-
-theorem integratedOneModeCanonicalAudit_missing_klein_gordon :
-    integratedOneModeCanonicalAudit.MissingCanonical
-      IntegratedOneModeMissingCanonicalCapability.kleinGordonEquation :=
-  integratedOneModeAudit.recordsMissingKleinGordon
-
 /-- Packaged integrated one-mode Wightman model from a nonzero integrated test.
 This is the reusable example object imported by smoke tests. -/
 structure IntegratedOneModeWightmanModel

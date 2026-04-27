@@ -162,10 +162,6 @@ def MisconceptionRecord.FormalAnchorNamed
     (record : MisconceptionRecord) : Prop :=
   record.formalAnchor.name ≠ Lean.Name.anonymous
 
-theorem MisconceptionRecord.formalAnchor_named
-    (record : MisconceptionRecord) : record.FormalAnchorNamed :=
-  record.formalAnchor.nonanonymous
-
 def paperClaim
     (id : ClaimId) (source : SourceLocator) (role : ClaimRole)
     (status : ClaimStatus) (faithfulness : FaithfulnessStatus)

@@ -135,6 +135,44 @@ if scripts/audit_declaration_classification.sh > "$declaration_tmp"; then
 else
   note_fail "declaration-classification inventory generated"
 fi
+if ruby - "$declaration_tmp" <<'RUBY'
+require "csv"
+
+path = ARGV.fetch(0)
+budgets = {
+  "Theatre" => 62,
+  "Wrapper" => 21,
+  "LiteralPhysicsResult" => 39,
+}
+layer_budgets = {
+  "yes" => 122,
+}
+
+classification_counts = Hash.new(0)
+layer_violation_counts = Hash.new(0)
+CSV.foreach(path, headers: true) do |row|
+  classification_counts[row.fetch("classification")] += 1
+  layer_violation_counts[row.fetch("layer_violation")] += 1
+end
+
+failed = false
+budgets.each do |classification, max|
+  actual = classification_counts[classification]
+  puts "declaration classification #{classification}: #{actual} / #{max}"
+  failed ||= actual > max
+end
+layer_budgets.each do |violation, max|
+  actual = layer_violation_counts[violation]
+  puts "declaration layer_violation=#{violation}: #{actual} / #{max}"
+  failed ||= actual > max
+end
+exit(failed ? 1 : 0)
+RUBY
+then
+  note_ok "declaration-classification violation budgets"
+else
+  note_fail "declaration-classification violation budgets"
+fi
 rm -f "$declaration_tmp"
 
 section "Rejected Witten wrapper gates"
