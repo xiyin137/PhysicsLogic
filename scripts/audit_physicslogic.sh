@@ -671,6 +671,15 @@ check_has_matches "BV derives quotient normalization inverse" \
 check_no_matches "BV Appendix-C has no support-token assumption discharges" \
   '_via_assumption|PhysicsAssumption|AssumptionId\.(bvGaugeIndependence|bvFaddeevPopovGaugeSliceRegular|bvMasterEquationClosureHierarchy|bvGaugeFixingFermionRecoversBrst|bvWilsonianMasterEquationPreserved)|theorem\s+(bv_master_equation_expansion|bv_gauge_fixing_from_fermion|bv_wilsonian_master_preservation)\b' \
   PhysicsLogic/QFT/BV/BatalinVilkovisky.lean
+check_has_matches "PathIntegral nonperturbative keeps discretized convergence target" \
+  'def\s+DiscretizedPathIntegralConverges\b' \
+  PhysicsLogic/QFT/PathIntegral/Nonperturbative.lean
+check_has_matches "PathIntegral nonperturbative keeps Borel package target" \
+  'def\s+BorelResummationPackage\b' \
+  PhysicsLogic/QFT/PathIntegral/Nonperturbative.lean
+check_no_matches "PathIntegral nonperturbative has no support-token package builders" \
+  'PhysicsAssumption|MathSupportAssumption|AssumptionId\.pathIntegral|_via_assumption|theorem\s+(discretized_phase_space_path_integral_package|instanton_saddle_package|witten_index_topological_invariance|borel_resummation_package|lefschetz_thimble_decomposition)\b' \
+  PhysicsLogic/QFT/PathIntegral/Nonperturbative.lean
 check_has_matches "ClassicalFieldTheory defines affine Maxwell potentials" \
   'structure\s+AffineEMPotential\b' \
   PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean
