@@ -128,6 +128,9 @@ These recent improvements should not be undone:
   on the actual `Qubit` Hilbert carrier, proves their linearity, basis action,
   involution laws, and the `XZ = -ZX` anticommutation relation.  This begins
   replacing the non-Bell QI schema layer with computable finite-qubit content.
+- `GeneralRelativity.Schwarzschild` now derives basic Schwarzschild radius
+  and horizon-area algebra: `r_s c^2 = 2GM`, `A = 4πr_s^2`, and the substituted
+  area formula `A = 16πG^2M^2/c^4` on numeric representatives.
 - The rest of the FluidMechanics lane now has first-pass coherence theorems:
   kinematic-viscosity recovery, incompressible-continuity density transport,
   potential-flow irrotationality, zero-viscosity Helmholtz vorticity transport,

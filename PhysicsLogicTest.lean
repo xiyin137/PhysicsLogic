@@ -1578,6 +1578,17 @@ example {consts : GRConstants} {bh : BlackHole consts}
     FirstLawIdentity thermo.surfaceGravity :=
   thermo.first_law_full
 
+example (consts : GRConstants) (M : MassScale) (hc : consts.c.value ≠ 0) :
+    (schwarzschildRadius consts M).value * consts.c.value ^ (2 : Nat) =
+      2 * consts.G.value * M.value :=
+  schwarzschildRadius_value_mul_c_sq consts M hc
+
+example (consts : GRConstants) (M : MassScale) :
+    (schwarzschildHorizonArea consts M).value =
+      16 * Real.pi * consts.G.value ^ (2 : Nat) * M.value ^ (2 : Nat) /
+        consts.c.value ^ (4 : Nat) :=
+  schwarzschildHorizonArea_value consts M
+
 example {n : ℕ} (sys : PhysicsLogic.ClassicalMechanics.HamiltonianSystem n)
     (support : PhysicsLogic.ClassicalMechanics.LiouvilleTheoremSupport sys) :
     PhysicsLogic.ClassicalMechanics.LiouvilleVolumePreservationStatement sys :=

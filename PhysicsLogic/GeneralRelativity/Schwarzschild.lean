@@ -1,6 +1,7 @@
 import PhysicsLogic.GeneralRelativity.EnergyConditions
 import PhysicsLogic.SpaceTime.Symmetries
 import PhysicsLogic.Assumptions
+import Mathlib.Tactic
 
 namespace PhysicsLogic.GeneralRelativity
 
@@ -9,6 +10,36 @@ open SpaceTime
 /-- Schwarzschild radius: r_s = 2GM/c² -/
 noncomputable def schwarzschildRadius (consts : GRConstants) (M : MassScale) : LengthScale :=
   2 * consts.G * M / consts.c^2
+
+/-- The Schwarzschild-radius formula rearranged as `r_s c² = 2GM` on numeric
+representatives. -/
+theorem schwarzschildRadius_value_mul_c_sq
+    (consts : GRConstants) (M : MassScale) (hc : consts.c.value ≠ 0) :
+    (schwarzschildRadius consts M).value * consts.c.value ^ (2 : Nat) =
+      2 * consts.G.value * M.value := by
+  simp [schwarzschildRadius, OfNat.ofNat]
+  field_simp [hc]
+
+/-- Schwarzschild horizon area `A = 4π r_s²`. -/
+noncomputable def schwarzschildHorizonArea
+    (consts : GRConstants) (M : MassScale) : AreaScale :=
+  4 * Real.pi * (schwarzschildRadius consts M)^2
+
+theorem schwarzschildHorizonArea_value_radius
+    (consts : GRConstants) (M : MassScale) :
+    (schwarzschildHorizonArea consts M).value =
+      4 * Real.pi * (schwarzschildRadius consts M).value ^ (2 : Nat) := by
+  simp [schwarzschildHorizonArea, OfNat.ofNat]
+
+/-- Substituting `r_s = 2GM/c²` into `A = 4πr_s²` gives the standard
+Schwarzschild horizon-area formula. -/
+theorem schwarzschildHorizonArea_value
+    (consts : GRConstants) (M : MassScale) :
+    (schwarzschildHorizonArea consts M).value =
+      16 * Real.pi * consts.G.value ^ (2 : Nat) * M.value ^ (2 : Nat) /
+        consts.c.value ^ (4 : Nat) := by
+  simp [schwarzschildHorizonArea, schwarzschildRadius, OfNat.ofNat]
+  ring_nf
 
 /-- Schwarzschild metric in Schwarzschild coordinates (t,r,θ,φ):
 

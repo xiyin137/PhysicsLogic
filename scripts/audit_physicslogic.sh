@@ -316,6 +316,15 @@ check_has_matches "QuantumInformation proves Pauli Z involution" \
   'theorem\s+pauliZ_involutive\b' PhysicsLogic/QuantumInformation/Channels.lean
 check_has_matches "QuantumInformation proves X/Z anticommutation" \
   'theorem\s+pauliX_pauliZ_anticommute\b' PhysicsLogic/QuantumInformation/Channels.lean
+check_has_matches "GR derives Schwarzschild radius algebra" \
+  'theorem\s+schwarzschildRadius_value_mul_c_sq\b' \
+  PhysicsLogic/GeneralRelativity/Schwarzschild.lean
+check_has_matches "GR defines Schwarzschild horizon area" \
+  'def\s+schwarzschildHorizonArea\b' \
+  PhysicsLogic/GeneralRelativity/Schwarzschild.lean
+check_has_matches "GR derives Schwarzschild horizon area formula" \
+  'theorem\s+schwarzschildHorizonArea_value\b' \
+  PhysicsLogic/GeneralRelativity/Schwarzschild.lean
 paper_benchmark_files=(
   AMPS.lean
   Bell.lean
