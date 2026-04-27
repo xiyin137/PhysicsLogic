@@ -39,8 +39,8 @@ def OpenClosedBosonicPerturbationPackage
   data.openChannelFactorizationPoleMatching /\
   data.momentumDeltaFactorSeparated
 
-/-- Assumption-discharge definition for Section 13.1 open+closed perturbation package. -/
-def open_closed_bosonic_perturbation_package_via_assumption
+/-- Source-claim discharge definition for Section 13.1 open+closed perturbation package. -/
+def open_closed_bosonic_perturbation_package_via_source_claim
     (data : OpenClosedBosonicPerturbationData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsBosonicOpenClosedPerturbation
@@ -67,8 +67,8 @@ def DiscOpenTachyonAmplitudePackage (data : DiscOpenTachyonAmplitudeData) : Prop
   data.fourTachyonVenezianoChannelDecomposition /\
   data.tachyonCondensationInterpretationRetained
 
-/-- Assumption-discharge definition for Section 13.2 disc tachyon-amplitude package. -/
-def disc_open_tachyon_amplitude_package_via_assumption
+/-- Source-claim discharge definition for Section 13.2 disc tachyon-amplitude package. -/
+def disc_open_tachyon_amplitude_package_via_source_claim
     (data : DiscOpenTachyonAmplitudeData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsBosonicDiscTachyonAmplitudes
@@ -96,8 +96,8 @@ def DiscChanPatonGaugePackage (data : DiscChanPatonGaugeData) : Prop :=
   data.nonAbelianCovariantDerivativeInEffectiveAction /\
   data.adjointTachyonRepresentation
 
-/-- Assumption-discharge definition for Section 13.2 Chan-Paton/gauge package. -/
-def disc_chan_paton_gauge_package_via_assumption
+/-- Source-claim discharge definition for Section 13.2 Chan-Paton/gauge package. -/
+def disc_chan_paton_gauge_package_via_source_claim
     (data : DiscChanPatonGaugeData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsBosonicDiscChanPatonGaugeStructure
@@ -128,8 +128,8 @@ def CylinderBosonicDbraneAmplitudePackage
   data.masslessClosedExchangeTermExtracted /\
   data.masslessClosedExchangeMultiplicity = 24
 
-/-- Assumption-discharge definition for Section 13.3 cylinder-amplitude package. -/
-def cylinder_bosonic_dbrane_amplitude_package_via_assumption
+/-- Source-claim discharge definition for Section 13.3 cylinder-amplitude package. -/
+def cylinder_bosonic_dbrane_amplitude_package_via_source_claim
     (data : CylinderBosonicDbraneAmplitudeData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsBosonicCylinderOpenClosedDuality
@@ -162,8 +162,8 @@ def DbraneNambuGotoTensionPackage
   data.masslessNgBosonsMatchedToOpenStringModes /\
   data.tensionMatchedFromLowEnergyDiscAmplitude
 
-/-- Assumption-discharge definition for Section 13.4 Nambu-Goto/tension package. -/
-def dbrane_nambu_goto_tension_package_via_assumption
+/-- Source-claim discharge definition for Section 13.4 Nambu-Goto/tension package. -/
+def dbrane_nambu_goto_tension_package_via_source_claim
     (data : DbraneNambuGotoTensionData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsBosonicNambuGotoTensionMatching
@@ -195,8 +195,8 @@ def DbraneDilatonTDualityPackage (data : DbraneDilatonTDualityData) : Prop :=
   data.tensionDimensionalReductionRelation /\
   data.energyDensityMatchUnderTDuality
 
-/-- Assumption-discharge definition for Section 13.4.1 dilaton/T-duality package. -/
-def dbrane_dilaton_t_duality_package_via_assumption
+/-- Source-claim discharge definition for Section 13.4.1 dilaton/T-duality package. -/
+def dbrane_dilaton_t_duality_package_via_source_claim
     (data : DbraneDilatonTDualityData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsBosonicDilatonTDualityRelations
@@ -223,8 +223,8 @@ def DbraneBornInfeldGaugePackage (data : DbraneBornInfeldGaugeData) : Prop :=
   data.bornInfeldSqrtDetStructureForSlowlyVaryingFields /\
   data.dbiActionIncludesDilatonAndPullbackBField
 
-/-- Assumption-discharge definition for Section 13.4.2 Born-Infeld/gauge package. -/
-def dbrane_born_infeld_gauge_package_via_assumption
+/-- Source-claim discharge definition for Section 13.4.2 Born-Infeld/gauge package. -/
+def dbrane_born_infeld_gauge_package_via_source_claim
     (data : DbraneBornInfeldGaugeData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsBosonicBornInfeldGaugeInvariance
@@ -259,8 +259,8 @@ def DbraneGravitonDilatonExchangePackage
   data.masslessExchangeMatchesCylinderConstantTerm /\
   data.kappaTensionNormalizationConsistencyChecked
 
-/-- Assumption-discharge definition for Section 13.5 graviton/dilaton exchange package. -/
-def dbrane_graviton_dilaton_exchange_package_via_assumption
+/-- Source-claim discharge definition for Section 13.5 graviton/dilaton exchange package. -/
+def dbrane_graviton_dilaton_exchange_package_via_source_claim
     (data : DbraneGravitonDilatonExchangeData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsBosonicGravitonDilatonExchange
@@ -292,8 +292,8 @@ def COneZzRollingTachyonPackage (data : COneZzRollingTachyonData) : Prop :=
   data.rollingTachyonBoundaryDeformationExactlyMarginal /\
   data.rollingTachyonEnergyExpansionControlled
 
-/-- Assumption-discharge definition for Section 13.6.1 ZZ/rolling-tachyon package. -/
-def cone_zz_rolling_tachyon_package_via_assumption
+/-- Source-claim discharge definition for Section 13.6.1 ZZ/rolling-tachyon package. -/
+def cone_zz_rolling_tachyon_package_via_source_claim
     (data : COneZzRollingTachyonData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsBosonicCOneZzRollingTachyon
@@ -326,8 +326,8 @@ def COneFzztLongStringPackage (data : COneFzztLongStringData) : Prop :=
   data.longStringRenormalizedEnergyFinite /\
   data.adjointMqmDualityForLongStringScattering
 
-/-- Assumption-discharge definition for Section 13.6.2 FZZT/long-string package. -/
-def cone_fzzt_long_string_package_via_assumption
+/-- Source-claim discharge definition for Section 13.6.2 FZZT/long-string package. -/
+def cone_fzzt_long_string_package_via_source_claim
     (data : COneFzztLongStringData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsBosonicCOneFzztLongStrings

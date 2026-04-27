@@ -41,7 +41,7 @@ theorem BosonicDbraneBoundaryPackage.spacetime_dimension_eq_26
   Int.ofNat.inj (data.criticalityData.dimension_eq_26 h.1)
 
 /-- Source-claim discharge for bosonic D-brane boundary-condition package from Section 12.1. -/
-def bosonic_dbrane_boundary_package_via_assumption
+def bosonic_dbrane_boundary_package_via_source_claim
     (data : BosonicDbraneBoundaryData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneBosonicBoundaryConditions
@@ -68,7 +68,7 @@ def BosonicDbraneBoundaryStatePackage
   data.momentumZeroModeLocalizationOnTransversePosition
 
 /-- Source-claim discharge for bosonic D-brane boundary-state package from Section 12.1. -/
-def bosonic_dbrane_boundary_state_package_via_assumption
+def bosonic_dbrane_boundary_state_package_via_source_claim
     (data : BosonicDbraneBoundaryStateData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneBosonicBoundaryStateNormalization
@@ -103,7 +103,7 @@ def OpenBosonicDbraneSpectrumPackage
   data.levelOneGaugeRedundancyPresent
 
 /-- Source-claim discharge for open-bosonic D-brane spectrum package from Section 12.1.1. -/
-def open_bosonic_dbrane_spectrum_package_via_assumption
+def open_bosonic_dbrane_spectrum_package_via_source_claim
     (data : OpenBosonicDbraneSpectrumData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneOpenBosonicSpectrum
@@ -130,7 +130,7 @@ def DbraneWorldvolumeDeformationPackage
   data.openStringEndpointCarriesOppositeCharges
 
 /-- Source-claim discharge for D-brane worldvolume deformation package from Section 12.1.2. -/
-def dbrane_worldvolume_deformation_package_via_assumption
+def dbrane_worldvolume_deformation_package_via_source_claim
     (data : DbraneWorldvolumeDeformationData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneBoundaryMarginalDeformations
@@ -159,7 +159,7 @@ def DbraneChanPatonPackage (data : DbraneChanPatonData) : Prop :=
   data.coincidentLimitEnhancesGaugeGroupToUStackSize
 
 /-- Source-claim discharge for Chan-Paton/gauge-enhancement package from Section 12.1.3. -/
-def dbrane_chan_paton_package_via_assumption
+def dbrane_chan_paton_package_via_source_claim
     (data : DbraneChanPatonData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneChanPatonGaugeEnhancement
@@ -188,7 +188,7 @@ def TypeIIBpsDbraneBoundaryPackage
   data.preservesHalfSpacetimeSupercharges
 
 /-- Source-claim discharge for type-II BPS D-brane boundary/supersymmetry package from Section 12.2. -/
-def type_ii_bps_dbrane_boundary_package_via_assumption
+def type_ii_bps_dbrane_boundary_package_via_source_claim
     (data : TypeIIBpsDbraneBoundaryData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneTypeIIBpsBoundarySupersymmetry
@@ -222,7 +222,7 @@ def OpenSuperstringDbraneSpectrumPackage
   data.brstAndSiegelConstraints
 
 /-- Source-claim discharge for open-superstring D-brane spectrum package from Section 12.2.1. -/
-def open_superstring_dbrane_spectrum_package_via_assumption
+def open_superstring_dbrane_spectrum_package_via_source_claim
     (data : OpenSuperstringDbraneSpectrumData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneOpenSuperstringSpectrum
@@ -251,7 +251,7 @@ def BpsDbraneBoundaryStateRrPackage
   data.cylinderModularCrossingRelationsSatisfied
 
 /-- Source-claim discharge for BPS boundary-state/RR-charge package from Section 12.2.2. -/
-def bps_dbrane_boundary_state_rr_package_via_assumption
+def bps_dbrane_boundary_state_rr_package_via_source_claim
     (data : BpsDbraneBoundaryStateRrData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneBpsBoundaryStateRrCharge
@@ -280,7 +280,7 @@ def NonBpsDbraneConstructionPackage
   data.openStringTachyonSignalsClassicalInstability
 
 /-- Source-claim discharge for non-BPS D-brane construction package from Section 12.3. -/
-def non_bps_dbrane_construction_package_via_assumption
+def non_bps_dbrane_construction_package_via_source_claim
     (data : NonBpsDbraneConstructionData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneNonBpsConstruction
@@ -310,7 +310,7 @@ def IntersectingDbraneNdPackage (data : IntersectingDbraneNdData) : Prop :=
   data.ndCongruentTwoModFourBreaksSupersymmetry
 
 /-- Source-claim discharge for intersecting D-brane ND-spectrum package from Section 12.4.1. -/
-def intersecting_dbrane_nd_package_via_assumption
+def intersecting_dbrane_nd_package_via_source_claim
     (data : IntersectingDbraneNdData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneIntersectingNdSpectrum
@@ -346,7 +346,7 @@ def DbranesAtAnglesPackage (data : DbranesAtAnglesData) : Prop :=
   data.equalAnglesImpliesQuarterBps
 
 /-- Source-claim discharge for D-branes-at-angles package from Section 12.4.2. -/
-def dbranes_at_angles_package_via_assumption
+def dbranes_at_angles_package_via_source_claim
     (data : DbranesAtAnglesData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneAtAnglesStabilityBpsCondition

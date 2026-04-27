@@ -697,8 +697,11 @@ check_no_matches "Holography helpers do not advertise assumption discharges" '_v
 check_has_matches "Perturbative scattering packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/PerturbativeScattering.lean
 check_no_matches "Perturbative scattering helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/PerturbativeScattering.lean
 check_has_matches "Bosonic D-brane dynamics packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
+check_no_matches "Bosonic D-brane dynamics helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
 check_has_matches "Type-II D-brane dynamics packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
+check_no_matches "Type-II D-brane dynamics helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
 check_has_matches "D-brane packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DBranes.lean
+check_no_matches "D-brane helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/DBranes.lean
 check_has_matches "Matrix theory packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/MatrixTheory.lean
 check_has_matches "M-theory holography packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/MTheoryHolography.lean
 check_has_matches "Heterotic string packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/HeteroticStringTheory.lean

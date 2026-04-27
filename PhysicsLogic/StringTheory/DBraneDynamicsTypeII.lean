@@ -38,7 +38,7 @@ def OpenClosedTypeIIPerturbationPackage
   data.actionFunctionalInterfaceAllowsComplexValues
 
 /-- Source-claim discharge for Section 14.1 open+closed type-II perturbation package. -/
-def open_closed_typeII_perturbation_package_via_assumption
+def open_closed_typeII_perturbation_package_via_source_claim
     (data : OpenClosedTypeIIPerturbationData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIIOpenClosedPerturbation
@@ -75,7 +75,7 @@ def DiscOpenGaugeAmplitudePackage
   data.noOrderAlphaPrimeFcubeCorrection
 
 /-- Source-claim discharge for Section 14.2 disc open-gauge amplitude package. -/
-def disc_open_gauge_amplitude_package_via_assumption
+def disc_open_gauge_amplitude_package_via_source_claim
     (data : DiscOpenGaugeAmplitudeData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIIDiscOpenGaugeAmplitudes
@@ -102,7 +102,7 @@ def DiscOpenClosedRrCouplingPackage
   data.couplingNormalizationMatchesBoundaryStateDictionary
 
 /-- Source-claim discharge for Section 14.3 disc open+closed RR-coupling package. -/
-def disc_open_closed_rr_coupling_package_via_assumption
+def disc_open_closed_rr_coupling_package_via_source_claim
     (data : DiscOpenClosedRrCouplingData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIIDiscOpenClosedRrCouplings
@@ -132,7 +132,7 @@ def CylinderTypeIICancellationPackage
   data.largeDistanceMasslessExchangeExtraction
 
 /-- Source-claim discharge for Section 14.4 cylinder NSNS/RR cancellation package. -/
-def cylinder_typeII_cancellation_package_via_assumption
+def cylinder_typeII_cancellation_package_via_source_claim
     (data : CylinderTypeIICancellationData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIICylinderNsnsRrCancellation
@@ -167,7 +167,7 @@ def BpsKappaSymmetricActionPackage
   data.t8f4MatchingFixesTension
 
 /-- Source-claim discharge for Section 14.5.1 kappa-symmetric BPS action package. -/
-def bps_kappa_symmetric_action_package_via_assumption
+def bps_kappa_symmetric_action_package_via_source_claim
     (data : BpsKappaSymmetricActionData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIIBpsKappaSymmetricAction
@@ -193,7 +193,7 @@ def BpsBackgroundCouplingPackage (data : BpsBackgroundCouplingData) : Prop :=
   data.rrCouplingsMatchDiscOpenClosedAmplitudes
 
 /-- Source-claim discharge for Section 14.5.2 background-coupling package. -/
-def bps_background_coupling_package_via_assumption
+def bps_background_coupling_package_via_source_claim
     (data : BpsBackgroundCouplingData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIIBpsBackgroundCouplings
@@ -223,7 +223,7 @@ def RrChargeDiracQuantizationPackage
   data.typeIIAAndTypeIIBPhysicalCouplingDictionaries
 
 /-- Source-claim discharge for Section 14.5.3 RR-charge quantization package. -/
-def rr_charge_dirac_quantization_package_via_assumption
+def rr_charge_dirac_quantization_package_via_source_claim
     (data : RrChargeDiracQuantizationData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIIRrChargeDiracQuantization
@@ -247,7 +247,7 @@ def WrappedBraneSupersymmetryPackage
   data.zeroWorldvolumeFluxLimitRecovered
 
 /-- Source-claim discharge for Section 14.6 wrapped-brane supersymmetry criterion package. -/
-def wrapped_brane_supersymmetry_package_via_assumption
+def wrapped_brane_supersymmetry_package_via_source_claim
     (data : WrappedBraneSupersymmetryData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIIWrappedBraneSupersymmetry
@@ -271,7 +271,7 @@ def D2HolomorphicCurveBpsPackage (data : D2HolomorphicCurveBpsData) : Prop :=
   data.halfBpsFractionInCalabiYauCompactification
 
 /-- Source-claim discharge for Section 14.6.1 D2 holomorphic-curve BPS package. -/
-def d2_holomorphic_curve_bps_package_via_assumption
+def d2_holomorphic_curve_bps_package_via_source_claim
     (data : D2HolomorphicCurveBpsData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIID2HolomorphicCurveBps
@@ -297,7 +297,7 @@ def D3SpecialLagrangianBpsPackage
   data.halfBpsFractionInCalabiYauCompactification
 
 /-- Source-claim discharge for Section 14.6.2 D3 special-Lagrangian BPS package. -/
-def d3_special_lagrangian_bps_package_via_assumption
+def d3_special_lagrangian_bps_package_via_source_claim
     (data : D3SpecialLagrangianBpsData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIID3SpecialLagrangianBps
@@ -323,7 +323,7 @@ def WorldvolumeFluxBionPackage (data : WorldvolumeFluxBionData) : Prop :=
   data.d1WithConstantElectricFieldInterpretedAsF1D1BoundState
 
 /-- Source-claim discharge for Section 14.6.3 worldvolume-flux/BIon package. -/
-def worldvolume_flux_bion_package_via_assumption
+def worldvolume_flux_bion_package_via_source_claim
     (data : WorldvolumeFluxBionData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIIWorldvolumeFluxBion
@@ -353,7 +353,7 @@ def StackedDbraneNonAbelianPackage
   data.stretchedStringMassFromEigenvalueSeparation
 
 /-- Source-claim discharge for Section 14.7 stacked D-brane non-Abelian package. -/
-def stacked_dbrane_non_abelian_package_via_assumption
+def stacked_dbrane_non_abelian_package_via_source_claim
     (data : StackedDbraneNonAbelianData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIINonAbelianStackedEffectiveTheory
@@ -387,7 +387,7 @@ def D0ScatteringBfssPackage (data : D0ScatteringBfssData) : Prop :=
   data.thresholdBoundStateAndWittenIndexOneStatement
 
 /-- Source-claim discharge for Section 14.8 D0-scattering/BFSS package. -/
-def d0_scattering_bfss_package_via_assumption
+def d0_scattering_bfss_package_via_source_claim
     (data : D0ScatteringBfssData)
     (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIID0ScatteringBfssMatrixQM
