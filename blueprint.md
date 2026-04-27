@@ -178,6 +178,10 @@ These recent improvements should not be undone:
   two-qubit density-matrix substrate, compute both partial traces of the Bell
   `Φ+` density matrix to `I/2`, prove the reduced traces are one, and derive
   the diagonal qubit von Neumann entropy value `log 2` by finite sums.
+- `QuantumInformation.Correlations` now has finite qubit-kernel correlation
+  computations: computational-basis projector kernels, Hilbert-Schmidt overlap,
+  pure-kernel fidelity, diagonal trace distance, and theorems deriving
+  orthogonal projector fidelity `0` and trace distance `1`.
 - `QuantumInformation.InformationTheorems` keeps the reusable
   `PageEntropySnapshot` comparison interface.  Concrete half-evaporated
   snapshot theorem wrappers are not a benchmark derivation and have been

@@ -323,6 +323,16 @@ example :
       (partialTraceSecondMatrix bellPhiPlusKernel) = Real.log 2 :=
   bellPhiPlus_partialTraceSecond_entropy_eq_log_two
 
+example :
+    qubitKernelPureFidelity
+      (computationalProjectorKernel 0) (computationalProjectorKernel 1) = 0 :=
+  computationalProjectorKernel_zero_one_fidelity
+
+example :
+    diagonalQubitKernelTraceDistance
+      (computationalProjectorKernel 0) (computationalProjectorKernel 1) = 1 :=
+  computationalProjectorKernel_zero_one_traceDistance
+
 def mathSupportToken : MathSupportAssumption "test.math_support" ((1 : Nat) = 1) :=
   ⟨rfl⟩
 

@@ -519,6 +519,17 @@ check_has_matches "QuantumInformation computes Bell partial trace over second qu
 check_has_matches "QuantumInformation computes Bell reduced-state entropy" \
   'theorem\s+bellPhiPlus_partialTraceSecond_entropy_eq_log_two\b' \
   PhysicsLogic/QuantumInformation/Entropy.lean
+check_has_matches "QuantumInformation has computational projector kernels" \
+  'def\s+computationalProjectorKernel\b' PhysicsLogic/QuantumInformation/Correlations.lean
+check_has_matches "QuantumInformation computes projector-kernel overlap" \
+  'theorem\s+computationalProjectorKernel_overlap_eq_ite\b' \
+  PhysicsLogic/QuantumInformation/Correlations.lean
+check_has_matches "QuantumInformation computes orthogonal projector fidelity" \
+  'theorem\s+computationalProjectorKernel_zero_one_fidelity\b' \
+  PhysicsLogic/QuantumInformation/Correlations.lean
+check_has_matches "QuantumInformation computes orthogonal projector trace distance" \
+  'theorem\s+computationalProjectorKernel_zero_one_traceDistance\b' \
+  PhysicsLogic/QuantumInformation/Correlations.lean
 check_has_matches "QuantumInformation derives qubit no-cloning cross terms" \
   'theorem\s+qubitTensor_standardBasis_superposition_cross_terms\b' \
   PhysicsLogic/QuantumInformation/InformationTheorems.lean

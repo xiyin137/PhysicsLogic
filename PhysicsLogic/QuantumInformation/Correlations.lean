@@ -1,5 +1,6 @@
 import PhysicsLogic.Quantum
 import PhysicsLogic.QuantumInformation.Entropy
+import Mathlib.Tactic
 
 namespace PhysicsLogic.QuantumInformation
 
@@ -53,6 +54,62 @@ structure BipartiteCorrelations {H1 H2 : Type _}
   /-- Discord bounded by mutual information -/
   discord_bound : ∀ (rho : DensityOperator T.carrier),
     quantumDiscord rho ≤ mutualInformation rho
+
+/-- Rank-one computational-basis kernel `|i⟩⟨i|` for the finite qubit matrix
+substrate. -/
+noncomputable def computationalProjectorKernel (i : Fin 2) : QubitMatrixKernel :=
+  fun a a' => if a = i ∧ a' = i then 1 else 0
+
+/-- Hilbert-Schmidt overlap of two finite qubit kernels.  For pure projector
+kernels this is the squared transition amplitude. -/
+noncomputable def qubitKernelHilbertSchmidtOverlap
+    (ρ σ : QubitMatrixKernel) : ℂ :=
+  ∑ a : Fin 2, ∑ a' : Fin 2, star (ρ a a') * σ a a'
+
+/-- Fidelity-like finite pure-kernel overlap, written as the squared complex
+modulus of the Hilbert-Schmidt overlap. -/
+noncomputable def qubitKernelPureFidelity
+    (ρ σ : QubitMatrixKernel) : ℝ :=
+  (qubitKernelHilbertSchmidtOverlap ρ σ).re ^ 2 +
+    (qubitKernelHilbertSchmidtOverlap ρ σ).im ^ 2
+
+/-- Trace distance specialized to diagonal qubit kernels, i.e. the total
+variation distance of the two displayed diagonal probability vectors. -/
+noncomputable def diagonalQubitKernelTraceDistance
+    (ρ σ : QubitMatrixKernel) : ℝ :=
+  (1 / 2) * (|((ρ 0 0 - σ 0 0).re)| + |((ρ 1 1 - σ 1 1).re)|)
+
+/-- Computational-basis projector kernels have Kronecker-delta
+Hilbert-Schmidt overlap. -/
+theorem computationalProjectorKernel_overlap_eq_ite (i j : Fin 2) :
+    qubitKernelHilbertSchmidtOverlap
+      (computationalProjectorKernel i) (computationalProjectorKernel j) =
+      if i = j then 1 else 0 := by
+  fin_cases i
+  · fin_cases j
+    · simp [qubitKernelHilbertSchmidtOverlap, computationalProjectorKernel]
+    · simp [qubitKernelHilbertSchmidtOverlap, computationalProjectorKernel]
+  · fin_cases j
+    · simp [qubitKernelHilbertSchmidtOverlap, computationalProjectorKernel]
+    · simp [qubitKernelHilbertSchmidtOverlap, computationalProjectorKernel]
+
+/-- Orthogonal computational-basis projector kernels have zero pure-kernel
+fidelity. -/
+theorem computationalProjectorKernel_zero_one_fidelity :
+    qubitKernelPureFidelity
+      (computationalProjectorKernel 0) (computationalProjectorKernel 1) = 0 := by
+  unfold qubitKernelPureFidelity
+  rw [computationalProjectorKernel_overlap_eq_ite]
+  simp
+
+/-- Orthogonal computational-basis projector kernels have diagonal trace
+distance one. -/
+theorem computationalProjectorKernel_zero_one_traceDistance :
+    diagonalQubitKernelTraceDistance
+      (computationalProjectorKernel 0) (computationalProjectorKernel 1) = 1 := by
+  unfold diagonalQubitKernelTraceDistance computationalProjectorKernel
+  simp
+  norm_num
 
 /-- Structure for tripartite correlation theory -/
 structure TripartiteCorrelations {HA HB HC : Type _}
