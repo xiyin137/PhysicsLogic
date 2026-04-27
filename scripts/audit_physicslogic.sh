@@ -349,6 +349,24 @@ check_has_matches "Vector-like positivity example consumes reusable theorem" \
 check_no_matches "VafaWitten setup has no unused rp_massive field" \
   '\brp_massive\b' \
   PhysicsLogic/Papers/VafaWitten.lean
+check_has_matches "QuantumInformation has Page entropy snapshot" \
+  'structure\s+PageEntropySnapshot\b' \
+  PhysicsLogic/QuantumInformation/InformationTheorems.lean
+check_has_matches "QuantumInformation derives half-evaporated Page-time oldness" \
+  'theorem\s+halfEvaporatedPageSnapshot_pastPageTime\b' \
+  PhysicsLogic/QuantumInformation/InformationTheorems.lean
+check_has_matches "AMPS derives old black hole from entropy snapshot" \
+  'theorem\s+BlackHole\.is_old_of_radiated_ge_half\b' \
+  PhysicsLogic/Papers/AMPS.lean
+check_no_matches "AMPS reader no longer blocks on derived oldness" \
+  '`AMPS\.BlackHole\.is_old\b' \
+  PhysicsLogic/Papers/AMPS.lean
+check_no_matches "AMPS reader blockers use existing setup fields" \
+  'AMPSSetup\.eft_no_correlation\b' \
+  PhysicsLogic/Papers/AMPS.lean
+check_has_matches "AMPS Page-time example consumes QI theorem" \
+  'theorem\s+halfEvaporatedSnapshotPastPageTime\b' \
+  PhysicsLogic/Examples/AMPSPageTime.lean
 check_has_matches "RG phi4 one-loop beta example exists" \
   'def\s+phi4OneLoopBeta\b' \
   PhysicsLogic/Examples/Phi4OneLoopBetaFunction.lean

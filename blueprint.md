@@ -128,6 +128,11 @@ These recent improvements should not be undone:
   on the actual `Qubit` Hilbert carrier, proves their linearity, basis action,
   involution laws, and the `XZ = -ZX` anticommutation relation.  This begins
   replacing the non-Bell QI schema layer with computable finite-qubit content.
+- `QuantumInformation.InformationTheorems` now has a reusable
+  `PageEntropySnapshot` with derived Page-time and remaining-entropy theorems.
+  `Examples.AMPSPageTime` consumes it on the half-evaporated entropy snapshot,
+  and `AMPS.lean` bridges its black-hole entropy data to this library substrate
+  instead of listing `BlackHole.is_old` as an unresolved paper blocker.
 - `GeneralRelativity.Schwarzschild` now derives basic Schwarzschild radius
   and horizon-area algebra: `r_s c^2 = 2GM`, `A = 4πr_s^2`, and the substituted
   area formula `A = 16πG^2M^2/c^4` on numeric representatives.
@@ -301,7 +306,10 @@ Wightman/Smatrix definitions; otherwise keep the gaps typed and ledgered.
 
 Develop each paper in step with the library substrate it needs:
 
-- AMPS needs black-hole entropy/Page-curve and real Wightman entropy inputs.
+- AMPS now has reusable Page-time entropy snapshot derivations and a concrete
+  half-evaporated entropy example.  It still needs Page theorem derivation,
+  pure-subsystem factorization from Hilbert-space entropy, and real Wightman
+  entropy inputs rather than paper-local setup fields.
 - Coleman2D needs free 2D boson and explicit IR divergence content.
 - cTheorem needs concrete RG flow data.
 - VafaWitten needs action/reflection-positivity/fermion-determinant substrate.

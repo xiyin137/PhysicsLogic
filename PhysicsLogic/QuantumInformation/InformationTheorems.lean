@@ -1,6 +1,7 @@
 import PhysicsLogic.Quantum
 import PhysicsLogic.QuantumInformation.Entanglement
 import PhysicsLogic.Assumptions
+import Mathlib.Tactic
 
 namespace PhysicsLogic.QuantumInformation
 
@@ -63,6 +64,55 @@ structure BlackHoleInformation where
       completion, not merely by a crossing point. -/
   radiationEntropy_zero_after_evaporation :
     ∀ t, evaporationComplete t → radiationEntropy t = 0
+
+/-- Entropy snapshot for a black hole at a fixed retarded time.  It records
+only the Page-time entropy comparison data, not a full spacetime model. -/
+structure PageEntropySnapshot where
+  initialEntropy : EntropyMeasure
+  radiatedEntropy : EntropyMeasure
+  initialEntropy_nonneg : 0 ≤ initialEntropy
+  radiatedEntropy_nonneg : 0 ≤ radiatedEntropy
+  radiatedEntropy_le_initial : radiatedEntropy ≤ initialEntropy
+
+/-- The Page-time criterion: at least half the initial entropy has been
+radiated. -/
+def PageEntropySnapshot.pastPageTime (snapshot : PageEntropySnapshot) : Prop :=
+  2 * snapshot.radiatedEntropy ≥ snapshot.initialEntropy
+
+def PageEntropySnapshot.remainingEntropy (snapshot : PageEntropySnapshot) :
+    EntropyMeasure :=
+  snapshot.initialEntropy - snapshot.radiatedEntropy
+
+theorem PageEntropySnapshot.pastPageTime_of_radiated_ge_half
+    (snapshot : PageEntropySnapshot)
+    (h_half : snapshot.radiatedEntropy ≥ snapshot.initialEntropy / 2) :
+    snapshot.pastPageTime := by
+  unfold PageEntropySnapshot.pastPageTime
+  linarith
+
+theorem PageEntropySnapshot.remainingEntropy_nonneg
+    (snapshot : PageEntropySnapshot) :
+    0 ≤ snapshot.remainingEntropy := by
+  unfold PageEntropySnapshot.remainingEntropy
+  linarith [snapshot.radiatedEntropy_le_initial]
+
+/-- Concrete Page-threshold entropy snapshot: a black hole with initial entropy
+`2` and radiated entropy `1` is exactly at Page time. -/
+def halfEvaporatedPageSnapshot : PageEntropySnapshot where
+  initialEntropy := 2
+  radiatedEntropy := 1
+  initialEntropy_nonneg := by norm_num
+  radiatedEntropy_nonneg := by norm_num
+  radiatedEntropy_le_initial := by norm_num
+
+theorem halfEvaporatedPageSnapshot_pastPageTime :
+    halfEvaporatedPageSnapshot.pastPageTime := by
+  norm_num [PageEntropySnapshot.pastPageTime, halfEvaporatedPageSnapshot]
+
+theorem halfEvaporatedPageSnapshot_remainingEntropy :
+    halfEvaporatedPageSnapshot.remainingEntropy = 1 := by
+  change (2 : ℝ) - 1 = 1
+  norm_num
 
 /-- Teleportation classical cost (2 classical bits for qubits) -/
 def teleportation_classical_cost : EntropyMeasure := 2

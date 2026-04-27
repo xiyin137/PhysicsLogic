@@ -1,3 +1,4 @@
+import PhysicsLogic.Examples.AMPSPageTime
 import PhysicsLogic.Examples.CanonicalInstanceAudit
 import PhysicsLogic.Examples.ClassicalHarmonicOscillator
 import PhysicsLogic.Examples.Free2DBosonCFT

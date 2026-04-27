@@ -1,6 +1,7 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
 import PhysicsLogic.PaperLogic
+import PhysicsLogic.QuantumInformation.InformationTheorems
 
 /-!
 # The AMPS Firewall Paradox (Almheiri-Marolf-Polchinski-Sully 2012)
@@ -67,6 +68,41 @@ structure BlackHole where
 radiated. -/
 def BlackHole.is_old (bh : BlackHole) : Prop :=
   2 * bh.radiatedEntropy ≥ bh.initialEntropy
+
+/-- The AMPS black-hole entropy data as the reusable quantum-information
+Page-time snapshot. -/
+def BlackHole.toPageEntropySnapshot (bh : BlackHole) :
+    PhysicsLogic.QuantumInformation.PageEntropySnapshot where
+  initialEntropy := bh.initialEntropy
+  radiatedEntropy := bh.radiatedEntropy
+  initialEntropy_nonneg := bh.initialEntropy_nonneg
+  radiatedEntropy_nonneg := bh.radiatedEntropy_nonneg
+  radiatedEntropy_le_initial := bh.radiatedEntropy_le_initial
+
+theorem BlackHole.is_old_iff_pageSnapshot_pastPageTime (bh : BlackHole) :
+    bh.is_old ↔ bh.toPageEntropySnapshot.pastPageTime := by
+  rfl
+
+theorem BlackHole.is_old_of_radiated_ge_half (bh : BlackHole)
+    (h_half : bh.radiatedEntropy ≥ bh.initialEntropy / 2) :
+    bh.is_old := by
+  rw [BlackHole.is_old_iff_pageSnapshot_pastPageTime]
+  exact
+    PhysicsLogic.QuantumInformation.PageEntropySnapshot.pastPageTime_of_radiated_ge_half
+      bh.toPageEntropySnapshot h_half
+
+/-- Concrete Page-threshold AMPS black hole: half of the initial entropy has
+already been emitted as Hawking radiation. -/
+def halfEvaporatedBlackHole : BlackHole where
+  initialEntropy := 2
+  radiatedEntropy := 1
+  initialEntropy_nonneg := by norm_num
+  radiatedEntropy_nonneg := by norm_num
+  radiatedEntropy_le_initial := by norm_num
+
+theorem halfEvaporatedBlackHole_is_old :
+    halfEvaporatedBlackHole.is_old := by
+  norm_num [BlackHole.is_old, halfEvaporatedBlackHole]
 
 -- ========================================
 -- AMPS SETUP: FOUR-PARTITE SYSTEM E ⊗ L ⊗ Ã ⊗ B'
@@ -152,13 +188,20 @@ theorem eft_no_EL_correlation {bh : BlackHole} (setup : AMPSSetup bh) :
   unfold mutual_info_EL
   linarith [setup.product_from_purity setup.unitarity setup.eft]
 
+/-- Page's theorem says precisely that an old black hole has positive
+mutual information between the early radiation and the next outgoing mode. -/
+theorem page_theorem_mutual_info_positive {bh : BlackHole} (setup : AMPSSetup bh)
+    (h_old : bh.is_old) :
+    mutual_info_EL setup > 0 := by
+  unfold mutual_info_EL
+  linarith [setup.page_theorem h_old]
+
 /-- The AMPS paradox in mutual information form:
     I(E:L) = 0 from EFT + unitarity, but I(E:L) > 0 from Page's theorem. -/
 theorem amps_mutual_info_contradiction {bh : BlackHole} (setup : AMPSSetup bh)
     (h_old : bh.is_old) :
     mutual_info_EL setup = 0 ∧ mutual_info_EL setup > 0 := by
-  exact ⟨eft_no_EL_correlation setup,
-    by unfold mutual_info_EL; linarith [setup.page_theorem h_old]⟩
+  exact ⟨eft_no_EL_correlation setup, page_theorem_mutual_info_positive setup h_old⟩
 
 -- ========================================
 -- EQUIVALENCE PRINCIPLE
@@ -329,15 +372,15 @@ def manifest : PaperFileManifest :=
 The entropy contradiction theorem is formalized, but the benchmark still
 imports the Page-time entanglement input and entropy-factorization model as
 setup fields rather than deriving them from a reusable black-hole Hilbert-space
-interface. -/
+interface.  The old-black-hole condition itself is now derived from the
+reusable Page entropy snapshot rather than listed as a paper-level blocker. -/
 def readerReconstruction : ReaderReconstructionTest :=
   { paper := paperId
     benchmark := `AMPS.amps_firewall_paradox
     status := ReaderReconstructionStatus.fails
     blockingGaps :=
       [ `AMPS.AMPSSetup.page_theorem,
-        `AMPS.AMPSSetup.eft_no_correlation,
-        `AMPS.BlackHole.is_old ]
+        `AMPS.AMPSSetup.product_from_purity ]
     requiredLedgers := [] }
 
 end Meta

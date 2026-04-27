@@ -43,6 +43,7 @@ open PhysicsLogic.QFT.AQFT
 open PhysicsLogic.GeneralRelativity
 open PhysicsLogic.Examples.Free2DBosonCFT
 open PhysicsLogic.Examples.IntegratedOneModeWightman
+open PhysicsLogic.Examples.AMPSPageTime
 open PhysicsLogic.Examples.ClassicalHarmonicOscillator
 open PhysicsLogic.Examples.MaxwellU1
 open PhysicsLogic.Examples.Phi4OneLoopBetaFunction
@@ -248,6 +249,18 @@ example (ψ : PhysicsLogic.Quantum.Qubit) :
         -PhysicsLogic.QuantumInformation.pauliZ
           (PhysicsLogic.QuantumInformation.pauliX ψ) :=
   PhysicsLogic.QuantumInformation.pauliX_pauliZ_anticommute ψ
+
+example :
+    PhysicsLogic.QuantumInformation.halfEvaporatedPageSnapshot.pastPageTime :=
+  halfEvaporatedSnapshotPastPageTime
+
+example :
+    PhysicsLogic.QuantumInformation.halfEvaporatedPageSnapshot.remainingEntropy = 1 :=
+  halfEvaporatedSnapshotRemainingEntropy
+
+example :
+    _root_.AMPS.halfEvaporatedBlackHole.is_old :=
+  _root_.AMPS.halfEvaporatedBlackHole_is_old
 
 def mathSupportToken : MathSupportAssumption "test.math_support" ((1 : Nat) = 1) :=
   ⟨rfl⟩
