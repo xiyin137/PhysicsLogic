@@ -36,6 +36,8 @@ def gauge_vector_like : FrameworkId := mkCanonicalFrameworkId .gaugeVectorLike
 def gauge_global_form : FrameworkId := mkCanonicalFrameworkId .gaugeGlobalForm
 def gauge_instanton_sectors : FrameworkId := mkCanonicalFrameworkId .gaugeInstantonSectors
 def gauge_theta_vacua : FrameworkId := mkCanonicalFrameworkId .gaugeThetaVacua
+def classical_u1_maxwell_affine : FrameworkId :=
+  mkCanonicalFrameworkId .classicalU1MaxwellAffine
 
 def quantum_finite_measurement : FrameworkId :=
   mkCanonicalFrameworkId .quantumFiniteMeasurement

@@ -1,4 +1,6 @@
 import PhysicsLogic.ClassicalFieldTheory.Electromagnetic
+import PhysicsLogic.PaperLogic.Catalog.Frameworks
+import PhysicsLogic.Philosophy.Framework
 
 /-!
 # Affine U(1) Maxwell Example
@@ -15,6 +17,7 @@ set_option autoImplicit false
 namespace PhysicsLogic.Examples.MaxwellU1
 
 open PhysicsLogic.ClassicalFieldTheory
+open PhysicsLogic.Philosophy
 
 private abbrev timeIndex : Fin 4 := ⟨0, by decide⟩
 private abbrev xIndex : Fin 4 := ⟨1, by decide⟩
@@ -60,5 +63,46 @@ theorem constantElectricX_fieldStrength_gaugeInvariant
         timeIndex xIndex = E := by
   rw [AffineEMPotential.fieldStrength_gaugeTransform]
   exact constantElectricX_fieldStrength_time_x E
+
+/-- The affine Maxwell theory object selected by the constant electric-field
+example. -/
+def constantElectricXTheory (E : ℝ) :
+    AffineEMPotential.AffineMaxwellTheory where
+  potential := constantElectricXPotential E
+
+/-- Philosophy-layer framework view for the affine U(1) Maxwell substrate. -/
+def affineMaxwellFrameworkView (E : ℝ) :
+    TheoryView where
+  id := PhysicsLogic.PaperLogic.Catalog.Frameworks.classical_u1_maxwell_affine
+  Theory := AffineEMPotential.AffineMaxwellTheory
+  theory := constantElectricXTheory E
+  validity := AffineEMPotential.AffineMaxwellTheory.Valid
+  validity_holds := AffineEMPotential.AffineMaxwellTheory.valid _
+
+/-- The constant electric-field potential is a concrete instance of the affine
+U(1) Maxwell framework view.  The admissibility predicate is not vacuous: it
+requires the source-free Maxwell and Bianchi equations for the concrete
+potential, and framework validity adds the derived gauge-invariance law. -/
+def constantElectricXFrameworkRealization (E : ℝ) :
+    FrameworkRealization (affineMaxwellFrameworkView E) AffineEMPotential where
+  concrete := constantElectricXPotential E
+  toTheory := fun A => { potential := A }
+  admissible := fun A =>
+    AffineEMPotential.sourceFreeMaxwell A ∧
+      AffineEMPotential.bianchiIdentity A
+  concrete_admissible :=
+    ⟨AffineEMPotential.sourceFreeMaxwell_of_affine _,
+      AffineEMPotential.bianchiIdentity_of_affine _⟩
+  selected_eq := rfl
+  validity_of_admissible := by
+    intro A hA
+    refine ⟨hA.1, hA.2, ?_⟩
+    intro lambda μ ν
+    exact AffineEMPotential.fieldStrength_gaugeTransform A lambda μ ν
+
+/-- Predicate-level instance evidence for the affine U(1) Maxwell framework. -/
+def constantElectricXIsFrameworkInstance (E : ℝ) :
+    IsFrameworkInstance (affineMaxwellFrameworkView E) AffineEMPotential :=
+  ⟨constantElectricXFrameworkRealization E⟩
 
 end PhysicsLogic.Examples.MaxwellU1

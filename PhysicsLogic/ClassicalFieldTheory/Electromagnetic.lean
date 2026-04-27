@@ -89,6 +89,32 @@ theorem bianchiIdentity_of_affine (A : AffineEMPotential) :
   intro μ ν ρ
   simp [fieldStrengthDerivative]
 
+/-- A finite affine U(1) Maxwell model is specified by an affine gauge
+potential.  Its source-free equation, Bianchi identity, and gauge invariance
+are derived from that coefficient data rather than stored as assumptions. -/
+structure AffineMaxwellTheory where
+  potential : AffineEMPotential
+
+namespace AffineMaxwellTheory
+
+/-- Validity predicate for the affine Maxwell framework view. -/
+def Valid (model : AffineMaxwellTheory) : Prop :=
+  sourceFreeMaxwell model.potential ∧
+    bianchiIdentity model.potential ∧
+      ∀ lambda μ ν,
+        fieldStrength (gaugeTransform model.potential lambda) μ ν =
+          fieldStrength model.potential μ ν
+
+/-- Every affine Maxwell model satisfies the finite source-free Maxwell
+equation, the homogeneous Bianchi identity, and U(1) gauge invariance. -/
+theorem valid (model : AffineMaxwellTheory) : Valid model := by
+  refine ⟨sourceFreeMaxwell_of_affine model.potential,
+    bianchiIdentity_of_affine model.potential, ?_⟩
+  intro lambda μ ν
+  exact fieldStrength_gaugeTransform model.potential lambda μ ν
+
+end AffineMaxwellTheory
+
 end AffineEMPotential
 
 /-- Structure for electromagnetic field theory -/

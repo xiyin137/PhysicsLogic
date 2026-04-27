@@ -173,6 +173,12 @@ These recent improvements should not be undone:
   transformation by a quadratic phase, derived gauge invariance, Bianchi, and
   source-free constant-field Maxwell equations.  `Examples.MaxwellU1` computes
   a constant electric field from `A_0=-Ex` and consumes those theorems.
+- `Philosophy.Framework` now exposes `FrameworkRealization` and the
+  `IsFrameworkInstance` predicate.  `Examples.MaxwellU1` is the first concrete
+  client: the constant-electric-field affine potential interprets into the
+  affine U(1) Maxwell framework with source-free Maxwell and Bianchi equations
+  as non-vacuous admissibility conditions, while framework validity also
+  derives gauge invariance.
 - `QFT.GaugeTheory.VectorLike` keeps the positive Euclidean weight substrate and
   the explicit trivial complex-line fermion-pair instance.  The finite
   reflection-pair cancellation wrappers and `Examples.VectorLikePositivity` have

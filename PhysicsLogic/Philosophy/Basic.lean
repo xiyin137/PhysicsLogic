@@ -111,6 +111,7 @@ inductive CanonicalFrameworkId where
   | gaugeGlobalForm
   | gaugeInstantonSectors
   | gaugeThetaVacua
+  | classicalU1MaxwellAffine
   | quantumFiniteMeasurement
   | quantumStateRay
   | quantumMeasurementScheme
@@ -143,6 +144,7 @@ def CanonicalFrameworkId.value : CanonicalFrameworkId -> String
   | .gaugeGlobalForm => "framework.gauge.global_form"
   | .gaugeInstantonSectors => "framework.gauge.instanton_sectors"
   | .gaugeThetaVacua => "framework.gauge.theta_vacua"
+  | .classicalU1MaxwellAffine => "framework.classical_field.u1_maxwell.affine"
   | .quantumFiniteMeasurement => "framework.quantum.finite_measurement"
   | .quantumStateRay => "framework.quantum.state_ray"
   | .quantumMeasurementScheme => "framework.quantum.measurement_scheme"

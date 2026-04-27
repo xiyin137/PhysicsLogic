@@ -1253,6 +1253,21 @@ example (E : ℝ) :
     AffineEMPotential.sourceFreeMaxwell (constantElectricXPotential E) :=
   AffineEMPotential.sourceFreeMaxwell_of_affine _
 
+example (E : ℝ) :
+    PhysicsLogic.Philosophy.IsFrameworkInstance
+      (affineMaxwellFrameworkView E) AffineEMPotential :=
+  constantElectricXIsFrameworkInstance E
+
+example (E : ℝ) :
+    (affineMaxwellFrameworkView E).id =
+      PhysicsLogic.PaperLogic.Catalog.Frameworks.classical_u1_maxwell_affine :=
+  rfl
+
+example (E : ℝ) :
+    (affineMaxwellFrameworkView E).validity (constantElectricXTheory E) :=
+  PhysicsLogic.Philosophy.IsFrameworkInstance.validity_holds
+    (constantElectricXIsFrameworkInstance E)
+
 example (M : ℝ) :
     ∃ r : ℝ, 0 < r ∧ masslessFreeBosonLogFluctuation r > M :=
   masslessFreeBosonLogFluctuation_unbounded M

@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 namespace PhysicsLogic.Philosophy
 
-universe u
+universe u v
 
 inductive TechnicalConceptKind where
   | stateSpace
@@ -79,6 +79,51 @@ structure TheoryView where
   validity : Theory -> Prop
   validity_holds : validity theory
   notes : String := ""
+
+/-- A concrete object realizes a framework view when it has an interpretation
+as the selected theory object and admissibility of the concrete object implies
+the framework validity predicate after interpretation.
+
+The relation is intentionally evidence-bearing rather than a label: downstream
+examples must supply the concrete object, the interpretation map, and the proof
+that admissible concrete data lands inside the framework's validity domain. -/
+structure FrameworkRealization
+    (view : TheoryView.{u}) (Concrete : Type v) where
+  concrete : Concrete
+  toTheory : Concrete -> view.Theory
+  admissible : Concrete -> Prop
+  concrete_admissible : admissible concrete
+  selected_eq : toTheory concrete = view.theory
+  validity_of_admissible :
+    ∀ object, admissible object -> view.validity (toTheory object)
+
+/-- Predicate form of a load-bearing framework instance. -/
+def IsFrameworkInstance
+    (view : TheoryView.{u}) (Concrete : Type v) : Prop :=
+  Nonempty (FrameworkRealization view Concrete)
+
+namespace FrameworkRealization
+
+theorem selected_validity
+    {view : TheoryView.{u}} {Concrete : Type v}
+    (realization : FrameworkRealization view Concrete) :
+    view.validity view.theory := by
+  rw [← realization.selected_eq]
+  exact realization.validity_of_admissible realization.concrete
+    realization.concrete_admissible
+
+end FrameworkRealization
+
+namespace IsFrameworkInstance
+
+theorem validity_holds
+    {view : TheoryView.{u}} {Concrete : Type v}
+    (hinstance : IsFrameworkInstance view Concrete) :
+    view.validity view.theory := by
+  rcases hinstance with ⟨realization⟩
+  exact realization.selected_validity
+
+end IsFrameworkInstance
 
 /-- Typeclass for framework objects that carry a canonical theory-level view.
 

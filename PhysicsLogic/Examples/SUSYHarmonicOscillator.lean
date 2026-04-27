@@ -102,11 +102,11 @@ inductive CutoffBosonicSector {cutoff : ℕ} :
   | positive (level : Fin cutoff) :
       CutoffBosonicSector (CutoffOscillatorState.positiveBoson level)
 
-/-- Fermionic sector of the finite cutoff oscillator. -/
-inductive CutoffFermionicSector {cutoff : ℕ} :
-    CutoffOscillatorState cutoff -> Prop where
-  | positive (level : Fin cutoff) :
-      CutoffFermionicSector (CutoffOscillatorState.positiveFermion level)
+/-- Fermionic sector of the finite cutoff oscillator: precisely the positive
+fermionic levels below the cutoff. -/
+def CutoffFermionicSector {cutoff : ℕ}
+    (state : CutoffOscillatorState cutoff) : Prop :=
+  ∃ level : Fin cutoff, state = CutoffOscillatorState.positiveFermion level
 
 /-- The finite cutoff oscillator has exactly one zero-energy state, the
 unpaired bosonic vacuum. -/

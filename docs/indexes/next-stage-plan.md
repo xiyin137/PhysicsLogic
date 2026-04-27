@@ -61,12 +61,12 @@ rather than more metadata.
 | 13 | AQFT old projection cleanup | Closed | Keep scan gate |
 | 14 | Semantic audit of `notes : String` | Open | Stage 5 migration sprint |
 | 15 | `Dimful` to `Quantity dimension` | Open | Stage 5 units sprint |
-| 16 | Typed `IsFrameworkInstance` relation | Open | Add with canonical instances |
+| 16 | Typed `IsFrameworkInstance` relation | Closed in Lean for first client | Keep applying `FrameworkRealization` to canonical instances; first client is affine U(1) Maxwell |
 | 17 | Typed `IsLimitOf` relation | Open | Add with concrete KG/AQFT/EFT limits |
 | 18 | Black-hole first law variational identity | Closed in Lean | Keep regression tests |
 | 19 | Liouville theorem should not be a structure field | Closed in Lean | Keep regression tests |
 | 20 | Generalize canonical-instance audit witnesses | Initial record landed | Apply `CanonicalInstanceAudit` to each new partial/canonical example |
-| 21 | Standardize `Catalog.Frameworks` namespace usage | Open | Stage 1 doc and cleanup |
+| 21 | Standardize `Catalog.Frameworks` namespace usage | Closed in docs and first client | Paper manifests may use catalog shorthand; core/domain files use philosophy/domain IDs directly |
 | 22 | Goldstone conclusion as imported conclusion | Closed in Lean | Keep regression tests |
 | 23 | Audit other wrapper-over-scalar structures | Partial | Include in downstream lambda-zero audit |
 | 24 | Definition-compatibility policy | Closed | Maintain |
@@ -224,15 +224,19 @@ Deliverables:
   - Maxwell action and field equations;
   - gauge-invariant observables;
   - a concrete framework/status view.
-- Add `IsFrameworkInstance` only after at least one new canonical instance uses
-  it.
-- Prefer the U(1) Maxwell example as the first `IsFrameworkInstance` user.
+- Extend the existing affine U(1) Maxwell `FrameworkRealization` toward the
+  full Maxwell action/observable layer before promoting it beyond partial
+  canonical validation.
+- Apply `IsFrameworkInstance` to additional canonical instances only when the
+  concrete object supplies an interpretation map and non-vacuous admissibility
+  predicate.
 
 Acceptance:
 
 - At least one additional row in `concrete-instance-program.md` moves from
   partial/pending to canonical validation.
-- New framework-instance relation is exercised by a real instance.
+- New framework-instance relation remains exercised by a real instance and is
+  not used as a label-only marker.
 
 ## Stage 5: Notes, Units, And Limits
 

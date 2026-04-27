@@ -317,6 +317,9 @@ check_has_matches "SUSY harmonic oscillator block trace limit theorem exists" \
 check_has_matches "SUSY harmonic oscillator cutoff has explicit state carrier" \
   'inductive\s+CutoffOscillatorState\b' \
   PhysicsLogic/Examples/SUSYHarmonicOscillator.lean
+check_no_matches "SUSY harmonic oscillator fermionic sector is not a single-constructor label enum" \
+  'inductive\s+CutoffFermionicSector\b' \
+  PhysicsLogic/Examples/SUSYHarmonicOscillator.lean
 check_has_matches "SUSY harmonic oscillator cutoff has unique zero-energy theorem" \
   'theorem\s+cutoffZeroEnergy_unique\b' \
   PhysicsLogic/Examples/SUSYHarmonicOscillator.lean
@@ -699,6 +702,24 @@ check_has_matches "Maxwell U1 example computes electric field strength" \
 check_has_matches "ClassicalFieldTheory derives affine source-free Maxwell equation" \
   'theorem\s+sourceFreeMaxwell_of_affine\b' \
   PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean
+check_has_matches "Philosophy exposes typed framework realization" \
+  'structure\s+FrameworkRealization\b' \
+  PhysicsLogic/Philosophy/Framework.lean
+check_has_matches "Philosophy exposes typed IsFrameworkInstance relation" \
+  'def\s+IsFrameworkInstance\b' \
+  PhysicsLogic/Philosophy/Framework.lean
+check_has_matches "ClassicalFieldTheory packages affine Maxwell validity from equations and gauge invariance" \
+  'structure\s+AffineMaxwellTheory\b' \
+  PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean
+check_has_matches "Affine Maxwell has canonical framework catalog id" \
+  'def\s+classical_u1_maxwell_affine\b' \
+  PhysicsLogic/PaperLogic/Catalog/Frameworks.lean
+check_has_matches "Maxwell U1 example realizes affine Maxwell framework" \
+  'def\s+constantElectricXFrameworkRealization\b' \
+  PhysicsLogic/Examples/MaxwellU1.lean
+check_has_matches "Maxwell U1 example exposes framework-instance evidence" \
+  'def\s+constantElectricXIsFrameworkInstance\b' \
+  PhysicsLogic/Examples/MaxwellU1.lean
 check_has_matches "Vector-like gauge theory has positive Euclidean weight theorem" \
   'theorem\s+PositiveEuclideanWeight\.totalWeight_pos\b' \
   PhysicsLogic/QFT/GaugeTheory/VectorLike.lean
