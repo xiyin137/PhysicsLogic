@@ -1236,6 +1236,10 @@ example (R : ℝ) (hR : R ≠ 0) (n m : ℤ) :
       momentum_winding_weight R n m :=
   tDuality_preserves_weights R hR n m
 
+example (M : ℝ) :
+    ∃ r : ℝ, 0 < r ∧ masslessFreeBosonLogFluctuation r > M :=
+  masslessFreeBosonLogFluctuation_unbounded M
+
 noncomputable example
     (pairing : PositiveEnergyPairingData twoModeFockGrading) :
     WittenIndexDefined

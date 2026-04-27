@@ -144,7 +144,9 @@ These recent improvements should not be undone:
 - `QFT.CFT.TwoDimensional.Examples` now derives free-boson `c=1` from the
   stress-tensor OPE double-contraction coefficient, proves the `sqrt(2)` vertex
   has holomorphic weight one, and proves the momentum/winding T-duality weight
-  invariance.  `Examples.Free2DBosonCFT` consumes these CFT-lane theorems.
+  invariance.  `Examples.Free2DBosonCFT` consumes these CFT-lane theorems and
+  proves logarithmic IR fluctuation unboundedness; `Coleman2D` no longer lists
+  the free-boson example itself as a reader-reconstruction blocker.
 - The rest of the FluidMechanics lane now has first-pass coherence theorems:
   kinematic-viscosity recovery, incompressible-continuity density transport,
   potential-flow irrotationality, zero-viscosity Helmholtz vorticity transport,

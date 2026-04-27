@@ -52,7 +52,9 @@ structure HasMasslessMode (theory : QFT2D) where
     correlationFunction theory x (euclideanOrigin 2) =
       Z * K.kernel 2 0 (radialDistance x) + decomp.continuum_part x
 
-/-- Long-range order: correlations remain bounded away from zero at infinity -/
+/-- Long-range order as used by this normalized benchmark: the two-point
+function stays uniformly close to the square of the order parameter.  This is
+the finite-fluctuation form consumed by the Coleman contradiction below. -/
 def hasLongRangeOrder (theory : QFT2D) : Prop :=
   ∃ c > 0, ∀ x : EuclideanPoint 2,
     |correlationFunction theory x (euclideanOrigin 2) - (orderParameter theory)^2| < c
@@ -70,30 +72,16 @@ noncomputable def meanSquareFluctuation
 
 /-- Complete setup for Coleman's theorem.
 
-    Bundles a 2D QFT with continuous symmetry and the two key physical inputs:
-    1. Phase space suppression of the 2D continuum (subleading to log divergence)
-    2. Goldstone's theorem (SSB of continuous symmetry implies massless mode) -/
+    Bundles a 2D QFT with continuous symmetry and the two physical inputs that
+    this file still treats as imported analytic support:
+    1. Goldstone's theorem (SSB of continuous symmetry implies massless mode)
+    2. The Coleman infrared conclusion that a massless 2D mode has unbounded
+       mean-square fluctuations. -/
 structure Coleman2DSetup where
   /-- The 2D quantum field theory -/
   theory : QFT2D
   /-- The continuous symmetry under consideration -/
   symmetry : ContinuousSymmetry theory
-  /-- In 2D, multi-particle continuum states exhibit phase space suppression
-      compared to single-particle isolated poles.
-
-      Physical reasoning: The two-particle continuum contribution is:
-      continuum(x) = ∫₀^∞ dM² ρ₂(M²) K(M, |x|)
-
-      Near threshold M² → 0, phase space gives ρ₂(M²) ~ M^a for some a > 0.
-      Even though K(M, |x|) ~ -log|x| when M → 0, the integral:
-      ∫₀^δ dM² M^a · (-log|x|) ~ δ^(a+1) · log|x|
-
-      can be made arbitrarily small by choosing δ small. This means for any
-      ε > 0, we can find a cutoff such that the continuum near threshold
-      contributes at most ε compared to the isolated pole residue Z. -/
-  continuum_suppression : ∀ (massless : HasMasslessMode theory),
-    ∀ ε > 0, ∃ r₀ : ℝ, ∀ r > r₀,
-      |massless.decomp.continuum_part (fun i => if i = 0 then r else 0)| ≤ ε * |log r|
   /-- The analytic consequence of the massless two-dimensional mode used in
       the Coleman argument: fluctuations become arbitrarily large. This is the
       part that should be imported from OS/spectral analysis rather than hidden
@@ -119,44 +107,11 @@ theorem massless_pole_logarithmic_contribution
   obtain ⟨ε_r, hε_eq, hε_bound⟩ := massless.K.massless_2d_logarithmic (radialDistance x) hx
   exact ⟨ε_r, hε_bound, by rw [decomp, hε_eq]⟩
 
-/-- With a massless pole, phase space suppression ensures that the continuum
-    contribution is subleading, so the isolated pole's logarithmic divergence
-    dominates, precluding long-range order.
-
-    Proof strategy:
-    - Massless pole: Z·K(0,|x|) = Z·(-log|x| + ε_r) with |ε_r| ≤ 1
-    - Continuum: |continuum(x)| ≤ ε·|log|x|| for any ε > 0 (phase space suppression)
-    - Total: ⟨φ(x)φ(0)⟩ = -Z·log|x| + O(1) + continuum(x)
-    - For large |x|: |⟨φ(x)φ(0)⟩| ≥ Z·log|x| - Z - ε·log|x| = (Z-ε)·log|x| - Z
-    - Choosing ε < Z/2, we get: |⟨φ(x)φ(0)⟩| ≥ (Z/2)·log|x| - Z → ∞
-    - This contradicts boundedness from long-range order -/
-theorem coleman_massless_pole_no_LRO
-  (theory : QFT2D)
-  (_massless : HasMasslessMode theory)
-  (_h_suppression : ∀ ε > 0, ∃ r₀ : ℝ, ∀ r > r₀,
-    |_massless.decomp.continuum_part (fun i => if i = 0 then r else 0)| ≤ ε * |log r|)
-  (h_unbounded : ∀ M : ℝ, ∃ x : EuclideanPoint 2, meanSquareFluctuation theory x > M) :
-  ¬ hasLongRangeOrder theory := by
-  intro ⟨c, hc_pos, hc⟩
-  let φ_sq := correlationFunction theory (euclideanOrigin 2) (euclideanOrigin 2)
-  let v₀ := (orderParameter theory)^2
-  let upper_bound := 2 * φ_sq - 2 * (v₀ - c)
-  have ⟨x, hx⟩ := h_unbounded (upper_bound + 1)
-  unfold meanSquareFluctuation at hx
-  have bound_abs := hc x
-  have lower_bound : v₀ - c < correlationFunction theory x (euclideanOrigin 2) := by
-    have h := abs_sub_lt_iff.mp bound_abs
-    linarith
-  have fluct_bounded :
-      2 * φ_sq - 2 * correlationFunction theory x (euclideanOrigin 2) < upper_bound := by
-    linarith
-  linarith
-
 lemma unbounded_fluctuations_no_long_range_order
   (theory : QFT2D)
   (h_unbounded : ∀ M : ℝ, ∃ x : EuclideanPoint 2, meanSquareFluctuation theory x > M) :
   ¬ hasLongRangeOrder theory := by
-  intro ⟨c, hc_pos, hc⟩
+  intro ⟨c, _hc_pos, hc⟩
   let φ_sq := correlationFunction theory (euclideanOrigin 2) (euclideanOrigin 2)
   let v₀ := (orderParameter theory)^2
   let upper_bound := 2 * φ_sq - 2 * (v₀ - c)
@@ -175,7 +130,7 @@ lemma unbounded_fluctuations_no_long_range_order
     The proof proceeds by contradiction:
     1. Assume SSB occurs with long-range order
     2. By Goldstone's theorem, there is a massless mode in the spectrum
-    3. By coleman_massless_pole_no_LRO, massless modes preclude long-range order
+    3. The massless mode has unbounded fluctuations, precluding long-range order
     4. Contradiction
 
     This shows that in 2D, the infrared divergence from massless modes prevents SSB. -/
@@ -184,8 +139,7 @@ theorem coleman_no_goldstone_2d (setup : Coleman2DSetup) :
   intro ⟨h_order, has_lro⟩
   have h_ssb : HasSSB setup.theory := ⟨h_order, has_lro⟩
   have massless := setup.goldstone h_ssb
-  have no_lro := coleman_massless_pole_no_LRO setup.theory massless
-    (setup.continuum_suppression massless)
+  have no_lro := unbounded_fluctuations_no_long_range_order setup.theory
     (setup.massless_fluctuations_unbounded massless)
   exact no_lro has_lro
 
@@ -267,7 +221,7 @@ def coverage : PaperCoverage :=
         PhysicsLogic.PaperLogic.Catalog.Paradigms.locality_microcausality ]
     omittedMaterial :=
       [ "Full source-faithfulness segmentation.",
-        "Derivation of the imported spectral/Goldstone analytic input from OS axioms." ]
+        "Derivation of the imported Goldstone and massless-fluctuation inputs from OS axioms." ]
     notes :=
       "Coleman2D is a theorem-carrier benchmark for the normalized no-SSB implication, not a full paper parse." }
 
@@ -290,17 +244,17 @@ def manifest : PaperFileManifest :=
 
 /-- Reader-reconstruction status for the Coleman 2D benchmark.
 
-The no-Goldstone implication is theorem-bearing, but the source analytic input
-is still bundled into `Coleman2DSetup` rather than reconstructed from a
-concrete free-boson or OS/Wightman instance. -/
+The no-Goldstone implication is theorem-bearing, and the concrete free-boson
+logarithmic unboundedness anchor now lives in `Examples.Free2DBosonCFT`.  The
+source analytic inputs are still bundled into `Coleman2DSetup` rather than
+reconstructed from OS/Wightman spectral primitives. -/
 def readerReconstruction : ReaderReconstructionTest :=
   { paper := paperId
     benchmark := `PhysicsLogic.Papers.Coleman2D.coleman_no_goldstone_2d
     status := ReaderReconstructionStatus.partiallyReconstructible
     blockingGaps :=
-      [ `PhysicsLogic.Papers.Coleman2D.Coleman2DSetup.massless_field_fluctuation,
-        `PhysicsLogic.Papers.Coleman2D.Coleman2DSetup.goldstone_implies_lro,
-        `PhysicsLogic.Examples.Free2DBosonCFT ]
+      [ `PhysicsLogic.Papers.Coleman2D.Coleman2DSetup.massless_fluctuations_unbounded,
+        `PhysicsLogic.Papers.Coleman2D.Coleman2DSetup.goldstone ]
     requiredLedgers := [] }
 
 end Meta

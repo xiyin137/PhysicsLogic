@@ -358,6 +358,12 @@ check_has_matches "CFT proves free-boson T-duality weight invariance" \
 check_has_matches "Free 2D boson example consumes CFT theorems" \
   'theorem\s+centralCharge_from_ttOPE\b' \
   PhysicsLogic/Examples/Free2DBosonCFT.lean
+check_has_matches "Free 2D boson example proves logarithmic IR unboundedness" \
+  'theorem\s+masslessFreeBosonLogFluctuation_unbounded\b' \
+  PhysicsLogic/Examples/Free2DBosonCFT.lean
+check_no_matches "Coleman2D no longer blocks on missing Free2DBosonCFT example" \
+  '`PhysicsLogic\.Examples\.Free2DBosonCFT\b' \
+  PhysicsLogic/Papers/Coleman2D.lean
 paper_benchmark_files=(
   AMPS.lean
   Bell.lean

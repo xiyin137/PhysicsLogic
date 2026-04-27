@@ -1,4 +1,5 @@
 import PhysicsLogic.QFT.CFT.TwoDimensional.Examples
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
 # Free Two-Dimensional Boson CFT
@@ -6,7 +7,8 @@ import PhysicsLogic.QFT.CFT.TwoDimensional.Examples
 This example consumes the theorem-bearing free-boson substrate in
 `QFT.CFT.TwoDimensional.Examples`.  The point is deliberately narrow:
 the central charge and vertex weights are computed from explicit algebraic
-coefficients rather than supplied as paper-level fields.
+coefficients, and the massless scalar's logarithmic infrared fluctuation is
+proved unbounded, rather than supplied as a paper-level field.
 -/
 
 set_option autoImplicit false
@@ -47,5 +49,24 @@ theorem tDuality_preserves_weights
     momentum_winding_weight (1 / R) m n =
       momentum_winding_weight R n m :=
   momentum_winding_weight_t_duality R hR n m
+
+/-- The normalized logarithmic infrared fluctuation for a two-dimensional
+massless scalar at radius `r`.  The coefficient is conventional; the theorem
+below is the Coleman-relevant fact that the logarithm is unbounded. -/
+noncomputable def masslessFreeBosonLogFluctuation (r : ℝ) : ℝ :=
+  2 * Real.log r
+
+theorem masslessFreeBosonLogFluctuation_at_exponential_scale (M : ℝ) :
+    masslessFreeBosonLogFluctuation (Real.exp ((M + 1) / 2)) = M + 1 := by
+  unfold masslessFreeBosonLogFluctuation
+  rw [Real.log_exp]
+  ring
+
+theorem masslessFreeBosonLogFluctuation_unbounded :
+    ∀ M : ℝ, ∃ r : ℝ, 0 < r ∧ masslessFreeBosonLogFluctuation r > M := by
+  intro M
+  refine ⟨Real.exp ((M + 1) / 2), Real.exp_pos _, ?_⟩
+  rw [masslessFreeBosonLogFluctuation_at_exponential_scale]
+  linarith
 
 end PhysicsLogic.Examples.Free2DBosonCFT
