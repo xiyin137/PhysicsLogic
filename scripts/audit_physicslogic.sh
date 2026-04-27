@@ -325,6 +325,18 @@ check_has_matches "GR defines Schwarzschild horizon area" \
 check_has_matches "GR derives Schwarzschild horizon area formula" \
   'theorem\s+schwarzschildHorizonArea_value\b' \
   PhysicsLogic/GeneralRelativity/Schwarzschild.lean
+check_has_matches "GR defines Schwarzschild photon sphere radius" \
+  'def\s+schwarzschildPhotonSphereRadius\b' \
+  PhysicsLogic/GeneralRelativity/Schwarzschild.lean
+check_has_matches "GR derives photon sphere to horizon-radius ratio" \
+  'theorem\s+schwarzschildPhotonSphereRadius_value_eq_three_halves_radius\b' \
+  PhysicsLogic/GeneralRelativity/Schwarzschild.lean
+check_has_matches "GR derives ISCO to photon-sphere ratio" \
+  'theorem\s+schwarzschildISCORadius_value_eq_two_photonSphereRadius\b' \
+  PhysicsLogic/GeneralRelativity/Schwarzschild.lean
+check_has_matches "Schwarzschild example consumes geodesic radius theorem" \
+  'theorem\s+iscoRadius_is_two_photonSphere\b' \
+  PhysicsLogic/Examples/SchwarzschildBlackHole.lean
 check_has_matches "ClassicalFieldTheory defines affine Maxwell potentials" \
   'structure\s+AffineEMPotential\b' \
   PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean

@@ -41,6 +41,81 @@ theorem schwarzschildHorizonArea_value
   simp [schwarzschildHorizonArea, schwarzschildRadius, OfNat.ofNat]
   ring_nf
 
+/-- Schwarzschild photon-sphere radius `r_ph = 3GM/c²`. -/
+noncomputable def schwarzschildPhotonSphereRadius
+    (consts : GRConstants) (M : MassScale) : LengthScale :=
+  3 * consts.G * M / consts.c^2
+
+/-- Schwarzschild innermost stable circular orbit radius
+`r_ISCO = 6GM/c²` for massive particles. -/
+noncomputable def schwarzschildISCORadius
+    (consts : GRConstants) (M : MassScale) : LengthScale :=
+  6 * consts.G * M / consts.c^2
+
+theorem schwarzschildPhotonSphereRadius_value_mul_c_sq
+    (consts : GRConstants) (M : MassScale) (hc : consts.c.value ≠ 0) :
+    (schwarzschildPhotonSphereRadius consts M).value *
+        consts.c.value ^ (2 : Nat) =
+      3 * consts.G.value * M.value := by
+  simp [schwarzschildPhotonSphereRadius, OfNat.ofNat]
+  field_simp [hc]
+
+theorem schwarzschildISCORadius_value_mul_c_sq
+    (consts : GRConstants) (M : MassScale) (hc : consts.c.value ≠ 0) :
+    (schwarzschildISCORadius consts M).value *
+        consts.c.value ^ (2 : Nat) =
+      6 * consts.G.value * M.value := by
+  simp [schwarzschildISCORadius, OfNat.ofNat]
+  field_simp [hc]
+
+theorem schwarzschildPhotonSphereRadius_value_eq_three_halves_radius
+    (consts : GRConstants) (M : MassScale) :
+    (schwarzschildPhotonSphereRadius consts M).value =
+      (3 / 2 : ℝ) * (schwarzschildRadius consts M).value := by
+  norm_num [schwarzschildPhotonSphereRadius, schwarzschildRadius]
+  have hc : consts.c.value ≠ 0 := by
+    intro h
+    have hc_pos_value : (0 : Units.Dimful).value < consts.c.value := consts.c_pos
+    simp at hc_pos_value
+    linarith
+  field_simp [hc]
+  have h3 : Units.Dimful.value (3 : Units.Dimful) = (3 : ℝ) := rfl
+  have h2 : Units.Dimful.value (2 : Units.Dimful) = (2 : ℝ) := rfl
+  simp only [h3, h2]
+  ring_nf
+
+theorem schwarzschildISCORadius_value_eq_three_radius
+    (consts : GRConstants) (M : MassScale) :
+    (schwarzschildISCORadius consts M).value =
+      3 * (schwarzschildRadius consts M).value := by
+  norm_num [schwarzschildISCORadius, schwarzschildRadius]
+  have hc : consts.c.value ≠ 0 := by
+    intro h
+    have hc_pos_value : (0 : Units.Dimful).value < consts.c.value := consts.c_pos
+    simp at hc_pos_value
+    linarith
+  field_simp [hc]
+  have h6 : Units.Dimful.value (6 : Units.Dimful) = (6 : ℝ) := rfl
+  have h2 : Units.Dimful.value (2 : Units.Dimful) = (2 : ℝ) := rfl
+  simp only [h6, h2]
+  ring_nf
+
+theorem schwarzschildISCORadius_value_eq_two_photonSphereRadius
+    (consts : GRConstants) (M : MassScale) :
+    (schwarzschildISCORadius consts M).value =
+      2 * (schwarzschildPhotonSphereRadius consts M).value := by
+  norm_num [schwarzschildISCORadius, schwarzschildPhotonSphereRadius]
+  have hc : consts.c.value ≠ 0 := by
+    intro h
+    have hc_pos_value : (0 : Units.Dimful).value < consts.c.value := consts.c_pos
+    simp at hc_pos_value
+    linarith
+  field_simp [hc]
+  have h6 : Units.Dimful.value (6 : Units.Dimful) = (6 : ℝ) := rfl
+  have h3 : Units.Dimful.value (3 : Units.Dimful) = (3 : ℝ) := rfl
+  simp only [h6, h3]
+  ring_nf
+
 /-- Schwarzschild metric in Schwarzschild coordinates (t,r,θ,φ):
 
     ds² = -(1-r_s/r)c²dt² + (1-r_s/r)⁻¹dr² + r²(dθ² + sin²θ dφ²)

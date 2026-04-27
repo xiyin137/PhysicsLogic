@@ -1743,6 +1743,24 @@ example {consts : GRConstants} {M : MassScale} {hM : M > 0}
   PhysicsLogic.Examples.SchwarzschildBlackHole.SchwarzschildTheory.toBlackHole_mass
     st asymp h_horizon_nonempty
 
+example (consts : GRConstants) (M : MassScale) :
+    (schwarzschildPhotonSphereRadius consts M).value =
+      (3 / 2 : ℝ) * (schwarzschildRadius consts M).value :=
+  PhysicsLogic.Examples.SchwarzschildBlackHole.photonSphereRadius_is_three_halves_horizon
+    consts M
+
+example (consts : GRConstants) (M : MassScale) :
+    (schwarzschildISCORadius consts M).value =
+      3 * (schwarzschildRadius consts M).value :=
+  PhysicsLogic.Examples.SchwarzschildBlackHole.iscoRadius_is_three_horizon
+    consts M
+
+example (consts : GRConstants) (M : MassScale) :
+    (schwarzschildISCORadius consts M).value =
+      2 * (schwarzschildPhotonSphereRadius consts M).value :=
+  PhysicsLogic.Examples.SchwarzschildBlackHole.iscoRadius_is_two_photonSphere
+    consts M
+
 example (R ΔP μ L : ℝ) :
     poiseuilleAxialVelocity R ΔP μ L R = 0 :=
   poiseuille_noSlip_at_wall R ΔP μ L

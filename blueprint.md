@@ -135,7 +135,9 @@ These recent improvements should not be undone:
   instead of listing `BlackHole.is_old` as an unresolved paper blocker.
 - `GeneralRelativity.Schwarzschild` now derives basic Schwarzschild radius
   and horizon-area algebra: `r_s c^2 = 2GM`, `A = 4πr_s^2`, and the substituted
-  area formula `A = 16πG^2M^2/c^4` on numeric representatives.
+  area formula `A = 16πG^2M^2/c^4` on numeric representatives.  It also
+  derives the photon-sphere radius `3GM/c^2`, the ISCO radius `6GM/c^2`, and
+  their ratios `r_ph = 3r_s/2`, `r_ISCO = 3r_s = 2r_ph`.
 - `ClassicalFieldTheory.Electromagnetic` now has a concrete affine U(1)
   Maxwell substrate: affine potentials, field strength `F=dA`, gauge
   transformation by a quadratic phase, derived gauge invariance, Bianchi, and
