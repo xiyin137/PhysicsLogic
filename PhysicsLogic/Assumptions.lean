@@ -1150,15 +1150,15 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
   else if entry.id = AssumptionId.lorentzGroupInvMulCancel then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.mustProve
-      replacementTarget := some `PhysicsLogic.Symmetries.lorentzGroup
+      replacementTarget := some `PhysicsLogic.Symmetries.lorentz_inv_mul_cancel
       rationale :=
-        "Group laws and inverse-cancellation are mathematics and should be proved from the concrete group construction or imported from Mathlib." }
+        "Lorentz inverse-cancellation is finite-dimensional matrix algebra derived from metric preservation." }
   else if entry.id = AssumptionId.poincareGroupInvMulCancel then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.mustProve
-      replacementTarget := some `PhysicsLogic.Symmetries.poincareGroup
+      replacementTarget := some `PhysicsLogic.Symmetries.poincare_inv_mul_cancel
       rationale :=
-        "Group laws and inverse-cancellation are mathematics and should be proved from the concrete group construction or imported from Mathlib." }
+        "Poincare inverse-cancellation follows from the derived Lorentz inverse and affine translation algebra." }
   else if entry.id = AssumptionId.lorentzBoostPreservesMetric then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
@@ -1174,9 +1174,9 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
   else if entry.id = AssumptionId.lorentzInversePreservesMetric then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.Symmetries.lorentzInverse
+      replacementTarget := some `PhysicsLogic.Symmetries.lorentzInverse_preserves_metric
       rationale :=
-        "Metric-preservation of explicit Lorentz transformations is linear algebra, not an irreducible physics postulate." }
+        "Metric-preservation of the η-adjoint inverse is derived from the Lorentz metric-preservation law and finite-matrix algebra." }
   else if entry.id = AssumptionId.conformalPreservesNull then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
@@ -1522,11 +1522,11 @@ def assumptionRegistry : List AssumptionEntry :=
   , ⟨AssumptionId.flrwMetricWellFormed,
       "FLRW metric data is treated as a valid Lorentzian metric package in this abstraction layer."⟩
   , ⟨AssumptionId.lorentzInversePreservesMetric,
-      "The explicit Lorentz inverse construction preserves the Minkowski inner product."⟩
+      "Historical support id: the explicit Lorentz inverse construction now preserves the Minkowski inner product by theorem."⟩
   , ⟨AssumptionId.lorentzGroupInvMulCancel,
-      "Lorentz inverse is a left inverse in the chosen abstraction."⟩
+      "Historical support id: Lorentz inverse-cancellation is now derived for the concrete matrix abstraction."⟩
   , ⟨AssumptionId.poincareGroupInvMulCancel,
-      "Poincare inverse is a left inverse in the chosen abstraction."⟩
+      "Historical support id: Poincare inverse-cancellation is now derived from Lorentz inverse-cancellation and affine translation algebra."⟩
   , ⟨AssumptionId.symSpinorCliffordAlgebraRelation,
       "The spinor gamma-matrix Clifford algebra anticommutator relation is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.symSpinorEvenCliffordFockRelation,

@@ -41,14 +41,9 @@ noncomputable def poincareIdentity : PoincareTransform where
   translation := fun _ => 0
 
 /-- Poincaré inverse -/
-noncomputable def poincareInverse
-    (h_lorentz_inv : ∀ Λ,
-      PhysicsLogic.MathSupportAssumption
-        PhysicsLogic.AssumptionId.lorentzInversePreservesMetric
-        (LorentzInversePreservesMetric Λ))
-    (P : PoincareTransform) : PoincareTransform where
-  lorentz := lorentzInverse P.lorentz (h_lorentz_inv P.lorentz)
-  translation := fun μ => -((lorentzInverse P.lorentz (h_lorentz_inv P.lorentz)).apply P.translation) μ
+noncomputable def poincareInverse (P : PoincareTransform) : PoincareTransform where
+  lorentz := lorentzInverse P.lorentz
+  translation := fun μ => -((lorentzInverse P.lorentz).apply P.translation) μ
 
 noncomputable def poincareMul :
     PoincareTransform → PoincareTransform → PoincareTransform :=
@@ -111,31 +106,26 @@ theorem poincare_mul_assoc (a b c : PoincareTransform) :
       _ = (poincareCompose a (poincareCompose b c)).translation μ := by
             rfl
 
-noncomputable def poincareInv
-    (h_lorentz_inv : ∀ Λ,
-      PhysicsLogic.MathSupportAssumption
-        PhysicsLogic.AssumptionId.lorentzInversePreservesMetric
-        (LorentzInversePreservesMetric Λ)) :
-    PoincareTransform → PoincareTransform :=
-  fun P => poincareInverse h_lorentz_inv P
+noncomputable def poincareInv : PoincareTransform → PoincareTransform :=
+  fun P => poincareInverse P
+
+theorem poincare_inv_mul_cancel (a : PoincareTransform) :
+    poincareMul (poincareInv a) a = poincareIdentity := by
+  apply PoincareTransform.ext
+  · exact lorentz_inv_mul_cancel a.lorentz
+  · funext μ
+    simp [poincareInv, poincareInverse, poincareMul, poincareCompose, poincareIdentity,
+      LorentzTransform.apply]
 
 /-- Poincaré group structure -/
-noncomputable def poincareGroup
-    (h_lorentz_inv : ∀ Λ,
-      PhysicsLogic.MathSupportAssumption
-        PhysicsLogic.AssumptionId.lorentzInversePreservesMetric
-        (LorentzInversePreservesMetric Λ))
-    (h_inv_mul_cancel :
-      PhysicsLogic.MathSupportAssumption
-        PhysicsLogic.AssumptionId.poincareGroupInvMulCancel
-        (∀ a : PoincareTransform, poincareMul (poincareInv h_lorentz_inv a) a = poincareIdentity)) :
+noncomputable def poincareGroup :
     Group PoincareTransform where
   mul := poincareMul
   one := poincareIdentity
-  inv := poincareInv h_lorentz_inv
+  inv := poincareInv
   mul_assoc := poincare_mul_assoc
   one_mul := poincare_one_mul
   mul_one := poincare_mul_one
-  inv_mul_cancel := h_inv_mul_cancel
+  inv_mul_cancel := poincare_inv_mul_cancel
 
 end PhysicsLogic.Symmetries

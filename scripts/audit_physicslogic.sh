@@ -498,6 +498,18 @@ check_has_matches "SpaceTime derives spatial rotation metric preservation" \
 check_no_matches "SpaceTime Minkowski transforms have no assumption-discharge helpers" \
   'lorentzBoostPreservesMetric|spatialRotationPreservesMetric|MathSupportAssumption|PhysicsAssumption|Assumption-discharge|_via_assumption' \
   PhysicsLogic/SpaceTime/Minkowski.lean
+check_has_matches "Symmetries derives Lorentz inverse metric preservation" \
+  'theorem\s+lorentzInverse_preserves_metric\b' \
+  PhysicsLogic/Symmetries/Lorentz.lean
+check_has_matches "Symmetries derives Lorentz inverse cancellation" \
+  'theorem\s+lorentz_inv_mul_cancel\b' \
+  PhysicsLogic/Symmetries/Lorentz.lean
+check_has_matches "Symmetries derives Poincare inverse cancellation" \
+  'theorem\s+poincare_inv_mul_cancel\b' \
+  PhysicsLogic/Symmetries/Poincare.lean
+check_no_matches "Symmetries Lorentz/Poincare groups have no support-token group constructors" \
+  'lorentzInversePreservesMetric|lorentzGroupInvMulCancel|poincareGroupInvMulCancel|MathSupportAssumption|Assumption-discharge|_via_assumption' \
+  PhysicsLogic/Symmetries/Lorentz.lean PhysicsLogic/Symmetries/Poincare.lean
 check_has_matches "ClassicalFieldTheory defines affine Maxwell potentials" \
   'structure\s+AffineEMPotential\b' \
   PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean

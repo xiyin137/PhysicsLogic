@@ -139,7 +139,7 @@ example : qiKleinEntry.classification.kind = AssumptionKind.importedMathematics 
 
 example :
     lorentzCancelEntry.classification.replacementTarget =
-      some `PhysicsLogic.Symmetries.lorentzGroup := by
+      some `PhysicsLogic.Symmetries.lorentz_inv_mul_cancel := by
   native_decide
 
 example :
