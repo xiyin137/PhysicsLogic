@@ -1171,6 +1171,12 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
       replacementTarget := some `PhysicsLogic.GeneralRelativity.FLRWMetricChartData
       rationale :=
         "The FLRW coordinate formulas are chart data on a regular domain, with Friedmann equations supplied as equations or derivations, not a globally nondegenerate metric tensor to be admitted by support token." }
+  else if entry.id = AssumptionId.metricPerturbationWellFormed then
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.GeneralRelativity.MinkowskiPerturbationMetricData
+      rationale :=
+        "Linearized perturbation formulas are first-order tensor expressions; a genuine metric agreeing with η+h must be supplied as metric data, not constructed by assuming η-h is an exact inverse." }
   else if entry.id = AssumptionId.lorentzGroupInvMulCancel then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.mustProve
@@ -1432,7 +1438,7 @@ def mathematicalSupportAssumptions (registry : List AssumptionEntry) : List Assu
 /-- Central registry for tracked physical assumptions used in non-Papers modules. -/
 def assumptionRegistry : List AssumptionEntry :=
   [ ⟨AssumptionId.bianchiImpliesConservation,
-      "Contracted Bianchi identity implies covariant stress-energy conservation in this abstraction layer."⟩
+      "Historical support id: stress-energy conservation is now derived from contracted Bianchi plus differentiated EFE data in stress_energy_conservation_from_efe."⟩
   , ⟨AssumptionId.perfectFluidEnergyConditions,
       "Historical support id: perfect-fluid WEC/NEC now uses PerfectFluidEnergyConditionData and is derived by stress-tensor contraction algebra."⟩
   , ⟨AssumptionId.holevoBound,
@@ -1552,7 +1558,7 @@ def assumptionRegistry : List AssumptionEntry :=
   , ⟨AssumptionId.spatialRotationPreservesMetric,
       "The explicit spatial z-rotation matrix preserves the Minkowski inner product."⟩
   , ⟨AssumptionId.metricPerturbationWellFormed,
-      "First-order perturbed metric data is treated as a valid Lorentzian metric package in this linearized model."⟩
+      "Historical support id: first-order perturbation formulas now live behind MinkowskiPerturbationMetricData instead of constructing a global metric by assumption token."⟩
   , ⟨AssumptionId.reissnerNordstromMetricWellFormed,
       "Historical support id: Reissner-Nordstrom coordinate formulas now live in ReissnerNordstromMetricChartData and are not promoted directly to a global metric by assumption token."⟩
   , ⟨AssumptionId.flrwMetricWellFormed,

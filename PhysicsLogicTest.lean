@@ -2,6 +2,7 @@ import PhysicsLogic.Assumptions
 import PhysicsLogic.Examples
 import PhysicsLogic.FluidMechanics
 import PhysicsLogic.GeneralRelativity.Cosmology
+import PhysicsLogic.GeneralRelativity.GravitationalWaves
 import PhysicsLogic.Philosophy.Relations
 import PhysicsLogic.PaperLogic.Frontier
 import PhysicsLogic.ParticlePhysics.StandardModel
@@ -77,6 +78,9 @@ def rnMetricEntry : AssumptionEntry :=
 
 def flrwMetricEntry : AssumptionEntry :=
   ⟨AssumptionId.flrwMetricWellFormed, "test entry"⟩
+
+def metricPerturbationEntry : AssumptionEntry :=
+  ⟨AssumptionId.metricPerturbationWellFormed, "test entry"⟩
 
 def conformalNullEntry : AssumptionEntry :=
   ⟨AssumptionId.conformalPreservesNull, "test entry"⟩
@@ -194,6 +198,15 @@ example : flrwMetricEntry.classification.kind = AssumptionKind.mathematicalDebt 
 example :
     flrwMetricEntry.classification.replacementTarget =
       some `PhysicsLogic.GeneralRelativity.FLRWMetricChartData := by
+  native_decide
+
+example : metricPerturbationEntry.classification.kind =
+    AssumptionKind.mathematicalDebt := by
+  native_decide
+
+example :
+    metricPerturbationEntry.classification.replacementTarget =
+      some `PhysicsLogic.GeneralRelativity.MinkowskiPerturbationMetricData := by
   native_decide
 
 example :
@@ -1738,6 +1751,25 @@ example (consts : GRConstants) (a : ℝ → ℝ) (hΛ : consts.Λ.value = 0) :
     satisfiesFriedmann1 consts a
       (fun t => criticalDensity consts (hubbleParameter a t)) 0 :=
   criticalDensity_satisfies_flat_friedmann1_noLambda consts a hΛ
+
+example (consts : GRConstants) :
+    einsteinStressCoupling consts ≠ 0 :=
+  einsteinStressCoupling_ne_zero consts
+
+example {metric : SpaceTime.SpacetimeMetric}
+    (consts : GRConstants)
+    (conn : SpaceTime.ConnectionTheory metric)
+    (curv : SpaceTime.CurvatureTheory metric)
+    (T : TensorField 4 4)
+    (data : DifferentiatedEFEConservationData consts conn curv T) :
+    StressEnergyConserved conn T :=
+  stress_energy_conservation_from_efe consts conn curv T data
+
+example (h : TensorField 4 4)
+    (h_symm : ∀ x μ ν, h x μ ν = h x ν μ)
+    (x : SpaceTime.SpaceTimePoint) (μ ν : Fin 4) :
+    linearizedMetricTensor h x μ ν = linearizedMetricTensor h x ν μ :=
+  linearizedMetricTensor_symmetric h h_symm x μ ν
 
 #check PhysicsLogic.Papers.Coleman2D.coleman_no_goldstone_2d
 #check PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem

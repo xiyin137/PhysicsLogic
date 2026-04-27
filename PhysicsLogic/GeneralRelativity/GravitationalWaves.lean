@@ -1,6 +1,5 @@
 import PhysicsLogic.GeneralRelativity.EinsteinEquations
 import PhysicsLogic.SpaceTime.Minkowski
-import PhysicsLogic.Assumptions
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
@@ -12,32 +11,50 @@ open SpaceTime ClassicalFieldTheory
 structure PerturbedMetric where
   background : SpacetimeMetric
   perturbation : TensorField 4 4
+  perturbation_symmetric : ∀ x μ ν, perturbation x μ ν = perturbation x ν μ
   small : ∀ x μ ν, |perturbation x μ ν| < 1
 
-/-- Metric perturbation h_μν around flat background -/
+/-- Linearized metric tensor `η_μν + h_μν` in a Minkowski background.
+
+This is a first-order coordinate expression, not by itself a full
+`SpacetimeMetric`: the inverse and determinant must come from a genuine metric
+object or remain at the linearized-equation level. -/
+noncomputable def linearizedMetricTensor (h : TensorField 4 4) :
+    TensorField 4 4 :=
+  fun x μ ν => minkowskiMetric.g x μ ν + h x μ ν
+
+/-- First-order inverse ansatz `η^μν - h^μν`.  It is kept as an approximation
+formula, not as a proof that `η - h` is the exact inverse of `η + h`. -/
+noncomputable def linearizedInverseMetricTensor (h : TensorField 4 4) :
+    TensorField 4 4 :=
+  fun x μ ν => minkowskiMetric.inverseMetric x μ ν - h x μ ν
+
+/-- Symmetric perturbations give a symmetric linearized metric tensor. -/
+theorem linearizedMetricTensor_symmetric
+    (h : TensorField 4 4)
+    (h_symm : ∀ x μ ν, h x μ ν = h x ν μ)
+    (x : SpaceTimePoint) (μ ν : Fin 4) :
+    linearizedMetricTensor h x μ ν = linearizedMetricTensor h x ν μ := by
+  dsimp [linearizedMetricTensor]
+  rw [minkowskiMetric.symmetric x μ ν, h_symm x μ ν]
+
+/-- Data required to identify a genuine metric whose coordinate tensor is
+`η + h` on the selected linearized-gravity patch.
+
+The old constructor asserted that `η - h` was an exact inverse and that the
+Minkowski determinant remained exact.  This package instead keeps the exact
+metric object separate from first-order perturbation formulas. -/
+structure MinkowskiPerturbationMetricData (h : TensorField 4 4) where
+  perturbation_symmetric : ∀ x μ ν, h x μ ν = h x ν μ
+  small : ∀ x μ ν, |h x μ ν| < 1
+  metric : SpacetimeMetric
+  metric_agrees : ∀ x μ ν, metric.g x μ ν = linearizedMetricTensor h x μ ν
+
+/-- The genuine metric supplied by perturbation data. -/
 noncomputable def metricPerturbation (h : TensorField 4 4)
-    (h_phys :
-      PhysicsLogic.PhysicsAssumption
-        PhysicsLogic.AssumptionId.metricPerturbationWellFormed
-        ((∀ x μ ν,
-            minkowskiMetric.g x μ ν + h x μ ν = minkowskiMetric.g x ν μ + h x ν μ) ∧
-         (∀ x, minkowskiMetric.metricDeterminant x ≠ 0) ∧
-         (∀ x μ ν,
-            ∑ ρ, (minkowskiMetric.inverseMetric x μ ρ - h x μ ρ) *
-              (minkowskiMetric.g x ρ ν + h x ρ ν) = if μ = ν then 1 else 0))) :
-    SpacetimeMetric := by
-  rcases h_phys with ⟨h_symm, h_nondeg, h_inv⟩
-  refine
-    { g := fun x μ ν => minkowskiMetric.g x μ ν + h x μ ν
-      symmetric := ?_
-      inverseMetric := fun x μ ν => minkowskiMetric.inverseMetric x μ ν - h x μ ν
-      metricDeterminant := fun x => minkowskiMetric.metricDeterminant x
-      metric_nondegenerate := ?_
-      inverse_metric_identity := ?_
-      signature := fun x μ => minkowskiMetric.signature x μ }
-  · exact h_symm
-  · exact h_nondeg
-  · exact h_inv
+    (data : MinkowskiPerturbationMetricData h) :
+    SpacetimeMetric :=
+  data.metric
 
 /-- Linearized Einstein equations: □h̄_μν = -(16πG/c⁴)T_μν
 

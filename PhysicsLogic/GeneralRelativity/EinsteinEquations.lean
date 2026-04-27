@@ -1,8 +1,8 @@
 import PhysicsLogic.SpaceTime.Curvature
 import PhysicsLogic.ClassicalFieldTheory.EnergyMomentum
 import PhysicsLogic.QFT.PathIntegral.ActionAndMeasure
-import PhysicsLogic.Assumptions
 import PhysicsLogic.Units
+import Mathlib.Tactic
 
 namespace PhysicsLogic.GeneralRelativity
 
@@ -23,6 +23,24 @@ structure GRConstants where
 
 variable {metric : SpacetimeMetric}
 
+/-- Coupling multiplying the stress-energy tensor in the Einstein field
+equations, `(8πG/c⁴)`. -/
+noncomputable def einsteinStressCoupling (consts : GRConstants) : ℝ :=
+  8 * Real.pi * consts.G / consts.c^4
+
+/-- The Einstein stress coupling is nonzero for positive `G` and positive `c`. -/
+theorem einsteinStressCoupling_ne_zero (consts : GRConstants) :
+    einsteinStressCoupling consts ≠ 0 := by
+  dsimp [einsteinStressCoupling]
+  have hG : consts.G.value ≠ 0 := by
+    have h : (0 : Units.Dimful).value < consts.G.value := consts.G_pos
+    simpa [Units.Dimful.value_zero] using ne_of_gt h
+  have hc : consts.c.value ≠ 0 := by
+    have h : (0 : Units.Dimful).value < consts.c.value := consts.c_pos
+    simpa [Units.Dimful.value_zero] using ne_of_gt h
+  exact div_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) Real.pi_ne_zero) hG)
+    (pow_ne_zero 4 hc)
+
 /-- Einstein field equations: G_μν + Λg_μν = (8πG/c⁴) T_μν
 
     This is the DYNAMICS of General Relativity.
@@ -32,7 +50,7 @@ def satisfiesEFE (consts : GRConstants) (curv : CurvatureTheory metric)
     (T : TensorField 4 4) : Prop :=
   ∀ (x : SpaceTimePoint) (μ ν : Fin 4),
     einsteinTensor curv x μ ν + consts.Λ * metric.g x μ ν =
-    8 * Real.pi * consts.G / consts.c^4 * T x μ ν
+    einsteinStressCoupling consts * T x μ ν
 
 /-- Vacuum Einstein equations: G_μν + Λg_μν = 0 -/
 def VacuumEFE (consts : GRConstants) (curv : CurvatureTheory metric) : Prop :=
@@ -64,22 +82,51 @@ noncomputable def totalAction
   efe.einsteinHilbertActionFunctional.eval metric +
     efe.matterActionFunctional.eval (efe.stressEnergy, metric)
 
-/-- Contracted Bianchi identity implies energy-momentum conservation:
-    ∇_μ G^μν = 0  ⟹  ∇_μ T^μν = 0
+/-- Coordinate expression for the covariant divergence of a stress-energy
+tensor with respect to the supplied connection. -/
+noncomputable def stressEnergyDivergence
+    (conn : ConnectionTheory metric) (T : TensorField 4 4)
+    (x : SpaceTimePoint) (nu : Fin 4) : ℝ :=
+  ∑ mu, conn.covariantDerivativeScalar (fun y => T y mu nu) mu x
+
+/-- Stress-energy conservation in divergence form, `∇_μ T^μν = 0`. -/
+def StressEnergyConserved
+    (conn : ConnectionTheory metric) (T : TensorField 4 4) : Prop :=
+  ∀ x nu, stressEnergyDivergence conn T x nu = 0
+
+/-- Differentiated Einstein-equation data needed to convert the contracted
+Bianchi identity into stress-energy conservation.
+
+The field `divergence_relation` is the differentiated EFE after metric
+compatibility has removed the cosmological term.  Keeping it explicit is honest:
+the current curvature layer stores the contracted Bianchi identity but does not
+yet derive the differentiated EFE from tensor-calculus linearity. -/
+structure DifferentiatedEFEConservationData
+    (consts : GRConstants) (conn : ConnectionTheory metric)
+    (curv : CurvatureTheory metric) (T : TensorField 4 4) where
+  efe : satisfiesEFE consts curv T
+  divergence_relation : ∀ x nu,
+    curv.covariantDivergenceEinstein x nu =
+      einsteinStressCoupling consts * stressEnergyDivergence conn T x nu
+
+/-- Contracted Bianchi identity plus the differentiated EFE imply
+stress-energy conservation:
+    `∇_μ G^μν = 0` and `∇_μ G^μν = (8πG/c⁴)∇_μT^μν`
+    imply `∇_μT^μν = 0`, because `8πG/c⁴` is nonzero.
 
     This is a THEOREM (follows from contracted Bianchi identity), not an axiom itself.
 -/
-def bianchi_implies_conservation_via_assumption (consts : GRConstants)
+theorem stress_energy_conservation_from_efe (consts : GRConstants)
     (conn : ConnectionTheory metric)
     (curv : CurvatureTheory metric)
     (T : TensorField 4 4)
-    (_hEFE : satisfiesEFE consts curv T)
-    (x : SpaceTimePoint) (nu : Fin 4)
-    (h_phys :
-      PhysicsLogic.MathSupportAssumption
-        PhysicsLogic.AssumptionId.bianchiImpliesConservation
-        ((∑ mu, conn.covariantDerivativeScalar (fun y => T y mu nu) mu x) = 0)) :
-  ∑ mu, conn.covariantDerivativeScalar (fun y => T y mu nu) mu x = 0 := by
-  exact h_phys.proof
+    (data : DifferentiatedEFEConservationData consts conn curv T) :
+    StressEnergyConserved conn T := by
+  intro x nu
+  have hBianchi := curv.contracted_bianchi x nu
+  have hRelation := data.divergence_relation x nu
+  rw [hBianchi] at hRelation
+  exact (mul_eq_zero.mp hRelation.symm).resolve_left
+    (einsteinStressCoupling_ne_zero consts)
 
 end PhysicsLogic.GeneralRelativity

@@ -540,6 +540,21 @@ check_has_matches "GR derives critical-density flat Friedmann equation" \
 check_no_matches "GR FLRW chart has no global well-formedness support token" \
   'FLRWMetricWellFormed|PhysicsAssumption|AssumptionId\.flrwMetricWellFormed|_via_assumption' \
   PhysicsLogic/GeneralRelativity/Cosmology.lean
+check_has_matches "GR derives stress conservation from differentiated EFE data" \
+  'theorem\s+stress_energy_conservation_from_efe\b' \
+  PhysicsLogic/GeneralRelativity/EinsteinEquations.lean
+check_no_matches "GR Bianchi conservation has no support-token wrapper" \
+  'bianchi_implies_conservation_via_assumption|PhysicsAssumption|MathSupportAssumption|AssumptionId\.bianchiImpliesConservation|_via_assumption' \
+  PhysicsLogic/GeneralRelativity/EinsteinEquations.lean
+check_has_matches "GR keeps linearized perturbations out of fake global metrics" \
+  'structure\s+MinkowskiPerturbationMetricData\b' \
+  PhysicsLogic/GeneralRelativity/GravitationalWaves.lean
+check_has_matches "GR derives linearized perturbation metric symmetry" \
+  'theorem\s+linearizedMetricTensor_symmetric\b' \
+  PhysicsLogic/GeneralRelativity/GravitationalWaves.lean
+check_no_matches "GR gravitational waves have no perturbation support-token metric constructor" \
+  'PhysicsAssumption|AssumptionId\.metricPerturbationWellFormed|_via_assumption' \
+  PhysicsLogic/GeneralRelativity/GravitationalWaves.lean
 check_has_matches "GR derives perfect-fluid stress quadratic contraction" \
   'theorem\s+perfectFluidStressEnergy_quadratic\b' \
   PhysicsLogic/GeneralRelativity/EnergyConditions.lean
