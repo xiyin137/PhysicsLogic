@@ -141,9 +141,17 @@ def prop_definition?(text)
   text =~ /:\s*Prop\s*:=/
 end
 
+def type_alias?(text)
+  rhs = body_after_assignment(text).strip
+  return false if rhs.empty?
+  return false if rhs =~ /\b(where|fun|match|if|then|else)\b/
+  rhs =~ /\A[\w'.ℝℂ]+(?:\s*(?:->|→)\s*[\w'.ℝℂ]+)*\z/
+end
+
 def literal_physics_result?(name, text)
   down = name.downcase
   return false if down =~ /(timeindex|xindex|yindex|zindex)$/
+  return false if down =~ /(field|space|carrier|state|operator|tensor)$/
   return false unless down =~ RESULT_NAME_RE
   return false if record_constructor?(text)
 
@@ -242,7 +250,14 @@ Dir.glob("PhysicsLogic/**/*.lean").sort.each do |file|
           reason = "Layer 1 typed primitive; check object semantics, laws, and intended inhabitants"
         end
       when "def", "abbrev"
-        if prop_definition?(text)
+        if kind == "abbrev" && type_alias?(text)
+          layer = "L1-primitive"
+          proof_or_def_kind = "type-alias"
+          classification = "PrimitiveType"
+          layer_violation = "review"
+          action = "review-for-soundness"
+          reason = "type alias or field alias; check object semantics rather than treating it as a derived value"
+        elsif prop_definition?(text)
           layer = "L1-primitive"
           proof_or_def_kind = "prop-definition"
           classification = "PropStatementDef"
