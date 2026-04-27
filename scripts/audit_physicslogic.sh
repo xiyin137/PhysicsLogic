@@ -657,7 +657,6 @@ string_theory_physics_assumption_allowlist=(
   MatrixTheory.lean
   SingularityCFTBridge.lean
   SuperstringExplicitComputations.lean
-  SuperstringFieldTheory.lean
   SuperstringQuantization.lean
   TypeIOrientifolds.lean
   WilsonLinesConfinement.lean
