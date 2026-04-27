@@ -142,10 +142,10 @@ path = ARGV.fetch(0)
 budgets = {
   "Theatre" => 50,
   "Wrapper" => 17,
-  "LiteralPhysicsResult" => 35,
+  "LiteralPhysicsResult" => 33,
 }
 layer_budgets = {
-  "yes" => 102,
+  "yes" => 100,
 }
 
 classification_counts = Hash.new(0)
@@ -385,11 +385,14 @@ check_has_matches "QuantumInformation proves Pauli Z involution" \
   'theorem\s+pauliZ_involutive\b' PhysicsLogic/QuantumInformation/Channels.lean
 check_has_matches "QuantumInformation proves X/Z anticommutation" \
   'theorem\s+pauliX_pauliZ_anticommute\b' PhysicsLogic/QuantumInformation/Channels.lean
-check_has_matches "GR defines Schwarzschild horizon area" \
-  'def\s+schwarzschildHorizonArea\b' \
+check_no_matches "GR has no Schwarzschild literal result definitions" \
+  'def\s+(schwarzschildRadius|schwarzschildHorizonArea|schwarzschildPhotonSphereRadius|schwarzschildISCORadius)\b' \
   PhysicsLogic/GeneralRelativity/Schwarzschild.lean
-check_has_matches "GR defines Schwarzschild photon sphere radius" \
-  'def\s+schwarzschildPhotonSphereRadius\b' \
+check_has_matches "GR derives Schwarzschild lapse zero from coordinate formula" \
+  'theorem\s+schwarzschildLapseFactor_vanishes_at_twice_gravitationalLength\b' \
+  PhysicsLogic/GeneralRelativity/Schwarzschild.lean
+check_has_matches "GR derives Schwarzschild metric symmetry from diagonal tensor" \
+  'theorem\s+schwarzschildMetricTensor_symmetric\b' \
   PhysicsLogic/GeneralRelativity/Schwarzschild.lean
 check_has_matches "ClassicalFieldTheory defines affine Maxwell potentials" \
   'structure\s+AffineEMPotential\b' \

@@ -7,25 +7,80 @@ namespace PhysicsLogic.GeneralRelativity
 
 open SpaceTime
 
-/-- Schwarzschild radius: r_s = 2GM/c² -/
-noncomputable def schwarzschildRadius (consts : GRConstants) (M : MassScale) : LengthScale :=
-  2 * consts.G * M / consts.c^2
+/-- Coordinate radial distance from the chosen origin. -/
+noncomputable def spatialRadius (x : SpaceTimePoint) : LengthScale :=
+  ⟨Real.sqrt ((x 1)^2 + (x 2)^2 + (x 3)^2)⟩
 
-/-- Schwarzschild horizon area `A = 4π r_s²`. -/
-noncomputable def schwarzschildHorizonArea
-    (consts : GRConstants) (M : MassScale) : AreaScale :=
-  4 * Real.pi * (schwarzschildRadius consts M)^2
+/-- The mass length `GM/c²` used in Schwarzschild coordinates.
 
-/-- Schwarzschild photon-sphere radius `r_ph = 3GM/c²`. -/
-noncomputable def schwarzschildPhotonSphereRadius
-    (consts : GRConstants) (M : MassScale) : LengthScale :=
-  3 * consts.G * M / consts.c^2
+This is a scale parameter in the coordinate metric, not a named horizon result.
+The horizon claim is the zero of the lapse factor below. -/
+noncomputable def gravitationalLengthScale (consts : GRConstants) (M : MassScale) : LengthScale :=
+  consts.G * M / consts.c^2
 
-/-- Schwarzschild innermost stable circular orbit radius
-`r_ISCO = 6GM/c²` for massive particles. -/
-noncomputable def schwarzschildISCORadius
-    (consts : GRConstants) (M : MassScale) : LengthScale :=
-  6 * consts.G * M / consts.c^2
+/-- Schwarzschild lapse factor `f(r)=1-2GM/(c²r)`.
+
+Geometric claims such as horizon location must be stated as facts about this
+factor, not as standalone literal radius definitions. -/
+noncomputable def schwarzschildLapseFactor
+    (consts : GRConstants) (M : MassScale) (r : LengthScale) : ℝ :=
+  1 - 2 * (gravitationalLengthScale consts M).value / r.value
+
+/-- Coordinate points where the Schwarzschild chart is regular away from the
+origin and the Killing horizon. -/
+def SchwarzschildRegularCoordinate
+    (consts : GRConstants) (M : MassScale) (x : SpaceTimePoint) : Prop :=
+  0 < (spatialRadius x).value ∧
+    schwarzschildLapseFactor consts M (spatialRadius x) ≠ 0
+
+/-- Exterior coordinate region, characterized by positive lapse. -/
+def SchwarzschildExterior
+    (consts : GRConstants) (M : MassScale) (x : SpaceTimePoint) : Prop :=
+  0 < schwarzschildLapseFactor consts M (spatialRadius x)
+
+/-- Interior coordinate region, characterized by negative lapse. -/
+def SchwarzschildInterior
+    (consts : GRConstants) (M : MassScale) (x : SpaceTimePoint) : Prop :=
+  schwarzschildLapseFactor consts M (spatialRadius x) < 0
+
+/-- Killing-horizon candidate for the Schwarzschild chart: the zero locus of the
+static lapse factor. -/
+def SchwarzschildHorizon
+    (consts : GRConstants) (M : MassScale) : Set SpaceTimePoint :=
+  {x | schwarzschildLapseFactor consts M (spatialRadius x) = 0}
+
+/-- The lapse factor vanishes at twice the mass length.  This is the algebraic
+coordinate calculation behind the usual `r = 2GM/c²` statement. -/
+theorem schwarzschildLapseFactor_vanishes_at_twice_gravitationalLength
+    (consts : GRConstants) (M : MassScale) (hM : M > 0) :
+    schwarzschildLapseFactor consts M (2 * gravitationalLengthScale consts M) = 0 := by
+  dsimp [schwarzschildLapseFactor, gravitationalLengthScale]
+  have hGpos : 0 < consts.G.value := by
+    have h := consts.G_pos
+    change (0 : GravitationalCouplingScale) < consts.G at h
+    change (0 : GravitationalCouplingScale).value < consts.G.value at h
+    simpa using h
+  have hMpos : 0 < M.value := by
+    have h := hM
+    change (0 : MassScale) < M at h
+    change (0 : MassScale).value < M.value at h
+    simpa using h
+  have hcpos : 0 < consts.c.value := by
+    have h := consts.c_pos
+    change (0 : SpeedScale) < consts.c at h
+    change (0 : SpeedScale).value < consts.c.value at h
+    simpa using h
+  have hG_ne : consts.G.value ≠ 0 := ne_of_gt hGpos
+  have hM_ne : M.value ≠ 0 := ne_of_gt hMpos
+  have hc_ne : consts.c.value ≠ 0 := ne_of_gt hcpos
+  have h_length : (consts.G * M / consts.c ^ 2).value ≠ 0 := by
+    simp [hG_ne, hM_ne, hc_ne]
+  field_simp [h_length]
+  have htwo : (2 : Units.Dimful).value = 2 := by
+    change (OfNat.ofNat 2 : Units.Dimful).value = 2
+    rfl
+  rw [htwo]
+  norm_num
 
 /-- Schwarzschild metric in Schwarzschild coordinates (t,r,θ,φ):
 
@@ -35,40 +90,52 @@ noncomputable def schwarzschildISCORadius
 -/
 noncomputable def schwarzschildMetricTensor (consts : GRConstants) (M : MassScale) (_hM : M > 0)
     (x : SpaceTimePoint) (μ ν : Fin 4) : ℝ :=
-  let r := Real.sqrt ((x 1)^2 + (x 2)^2 + (x 3)^2)
-  let rs := (schwarzschildRadius consts M).value
-  if r > rs then
+  let r := spatialRadius x
+  let f := schwarzschildLapseFactor consts M r
+  if 0 < r.value ∧ f ≠ 0 then
     match μ, ν with
-    | 0, 0 => -(1 - rs / r) * consts.c^2
-    | 1, 1 => (1 - rs / r)⁻¹
-    | 2, 2 => r^2
-    | 3, 3 => r^2 * (Real.sin (x 2))^2
+    | 0, 0 => -f * consts.c^2
+    | 1, 1 => f⁻¹
+    | 2, 2 => r.value^2
+    | 3, 3 => r.value^2 * (Real.sin (x 2))^2
     | _, _ => 0
   else 0
 
 noncomputable def schwarzschildInverseMetricTensor (consts : GRConstants) (M : MassScale) (_hM : M > 0)
     (x : SpaceTimePoint) (μ ν : Fin 4) : ℝ :=
-  let r := Real.sqrt ((x 1)^2 + (x 2)^2 + (x 3)^2)
-  let rs := (schwarzschildRadius consts M).value
-  if r > rs then
+  let r := spatialRadius x
+  let f := schwarzschildLapseFactor consts M r
+  if 0 < r.value ∧ f ≠ 0 then
     match μ, ν with
-    | 0, 0 => -(1 - rs / r)⁻¹ / consts.c^2
-    | 1, 1 => (1 - rs / r)
-    | 2, 2 => r⁻¹^2
-    | 3, 3 => (r^2 * (Real.sin (x 2))^2)⁻¹
+    | 0, 0 => -f⁻¹ / consts.c^2
+    | 1, 1 => f
+    | 2, 2 => r.value⁻¹^2
+    | 3, 3 => (r.value^2 * (Real.sin (x 2))^2)⁻¹
     | _, _ => 0
   else 0
 
 noncomputable def schwarzschildMetricDeterminant (consts : GRConstants) (M : MassScale) (_hM : M > 0)
     (x : SpaceTimePoint) : ℝ :=
-  let r := Real.sqrt ((x 1)^2 + (x 2)^2 + (x 3)^2)
-  let rs := (schwarzschildRadius consts M).value
-  if r > rs then -consts.c^2 * r^4 * (Real.sin (x 2))^2 else 0
+  let r := spatialRadius x
+  let f := schwarzschildLapseFactor consts M r
+  if 0 < r.value ∧ f ≠ 0 then -consts.c^2 * r.value^4 * (Real.sin (x 2))^2 else 0
+
+/-- The coordinate metric is diagonal, hence symmetric. -/
+theorem schwarzschildMetricTensor_symmetric
+    (consts : GRConstants) (M : MassScale) (hM : M > 0)
+    (x : SpaceTimePoint) (μ ν : Fin 4) :
+    schwarzschildMetricTensor consts M hM x μ ν =
+      schwarzschildMetricTensor consts M hM x ν μ := by
+  dsimp [schwarzschildMetricTensor]
+  by_cases hregular :
+      0 < (spatialRadius x).value ∧
+        schwarzschildLapseFactor consts M (spatialRadius x) ≠ 0
+  · simp [hregular]
+    fin_cases μ <;> fin_cases ν <;> simp
+  · simp [hregular]
 
 /-- Well-formedness package for abstract Schwarzschild metric data. -/
 def SchwarzschildMetricWellFormed (consts : GRConstants) (M : MassScale) (hM : M > 0) : Prop :=
-  (∀ x μ ν,
-      schwarzschildMetricTensor consts M hM x μ ν = schwarzschildMetricTensor consts M hM x ν μ) ∧
   (∀ x, schwarzschildMetricDeterminant consts M hM x ≠ 0) ∧
   (∀ x μ ν,
       ∑ ρ,
@@ -81,7 +148,7 @@ noncomputable def schwarzschildMetric (consts : GRConstants) (M : MassScale) (hM
         PhysicsLogic.AssumptionId.schwarzschildMetricWellFormed
         (SchwarzschildMetricWellFormed consts M hM)) :
     SpacetimeMetric := by
-  rcases h_phys with ⟨h_symm, h_nondeg, h_inv⟩
+  rcases h_phys with ⟨h_nondeg, h_inv⟩
   refine
     { g := schwarzschildMetricTensor consts M hM
       symmetric := ?_
@@ -90,7 +157,7 @@ noncomputable def schwarzschildMetric (consts : GRConstants) (M : MassScale) (hM
       metric_nondegenerate := ?_
       inverse_metric_identity := ?_
       signature := fun _ μ => if μ = 0 then -1 else 1 }
-  · exact h_symm
+  · exact schwarzschildMetricTensor_symmetric consts M hM
   · exact h_nondeg
   · exact h_inv
 
@@ -117,13 +184,13 @@ structure SchwarzschildTheory (consts : GRConstants) (M : MassScale) (hM : M > 0
   time_is_killing : KillingVector connection timeKilling
   /-- In the exterior region r > r_s, the Schwarzschild time Killing vector is timelike. -/
   time_timelike_exterior : ∀ x,
-    Real.sqrt ((x 1)^2 + (x 2)^2 + (x 3)^2) > schwarzschildRadius consts M →
+    SchwarzschildExterior consts M x →
     (∑ μ, ∑ ν,
       (schwarzschildMetric consts M hM metric_well_formed).g x μ ν *
         timeKilling x μ * timeKilling x ν) < 0
   /-- In the interior region r < r_s, the Schwarzschild time Killing vector is spacelike. -/
   time_spacelike_interior : ∀ x,
-    Real.sqrt ((x 1)^2 + (x 2)^2 + (x 3)^2) < schwarzschildRadius consts M →
+    SchwarzschildInterior consts M x →
     (∑ μ, ∑ ν,
       (schwarzschildMetric consts M hM metric_well_formed).g x μ ν *
         timeKilling x μ * timeKilling x ν) > 0
@@ -131,8 +198,7 @@ structure SchwarzschildTheory (consts : GRConstants) (M : MassScale) (hM : M > 0
   rot_is_spacelike_killing : ∀ i, SpacelikeKilling connection (rotKilling i)
   /-- Event horizon located at r = r_s = 2GM/c² -/
   horizon_location :
-    KillingHorizon connection timeKilling =
-      {x : SpaceTimePoint | Real.sqrt ((x 1)^2 + (x 2)^2 + (x 3)^2) = schwarzschildRadius consts M}
+    KillingHorizon connection timeKilling = SchwarzschildHorizon consts M
   /-- Curvature singularity at r = 0 (coordinate-independent)
 
       The Kretschmann scalar K = R_μνρσ R^μνρσ diverges as r → 0.
@@ -149,34 +215,5 @@ structure SchwarzschildTheory (consts : GRConstants) (M : MassScale) (hM : M > 0
         ∑ μ, ∑ ν, ∑ ρ, ∑ σ,
           (curvature.riemannTensor (seq n) μ ν ρ σ)^2)
         Filter.atTop Filter.atTop
-
-/-- Structure for uniqueness theorems (Birkhoff) -/
-  structure UniquenessTheorems (consts : GRConstants) where
-  /-- Birkhoff's theorem: Schwarzschild is unique spherically symmetric vacuum solution -/
-  birkhoff_theorem : ∀ (metric : SpacetimeMetric) (conn : ConnectionTheory metric)
-    (curv : CurvatureTheory metric),
-    VacuumEFE consts curv →
-    (∃ (ξs : Fin 3 → SpaceTimePoint → Fin 4 → ℝ),
-      ∀ i, KillingVector conn (ξs i)) →
-    ∃ (M : MassScale) (hM : M > 0)
-      (h_phys :
-        PhysicsLogic.PhysicsAssumption
-          PhysicsLogic.AssumptionId.schwarzschildMetricWellFormed
-          (SchwarzschildMetricWellFormed consts M hM)),
-      metric = schwarzschildMetric consts M hM h_phys
-
-/-- Structure for Schwarzschild geodesic motion -/
-structure SchwarzschildGeodesics (consts : GRConstants) (M : MassScale) (hM : M > 0)
-    (st : SchwarzschildTheory consts M hM) where
-  /-- Circular orbit radii for massive particles -/
-  circularOrbitRadius : ScalingDimension → LengthScale
-  /-- ISCO (Innermost Stable Circular Orbit) radius -/
-  iscoRadius : LengthScale
-  /-- ISCO = 6GM/c² for Schwarzschild -/
-  isco_value : iscoRadius = 6 * consts.G * M / consts.c^2
-  /-- Photon sphere radius -/
-  photonSphereRadius : LengthScale
-  /-- Photon sphere = 3GM/c² for Schwarzschild -/
-  photon_sphere_value : photonSphereRadius = 3 * consts.G * M / consts.c^2
 
 end PhysicsLogic.GeneralRelativity

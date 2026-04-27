@@ -162,10 +162,12 @@ These recent improvements should not be undone:
   `PageEntropySnapshot` comparison interface.  Concrete half-evaporated
   snapshot theorem wrappers are not a benchmark derivation and have been
   removed.
-- `GeneralRelativity.Schwarzschild` keeps the Schwarzschild radius, horizon
-  area, photon-sphere, ISCO, and metric definitions.  The former value-arithmetic
-  theorems on those definitions have been removed; future GR theorem work must
-  derive geometry from the metric, connection, curvature, or geodesic equations.
+- `GeneralRelativity.Schwarzschild` no longer exports Schwarzschild radius,
+  horizon-area, photon-sphere, or ISCO values as literal result definitions.  It
+  keeps the coordinate mass length, lapse factor, horizon zero-locus, explicit
+  metric tensor, and a derived diagonal-symmetry theorem.  Future GR theorem
+  work must derive area, photon-sphere, and ISCO claims from the metric,
+  connection, curvature, or geodesic equations.
 - `ClassicalFieldTheory.Electromagnetic` now has a concrete affine U(1)
   Maxwell substrate: affine potentials, field strength `F=dA`, gauge
   transformation by a quadratic phase, derived gauge invariance, Bianchi, and
