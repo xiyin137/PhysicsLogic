@@ -1,4 +1,4 @@
-import PhysicsLogic.Assumptions
+import PhysicsLogic.StringTheory.SourceClaims
 import PhysicsLogic.QFT.PathIntegral.ActionAndMeasure
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Data.Complex.Basic
@@ -43,15 +43,15 @@ def SuperPolyakovGaugePackage {WorldsheetConfig : Type*}
     data.conformalGaugeAction.eval cfg = data.freeMatterAction.eval cfg) ∧
   data.matterCentralCharge = (3 / 2 : CentralCharge) * (data.spacetimeDimension : ℝ)
 
-/-- Assumption-discharge definition for super-Polyakov gauge package from Section 6.1. -/
-def super_polyakov_gauge_package_via_assumption
+/-- Source-claim discharge for super-Polyakov gauge package from Section 6.1. -/
+def super_polyakov_gauge_package_via_source_claim
     {WorldsheetConfig : Type*}
     (data : SuperPolyakovGaugeData WorldsheetConfig)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperstringPolyakovGaugePackage
       (SuperPolyakovGaugePackage data)) :
     SuperPolyakovGaugePackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Superconformal-ghost data for the `(bc)(beta gamma)` system. -/
 structure SuperconformalGhostData (GhostConfig : Type*) where
@@ -77,15 +77,15 @@ def SuperconformalGhostPackage {GhostConfig : Type*}
   data.totalGhostCentralCharge = -15 ∧
   (∃ cfg, data.ghostSupercurrent cfg ≠ 0)
 
-/-- Assumption-discharge definition for superconformal-ghost package from Section 6.2. -/
-def superconformal_ghost_package_via_assumption
+/-- Source-claim discharge for superconformal-ghost package from Section 6.2. -/
+def superconformal_ghost_package_via_source_claim
     {GhostConfig : Type*}
     (data : SuperconformalGhostData GhostConfig)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperstringGhostSystemPackage
       (SuperconformalGhostPackage data)) :
     SuperconformalGhostPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Picture-number and ghost-state data in the `(phi, eta, xi)` description. -/
 structure PictureNumberData (GhostState : Type*) where
@@ -111,15 +111,15 @@ def PictureNumberPackage {GhostState : Type*} (data : PictureNumberData GhostSta
   data.nsCanonicalPicture = -1 ∧
   data.ramondCanonicalPicture = (-1 / 2 : PictureNumber)
 
-/-- Assumption-discharge definition for picture-number/ghost-state package from Section 6.3. -/
-def picture_number_package_via_assumption
+/-- Source-claim discharge for picture-number/ghost-state package from Section 6.3. -/
+def picture_number_package_via_source_claim
     {GhostState : Type*}
     (data : PictureNumberData GhostState)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperstringPictureNumberPackage
       (PictureNumberPackage data)) :
     PictureNumberPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Type-II choices for chiral GSO projection. -/
 inductive TypeIIVariant where
@@ -147,15 +147,15 @@ def TypeIIGsoProjectionPackage
     | .iia => data.antiholomorphicPrimePhase = 1
     | .iib => data.antiholomorphicPhase = 1
 
-/-- Assumption-discharge definition for type-II GSO projection package from Section 6.4. -/
-def type_ii_gso_projection_package_via_assumption
+/-- Source-claim discharge for type-II GSO projection package from Section 6.4. -/
+def type_ii_gso_projection_package_via_source_claim
     (variant : TypeIIVariant)
     (data : TypeIIGsoProjectionData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperstringTypeIIGsoProjection
       (TypeIIGsoProjectionPackage variant data)) :
     TypeIIGsoProjectionPackage variant data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- BRST current and mode-algebra data on a state space. -/
 structure SuperBRSTCurrentData (State : Type*) [AddCommGroup State] [Module ℂ State] where
@@ -174,15 +174,15 @@ def SuperBRSTCurrentPackage {State : Type*} [AddCommGroup State] [Module ℂ Sta
   (∀ r : ℚ,
     opComm data.brstCharge (data.betaMode r) = (-(1 / 2 : ℂ)) • data.supercurrentMode r)
 
-/-- Assumption-discharge definition for BRST current package from Section 6.5. -/
-def super_brst_current_package_via_assumption
+/-- Source-claim discharge for BRST current package from Section 6.5. -/
+def super_brst_current_package_via_source_claim
     {State : Type*} [AddCommGroup State] [Module ℂ State]
     (data : SuperBRSTCurrentData State)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperstringBrstCurrentPackage
       (SuperBRSTCurrentPackage data)) :
     SuperBRSTCurrentPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Abstract BRST complex used for superstring cohomology interfaces. -/
 structure SuperBRSTComplex where
@@ -245,15 +245,15 @@ def SuperBRSTNilpotentInCriticalDimension
     (dimension : ℕ) (C : SuperBRSTComplex) : Prop :=
   SuperCriticalDimensionCondition dimension → SuperBRSTNilpotent C
 
-/-- Assumption-discharge definition for BRST nilpotency in the critical superstring dimension. -/
-def super_brst_nilpotency_critical_via_assumption
+/-- Source-claim discharge for BRST nilpotency in the critical superstring dimension. -/
+def super_brst_nilpotency_critical_via_source_claim
     (dimension : ℕ)
     (C : SuperBRSTComplex)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperstringBrstNilpotencyCritical
       (SuperBRSTNilpotentInCriticalDimension dimension C)) :
     SuperBRSTNilpotentInCriticalDimension dimension C :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Siegel-constraint data for a candidate physical state, including Ramond
 `beta_0` conditions. The zero-mode objects are operators on state space rather
@@ -284,15 +284,15 @@ def SuperstringSiegelConstraintPackage {State : Type*}
   (data.rightSector = WorldsheetFermionSector.ramond →
     data.beta0Right data.state = data.zeroState)
 
-/-- Assumption-discharge definition for superstring Siegel-constraint package from Section 6.6. -/
-def superstring_siegel_constraint_package_via_assumption
+/-- Source-claim discharge for superstring Siegel-constraint package from Section 6.6. -/
+def superstring_siegel_constraint_package_via_source_claim
     {State : Type*}
     (data : SuperstringSiegelConstraintData State)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperstringSiegelConstraintPackage
       (SuperstringSiegelConstraintPackage data)) :
     SuperstringSiegelConstraintPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- BRST closed/exact state predicates in the superstring complex. -/
 def SuperBRSTClosed (C : SuperBRSTComplex) (ψ : C.State) : Prop :=
@@ -317,14 +317,14 @@ def SuperstringPhysicalCohomologyPackage
         ¬ SuperBRSTExact data.complex ψ ∧
         data.satisfiesSiegel ψ)
 
-/-- Assumption-discharge definition for BRST-cohomology characterization of physical superstring states. -/
-def superstring_physical_cohomology_package_via_assumption
+/-- Source-claim discharge for BRST-cohomology characterization of physical superstring states. -/
+def superstring_physical_cohomology_package_via_source_claim
     (data : SuperstringPhysicalStateData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperstringPhysicalCohomologyPackage
       (SuperstringPhysicalCohomologyPackage data)) :
     SuperstringPhysicalCohomologyPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- OCQ representative data in NS and R sectors. -/
 structure SuperstringOcqRepresentativeData where
@@ -343,14 +343,14 @@ def SuperstringOcqRepresentativePackage
   data.ramondRepresentativePicture = (-1 / 2 : PictureNumber) ∧
   data.ramondHighestWeightSatisfiedUpTo > 0
 
-/-- Assumption-discharge definition for OCQ representative package for superstring BRST cohomology. -/
-def superstring_ocq_representative_package_via_assumption
+/-- Source-claim discharge for OCQ representative package for superstring BRST cohomology. -/
+def superstring_ocq_representative_package_via_source_claim
     (data : SuperstringOcqRepresentativeData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperstringOcqRepresentativePackage
       (SuperstringOcqRepresentativePackage data)) :
     SuperstringOcqRepresentativePackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Superstring mass-shell data after GSO projection. -/
 structure SuperstringMassSpectrumData where
@@ -367,14 +367,14 @@ def SuperstringMassSpectrumPackage
   data.leftLevel = data.rightLevel ∧
   data.massSq = (4 / data.alphaPrime) * (data.leftLevel : ℝ)
 
-/-- Assumption-discharge definition for superstring mass-spectrum package from Section 6.6.2. -/
-def superstring_mass_spectrum_package_via_assumption
+/-- Source-claim discharge for superstring mass-spectrum package from Section 6.6.2. -/
+def superstring_mass_spectrum_package_via_source_claim
     (data : SuperstringMassSpectrumData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperstringMassSpectrumPackage
       (SuperstringMassSpectrumPackage data)) :
     SuperstringMassSpectrumPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Massless `(NS,NS)` data. -/
 structure MasslessNSNSData (TransversalityResidual : Type*)
@@ -437,19 +437,19 @@ def SuperstringMasslessSectorPackage
   MasslessRRPackage data.rr ∧
   MasslessFermionicPackage data.fermionic
 
-/-- Assumption-discharge definition for massless-sector package from Section 6.6.2. -/
-def superstring_massless_sector_package_via_assumption
+/-- Source-claim discharge for massless-sector package from Section 6.6.2. -/
+def superstring_massless_sector_package_via_source_claim
     {TransversalityResidual DiracResidual ConstraintResidual : Type*}
     [Zero TransversalityResidual]
     [Zero DiracResidual]
     [Zero ConstraintResidual]
     (data : SuperstringMasslessSectorData
       TransversalityResidual DiracResidual ConstraintResidual)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperstringMasslessSectorPackage
       (SuperstringMasslessSectorPackage data)) :
     SuperstringMasslessSectorPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Compatibility data tying the level-zero mass formula to the massless sectors. -/
 structure SuperstringLevelZeroMasslessCompatibilityData
@@ -602,14 +602,14 @@ def SpacetimeSupersymmetryAlgebraPackage
     (Real.sqrt data.alphaPrime / 4 : ℂ) • data.gammaMomentumContraction ∧
   data.leftRightAnticommutator = 0
 
-/-- Assumption-discharge definition for spacetime-supersymmetry algebra package from Section 6.6.3. -/
-def spacetime_supersymmetry_algebra_package_via_assumption
+/-- Source-claim discharge for spacetime-supersymmetry algebra package from Section 6.6.3. -/
+def spacetime_supersymmetry_algebra_package_via_source_claim
     {State : Type*} [AddCommGroup State] [Module ℂ State]
     (data : SpacetimeSupersymmetryAlgebraData State)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperstringSpacetimeSusyAlgebra
       (SpacetimeSupersymmetryAlgebraPackage data)) :
     SpacetimeSupersymmetryAlgebraPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 end PhysicsLogic.StringTheory
