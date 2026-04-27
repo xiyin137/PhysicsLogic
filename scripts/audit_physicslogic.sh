@@ -652,7 +652,6 @@ string_theory_physics_assumption_allowlist=(
   SingularityCFTBridge.lean
   SuperstringExplicitComputations.lean
   SuperstringQuantization.lean
-  WilsonLinesConfinement.lean
 )
 string_theory_audited_files=()
 while IFS= read -r file; do
@@ -701,6 +700,7 @@ check_has_matches "M-theory holography packages require source claims" 'StringSo
 check_has_matches "Heterotic string packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/HeteroticStringTheory.lean
 check_has_matches "Duality packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Dualities.lean
 check_has_matches "Type I orientifold packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/TypeIOrientifolds.lean
+check_has_matches "Wilson-line/confinement packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/WilsonLinesConfinement.lean
 
 section "Notes field drift budget"
 max_default_notes=129
