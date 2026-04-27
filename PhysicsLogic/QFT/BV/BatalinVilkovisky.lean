@@ -381,16 +381,21 @@ structure ComplexProperSolution where
 def bvDifferential (ab : Antibracket) (S : BVAction) (F : BVFunctional) : BVFunctional :=
   ab.bracket S.action F
 
-/-- s² = 0 when (S,S) = 0
+/-- Square-zero property for the BV differential.
+
+    This is the algebraic obligation that should eventually be derived from
+    the antibracket Jacobi identity, the classical master equation, and
+    bracket congruence/linearity laws. It is kept as a transparent predicate
+    until those laws are present in the antibracket interface. -/
+def BVDifferentialSquareZero (ab : Antibracket) (S : BVAction) : Prop :=
+  ∀ F : BVFunctional, (bvDifferential ab S (bvDifferential ab S F)).functional = fun _ => 0
+
+/-- s² = 0 when `(S,S)=0` is the remaining BV algebra frontier.
 
     This follows from the graded Jacobi identity:
     s²F = (S,(S,F)) = ½((S,S),F) = 0 by Jacobi and CME. -/
-def bv_differential_nilpotent_via_assumption (ab : Antibracket) (S : BVAction)
-    (_h : ClassicalMasterEquation ab S) (F : BVFunctional)
-    (h_phys : MathSupportAssumption AssumptionId.bvDifferentialNilpotent
-      ((bvDifferential ab S (bvDifferential ab S F)).functional = fun _ => 0)) :
-  (bvDifferential ab S (bvDifferential ab S F)).functional = fun _ => 0 := by
-  exact h_phys.proof
+def CMEImpliesBVDifferentialSquareZero (ab : Antibracket) (S : BVAction) : Prop :=
+  ClassicalMasterEquation ab S → BVDifferentialSquareZero ab S
 
 /-- Apply BV differential n times -/
 def bvDifferentialN (ab : Antibracket) (S : BVAction) (n : ℕ) (F : BVFunctional) :
@@ -399,13 +404,29 @@ def bvDifferentialN (ab : Antibracket) (S : BVAction) (n : ℕ) (F : BVFunctiona
   | 0 => F
   | n + 1 => bvDifferential ab S (bvDifferentialN ab S n F)
 
-/-- s^n = 0 for n ≥ 2 when CME holds -/
-def bvDifferentialN_zero_via_assumption (ab : Antibracket) (S : BVAction)
-    (_h : ClassicalMasterEquation ab S) (F : BVFunctional) (n : ℕ) (_hn : n ≥ 2)
-    (h_phys : MathSupportAssumption AssumptionId.bvDifferentialNZero
-      ((bvDifferentialN ab S n F).functional = fun _ => 0)) :
+/-- Two more BV differentials may be peeled off any iterate. -/
+theorem bvDifferentialN_add_two (ab : Antibracket) (S : BVAction)
+    (F : BVFunctional) (n : ℕ) :
+    bvDifferentialN ab S (n + 2) F =
+      bvDifferential ab S (bvDifferential ab S (bvDifferentialN ab S n F)) := by
+  induction n with
+  | zero =>
+      rfl
+  | succ n ih =>
+      rw [show bvDifferentialN ab S (Nat.succ n + 2) F =
+          bvDifferential ab S (bvDifferentialN ab S (n + 2) F) by rfl]
+      rw [ih]
+      rfl
+
+/-- Higher BV iterates vanish once the BV differential is square-zero. -/
+theorem bvDifferentialN_zero_of_nilpotent (ab : Antibracket) (S : BVAction)
+    (h_square_zero : BVDifferentialSquareZero ab S)
+    (F : BVFunctional) (n : ℕ) (hn : n ≥ 2) :
     (bvDifferentialN ab S n F).functional = fun _ => 0 := by
-  exact h_phys.proof
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hn
+  rw [Nat.add_comm 2 m]
+  rw [bvDifferentialN_add_two]
+  exact h_square_zero (bvDifferentialN ab S m F)
 
 /-- BV differential raises ghost number by 1 -/
 theorem bvDifferential_ghost (ab : Antibracket) (S : BVAction) (F : BVFunctional) :
@@ -784,7 +805,16 @@ def BVClosed (ab : Antibracket) (S : BVAction) (F : BVFunctional) : Prop :=
 
 /-- BV-exact functional: F = s_BV G for some G -/
 def BVExact (ab : Antibracket) (S : BVAction) (F : BVFunctional) : Prop :=
-  ∃ G : BVFunctional, (bvDifferential ab S G).functional = F.functional
+  ∃ G : BVFunctional, bvDifferential ab S G = F
+
+/-- BV-exact functionals are BV-closed when the BV differential is square-zero. -/
+theorem bvExact_implies_bvClosed_of_nilpotent (ab : Antibracket) (S : BVAction)
+    (h_square_zero : BVDifferentialSquareZero ab S)
+    (F : BVFunctional) (h_exact : BVExact ab S F) :
+    BVClosed ab S F := by
+  rcases h_exact with ⟨G, hF⟩
+  rw [← hF]
+  exact h_square_zero G
 
 /-- BV cohomology H(s_BV) = ker(s_BV)/im(s_BV)
 
@@ -918,18 +948,15 @@ structure BRSTFromBV where
 def BRSTFromBV.brst_operator (bv : BRSTFromBV) : BVFunctional → BVFunctional :=
   bvDifferential bv.ab bv.bv_action
 
-/-- BRST nilpotency from BV
+/-- BRST nilpotency from a square-zero BV differential.
 
-    s² = 0 follows from:
-    1. (S,S) = 0 (classical master equation)
-    2. Graded Jacobi identity for (,)
-
-    Proof: s²F = (S,(S,F)) = ½((S,S),F) = 0 by Jacobi and CME. -/
+    The stronger CME-to-square-zero result is intentionally not claimed here;
+    the current `Antibracket` interface still needs the missing algebraic laws
+    required to prove it from Jacobi and the master equation. -/
 theorem brst_nilpotent_from_bv (bv : BRSTFromBV) (F : BVFunctional) :
-    MathSupportAssumption AssumptionId.bvDifferentialNilpotent
-      ((bv.brst_operator (bv.brst_operator F)).functional = fun _ => 0) →
+    BVDifferentialSquareZero bv.ab bv.bv_action →
     (bv.brst_operator (bv.brst_operator F)).functional = fun _ => 0 :=
-  bv_differential_nilpotent_via_assumption bv.ab bv.bv_action bv.cme F
+  fun h_square_zero => h_square_zero F
 
 /-- The special Lagrangian submanifold φ* = 0
 

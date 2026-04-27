@@ -519,6 +519,24 @@ check_has_matches "Symmetries derives Poincare inverse cancellation" \
 check_no_matches "Symmetries Lorentz/Poincare groups have no support-token group constructors" \
   'lorentzInversePreservesMetric|lorentzGroupInvMulCancel|poincareGroupInvMulCancel|MathSupportAssumption|Assumption-discharge|_via_assumption' \
   PhysicsLogic/Symmetries/Lorentz.lean PhysicsLogic/Symmetries/Poincare.lean
+check_has_matches "BRST exact implies closed is derived from nilpotency" \
+  'theorem\s+exact_implies_closed\b' \
+  PhysicsLogic/QFT/BV/BRST.lean
+check_no_matches "BRST exact closure has no support-token wrapper" \
+  'exact_implies_closed_via_assumption|MathSupportAssumption\s+AssumptionId\.brstExactImpliesClosed|AssumptionId\.brstExactImpliesClosed' \
+  PhysicsLogic/QFT/BV/BRST.lean
+check_has_matches "BV exposes square-zero differential predicate" \
+  'def\s+BVDifferentialSquareZero\b' \
+  PhysicsLogic/QFT/BV/BatalinVilkovisky.lean
+check_has_matches "BV higher iterates are derived from square-zero differential" \
+  'theorem\s+bvDifferentialN_zero_of_nilpotent\b' \
+  PhysicsLogic/QFT/BV/BatalinVilkovisky.lean
+check_has_matches "BV exact implies closed is derived from square-zero differential" \
+  'theorem\s+bvExact_implies_bvClosed_of_nilpotent\b' \
+  PhysicsLogic/QFT/BV/BatalinVilkovisky.lean
+check_no_matches "BV nilpotency layer has no support-token nilpotency wrappers" \
+  'bv_differential_nilpotent_via_assumption|bvDifferentialN_zero_via_assumption|MathSupportAssumption\s+AssumptionId\.(bvDifferentialNilpotent|bvDifferentialNZero)' \
+  PhysicsLogic/QFT/BV/BatalinVilkovisky.lean
 check_has_matches "ClassicalFieldTheory defines affine Maxwell potentials" \
   'structure\s+AffineEMPotential\b' \
   PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean

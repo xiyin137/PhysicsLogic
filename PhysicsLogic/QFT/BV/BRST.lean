@@ -165,17 +165,17 @@ def BRSTClosed (s : BRSTOperator GFS) (F : FieldFunctional GFS) : Prop :=
     They decouple from physical observables. -/
 def BRSTExact (s : BRSTOperator GFS) (F : FieldFunctional GFS) : Prop :=
   ∃ G : FieldFunctional GFS, G.ghost_number.value = F.ghost_number.value - 1 ∧
-    (s.action G).functional = F.functional
+    s.action G = F
 
 /-- Exact functionals are closed (follows from nilpotency)
 
     If F = sG, then sF = s(sG) = 0 by nilpotency. -/
-def exact_implies_closed_via_assumption (s : BRSTOperator GFS) (F : FieldFunctional GFS)
-    (_h : BRSTExact s F)
-    (h_phys : MathSupportAssumption AssumptionId.brstExactImpliesClosed
-      (BRSTClosed s F)) :
+theorem exact_implies_closed (s : BRSTOperator GFS) (F : FieldFunctional GFS)
+    (h : BRSTExact s F) :
     BRSTClosed s F := by
-  exact h_phys.proof
+  rcases h with ⟨G, _h_ghost, hF⟩
+  rw [← hF]
+  exact s.nilpotent G
 
 /-- BRST cohomology H(s) = ker(s)/im(s)
 

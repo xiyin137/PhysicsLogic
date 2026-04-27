@@ -1264,21 +1264,21 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
   else if entry.id = AssumptionId.brstExactImpliesClosed then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.QFT.BV.exact_implies_closed_via_assumption
+      replacementTarget := some `PhysicsLogic.QFT.BV.BRST.exact_implies_closed
       rationale :=
-        "Nilpotence and grading identities in the BV complex should be derived from the BV operator definitions." }
+        "The BRST exact-implies-closed implication is now derived directly from the square-zero BRST operator definition." }
   else if entry.id = AssumptionId.bvDifferentialNilpotent then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.QFT.BV.bv_differential_nilpotent_via_assumption
+      replacementTarget := some `PhysicsLogic.QFT.BV.CMEImpliesBVDifferentialSquareZero
       rationale :=
-        "Nilpotence and grading identities in the BV complex should be derived from the BV operator definitions." }
+        "CME-to-square-zero remains the BV algebra frontier; the antibracket interface must expose the missing congruence, zero, and linearity laws before this can be proved." }
   else if entry.id = AssumptionId.bvDifferentialNZero then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.QFT.BV.bvDifferentialN_zero_via_assumption
+      replacementTarget := some `PhysicsLogic.QFT.BV.bvDifferentialN_zero_of_nilpotent
       rationale :=
-        "Nilpotence and grading identities in the BV complex should be derived from the BV operator definitions." }
+        "Higher BV iterates are now derived from the explicit square-zero differential predicate; deriving square-zero from CME remains separate mathematical debt." }
   else if entry.id = AssumptionId.pathIntegralBerezinianMultiplicativity then
     { kind := AssumptionKind.importedMathematics
       priority := ProofPriority.high
@@ -1424,7 +1424,7 @@ def assumptionRegistry : List AssumptionEntry :=
   , ⟨AssumptionId.quantumSingletPauliCorrelation,
       "Singlet-state Pauli correlation formula is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.brstExactImpliesClosed,
-      "BRST exact implies BRST closed is assumed in this abstraction layer."⟩
+      "Historical support id: BRST exact implies BRST closed is now derived from the nilpotent BRST operator definition."⟩
   , ⟨AssumptionId.brstGaugeFixedInvariant,
       "BRST invariance of the gauge-fixed action is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.brstGaugeFixingDifferenceExact,
@@ -1462,9 +1462,9 @@ def assumptionRegistry : List AssumptionEntry :=
   , ⟨AssumptionId.qftAnomalyGravitationalD10MwPolynomial,
       "The explicit 10D Majorana-Weyl gravitational-anomaly polynomial coefficients are assumed in this abstraction layer."⟩
   , ⟨AssumptionId.bvDifferentialNilpotent,
-      "Nilpotency of the BV differential under the classical master equation is assumed in this abstraction layer."⟩
+      "Open BV algebra obligation: derive square-zero of the BV differential from the classical master equation once the antibracket interface exposes the needed algebraic laws."⟩
   , ⟨AssumptionId.bvDifferentialNZero,
-      "Vanishing of higher BV differential iterates (n >= 2) is assumed in this abstraction layer."⟩
+      "Historical support id: higher BV differential iterates now vanish by theorem from an explicit square-zero differential predicate."⟩
   , ⟨AssumptionId.bvGaugeIndependence,
       "Gauge-fixing independence in BV via BV-exact variation is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.bvFaddeevPopovGaugeSliceRegular,
