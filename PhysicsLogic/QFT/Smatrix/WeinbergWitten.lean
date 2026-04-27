@@ -205,11 +205,6 @@ def TensorRotationWeight.toReal : TensorRotationWeight → ℝ
   | .plusOne => 1
   | .plusTwo => 2
 
-/-- Every allowed tensor weight has absolute value at most `2`. -/
-lemma TensorRotationWeight.abs_toReal_le_two (w : TensorRotationWeight) :
-    |w.toReal| ≤ (2 : ℝ) := by
-  cases w <;> norm_num [TensorRotationWeight.toReal]
-
 /-- Possible rotation weights for a Lorentz vector under rotations around the
 momentum axis: the helicity-adapted vector modes carry weights `-1`, `0`, or
 `1`. -/
@@ -224,11 +219,6 @@ def VectorRotationWeight.toReal : VectorRotationWeight → ℝ
   | .minusOne => -1
   | .zero => 0
   | .plusOne => 1
-
-/-- Every allowed vector weight has absolute value at most `1`. -/
-lemma VectorRotationWeight.abs_toReal_le_one (w : VectorRotationWeight) :
-    |w.toReal| ≤ (1 : ℝ) := by
-  cases w <;> norm_num [VectorRotationWeight.toReal]
 
 /-- A complex linear combination of off-forward current components. -/
 noncomputable def vectorModeValue

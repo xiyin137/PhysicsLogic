@@ -266,7 +266,7 @@ theorem current_branch_rotation_helicity_bound
   rcases current_branch_double_helicity_weight setup with ⟨w, hw⟩
   have h_weight_bound : |2 * setup.state.helicity| ≤ (1 : ℝ) := by
     rw [hw]
-    exact VectorRotationWeight.abs_toReal_le_one w
+    cases w <;> norm_num [VectorRotationWeight.toReal]
   have h_abs_mul : |2 * setup.state.helicity| = 2 * |setup.state.helicity| := by
     rw [abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
   rw [h_abs_mul] at h_weight_bound
@@ -505,7 +505,7 @@ theorem stress_branch_helicity_bound
   rcases stress_branch_double_helicity_weight setup with ⟨w, hw⟩
   have h_weight_bound : |2 * setup.state.helicity| ≤ (2 : ℝ) := by
     rw [hw]
-    exact TensorRotationWeight.abs_toReal_le_two w
+    cases w <;> norm_num [TensorRotationWeight.toReal]
   have h_abs_mul : |2 * setup.state.helicity| = 2 * |setup.state.helicity| := by
     rw [abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
   rw [h_abs_mul] at h_weight_bound

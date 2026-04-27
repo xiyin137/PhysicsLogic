@@ -140,12 +140,12 @@ require "csv"
 
 path = ARGV.fetch(0)
 budgets = {
-  "Theatre" => 20,
+  "Theatre" => 19,
   "Wrapper" => 13,
   "LiteralPhysicsResult" => 0,
 }
 layer_budgets = {
-  "yes" => 33,
+  "yes" => 32,
 }
 
 classification_counts = Hash.new(0)
@@ -391,6 +391,9 @@ check_no_matches "Weinberg-Witten tensor mode is not raw indicator literal" \
   PhysicsLogic/QFT/Smatrix/WeinbergWitten.lean
 check_no_matches "Weinberg-Witten current mode is not raw indicator literal" \
   'fun μ => if μ = 0 then 1 else 0' \
+  PhysicsLogic/QFT/Smatrix/WeinbergWitten.lean
+check_no_matches "Weinberg-Witten has no standalone rotation-weight arithmetic lemmas" \
+  'lemma\s+(TensorRotationWeight\.abs_toReal_le_two|VectorRotationWeight\.abs_toReal_le_one)\b' \
   PhysicsLogic/QFT/Smatrix/WeinbergWitten.lean
 check_has_matches "Bell finite CHSH library theorem exists" 'theorem\s+bell_theorem\b' PhysicsLogic/QuantumInformation/BellCHSH.lean
 check_has_matches "QuantumInformation imports BellCHSH library" 'import\s+PhysicsLogic\.QuantumInformation\.BellCHSH' PhysicsLogic/QuantumInformation.lean
