@@ -79,17 +79,11 @@ def BlackHole.toPageEntropySnapshot (bh : BlackHole) :
   radiatedEntropy_nonneg := bh.radiatedEntropy_nonneg
   radiatedEntropy_le_initial := bh.radiatedEntropy_le_initial
 
-theorem BlackHole.is_old_iff_pageSnapshot_pastPageTime (bh : BlackHole) :
-    bh.is_old ↔ bh.toPageEntropySnapshot.pastPageTime := by
-  rfl
-
 theorem BlackHole.is_old_of_radiated_ge_half (bh : BlackHole)
     (h_half : bh.radiatedEntropy ≥ bh.initialEntropy / 2) :
     bh.is_old := by
-  rw [BlackHole.is_old_iff_pageSnapshot_pastPageTime]
-  exact
-    PhysicsLogic.QuantumInformation.PageEntropySnapshot.pastPageTime_of_radiated_ge_half
-      bh.toPageEntropySnapshot h_half
+  unfold BlackHole.is_old
+  linarith
 
 -- ========================================
 -- AMPS SETUP: FOUR-PARTITE SYSTEM E ⊗ L ⊗ Ã ⊗ B'

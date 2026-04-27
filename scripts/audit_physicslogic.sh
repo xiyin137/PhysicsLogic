@@ -140,12 +140,12 @@ require "csv"
 
 path = ARGV.fetch(0)
 budgets = {
-  "Theatre" => 50,
+  "Theatre" => 49,
   "Wrapper" => 17,
   "LiteralPhysicsResult" => 33,
 }
 layer_budgets = {
-  "yes" => 100,
+  "yes" => 99,
 }
 
 classification_counts = Hash.new(0)
@@ -420,6 +420,9 @@ check_has_matches "QuantumInformation has Page entropy snapshot" \
   PhysicsLogic/QuantumInformation/InformationTheorems.lean
 check_has_matches "AMPS derives old black hole from entropy snapshot" \
   'theorem\s+BlackHole\.is_old_of_radiated_ge_half\b' \
+  PhysicsLogic/Papers/AMPS.lean
+check_no_matches "AMPS has no Page-snapshot oldness equivalence wrapper" \
+  'theorem\s+BlackHole\.is_old_iff_pageSnapshot_pastPageTime\b' \
   PhysicsLogic/Papers/AMPS.lean
 check_no_matches "AMPS reader no longer blocks on derived oldness" \
   '`AMPS\.BlackHole\.is_old\b' \
