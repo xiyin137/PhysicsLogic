@@ -341,6 +341,18 @@ check_has_matches "Witten benchmark has finite N=1 supercharge carrier" \
 check_has_matches "Witten benchmark proves T3 preserved supercharge list complete" \
   'theorem\s+t3PreservedSupercharges_complete\b' \
   PhysicsLogic/Papers/WittenConstraints.lean
+check_has_matches "Witten framework derives regulator SUSY preservation from bridge data" \
+  'theorem\s+WittenIndexFramework\.t3RegulatorPreservesSupersymmetry\b' \
+  PhysicsLogic/QFT/Supersymmetry/WittenIndex.lean
+check_has_matches "Witten framework derives analytic control from trace and beta data" \
+  'theorem\s+WittenIndexFramework\.regulatedAnalyticControl\b' \
+  PhysicsLogic/QFT/Supersymmetry/WittenIndex.lean
+check_has_matches "Witten benchmark derives regulated analytic control for paper input" \
+  'theorem\s+regulatedIndexAnalyticControl\b' \
+  PhysicsLogic/Papers/WittenConstraints.lean
+check_no_matches "Witten obstruction data has no support-token assumption fields" \
+  'MathSupportAssumption\s+AssumptionId\.(wittenT3RegulatorPreservesSUSY|wittenT3SpectrumDiscrete|wittenContinuumLimitFromIntegerBetaIndependent)|regulatorPreservesSUSY\s*:\s*MathSupportAssumption|spectrumDiscrete\s*:\s*MathSupportAssumption|continuumLimit\s*:\s*MathSupportAssumption' \
+  PhysicsLogic/QFT/Supersymmetry/WittenIndex.lean PhysicsLogic/Papers/WittenConstraints.lean
 check_has_matches "SU2 T3 quantized vacuum-sector example exists" \
   'def\s+su2QuantizedVacuumSectorT3\b' \
   PhysicsLogic/Examples/SU2T3VacuumSector.lean

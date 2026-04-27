@@ -1357,14 +1357,14 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
     { kind := AssumptionKind.importedPhysicsTheorem
       priority := ProofPriority.mustProve
       replacementTarget :=
-        some `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry
+        some `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.t3RegulatorPreservesSupersymmetry
       rationale :=
         "Witten's index obstruction uses the compact T3 regulator only if it preserves the supercharge used to pair nonzero-energy modes. This physical step must remain a named theorem obligation, not a hidden bridge." }
   else if entry.id = AssumptionId.wittenT3SpectrumDiscrete then
     { kind := AssumptionKind.importedPhysicsTheorem
       priority := ProofPriority.mustProve
       replacementTarget :=
-        some `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl
+        some `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.regulatedAnalyticControl
       rationale :=
         "The regulated Witten trace requires discrete/trace-class analytic control and beta-independence. The obstruction theorem must expose this support rather than assuming an unconstrained index value." }
   else if entry.id =

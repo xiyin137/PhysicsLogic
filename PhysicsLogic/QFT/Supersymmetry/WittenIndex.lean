@@ -1,4 +1,3 @@
-import PhysicsLogic.Assumptions
 import PhysicsLogic.QFT.Supersymmetry.Index
 import PhysicsLogic.QFT.Supersymmetry.SYM4d
 
@@ -26,7 +25,7 @@ structure WittenIndexFramework where
     indexData.system = regulator.effectiveQuantumMechanics
   support : WittenIndexSupport
   /-- The support package refers to this exact index datum. -/
-    support_index_matches : support.index = indexData
+  support_index_matches : support.index = indexData
   notes : String := ""
 
 def WittenIndexFramework.hasRegulatorBridge
@@ -39,6 +38,18 @@ def T3RegulatorPreservesSupersymmetry
     (framework : WittenIndexFramework) : Prop :=
   framework.hasRegulatorBridge
 
+/-- The selected compactified regulator preserves the relevant supersymmetry
+whenever its bridge data identifies the effective state space and supplies a
+nonempty preserved-supercharge family. -/
+theorem WittenIndexFramework.t3RegulatorPreservesSupersymmetry
+    (framework : WittenIndexFramework) :
+    T3RegulatorPreservesSupersymmetry framework := by
+  dsimp [T3RegulatorPreservesSupersymmetry, WittenIndexFramework.hasRegulatorBridge,
+    CompactifiedSYMRegulator.HasBridge]
+  exact
+    ⟨framework.regulator.regulatorBridge.effectiveStateSpaceMatches,
+      framework.regulator.regulatorBridge.preservedSuperchargesNonempty⟩
+
 /-- Witten 1982 gap 2: the regulated theory has the discrete/trace-class
 analytic control needed for a well-defined, beta-independent integer index.
 The trace-class and discrete-spectrum support ids live in the regulated
@@ -47,6 +58,17 @@ def RegulatedWittenIndexAnalyticControl
     (framework : WittenIndexFramework) : Prop :=
   WittenIndexDefined framework.indexData ∧
     WittenIndexBetaIndependent framework.indexData
+
+/-- Trace-definition plus beta-independence data give the analytic-control
+predicate used by the obstruction theorem. -/
+theorem WittenIndexFramework.regulatedAnalyticControl
+    (framework : WittenIndexFramework)
+    (h_beta : WittenIndexBetaIndependent framework.indexData) :
+    RegulatedWittenIndexAnalyticControl framework := by
+  constructor
+  · intro beta h_beta_pos
+    exact framework.indexData.traceFormula beta h_beta_pos
+  · exact h_beta
 
 /-- Witten 1982 gap 3: continuum/vacuum bridge used by the obstruction
 argument.
@@ -64,24 +86,18 @@ def ContinuumIndexVacuumBridge
 structure IndexObstructionData where
   id : String
   framework : WittenIndexFramework
-  /-- The finite-volume/T3 regulator preserves the supersymmetry used by the
-      index argument. -/
-  regulatorPreservesSUSY :
-    MathSupportAssumption AssumptionId.wittenT3RegulatorPreservesSUSY
-      (T3RegulatorPreservesSupersymmetry framework)
   /-- The regulated trace has the analytic control needed for an integer
       beta-independent Witten index. -/
-  spectrumDiscrete :
-    MathSupportAssumption AssumptionId.wittenT3SpectrumDiscrete
-      (RegulatedWittenIndexAnalyticControl framework)
+  analyticControl : RegulatedWittenIndexAnalyticControl framework
   /-- The nonzero regulated index implies a supersymmetric vacuum only through
-      the explicit continuum/vacuum bridge, conditional on the previous two
-      obligations. -/
-  continuumLimit :
-    MathSupportAssumption AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent
-      (ContinuumIndexVacuumBridge framework)
+      the explicit continuum/vacuum bridge, conditional on the regulator and
+      analytic-control obligations. -/
+  continuumBridge : ContinuumIndexVacuumBridge framework
   nonzeroIndexSupport : SupportId
   obstructionSupport : SupportId
+  regulatorPreservesSupport : SupportId
+  analyticControlSupport : SupportId
+  continuumBridgeSupport : SupportId
   targetStatement : String
   notes : String := ""
 
@@ -90,9 +106,9 @@ def IndexObstructionData.supportDependencies
     List SupportId :=
   [ data.nonzeroIndexSupport,
     data.obstructionSupport,
-    mkSupportId AssumptionId.wittenT3RegulatorPreservesSUSY,
-    mkSupportId AssumptionId.wittenT3SpectrumDiscrete,
-    mkSupportId AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent ]
+    data.regulatorPreservesSupport,
+    data.analyticControlSupport,
+    data.continuumBridgeSupport ]
 
 def IndexObstructsSUSYBreaking
     (data : IndexObstructionData) : Prop :=
@@ -104,9 +120,9 @@ theorem IndexObstructionData.obstructsSUSYBreaking
     IndexObstructsSUSYBreaking data := by
   intro h_nonzero h_broken
   exact h_broken
-    (data.continuumLimit.proof
-      data.regulatorPreservesSUSY.proof
-      data.spectrumDiscrete.proof
+    (data.continuumBridge
+      data.framework.t3RegulatorPreservesSupersymmetry
+      data.analyticControl
       h_nonzero)
 
 end PhysicsLogic.QFT.Supersymmetry

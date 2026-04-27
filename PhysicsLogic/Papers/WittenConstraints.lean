@@ -10,9 +10,10 @@ import PhysicsLogic.SpaceTime.Tori
 /-!
 # Witten, "Constraints on Supersymmetry Breaking" (1982)
 
-Metadata-first paper test for the Witten-index argument. This file does not
-prove the spectral or gauge-theoretic mathematics. It records the paper-level
-claim graph and the hidden supports that a faithful formalization must expose.
+Paper test for the Witten-index argument.  The file imports concrete finite
+Witten-index computations where they exist and keeps the remaining gauge-sector
+and continuum/vacuum bridges as typed obligations.  The regulator-preservation
+and finite analytic-control steps are no longer discharged by support tokens.
 
 Universe note: this is an argument-map benchmark file. The high-universe input
 surface keeps the source theory, regulator, gauge data, spectra, trace
@@ -173,6 +174,11 @@ structure WittenRegulatedSystemInput where
   traceFormula :
     (b : Beta) -> (h : positiveBeta b) ->
       traceValue (traceExpressionAt b) = indexValue b
+  indexValue_betaIndependent :
+    ∀ b₁ b₂,
+      positiveBeta b₁ ->
+      positiveBeta b₂ ->
+      indexValue b₁ = indexValue b₂
   regulatorParameter : RegulatorParameter
   traceClassSupport : SupportId
   discreteSpectrumSupport : SupportId
@@ -215,6 +221,9 @@ noncomputable def ofFinitePairedSpectrum
   traceValue := fun trace => trace.index
   traceFormula := by
     intro beta _h_beta
+    rfl
+  indexValue_betaIndependent := by
+    intro beta₁ beta₂ _h₁ _h₂
     rfl
   regulatorParameter := regulatorParameter
   traceClassSupport := traceClassSupport
@@ -778,30 +787,32 @@ def indexFramework
     support := indexSupport regulated
     support_index_matches := rfl }
 
+/-- The paper-side regulated system has analytic control exactly when its trace
+formula and beta-independence data have been supplied. -/
+theorem regulatedIndexAnalyticControl
+    (input : SYMSourceTheoryInput.{u, v})
+    (regulated : WittenRegulatedSystemInput.{u, v, a, b, c}) :
+    RegulatedWittenIndexAnalyticControl (indexFramework input regulated) := by
+  refine (indexFramework input regulated).regulatedAnalyticControl ?_
+  intro beta₁ beta₂ h₁ h₂
+  exact regulated.indexValue_betaIndependent beta₁ beta₂ h₁ h₂
+
 def obstructionData
     (input : SYMSourceTheoryInput.{u, v})
     (regulated : WittenRegulatedSystemInput.{u, v, a, b, c})
-    (regulatorPreservesSUSY :
-      MathSupportAssumption AssumptionId.wittenT3RegulatorPreservesSUSY
-        (T3RegulatorPreservesSupersymmetry
-          (indexFramework input regulated)))
-    (spectrumDiscrete :
-      MathSupportAssumption AssumptionId.wittenT3SpectrumDiscrete
-        (RegulatedWittenIndexAnalyticControl
-          (indexFramework input regulated)))
-    (continuumLimit :
-      MathSupportAssumption
-        AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent
-        (ContinuumIndexVacuumBridge
-          (indexFramework input regulated))) :
+    (continuumBridge :
+      ContinuumIndexVacuumBridge (indexFramework input regulated)) :
     IndexObstructionData :=
   { id := "witten1982.index_obstruction"
     framework := indexFramework input regulated
-    regulatorPreservesSUSY := regulatorPreservesSUSY
-    spectrumDiscrete := spectrumDiscrete
-    continuumLimit := continuumLimit
+    analyticControl := regulatedIndexAnalyticControl input regulated
+    continuumBridge := continuumBridge
     nonzeroIndexSupport := nonzeroIndexSupport.id
     obstructionSupport := obstructionSupport.id
+    regulatorPreservesSupport := mkSupportId AssumptionId.wittenT3RegulatorPreservesSUSY
+    analyticControlSupport := mkSupportId AssumptionId.wittenT3SpectrumDiscrete
+    continuumBridgeSupport :=
+      mkSupportId AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent
     targetStatement := "nonzero Witten index obstructs spontaneous supersymmetry breaking" }
 
 def indexDefinitionHeader : ClaimHeader :=
@@ -923,25 +934,12 @@ def obstructionHeader : ClaimHeader :=
 def obstructionClaim :
     (input : SYMSourceTheoryInput.{u, v}) ->
     (regulated : WittenRegulatedSystemInput.{u, v, a, b, c}) ->
-    (regulatorPreservesSUSY :
-      MathSupportAssumption AssumptionId.wittenT3RegulatorPreservesSUSY
-        (T3RegulatorPreservesSupersymmetry
-          (indexFramework input regulated))) ->
-    (spectrumDiscrete :
-      MathSupportAssumption AssumptionId.wittenT3SpectrumDiscrete
-        (RegulatedWittenIndexAnalyticControl
-          (indexFramework input regulated))) ->
-    (continuumLimit :
-      MathSupportAssumption
-        AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent
-        (ContinuumIndexVacuumBridge
-          (indexFramework input regulated))) ->
+    (continuumBridge :
+      ContinuumIndexVacuumBridge (indexFramework input regulated)) ->
     FormalClaim
       (IndexObstructsSUSYBreaking
-        (obstructionData input regulated regulatorPreservesSUSY
-          spectrumDiscrete continuumLimit)) :=
-  fun _input _regulated _regulatorPreservesSUSY _spectrumDiscrete
-      _continuumLimit =>
+        (obstructionData input regulated continuumBridge)) :=
+  fun _input _regulated _continuumBridge =>
   { header := obstructionHeader
     statementAnchor :=
       ⟨`PhysicsLogic.QFT.Supersymmetry.IndexObstructsSUSYBreaking, by decide⟩ }
