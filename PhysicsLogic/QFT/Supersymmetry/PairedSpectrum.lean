@@ -1,6 +1,7 @@
 import PhysicsLogic.QFT.Supersymmetry.Index
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Data.Fintype.Option
 
 /-!
 # Paired Spectra and Witten-Index Derivations
@@ -58,6 +59,98 @@ structure FinitePairedSpectrum (Beta : Type v) where
         else
           0
   support : SupportId
+
+/-- Finite Witten-index spectral data whose positive-energy levels are not
+bare multiplicity fields: each positive level carries an actual finite SUSY
+pairing block.  The construction below turns this into a
+`FinitePairedSpectrum` and derives the positive-level multiplicity equality
+from the block bijection theorem in `Supersymmetry.Algebra`. -/
+structure FiniteBlockPairedSpectrum (Beta : Type v) where
+  PositiveLevel : Type u
+  fintypePositiveLevel : Fintype PositiveLevel
+  betaValue : Beta -> ℝ
+  positiveBeta : Beta -> Prop
+  positiveBeta_value_pos : ∀ beta, positiveBeta beta -> 0 < betaValue beta
+  block : PositiveLevel -> NonzeroEnergySUSYPairingBlock
+  block_energy_nonnegative : ∀ level, 0 ≤ (block level).energy
+  bosonicZeroModes : Nat
+  fermionicZeroModes : Nat
+  support : SupportId
+
+namespace FiniteBlockPairedSpectrum
+
+/-- Convert a spectrum built from positive-energy SUSY pairing blocks into the
+finite paired-spectrum interface.  The unique `none` level is the zero-energy
+sector; `some level` ranges over positive paired blocks. -/
+noncomputable def toFinitePairedSpectrum {Beta : Type v}
+    (spectrum : FiniteBlockPairedSpectrum.{u, v} Beta) :
+    FinitePairedSpectrum.{u, v} Beta where
+  EnergyLevel := Option spectrum.PositiveLevel
+  fintypeEnergy := by
+    letI : Fintype spectrum.PositiveLevel := spectrum.fintypePositiveLevel
+    infer_instance
+  zeroEnergy := fun
+    | none => True
+    | some _ => False
+  decidableZeroEnergy := by
+    intro level
+    cases level <;> infer_instance
+  betaValue := spectrum.betaValue
+  positiveBeta := spectrum.positiveBeta
+  positiveBeta_value_pos := spectrum.positiveBeta_value_pos
+  energy := fun
+    | none => 0
+    | some level => (spectrum.block level).energy
+  energy_nonnegative := by
+    intro level
+    cases level with
+    | none => simp
+    | some level => exact spectrum.block_energy_nonnegative level
+  zeroEnergy_iff_energy_zero := by
+    intro level
+    cases level with
+    | none => simp
+    | some level =>
+        simp
+        exact (spectrum.block level).energy_ne_zero
+  bosonicMultiplicity := fun
+    | none => spectrum.bosonicZeroModes
+    | some level =>
+        letI : Fintype (spectrum.block level).BosonicEigenspace :=
+          (spectrum.block level).bosonicFintype
+        Fintype.card (spectrum.block level).BosonicEigenspace
+  fermionicMultiplicity := fun
+    | none => spectrum.fermionicZeroModes
+    | some level =>
+        letI : Fintype (spectrum.block level).FermionicEigenspace :=
+          (spectrum.block level).fermionicFintype
+        Fintype.card (spectrum.block level).FermionicEigenspace
+  positiveEnergy_pairing := by
+    intro level h_positive
+    cases level with
+    | none => exact False.elim (h_positive trivial)
+    | some level =>
+        exact (spectrum.block level).bosonic_card_eq_fermionic
+  zeroModeIndexValue := Int.ofNat spectrum.bosonicZeroModes -
+    Int.ofNat spectrum.fermionicZeroModes
+  zeroModeIndex_eq := by
+    classical
+    letI : Fintype spectrum.PositiveLevel := spectrum.fintypePositiveLevel
+    rw [univ_option]
+    simp [Finset.insertNone]
+  support := spectrum.support
+
+/-- At a positive level supplied by a SUSY pairing block, the bosonic and
+fermionic multiplicities are derived from the block equivalence, not asserted
+as an independent spectrum field. -/
+theorem positiveLevel_pairing_from_block {Beta : Type v}
+    (spectrum : FiniteBlockPairedSpectrum.{u, v} Beta)
+    (level : spectrum.PositiveLevel) :
+    (spectrum.toFinitePairedSpectrum).bosonicMultiplicity (some level) =
+      (spectrum.toFinitePairedSpectrum).fermionicMultiplicity (some level) := by
+  exact (spectrum.block level).bosonic_card_eq_fermionic
+
+end FiniteBlockPairedSpectrum
 
 namespace FinitePairedSpectrum
 
@@ -226,5 +319,18 @@ theorem toWittenIndexData_nonzero {Beta : Type v}
   exact ⟨beta, h_beta, h_nonzero⟩
 
 end FinitePairedSpectrum
+
+namespace FiniteBlockPairedSpectrum
+
+/-- Finite block-paired spectra inherit the real Witten-trace cancellation
+theorem after conversion to `FinitePairedSpectrum`. -/
+theorem gradedTraceReal_eq_zeroModeIndex_from_blocks {Beta : Type v}
+    (spectrum : FiniteBlockPairedSpectrum.{u, v} Beta)
+    (beta : Beta) :
+    (spectrum.toFinitePairedSpectrum).gradedTraceReal beta =
+      ((spectrum.toFinitePairedSpectrum).zeroModeIndex : ℝ) :=
+  (spectrum.toFinitePairedSpectrum).gradedTraceReal_eq_zeroModeIndex beta
+
+end FiniteBlockPairedSpectrum
 
 end PhysicsLogic.QFT.Supersymmetry

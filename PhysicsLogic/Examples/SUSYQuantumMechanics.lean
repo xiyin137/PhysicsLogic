@@ -723,47 +723,42 @@ theorem pairedSpectrumWittenIndex_nonzero :
   simp [pairedSpectrumWittenIndexData, pairedSpectrumTraceExpressionAt,
     FiniteWittenTraceExpression.indexContribution]
 
-/-- Finite paired-spectrum data behind the paired-spectrum validation model.
+/-- Block-paired finite spectral data behind the paired-spectrum validation
+model.
 
 There is one zero-energy bosonic level and one positive-energy boson/fermion
 pair.  The real trace uses the actual finite Boltzmann weight `exp(-βE)`, with
 energy `0` on the zero mode and energy `2` on the paired excited level. -/
-def pairedSpectrumFinitePairedSpectrum :
-    FinitePairedSpectrum ValidationBeta where
-  EnergyLevel := Fin 2
-  fintypeEnergy := inferInstance
-  zeroEnergy := fun level => level = 0
-  decidableZeroEnergy := inferInstance
+noncomputable def pairedSpectrumFiniteBlockPairedSpectrum :
+    FiniteBlockPairedSpectrum.{0, 0, 0, 0} ValidationBeta where
+  PositiveLevel := PositiveBosonicMode
+  fintypePositiveLevel := inferInstance
   betaValue := fun beta => beta.value
   positiveBeta := fun beta => beta.value > 0
   positiveBeta_value_pos := by
     intro beta h
     exact h
-  energy := fun level => if level = 0 then 0 else 2
-  energy_nonnegative := by
+  block := fun _ => pairedPositiveEnergyBlock
+  block_energy_nonnegative := by
     intro level
-    by_cases h : level = 0 <;> simp [h]
-  zeroEnergy_iff_energy_zero := by
-    intro level
-    by_cases h : level = 0
-    · simp [h]
-    · simp [h]
-  bosonicMultiplicity := fun level => if level = 0 then 1 else 1
-  fermionicMultiplicity := fun level => if level = 0 then 0 else 1
-  positiveEnergy_pairing := by
-    intro level h_positive
-    simp [h_positive]
-  zeroModeIndexValue := 1
-  zeroModeIndex_eq := by
-    change (1 : Int) =
-      ∑ level : Fin 2,
-        if level = 0 then
-          Int.ofNat (if level = 0 then 1 else 1) -
-            Int.ofNat (if level = 0 then 0 else 1)
-        else
-          0
-    simp
-  support := mkSupportId "examples.susy_qm.paired_spectrum.finite_paired_spectrum"
+    change 0 ≤ (2 : ℝ)
+    norm_num
+  bosonicZeroModes := 1
+  fermionicZeroModes := 0
+  support := mkSupportId "examples.susy_qm.paired_spectrum.finite_block_paired_spectrum"
+
+/-- The finite paired-spectrum interface is obtained from concrete positive
+SUSY pairing blocks, not by directly asserting positive-level multiplicity
+equality. -/
+noncomputable def pairedSpectrumFinitePairedSpectrum :
+    FinitePairedSpectrum.{0, 0} ValidationBeta :=
+  pairedSpectrumFiniteBlockPairedSpectrum.toFinitePairedSpectrum
+
+theorem pairedSpectrumFinitePairing_derived_from_block
+    (level : PositiveBosonicMode) :
+    pairedSpectrumFinitePairedSpectrum.bosonicMultiplicity (some level) =
+      pairedSpectrumFinitePairedSpectrum.fermionicMultiplicity (some level) :=
+  pairedSpectrumFiniteBlockPairedSpectrum.positiveLevel_pairing_from_block level
 
 theorem pairedSpectrumFinitePairedSpectrum_trace_eq_index
     (beta : ValidationBeta) :

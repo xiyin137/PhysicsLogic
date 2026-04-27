@@ -1260,6 +1260,16 @@ example :
       Fintype.card pairedPositiveEnergyBlock.FermionicEigenspace :=
   pairedPositiveEnergyBlock_multiplicities_equal
 
+example (level : PositiveBosonicMode) :
+    pairedSpectrumFinitePairedSpectrum.bosonicMultiplicity (some level) =
+      pairedSpectrumFinitePairedSpectrum.fermionicMultiplicity (some level) :=
+  pairedSpectrumFinitePairing_derived_from_block level
+
+example (beta : ValidationBeta) :
+    pairedSpectrumFinitePairedSpectrum.gradedTraceReal beta =
+      (pairedSpectrumFinitePairedSpectrum.zeroModeIndex : ℝ) :=
+  pairedSpectrumFiniteBlockPairedSpectrum.gradedTraceReal_eq_zeroModeIndex_from_blocks beta
+
 example : ∃ state, twoModeFockGrading.bosonicSector state :=
   twoModeFockGrading.bosonicSector_substantive
 

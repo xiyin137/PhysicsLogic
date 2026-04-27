@@ -82,6 +82,9 @@ These recent improvements should not be undone:
   Paper-side wrappers over this boundary do not count as Witten 1982
   derivations; the pairing must be derived in the SUSY algebra substrate
   before it can carry the benchmark.
+- `FiniteBlockPairedSpectrum` converts positive-energy SUSY pairing blocks
+  into a finite paired-spectrum interface, deriving multiplicity equality from
+  block bijections instead of accepting it only as a spectrum field.
 - `Examples.SUSYQuantumMechanics` now exposes a concrete positive-energy
   pairing block tied to the displayed supercharge and Hamiltonian action; this
   is the finite-model seed for B1, not a substitute for the full

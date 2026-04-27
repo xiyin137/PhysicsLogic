@@ -140,6 +140,15 @@ check_has_matches "SUSY-QM example ties pairing block to model supercharge" \
 check_has_matches "SUSY-QM example derives positive bosonic energy" \
   'theorem\s+pairedPositiveBosonicMode_energy_two\b' \
   PhysicsLogic/Examples/SUSYQuantumMechanics.lean
+check_has_matches "PairedSpectrum has block-derived finite spectrum interface" \
+  'structure\s+FiniteBlockPairedSpectrum\b' \
+  PhysicsLogic/QFT/Supersymmetry/PairedSpectrum.lean
+check_has_matches "PairedSpectrum derives positive-level pairing from blocks" \
+  'theorem\s+positiveLevel_pairing_from_block\b' \
+  PhysicsLogic/QFT/Supersymmetry/PairedSpectrum.lean
+check_has_matches "SUSY-QM example builds finite spectrum from pairing blocks" \
+  'def\s+pairedSpectrumFiniteBlockPairedSpectrum\b' \
+  PhysicsLogic/Examples/SUSYQuantumMechanics.lean
 
 section "Faithfulness ledger gates"
 check_has_matches "FaithfulnessLedger infrastructure exists" 'structure\s+FaithfulnessLedger\b' PhysicsLogic/PaperLogic/FaithfulnessLedger.lean
