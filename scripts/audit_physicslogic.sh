@@ -647,7 +647,6 @@ string_theory_physics_assumption_allowlist=(
   AdS3CFTBridge.lean
   AdS5Integrability.lean
   AdS5MirrorTBAQSC.lean
-  AdSCFT.lean
   GeometricSingularities.lean
   SingularityCFTBridge.lean
 )
@@ -701,6 +700,7 @@ check_has_matches "Type I orientifold packages require source claims" 'StringSou
 check_has_matches "Wilson-line/confinement packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/WilsonLinesConfinement.lean
 check_has_matches "Superstring quantization packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringQuantization.lean
 check_has_matches "Superstring explicit-computation packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringExplicitComputations.lean
+check_has_matches "AdS/CFT packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/AdSCFT.lean
 
 section "Notes field drift budget"
 max_default_notes=129
