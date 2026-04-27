@@ -534,6 +534,12 @@ check_has_matches "BRST derives gauge-fixed action invariance" \
 check_no_matches "BRST gauge-fixed invariance has no support-token wrapper" \
   'gauge_fixed_brst_invariant_via_assumption|PhysicsAssumption\s+AssumptionId\.brstGaugeFixedInvariant|AssumptionId\.brstGaugeFixedInvariant' \
   PhysicsLogic/QFT/BV/BRST.lean
+check_has_matches "BRST derives gauge-fixing difference exactness" \
+  'theorem\s+gauge_fixing_difference_exact\b' \
+  PhysicsLogic/QFT/BV/BRST.lean
+check_no_matches "BRST gauge-fixing difference has no support-token wrapper" \
+  'gauge_fixing_difference_exact_via_assumption|PhysicsAssumption\s+AssumptionId\.brstGaugeFixingDifferenceExact|AssumptionId\.brstGaugeFixingDifferenceExact' \
+  PhysicsLogic/QFT/BV/BRST.lean
 check_has_matches "BV exposes square-zero differential predicate" \
   'def\s+BVDifferentialSquareZero\b' \
   PhysicsLogic/QFT/BV/BatalinVilkovisky.lean

@@ -1273,6 +1273,12 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
       replacementTarget := some `PhysicsLogic.QFT.BV.BRST.gauge_fixed_brst_invariant
       rationale :=
         "BRST invariance of S_inv + sΨ is now derived from BRST additivity, invariance of S_inv, and nilpotency." }
+  else if entry.id = AssumptionId.brstGaugeFixingDifferenceExact then
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.QFT.BV.BRST.gauge_fixing_difference_exact
+      rationale :=
+        "Gauge-fixing differences are now derived by BRST subtraction applied to the difference of gauge-fixing fermions." }
   else if entry.id = AssumptionId.bvDifferentialNilpotent then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
@@ -1434,7 +1440,7 @@ def assumptionRegistry : List AssumptionEntry :=
   , ⟨AssumptionId.brstGaugeFixedInvariant,
       "Historical support id: BRST invariance of the gauge-fixed action is now derived from additivity, invariant-action closure, and nilpotency."⟩
   , ⟨AssumptionId.brstGaugeFixingDifferenceExact,
-      "BRST exactness of differences between gauge-fixed actions is assumed in this abstraction layer."⟩
+      "Historical support id: BRST exactness of differences between gauge-fixed actions is now derived from BRST subtraction on gauge-fixing fermions."⟩
   , ⟨AssumptionId.pathIntegralDiscretizedContinuumLimit,
       "Convergence from discretized path-integral regulators to a continuum amplitude is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.pathIntegralInstantonSemiclassicalWeight,

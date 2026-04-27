@@ -1,5 +1,6 @@
 import PhysicsLogic.SpaceTime.Basic
 import PhysicsLogic.Assumptions
+import Mathlib.Tactic
 
 namespace PhysicsLogic.QFT.BV.BRST
 
@@ -108,6 +109,14 @@ def addFieldFunctional {GFS : Type*} (F G : FieldFunctional GFS)
   ghost_number := F.ghost_number
   parity := F.parity
 
+/-- Difference of two functionals with compatible ghost number and parity. -/
+def subFieldFunctional {GFS : Type*} (F G : FieldFunctional GFS)
+    (_h_ghost : F.ghost_number = G.ghost_number)
+    (_h_parity : F.parity = G.parity) : FieldFunctional GFS where
+  functional := fun φ => F.functional φ - G.functional φ
+  ghost_number := F.ghost_number
+  parity := F.parity
+
 /-- BRST transformation s
 
     A derivation on the field algebra satisfying:
@@ -131,6 +140,12 @@ structure BRSTOperator (GFS : Type*) where
       (h_parity : F.parity = G.parity),
     (action (addFieldFunctional F G h_ghost h_parity)).functional =
       fun φ => (action F).functional φ + (action G).functional φ
+  /-- Subtraction on compatible functionals. -/
+  map_sub : ∀ (F G : FieldFunctional GFS)
+      (h_ghost : F.ghost_number = G.ghost_number)
+      (h_parity : F.parity = G.parity),
+    (action (subFieldFunctional F G h_ghost h_parity)).functional =
+      fun φ => (action F).functional φ - (action G).functional φ
 
 /-- BRST transformations for Yang-Mills theory
 
@@ -296,17 +311,26 @@ theorem gauge_fixed_brst_invariant (gf : GaugeFixedAction GFS) :
     S_gf' - S_gf = s·(Ψ' - Ψ)
 
     This is the key fact ensuring gauge-fixing independence. -/
-def gauge_fixing_difference_exact_via_assumption (gf₁ gf₂ : GaugeFixedAction GFS)
-    (_h_same_inv : gf₁.invariant_action = gf₂.invariant_action)
-    (_h_same_s : gf₁.s = gf₂.s)
-    (h_phys : PhysicsAssumption AssumptionId.brstGaugeFixingDifferenceExact
-      (∃ Δ : FieldFunctional GFS,
-        (fun φ => gf₂.action.functional φ - gf₁.action.functional φ) =
-        (gf₁.s.action Δ).functional)) :
+theorem gauge_fixing_difference_exact (gf₁ gf₂ : GaugeFixedAction GFS)
+    (h_same_inv : gf₁.invariant_action = gf₂.invariant_action)
+    (h_same_s : gf₁.s = gf₂.s) :
   ∃ Δ : FieldFunctional GFS,
     (fun φ => gf₂.action.functional φ - gf₁.action.functional φ) =
     (gf₁.s.action Δ).functional := by
-  exact h_phys.proof
+  let Δ : FieldFunctional GFS :=
+    subFieldFunctional gf₂.gf_fermion.functional gf₁.gf_fermion.functional
+      (by rw [gf₂.gf_fermion.ghost_constraint, gf₁.gf_fermion.ghost_constraint])
+      (by rw [gf₂.gf_fermion.parity_constraint, gf₁.gf_fermion.parity_constraint])
+  refine ⟨Δ, ?_⟩
+  funext φ
+  have hΔ := congrFun
+    (gf₁.s.map_sub gf₂.gf_fermion.functional gf₁.gf_fermion.functional
+      (by rw [gf₂.gf_fermion.ghost_constraint, gf₁.gf_fermion.ghost_constraint])
+      (by rw [gf₂.gf_fermion.parity_constraint, gf₁.gf_fermion.parity_constraint])) φ
+  simp [GaugeFixedAction.action, addFieldFunctional, subFieldFunctional, Δ] at hΔ ⊢
+  rw [← h_same_inv, ← h_same_s]
+  rw [hΔ]
+  ring
 
 /- ============= PHYSICAL STATE SPACE ============= -/
 
