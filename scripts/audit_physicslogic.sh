@@ -140,12 +140,12 @@ require "csv"
 
 path = ARGV.fetch(0)
 budgets = {
-  "Theatre" => 46,
+  "Theatre" => 42,
   "Wrapper" => 17,
   "LiteralPhysicsResult" => 4,
 }
 layer_budgets = {
-  "yes" => 67,
+  "yes" => 63,
 }
 
 classification_counts = Hash.new(0)
@@ -512,6 +512,9 @@ check_no_matches "critical trim: no phi4 literal beta-function theorem wrappers"
   PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
 check_no_matches "critical trim: no fluid coherence theorem wrappers" \
   'theorem\s+(kinematicViscosity_mul_density|machNumber_mul_speed|incompressible_continuity_materialDerivative_zero|velocityFromPotential_irrotational|vorticityTransportEquation_incompressible|helmholtz_first_from_zero_viscosity_transport|not_subsonic_and_supersonic)\b' \
+  PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+check_no_matches "critical trim: no QFT definition-mode enum theorem wrappers" \
+  'theorem\s+(UVCompleteLocalQFT\.mode_eq_uvCompleteLocal|perturbativeDerivativeEFT_ne_nonperturbativeWilsonianEffectiveAction|perturbativeDerivativeEFT_ne_sectorUVCompleteInsideLargerEFT|uvCompleteLocal_ne_perturbativeDerivativeEFT)\b' \
   PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
 
 paper_benchmark_files=(

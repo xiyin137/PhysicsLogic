@@ -658,21 +658,6 @@ example :
     StandardModelBareTermKind.counterterm ∈ allStandardModelBareTermKinds :=
   counterterm_mem_allStandardModelBareTermKinds
 
-example :
-    QFTDefinitionMode.perturbativeDerivativeEFT ≠
-      QFTDefinitionMode.nonperturbativeWilsonianEffectiveAction :=
-  perturbativeDerivativeEFT_ne_nonperturbativeWilsonianEffectiveAction
-
-example :
-    QFTDefinitionMode.perturbativeDerivativeEFT ≠
-      QFTDefinitionMode.sectorUVCompleteInsideLargerEFT :=
-  perturbativeDerivativeEFT_ne_sectorUVCompleteInsideLargerEFT
-
-example {Theory : Type u}
-    (qft : UVCompleteLocalQFT.{u, v, w, x} Theory) :
-    qft.definitionMode = QFTDefinitionMode.uvCompleteLocal :=
-  qft.mode_eq_uvCompleteLocal
-
 example (d : ℕ) (f g : SchwartzMap (Fin d → ℝ) ℂ) :
     rankOneTwoPointDistribution d (fun i : Fin 2 => if i = 0 then f else g) =
       profileIntegralCLM d f * profileIntegralCLM d g :=

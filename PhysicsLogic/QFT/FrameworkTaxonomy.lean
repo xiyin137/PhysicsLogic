@@ -81,11 +81,6 @@ def UVCompleteLocalQFT.definitionMode
     QFTDefinitionMode :=
   QFTDefinitionMode.uvCompleteLocal
 
-theorem UVCompleteLocalQFT.mode_eq_uvCompleteLocal
-    {Theory : Type u} (qft : UVCompleteLocalQFT.{u, v, w, x} Theory) :
-    qft.definitionMode = QFTDefinitionMode.uvCompleteLocal :=
-  rfl
-
 theorem UVCompleteLocalQFT.spacelike_observables_commute
     {Theory : Type u} (qft : UVCompleteLocalQFT.{u, v, w, x} Theory)
     {obs₁ obs₂ : qft.LocalObservable} {region₁ region₂ : qft.Region}
@@ -115,20 +110,5 @@ def QFTFrameworkBridge.isBetween
     (bridge : QFTFrameworkBridge.{u, v})
     (source target : QFTDefinitionMode) : Prop :=
   bridge.sourceMode = source ∧ bridge.targetMode = target
-
-theorem perturbativeDerivativeEFT_ne_nonperturbativeWilsonianEffectiveAction :
-    QFTDefinitionMode.perturbativeDerivativeEFT ≠
-      QFTDefinitionMode.nonperturbativeWilsonianEffectiveAction := by
-  decide
-
-theorem perturbativeDerivativeEFT_ne_sectorUVCompleteInsideLargerEFT :
-    QFTDefinitionMode.perturbativeDerivativeEFT ≠
-      QFTDefinitionMode.sectorUVCompleteInsideLargerEFT := by
-  decide
-
-theorem uvCompleteLocal_ne_perturbativeDerivativeEFT :
-    QFTDefinitionMode.uvCompleteLocal ≠
-      QFTDefinitionMode.perturbativeDerivativeEFT := by
-  decide
 
 end PhysicsLogic.QFT
