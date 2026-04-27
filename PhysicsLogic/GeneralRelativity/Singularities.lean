@@ -71,7 +71,7 @@ structure SingularityAnalysis (consts : GRConstants) where
   schwarzschild_spacelike_singularity : ∀ (M : MassScale) (hM : M > 0)
     (st : SchwarzschildTheory consts M hM) (x : SpaceTimePoint),
     CurvatureSingularity st.curvature x →
-    ∑ μ, ∑ ν, (schwarzschildMetric consts M hM st.metric_well_formed).g x μ ν *
+    ∑ μ, ∑ ν, (schwarzschildMetric consts M hM st.metric_chart).g x μ ν *
       st.timeKilling x μ * st.timeKilling x ν > 0
   /-- Kerr ring singularity -/
   kerr_ring_singularity : ∀ (M : MassScale) (a : LengthScale) (kt : KerrTheory consts M a),

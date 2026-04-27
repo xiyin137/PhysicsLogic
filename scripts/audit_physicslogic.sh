@@ -510,6 +510,15 @@ check_has_matches "GR derives Schwarzschild lapse zero from coordinate formula" 
 check_has_matches "GR derives Schwarzschild metric symmetry from diagonal tensor" \
   'theorem\s+schwarzschildMetricTensor_symmetric\b' \
   PhysicsLogic/GeneralRelativity/Schwarzschild.lean
+check_has_matches "GR uses Schwarzschild chart data instead of global tensor promotion" \
+  'structure\s+SchwarzschildMetricChartData\b' \
+  PhysicsLogic/GeneralRelativity/Schwarzschild.lean
+check_no_matches "GR Schwarzschild chart has no global well-formedness support token" \
+  'SchwarzschildMetricWellFormed|AssumptionId\.schwarzschildMetricWellFormed|_via_assumption' \
+  PhysicsLogic/GeneralRelativity/Schwarzschild.lean PhysicsLogic/GeneralRelativity/Kerr.lean PhysicsLogic/GeneralRelativity/ReissnerNordstrom.lean
+check_no_matches "GR Schwarzschild and Kerr no longer need raw PhysicsAssumption" \
+  'PhysicsAssumption' \
+  PhysicsLogic/GeneralRelativity/Schwarzschild.lean PhysicsLogic/GeneralRelativity/Kerr.lean
 check_has_matches "GR derives perfect-fluid stress quadratic contraction" \
   'theorem\s+perfectFluidStressEnergy_quadratic\b' \
   PhysicsLogic/GeneralRelativity/EnergyConditions.lean

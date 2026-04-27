@@ -26,10 +26,10 @@ noncomputable def SchwarzschildTheory.toBlackHole
     (st : SchwarzschildTheory consts M hM)
     (asymp :
       AsymptoticStructure
-        (schwarzschildMetric consts M hM st.metric_well_formed))
+        (schwarzschildMetric consts M hM st.metric_chart))
     (h_horizon_nonempty : ∃ x, x ∈ CausalEventHorizon st.connection asymp) :
     BlackHole consts where
-  metric := schwarzschildMetric consts M hM st.metric_well_formed
+  metric := schwarzschildMetric consts M hM st.metric_chart
   connection := st.connection
   curvature := st.curvature
   mass := M
@@ -50,7 +50,7 @@ theorem SchwarzschildTheory.toBlackHole_mass
     (st : SchwarzschildTheory consts M hM)
     (asymp :
       AsymptoticStructure
-        (schwarzschildMetric consts M hM st.metric_well_formed))
+        (schwarzschildMetric consts M hM st.metric_chart))
     (h_horizon_nonempty : ∃ x, x ∈ CausalEventHorizon st.connection asymp) :
     (SchwarzschildTheory.toBlackHole st asymp h_horizon_nonempty).mass = M :=
   rfl

@@ -68,6 +68,9 @@ def bianchiEntry : AssumptionEntry :=
 def perfectFluidEntry : AssumptionEntry :=
   ⟨AssumptionId.perfectFluidEnergyConditions, "test entry"⟩
 
+def schwarzschildMetricEntry : AssumptionEntry :=
+  ⟨AssumptionId.schwarzschildMetricWellFormed, "test entry"⟩
+
 def conformalNullEntry : AssumptionEntry :=
   ⟨AssumptionId.conformalPreservesNull, "test entry"⟩
 
@@ -159,6 +162,15 @@ example : perfectFluidEntry.classification.kind = AssumptionKind.mathematicalDeb
 example :
     perfectFluidEntry.classification.replacementTarget =
       some `PhysicsLogic.GeneralRelativity.perfectFluid_satisfies_energyConditions := by
+  native_decide
+
+example : schwarzschildMetricEntry.classification.kind =
+    AssumptionKind.mathematicalDebt := by
+  native_decide
+
+example :
+    schwarzschildMetricEntry.classification.replacementTarget =
+      some `PhysicsLogic.GeneralRelativity.SchwarzschildMetricChartData := by
   native_decide
 
 example :
@@ -1676,7 +1688,7 @@ example {consts : GRConstants} {M : MassScale} {hM : M > 0}
     (st : SchwarzschildTheory consts M hM)
     (asymp :
       PhysicsLogic.SpaceTime.AsymptoticStructure
-        (schwarzschildMetric consts M hM st.metric_well_formed))
+        (schwarzschildMetric consts M hM st.metric_chart))
     (h_horizon_nonempty : ∃ x, x ∈ CausalEventHorizon st.connection asymp) :
     (PhysicsLogic.Examples.SchwarzschildBlackHole.SchwarzschildTheory.toBlackHole
       st asymp h_horizon_nonempty).mass = M :=

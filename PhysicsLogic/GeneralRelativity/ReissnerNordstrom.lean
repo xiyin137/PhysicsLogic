@@ -104,11 +104,9 @@ structure RNTheory (consts : GRConstants) (M : MassScale) (Q : ChargeScale) wher
   /-- RN reduces to Schwarzschild when Q = 0 -/
   reduces_to_schwarzschild : Q = 0 →
     ∀ (hM : M > 0)
-      (h_phys :
-        PhysicsLogic.PhysicsAssumption
-          PhysicsLogic.AssumptionId.schwarzschildMetricWellFormed
-          (SchwarzschildMetricWellFormed consts M hM)),
-      reissnerNordstromMetric consts M Q metric_well_formed = schwarzschildMetric consts M hM h_phys
+      (chart : SchwarzschildMetricChartData consts M hM),
+      reissnerNordstromMetric consts M Q metric_well_formed =
+        schwarzschildMetric consts M hM chart
   /-- Electric field of charged black hole -/
   electricField : LengthScale → ElectricFieldScale  -- as function of radius
   /-- Electric field formula: E = Q/(4πε₀r²) -/

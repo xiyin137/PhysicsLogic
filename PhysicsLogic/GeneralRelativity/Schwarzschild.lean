@@ -1,6 +1,5 @@
 import PhysicsLogic.GeneralRelativity.EnergyConditions
 import PhysicsLogic.SpaceTime.Symmetries
-import PhysicsLogic.Assumptions
 import Mathlib.Tactic
 
 namespace PhysicsLogic.GeneralRelativity
@@ -134,44 +133,45 @@ theorem schwarzschildMetricTensor_symmetric
     fin_cases μ <;> fin_cases ν <;> simp
   · simp [hregular]
 
-/-- Well-formedness package for abstract Schwarzschild metric data. -/
-def SchwarzschildMetricWellFormed (consts : GRConstants) (M : MassScale) (hM : M > 0) : Prop :=
-  (∀ x, schwarzschildMetricDeterminant consts M hM x ≠ 0) ∧
-  (∀ x μ ν,
-      ∑ ρ,
-        schwarzschildInverseMetricTensor consts M hM x μ ρ *
-          schwarzschildMetricTensor consts M hM x ρ ν = if μ = ν then 1 else 0)
+/-- Coordinate chart data tying a genuine global metric object to the
+Schwarzschild coordinate formulas on a nonempty regular chart domain.
 
-noncomputable def schwarzschildMetric (consts : GRConstants) (M : MassScale) (hM : M > 0)
-    (h_phys :
-      PhysicsLogic.PhysicsAssumption
-        PhysicsLogic.AssumptionId.schwarzschildMetricWellFormed
-        (SchwarzschildMetricWellFormed consts M hM)) :
-    SpacetimeMetric := by
-  rcases h_phys with ⟨h_nondeg, h_inv⟩
-  refine
-    { g := schwarzschildMetricTensor consts M hM
-      symmetric := ?_
-      inverseMetric := schwarzschildInverseMetricTensor consts M hM
-      metricDeterminant := schwarzschildMetricDeterminant consts M hM
-      metric_nondegenerate := ?_
-      inverse_metric_identity := ?_
-      signature := fun _ μ => if μ = 0 then -1 else 1 }
-  · exact schwarzschildMetricTensor_symmetric consts M hM
-  · exact h_nondeg
-  · exact h_inv
+The coordinate tensor above is intentionally not promoted directly to a global
+`SpacetimeMetric`: it is singular at the horizon, at the origin, and on angular
+coordinate axes.  A concrete Schwarzschild development must provide a metric
+object and prove that these formulas describe it on the chosen regular chart. -/
+structure SchwarzschildMetricChartData
+    (consts : GRConstants) (M : MassScale) (hM : M > 0) where
+  domain : Set SpaceTimePoint
+  domain_nonempty : ∃ x, x ∈ domain
+  regular_on_domain : ∀ x, x ∈ domain → SchwarzschildRegularCoordinate consts M x
+  angular_regular_on_domain : ∀ x, x ∈ domain → Real.sin (x 2) ≠ 0
+  metric : SpacetimeMetric
+  metric_agrees :
+    ∀ x, x ∈ domain →
+      ∀ μ ν, metric.g x μ ν = schwarzschildMetricTensor consts M hM x μ ν
+  inverse_agrees :
+    ∀ x, x ∈ domain →
+      ∀ μ ν, metric.inverseMetric x μ ν =
+        schwarzschildInverseMetricTensor consts M hM x μ ν
+  determinant_agrees :
+    ∀ x, x ∈ domain →
+      metric.metricDeterminant x = schwarzschildMetricDeterminant consts M hM x
+
+noncomputable def schwarzschildMetric
+    (consts : GRConstants) (M : MassScale) (hM : M > 0)
+    (chart : SchwarzschildMetricChartData consts M hM) :
+    SpacetimeMetric :=
+  chart.metric
 
 /-- Structure for Schwarzschild spacetime theory -/
 structure SchwarzschildTheory (consts : GRConstants) (M : MassScale) (hM : M > 0) where
-  /-- Assumed well-formedness of Schwarzschild metric data. -/
-  metric_well_formed :
-    PhysicsLogic.PhysicsAssumption
-      PhysicsLogic.AssumptionId.schwarzschildMetricWellFormed
-      (SchwarzschildMetricWellFormed consts M hM)
+  /-- Chart-level Schwarzschild coordinate data for the selected metric. -/
+  metric_chart : SchwarzschildMetricChartData consts M hM
   /-- Connection theory for Schwarzschild metric -/
-  connection : ConnectionTheory (schwarzschildMetric consts M hM metric_well_formed)
+  connection : ConnectionTheory (schwarzschildMetric consts M hM metric_chart)
   /-- Curvature theory for Schwarzschild metric -/
-  curvature : CurvatureTheory (schwarzschildMetric consts M hM metric_well_formed)
+  curvature : CurvatureTheory (schwarzschildMetric consts M hM metric_chart)
   /-- Schwarzschild metric solves vacuum Einstein equations -/
   solves_vacuum_efe : VacuumEFE consts curvature
   /-- Schwarzschild is static: has timelike Killing vector ∂_t -/
@@ -185,14 +185,14 @@ structure SchwarzschildTheory (consts : GRConstants) (M : MassScale) (hM : M > 0
   /-- In the exterior region r > r_s, the Schwarzschild time Killing vector is timelike. -/
   time_timelike_exterior : ∀ x,
     SchwarzschildExterior consts M x →
-    (∑ μ, ∑ ν,
-      (schwarzschildMetric consts M hM metric_well_formed).g x μ ν *
+      (∑ μ, ∑ ν,
+      (schwarzschildMetric consts M hM metric_chart).g x μ ν *
         timeKilling x μ * timeKilling x ν) < 0
   /-- In the interior region r < r_s, the Schwarzschild time Killing vector is spacelike. -/
   time_spacelike_interior : ∀ x,
     SchwarzschildInterior consts M x →
-    (∑ μ, ∑ ν,
-      (schwarzschildMetric consts M hM metric_well_formed).g x μ ν *
+      (∑ μ, ∑ ν,
+      (schwarzschildMetric consts M hM metric_chart).g x μ ν *
         timeKilling x μ * timeKilling x ν) > 0
   /-- Rotations are spacelike Killing -/
   rot_is_spacelike_killing : ∀ i, SpacelikeKilling connection (rotKilling i)

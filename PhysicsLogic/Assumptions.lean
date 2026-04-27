@@ -1153,6 +1153,12 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
       replacementTarget := some `PhysicsLogic.GeneralRelativity.perfectFluid_satisfies_energyConditions
       rationale :=
         "Perfect-fluid WEC/NEC in this coordinate interface is an algebraic stress-tensor contraction statement plus an explicit Lorentz-frame positivity input; it should not be discharged by a global physics assumption token." }
+  else if entry.id = AssumptionId.schwarzschildMetricWellFormed then
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.GeneralRelativity.SchwarzschildMetricChartData
+      rationale :=
+        "The Schwarzschild coordinate formulas are chart data on a regular domain, not a globally nondegenerate metric tensor to be admitted by support token." }
   else if entry.id = AssumptionId.lorentzGroupInvMulCancel then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.mustProve
@@ -1590,7 +1596,7 @@ def assumptionRegistry : List AssumptionEntry :=
   , ⟨AssumptionId.qftSusy3dN3QuarticSuperpotential,
       "The 3D N=3 quartic superpotential relation after integrating out auxiliary adjoint chiral multiplet is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.schwarzschildMetricWellFormed,
-      "Schwarzschild metric data is treated as a valid Lorentzian metric package in this abstraction layer."⟩
+      "Historical support id: Schwarzschild coordinate formulas now live in SchwarzschildMetricChartData and are not promoted directly to a global metric by assumption token."⟩
   , ⟨AssumptionId.conformalPreservesNull,
       "Conformal rescaling preserves null separation in the current abstraction layer."⟩
   , ⟨AssumptionId.conformalPreservesCausalStructure,

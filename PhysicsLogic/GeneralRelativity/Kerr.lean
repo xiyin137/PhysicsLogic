@@ -50,11 +50,8 @@ structure KerrTheory (consts : GRConstants) (M : MassScale) (a : LengthScale) wh
   /-- Kerr reduces to Schwarzschild when a = 0 -/
   reduces_to_schwarzschild : a = 0 →
     ∀ (hM : M > 0)
-      (h_phys :
-        PhysicsLogic.PhysicsAssumption
-          PhysicsLogic.AssumptionId.schwarzschildMetricWellFormed
-          (SchwarzschildMetricWellFormed consts M hM)),
-      metric = schwarzschildMetric consts M hM h_phys
+      (chart : SchwarzschildMetricChartData consts M hM),
+      metric = schwarzschildMetric consts M hM chart
   /-- Frame dragging frequency (Lense-Thirring effect) -/
   frameDraggingFrequency : LengthScale → FrequencyScale  -- as function of radius
 
