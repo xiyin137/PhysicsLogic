@@ -652,7 +652,6 @@ string_theory_physics_assumption_allowlist=(
   GeometricSingularities.lean
   HeteroticStringTheory.lean
   MTheoryHolography.lean
-  MatrixTheory.lean
   SingularityCFTBridge.lean
   SuperstringExplicitComputations.lean
   SuperstringQuantization.lean
@@ -700,6 +699,7 @@ check_has_matches "Perturbative scattering packages require source claims" 'Stri
 check_has_matches "Bosonic D-brane dynamics packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
 check_has_matches "Type-II D-brane dynamics packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
 check_has_matches "D-brane packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DBranes.lean
+check_has_matches "Matrix theory packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/MatrixTheory.lean
 check_has_matches "Type I orientifold packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/TypeIOrientifolds.lean
 
 section "Notes field drift budget"
