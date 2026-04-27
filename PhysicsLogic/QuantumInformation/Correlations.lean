@@ -19,12 +19,8 @@ structure CorrelationMeasures (H : Type _) [QuantumStateSpace H] where
     fidelity rho sigma = fidelity sigma rho
   /-- Pure state fidelity is amplitude squared -/
   pure_fidelity : ∀ (psi phi : PureState H)
-    (tracePsi tracePhi : (H → H) → ℝ)
-    (h_psi : MathSupportAssumption AssumptionId.quantumPureToDensityAxioms
-      (PureToDensityAssumptions psi tracePsi))
-    (h_phi : MathSupportAssumption AssumptionId.quantumPureToDensityAxioms
-      (PureToDensityAssumptions phi tracePhi)),
-    fidelity (pureToDensity psi tracePsi h_psi) (pureToDensity phi tracePhi h_phi) =
+    (tracePsi : PureDensityTrace psi) (tracePhi : PureDensityTrace phi),
+    fidelity (pureToDensity psi tracePsi) (pureToDensity phi tracePhi) =
       bornRule psi phi
   /-- Trace distance bounds -/
   trace_distance_bounds : ∀ (rho sigma : DensityOperator H),

@@ -1,6 +1,7 @@
 import PhysicsLogic.Quantum.Basic
-import PhysicsLogic.Assumptions
+import PhysicsLogic.Units.Basic
 import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.Tactic
 
 namespace PhysicsLogic.Quantum
 
@@ -26,29 +27,58 @@ noncomputable def pureToDensityOp {H : Type _} [QuantumStateSpace H]
     (ψ : PureState H) (φ : H) : H :=
   (@inner ℂ H _ ψ.vec φ) • ψ.vec
 
-/-- Assumptions for pure-state density operator proof obligations. -/
-structure PureToDensityAssumptions {H : Type _} [QuantumStateSpace H]
-    (ψ : PureState H) (traceFunctional : (H → H) → ℝ) : Prop where
-  self_adjoint : ∀ (φ₁ φ₂ : H),
-    @inner ℂ H _ φ₁ (pureToDensityOp ψ φ₂) =
-    @inner ℂ H _ (pureToDensityOp ψ φ₁) φ₂
-  positive : ∀ (φ : H), 0 ≤ (@inner ℂ H _ φ (pureToDensityOp ψ φ)).re
+/-- The rank-one pure-state density operator is complex-linear. -/
+theorem pureToDensityOp_linear {H : Type _} [QuantumStateSpace H]
+    (ψ : PureState H) :
+    ∀ (a : ℂ) (φ₁ φ₂ : H),
+      pureToDensityOp ψ (a • φ₁ + φ₂) =
+        a • pureToDensityOp ψ φ₁ + pureToDensityOp ψ φ₂ := by
+  intros a φ₁ φ₂
+  simp [pureToDensityOp, inner_add_right, inner_smul_right, add_smul, smul_smul]
+
+/-- The rank-one pure-state density operator is self-adjoint. -/
+theorem pureToDensityOp_self_adjoint {H : Type _} [QuantumStateSpace H]
+    (ψ : PureState H) :
+    ∀ (φ₁ φ₂ : H),
+      @inner ℂ H _ φ₁ (pureToDensityOp ψ φ₂) =
+        @inner ℂ H _ (pureToDensityOp ψ φ₁) φ₂ := by
+  intro φ₁ φ₂
+  simp [pureToDensityOp, inner_smul_right, inner_smul_left]
+  ring
+
+/-- The rank-one pure-state density operator is positive semidefinite. -/
+theorem pureToDensityOp_positive {H : Type _} [QuantumStateSpace H]
+    (ψ : PureState H) :
+    ∀ (φ : H), 0 ≤ (@inner ℂ H _ φ (pureToDensityOp ψ φ)).re := by
+  intro φ
+  have hre : (@inner ℂ H _ φ ψ.vec).re = (@inner ℂ H _ ψ.vec φ).re := by
+    exact inner_re_symm (𝕜 := ℂ) φ ψ.vec
+  have him : (@inner ℂ H _ φ ψ.vec).im = -(@inner ℂ H _ ψ.vec φ).im := by
+    exact inner_im_symm (𝕜 := ℂ) φ ψ.vec
+  simp [pureToDensityOp, inner_smul_right, hre, him]
+  nlinarith [sq_nonneg (@inner ℂ H _ ψ.vec φ).re,
+    sq_nonneg (@inner ℂ H _ ψ.vec φ).im]
+
+/-- Trace data for a pure-state density operator.
+
+Self-adjointness and positivity are derived from `pureToDensityOp`; the only
+remaining datum is the trace functional's normalization on this rank-one
+operator. -/
+structure PureDensityTrace {H : Type _} [QuantumStateSpace H]
+    (ψ : PureState H) where
+  traceFunctional : (H → H) → ℝ
   trace_one : traceFunctional (pureToDensityOp ψ) = 1
 
 /-- Convert pure state to density operator: ρ = |ψ⟩⟨ψ| -/
 noncomputable def pureToDensity {H : Type _} [QuantumStateSpace H]
-    (ψ : PureState H) (traceFunctional : (H → H) → ℝ)
-    (h_phys : MathSupportAssumption AssumptionId.quantumPureToDensityAxioms
-      (PureToDensityAssumptions ψ traceFunctional)) :
+    (ψ : PureState H) (trace : PureDensityTrace ψ) :
     DensityOperator H where
   op := pureToDensityOp ψ
-  linear := by
-    intros a φ₁ φ₂
-    simp [pureToDensityOp, inner_add_right, inner_smul_right, add_smul, smul_smul]
-  self_adjoint := h_phys.proof.self_adjoint
-  positive := h_phys.proof.positive
-  traceFunctional := traceFunctional
-  trace_one := h_phys.proof.trace_one
+  linear := pureToDensityOp_linear ψ
+  self_adjoint := pureToDensityOp_self_adjoint ψ
+  positive := pureToDensityOp_positive ψ
+  traceFunctional := trace.traceFunctional
+  trace_one := trace.trace_one
 
 /-- Unitary operator preserves inner products.
     U is unitary if ⟨Uψ|Uφ⟩ = ⟨ψ|φ⟩ for all ψ, φ. -/

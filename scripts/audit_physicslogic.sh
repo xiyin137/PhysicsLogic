@@ -433,6 +433,13 @@ check_has_matches "QuantumInformation proves Pauli Z involution" \
   'theorem\s+pauliZ_involutive\b' PhysicsLogic/QuantumInformation/Channels.lean
 check_has_matches "QuantumInformation proves X/Z anticommutation" \
   'theorem\s+pauliX_pauliZ_anticommute\b' PhysicsLogic/QuantumInformation/Channels.lean
+check_has_matches "Quantum derives pure density self-adjointness" \
+  'theorem\s+pureToDensityOp_self_adjoint\b' PhysicsLogic/Quantum/Operators.lean
+check_has_matches "Quantum derives pure density positivity" \
+  'theorem\s+pureToDensityOp_positive\b' PhysicsLogic/Quantum/Operators.lean
+check_no_matches "Quantum pure density construction has no support-token bundle" \
+  'quantumPureToDensityAxioms|PureToDensityAssumptions|MathSupportAssumption\s+AssumptionId\.quantumPureToDensityAxioms' \
+  PhysicsLogic/Quantum PhysicsLogic/QuantumInformation PhysicsLogic/Papers/Bell.lean --glob '*.lean'
 check_has_matches "Quantum derives real expectation values from Hermiticity" \
   'theorem\s+expectation_im_zero\b' PhysicsLogic/Quantum/Measurement.lean
 check_has_matches "Quantum derives directional Pauli observable obligations" \

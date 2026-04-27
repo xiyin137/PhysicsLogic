@@ -1210,9 +1210,9 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
   else if entry.id = AssumptionId.quantumPureToDensityAxioms then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.Quantum.pureToDensity
+      replacementTarget := some `PhysicsLogic.Quantum.pureToDensityOp_self_adjoint
       rationale :=
-        "These are operator-algebra proof obligations for concrete quantum constructions, not independent physical premises." }
+        "The self-adjointness and positivity obligations are derived from the rank-one operator formula; trace-one normalization now lives in explicit trace data rather than a support-token bundle." }
   else if entry.id = AssumptionId.quantumExpectationReal then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
@@ -1416,7 +1416,7 @@ def assumptionRegistry : List AssumptionEntry :=
   , ⟨AssumptionId.qiNoBroadcasting,
       "No-broadcasting impossibility statement is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.quantumPureToDensityAxioms,
-      "Self-adjointness/positivity/trace-one proof obligations for the pure-state density operator construction are assumed in this abstraction layer."⟩
+      "Historical support id for the former pure-state density operator obligation bundle; self-adjointness and positivity are now derived, and trace-one normalization is explicit trace data."⟩
   , ⟨AssumptionId.quantumExpectationReal,
       "Reality of expectation values for Hermitian observables is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.quantumPauliDirectionObservable,

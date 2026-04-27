@@ -167,11 +167,9 @@ theorem bell_theorem :
 
 /-- The singlet state density operator -/
 noncomputable def singlet_density (basis : QubitBasis) (bell : BellState basis qubitTensorProduct)
-    (traceFunctional : (QubitPair → QubitPair) → ℝ)
-    (h_pure : PhysicsLogic.MathSupportAssumption PhysicsLogic.AssumptionId.quantumPureToDensityAxioms
-      (PureToDensityAssumptions (singlet basis bell) traceFunctional)) :
+    (trace : PureDensityTrace (singlet basis bell)) :
     DensityOperator QubitPair :=
-  pureToDensity (singlet basis bell) traceFunctional h_pure
+  pureToDensity (singlet basis bell) trace
 
 /-- The correlation function -cos(a-b) is the quantum mechanical prediction for
     spin measurements on the singlet state along directions (θ=π/2, φ=a) and (θ=π/2, φ=b).

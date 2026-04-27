@@ -25,10 +25,8 @@ structure EntropyTheory (H : Type _) [QuantumStateSpace H] where
   vonNeumann_nonneg : ∀ (rho : DensityOperator H), vonNeumannEntropy rho ≥ 0
   /-- Pure states have zero entropy -/
   pure_zero_entropy : ∀ (psi : PureState H)
-    (traceFunctional : (H → H) → ℝ)
-    (h_psi : MathSupportAssumption AssumptionId.quantumPureToDensityAxioms
-      (PureToDensityAssumptions psi traceFunctional)),
-    vonNeumannEntropy (pureToDensity psi traceFunctional h_psi) = 0
+    (trace : PureDensityTrace psi),
+    vonNeumannEntropy (pureToDensity psi trace) = 0
   /-- Entropy upper bound set by the model's Hilbert-space dimension. -/
   maxmixed_max_entropy : ∀ (rho : DensityOperator H),
     vonNeumannEntropy rho ≤ Real.log stateDimension
@@ -45,10 +43,8 @@ structure EntropyTheory (H : Type _) [QuantumStateSpace H] where
     1 / (stateDimension : ℝ) ≤ purity rho ∧ purity rho ≤ 1
   /-- Pure states have purity 1 -/
   pure_has_purity_one : ∀ (psi : PureState H)
-    (traceFunctional : (H → H) → ℝ)
-    (h_psi : MathSupportAssumption AssumptionId.quantumPureToDensityAxioms
-      (PureToDensityAssumptions psi traceFunctional)),
-    purity (pureToDensity psi traceFunctional h_psi) = 1
+    (trace : PureDensityTrace psi),
+    purity (pureToDensity psi trace) = 1
 
 /-- Structure for entropy theory on composite systems -/
 structure CompositeEntropyTheory {H1 H2 : Type _}
