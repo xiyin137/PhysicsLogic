@@ -352,16 +352,56 @@ noncomputable def forwardVectorModeValue
     (p : OnShellMomentum (0 : InvariantMass)) : ComplexAmplitude :=
   ∑ μ, coeff μ * forwardCurrentEntry charge p μ
 
+/-- Coefficient data selecting one Lorentz-vector component. -/
+structure VectorComponentSelector where
+  component : Fin 4
+  selectedCoeff : ComplexAmplitude
+  offComponentCoeff : ComplexAmplitude
+
+/-- Evaluate a Lorentz-vector component selector as mode coefficients. -/
+noncomputable def VectorComponentSelector.coeff
+    (selector : VectorComponentSelector) : Fin 4 → ComplexAmplitude :=
+  fun μ => if μ = selector.component then selector.selectedCoeff else selector.offComponentCoeff
+
+/-- Coefficient data selecting one rank-two tensor component. -/
+structure RankTwoComponentSelector where
+  firstComponent : Fin 4
+  secondComponent : Fin 4
+  selectedCoeff : ComplexAmplitude
+  offComponentCoeff : ComplexAmplitude
+
+/-- Evaluate a rank-two tensor component selector as mode coefficients. -/
+noncomputable def RankTwoComponentSelector.coeff
+    (selector : RankTwoComponentSelector) : Fin 4 → Fin 4 → ComplexAmplitude :=
+  fun μ ν =>
+    if μ = selector.firstComponent then
+      if ν = selector.secondComponent then selector.selectedCoeff else selector.offComponentCoeff
+    else
+      selector.offComponentCoeff
+
+/-- Component-selector data for the `T^{00}` forward-limit mode. -/
+noncomputable def energyEnergyTensorComponentSelector : RankTwoComponentSelector where
+  firstComponent := 0
+  secondComponent := 0
+  selectedCoeff := 1
+  offComponentCoeff := 0
+
 /-- Coefficients selecting the `T^{00}` forward-limit component. -/
 noncomputable def energyEnergyTensorModeCoeff :
     Fin 4 → Fin 4 → ComplexAmplitude :=
-  fun μ ν => if μ = 0 then if ν = 0 then 1 else 0 else 0
+  energyEnergyTensorComponentSelector.coeff
+
+/-- Component-selector data for the energy component of a vector current. -/
+noncomputable def energyCurrentComponentSelector : VectorComponentSelector where
+  component := 0
+  selectedCoeff := 1
+  offComponentCoeff := 0
 
 /-- Coefficients selecting the energy component of a vector-current
 forward-limit matrix element. -/
 noncomputable def energyCurrentModeCoeff :
     Fin 4 → ComplexAmplitude :=
-  fun μ => if μ = 0 then 1 else 0
+  energyCurrentComponentSelector.coeff
 
 /-- The momentum-normalized `T^{00}` forward-limit entry is nonzero for a
 positive-energy on-shell momentum. -/
@@ -387,7 +427,9 @@ forward limit.  This is the concrete normalization lemma that can replace the
 theorem forwardTensorModeValue_energyEnergy_nonzero
     (p : OnShellMomentum (0 : InvariantMass)) :
     forwardTensorModeValue energyEnergyTensorModeCoeff p ≠ 0 := by
-  simpa [forwardTensorModeValue, energyEnergyTensorModeCoeff, Fin.sum_univ_four]
+  simpa [forwardTensorModeValue, energyEnergyTensorModeCoeff,
+    energyEnergyTensorComponentSelector, RankTwoComponentSelector.coeff,
+    Fin.sum_univ_four]
     using forwardStressTensorEntry_energy_energy_nonzero p
 
 /-- The momentum-normalized energy component of the current forward limit is
@@ -415,7 +457,9 @@ theorem forwardVectorModeValue_energyCurrent_nonzero
     (charge : ℝ) (p : OnShellMomentum (0 : InvariantMass))
     (h_charge : charge ≠ 0) :
     forwardVectorModeValue energyCurrentModeCoeff charge p ≠ 0 := by
-  simpa [forwardVectorModeValue, energyCurrentModeCoeff, Fin.sum_univ_four]
+  simpa [forwardVectorModeValue, energyCurrentModeCoeff,
+    energyCurrentComponentSelector, VectorComponentSelector.coeff,
+    Fin.sum_univ_four]
     using forwardCurrentEntry_energy_nonzero charge p h_charge
 
 /-- A concrete rotation action on a one-particle state with a fixed phase

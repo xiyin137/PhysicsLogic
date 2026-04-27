@@ -142,10 +142,10 @@ path = ARGV.fetch(0)
 budgets = {
   "Theatre" => 20,
   "Wrapper" => 13,
-  "LiteralPhysicsResult" => 2,
+  "LiteralPhysicsResult" => 0,
 }
 layer_budgets = {
-  "yes" => 35,
+  "yes" => 33,
 }
 
 classification_counts = Hash.new(0)
@@ -380,6 +380,18 @@ check_has_matches "Witten benchmark has faithfulness ledger entries" 'def\s+.*Fa
 check_has_matches "Weinberg-Witten benchmark has faithfulness ledger entry" 'def\s+.*FaithfulnessLedger\s*:\s*FaithfulnessLedger\b' PhysicsLogic/Papers/WeinbergWitten.lean
 check_has_matches "Weinberg-Witten current branch has vector-rotation bridge" 'CurrentRotationNoGoBridge' PhysicsLogic/QFT/Smatrix/WeinbergWitten.lean PhysicsLogic/Papers/WeinbergWitten.lean
 check_has_matches "Weinberg-Witten current branch has derived rotation sibling" 'current_branch_helicity_bound_from_rotation_bridge' PhysicsLogic/Papers/WeinbergWitten.lean
+check_has_matches "Weinberg-Witten tensor mode uses component selector data" \
+  'structure\s+RankTwoComponentSelector\b' \
+  PhysicsLogic/QFT/Smatrix/WeinbergWitten.lean
+check_has_matches "Weinberg-Witten current mode uses component selector data" \
+  'structure\s+VectorComponentSelector\b' \
+  PhysicsLogic/QFT/Smatrix/WeinbergWitten.lean
+check_no_matches "Weinberg-Witten tensor mode is not raw indicator literal" \
+  'fun μ ν => if μ = 0 then if ν = 0 then 1 else 0 else 0' \
+  PhysicsLogic/QFT/Smatrix/WeinbergWitten.lean
+check_no_matches "Weinberg-Witten current mode is not raw indicator literal" \
+  'fun μ => if μ = 0 then 1 else 0' \
+  PhysicsLogic/QFT/Smatrix/WeinbergWitten.lean
 check_has_matches "Bell finite CHSH library theorem exists" 'theorem\s+bell_theorem\b' PhysicsLogic/QuantumInformation/BellCHSH.lean
 check_has_matches "QuantumInformation imports BellCHSH library" 'import\s+PhysicsLogic\.QuantumInformation\.BellCHSH' PhysicsLogic/QuantumInformation.lean
 check_has_matches "Bell benchmark delegates to BellCHSH library theorem" 'QuantumInformation\.BellCHSH\.bell_theorem' PhysicsLogic/Papers/Bell.lean
