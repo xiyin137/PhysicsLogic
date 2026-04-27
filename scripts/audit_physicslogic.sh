@@ -117,6 +117,30 @@ if scripts/audit_definition_soundness.sh --summary; then
 else
   note_fail "definition-soundness inventory generated"
 fi
+definition_tmp="$(mktemp)"
+if scripts/audit_definition_soundness.sh > "$definition_tmp"; then
+  if [[ -f docs/audits/definition_soundness.csv ]] &&
+      cmp -s "$definition_tmp" docs/audits/definition_soundness.csv; then
+    note_ok "definition-soundness inventory is current"
+  else
+    note_fail "definition-soundness inventory is current"
+  fi
+else
+  note_fail "definition-soundness inventory generated"
+fi
+if ruby - "$definition_tmp" <<'RUBY'
+require "csv"
+
+rows = CSV.read(ARGV.fetch(0), headers: true)
+bad = rows.select { |row| row.fetch("non_vacuous") == "no" }
+puts "definition soundness non_vacuous=no: #{bad.length} / 0"
+exit(bad.empty? ? 0 : 1)
+RUBY
+then
+  note_ok "definition-soundness non-vacuity budget"
+else
+  note_fail "definition-soundness non-vacuity budget"
+fi
 
 section "Declaration classification audit"
 if scripts/audit_declaration_classification.sh --summary; then

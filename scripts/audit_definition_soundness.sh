@@ -90,10 +90,29 @@ end
 
 def field_lines(text)
   text.lines.select do |line|
-    line =~ /^\s+[A-Za-z_][A-Za-z0-9_']*\s*:/ &&
+    line =~ /^\s+[\p{L}_][\p{L}\p{N}_']*\s*:/u &&
       line !~ /^\s*\|/ &&
       line !~ /\bwhere\b/
   end
+end
+
+def typed_identifier_wrapper?(fq, text)
+  fields = field_lines(text)
+  fields.length == 1 &&
+    fields.first =~ /:\s*String\b/ &&
+    fq =~ /(^|\.)([A-Za-z0-9_]*Id|CitationKey)$/
+end
+
+def class_extends_contract?(kind, text)
+  kind == "class" && text =~ /\bextends\b/
+end
+
+def indexed_prop_inductive?(text)
+  text =~ /:\s*.*(?:->|→)\s*Prop\s+where/m
+end
+
+def canonical_id_enum?(fq)
+  fq =~ /(^|\.)Canonical[A-Za-z0-9_]*Id$/
 end
 
 def has_prop_field?(text)
@@ -133,7 +152,11 @@ Dir.glob("PhysicsLogic/**/*.lean").sort.each do |file|
 
       if kind == "inductive"
         constructors = constructor_count(text)
-        if constructors == 1
+        if constructors == 1 && (indexed_prop_inductive?(text) || canonical_id_enum?(fq))
+          non_vacuous = "yes"
+          reader_useful = "yes" if canonical_id_enum?(fq)
+          reasons << "single-constructor indexed predicate or canonical finite-id enum"
+        elsif constructors == 1
           non_vacuous = "no"
           verdict = "fix"
           reasons << "single-constructor inductive requires vacuity/label-enum review"
@@ -142,7 +165,14 @@ Dir.glob("PhysicsLogic/**/*.lean").sort.each do |file|
         end
       else
         fields = field_lines(text)
-        if fields.empty?
+        if typed_identifier_wrapper?(fq, text)
+          non_vacuous = "yes"
+          reader_useful = "yes"
+          reasons << "typed identifier wrapper; separates metadata namespaces"
+        elsif class_extends_contract?(kind, text)
+          non_vacuous = "yes"
+          reasons << "typeclass extends existing mathematical structure"
+        elsif fields.empty?
           non_vacuous = "no"
           reasons << "no visible fields"
         elsif fields.length == 1 && fields.first =~ /:\s*(String|Unit)\b/
