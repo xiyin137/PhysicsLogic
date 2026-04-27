@@ -71,6 +71,9 @@ def perfectFluidEntry : AssumptionEntry :=
 def schwarzschildMetricEntry : AssumptionEntry :=
   ⟨AssumptionId.schwarzschildMetricWellFormed, "test entry"⟩
 
+def rnMetricEntry : AssumptionEntry :=
+  ⟨AssumptionId.reissnerNordstromMetricWellFormed, "test entry"⟩
+
 def conformalNullEntry : AssumptionEntry :=
   ⟨AssumptionId.conformalPreservesNull, "test entry"⟩
 
@@ -171,6 +174,14 @@ example : schwarzschildMetricEntry.classification.kind =
 example :
     schwarzschildMetricEntry.classification.replacementTarget =
       some `PhysicsLogic.GeneralRelativity.SchwarzschildMetricChartData := by
+  native_decide
+
+example : rnMetricEntry.classification.kind = AssumptionKind.mathematicalDebt := by
+  native_decide
+
+example :
+    rnMetricEntry.classification.replacementTarget =
+      some `PhysicsLogic.GeneralRelativity.ReissnerNordstromMetricChartData := by
   native_decide
 
 example :

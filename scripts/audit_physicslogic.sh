@@ -519,6 +519,15 @@ check_no_matches "GR Schwarzschild chart has no global well-formedness support t
 check_no_matches "GR Schwarzschild and Kerr no longer need raw PhysicsAssumption" \
   'PhysicsAssumption' \
   PhysicsLogic/GeneralRelativity/Schwarzschild.lean PhysicsLogic/GeneralRelativity/Kerr.lean
+check_has_matches "GR uses RN chart data instead of global tensor promotion" \
+  'structure\s+ReissnerNordstromMetricChartData\b' \
+  PhysicsLogic/GeneralRelativity/ReissnerNordstrom.lean
+check_has_matches "GR derives RN metric tensor symmetry from diagonal tensor" \
+  'theorem\s+reissnerNordstromMetricTensor_symmetric\b' \
+  PhysicsLogic/GeneralRelativity/ReissnerNordstrom.lean
+check_no_matches "GR RN chart has no global well-formedness support token" \
+  'ReissnerNordstromMetricWellFormed|PhysicsAssumption|AssumptionId\.reissnerNordstromMetricWellFormed|_via_assumption' \
+  PhysicsLogic/GeneralRelativity/ReissnerNordstrom.lean
 check_has_matches "GR derives perfect-fluid stress quadratic contraction" \
   'theorem\s+perfectFluidStressEnergy_quadratic\b' \
   PhysicsLogic/GeneralRelativity/EnergyConditions.lean

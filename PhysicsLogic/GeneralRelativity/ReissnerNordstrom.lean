@@ -1,10 +1,27 @@
 import PhysicsLogic.GeneralRelativity.Singularities
 import PhysicsLogic.ClassicalFieldTheory.Fields
-import PhysicsLogic.Assumptions
 
 namespace PhysicsLogic.GeneralRelativity
 
 open SpaceTime ClassicalFieldTheory
+
+/-- Radial coordinate used in the Reissner-Nordstrom chart. -/
+noncomputable def rnSpatialRadius (x : SpaceTimePoint) : ℝ :=
+  Real.sqrt ((x 1)^2 + (x 2)^2 + (x 3)^2)
+
+/-- Reissner-Nordstrom lapse factor
+`Delta(r)=1-2GM/(rc^2)+GQ^2/(r^2 c^4)` in the current coordinate chart. -/
+noncomputable def reissnerNordstromLapseFactor
+    (consts : GRConstants) (M : MassScale) (Q : ChargeScale) (r : ℝ) : ℝ :=
+  1 - 2 * (consts.G : ℝ) * M.value / (r * (consts.c : ℝ)^2) +
+    (consts.G : ℝ) * Q.value^2 / (r^2 * (consts.c : ℝ)^4)
+
+/-- Regular part of the displayed Reissner-Nordstrom coordinate chart. -/
+def ReissnerNordstromRegularCoordinate
+    (consts : GRConstants) (M : MassScale) (Q : ChargeScale)
+    (x : SpaceTimePoint) : Prop :=
+  0 < rnSpatialRadius x ∧
+    reissnerNordstromLapseFactor consts M Q (rnSpatialRadius x) ≠ 0
 
 /-- Reissner-Nordström metric (charged, non-rotating):
 
@@ -13,10 +30,8 @@ open SpaceTime ClassicalFieldTheory
 noncomputable def reissnerNordstromMetricTensor
     (consts : GRConstants) (M : MassScale) (Q : ChargeScale)
     (x : SpaceTimePoint) (mu nu : Fin 4) : ℝ :=
-  let r := Real.sqrt ((x 1)^2 + (x 2)^2 + (x 3)^2)
-  let delta :=
-    1 - 2 * (consts.G : ℝ) * M.value / (r * (consts.c : ℝ)^2) +
-      (consts.G : ℝ) * Q.value^2 / (r^2 * (consts.c : ℝ)^4)
+  let r := rnSpatialRadius x
+  let delta := reissnerNordstromLapseFactor consts M Q r
   match mu, nu with
   | 0, 0 => -delta * (consts.c : ℝ)^2
   | 1, 1 => 1 / delta
@@ -27,10 +42,8 @@ noncomputable def reissnerNordstromMetricTensor
 noncomputable def reissnerNordstromInverseMetricTensor
     (consts : GRConstants) (M : MassScale) (Q : ChargeScale)
     (x : SpaceTimePoint) (mu nu : Fin 4) : ℝ :=
-  let r := Real.sqrt ((x 1)^2 + (x 2)^2 + (x 3)^2)
-  let delta :=
-    1 - 2 * (consts.G : ℝ) * M.value / (r * (consts.c : ℝ)^2) +
-      (consts.G : ℝ) * Q.value^2 / (r^2 * (consts.c : ℝ)^4)
+  let r := rnSpatialRadius x
+  let delta := reissnerNordstromLapseFactor consts M Q r
   match mu, nu with
   | 0, 0 => -(1 / delta) / (consts.c : ℝ)^2
   | 1, 1 => delta
@@ -40,36 +53,43 @@ noncomputable def reissnerNordstromInverseMetricTensor
 
 noncomputable def reissnerNordstromMetricDeterminant
     (consts : GRConstants) (x : SpaceTimePoint) : ℝ :=
-  -(consts.c : ℝ)^2 * (Real.sqrt ((x 1)^2 + (x 2)^2 + (x 3)^2))^4 * (Real.sin (x 2))^2
+  -(consts.c : ℝ)^2 * (rnSpatialRadius x)^4 * (Real.sin (x 2))^2
 
-/-- Well-formedness package for the abstract RN metric data. -/
-def ReissnerNordstromMetricWellFormed (consts : GRConstants) (M : MassScale) (Q : ChargeScale) : Prop :=
-  (∀ x mu nu,
-      reissnerNordstromMetricTensor consts M Q x mu nu =
-        reissnerNordstromMetricTensor consts M Q x nu mu) ∧
-  (∀ x, reissnerNordstromMetricDeterminant consts x ≠ 0) ∧
-  (∀ x mu nu,
-      ∑ rho,
-        reissnerNordstromInverseMetricTensor consts M Q x mu rho *
-          reissnerNordstromMetricTensor consts M Q x rho nu = if mu = nu then 1 else 0)
+/-- The coordinate tensor is diagonal, hence symmetric. -/
+theorem reissnerNordstromMetricTensor_symmetric
+    (consts : GRConstants) (M : MassScale) (Q : ChargeScale)
+    (x : SpaceTimePoint) (mu nu : Fin 4) :
+    reissnerNordstromMetricTensor consts M Q x mu nu =
+      reissnerNordstromMetricTensor consts M Q x nu mu := by
+  dsimp [reissnerNordstromMetricTensor]
+  fin_cases mu <;> fin_cases nu <;> simp
 
-noncomputable def reissnerNordstromMetric (consts : GRConstants) (M : MassScale) (Q : ChargeScale)
-    (h_phys :
-      PhysicsLogic.PhysicsAssumption
-        PhysicsLogic.AssumptionId.reissnerNordstromMetricWellFormed
-        (ReissnerNordstromMetricWellFormed consts M Q)) : SpacetimeMetric := by
-  rcases h_phys with ⟨h_symm, h_nondeg, h_inv⟩
-  refine
-    { g := reissnerNordstromMetricTensor consts M Q
-      symmetric := ?_
-      inverseMetric := reissnerNordstromInverseMetricTensor consts M Q
-      metricDeterminant := reissnerNordstromMetricDeterminant consts
-      metric_nondegenerate := ?_
-      inverse_metric_identity := ?_
-      signature := fun _ mu => if mu = 0 then -1 else 1 }
-  · exact h_symm
-  · exact h_nondeg
-  · exact h_inv
+/-- Coordinate chart data tying a genuine metric object to the
+Reissner-Nordstrom coordinate formulas on a nonempty regular chart domain. -/
+structure ReissnerNordstromMetricChartData
+    (consts : GRConstants) (M : MassScale) (Q : ChargeScale) where
+  domain : Set SpaceTimePoint
+  domain_nonempty : ∃ x, x ∈ domain
+  regular_on_domain :
+    ∀ x, x ∈ domain → ReissnerNordstromRegularCoordinate consts M Q x
+  angular_regular_on_domain : ∀ x, x ∈ domain → Real.sin (x 2) ≠ 0
+  metric : SpacetimeMetric
+  metric_agrees :
+    ∀ x, x ∈ domain →
+      ∀ mu nu, metric.g x mu nu = reissnerNordstromMetricTensor consts M Q x mu nu
+  inverse_agrees :
+    ∀ x, x ∈ domain →
+      ∀ mu nu, metric.inverseMetric x mu nu =
+        reissnerNordstromInverseMetricTensor consts M Q x mu nu
+  determinant_agrees :
+    ∀ x, x ∈ domain →
+      metric.metricDeterminant x = reissnerNordstromMetricDeterminant consts x
+
+noncomputable def reissnerNordstromMetric
+    (consts : GRConstants) (M : MassScale) (Q : ChargeScale)
+    (chart : ReissnerNordstromMetricChartData consts M Q) :
+    SpacetimeMetric :=
+  chart.metric
 
 /-- Inner (Cauchy) horizon -/
 noncomputable def rnInnerHorizon (consts : GRConstants) (M : MassScale) (Q : ChargeScale) :
@@ -89,15 +109,12 @@ noncomputable def rnOuterHorizon (consts : GRConstants) (M : MassScale) (Q : Cha
 
 /-- Structure for Reissner-Nordström black hole theory -/
 structure RNTheory (consts : GRConstants) (M : MassScale) (Q : ChargeScale) where
-  /-- Assumed well-formedness of the RN metric package. -/
-  metric_well_formed :
-    PhysicsLogic.PhysicsAssumption
-      PhysicsLogic.AssumptionId.reissnerNordstromMetricWellFormed
-      (ReissnerNordstromMetricWellFormed consts M Q)
+  /-- Chart-level RN coordinate data for the selected metric. -/
+  metric_chart : ReissnerNordstromMetricChartData consts M Q
   /-- Connection theory for RN metric -/
-  connection : ConnectionTheory (reissnerNordstromMetric consts M Q metric_well_formed)
+  connection : ConnectionTheory (reissnerNordstromMetric consts M Q metric_chart)
   /-- Curvature theory for RN metric -/
-  curvature : CurvatureTheory (reissnerNordstromMetric consts M Q metric_well_formed)
+  curvature : CurvatureTheory (reissnerNordstromMetric consts M Q metric_chart)
   /-- RN metric solves Einstein-Maxwell equations -/
   solves_einstein_maxwell : ∃ (T : TensorField 4 4),
     satisfiesEFE consts curvature T
@@ -105,7 +122,7 @@ structure RNTheory (consts : GRConstants) (M : MassScale) (Q : ChargeScale) wher
   reduces_to_schwarzschild : Q = 0 →
     ∀ (hM : M > 0)
       (chart : SchwarzschildMetricChartData consts M hM),
-      reissnerNordstromMetric consts M Q metric_well_formed =
+      reissnerNordstromMetric consts M Q metric_chart =
         schwarzschildMetric consts M hM chart
   /-- Electric field of charged black hole -/
   electricField : LengthScale → ElectricFieldScale  -- as function of radius

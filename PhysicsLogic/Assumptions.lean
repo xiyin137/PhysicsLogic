@@ -1159,6 +1159,12 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
       replacementTarget := some `PhysicsLogic.GeneralRelativity.SchwarzschildMetricChartData
       rationale :=
         "The Schwarzschild coordinate formulas are chart data on a regular domain, not a globally nondegenerate metric tensor to be admitted by support token." }
+  else if entry.id = AssumptionId.reissnerNordstromMetricWellFormed then
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.GeneralRelativity.ReissnerNordstromMetricChartData
+      rationale :=
+        "The Reissner-Nordstrom coordinate formulas are chart data on a regular domain, not a globally nondegenerate metric tensor to be admitted by support token." }
   else if entry.id = AssumptionId.lorentzGroupInvMulCancel then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.mustProve
@@ -1542,7 +1548,7 @@ def assumptionRegistry : List AssumptionEntry :=
   , ⟨AssumptionId.metricPerturbationWellFormed,
       "First-order perturbed metric data is treated as a valid Lorentzian metric package in this linearized model."⟩
   , ⟨AssumptionId.reissnerNordstromMetricWellFormed,
-      "Reissner-Nordstrom metric data is treated as a valid Lorentzian metric package in this abstraction layer."⟩
+      "Historical support id: Reissner-Nordstrom coordinate formulas now live in ReissnerNordstromMetricChartData and are not promoted directly to a global metric by assumption token."⟩
   , ⟨AssumptionId.flrwMetricWellFormed,
       "FLRW metric data is treated as a valid Lorentzian metric package in this abstraction layer."⟩
   , ⟨AssumptionId.lorentzInversePreservesMetric,
