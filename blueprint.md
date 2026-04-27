@@ -98,11 +98,15 @@ These recent improvements should not be undone:
   supertrace cancellation for the SUSY oscillator spectrum and packages each
   cutoff as a block-paired finite spectrum.  It also has an explicit finite
   cutoff state carrier, proves the bosonic vacuum is the unique zero-energy
-  state, and instantiates the finite ground-state bridge.  It is not yet the
-  full analytic infinite-trace theorem.
+  state, instantiates the finite ground-state bridge, and proves the cutoff
+  trace sequence converges to `1` because every cutoff already equals `1`.
+  It is not yet the full analytic infinite-trace theorem for an untruncated
+  Hilbert space.
 - `WittenConstraints.lean` no longer uses the old single-case compactification
   enums; T3 geometry, boundary condition, spin structure, gauge twist,
-  finite-volume regulator, and preserved supercharge selection are typed.
+  finite-volume regulator, and preserved supercharge selection are typed.  It
+  now imports the SUSY harmonic-oscillator cutoff theorem family while still
+  failing the full SU(N) `T^3` reader-reconstruction benchmark.
 - `IndexObstructionData` requires the three named Witten gap tokens:
   T3 regulator preserves SUSY, regulated-spectrum analytic control, and the
   continuum/vacuum bridge from an integer beta-independent index.
@@ -205,7 +209,8 @@ The initial priority list is:
 - `WeinbergWitten.lean`: mostly passes for stress/current rotation algebra;
   analytic bridge fields remain typed gaps.
 - `WittenConstraints.lean`: fails as a paper benchmark until Witten-index
-  content is theorem-bearing.
+  content is theorem-bearing.  It now has the concrete SUSY harmonic-oscillator
+  cutoff theorem family, but the SU(N) `T^3` computation is still open.
 - `AMPS.lean`, `Coleman2D.lean`, `cTheorem.lean`, `VafaWitten.lean`,
   `Kolmogorov.lean`: review and fill gaps with theorem content.
 
@@ -217,7 +222,8 @@ Near-term WC work must add theorems corresponding to Witten 1982:
 2. Witten-index definition from a paired finite regulated spectrum;
 3. nonzero-index obstruction using the three explicit Witten gap tokens;
 4. a canonical SUSY-QM index computation, ultimately the SUSY harmonic
-   oscillator index `= 1`;
+   oscillator index `= 1`; the finite-cutoff theorem family is now imported
+   into WC, while the analytic untruncated theorem remains open;
 5. a SU(2) flat-connection or quantized-vacuum-sector theorem at the honest
    boundary;
 6. SU(N) count as `wittenSUNQuantizedVacuumSectorCardEqN` until the
@@ -255,8 +261,9 @@ The WC benchmark demand-pulls the following library work:
   treating multiplicity equality as primitive.
 - B2: SUSY harmonic oscillator canonical instance with computed Witten index
   `1`.  The finite-cutoff cancellation theorem now exists, with explicit
-  cutoff states and a unique zero-energy bosonic vacuum.  The infinite
-  convergence and cutoff-limit theorem remains future work.
+  cutoff states, a unique zero-energy bosonic vacuum, and a cutoff-limit
+  theorem for the constant finite trace sequence.  The analytic untruncated
+  Hilbert-space trace theorem remains future work.
 - B3: zero-mode signature theorem: Witten index equals bosonic zero modes minus
   fermionic zero modes, with nonzero index implying a supersymmetric ground
   state.  The finite block-derived layer now produces an inhabited typed

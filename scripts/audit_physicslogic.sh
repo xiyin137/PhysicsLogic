@@ -191,11 +191,17 @@ check_has_matches "SUSY-QM example applies finite trace integrality theorem" \
 check_has_matches "SUSY harmonic oscillator cutoff trace theorem exists" \
   'theorem\s+cutoffSupertrace_eq_one\b' \
   PhysicsLogic/Examples/SUSYHarmonicOscillator.lean
+check_has_matches "SUSY harmonic oscillator cutoff trace limit theorem exists" \
+  'theorem\s+cutoffSupertrace_tendsto_one\b' \
+  PhysicsLogic/Examples/SUSYHarmonicOscillator.lean
 check_has_matches "SUSY harmonic oscillator cutoff uses block-paired spectrum" \
   'def\s+cutoffBlockPairedSpectrum\b' \
   PhysicsLogic/Examples/SUSYHarmonicOscillator.lean
 check_has_matches "SUSY harmonic oscillator cutoff block trace theorem exists" \
   'theorem\s+cutoffBlockPairedSpectrum_trace_eq_one\b' \
+  PhysicsLogic/Examples/SUSYHarmonicOscillator.lean
+check_has_matches "SUSY harmonic oscillator block trace limit theorem exists" \
+  'theorem\s+cutoffBlockPairedSpectrum_trace_tendsto_one\b' \
   PhysicsLogic/Examples/SUSYHarmonicOscillator.lean
 check_has_matches "SUSY harmonic oscillator cutoff has explicit state carrier" \
   'inductive\s+CutoffOscillatorState\b' \
@@ -209,6 +215,18 @@ check_has_matches "SUSY harmonic oscillator cutoff has ground-state bridge" \
 check_has_matches "SUSY harmonic oscillator cutoff derives zero-energy state from index" \
   'theorem\s+cutoffBlockSpectrum_nonzeroIndex_zeroEnergyState\b' \
   PhysicsLogic/Examples/SUSYHarmonicOscillator.lean
+check_has_matches "Witten benchmark imports concrete oscillator example" \
+  'import\s+PhysicsLogic\.Examples\.SUSYHarmonicOscillator\b' \
+  PhysicsLogic/Papers/WittenConstraints.lean
+check_has_matches "Witten benchmark exposes oscillator cutoff trace limit theorem" \
+  'theorem\s+susyHarmonicOscillator_cutoffTrace_tendsto_one\b' \
+  PhysicsLogic/Papers/WittenConstraints.lean
+check_has_matches "Witten benchmark exposes oscillator unique zero-energy theorem" \
+  'theorem\s+susyHarmonicOscillator_cutoff_uniqueZeroEnergy\b' \
+  PhysicsLogic/Papers/WittenConstraints.lean
+check_has_matches "Witten benchmark exposes oscillator nonzero-index ground-state theorem" \
+  'theorem\s+susyHarmonicOscillator_cutoff_nonzeroIndex_hasZeroEnergyState\b' \
+  PhysicsLogic/Papers/WittenConstraints.lean
 
 section "Faithfulness ledger gates"
 check_has_matches "FaithfulnessLedger infrastructure exists" 'structure\s+FaithfulnessLedger\b' PhysicsLogic/PaperLogic/FaithfulnessLedger.lean

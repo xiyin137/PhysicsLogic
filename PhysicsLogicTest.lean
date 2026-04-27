@@ -1008,8 +1008,40 @@ example :
   PhysicsLogic.Papers.WittenConstraints.manifest.declaredUniverseCount_within_maturity
 
 example :
-    PhysicsLogic.Papers.WittenConstraints.manifest.theorems = [] :=
-  by simp [PhysicsLogic.Papers.WittenConstraints.manifest]
+    PhysicsLogic.Papers.WittenConstraints.manifest.HasTheorem
+      `PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoffTrace_tendsto_one := by
+  simp [PaperFileManifest.HasTheorem,
+    PhysicsLogic.Papers.WittenConstraints.manifest]
+
+example :
+    PhysicsLogic.Papers.WittenConstraints.manifest.HasTheorem
+      `PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoff_uniqueZeroEnergy := by
+  simp [PaperFileManifest.HasTheorem,
+    PhysicsLogic.Papers.WittenConstraints.manifest]
+
+example :
+    PhysicsLogic.Papers.WittenConstraints.manifest.HasTheorem
+      `PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoff_nonzeroIndex_hasZeroEnergyState := by
+  simp [PaperFileManifest.HasTheorem,
+    PhysicsLogic.Papers.WittenConstraints.manifest]
+
+example :
+    Filter.Tendsto (fun cutoff : ℕ => cutoffSupertrace oscillatorBetaOne cutoff)
+      Filter.atTop (nhds (1 : ℝ)) :=
+  PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoffTrace_tendsto_one
+    oscillatorBetaOne
+
+example (cutoff : ℕ) :
+    ∃! state : CutoffOscillatorState cutoff, cutoffStateEnergy state = 0 :=
+  PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoff_uniqueZeroEnergy
+    cutoff
+
+example (cutoff : ℕ) :
+    ∃ state : CutoffOscillatorState cutoff,
+      cutoffStateEnergy state = 0 ∧
+        (CutoffBosonicSector state ∨ CutoffFermionicSector state) :=
+  PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoff_nonzeroIndex_hasZeroEnergyState
+    cutoff
 
 example :
     PhysicsLogic.Papers.WittenConstraints.finitePairedSpectrumFaithfulnessLedger.HasGapCapture
@@ -1366,11 +1398,24 @@ example (cutoff : ℕ) :
     ∃ index : Int, cutoffSupertrace oscillatorBetaOne cutoff = (index : ℝ) :=
   cutoffSupertrace_integerValued oscillatorBetaOne cutoff
 
+example :
+    Filter.Tendsto (fun cutoff : ℕ => cutoffSupertrace oscillatorBetaOne cutoff)
+      Filter.atTop (nhds (1 : ℝ)) :=
+  cutoffSupertrace_tendsto_one oscillatorBetaOne
+
 example (cutoff : ℕ) :
     ((cutoffBlockPairedSpectrum cutoff).toFinitePairedSpectrum).gradedTraceReal
-        oscillatorBetaOne =
+      oscillatorBetaOne =
       (1 : ℝ) :=
   cutoffBlockPairedSpectrum_trace_eq_one oscillatorBetaOne cutoff
+
+example :
+    Filter.Tendsto
+      (fun cutoff : ℕ =>
+        ((cutoffBlockPairedSpectrum cutoff).toFinitePairedSpectrum).gradedTraceReal
+          oscillatorBetaOne)
+      Filter.atTop (nhds (1 : ℝ)) :=
+  cutoffBlockPairedSpectrum_trace_tendsto_one oscillatorBetaOne
 
 example (cutoff : ℕ) :
     ∃! state : CutoffOscillatorState cutoff, cutoffStateEnergy state = 0 :=

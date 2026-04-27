@@ -1,6 +1,7 @@
 import PhysicsLogic.QFT.Supersymmetry.PairedSpectrum
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Topology.Basic
 
 /-!
 # SUSY Harmonic Oscillator Cutoff Trace
@@ -67,6 +68,17 @@ theorem cutoffSupertrace_integerValued
     (beta : PositiveOscillatorBeta) (cutoff : ℕ) :
     ∃ index : Int, cutoffSupertrace beta cutoff = (index : ℝ) := by
   exact ⟨1, by simpa using cutoffSupertrace_eq_one beta cutoff⟩
+
+/-- The finite-cutoff supertrace sequence converges to the Witten index `1`.
+
+For this finite-spectrum model the convergence is stronger than an asymptotic
+statement: every cutoff already has value `1`, so no additional analytic
+assumption is smuggled into the limit. -/
+theorem cutoffSupertrace_tendsto_one (beta : PositiveOscillatorBeta) :
+    Filter.Tendsto (fun cutoff : ℕ => cutoffSupertrace beta cutoff)
+      Filter.atTop (nhds (1 : ℝ)) := by
+  exact tendsto_const_nhds.congr
+    (fun cutoff => (cutoffSupertrace_eq_one beta cutoff).symm)
 
 /-- Finite cutoff oscillator states: the unpaired bosonic vacuum plus one
 bosonic and one fermionic state for each positive level below the cutoff. -/
@@ -222,6 +234,20 @@ theorem cutoffBlockPairedSpectrum_trace_eq_one
         FiniteBlockPairedSpectrum.toFinitePairedSpectrum,
         FiniteBlockPairedSpectrum.bosonicZeroModes,
         FiniteBlockPairedSpectrum.fermionicZeroModes]
+
+/-- The block-paired finite-spectrum traces converge to `1` along cutoffs.
+
+This is the paper-facing cutoff-limit form of the harmonic-oscillator
+calculation: the imported finite block theorem proves the trace value exactly
+at every cutoff, and hence proves the limit. -/
+theorem cutoffBlockPairedSpectrum_trace_tendsto_one
+    (beta : PositiveOscillatorBeta) :
+    Filter.Tendsto
+      (fun cutoff : ℕ =>
+        ((cutoffBlockPairedSpectrum cutoff).toFinitePairedSpectrum).gradedTraceReal beta)
+      Filter.atTop (nhds (1 : ℝ)) := by
+  exact tendsto_const_nhds.congr
+    (fun cutoff => (cutoffBlockPairedSpectrum_trace_eq_one beta cutoff).symm)
 
 /-- The nonzero cutoff index produces an actual zero-energy oscillator state
 in the bosonic sector. -/

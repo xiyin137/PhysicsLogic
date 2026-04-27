@@ -1,4 +1,5 @@
 import PhysicsLogic.Assumptions
+import PhysicsLogic.Examples.SUSYHarmonicOscillator
 import PhysicsLogic.PaperLogic
 import PhysicsLogic.QFT.Supersymmetry
 import PhysicsLogic.QFT.GaugeTheory
@@ -23,6 +24,7 @@ set_option autoImplicit false
 namespace PhysicsLogic.Papers.WittenConstraints
 
 open PhysicsLogic.PaperLogic
+open PhysicsLogic.Examples.SUSYHarmonicOscillator
 open PhysicsLogic.QFT.Supersymmetry
 open PhysicsLogic.QFT.GaugeTheory
 open PhysicsLogic.ClassicalFieldTheory.GaugeTheory
@@ -264,6 +266,35 @@ def indexPairingSupport (regulated : WittenRegulatedSystemInput.{u, v, a, b, c})
     noContinuumEscapeSupport := regulatorToSYMSupport.id
     notes :=
       "Separates positive-energy cancellation from the zero-energy/vacuum interpretation." }
+
+/-- Concrete SUSY-harmonic-oscillator paper-client theorem: the cutoff Witten
+trace converges to `1`.
+
+This theorem is intentionally not the SU(N) on `T^3` computation.  It is the
+small concrete Witten-index calculation that the paper benchmark may import:
+the reusable example proves exact finite-cutoff cancellation, and this theorem
+records the corresponding paper-side cutoff-limit statement. -/
+theorem susyHarmonicOscillator_cutoffTrace_tendsto_one
+    (beta : PositiveOscillatorBeta) :
+    Filter.Tendsto (fun cutoff : ℕ => cutoffSupertrace beta cutoff)
+      Filter.atTop (nhds (1 : ℝ)) :=
+  cutoffSupertrace_tendsto_one beta
+
+/-- In the concrete SUSY harmonic oscillator cutoff, the bosonic vacuum is the
+unique zero-energy state. -/
+theorem susyHarmonicOscillator_cutoff_uniqueZeroEnergy
+    (cutoff : ℕ) :
+    ∃! state : CutoffOscillatorState cutoff, cutoffStateEnergy state = 0 :=
+  cutoffZeroEnergy_unique cutoff
+
+/-- In the concrete SUSY harmonic oscillator cutoff, the nonzero finite index
+produces an actual zero-energy graded state. -/
+theorem susyHarmonicOscillator_cutoff_nonzeroIndex_hasZeroEnergyState
+    (cutoff : ℕ) :
+    ∃ state : CutoffOscillatorState cutoff,
+      cutoffStateEnergy state = 0 ∧
+        (CutoffBosonicSector state ∨ CutoffFermionicSector state) :=
+  cutoffBlockSpectrum_nonzeroIndex_zeroEnergyState cutoff
 
 /-- The actual spatial three-torus used by the compactification benchmark. -/
 structure T3RegulatorGeometry where
@@ -1035,10 +1066,10 @@ def notesAudit : List ClosedNotesAuditRecord :=
 /-- Typed paper-file manifest for the Witten 1982 benchmark.
 
 The file is still below theorem-carrier maturity: it exposes source locators,
-supports, claims, and bridges.  It deliberately lists no paper-client
-theorems yet: wrappers over `FinitePairedSpectrum` or `IndexObstructionData`
-do not count as Witten 1982 derivations until the SUSY-algebra pairing and
-the SU(N) T3 vacuum computation are derived upstream. -/
+supports, claims, bridges, and a small concrete SUSY harmonic-oscillator
+benchmark theorem family.  These imported oscillator theorems count only for
+the finite Witten-index substrate; they do not close the SU(N) `T^3` vacuum
+count or the full Witten 1982 obstruction route. -/
 def manifest : PaperFileManifest :=
   { paper := paper
     maturity := PaperMaturity.argumentMap
@@ -1057,7 +1088,10 @@ def manifest : PaperFileManifest :=
     bridges := [regulatorBridgeHeader]
     graph := dependencyGraph
     reusableTypeDebt := []
-    theorems := []
+    theorems :=
+      [ `PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoffTrace_tendsto_one,
+        `PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoff_uniqueZeroEnergy,
+        `PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoff_nonzeroIndex_hasZeroEnergyState ]
     claims_listed_in_coverage := by
       rfl
     declaredUniverseCount_within_maturity := by
