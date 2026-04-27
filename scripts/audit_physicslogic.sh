@@ -302,6 +302,18 @@ check_has_matches "FluidMechanics derives zero-viscosity Helmholtz equation" \
 check_has_matches "FluidMechanics derives subsonic/supersonic incompatibility" \
   'theorem\s+not_subsonic_and_supersonic\b' \
   PhysicsLogic/FluidMechanics/Compressible.lean
+check_has_matches "FluidMechanics derives K41 second-order dimensional exponents" \
+  'theorem\s+k41_secondOrderStructureDimension_forces_two_thirds\b' \
+  PhysicsLogic/FluidMechanics/Basic.lean
+check_has_matches "FluidMechanics derives K41 energy-spectrum dimensional exponents" \
+  'theorem\s+k41_energySpectrumDimension_forces_five_thirds\b' \
+  PhysicsLogic/FluidMechanics/Basic.lean
+check_has_matches "Kolmogorov scaling example consumes K41 dimension theorem" \
+  'theorem\s+energySpectrumPowersAreFiveThirds\b' \
+  PhysicsLogic/Examples/KolmogorovScaling.lean
+check_has_matches "Kolmogorov benchmark exposes K41 energy spectrum dimensional theorem" \
+  'theorem\s+k41_energy_spectrum_dimensional_exponents_unique\b' \
+  PhysicsLogic/Papers/Kolmogorov.lean
 check_no_matches "Kolmogorov no longer blocks on zero-theorem NavierStokes lane" \
   '`PhysicsLogic\.FluidMechanics\.NavierStokes' \
   PhysicsLogic/Papers/Kolmogorov.lean

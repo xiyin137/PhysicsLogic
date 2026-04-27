@@ -10,6 +10,7 @@ import PhysicsLogic.Examples.SU2T3VacuumSector
 import PhysicsLogic.Examples.SUSYHarmonicOscillator
 import PhysicsLogic.Examples.SUSYQuantumMechanics
 import PhysicsLogic.Examples.IntegratedOneModeWightman
+import PhysicsLogic.Examples.KolmogorovScaling
 import PhysicsLogic.Examples.VectorLikePositivity
 import PhysicsLogic.Examples.WightmanZero
 import PhysicsLogic.Examples.ZamolodchikovCFlow

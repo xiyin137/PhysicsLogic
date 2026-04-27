@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Matrix.Basic
+import Mathlib.Tactic
 
 namespace PhysicsLogic.FluidMechanics
 
@@ -32,6 +33,110 @@ abbrev VectorField3D := SpatialPoint → ℝ → Fin 3 → ℝ
 
 /-- Stress tensor σᵢⱼ(x,t) -/
 abbrev StressTensor := SpatialPoint → ℝ → Matrix (Fin 3) (Fin 3) ℝ
+
+/- ============= KINEMATIC DIMENSIONS ============= -/
+
+/-- Length-time dimension exponents `L^lengthPower T^timePower`.  This small
+type supports dimensional-analysis theorems without pretending to construct the
+full analytic statistics of a turbulent flow. -/
+structure LengthTimeDimension where
+  lengthPower : ℝ
+  timePower : ℝ
+
+/-- Two dimension computations match when their length and time exponents agree. -/
+def dimensionMatches (candidate target : LengthTimeDimension) : Prop :=
+  candidate.lengthPower = target.lengthPower ∧ candidate.timePower = target.timePower
+
+/-- Dimension of a monomial `ε^a r^b`, where dissipation has units
+`L^2 T^-3` and separation has units `L`. -/
+def dissipationLengthMonomialDimension
+    (dissipationPower separationPower : ℝ) : LengthTimeDimension where
+  lengthPower := 2 * dissipationPower + separationPower
+  timePower := -3 * dissipationPower
+
+/-- Dimension of a monomial `ε^a k^b`, where wavenumber has units `L^-1`. -/
+def dissipationWavenumberMonomialDimension
+    (dissipationPower wavenumberPower : ℝ) : LengthTimeDimension where
+  lengthPower := 2 * dissipationPower - wavenumberPower
+  timePower := -3 * dissipationPower
+
+/-- Dimension of a squared velocity increment. -/
+def velocitySquaredDimension : LengthTimeDimension where
+  lengthPower := 2
+  timePower := -2
+
+/-- Dimension of a cubed longitudinal velocity increment. -/
+def velocityCubedDimension : LengthTimeDimension where
+  lengthPower := 3
+  timePower := -3
+
+/-- Dimension of the one-dimensional energy spectrum `E(k)`, since
+`∫ E(k) dk` has velocity-squared dimension and `dk` has dimension `L^-1`. -/
+def energySpectrumDimension : LengthTimeDimension where
+  lengthPower := 3
+  timePower := -2
+
+theorem k41_secondOrderStructure_dimension_matches :
+    dimensionMatches
+      (dissipationLengthMonomialDimension ((2 : ℝ) / 3) ((2 : ℝ) / 3))
+      velocitySquaredDimension := by
+  constructor
+  · norm_num [dissipationLengthMonomialDimension, velocitySquaredDimension]
+    rfl
+  · norm_num [dissipationLengthMonomialDimension, velocitySquaredDimension]
+
+theorem k41_secondOrderStructureDimension_forces_two_thirds
+    {dissipationPower separationPower : ℝ}
+    (h_dim :
+      dimensionMatches
+        (dissipationLengthMonomialDimension dissipationPower separationPower)
+        velocitySquaredDimension) :
+    dissipationPower = (2 : ℝ) / 3 ∧ separationPower = (2 : ℝ) / 3 := by
+  rcases h_dim with ⟨h_length, h_time⟩
+  simp [dissipationLengthMonomialDimension, velocitySquaredDimension] at h_length h_time
+  constructor <;>
+    linarith
+
+theorem k41_thirdOrderStructure_dimension_matches :
+    dimensionMatches
+      (dissipationLengthMonomialDimension (1 : ℝ) (1 : ℝ))
+      velocityCubedDimension := by
+  constructor
+  · norm_num [dissipationLengthMonomialDimension, velocityCubedDimension]
+  · norm_num [dissipationLengthMonomialDimension, velocityCubedDimension]
+
+theorem k41_thirdOrderStructureDimension_forces_linear_scaling
+    {dissipationPower separationPower : ℝ}
+    (h_dim :
+      dimensionMatches
+        (dissipationLengthMonomialDimension dissipationPower separationPower)
+        velocityCubedDimension) :
+    dissipationPower = 1 ∧ separationPower = 1 := by
+  rcases h_dim with ⟨h_length, h_time⟩
+  simp [dissipationLengthMonomialDimension, velocityCubedDimension] at h_length h_time
+  constructor <;>
+    linarith
+
+theorem k41_energySpectrum_dimension_matches :
+    dimensionMatches
+      (dissipationWavenumberMonomialDimension ((2 : ℝ) / 3) (-(5 : ℝ) / 3))
+      energySpectrumDimension := by
+  constructor
+  · norm_num [dissipationWavenumberMonomialDimension, energySpectrumDimension]
+    rfl
+  · norm_num [dissipationWavenumberMonomialDimension, energySpectrumDimension]
+
+theorem k41_energySpectrumDimension_forces_five_thirds
+    {dissipationPower wavenumberPower : ℝ}
+    (h_dim :
+      dimensionMatches
+        (dissipationWavenumberMonomialDimension dissipationPower wavenumberPower)
+        energySpectrumDimension) :
+    dissipationPower = (2 : ℝ) / 3 ∧ wavenumberPower = -(5 : ℝ) / 3 := by
+  rcases h_dim with ⟨h_length, h_time⟩
+  simp [dissipationWavenumberMonomialDimension, energySpectrumDimension] at h_length h_time
+  constructor <;>
+    linarith
 
 /- ============= DIFFERENTIAL OPERATORS STRUCTURE ============= -/
 

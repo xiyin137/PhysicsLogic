@@ -173,7 +173,10 @@ These recent improvements should not be undone:
 - The rest of the FluidMechanics lane now has first-pass coherence theorems:
   kinematic-viscosity recovery, incompressible-continuity density transport,
   potential-flow irrotationality, zero-viscosity Helmholtz vorticity transport,
-  and subsonic/supersonic incompatibility.
+  subsonic/supersonic incompatibility, and K41 dimensional-analysis exponent
+  uniqueness for the second-order structure function, third-order structure
+  function, and one-dimensional energy spectrum.  `Examples.KolmogorovScaling`
+  consumes these dimensional exponent theorems.
 - `IndexObstructionData` requires the three named Witten gap tokens:
   T3 regulator preserves SUSY, regulated-spectrum analytic control, and the
   continuum/vacuum bridge from an integer beta-independent index.
@@ -324,8 +327,10 @@ Develop each paper in step with the library substrate it needs:
   needs action/reflection-positivity/fermion-determinant substrate derived from
   QCD/path-integral interfaces rather than setup fields.
 - Kolmogorov now has a first Navier-Stokes canonical example via Poiseuille
-  flow plus FluidMechanics coherence theorems, but still needs
-  structure-function and incompressible-turbulence canonical examples.
+  flow plus FluidMechanics coherence theorems and concrete K41 dimensional
+  exponent derivations.  It still needs statistical structure-function,
+  inertial-range, exact four-fifths coefficient, and incompressible-turbulence
+  canonical examples.
 
 ## B Plan: Balanced WC Library Substrate
 

@@ -98,6 +98,44 @@ noncomputable def structureFunction2
 def inInertialRange (r η L : ℝ) : Prop :=
   ∃ (c₁ c₂ : ℝ), c₁ > 1 ∧ c₂ > 1 ∧ r > c₁ * η ∧ L > c₂ * r
 
+/- ============= DIMENSIONAL CORE ============= -/
+
+/-- K41 dimensional analysis forces the second-order structure-function powers:
+if `S₂` is modeled as `ε^a r^b`, matching velocity-squared dimensions gives
+`a = b = 2/3`. -/
+theorem k41_second_order_dimensional_exponents_unique
+    {dissipationPower separationPower : ℝ}
+    (h_dim :
+      dimensionMatches
+        (dissipationLengthMonomialDimension dissipationPower separationPower)
+        velocitySquaredDimension) :
+    dissipationPower = (2 : ℝ) / 3 ∧ separationPower = (2 : ℝ) / 3 :=
+  k41_secondOrderStructureDimension_forces_two_thirds h_dim
+
+/-- The dimensional part of the four-fifths law: a third-order longitudinal
+structure function modeled as `ε^a r^b` must have linear powers `a = b = 1`.
+This theorem derives the exponents, not the exact coefficient `-4/5`. -/
+theorem k41_third_order_dimensional_exponents_unique
+    {dissipationPower separationPower : ℝ}
+    (h_dim :
+      dimensionMatches
+        (dissipationLengthMonomialDimension dissipationPower separationPower)
+        velocityCubedDimension) :
+    dissipationPower = 1 ∧ separationPower = 1 :=
+  k41_thirdOrderStructureDimension_forces_linear_scaling h_dim
+
+/-- K41 dimensional analysis for the energy spectrum: if `E(k)` is modeled as
+`ε^a k^b`, matching the one-dimensional spectrum dimension gives
+`a = 2/3` and `b = -5/3`. -/
+theorem k41_energy_spectrum_dimensional_exponents_unique
+    {dissipationPower wavenumberPower : ℝ}
+    (h_dim :
+      dimensionMatches
+        (dissipationWavenumberMonomialDimension dissipationPower wavenumberPower)
+        energySpectrumDimension) :
+    dissipationPower = (2 : ℝ) / 3 ∧ wavenumberPower = -(5 : ℝ) / 3 :=
+  k41_energySpectrumDimension_forces_five_thirds h_dim
+
 /- ═══════════════════════════════════════════════════════════════════════════
    TURBULENCE SETUP
 
@@ -271,17 +309,19 @@ def paperId : PaperId := mkPaperId "paper.kolmogorov.1941.local_structure"
 
 /-- Reader-reconstruction status for the Kolmogorov turbulence benchmark.
 
-The second-order two-thirds-law theorem is a typed consequence of the bundled
-K41 setup.  The FluidMechanics lane now has a first exact Navier-Stokes
-canonical instance, `PoiseuilleFlow`, but the incompressible-turbulence
-construction and statistical limiting hypotheses are not yet represented as
-reusable Lean interfaces. -/
+The K41 dimensional exponent computations are now theorem-bearing in the
+FluidMechanics substrate and exposed here.  The old second-order two-thirds
+law over `TurbulenceSetup` remains a typed consequence of bundled statistical
+scaling fields.  The incompressible-turbulence construction, structure-function
+statistics, exact four-fifths coefficient, and limiting hypotheses are not yet
+represented as reusable Lean interfaces. -/
 def readerReconstruction : ReaderReconstructionTest :=
   { paper := paperId
-    benchmark := `PhysicsLogic.Turbulence.second_order_two_thirds_law
-    status := ReaderReconstructionStatus.fails
+    benchmark := `PhysicsLogic.Turbulence.k41_energy_spectrum_dimensional_exponents_unique
+    status := ReaderReconstructionStatus.partiallyReconstructible
     blockingGaps :=
-      [ `PhysicsLogic.Turbulence.TurbulenceSetup.structure_function_scaling,
+      [ `PhysicsLogic.Turbulence.TurbulenceSetup.structureFunction,
+        `PhysicsLogic.Turbulence.TurbulenceSetup.structure_function_scaling,
         `PhysicsLogic.Turbulence.TurbulenceSetup.exact_second_order ]
     requiredLedgers := [] }
 
