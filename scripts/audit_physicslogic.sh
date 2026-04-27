@@ -648,7 +648,6 @@ string_theory_physics_assumption_allowlist=(
   AdS5Integrability.lean
   AdS5MirrorTBAQSC.lean
   AdSCFT.lean
-  ClosedStringFieldTheory.lean
   DBraneDynamicsTypeII.lean
   DBranes.lean
   Dualities.lean

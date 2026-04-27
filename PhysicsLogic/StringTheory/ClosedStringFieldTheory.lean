@@ -1,4 +1,4 @@
-import PhysicsLogic.Assumptions
+import PhysicsLogic.StringTheory.SourceClaims
 import PhysicsLogic.QFT.PathIntegral.ActionAndMeasure
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Real.Basic
@@ -29,11 +29,11 @@ def closed_string_field_kinematic_package_via_assumption
     {StringField : Type*}
     [Zero StringField]
     (data : ClosedStringFieldKinematicData StringField)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSftClosedFieldSpaceHZero
       (ClosedStringFieldKinematicPackage data)) :
     ClosedStringFieldKinematicPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Off-shell amplitude data from integration over a cycle in `P̂_{h,n}`. -/
 structure OffShellAmplitudeCycleData where
@@ -54,11 +54,11 @@ def OffShellAmplitudeCyclePackage
 /-- Assumption-discharge definition for off-shell amplitude cycle package. -/
 def off_shell_amplitude_cycle_package_via_assumption
     (data : OffShellAmplitudeCycleData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSftOffShellAmplitudeCycle
       (OffShellAmplitudeCyclePackage data)) :
     OffShellAmplitudeCyclePackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- BRST variation data for the off-shell differential form `Ω[Ψ]`. -/
 structure BrstExteriorDerivativeData (FormValue : Type*) [Neg FormValue] where
@@ -76,11 +76,11 @@ def brst_exterior_derivative_package_via_assumption
     {FormValue : Type*}
     [Neg FormValue]
     (data : BrstExteriorDerivativeData FormValue)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSftBrstExteriorDerivativeIdentity
       (BrstExteriorDerivativePackage data)) :
     BrstExteriorDerivativePackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Plumbing-fixture compatibility data for cycles near a degeneration boundary. -/
 structure PlumbingCycleCompatibilityData where
@@ -99,11 +99,11 @@ def PlumbingCycleCompatibilityPackage
 /-- Assumption-discharge definition for plumbing-cycle compatibility package. -/
 def plumbing_cycle_compatibility_package_via_assumption
     (data : PlumbingCycleCompatibilityData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSftPlumbingCycleCompatibility
       (PlumbingCycleCompatibilityPackage data)) :
     PlumbingCycleCompatibilityPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Siegel-gauge propagator data for internal closed-string lines.
 `b_0^+`, `b_0^-`, and `(L_0^+)^{-1}` are represented as operators on the
@@ -126,11 +126,11 @@ def SiegelGaugePropagatorPackage
 def siegel_gauge_propagator_package_via_assumption
     {StringField : Type*}
     (data : SiegelGaugePropagatorData StringField)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSftSiegelGaugePropagator
       (SiegelGaugePropagatorPackage data)) :
     SiegelGaugePropagatorPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- 1PI effective-action data in the Siegel gauge. -/
 structure OnePIEffectiveActionSiegelData (StringField : Type*) where
@@ -150,11 +150,11 @@ def OnePIEffectiveActionSiegelPackage
 def one_pi_effective_action_siegel_package_via_assumption
     {StringField : Type*}
     (data : OnePIEffectiveActionSiegelData StringField)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSftOnePiEffectiveActionSiegel
       (OnePIEffectiveActionSiegelPackage data)) :
     OnePIEffectiveActionSiegelPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Classical closed-SFT equation-of-motion data. -/
 structure ClassicalStringFieldEquationData
@@ -178,11 +178,11 @@ def classical_string_field_equation_package_via_assumption
     [Add StringField]
     [Zero StringField]
     (data : ClassicalStringFieldEquationData StringField)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSftClassicalEquationWithBrackets
       (ClassicalStringFieldEquationPackage data)) :
     ClassicalStringFieldEquationPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Data for the string-bracket duality pairing with the `(n+1)`-string vertex. -/
 structure StringBracketDualityData (StringField : Type*) where
@@ -202,11 +202,11 @@ def StringBracketDualityPackage
 def string_bracket_duality_package_via_assumption
     {StringField : Type*}
     (data : StringBracketDualityData StringField)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSftStringBracketDuality
       (StringBracketDualityPackage data)) :
     StringBracketDualityPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Data encoding the geometric-master-equation / homotopy-Lie identity balance. -/
 structure LInfinityHomotopyIdentityData
@@ -231,11 +231,11 @@ def l_infinity_homotopy_identity_package_via_assumption
     [Add StringField]
     [Zero StringField]
     (data : LInfinityHomotopyIdentityData StringField)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSftLInfinityHomotopyIdentity
       (LInfinityHomotopyIdentityPackage data)) :
     LInfinityHomotopyIdentityPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Massless-sector field-dictionary data in the flat-bracket frame.
 Fields are represented as coordinate-dependent components rather than
@@ -272,11 +272,11 @@ def MasslessFieldDictionaryPackage
 def massless_field_dictionary_package_via_assumption
     {Point : Type*}
     (data : MasslessFieldDictionaryData Point)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSftMasslessFieldDictionary
       (MasslessFieldDictionaryPackage data)) :
     MasslessFieldDictionaryPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Background-independence data for infinitesimal maps between SFTs on nearby CFT backgrounds. -/
 structure BackgroundIndependenceMapData where
@@ -295,10 +295,10 @@ def BackgroundIndependenceMapPackage
 /-- Assumption-discharge definition for background-independence map package for closed SFT. -/
 def background_independence_map_package_via_assumption
     (data : BackgroundIndependenceMapData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSftBackgroundIndependenceMap
       (BackgroundIndependenceMapPackage data)) :
     BackgroundIndependenceMapPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 end PhysicsLogic.StringTheory
