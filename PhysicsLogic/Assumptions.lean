@@ -1147,6 +1147,12 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
       replacementTarget := some `PhysicsLogic.GeneralRelativity.stress_energy_conservation_from_efe
       rationale :=
         "The contracted Bianchi identity and the resulting conservation law are differential-geometric mathematics; they should be imported or proved from the curvature/connection layer, not treated as a physics postulate." }
+  else if entry.id = AssumptionId.perfectFluidEnergyConditions then
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.GeneralRelativity.perfectFluid_satisfies_energyConditions
+      rationale :=
+        "Perfect-fluid WEC/NEC in this coordinate interface is an algebraic stress-tensor contraction statement plus an explicit Lorentz-frame positivity input; it should not be discharged by a global physics assumption token." }
   else if entry.id = AssumptionId.lorentzGroupInvMulCancel then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.mustProve
@@ -1410,7 +1416,7 @@ def assumptionRegistry : List AssumptionEntry :=
   [ ⟨AssumptionId.bianchiImpliesConservation,
       "Contracted Bianchi identity implies covariant stress-energy conservation in this abstraction layer."⟩
   , ⟨AssumptionId.perfectFluidEnergyConditions,
-      "Perfect-fluid stress tensor satisfies WEC and NEC under the declared equation-of-state bounds."⟩
+      "Historical support id: perfect-fluid WEC/NEC now uses PerfectFluidEnergyConditionData and is derived by stress-tensor contraction algebra."⟩
   , ⟨AssumptionId.holevoBound,
       "Retired support id: the Holevo identity-channel capacity bound is now an explicit HolevoBoundedIdentityChannel theorem-data boundary."⟩
   , ⟨AssumptionId.qiArakiLieb,

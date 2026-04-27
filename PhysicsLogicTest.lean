@@ -65,6 +65,9 @@ universe u v w x
 def bianchiEntry : AssumptionEntry :=
   ⟨AssumptionId.bianchiImpliesConservation, "test entry"⟩
 
+def perfectFluidEntry : AssumptionEntry :=
+  ⟨AssumptionId.perfectFluidEnergyConditions, "test entry"⟩
+
 def conformalNullEntry : AssumptionEntry :=
   ⟨AssumptionId.conformalPreservesNull, "test entry"⟩
 
@@ -148,6 +151,14 @@ example :
   native_decide
 
 example : noDeletingEntry.classification.kind = AssumptionKind.mathematicalDebt := by
+  native_decide
+
+example : perfectFluidEntry.classification.kind = AssumptionKind.mathematicalDebt := by
+  native_decide
+
+example :
+    perfectFluidEntry.classification.replacementTarget =
+      some `PhysicsLogic.GeneralRelativity.perfectFluid_satisfies_energyConditions := by
   native_decide
 
 example :

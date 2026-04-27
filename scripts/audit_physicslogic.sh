@@ -510,6 +510,18 @@ check_has_matches "GR derives Schwarzschild lapse zero from coordinate formula" 
 check_has_matches "GR derives Schwarzschild metric symmetry from diagonal tensor" \
   'theorem\s+schwarzschildMetricTensor_symmetric\b' \
   PhysicsLogic/GeneralRelativity/Schwarzschild.lean
+check_has_matches "GR derives perfect-fluid stress quadratic contraction" \
+  'theorem\s+perfectFluidStressEnergy_quadratic\b' \
+  PhysicsLogic/GeneralRelativity/EnergyConditions.lean
+check_has_matches "GR derives perfect-fluid NEC from rho-plus-pressure" \
+  'theorem\s+perfectFluid_satisfies_nullEnergyCondition\b' \
+  PhysicsLogic/GeneralRelativity/EnergyConditions.lean
+check_has_matches "GR derives perfect-fluid energy conditions from explicit data" \
+  'theorem\s+perfectFluid_satisfies_energyConditions\b' \
+  PhysicsLogic/GeneralRelativity/EnergyConditions.lean
+check_no_matches "GR perfect-fluid energy conditions have no support-token wrapper" \
+  'perfect_fluid_satisfies_energy_conditions_via_assumption|PhysicsAssumption|MathSupportAssumption|AssumptionId\.perfectFluidEnergyConditions|_via_assumption' \
+  PhysicsLogic/GeneralRelativity/EnergyConditions.lean
 check_has_matches "SpaceTime derives conformal lightlike preservation" \
   'theorem\s+conformal_preserves_lightlike\b' \
   PhysicsLogic/SpaceTime/Conformal.lean
