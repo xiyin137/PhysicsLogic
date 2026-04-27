@@ -346,6 +346,21 @@ check_has_matches "RG phi4 beta theorem derives coefficient" \
 check_has_matches "RG phi4 Gaussian beta-zero theorem exists" \
   'theorem\s+phi4OneLoopBeta_zero\b' \
   PhysicsLogic/Examples/Phi4OneLoopBetaFunction.lean
+check_has_matches "RG 2D minimal-model c-drop theorem exists" \
+  'theorem\s+tricriticalIsing_to_Ising_c_drop\b' \
+  PhysicsLogic/QFT/RG/TwoDimensionalFlows.lean
+check_has_matches "RG 2D linear c-flow derivative theorem exists" \
+  'theorem\s+tricriticalIsingToIsingLinearCFlow_deriv_nonpositive\b' \
+  PhysicsLogic/QFT/RG/TwoDimensionalFlows.lean
+check_has_matches "Zamolodchikov example consumes RG c-flow theorem" \
+  'theorem\s+linearFlowMonotoneDerivative\b' \
+  PhysicsLogic/Examples/ZamolodchikovCFlow.lean
+check_no_matches "cTheorem no longer blocks on whole TwoDimensionalFlows lane" \
+  '`PhysicsLogic\.QFT\.RG\.TwoDimensionalFlows\b' \
+  PhysicsLogic/Papers/cTheorem.lean
+check_no_matches "cTheorem reader blockers use existing setup field names" \
+  'RGFlowSetup\.spectral_positivity\b' \
+  PhysicsLogic/Papers/cTheorem.lean
 check_has_matches "CFT derives free-boson central charge from TT OPE" \
   'theorem\s+free_boson_central_charge_from_tt_ope\b' \
   PhysicsLogic/QFT/CFT/TwoDimensional/Examples.lean

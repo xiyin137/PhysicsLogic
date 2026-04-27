@@ -47,6 +47,7 @@ open PhysicsLogic.Examples.ClassicalHarmonicOscillator
 open PhysicsLogic.Examples.MaxwellU1
 open PhysicsLogic.Examples.Phi4OneLoopBetaFunction
 open PhysicsLogic.Examples.PoiseuilleFlow
+open PhysicsLogic.Examples.ZamolodchikovCFlow
 open PhysicsLogic.Examples.SU2T3VacuumSector
 open PhysicsLogic.Examples.WightmanZero
 open PhysicsLogic.Examples.SUSYHarmonicOscillator
@@ -1239,6 +1240,23 @@ example (R : ℝ) (hR : R ≠ 0) (n m : ℤ) :
 example (M : ℝ) :
     ∃ r : ℝ, 0 < r ∧ masslessFreeBosonLogFluctuation r > M :=
   masslessFreeBosonLogFluctuation_unbounded M
+
+example :
+    PhysicsLogic.QFT.RG.unitaryMinimalModelCentralCharge 4 = 7 / 10 :=
+  tricriticalIsingCentralCharge
+
+example :
+    PhysicsLogic.QFT.RG.unitaryMinimalModelCentralCharge 3 = 1 / 2 :=
+  isingCentralCharge
+
+example (t : ℝ) :
+    deriv PhysicsLogic.QFT.RG.tricriticalIsingToIsingLinearCFlow t ≤ 0 :=
+  linearFlowMonotoneDerivative t
+
+example :
+    PhysicsLogic.QFT.RG.tricriticalIsingToIsingLinearCFlow 1 ≤
+      PhysicsLogic.QFT.RG.tricriticalIsingToIsingLinearCFlow 0 :=
+  linearFlowIRLeUV
 
 noncomputable example
     (pairing : PositiveEnergyPairingData twoModeFockGrading) :

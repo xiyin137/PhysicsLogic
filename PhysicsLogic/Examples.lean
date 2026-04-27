@@ -10,6 +10,7 @@ import PhysicsLogic.Examples.SUSYHarmonicOscillator
 import PhysicsLogic.Examples.SUSYQuantumMechanics
 import PhysicsLogic.Examples.IntegratedOneModeWightman
 import PhysicsLogic.Examples.WightmanZero
+import PhysicsLogic.Examples.ZamolodchikovCFlow
 
 /-!
 # PhysicsLogic Validation Examples

@@ -3,8 +3,10 @@ import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Int.Basic
 import Mathlib.Data.List.Basic
 import Mathlib.Data.Real.Basic
+import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Tactic
 
 namespace PhysicsLogic.QFT.RG
 
@@ -198,5 +200,73 @@ def cigar_liouville_mirror_duality_via_assumption
       (CigarLiouvilleMirrorDuality data)) :
     CigarLiouvilleMirrorDuality data := by
   exact h_phys.proof
+
+/-! ## Concrete two-dimensional c-flow computations
+
+These computations are deliberately small but theorem-bearing: they model the
+unitary minimal-model central charges and the linear c-function for the
+tricritical-Ising-to-Ising RG flow.  They are not assumption-discharge wrappers.
+-/
+
+/-- Unitary Virasoro minimal-model central charge
+`c_m = 1 - 6/(m(m+1))`. -/
+noncomputable def unitaryMinimalModelCentralCharge (m : ℕ) : CentralCharge :=
+  1 - 6 / ((m : ℝ) * (m + 1 : ℝ))
+
+theorem unitaryMinimalModelCentralCharge_m3 :
+    unitaryMinimalModelCentralCharge 3 = 1 / 2 := by
+  norm_num [unitaryMinimalModelCentralCharge]
+
+theorem unitaryMinimalModelCentralCharge_m4 :
+    unitaryMinimalModelCentralCharge 4 = 7 / 10 := by
+  norm_num [unitaryMinimalModelCentralCharge]
+
+/-- The tricritical Ising central charge exceeds the Ising central charge by
+`1/5`. -/
+theorem tricriticalIsing_to_Ising_c_drop :
+    unitaryMinimalModelCentralCharge 4 -
+      unitaryMinimalModelCentralCharge 3 = 1 / 5 := by
+  norm_num [unitaryMinimalModelCentralCharge]
+
+theorem tricriticalIsing_to_Ising_c_decreases :
+    unitaryMinimalModelCentralCharge 3 ≤
+      unitaryMinimalModelCentralCharge 4 := by
+  norm_num [unitaryMinimalModelCentralCharge]
+
+/-- A concrete c-function interpolating linearly from tricritical Ising
+`c=7/10` at `t=0` to Ising `c=1/2` at `t=1`. -/
+noncomputable def tricriticalIsingToIsingLinearCFlow (t : ℝ) : ℝ :=
+  (7 : ℝ) / 10 - (1 / 5) * t
+
+theorem tricriticalIsingToIsingLinearCFlow_uv :
+    tricriticalIsingToIsingLinearCFlow 0 =
+      unitaryMinimalModelCentralCharge 4 := by
+  norm_num [tricriticalIsingToIsingLinearCFlow, unitaryMinimalModelCentralCharge]
+
+theorem tricriticalIsingToIsingLinearCFlow_ir :
+    tricriticalIsingToIsingLinearCFlow 1 =
+      unitaryMinimalModelCentralCharge 3 := by
+  norm_num [tricriticalIsingToIsingLinearCFlow, unitaryMinimalModelCentralCharge]
+
+theorem tricriticalIsingToIsingLinearCFlow_hasDerivAt (t : ℝ) :
+    HasDerivAt tricriticalIsingToIsingLinearCFlow (-(1 / 5)) t := by
+  unfold tricriticalIsingToIsingLinearCFlow
+  simpa using
+    (hasDerivAt_const (x := t) (c := (7 : ℝ) / 10)).sub
+      ((hasDerivAt_id t).const_mul ((1 : ℝ) / 5))
+
+theorem tricriticalIsingToIsingLinearCFlow_deriv (t : ℝ) :
+    deriv tricriticalIsingToIsingLinearCFlow t = -(1 / 5) :=
+  (tricriticalIsingToIsingLinearCFlow_hasDerivAt t).deriv
+
+theorem tricriticalIsingToIsingLinearCFlow_deriv_nonpositive (t : ℝ) :
+    deriv tricriticalIsingToIsingLinearCFlow t ≤ 0 := by
+  rw [tricriticalIsingToIsingLinearCFlow_deriv]
+  norm_num
+
+theorem tricriticalIsingToIsingLinearCFlow_ir_le_uv :
+    tricriticalIsingToIsingLinearCFlow 1 ≤
+      tricriticalIsingToIsingLinearCFlow 0 := by
+  norm_num [tricriticalIsingToIsingLinearCFlow]
 
 end PhysicsLogic.QFT.RG
