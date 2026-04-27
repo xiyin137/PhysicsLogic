@@ -1,4 +1,4 @@
-import PhysicsLogic.Assumptions
+import PhysicsLogic.StringTheory.SourceClaims
 import PhysicsLogic.QFT.PathIntegral.ActionAndMeasure
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Real.Basic
@@ -28,14 +28,14 @@ def UnorientedWorldsheetParityPackage
   data.eulerCharacteristicWithCrosscaps /\
   data.unorientedSurfaceDescribedByOrientedDoubleCover
 
-/-- Assumption-discharge definition for Section 17.1 unoriented-worldsheet parity package. -/
+/-- Source-claim discharge for Section 17.1 unoriented-worldsheet parity package. -/
 def unoriented_worldsheet_parity_package_via_assumption
     (data : UnorientedWorldsheetParityData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringTypeIUnorientedWorldsheetParityProjection
       (UnorientedWorldsheetParityPackage data)) :
     UnorientedWorldsheetParityPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Bosonic crosscap-state and Klein-bottle modular-crossing data. -/
 structure CrosscapStateBosonicData where
@@ -59,14 +59,14 @@ def CrosscapStateBosonicPackage (data : CrosscapStateBosonicData) : Prop :=
   data.mobiusComparisonFixesSignChoice /\
   data.crosscapSourcesMasslessTadpoleWithoutBraneCancellation
 
-/-- Assumption-discharge definition for Section 17.2 crosscap-state package. -/
+/-- Source-claim discharge for Section 17.2 crosscap-state package. -/
 def crosscap_state_bosonic_package_via_assumption
     (data : CrosscapStateBosonicData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringTypeICrosscapStateAndKleinBottleDuality
       (CrosscapStateBosonicPackage data)) :
     CrosscapStateBosonicPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Type-I open/closed `Omega`-projection data from type-IIB parent theory. -/
 structure TypeIClosedOpenProjectionData where
@@ -92,14 +92,14 @@ def TypeIClosedOpenProjectionPackage
   data.openMasslessGaugeBosonsFormSoOrSpAlgebra /\
   data.typeIConsistencySelectsSo32Candidate
 
-/-- Assumption-discharge definition for Section 17.3 type-I open/closed projection package. -/
+/-- Source-claim discharge for Section 17.3 type-I open/closed projection package. -/
 def type_i_closed_open_projection_package_via_assumption
     (data : TypeIClosedOpenProjectionData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringTypeIClosedOpenOmegaProjectionSpectrum
       (TypeIClosedOpenProjectionPackage data)) :
     TypeIClosedOpenProjectionPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Type-I tadpole-cancellation data with crosscap and D9 boundary states. -/
 structure TypeITadpoleCancellationData where
@@ -124,14 +124,14 @@ def TypeITadpoleCancellationPackage
   data.soTypeChanPatonSelectionRequired /\
   data.orientifoldInterpretedAsClosedStringSource
 
-/-- Assumption-discharge definition for Section 17.4 type-I tadpole-cancellation package. -/
+/-- Source-claim discharge for Section 17.4 type-I tadpole-cancellation package. -/
 def type_i_tadpole_cancellation_package_via_assumption
     (data : TypeITadpoleCancellationData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringTypeITadpoleCancellationSO32
       (TypeITadpoleCancellationPackage data)) :
     TypeITadpoleCancellationPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Type-I amplitude normalization data on oriented+unoriented open+closed supermoduli. -/
 structure TypeIAmplitudeNormalizationData where
@@ -152,14 +152,14 @@ def TypeIAmplitudeNormalizationPackage
   data.openPropagatorNormalizationConstraintApplied /\
   data.omegaInvariantOpenClosedSftExtensionWithCrosscapsAvailable
 
-/-- Assumption-discharge definition for Section 17.5 type-I amplitude normalization package. -/
+/-- Source-claim discharge for Section 17.5 type-I amplitude normalization package. -/
 def type_i_amplitude_normalization_package_via_assumption
     (data : TypeIAmplitudeNormalizationData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringTypeIAmplitudeNormalizationUnorientedOpenClosed
       (TypeIAmplitudeNormalizationPackage data)) :
     TypeIAmplitudeNormalizationPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Type-I one-loop vacuum-topology and cancellation data. -/
 structure TypeIVacuumAmplitudeData where
@@ -180,14 +180,14 @@ def TypeIVacuumAmplitudePackage (data : TypeIVacuumAmplitudeData) : Prop :=
   data.tadpoleCancellationRemovesMasslessExchangeDivergences /\
   data.supersymmetryImpliesTotalVacuumAmplitudeVanishing
 
-/-- Assumption-discharge definition for Section 17.5.1 type-I vacuum amplitude package. -/
+/-- Source-claim discharge for Section 17.5.1 type-I vacuum amplitude package. -/
 def type_i_vacuum_amplitude_package_via_assumption
     (data : TypeIVacuumAmplitudeData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringTypeIVacuumAmplitudeTopologyAndCancellation
       (TypeIVacuumAmplitudePackage data)) :
     TypeIVacuumAmplitudePackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Type-I spacetime effective-action data with gauge/gravity couplings. -/
 structure TypeIEffectiveActionData (FieldConfig : Type*) where
@@ -216,15 +216,15 @@ def TypeIEffectiveActionPackage
   data.greenSchwarzAnomalyCouplingsPresent /\
   data.actionInterpretedAsFunctionalNotScalarObservable
 
-/-- Assumption-discharge definition for Section 17.5.2 type-I effective-action package. -/
+/-- Source-claim discharge for Section 17.5.2 type-I effective-action package. -/
 def type_i_effective_action_package_via_assumption
     {FieldConfig : Type*}
     (data : TypeIEffectiveActionData FieldConfig)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringTypeIEffectiveActionGaugeGravityCouplings
       (TypeIEffectiveActionPackage data)) :
     TypeIEffectiveActionPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Type-I BPS D1/D5 brane-spectrum and Chan-Paton-projection data. -/
 structure TypeIBpsD1D5Data where
@@ -246,14 +246,14 @@ def TypeIBpsD1D5Package (data : TypeIBpsD1D5Data) : Prop :=
   data.d5d5SectorCarriesSpGaugeMultipletData /\
   data.d5d9SectorCarriesSixDimensionalHypermultipletData
 
-/-- Assumption-discharge definition for Section 17.6.1 type-I BPS D1/D5 package. -/
+/-- Source-claim discharge for Section 17.6.1 type-I BPS D1/D5 package. -/
 def type_i_bps_d1_d5_package_via_assumption
     (data : TypeIBpsD1D5Data)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringTypeIBpsD1D5BraneSpectrum
       (TypeIBpsD1D5Package data)) :
     TypeIBpsD1D5Package data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Type-I non-BPS D0-brane projection/stability data. -/
 structure TypeINonBpsD0Data where
@@ -276,14 +276,14 @@ def TypeINonBpsD0Package (data : TypeINonBpsD0Data) : Prop :=
   data.residualZTwoGaugeSymmetryRetained /\
   data.classicallyStableAfterProjection
 
-/-- Assumption-discharge definition for Section 17.6.2 type-I non-BPS D0 package. -/
+/-- Source-claim discharge for Section 17.6.2 type-I non-BPS D0 package. -/
 def type_i_non_bps_d0_package_via_assumption
     (data : TypeINonBpsD0Data)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringTypeINonBpsD0StabilityAndFermions
       (TypeINonBpsD0Package data)) :
     TypeINonBpsD0Package data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Orientifold-plane crosscap/charge dictionary data. -/
 structure OrientifoldPlaneData where
@@ -309,13 +309,13 @@ def OrientifoldPlanePackage (data : OrientifoldPlaneData) : Prop :=
   data.opTensionAndRrChargeRelativeToDpDetermined /\
   data.tDualityMapFromO9ToTwoO8Planes
 
-/-- Assumption-discharge definition for Section 17.7 orientifold-plane package. -/
+/-- Source-claim discharge for Section 17.7 orientifold-plane package. -/
 def orientifold_plane_package_via_assumption
     (data : OrientifoldPlaneData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringOrientifoldPlaneCrosscapChargeDictionary
       (OrientifoldPlanePackage data)) :
     OrientifoldPlanePackage data :=
-  h_phys.proof
+  h_source.discharge
 
 end PhysicsLogic.StringTheory
