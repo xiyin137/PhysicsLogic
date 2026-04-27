@@ -25,8 +25,8 @@ def ModuliGaugeFixedAmplitudePackage
     6 * (data.genus : ℤ) - 6 + 2 * (data.punctures : ℤ) ∧
   data.connectedAmplitude = data.normalization * data.moduliIntegral
 
-/-- Assumption-discharge definition for gauge-fixed moduli-space amplitude package. -/
-def moduli_gauge_fixed_amplitude_package_via_assumption
+/-- Source-claim discharge definition for gauge-fixed moduli-space amplitude package. -/
+def moduli_gauge_fixed_amplitude_package_via_source_claim
     (data : ModuliGaugeFixedAmplitudeData)
     (h_source : StringSourceClaim
       AssumptionId.stringPerturbativeGaugeFixedModuliAmplitude
@@ -44,8 +44,8 @@ Beltrami and contour representations agree. -/
 def BeltramiGhostInsertionPackage (data : BeltramiGhostInsertionData) : Prop :=
   data.beltramiIntegralRepresentation = data.contourRepresentation
 
-/-- Assumption-discharge definition for Beltrami/contour `b`-ghost insertion equivalence package. -/
-def beltrami_ghost_insertion_package_via_assumption
+/-- Source-claim discharge definition for Beltrami/contour `b`-ghost insertion equivalence package. -/
+def beltrami_ghost_insertion_package_via_source_claim
     (data : BeltramiGhostInsertionData)
     (h_source : StringSourceClaim
       AssumptionId.stringPerturbativeBeltramiBInsertion
@@ -68,8 +68,8 @@ def GhostNumberAnomalyPackage (data : GhostNumberAnomalyData) : Prop :=
   data.requiredHolomorphicGhostNumber = 3 - 3 * (data.genus : ℤ) ∧
   data.requiredAntiholomorphicGhostNumber = 3 - 3 * (data.genus : ℤ)
 
-/-- Assumption-discharge definition for ghost-number anomaly package. -/
-def ghost_number_anomaly_package_via_assumption
+/-- Source-claim discharge definition for ghost-number anomaly package. -/
+def ghost_number_anomaly_package_via_source_claim
     (data : GhostNumberAnomalyData)
     (h_source : StringSourceClaim
       AssumptionId.stringPerturbativeGhostNumberAnomaly
@@ -89,8 +89,8 @@ def BrstBoundaryVariationPackage (data : BrstBoundaryVariationData) : Prop :=
   data.formVariation =
     data.totalDerivativeContribution + data.boundaryContribution
 
-/-- Assumption-discharge definition for BRST boundary-variation package on string moduli space. -/
-def brst_boundary_variation_package_via_assumption
+/-- Source-claim discharge definition for BRST boundary-variation package on string moduli space. -/
+def brst_boundary_variation_package_via_source_claim
     (data : BrstBoundaryVariationData)
     (h_source : StringSourceClaim
       AssumptionId.stringPerturbativeBrstBoundaryVariation
@@ -115,8 +115,8 @@ def PlumbingFixtureDegenerationPackage
   data.localCoordinateZPrime = data.sewingParameter / data.localCoordinateZ ∧
   data.cylinderModulus = -Real.log ‖data.sewingParameter‖
 
-/-- Assumption-discharge definition for plumbing-fixture degeneration package. -/
-def plumbing_fixture_degeneration_package_via_assumption
+/-- Source-claim discharge definition for plumbing-fixture degeneration package. -/
+def plumbing_fixture_degeneration_package_via_source_claim
     (data : PlumbingFixtureDegenerationData)
     (h_source : StringSourceClaim
       AssumptionId.stringPerturbativePlumbingFixtureDegeneration
@@ -143,8 +143,8 @@ def TreeUnitarityFactorizationPackage
       (1 / (data.channelMomentumSq + data.intermediateMassSq - Complex.I * data.iEpsilon)) *
       data.rightReducedAmplitude
 
-/-- Assumption-discharge definition for tree-level unitarity/factorization package. -/
-def tree_unitarity_factorization_package_via_assumption
+/-- Source-claim discharge definition for tree-level unitarity/factorization package. -/
+def tree_unitarity_factorization_package_via_source_claim
     (data : TreeUnitarityFactorizationData)
     (h_source : StringSourceClaim
       AssumptionId.stringPerturbativeTreeUnitarityFactorization
@@ -172,8 +172,8 @@ def PerturbativeNormalizationRecursionPackage
   data.leftChannelNormalization * data.rightChannelNormalization =
     data.parentChannelNormalization * data.factorizationPrefactor
 
-/-- Assumption-discharge definition for perturbative normalization-recursion package. -/
-def perturbative_normalization_recursion_package_via_assumption
+/-- Source-claim discharge definition for perturbative normalization-recursion package. -/
+def perturbative_normalization_recursion_package_via_source_claim
     (data : PerturbativeNormalizationRecursionData)
     (h_source : StringSourceClaim
       AssumptionId.stringPerturbativeNormalizationRecursion
@@ -204,8 +204,8 @@ def VirasoroShapiroAmplitudePackage
     ((8 * Real.pi / data.alphaPrime) * data.stringCoupling ^ (2 : ℕ)) *
       data.virasoroShapiroKernel
 
-/-- Assumption-discharge definition for four-tachyon Virasoro-Shapiro package. -/
-def virasoro_shapiro_amplitude_package_via_assumption
+/-- Source-claim discharge definition for four-tachyon Virasoro-Shapiro package. -/
+def virasoro_shapiro_amplitude_package_via_source_claim
     (data : VirasoroShapiroAmplitudeData)
     (h_source : StringSourceClaim
       AssumptionId.stringPerturbativeVirasoroShapiroKernel
@@ -235,8 +235,8 @@ def OneLoopTorusMeasurePackage
   data.oneLoopAmplitude =
     (1 / 2 : ℂ) * data.ghostMeasureWeight * data.matterIntegratedCorrelator
 
-/-- Assumption-discharge definition for one-loop torus-measure package. -/
-def one_loop_torus_measure_package_via_assumption
+/-- Source-claim discharge definition for one-loop torus-measure package. -/
+def one_loop_torus_measure_package_via_source_claim
     (data : OneLoopTorusMeasureData)
     (h_source : StringSourceClaim
       AssumptionId.stringPerturbativeOneLoopTorusMeasure
@@ -263,8 +263,8 @@ def COneThermalDualityPackage (data : COneThermalDualityData) : Prop :=
   data.vacuumAmplitudeDensity =
     (1 / 12 : ℝ) * (data.dualRadius / data.alphaPrime + 1 / data.dualRadius)
 
-/-- Assumption-discharge definition for `c=1` thermal T-duality package at one loop. -/
-def c_one_thermal_duality_package_via_assumption
+/-- Source-claim discharge definition for `c=1` thermal T-duality package at one loop. -/
+def c_one_thermal_duality_package_via_source_claim
     (data : COneThermalDualityData)
     (h_source : StringSourceClaim
       AssumptionId.stringPerturbativeCOneThermalDuality

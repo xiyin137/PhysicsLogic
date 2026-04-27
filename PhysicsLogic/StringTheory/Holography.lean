@@ -26,8 +26,8 @@ def ScalarStandardBoundaryCondition {Boundary : Type*}
   data.rescalingPower = data.operatorDimension - (data.boundaryDimension : ℝ) ∧
   ∀ x : Boundary, data.boundaryLimit x = data.source x
 
-/-- Assumption-discharge definition for standard scalar boundary condition for holographic source coupling. -/
-def scalar_standard_boundary_condition_via_assumption
+/-- Source-claim discharge definition for standard scalar boundary condition for holographic source coupling. -/
+def scalar_standard_boundary_condition_via_source_claim
     {Boundary : Type*}
     (data : ScalarBoundaryConditionData Boundary)
     (h_source : StringSourceClaim
@@ -54,8 +54,8 @@ def ScalarTwoPointFunction {Boundary : Type*}
       (((2 * data.operatorDimension - (data.boundaryDimension : ℝ)) : ℝ) : ℂ) *
         data.normalizationCDelta / data.distanceWeight x₁ x₂
 
-/-- Assumption-discharge definition for scalar two-point coefficient relation from holographic renormalization. -/
-def scalar_two_point_function_via_assumption
+/-- Source-claim discharge definition for scalar two-point coefficient relation from holographic renormalization. -/
+def scalar_two_point_function_via_source_claim
     {Boundary : Type*}
     (data : ScalarTwoPointData Boundary)
     (h_source : StringSourceClaim
@@ -79,8 +79,8 @@ def GaugeCurrentDictionary {Boundary CurrentIndex : Type*}
   data.currentDimension = (data.boundaryDimension : ℝ) - 1 ∧
   ∀ x : Boundary, data.divergence x = 0
 
-/-- Assumption-discharge definition for gauge/current holographic dictionary constraints. -/
-def gauge_current_dictionary_via_assumption
+/-- Source-claim discharge definition for gauge/current holographic dictionary constraints. -/
+def gauge_current_dictionary_via_source_claim
     {Boundary CurrentIndex : Type*}
     (data : GaugeCurrentDictionaryData Boundary CurrentIndex)
     (h_source : StringSourceClaim
@@ -104,8 +104,8 @@ def GravityStressTensorDictionary {Boundary TensorIndex : Type*}
   data.stressTensorDimension = (data.boundaryDimension : ℝ) ∧
   ∀ i : TensorIndex, ∀ x : Boundary, data.divergence i x = 0
 
-/-- Assumption-discharge definition for gravity/stress-tensor holographic dictionary constraints. -/
-def gravity_stress_tensor_dictionary_via_assumption
+/-- Source-claim discharge definition for gravity/stress-tensor holographic dictionary constraints. -/
+def gravity_stress_tensor_dictionary_via_source_claim
     {Boundary TensorIndex : Type*}
     (data : GravityStressTensorDictionaryData Boundary TensorIndex)
     (h_source : StringSourceClaim
@@ -130,8 +130,8 @@ def RegulatedAdSGravityAction {BulkConfiguration : Type*}
       data.bulkEinsteinHilbertFunctional.eval cfg +
         data.gibbonsHawkingFunctional.eval cfg + data.localCountertermFunctional.eval cfg
 
-/-- Assumption-discharge definition for regularized AdS gravity action package from holographic renormalization. -/
-def regulated_ads_gravity_action_via_assumption
+/-- Source-claim discharge definition for regularized AdS gravity action package from holographic renormalization. -/
+def regulated_ads_gravity_action_via_source_claim
     {BulkConfiguration : Type*}
     (data : RegulatedAdSGravityActionData BulkConfiguration)
     (h_source : StringSourceClaim
@@ -156,8 +156,8 @@ def ScalarCubicWittenThreePoint {Boundary : Type*}
     data.correlator x₁ x₂ x₃ =
       -(data.cubicCoupling * data.conformalFactor) / data.distanceFactor x₁ x₂ x₃
 
-/-- Assumption-discharge definition for cubic scalar Witten-diagram three-point relation. -/
-def scalar_cubic_witten_three_point_via_assumption
+/-- Source-claim discharge definition for cubic scalar Witten-diagram three-point relation. -/
+def scalar_cubic_witten_three_point_via_source_claim
     {Boundary : Type*}
     (data : ScalarCubicWittenData Boundary)
     (h_source : StringSourceClaim
@@ -178,8 +178,8 @@ def MellinConstraintSystem {n : ℕ}
   (∀ i j : Fin n, data.delta i j = data.delta j i) ∧
   (∀ i : Fin n, (∑ j : Fin n, if j = i then 0 else data.delta i j) = data.conformalWeight i)
 
-/-- Assumption-discharge definition for Mellin-variable constraint system. -/
-def mellin_constraint_system_via_assumption
+/-- Source-claim discharge definition for Mellin-variable constraint system. -/
+def mellin_constraint_system_via_source_claim
     {n : ℕ}
     (data : MellinVariableData n)
     (h_source : StringSourceClaim
@@ -197,8 +197,8 @@ def ContactMellinAmplitudeIsUnity {n : ℕ}
     (data : ContactMellinAmplitudeData n) : Prop :=
   ∀ deltaVars : Fin n → Fin n → ComplexDimensionless, data.amplitude deltaVars = 1
 
-/-- Assumption-discharge definition for contact-diagram Mellin amplitude normalization `M = 1`. -/
-def contact_mellin_amplitude_is_unity_via_assumption
+/-- Source-claim discharge definition for contact-diagram Mellin amplitude normalization `M = 1`. -/
+def contact_mellin_amplitude_is_unity_via_source_claim
     {n : ℕ}
     (data : ContactMellinAmplitudeData n)
     (h_source : StringSourceClaim
@@ -220,8 +220,8 @@ def MellinExchangePoleSeries (data : MellinExchangePoleData) : Prop :=
     data.channelInvariant k = (data.exchangedDimension + 2 * (k : ℝ) : ℂ) ∧
     data.residue k ≠ 0
 
-/-- Assumption-discharge definition for Mellin exchange-pole series structure from tree-level Witten diagrams. -/
-def mellin_exchange_pole_series_via_assumption
+/-- Source-claim discharge definition for Mellin exchange-pole series structure from tree-level Witten diagrams. -/
+def mellin_exchange_pole_series_via_source_claim
     (data : MellinExchangePoleData)
     (h_source : StringSourceClaim
       AssumptionId.stringHolographyMellinExchangePoleSeries
@@ -244,8 +244,8 @@ def MellinFlatSpaceLimitRelation (data : MellinFlatSpaceLimitData) : Prop :=
   data.transformedFlatAmplitude = data.mellinAmplitude + data.finiteRadiusCorrection ∧
   Complex.normSq data.finiteRadiusCorrection ≤ (1 / data.adsRadius) ^ (2 : ℕ)
 
-/-- Assumption-discharge definition for Mellin-to-flat-space transform relation in the large-radius limit. -/
-def mellin_flat_space_limit_relation_via_assumption
+/-- Source-claim discharge definition for Mellin-to-flat-space transform relation in the large-radius limit. -/
+def mellin_flat_space_limit_relation_via_source_claim
     (data : MellinFlatSpaceLimitData)
     (h_source : StringSourceClaim
       AssumptionId.stringHolographyMellinFlatSpaceLimit
