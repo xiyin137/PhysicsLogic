@@ -325,6 +325,18 @@ check_has_matches "GR defines Schwarzschild horizon area" \
 check_has_matches "GR derives Schwarzschild horizon area formula" \
   'theorem\s+schwarzschildHorizonArea_value\b' \
   PhysicsLogic/GeneralRelativity/Schwarzschild.lean
+check_has_matches "ClassicalFieldTheory defines affine Maxwell potentials" \
+  'structure\s+AffineEMPotential\b' \
+  PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean
+check_has_matches "ClassicalFieldTheory derives affine Maxwell gauge invariance" \
+  'theorem\s+fieldStrength_gaugeTransform\b' \
+  PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean
+check_has_matches "Maxwell U1 example computes electric field strength" \
+  'theorem\s+constantElectricX_fieldStrength_time_x\b' \
+  PhysicsLogic/Examples/MaxwellU1.lean
+check_has_matches "Maxwell U1 example proves source-free equation" \
+  'theorem\s+constantElectricX_sourceFreeMaxwell\b' \
+  PhysicsLogic/Examples/MaxwellU1.lean
 paper_benchmark_files=(
   AMPS.lean
   Bell.lean

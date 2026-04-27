@@ -1,4 +1,5 @@
 import PhysicsLogic.ClassicalFieldTheory.EulerLagrange
+import Mathlib.Tactic
 
 namespace PhysicsLogic.ClassicalFieldTheory
 
@@ -11,6 +12,93 @@ abbrev EMPotential := VectorField
 noncomputable def gaugeTransform (fd : FieldDerivatives ℝ)
     (A : EMPotential) (lambda : ScalarField) : EMPotential :=
   fun x μ => A x μ + fd.partialDerivative lambda μ x
+
+/-- An affine electromagnetic potential `A_μ(x) = a_μ + A_{μρ}x^ρ`.
+
+This finite coordinate model is the first concrete Maxwell substrate used by
+the examples.  It is intentionally small but not vacuous: the field strength is
+computed from the linear coefficients. -/
+structure AffineEMPotential where
+  constant : Fin 4 -> ℝ
+  linear : Fin 4 -> Fin 4 -> ℝ
+
+namespace AffineEMPotential
+
+/-- Evaluate an affine potential as an ordinary spacetime-indexed potential. -/
+noncomputable def toEMPotential (A : AffineEMPotential) : EMPotential :=
+  fun x μ => A.constant μ + ∑ ρ : Fin 4, A.linear μ ρ * x ρ
+
+/-- Coordinate derivative of an affine potential component. -/
+def partialDerivative (A : AffineEMPotential) (ρ μ : Fin 4) : ℝ :=
+  A.linear μ ρ
+
+/-- Field strength `F_{μν} = ∂_μ A_ν - ∂_ν A_μ` for affine potentials. -/
+def fieldStrength (A : AffineEMPotential) (μ ν : Fin 4) : ℝ :=
+  partialDerivative A μ ν - partialDerivative A ν μ
+
+theorem fieldStrength_eq_skew_derivative
+    (A : AffineEMPotential) (μ ν : Fin 4) :
+    fieldStrength A μ ν = A.linear ν μ - A.linear μ ν :=
+  rfl
+
+theorem fieldStrength_antisymm (A : AffineEMPotential) (μ ν : Fin 4) :
+    fieldStrength A μ ν = -fieldStrength A ν μ := by
+  simp [fieldStrength, partialDerivative]
+
+theorem fieldStrength_self (A : AffineEMPotential) (μ : Fin 4) :
+    fieldStrength A μ μ = 0 := by
+  simp [fieldStrength, partialDerivative]
+
+/-- A quadratic gauge parameter through its gradient:
+`∂_μ λ = b_μ + H_{μρ}x^ρ`, with symmetric Hessian. -/
+structure QuadraticGaugeParameter where
+  gradientConstant : Fin 4 -> ℝ
+  hessian : Fin 4 -> Fin 4 -> ℝ
+  hessian_symm : ∀ μ ν, hessian μ ν = hessian ν μ
+
+/-- Affine gauge transformation `A ↦ A + dλ`. -/
+def gaugeTransform (A : AffineEMPotential)
+    (lambda : QuadraticGaugeParameter) : AffineEMPotential where
+  constant := fun μ => A.constant μ + lambda.gradientConstant μ
+  linear := fun μ ρ => A.linear μ ρ + lambda.hessian μ ρ
+
+theorem fieldStrength_gaugeTransform
+    (A : AffineEMPotential) (lambda : QuadraticGaugeParameter)
+    (μ ν : Fin 4) :
+    fieldStrength (gaugeTransform A lambda) μ ν = fieldStrength A μ ν := by
+  simp [fieldStrength, partialDerivative, gaugeTransform]
+  rw [lambda.hessian_symm ν μ]
+  ring
+
+/-- Since affine field strengths are constant, their coordinate derivatives
+vanish. -/
+def fieldStrengthDerivative (_A : AffineEMPotential)
+    (_ρ _μ _ν : Fin 4) : ℝ :=
+  0
+
+/-- Inhomogeneous source-free Maxwell equation `∂_μ F_{μν}=0` for affine
+potentials with constant field strength. -/
+def sourceFreeMaxwell (A : AffineEMPotential) : Prop :=
+  ∀ ν : Fin 4, ∑ μ : Fin 4, fieldStrengthDerivative A μ μ ν = 0
+
+theorem sourceFreeMaxwell_of_affine (A : AffineEMPotential) :
+    sourceFreeMaxwell A := by
+  intro ν
+  simp [fieldStrengthDerivative]
+
+/-- Homogeneous Maxwell/Bianchi identity for constant affine field strength. -/
+def bianchiIdentity (A : AffineEMPotential) : Prop :=
+  ∀ μ ν ρ : Fin 4,
+    fieldStrengthDerivative A μ ν ρ +
+      fieldStrengthDerivative A ν ρ μ +
+        fieldStrengthDerivative A ρ μ ν = 0
+
+theorem bianchiIdentity_of_affine (A : AffineEMPotential) :
+    bianchiIdentity A := by
+  intro μ ν ρ
+  simp [fieldStrengthDerivative]
+
+end AffineEMPotential
 
 /-- Structure for electromagnetic field theory -/
 structure ElectromagneticTheory (fd : FieldDerivatives ℝ) where

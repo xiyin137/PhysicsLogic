@@ -43,6 +43,7 @@ open PhysicsLogic.QFT.AQFT
 open PhysicsLogic.GeneralRelativity
 open PhysicsLogic.Examples.IntegratedOneModeWightman
 open PhysicsLogic.Examples.ClassicalHarmonicOscillator
+open PhysicsLogic.Examples.MaxwellU1
 open PhysicsLogic.Examples.PoiseuilleFlow
 open PhysicsLogic.Examples.SU2T3VacuumSector
 open PhysicsLogic.Examples.WightmanZero
@@ -50,6 +51,7 @@ open PhysicsLogic.Examples.SUSYHarmonicOscillator
 open PhysicsLogic.Examples.SUSYQuantumMechanics
 open PhysicsLogic.PaperLogic
 open PhysicsLogic.ParticlePhysics.StandardModel
+open PhysicsLogic.ClassicalFieldTheory
 open PhysicsLogic.QFT
 open PhysicsLogic.QFT.EFT
 open PhysicsLogic.QFT.PathIntegral
@@ -1176,6 +1178,25 @@ example (sector : su2QuantizedVacuumSectorT3.Sector) :
     su2QuantizedVacuumSectorT3.classicalFlatConnection sector =
       trivialSU2FlatConnectionT3 :=
   su2QuantizedVacuumSectorT3_classical_projection_constant sector
+
+example (E : ℝ) :
+    AffineEMPotential.fieldStrength (constantElectricXPotential E)
+      (⟨0, by decide⟩ : Fin 4) (⟨1, by decide⟩ : Fin 4) = E :=
+  constantElectricX_fieldStrength_time_x E
+
+example (E : ℝ) (lambda : AffineEMPotential.QuadraticGaugeParameter) :
+    AffineEMPotential.fieldStrength
+        (AffineEMPotential.gaugeTransform (constantElectricXPotential E) lambda)
+        (⟨0, by decide⟩ : Fin 4) (⟨1, by decide⟩ : Fin 4) = E :=
+  constantElectricX_fieldStrength_gaugeInvariant E lambda
+
+example (E : ℝ) :
+    AffineEMPotential.sourceFreeMaxwell (constantElectricXPotential E) :=
+  constantElectricX_sourceFreeMaxwell E
+
+example (E : ℝ) :
+    AffineEMPotential.bianchiIdentity (constantElectricXPotential E) :=
+  constantElectricX_bianchiIdentity E
 
 noncomputable example
     (pairing : PositiveEnergyPairingData twoModeFockGrading) :

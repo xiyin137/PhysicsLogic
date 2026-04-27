@@ -131,6 +131,11 @@ These recent improvements should not be undone:
 - `GeneralRelativity.Schwarzschild` now derives basic Schwarzschild radius
   and horizon-area algebra: `r_s c^2 = 2GM`, `A = 4πr_s^2`, and the substituted
   area formula `A = 16πG^2M^2/c^4` on numeric representatives.
+- `ClassicalFieldTheory.Electromagnetic` now has a concrete affine U(1)
+  Maxwell substrate: affine potentials, field strength `F=dA`, gauge
+  transformation by a quadratic phase, derived gauge invariance, Bianchi, and
+  source-free constant-field Maxwell equations.  `Examples.MaxwellU1` computes
+  a constant electric field from `A_0=-Ex` and consumes those theorems.
 - The rest of the FluidMechanics lane now has first-pass coherence theorems:
   kinematic-viscosity recovery, incompressible-continuity density transport,
   potential-flow irrotationality, zero-viscosity Helmholtz vorticity transport,
