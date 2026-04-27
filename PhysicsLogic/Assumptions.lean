@@ -1234,19 +1234,19 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
   else if entry.id = AssumptionId.qiKleinInequality then
     { kind := AssumptionKind.importedMathematics
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.QuantumInformation.klein_inequality_via_assumption
+      replacementTarget := some `PhysicsLogic.QuantumInformation.KleinInequalityTheoremData
       rationale :=
         "These are mathematical theorems of quantum information theory; they may be imported temporarily but should not be classified as physics axioms." }
   else if entry.id = AssumptionId.qiArakiLieb then
     { kind := AssumptionKind.importedMathematics
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.QuantumInformation.araki_lieb_via_assumption
+      replacementTarget := some `PhysicsLogic.QuantumInformation.ArakiLiebTheoremData
       rationale :=
         "These are mathematical theorems of quantum information theory; they may be imported temporarily but should not be classified as physics axioms." }
   else if entry.id = AssumptionId.qiStrongSubadditivity then
     { kind := AssumptionKind.importedMathematics
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.QuantumInformation.strong_subadditivity_via_assumption
+      replacementTarget := some `PhysicsLogic.QuantumInformation.StrongSubadditivityTheoremData
       rationale :=
         "These are mathematical theorems of quantum information theory; they may be imported temporarily but should not be classified as physics axioms." }
   else if entry.id = AssumptionId.qiNoDeleting then
@@ -1258,7 +1258,7 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
   else if entry.id = AssumptionId.qiNoBroadcasting then
     { kind := AssumptionKind.importedMathematics
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.QuantumInformation.no_broadcasting_via_assumption
+      replacementTarget := some `PhysicsLogic.QuantumInformation.NoBroadcastingStatement
       rationale :=
         "These are mathematical theorems of quantum information theory; they may be imported temporarily but should not be classified as physics axioms." }
   else if entry.id = AssumptionId.brstExactImpliesClosed then
@@ -1412,21 +1412,21 @@ def assumptionRegistry : List AssumptionEntry :=
   , ⟨AssumptionId.perfectFluidEnergyConditions,
       "Perfect-fluid stress tensor satisfies WEC and NEC under the declared equation-of-state bounds."⟩
   , ⟨AssumptionId.holevoBound,
-      "Classical capacity of the identity channel is bounded by log(dim) in this abstract channel model."⟩
+      "Retired support id: the Holevo identity-channel capacity bound is now an explicit HolevoBoundedIdentityChannel theorem-data boundary."⟩
   , ⟨AssumptionId.qiArakiLieb,
-      "Araki-Lieb entropy triangle inequality is assumed in this abstraction layer."⟩
+      "Retired support id: Araki-Lieb is represented by ArakiLiebInequality and explicit ArakiLiebTheoremData, not by assumption discharge."⟩
   , ⟨AssumptionId.qiKleinInequality,
-      "Klein inequality equality condition for relative entropy is assumed in this abstraction layer."⟩
+      "Retired support id: Klein's equality condition is represented by KleinEqualityCondition and KleinInequalityTheoremData."⟩
   , ⟨AssumptionId.qiSeparableDiscordNonzero,
-      "Existence of separable states with nonzero quantum discord is assumed in this abstraction layer."⟩
+      "Retired support id: separable nonzero-discord examples must provide a SeparableDiscordWitness."⟩
   , ⟨AssumptionId.qiStrongSubadditivity,
-      "Strong subadditivity inequality is assumed in this abstraction layer."⟩
+      "Retired support id: strong subadditivity is represented by StrongSubadditivityInequality and explicit theorem-data."⟩
   , ⟨AssumptionId.qiNoCloning,
       "Historical support id: the finite no-cloning obstruction is now derived from linearity and tensor-product cross terms."⟩
   , ⟨AssumptionId.qiNoDeleting,
       "Historical support id: the finite no-deleting obstruction is now derived from inner-product preservation."⟩
   , ⟨AssumptionId.qiNoBroadcasting,
-      "No-broadcasting impossibility statement is assumed in this abstraction layer."⟩
+      "Retired support id: no-broadcasting is represented by NoBroadcastingStatement and NoBroadcastingTheoremData."⟩
   , ⟨AssumptionId.quantumPureToDensityAxioms,
       "Historical support id for the former pure-state density operator obligation bundle; self-adjointness and positivity are now derived, and trace-one normalization is explicit trace data."⟩
   , ⟨AssumptionId.quantumExpectationReal,

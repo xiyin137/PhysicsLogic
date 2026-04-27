@@ -220,7 +220,7 @@ example : stringConventionEntry.classification.kind =
 
 example :
     noBroadcastingEntry.classification.replacementTarget =
-      some `PhysicsLogic.QuantumInformation.no_broadcasting_via_assumption := by
+      some `PhysicsLogic.QuantumInformation.NoBroadcastingStatement := by
   native_decide
 
 example :

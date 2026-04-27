@@ -1,6 +1,5 @@
 import PhysicsLogic.Quantum
 import PhysicsLogic.QuantumInformation.Entanglement
-import PhysicsLogic.Assumptions
 import Mathlib.Tactic
 
 namespace PhysicsLogic.QuantumInformation
@@ -115,20 +114,23 @@ structure StrongSubadditivityData {HA HB HC : Type _}
   /-- Entropy of the reduced state ρ_B. -/
   entropyB : DensityOperator T_A_BC.carrier → ℝ
 
-/-- Strong subadditivity as an imported mathematical-support handle.
+/-- Strong subadditivity inequality for a fixed tripartite entropy model. -/
+def StrongSubadditivityInequality {HA HB HC : Type _}
+    [QuantumStateSpace HA] [QuantumStateSpace HB] [QuantumStateSpace HC]
+    {T_BC : TensorProductSpace HB HC}
+    {T_A_BC : TensorProductSpace HA T_BC.carrier}
+    (ssa : StrongSubadditivityData T_BC T_A_BC)
+    (rho : DensityOperator T_A_BC.carrier) : Prop :=
+  ssa.entropyABC rho + ssa.entropyB rho ≤ ssa.entropyAB rho + ssa.entropyBC rho
 
-    The theorem itself is not proved here; this definition marks the local
-    assumption discharge explicitly. -/
-def strong_subadditivity_via_assumption {HA HB HC : Type _}
-  [QuantumStateSpace HA] [QuantumStateSpace HB] [QuantumStateSpace HC]
-  (T_BC : TensorProductSpace HB HC)
-  (T_A_BC : TensorProductSpace HA T_BC.carrier)
-  (ssa : StrongSubadditivityData T_BC T_A_BC)
-  (rho : DensityOperator T_A_BC.carrier)
-  (h_phys : MathSupportAssumption AssumptionId.qiStrongSubadditivity
-    (ssa.entropyABC rho + ssa.entropyB rho ≤ ssa.entropyAB rho + ssa.entropyBC rho)) :
-  ssa.entropyABC rho + ssa.entropyB rho ≤ ssa.entropyAB rho + ssa.entropyBC rho :=
-  h_phys.proof
+/-- Explicit imported-mathematics boundary for strong subadditivity. -/
+structure StrongSubadditivityTheoremData {HA HB HC : Type _}
+    [QuantumStateSpace HA] [QuantumStateSpace HB] [QuantumStateSpace HC]
+    (T_BC : TensorProductSpace HB HC)
+    (T_A_BC : TensorProductSpace HA T_BC.carrier)
+    (ssa : StrongSubadditivityData T_BC T_A_BC) where
+  inequality : ∀ rho : DensityOperator T_A_BC.carrier,
+    StrongSubadditivityInequality ssa rho
 
 /-- No-cloning theorem (Wootters-Zurek 1982, Dieks 1982).
 
@@ -261,23 +263,22 @@ structure BroadcastingMap (H : Type _) [QuantumStateSpace H]
   /-- Candidate broadcasting map on density operators. -/
   map : DensityOperator H → DensityOperator T.carrier
 
-/-- No-broadcasting as an imported mathematical-support handle.
-
-    The theorem itself is not proved here; this definition marks the local
-    assumption discharge explicitly. -/
-def no_broadcasting_via_assumption
-  (T : TensorProductSpace H H)
-  (pt1 : PartialTrace1 T)
-  (pt2 : PartialTrace2 T)
-  (h_phys : MathSupportAssumption AssumptionId.qiNoBroadcasting
-    (¬∃ (broadcast : BroadcastingMap H T),
-      ∀ (rho : DensityOperator H),
-        pt1.trace (broadcast.map rho) = rho ∧
-        pt2.trace (broadcast.map rho) = rho)) :
+/-- No-broadcasting impossibility statement for the chosen tensor-product and
+partial-trace interfaces. -/
+def NoBroadcastingStatement
+    (T : TensorProductSpace H H)
+    (pt1 : PartialTrace1 T)
+    (pt2 : PartialTrace2 T) : Prop :=
   ¬∃ (broadcast : BroadcastingMap H T),
     ∀ (rho : DensityOperator H),
       pt1.trace (broadcast.map rho) = rho ∧
-      pt2.trace (broadcast.map rho) = rho :=
-  h_phys.proof
+      pt2.trace (broadcast.map rho) = rho
+
+/-- Explicit imported-mathematics boundary for no-broadcasting. -/
+structure NoBroadcastingTheoremData
+    (T : TensorProductSpace H H)
+    (pt1 : PartialTrace1 T)
+    (pt2 : PartialTrace2 T) where
+  no_broadcasting : NoBroadcastingStatement T pt1 pt2
 
 end PhysicsLogic.QuantumInformation

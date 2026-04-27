@@ -1,6 +1,5 @@
 import PhysicsLogic.Quantum
 import PhysicsLogic.QuantumInformation.PartialTrace
-import PhysicsLogic.Assumptions
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 
@@ -53,19 +52,14 @@ structure PartialTraceChannel {H1 H2 : Type _}
 
 variable {H : Type _} [QuantumStateSpace H]
 
-/-- Holevo bound: classical capacity limited by von Neumann entropy.
-
-    This is a THEOREM (provable from quantum information theory), not an axiom itself. -/
-def holevo_bound_via_assumption
-  (sct : SingleSpaceChannelTheory H)
-  (h_phys :
-    PhysicsLogic.PhysicsAssumption
-      PhysicsLogic.AssumptionId.holevoBound
-      (sct.theory.classicalCapacity sct.identityChannel ≤
-        Real.log sct.stateDimension)) :
+/-- Holevo bound for the identity channel in a finite-dimensional sector. -/
+def HolevoIdentityCapacityBound (sct : SingleSpaceChannelTheory H) : Prop :=
   sct.theory.classicalCapacity sct.identityChannel ≤
-      Real.log sct.stateDimension := by
-  exact h_phys.proof
+    Real.log sct.stateDimension
+
+/-- Explicit imported-mathematics boundary for the Holevo capacity bound. -/
+structure HolevoBoundedIdentityChannel (sct : SingleSpaceChannelTheory H) where
+  bound : HolevoIdentityCapacityBound sct
 
 /-- Build a qubit vector from its two computational-basis amplitudes. -/
 def qubitOfAmplitudes (f : Fin 2 → ℂ) : Qubit :=

@@ -1,6 +1,5 @@
 import PhysicsLogic.Quantum
 import PhysicsLogic.QuantumInformation.Correlations
-import PhysicsLogic.Assumptions
 
 namespace PhysicsLogic.QuantumInformation
 
@@ -65,19 +64,31 @@ structure LOCCTheory {H1 H2 : Type _}
     ∀ (op : LOCC) (rho : DensityOperator T.carrier),
       et.entanglementOfFormation (applyLOCC op rho) ≤ et.entanglementOfFormation rho
 
-/-- Separable states can have nonzero quantum discord.
-
-    This is a fundamental distinction: discord ≠ entanglement. Werner states
-    provide explicit examples of separable states with nonzero discord. -/
-def separable_discord_nonzero_via_assumption
+/-- Existence statement for separable states with nonzero quantum discord.
+Werner-state and related examples should instantiate this with an explicit
+density operator, not by a global assumption discharge. -/
+def SeparableDiscordNonzero
     (et : EntanglementTheory qubitTensorProduct)
-    (bc : BipartiteCorrelations qubitTensorProduct (cm : CorrelationMeasures QubitPair))
-    (h_phys : PhysicsAssumption AssumptionId.qiSeparableDiscordNonzero
-      (∃ (rho : DensityOperator QubitPair),
-        et.Separable rho ∧ bc.quantumDiscord rho > 0)) :
+    (bc : BipartiteCorrelations qubitTensorProduct (cm : CorrelationMeasures QubitPair)) :
+    Prop :=
+  ∃ (rho : DensityOperator QubitPair), et.Separable rho ∧ bc.quantumDiscord rho > 0
+
+/-- Concrete witness package for a separable state with nonzero discord. -/
+structure SeparableDiscordWitness
+    (et : EntanglementTheory qubitTensorProduct)
+    (bc : BipartiteCorrelations qubitTensorProduct (cm : CorrelationMeasures QubitPair)) where
+  rho : DensityOperator QubitPair
+  separable : et.Separable rho
+  discord_pos : bc.quantumDiscord rho > 0
+
+/-- A concrete witness gives the corresponding existence statement. -/
+def SeparableDiscordWitness.exists_nonzero
+    {et : EntanglementTheory qubitTensorProduct}
+    {bc : BipartiteCorrelations qubitTensorProduct (cm : CorrelationMeasures QubitPair)}
+    (w : SeparableDiscordWitness et bc) :
     ∃ (rho : DensityOperator QubitPair),
-      et.Separable rho ∧ bc.quantumDiscord rho > 0 := by
-  exact h_phys.proof
+      et.Separable rho ∧ bc.quantumDiscord rho > 0 :=
+  ⟨w.rho, w.separable, w.discord_pos⟩
 
 -- Note: Bound entanglement does NOT exist for 2×2 systems (qubit pairs).
 -- The PPT criterion is necessary and sufficient for 2×2 and 2×3 systems

@@ -442,6 +442,27 @@ check_has_matches "QuantumInformation derives no-deleting from overlap obstructi
 check_no_matches "QuantumInformation has no no-cloning/no-deleting support-token wrappers" \
   'no_cloning_via_assumption|no_deleting_via_assumption|AssumptionId\.qiNoCloning|AssumptionId\.qiNoDeleting' \
   PhysicsLogic/QuantumInformation/InformationTheorems.lean
+check_has_matches "QuantumInformation has Holevo theorem-data boundary" \
+  'structure\s+HolevoBoundedIdentityChannel\b' \
+  PhysicsLogic/QuantumInformation/Channels.lean
+check_has_matches "QuantumInformation has Araki-Lieb theorem-data boundary" \
+  'structure\s+ArakiLiebTheoremData\b' \
+  PhysicsLogic/QuantumInformation/Entropy.lean
+check_has_matches "QuantumInformation has Klein theorem-data boundary" \
+  'structure\s+KleinInequalityTheoremData\b' \
+  PhysicsLogic/QuantumInformation/Entropy.lean
+check_has_matches "QuantumInformation has strong-subadditivity theorem-data boundary" \
+  'structure\s+StrongSubadditivityTheoremData\b' \
+  PhysicsLogic/QuantumInformation/InformationTheorems.lean
+check_has_matches "QuantumInformation has no-broadcasting theorem-data boundary" \
+  'structure\s+NoBroadcastingTheoremData\b' \
+  PhysicsLogic/QuantumInformation/InformationTheorems.lean
+check_has_matches "QuantumInformation has separable-discord witness boundary" \
+  'structure\s+SeparableDiscordWitness\b' \
+  PhysicsLogic/QuantumInformation/Entanglement.lean
+check_no_matches "QuantumInformation imported-theorem boundaries have no support-token wrappers" \
+  'holevo_bound_via_assumption|araki_lieb_via_assumption|klein_inequality_via_assumption|strong_subadditivity_via_assumption|no_broadcasting_via_assumption|separable_discord_nonzero_via_assumption|PhysicsAssumption|MathSupportAssumption|AssumptionId\.(holevoBound|qiArakiLieb|qiKleinInequality|qiStrongSubadditivity|qiNoBroadcasting|qiSeparableDiscordNonzero)|_via_assumption' \
+  PhysicsLogic/QuantumInformation/Channels.lean PhysicsLogic/QuantumInformation/Entropy.lean PhysicsLogic/QuantumInformation/InformationTheorems.lean PhysicsLogic/QuantumInformation/Entanglement.lean
 check_has_matches "Quantum derives pure density self-adjointness" \
   'theorem\s+pureToDensityOp_self_adjoint\b' PhysicsLogic/Quantum/Operators.lean
 check_has_matches "Quantum derives pure density positivity" \
