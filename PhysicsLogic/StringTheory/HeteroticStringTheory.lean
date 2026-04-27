@@ -76,7 +76,7 @@ theorem HeteroticWorldsheetData.left_moving_fermion_count_eq_thirty_two
 
 /-- Source-claim discharge for the heterotic worldsheet/chiral-supersymmetry
 package from Section 11.1. -/
-def heterotic_worldsheet_package_via_assumption
+def heterotic_worldsheet_package_via_source_claim
     (data : HeteroticWorldsheetData)
     (h_source : StringSourceClaim
       AssumptionId.stringHeteroticWorldsheetChiralSupersymmetry
@@ -123,7 +123,7 @@ def HeteroticLambdaGsoPackage (data : HeteroticLambdaGsoData) : Prop :=
 
 /-- Source-claim discharge for the heterotic `λ`-sector
 GSO/current-algebra package from Section 11.1. -/
-def heterotic_lambda_gso_package_via_assumption
+def heterotic_lambda_gso_package_via_source_claim
     (data : HeteroticLambdaGsoData)
     (h_source : StringSourceClaim
       AssumptionId.stringHeteroticLambdaGsoCurrentAlgebras
@@ -159,7 +159,7 @@ def HeteroticSpectrumPackage (data : HeteroticSpectrumData) : Prop :=
 
 /-- Source-claim discharge for the heterotic physical-spectrum package
 from Section 11.1. -/
-def heterotic_spectrum_package_via_assumption
+def heterotic_spectrum_package_via_source_claim
     (data : HeteroticSpectrumData)
     (h_source : StringSourceClaim
       AssumptionId.stringHeteroticPhysicalSpectrumCohomology
@@ -194,7 +194,7 @@ def HeteroticAmplitudePrescriptionPackage
 
 /-- Source-claim discharge for the perturbative heterotic amplitude
 prescription from Section 11.2. -/
-def heterotic_amplitude_prescription_package_via_assumption
+def heterotic_amplitude_prescription_package_via_source_claim
     (data : HeteroticAmplitudePrescriptionData)
     (h_source : StringSourceClaim
       AssumptionId.stringHeteroticPerturbativeAmplitudePrescription
@@ -231,7 +231,7 @@ def HeteroticTreeEffectiveCouplingPackage
 
 /-- Source-claim discharge for the heterotic tree-level
 effective-coupling package from Section 11.2. -/
-def heterotic_tree_effective_coupling_package_via_assumption
+def heterotic_tree_effective_coupling_package_via_source_claim
     (data : HeteroticTreeEffectiveCouplingData)
     (h_source : StringSourceClaim
       AssumptionId.stringHeteroticTreeLevelEffectiveCouplings
@@ -258,7 +258,7 @@ def HeteroticGreenSchwarzPackage (data : HeteroticGreenSchwarzData) : Prop :=
 
 /-- Source-claim discharge for the heterotic Green-Schwarz
 anomaly-coupling package from Section 11.2. -/
-def heterotic_green_schwarz_package_via_assumption
+def heterotic_green_schwarz_package_via_source_claim
     (data : HeteroticGreenSchwarzData)
     (h_source : StringSourceClaim
       AssumptionId.stringHeteroticGreenSchwarzAnomalyCoupling
@@ -294,7 +294,7 @@ def HeteroticNonBpsSpinorMassRenormalizationPackage
 
 /-- Source-claim discharge for the heterotic non-BPS spinor
 mass-renormalization package from Section 11.3. -/
-def heterotic_non_bps_spinor_mass_renormalization_package_via_assumption
+def heterotic_non_bps_spinor_mass_renormalization_package_via_source_claim
     (data : HeteroticNonBpsSpinorMassRenormalizationData)
     (h_source : StringSourceClaim
       AssumptionId.stringHeteroticNonBpsSpinorMassRenormalization
@@ -335,7 +335,7 @@ def HeteroticBackgroundNlsmPackage (data : HeteroticBackgroundNlsmData) : Prop :
 
 /-- Source-claim discharge for the heterotic background `(0,1)`
 sigma-model package from Section 11.4. -/
-def heterotic_background_nlsm_package_via_assumption
+def heterotic_background_nlsm_package_via_source_claim
     (data : HeteroticBackgroundNlsmData)
     (h_source : StringSourceClaim
       AssumptionId.stringHeteroticBackgroundNlsmGaugeLorentzAnomaly
@@ -369,7 +369,7 @@ def HeteroticCalabiYauGaugeBundlePackage
 
 /-- Source-claim discharge for the heterotic Calabi-Yau
 standard-embedding package from Section 11.5. -/
-def heterotic_calabi_yau_gauge_bundle_package_via_assumption
+def heterotic_calabi_yau_gauge_bundle_package_via_source_claim
     (data : HeteroticCalabiYauGaugeBundleData)
     (h_source : StringSourceClaim
       AssumptionId.stringHeteroticCalabiYauStandardEmbedding
@@ -405,7 +405,7 @@ def HeteroticStromingerSystemPackage
 
 /-- Source-claim discharge for the heterotic Strominger-system package
 from Section 11.5. -/
-def heterotic_strominger_system_package_via_assumption
+def heterotic_strominger_system_package_via_source_claim
     (data : HeteroticStromingerSystemData)
     (h_source : StringSourceClaim
       AssumptionId.stringHeteroticStromingerSystem
@@ -443,7 +443,7 @@ def HeteroticFourDEffectiveTheoryPackage
 
 /-- Source-claim discharge for the heterotic 4D effective/FI package
 from Section 11.6.1. -/
-def heterotic_four_d_effective_theory_package_via_assumption
+def heterotic_four_d_effective_theory_package_via_source_claim
     (data : HeteroticFourDEffectiveTheoryData)
     (h_source : StringSourceClaim
       AssumptionId.stringHeteroticFourDEffectiveFiPotential
@@ -479,7 +479,7 @@ def HeteroticOneLoopFiMassTermPackage
 
 /-- Source-claim discharge for the heterotic one-loop FI mass package
 from Section 11.6.2. -/
-def heterotic_one_loop_fi_mass_term_package_via_assumption
+def heterotic_one_loop_fi_mass_term_package_via_source_claim
     (data : HeteroticOneLoopFiMassTermData)
     (h_source : StringSourceClaim
       AssumptionId.stringHeteroticOneLoopFiMassTerm
@@ -506,7 +506,7 @@ def HeteroticTwoLoopVacuumEnergyPackage
 
 /-- Source-claim discharge for the heterotic two-loop vacuum-energy
 package from Section 11.6.3. -/
-def heterotic_two_loop_vacuum_energy_package_via_assumption
+def heterotic_two_loop_vacuum_energy_package_via_source_claim
     (data : HeteroticTwoLoopVacuumEnergyData)
     (h_source : StringSourceClaim
       AssumptionId.stringHeteroticTwoLoopVacuumEnergyFromBoundary
@@ -533,7 +533,7 @@ def HeteroticShiftedVacuumPackage (data : HeteroticShiftedVacuumData) : Prop :=
 
 /-- Source-claim discharge for the shifted-vacuum
 supersymmetry-restoration package from Section 11.6.4. -/
-def heterotic_shifted_vacuum_package_via_assumption
+def heterotic_shifted_vacuum_package_via_source_claim
     (data : HeteroticShiftedVacuumData)
     (h_source : StringSourceClaim
       AssumptionId.stringHeteroticShiftedVacuumSupersymmetryRestoration

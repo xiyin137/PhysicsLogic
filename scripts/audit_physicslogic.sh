@@ -707,7 +707,9 @@ check_no_matches "Matrix theory helpers do not advertise assumption discharges" 
 check_has_matches "M-theory holography packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/MTheoryHolography.lean
 check_no_matches "M-theory holography helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/MTheoryHolography.lean
 check_has_matches "Heterotic string packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/HeteroticStringTheory.lean
+check_no_matches "Heterotic string helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/HeteroticStringTheory.lean
 check_has_matches "Duality packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Dualities.lean
+check_no_matches "Duality helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/Dualities.lean
 check_has_matches "Type I orientifold packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/TypeIOrientifolds.lean
 check_has_matches "Wilson-line/confinement packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/WilsonLinesConfinement.lean
 check_has_matches "Superstring quantization packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringQuantization.lean

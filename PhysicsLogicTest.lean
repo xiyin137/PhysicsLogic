@@ -973,7 +973,7 @@ example (data : HeteroticWorldsheetData)
       AssumptionId.stringHeteroticWorldsheetChiralSupersymmetry
       (HeteroticWorldsheetPackage data)) :
     HeteroticWorldsheetPackage data :=
-  heterotic_worldsheet_package_via_assumption data h_source
+  PhysicsLogic.StringTheory.heterotic_worldsheet_package_via_source_claim data h_source
 
 example (data : PhysicsLogic.QFT.CFT.TwoDimensional.AdS3Sl2BosonicWzwData)
     (h_phys : PhysicsAssumption
