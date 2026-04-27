@@ -245,6 +245,24 @@ check_has_matches "SU2 T3 quantized vacuum-sector cardinality theorem exists" \
 check_has_matches "SU2 T3 quantum sectors do not claim distinct classical moduli points" \
   'theorem\s+su2QuantizedVacuumSectorT3_classical_projection_constant\b' \
   PhysicsLogic/Examples/SU2T3VacuumSector.lean
+check_has_matches "FluidMechanics has cylindrical pipe Navier-Stokes reduction" \
+  'def\s+SatisfiesSteadyPipeAxialNavierStokes\b' \
+  PhysicsLogic/FluidMechanics/NavierStokes.lean
+check_has_matches "FluidMechanics pipe residual has theorem-bearing algebra" \
+  'theorem\s+steadyPipeAxialResidual_zero_of_laplacian_eq\b' \
+  PhysicsLogic/FluidMechanics/NavierStokes.lean
+check_has_matches "Poiseuille canonical example exists" \
+  'def\s+poiseuilleAxialVelocity\b' \
+  PhysicsLogic/Examples/PoiseuilleFlow.lean
+check_has_matches "Poiseuille profile has cylindrical Laplacian theorem" \
+  'theorem\s+poiseuilleCylindricalLaplacian\b' \
+  PhysicsLogic/Examples/PoiseuilleFlow.lean
+check_has_matches "Poiseuille profile satisfies reduced Navier-Stokes theorem" \
+  'theorem\s+poiseuille_satisfies_steady_pipe_axial_navier_stokes\b' \
+  PhysicsLogic/Examples/PoiseuilleFlow.lean
+check_no_matches "Kolmogorov no longer blocks on zero-theorem NavierStokes lane" \
+  '`PhysicsLogic\.FluidMechanics\.NavierStokes' \
+  PhysicsLogic/Papers/Kolmogorov.lean
 
 section "Faithfulness ledger gates"
 check_has_matches "FaithfulnessLedger infrastructure exists" 'structure\s+FaithfulnessLedger\b' PhysicsLogic/PaperLogic/FaithfulnessLedger.lean

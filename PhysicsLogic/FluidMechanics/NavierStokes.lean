@@ -45,6 +45,47 @@ structure NavierStokesCompressible
            (newtonianStressTensor cr p v μ lam) Q
   eos : p = cr.equationOfState ρ T
 
+/- ============= CYLINDRICAL PIPE REDUCTION ============= -/
+
+/-- Radial part of the scalar cylindrical Laplacian for an axisymmetric axial
+velocity profile `u(r)`: `(1 / r) d/dr (r du/dr)`.
+
+This is the exact differential operator used by the steady pressure-driven
+pipe-flow reduction of the incompressible Navier-Stokes equation away from the
+axis `r = 0`. -/
+noncomputable def cylindricalRadialLaplacian (u : ℝ → ℝ) (r : ℝ) : ℝ :=
+  deriv (fun s => s * deriv u s) r / r
+
+/-- Axial residual of the steady pressure-driven pipe Navier-Stokes balance
+`0 = -dp/dz + μ (1/r)d/dr(r du/dr) + f_z`. -/
+noncomputable def steadyPipeAxialResidual
+    (pressureGradient μ axialForce : ℝ) (u : ℝ → ℝ) (r : ℝ) : ℝ :=
+  -pressureGradient + μ * cylindricalRadialLaplacian u r + axialForce
+
+/-- The one-dimensional cylindrical axial balance obtained from steady,
+axisymmetric, fully developed, incompressible pipe flow.  The domain is an
+annulus `innerRadius < r < outerRadius`; the ordinary pipe case uses
+`innerRadius = 0`, with the theorem applied only away from the axis. -/
+def SatisfiesSteadyPipeAxialNavierStokes
+    (pressureGradient μ axialForce : ℝ) (u : ℝ → ℝ)
+    (innerRadius outerRadius : ℝ) : Prop :=
+  ∀ r, innerRadius < r -> r < outerRadius ->
+    steadyPipeAxialResidual pressureGradient μ axialForce u r = 0
+
+/-- If the cylindrical radial Laplacian has the value forced by pressure
+gradient and axial body force, the reduced steady axial Navier-Stokes residual
+vanishes. -/
+theorem steadyPipeAxialResidual_zero_of_laplacian_eq
+    {pressureGradient μ axialForce : ℝ} {u : ℝ → ℝ} {r : ℝ}
+    (h_lap :
+      cylindricalRadialLaplacian u r = (pressureGradient - axialForce) / μ)
+    (hμ : μ ≠ 0) :
+    steadyPipeAxialResidual pressureGradient μ axialForce u r = 0 := by
+  unfold steadyPipeAxialResidual
+  rw [h_lap]
+  field_simp [hμ]
+  ring
+
 /- ============= EXACT SOLUTIONS ============= -/
 
 /-- Taylor-Green vortex: prototype for studying transition to turbulence -/

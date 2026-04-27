@@ -113,6 +113,11 @@ These recent improvements should not be undone:
   the constant projection to the classical trivial flat connection.  This is a
   finite carrier at the honest quantum-sector boundary, not a raw
   `FlatModuli` cardinality theorem and not the full Witten SU(N) derivation.
+- `Examples.PoiseuilleFlow` is the first theorem-bearing FluidMechanics
+  canonical instance: it differentiates the explicit parabolic pipe-flow
+  profile, computes its cylindrical radial Laplacian, proves wall no-slip
+  facts, and proves the reduced steady pressure-driven axial Navier-Stokes
+  residual vanishes in the pipe interior.
 - `IndexObstructionData` requires the three named Witten gap tokens:
   T3 regulator preserves SUSY, regulated-spectrum analytic control, and the
   continuum/vacuum bridge from an integer beta-independent index.
@@ -257,7 +262,9 @@ Develop each paper in step with the library substrate it needs:
 - Coleman2D needs free 2D boson and explicit IR divergence content.
 - cTheorem needs concrete RG flow data.
 - VafaWitten needs action/reflection-positivity/fermion-determinant substrate.
-- Kolmogorov needs Navier-Stokes/structure-function canonical examples.
+- Kolmogorov now has a first Navier-Stokes canonical example via Poiseuille
+  flow, but still needs structure-function and incompressible-turbulence
+  canonical examples.
 
 ## B Plan: Balanced WC Library Substrate
 

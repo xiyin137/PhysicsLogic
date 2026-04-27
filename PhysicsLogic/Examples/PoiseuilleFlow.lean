@@ -1,0 +1,94 @@
+import PhysicsLogic.FluidMechanics.NavierStokes
+import Mathlib.Tactic
+
+/-!
+# Poiseuille Flow
+
+This file is the first theorem-bearing FluidMechanics canonical instance.  It
+proves the steady pipe-flow Navier-Stokes balance for the explicit parabolic
+Poiseuille axial velocity profile.
+-/
+
+set_option autoImplicit false
+
+namespace PhysicsLogic.Examples.PoiseuilleFlow
+
+open PhysicsLogic.FluidMechanics
+
+/-- Steady laminar pipe-flow axial velocity
+`u(r) = (ΔP / (4 μ L)) (R² - r²)`. -/
+noncomputable def poiseuilleAxialVelocity (R ΔP μ L : ℝ) (r : ℝ) : ℝ :=
+  (ΔP / (4 * μ * L)) * (R ^ 2 - r ^ 2)
+
+/-- Constant pressure gradient `dp/dz = -ΔP/L` along a pipe of length `L`. -/
+noncomputable def poiseuillePressureGradient (ΔP L : ℝ) : ℝ :=
+  -ΔP / L
+
+/-- The radial derivative of the Poiseuille parabolic profile. -/
+theorem poiseuilleAxialVelocity_deriv (R ΔP μ L r : ℝ) :
+    deriv (poiseuilleAxialVelocity R ΔP μ L) r =
+      -(ΔP * r) / (2 * μ * L) := by
+  unfold poiseuilleAxialVelocity
+  ring_nf
+  simp
+  ring
+
+/-- The derivative of `r u'(r)`, the numerator in the cylindrical radial
+Laplacian. -/
+theorem poiseuilleRadialFlux_deriv (R ΔP μ L r : ℝ) :
+    deriv (fun s => s * deriv (poiseuilleAxialVelocity R ΔP μ L) s) r =
+      -ΔP * r / (μ * L) := by
+  simp [poiseuilleAxialVelocity_deriv]
+  ring_nf
+  simp
+  ring
+
+/-- The cylindrical radial Laplacian of the Poiseuille profile is the constant
+required by the pressure gradient.  The statement is made away from the pipe
+axis, where the cylindrical expression has the explicit `1/r` factor. -/
+theorem poiseuilleCylindricalLaplacian
+    (R ΔP μ L r : ℝ) (hr : r ≠ 0) :
+    cylindricalRadialLaplacian (poiseuilleAxialVelocity R ΔP μ L) r =
+      -ΔP / (μ * L) := by
+  unfold cylindricalRadialLaplacian
+  rw [poiseuilleRadialFlux_deriv]
+  field_simp [hr]
+
+/-- The parabolic profile vanishes at the pipe wall. -/
+theorem poiseuille_noSlip_at_wall (R ΔP μ L : ℝ) :
+    poiseuilleAxialVelocity R ΔP μ L R = 0 := by
+  unfold poiseuilleAxialVelocity
+  ring
+
+/-- The symmetric wall point also has zero axial velocity. -/
+theorem poiseuille_noSlip_at_negative_wall (R ΔP μ L : ℝ) :
+    poiseuilleAxialVelocity R ΔP μ L (-R) = 0 := by
+  unfold poiseuilleAxialVelocity
+  ring
+
+/-- The centerline derivative vanishes by symmetry. -/
+theorem poiseuille_centerline_deriv_zero (R ΔP μ L : ℝ) :
+    deriv (poiseuilleAxialVelocity R ΔP μ L) 0 = 0 := by
+  simp [poiseuilleAxialVelocity_deriv]
+
+/-- Poiseuille's parabolic profile satisfies the steady, pressure-driven,
+axisymmetric axial Navier-Stokes balance in the pipe interior. -/
+theorem poiseuille_satisfies_steady_pipe_axial_navier_stokes
+    (R ΔP μ L : ℝ) (_hR : 0 < R) (hμ : 0 < μ) (_hL : 0 < L) :
+    SatisfiesSteadyPipeAxialNavierStokes
+      (poiseuillePressureGradient ΔP L) μ 0
+      (poiseuilleAxialVelocity R ΔP μ L) 0 R := by
+  intro r h_inner _h_outer
+  exact steadyPipeAxialResidual_zero_of_laplacian_eq
+    (by
+      calc
+        cylindricalRadialLaplacian (poiseuilleAxialVelocity R ΔP μ L) r =
+            -ΔP / (μ * L) :=
+          poiseuilleCylindricalLaplacian R ΔP μ L r (ne_of_gt h_inner)
+        _ = (poiseuillePressureGradient ΔP L - 0) / μ := by
+          unfold poiseuillePressureGradient
+          field_simp [ne_of_gt hμ]
+          ring)
+    (ne_of_gt hμ)
+
+end PhysicsLogic.Examples.PoiseuilleFlow

@@ -8,6 +8,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Topology.Basic
 import Mathlib.Order.Filter.Basic
+import PhysicsLogic.Examples.PoiseuilleFlow
 import PhysicsLogic.FluidMechanics
 import PhysicsLogic.PaperLogic
 
@@ -271,17 +272,17 @@ def paperId : PaperId := mkPaperId "paper.kolmogorov.1941.local_structure"
 /-- Reader-reconstruction status for the Kolmogorov turbulence benchmark.
 
 The second-order two-thirds-law theorem is a typed consequence of the bundled
-K41 setup, but the Navier-Stokes/incompressible-turbulence construction and
-statistical limiting hypotheses are not yet represented as reusable Lean
-interfaces. -/
+K41 setup.  The FluidMechanics lane now has a first exact Navier-Stokes
+canonical instance, `PoiseuilleFlow`, but the incompressible-turbulence
+construction and statistical limiting hypotheses are not yet represented as
+reusable Lean interfaces. -/
 def readerReconstruction : ReaderReconstructionTest :=
   { paper := paperId
     benchmark := `PhysicsLogic.Turbulence.second_order_two_thirds_law
     status := ReaderReconstructionStatus.fails
     blockingGaps :=
       [ `PhysicsLogic.Turbulence.TurbulenceSetup.structure_function_scaling,
-        `PhysicsLogic.Turbulence.TurbulenceSetup.exact_second_order,
-        `PhysicsLogic.FluidMechanics.NavierStokes ]
+        `PhysicsLogic.Turbulence.TurbulenceSetup.exact_second_order ]
     requiredLedgers := [] }
 
 end Meta

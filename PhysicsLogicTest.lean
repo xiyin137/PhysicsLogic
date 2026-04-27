@@ -40,6 +40,7 @@ open PhysicsLogic.QFT.Supersymmetry
 open PhysicsLogic.QFT.AQFT
 open PhysicsLogic.GeneralRelativity
 open PhysicsLogic.Examples.IntegratedOneModeWightman
+open PhysicsLogic.Examples.PoiseuilleFlow
 open PhysicsLogic.Examples.SU2T3VacuumSector
 open PhysicsLogic.Examples.WightmanZero
 open PhysicsLogic.Examples.SUSYHarmonicOscillator
@@ -1577,6 +1578,22 @@ example {consts : GRConstants} {M : MassScale} {hM : M > 0}
       st asymp h_horizon_nonempty).mass = M :=
   PhysicsLogic.Examples.SchwarzschildBlackHole.SchwarzschildTheory.toBlackHole_mass
     st asymp h_horizon_nonempty
+
+example (R ΔP μ L : ℝ) :
+    poiseuilleAxialVelocity R ΔP μ L R = 0 :=
+  poiseuille_noSlip_at_wall R ΔP μ L
+
+example (R ΔP μ L r : ℝ) (hr : r ≠ 0) :
+    PhysicsLogic.FluidMechanics.cylindricalRadialLaplacian
+        (poiseuilleAxialVelocity R ΔP μ L) r =
+      -ΔP / (μ * L) :=
+  poiseuilleCylindricalLaplacian R ΔP μ L r hr
+
+example (R ΔP μ L : ℝ) (hR : 0 < R) (hμ : 0 < μ) (hL : 0 < L) :
+    PhysicsLogic.FluidMechanics.SatisfiesSteadyPipeAxialNavierStokes
+      (poiseuillePressureGradient ΔP L) μ 0
+      (poiseuilleAxialVelocity R ΔP μ L) 0 R :=
+  poiseuille_satisfies_steady_pipe_axial_navier_stokes R ΔP μ L hR hμ hL
 
 #check PhysicsLogic.Papers.Coleman2D.coleman_no_goldstone_2d
 #check PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem

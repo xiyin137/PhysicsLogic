@@ -1,4 +1,5 @@
 import PhysicsLogic.Examples.CanonicalInstanceAudit
+import PhysicsLogic.Examples.PoiseuilleFlow
 import PhysicsLogic.Examples.SchwarzschildBlackHole
 import PhysicsLogic.Examples.SU2T3VacuumSector
 import PhysicsLogic.Examples.SUSYHarmonicOscillator
