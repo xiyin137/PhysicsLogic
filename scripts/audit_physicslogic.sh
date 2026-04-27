@@ -645,7 +645,6 @@ check_has_matches "StringSourceClaim discharges through SourceClaim evidence" 'c
 string_theory_physics_assumption_allowlist=(
   AdS3CFT2.lean
   AdS3CFTBridge.lean
-  AdS5MirrorTBAQSC.lean
   GeometricSingularities.lean
 )
 string_theory_audited_files=()
@@ -701,6 +700,7 @@ check_has_matches "Superstring explicit-computation packages require source clai
 check_has_matches "AdS/CFT packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/AdSCFT.lean
 check_has_matches "Singularity/CFT bridge consumes established packages" '_from_packages' PhysicsLogic/StringTheory/SingularityCFTBridge.lean
 check_has_matches "AdS5 integrability packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/AdS5Integrability.lean
+check_has_matches "AdS5 mirror/TBA/QSC packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/AdS5MirrorTBAQSC.lean
 
 section "Notes field drift budget"
 max_default_notes=129

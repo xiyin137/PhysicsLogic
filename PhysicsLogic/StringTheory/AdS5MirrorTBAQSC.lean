@@ -1,4 +1,4 @@
-import PhysicsLogic.Assumptions
+import PhysicsLogic.StringTheory.SourceClaims
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -26,14 +26,14 @@ def MirrorDoubleWickMapPackage (data : MirrorDoubleWickData) : Prop :=
   (data.physicalEnergy : ℂ) = Complex.I * (data.mirrorMomentum : ℂ) ∧
   (data.physicalMomentum : ℂ) = Complex.I * (data.mirrorEnergy : ℂ)
 
-/-- Assumption-discharge definition for mirror double-Wick map package. -/
-def mirror_double_wick_map_package_via_assumption
+/-- Source-claim discharge for mirror double-Wick map package. -/
+def mirror_double_wick_map_package_via_source_claim
     (data : MirrorDoubleWickData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringAdS5MirrorDoubleWickMap
       (MirrorDoubleWickMapPackage data)) :
     MirrorDoubleWickMapPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Mirror-magnon dispersion data. -/
 structure MirrorMagnonDispersionData where
@@ -48,14 +48,14 @@ def MirrorMagnonDispersionPackage (data : MirrorMagnonDispersionData) : Prop :=
   Real.sinh (data.mirrorEnergy / 2) =
     Real.sqrt (1 + data.mirrorMomentum ^ (2 : ℕ)) / (4 * data.interpolatingCoupling)
 
-/-- Assumption-discharge definition for mirror-magnon dispersion package. -/
-def mirror_magnon_dispersion_package_via_assumption
+/-- Source-claim discharge for mirror-magnon dispersion package. -/
+def mirror_magnon_dispersion_package_via_source_claim
     (data : MirrorMagnonDispersionData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringAdS5MirrorMagnonDispersion
       (MirrorMagnonDispersionPackage data)) :
     MirrorMagnonDispersionPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- One-species TBA data. -/
 structure OneSpeciesMirrorTBAData where
@@ -74,14 +74,14 @@ def OneSpeciesMirrorTBAPackage (data : OneSpeciesMirrorTBAData) : Prop :=
       (data.inverseTemperature.value : ℂ) * data.singleParticleEnergy u +
         data.chemicalPotential + data.convolutionTerm u
 
-/-- Assumption-discharge definition for one-species mirror-TBA package. -/
-def one_species_mirror_tba_package_via_assumption
+/-- Source-claim discharge for one-species mirror-TBA package. -/
+def one_species_mirror_tba_package_via_source_claim
     (data : OneSpeciesMirrorTBAData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringAdS5MirrorSingleSpeciesTba
       (OneSpeciesMirrorTBAPackage data)) :
     OneSpeciesMirrorTBAPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Excited-state TBA data with defect rapidities. -/
 structure MirrorExcitedStateTBAData where
@@ -103,14 +103,14 @@ def MirrorExcitedStateQuantizationPackage (data : MirrorExcitedStateTBAData) : P
     data.shiftedPseudoEnergy (data.defectSpectralParameter j) =
       -2 * Real.pi * Complex.I * ((data.quantumNumber j : ℂ) + (1 / 2 : ℂ)))
 
-/-- Assumption-discharge definition for excited-state mirror-TBA quantization package. -/
-def mirror_excited_state_quantization_package_via_assumption
+/-- Source-claim discharge for excited-state mirror-TBA quantization package. -/
+def mirror_excited_state_quantization_package_via_source_claim
     (data : MirrorExcitedStateTBAData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringAdS5MirrorExcitedStateQuantization
       (MirrorExcitedStateQuantizationPackage data)) :
     MirrorExcitedStateQuantizationPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Generic mirror Bethe-Yang factorization data. -/
 structure MirrorBetheYangFactorizationData (Excitation : Type*) where
@@ -129,15 +129,15 @@ def MirrorBetheYangFactorizationPackage {Excitation : Type*}
         Complex.exp (Complex.I * data.momentum e * (data.mirrorVolume : ℂ)) ∧
       data.phaseFactor e = data.factorizedScattering e
 
-/-- Assumption-discharge definition for mirror Bethe-Yang factorization package. -/
-def mirror_bethe_yang_factorization_package_via_assumption
+/-- Source-claim discharge for mirror Bethe-Yang factorization package. -/
+def mirror_bethe_yang_factorization_package_via_source_claim
     {Excitation : Type*}
     (data : MirrorBetheYangFactorizationData Excitation)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringAdS5MirrorBetheYangSystem
       (MirrorBetheYangFactorizationPackage data)) :
     MirrorBetheYangFactorizationPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Mirror Bethe-string classification data. -/
 structure MirrorBetheStringData where
@@ -156,14 +156,14 @@ def MirrorBetheStringPackage (data : MirrorBetheStringData) : Prop :=
   data.hasLevelIIYParticleAndYwStringFamilies ∧
   data.hasLevelIIIWStringFamily
 
-/-- Assumption-discharge definition for mirror Bethe-string classification package. -/
-def mirror_bethe_string_package_via_assumption
+/-- Source-claim discharge for mirror Bethe-string classification package. -/
+def mirror_bethe_string_package_via_source_claim
     (data : MirrorBetheStringData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringAdS5MirrorBetheStrings
       (MirrorBetheStringPackage data)) :
     MirrorBetheStringPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Multi-species mirror-TBA data. -/
 structure MirrorMultiSpeciesTBAData (Species : Type*) where
@@ -183,15 +183,15 @@ def MirrorMultiSpeciesTBAPackage {Species : Type*}
       (data.inverseTemperature.value : ℂ) * data.sourceEnergy A u +
         data.chemicalPotential A + data.convolutionTerm A u
 
-/-- Assumption-discharge definition for multi-species mirror-TBA package. -/
-def mirror_multi_species_tba_package_via_assumption
+/-- Source-claim discharge for multi-species mirror-TBA package. -/
+def mirror_multi_species_tba_package_via_source_claim
     {Species : Type*}
     (data : MirrorMultiSpeciesTBAData Species)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringAdS5MirrorTbaEquationSystem
       (MirrorMultiSpeciesTBAPackage data)) :
     MirrorMultiSpeciesTBAPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Y-system/Hirota data on a T-hook-like index set. -/
 structure MirrorYSystemData where
@@ -216,14 +216,14 @@ def MirrorYSystemPackage (data : MirrorYSystemData) : Prop :=
       data.t (n + 1) m * data.t (n - 1) m +
         data.t n (m + 1) * data.t n (m - 1))
 
-/-- Assumption-discharge definition for mirror Y-system/Hirota package. -/
-def mirror_y_system_package_via_assumption
+/-- Source-claim discharge for mirror Y-system/Hirota package. -/
+def mirror_y_system_package_via_source_claim
     (data : MirrorYSystemData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringAdS5MirrorYSystemHirota
       (MirrorYSystemPackage data)) :
     MirrorYSystemPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Finite-volume mirror-energy data for excited states. -/
 structure FiniteVolumeMirrorEnergyData where
@@ -240,14 +240,14 @@ def FiniteVolumeMirrorEnergyPackage (data : FiniteVolumeMirrorEnergyData) : Prop
     (∑ j : Fin data.physicalDefectCount, Complex.I * data.physicalDefectMomentum j) -
       data.mirrorDensityContribution
 
-/-- Assumption-discharge definition for finite-volume mirror-energy package. -/
-def finite_volume_mirror_energy_package_via_assumption
+/-- Source-claim discharge for finite-volume mirror-energy package. -/
+def finite_volume_mirror_energy_package_via_source_claim
     (data : FiniteVolumeMirrorEnergyData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringAdS5MirrorFiniteVolumeEnergy
       (FiniteVolumeMirrorEnergyPackage data)) :
     FiniteVolumeMirrorEnergyPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Konishi wrapping-correction data in the mirror-TBA framework. -/
 structure KonishiWrappingData where
@@ -262,14 +262,14 @@ def KonishiWrappingCorrectionPackage (data : KonishiWrappingData) : Prop :=
   data.circumference = 4 ∧
   data.fullScalingDimension = data.asymptoticScalingDimension + data.wrappingCorrection
 
-/-- Assumption-discharge definition for Konishi wrapping-correction package. -/
-def konishi_wrapping_correction_package_via_assumption
+/-- Source-claim discharge for Konishi wrapping-correction package. -/
+def konishi_wrapping_correction_package_via_source_claim
     (data : KonishiWrappingData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringAdS5MirrorKonishiWrapping
       (KonishiWrappingCorrectionPackage data)) :
     KonishiWrappingCorrectionPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 private def idx1 : Fin 4 := ⟨0, by decide⟩
 private def idx2 : Fin 4 := ⟨1, by decide⟩
@@ -300,14 +300,14 @@ def QuantumSpectralCurvePMuPackage (data : QuantumSpectralCurvePMuData) : Prop :
   (∀ a : Fin 4, ∀ u : ℂ,
     data.pMonodromy a u = ∑ b : Fin 4, data.mu a b u * data.pRaised b u)
 
-/-- Assumption-discharge definition for `Pmu` quantum-spectral-curve package. -/
-def quantum_spectral_curve_pmu_package_via_assumption
+/-- Source-claim discharge for `Pmu` quantum-spectral-curve package. -/
+def quantum_spectral_curve_pmu_package_via_source_claim
     (data : QuantumSpectralCurvePMuData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringAdS5MirrorQuantumSpectralCurvePMu
       (QuantumSpectralCurvePMuPackage data)) :
     QuantumSpectralCurvePMuPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Large-`u` asymptotic data for the `Pmu` system. -/
 structure PMuAsymptoticData where
@@ -350,14 +350,14 @@ def PMuAsymptoticPackage (data : PMuAsymptoticData) : Prop :=
         (((data.chargeJ + data.lorentzSpin) ^ (2 : ℕ) - data.scalingDimension ^ (2 : ℕ)) : ℂ) /
         (16 * data.chargeJ * (data.chargeJ + 1) : ℂ))
 
-/-- Assumption-discharge definition for large-`u` asymptotic package for the `Pmu` system. -/
-def p_mu_asymptotic_package_via_assumption
+/-- Source-claim discharge for large-`u` asymptotic package for the `Pmu` system. -/
+def p_mu_asymptotic_package_via_source_claim
     (data : PMuAsymptoticData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringAdS5MirrorPMuAsymptotics
       (PMuAsymptoticPackage data)) :
     PMuAsymptoticPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Weak-coupling Baxter-reduction data for the `Pmu` system. -/
 structure WeakCouplingBaxterData where
@@ -380,14 +380,14 @@ def WeakCouplingBaxterPackage (data : WeakCouplingBaxterData) : Prop :=
   data.oneLoopAnomalousDimension =
     2 * ∑ j : Fin data.spin, 1 / (data.oneLoopRoot j ^ (2 : ℕ) + (1 / 4 : ℝ))
 
-/-- Assumption-discharge definition for weak-coupling Baxter-reduction package. -/
-def weak_coupling_baxter_package_via_assumption
+/-- Source-claim discharge for weak-coupling Baxter-reduction package. -/
+def weak_coupling_baxter_package_via_source_claim
     (data : WeakCouplingBaxterData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringAdS5MirrorWeakCouplingBaxter
       (WeakCouplingBaxterPackage data)) :
     WeakCouplingBaxterPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Small-spin expansion data for solving the `Pmu` system. -/
 structure SmallSpinExpansionData where
@@ -414,13 +414,13 @@ def SmallSpinExpansionPackage (data : SmallSpinExpansionData) : Prop :=
   data.mu24Leading = -Complex.sinh (2 * Real.pi) ∧
   data.mu34Leading = 0
 
-/-- Assumption-discharge definition for small-spin expansion package for the `Pmu` system. -/
-def small_spin_expansion_package_via_assumption
+/-- Source-claim discharge for small-spin expansion package for the `Pmu` system. -/
+def small_spin_expansion_package_via_source_claim
     (data : SmallSpinExpansionData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringAdS5MirrorSmallSpinExpansion
       (SmallSpinExpansionPackage data)) :
     SmallSpinExpansionPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 end PhysicsLogic.StringTheory
