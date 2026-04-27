@@ -684,6 +684,8 @@ check_has_matches "Background packages require source claims" 'StringSourceClaim
 check_has_matches "Prologue packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Prologue.lean
 check_has_matches "Superstring background packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
 check_has_matches "Superstring perturbative packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
+check_no_matches "Superstring background helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
+check_no_matches "Superstring perturbative helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
 check_has_matches "Superstring field-theory packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringFieldTheory.lean
 check_no_matches "Superstring field-theory helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/SuperstringFieldTheory.lean
 check_has_matches "D-instanton packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DInstantons.lean

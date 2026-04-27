@@ -36,8 +36,8 @@ def SupermoduliGaugeFixingPackage (data : SupermoduliGaugeFixingData) : Prop :=
   data.oddModuliRealDim = 4 * (data.genus : ℤ) - 4 + 2 * (data.nsPunctures : ℤ) ∧
   data.connectedAmplitude = data.fpSuperJacobian * data.reducedCorrelator
 
-/-- Assumption-discharge definition for supermoduli gauge-fixing/FP package from Section 7.1. -/
-def supermoduli_gauge_fixing_package_via_assumption
+/-- Source-claim discharge definition for supermoduli gauge-fixing/FP package from Section 7.1. -/
+def supermoduli_gauge_fixing_package_via_source_claim
     (data : SupermoduliGaugeFixingData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperPerturbativeGaugeFixingSupermoduli
@@ -67,8 +67,8 @@ def SuperRiemannSurfaceTransitionPackage
   data.worldsheetReparameterizationInvariant ∧
   data.splitModelTransitionCompatible
 
-/-- Assumption-discharge definition for SRS/reparameterization package from Section 7.2. -/
-def super_riemann_surface_transition_package_via_assumption
+/-- Source-claim discharge definition for SRS/reparameterization package from Section 7.2. -/
+def super_riemann_surface_transition_package_via_source_claim
     (data : SuperRiemannSurfaceTransitionData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperPerturbativeSrsReparameterization
@@ -92,8 +92,8 @@ def SupermoduliOddDirectionsPackage
   data.oddBeltramiInsertions = data.oddComplexDimension ∧
   data.pcoInsertions = data.oddComplexDimension
 
-/-- Assumption-discharge definition for odd-supermoduli counting package from Sections 7.3-7.4. -/
-def supermoduli_odd_directions_package_via_assumption
+/-- Source-claim discharge definition for odd-supermoduli counting package from Sections 7.3-7.4. -/
+def supermoduli_odd_directions_package_via_source_claim
     (data : SupermoduliOddDirectionsData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperPerturbativeOddModuliCounting
@@ -120,8 +120,8 @@ def SupermoduliBerezinianIntegrationPackage
   data.integratedAmplitude =
     data.localPatchContribution + data.codimensionOneCorrection
 
-/-- Assumption-discharge definition for supermoduli Berezinian integration package from Section 7.4.2. -/
-def supermoduli_berezinian_integration_package_via_assumption
+/-- Source-claim discharge definition for supermoduli Berezinian integration package from Section 7.4.2. -/
+def supermoduli_berezinian_integration_package_via_source_claim
     (data : SupermoduliBerezinianIntegrationData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperPerturbativeBerezinianIntegration
@@ -158,8 +158,8 @@ def SuperstringPlumbingFactorizationPackage
   data.fullReducedAmplitude =
     data.leftReducedAmplitude * data.propagatorAtChannel * data.rightReducedAmplitude
 
-/-- Assumption-discharge definition for superstring plumbing/factorization package from Section 7.5. -/
-def superstring_plumbing_factorization_package_via_assumption
+/-- Source-claim discharge definition for superstring plumbing/factorization package from Section 7.5. -/
+def superstring_plumbing_factorization_package_via_source_claim
     (data : SuperstringPlumbingFactorizationData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperPerturbativePlumbingFactorization
@@ -184,8 +184,8 @@ def PictureChangingFormalismPackage
   data.brstClosedIntegrand ∧
   data.pcoPositionShiftBrstExact
 
-/-- Assumption-discharge definition for PCO formalism package from Section 7.6. -/
-def picture_changing_formalism_package_via_assumption
+/-- Source-claim discharge definition for PCO formalism package from Section 7.6. -/
+def picture_changing_formalism_package_via_source_claim
     (data : PictureChangingFormalismData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperPerturbativePcoFormalism
@@ -209,8 +209,8 @@ def SpuriousSingularityControlPackage
     data.betaGammaDeterminant * data.numeratorCorrection / data.thetaDenominatorSection ∧
   data.spuriousPolesCanceled
 
-/-- Assumption-discharge definition for spurious-singularity control package from Section 7.7. -/
-def spurious_singularity_control_package_via_assumption
+/-- Source-claim discharge definition for spurious-singularity control package from Section 7.7. -/
+def spurious_singularity_control_package_via_source_claim
     (data : SpuriousSingularityControlData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperPerturbativeSpuriousSingularityControl
@@ -238,8 +238,8 @@ def VerticalIntegrationCompatibilityPackage
   data.boundaryJump = data.brstExactBridge ∧
   data.compatibleWithPlumbing
 
-/-- Assumption-discharge definition for vertical-integration compatibility package from Section 7.8. -/
-def vertical_integration_compatibility_package_via_assumption
+/-- Source-claim discharge definition for vertical-integration compatibility package from Section 7.8. -/
+def vertical_integration_compatibility_package_via_source_claim
     (data : VerticalIntegrationCompatibilityData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperPerturbativeVerticalIntegration

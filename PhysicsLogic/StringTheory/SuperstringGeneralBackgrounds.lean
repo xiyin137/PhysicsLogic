@@ -27,8 +27,8 @@ def NsrSectorGsoPackage (data : NsrSectorGsoData) : Prop :=
   data.hilbertSpaceDecompositionBySectors ∧
   data.chiralGsoProjectionModularInvariant
 
-/-- Assumption-discharge definition for NSR/GSO sector package from Section 9.1. -/
-def nsr_sector_gso_package_via_assumption
+/-- Source-claim discharge definition for NSR/GSO sector package from Section 9.1. -/
+def nsr_sector_gso_package_via_source_claim
     (data : NsrSectorGsoData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperBackgroundNsrHilbertGsoDecomposition
@@ -54,8 +54,8 @@ def NsnsScftDeformationPackage (data : NsnsScftDeformationData) : Prop :=
   data.preservesSuperconformalAtFirstOrder ∧
   data.higherOrderCountertermsNeeded
 
-/-- Assumption-discharge definition for NSNS SCFT deformation package from Section 9.1. -/
-def nsns_scft_deformation_package_via_assumption
+/-- Source-claim discharge definition for NSNS SCFT deformation package from Section 9.1. -/
+def nsns_scft_deformation_package_via_source_claim
     (data : NsnsScftDeformationData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperBackgroundNsnsScftDeformation
@@ -86,8 +86,8 @@ def SupersymmetricNsnsNlsmPackage (data : SupersymmetricNsnsNlsmData) : Prop :=
   data.worldsheet11Supersymmetry ∧
   data.classicalWeylInvariance
 
-/-- Assumption-discharge definition for supersymmetric NSNS NLSM package from Section 9.1. -/
-def supersymmetric_nsns_nlsm_package_via_assumption
+/-- Source-claim discharge definition for supersymmetric NSNS NLSM package from Section 9.1. -/
+def supersymmetric_nsns_nlsm_package_via_source_claim
     (data : SupersymmetricNsnsNlsmData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperBackgroundNsnsNlsmSuperspaceAction
@@ -115,8 +115,8 @@ def NsnsTreeEffectiveActionPackage (data : NsnsTreeEffectiveActionData) : Prop :
   data.noAlphaPrimeOrAlphaPrimeSqCorrections ∧
   data.hasAlphaPrimeCubeCorrection
 
-/-- Assumption-discharge definition for NSNS tree-level effective-action package from Section 9.1. -/
-def nsns_tree_effective_action_package_via_assumption
+/-- Source-claim discharge definition for NSNS tree-level effective-action package from Section 9.1. -/
+def nsns_tree_effective_action_package_via_source_claim
     (data : NsnsTreeEffectiveActionData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperBackgroundNsnsTreeEffectiveAction
@@ -142,8 +142,8 @@ def CalabiYauNlsmPackage (data : CalabiYauNlsmData) : Prop :=
   data.hasU1TimesU1RSymmetry ∧
   data.rCurrentSplittingHolomorphicAntiholomorphic
 
-/-- Assumption-discharge definition for Calabi-Yau `(2,2)` NLSM package from Section 9.2. -/
-def calabi_yau_nlsm_package_via_assumption
+/-- Source-claim discharge definition for Calabi-Yau `(2,2)` NLSM package from Section 9.2. -/
+def calabi_yau_nlsm_package_via_source_claim
     (data : CalabiYauNlsmData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperBackgroundCalabiYau22Structure
@@ -169,8 +169,8 @@ def CalabiYauRicciFlatPackage (data : CalabiYauRicciFlatData) : Prop :=
   data.yauExistenceUniquenessInKahlerClass ∧
   data.suHolonomyCovariantlyConstantSpinors
 
-/-- Assumption-discharge definition for Calabi-Yau Ricci-flat/top-form package from Section 9.2. -/
-def calabi_yau_ricci_flat_package_via_assumption
+/-- Source-claim discharge definition for Calabi-Yau Ricci-flat/top-form package from Section 9.2. -/
+def calabi_yau_ricci_flat_package_via_source_claim
     (data : CalabiYauRicciFlatData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperBackgroundCalabiYauRicciFlatTopForm
@@ -194,8 +194,8 @@ def CalabiYauInstantonBFieldPackage
   data.doesNotAffectPerturbativeAlphaPrimeExpansion ∧
   data.modifiesWorldsheetInstantonPhases
 
-/-- Assumption-discharge definition for Calabi-Yau flat-`B`/instanton-phase package from Section 9.2. -/
-def calabi_yau_instanton_b_field_package_via_assumption
+/-- Source-claim discharge definition for Calabi-Yau flat-`B`/instanton-phase package from Section 9.2. -/
+def calabi_yau_instanton_b_field_package_via_source_claim
     (data : CalabiYauInstantonBFieldData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperBackgroundCalabiYauInstantonBFieldPhase
@@ -219,8 +219,8 @@ def GreenSchwarzFlatActionPackage (data : GreenSchwarzFlatActionData) : Prop :=
   data.kappaSymmetryInvariant ∧
   data.kappaProjectsHalfFermions
 
-/-- Assumption-discharge definition for Green-Schwarz flat-action/kappa package from Section 9.3. -/
-def green_schwarz_flat_action_package_via_assumption
+/-- Source-claim discharge definition for Green-Schwarz flat-action/kappa package from Section 9.3. -/
+def green_schwarz_flat_action_package_via_source_claim
     (data : GreenSchwarzFlatActionData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperBackgroundGreenSchwarzKappaSymmetry
@@ -246,8 +246,8 @@ def GreenSchwarzLightConeGaugePackage
   data.freeLeftMovingFermionCount = 8 ∧
   data.freeRightMovingFermionCount = 8
 
-/-- Assumption-discharge definition for Green-Schwarz light-cone gauge package from Section 9.3. -/
-def green_schwarz_light_cone_gauge_package_via_assumption
+/-- Source-claim discharge definition for Green-Schwarz light-cone gauge package from Section 9.3. -/
+def green_schwarz_light_cone_gauge_package_via_source_claim
     (data : GreenSchwarzLightConeGaugeData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperBackgroundLightConeGaugeSpectrum
@@ -277,8 +277,8 @@ def GreenSchwarzSuperspaceConstraintPackage
   data.kappaVariationCancelsInAction ∧
   data.describesOnShellTypeIISupergravityBackground
 
-/-- Assumption-discharge definition for Green-Schwarz superspace-constraint package from Section 9.4. -/
-def green_schwarz_superspace_constraint_package_via_assumption
+/-- Source-claim discharge definition for Green-Schwarz superspace-constraint package from Section 9.4. -/
+def green_schwarz_superspace_constraint_package_via_source_claim
     (data : GreenSchwarzSuperspaceConstraintData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperBackgroundSuperspaceTorsionHConstraints
