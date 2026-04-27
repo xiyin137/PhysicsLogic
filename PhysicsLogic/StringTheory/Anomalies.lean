@@ -18,8 +18,8 @@ structure TypeIIBAnomalyData where
 def TypeIIBAnomalyCancellation (data : TypeIIBAnomalyData) : Prop :=
   -2 * data.i12Half + 2 * data.i12ThreeHalf + data.i12SelfDual = 0
 
-/-- Assumption-discharge definition for type-IIB anomaly cancellation relation from Appendix O. -/
-def type_iib_anomaly_cancellation_via_assumption
+/-- Source-claim discharge definition for type-IIB anomaly cancellation relation from Appendix O. -/
+def type_iib_anomaly_cancellation_via_source_claim
     (data : TypeIIBAnomalyData)
     (h_source : StringSourceClaim
       AssumptionId.stringAnomalyTypeIibCancellation
@@ -45,8 +45,8 @@ def TypeIHeteroticFactorizedAnomaly
       data.x8 * (data.trR2 + (1 / (30 : ℂ)) * data.trAdjF2) ∧
   data.anomalyPolynomial = data.factorizedPolynomial
 
-/-- Assumption-discharge definition for type-I/heterotic factorized anomaly-polynomial relation from Appendix O. -/
-def type_i_heterotic_factorized_anomaly_via_assumption
+/-- Source-claim discharge definition for type-I/heterotic factorized anomaly-polynomial relation from Appendix O. -/
+def type_i_heterotic_factorized_anomaly_via_source_claim
     (data : TypeIHeteroticAnomalyData)
     (h_source : StringSourceClaim
       AssumptionId.stringAnomalyTypeIHeteroticFactorization
@@ -63,8 +63,8 @@ structure GreenSchwarzCancellationData where
 def GreenSchwarzCancellation (data : GreenSchwarzCancellationData) : Prop :=
   data.quantumVariation + data.greenSchwarzVariation = 0
 
-/-- Assumption-discharge definition for Green-Schwarz cancellation relation from Appendix O. -/
-def green_schwarz_cancellation_via_assumption
+/-- Source-claim discharge definition for Green-Schwarz cancellation relation from Appendix O. -/
+def green_schwarz_cancellation_via_source_claim
     (data : GreenSchwarzCancellationData)
     (h_source : StringSourceClaim
       AssumptionId.stringAnomalyGreenSchwarzCancellation

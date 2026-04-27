@@ -76,8 +76,8 @@ def ReggeTrajectory (tension : TensionScale) (energy : Energy) (spin : ScalingDi
 def ReggeTrajectoryLaw (tension : TensionScale) (energy : Energy) (spin : ScalingDimension) : Prop :=
   ReggeTrajectory tension energy spin
 
-/-- Effective-string assumption: NG and Polyakov classical actions are equivalent. -/
-def nambu_goto_polyakov_equivalence_via_assumption {D : ℕ}
+/-- Effective-string source claim: NG and Polyakov classical actions are equivalent. -/
+def nambu_goto_polyakov_equivalence_via_source_claim {D : ℕ}
     (ng : NambuGotoData D)
     (poly : PolyakovData D)
     (h_source : StringSourceClaim
@@ -86,8 +86,8 @@ def nambu_goto_polyakov_equivalence_via_assumption {D : ℕ}
     NambuGotoPolyakovEquivalent ng poly :=
   h_source.discharge
 
-/-- Effective-string assumption: classical Regge trajectory relation. -/
-def regge_trajectory_via_assumption
+/-- Effective-string source claim: classical Regge trajectory relation. -/
+def regge_trajectory_via_source_claim
     (tension : TensionScale) (energy : Energy) (spin : ScalingDimension)
     (h_source : StringSourceClaim
       AssumptionId.stringEffectiveReggeTrajectory
@@ -143,8 +143,8 @@ theorem bosonic_weyl_anomaly_cancellation_implies_dimension_eq_26
   rcases h with ⟨data, h_pkg⟩
   exact data.dimension_eq_26 h_pkg
 
-/-- Criticality assumption: bosonic-string Weyl-anomaly cancellation package. -/
-def bosonic_weyl_anomaly_cancellation_via_assumption
+/-- Criticality source claim: bosonic-string Weyl-anomaly cancellation package. -/
+def bosonic_weyl_anomaly_cancellation_via_source_claim
     (D : ℕ)
     (h_source : StringSourceClaim
       AssumptionId.stringBosonicCriticalDimension
@@ -152,8 +152,8 @@ def bosonic_weyl_anomaly_cancellation_via_assumption
     BosonicWeylAnomalyCancellation D :=
   h_source.discharge
 
-/-- Section-02 canonical criticality theorem wrapper. -/
-def critical_bosonic_condition_via_assumption
+/-- Section-02 canonical criticality source-claim interface. -/
+def critical_bosonic_condition_via_source_claim
     (D : ℕ)
     (h_source : StringSourceClaim
       AssumptionId.stringBosonicCriticalDimension

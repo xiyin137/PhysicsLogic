@@ -33,8 +33,8 @@ def BosonicNormalizationConventionPackage
   data.sphereCurvatureNormalization =
     8 * Real.pi / data.gravitationalCoupling ^ (2 : ℕ)
 
-/-- Assumption-discharge definition for bosonic normalization convention package. -/
-def bosonic_normalization_convention_package_via_assumption
+/-- Source-claim discharge definition for bosonic normalization convention package. -/
+def bosonic_normalization_convention_package_via_source_claim
     (data : BosonicNormalizationConventionData)
     (h_source : StringSourceClaim
       AssumptionId.stringConventionsBosonicNormalizationPackage
@@ -73,8 +73,8 @@ def GravitationalCouplingConventionPackage
   data.heteroticYangMillsCoupling =
     2 * data.heteroticGravitationalCoupling / Real.sqrt data.alphaPrime
 
-/-- Assumption-discharge definition for cross-theory coupling convention package. -/
-def gravitational_coupling_convention_package_via_assumption
+/-- Source-claim discharge definition for cross-theory coupling convention package. -/
+def gravitational_coupling_convention_package_via_source_claim
     (data : GravitationalCouplingConventionData)
     (h_source : StringSourceClaim
       AssumptionId.stringConventionsGravitationalCouplingRelations
@@ -109,8 +109,8 @@ def BosonicDbraneTensionConventionPackage
         (4 * Real.pi ^ (2 : ℕ) * data.alphaPrime)
         (11 - (data.braneDimension : ℝ)) 2
 
-/-- Assumption-discharge definition for bosonic open/closed and Dp-tension convention package. -/
-def bosonic_dbrane_tension_convention_package_via_assumption
+/-- Source-claim discharge definition for bosonic open/closed and Dp-tension convention package. -/
+def bosonic_dbrane_tension_convention_package_via_source_claim
     (data : BosonicDbraneTensionConventionData)
     (h_source : StringSourceClaim
       AssumptionId.stringConventionsBosonicDpTensionRelations
@@ -137,8 +137,8 @@ def TypeIIDbraneTensionConventionPackage
         (4 * Real.pi ^ (2 : ℕ) * data.alphaPrime)
         (3 - (data.braneDimension : ℝ)) 2
 
-/-- Assumption-discharge definition for type-II Dp-brane tension convention package. -/
-def typeII_dbrane_tension_convention_package_via_assumption
+/-- Source-claim discharge definition for type-II Dp-brane tension convention package. -/
+def typeII_dbrane_tension_convention_package_via_source_claim
     (data : TypeIIDbraneTensionConventionData)
     (h_source : StringSourceClaim
       AssumptionId.stringConventionsTypeIIDpTensionRelation
@@ -180,8 +180,8 @@ def TypeIIDimensionlessCouplingConventionPackage
     data.stringCoupling /
       (16 * positiveRealRationalPower Real.pi 5 2 * data.alphaPrime ^ (2 : ℕ))
 
-/-- Assumption-discharge definition for type-II dimensionless-coupling convention package. -/
-def typeII_dimensionless_coupling_convention_package_via_assumption
+/-- Source-claim discharge definition for type-II dimensionless-coupling convention package. -/
+def typeII_dimensionless_coupling_convention_package_via_source_claim
     (data : TypeIIDimensionlessCouplingConventionData)
     (h_source : StringSourceClaim
       AssumptionId.stringConventionsTypeIIDimensionlessCouplings
@@ -218,8 +218,8 @@ def MTheoryScaleTensionConventionPackage
   data.fivebraneTension =
     data.planckMass11 ^ (6 : ℕ) / (2 * Real.pi) ^ (5 : ℕ)
 
-/-- Assumption-discharge definition for M-theory Planck/tension convention package. -/
-def m_theory_scale_tension_convention_package_via_assumption
+/-- Source-claim discharge definition for M-theory Planck/tension convention package. -/
+def m_theory_scale_tension_convention_package_via_source_claim
     (data : MTheoryScaleTensionConventionData)
     (h_source : StringSourceClaim
       AssumptionId.stringConventionsMTheoryScaleTensionRelations

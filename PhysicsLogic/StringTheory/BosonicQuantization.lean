@@ -77,7 +77,7 @@ def BosonicMassShell (alphaPrime : StringSlope) (massSq : MassSquaredScale) (N :
   BosonicMassSpectrumFormula alphaPrime massSq N
 
 /-- BRST cohomology identification for physical bosonic-string states. -/
-def brst_physical_states_cohomology_via_assumption
+def brst_physical_states_cohomology_via_source_claim
     (data : BosonicBRSTData)
     (h_source : StringSourceClaim
       AssumptionId.stringBosonicBrstPhysicalStatesCohomology
@@ -85,8 +85,8 @@ def brst_physical_states_cohomology_via_assumption
     PhysicalStatesAsBRSTCohomology data :=
   h_source.discharge
 
-/-- Siegel constraints imply level matching (abstraction-level assumption). -/
-def siegel_implies_level_matching_via_assumption
+/-- Siegel constraints imply level matching (source-claim boundary). -/
+def siegel_implies_level_matching_via_source_claim
     {State : Type*}
     (data : BosonicSiegelConstraintData State)
     (leftLevel rightLevel : ℕ)
@@ -96,8 +96,8 @@ def siegel_implies_level_matching_via_assumption
     SiegelImpliesLevelMatching data leftLevel rightLevel :=
   h_source.discharge
 
-/-- Bosonic closed-string mass formula assumption. -/
-def bosonic_mass_spectrum_formula_via_assumption
+/-- Bosonic closed-string mass formula source claim. -/
+def bosonic_mass_spectrum_formula_via_source_claim
     (alphaPrime : StringSlope) (massSq : MassSquaredScale)
     (N : ℕ)
     (h_source : StringSourceClaim
@@ -107,7 +107,7 @@ def bosonic_mass_spectrum_formula_via_assumption
   h_source.discharge
 
 /-- Section-03 canonical mass-shell theorem wrapper. -/
-def bosonic_mass_shell_via_assumption
+def bosonic_mass_shell_via_source_claim
     (alphaPrime : StringSlope) (massSq : MassSquaredScale)
     (N : ℕ)
     (h_source : StringSourceClaim

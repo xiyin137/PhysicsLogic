@@ -56,8 +56,8 @@ def BackgroundBetaSystemConsistency {Target : Type*}
     (system : BackgroundBetaSystem Target) : Prop :=
   WeylToSpacetimeEOM system.beta system.effectiveEom
 
-/-- Assumption-discharge definition for vanishing of beta functions at a Weyl-invariant background. -/
-def string_background_weyl_beta_vanishing_via_assumption {Target : Type*}
+/-- Source-claim discharge definition for vanishing of beta functions at a Weyl-invariant background. -/
+def string_background_weyl_beta_vanishing_via_source_claim {Target : Type*}
     (β : SigmaModelBetaData Target)
     (h_source : StringSourceClaim
       AssumptionId.stringBackgroundWeylBetaVanishing
@@ -65,8 +65,8 @@ def string_background_weyl_beta_vanishing_via_assumption {Target : Type*}
     WeylInvariantBackground β :=
   h_source.discharge
 
-/-- Assumption-discharge definition for implication from vanishing worldsheet betas to spacetime effective equations. -/
-def string_background_beta_to_spacetime_eom_via_assumption {Target : Type*}
+/-- Source-claim discharge definition for implication from vanishing worldsheet betas to spacetime effective equations. -/
+def string_background_beta_to_spacetime_eom_via_source_claim {Target : Type*}
     (β : SigmaModelBetaData Target)
     (eom : SpacetimeEffectiveEOMData Target)
     (h_source : StringSourceClaim
@@ -75,8 +75,8 @@ def string_background_beta_to_spacetime_eom_via_assumption {Target : Type*}
     WeylToSpacetimeEOM β eom :=
   h_source.discharge
 
-/-- Section-03 canonical theorem wrapper for background beta-system consistency. -/
-def background_beta_system_consistency_via_assumption {Target : Type*}
+/-- Section-03 canonical source-claim interface for background beta-system consistency. -/
+def background_beta_system_consistency_via_source_claim {Target : Type*}
     (system : BackgroundBetaSystem Target)
     (h_source : StringSourceClaim
       AssumptionId.stringBackgroundBetaToSpacetimeEom
@@ -84,8 +84,8 @@ def background_beta_system_consistency_via_assumption {Target : Type*}
     BackgroundBetaSystemConsistency system :=
   h_source.discharge
 
-/-- Assumption-discharge definition for c=1 relation for the physical asymptotic scalar mode. -/
-def c_one_tachyon_massless_via_assumption
+/-- Source-claim discharge definition for c=1 relation for the physical asymptotic scalar mode. -/
+def c_one_tachyon_massless_via_source_claim
     (k0 k1 : ℝ)
     (h_source : StringSourceClaim
       AssumptionId.stringBackgroundCOneTachyonMassless

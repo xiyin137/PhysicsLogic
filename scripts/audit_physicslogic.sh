@@ -677,11 +677,19 @@ if (( ${#string_theory_physics_assumption_allowlist[@]} > 0 )); then
   done
 fi
 check_has_matches "EffectiveString packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/EffectiveString.lean
+check_no_matches "EffectiveString helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/EffectiveString.lean
 check_has_matches "Anomaly packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Anomalies.lean
+check_no_matches "Anomaly helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/Anomalies.lean
 check_has_matches "Convention packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Conventions.lean
+check_no_matches "Convention helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/Conventions.lean
 check_has_matches "BosonicQuantization packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/BosonicQuantization.lean
+check_no_matches "BosonicQuantization helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/BosonicQuantization.lean
 check_has_matches "Background packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Backgrounds.lean
+check_no_matches "Background helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/Backgrounds.lean
 check_has_matches "Prologue packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Prologue.lean
+check_no_matches "Prologue helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/Prologue.lean
+check_has_matches "Closed string field-theory packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/ClosedStringFieldTheory.lean
+check_no_matches "Closed string field-theory helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/ClosedStringFieldTheory.lean
 check_has_matches "Superstring background packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
 check_has_matches "Superstring perturbative packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
 check_no_matches "Superstring background helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
@@ -711,6 +719,7 @@ check_no_matches "Heterotic string helpers do not advertise assumption discharge
 check_has_matches "Duality packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Dualities.lean
 check_no_matches "Duality helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/Dualities.lean
 check_has_matches "Type I orientifold packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/TypeIOrientifolds.lean
+check_no_matches "Type I orientifold helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/TypeIOrientifolds.lean
 check_has_matches "Wilson-line/confinement packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/WilsonLinesConfinement.lean
 check_has_matches "Superstring quantization packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringQuantization.lean
 check_has_matches "Superstring explicit-computation packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringExplicitComputations.lean

@@ -29,7 +29,7 @@ def UnorientedWorldsheetParityPackage
   data.unorientedSurfaceDescribedByOrientedDoubleCover
 
 /-- Source-claim discharge for Section 17.1 unoriented-worldsheet parity package. -/
-def unoriented_worldsheet_parity_package_via_assumption
+def unoriented_worldsheet_parity_package_via_source_claim
     (data : UnorientedWorldsheetParityData)
     (h_source : StringSourceClaim
       AssumptionId.stringTypeIUnorientedWorldsheetParityProjection
@@ -60,7 +60,7 @@ def CrosscapStateBosonicPackage (data : CrosscapStateBosonicData) : Prop :=
   data.crosscapSourcesMasslessTadpoleWithoutBraneCancellation
 
 /-- Source-claim discharge for Section 17.2 crosscap-state package. -/
-def crosscap_state_bosonic_package_via_assumption
+def crosscap_state_bosonic_package_via_source_claim
     (data : CrosscapStateBosonicData)
     (h_source : StringSourceClaim
       AssumptionId.stringTypeICrosscapStateAndKleinBottleDuality
@@ -93,7 +93,7 @@ def TypeIClosedOpenProjectionPackage
   data.typeIConsistencySelectsSo32Candidate
 
 /-- Source-claim discharge for Section 17.3 type-I open/closed projection package. -/
-def type_i_closed_open_projection_package_via_assumption
+def type_i_closed_open_projection_package_via_source_claim
     (data : TypeIClosedOpenProjectionData)
     (h_source : StringSourceClaim
       AssumptionId.stringTypeIClosedOpenOmegaProjectionSpectrum
@@ -125,7 +125,7 @@ def TypeITadpoleCancellationPackage
   data.orientifoldInterpretedAsClosedStringSource
 
 /-- Source-claim discharge for Section 17.4 type-I tadpole-cancellation package. -/
-def type_i_tadpole_cancellation_package_via_assumption
+def type_i_tadpole_cancellation_package_via_source_claim
     (data : TypeITadpoleCancellationData)
     (h_source : StringSourceClaim
       AssumptionId.stringTypeITadpoleCancellationSO32
@@ -153,7 +153,7 @@ def TypeIAmplitudeNormalizationPackage
   data.omegaInvariantOpenClosedSftExtensionWithCrosscapsAvailable
 
 /-- Source-claim discharge for Section 17.5 type-I amplitude normalization package. -/
-def type_i_amplitude_normalization_package_via_assumption
+def type_i_amplitude_normalization_package_via_source_claim
     (data : TypeIAmplitudeNormalizationData)
     (h_source : StringSourceClaim
       AssumptionId.stringTypeIAmplitudeNormalizationUnorientedOpenClosed
@@ -181,7 +181,7 @@ def TypeIVacuumAmplitudePackage (data : TypeIVacuumAmplitudeData) : Prop :=
   data.supersymmetryImpliesTotalVacuumAmplitudeVanishing
 
 /-- Source-claim discharge for Section 17.5.1 type-I vacuum amplitude package. -/
-def type_i_vacuum_amplitude_package_via_assumption
+def type_i_vacuum_amplitude_package_via_source_claim
     (data : TypeIVacuumAmplitudeData)
     (h_source : StringSourceClaim
       AssumptionId.stringTypeIVacuumAmplitudeTopologyAndCancellation
@@ -217,7 +217,7 @@ def TypeIEffectiveActionPackage
   data.actionInterpretedAsFunctionalNotScalarObservable
 
 /-- Source-claim discharge for Section 17.5.2 type-I effective-action package. -/
-def type_i_effective_action_package_via_assumption
+def type_i_effective_action_package_via_source_claim
     {FieldConfig : Type*}
     (data : TypeIEffectiveActionData FieldConfig)
     (h_source : StringSourceClaim
@@ -247,7 +247,7 @@ def TypeIBpsD1D5Package (data : TypeIBpsD1D5Data) : Prop :=
   data.d5d9SectorCarriesSixDimensionalHypermultipletData
 
 /-- Source-claim discharge for Section 17.6.1 type-I BPS D1/D5 package. -/
-def type_i_bps_d1_d5_package_via_assumption
+def type_i_bps_d1_d5_package_via_source_claim
     (data : TypeIBpsD1D5Data)
     (h_source : StringSourceClaim
       AssumptionId.stringTypeIBpsD1D5BraneSpectrum
@@ -277,7 +277,7 @@ def TypeINonBpsD0Package (data : TypeINonBpsD0Data) : Prop :=
   data.classicallyStableAfterProjection
 
 /-- Source-claim discharge for Section 17.6.2 type-I non-BPS D0 package. -/
-def type_i_non_bps_d0_package_via_assumption
+def type_i_non_bps_d0_package_via_source_claim
     (data : TypeINonBpsD0Data)
     (h_source : StringSourceClaim
       AssumptionId.stringTypeINonBpsD0StabilityAndFermions
@@ -310,7 +310,7 @@ def OrientifoldPlanePackage (data : OrientifoldPlaneData) : Prop :=
   data.tDualityMapFromO9ToTwoO8Planes
 
 /-- Source-claim discharge for Section 17.7 orientifold-plane package. -/
-def orientifold_plane_package_via_assumption
+def orientifold_plane_package_via_source_claim
     (data : OrientifoldPlaneData)
     (h_source : StringSourceClaim
       AssumptionId.stringOrientifoldPlaneCrosscapChargeDictionary

@@ -24,8 +24,8 @@ def ClosedStringFieldKinematicPackage
   data.b0Minus data.field = 0 ∧
   data.l0Minus data.field = 0
 
-/-- Assumption-discharge definition for closed-string kinematic package for the `H_0` field space. -/
-def closed_string_field_kinematic_package_via_assumption
+/-- Source-claim discharge definition for closed-string kinematic package for the `H_0` field space. -/
+def closed_string_field_kinematic_package_via_source_claim
     {StringField : Type*}
     [Zero StringField]
     (data : ClosedStringFieldKinematicData StringField)
@@ -51,8 +51,8 @@ def OffShellAmplitudeCyclePackage
   data.cycleDimension = 6 * (data.genus : ℤ) - 6 + 2 * (data.punctures : ℤ) ∧
   data.offShellAmplitude = data.prefactor * data.cycleIntegral
 
-/-- Assumption-discharge definition for off-shell amplitude cycle package. -/
-def off_shell_amplitude_cycle_package_via_assumption
+/-- Source-claim discharge definition for off-shell amplitude cycle package. -/
+def off_shell_amplitude_cycle_package_via_source_claim
     (data : OffShellAmplitudeCycleData)
     (h_source : StringSourceClaim
       AssumptionId.stringSftOffShellAmplitudeCycle
@@ -71,8 +71,8 @@ def BrstExteriorDerivativePackage {FormValue : Type*} [Neg FormValue]
     (data : BrstExteriorDerivativeData FormValue) : Prop :=
   data.brstVariation = -data.exteriorDerivative
 
-/-- Assumption-discharge definition for BRST-exterior-derivative identity for off-shell SFT forms. -/
-def brst_exterior_derivative_package_via_assumption
+/-- Source-claim discharge definition for BRST-exterior-derivative identity for off-shell SFT forms. -/
+def brst_exterior_derivative_package_via_source_claim
     {FormValue : Type*}
     [Neg FormValue]
     (data : BrstExteriorDerivativeData FormValue)
@@ -96,8 +96,8 @@ def PlumbingCycleCompatibilityPackage
   data.sewingParameterNorm < 1 ∧
   data.fullCycleBoundaryLimit = data.plumbingReconstructionBoundary
 
-/-- Assumption-discharge definition for plumbing-cycle compatibility package. -/
-def plumbing_cycle_compatibility_package_via_assumption
+/-- Source-claim discharge definition for plumbing-cycle compatibility package. -/
+def plumbing_cycle_compatibility_package_via_source_claim
     (data : PlumbingCycleCompatibilityData)
     (h_source : StringSourceClaim
       AssumptionId.stringSftPlumbingCycleCompatibility
@@ -122,8 +122,8 @@ def SiegelGaugePropagatorPackage
     data.propagatorOperator ψ =
       data.l0PlusInverseOperator (data.b0PlusOperator (data.b0MinusOperator ψ))
 
-/-- Assumption-discharge definition for Siegel-gauge propagator package for off-shell factorization. -/
-def siegel_gauge_propagator_package_via_assumption
+/-- Source-claim discharge definition for Siegel-gauge propagator package for off-shell factorization. -/
+def siegel_gauge_propagator_package_via_source_claim
     {StringField : Type*}
     (data : SiegelGaugePropagatorData StringField)
     (h_source : StringSourceClaim
@@ -146,8 +146,8 @@ def OnePIEffectiveActionSiegelPackage
     data.effectiveActionFunctional.eval ψ =
       data.kineticContribution.eval ψ - data.interactionContribution.eval ψ
 
-/-- Assumption-discharge definition for Siegel-gauge 1PI effective-action package. -/
-def one_pi_effective_action_siegel_package_via_assumption
+/-- Source-claim discharge definition for Siegel-gauge 1PI effective-action package. -/
+def one_pi_effective_action_siegel_package_via_source_claim
     {StringField : Type*}
     (data : OnePIEffectiveActionSiegelData StringField)
     (h_source : StringSourceClaim
@@ -172,8 +172,8 @@ def ClassicalStringFieldEquationPackage
     data.equationResidual ψ = data.brstComponent ψ + data.higherBracketComponent ψ ∧
     data.equationResidual ψ = 0
 
-/-- Assumption-discharge definition for classical closed-SFT equation package. -/
-def classical_string_field_equation_package_via_assumption
+/-- Source-claim discharge definition for classical closed-SFT equation package. -/
+def classical_string_field_equation_package_via_source_claim
     {StringField : Type*}
     [Add StringField]
     [Zero StringField]
@@ -198,8 +198,8 @@ def StringBracketDualityPackage
   data.dualPairing data.braState data.ketState =
     data.vertexFunctional data.braState data.ketState
 
-/-- Assumption-discharge definition for string-bracket duality package. -/
-def string_bracket_duality_package_via_assumption
+/-- Source-claim discharge definition for string-bracket duality package. -/
+def string_bracket_duality_package_via_source_claim
     {StringField : Type*}
     (data : StringBracketDualityData StringField)
     (h_source : StringSourceClaim
@@ -225,8 +225,8 @@ def LInfinityHomotopyIdentityPackage
       data.linearizedContribution ψ + data.nestedBracketContribution ψ ∧
     data.homotopyBalance ψ = 0
 
-/-- Assumption-discharge definition for homotopy-Lie identity package for classical closed SFT. -/
-def l_infinity_homotopy_identity_package_via_assumption
+/-- Source-claim discharge definition for homotopy-Lie identity package for classical closed SFT. -/
+def l_infinity_homotopy_identity_package_via_source_claim
     {StringField : Type*}
     [Add StringField]
     [Zero StringField]
@@ -268,8 +268,8 @@ def MasslessFieldDictionaryPackage
         data.metricFluctuation x ^ (2 : ℕ) / 32 -
         3 * data.antisymmetricFluctuation x ^ (2 : ℕ) / 32
 
-/-- Assumption-discharge definition for massless-sector field dictionary in the flat-bracket frame. -/
-def massless_field_dictionary_package_via_assumption
+/-- Source-claim discharge definition for massless-sector field dictionary in the flat-bracket frame. -/
+def massless_field_dictionary_package_via_source_claim
     {Point : Type*}
     (data : MasslessFieldDictionaryData Point)
     (h_source : StringSourceClaim
@@ -292,8 +292,8 @@ def BackgroundIndependenceMapPackage
   (∀ ψ : data.FieldConfiguration, data.pulledBackSymplecticDifference ψ = 0) ∧
   (∀ ψ : data.FieldConfiguration, data.pulledBackMeasureActionDifference.eval ψ = 0)
 
-/-- Assumption-discharge definition for background-independence map package for closed SFT. -/
-def background_independence_map_package_via_assumption
+/-- Source-claim discharge definition for background-independence map package for closed SFT. -/
+def background_independence_map_package_via_source_claim
     (data : BackgroundIndependenceMapData)
     (h_source : StringSourceClaim
       AssumptionId.stringSftBackgroundIndependenceMap
