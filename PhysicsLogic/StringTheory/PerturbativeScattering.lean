@@ -1,4 +1,4 @@
-import PhysicsLogic.Assumptions
+import PhysicsLogic.StringTheory.SourceClaims
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.Complex.Basic
@@ -28,11 +28,11 @@ def ModuliGaugeFixedAmplitudePackage
 /-- Assumption-discharge definition for gauge-fixed moduli-space amplitude package. -/
 def moduli_gauge_fixed_amplitude_package_via_assumption
     (data : ModuliGaugeFixedAmplitudeData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringPerturbativeGaugeFixedModuliAmplitude
       (ModuliGaugeFixedAmplitudePackage data)) :
     ModuliGaugeFixedAmplitudePackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Beltrami-differential versus contour-representation data for `b`-ghost insertions. -/
 structure BeltramiGhostInsertionData where
@@ -47,11 +47,11 @@ def BeltramiGhostInsertionPackage (data : BeltramiGhostInsertionData) : Prop :=
 /-- Assumption-discharge definition for Beltrami/contour `b`-ghost insertion equivalence package. -/
 def beltrami_ghost_insertion_package_via_assumption
     (data : BeltramiGhostInsertionData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringPerturbativeBeltramiBInsertion
       (BeltramiGhostInsertionPackage data)) :
     BeltramiGhostInsertionPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Ghost-number anomaly data for `bc` and `\tilde b \tilde c` systems on genus-`h` worldsheets. -/
 structure GhostNumberAnomalyData where
@@ -71,11 +71,11 @@ def GhostNumberAnomalyPackage (data : GhostNumberAnomalyData) : Prop :=
 /-- Assumption-discharge definition for ghost-number anomaly package. -/
 def ghost_number_anomaly_package_via_assumption
     (data : GhostNumberAnomalyData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringPerturbativeGhostNumberAnomaly
       (GhostNumberAnomalyPackage data)) :
     GhostNumberAnomalyPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- BRST variation data for moduli-space forms. -/
 structure BrstBoundaryVariationData where
@@ -92,11 +92,11 @@ def BrstBoundaryVariationPackage (data : BrstBoundaryVariationData) : Prop :=
 /-- Assumption-discharge definition for BRST boundary-variation package on string moduli space. -/
 def brst_boundary_variation_package_via_assumption
     (data : BrstBoundaryVariationData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringPerturbativeBrstBoundaryVariation
       (BrstBoundaryVariationPackage data)) :
     BrstBoundaryVariationPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Plumbing-fixture degeneration data for a pinching worldsheet channel. -/
 structure PlumbingFixtureDegenerationData where
@@ -118,11 +118,11 @@ def PlumbingFixtureDegenerationPackage
 /-- Assumption-discharge definition for plumbing-fixture degeneration package. -/
 def plumbing_fixture_degeneration_package_via_assumption
     (data : PlumbingFixtureDegenerationData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringPerturbativePlumbingFixtureDegeneration
       (PlumbingFixtureDegenerationPackage data)) :
     PlumbingFixtureDegenerationPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Tree-level channel-factorization data for reduced amplitudes. -/
 structure TreeUnitarityFactorizationData where
@@ -146,11 +146,11 @@ def TreeUnitarityFactorizationPackage
 /-- Assumption-discharge definition for tree-level unitarity/factorization package. -/
 def tree_unitarity_factorization_package_via_assumption
     (data : TreeUnitarityFactorizationData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringPerturbativeTreeUnitarityFactorization
       (TreeUnitarityFactorizationPackage data)) :
     TreeUnitarityFactorizationPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Normalization-recursion data from channel factorization. -/
 structure PerturbativeNormalizationRecursionData where
@@ -175,11 +175,11 @@ def PerturbativeNormalizationRecursionPackage
 /-- Assumption-discharge definition for perturbative normalization-recursion package. -/
 def perturbative_normalization_recursion_package_via_assumption
     (data : PerturbativeNormalizationRecursionData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringPerturbativeNormalizationRecursion
       (PerturbativeNormalizationRecursionPackage data)) :
     PerturbativeNormalizationRecursionPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Four-tachyon Virasoro-Shapiro data. -/
 structure VirasoroShapiroAmplitudeData where
@@ -207,11 +207,11 @@ def VirasoroShapiroAmplitudePackage
 /-- Assumption-discharge definition for four-tachyon Virasoro-Shapiro package. -/
 def virasoro_shapiro_amplitude_package_via_assumption
     (data : VirasoroShapiroAmplitudeData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringPerturbativeVirasoroShapiroKernel
       (VirasoroShapiroAmplitudePackage data)) :
     VirasoroShapiroAmplitudePackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- One-loop torus-moduli data for closed-string perturbation theory. -/
 structure OneLoopTorusMeasureData where
@@ -238,11 +238,11 @@ def OneLoopTorusMeasurePackage
 /-- Assumption-discharge definition for one-loop torus-measure package. -/
 def one_loop_torus_measure_package_via_assumption
     (data : OneLoopTorusMeasureData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringPerturbativeOneLoopTorusMeasure
       (OneLoopTorusMeasurePackage data)) :
     OneLoopTorusMeasurePackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- `c=1` thermal-circle T-duality data in the one-loop vacuum sector. -/
 structure COneThermalDualityData where
@@ -266,10 +266,10 @@ def COneThermalDualityPackage (data : COneThermalDualityData) : Prop :=
 /-- Assumption-discharge definition for `c=1` thermal T-duality package at one loop. -/
 def c_one_thermal_duality_package_via_assumption
     (data : COneThermalDualityData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringPerturbativeCOneThermalDuality
       (COneThermalDualityPackage data)) :
     COneThermalDualityPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 end PhysicsLogic.StringTheory

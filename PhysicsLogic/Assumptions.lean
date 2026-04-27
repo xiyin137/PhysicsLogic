@@ -1254,6 +1254,26 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
             AssumptionId.stringHolographyMellinExchangePoleSeries ∨
           entry.id =
             AssumptionId.stringHolographyMellinFlatSpaceLimit ∨
+          entry.id =
+            AssumptionId.stringPerturbativeGaugeFixedModuliAmplitude ∨
+          entry.id =
+            AssumptionId.stringPerturbativeBeltramiBInsertion ∨
+          entry.id =
+            AssumptionId.stringPerturbativeGhostNumberAnomaly ∨
+          entry.id =
+            AssumptionId.stringPerturbativeBrstBoundaryVariation ∨
+          entry.id =
+            AssumptionId.stringPerturbativePlumbingFixtureDegeneration ∨
+          entry.id =
+            AssumptionId.stringPerturbativeTreeUnitarityFactorization ∨
+          entry.id =
+            AssumptionId.stringPerturbativeNormalizationRecursion ∨
+          entry.id =
+            AssumptionId.stringPerturbativeVirasoroShapiroKernel ∨
+          entry.id =
+            AssumptionId.stringPerturbativeOneLoopTorusMeasure ∨
+          entry.id =
+            AssumptionId.stringPerturbativeCOneThermalDuality ∨
           entry.id = AssumptionId.stringAnomalyTypeIibCancellation ∨
           entry.id = AssumptionId.stringAnomalyTypeIHeteroticFactorization ∨
           entry.id = AssumptionId.stringAnomalyGreenSchwarzCancellation then

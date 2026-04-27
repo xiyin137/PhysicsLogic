@@ -175,7 +175,6 @@ string_theory_physics_assumption_allowlist=(
   MTheoryHolography.lean
   MatrixTheory.lean
   OpenStringFieldTheory.lean
-  PerturbativeScattering.lean
   SingularityCFTBridge.lean
   SuperstringExplicitComputations.lean
   SuperstringFieldTheory.lean
@@ -221,6 +220,7 @@ check_has_matches "Superstring background packages require source claims" 'Strin
 check_has_matches "Superstring perturbative packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
 check_has_matches "D-instanton packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DInstantons.lean
 check_has_matches "Holography packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Holography.lean
+check_has_matches "Perturbative scattering packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/PerturbativeScattering.lean
 
 section "Notes field drift budget"
 max_default_notes=129
