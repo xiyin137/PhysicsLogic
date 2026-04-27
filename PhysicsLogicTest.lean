@@ -39,6 +39,7 @@ namespace PhysicsLogicTest
 
 open PhysicsLogic
 open PhysicsLogic.Quantum
+open PhysicsLogic.QuantumInformation
 open PhysicsLogic.QFT.Wightman
 open PhysicsLogic.QFT.Supersymmetry
 open PhysicsLogic.QFT.AQFT
@@ -307,6 +308,20 @@ example (ψ : PhysicsLogic.Quantum.Qubit) :
         -PhysicsLogic.QuantumInformation.pauliZ
           (PhysicsLogic.QuantumInformation.pauliX ψ) :=
   PhysicsLogic.QuantumInformation.pauliX_pauliZ_anticommute ψ
+
+example :
+    partialTraceSecondMatrix bellPhiPlusKernel =
+      maximallyMixedQubitKernel :=
+  partialTraceSecond_bellPhiPlus_eq_maximallyMixed
+
+example :
+    qubitMatrixTrace (partialTraceSecondMatrix bellPhiPlusKernel) = 1 :=
+  partialTraceSecond_bellPhiPlus_trace_one
+
+example :
+    diagonalQubitVonNeumannEntropy
+      (partialTraceSecondMatrix bellPhiPlusKernel) = Real.log 2 :=
+  bellPhiPlus_partialTraceSecond_entropy_eq_log_two
 
 def mathSupportToken : MathSupportAssumption "test.math_support" ((1 : Nat) = 1) :=
   ⟨rfl⟩

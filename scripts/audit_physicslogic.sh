@@ -511,6 +511,14 @@ check_has_matches "QuantumInformation proves Pauli Z involution" \
   'theorem\s+pauliZ_involutive\b' PhysicsLogic/QuantumInformation/Channels.lean
 check_has_matches "QuantumInformation proves X/Z anticommutation" \
   'theorem\s+pauliX_pauliZ_anticommute\b' PhysicsLogic/QuantumInformation/Channels.lean
+check_has_matches "QuantumInformation has finite Bell density matrix" \
+  'def\s+bellPhiPlusKernel\b' PhysicsLogic/QuantumInformation/PartialTrace.lean
+check_has_matches "QuantumInformation computes Bell partial trace over second qubit" \
+  'theorem\s+partialTraceSecond_bellPhiPlus_eq_maximallyMixed\b' \
+  PhysicsLogic/QuantumInformation/PartialTrace.lean
+check_has_matches "QuantumInformation computes Bell reduced-state entropy" \
+  'theorem\s+bellPhiPlus_partialTraceSecond_entropy_eq_log_two\b' \
+  PhysicsLogic/QuantumInformation/Entropy.lean
 check_has_matches "QuantumInformation derives qubit no-cloning cross terms" \
   'theorem\s+qubitTensor_standardBasis_superposition_cross_terms\b' \
   PhysicsLogic/QuantumInformation/InformationTheorems.lean

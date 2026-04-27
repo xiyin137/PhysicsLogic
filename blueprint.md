@@ -174,6 +174,10 @@ These recent improvements should not be undone:
   on the actual `Qubit` Hilbert carrier, proves their linearity, basis action,
   involution laws, and the `XZ = -ZX` anticommutation relation.  This begins
   replacing the non-Bell QI schema layer with computable finite-qubit content.
+- `QuantumInformation.PartialTrace` and `Entropy` now include a finite
+  two-qubit density-matrix substrate, compute both partial traces of the Bell
+  `Φ+` density matrix to `I/2`, prove the reduced traces are one, and derive
+  the diagonal qubit von Neumann entropy value `log 2` by finite sums.
 - `QuantumInformation.InformationTheorems` keeps the reusable
   `PageEntropySnapshot` comparison interface.  Concrete half-evaporated
   snapshot theorem wrappers are not a benchmark derivation and have been

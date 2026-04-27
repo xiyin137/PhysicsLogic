@@ -68,9 +68,10 @@ rather than more metadata.
 | 20 | Generalize canonical-instance audit witnesses | Initial record landed | Apply `CanonicalInstanceAudit` to each new partial/canonical example |
 | 21 | Standardize `Catalog.Frameworks` namespace usage | Closed in docs and first client | Paper manifests may use catalog shorthand; core/domain files use philosophy/domain IDs directly |
 | 22 | Goldstone conclusion as imported conclusion | Closed in Lean | Keep regression tests |
-| 23 | Audit other wrapper-over-scalar structures | Partial | Include in downstream lambda-zero audit |
-| 24 | Definition-compatibility policy | Closed | Maintain |
-| 25 | Archive or summarize `agents_chat.md` | Closed | Archived full chat and created fresh active line |
+| 23 | QuantumInformation partial trace and entropy schema | Partial | Bell `Φ+` finite density-matrix partial traces and reduced entropy `log 2` landed; continue finite-channel, correlation, and density-operator computations |
+| 24 | Audit other wrapper-over-scalar structures | Partial | Include in downstream lambda-zero audit |
+| 25 | Definition-compatibility policy | Closed | Maintain |
+| 26 | Archive or summarize `agents_chat.md` | Closed | Archived full chat and created fresh active line |
 
 ## Stage 0: Coordination And Gates
 

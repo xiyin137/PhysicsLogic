@@ -1,6 +1,8 @@
 import PhysicsLogic.Quantum
 import PhysicsLogic.QuantumInformation.PartialTrace
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Real.Basic
+import Mathlib.Tactic
 
 namespace PhysicsLogic.QuantumInformation
 
@@ -61,6 +63,39 @@ structure CompositeEntropyTheory {H1 H2 : Type _}
   entropy_subadditive : ∀ (rho : DensityOperator T.carrier),
     etC.vonNeumannEntropy rho ≤
     et1.vonNeumannEntropy (pt2.trace rho) + et2.vonNeumannEntropy (pt1.trace rho)
+
+/-- Von Neumann entropy specialized to a diagonal qubit density matrix in the
+computational basis: `-Σ_i p_i log p_i`, with probabilities read from the real
+parts of the diagonal entries. -/
+noncomputable def diagonalQubitVonNeumannEntropy
+    (ρ : QubitMatrixKernel) : EntropyMeasure :=
+  -((ρ 0 0).re * Real.log (ρ 0 0).re +
+      (ρ 1 1).re * Real.log (ρ 1 1).re)
+
+/-- The diagonal entropy of the maximally mixed qubit matrix is `log 2`. -/
+theorem maximallyMixedQubit_entropy_eq_log_two :
+    diagonalQubitVonNeumannEntropy maximallyMixedQubitKernel = Real.log 2 := by
+  unfold diagonalQubitVonNeumannEntropy maximallyMixedQubitKernel
+  simp
+  ring
+
+/-- Tracing out the second qubit of Bell `Φ+` gives entropy `log 2` by a finite
+partial-trace sum followed by the two-level entropy calculation. -/
+theorem bellPhiPlus_partialTraceSecond_entropy_eq_log_two :
+    diagonalQubitVonNeumannEntropy
+      (partialTraceSecondMatrix bellPhiPlusKernel) = Real.log 2 := by
+  unfold diagonalQubitVonNeumannEntropy partialTraceSecondMatrix bellPhiPlusKernel
+  simp
+  ring
+
+/-- Tracing out the first qubit of Bell `Φ+` gives entropy `log 2` by the same
+finite reduced-density computation. -/
+theorem bellPhiPlus_partialTraceFirst_entropy_eq_log_two :
+    diagonalQubitVonNeumannEntropy
+      (partialTraceFirstMatrix bellPhiPlusKernel) = Real.log 2 := by
+  unfold diagonalQubitVonNeumannEntropy partialTraceFirstMatrix bellPhiPlusKernel
+  simp
+  ring
 
 variable {H : Type _} [QuantumStateSpace H]
 
