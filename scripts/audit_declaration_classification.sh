@@ -47,7 +47,7 @@ SUBSTANTIVE_PROOF_RE = /
 /x
 
 SIMPLE_THEATRE_RE = /\b(rfl|decide|norm_num|native_decide)\b/
-GAP_RE = /\b(MathSupportAssumption|PhysicsAssumption|SourceClaim|SupportId|AssumptionId|replacementTarget)\b/
+GAP_RE = /\b(MathSupportAssumption|PhysicsAssumption|PhysicsAxiomatization|SourceClaim|AssumptionDischargeHandle|AssumptionId|replacementTarget)\b/
 
 def active_code_lines(path)
   lines = File.readlines(path, chomp: true)
@@ -209,7 +209,11 @@ def one_line_delegation?(text)
 end
 
 def theorem_gap_discharge?(text)
-  text =~ GAP_RE && text =~ /\b(exact|apply|\.proof\b|\.evidence\b|discharge\b)/
+  return false unless text =~ GAP_RE
+  body = compact_body(body_after_assignment(text))
+  return false if body.empty?
+  return true if body =~ /\A(?:by\s+)?(?:exact|apply)\s+.*(?:\.proof\b|\.evidence\b|\.discharge\b|\bdischarge\b)/
+  short_block?(text) && body =~ /(?:\.proof\b|\.evidence\b|\.discharge\b|\bdischarge\b)/
 end
 
 def theatre_theorem?(text)

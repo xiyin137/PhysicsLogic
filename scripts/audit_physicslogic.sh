@@ -124,6 +124,12 @@ check_no_matches "finite paired spectra do not use fake beta weights" '\bbetaWei
 check_no_matches "Witten T3 compactification has no single-case label enums" 'inductive\s+(CompactManifold|BoundaryConditionChoice|BoundarySpinStructure|BoundaryGaugeTwist|PreservedSupercharge|FiniteVolumeRegulator|SourceTheoryLabel)\b' PhysicsLogic/Papers/WittenConstraints.lean
 check_no_matches "Witten SU(N) count is not assigned to raw FlatModuli cardinality" 'Fintype\.card\s*\([^)]*FlatModuli' PhysicsLogic --glob '*.lean'
 check_no_matches "Witten obstruction has no collapsed vacuumFromNonzeroIndex bridge" '\bvacuumFromNonzeroIndex\b' PhysicsLogic --glob '*.lean'
+check_no_matches "Assumption discharge APIs are not theorem-shaped" \
+  '^\s*theorem\s+(discharge|toPhysicsAssumption)\b' \
+  PhysicsLogic/Assumptions.lean
+check_no_matches "Bell source-correlation bridge is not theorem-shaped" \
+  '^\s*theorem\s+quantum_correlation_is_physical\b' \
+  PhysicsLogic/Papers/Bell.lean
 
 section "Definition soundness audit"
 if scripts/audit_definition_soundness.sh --summary; then
@@ -181,6 +187,7 @@ budgets = {
   "Theatre" => 0,
   "Wrapper" => 0,
   "LiteralPhysicsResult" => 0,
+  "GapDischarge" => 0,
 }
 layer_budgets = {
   "yes" => 0,

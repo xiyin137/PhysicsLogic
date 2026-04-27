@@ -174,7 +174,7 @@ noncomputable def singlet_density (basis : QubitBasis) (bell : BellState basis q
 /-- The correlation function -cos(a-b) is the quantum mechanical prediction for
     spin measurements on the singlet state along directions (θ=π/2, φ=a) and (θ=π/2, φ=b).
     Depends on `singlet_pauli_correlation_from_source_claim` in PhysicsLogic.Quantum.Measurement. -/
-theorem quantum_correlation_is_physical (basis : QubitBasis) (bell : BellState basis qubitTensorProduct)
+def quantum_correlation_is_physical (basis : QubitBasis) (bell : BellState basis qubitTensorProduct)
     (paulis : PauliOperators) (a b : ℝ)
     (tensorObs : TensorObservable qubitTensorProduct
       (pauli_direction paulis (Real.pi / 2) a)

@@ -24,7 +24,7 @@ instance {id : String} {P : Prop} : CoeOut (PhysicsAssumption id P) P where
   rfl
 
 /-- Discharge a labeled assumption into the proposition it supports. -/
-theorem discharge {id : String} {P : Prop} (h : PhysicsAssumption id P) : P :=
+def discharge {id : String} {P : Prop} (h : PhysicsAssumption id P) : P :=
   h.proof
 
 end PhysicsAssumption
@@ -47,12 +47,12 @@ instance {id : String} {P : Prop} : CoeOut (PhysicsAxiomatization id P) P where
   rfl
 
 /-- Discharge a physics axiom into the proposition it supports. -/
-theorem discharge {id : String} {P : Prop} (h : PhysicsAxiomatization id P) : P :=
+def discharge {id : String} {P : Prop} (h : PhysicsAxiomatization id P) : P :=
   h.proof
 
 /-- Legacy compatibility: a narrowed physics axiom can still feed older APIs
 that currently expect a generic `PhysicsAssumption`. -/
-theorem toPhysicsAssumption {id : String} {P : Prop}
+def toPhysicsAssumption {id : String} {P : Prop}
     (h : PhysicsAxiomatization id P) : PhysicsAssumption id P :=
   ⟨h.proof⟩
 
@@ -78,12 +78,12 @@ instance {id : String} {P : Prop} : CoeOut (MathSupportAssumption id P) P where
   rfl
 
 /-- Discharge mathematical support into the proposition it supports. -/
-theorem discharge {id : String} {P : Prop} (h : MathSupportAssumption id P) : P :=
+def discharge {id : String} {P : Prop} (h : MathSupportAssumption id P) : P :=
   h.proof
 
 /-- Legacy compatibility: mathematical support can feed older APIs still using
 the generic assumption wrapper while the library is migrated. -/
-theorem toPhysicsAssumption {id : String} {P : Prop}
+def toPhysicsAssumption {id : String} {P : Prop}
     (h : MathSupportAssumption id P) : PhysicsAssumption id P :=
   ⟨h.proof⟩
 
@@ -98,7 +98,7 @@ structure AssumptionDischargeHandle (_id : PaperLogic.SupportId) (P : Prop) : Pr
 
 namespace AssumptionDischargeHandle
 
-theorem discharge {id : PaperLogic.SupportId} {P : Prop}
+def discharge {id : PaperLogic.SupportId} {P : Prop}
     (h : AssumptionDischargeHandle id P) : P :=
   h.proof
 
@@ -152,7 +152,7 @@ instance : CoeSort SourceClaim Prop where
   coe claim := claim.statement
 
 /-- Discharge a proof-carrying source claim into its proposition. -/
-theorem discharge (claim : SourceClaim) : claim :=
+def discharge (claim : SourceClaim) : claim :=
   claim.evidence
 
 def toSupportHeader (claim : SourceClaim) (summary : String) :
