@@ -85,6 +85,8 @@ These recent improvements should not be undone:
 - `FiniteBlockPairedSpectrum` converts positive-energy SUSY pairing blocks
   into a finite paired-spectrum interface, deriving multiplicity equality from
   block bijections instead of accepting it only as a spectrum field.
+  It also proves the finite implication from nonzero index to a nonempty
+  zero-mode sector.
 - `Examples.SUSYQuantumMechanics` now exposes a concrete positive-energy
   pairing block tied to the displayed supercharge and Hamiltonian action; this
   is the finite-model seed for B1, not a substitute for the full

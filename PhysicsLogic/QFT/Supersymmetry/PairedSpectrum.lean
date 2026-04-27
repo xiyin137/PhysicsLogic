@@ -331,6 +331,21 @@ theorem gradedTraceReal_eq_zeroModeIndex_from_blocks {Beta : Type v}
       ((spectrum.toFinitePairedSpectrum).zeroModeIndex : ℝ) :=
   (spectrum.toFinitePairedSpectrum).gradedTraceReal_eq_zeroModeIndex beta
 
+/-- In a finite block-paired spectrum, a nonzero Witten index forces a
+nonempty zero-mode sector.  This is the finite algebraic core behind the
+physics slogan that a nonzero Witten index detects supersymmetric ground
+states; analytic and continuum bridges remain separate hypotheses. -/
+theorem zeroModeIndex_nonzero_implies_zeroMode_present {Beta : Type v}
+    (spectrum : FiniteBlockPairedSpectrum.{u, v} Beta)
+    (h_nonzero : (spectrum.toFinitePairedSpectrum).zeroModeIndex ≠ 0) :
+    0 < spectrum.bosonicZeroModes ∨ 0 < spectrum.fermionicZeroModes := by
+  by_contra hnone
+  push_neg at hnone
+  have hb : spectrum.bosonicZeroModes = 0 := Nat.eq_zero_of_le_zero hnone.1
+  have hf : spectrum.fermionicZeroModes = 0 := Nat.eq_zero_of_le_zero hnone.2
+  apply h_nonzero
+  simp [FinitePairedSpectrum.zeroModeIndex, toFinitePairedSpectrum, hb, hf]
+
 end FiniteBlockPairedSpectrum
 
 end PhysicsLogic.QFT.Supersymmetry

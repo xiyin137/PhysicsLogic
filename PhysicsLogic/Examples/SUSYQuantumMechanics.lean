@@ -810,6 +810,18 @@ theorem pairedSpectrumDerivedWittenIndex_nonzero :
   change (1 : Int) ≠ 0
   norm_num
 
+/-- The concrete nonzero finite index has an actual zero-mode sector in the
+block-derived finite spectrum. -/
+theorem pairedSpectrum_nonzeroIndex_zeroMode_present :
+    0 < pairedSpectrumFiniteBlockPairedSpectrum.bosonicZeroModes ∨
+      0 < pairedSpectrumFiniteBlockPairedSpectrum.fermionicZeroModes := by
+  have h_nonzero : pairedSpectrumFinitePairedSpectrum.zeroModeIndex ≠ 0 := by
+    change (1 : Int) ≠ 0
+    norm_num
+  exact
+    FiniteBlockPairedSpectrum.zeroModeIndex_nonzero_implies_zeroMode_present
+      pairedSpectrumFiniteBlockPairedSpectrum h_nonzero
+
 /-- Capabilities that a SUSY-QM validation example may exercise.  This keeps
 the scope of concrete examples queryable in Lean instead of burying it in a
 free-text note. -/

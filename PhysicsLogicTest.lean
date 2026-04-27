@@ -1333,6 +1333,11 @@ example :
   pairedSpectrumDerivedWittenIndex_nonzero
 
 example :
+    0 < pairedSpectrumFiniteBlockPairedSpectrum.bosonicZeroModes ∨
+      0 < pairedSpectrumFiniteBlockPairedSpectrum.fermionicZeroModes :=
+  pairedSpectrum_nonzeroIndex_zeroMode_present
+
+example :
     SUSYQMValidationCapability.nonzeroOddSupercharge ∈
       pairedSpectrumSUSYQMExampleAudit.validatedCapabilities :=
   pairedSpectrumSUSYQM_validates_nonzero_supercharge
