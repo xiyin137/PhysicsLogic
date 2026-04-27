@@ -346,6 +346,18 @@ check_has_matches "RG phi4 beta theorem derives coefficient" \
 check_has_matches "RG phi4 Gaussian beta-zero theorem exists" \
   'theorem\s+phi4OneLoopBeta_zero\b' \
   PhysicsLogic/Examples/Phi4OneLoopBetaFunction.lean
+check_has_matches "CFT derives free-boson central charge from TT OPE" \
+  'theorem\s+free_boson_central_charge_from_tt_ope\b' \
+  PhysicsLogic/QFT/CFT/TwoDimensional/Examples.lean
+check_has_matches "CFT derives sqrt-two vertex weight" \
+  'theorem\s+vertex_operator_weight_sqrt_two\b' \
+  PhysicsLogic/QFT/CFT/TwoDimensional/Examples.lean
+check_has_matches "CFT proves free-boson T-duality weight invariance" \
+  'theorem\s+momentum_winding_weight_t_duality\b' \
+  PhysicsLogic/QFT/CFT/TwoDimensional/Examples.lean
+check_has_matches "Free 2D boson example consumes CFT theorems" \
+  'theorem\s+centralCharge_from_ttOPE\b' \
+  PhysicsLogic/Examples/Free2DBosonCFT.lean
 paper_benchmark_files=(
   AMPS.lean
   Bell.lean

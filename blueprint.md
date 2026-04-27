@@ -141,6 +141,10 @@ These recent improvements should not be undone:
   three contraction channels and the scalar bubble coefficient, differentiates
   the log counterterm, proves `beta(lambda)=3 lambda^2/(16π^2)`, and checks the
   Gaussian beta-zero condition.
+- `QFT.CFT.TwoDimensional.Examples` now derives free-boson `c=1` from the
+  stress-tensor OPE double-contraction coefficient, proves the `sqrt(2)` vertex
+  has holomorphic weight one, and proves the momentum/winding T-duality weight
+  invariance.  `Examples.Free2DBosonCFT` consumes these CFT-lane theorems.
 - The rest of the FluidMechanics lane now has first-pass coherence theorems:
   kinematic-viscosity recovery, incompressible-continuity density transport,
   potential-flow irrotationality, zero-viscosity Helmholtz vorticity transport,

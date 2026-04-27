@@ -41,6 +41,7 @@ open PhysicsLogic.QFT.Wightman
 open PhysicsLogic.QFT.Supersymmetry
 open PhysicsLogic.QFT.AQFT
 open PhysicsLogic.GeneralRelativity
+open PhysicsLogic.Examples.Free2DBosonCFT
 open PhysicsLogic.Examples.IntegratedOneModeWightman
 open PhysicsLogic.Examples.ClassicalHarmonicOscillator
 open PhysicsLogic.Examples.MaxwellU1
@@ -55,6 +56,7 @@ open PhysicsLogic.ParticlePhysics.StandardModel
 open PhysicsLogic.ClassicalFieldTheory
 open PhysicsLogic.QFT
 open PhysicsLogic.QFT.EFT
+open PhysicsLogic.QFT.CFT.TwoDimensional
 open PhysicsLogic.QFT.PathIntegral
 open PhysicsLogic.StringTheory
 open PhysicsLogic.Examples
@@ -1215,6 +1217,24 @@ example :
 example :
     engineeringDimension4 Phi4CompositeOperator.phiFourth = 4 :=
   phiFourth_marginal_in_four_dimensions
+
+example :
+    freeBosonStressTensorDoubleContractionCoeff = 1 / 2 :=
+  ttOPE_fourthPoleCoefficient
+
+example :
+    centralChargeFromTTOPEFourthPole freeBosonStressTensorDoubleContractionCoeff =
+      free_boson_central_charge :=
+  centralCharge_from_ttOPE
+
+example :
+    vertex_operator_weight (Real.sqrt 2) = 1 :=
+  sqrtTwoVertex_holomorphicWeight_one
+
+example (R : ℝ) (hR : R ≠ 0) (n m : ℤ) :
+    momentum_winding_weight (1 / R) m n =
+      momentum_winding_weight R n m :=
+  tDuality_preserves_weights R hR n m
 
 noncomputable example
     (pairing : PositiveEnergyPairingData twoModeFockGrading) :
