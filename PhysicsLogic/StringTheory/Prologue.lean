@@ -59,18 +59,4 @@ def largeN_ym_weakly_coupled_flux_strings_via_source_claim
     LargeNFluxStringSuppression N splittingAmplitude :=
   h_source.discharge
 
-/-- Section-01 canonical large-`N` flux-string package from separate
-splitting/joining suppression assumptions. -/
-theorem largeN_yang_mills_string_limit
-    (N : ℕ)
-    (splittingAmplitude joiningAmplitude : ComplexAmplitude)
-    (h_split : StringSourceClaim
-      AssumptionId.stringPrologueLargeNYmWeaklyCoupledFluxStrings
-      (LargeNFluxStringSuppression N splittingAmplitude))
-    (h_join : StringSourceClaim
-      AssumptionId.stringPrologueLargeNYmWeaklyCoupledFluxStrings
-      (LargeNFluxStringSuppression N joiningAmplitude)) :
-    LargeNYangMillsStringLimit N splittingAmplitude joiningAmplitude := by
-  exact ⟨h_split.discharge, h_join.discharge⟩
-
 end PhysicsLogic.StringTheory

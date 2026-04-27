@@ -965,6 +965,7 @@ check_has_matches "Background packages require source claims" 'StringSourceClaim
 check_no_matches "Background helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/Backgrounds.lean
 check_has_matches "Prologue packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Prologue.lean
 check_no_matches "Prologue helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/Prologue.lean
+check_no_matches "Prologue has no source-claim theorem package wrapper" 'theorem\s+largeN_yang_mills_string_limit\b' PhysicsLogic/StringTheory/Prologue.lean
 check_has_matches "Closed string field-theory packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/ClosedStringFieldTheory.lean
 check_no_matches "Closed string field-theory helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/ClosedStringFieldTheory.lean
 check_has_matches "Superstring background packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
