@@ -105,8 +105,9 @@ These recent improvements should not be undone:
 - `WittenConstraints.lean` no longer uses the old single-case compactification
   enums; T3 geometry, boundary condition, spin structure, gauge twist,
   finite-volume regulator, and preserved supercharge selection are typed.  It
-  now imports the SUSY harmonic-oscillator cutoff theorem family while still
-  failing the full SU(N) `T^3` reader-reconstruction benchmark.
+  now imports the SUSY harmonic-oscillator cutoff theorem family and the SU(2)
+  quantized-sector carrier theorem family while still failing the full SU(N)
+  `T^3` reader-reconstruction benchmark.
 - `Examples.SU2T3VacuumSector` provides a concrete SU(2) quantized
   vacuum-sector carrier with two sectors and proves both the cardinality and
   the constant projection to the classical trivial flat connection.  This is a
@@ -215,7 +216,8 @@ The initial priority list is:
   analytic bridge fields remain typed gaps.
 - `WittenConstraints.lean`: fails as a paper benchmark until Witten-index
   content is theorem-bearing.  It now has the concrete SUSY harmonic-oscillator
-  cutoff theorem family, but the SU(N) `T^3` computation is still open.
+  cutoff theorem family and the SU(2) quantized-sector carrier theorem family,
+  but the SU(N) `T^3` computation is still open.
 - `AMPS.lean`, `Coleman2D.lean`, `cTheorem.lean`, `VafaWitten.lean`,
   `Kolmogorov.lean`: review and fill gaps with theorem content.
 

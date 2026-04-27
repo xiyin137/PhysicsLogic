@@ -1,4 +1,5 @@
 import PhysicsLogic.Assumptions
+import PhysicsLogic.Examples.SU2T3VacuumSector
 import PhysicsLogic.Examples.SUSYHarmonicOscillator
 import PhysicsLogic.PaperLogic
 import PhysicsLogic.QFT.Supersymmetry
@@ -24,6 +25,7 @@ set_option autoImplicit false
 namespace PhysicsLogic.Papers.WittenConstraints
 
 open PhysicsLogic.PaperLogic
+open PhysicsLogic.Examples.SU2T3VacuumSector
 open PhysicsLogic.Examples.SUSYHarmonicOscillator
 open PhysicsLogic.QFT.Supersymmetry
 open PhysicsLogic.QFT.GaugeTheory
@@ -295,6 +297,24 @@ theorem susyHarmonicOscillator_cutoff_nonzeroIndex_hasZeroEnergyState
       cutoffStateEnergy state = 0 ∧
         (CutoffBosonicSector state ∨ CutoffFermionicSector state) :=
   cutoffBlockSpectrum_nonzeroIndex_zeroEnergyState cutoff
+
+/-- Concrete SU(2) `T^3` quantized-sector paper-client theorem: the finite
+carrier at the honest quantum-sector boundary has cardinality `2`.
+
+This is not the full Witten SU(N) semiclassical derivation.  It records the
+finite SU(2) carrier theorem that the benchmark can import while the dynamics
+realization bridge remains a named gap. -/
+theorem su2T3_quantizedVacuumSector_card_eq_two :
+    QuantizedVacuumSector.CardinalityEquals su2QuantizedVacuumSectorT3 2 :=
+  su2QuantizedVacuumSectorT3_card_eq_two
+
+/-- The SU(2) two-sector carrier is not a claim that the classical flat-moduli
+quotient has two points: both sectors project to the trivial flat connection. -/
+theorem su2T3_quantizedVacuumSector_classical_projection_constant
+    (sector : su2QuantizedVacuumSectorT3.Sector) :
+    su2QuantizedVacuumSectorT3.classicalFlatConnection sector =
+      trivialSU2FlatConnectionT3 :=
+  su2QuantizedVacuumSectorT3_classical_projection_constant sector
 
 /-- The actual spatial three-torus used by the compactification benchmark. -/
 structure T3RegulatorGeometry where
@@ -1091,7 +1111,9 @@ def manifest : PaperFileManifest :=
     theorems :=
       [ `PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoffTrace_tendsto_one,
         `PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoff_uniqueZeroEnergy,
-        `PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoff_nonzeroIndex_hasZeroEnergyState ]
+        `PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoff_nonzeroIndex_hasZeroEnergyState,
+        `PhysicsLogic.Papers.WittenConstraints.su2T3_quantizedVacuumSector_card_eq_two,
+        `PhysicsLogic.Papers.WittenConstraints.su2T3_quantizedVacuumSector_classical_projection_constant ]
     claims_listed_in_coverage := by
       rfl
     declaredUniverseCount_within_maturity := by

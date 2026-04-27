@@ -227,6 +227,15 @@ check_has_matches "Witten benchmark exposes oscillator unique zero-energy theore
 check_has_matches "Witten benchmark exposes oscillator nonzero-index ground-state theorem" \
   'theorem\s+susyHarmonicOscillator_cutoff_nonzeroIndex_hasZeroEnergyState\b' \
   PhysicsLogic/Papers/WittenConstraints.lean
+check_has_matches "Witten benchmark imports concrete SU2 T3 sector example" \
+  'import\s+PhysicsLogic\.Examples\.SU2T3VacuumSector\b' \
+  PhysicsLogic/Papers/WittenConstraints.lean
+check_has_matches "Witten benchmark exposes SU2 T3 sector cardinality theorem" \
+  'theorem\s+su2T3_quantizedVacuumSector_card_eq_two\b' \
+  PhysicsLogic/Papers/WittenConstraints.lean
+check_has_matches "Witten benchmark exposes SU2 T3 classical projection theorem" \
+  'theorem\s+su2T3_quantizedVacuumSector_classical_projection_constant\b' \
+  PhysicsLogic/Papers/WittenConstraints.lean
 check_has_matches "SU2 T3 quantized vacuum-sector example exists" \
   'def\s+su2QuantizedVacuumSectorT3\b' \
   PhysicsLogic/Examples/SU2T3VacuumSector.lean

@@ -1027,6 +1027,18 @@ example :
     PhysicsLogic.Papers.WittenConstraints.manifest]
 
 example :
+    PhysicsLogic.Papers.WittenConstraints.manifest.HasTheorem
+      `PhysicsLogic.Papers.WittenConstraints.su2T3_quantizedVacuumSector_card_eq_two := by
+  simp [PaperFileManifest.HasTheorem,
+    PhysicsLogic.Papers.WittenConstraints.manifest]
+
+example :
+    PhysicsLogic.Papers.WittenConstraints.manifest.HasTheorem
+      `PhysicsLogic.Papers.WittenConstraints.su2T3_quantizedVacuumSector_classical_projection_constant := by
+  simp [PaperFileManifest.HasTheorem,
+    PhysicsLogic.Papers.WittenConstraints.manifest]
+
+example :
     Filter.Tendsto (fun cutoff : ℕ => cutoffSupertrace oscillatorBetaOne cutoff)
       Filter.atTop (nhds (1 : ℝ)) :=
   PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoffTrace_tendsto_one
@@ -1043,6 +1055,17 @@ example (cutoff : ℕ) :
         (CutoffBosonicSector state ∨ CutoffFermionicSector state) :=
   PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoff_nonzeroIndex_hasZeroEnergyState
     cutoff
+
+example :
+    PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.CardinalityEquals
+      su2QuantizedVacuumSectorT3 2 :=
+  PhysicsLogic.Papers.WittenConstraints.su2T3_quantizedVacuumSector_card_eq_two
+
+example (sector : su2QuantizedVacuumSectorT3.Sector) :
+    su2QuantizedVacuumSectorT3.classicalFlatConnection sector =
+      trivialSU2FlatConnectionT3 :=
+  PhysicsLogic.Papers.WittenConstraints.su2T3_quantizedVacuumSector_classical_projection_constant
+    sector
 
 example :
     PhysicsLogic.Papers.WittenConstraints.finitePairedSpectrumFaithfulnessLedger.HasGapCapture
