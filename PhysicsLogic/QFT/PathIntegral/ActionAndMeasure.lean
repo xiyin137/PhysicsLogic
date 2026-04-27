@@ -76,19 +76,10 @@ def twoPointEvenWitness (G : GrassmannAlgebra) :
     GradedActionFunctional G (Fin 2) where
   eval i := if i = 0 then EvenSubalgebra.zero G else EvenSubalgebra.one G
 
-theorem twoPointEvenWitness_eval_zero (G : GrassmannAlgebra) :
-    (twoPointEvenWitness G).eval 0 = EvenSubalgebra.zero G := by
-  simp [twoPointEvenWitness]
-
-theorem twoPointEvenWitness_eval_one (G : GrassmannAlgebra) :
-    (twoPointEvenWitness G).eval 1 = EvenSubalgebra.one G := by
-  simp [twoPointEvenWitness]
-
 theorem twoPointEvenWitness_nonconstant {G : GrassmannAlgebra}
     (h_nontrivial : EvenSubalgebra.zero G ≠ EvenSubalgebra.one G) :
     (twoPointEvenWitness G).eval 0 ≠ (twoPointEvenWitness G).eval 1 := by
-  simpa [twoPointEvenWitness_eval_zero, twoPointEvenWitness_eval_one]
-    using h_nontrivial
+  simpa [twoPointEvenWitness] using h_nontrivial
 
 end GradedActionFunctional
 
@@ -98,19 +89,11 @@ only arbitrary variables supplied by tests. -/
 def twoPointBosonicAction : ActionFunctional (Fin 2) where
   eval i := if i = 0 then (0 : ActionScale) else (1 : ActionScale)
 
-theorem twoPointBosonicAction_eval_zero :
-    twoPointBosonicAction.eval 0 = (0 : ActionScale) := by
-  simp [twoPointBosonicAction]
-
-theorem twoPointBosonicAction_eval_one :
-    twoPointBosonicAction.eval 1 = (1 : ActionScale) := by
-  simp [twoPointBosonicAction]
-
 theorem twoPointBosonicAction_nonconstant :
     twoPointBosonicAction.eval 0 ≠ twoPointBosonicAction.eval 1 := by
   intro h
   have h_value := congrArg Units.Dimful.value h
-  simp [twoPointBosonicAction_eval_zero, twoPointBosonicAction_eval_one] at h_value
+  norm_num [twoPointBosonicAction] at h_value
 
 /-- Audit witness for a fermionic or mixed theory's action boundary.
 

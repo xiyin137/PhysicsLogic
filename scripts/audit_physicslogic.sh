@@ -140,12 +140,12 @@ require "csv"
 
 path = ARGV.fetch(0)
 budgets = {
-  "Theatre" => 42,
+  "Theatre" => 38,
   "Wrapper" => 17,
   "LiteralPhysicsResult" => 4,
 }
 layer_budgets = {
-  "yes" => 63,
+  "yes" => 59,
 }
 
 classification_counts = Hash.new(0)
@@ -515,6 +515,9 @@ check_no_matches "critical trim: no fluid coherence theorem wrappers" \
   PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
 check_no_matches "critical trim: no QFT definition-mode enum theorem wrappers" \
   'theorem\s+(UVCompleteLocalQFT\.mode_eq_uvCompleteLocal|perturbativeDerivativeEFT_ne_nonperturbativeWilsonianEffectiveAction|perturbativeDerivativeEFT_ne_sectorUVCompleteInsideLargerEFT|uvCompleteLocal_ne_perturbativeDerivativeEFT)\b' \
+  PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+check_no_matches "critical trim: no two-point path-integral eval wrapper theorems" \
+  'theorem\s+(twoPointEvenWitness_eval_zero|twoPointEvenWitness_eval_one|twoPointBosonicAction_eval_zero|twoPointBosonicAction_eval_one)\b' \
   PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
 
 paper_benchmark_files=(
