@@ -142,10 +142,10 @@ path = ARGV.fetch(0)
 budgets = {
   "Theatre" => 46,
   "Wrapper" => 17,
-  "LiteralPhysicsResult" => 16,
+  "LiteralPhysicsResult" => 15,
 }
 layer_budgets = {
-  "yes" => 79,
+  "yes" => 78,
 }
 
 classification_counts = Hash.new(0)
@@ -307,6 +307,15 @@ check_has_matches "Witten benchmark exposes SU2 T3 sector cardinality theorem" \
   PhysicsLogic/Papers/WittenConstraints.lean
 check_has_matches "Witten benchmark exposes SU2 T3 classical projection theorem" \
   'theorem\s+su2T3_quantizedVacuumSector_classical_projection_constant\b' \
+  PhysicsLogic/Papers/WittenConstraints.lean
+check_no_matches "Witten benchmark has no singleton string selected supercharge" \
+  'selectedPreservedSupercharge|witten1982\.selected_supercharge|\{ label : String // label = "witten1982\.selected_supercharge" \}' \
+  PhysicsLogic/Papers/WittenConstraints.lean
+check_has_matches "Witten benchmark has finite N=1 supercharge carrier" \
+  'inductive\s+FourDimensionalN1Supercharge\b' \
+  PhysicsLogic/Papers/WittenConstraints.lean
+check_has_matches "Witten benchmark proves T3 preserved supercharge list complete" \
+  'theorem\s+t3PreservedSupercharges_complete\b' \
   PhysicsLogic/Papers/WittenConstraints.lean
 check_has_matches "SU2 T3 quantized vacuum-sector example exists" \
   'def\s+su2QuantizedVacuumSectorT3\b' \

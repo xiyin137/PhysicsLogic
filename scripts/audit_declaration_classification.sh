@@ -142,7 +142,7 @@ def prop_definition?(text)
 end
 
 def type_alias?(text)
-  rhs = body_after_assignment(text).lines.first.to_s.strip
+  rhs = body_after_assignment(text).lines.map(&:strip).find { |line| !line.empty? }.to_s
   return false if rhs.empty?
   return false if rhs =~ /\b(where|fun|match|if|then|else)\b/
   rhs =~ /\A[\w'.ℝℂℚ]+(?:\s*(?:->|→)\s*[\w'.ℝℂℚ]+)*\z/ ||

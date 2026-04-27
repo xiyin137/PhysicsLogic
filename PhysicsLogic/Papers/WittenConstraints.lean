@@ -393,13 +393,35 @@ def periodicT3SpinStructure : T3SpinStructure :=
     periodic_all_cycles := t3SpatialCyclePeriodic_all
     support := boundaryConditionSupport.id }
 
-/-- Selected preserved supercharge in the compactified system.  The subtype
-records that this boundary package is only about the chosen preserved charge. -/
-abbrev WittenPreservedSupercharge : Type :=
-  { label : String // label = "witten1982.selected_supercharge" }
+/-- Candidate `N = 1`, four-dimensional supercharges before imposing the
+spatial `T^3` spin structure.  The two undotted Weyl components and the two
+conjugate dotted components give the four real supercharges of the source
+theory. -/
+inductive FourDimensionalN1Supercharge where
+  | q (alpha : Fin 2)
+  | qBar (dotAlpha : Fin 2)
+  deriving DecidableEq
 
-def selectedPreservedSupercharge : WittenPreservedSupercharge :=
-  ⟨"witten1982.selected_supercharge", rfl⟩
+/-- Supercharges preserved by the periodic spatial spin structure used in the
+Witten index compactification. -/
+abbrev WittenPreservedSupercharge : Type := FourDimensionalN1Supercharge
+
+/-- Periodic boundary conditions on every spatial `T^3` cycle preserve all
+constant `N = 1` supercharges. -/
+def t3PreservedSupercharges : List WittenPreservedSupercharge :=
+  [ FourDimensionalN1Supercharge.q 0,
+    FourDimensionalN1Supercharge.q 1,
+    FourDimensionalN1Supercharge.qBar 0,
+    FourDimensionalN1Supercharge.qBar 1 ]
+
+theorem t3PreservedSupercharges_complete
+    (supercharge : WittenPreservedSupercharge) :
+    supercharge ∈ t3PreservedSupercharges := by
+  cases supercharge with
+  | q alpha =>
+      fin_cases alpha <;> simp [t3PreservedSupercharges]
+  | qBar dotAlpha =>
+      fin_cases dotAlpha <;> simp [t3PreservedSupercharges]
 
 /-- Flat gauge twist on the spatial three-torus, represented by commuting
 holonomies rather than by a label. -/
@@ -561,17 +583,14 @@ def boundaryCondition (input : SYMSourceTheoryInput.{u, v}) :
       spinStructure := periodicT3SpinStructure
       gaugeTwist := trivialT3FlatGaugeTwist input.Carrier
       boundaryActionOnSupercharge := fun _ supercharge => supercharge
-      preservedSupercharges := [selectedPreservedSupercharge]
-      preservesSomeSupercharge := by simp
+      preservedSupercharges := t3PreservedSupercharges
+      preservesSomeSupercharge := by simp [t3PreservedSupercharges]
       preservedSupercharges_sound := by
         intro supercharge _hmem
         rfl
       preservedSupercharges_complete := by
         intro supercharge _hpreserved
-        have hq : supercharge = selectedPreservedSupercharge :=
-          Subtype.ext supercharge.property
-        rw [hq]
-        simp
+        exact t3PreservedSupercharges_complete supercharge
       preservationSupport := boundaryConditionSupport.id
       caveats :=
         [ "Exact source location and global-form data need manual review." ] }
