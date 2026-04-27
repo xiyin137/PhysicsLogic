@@ -52,7 +52,7 @@ rather than more metadata.
 | 4 | QFT UV-completion framework typing | Closed in Lean | Use in canonical examples |
 | 5 | QFT theorem assumptions should use `MathSupportAssumption` | Closed for named sites | Keep scan gate |
 | 6 | Schwarzschild from explicit metric | Open | Stage 2 milestone |
-| 7 | Free Klein-Gordon/Wightman canonical instance | Open | Stage 3 milestone |
+| 7 | Free Klein-Gordon/Wightman canonical instance | Open, with scalar pre-step | Stage 3 milestone; affine massless KG substrate now landed, full nonzero Wightman/KG remains open |
 | 8 | Infinite-dimensional SUSY oscillator | Open | Stage 4 milestone |
 | 9 | U(1) Maxwell canonical instance | Open | Stage 4 milestone |
 | 10 | `FormalizationStack` consumers beyond Bell | Partial | Deepen WittenConstraints and Weinberg-Witten stacks |
@@ -190,6 +190,9 @@ Target duration: 2-3 weeks.
 
 Deliverables:
 
+- Use the new affine scalar substrate as the first theorem-bearing classical
+  KG stepping stone: affine scalar fields compute `□φ = 0`, and the concrete
+  `1 + 2t` example proves its massless KG residual is zero.
 - Add `PhysicsLogic/Examples/KleinGordonFreeField.lean`.
 - Define a nonzero smeared two-point Wightman distribution.
 - Add Wick-style higher-point data where feasible.

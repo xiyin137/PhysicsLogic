@@ -47,6 +47,7 @@ open PhysicsLogic.Examples.Free2DBosonCFT
 open PhysicsLogic.Examples.IntegratedOneModeWightman
 open PhysicsLogic.Examples.ClassicalHarmonicOscillator
 open PhysicsLogic.Examples.MaxwellU1
+open PhysicsLogic.Examples.MasslessAffineScalar
 open PhysicsLogic.Examples.PoiseuilleFlow
 open PhysicsLogic.Examples.SU2T3VacuumSector
 open PhysicsLogic.Examples.WightmanZero
@@ -1293,6 +1294,23 @@ example (E : ℝ) :
     (affineMaxwellFrameworkView E).validity (constantElectricXTheory E) :=
   PhysicsLogic.Philosophy.IsFrameworkInstance.validity_holds
     (constantElectricXIsFrameworkInstance E)
+
+example :
+    AffineScalarField.toScalarField timeLinearScalar (fun _ => 0) = 1 := by
+  simp [AffineScalarField.toScalarField, timeLinearScalar]
+
+example :
+    AffineScalarField.coordinateDerivative timeLinearScalar 0 = 2 := by
+  simp [AffineScalarField.coordinateDerivative, timeLinearScalar]
+
+example (i : Fin 3) :
+    AffineScalarField.coordinateDerivative timeLinearScalar i.succ = 0 := by
+  simp [AffineScalarField.coordinateDerivative, timeLinearScalar, Fin.succ_ne_zero]
+
+example (x : PhysicsLogic.SpaceTime.SpaceTimePoint) :
+    AffineScalarField.typedKleinGordonResidual
+      timeLinearScalar (0 : TypedMassScale) x = 0 :=
+  timeLinearScalar_masslessKleinGordonResidual x
 
 example (M : ℝ) :
     ∃ r : ℝ, 0 < r ∧ masslessFreeBosonLogFluctuation r > M :=

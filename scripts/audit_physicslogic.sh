@@ -419,6 +419,18 @@ check_has_matches "Classical oscillator derives exact Hamilton equations" \
 check_has_matches "Classical oscillator derives conserved energy value" \
   'theorem\s+sinusoidalSolution_energy_eq_amplitude\b' \
   PhysicsLogic/Examples/ClassicalHarmonicOscillator.lean
+check_has_matches "Classical scalar lane has affine scalar substrate" \
+  'structure\s+AffineScalarField\b' \
+  PhysicsLogic/ClassicalFieldTheory/Scalar.lean
+check_has_matches "Affine scalar substrate derives massless KG residual" \
+  'theorem\s+massless_typedKleinGordon\b' \
+  PhysicsLogic/ClassicalFieldTheory/Scalar.lean
+check_has_matches "Massless affine scalar example exists" \
+  'def\s+timeLinearScalar\b' \
+  PhysicsLogic/Examples/MasslessAffineScalar.lean
+check_has_matches "Massless affine scalar example computes KG residual" \
+  'theorem\s+timeLinearScalar_masslessKleinGordonResidual\b' \
+  PhysicsLogic/Examples/MasslessAffineScalar.lean
 check_has_matches "FluidMechanics derives K41 second-order dimensional exponents" \
   'theorem\s+k41_secondOrderStructureDimension_forces_two_thirds\b' \
   PhysicsLogic/FluidMechanics/Basic.lean

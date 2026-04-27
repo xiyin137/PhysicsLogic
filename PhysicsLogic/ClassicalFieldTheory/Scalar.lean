@@ -7,6 +7,68 @@ namespace PhysicsLogic.ClassicalFieldTheory
 
 open SpaceTime
 
+/-- Affine scalar field `φ(x) = a + b_μ x^μ`.
+
+This finite coordinate model is intentionally modest but concrete: its second
+coordinate derivatives vanish by computation, so every affine scalar solves the
+massless Klein-Gordon equation in the flat d'Alembertian model below. -/
+structure AffineScalarField where
+  constant : ℝ
+  linear : Fin 4 -> ℝ
+
+namespace AffineScalarField
+
+/-- Evaluate an affine scalar field as an ordinary spacetime-indexed scalar. -/
+noncomputable def toScalarField (phi : AffineScalarField) : ScalarField :=
+  fun x => phi.constant + ∑ μ : Fin 4, phi.linear μ * x μ
+
+/-- Coordinate derivative of an affine scalar field. -/
+def coordinateDerivative (phi : AffineScalarField) (μ : Fin 4) : ℝ :=
+  phi.linear μ
+
+/-- Second coordinate derivative of an affine scalar field. -/
+def secondCoordinateDerivative (_phi : AffineScalarField)
+    (_μ _ν : Fin 4) : ℝ :=
+  0
+
+/-- Flat d'Alembertian of an affine scalar field. -/
+def dalembertian (phi : AffineScalarField) : ScalarField :=
+  fun _ => - secondCoordinateDerivative phi 0 0 +
+    ∑ i : Fin 3, secondCoordinateDerivative phi i.succ i.succ
+
+theorem dalembertian_eq_zero (phi : AffineScalarField) (x : SpaceTimePoint) :
+    dalembertian phi x = 0 := by
+  calc
+    dalembertian phi x =
+        - secondCoordinateDerivative phi 0 0 +
+          ∑ i : Fin 3, secondCoordinateDerivative phi i.succ i.succ := rfl
+    _ = -0 + ∑ _i : Fin 3, 0 := by
+      rfl
+    _ = 0 := by
+      simp
+
+/-- Typed Klein-Gordon residual `(□ + m^2)φ` for affine scalar fields. -/
+noncomputable def typedKleinGordonResidual
+    (phi : AffineScalarField) (mass : TypedMassScale) : ScalarField :=
+  fun x => dalembertian phi x + mass.value ^ (2 : ℕ) * toScalarField phi x
+
+/-- Every affine scalar field solves the massless flat Klein-Gordon equation. -/
+theorem massless_typedKleinGordon
+    (phi : AffineScalarField) :
+    ∀ x, typedKleinGordonResidual phi (0 : TypedMassScale) x = 0 := by
+  intro x
+  calc
+    typedKleinGordonResidual phi (0 : TypedMassScale) x =
+        dalembertian phi x +
+          (0 : TypedMassScale).value ^ (2 : ℕ) * toScalarField phi x := rfl
+    _ = 0 + 0 ^ (2 : ℕ) * toScalarField phi x := by
+      rw [dalembertian_eq_zero phi x]
+      rfl
+    _ = 0 := by
+      ring
+
+end AffineScalarField
+
 /-- Structure for scalar field theory -/
 structure ScalarFieldTheory (sfo : ScalarFieldOperators) (actTheory : ActionTheory ℝ)
     (eom : EquationsOfMotion ℝ actTheory) where

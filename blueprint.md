@@ -154,6 +154,12 @@ These recent improvements should not be undone:
   satisfies Hamilton's equations for `k=mω^2`, derives local energy
   conservation from those equations, and simplifies the exact energy to
   `(mω^2/2)(A^2+B^2)`.
+- `ClassicalFieldTheory.Scalar` now has a finite affine scalar-field substrate
+  with computed second derivatives, flat d'Alembertian, and typed massless
+  Klein-Gordon residual.  `Examples.MasslessAffineScalar` evaluates
+  `φ(t,x,y,z)=1+2t`, computes its derivatives at the coordinate level, and
+  proves its massless KG residual vanishes.  This is a classical pre-step, not
+  the full free Klein-Gordon/Wightman canonical instance.
 - `QuantumInformation.Channels` now has concrete Pauli `X` and `Z` operators
   on the actual `Qubit` Hilbert carrier, proves their linearity, basis action,
   involution laws, and the `XZ = -ZX` anticommutation relation.  This begins

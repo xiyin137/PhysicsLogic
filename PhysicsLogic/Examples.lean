@@ -9,6 +9,7 @@ import PhysicsLogic.Examples.SUSYHarmonicOscillator
 import PhysicsLogic.Examples.SUSYQuantumMechanics
 import PhysicsLogic.Examples.IntegratedOneModeWightman
 import PhysicsLogic.Examples.KolmogorovScaling
+import PhysicsLogic.Examples.MasslessAffineScalar
 import PhysicsLogic.Examples.WightmanZero
 
 /-!
