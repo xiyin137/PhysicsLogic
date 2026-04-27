@@ -552,6 +552,21 @@ check_has_matches "BV exact implies closed is derived from square-zero different
 check_no_matches "BV nilpotency layer has no support-token nilpotency wrappers" \
   'bv_differential_nilpotent_via_assumption|bvDifferentialN_zero_via_assumption|MathSupportAssumption\s+AssumptionId\.(bvDifferentialNilpotent|bvDifferentialNZero)' \
   PhysicsLogic/QFT/BV/BatalinVilkovisky.lean
+check_has_matches "BV gauge fixing uses explicit homotopy frontier" \
+  'structure\s+BVGaugeFixingHomotopy\b' \
+  PhysicsLogic/QFT/BV/BatalinVilkovisky.lean
+check_has_matches "BV names Stokes gauge-independence as an open derivation frontier" \
+  'def\s+BVStokesGaugeIndependenceFrontier\b' \
+  PhysicsLogic/QFT/BV/BatalinVilkovisky.lean
+check_has_matches "BV derives FP regularity from constant nonzero Jacobian data" \
+  'theorem\s+constantFaddeevPopovGaugeSlice_regular\b' \
+  PhysicsLogic/QFT/BV/BatalinVilkovisky.lean
+check_has_matches "BV derives quotient normalization inverse" \
+  'theorem\s+GaugeOrbitQuotientPathIntegral\.quotientNormalizationFactor_eq_inv\b' \
+  PhysicsLogic/QFT/BV/BatalinVilkovisky.lean
+check_no_matches "BV Appendix-C has no support-token assumption discharges" \
+  '_via_assumption|PhysicsAssumption|AssumptionId\.(bvGaugeIndependence|bvFaddeevPopovGaugeSliceRegular|bvMasterEquationClosureHierarchy|bvGaugeFixingFermionRecoversBrst|bvWilsonianMasterEquationPreserved)|theorem\s+(bv_master_equation_expansion|bv_gauge_fixing_from_fermion|bv_wilsonian_master_preservation)\b' \
+  PhysicsLogic/QFT/BV/BatalinVilkovisky.lean
 check_has_matches "ClassicalFieldTheory defines affine Maxwell potentials" \
   'structure\s+AffineEMPotential\b' \
   PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean

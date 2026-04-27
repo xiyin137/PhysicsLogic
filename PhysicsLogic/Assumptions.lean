@@ -1478,15 +1478,15 @@ def assumptionRegistry : List AssumptionEntry :=
   , ⟨AssumptionId.bvDifferentialNZero,
       "Historical support id: higher BV differential iterates now vanish by theorem from an explicit square-zero differential predicate."⟩
   , ⟨AssumptionId.bvGaugeIndependence,
-      "Gauge-fixing independence in BV via BV-exact variation is assumed in this abstraction layer."⟩
+      "Retired support id: BV gauge-fixing independence is now represented by explicit BVGaugeFixingHomotopy data and the BVStokesGaugeIndependenceFrontier obligation, not by assumption discharge."⟩
   , ⟨AssumptionId.bvFaddeevPopovGaugeSliceRegular,
-      "Regularity/non-degeneracy of the Faddeev-Popov gauge slice is assumed in this abstraction layer."⟩
+      "Retired support id: Faddeev-Popov gauge-slice regularity is now carried by RegularFaddeevPopovGaugeSliceData or derived from constant nonzero Jacobian data."⟩
   , ⟨AssumptionId.bvMasterEquationClosureHierarchy,
-      "Gauge-invariance, closure, and Jacobi-type hierarchy constraints from BV master-equation expansion are assumed in this abstraction layer."⟩
+      "Retired support id: BV master-equation expansion hierarchy data is explicit; deriving it from an action expansion remains a concrete BV calculation obligation."⟩
   , ⟨AssumptionId.bvGaugeFixingFermionRecoversBrst,
-      "Recovery of a BRST gauge-fixed action from BV gauge-fixing-fermion data is assumed in this abstraction layer."⟩
+      "Retired support id: BRST recovery from a BV gauge-fixing fermion is now an explicit pointwise comparison datum, not a global assumption discharge."⟩
   , ⟨AssumptionId.bvWilsonianMasterEquationPreserved,
-      "Preservation of the BV quantum master equation along Wilsonian coarse-graining is assumed in this abstraction layer."⟩
+      "Retired support id: Wilsonian preservation of BV master consistency is now carried by explicit WilsonianBVCoarseGraining data until derived for concrete flows."⟩
   , ⟨AssumptionId.tqftZ3ModularAxioms,
       "Coherence and modularity proof obligations for the explicit Z3 modular-category instance are assumed in this abstraction layer."⟩
   , ⟨AssumptionId.tqftSu24FusionAxioms,

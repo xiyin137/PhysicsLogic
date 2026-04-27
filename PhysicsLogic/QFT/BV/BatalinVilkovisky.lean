@@ -1,8 +1,8 @@
 import PhysicsLogic.QFT.BV.BRST
 import PhysicsLogic.QFT.PathIntegral.ActionAndMeasure
-import PhysicsLogic.Assumptions
 import PhysicsLogic.Units
 import Mathlib.Data.Complex.Basic
+import Mathlib.Tactic
 
 namespace PhysicsLogic.QFT.BV
 
@@ -514,16 +514,39 @@ noncomputable def gaugeFixedComplexBVAction (S : ComplexBVAction) (_L : Lagrangi
     The path integral Z = ∫_{L_Ψ} exp(iS/ℏ) is independent of Ψ.
 
     The difference of gauge-fixed actions is BV-exact. -/
-def bv_gauge_independence_via_assumption (S : BVAction) (ab : Antibracket)
-    (_h : ClassicalMasterEquation ab S) (L₁ L₂ : LagrangianFromGF)
-    (h_phys : PhysicsAssumption AssumptionId.bvGaugeIndependence
-      (∃ F : BVFunctional,
-        (fun s => gaugeFixedBVAction S L₂ s - gaugeFixedBVAction S L₁ s) =
-        (bvDifferential ab S F).functional)) :
-  ∃ F : BVFunctional,
-    (fun s => gaugeFixedBVAction S L₂ s - gaugeFixedBVAction S L₁ s) =
-    (bvDifferential ab S F).functional := by
-  exact h_phys.proof
+noncomputable def GaugeFixedBVDifference (S : BVAction) (L₁ L₂ : LagrangianFromGF) : BVFunctional where
+  functional := fun s => gaugeFixedBVAction S L₂ s - gaugeFixedBVAction S L₁ s
+  ghost_number := ⟨0⟩
+  parity := GrassmannParity.even
+
+/-- The precise BV-exactness claim needed for gauge-fixing independence. -/
+def GaugeFixedBVDifferenceExact
+    (S : BVAction) (ab : Antibracket) (L₁ L₂ : LagrangianFromGF) : Prop :=
+  ∃ F : BVFunctional, bvDifferential ab S F = GaugeFixedBVDifference S L₁ L₂
+
+/-- Explicit homotopy data witnessing that two BV gauge choices differ by a
+BV-exact term.  This replaces the old support-token export: a file may claim
+gauge independence only after providing the generator and the equality it
+satisfies. -/
+structure BVGaugeFixingHomotopy
+    (S : BVAction) (ab : Antibracket) (L₁ L₂ : LagrangianFromGF) where
+  generator : BVFunctional
+  difference_eq_differential :
+    bvDifferential ab S generator = GaugeFixedBVDifference S L₁ L₂
+
+/-- Convert explicit homotopy data into the corresponding exactness claim. -/
+def BVGaugeFixingHomotopy.toExact
+    {S : BVAction} {ab : Antibracket} {L₁ L₂ : LagrangianFromGF}
+    (h : BVGaugeFixingHomotopy S ab L₁ L₂) :
+    GaugeFixedBVDifferenceExact S ab L₁ L₂ :=
+  ⟨h.generator, h.difference_eq_differential⟩
+
+/-- Honest frontier for the BV Stokes argument: deriving the homotopy for all
+Lagrangian gauge choices from the CME is still mathematical work, not a
+repository-level assumption discharge. -/
+def BVStokesGaugeIndependenceFrontier (S : BVAction) (ab : Antibracket) : Prop :=
+  ClassicalMasterEquation ab S →
+    ∀ L₁ L₂ : LagrangianFromGF, GaugeFixedBVDifferenceExact S ab L₁ L₂
 
 /- ============= APPENDIX-C QUANTIZATION INTERFACES ============= -/
 
@@ -536,25 +559,46 @@ structure FaddeevPopovGaugeSliceData (F : Type*) where
 def FaddeevPopovGaugeSliceRegular {F : Type*} (data : FaddeevPopovGaugeSliceData F) : Prop :=
   ∀ φ : F, data.gaugeSlice φ → data.fpJacobian φ ≠ 0
 
-/-- Assumption-discharge definition for regularity of the Faddeev-Popov gauge slice. -/
-def faddeev_popov_gauge_slice_regular_via_assumption {F : Type*}
-    (data : FaddeevPopovGaugeSliceData F)
-    (h_phys : PhysicsAssumption
-      AssumptionId.bvFaddeevPopovGaugeSliceRegular
-      (FaddeevPopovGaugeSliceRegular data)) :
-    FaddeevPopovGaugeSliceRegular data := by
-  exact h_phys.proof
+/-- Faddeev-Popov data whose non-degeneracy has already been proved. -/
+structure RegularFaddeevPopovGaugeSliceData (F : Type*) where
+  toGaugeSliceData : FaddeevPopovGaugeSliceData F
+  regular : FaddeevPopovGaugeSliceRegular toGaugeSliceData
+
+/-- A common concrete FP situation: the Jacobian is a fixed nonzero determinant
+along the chosen slice. -/
+structure ConstantFaddeevPopovGaugeSliceData (F : Type*) where
+  toGaugeSliceData : FaddeevPopovGaugeSliceData F
+  constantJacobian : ℝ
+  constantJacobian_ne_zero : constantJacobian ≠ 0
+  fpJacobian_eq : ∀ φ : F, toGaugeSliceData.fpJacobian φ = constantJacobian
+
+/-- A constant nonzero FP Jacobian gives a regular gauge slice. -/
+theorem constantFaddeevPopovGaugeSlice_regular {F : Type*}
+    (data : ConstantFaddeevPopovGaugeSliceData F) :
+    FaddeevPopovGaugeSliceRegular data.toGaugeSliceData := by
+  intro φ _h_slice
+  rw [data.fpJacobian_eq φ]
+  exact data.constantJacobian_ne_zero
+
+/-- Promote constant-Jacobian data to regular FP gauge-slice data. -/
+def ConstantFaddeevPopovGaugeSliceData.toRegular {F : Type*}
+    (data : ConstantFaddeevPopovGaugeSliceData F) :
+    RegularFaddeevPopovGaugeSliceData F where
+  toGaugeSliceData := data.toGaugeSliceData
+  regular := constantFaddeevPopovGaugeSlice_regular data
 
 /-- Gauge-orbit quotient path-integral interface:
 gauge-slice data plus explicit `vol(G)` normalization and Haar-measure
 bookkeeping. -/
 structure GaugeOrbitQuotientPathIntegral (F : Type*) where
-  gaugeSliceData : FaddeevPopovGaugeSliceData F
+  regularGaugeSliceData : RegularFaddeevPopovGaugeSliceData F
   /-- Gauge transformations acting on field configurations. -/
   GaugeTransformation : Type
   /-- Gauge action on field configurations. -/
   gaugeAction : GaugeTransformation → F → F
   gaugeGroupVolume : ℝ
+  /-- The gauge-group volume is positive, so division by it is meaningful. -/
+  gaugeGroupVolume_pos : 0 < gaugeGroupVolume
   /-- Total Haar measure assigned to the gauge group. -/
   haarMeasureTotal : ℝ
   /-- Normalization factor used when dividing by the gauge orbit volume. -/
@@ -565,27 +609,51 @@ structure GaugeOrbitQuotientPathIntegral (F : Type*) where
   quotientNormalizationFactor_removes_volume :
     gaugeGroupVolume * quotientNormalizationFactor = 1
 
+/-- The underlying FP gauge-slice data of a regular quotient package. -/
+def GaugeOrbitQuotientPathIntegral.gaugeSliceData {F : Type*}
+    (data : GaugeOrbitQuotientPathIntegral F) : FaddeevPopovGaugeSliceData F :=
+  data.regularGaugeSliceData.toGaugeSliceData
+
 /-- Consistency package for gauge-orbit quotient path-integral data. -/
 def GaugeOrbitQuotientPathIntegralPackage {F : Type*}
     (data : GaugeOrbitQuotientPathIntegral F) : Prop :=
-  data.gaugeGroupVolume > 0 ∧
+  0 < data.gaugeGroupVolume ∧
   data.haarMeasureTotal = data.gaugeGroupVolume ∧
   data.gaugeGroupVolume * data.quotientNormalizationFactor = 1 ∧
   FaddeevPopovGaugeSliceRegular data.gaugeSliceData
 
-/-- Build gauge-orbit quotient path-integral consistency from regular
-Faddeev-Popov gauge-slice assumptions plus normalization tags. -/
-theorem gauge_orbit_quotient_path_integral_package {F : Type*}
-    (data : GaugeOrbitQuotientPathIntegral F)
-    (h_phys : PhysicsAssumption
-      AssumptionId.bvFaddeevPopovGaugeSliceRegular
-      (FaddeevPopovGaugeSliceRegular data.gaugeSliceData))
-    (h_vol : data.gaugeGroupVolume > 0)
-    (h_haar : data.haarMeasureTotal = data.gaugeGroupVolume)
-    (h_norm : data.gaugeGroupVolume * data.quotientNormalizationFactor = 1) :
-    GaugeOrbitQuotientPathIntegralPackage data := by
-  exact ⟨h_vol, h_haar, h_norm,
-    faddeev_popov_gauge_slice_regular_via_assumption data.gaugeSliceData h_phys⟩
+/-- The quotient package follows from the regular data carried by the
+interface itself; no external assumption token is accepted here. -/
+def GaugeOrbitQuotientPathIntegral.package {F : Type*}
+    (data : GaugeOrbitQuotientPathIntegral F) :
+    GaugeOrbitQuotientPathIntegralPackage data :=
+  ⟨data.gaugeGroupVolume_pos, data.haarMeasureTotal_eq_groupVolume,
+    data.quotientNormalizationFactor_removes_volume,
+    data.regularGaugeSliceData.regular⟩
+
+/-- The orbit-volume normalization factor is the inverse group volume. -/
+theorem GaugeOrbitQuotientPathIntegral.quotientNormalizationFactor_eq_inv {F : Type*}
+    (data : GaugeOrbitQuotientPathIntegral F) :
+    data.quotientNormalizationFactor = data.gaugeGroupVolume⁻¹ := by
+  have hvol_ne : data.gaugeGroupVolume ≠ 0 := ne_of_gt data.gaugeGroupVolume_pos
+  calc
+    data.quotientNormalizationFactor
+        = 1 * data.quotientNormalizationFactor := by simp
+    _ = (data.gaugeGroupVolume⁻¹ * data.gaugeGroupVolume) *
+          data.quotientNormalizationFactor := by
+          rw [inv_mul_cancel₀ hvol_ne]
+    _ = data.gaugeGroupVolume⁻¹ *
+          (data.gaugeGroupVolume * data.quotientNormalizationFactor) := by ring
+    _ = data.gaugeGroupVolume⁻¹ := by
+          rw [data.quotientNormalizationFactor_removes_volume]
+          ring
+
+/-- Positive gauge volume gives a positive quotient normalization. -/
+theorem GaugeOrbitQuotientPathIntegral.quotientNormalizationFactor_pos {F : Type*}
+    (data : GaugeOrbitQuotientPathIntegral F) :
+    0 < data.quotientNormalizationFactor := by
+  rw [GaugeOrbitQuotientPathIntegral.quotientNormalizationFactor_eq_inv data]
+  exact inv_pos.mpr data.gaugeGroupVolume_pos
 
 /-- Closure hierarchy interface from BV master-equation expansion. -/
 def MasterEquationClosureHierarchy
@@ -597,25 +665,14 @@ abbrev BVMasterEquationExpansion
     (gaugeInvariance closureOnShell generalizedJacobiOnShell : Prop) : Prop :=
   MasterEquationClosureHierarchy gaugeInvariance closureOnShell generalizedJacobiOnShell
 
-/-- Assumption-discharge definition for closure hierarchy from BV-master-equation expansion. -/
-def bv_master_equation_closure_hierarchy_via_assumption
-    (gaugeInvariance closureOnShell generalizedJacobiOnShell : Prop)
-    (h_phys : PhysicsAssumption
-      AssumptionId.bvMasterEquationClosureHierarchy
-      (MasterEquationClosureHierarchy gaugeInvariance closureOnShell generalizedJacobiOnShell)) :
-    MasterEquationClosureHierarchy gaugeInvariance closureOnShell generalizedJacobiOnShell := by
-  exact h_phys.proof
-
-/-- Assumption-discharge definition for BV master-equation expansion hierarchy in Appendix-C naming. -/
-theorem bv_master_equation_expansion
-    (gaugeInvariance closureOnShell generalizedJacobiOnShell : Prop)
-    (h_phys : PhysicsAssumption
-      AssumptionId.bvMasterEquationClosureHierarchy
-      (BVMasterEquationExpansion gaugeInvariance closureOnShell generalizedJacobiOnShell)) :
-    BVMasterEquationExpansion gaugeInvariance closureOnShell generalizedJacobiOnShell := by
-  simpa [BVMasterEquationExpansion] using
-    bv_master_equation_closure_hierarchy_via_assumption
-      gaugeInvariance closureOnShell generalizedJacobiOnShell h_phys
+/-- Explicit BV master-equation expansion data.  The three hierarchy pieces
+are parameters, not anonymous record fields, until a concrete BV action and an
+actual expansion calculation derive them. -/
+structure BVMasterEquationExpansionData
+    (gaugeInvarianceClaim closureOnShellClaim generalizedJacobiOnShellClaim : Prop) where
+  hierarchy :
+    BVMasterEquationExpansion
+      gaugeInvarianceClaim closureOnShellClaim generalizedJacobiOnShellClaim
 
 /-- BRST recovery interface from BV gauge-fixing-fermion data. -/
 def BVGaugeFixingRecoversBRST
@@ -627,24 +684,20 @@ abbrev BVGaugeFixingFromFermion
     (fromBV fromBRST : ExtendedFieldConfiguration → ActionScale) : Prop :=
   BVGaugeFixingRecoversBRST fromBV fromBRST
 
-/-- Assumption-discharge definition for recovery of BRST gauge-fixed action from BV gauge-fixing data. -/
-def bv_gauge_fixing_fermion_recovers_brst_via_assumption
-    (fromBV fromBRST : ExtendedFieldConfiguration → ActionScale)
-    (h_phys : PhysicsAssumption
-      AssumptionId.bvGaugeFixingFermionRecoversBrst
-      (BVGaugeFixingRecoversBRST fromBV fromBRST)) :
-    BVGaugeFixingRecoversBRST fromBV fromBRST := by
-  exact h_phys.proof
+/-- Explicit comparison between a BV-restricted action and a BRST
+gauge-fixed action. -/
+structure BVGaugeFixingFromFermionData where
+  fromBV : ExtendedFieldConfiguration → ActionScale
+  fromBRST : ExtendedFieldConfiguration → ActionScale
+  recovers : BVGaugeFixingFromFermion fromBV fromBRST
 
-/-- Assumption-discharge definition for BV gauge-fixing-from-fermion package in Appendix-C naming. -/
-theorem bv_gauge_fixing_from_fermion
+/-- Pointwise equality of the two action scales gives the BRST-recovery
+predicate. -/
+def bvGaugeFixingFromFermion_of_pointwise_eq
     (fromBV fromBRST : ExtendedFieldConfiguration → ActionScale)
-    (h_phys : PhysicsAssumption
-      AssumptionId.bvGaugeFixingFermionRecoversBrst
-      (BVGaugeFixingFromFermion fromBV fromBRST)) :
-    BVGaugeFixingFromFermion fromBV fromBRST := by
-  simpa [BVGaugeFixingFromFermion] using
-    bv_gauge_fixing_fermion_recovers_brst_via_assumption fromBV fromBRST h_phys
+    (h : ∀ s : ExtendedFieldConfiguration, fromBRST s = fromBV s) :
+    BVGaugeFixingFromFermion fromBV fromBRST :=
+  h
 
 /-- Wilsonian coarse-graining preserves the chosen BV master-consistency predicate. -/
 def WilsonianMasterEquationPreserved
@@ -658,26 +711,13 @@ abbrev WilsonianBVMasterPreservation
     (Suv Sir : BVAction) : Prop :=
   WilsonianMasterEquationPreserved masterConsistent Suv Sir
 
-/-- Assumption-discharge definition for preservation of BV quantum-master equation under Wilsonian flow. -/
-def bv_wilsonian_master_equation_preserved_via_assumption
-    (masterConsistent : BVAction → Prop)
-    (Suv Sir : BVAction)
-    (h_phys : PhysicsAssumption
-      AssumptionId.bvWilsonianMasterEquationPreserved
-      (WilsonianMasterEquationPreserved masterConsistent Suv Sir)) :
-    WilsonianMasterEquationPreserved masterConsistent Suv Sir := by
-  exact h_phys.proof
-
-/-- Assumption-discharge definition for Wilsonian BV-master preservation in Appendix-C naming. -/
-theorem bv_wilsonian_master_preservation
-    (masterConsistent : BVAction → Prop)
-    (Suv Sir : BVAction)
-    (h_phys : PhysicsAssumption
-      AssumptionId.bvWilsonianMasterEquationPreserved
-      (WilsonianBVMasterPreservation masterConsistent Suv Sir)) :
-    WilsonianBVMasterPreservation masterConsistent Suv Sir := by
-  simpa [WilsonianBVMasterPreservation] using
-    bv_wilsonian_master_equation_preserved_via_assumption masterConsistent Suv Sir h_phys
+/-- Wilsonian BV flow data with preservation carried as an explicit map
+property rather than as a global assumption token. -/
+structure WilsonianBVCoarseGraining (masterConsistent : BVAction → Prop) where
+  uvAction : BVAction
+  irAction : BVAction
+  preserves_master :
+    WilsonianBVMasterPreservation masterConsistent uvAction irAction
 
 /- ============= BV LAPLACIAN AND QUANTUM MASTER EQUATION ============= -/
 

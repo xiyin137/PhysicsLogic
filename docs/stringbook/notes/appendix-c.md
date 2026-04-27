@@ -24,17 +24,27 @@
   `GaugeOrbitQuotientPathIntegral`, `FaddeevPopovGaugeSliceData`,
   `BVMasterEquationExpansion`, `BVGaugeFixingFromFermion`,
   `WilsonianBVMasterPreservation`.
-- Physics-interface hardening pass in
-  `PhysicsLogic/QFT/BV/BatalinVilkovisky.lean`:
-  replaced the gauge-orbit Haar-normalization checklist flag with a claim-typed
-  field (`BVQuantizationClaim := Prop`) and removed the `= true` placeholder
-  from `GaugeOrbitQuotientPathIntegralPackage`.
+- Physics-interface hardening in
+  `PhysicsLogic/QFT/BV/BatalinVilkovisky.lean` now rejects Appendix-C
+  assumption-discharge exports:
+  - BV gauge-fixing independence is represented by
+    `BVGaugeFixingHomotopy` plus the open
+    `BVStokesGaugeIndependenceFrontier`.
+  - FP slice regularity is explicit in
+    `RegularFaddeevPopovGaugeSliceData`, and constant nonzero Jacobian data
+    proves regularity by `constantFaddeevPopovGaugeSlice_regular`.
+  - Gauge-orbit quotient data carries a positive group volume and derives the
+    inverse normalization by
+    `GaugeOrbitQuotientPathIntegral.quotientNormalizationFactor_eq_inv`.
+  - BV master-equation hierarchy, BRST recovery, and Wilsonian BV preservation
+    are explicit data/frontier predicates until concrete BV calculations derive
+    them.
 
 ## Assumption Candidates
-- Candidate new `AssumptionId`: `bvFaddeevPopovGaugeSliceRegular`.
-- Candidate new `AssumptionId`: `bvMasterEquationClosureHierarchy`.
-- Candidate new `AssumptionId`: `bvGaugeFixingFermionRecoversBrst`.
-- Candidate new `AssumptionId`: `bvWilsonianMasterEquationPreserved`.
+- Retired as assumption-discharge targets:
+  `bvGaugeIndependence`, `bvFaddeevPopovGaugeSliceRegular`,
+  `bvMasterEquationClosureHierarchy`, `bvGaugeFixingFermionRecoversBrst`, and
+  `bvWilsonianMasterEquationPreserved`.
 
 ## Subsections
 - [x] C.1 The Faddeev-Popov ansatz (p.672)
