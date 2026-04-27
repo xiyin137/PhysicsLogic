@@ -1,5 +1,6 @@
 import PhysicsLogic.Examples.CanonicalInstanceAudit
 import PhysicsLogic.Examples.SchwarzschildBlackHole
+import PhysicsLogic.Examples.SU2T3VacuumSector
 import PhysicsLogic.Examples.SUSYHarmonicOscillator
 import PhysicsLogic.Examples.SUSYQuantumMechanics
 import PhysicsLogic.Examples.IntegratedOneModeWightman

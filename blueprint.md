@@ -107,6 +107,11 @@ These recent improvements should not be undone:
   finite-volume regulator, and preserved supercharge selection are typed.  It
   now imports the SUSY harmonic-oscillator cutoff theorem family while still
   failing the full SU(N) `T^3` reader-reconstruction benchmark.
+- `Examples.SU2T3VacuumSector` provides a concrete SU(2) quantized
+  vacuum-sector carrier with two sectors and proves both the cardinality and
+  the constant projection to the classical trivial flat connection.  This is a
+  finite carrier at the honest quantum-sector boundary, not a raw
+  `FlatModuli` cardinality theorem and not the full Witten SU(N) derivation.
 - `IndexObstructionData` requires the three named Witten gap tokens:
   T3 regulator preserves SUSY, regulated-spectrum analytic control, and the
   continuum/vacuum bridge from an integer beta-independent index.
@@ -271,7 +276,9 @@ The WC benchmark demand-pulls the following library work:
   zero-mode sectors to actual zero-energy states in graded sectors.  The full
   Hilbert-space analytic ground-state theorem remains future work.
 - B4: SU(2) flat-connection/quantized-vacuum-sector content at the honest
-  classical-versus-quantized boundary.
+  classical-versus-quantized boundary.  A concrete two-sector SU(2) T3
+  quantum carrier now exists and proves cardinality `2`; the theorem that
+  Witten's regulated SU(2) dynamics realizes this carrier remains future work.
 - B5: Witten-index integrality theorem.  The finite block-derived substrate now
   proves integer-valued regulated traces; the continuum/SU(N) theorem remains
   future work.

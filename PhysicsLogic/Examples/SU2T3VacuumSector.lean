@@ -1,0 +1,59 @@
+import PhysicsLogic.QFT.GaugeTheory.FlatConnectionsOnTori
+import Mathlib.LinearAlgebra.UnitaryGroup
+
+/-!
+# SU(2) T3 Quantized Vacuum-Sector Boundary
+
+This file supplies a concrete finite carrier for the SU(2) `T^3` quantized
+vacuum-sector boundary used by the Witten-index program.
+
+It is deliberately not a theorem that the raw classical flat-moduli quotient
+has two points.  Both finite quantum sectors below project to the same
+classical trivial flat connection; the missing physics is the separate
+realization theorem that Witten's regulated SU(2) theory produces this
+quantized sector carrier.
+-/
+
+set_option autoImplicit false
+
+namespace PhysicsLogic.Examples.SU2T3VacuumSector
+
+open PhysicsLogic.PaperLogic
+open PhysicsLogic.QFT.GaugeTheory
+
+/-- The Mathlib special-unitary group used for the SU(2) benchmark boundary. -/
+abbrev SU2GaugeGroup : Type :=
+  Matrix.specialUnitaryGroup (Fin 2) ℂ
+
+/-- The classical trivial SU(2) flat connection on the spatial three-torus. -/
+noncomputable def trivialSU2FlatConnectionT3 : FlatModuliT3 SU2GaugeGroup :=
+  Quotient.mk (CommutingTuple.conjugationSetoid SU2GaugeGroup 3)
+    (CommutingTuple.trivial SU2GaugeGroup 3)
+
+/-- Concrete two-sector carrier for the quantized SU(2) T3 vacuum boundary.
+
+The projection to classical flat moduli is intentionally constant: this file
+models the finite quantum-sector carrier, not a false cardinality theorem for
+the classical quotient. -/
+noncomputable def su2QuantizedVacuumSectorT3 :
+    QuantizedVacuumSector SU2GaugeGroup 3 where
+  Sector := Fin 2
+  classicalFlatConnection := fun _ => trivialSU2FlatConnectionT3
+  support := mkSupportId "examples.su2_t3.quantized_vacuum_sector"
+
+/-- The concrete SU(2) quantized vacuum carrier has two sectors. -/
+theorem su2QuantizedVacuumSectorT3_card_eq_two :
+    QuantizedVacuumSector.CardinalityEquals su2QuantizedVacuumSectorT3 2 := by
+  refine ⟨inferInstanceAs (Fintype (Fin 2)), ?_⟩
+  change Fintype.card (Fin 2) = 2
+  simp
+
+/-- The two finite quantum sectors are not being counted as two classical
+flat-moduli points; both project to the same classical trivial connection. -/
+theorem su2QuantizedVacuumSectorT3_classical_projection_constant
+    (sector : su2QuantizedVacuumSectorT3.Sector) :
+    su2QuantizedVacuumSectorT3.classicalFlatConnection sector =
+      trivialSU2FlatConnectionT3 :=
+  rfl
+
+end PhysicsLogic.Examples.SU2T3VacuumSector

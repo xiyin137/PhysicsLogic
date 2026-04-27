@@ -40,6 +40,7 @@ open PhysicsLogic.QFT.Supersymmetry
 open PhysicsLogic.QFT.AQFT
 open PhysicsLogic.GeneralRelativity
 open PhysicsLogic.Examples.IntegratedOneModeWightman
+open PhysicsLogic.Examples.SU2T3VacuumSector
 open PhysicsLogic.Examples.WightmanZero
 open PhysicsLogic.Examples.SUSYHarmonicOscillator
 open PhysicsLogic.Examples.SUSYQuantumMechanics
@@ -1115,6 +1116,16 @@ example {G : Type} [Group G] :
     PhysicsLogic.QFT.GaugeTheory.FlatModuliT3 G =
       PhysicsLogic.QFT.GaugeTheory.FlatModuli G 3 :=
   rfl
+
+example :
+    PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.CardinalityEquals
+      su2QuantizedVacuumSectorT3 2 :=
+  su2QuantizedVacuumSectorT3_card_eq_two
+
+example (sector : su2QuantizedVacuumSectorT3.Sector) :
+    su2QuantizedVacuumSectorT3.classicalFlatConnection sector =
+      trivialSU2FlatConnectionT3 :=
+  su2QuantizedVacuumSectorT3_classical_projection_constant sector
 
 noncomputable example
     (pairing : PositiveEnergyPairingData twoModeFockGrading) :

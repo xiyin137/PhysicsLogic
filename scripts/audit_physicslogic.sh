@@ -227,6 +227,15 @@ check_has_matches "Witten benchmark exposes oscillator unique zero-energy theore
 check_has_matches "Witten benchmark exposes oscillator nonzero-index ground-state theorem" \
   'theorem\s+susyHarmonicOscillator_cutoff_nonzeroIndex_hasZeroEnergyState\b' \
   PhysicsLogic/Papers/WittenConstraints.lean
+check_has_matches "SU2 T3 quantized vacuum-sector example exists" \
+  'def\s+su2QuantizedVacuumSectorT3\b' \
+  PhysicsLogic/Examples/SU2T3VacuumSector.lean
+check_has_matches "SU2 T3 quantized vacuum-sector cardinality theorem exists" \
+  'theorem\s+su2QuantizedVacuumSectorT3_card_eq_two\b' \
+  PhysicsLogic/Examples/SU2T3VacuumSector.lean
+check_has_matches "SU2 T3 quantum sectors do not claim distinct classical moduli points" \
+  'theorem\s+su2QuantizedVacuumSectorT3_classical_projection_constant\b' \
+  PhysicsLogic/Examples/SU2T3VacuumSector.lean
 
 section "Faithfulness ledger gates"
 check_has_matches "FaithfulnessLedger infrastructure exists" 'structure\s+FaithfulnessLedger\b' PhysicsLogic/PaperLogic/FaithfulnessLedger.lean
