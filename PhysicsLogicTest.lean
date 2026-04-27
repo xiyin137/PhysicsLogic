@@ -49,6 +49,7 @@ open PhysicsLogic.Examples.Phi4OneLoopBetaFunction
 open PhysicsLogic.Examples.PoiseuilleFlow
 open PhysicsLogic.Examples.ZamolodchikovCFlow
 open PhysicsLogic.Examples.SU2T3VacuumSector
+open PhysicsLogic.Examples.VectorLikePositivity
 open PhysicsLogic.Examples.WightmanZero
 open PhysicsLogic.Examples.SUSYHarmonicOscillator
 open PhysicsLogic.Examples.SUSYQuantumMechanics
@@ -1257,6 +1258,19 @@ example :
     PhysicsLogic.QFT.RG.tricriticalIsingToIsingLinearCFlow 1 ≤
       PhysicsLogic.QFT.RG.tricriticalIsingToIsingLinearCFlow 0 :=
   linearFlowIRLeUV
+
+example :
+    PhysicsLogic.QFT.GaugeTheory.unitPositiveEuclideanWeight.totalWeight = 1 :=
+  unitWeight_total
+
+example :
+    0 < PhysicsLogic.QFT.GaugeTheory.unitPositiveEuclideanWeight.totalWeight :=
+  unitWeight_positive
+
+example (ψ χ : ℂ) :
+    PhysicsLogic.QFT.GaugeTheory.trivialVectorLikeFermionPair.conjugatePairing ψ χ =
+      ψ * χ :=
+  rfl
 
 noncomputable example
     (pairing : PositiveEnergyPairingData twoModeFockGrading) :

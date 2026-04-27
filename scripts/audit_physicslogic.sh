@@ -337,6 +337,18 @@ check_has_matches "Maxwell U1 example computes electric field strength" \
 check_has_matches "Maxwell U1 example proves source-free equation" \
   'theorem\s+constantElectricX_sourceFreeMaxwell\b' \
   PhysicsLogic/Examples/MaxwellU1.lean
+check_has_matches "Vector-like gauge theory has positive Euclidean weight theorem" \
+  'theorem\s+PositiveEuclideanWeight\.totalWeight_pos\b' \
+  PhysicsLogic/QFT/GaugeTheory/VectorLike.lean
+check_has_matches "Vector-like gauge theory has concrete trivial fermion pair" \
+  'def\s+trivialVectorLikeFermionPair\b' \
+  PhysicsLogic/QFT/GaugeTheory/VectorLike.lean
+check_has_matches "Vector-like positivity example consumes reusable theorem" \
+  'theorem\s+unitWeight_positive\b' \
+  PhysicsLogic/Examples/VectorLikePositivity.lean
+check_no_matches "VafaWitten setup has no unused rp_massive field" \
+  '\brp_massive\b' \
+  PhysicsLogic/Papers/VafaWitten.lean
 check_has_matches "RG phi4 one-loop beta example exists" \
   'def\s+phi4OneLoopBeta\b' \
   PhysicsLogic/Examples/Phi4OneLoopBetaFunction.lean

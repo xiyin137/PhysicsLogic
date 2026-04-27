@@ -136,6 +136,11 @@ These recent improvements should not be undone:
   transformation by a quadratic phase, derived gauge invariance, Bianchi, and
   source-free constant-field Maxwell equations.  `Examples.MaxwellU1` computes
   a constant electric field from `A_0=-Ex` and consumes those theorems.
+- `QFT.GaugeTheory.VectorLike` now has theorem-bearing vector-like positivity
+  substrate: positive Euclidean measure and determinant factors multiply to a
+  positive total weight, and the trivial complex-line left/right fermion pair is
+  instantiated with explicit action and pairing theorems.  `VafaWitten` no
+  longer carries an unused `rp_massive` field in the paper setup.
 - `Examples.Phi4OneLoopBetaFunction` is the first concrete RG computation:
   it builds the `phi^4` one-loop logarithmic counterterm coefficient from the
   three contraction channels and the scalar bubble coefficient, differentiates

@@ -1,5 +1,7 @@
 import PhysicsLogic.QFT.GaugeTheory.YangMills
 import Mathlib.Data.Complex.Basic
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic
 
 /-!
 # Vector-Like Gauge Theories
@@ -110,5 +112,79 @@ def PositivityContext.HasPositiveMeasure
     {theory : VectorLikeGaugeTheory.{u, v, w, x}}
     (context : PositivityContext theory) : Prop :=
   context.positiveMeasureWeight context.selectedMeasureWeight
+
+/-! ## Concrete vector-like positivity substrate
+
+The following small objects are not a substitute for QCD, but they keep the
+vector-like lane theorem-bearing: positivity of the Euclidean weight is derived
+from positive measure and determinant factors, and the simplest conjugate
+left/right pair is instantiated explicitly.
+-/
+
+/-- Positive real factors entering a Euclidean vector-like fermion measure. -/
+structure PositiveEuclideanWeight where
+  measureWeight : ℝ
+  determinantWeight : ℝ
+  measureWeight_pos : 0 < measureWeight
+  determinantWeight_pos : 0 < determinantWeight
+
+def PositiveEuclideanWeight.totalWeight (weight : PositiveEuclideanWeight) : ℝ :=
+  weight.measureWeight * weight.determinantWeight
+
+theorem PositiveEuclideanWeight.totalWeight_pos (weight : PositiveEuclideanWeight) :
+    0 < weight.totalWeight := by
+  exact mul_pos weight.measureWeight_pos weight.determinantWeight_pos
+
+theorem PositiveEuclideanWeight.totalWeight_ne_zero (weight : PositiveEuclideanWeight) :
+    weight.totalWeight ≠ 0 :=
+  ne_of_gt weight.totalWeight_pos
+
+def unitPositiveEuclideanWeight : PositiveEuclideanWeight where
+  measureWeight := 1
+  determinantWeight := 1
+  measureWeight_pos := by norm_num
+  determinantWeight_pos := by norm_num
+
+theorem unitPositiveEuclideanWeight_totalWeight :
+    unitPositiveEuclideanWeight.totalWeight = 1 := by
+  norm_num [PositiveEuclideanWeight.totalWeight, unitPositiveEuclideanWeight]
+
+/-- The trivial vector-like pair on the complex line, with identical left and
+right gauge action and nondegenerate multiplication pairing. -/
+noncomputable def trivialVectorLikeFermionPair : FermionRepresentationPair where
+  GaugeCarrier := PUnit
+  LeftRepresentation := ℂ
+  RightRepresentation := ℂ
+  leftAction := fun _ ψ => ψ
+  rightAction := fun _ χ => χ
+  leftAction_one := by intro ψ; rfl
+  leftAction_mul := by intro _ _ ψ; rfl
+  rightAction_one := by intro χ; rfl
+  rightAction_mul := by intro _ _ χ; rfl
+  conjugatePairing := fun ψ χ => ψ * χ
+  pairingNondegenerateLeft := by
+    intro ψ h
+    have h1 := h 1
+    simpa using h1
+  pairingNondegenerateRight := by
+    intro χ h
+    have h1 := h 1
+    simpa [mul_comm] using h1
+  conjugatePairingGaugeInvariant := by intro _ _ _; rfl
+  leftRepresentationLabel := "trivial-left-complex-line"
+  rightRepresentationLabel := "trivial-right-complex-line"
+  support := mkSupportId "qft.gauge.vector_like.trivial_complex_pair"
+
+theorem trivialVectorLikeFermionPair_leftAction_identity (g : PUnit) (ψ : ℂ) :
+    trivialVectorLikeFermionPair.leftAction g ψ = ψ :=
+  rfl
+
+theorem trivialVectorLikeFermionPair_rightAction_identity (g : PUnit) (χ : ℂ) :
+    trivialVectorLikeFermionPair.rightAction g χ = χ :=
+  rfl
+
+theorem trivialVectorLikeFermionPair_pairing_eq_mul (ψ χ : ℂ) :
+    trivialVectorLikeFermionPair.conjugatePairing ψ χ = ψ * χ :=
+  rfl
 
 end PhysicsLogic.QFT.GaugeTheory
