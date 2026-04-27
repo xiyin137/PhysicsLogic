@@ -648,7 +648,6 @@ string_theory_physics_assumption_allowlist=(
   AdS5Integrability.lean
   AdS5MirrorTBAQSC.lean
   AdSCFT.lean
-  Dualities.lean
   GeometricSingularities.lean
   SingularityCFTBridge.lean
   SuperstringExplicitComputations.lean
@@ -700,6 +699,7 @@ check_has_matches "D-brane packages require source claims" 'StringSourceClaim' P
 check_has_matches "Matrix theory packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/MatrixTheory.lean
 check_has_matches "M-theory holography packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/MTheoryHolography.lean
 check_has_matches "Heterotic string packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/HeteroticStringTheory.lean
+check_has_matches "Duality packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Dualities.lean
 check_has_matches "Type I orientifold packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/TypeIOrientifolds.lean
 
 section "Notes field drift budget"
