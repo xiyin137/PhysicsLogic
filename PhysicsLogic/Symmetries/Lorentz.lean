@@ -160,17 +160,4 @@ noncomputable def lorentzGroup
   mul_one := lorentz_mul_one
   inv_mul_cancel := h_inv_mul_cancel
 
-/-- Lorentz transformation preserves causal structure -/
-theorem lorentz_preserves_timelike (Λ : LorentzTransform) (x y : SpaceTimePoint) :
-    Timelike minkowskiMetric x y → Timelike minkowskiMetric (Λ.apply x) (Λ.apply y) := by
-  exact SpaceTime.lorentz_preserves_timelike Λ x y
-
-theorem lorentz_preserves_spacelike (Λ : LorentzTransform) (x y : SpaceTimePoint) :
-    Spacelike minkowskiMetric x y → Spacelike minkowskiMetric (Λ.apply x) (Λ.apply y) := by
-  exact SpaceTime.lorentz_preserves_spacelike Λ x y
-
-theorem lorentz_preserves_lightlike (Λ : LorentzTransform) (x y : SpaceTimePoint) :
-    Lightlike minkowskiMetric x y → Lightlike minkowskiMetric (Λ.apply x) (Λ.apply y) := by
-  exact SpaceTime.lorentz_preserves_lightlike Λ x y
-
 end PhysicsLogic.Symmetries

@@ -74,16 +74,6 @@ theorem HeteroticWorldsheetData.left_moving_fermion_count_eq_thirty_two
   have h_dim : (data.spacetimeDimension : ℝ) = 10 := data.spacetime_dimension_eq_ten
   nlinarith [h_left_cancel, h_dim]
 
-/-- Nat-valued critical target-dimension consequence. -/
-theorem HeteroticWorldsheetData.spacetime_dimension_nat_eq_ten
-    (data : HeteroticWorldsheetData) : data.spacetimeDimension = 10 := by
-  exact Nat.cast_injective (by simpa using data.spacetime_dimension_eq_ten)
-
-/-- Nat-valued left-moving gauge-fermion count consequence. -/
-theorem HeteroticWorldsheetData.left_moving_fermion_count_nat_eq_thirty_two
-    (data : HeteroticWorldsheetData) : data.leftMovingFermionCount = 32 := by
-  exact Nat.cast_injective (by simpa using data.left_moving_fermion_count_eq_thirty_two)
-
 /-- Assumption-discharge definition for the heterotic worldsheet/chiral-supersymmetry
 package from Section 11.1. -/
 def heterotic_worldsheet_package_via_assumption
@@ -102,11 +92,12 @@ theorem heterotic_worldsheet_package_implies_critical_counts
     data.spacetimeDimension = 10 ∧
       data.rightMovingTargetFermionCount = 10 ∧
       data.leftMovingFermionCount = 32 := by
-  have h_dim : data.spacetimeDimension = 10 := data.spacetime_dimension_nat_eq_ten
+  have h_dim : data.spacetimeDimension = 10 :=
+    Nat.cast_injective (by simpa using data.spacetime_dimension_eq_ten)
   have h_right : data.rightMovingTargetFermionCount = 10 := by
     simpa [data.rightTargetFermionCount_matches_dimension] using h_dim
   have h_left : data.leftMovingFermionCount = 32 :=
-    data.left_moving_fermion_count_nat_eq_thirty_two
+    Nat.cast_injective (by simpa using data.left_moving_fermion_count_eq_thirty_two)
   exact ⟨h_dim, h_right, h_left⟩
 
 /-- GSO/chiral-CFT data for the left-moving fermion system in heterotic strings. -/

@@ -69,16 +69,6 @@ theorem PhaseEquivalent.trans {H : Type _} [QuantumStateSpace H]
   · rw [hvec₂, hvec₁]
     simp [mul_smul]
 
-theorem PureState.phaseEquivalent_symm {H : Type _} [QuantumStateSpace H]
-    {ψ φ : PureState H} (h : ψ.phaseEquivalent φ) : φ.phaseEquivalent ψ :=
-  PhaseEquivalent.symm h
-
-theorem PureState.phaseEquivalent_trans {H : Type _} [QuantumStateSpace H]
-    {ψ φ χ : PureState H}
-    (h₁ : ψ.phaseEquivalent φ) (h₂ : φ.phaseEquivalent χ) :
-    ψ.phaseEquivalent χ :=
-  PhaseEquivalent.trans h₁ h₂
-
 /-- The setoid implementing the physical ray quotient for pure states. -/
 def PureState.phaseSetoid (H : Type _) [QuantumStateSpace H] :
     Setoid (PureState H) where
@@ -87,10 +77,10 @@ def PureState.phaseSetoid (H : Type _) [QuantumStateSpace H] :
     { refl := PureState.phaseEquivalent_refl
       symm := by
         intro ψ φ h
-        exact PureState.phaseEquivalent_symm h
+        exact PhaseEquivalent.symm h
       trans := by
         intro ψ φ χ h₁ h₂
-        exact PureState.phaseEquivalent_trans h₁ h₂ }
+        exact PhaseEquivalent.trans h₁ h₂ }
 
 /-- A pure physical state is a quotient of normalized Hilbert-space vectors by
 unit complex phase. This deliberately has quotient semantics: arbitrary
@@ -103,16 +93,6 @@ namespace PureStateRay
 /-- Form the physical ray represented by a normalized vector. -/
 def mk {H : Type _} [QuantumStateSpace H] (ψ : PureState H) : PureStateRay H :=
   Quotient.mk (PureState.phaseSetoid H) ψ
-
-theorem mk_eq_of_phaseEquivalent {H : Type _} [QuantumStateSpace H]
-    {ψ φ : PureState H} (h : ψ.phaseEquivalent φ) :
-    mk ψ = mk φ :=
-  Quotient.sound h
-
-theorem mk_eq_iff_phaseEquivalent {H : Type _} [QuantumStateSpace H]
-    {ψ φ : PureState H} :
-    mk ψ = mk φ ↔ ψ.phaseEquivalent φ :=
-  Quotient.eq
 
 end PureStateRay
 

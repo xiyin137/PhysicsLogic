@@ -140,12 +140,12 @@ require "csv"
 
 path = ARGV.fetch(0)
 budgets = {
-  "Theatre" => 4,
-  "Wrapper" => 12,
+  "Theatre" => 0,
+  "Wrapper" => 0,
   "LiteralPhysicsResult" => 0,
 }
 layer_budgets = {
-  "yes" => 16,
+  "yes" => 0,
 }
 
 classification_counts = Hash.new(0)
@@ -582,6 +582,21 @@ check_no_matches "critical trim: no TQFT exported table-lookup lemmas" \
 check_no_matches "critical trim: no MTC rank wrapper theorem" \
   'theorem\s+mtcRank_pos\b' \
   PhysicsLogic/QFT/TQFT/ModularTensorCategories.lean
+check_no_matches "critical trim: no SpaceTime Minkowski criterion theatre theorems" \
+  'theorem\s+(innerProduct_minkowski_eq|timelike_iff_minkowskiInterval_neg|spacelike_iff_minkowskiInterval_pos|lightlike_iff_minkowskiInterval_zero)\b' \
+  PhysicsLogic/SpaceTime/Causality.lean
+check_no_matches "critical trim: no duplicate Lorentz-causality theorem wrappers" \
+  'theorem\s+(lorentz_preserves_timelike|lorentz_preserves_spacelike|lorentz_preserves_lightlike)\b' \
+  PhysicsLogic/Symmetries/Lorentz.lean
+check_no_matches "critical trim: no quantum ray/basis field-wrapper theorems" \
+  'theorem\s+(PureState\.phaseEquivalent_symm|PureState\.phaseEquivalent_trans|mk_eq_of_phaseEquivalent|mk_eq_iff_phaseEquivalent|qubitBasis_orthogonal|MeasurementScheme\.probability_nonnegative)\b' \
+  PhysicsLogic/Quantum
+check_no_matches "critical trim: no paper Bell CHSH theorem wrapper" \
+  'theorem\s+chsh_inequality\b' \
+  PhysicsLogic/Papers/Bell.lean
+check_no_matches "critical trim: no nat-cast string criticality wrappers" \
+  'theorem\s+(bosonic_weyl_anomaly_cancellation_implies_dimension_26|HeteroticWorldsheetData\.spacetime_dimension_nat_eq_ten|HeteroticWorldsheetData\.left_moving_fermion_count_nat_eq_thirty_two)\b' \
+  PhysicsLogic/StringTheory
 
 paper_benchmark_files=(
   AMPS.lean

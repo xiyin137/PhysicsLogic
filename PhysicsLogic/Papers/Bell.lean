@@ -130,11 +130,6 @@ lemma outcome_chsh_bound (A_a A_a' B_b B_b' : Outcome) :
   PhysicsLogic.QuantumInformation.BellCHSH.outcome_chsh_bound
     A_a A_a' B_b B_b'
 
-/-- Finite deterministic CHSH inequality. -/
-theorem chsh_inequality (theory : LHVT) (a a' b b' : Setting) :
-    |chsh_parameter (lhvt_correlation theory) a a' b b'| ≤ 2 :=
-  PhysicsLogic.QuantumInformation.BellCHSH.chsh_inequality theory a a' b b'
-
 /-- Singlet-state coplanar spin correlation used by the finite CHSH benchmark. -/
 noncomputable abbrev quantum_correlation_singlet : ℝ -> ℝ -> ℝ :=
   PhysicsLogic.QuantumInformation.BellCHSH.quantum_correlation_singlet
@@ -324,14 +319,15 @@ def chshHeader : ClaimHeader :=
         measurementIndependenceSupport.id ]
     summary := "Finite deterministic local hidden-variable correlations obey the CHSH bound." }
 
-#check_physics_anchor Bell.chsh_inequality
+#check_physics_anchor PhysicsLogic.QuantumInformation.BellCHSH.chsh_inequality
 
 def chshClaim :
     FormalClaim
       (∀ (theory : LHVT) (a a' b b' : Setting),
         |chsh_parameter (lhvt_correlation theory) a a' b b'| <= 2) :=
   { header := chshHeader
-    statementAnchor := ⟨`Bell.chsh_inequality, by decide⟩ }
+    statementAnchor :=
+      ⟨`PhysicsLogic.QuantumInformation.BellCHSH.chsh_inequality, by decide⟩ }
 
 def quantumChshHeader : ClaimHeader :=
   { id := mkCanonicalClaimId .bellQuantumChshViolation
@@ -513,7 +509,8 @@ def manifest : PaperFileManifest :=
     coverage := coverage
     claims :=
       [ { header := chshHeader
-          statementAnchor := some `Bell.chsh_inequality },
+          statementAnchor :=
+            some `PhysicsLogic.QuantumInformation.BellCHSH.chsh_inequality },
         { header := quantumChshHeader
           statementAnchor := some `Bell.quantum_chsh_equals },
         { header := bellNoGoHeader
@@ -521,7 +518,7 @@ def manifest : PaperFileManifest :=
     graph := bellDependencyGraph
     reusableTypeDebt := []
     theorems :=
-      [ `Bell.chsh_inequality,
+      [ `PhysicsLogic.QuantumInformation.BellCHSH.chsh_inequality,
         `Bell.quantum_chsh_equals,
         `Bell.bell_theorem ]
     claims_listed_in_coverage := by
@@ -667,7 +664,7 @@ def phChshStatement : Prop :=
 
 theorem phChshStatement_verified : phChshStatement := by
   intro theory a a' b b'
-  exact chsh_inequality theory a a' b b'
+  exact PhysicsLogic.QuantumInformation.BellCHSH.chsh_inequality theory a a' b b'
 
 def phQuantumChshStatement : Prop :=
   chsh_parameter quantum_correlation_singlet
@@ -795,7 +792,7 @@ def phFiniteLHVTConcept : PhysicsLogic.Philosophy.TechnicalConcept.{1} :=
     nonemptyMeaning :=
       ⟨onePointLHVT,
         ⟨measurement_independence_structural onePointLHVT,
-          chsh_inequality onePointLHVT⟩⟩
+          PhysicsLogic.QuantumInformation.BellCHSH.chsh_inequality onePointLHVT⟩⟩
     compatibleWithParadigm := fun context =>
       context.UsesPremise phBellLocalityPremiseId ∧
       context.UsesPremise phHiddenVariablePremiseId ∧

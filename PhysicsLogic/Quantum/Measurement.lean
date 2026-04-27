@@ -16,10 +16,6 @@ noncomputable def bornRule {H : Type _} [QuantumStateSpace H]
 def orthogonal {H : Type _} [QuantumStateSpace H] (ψ φ : H) : Prop :=
   innerProduct ψ φ = 0
 
-/-- Orthogonal basis states in a QubitBasis -/
-theorem qubitBasis_orthogonal (basis : QubitBasis) : orthogonal basis.ket0 basis.ket1 :=
-  basis.orthogonal
-
 /-- Singlet state (Bell state as a pure state) -/
 noncomputable def singlet {T : TensorProductSpace Qubit Qubit} (basis : QubitBasis)
     (bell : BellState basis T) : PureState T.carrier :=
@@ -300,11 +296,6 @@ noncomputable def MeasurementScheme.probability
     {H : Type*} [QuantumStateSpace H] (scheme : MeasurementScheme H) :
     PureState H -> scheme.Outcome -> ℝ :=
   scheme.probabilityRule.probability
-
-theorem MeasurementScheme.probability_nonnegative
-    {H : Type*} [QuantumStateSpace H] (scheme : MeasurementScheme H) :
-    ∀ state outcome, 0 ≤ scheme.probability state outcome :=
-  scheme.probabilityRule.probability_nonnegative
 
 def MeasurementScheme.HasNormalizedProbabilities
     {H : Type*} [QuantumStateSpace H] (scheme : MeasurementScheme H) : Prop :=

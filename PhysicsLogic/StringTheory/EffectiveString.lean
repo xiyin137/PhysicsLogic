@@ -143,11 +143,6 @@ theorem bosonic_weyl_anomaly_cancellation_implies_dimension_eq_26
   rcases h with ⟨data, h_pkg⟩
   exact data.dimension_eq_26 h_pkg
 
-/-- Nat-valued form of bosonic criticality consequence: `D = 26`. -/
-theorem bosonic_weyl_anomaly_cancellation_implies_dimension_26
-    {D : ℕ} (h : BosonicWeylAnomalyCancellation D) : D = 26 := by
-  exact Int.ofNat.inj (bosonic_weyl_anomaly_cancellation_implies_dimension_eq_26 h)
-
 /-- Criticality assumption: bosonic-string Weyl-anomaly cancellation package. -/
 def bosonic_weyl_anomaly_cancellation_via_assumption
     (D : ℕ)

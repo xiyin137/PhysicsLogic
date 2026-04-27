@@ -133,7 +133,10 @@ def PositiveEuclideanWeight.totalWeight (weight : PositiveEuclideanWeight) : ℝ
 
 theorem PositiveEuclideanWeight.totalWeight_pos (weight : PositiveEuclideanWeight) :
     0 < weight.totalWeight := by
-  exact mul_pos weight.measureWeight_pos weight.determinantWeight_pos
+  unfold PositiveEuclideanWeight.totalWeight
+  have h_measure : 0 < weight.measureWeight := weight.measureWeight_pos
+  have h_determinant : 0 < weight.determinantWeight := weight.determinantWeight_pos
+  exact mul_pos h_measure h_determinant
 
 def unitPositiveEuclideanWeight : PositiveEuclideanWeight where
   measureWeight := 1
