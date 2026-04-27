@@ -1348,6 +1348,13 @@ example :
       Nonempty pairedSpectrumFiniteBlockPairedSpectrum.FermionicZeroMode :=
   pairedSpectrum_nonzeroIndex_zeroMode_nonempty
 
+example :
+    ∃ state : TwoModeFockState,
+      pairedSpectrumSUSYAlgebra.hamiltonian state = 0 ∧
+        (twoModeFockGrading.bosonicSector state ∨
+          twoModeFockGrading.fermionicSector state) :=
+  pairedSpectrum_nonzeroIndex_zeroEnergyState
+
 def oscillatorBetaOne : PositiveOscillatorBeta :=
   ⟨1, by norm_num⟩
 
@@ -1402,6 +1409,15 @@ example :
       WittenIndexBetaIndependent pairedSpectrumWittenIndexData ∧
       WittenIndexNonzero pairedSpectrumWittenIndexData :=
   pairedSpectrumSUSYQM_computedIndex_sound
+
+example :
+    SUSYQMValidationCapability.nonzeroIndexGroundStateBridge ∈
+        pairedSpectrumSUSYQMExampleAudit.validatedCapabilities ∧
+      ∃ state : TwoModeFockState,
+        pairedSpectrumSUSYAlgebra.hamiltonian state = 0 ∧
+          (twoModeFockGrading.bosonicSector state ∨
+            twoModeFockGrading.fermionicSector state) :=
+  pairedSpectrumSUSYQM_groundStateBridge_sound
 
 example :
     pairedSpectrumSUSYQMCanonicalAudit.Validates

@@ -161,11 +161,23 @@ check_has_matches "PairedSpectrum proves nonzero finite index gives zero-mode se
 check_has_matches "PairedSpectrum proves nonzero finite index gives inhabited zero-mode sector" \
   'theorem\s+zeroModeIndex_nonzero_implies_zeroMode_nonempty\b' \
   PhysicsLogic/QFT/Supersymmetry/PairedSpectrum.lean
+check_has_matches "PairedSpectrum has finite ground-state bridge interface" \
+  'structure\s+FiniteBlockGroundStateSpectrum\b' \
+  PhysicsLogic/QFT/Supersymmetry/PairedSpectrum.lean
+check_has_matches "PairedSpectrum proves nonzero finite index gives zero-energy state" \
+  'theorem\s+zeroModeIndex_nonzero_implies_zeroEnergyState\b' \
+  PhysicsLogic/QFT/Supersymmetry/PairedSpectrum.lean
 check_has_matches "SUSY-QM example applies nonzero-index zero-mode theorem" \
   'theorem\s+pairedSpectrum_nonzeroIndex_zeroMode_present\b' \
   PhysicsLogic/Examples/SUSYQuantumMechanics.lean
 check_has_matches "SUSY-QM example applies inhabited zero-mode theorem" \
   'theorem\s+pairedSpectrum_nonzeroIndex_zeroMode_nonempty\b' \
+  PhysicsLogic/Examples/SUSYQuantumMechanics.lean
+check_has_matches "SUSY-QM example applies finite ground-state bridge" \
+  'theorem\s+pairedSpectrum_nonzeroIndex_zeroEnergyState\b' \
+  PhysicsLogic/Examples/SUSYQuantumMechanics.lean
+check_has_matches "SUSY-QM audit ties bridge to concrete ground state" \
+  'theorem\s+pairedSpectrumSUSYQM_groundStateBridge_sound\b' \
   PhysicsLogic/Examples/SUSYQuantumMechanics.lean
 check_has_matches "PairedSpectrum proves finite trace integrality from cancellation" \
   'theorem\s+gradedTraceReal_integerValued\b' \

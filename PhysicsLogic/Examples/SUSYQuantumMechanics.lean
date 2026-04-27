@@ -749,6 +749,35 @@ noncomputable def pairedSpectrumFiniteBlockPairedSpectrum :
     norm_num
   support := mkSupportId "examples.susy_qm.paired_spectrum.finite_block_paired_spectrum"
 
+/-- Ground-state interpretation of the block-paired finite spectrum.
+
+The bosonic zero-mode sector is not only counted: its unique element is mapped
+to the displayed unpaired bosonic zero-energy state of the finite SUSY-QM
+model. -/
+noncomputable def pairedSpectrumFiniteGroundStateSpectrum :
+    FiniteBlockGroundStateSpectrum.{0, 0} ValidationBeta where
+  toFiniteBlockPairedSpectrum := pairedSpectrumFiniteBlockPairedSpectrum
+  State := TwoModeFockState
+  bosonicSector := twoModeFockGrading.bosonicSector
+  fermionicSector := twoModeFockGrading.fermionicSector
+  zeroEnergyState := fun state => pairedSpectrumSUSYAlgebra.hamiltonian state = 0
+  bosonicZeroModeState := fun _ => unpairedBosonicZeroMode
+  fermionicZeroModeState := fun mode => Fin.elim0 mode
+  bosonicZeroMode_isBosonic := by
+    intro mode
+    cases mode
+    exact unpairedBosonicZeroMode_isBosonic
+  fermionicZeroMode_isFermionic := by
+    intro mode
+    exact Fin.elim0 mode
+  bosonicZeroMode_zeroEnergy := by
+    intro mode
+    cases mode
+    exact unpairedBosonicZeroMode_zeroEnergy
+  fermionicZeroMode_zeroEnergy := by
+    intro mode
+    exact Fin.elim0 mode
+
 /-- The finite paired-spectrum interface is obtained from concrete positive
 SUSY pairing blocks, not by directly asserting positive-level multiplicity
 equality. -/
@@ -843,6 +872,22 @@ theorem pairedSpectrum_nonzeroIndex_zeroMode_nonempty :
     FiniteBlockPairedSpectrum.zeroModeIndex_nonzero_implies_zeroMode_nonempty
       pairedSpectrumFiniteBlockPairedSpectrum h_nonzero
 
+/-- The concrete nonzero finite index produces an actual zero-energy state in a
+graded sector of the finite SUSY-QM model. -/
+theorem pairedSpectrum_nonzeroIndex_zeroEnergyState :
+    ∃ state : TwoModeFockState,
+      pairedSpectrumSUSYAlgebra.hamiltonian state = 0 ∧
+        (twoModeFockGrading.bosonicSector state ∨
+          twoModeFockGrading.fermionicSector state) := by
+  have h_nonzero :
+      (FiniteBlockPairedSpectrum.toFinitePairedSpectrum
+        pairedSpectrumFiniteGroundStateSpectrum.toFiniteBlockPairedSpectrum).zeroModeIndex ≠ 0 := by
+    change (1 : Int) ≠ 0
+    norm_num
+  exact
+    FiniteBlockGroundStateSpectrum.zeroModeIndex_nonzero_implies_zeroEnergyState
+      pairedSpectrumFiniteGroundStateSpectrum h_nonzero
+
 /-- Capabilities that a SUSY-QM validation example may exercise.  This keeps
 the scope of concrete examples queryable in Lean instead of burying it in a
 free-text note. -/
@@ -853,6 +898,7 @@ inductive SUSYQMValidationCapability where
   | nonzeroOddSupercharge
   | computedHamiltonianFromSupercharges
   | computedWittenIndexTrace
+  | nonzeroIndexGroundStateBridge
   | infiniteDimensionalOscillator
 deriving DecidableEq, Repr
 
@@ -925,7 +971,8 @@ def pairedSpectrumSUSYQMExampleAudit : SUSYQMExampleAudit where
       SUSYQMValidationCapability.typedWittenIndexInterface,
       SUSYQMValidationCapability.nonzeroOddSupercharge,
       SUSYQMValidationCapability.computedHamiltonianFromSupercharges,
-      SUSYQMValidationCapability.computedWittenIndexTrace]
+      SUSYQMValidationCapability.computedWittenIndexTrace,
+      SUSYQMValidationCapability.nonzeroIndexGroundStateBridge]
   missingCapabilities :=
     [SUSYQMValidationCapability.infiniteDimensionalOscillator]
   validated_nonempty := by simp
@@ -968,6 +1015,11 @@ theorem pairedSpectrumSUSYQM_validates_computed_index :
       pairedSpectrumSUSYQMExampleAudit.validatedCapabilities :=
   by simp [pairedSpectrumSUSYQMExampleAudit]
 
+theorem pairedSpectrumSUSYQM_validates_ground_state_bridge :
+    SUSYQMValidationCapability.nonzeroIndexGroundStateBridge ∈
+      pairedSpectrumSUSYQMExampleAudit.validatedCapabilities :=
+  by simp [pairedSpectrumSUSYQMExampleAudit]
+
 theorem pairedSpectrumSUSYQM_missing_infinite_oscillator :
     SUSYQMValidationCapability.infiniteDimensionalOscillator ∈
       pairedSpectrumSUSYQMExampleAudit.missingCapabilities :=
@@ -1007,5 +1059,17 @@ theorem pairedSpectrumSUSYQM_computedIndex_sound :
     pairedSpectrumWittenIndex_defined,
     pairedSpectrumWittenIndex_betaIndependent,
     pairedSpectrumWittenIndex_nonzero⟩
+
+/-- The audit entry for the nonzero-index ground-state bridge is tied to the
+general finite-spectrum theorem and the concrete zero-energy state law. -/
+theorem pairedSpectrumSUSYQM_groundStateBridge_sound :
+    SUSYQMValidationCapability.nonzeroIndexGroundStateBridge ∈
+        pairedSpectrumSUSYQMExampleAudit.validatedCapabilities ∧
+      ∃ state : TwoModeFockState,
+        pairedSpectrumSUSYAlgebra.hamiltonian state = 0 ∧
+          (twoModeFockGrading.bosonicSector state ∨
+            twoModeFockGrading.fermionicSector state) := by
+  exact ⟨pairedSpectrumSUSYQM_validates_ground_state_bridge,
+    pairedSpectrum_nonzeroIndex_zeroEnergyState⟩
 
 end PhysicsLogic.Examples.SUSYQuantumMechanics

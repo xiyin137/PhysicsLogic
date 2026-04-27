@@ -79,6 +79,27 @@ structure FiniteBlockPairedSpectrum (Beta : Type v) where
   block_energy_nonnegative : ∀ level, 0 ≤ (block level).energy
   support : SupportId
 
+/-- A finite block-paired spectrum whose zero-mode sectors are tied to actual
+states.  This is the finite ground-state bridge needed for the Witten-index
+obstruction: a nonzero index should produce a zero-energy state, not merely a
+positive cardinality. -/
+structure FiniteBlockGroundStateSpectrum (Beta : Type v)
+    extends FiniteBlockPairedSpectrum.{u, v} Beta where
+  State : Type u
+  bosonicSector : State -> Prop
+  fermionicSector : State -> Prop
+  zeroEnergyState : State -> Prop
+  bosonicZeroModeState : BosonicZeroMode -> State
+  fermionicZeroModeState : FermionicZeroMode -> State
+  bosonicZeroMode_isBosonic :
+    ∀ mode, bosonicSector (bosonicZeroModeState mode)
+  fermionicZeroMode_isFermionic :
+    ∀ mode, fermionicSector (fermionicZeroModeState mode)
+  bosonicZeroMode_zeroEnergy :
+    ∀ mode, zeroEnergyState (bosonicZeroModeState mode)
+  fermionicZeroMode_zeroEnergy :
+    ∀ mode, zeroEnergyState (fermionicZeroModeState mode)
+
 namespace FiniteBlockPairedSpectrum
 
 /-- The number of bosonic zero modes is the cardinality of the typed finite
@@ -395,5 +416,37 @@ theorem zeroModeIndex_nonzero_implies_zeroMode_nonempty {Beta : Type v}
       exact Or.inr ((Fintype.card_pos_iff).mp h_fermion)
 
 end FiniteBlockPairedSpectrum
+
+namespace FiniteBlockGroundStateSpectrum
+
+/-- A nonzero finite block-derived index gives an actual zero-energy state in
+one of the graded sectors.  Analytic continuum and regulator bridges are still
+separate hypotheses; this theorem only performs the finite ground-state step. -/
+theorem zeroModeIndex_nonzero_implies_zeroEnergyState {Beta : Type v}
+    (spectrum : FiniteBlockGroundStateSpectrum.{u, v} Beta)
+    (h_nonzero :
+      (spectrum.toFiniteBlockPairedSpectrum.toFinitePairedSpectrum).zeroModeIndex ≠ 0) :
+    ∃ state : spectrum.State,
+      spectrum.zeroEnergyState state ∧
+        (spectrum.bosonicSector state ∨ spectrum.fermionicSector state) := by
+  have h_sector :
+      Nonempty spectrum.BosonicZeroMode ∨ Nonempty spectrum.FermionicZeroMode :=
+    FiniteBlockPairedSpectrum.zeroModeIndex_nonzero_implies_zeroMode_nonempty
+      spectrum.toFiniteBlockPairedSpectrum h_nonzero
+  cases h_sector with
+  | inl h_boson =>
+      rcases h_boson with ⟨mode⟩
+      exact
+        ⟨spectrum.bosonicZeroModeState mode,
+          spectrum.bosonicZeroMode_zeroEnergy mode,
+          Or.inl (spectrum.bosonicZeroMode_isBosonic mode)⟩
+  | inr h_fermion =>
+      rcases h_fermion with ⟨mode⟩
+      exact
+        ⟨spectrum.fermionicZeroModeState mode,
+          spectrum.fermionicZeroMode_zeroEnergy mode,
+          Or.inr (spectrum.fermionicZeroMode_isFermionic mode)⟩
+
+end FiniteBlockGroundStateSpectrum
 
 end PhysicsLogic.QFT.Supersymmetry
