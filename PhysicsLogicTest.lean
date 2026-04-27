@@ -44,6 +44,7 @@ open PhysicsLogic.GeneralRelativity
 open PhysicsLogic.Examples.IntegratedOneModeWightman
 open PhysicsLogic.Examples.ClassicalHarmonicOscillator
 open PhysicsLogic.Examples.MaxwellU1
+open PhysicsLogic.Examples.Phi4OneLoopBetaFunction
 open PhysicsLogic.Examples.PoiseuilleFlow
 open PhysicsLogic.Examples.SU2T3VacuumSector
 open PhysicsLogic.Examples.WightmanZero
@@ -1197,6 +1198,23 @@ example (E : ℝ) :
 example (E : ℝ) :
     AffineEMPotential.bianchiIdentity (constantElectricXPotential E) :=
   constantElectricX_bianchiIdentity E
+
+example (lambda : ℝ) :
+    phi4OneLoopBeta lambda =
+      3 * lambda ^ (2 : Nat) / (16 * Real.pi ^ (2 : Nat)) :=
+  phi4OneLoopBeta_eq lambda
+
+example :
+    phi4OneLoopBeta 0 = 0 :=
+  phi4OneLoopBeta_zero
+
+example :
+    engineeringDimension4 Phi4CompositeOperator.phiSquared < 4 :=
+  phiSquared_relevant_in_four_dimensions
+
+example :
+    engineeringDimension4 Phi4CompositeOperator.phiFourth = 4 :=
+  phiFourth_marginal_in_four_dimensions
 
 noncomputable example
     (pairing : PositiveEnergyPairingData twoModeFockGrading) :

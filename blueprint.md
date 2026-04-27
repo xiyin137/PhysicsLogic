@@ -136,6 +136,11 @@ These recent improvements should not be undone:
   transformation by a quadratic phase, derived gauge invariance, Bianchi, and
   source-free constant-field Maxwell equations.  `Examples.MaxwellU1` computes
   a constant electric field from `A_0=-Ex` and consumes those theorems.
+- `Examples.Phi4OneLoopBetaFunction` is the first concrete RG computation:
+  it builds the `phi^4` one-loop logarithmic counterterm coefficient from the
+  three contraction channels and the scalar bubble coefficient, differentiates
+  the log counterterm, proves `beta(lambda)=3 lambda^2/(16π^2)`, and checks the
+  Gaussian beta-zero condition.
 - The rest of the FluidMechanics lane now has first-pass coherence theorems:
   kinematic-viscosity recovery, incompressible-continuity density transport,
   potential-flow irrotationality, zero-viscosity Helmholtz vorticity transport,

@@ -337,6 +337,15 @@ check_has_matches "Maxwell U1 example computes electric field strength" \
 check_has_matches "Maxwell U1 example proves source-free equation" \
   'theorem\s+constantElectricX_sourceFreeMaxwell\b' \
   PhysicsLogic/Examples/MaxwellU1.lean
+check_has_matches "RG phi4 one-loop beta example exists" \
+  'def\s+phi4OneLoopBeta\b' \
+  PhysicsLogic/Examples/Phi4OneLoopBetaFunction.lean
+check_has_matches "RG phi4 beta theorem derives coefficient" \
+  'theorem\s+phi4OneLoopBeta_eq\b' \
+  PhysicsLogic/Examples/Phi4OneLoopBetaFunction.lean
+check_has_matches "RG phi4 Gaussian beta-zero theorem exists" \
+  'theorem\s+phi4OneLoopBeta_zero\b' \
+  PhysicsLogic/Examples/Phi4OneLoopBetaFunction.lean
 paper_benchmark_files=(
   AMPS.lean
   Bell.lean
