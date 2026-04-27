@@ -652,9 +652,6 @@ def supportStatement : Prop :=
       PhysicsLogic.PaperLogic.mkSupportId
         PhysicsLogic.AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent ]
 
-theorem supportStatement_verified : supportStatement := by
-  rfl
-
 def theoremStatement : Prop :=
   ∀ data : PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
     data.nonzeroIndexSupport =
@@ -698,7 +695,7 @@ def concept : PhysicsLogic.Philosophy.TechnicalConcept.{1} :=
     kind := PhysicsLogic.Philosophy.TechnicalConceptKind.observable
     carrier := PUnit
     meaning := fun _ => supportStatement
-    nonemptyMeaning := ⟨PUnit.unit, supportStatement_verified⟩
+    nonemptyMeaning := ⟨PUnit.unit, rfl⟩
     compatibleWithParadigm := fun context => context.UsesPremise premiseId
     paradigmPremisesUsed := [premiseId]
     paradigmPremisesUsed_nonempty := by decide

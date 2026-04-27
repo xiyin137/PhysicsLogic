@@ -674,16 +674,10 @@ def phQuantumChshStatement : Prop :=
     (0 : ℝ) (-Real.pi / 2) (3 * Real.pi / 4) (-3 * Real.pi / 4) =
       2 * Real.sqrt 2
 
-theorem phQuantumChshStatement_verified : phQuantumChshStatement :=
-  quantum_chsh_equals
-
 def phNoGoStatement : Prop :=
   ¬∃ (theory : LHVT.{0}),
     ∀ (a b : Setting),
       lhvt_correlation theory a b = quantum_correlation_singlet a b
-
-theorem phNoGoStatement_verified : phNoGoStatement :=
-  bell_theorem
 
 def phBellLocalityPremise : PhysicsLogic.Philosophy.ParadigmPremise :=
   { id := phBellLocalityPremiseId
@@ -1138,21 +1132,6 @@ def phBellSourceLinkedStack :
       · exact ⟨phNoGoClaim, by simp [phBellFormalizationStack, phBellClaims], rfl⟩
     notes :=
       "PaperLogic supplies provenance; Philosophy supplies the paradigm-first architecture." }
-
-def noGoUsesBellLocality : Prop :=
-  bellNoGoHeader.usesParadigm
-    PhysicsLogic.PaperLogic.Catalog.Paradigms.locality_bell
-
-theorem noGoUsesBellLocality_verified : noGoUsesBellLocality := by
-  simp [noGoUsesBellLocality, ClaimHeader.usesParadigm, bellNoGoHeader]
-
-def coverageUsesHiddenVariableFramework : Prop :=
-  coverage.usesFramework
-    PhysicsLogic.PaperLogic.Catalog.Frameworks.probability_finite_hidden_variable
-
-theorem coverageUsesHiddenVariableFramework_verified :
-    coverageUsesHiddenVariableFramework := by
-  simp [coverageUsesHiddenVariableFramework, PaperCoverage.usesFramework, coverage]
 
 end Meta
 

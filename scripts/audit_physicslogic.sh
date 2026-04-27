@@ -140,12 +140,12 @@ require "csv"
 
 path = ARGV.fetch(0)
 budgets = {
-  "Theatre" => 24,
-  "Wrapper" => 17,
+  "Theatre" => 21,
+  "Wrapper" => 15,
   "LiteralPhysicsResult" => 4,
 }
 layer_budgets = {
-  "yes" => 45,
+  "yes" => 40,
 }
 
 classification_counts = Hash.new(0)
@@ -521,6 +521,9 @@ check_no_matches "critical trim: no two-point path-integral eval wrapper theorem
   PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
 check_no_matches "critical trim: no Philosophy ID constructor theorem wrappers" \
   'theorem\s+(mkParadigmId_isLegacyString|mkConceptId_isLegacyString|mkFrameworkId_isLegacyString|mkBridgeId_isLegacyString|mkClaimId_isLegacyString|mkArgumentId_isLegacyString|mkPremiseId_isLegacyString|mkCanonicalParadigmId_isAudited|mkCanonicalConceptId_isAudited|mkCanonicalFrameworkId_isAudited|mkCanonicalBridgeId_isAudited|mkCanonicalClaimId_isAudited|mkCanonicalArgumentId_isAudited|mkCanonicalPremiseId_isAudited)\b' \
+  PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+check_no_matches "critical trim: no paper metadata verified-statement wrappers" \
+  'theorem\s+(phQuantumChshStatement_verified|phNoGoStatement_verified|noGoUsesBellLocality_verified|coverageUsesHiddenVariableFramework_verified|supportStatement_verified)\b' \
   PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
 
 paper_benchmark_files=(
