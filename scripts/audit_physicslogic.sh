@@ -639,6 +639,14 @@ for paper_file in "${paper_benchmark_files[@]}"; do
 done
 check_has_matches "Weinberg-Witten stress-tensor misconception is catalogued" 'weinberg_witten_stress_tensor_hypothesis_optional' PhysicsLogic/PaperLogic/Catalog/Misconceptions.lean
 
+section "Symmetries source-attribution gates"
+check_has_matches "generic SourceClaimFor infrastructure exists" 'structure\s+SourceClaimFor\b' PhysicsLogic/Assumptions.lean
+check_has_matches "SourceClaimFor discharges through SourceClaim evidence" 'claim\.evidence' PhysicsLogic/Assumptions.lean
+check_has_matches "Spinor appendix helpers require aligned source claims" 'SourceClaimFor' PhysicsLogic/Symmetries/Spinors.lean
+check_no_matches "Spinor appendix helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/Symmetries/Spinors.lean
+check_has_matches "Super-Poincare appendix helpers require aligned source claims" 'SourceClaimFor' PhysicsLogic/Symmetries/SuperPoincare.lean
+check_no_matches "Super-Poincare appendix helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/Symmetries/SuperPoincare.lean
+
 section "StringTheory source-attribution gates"
 check_has_matches "StringSourceClaim infrastructure exists" 'structure\s+StringSourceClaim\b' PhysicsLogic/StringTheory/SourceClaims.lean
 check_has_matches "StringSourceClaim discharges through SourceClaim evidence" 'claim\.evidence' PhysicsLogic/StringTheory/SourceClaims.lean

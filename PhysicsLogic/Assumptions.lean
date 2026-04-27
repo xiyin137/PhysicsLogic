@@ -168,6 +168,45 @@ def toSupportHeader (claim : SourceClaim) (summary : String) :
 
 end SourceClaim
 
+/-- A source claim aligned to a stable assumption/support identifier and target proposition.
+
+This is the generic version of the source-boundary wrapper used by specialized
+lanes: an imported package can be discharged only when the wrapped `SourceClaim`
+has the expected support id and a logically equivalent statement. -/
+structure SourceClaimFor (id : String) (P : Prop) where
+  claim : SourceClaim
+  support_eq : claim.id = PaperLogic.mkSupportId id
+  statement_iff : claim.statement ↔ P
+
+namespace SourceClaimFor
+
+/-- Discharge an aligned source claim into its target proposition. -/
+def discharge {id : String} {P : Prop} (h : SourceClaimFor id P) : P :=
+  h.statement_iff.mp h.claim.evidence
+
+/-- The wrapped source claim carries the support id named by the stable key. -/
+theorem claim_id_eq {id : String} {P : Prop}
+    (h : SourceClaimFor id P) : h.claim.id = PaperLogic.mkSupportId id :=
+  h.support_eq
+
+/-- Build an aligned source claim when the source statement is definitionally the
+target proposition. -/
+def exact (id : String) (claim : SourceClaim)
+    (h_id : claim.id = PaperLogic.mkSupportId id)
+    {P : Prop} (h_statement : claim.statement = P) : SourceClaimFor id P :=
+  { claim := claim
+    support_eq := h_id
+    statement_iff := by
+      subst h_statement
+      exact Iff.rfl }
+
+/-- Turn an aligned source claim into a support header for paper/lane ledgers. -/
+def toSupportHeader {id : String} {P : Prop}
+    (h : SourceClaimFor id P) (summary : String) : PaperLogic.SupportHeader :=
+  h.claim.toSupportHeader summary
+
+end SourceClaimFor
+
 /-- Alignment relation for the same source/literature input appearing in two
 lanes.  Bridges should use this instead of raw `SourceClaim` equality, because
 the physics requirement is equality of support identity plus logical content,
@@ -1153,19 +1192,19 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
   else if entry.id = AssumptionId.symSpinorCliffordAlgebraRelation then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.Symmetries.clifford_algebra_relation_from_coordinate_presentation
+      replacementTarget := some `PhysicsLogic.Symmetries.CliffordCoordinatePresentation.cliffordRelation
       rationale :=
         "These Clifford, Fock, and chirality identities are representation-theoretic mathematics and should be derived from the Mathlib CliffordAlgebra bridge or imported as mathematical support." }
   else if entry.id = AssumptionId.symSpinorEvenCliffordFockRelation then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.Symmetries.even_clifford_fock_relation_via_assumption
+      replacementTarget := some `PhysicsLogic.Symmetries.even_clifford_fock_relation_via_source_claim
       rationale :=
         "These Clifford, Fock, and chirality identities are representation-theoretic mathematics and should be derived from the Mathlib CliffordAlgebra bridge or imported as mathematical support." }
   else if entry.id = AssumptionId.symSpinorChiralityEigenspaceDimensions then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.Symmetries.chirality_eigenspace_dimensions_via_assumption
+      replacementTarget := some `PhysicsLogic.Symmetries.chirality_eigenspace_dimensions_via_source_claim
       rationale :=
         "These Clifford, Fock, and chirality identities are representation-theoretic mathematics and should be derived from the Mathlib CliffordAlgebra bridge or imported as mathematical support." }
   else if entry.id = AssumptionId.quantumPureToDensityAxioms then
