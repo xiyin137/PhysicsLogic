@@ -100,6 +100,10 @@ noncomputable def cutoffBlockPairedSpectrum
     FiniteBlockPairedSpectrum.{0, 0} PositiveOscillatorBeta where
   PositiveLevel := Fin cutoff
   fintypePositiveLevel := inferInstance
+  BosonicZeroMode := PUnit
+  FermionicZeroMode := Fin 0
+  bosonicZeroModeFintype := inferInstance
+  fermionicZeroModeFintype := inferInstance
   betaValue := fun beta => beta.value
   positiveBeta := fun beta => 0 < beta.value
   positiveBeta_value_pos := by
@@ -111,8 +115,6 @@ noncomputable def cutoffBlockPairedSpectrum
     have hpos : 0 < ((level.val + 1 : ℕ) : ℝ) := by
       exact_mod_cast Nat.succ_pos level.val
     simpa [cutoffPairingBlock] using le_of_lt hpos
-  bosonicZeroModes := 1
-  fermionicZeroModes := 0
   support :=
     mkSupportId "examples.susy_harmonic_oscillator.cutoff_block_spectrum"
 
@@ -128,6 +130,8 @@ theorem cutoffBlockPairedSpectrum_trace_eq_one
       (cutoffBlockPairedSpectrum cutoff).gradedTraceReal_eq_zeroModeIndex_from_blocks beta
     _ = (1 : ℝ) := by
       simp [cutoffBlockPairedSpectrum, FinitePairedSpectrum.zeroModeIndex,
-        FiniteBlockPairedSpectrum.toFinitePairedSpectrum]
+        FiniteBlockPairedSpectrum.toFinitePairedSpectrum,
+        FiniteBlockPairedSpectrum.bosonicZeroModes,
+        FiniteBlockPairedSpectrum.fermionicZeroModes]
 
 end PhysicsLogic.Examples.SUSYHarmonicOscillator

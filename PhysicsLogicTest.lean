@@ -1343,6 +1343,11 @@ example :
       0 < pairedSpectrumFiniteBlockPairedSpectrum.fermionicZeroModes :=
   pairedSpectrum_nonzeroIndex_zeroMode_present
 
+example :
+    Nonempty pairedSpectrumFiniteBlockPairedSpectrum.BosonicZeroMode ∨
+      Nonempty pairedSpectrumFiniteBlockPairedSpectrum.FermionicZeroMode :=
+  pairedSpectrum_nonzeroIndex_zeroMode_nonempty
+
 def oscillatorBetaOne : PositiveOscillatorBeta :=
   ⟨1, by norm_num⟩
 

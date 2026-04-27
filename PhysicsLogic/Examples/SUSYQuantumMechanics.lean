@@ -733,6 +733,10 @@ noncomputable def pairedSpectrumFiniteBlockPairedSpectrum :
     FiniteBlockPairedSpectrum.{0, 0, 0, 0} ValidationBeta where
   PositiveLevel := PositiveBosonicMode
   fintypePositiveLevel := inferInstance
+  BosonicZeroMode := PUnit
+  FermionicZeroMode := Fin 0
+  bosonicZeroModeFintype := inferInstance
+  fermionicZeroModeFintype := inferInstance
   betaValue := fun beta => beta.value
   positiveBeta := fun beta => beta.value > 0
   positiveBeta_value_pos := by
@@ -743,8 +747,6 @@ noncomputable def pairedSpectrumFiniteBlockPairedSpectrum :
     intro level
     change 0 ≤ (2 : ℝ)
     norm_num
-  bosonicZeroModes := 1
-  fermionicZeroModes := 0
   support := mkSupportId "examples.susy_qm.paired_spectrum.finite_block_paired_spectrum"
 
 /-- The finite paired-spectrum interface is obtained from concrete positive
@@ -827,6 +829,18 @@ theorem pairedSpectrum_nonzeroIndex_zeroMode_present :
     norm_num
   exact
     FiniteBlockPairedSpectrum.zeroModeIndex_nonzero_implies_zeroMode_present
+      pairedSpectrumFiniteBlockPairedSpectrum h_nonzero
+
+/-- The concrete nonzero finite index identifies an inhabited typed zero-mode
+sector, not just a positive numeric count. -/
+theorem pairedSpectrum_nonzeroIndex_zeroMode_nonempty :
+    Nonempty pairedSpectrumFiniteBlockPairedSpectrum.BosonicZeroMode ∨
+      Nonempty pairedSpectrumFiniteBlockPairedSpectrum.FermionicZeroMode := by
+  have h_nonzero : pairedSpectrumFinitePairedSpectrum.zeroModeIndex ≠ 0 := by
+    change (1 : Int) ≠ 0
+    norm_num
+  exact
+    FiniteBlockPairedSpectrum.zeroModeIndex_nonzero_implies_zeroMode_nonempty
       pairedSpectrumFiniteBlockPairedSpectrum h_nonzero
 
 /-- Capabilities that a SUSY-QM validation example may exercise.  This keeps

@@ -143,6 +143,12 @@ check_has_matches "SUSY-QM example derives positive bosonic energy" \
 check_has_matches "PairedSpectrum has block-derived finite spectrum interface" \
   'structure\s+FiniteBlockPairedSpectrum\b' \
   PhysicsLogic/QFT/Supersymmetry/PairedSpectrum.lean
+check_has_matches "Block-derived PairedSpectrum has typed zero-mode sectors" \
+  'BosonicZeroMode\s*:\s*Type' \
+  PhysicsLogic/QFT/Supersymmetry/PairedSpectrum.lean
+check_no_matches "Block-derived PairedSpectrum does not store raw zero-mode counts" \
+  '^\s+(bosonicZeroModes|fermionicZeroModes)\s*:\s*Nat\b' \
+  PhysicsLogic/QFT/Supersymmetry/PairedSpectrum.lean
 check_has_matches "PairedSpectrum derives positive-level pairing from blocks" \
   'theorem\s+positiveLevel_pairing_from_block\b' \
   PhysicsLogic/QFT/Supersymmetry/PairedSpectrum.lean
@@ -152,8 +158,14 @@ check_has_matches "SUSY-QM example builds finite spectrum from pairing blocks" \
 check_has_matches "PairedSpectrum proves nonzero finite index gives zero-mode sector" \
   'theorem\s+zeroModeIndex_nonzero_implies_zeroMode_present\b' \
   PhysicsLogic/QFT/Supersymmetry/PairedSpectrum.lean
+check_has_matches "PairedSpectrum proves nonzero finite index gives inhabited zero-mode sector" \
+  'theorem\s+zeroModeIndex_nonzero_implies_zeroMode_nonempty\b' \
+  PhysicsLogic/QFT/Supersymmetry/PairedSpectrum.lean
 check_has_matches "SUSY-QM example applies nonzero-index zero-mode theorem" \
   'theorem\s+pairedSpectrum_nonzeroIndex_zeroMode_present\b' \
+  PhysicsLogic/Examples/SUSYQuantumMechanics.lean
+check_has_matches "SUSY-QM example applies inhabited zero-mode theorem" \
+  'theorem\s+pairedSpectrum_nonzeroIndex_zeroMode_nonempty\b' \
   PhysicsLogic/Examples/SUSYQuantumMechanics.lean
 check_has_matches "PairedSpectrum proves finite trace integrality from cancellation" \
   'theorem\s+gradedTraceReal_integerValued\b' \

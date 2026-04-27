@@ -68,16 +68,32 @@ from the block bijection theorem in `Supersymmetry.Algebra`. -/
 structure FiniteBlockPairedSpectrum (Beta : Type v) where
   PositiveLevel : Type u
   fintypePositiveLevel : Fintype PositiveLevel
+  BosonicZeroMode : Type u
+  FermionicZeroMode : Type u
+  bosonicZeroModeFintype : Fintype BosonicZeroMode
+  fermionicZeroModeFintype : Fintype FermionicZeroMode
   betaValue : Beta -> ℝ
   positiveBeta : Beta -> Prop
   positiveBeta_value_pos : ∀ beta, positiveBeta beta -> 0 < betaValue beta
   block : PositiveLevel -> NonzeroEnergySUSYPairingBlock
   block_energy_nonnegative : ∀ level, 0 ≤ (block level).energy
-  bosonicZeroModes : Nat
-  fermionicZeroModes : Nat
   support : SupportId
 
 namespace FiniteBlockPairedSpectrum
+
+/-- The number of bosonic zero modes is the cardinality of the typed finite
+zero-mode sector, not an independent numeric field. -/
+noncomputable def bosonicZeroModes {Beta : Type v}
+    (spectrum : FiniteBlockPairedSpectrum.{u, v} Beta) : Nat :=
+  letI : Fintype spectrum.BosonicZeroMode := spectrum.bosonicZeroModeFintype
+  Fintype.card spectrum.BosonicZeroMode
+
+/-- The number of fermionic zero modes is the cardinality of the typed finite
+zero-mode sector, not an independent numeric field. -/
+noncomputable def fermionicZeroModes {Beta : Type v}
+    (spectrum : FiniteBlockPairedSpectrum.{u, v} Beta) : Nat :=
+  letI : Fintype spectrum.FermionicZeroMode := spectrum.fermionicZeroModeFintype
+  Fintype.card spectrum.FermionicZeroMode
 
 /-- Convert a spectrum built from positive-energy SUSY pairing blocks into the
 finite paired-spectrum interface.  The unique `none` level is the zero-energy
@@ -362,6 +378,21 @@ theorem zeroModeIndex_nonzero_implies_zeroMode_present {Beta : Type v}
   have hf : spectrum.fermionicZeroModes = 0 := Nat.eq_zero_of_le_zero hnone.2
   apply h_nonzero
   simp [FinitePairedSpectrum.zeroModeIndex, toFinitePairedSpectrum, hb, hf]
+
+/-- A nonzero finite block-derived index gives an actual inhabited typed
+zero-mode sector.  This is stronger than merely reporting a positive numeric
+count. -/
+theorem zeroModeIndex_nonzero_implies_zeroMode_nonempty {Beta : Type v}
+    (spectrum : FiniteBlockPairedSpectrum.{u, v} Beta)
+    (h_nonzero : (spectrum.toFinitePairedSpectrum).zeroModeIndex ≠ 0) :
+    Nonempty spectrum.BosonicZeroMode ∨ Nonempty spectrum.FermionicZeroMode := by
+  letI : Fintype spectrum.BosonicZeroMode := spectrum.bosonicZeroModeFintype
+  letI : Fintype spectrum.FermionicZeroMode := spectrum.fermionicZeroModeFintype
+  cases spectrum.zeroModeIndex_nonzero_implies_zeroMode_present h_nonzero with
+  | inl h_boson =>
+      exact Or.inl ((Fintype.card_pos_iff).mp h_boson)
+  | inr h_fermion =>
+      exact Or.inr ((Fintype.card_pos_iff).mp h_fermion)
 
 end FiniteBlockPairedSpectrum
 

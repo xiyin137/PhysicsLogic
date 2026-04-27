@@ -84,9 +84,11 @@ These recent improvements should not be undone:
   before it can carry the benchmark.
 - `FiniteBlockPairedSpectrum` converts positive-energy SUSY pairing blocks
   into a finite paired-spectrum interface, deriving multiplicity equality from
-  block bijections instead of accepting it only as a spectrum field.
+  block bijections instead of accepting it only as a spectrum field.  Its
+  zero-mode sectors are typed finite objects, not raw numeric counts.
   It also proves the finite implication from nonzero index to a nonempty
-  zero-mode sector and the finite integer-valued trace theorem.
+  zero-mode sector, produces an inhabited zero-mode type from a nonzero index,
+  and proves the finite integer-valued trace theorem.
 - `Examples.SUSYQuantumMechanics` now exposes a concrete positive-energy
   pairing block tied to the displayed supercharge and Hamiltonian action; this
   is the finite-model seed for B1, not a substitute for the full
@@ -253,7 +255,9 @@ The WC benchmark demand-pulls the following library work:
   convergence and cutoff-limit theorem remains future work.
 - B3: zero-mode signature theorem: Witten index equals bosonic zero modes minus
   fermionic zero modes, with nonzero index implying a supersymmetric ground
-  state.
+  state.  The finite block-derived layer now produces an inhabited typed
+  zero-mode sector from a nonzero index; a Hilbert-space ground-state bridge
+  remains future work.
 - B4: SU(2) flat-connection/quantized-vacuum-sector content at the honest
   classical-versus-quantized boundary.
 - B5: Witten-index integrality theorem.  The finite block-derived substrate now
