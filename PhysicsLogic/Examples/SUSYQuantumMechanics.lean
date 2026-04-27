@@ -723,6 +723,26 @@ theorem pairedSpectrumWittenIndex_nonzero :
   simp [pairedSpectrumWittenIndexData, pairedSpectrumTraceExpressionAt,
     FiniteWittenTraceExpression.indexContribution]
 
+/-- The concrete finite trace value `1` proves nonzero Witten index through
+the generic trace-to-index theorem. -/
+theorem pairedSpectrumWittenIndex_nonzero_from_traceValue :
+    WittenIndexNonzero pairedSpectrumWittenIndexData := by
+  apply WittenIndexDefined.nonzero_of_traceValue_ne_zero
+    pairedSpectrumWittenIndexData pairedSpectrumWittenIndex_defined
+    validationBetaOne validationBetaOne.positive
+  change (pairedSpectrumTraceExpressionAt validationBetaOne).signedTraceContribution ≠ 0
+  rw [pairedSpectrumTraceValue_eq_one]
+  norm_num
+
+theorem pairedSpectrumWittenIndex_nonzero_at_positive
+    (beta : ValidationBeta) (h_beta : beta.value > 0) :
+    pairedSpectrumWittenIndexData.indexValue beta ≠ 0 :=
+  WittenIndexBetaIndependent.nonzero_at_positive
+    pairedSpectrumWittenIndexData
+    pairedSpectrumWittenIndex_betaIndependent
+    pairedSpectrumWittenIndex_nonzero_from_traceValue
+    beta h_beta
+
 /-- Block-paired finite spectral data behind the paired-spectrum validation
 model.
 

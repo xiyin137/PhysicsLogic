@@ -363,6 +363,32 @@ theorem toWittenIndexData_nonzero {Beta : Type v}
   obtain ⟨beta, h_beta⟩ := positiveBeta_nonempty
   exact ⟨beta, h_beta, h_nonzero⟩
 
+/-- If a concrete finite paired-spectrum trace evaluates to a nonzero real
+number, then the associated `WittenIndexData` has nonzero integer index. -/
+theorem toWittenIndexData_nonzero_of_gradedTraceReal_ne_zero {Beta : Type v}
+    {RegulatorParameter : Type w}
+    (spectrum : FinitePairedSpectrum.{u, v} Beta)
+    (id : String) (system : SUSYQuantumMechanics)
+    (positiveBeta_nonempty : ∃ beta, spectrum.positiveBeta beta)
+    (regulatorParameter : RegulatorParameter)
+    (definitionSupport traceSupport betaIndependenceSupport
+      positiveEnergyPairingSupport : SupportId)
+    (beta : Beta) (h_beta : spectrum.positiveBeta beta)
+    (h_trace : spectrum.gradedTraceReal beta ≠ 0) :
+    WittenIndexNonzero
+      (spectrum.toWittenIndexData id system positiveBeta_nonempty
+        regulatorParameter definitionSupport traceSupport betaIndependenceSupport
+        positiveEnergyPairingSupport) := by
+  refine ⟨beta, h_beta, ?_⟩
+  intro h_index_zero
+  have h_zero : spectrum.zeroModeIndex = 0 := by
+    simpa [toWittenIndexData] using h_index_zero
+  apply h_trace
+  calc
+    spectrum.gradedTraceReal beta = (spectrum.zeroModeIndex : ℝ) :=
+      spectrum.gradedTraceReal_eq_zeroModeIndex beta
+    _ = 0 := by simp [h_zero]
+
 end FinitePairedSpectrum
 
 namespace FiniteBlockPairedSpectrum
@@ -446,6 +472,29 @@ theorem zeroModeIndex_nonzero_implies_zeroEnergyState {Beta : Type v}
         ⟨spectrum.fermionicZeroModeState mode,
           spectrum.fermionicZeroMode_zeroEnergy mode,
           Or.inr (spectrum.fermionicZeroMode_isFermionic mode)⟩
+
+/-- A nonzero finite graded trace produces an actual zero-energy state in one
+of the graded sectors.  This composes the finite trace-cancellation theorem
+with the finite zero-mode ground-state bridge, so users do not need to insert
+a separate nonzero-index hypothesis by hand. -/
+theorem zeroEnergyState_of_gradedTraceReal_ne_zero {Beta : Type v}
+    (spectrum : FiniteBlockGroundStateSpectrum.{u, v} Beta)
+    (beta : Beta)
+    (h_trace :
+      (spectrum.toFiniteBlockPairedSpectrum.toFinitePairedSpectrum).gradedTraceReal beta ≠ 0) :
+    ∃ state : spectrum.State,
+      spectrum.zeroEnergyState state ∧
+        (spectrum.bosonicSector state ∨ spectrum.fermionicSector state) := by
+  have h_nonzero :
+      (spectrum.toFiniteBlockPairedSpectrum.toFinitePairedSpectrum).zeroModeIndex ≠ 0 := by
+    intro h_index_zero
+    apply h_trace
+    calc
+      (spectrum.toFiniteBlockPairedSpectrum.toFinitePairedSpectrum).gradedTraceReal beta =
+          (((spectrum.toFiniteBlockPairedSpectrum.toFinitePairedSpectrum).zeroModeIndex) : ℝ) :=
+        (spectrum.toFiniteBlockPairedSpectrum).gradedTraceReal_eq_zeroModeIndex_from_blocks beta
+      _ = 0 := by simp [h_index_zero]
+  exact spectrum.zeroModeIndex_nonzero_implies_zeroEnergyState h_nonzero
 
 end FiniteBlockGroundStateSpectrum
 

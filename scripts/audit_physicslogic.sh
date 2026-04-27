@@ -167,6 +167,15 @@ check_has_matches "PairedSpectrum has finite ground-state bridge interface" \
 check_has_matches "PairedSpectrum proves nonzero finite index gives zero-energy state" \
   'theorem\s+zeroModeIndex_nonzero_implies_zeroEnergyState\b' \
   PhysicsLogic/QFT/Supersymmetry/PairedSpectrum.lean
+check_has_matches "Witten index derives nonzero index from nonzero trace value" \
+  'theorem\s+WittenIndexDefined\.nonzero_of_traceValue_ne_zero\b' \
+  PhysicsLogic/QFT/Supersymmetry/Index.lean
+check_has_matches "PairedSpectrum derives nonzero WittenIndexData from nonzero finite trace" \
+  'theorem\s+toWittenIndexData_nonzero_of_gradedTraceReal_ne_zero\b' \
+  PhysicsLogic/QFT/Supersymmetry/PairedSpectrum.lean
+check_has_matches "PairedSpectrum derives zero-energy state from nonzero finite trace" \
+  'theorem\s+zeroEnergyState_of_gradedTraceReal_ne_zero\b' \
+  PhysicsLogic/QFT/Supersymmetry/PairedSpectrum.lean
 check_has_matches "SUSY-QM example applies nonzero-index zero-mode theorem" \
   'theorem\s+pairedSpectrum_nonzeroIndex_zeroMode_present\b' \
   PhysicsLogic/Examples/SUSYQuantumMechanics.lean
@@ -215,6 +224,9 @@ check_has_matches "SUSY harmonic oscillator cutoff has ground-state bridge" \
 check_has_matches "SUSY harmonic oscillator cutoff derives zero-energy state from index" \
   'theorem\s+cutoffBlockSpectrum_nonzeroIndex_zeroEnergyState\b' \
   PhysicsLogic/Examples/SUSYHarmonicOscillator.lean
+check_has_matches "SUSY harmonic oscillator derives zero-energy state from nonzero trace" \
+  'theorem\s+cutoffBlockSpectrum_nonzeroTrace_zeroEnergyState\b' \
+  PhysicsLogic/Examples/SUSYHarmonicOscillator.lean
 check_has_matches "Witten benchmark imports concrete oscillator example" \
   'import\s+PhysicsLogic\.Examples\.SUSYHarmonicOscillator\b' \
   PhysicsLogic/Papers/WittenConstraints.lean
@@ -226,6 +238,9 @@ check_has_matches "Witten benchmark exposes oscillator unique zero-energy theore
   PhysicsLogic/Papers/WittenConstraints.lean
 check_has_matches "Witten benchmark exposes oscillator nonzero-index ground-state theorem" \
   'theorem\s+susyHarmonicOscillator_cutoff_nonzeroIndex_hasZeroEnergyState\b' \
+  PhysicsLogic/Papers/WittenConstraints.lean
+check_has_matches "Witten benchmark exposes oscillator nonzero-trace ground-state theorem" \
+  'theorem\s+susyHarmonicOscillator_cutoff_nonzeroTrace_hasZeroEnergyState\b' \
   PhysicsLogic/Papers/WittenConstraints.lean
 check_has_matches "Witten benchmark imports concrete SU2 T3 sector example" \
   'import\s+PhysicsLogic\.Examples\.SU2T3VacuumSector\b' \

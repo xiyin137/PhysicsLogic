@@ -268,4 +268,23 @@ theorem cutoffBlockSpectrum_nonzeroIndex_zeroEnergyState
     FiniteBlockGroundStateSpectrum.zeroModeIndex_nonzero_implies_zeroEnergyState
       ground h_nonzero
 
+/-- The computed nonzero finite graded trace itself produces a zero-energy
+oscillator state; the proof factors through the reusable finite trace-to-ground
+state theorem rather than inserting a separate nonzero-index assumption. -/
+theorem cutoffBlockSpectrum_nonzeroTrace_zeroEnergyState
+    (beta : PositiveOscillatorBeta) (cutoff : ℕ) :
+    ∃ state : CutoffOscillatorState cutoff,
+      cutoffStateEnergy state = 0 ∧
+        (CutoffBosonicSector state ∨ CutoffFermionicSector state) := by
+  refine
+    FiniteBlockGroundStateSpectrum.zeroEnergyState_of_gradedTraceReal_ne_zero
+      (cutoffGroundStateSpectrum cutoff) beta ?_
+  intro h_trace_zero
+  have h_trace_one :
+      ((cutoffGroundStateSpectrum cutoff).toFiniteBlockPairedSpectrum.toFinitePairedSpectrum).gradedTraceReal
+          beta = (1 : ℝ) :=
+    cutoffBlockPairedSpectrum_trace_eq_one beta cutoff
+  rw [h_trace_one] at h_trace_zero
+  norm_num at h_trace_zero
+
 end PhysicsLogic.Examples.SUSYHarmonicOscillator

@@ -1075,6 +1075,12 @@ example :
 
 example :
     PhysicsLogic.Papers.WittenConstraints.manifest.HasTheorem
+      `PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoff_nonzeroTrace_hasZeroEnergyState := by
+  simp [PaperFileManifest.HasTheorem,
+    PhysicsLogic.Papers.WittenConstraints.manifest]
+
+example :
+    PhysicsLogic.Papers.WittenConstraints.manifest.HasTheorem
       `PhysicsLogic.Papers.WittenConstraints.su2T3_quantizedVacuumSector_card_eq_two := by
   simp [PaperFileManifest.HasTheorem,
     PhysicsLogic.Papers.WittenConstraints.manifest]
@@ -1102,6 +1108,13 @@ example (cutoff : ℕ) :
         (CutoffBosonicSector state ∨ CutoffFermionicSector state) :=
   PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoff_nonzeroIndex_hasZeroEnergyState
     cutoff
+
+example (cutoff : ℕ) :
+    ∃ state : CutoffOscillatorState cutoff,
+      cutoffStateEnergy state = 0 ∧
+        (CutoffBosonicSector state ∨ CutoffFermionicSector state) :=
+  PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoff_nonzeroTrace_hasZeroEnergyState
+    ⟨1, by norm_num⟩ cutoff
 
 example :
     PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.CardinalityEquals
@@ -1506,6 +1519,14 @@ example :
     WittenIndexNonzero pairedSpectrumWittenIndexData :=
   pairedSpectrumWittenIndex_nonzero
 
+example :
+    WittenIndexNonzero pairedSpectrumWittenIndexData :=
+  pairedSpectrumWittenIndex_nonzero_from_traceValue
+
+example (beta : ValidationBeta) (h_beta : beta.value > 0) :
+    pairedSpectrumWittenIndexData.indexValue beta ≠ 0 :=
+  pairedSpectrumWittenIndex_nonzero_at_positive beta h_beta
+
 example (beta : ValidationBeta) :
     pairedSpectrumFinitePairedSpectrum.gradedTraceReal beta =
       (pairedSpectrumFinitePairedSpectrum.zeroModeIndex : ℝ) :=
@@ -1595,6 +1616,12 @@ example (cutoff : ℕ) :
       cutoffStateEnergy state = 0 ∧
         (CutoffBosonicSector state ∨ CutoffFermionicSector state) :=
   cutoffBlockSpectrum_nonzeroIndex_zeroEnergyState cutoff
+
+example (cutoff : ℕ) :
+    ∃ state : CutoffOscillatorState cutoff,
+      cutoffStateEnergy state = 0 ∧
+        (CutoffBosonicSector state ∨ CutoffFermionicSector state) :=
+  cutoffBlockSpectrum_nonzeroTrace_zeroEnergyState oscillatorBetaOne cutoff
 
 example :
     SUSYQMValidationCapability.nonzeroOddSupercharge ∈

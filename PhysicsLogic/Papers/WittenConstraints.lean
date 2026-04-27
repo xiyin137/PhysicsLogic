@@ -298,6 +298,17 @@ theorem susyHarmonicOscillator_cutoff_nonzeroIndex_hasZeroEnergyState
         (CutoffBosonicSector state ∨ CutoffFermionicSector state) :=
   cutoffBlockSpectrum_nonzeroIndex_zeroEnergyState cutoff
 
+/-- In the concrete SUSY harmonic oscillator cutoff, the nonzero computed
+finite graded trace itself produces a zero-energy state.  This is the paper
+client of the reusable trace-to-ground-state theorem and avoids inserting the
+nonzero-index hypothesis as a separate manual step. -/
+theorem susyHarmonicOscillator_cutoff_nonzeroTrace_hasZeroEnergyState
+    (beta : PositiveOscillatorBeta) (cutoff : ℕ) :
+    ∃ state : CutoffOscillatorState cutoff,
+      cutoffStateEnergy state = 0 ∧
+        (CutoffBosonicSector state ∨ CutoffFermionicSector state) :=
+  cutoffBlockSpectrum_nonzeroTrace_zeroEnergyState beta cutoff
+
 /-- Concrete SU(2) `T^3` quantized-sector paper-client theorem: the finite
 carrier at the honest quantum-sector boundary has cardinality `2`.
 
@@ -1112,6 +1123,7 @@ def manifest : PaperFileManifest :=
       [ `PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoffTrace_tendsto_one,
         `PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoff_uniqueZeroEnergy,
         `PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoff_nonzeroIndex_hasZeroEnergyState,
+        `PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoff_nonzeroTrace_hasZeroEnergyState,
         `PhysicsLogic.Papers.WittenConstraints.su2T3_quantizedVacuumSector_card_eq_two,
         `PhysicsLogic.Papers.WittenConstraints.su2T3_quantizedVacuumSector_classical_projection_constant ]
     claims_listed_in_coverage := by

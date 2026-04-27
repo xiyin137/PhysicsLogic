@@ -89,7 +89,9 @@ These recent improvements should not be undone:
   It also proves the finite implication from nonzero index to a nonempty
   zero-mode sector, produces an inhabited zero-mode type from a nonzero index,
   offers an enriched finite ground-state bridge from zero-mode sectors to
-  actual zero-energy states, and proves the finite integer-valued trace theorem.
+  actual zero-energy states, proves the finite integer-valued trace theorem,
+  and now composes a nonzero computed finite trace directly into a zero-energy
+  state without asking paper files to insert a separate nonzero-index premise.
 - `Examples.SUSYQuantumMechanics` now exposes a concrete positive-energy
   pairing block tied to the displayed supercharge and Hamiltonian action; this
   is the finite-model seed for B1, not a substitute for the full
@@ -100,8 +102,9 @@ These recent improvements should not be undone:
   cutoff state carrier, proves the bosonic vacuum is the unique zero-energy
   state, instantiates the finite ground-state bridge, and proves the cutoff
   trace sequence converges to `1` because every cutoff already equals `1`.
-  It is not yet the full analytic infinite-trace theorem for an untruncated
-  Hilbert space.
+  The cutoff model now also derives a zero-energy state from the nonzero
+  computed finite trace itself.  It is not yet the full analytic infinite-trace
+  theorem for an untruncated Hilbert space.
 - `WittenConstraints.lean` no longer uses the old single-case compactification
   enums; T3 geometry, boundary condition, spin structure, gauge twist,
   finite-volume regulator, and preserved supercharge selection are typed.  It

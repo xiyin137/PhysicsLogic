@@ -62,4 +62,34 @@ def WittenIndexBetaIndependent (index : WittenIndexData.{u, v, w, x}) : Prop :=
 def WittenIndexNonzero (index : WittenIndexData.{u, v, w, x}) : Prop :=
   ∃ b, index.positiveBeta b ∧ index.indexValue b ≠ 0
 
+/-- A nonzero evaluated trace at a positive regulator proves that the Witten
+index is nonzero.  This is the small logical step needed after a concrete
+finite trace computation has been performed. -/
+theorem WittenIndexDefined.nonzero_of_traceValue_ne_zero
+    (index : WittenIndexData.{u, v, w, x})
+    (h_defined : WittenIndexDefined index)
+    (beta : index.Beta) (h_beta : index.positiveBeta beta)
+    (h_trace :
+      index.traceValue (index.traceExpressionAt beta) ≠ 0) :
+    WittenIndexNonzero index := by
+  refine ⟨beta, h_beta, ?_⟩
+  intro h_index_zero
+  exact h_trace ((h_defined beta h_beta).trans h_index_zero)
+
+/-- If the Witten index is beta-independent and nonzero at one positive
+regulator, then it is nonzero at every positive regulator. -/
+theorem WittenIndexBetaIndependent.nonzero_at_positive
+    (index : WittenIndexData.{u, v, w, x})
+    (h_beta_independent : WittenIndexBetaIndependent index)
+    (h_nonzero : WittenIndexNonzero index)
+    (beta : index.Beta) (h_beta : index.positiveBeta beta) :
+    index.indexValue beta ≠ 0 := by
+  rcases h_nonzero with ⟨beta₀, h_beta₀, h_index₀⟩
+  intro h_index
+  apply h_index₀
+  calc
+    index.indexValue beta₀ = index.indexValue beta :=
+      h_beta_independent beta₀ beta h_beta₀ h_beta
+    _ = 0 := h_index
+
 end PhysicsLogic.QFT.Supersymmetry
