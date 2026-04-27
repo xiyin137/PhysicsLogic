@@ -1222,6 +1222,18 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
             AssumptionId.stringSuperPerturbativeSpuriousSingularityControl ∨
           entry.id =
             AssumptionId.stringSuperPerturbativeVerticalIntegration ∨
+          entry.id =
+            AssumptionId.stringDinstantonTransseriesAndModuliIntegral ∨
+          entry.id =
+            AssumptionId.stringDinstantonCOneZzContributionAndNormalization ∨
+          entry.id =
+            AssumptionId.stringDinstantonTypeIIBAxioDilatonExpansion ∨
+          entry.id =
+            AssumptionId.stringDinstantonOpenClosedSftZeroModeGaugeFixing ∨
+          entry.id =
+            AssumptionId.stringDinstantonNormalizationFromZeroModeMeasure ∨
+          entry.id =
+            AssumptionId.stringDinstantonMultipleIkktIntegralScaling ∨
           entry.id = AssumptionId.stringAnomalyTypeIibCancellation ∨
           entry.id = AssumptionId.stringAnomalyTypeIHeteroticFactorization ∨
           entry.id = AssumptionId.stringAnomalyGreenSchwarzCancellation then

@@ -1,4 +1,4 @@
-import PhysicsLogic.Assumptions
+import PhysicsLogic.StringTheory.SourceClaims
 import PhysicsLogic.QFT.PathIntegral.ActionAndMeasure
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.Complex.Basic
@@ -39,11 +39,11 @@ def DInstantonTransseriesPackage (data : DInstantonTransseriesData) : Prop :=
 /-- Assumption-discharge definition for Section 16.1 D-instanton transseries/moduli package. -/
 def d_instanton_transseries_package_via_assumption
     (data : DInstantonTransseriesData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDinstantonTransseriesAndModuliIntegral
       (DInstantonTransseriesPackage data)) :
     DInstantonTransseriesPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Data for the ZZ-instanton sector in `c=1` string theory and its MQM dual match. -/
 structure COneZzInstantonData where
@@ -75,11 +75,11 @@ def COneZzInstantonPackage (data : COneZzInstantonData) : Prop :=
 /-- Assumption-discharge definition for Section 16.2 `c=1` ZZ-instanton package. -/
 def c_one_zz_instanton_package_via_assumption
     (data : COneZzInstantonData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDinstantonCOneZzContributionAndNormalization
       (COneZzInstantonPackage data)) :
     COneZzInstantonPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Type-IIB D(-1)-instanton data in axio-dilaton variables. -/
 structure TypeIIBDMinusOneInstantonData where
@@ -118,11 +118,11 @@ def TypeIIBDMinusOneInstantonPackage
 /-- Assumption-discharge definition for Section 16.3 type-IIB D(-1)-instanton package. -/
 def type_iib_d_minus_one_instanton_package_via_assumption
     (data : TypeIIBDMinusOneInstantonData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDinstantonTypeIIBAxioDilatonExpansion
       (TypeIIBDMinusOneInstantonPackage data)) :
     TypeIIBDMinusOneInstantonPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Open+closed SFT data for D-instanton zero-mode and gauge-volume treatment. -/
 structure DInstantonOpenClosedSftZeroModeData (ClosedField OpenField : Type*) where
@@ -154,11 +154,11 @@ def DInstantonOpenClosedSftZeroModePackage
 def d_instanton_open_closed_sft_zero_mode_package_via_assumption
     {ClosedField OpenField : Type*}
     (data : DInstantonOpenClosedSftZeroModeData ClosedField OpenField)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDinstantonOpenClosedSftZeroModeGaugeFixing
       (DInstantonOpenClosedSftZeroModePackage data)) :
     DInstantonOpenClosedSftZeroModePackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Normalization-extraction data for single D-instanton amplitudes in bosonic and type-IIB settings. -/
 structure DInstantonNormalizationData where
@@ -184,11 +184,11 @@ def DInstantonNormalizationPackage (data : DInstantonNormalizationData) : Prop :
 /-- Assumption-discharge definition for Section 16.5 D-instanton normalization package. -/
 def d_instanton_normalization_package_via_assumption
     (data : DInstantonNormalizationData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDinstantonNormalizationFromZeroModeMeasure
       (DInstantonNormalizationPackage data)) :
     DInstantonNormalizationPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Data for `(k,0)` multi-D-instanton sectors and IKKT matrix-integral reduction. -/
 structure MultipleDInstantonIkktData where
@@ -218,10 +218,10 @@ def MultipleDInstantonIkktPackage (data : MultipleDInstantonIkktData) : Prop :=
 /-- Assumption-discharge definition for Section 16.6 multiple D-instanton IKKT package. -/
 def multiple_d_instanton_ikkt_package_via_assumption
     (data : MultipleDInstantonIkktData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDinstantonMultipleIkktIntegralScaling
       (MultipleDInstantonIkktPackage data)) :
     MultipleDInstantonIkktPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 end PhysicsLogic.StringTheory

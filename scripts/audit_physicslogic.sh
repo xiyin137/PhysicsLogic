@@ -59,6 +59,20 @@ count_matches() {
   { rg -n "$pattern" "$@" || true; } | wc -l | tr -d '[:space:]'
 }
 
+check_min_theorems() {
+  local label="$1"
+  local minimum="$2"
+  shift 2
+  local actual
+  actual="$(count_matches '^\s*theorem\s+' "$@" --glob '*.lean')"
+  printf '%s theorem count: %s / %s\n' "$label" "$actual" "$minimum"
+  if (( actual >= minimum )); then
+    note_ok "$label theorem-count budget"
+  else
+    note_fail "$label theorem-count budget"
+  fi
+}
+
 if [[ "$RUN_BUILD" == 1 ]]; then
   section "Lean builds"
   lake build PhysicsLogic
@@ -88,6 +102,25 @@ check_no_matches "finite paired spectra do not use fake beta weights" '\bbetaWei
 check_no_matches "Witten T3 compactification has no single-case label enums" 'inductive\s+(CompactManifold|BoundaryConditionChoice|BoundarySpinStructure|BoundaryGaugeTwist|PreservedSupercharge|FiniteVolumeRegulator|SourceTheoryLabel)\b' PhysicsLogic/Papers/WittenConstraints.lean
 check_no_matches "Witten SU(N) count is not assigned to raw FlatModuli cardinality" 'Fintype\.card\s*\([^)]*FlatModuli' PhysicsLogic --glob '*.lean'
 check_no_matches "Witten obstruction has no collapsed vacuumFromNonzeroIndex bridge" '\bvacuumFromNonzeroIndex\b' PhysicsLogic --glob '*.lean'
+
+section "Lane theorem-count budgets"
+# Snapshot: 2026-04-27. These are minimum theorem counts, not targets.
+# Raise the relevant budget in the same patch that lands new durable theorems.
+check_min_theorems "Quantum" 23 PhysicsLogic/Quantum
+check_min_theorems "QuantumInformation" 11 PhysicsLogic/QuantumInformation
+check_min_theorems "GeneralRelativity" 1 PhysicsLogic/GeneralRelativity
+check_min_theorems "QFT/Wightman" 8 PhysicsLogic/QFT/Wightman
+check_min_theorems "QFT/AQFT" 3 PhysicsLogic/QFT/AQFT
+check_min_theorems "QFT/Euclidean" 5 PhysicsLogic/QFT/Euclidean
+check_min_theorems "QFT/CFT" 10 PhysicsLogic/QFT/CFT
+check_min_theorems "QFT/Smatrix" 5 PhysicsLogic/QFT/Smatrix
+check_min_theorems "QFT/PathIntegral" 32 PhysicsLogic/QFT/PathIntegral
+check_min_theorems "QFT/Supersymmetry" 9 PhysicsLogic/QFT/Supersymmetry
+check_min_theorems "QFT/GaugeTheory" 7 PhysicsLogic/QFT/GaugeTheory
+check_min_theorems "SpaceTime" 17 PhysicsLogic/SpaceTime
+check_min_theorems "StringTheory" 63 PhysicsLogic/StringTheory
+check_min_theorems "Papers" 63 PhysicsLogic/Papers
+check_min_theorems "Examples" 43 PhysicsLogic/Examples
 
 section "Faithfulness ledger gates"
 check_has_matches "FaithfulnessLedger infrastructure exists" 'structure\s+FaithfulnessLedger\b' PhysicsLogic/PaperLogic/FaithfulnessLedger.lean
@@ -136,7 +169,6 @@ string_theory_physics_assumption_allowlist=(
   DBraneDynamicsBosonic.lean
   DBraneDynamicsTypeII.lean
   DBranes.lean
-  DInstantons.lean
   Dualities.lean
   GeometricSingularities.lean
   HeteroticStringTheory.lean
@@ -188,6 +220,7 @@ check_has_matches "Background packages require source claims" 'StringSourceClaim
 check_has_matches "Prologue packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Prologue.lean
 check_has_matches "Superstring background packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
 check_has_matches "Superstring perturbative packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
+check_has_matches "D-instanton packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DInstantons.lean
 
 section "Notes field drift budget"
 max_default_notes=129
