@@ -530,6 +530,14 @@ check_has_matches "QuantumInformation computes orthogonal projector fidelity" \
 check_has_matches "QuantumInformation computes orthogonal projector trace distance" \
   'theorem\s+computationalProjectorKernel_zero_one_traceDistance\b' \
   PhysicsLogic/QuantumInformation/Correlations.lean
+check_has_matches "QuantumInformation has finite product projector kernel" \
+  'def\s+productProjectorKernel\b' PhysicsLogic/QuantumInformation/Entanglement.lean
+check_has_matches "QuantumInformation product projector reduces to left factor" \
+  'theorem\s+partialTraceSecond_productProjectorKernel_eq_left\b' \
+  PhysicsLogic/QuantumInformation/Entanglement.lean
+check_has_matches "QuantumInformation product projector reduces to right factor" \
+  'theorem\s+partialTraceFirst_productProjectorKernel_eq_right\b' \
+  PhysicsLogic/QuantumInformation/Entanglement.lean
 check_has_matches "QuantumInformation derives qubit no-cloning cross terms" \
   'theorem\s+qubitTensor_standardBasis_superposition_cross_terms\b' \
   PhysicsLogic/QuantumInformation/InformationTheorems.lean

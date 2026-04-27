@@ -333,6 +333,16 @@ example :
       (computationalProjectorKernel 0) (computationalProjectorKernel 1) = 1 :=
   computationalProjectorKernel_zero_one_traceDistance
 
+example (i j : Fin 2) :
+    partialTraceSecondMatrix (productProjectorKernel i j) =
+      computationalProjectorKernel i :=
+  partialTraceSecond_productProjectorKernel_eq_left i j
+
+example (i j : Fin 2) :
+    partialTraceFirstMatrix (productProjectorKernel i j) =
+      computationalProjectorKernel j :=
+  partialTraceFirst_productProjectorKernel_eq_right i j
+
 def mathSupportToken : MathSupportAssumption "test.math_support" ((1 : Nat) = 1) :=
   ⟨rfl⟩
 

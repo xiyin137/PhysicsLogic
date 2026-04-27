@@ -5,6 +5,30 @@ namespace PhysicsLogic.QuantumInformation
 
 open Quantum QuantumInformation
 
+/-- Finite two-qubit product projector kernel
+`(|i⟩⟨i|) ⊗ (|j⟩⟨j|)` in the computational basis. -/
+noncomputable def productProjectorKernel (i j : Fin 2) : TwoQubitMatrixKernel :=
+  fun a b a' b' =>
+    computationalProjectorKernel i a a' * computationalProjectorKernel j b b'
+
+/-- Tracing out the second qubit of a finite product projector recovers the
+first factor. -/
+theorem partialTraceSecond_productProjectorKernel_eq_left (i j : Fin 2) :
+    partialTraceSecondMatrix (productProjectorKernel i j) =
+      computationalProjectorKernel i := by
+  ext a a'
+  fin_cases i <;> fin_cases j <;> fin_cases a <;> fin_cases a' <;>
+    simp [partialTraceSecondMatrix, productProjectorKernel, computationalProjectorKernel]
+
+/-- Tracing out the first qubit of a finite product projector recovers the
+second factor. -/
+theorem partialTraceFirst_productProjectorKernel_eq_right (i j : Fin 2) :
+    partialTraceFirstMatrix (productProjectorKernel i j) =
+      computationalProjectorKernel j := by
+  ext b b'
+  fin_cases i <;> fin_cases j <;> fin_cases b <;> fin_cases b' <;>
+    simp [partialTraceFirstMatrix, productProjectorKernel, computationalProjectorKernel]
+
 /-- Structure for entanglement theory on bipartite systems -/
 structure EntanglementTheory {H1 H2 : Type _}
     [QuantumStateSpace H1] [QuantumStateSpace H2]

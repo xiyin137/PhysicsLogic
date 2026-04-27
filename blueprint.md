@@ -182,6 +182,10 @@ These recent improvements should not be undone:
   computations: computational-basis projector kernels, Hilbert-Schmidt overlap,
   pure-kernel fidelity, diagonal trace distance, and theorems deriving
   orthogonal projector fidelity `0` and trace distance `1`.
+- `QuantumInformation.Entanglement` now has a finite separable product-kernel
+  computation: the two-qubit product projector
+  `(|i⟩⟨i|) ⊗ (|j⟩⟨j|)` is reduced by partial trace to its left and right
+  computational projector factors.
 - `QuantumInformation.InformationTheorems` keeps the reusable
   `PageEntropySnapshot` comparison interface.  Concrete half-evaporated
   snapshot theorem wrappers are not a benchmark derivation and have been
