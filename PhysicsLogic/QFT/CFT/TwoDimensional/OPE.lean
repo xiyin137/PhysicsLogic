@@ -10,6 +10,46 @@ open CFT
 
 /- ============= OPERATOR PRODUCT EXPANSION (OPE) ============= -/
 
+/-- Ordered pair of 2D primary fields. -/
+structure PrimaryPair2D (H : Type _) where
+  left : Primary2D H
+  right : Primary2D H
+
+/-- Ordered triple of 2D primary fields. -/
+structure PrimaryTriple2D (H : Type _) where
+  first : Primary2D H
+  second : Primary2D H
+  third : Primary2D H
+
+/-- Local insertion data for a pair of 2D primaries. -/
+structure PrimaryPairInsertion2D (H : Type _) where
+  pair : PrimaryPair2D H
+  z : ℂ
+  w : ℂ
+
+/-- Local insertion data for a triple of 2D primaries. -/
+structure PrimaryTripleInsertion2D (H : Type _) where
+  triple : PrimaryTriple2D H
+  z₁ : ℂ
+  z₂ : ℂ
+  z₃ : ℂ
+
+/-- Triple insertion in the overlap domain for comparing nested 2D OPE
+channels. -/
+structure PrimaryTripleOverlap2D (H : Type _) where
+  insertion : PrimaryTripleInsertion2D H
+  overlap : ‖insertion.z₁ - insertion.z₂‖ < ‖insertion.z₂ - insertion.z₃‖
+
+/-- Primary insertions used in global Ward identities. -/
+structure PrimaryInsertionConfiguration2D (H : Type _) (n : ℕ) where
+  operators : Fin n → Primary2D H
+  points : Fin n → ℂ
+
+/-- Triple of primaries together with an inner-product pairing. -/
+structure PrimaryTriplePairing2D (H : Type _) where
+  triple : PrimaryTriple2D H
+  innerProduct : H → H → ℂ
+
 /-- OPE theory in 2D CFT.
 
     OPE in 2D: φ_i(z,z̄) φ_j(w,w̄) = ∑_k C^k_{ij} (z-w)^{h_k-h_i-h_j} (z̄-w̄)^{h̄_k-h̄_i-h̄_j} φ_k(w,w̄)
@@ -20,47 +60,34 @@ open CFT
     Expanding in energy eigenstates gives the OPE -/
 structure OPE2DTheory where
   /-- OPE expansion of two primary fields -/
-  ope2D : ∀ {H : Type _}
-    (φ_i φ_j : Primary2D H)
-    (z w : ℂ),
-    List (ℂ × Primary2D H)
+  ope2D : ∀ {H : Type _}, PrimaryPairInsertion2D H → List (ℂ × Primary2D H)
   /-- OPE coefficient (3-point function coefficient) for a chosen triple of
       primary fields. -/
-  opeCoeff2D : ∀ {H : Type _}, Primary2D H → Primary2D H → Primary2D H → ℂ
+  opeCoeff2D : ∀ {H : Type _}, PrimaryTriple2D H → ℂ
   /-- Convergence radius for the local OPE channel of two primaries. -/
-  convergenceRadius : ∀ {H : Type _}
-    (φ_i φ_j : Primary2D H), ℝ
+  convergenceRadius : ∀ {H : Type _}, PrimaryPair2D H → ℝ
   /-- Convergence radius is strictly positive. -/
   convergenceRadius_pos : ∀ {H : Type _}
-    (φ_i φ_j : Primary2D H), convergenceRadius φ_i φ_j > 0
+    (pair : PrimaryPair2D H), convergenceRadius pair > 0
   /-- Convergence predicate for the displayed local OPE channel. -/
-  opeConvergesInChannel : ∀ {H : Type _}
-    (φ_i φ_j : Primary2D H)
-    (z w : ℂ), Prop
+  opeConvergesInChannel : ∀ {H : Type _}, PrimaryPairInsertion2D H → Prop
   /-- OPE expansion converges inside the selected radius. -/
   ope_convergence_in_disc : ∀ {H : Type _}
-    (φ_i φ_j : Primary2D H)
-    (z w : ℂ),
-    ‖z - w‖ < convergenceRadius φ_i φ_j →
-      opeConvergesInChannel φ_i φ_j z w
+    (insertion : PrimaryPairInsertion2D H),
+    ‖insertion.z - insertion.w‖ < convergenceRadius insertion.pair →
+      opeConvergesInChannel insertion
   /-- Left-nested OPE channel `(φ_i φ_j) φ_k`. -/
-  leftNestedOPE2D : ∀ {H : Type _}
-    (φ_i φ_j φ_k : Primary2D H)
-    (z_i z_j z_k : ℂ),
-    List (ℂ × Primary2D H)
+  leftNestedOPE2D : ∀ {H : Type _},
+    PrimaryTripleInsertion2D H → List (ℂ × Primary2D H)
   /-- Right-nested OPE channel `φ_i (φ_j φ_k)`. -/
-  rightNestedOPE2D : ∀ {H : Type _}
-    (φ_i φ_j φ_k : Primary2D H)
-    (z_i z_j z_k : ℂ),
-    List (ℂ × Primary2D H)
+  rightNestedOPE2D : ∀ {H : Type _},
+    PrimaryTripleInsertion2D H → List (ℂ × Primary2D H)
   /-- Associativity of OPE: both nested channel decompositions agree
       in the overlap region `|z_i-z_j| < |z_j-z_k|`. -/
   ope_associativity_2d : ∀ {H : Type _}
-    (φ_i φ_j φ_k : Primary2D H)
-    (z_i z_j z_k : ℂ)
-    (h_order : ‖z_i - z_j‖ < ‖z_j - z_k‖),
-    leftNestedOPE2D φ_i φ_j φ_k z_i z_j z_k =
-      rightNestedOPE2D φ_i φ_j φ_k z_i z_j z_k
+    (domain : PrimaryTripleOverlap2D H),
+    leftNestedOPE2D domain.insertion =
+      rightNestedOPE2D domain.insertion
 
 /- ============= STRUCTURE CONSTANTS ============= -/
 
@@ -68,21 +95,19 @@ structure OPE2DTheory where
 structure StructureConstant2DTheory where
   /-- Structure constant from 3-point function
       ⟨φ_i(z_i,z̄_i) φ_j(z_j,z̄_j) φ_k(z_k,z̄_k)⟩ = C_ijk / |z_i-z_j|^... |z_j-z_k|^... |z_i-z_k|^... -/
-  structure_constant_from_3pt : ∀ {H : Type _}
-    (φ_i φ_j φ_k : Primary2D H), ℂ
+  structure_constant_from_3pt : ∀ {H : Type _}, PrimaryTriple2D H → ℂ
   /-- Phase entering the reality condition of structure constants. -/
-  realityPhase : ∀ {H : Type _}
-    (φ_i φ_j φ_k : Primary2D H), ℂ
+  realityPhase : ∀ {H : Type _}, PrimaryTriple2D H → ℂ
   /-- The reality phase is unit-norm. -/
   realityPhase_unit : ∀ {H : Type _}
-    (φ_i φ_j φ_k : Primary2D H),
-    ‖realityPhase φ_i φ_j φ_k‖ = 1
+    (triple : PrimaryTriple2D H),
+    ‖realityPhase triple‖ = 1
   /-- Reality condition for unitary CFT: C_{ijk}* = C_{ijk} up to phases -/
   structure_constant_reality : ∀ {H : Type _}
-    (φ_i φ_j φ_k : Primary2D H)
-    (h_unitary : IsUnitary2D ⟨φ_i.h⟩),  -- unitarity of the theory
-    starRingEnd ℂ (structure_constant_from_3pt φ_i φ_j φ_k) =
-      realityPhase φ_i φ_j φ_k * structure_constant_from_3pt φ_i φ_j φ_k
+    (triple : PrimaryTriple2D H),
+    IsUnitary2D ⟨triple.first.h⟩ →
+    starRingEnd ℂ (structure_constant_from_3pt triple) =
+      realityPhase triple * structure_constant_from_3pt triple
   /-- Polynomial associativity constraints on a chosen operator list. -/
   associativityPolynomialConstraints : ∀ {H : Type _},
     List (List (Primary2D H) → ℂ)
@@ -101,6 +126,13 @@ structure MoebiusTransform where
   d : ℂ
   determinant_condition : a * d - b * c = 1
 
+/-- Primary field with Möbius image coordinates. -/
+structure PrimaryMoebiusInsertion2D (H : Type _) where
+  primary : Primary2D H
+  transform : MoebiusTransform
+  z : ℂ
+  zBar : ℂ
+
 /-- Apply Moebius transformation -/
 noncomputable def applyMoebius (m : MoebiusTransform) (z : ℂ) : ℂ :=
   (m.a * z + m.b) / (m.c * z + m.d)
@@ -108,44 +140,36 @@ noncomputable def applyMoebius (m : MoebiusTransform) (z : ℂ) : ℂ :=
 /-- Global conformal transformation theory in 2D -/
 structure GlobalConformalTheory2D where
   /-- Holomorphic Möbius Jacobian factor for the given primary insertion. -/
-  holomorphicFactor : ∀ {H : Type _}
-    (φ : Primary2D H) (m : MoebiusTransform) (z : ℂ), ℂ
+  holomorphicFactor : ∀ {H : Type _}, PrimaryMoebiusInsertion2D H → ℂ
   /-- Antiholomorphic Möbius Jacobian factor for the given primary insertion. -/
-  antiholomorphicFactor : ∀ {H : Type _}
-    (φ : Primary2D H) (m : MoebiusTransform) (zBar : ℂ), ℂ
+  antiholomorphicFactor : ∀ {H : Type _}, PrimaryMoebiusInsertion2D H → ℂ
   /-- Holomorphic factor is nonzero. -/
   holomorphicFactor_nonzero : ∀ {H : Type _}
-    (φ : Primary2D H) (m : MoebiusTransform) (z : ℂ),
-    holomorphicFactor φ m z ≠ 0
+    (insertion : PrimaryMoebiusInsertion2D H),
+    holomorphicFactor insertion ≠ 0
   /-- Antiholomorphic factor is nonzero. -/
   antiholomorphicFactor_nonzero : ∀ {H : Type _}
-    (φ : Primary2D H) (m : MoebiusTransform) (zBar : ℂ),
-    antiholomorphicFactor φ m zBar ≠ 0
+    (insertion : PrimaryMoebiusInsertion2D H),
+    antiholomorphicFactor insertion ≠ 0
   /-- Primary field transforms under Moebius: φ(z) → (cz+d)^{-2h} φ((az+b)/(cz+d)) -/
   primary_moebius_transform : ∀ {H : Type _} [SMul ℂ H]
-    (φ : Primary2D H)
-    (m : MoebiusTransform)
-    (z zBar : ℂ)
+    (insertion : PrimaryMoebiusInsertion2D H)
     (state : H),
-    φ.field (applyMoebius m z) (applyMoebius m zBar) state =
-      (holomorphicFactor φ m z * antiholomorphicFactor φ m zBar) •
-        φ.field z zBar state
+    insertion.primary.field
+        (applyMoebius insertion.transform insertion.z)
+        (applyMoebius insertion.transform insertion.zBar) state =
+      (holomorphicFactor insertion * antiholomorphicFactor insertion) •
+        insertion.primary.field insertion.z insertion.zBar state
   /-- Ward insertion generated by global conformal transformations. -/
-  globalWardInsertion : ∀ {H : Type _}
-    (n : ℕ)
-    (operators : Fin n → Primary2D H)
-    (points : Fin n → ℂ), ℂ
+  globalWardInsertion : ∀ {H : Type _} {n : ℕ},
+    PrimaryInsertionConfiguration2D H n → ℂ
   /-- Contact-term side of the global Ward identity. -/
-  globalWardContactTerm : ∀ {H : Type _}
-    (n : ℕ)
-    (operators : Fin n → Primary2D H)
-    (points : Fin n → ℂ), ℂ
+  globalWardContactTerm : ∀ {H : Type _} {n : ℕ},
+    PrimaryInsertionConfiguration2D H n → ℂ
   /-- Global conformal Ward identity from SL(2,ℂ) -/
-  global_conformal_ward : ∀ {H : Type _}
-    (n : ℕ)
-    (operators : Fin n → Primary2D H)
-    (points : Fin n → ℂ),
-    globalWardInsertion n operators points = globalWardContactTerm n operators points
+  global_conformal_ward : ∀ {H : Type _} {n : ℕ}
+    (insertions : PrimaryInsertionConfiguration2D H n),
+    globalWardInsertion insertions = globalWardContactTerm insertions
 
 /- ============= OPE FROM STATE-OPERATOR CORRESPONDENCE ============= -/
 
@@ -154,44 +178,32 @@ structure GlobalConformalTheory2D where
     via |ψ⟩ = O_ψ(0)|0⟩ -/
 structure StateOperatorCorrespondence2D where
   /-- OPE state decomposition coefficients/states in a fixed channel. -/
-  opeDecomposition : ∀ {H : Type _}
-    (φ_i φ_j : Primary2D H)
-    (z w : ℂ)
-    (vacuum : H),
-    List (ℂ × H)
+  opeDecomposition : ∀ {H : Type _}, PrimaryPairInsertion2D H → H → List (ℂ × H)
   /-- State produced by the operator product in radial quantization. -/
-  stateFromOperatorProduct : ∀ {H : Type _}
-    (φ_i φ_j : Primary2D H)
-    (z w : ℂ)
-    (vacuum : H), H
+  stateFromOperatorProduct : ∀ {H : Type _}, PrimaryPairInsertion2D H → H → H
   /-- The operator-product state is reconstructed by summing decomposition terms. -/
   decomposition_reconstructs_state : ∀ {H : Type _} [AddCommMonoid H] [SMul ℂ H]
-    (φ_i φ_j : Primary2D H)
-    (z w : ℂ)
+    (insertion : PrimaryPairInsertion2D H)
     (vacuum : H),
-    stateFromOperatorProduct φ_i φ_j z w vacuum =
-      (opeDecomposition φ_i φ_j z w vacuum).foldl
+    stateFromOperatorProduct insertion vacuum =
+      (opeDecomposition insertion vacuum).foldl
         (fun acc term => acc + term.1 • term.2) 0
   /-- Nontrivial operator-product state requires a nonempty decomposition list. -/
   nontrivial_state_implies_nonempty : ∀ {H : Type _} [AddCommMonoid H] [SMul ℂ H]
-    (φ_i φ_j : Primary2D H)
-    (z w : ℂ)
+    (insertion : PrimaryPairInsertion2D H)
     (vacuum : H),
-    stateFromOperatorProduct φ_i φ_j z w vacuum ≠ 0 →
-    (opeDecomposition φ_i φ_j z w vacuum) ≠ []
+    stateFromOperatorProduct insertion vacuum ≠ 0 →
+    (opeDecomposition insertion vacuum) ≠ []
   /-- OPE coefficient extracted from a chosen inner product pairing. -/
-  opeCoefficientFromInnerProduct : ∀ {H : Type _}
-    (φ_i φ_j φ_k : Primary2D H)
-    (inner_product : H → H → ℂ), ℂ
+  opeCoefficientFromInnerProduct : ∀ {H : Type _},
+    PrimaryTriplePairing2D H → ℂ
   /-- Reference matrix element used to define OPE coefficients from states. -/
-  referenceMatrixElement : ∀ {H : Type _}
-    (φ_i φ_j φ_k : Primary2D H)
-    (inner_product : H → H → ℂ), ℂ
+  referenceMatrixElement : ∀ {H : Type _},
+    PrimaryTriplePairing2D H → ℂ
   /-- OPE coefficients determined by inner products of states -/
   ope_coeff_from_inner_product : ∀ {H : Type _}
-    (φ_i φ_j φ_k : Primary2D H)
-    (inner_product : H → H → ℂ),
-    opeCoefficientFromInnerProduct φ_i φ_j φ_k inner_product =
-      referenceMatrixElement φ_i φ_j φ_k inner_product
+    (pairing : PrimaryTriplePairing2D H),
+    opeCoefficientFromInnerProduct pairing =
+      referenceMatrixElement pairing
 
 end PhysicsLogic.QFT.CFT.TwoDimensional

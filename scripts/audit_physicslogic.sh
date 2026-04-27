@@ -765,6 +765,33 @@ check_has_matches "CFT Ising derives energy weight from Kac table" \
 check_no_matches "CFT Ising has no raw central-charge or weight result literals" \
   'def\s+ising_(central_charge|energy_weight|spin_weight)\s*:\s*(CentralCharge|ScalingDimension)\s*:=\s*(1\s*/\s*2|1\s*/\s*16)' \
   PhysicsLogic/QFT/CFT/TwoDimensional/Examples.lean
+check_has_matches "CFT Basic packages OPE insertion channels" \
+  'structure\s+OPEPairConfiguration\b' \
+  PhysicsLogic/QFT/CFT/Basic.lean
+check_has_matches "CFT Basic packages correlator insertion data" \
+  'structure\s+CorrelationInsertionConfiguration\b' \
+  PhysicsLogic/QFT/CFT/Basic.lean
+check_no_matches "CFT Basic has no radial-OPE support-token helper" \
+  'radial_quantization_ope_convergence_via_assumption|PhysicsAssumption|AssumptionId\.cftRadialQuantizationOpeConvergence' \
+  PhysicsLogic/QFT/CFT/Basic.lean
+check_has_matches "2D OPE uses primary-pair insertion data" \
+  'structure\s+PrimaryPairInsertion2D\b' \
+  PhysicsLogic/QFT/CFT/TwoDimensional/OPE.lean
+check_has_matches "2D Virasoro Rocha-Caridi character depends on q" \
+  'rochaCaridiCharacter\s+m\s+r\s+s\s+q\s*≠\s*0' \
+  PhysicsLogic/QFT/CFT/TwoDimensional/Virasoro.lean
+check_has_matches "2D conformal blocks use four-point insertion packages" \
+  'structure\s+FourPointPrimaryInsertion2D\b' \
+  PhysicsLogic/QFT/CFT/TwoDimensional/ConformalBlocks.lean
+check_has_matches "2D modular invariance uses transformed-parameter data" \
+  'structure\s+ModularTransformEvaluation\b' \
+  PhysicsLogic/QFT/CFT/TwoDimensional/ModularInvariance.lean
+check_has_matches "CFT bootstrap uses short-distance OPE channel data" \
+  'structure\s+ShortDistanceOPEChannel\b' \
+  PhysicsLogic/QFT/CFT/Bootstrap/BootstrapEquations.lean
+check_has_matches "CFT crossing kernels use kinematics data" \
+  'structure\s+CrossingKernelData\b' \
+  PhysicsLogic/QFT/CFT/Bootstrap/CrossingSymmetry.lean
 
 section "Rejected definitional-theatre recurrence gates"
 check_no_matches "critical trim: no AMPS Page-time wrapper theorems" \

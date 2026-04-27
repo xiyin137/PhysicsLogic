@@ -72,6 +72,31 @@ def TChannel : OPEChannel := OPEChannel.t
     Obtained by permuting 2 ↔ 4 -/
 def UChannel : OPEChannel := OPEChannel.u
 
+/-- Kinematic labels for a crossing kernel relating two exchanged conformal
+families. -/
+structure CrossingKernelData where
+  spacetimeDimension : ℕ
+  externalDimension : ScalingDimension
+  sChannelDimension : ScalingDimension
+  sChannelSpin : SpinLabel
+  tChannelDimension : ScalingDimension
+  tChannelSpin : SpinLabel
+
+/-- Kinematics for evaluating a conformal block at cross-ratios. -/
+structure BootstrapBlockKinematics where
+  spacetimeDimension : ℕ
+  externalDimension : ScalingDimension
+  exchangedDimension : ScalingDimension
+  exchangedSpin : SpinLabel
+  crossRatios : CrossRatios
+
+/-- Kinematics for the Casimir differential operator acting on conformal blocks. -/
+structure BootstrapCasimirKinematics where
+  spacetimeDimension : ℕ
+  externalDimension : ScalingDimension
+  exchangedDimension : ScalingDimension
+  exchangedSpin : SpinLabel
+
 /- ============= CONFORMAL BLOCK DECOMPOSITION ============= -/
 
 /-- Structure for conformal block decomposition theory -/
@@ -108,10 +133,7 @@ structure ConformalBlockDecompositionTheory where
   /-- Crossing kernel F: relates s-channel to t-channel blocks
       g_p^s(u,v) = ∑_q F_{pq}(Δ, ℓ) g_q^t(v,u)
       This is a computable function of external and internal dimensions -/
-  crossingKernel : ∀ (d : ℕ)
-    (Δ_ext : ScalingDimension)  -- external operator dimension
-    (p_dim : ScalingDimension) (p_spin : SpinLabel)
-    (q_dim : ScalingDimension) (q_spin : SpinLabel), ℂ
+  crossingKernel : CrossingKernelData → ℂ
 
 /- ============= BOOTSTRAP EQUATIONS ============= -/
 
@@ -150,28 +172,28 @@ structure BootstrapEquationTheory where
 structure ConformalBlocksBootstrapTheory where
   /-- Conformal blocks are universal: determined by conformal symmetry alone
       Independent of which specific CFT -/
-  conformalBlocksUniversal : ∀ (d : ℕ)
-    (Δ_ext : ScalingDimension)  -- external dimension
-    (Δ_int : ScalingDimension)  -- internal dimension
-    (ℓ : SpinLabel)      -- spin
-    (uv : CrossRatios), ℂ
+  conformalBlocksUniversal : BootstrapBlockKinematics → ℂ
   /-- Casimir operator acting on conformal blocks in cross-ratio space. -/
-  casimirOperator : ∀ (d : ℕ)
-    (Δ_ext Δ_int : ScalingDimension)
-    (ℓ : SpinLabel),
-    (CrossRatios → ℂ) → CrossRatios → ℂ
+  casimirOperator : BootstrapCasimirKinematics → (CrossRatios → ℂ) → CrossRatios → ℂ
   /-- Conformal blocks satisfy a second-order differential equation
       from the Casimir operator of the conformal algebra.
       This ODE/PDE determines the block function uniquely. -/
-  conformal_block_differential_equation : ∀ (d : ℕ)
-    (Δ_ext Δ_int : ScalingDimension)
-    (ℓ : SpinLabel)
-    (uv : CrossRatios),
-    casimirOperator d Δ_ext Δ_int ℓ
-      (conformalBlocksUniversal d Δ_ext Δ_int ℓ) uv = 0
+  conformal_block_differential_equation : ∀ (kinematics : BootstrapBlockKinematics),
+    casimirOperator
+      { spacetimeDimension := kinematics.spacetimeDimension
+        externalDimension := kinematics.externalDimension
+        exchangedDimension := kinematics.exchangedDimension
+        exchangedSpin := kinematics.exchangedSpin }
+      (fun uv => conformalBlocksUniversal { kinematics with crossRatios := uv })
+      kinematics.crossRatios = 0
   /-- Identity block: exchanging the identity operator gives trivial block
       g_{0,0}(u,v) = 1 for all cross-ratios -/
-  identity_block_value : ∀ (d : ℕ) (Δ_ext : ScalingDimension) (uv : CrossRatios),
-    conformalBlocksUniversal d Δ_ext 0 0 uv = 1
+  identity_block_value : ∀ (dimension : ℕ) (externalDimension : ScalingDimension) (uv : CrossRatios),
+    conformalBlocksUniversal
+      { spacetimeDimension := dimension
+        externalDimension := externalDimension
+        exchangedDimension := 0
+        exchangedSpin := 0
+        crossRatios := uv } = 1
 
 end PhysicsLogic.QFT.CFT.Bootstrap

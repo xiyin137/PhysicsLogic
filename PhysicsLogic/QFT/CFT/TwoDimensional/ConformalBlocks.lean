@@ -26,6 +26,36 @@ structure FourPointBlockTerm where
   holomorphicBlock : ConformalBlock2D
   antiholomorphicBlock : ConformalBlock2D
 
+/-- Four primary insertions reduced to a single holomorphic cross-ratio. -/
+structure FourPointPrimaryInsertion2D (H : Type _) where
+  first : Primary2D H
+  second : Primary2D H
+  third : Primary2D H
+  fourth : Primary2D H
+  crossRatio : ℂ
+
+/-- Input data for one Zamolodchikov recursion step. -/
+structure RecursionStepData where
+  centralCharge : VirasoroCentralCharge
+  externalWeights : Fin 4 → ℝ
+  internalWeight : ℝ
+  level : ℕ
+  block : ConformalBlock2D
+
+/-- Kinematics for comparing a selected s-channel block with t-channel blocks. -/
+structure CrossingChannelData where
+  centralCharge : VirasoroCentralCharge
+  externalWeights : Fin 4 → ℝ
+  sChannelBlock : ConformalBlock2D
+  crossRatio : ℂ
+
+/-- A selected pair of s- and t-channel blocks with shared external data. -/
+structure CrossingBlockPairData where
+  centralCharge : VirasoroCentralCharge
+  externalWeights : Fin 4 → ℝ
+  sChannelBlock : ConformalBlock2D
+  tChannelBlock : ConformalBlock2D
+
 /-- Conformal block properties -/
 structure ConformalBlock2DTheory where
   /-- Conformal blocks are holomorphic: differentiable at z ∈ ℂ \ {0,1} -/
@@ -35,39 +65,29 @@ structure ConformalBlock2DTheory where
   /-- Explicit four-point block-expansion terms:
       each term stores left/right OPE coefficients and holomorphic/antiholomorphic
       blocks in the chosen channel. -/
-  fourpoint_block_terms : ∀ {H : Type _}
-    (φ₁ φ₂ φ₃ φ₄ : Primary2D H)
-    (z : ℂ),
-    List FourPointBlockTerm
+  fourpoint_block_terms : ∀ {H : Type _},
+    FourPointPrimaryInsertion2D H → List FourPointBlockTerm
   /-- Target four-point function value in the selected kinematics. -/
-  fourpoint_block_value : ∀ {H : Type _}
-    (φ₁ φ₂ φ₃ φ₄ : Primary2D H)
-    (z : ℂ),
-    ℂ
+  fourpoint_block_value : ∀ {H : Type _}, FourPointPrimaryInsertion2D H → ℂ
   /-- Evaluation map for each block-expansion term. -/
   evaluate_fourpoint_term : (z : ℂ) → FourPointBlockTerm → ℂ
   /-- Four-point value is reconstructed by summing explicit block terms. -/
   fourpoint_block_expansion : ∀ {H : Type _}
-    (φ₁ φ₂ φ₃ φ₄ : Primary2D H)
-    (z : ℂ),
-    fourpoint_block_value φ₁ φ₂ φ₃ φ₄ z =
-      (fourpoint_block_terms φ₁ φ₂ φ₃ φ₄ z).foldl
-        (fun acc term => acc + evaluate_fourpoint_term z term) 0
+    (insertions : FourPointPrimaryInsertion2D H),
+    fourpoint_block_value insertions =
+      (fourpoint_block_terms insertions).foldl
+        (fun acc term => acc + evaluate_fourpoint_term insertions.crossRatio term) 0
   /-- Selected identity-exchange term in the four-point decomposition. -/
-  identityBlockTerm : ∀ {H : Type _}
-    (φ₁ φ₂ φ₃ φ₄ : Primary2D H)
-    (z : ℂ), FourPointBlockTerm
+  identityBlockTerm : ∀ {H : Type _}, FourPointPrimaryInsertion2D H → FourPointBlockTerm
   /-- The selected identity term belongs to the decomposition list. -/
   identity_block_term_mem : ∀ {H : Type _}
-    (φ₁ φ₂ φ₃ φ₄ : Primary2D H)
-    (z : ℂ),
-    identityBlockTerm φ₁ φ₂ φ₃ φ₄ z ∈ fourpoint_block_terms φ₁ φ₂ φ₃ φ₄ z
+    (insertions : FourPointPrimaryInsertion2D H),
+    identityBlockTerm insertions ∈ fourpoint_block_terms insertions
   /-- The selected identity term has vanishing internal weights in both sectors. -/
   identity_block_term_weights : ∀ {H : Type _}
-    (φ₁ φ₂ φ₃ φ₄ : Primary2D H)
-    (z : ℂ),
-    (identityBlockTerm φ₁ φ₂ φ₃ φ₄ z).holomorphicBlock.internal_weight = 0 ∧
-    (identityBlockTerm φ₁ φ₂ φ₃ φ₄ z).antiholomorphicBlock.internal_weight = 0
+    (insertions : FourPointPrimaryInsertion2D H),
+    (identityBlockTerm insertions).holomorphicBlock.internal_weight = 0 ∧
+    (identityBlockTerm insertions).antiholomorphicBlock.internal_weight = 0
   /-- Canonical universal block selected by `(c, h_ext, h_int)`. -/
   universalBlock :
     VirasoroCentralCharge → (Fin 4 → ConformalWeight) → ConformalWeight → ConformalBlock2D
@@ -137,22 +157,13 @@ structure RecursionBlockTerm where
 structure RecursionRelationTheory where
   /-- Zamolodchikov recursion relation: compute blocks level by level
       Acting with L₋₁ relates different levels in Verma module -/
-  zamolodchikov_recursion : ∀
-    (c : VirasoroCentralCharge)
-    (h_ext : Fin 4 → ℝ)
-    (h_p : ℝ)
-    (level : ℕ),
-    ConformalBlock2D → List RecursionBlockTerm
+  zamolodchikov_recursion : RecursionStepData → List RecursionBlockTerm
   /-- Seed step at level zero: coefficient one with unchanged block. -/
   zamolodchikov_recursion_seed : ∀
-    (c : VirasoroCentralCharge)
-    (h_ext : Fin 4 → ℝ)
-    (h_p : ℝ)
-    (level : ℕ)
-    (block : ConformalBlock2D),
-    level = 0 →
-    zamolodchikov_recursion c h_ext h_p level block =
-      [{ coefficient := 1, shiftedBlock := block }]
+    (step : RecursionStepData),
+    step.level = 0 →
+    zamolodchikov_recursion step =
+      [{ coefficient := 1, shiftedBlock := step.block }]
   /-- Truncated recursion approximation at level `max_level`. -/
   blockApproximation : ConformalBlock2D → ℕ → ℂ → ℂ
   /-- Rigorous error bound for the truncated approximation. -/
@@ -174,81 +185,53 @@ structure RecursionRelationTheory where
 structure CrossingSymmetry2DTheory where
   /-- s-channel vs t-channel: different OPE expansions of same 4-point function
       ⟨1234⟩ = ∑_p C₁₂ₚC₃₄ₚ Fₚˢ(z) = ∑_q C₁₄ᵧC₂₃ᵧ Fᵧᵗ(1-z) -/
-  t_channel_blocks : ∀
-    (c : VirasoroCentralCharge)
-    (h_ext : Fin 4 → ℝ)
-    (block_s : ConformalBlock2D)
-    (z : ℂ),
-    List ConformalBlock2D
+  t_channel_blocks : CrossingChannelData → List ConformalBlock2D
   /-- Selected t-channel blocks are compatible with the same `(c, h_ext)` data. -/
   t_channel_block_kinematics : ∀
-    (c : VirasoroCentralCharge)
-    (h_ext : Fin 4 → ℝ)
-    (block_s : ConformalBlock2D)
-    (z : ℂ)
+    (channel : CrossingChannelData)
     (block_t : ConformalBlock2D),
-    block_t ∈ t_channel_blocks c h_ext block_s z →
-    block_t.central_charge = c ∧ block_t.external_weights = h_ext
+    block_t ∈ t_channel_blocks channel →
+    block_t.central_charge = channel.centralCharge ∧
+      block_t.external_weights = channel.externalWeights
   /-- Crossing kernel F_{pq} relates s-channel to t-channel blocks:
       Fₚˢ(z) = ∑_q F_{pq}(c, {h_i}) F_qᵗ(1-z)
       The kernel entry is a function of (c, h_ext, p, q). -/
   crossing_kernel :
-    VirasoroCentralCharge → (Fin 4 → ℝ) → ConformalBlock2D → ConformalBlock2D → ℂ
+    CrossingBlockPairData → ℂ
   /-- Coefficient weight used to sum a selected t-channel block. -/
-  t_channel_weight : ∀
-    (c : VirasoroCentralCharge)
-    (h_ext : Fin 4 → ℝ)
-    (block_s block_t : ConformalBlock2D), ℂ
+  t_channel_weight : CrossingBlockPairData → ℂ
   /-- Channel weight is identified with the crossing-kernel entry. -/
   t_channel_weight_from_kernel : ∀
-    (c : VirasoroCentralCharge)
-    (h_ext : Fin 4 → ℝ)
-    (block_s block_t : ConformalBlock2D),
-    t_channel_weight c h_ext block_s block_t =
-      crossing_kernel c h_ext block_s block_t
+    (pair : CrossingBlockPairData),
+    t_channel_weight pair = crossing_kernel pair
   /-- Reconstructed t-channel value for the chosen s-channel input block. -/
-  t_channel_reconstruction : ∀
-    (c : VirasoroCentralCharge)
-    (h_ext : Fin 4 → ℝ)
-    (block_s : ConformalBlock2D)
-    (z : ℂ), ℂ
+  t_channel_reconstruction : CrossingChannelData → ℂ
   /-- Reconstruction is the explicit weighted sum over selected t-channel blocks. -/
   t_channel_reconstruction_formula : ∀
-    (c : VirasoroCentralCharge)
-    (h_ext : Fin 4 → ℝ)
-    (block_s : ConformalBlock2D)
-    (z : ℂ),
-    t_channel_reconstruction c h_ext block_s z =
-      (t_channel_blocks c h_ext block_s z).foldl
-        (fun acc block_t => acc + t_channel_weight c h_ext block_s block_t * block_t.eval (1 - z)) 0
+    (channel : CrossingChannelData),
+    t_channel_reconstruction channel =
+      (t_channel_blocks channel).foldl
+        (fun acc block_t => acc + t_channel_weight
+          { centralCharge := channel.centralCharge
+            externalWeights := channel.externalWeights
+            sChannelBlock := channel.sChannelBlock
+            tChannelBlock := block_t } *
+          block_t.eval (1 - channel.crossRatio)) 0
   /-- Crossing symmetry as equality between s-channel block value and explicit
       t-channel reconstruction. -/
   crossing_symmetry : ∀
-    (c : VirasoroCentralCharge)
-    (h_ext : Fin 4 → ℝ)
-    (block_s : ConformalBlock2D)
-    (z : ℂ),
-    block_s.eval z = t_channel_reconstruction c h_ext block_s z
+    (channel : CrossingChannelData),
+    channel.sChannelBlock.eval channel.crossRatio = t_channel_reconstruction channel
   /-- Identity-exchange block occurs in the selected t-channel family. -/
-  identityTChannelBlock : ∀
-    (c : VirasoroCentralCharge)
-    (h_ext : Fin 4 → ℝ)
-    (block_s : ConformalBlock2D)
-    (z : ℂ), ConformalBlock2D
+  identityTChannelBlock : CrossingChannelData → ConformalBlock2D
   /-- Selected identity t-channel block belongs to the chosen channel list. -/
   t_channel_identity_mem : ∀
-    (c : VirasoroCentralCharge)
-    (h_ext : Fin 4 → ℝ)
-    (block_s : ConformalBlock2D)
-    (z : ℂ),
-    identityTChannelBlock c h_ext block_s z ∈ t_channel_blocks c h_ext block_s z
+    (channel : CrossingChannelData),
+    identityTChannelBlock channel ∈ t_channel_blocks channel
   /-- Selected identity t-channel block has zero internal weight. -/
   t_channel_identity_weight : ∀
-    (c : VirasoroCentralCharge)
-    (h_ext : Fin 4 → ℝ)
-    (block_s : ConformalBlock2D)
-    (z : ℂ),
-    (identityTChannelBlock c h_ext block_s z).internal_weight = 0
+    (channel : CrossingChannelData),
+    (identityTChannelBlock channel).internal_weight = 0
 
 /- ============= NORMALIZATION ============= -/
 

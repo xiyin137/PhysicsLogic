@@ -6,7 +6,6 @@ import PhysicsLogic.SpaceTime.Minkowski
 import PhysicsLogic.SpaceTime.Conformal
 import PhysicsLogic.Symmetries.Poincare
 import PhysicsLogic.Symmetries.LieAlgebras
-import PhysicsLogic.Assumptions
 import Mathlib.Data.Complex.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
@@ -169,47 +168,67 @@ noncomputable def euclideanDistance {d : ℕ} (x y : Fin d → ℝ) : ℝ :=
 structure OPECoefficient (d : ℕ) where
   value : ComplexAmplitude
 
+/-- A concrete ordered pair of operator insertions for an OPE channel. -/
+structure OPEPairConfiguration (d : ℕ) (H : Type _) where
+  left : QuasiPrimary d H
+  right : QuasiPrimary d H
+  leftPoint : Fin d → ℝ
+  rightPoint : Fin d → ℝ
+
+/-- Three ordered operator insertions used to compare nested OPE channels. -/
+structure OPETripleConfiguration (d : ℕ) (H : Type _) where
+  first : QuasiPrimary d H
+  second : QuasiPrimary d H
+  third : QuasiPrimary d H
+  firstPoint : Fin d → ℝ
+  secondPoint : Fin d → ℝ
+  thirdPoint : Fin d → ℝ
+
+/-- An OPE channel together with the standard separated-insertions domain. -/
+structure OPESeparatedConfiguration (d : ℕ) (H : Type _) where
+  channel : OPEPairConfiguration d H
+  otherInsertions : List (Fin d → ℝ)
+  separated : ∀ z ∈ otherInsertions,
+    euclideanDistance channel.leftPoint channel.rightPoint <
+      euclideanDistance channel.rightPoint z
+
+/-- Three insertions in the overlap region where the two nested OPE channels
+can be compared. -/
+structure OPETripleOverlapConfiguration (d : ℕ) (H : Type _) where
+  channel : OPETripleConfiguration d H
+  overlap :
+    euclideanDistance channel.firstPoint channel.secondPoint <
+      euclideanDistance channel.secondPoint channel.thirdPoint
+
 /-- Structure for Operator Product Expansion theory
 
     OPE: φ_i(x) φ_j(y) = ∑_k C_ijk |x-y|^(Δ_k-Δ_i-Δ_j) O_k(y) + descendants -/
 structure OPETheory (d : ℕ) where
   /-- Operator Product Expansion -/
-  operatorProductExpansion : ∀ {H : Type _}
-    (φ_i φ_j : QuasiPrimary d H)
-    (x y : Fin d → ℝ),
-    List (OPECoefficient d × QuasiPrimary d H)
+  operatorProductExpansion : ∀ {H : Type _},
+    OPEPairConfiguration d H → List (OPECoefficient d × QuasiPrimary d H)
   /-- Predicate that the selected OPE channel converges for this insertion
       configuration. The following convergence law proves this predicate from
       the usual separated-insertions domain instead of merely producing an
       unrelated positive radius. -/
-  opeConvergesInConfiguration : ∀ {H : Type _}
-    (φ_i φ_j : QuasiPrimary d H)
-    (x y : Fin d → ℝ)
-    (other_insertions : List (Fin d → ℝ)), Prop
+  opeConvergesInConfiguration : ∀ {H : Type _},
+    OPEPairConfiguration d H → List (Fin d → ℝ) → Prop
   /-- OPE convergence: the expansion converges when |x-y| < |y-z| for any other operator at z -/
   ope_convergence : ∀ {H : Type _}
-    (φ_i φ_j : QuasiPrimary d H)
-    (x y : Fin d → ℝ)
-    (other_insertions : List (Fin d → ℝ))
-    (h_separated : ∀ z ∈ other_insertions, euclideanDistance x y < euclideanDistance y z),
-    opeConvergesInConfiguration φ_i φ_j x y other_insertions ∧
-      ∃ (radius : LengthScale), radius > 0 ∧ euclideanDistance x y < radius
+    (domain : OPESeparatedConfiguration d H),
+    opeConvergesInConfiguration domain.channel domain.otherInsertions ∧
+      ∃ (radius : LengthScale), radius > 0 ∧
+        euclideanDistance domain.channel.leftPoint domain.channel.rightPoint < radius
   /-- Left-nested OPE channel `(φ_i φ_j) φ_k` in the overlap region. -/
-  leftNestedOPE : ∀ {H : Type _}
-    (φ_i φ_j φ_k : QuasiPrimary d H)
-    (x y z : Fin d → ℝ),
-    List (OPECoefficient d × QuasiPrimary d H)
+  leftNestedOPE : ∀ {H : Type _},
+    OPETripleConfiguration d H → List (OPECoefficient d × QuasiPrimary d H)
   /-- Right-nested OPE channel `φ_i (φ_j φ_k)` in the overlap region. -/
-  rightNestedOPE : ∀ {H : Type _}
-    (φ_i φ_j φ_k : QuasiPrimary d H)
-    (x y z : Fin d → ℝ),
-    List (OPECoefficient d × QuasiPrimary d H)
+  rightNestedOPE : ∀ {H : Type _},
+    OPETripleConfiguration d H → List (OPECoefficient d × QuasiPrimary d H)
   /-- OPE associativity: both nested decompositions agree in the common domain. -/
   ope_associativity : ∀ {H : Type _}
-    (φ_i φ_j φ_k : QuasiPrimary d H)
-    (x y z : Fin d → ℝ)
-    (h_order : euclideanDistance x y < euclideanDistance y z),
-    leftNestedOPE φ_i φ_j φ_k x y z = rightNestedOPE φ_i φ_j φ_k x y z
+    (domain : OPETripleOverlapConfiguration d H),
+    leftNestedOPE domain.channel = rightNestedOPE domain.channel
   /-- Identity operator (Δ=0, ℓ=0) -/
   identityOperator : ∀ (H : Type _), QuasiPrimary d H
   /-- Identity dimension is 0 -/
@@ -223,20 +242,30 @@ structure CrossRatios (d : ℕ) where
   v : ScalingDimension
   positive : u > 0 ∧ v > 0
 
+/-- Operator insertions and positions for an `n`-point correlator. -/
+structure CorrelationInsertionConfiguration (d : ℕ) (H : Type _) (n : ℕ) where
+  operators : Fin n → QuasiPrimary d H
+  points : Fin n → (Fin d → ℝ)
+
+/-- Directional Ward-identity insertion data. -/
+structure DirectionalWardConfiguration (d : ℕ) (H : Type _) (n : ℕ) where
+  insertions : CorrelationInsertionConfiguration d H n
+  direction : Fin d
+
 /-- Structure for correlation function theory -/
 structure CorrelationFunctionTheory (d : ℕ) where
   /-- n-point correlation function ⟨φ_1(x_1)...φ_n(x_n)⟩ -/
-  correlationFunction : ∀ {H : Type _}
-    (n : ℕ)
-    (operators : Fin n → QuasiPrimary d H)
-    (points : Fin n → (Fin d → ℝ)), ComplexAmplitude
+  correlationFunction : ∀ {H : Type _} {n : ℕ},
+    CorrelationInsertionConfiguration d H n → ComplexAmplitude
   /-- Operator-dependent normalization of the two-point conformal form. -/
   twopointCoefficient : ∀ {H : Type _}, QuasiPrimary d H -> ComplexAmplitude
   /-- 2-point function: ⟨φ(x)φ(y)⟩ = C/|x-y|^(2Δ) -/
   twopoint_conformal_form : ∀ {H : Type _}
     (φ : QuasiPrimary d H)
     (x y : Fin d → ℝ),
-    correlationFunction 2 (![φ, φ]) (![x, y]) =
+    correlationFunction
+      ({ operators := ![φ, φ], points := ![x, y] } :
+        CorrelationInsertionConfiguration d H 2) =
       twopointCoefficient φ *
         ((euclideanDistance x y : ℂ) ^ (-(2 * φ.scaling_dim : ℂ)))
   /-- Operator-dependent coefficient of the three-point conformal form. -/
@@ -251,27 +280,25 @@ structure CorrelationFunctionTheory (d : ℕ) where
     (φ_i φ_j φ_k : QuasiPrimary d H)
     (x_i x_j x_k : Fin d → ℝ),
     let exponents := threepointExponents φ_i φ_j φ_k
-    correlationFunction 3 (![φ_i, φ_j, φ_k]) (![x_i, x_j, x_k]) =
+    correlationFunction
+      ({ operators := ![φ_i, φ_j, φ_k], points := ![x_i, x_j, x_k] } :
+        CorrelationInsertionConfiguration d H 3) =
       threepointCoefficient φ_i φ_j φ_k *
         ((euclideanDistance x_i x_j : ℂ) ^ (-exponents.1 : ℂ)) *
         ((euclideanDistance x_j x_k : ℂ) ^ (-exponents.2.1 : ℂ)) *
         ((euclideanDistance x_i x_k : ℂ) ^ (-exponents.2.2 : ℂ))
   /-- Cross-ratios assigned to a concrete four-point configuration. -/
   fourpointCrossRatiosOf : ∀ {H : Type _},
-    (operators : Fin 4 → QuasiPrimary d H) ->
-    (points : Fin 4 → (Fin d → ℝ)) ->
-      CrossRatios d
+    CorrelationInsertionConfiguration d H 4 → CrossRatios d
   /-- Operator-family function of cross-ratios. -/
   fourpointFunctionOfCrossRatios : ∀ {H : Type _},
-    (operators : Fin 4 → QuasiPrimary d H) ->
-      CrossRatios d -> ComplexAmplitude
+    (Fin 4 → QuasiPrimary d H) → CrossRatios d → ComplexAmplitude
   /-- 4-point function depends on cross-ratios -/
   fourpoint_cross_ratios : ∀ {H : Type _}
-    (operators : Fin 4 → QuasiPrimary d H)
-    (points : Fin 4 → (Fin d → ℝ)),
-    correlationFunction 4 operators points =
-      fourpointFunctionOfCrossRatios operators
-        (fourpointCrossRatiosOf operators points)
+    (config : CorrelationInsertionConfiguration d H 4),
+    correlationFunction config =
+      fourpointFunctionOfCrossRatios config.operators
+        (fourpointCrossRatiosOf config)
 
 /- ============= CONFORMAL WARD IDENTITIES ============= -/
 
@@ -279,42 +306,26 @@ structure CorrelationFunctionTheory (d : ℕ) where
 structure ConformalWardIdentities (d : ℕ) where
   /-- Residual of the translation Ward identity. Vanishing expresses
       conservation of the translation current, including contact terms. -/
-  translationWardResidual : ∀ {H : Type _}
-    (n : ℕ)
-    (operators : Fin n → QuasiPrimary d H)
-    (points : Fin n → (Fin d → ℝ))
-    (μ : Fin d), ComplexAmplitude
+  translationWardResidual : ∀ {H : Type _} {n : ℕ},
+    DirectionalWardConfiguration d H n → ComplexAmplitude
   /-- Ward identity for translations. -/
-  translation_ward : ∀ {H : Type _}
-    (n : ℕ)
-    (operators : Fin n → QuasiPrimary d H)
-    (points : Fin n → (Fin d → ℝ))
-    (μ : Fin d),
-    translationWardResidual n operators points μ = 0
+  translation_ward : ∀ {H : Type _} {n : ℕ}
+    (config : DirectionalWardConfiguration d H n),
+    translationWardResidual config = 0
   /-- Residual of the dilatation Ward identity. -/
-  dilatationWardResidual : ∀ {H : Type _}
-    (n : ℕ)
-    (operators : Fin n → QuasiPrimary d H)
-    (points : Fin n → (Fin d → ℝ)), ComplexAmplitude
+  dilatationWardResidual : ∀ {H : Type _} {n : ℕ},
+    CorrelationInsertionConfiguration d H n → ComplexAmplitude
   /-- Ward identity for dilatations. -/
-  dilatation_ward : ∀ {H : Type _}
-    (n : ℕ)
-    (operators : Fin n → QuasiPrimary d H)
-    (points : Fin n → (Fin d → ℝ)),
-    dilatationWardResidual n operators points = 0
+  dilatation_ward : ∀ {H : Type _} {n : ℕ}
+    (config : CorrelationInsertionConfiguration d H n),
+    dilatationWardResidual config = 0
   /-- Residual of the special-conformal Ward identity. -/
-  sctWardResidual : ∀ {H : Type _}
-    (n : ℕ)
-    (operators : Fin n → QuasiPrimary d H)
-    (points : Fin n → (Fin d → ℝ))
-    (μ : Fin d), ComplexAmplitude
+  sctWardResidual : ∀ {H : Type _} {n : ℕ},
+    DirectionalWardConfiguration d H n → ComplexAmplitude
   /-- Ward identity for special conformal transformations. -/
-  sct_ward : ∀ {H : Type _}
-    (n : ℕ)
-    (operators : Fin n → QuasiPrimary d H)
-    (points : Fin n → (Fin d → ℝ))
-    (μ : Fin d),
-    sctWardResidual n operators points μ = 0
+  sct_ward : ∀ {H : Type _} {n : ℕ}
+    (config : DirectionalWardConfiguration d H n),
+    sctWardResidual config = 0
 
 /- ============= UNITARITY ============= -/
 
@@ -364,12 +375,15 @@ abbrev StressTensor (d : ℕ) (H : Type _) := StressTensorElement d H
 
 /-- Structure for stress tensor theory -/
 structure StressTensorTheory (d : ℕ) where
+  /-- Quasi-primary field corresponding to the displayed stress tensor. -/
+  stressTensorPrimary : ∀ (H : Type _), StressTensor d H → QuasiPrimary d H
   /-- Stress tensor as quasi-primary: dimension d, spin 2 -/
-  stress_as_quasiprimary : ∀ (H : Type _) (_T : StressTensor d H),
-    ∃ (φ_T : QuasiPrimary d H), φ_T.scaling_dim = d ∧ φ_T.spin = 2
+  stress_as_quasiprimary : ∀ (H : Type _) (T : StressTensor d H),
+    (stressTensorPrimary H T).scaling_dim = d ∧
+      (stressTensorPrimary H T).spin = 2
   /-- Divergence of the stress tensor, acting on a state. -/
-  stressDivergence : ∀ (H : Type _) [Zero H]
-    (T : StressTensor d H),
+  stressDivergence : ∀ (H : Type _) [Zero H],
+    StressTensor d H →
     (Fin d → ℝ) → Fin d → H → H
   /-- Conservation: `∂^μ T_μν = 0` as componentwise vanishing of the selected
       divergence operator. -/
@@ -418,13 +432,12 @@ structure ConformalBlockTheory (d : ℕ) where
   /-- 4-point function = sum over conformal blocks.
       Each term has two OPE coefficients C_{12k} C_{34k} and a conformal block g_k. -/
   conformal_block_expansion : ∀ {H : Type _}
-    (operators : Fin 4 → QuasiPrimary d H)
-    (points : Fin 4 → (Fin d → ℝ)),
+    (config : CorrelationInsertionConfiguration d H 4),
     ∃ (terms : List (OPECoefficient d × OPECoefficient d × ConformalBlock d)),
       terms ≠ [] ∧
-        correlations.correlationFunction 4 operators points =
+        correlations.correlationFunction config =
           evaluateBlockExpansion terms
-            (correlations.fourpointCrossRatiosOf operators points)
+            (correlations.fourpointCrossRatiosOf config)
   /-- Conformal blocks are uniquely determined by conformal symmetry:
       given external and exchanged quantum numbers, the block function is unique. -/
   blocks_unique : ∀ (b₁ b₂ : ConformalBlock d),
@@ -472,21 +485,10 @@ the radial-quantization OPE converges in the standard separated-insertions domai
 def RadialQuantizationOPEConvergence {d : ℕ}
     (data : RadialQuantizationOPEDecomposition d) : Prop :=
   ∀ (H : Type)
-    (φ_i φ_j : QuasiPrimary d H)
-    (x y : Fin d → ℝ)
-    (other_insertions : List (Fin d → ℝ)),
-    (∀ z ∈ other_insertions, euclideanDistance x y < euclideanDistance y z) →
-    data.ope.opeConvergesInConfiguration φ_i φ_j x y other_insertions ∧
-      ∃ (radius : LengthScale), radius > 0 ∧ euclideanDistance x y < radius
-
-/-- Assumption-discharge definition for Appendix-D convergence package for radial-quantization/OPE expansions. -/
-def radial_quantization_ope_convergence_via_assumption {d : ℕ}
-    (data : RadialQuantizationOPEDecomposition d)
-    (h_phys : PhysicsAssumption
-      AssumptionId.cftRadialQuantizationOpeConvergence
-      (RadialQuantizationOPEConvergence data)) :
-    RadialQuantizationOPEConvergence data := by
-  exact h_phys.proof
+    (domain : OPESeparatedConfiguration d H),
+    data.ope.opeConvergesInConfiguration domain.channel domain.otherInsertions ∧
+      ∃ (radius : LengthScale), radius > 0 ∧
+        euclideanDistance domain.channel.leftPoint domain.channel.rightPoint < radius
 
 /- ============= COMPLETE CFT STRUCTURE ============= -/
 

@@ -39,6 +39,14 @@ structure ModularTransform where
 noncomputable def applyModular (m : ModularTransform) (τ : ModularParameter) : ℂ :=
   (m.a * τ.τ + m.b) / (m.c * τ.τ + m.d)
 
+/-- A target modular parameter together with its transformation law from a
+source parameter. -/
+structure ModularTransformEvaluation where
+  source : ModularParameter
+  transform : ModularTransform
+  target : ModularParameter
+  target_eq : target.τ = applyModular transform source
+
 /-- S-transformation: τ → -1/τ -/
 def sTransform : ModularTransform where
   a := 0
@@ -193,23 +201,30 @@ structure ModularGroupTheory where
       Z(τ,τ̄) = Z((aτ+b)/(cτ+d), (aτ̄+b̄)/(cτ̄+d̄)) -/
   modular_invariance : ∀ (tpf : TorusPartitionFunctionTheory)
     (c : VirasoroCentralCharge)
-    (τ : ModularParameter) (m : ModularTransform)
-    (τ' : ModularParameter)  -- the transformed parameter
-    (h_transform : τ'.τ = applyModular m τ),
-    tpf.torusPartitionFunction c τ = tpf.torusPartitionFunction c τ'
+    (evaluation : ModularTransformEvaluation),
+    tpf.torusPartitionFunction c evaluation.source =
+      tpf.torusPartitionFunction c evaluation.target
 
 /- ============= MODULAR COVARIANCE ============= -/
+
+/-- Torus one-point insertion data transformed by a modular element. -/
+structure TorusOnePointInsertion (H : Type _) where
+  primary : Primary2D H
+  centralCharge : VirasoroCentralCharge
+  parameter : ModularParameter
+  transform : ModularTransform
 
 /-- One-point function on torus with operator insertion transforms covariantly
     ⟨φ_i⟩_τ → (cτ+d)^{-2h} ⟨φ_i⟩_{(aτ+b)/(cτ+d)} -/
 structure TorusOnePointTheory where
+  /-- Transformation law assigned to a concrete torus one-point insertion. -/
+  torusOnePointTransformLaw : ∀ {H : Type _}, TorusOnePointInsertion H → ℂ → ℂ
+  /-- Modular weight factor assigned to a concrete torus one-point insertion. -/
+  torusOnePointWeightFactor : ∀ {H : Type _}, TorusOnePointInsertion H → ℂ
+  /-- The modular weight factor is nonzero for the selected insertion. -/
   torus_one_point_covariant : ∀ {H : Type _}
-    (φ : Primary2D H)
-    (c : VirasoroCentralCharge)
-    (τ : ModularParameter)
-    (m : ModularTransform),
-    ∃ (transformation_law : ℂ → ℂ) (weight_factor : ℂ),
-      weight_factor ≠ 0  -- the (cτ+d)^{-2h} factor is nonzero
+    (insertion : TorusOnePointInsertion H),
+    torusOnePointWeightFactor insertion ≠ 0
 
 /- ============= HIGHER GENUS ============= -/
 
@@ -243,9 +258,10 @@ structure HigherGenusTheory where
   /-- Lego-Teichmüller consistency: if the CFT is consistent on the torus
       (modular covariance) and on the sphere (crossing symmetry), then the
       partition function is independent of the choice of pants decomposition. -/
-  lego_teichmuller_consistency : ∀ (c : VirasoroCentralCharge) (g n : ℕ)
-    (h_torus_covariant : TorusOnePointTheory)
-    (h_sphere_crossing : CrossingSymmetry2DTheory)
+  lego_teichmuller_consistency : ∀ (c : VirasoroCentralCharge) (g n : ℕ),
+    TorusOnePointTheory →
+    CrossingSymmetry2DTheory →
+    ∀
     (surface : RiemannSurface g n)
     (decomp1 decomp2 : PantsDecomposition g n),
     genusGPartition c g n surface decomp1 = genusGPartition c g n surface decomp2

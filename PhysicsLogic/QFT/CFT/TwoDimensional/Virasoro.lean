@@ -260,7 +260,7 @@ abbrev AntiVirasoroGenerator (n : ℤ) := AntiVirasoroGeneratorElement n
 structure VirasoroFactorization where
   /-- Commutator of L_m with L̄_n vanishes.
       More precisely: the action of L_m and L̄_n on any state commute. -/
-  commute : ∀ {H : Type _} (action_L : ∀ n : ℤ, H → H) (action_Lbar : ∀ n : ℤ, H → H)
+  commute : ∀ {H : Type _} (action_L action_Lbar : ℤ → H → H)
             (m n : ℤ) (ψ : H),
             action_L m (action_Lbar n ψ) = action_Lbar n (action_L m ψ)
 
@@ -383,14 +383,10 @@ noncomputable def spin2D {H : Type _} (φ : Primary2D H) : ScalingDimension :=
     This is the defining property of a primary field - it transforms with
     a definite conformal weight under holomorphic coordinate changes. -/
 structure PrimaryTransformationTheory where
-  holomorphicJacobianFactor : ∀ {H : Type _}
-    (φ : Primary2D H)
-    (fHolomorphicDeriv : ℂ → ℂ)
-    (z : ℂ), ℂ
-  antiholomorphicJacobianFactor : ∀ {H : Type _}
-    (φ : Primary2D H)
-    (fAntiholomorphicDeriv : ℂ → ℂ)
-    (zBar : ℂ), ℂ
+  holomorphicJacobianFactor : ∀ {H : Type _},
+    Primary2D H → (ℂ → ℂ) → ℂ → ℂ
+  antiholomorphicJacobianFactor : ∀ {H : Type _},
+    Primary2D H → (ℂ → ℂ) → ℂ → ℂ
   holomorphic_factor_nonzero : ∀ {H : Type _}
     (φ : Primary2D H)
     (fHolomorphicDeriv : ℂ → ℂ)
@@ -451,8 +447,8 @@ structure StressTensor2DTheory where
       L_n = (1/2πi) ∮ dz z^{n+1} T(z) -/
   stress_tensor_mode_expansion : ∀ {H : Type _}
     (T : StressTensor2D H)
-    (z : ℂ)
-    (h_nonzero : z ≠ 0),
+    (z : ℂ),
+    z ≠ 0 →
     ∃ (modes : ℤ → (H → H)),
       (∃ n : ℤ, ∃ ψ₁ ψ₂ : H, modes n ψ₁ ≠ modes n ψ₂) ∧
       (∀ n : ℤ, modes n = T.mode n)
@@ -461,8 +457,8 @@ structure StressTensor2DTheory where
       The coefficient of (z-w)⁻² gives the conformal weight h. -/
   stress_tensor_primary_ope : ∀ {H : Type _}
     (φ : Primary2D H)
-    (z w : ℂ)
-    (h_distinct : z ≠ w),
+    (z w : ℂ),
+    z ≠ w →
     ∃ (singular_coeff : ℂ), singular_coeff = φ.h  -- Leading singularity gives h
 
 /-- T(z)T(w) OPE structure:
@@ -525,6 +521,8 @@ structure CharacterTheory where
   dedekindEta : ℂ → ℂ
   /-- Numerator factor in the character expression before dividing by η. -/
   characterPrefactor : VirasoroCentralCharge → ScalingDimension → ℂ → ℂ
+  /-- Rocha-Caridi minimal-model character family for labels `(m,r,s)`. -/
+  rochaCaridiCharacter : ℕ → ℕ → ℕ → ℂ → ℂ
   /-- Character of generic Verma module (no null states):
       χ_h(q) = q^{h - c/24} / η(τ) where q = e^{2πiτ}
       For representations with null states, the character is reduced.
@@ -535,12 +533,12 @@ structure CharacterTheory where
       For minimal models M(m, m+1), the character of φ_{r,s} is:
       χ_{r,s}(q) = (1/η(τ)) ∑_{k∈ℤ} [q^{a_{r,s,k}} - q^{b_{r,s,k}}]
       where the exponents depend on r, s, m, and encode the null state structure. -/
-  rocha_caridi_formula : ∀ (m : ℕ) (r s : ℕ) (q : ℂ)
-    (h_minimal : m ≥ 2)
-    (h_range : 1 ≤ r ∧ r < m ∧ 1 ≤ s ∧ s ≤ r),
-    ∃ (c_val h_val : ℝ) (char : ℂ),
+  rocha_caridi_formula : ∀ (m : ℕ) (r s : ℕ) (q : ℂ),
+    m ≥ 2 →
+    1 ≤ r ∧ r < m ∧ 1 ≤ s ∧ s ≤ r →
+    ∃ (c_val h_val : ℝ),
       c_val = 1 - 6 / (m * (m + 1 : ℝ)) ∧
       h_val = (((m + 1 : ℝ) * r - m * s)^2 - 1) / (4 * m * (m + 1 : ℝ)) ∧
-      char ≠ 0  -- The character is non-trivial
+      rochaCaridiCharacter m r s q ≠ 0  -- The character is non-trivial
 
 end PhysicsLogic.QFT.CFT.TwoDimensional
