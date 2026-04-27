@@ -135,10 +135,6 @@ theorem PositiveEuclideanWeight.totalWeight_pos (weight : PositiveEuclideanWeigh
     0 < weight.totalWeight := by
   exact mul_pos weight.measureWeight_pos weight.determinantWeight_pos
 
-theorem PositiveEuclideanWeight.totalWeight_ne_zero (weight : PositiveEuclideanWeight) :
-    weight.totalWeight ≠ 0 :=
-  ne_of_gt weight.totalWeight_pos
-
 def unitPositiveEuclideanWeight : PositiveEuclideanWeight where
   measureWeight := 1
   determinantWeight := 1

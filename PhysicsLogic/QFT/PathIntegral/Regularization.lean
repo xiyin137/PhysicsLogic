@@ -172,11 +172,6 @@ theorem BareActionPresentation.counterterm_is_term
     term ∈ presentation.terms :=
   presentation.countertermTermsAreTerms term hterm
 
-theorem BareActionPresentation.counterterms_have_no_separate_ontology
-    {F : Type*} (presentation : BareActionPresentation F) :
-    presentation.CountertermTermsAreTerms :=
-  presentation.countertermTermsAreTerms
-
 structure PhysicalParameterDefinition (BareParameter PhysicalParameter : Type*) where
   bareParameterAtCutoff : UVCutoff -> BareParameter
   physicalParameter : PhysicalParameter

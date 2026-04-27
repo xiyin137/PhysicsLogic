@@ -269,10 +269,6 @@ theorem fermionic_berezinian_composition {F₁ F₂ F₃ : Type*}
     fermionicBerezinianWeight f * fermionicBerezinianWeight g :=
   projection.toComplex_mul f.berezinian g.berezinian
 
-/-- Identity transformation has Jacobian 1 -/
-theorem jacobian_identity_bosonic {F : Type*} :
-    ∀ φ : F, bosonicJacobianEval (idBosonic F) φ = 1 := fun _ => rfl
-
 theorem jacobian_identity_fermionic
     {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
     {projection : BerezinianWeightProjection G ops} {F : Type*} :

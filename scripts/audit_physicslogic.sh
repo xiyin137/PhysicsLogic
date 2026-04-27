@@ -140,12 +140,12 @@ require "csv"
 
 path = ARGV.fetch(0)
 budgets = {
-  "Theatre" => 21,
-  "Wrapper" => 15,
+  "Theatre" => 20,
+  "Wrapper" => 13,
   "LiteralPhysicsResult" => 4,
 }
 layer_budgets = {
-  "yes" => 40,
+  "yes" => 37,
 }
 
 classification_counts = Hash.new(0)
@@ -525,6 +525,12 @@ check_no_matches "critical trim: no Philosophy ID constructor theorem wrappers" 
 check_no_matches "critical trim: no paper metadata verified-statement wrappers" \
   'theorem\s+(phQuantumChshStatement_verified|phNoGoStatement_verified|noGoUsesBellLocality_verified|coverageUsesHiddenVariableFramework_verified|supportStatement_verified)\b' \
   PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+check_no_matches "critical trim: no residual field-wrapper theorem names" \
+  'theorem\s+(PositiveEuclideanWeight\.totalWeight_ne_zero|jacobian_identity_bosonic)\b' \
+  PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+check_no_matches "critical trim: no path-integral counterterm ontology field wrapper" \
+  'theorem\s+BareActionPresentation\.counterterms_have_no_separate_ontology\b' \
+  PhysicsLogic/QFT/PathIntegral/Regularization.lean
 
 paper_benchmark_files=(
   AMPS.lean
