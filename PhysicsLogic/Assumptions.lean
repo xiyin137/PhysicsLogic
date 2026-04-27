@@ -1216,7 +1216,7 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
   else if entry.id = AssumptionId.quantumExpectationReal then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.Quantum.expectation_real_via_assumption
+      replacementTarget := some `PhysicsLogic.Quantum.expectation_im_zero
       rationale :=
         "These are operator-algebra proof obligations for concrete quantum constructions, not independent physical premises." }
   else if entry.id = AssumptionId.quantumPauliDirectionObservable then

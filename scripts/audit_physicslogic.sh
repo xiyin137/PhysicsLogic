@@ -433,6 +433,19 @@ check_has_matches "QuantumInformation proves Pauli Z involution" \
   'theorem\s+pauliZ_involutive\b' PhysicsLogic/QuantumInformation/Channels.lean
 check_has_matches "QuantumInformation proves X/Z anticommutation" \
   'theorem\s+pauliX_pauliZ_anticommute\b' PhysicsLogic/QuantumInformation/Channels.lean
+check_has_matches "Quantum derives real expectation values from Hermiticity" \
+  'theorem\s+expectation_im_zero\b' PhysicsLogic/Quantum/Measurement.lean
+check_has_matches "Quantum derives directional Pauli observable obligations" \
+  'theorem\s+pauliDirectionAssumptions_derived\b' PhysicsLogic/Quantum/Measurement.lean
+check_no_matches "Quantum measurement has no Pauli/expectation assumption-discharge helpers" \
+  'expectation_real_via_assumption|singlet_pauli_correlation_via_assumption|Assumption-discharge|quantumPauliDirectionObservable' \
+  PhysicsLogic/Quantum/Measurement.lean
+check_has_matches "Bell singlet bridge uses source-claim boundary" \
+  'SourceClaimFor\s+PhysicsLogic\.AssumptionId\.quantumSingletPauliCorrelation' \
+  PhysicsLogic/Papers/Bell.lean
+check_no_matches "Bell benchmark does not require Pauli-direction support tokens" \
+  'quantumPauliDirectionObservable|singlet_pauli_correlation_via_assumption' \
+  PhysicsLogic/Papers/Bell.lean
 check_has_matches "StandardModel anomaly coefficients sum over Weyl multiplets" \
   'def\s+anomalyContributionSum\b' \
   PhysicsLogic/ParticlePhysics/StandardModel.lean

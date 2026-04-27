@@ -1,6 +1,7 @@
 import PhysicsLogic.Quantum.Basic
 import PhysicsLogic.Quantum.Composite
 import PhysicsLogic.Assumptions
+import Mathlib.Tactic
 
 namespace PhysicsLogic.Quantum
 
@@ -421,13 +422,24 @@ structure ProjectiveMeasurementData
   support : SupportId
   notes : String := ""
 
-/-- Assumption-discharge definition for physical observables having real expectation values (from Hermiticity) -/
-def expectation_real_via_assumption {H : Type*} [QuantumStateSpace H]
-    (ψ : PureState H) (A : Observable H)
-    (h_phys : MathSupportAssumption AssumptionId.quantumExpectationReal
-      ((expectation ψ A).im = 0)) :
+/-- Hermiticity forces the expectation value of a bounded observable to be real. -/
+theorem expectation_im_zero {H : Type*} [QuantumStateSpace H]
+    (ψ : PureState H) (A : Observable H) :
     (expectation ψ A).im = 0 := by
-  exact h_phys.proof
+  have h_self :
+      @inner ℂ H _ ψ.vec (A.apply ψ.vec) =
+        @inner ℂ H _ (A.apply ψ.vec) ψ.vec :=
+    A.hermitian ψ.vec ψ.vec
+  have h_conj :
+      @inner ℂ H _ (A.apply ψ.vec) ψ.vec =
+        star (@inner ℂ H _ ψ.vec (A.apply ψ.vec)) := by
+    simp [inner_conj_symm]
+  have h_eq : expectation ψ A = star (expectation ψ A) := by
+    unfold expectation apply_observable innerProduct
+    exact h_self.trans h_conj
+  have h_im := congrArg Complex.im h_eq
+  simp at h_im
+  linarith
 
 -- ========================================
 -- PAULI OPERATORS
@@ -451,10 +463,19 @@ structure PauliOperators where
 
 /-- Pauli operator in a direction specified by angles (θ, φ) on the Bloch sphere
     σ_n = sin(θ)cos(φ)σ_x + sin(θ)sin(φ)σ_y + cos(θ)σ_z -/
+noncomputable def pauliDirectionCoeffX (θ φ : ℝ) : ℂ :=
+  ((Real.sin θ * Real.cos φ : ℝ) : ℂ)
+
+noncomputable def pauliDirectionCoeffY (θ φ : ℝ) : ℂ :=
+  ((Real.sin θ * Real.sin φ : ℝ) : ℂ)
+
+noncomputable def pauliDirectionCoeffZ (θ : ℝ) : ℂ :=
+  ((Real.cos θ : ℝ) : ℂ)
+
 noncomputable def pauliDirectionApply (paulis : PauliOperators) (θ φ : ℝ) (ψ : Qubit) : Qubit :=
-  (Real.sin θ * Real.cos φ) • paulis.pauli_x.apply ψ +
-  (Real.sin θ * Real.sin φ) • paulis.pauli_y.apply ψ +
-  (Real.cos θ) • paulis.pauli_z.apply ψ
+  pauliDirectionCoeffX θ φ • paulis.pauli_x.apply ψ +
+  pauliDirectionCoeffY θ φ • paulis.pauli_y.apply ψ +
+  pauliDirectionCoeffZ θ • paulis.pauli_z.apply ψ
 
 /-- Assumptions for directional Pauli observable proof obligations. -/
 structure PauliDirectionAssumptions (paulis : PauliOperators) (θ φ : ℝ) : Prop where
@@ -465,14 +486,47 @@ structure PauliDirectionAssumptions (paulis : PauliOperators) (θ φ : ℝ) : Pr
     @inner ℂ Qubit _ ψ₁ (pauliDirectionApply paulis θ φ ψ₂) =
       @inner ℂ Qubit _ (pauliDirectionApply paulis θ φ ψ₁) ψ₂
 
+/-- Directional Pauli operators are linear and Hermitian because they are real
+linear combinations of the three Hermitian Pauli observables. -/
+theorem pauliDirectionAssumptions_derived
+    (paulis : PauliOperators) (θ φ : ℝ) :
+    PauliDirectionAssumptions paulis θ φ := by
+  constructor
+  · intro a ψ₁ ψ₂
+    unfold pauliDirectionApply
+    rw [paulis.pauli_x.linear a ψ₁ ψ₂]
+    rw [paulis.pauli_y.linear a ψ₁ ψ₂]
+    rw [paulis.pauli_z.linear a ψ₁ ψ₂]
+    module
+  · intro ψ₁ ψ₂
+    have hx :
+        (starRingEnd ℂ) (pauliDirectionCoeffX θ φ) =
+          pauliDirectionCoeffX θ φ := by
+      unfold pauliDirectionCoeffX
+      exact Complex.conj_ofReal _
+    have hy :
+        (starRingEnd ℂ) (pauliDirectionCoeffY θ φ) =
+          pauliDirectionCoeffY θ φ := by
+      unfold pauliDirectionCoeffY
+      exact Complex.conj_ofReal _
+    have hz :
+        (starRingEnd ℂ) (pauliDirectionCoeffZ θ) =
+          pauliDirectionCoeffZ θ := by
+      unfold pauliDirectionCoeffZ
+      exact Complex.conj_ofReal _
+    unfold pauliDirectionApply
+    simp [inner_add_right, inner_add_left, inner_smul_right, inner_smul_left,
+      paulis.pauli_x.hermitian ψ₁ ψ₂, paulis.pauli_y.hermitian ψ₁ ψ₂,
+      paulis.pauli_z.hermitian ψ₁ ψ₂]
+    rw [hx, hy, hz]
+
 /-- Pauli operator in a direction specified by angles (θ, φ) on the Bloch sphere
     σ_n = sin(θ)cos(φ)σ_x + sin(θ)sin(φ)σ_y + cos(θ)σ_z -/
-noncomputable def pauli_direction (paulis : PauliOperators) (θ φ : ℝ)
-    (h_phys : MathSupportAssumption AssumptionId.quantumPauliDirectionObservable
-      (PauliDirectionAssumptions paulis θ φ)) : Observable Qubit where
+noncomputable def pauli_direction (paulis : PauliOperators) (θ φ : ℝ) :
+    Observable Qubit where
   apply := pauliDirectionApply paulis θ φ
-  linear := h_phys.proof.linear
-  hermitian := h_phys.proof.hermitian
+  linear := (pauliDirectionAssumptions_derived paulis θ φ).linear
+  hermitian := (pauliDirectionAssumptions_derived paulis θ φ).hermitian
 
 /-- Tensor product of observables on a tensor product space.
     Given observables A on H₁ and B on H₂, this defines A ⊗ B on the tensor product.
@@ -493,28 +547,24 @@ notation:100 A " ⊗ᴼ[" T "] " B => TensorObservable T A B
 -- BELL STATE SPIN CORRELATIONS
 -- ========================================
 
-/-- Assumption-discharge definition for singlet state spin correlation (standard QM calculation)
+/-- Source-claim boundary for singlet state spin correlation (standard QM calculation)
 
     For the singlet state |ψ⟩ = (|01⟩ - |10⟩)/√2,
     measuring spin along directions a and b gives:
     ⟨ψ| σ_a ⊗ σ_b |ψ⟩ = -cos(a - b)
 
     This is the famous quantum mechanical prediction for EPR pairs. -/
-def singlet_pauli_correlation_via_assumption (basis : QubitBasis)
+def singlet_pauli_correlation_from_source_claim (basis : QubitBasis)
     (bell : BellState basis qubitTensorProduct)
     (paulis : PauliOperators) (a b : ℝ)
-    (h_pauli_a : MathSupportAssumption AssumptionId.quantumPauliDirectionObservable
-      (PauliDirectionAssumptions paulis (Real.pi / 2) a))
-    (h_pauli_b : MathSupportAssumption AssumptionId.quantumPauliDirectionObservable
-      (PauliDirectionAssumptions paulis (Real.pi / 2) b))
     (tensorObs : TensorObservable qubitTensorProduct
-      (pauli_direction paulis (Real.pi / 2) a h_pauli_a)
-      (pauli_direction paulis (Real.pi / 2) b h_pauli_b))
-    (h_phys : PhysicsAssumption AssumptionId.quantumSingletPauliCorrelation
+      (pauli_direction paulis (Real.pi / 2) a)
+      (pauli_direction paulis (Real.pi / 2) b))
+    (h_phys : SourceClaimFor AssumptionId.quantumSingletPauliCorrelation
       (expectation_value (singlet basis bell) tensorObs.obs =
         -Real.cos (a - b))) :
     expectation_value (singlet basis bell) tensorObs.obs =
     -Real.cos (a - b) := by
-  exact h_phys.proof
+  exact h_phys.discharge
 
 end PhysicsLogic.Quantum
