@@ -149,7 +149,10 @@ These recent improvements should not be undone:
 - `QFT.GaugeTheory.VectorLike` now has theorem-bearing vector-like positivity
   substrate: positive Euclidean measure and determinant factors multiply to a
   positive total weight, and the trivial complex-line left/right fermion pair is
-  instantiated with explicit action and pairing theorems.  `VafaWitten` no
+  instantiated with explicit action and pairing theorems.  It also proves the
+  finite reflection-pair cancellation theorem: an invariant positive weight and
+  a reflection-odd real order parameter have zero weighted expectation.
+  `VafaWitten` exposes this concrete cancellation as a benchmark theorem and no
   longer carries an unused `rp_massive` field in the paper setup.
 - `Examples.Phi4OneLoopBetaFunction` is the first concrete RG computation:
   it builds the `phi^4` one-loop logarithmic counterterm coefficient from the
@@ -317,7 +320,9 @@ Develop each paper in step with the library substrate it needs:
   entropy inputs rather than paper-local setup fields.
 - Coleman2D needs free 2D boson and explicit IR divergence content.
 - cTheorem needs concrete RG flow data.
-- VafaWitten needs action/reflection-positivity/fermion-determinant substrate.
+- VafaWitten now has the finite reflection-pair cancellation core, but still
+  needs action/reflection-positivity/fermion-determinant substrate derived from
+  QCD/path-integral interfaces rather than setup fields.
 - Kolmogorov now has a first Navier-Stokes canonical example via Poiseuille
   flow plus FluidMechanics coherence theorems, but still needs
   structure-function and incompressible-turbulence canonical examples.

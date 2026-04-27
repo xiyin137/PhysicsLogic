@@ -370,11 +370,20 @@ check_has_matches "Vector-like gauge theory has positive Euclidean weight theore
 check_has_matches "Vector-like gauge theory has concrete trivial fermion pair" \
   'def\s+trivialVectorLikeFermionPair\b' \
   PhysicsLogic/QFT/GaugeTheory/VectorLike.lean
+check_has_matches "Vector-like gauge theory has finite reflection-pair cancellation theorem" \
+  'theorem\s+reflectionPairWeightedExpectation_eq_zero_of_invariant_odd\b' \
+  PhysicsLogic/QFT/GaugeTheory/VectorLike.lean
 check_has_matches "Vector-like positivity example consumes reusable theorem" \
   'theorem\s+unitWeight_positive\b' \
   PhysicsLogic/Examples/VectorLikePositivity.lean
+check_has_matches "Vector-like positivity example consumes reflection cancellation theorem" \
+  'theorem\s+reflectionPairOrderParameter_expectation_zero\b' \
+  PhysicsLogic/Examples/VectorLikePositivity.lean
 check_no_matches "VafaWitten setup has no unused rp_massive field" \
   '\brp_massive\b' \
+  PhysicsLogic/Papers/VafaWitten.lean
+check_has_matches "VafaWitten exposes finite reflection-pair cancellation theorem" \
+  'theorem\s+finite_reflection_pair_condensate_expectation_zero\b' \
   PhysicsLogic/Papers/VafaWitten.lean
 check_has_matches "QuantumInformation has Page entropy snapshot" \
   'structure\s+PageEntropySnapshot\b' \
