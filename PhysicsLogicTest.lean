@@ -97,6 +97,9 @@ def stringSuperPerturbativeEntry : AssumptionEntry :=
 def stringDInstantonEntry : AssumptionEntry :=
   ⟨AssumptionId.stringDinstantonTransseriesAndModuliIntegral, "test entry"⟩
 
+def stringHolographyEntry : AssumptionEntry :=
+  ⟨AssumptionId.stringHolographyScalarBoundaryCondition, "test entry"⟩
+
 def stringConventionEntry : AssumptionEntry :=
   ⟨AssumptionId.stringConventionsBosonicNormalizationPackage, "test entry"⟩
 
@@ -181,6 +184,10 @@ example : stringSuperPerturbativeEntry.classification.kind =
 
 example : stringDInstantonEntry.classification.replacementTarget =
     some `PhysicsLogic.StringTheory.StringSourceClaim := by
+  native_decide
+
+example : stringHolographyEntry.classification.kind =
+    AssumptionKind.importedPhysicsTheorem := by
   native_decide
 
 example : stringConventionEntry.classification.kind =

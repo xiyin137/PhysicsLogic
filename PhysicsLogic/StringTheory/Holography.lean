@@ -1,4 +1,4 @@
-import PhysicsLogic.Assumptions
+import PhysicsLogic.StringTheory.SourceClaims
 import PhysicsLogic.QFT.PathIntegral.ActionAndMeasure
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Complex.Basic
@@ -30,11 +30,11 @@ def ScalarStandardBoundaryCondition {Boundary : Type*}
 def scalar_standard_boundary_condition_via_assumption
     {Boundary : Type*}
     (data : ScalarBoundaryConditionData Boundary)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringHolographyScalarBoundaryCondition
       (ScalarStandardBoundaryCondition data)) :
     ScalarStandardBoundaryCondition data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Scalar two-point data in the holographic normalization convention. -/
 structure ScalarTwoPointData (Boundary : Type*) where
@@ -58,11 +58,11 @@ def ScalarTwoPointFunction {Boundary : Type*}
 def scalar_two_point_function_via_assumption
     {Boundary : Type*}
     (data : ScalarTwoPointData Boundary)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringHolographyScalarTwoPointFunction
       (ScalarTwoPointFunction data)) :
     ScalarTwoPointFunction data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Dictionary data for a bulk `U(1)` gauge field and boundary conserved current. -/
 structure GaugeCurrentDictionaryData (Boundary CurrentIndex : Type*) where
@@ -83,11 +83,11 @@ def GaugeCurrentDictionary {Boundary CurrentIndex : Type*}
 def gauge_current_dictionary_via_assumption
     {Boundary CurrentIndex : Type*}
     (data : GaugeCurrentDictionaryData Boundary CurrentIndex)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringHolographyGaugeCurrentDictionary
       (GaugeCurrentDictionary data)) :
     GaugeCurrentDictionary data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Dictionary data for bulk graviton source and boundary stress tensor. -/
 structure GravityStressTensorDictionaryData (Boundary TensorIndex : Type*) where
@@ -108,11 +108,11 @@ def GravityStressTensorDictionary {Boundary TensorIndex : Type*}
 def gravity_stress_tensor_dictionary_via_assumption
     {Boundary TensorIndex : Type*}
     (data : GravityStressTensorDictionaryData Boundary TensorIndex)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringHolographyGravityStressTensorDictionary
       (GravityStressTensorDictionary data)) :
     GravityStressTensorDictionary data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Regularized AdS gravity action data:
 Einstein-Hilbert bulk term + Gibbons-Hawking term + local counterterm. -/
@@ -134,11 +134,11 @@ def RegulatedAdSGravityAction {BulkConfiguration : Type*}
 def regulated_ads_gravity_action_via_assumption
     {BulkConfiguration : Type*}
     (data : RegulatedAdSGravityActionData BulkConfiguration)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringHolographyRegulatedGravityAction
       (RegulatedAdSGravityAction data)) :
     RegulatedAdSGravityAction data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Cubic scalar Witten-diagram data for the boundary three-point function. -/
 structure ScalarCubicWittenData (Boundary : Type*) where
@@ -160,11 +160,11 @@ def ScalarCubicWittenThreePoint {Boundary : Type*}
 def scalar_cubic_witten_three_point_via_assumption
     {Boundary : Type*}
     (data : ScalarCubicWittenData Boundary)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringHolographyWittenCubicThreePoint
       (ScalarCubicWittenThreePoint data)) :
     ScalarCubicWittenThreePoint data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Mellin-variable data for an `n`-point scalar correlator. -/
 structure MellinVariableData (n : ℕ) where
@@ -182,11 +182,11 @@ def MellinConstraintSystem {n : ℕ}
 def mellin_constraint_system_via_assumption
     {n : ℕ}
     (data : MellinVariableData n)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringHolographyMellinConstraints
       (MellinConstraintSystem data)) :
     MellinConstraintSystem data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Contact-diagram Mellin-amplitude data. -/
 structure ContactMellinAmplitudeData (n : ℕ) where
@@ -201,11 +201,11 @@ def ContactMellinAmplitudeIsUnity {n : ℕ}
 def contact_mellin_amplitude_is_unity_via_assumption
     {n : ℕ}
     (data : ContactMellinAmplitudeData n)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringHolographyMellinContactAmplitudeUnity
       (ContactMellinAmplitudeIsUnity data)) :
     ContactMellinAmplitudeIsUnity data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Exchange-channel Mellin pole data. -/
 structure MellinExchangePoleData where
@@ -223,11 +223,11 @@ def MellinExchangePoleSeries (data : MellinExchangePoleData) : Prop :=
 /-- Assumption-discharge definition for Mellin exchange-pole series structure from tree-level Witten diagrams. -/
 def mellin_exchange_pole_series_via_assumption
     (data : MellinExchangePoleData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringHolographyMellinExchangePoleSeries
       (MellinExchangePoleSeries data)) :
     MellinExchangePoleSeries data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Mellin flat-space-limit data (Penedones transform interface). -/
 structure MellinFlatSpaceLimitData where
@@ -247,10 +247,10 @@ def MellinFlatSpaceLimitRelation (data : MellinFlatSpaceLimitData) : Prop :=
 /-- Assumption-discharge definition for Mellin-to-flat-space transform relation in the large-radius limit. -/
 def mellin_flat_space_limit_relation_via_assumption
     (data : MellinFlatSpaceLimitData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringHolographyMellinFlatSpaceLimit
       (MellinFlatSpaceLimitRelation data)) :
     MellinFlatSpaceLimitRelation data :=
-  h_phys.proof
+  h_source.discharge
 
 end PhysicsLogic.StringTheory

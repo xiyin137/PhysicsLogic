@@ -172,7 +172,6 @@ string_theory_physics_assumption_allowlist=(
   Dualities.lean
   GeometricSingularities.lean
   HeteroticStringTheory.lean
-  Holography.lean
   MTheoryHolography.lean
   MatrixTheory.lean
   OpenStringFieldTheory.lean
@@ -221,6 +220,7 @@ check_has_matches "Prologue packages require source claims" 'StringSourceClaim' 
 check_has_matches "Superstring background packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
 check_has_matches "Superstring perturbative packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
 check_has_matches "D-instanton packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DInstantons.lean
+check_has_matches "Holography packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Holography.lean
 
 section "Notes field drift budget"
 max_default_notes=129

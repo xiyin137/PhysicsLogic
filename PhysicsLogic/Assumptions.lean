@@ -1234,6 +1234,26 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
             AssumptionId.stringDinstantonNormalizationFromZeroModeMeasure ∨
           entry.id =
             AssumptionId.stringDinstantonMultipleIkktIntegralScaling ∨
+          entry.id =
+            AssumptionId.stringHolographyScalarBoundaryCondition ∨
+          entry.id =
+            AssumptionId.stringHolographyScalarTwoPointFunction ∨
+          entry.id =
+            AssumptionId.stringHolographyGaugeCurrentDictionary ∨
+          entry.id =
+            AssumptionId.stringHolographyGravityStressTensorDictionary ∨
+          entry.id =
+            AssumptionId.stringHolographyRegulatedGravityAction ∨
+          entry.id =
+            AssumptionId.stringHolographyWittenCubicThreePoint ∨
+          entry.id =
+            AssumptionId.stringHolographyMellinConstraints ∨
+          entry.id =
+            AssumptionId.stringHolographyMellinContactAmplitudeUnity ∨
+          entry.id =
+            AssumptionId.stringHolographyMellinExchangePoleSeries ∨
+          entry.id =
+            AssumptionId.stringHolographyMellinFlatSpaceLimit ∨
           entry.id = AssumptionId.stringAnomalyTypeIibCancellation ∨
           entry.id = AssumptionId.stringAnomalyTypeIHeteroticFactorization ∨
           entry.id = AssumptionId.stringAnomalyGreenSchwarzCancellation then
