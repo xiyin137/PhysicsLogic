@@ -175,6 +175,9 @@ These recent improvements should not be undone:
   Minkowski contraction `F_{μν}F^{μν}` and affine Maxwell Lagrangian density.
   `Examples.MaxwellU1` computes a constant electric field from `A_0=-Ex`,
   derives `F_{μν}F^{μν}=-2E^2`, and derives the Lagrangian density `E^2/2`.
+  The same affine substrate now exposes gauge-invariant quantities for
+  field-strength components, `F_{μν}F^{μν}`, and the Maxwell Lagrangian density,
+  with `Examples.MaxwellU1` evaluating those observables on the concrete field.
 - `Philosophy.Framework` now exposes `FrameworkRealization` and the
   `IsFrameworkInstance` predicate.  `Examples.MaxwellU1` is the first concrete
   client: the constant-electric-field affine potential interprets into the

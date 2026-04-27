@@ -85,6 +85,37 @@ theorem constantElectricX_maxwellLagrangianDensity (E : ℝ) :
     constantElectricX_fieldStrengthContraction]
   ring
 
+/-- The field-strength component observable reads the displayed electric field
+as the value `E`. -/
+theorem constantElectricX_fieldStrengthQuantity_time_x (E : ℝ) :
+    (AffineEMPotential.fieldStrengthComponentQuantity timeIndex xIndex).value
+      (constantElectricXPotential E) = E :=
+  constantElectricX_fieldStrength_time_x E
+
+/-- The Lorentz-contraction observable reads `-2 E^2` on the displayed
+electric field. -/
+theorem constantElectricX_contractionQuantity_value (E : ℝ) :
+    AffineEMPotential.fieldStrengthContractionQuantity.value
+      (constantElectricXPotential E) = -2 * E ^ 2 :=
+  constantElectricX_fieldStrengthContraction E
+
+/-- The Maxwell Lagrangian-density observable reads `E^2/2` on the displayed
+electric field. -/
+theorem constantElectricX_lagrangianQuantity_value (E : ℝ) :
+    AffineEMPotential.maxwellLagrangianDensityQuantity.value
+      (constantElectricXPotential E) = E ^ 2 / 2 :=
+  constantElectricX_maxwellLagrangianDensity E
+
+/-- Gauge-transforming the displayed potential leaves the Lagrangian-density
+observable unchanged. -/
+theorem constantElectricX_lagrangianQuantity_gaugeInvariant
+    (E : ℝ) (lambda : AffineEMPotential.QuadraticGaugeParameter) :
+    AffineEMPotential.maxwellLagrangianDensityQuantity.value
+      (AffineEMPotential.gaugeTransform (constantElectricXPotential E) lambda) =
+        E ^ 2 / 2 := by
+  rw [AffineEMPotential.AffineGaugeInvariantQuantity.value_gaugeTransform,
+    constantElectricX_lagrangianQuantity_value]
+
 /-- The affine Maxwell theory object selected by the constant electric-field
 example. -/
 def constantElectricXTheory (E : ℝ) :

@@ -1260,6 +1260,22 @@ example (E : ℝ) :
   constantElectricX_maxwellLagrangianDensity E
 
 example (E : ℝ) :
+    AffineEMPotential.fieldStrengthContractionQuantity.value
+      (constantElectricXPotential E) = -2 * E ^ 2 :=
+  constantElectricX_contractionQuantity_value E
+
+example (E : ℝ) :
+    AffineEMPotential.maxwellLagrangianDensityQuantity.value
+      (constantElectricXPotential E) = E ^ 2 / 2 :=
+  constantElectricX_lagrangianQuantity_value E
+
+example (E : ℝ) (lambda : AffineEMPotential.QuadraticGaugeParameter) :
+    AffineEMPotential.maxwellLagrangianDensityQuantity.value
+      (AffineEMPotential.gaugeTransform (constantElectricXPotential E) lambda) =
+        E ^ 2 / 2 :=
+  constantElectricX_lagrangianQuantity_gaugeInvariant E lambda
+
+example (E : ℝ) :
     AffineEMPotential.sourceFreeMaxwell (constantElectricXPotential E) :=
   AffineEMPotential.sourceFreeMaxwell_of_affine _
 

@@ -225,8 +225,10 @@ Deliverables:
   - gauge-invariant observables;
   - a concrete framework/status view.
 - Extend the existing affine U(1) Maxwell `FrameworkRealization` toward the
-  full Maxwell action/observable layer before promoting it beyond partial
-  canonical validation.
+  full quantized Maxwell and observable-algebra layer before promoting it beyond
+  partial canonical validation.  The current affine example already supplies
+  classical gauge-invariant quantities for field-strength components,
+  `F_{μν}F^{μν}`, and the Maxwell Lagrangian density.
 - Apply `IsFrameworkInstance` to additional canonical instances only when the
   concrete object supplies an interpretation map and non-vacuous admissibility
   predicate.

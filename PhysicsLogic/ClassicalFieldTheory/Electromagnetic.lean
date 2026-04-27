@@ -108,6 +108,64 @@ def fieldStrengthContraction (A : AffineEMPotential) : ℝ :=
 noncomputable def maxwellLagrangianDensity (A : AffineEMPotential) : ℝ :=
   -(1 / 4 : ℝ) * fieldStrengthContraction A
 
+theorem raisedFieldStrength_gaugeTransform
+    (A : AffineEMPotential) (lambda : QuadraticGaugeParameter)
+    (μ ν : Fin 4) :
+    raisedFieldStrength (gaugeTransform A lambda) μ ν =
+      raisedFieldStrength A μ ν := by
+  simp [raisedFieldStrength, fieldStrength_gaugeTransform]
+
+theorem fieldStrengthContraction_gaugeTransform
+    (A : AffineEMPotential) (lambda : QuadraticGaugeParameter) :
+    fieldStrengthContraction (gaugeTransform A lambda) =
+      fieldStrengthContraction A := by
+  simp [fieldStrengthContraction, fieldStrength_gaugeTransform,
+    raisedFieldStrength_gaugeTransform]
+
+theorem maxwellLagrangianDensity_gaugeTransform
+    (A : AffineEMPotential) (lambda : QuadraticGaugeParameter) :
+    maxwellLagrangianDensity (gaugeTransform A lambda) =
+      maxwellLagrangianDensity A := by
+  rw [maxwellLagrangianDensity, fieldStrengthContraction_gaugeTransform,
+    maxwellLagrangianDensity]
+
+/-- Gauge-invariant real-valued quantities on affine electromagnetic
+potentials.  Concrete observables below supply the value function and prove
+invariance under affine U(1) gauge transformations. -/
+structure AffineGaugeInvariantQuantity where
+  value : AffineEMPotential -> ℝ
+  gaugeInvariant :
+    ∀ A lambda, value (gaugeTransform A lambda) = value A
+
+namespace AffineGaugeInvariantQuantity
+
+theorem value_gaugeTransform
+    (quantity : AffineGaugeInvariantQuantity)
+    (A : AffineEMPotential) (lambda : QuadraticGaugeParameter) :
+    quantity.value (gaugeTransform A lambda) = quantity.value A :=
+  quantity.gaugeInvariant A lambda
+
+end AffineGaugeInvariantQuantity
+
+/-- Field-strength component observable `F_{μν}` as an affine gauge-invariant
+quantity. -/
+def fieldStrengthComponentQuantity (μ ν : Fin 4) :
+    AffineGaugeInvariantQuantity where
+  value := fun A => fieldStrength A μ ν
+  gaugeInvariant := fun A lambda => fieldStrength_gaugeTransform A lambda μ ν
+
+/-- Lorentz contraction `F_{μν}F^{μν}` as an affine gauge-invariant quantity. -/
+def fieldStrengthContractionQuantity :
+    AffineGaugeInvariantQuantity where
+  value := fieldStrengthContraction
+  gaugeInvariant := fieldStrengthContraction_gaugeTransform
+
+/-- Maxwell Lagrangian density as an affine gauge-invariant quantity. -/
+noncomputable def maxwellLagrangianDensityQuantity :
+    AffineGaugeInvariantQuantity where
+  value := maxwellLagrangianDensity
+  gaugeInvariant := maxwellLagrangianDensity_gaugeTransform
+
 /-- A finite affine U(1) Maxwell model is specified by an affine gauge
 potential.  Its source-free equation, Bianchi identity, and gauge invariance
 are derived from that coefficient data rather than stored as assumptions. -/

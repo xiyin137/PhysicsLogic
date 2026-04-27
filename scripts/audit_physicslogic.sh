@@ -708,6 +708,24 @@ check_has_matches "Maxwell U1 example computes field-strength contraction" \
 check_has_matches "Maxwell U1 example computes Maxwell Lagrangian density" \
   'theorem\s+constantElectricX_maxwellLagrangianDensity\b' \
   PhysicsLogic/Examples/MaxwellU1.lean
+check_has_matches "ClassicalFieldTheory defines affine gauge-invariant quantities" \
+  'structure\s+AffineGaugeInvariantQuantity\b' \
+  PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean
+check_has_matches "ClassicalFieldTheory proves affine Lagrangian gauge invariance" \
+  'theorem\s+maxwellLagrangianDensity_gaugeTransform\b' \
+  PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean
+check_has_matches "ClassicalFieldTheory exposes field-strength component observable" \
+  'def\s+fieldStrengthComponentQuantity\b' \
+  PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean
+check_has_matches "ClassicalFieldTheory exposes Maxwell Lagrangian observable" \
+  'def\s+maxwellLagrangianDensityQuantity\b' \
+  PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean
+check_has_matches "Maxwell U1 example evaluates Lagrangian observable" \
+  'theorem\s+constantElectricX_lagrangianQuantity_value\b' \
+  PhysicsLogic/Examples/MaxwellU1.lean
+check_has_matches "Maxwell U1 example proves Lagrangian observable gauge invariance" \
+  'theorem\s+constantElectricX_lagrangianQuantity_gaugeInvariant\b' \
+  PhysicsLogic/Examples/MaxwellU1.lean
 check_has_matches "ClassicalFieldTheory derives affine source-free Maxwell equation" \
   'theorem\s+sourceFreeMaxwell_of_affine\b' \
   PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean
