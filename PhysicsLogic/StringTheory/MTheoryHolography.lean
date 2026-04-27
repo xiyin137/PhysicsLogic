@@ -26,7 +26,7 @@ def M2NearHorizonPackage (data : M2NearHorizonData) : Prop :=
   data.adsRadius = data.curvatureRadius / 2
 
 /-- Source-claim discharge for M2 near-horizon/AdS4xS7 package. -/
-def m2_near_horizon_package_via_assumption
+def m2_near_horizon_package_via_source_claim
     (data : M2NearHorizonData)
     (h_source : StringSourceClaim
       AssumptionId.stringMTheoryM2NearHorizonPackage
@@ -52,7 +52,7 @@ def M5NearHorizonPackage (data : M5NearHorizonData) : Prop :=
   data.adsRadius = 2 * data.curvatureRadius
 
 /-- Source-claim discharge for M5 near-horizon/AdS7xS4 package. -/
-def m5_near_horizon_package_via_assumption
+def m5_near_horizon_package_via_source_claim
     (data : M5NearHorizonData)
     (h_source : StringSourceClaim
       AssumptionId.stringMTheoryM5NearHorizonPackage
@@ -81,7 +81,7 @@ def D2GaugeCouplingRelation (data : D2GaugeCouplingData) : Prop :=
     (data.planckMass * Real.sqrt data.planckMass) * data.mTheoryCircleRadius
 
 /-- Source-claim discharge for D2/M-theory relation for the 3D N=8 SYM coupling. -/
-def d2_gauge_coupling_relation_via_assumption
+def d2_gauge_coupling_relation_via_source_claim
     (data : D2GaugeCouplingData)
     (h_source : StringSourceClaim
       AssumptionId.stringMTheoryD2GaugeCouplingRelation
@@ -105,7 +105,7 @@ def N8SymIrFixedPointPackage (data : N8SymIrFixedPointData) : Prop :=
   data.hasOsp84SuperconformalAlgebra
 
 /-- Source-claim discharge for 3D N=8 SYM infrared superconformal package. -/
-def n8_sym_ir_fixed_point_package_via_assumption
+def n8_sym_ir_fixed_point_package_via_source_claim
     (data : N8SymIrFixedPointData)
     (h_source : StringSourceClaim
       AssumptionId.stringMTheoryN8SymIrFixedPointPackage
@@ -129,7 +129,7 @@ def N8SymCoulombBranchSU2Package {VacuumPoint : Type*}
   ∀ x : VacuumPoint, data.z2Action (data.z2Action x) = x
 
 /-- Source-claim discharge for Coulomb-branch package for 3D N=8 SYM at rank 2. -/
-def n8_sym_coulomb_branch_su2_package_via_assumption
+def n8_sym_coulomb_branch_su2_package_via_source_claim
     {VacuumPoint : Type*}
     (data : N8SymCoulombBranchSU2Data VacuumPoint)
     (h_source : StringSourceClaim
@@ -148,7 +148,7 @@ def N8SymCoulombBranchUNPackage (data : N8SymCoulombBranchUNData) : Prop :=
   data.moduliSpaceMatchesS1R7SymmetricQuotient
 
 /-- Source-claim discharge for general-rank Coulomb-branch package for 3D N=8 SYM. -/
-def n8_sym_coulomb_branch_u_n_package_via_assumption
+def n8_sym_coulomb_branch_u_n_package_via_source_claim
     (data : N8SymCoulombBranchUNData)
     (h_source : StringSourceClaim
       AssumptionId.stringMTheoryN8SymCoulombBranchUN
@@ -167,7 +167,7 @@ def ABJMLevelQuantizationPackage (data : ABJMLevelQuantizationData) : Prop :=
   ∀ n : ℤ, data.gaugeVariationShift n = 2 * Real.pi * (data.level : ℝ) * (n : ℝ)
 
 /-- Source-claim discharge for ABJM Chern-Simons level quantization package. -/
-def abjm_level_quantization_package_via_assumption
+def abjm_level_quantization_package_via_source_claim
     (data : ABJMLevelQuantizationData)
     (h_source : StringSourceClaim
       AssumptionId.stringMTheoryAbjmLevelQuantization
@@ -203,7 +203,7 @@ def ABJMHolographicMapPackage (data : ABJMHolographicMapData) : Prop :=
   data.stringCoupling * data.stringLength ^ (3 : ℕ) * data.planckMass ^ (3 : ℕ) = 1
 
 /-- Source-claim discharge for ABJM/M-theory holographic-map package. -/
-def abjm_holographic_map_package_via_assumption
+def abjm_holographic_map_package_via_source_claim
     (data : ABJMHolographicMapData)
     (h_source : StringSourceClaim
       AssumptionId.stringMTheoryAbjmAdS4OrbifoldDuality
@@ -224,7 +224,7 @@ def ABJMVacuumModuliPackage (data : ABJMVacuumModuliData) : Prop :=
   data.moduliSpaceMatchesC4ZkSymmetricQuotient
 
 /-- Source-claim discharge for ABJM vacuum moduli-space package. -/
-def abjm_vacuum_moduli_package_via_assumption
+def abjm_vacuum_moduli_package_via_source_claim
     (data : ABJMVacuumModuliData)
     (h_source : StringSourceClaim
       AssumptionId.stringMTheoryAbjmVacuumModuliSpace
@@ -248,7 +248,7 @@ def ABJMKOneTwoEnhancementPackage (data : ABJMKOneTwoEnhancementData) : Prop :=
     data.lowLevelEnhancedToOsp84)
 
 /-- Source-claim discharge for ABJM `k=1,2` supersymmetry-enhancement package. -/
-def abjm_k_one_two_enhancement_package_via_assumption
+def abjm_k_one_two_enhancement_package_via_source_claim
     (data : ABJMKOneTwoEnhancementData)
     (h_source : StringSourceClaim
       AssumptionId.stringMTheoryAbjmKOneTwoEnhancement
@@ -278,7 +278,7 @@ def SixDZeroTwoSuperconformalPackage (data : SixDZeroTwoSuperconformalData) : Pr
   ∀ k : ℕ, k ≥ 2 → data.primaryScalingDimension k = 2 * (k : ℝ)
 
 /-- Source-claim discharge for 6D `(0,2)` superconformal/multiplet package. -/
-def six_d_zero_two_superconformal_package_via_assumption
+def six_d_zero_two_superconformal_package_via_source_claim
     (data : SixDZeroTwoSuperconformalData)
     (h_source : StringSourceClaim
       AssumptionId.stringMTheorySixD02SuperconformalMultiplets
@@ -314,7 +314,7 @@ def SixDZeroTwoToFiveDPackage (data : SixDZeroTwoToFiveDData) : Prop :=
     (data.instantonMass n).value = (n : ℝ) / data.compactificationRadius
 
 /-- Source-claim discharge for 6D `(0,2)` circle-compactification package to 5D maximal SYM. -/
-def six_d_zero_two_to_five_d_package_via_assumption
+def six_d_zero_two_to_five_d_package_via_source_claim
     (data : SixDZeroTwoToFiveDData)
     (h_source : StringSourceClaim
       AssumptionId.stringMTheorySixD02ToFiveDCompactification
@@ -335,7 +335,7 @@ def SixDZeroTwoVacuumModuliPackage (data : SixDZeroTwoVacuumModuliData) : Prop :
   data.moduliSpaceMatchesCenterOfMassQuotient
 
 /-- Source-claim discharge for 6D `(0,2)` vacuum-moduli package. -/
-def six_d_zero_two_vacuum_moduli_package_via_assumption
+def six_d_zero_two_vacuum_moduli_package_via_source_claim
     (data : SixDZeroTwoVacuumModuliData)
     (h_source : StringSourceClaim
       AssumptionId.stringMTheorySixD02VacuumModuli

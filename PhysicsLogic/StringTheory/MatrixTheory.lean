@@ -43,7 +43,7 @@ def BFSSUpliftParameterPackage (data : BFSSUpliftParameterData) : Prop :=
       (data.mTheoryPlanckMass ^ (9 : ℕ) * data.mTheoryCircleRadius ^ (2 : ℕ))
 
 /-- Source-claim discharge for BFSS uplift-parameter package. -/
-def bfss_uplift_parameter_package_via_assumption
+def bfss_uplift_parameter_package_via_source_claim
     (data : BFSSUpliftParameterData)
     (h_source : StringSourceClaim
       AssumptionId.stringMatrixBfssUpliftParameters
@@ -71,7 +71,7 @@ def BFSSNearHorizonPackage (data : BFSSNearHorizonData) : Prop :=
   data.sourceDensityYY = (data.d0Charge : ℝ) / data.mTheoryCircleRadius
 
 /-- Source-claim discharge for BFSS near-horizon/source package. -/
-def bfss_near_horizon_package_via_assumption
+def bfss_near_horizon_package_via_source_claim
     (data : BFSSNearHorizonData)
     (h_source : StringSourceClaim
       AssumptionId.stringMatrixBfssNearHorizonDuality
@@ -101,7 +101,7 @@ def BFSSBlackHoleThermalPackage (data : BFSSBlackHoleThermalData) : Prop :=
   data.hawkingTemperature = 1 / data.beta
 
 /-- Source-claim discharge for BFSS near-extremal black-hole thermodynamic package. -/
-def bfss_black_hole_thermal_package_via_assumption
+def bfss_black_hole_thermal_package_via_source_claim
     (data : BFSSBlackHoleThermalData)
     (h_source : StringSourceClaim
       AssumptionId.stringMatrixBfssBlackHoleThermodynamics
@@ -138,7 +138,7 @@ def BFSSMicrocanonicalEntropyPackage (data : BFSSMicrocanonicalEntropyData) : Pr
       realPowerRatio data.energyOverM 9 14
 
 /-- Source-claim discharge for BFSS canonical/microcanonical entropy-scaling package. -/
-def bfss_microcanonical_entropy_package_via_assumption
+def bfss_microcanonical_entropy_package_via_source_claim
     (data : BFSSMicrocanonicalEntropyData)
     (h_source : StringSourceClaim
       AssumptionId.stringMatrixBfssMicrocanonicalEntropyScaling
@@ -169,7 +169,7 @@ def BFSSMomentumMapPackage (data : BFSSMomentumMapData) : Prop :=
       (data.d0Charge : ℝ) * data.transverseVelocity i / data.mTheoryCircleRadius)
 
 /-- Source-claim discharge for BFSS D0/supergraviton kinematic map package. -/
-def bfss_momentum_map_package_via_assumption
+def bfss_momentum_map_package_via_source_claim
     (data : BFSSMomentumMapData)
     (h_source : StringSourceClaim
       AssumptionId.stringMatrixBfssMomentumMap
@@ -192,7 +192,7 @@ def BFSSSmatrixConjecturePackage
         ‖data.mqmReducedAmplitude N - data.gravitationalReducedAmplitude‖ < ε
 
 /-- Source-claim discharge for BFSS S-matrix conjecture package. -/
-def bfss_smatrix_conjecture_package_via_assumption
+def bfss_smatrix_conjecture_package_via_source_claim
     (data : BFSSSmatrixConjectureData)
     (h_source : StringSourceClaim
       AssumptionId.stringMatrixBfssSmatrixConjecture
@@ -217,7 +217,7 @@ def MatrixStringGaugeCouplingPackage
     1 / (Real.sqrt (2 * Real.pi) * data.gaugeCoupling2d * data.circleRadius)
 
 /-- Source-claim discharge for matrix-string gauge-coupling map package. -/
-def matrix_string_gauge_coupling_package_via_assumption
+def matrix_string_gauge_coupling_package_via_source_claim
     (data : MatrixStringGaugeCouplingData)
     (h_source : StringSourceClaim
       AssumptionId.stringMatrixGaugeCouplingDuality
@@ -244,7 +244,7 @@ def MatrixStringSymmetricOrbifoldPackage
   data.partitionTotal = data.rankN
 
 /-- Source-claim discharge for symmetric-product orbifold IR package for matrix string theory. -/
-def matrix_string_symmetric_orbifold_package_via_assumption
+def matrix_string_symmetric_orbifold_package_via_source_claim
     (data : MatrixStringSymmetricOrbifoldData)
     (h_source : StringSourceClaim
       AssumptionId.stringMatrixSymmetricOrbifoldIrLimit
@@ -270,7 +270,7 @@ def DVVTwistDeformationPackage
   data.deformationCoefficient = data.deformationConstant / data.gaugeCoupling2d
 
 /-- Source-claim discharge for DVV twist-field deformation package. -/
-def dvv_twist_deformation_package_via_assumption
+def dvv_twist_deformation_package_via_source_claim
     (data : DVVTwistDeformationData)
     (h_source : StringSourceClaim
       AssumptionId.stringMatrixDvvTwistDeformation
@@ -290,7 +290,7 @@ def DVVCoefficientNormalizationPackage
     -(4 * Real.sqrt 2) * (Real.pi * Real.sqrt Real.pi)
 
 /-- Source-claim discharge for DVV-coupling normalization package. -/
-def dvv_coefficient_normalization_package_via_assumption
+def dvv_coefficient_normalization_package_via_source_claim
     (data : DVVCoefficientNormalizationData)
     (h_source : StringSourceClaim
       AssumptionId.stringMatrixDvvCoefficientNormalization
@@ -328,7 +328,7 @@ def MatrixStringTreeAmplitudePackage
   data.mstAmplitude = data.normalizedCovariantAmplitude
 
 /-- Source-claim discharge for matrix-string/covariant-string tree-level matching package. -/
-def matrix_string_tree_amplitude_package_via_assumption
+def matrix_string_tree_amplitude_package_via_source_claim
     (data : MatrixStringTreeAmplitudeData)
     (h_source : StringSourceClaim
       AssumptionId.stringMatrixTreeAmplitudeMatching
@@ -355,7 +355,7 @@ def MatrixStringLargeNConjecturePackage
             data.targetAmplitude)‖ < ε
 
 /-- Source-claim discharge for matrix-string large-`N` conjecture package. -/
-def matrix_string_large_n_conjecture_package_via_assumption
+def matrix_string_large_n_conjecture_package_via_source_claim
     (data : MatrixStringLargeNConjectureData)
     (h_source : StringSourceClaim
       AssumptionId.stringMatrixStringConjectureLargeN
