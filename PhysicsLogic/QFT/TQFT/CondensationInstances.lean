@@ -256,7 +256,7 @@ noncomputable def su24_to_z3_condensation
       nlinarith
     have h_child : (z3_modular h_z3).toFusionCategoryData.totalDimSq = 3 := by
       show ∑ i : Fin 3, (z3_modular h_z3).qdim i ^ 2 = 3
-      simp only [z3_qdim_all h_z3, one_pow, Finset.sum_const, Finset.card_fin, nsmul_eq_mul, mul_one]
+      change ∑ _i : Fin 3, (1 : ℝ) ^ 2 = 3
       norm_num
     rw [h_parent, h_child]; norm_num
 
@@ -271,9 +271,5 @@ noncomputable def su24_to_z3_condensation
 
 @[simp] lemma z2_rho_swap' : z2_rho_on_z3 ⟨1, by omega⟩ ⟨2, by omega⟩ = ⟨1, by omega⟩ := by
   simp [z2_rho_on_z3, z3_dual]
-
--- SU(2)₄ topological twist convenience lemmas
-lemma su24_theta_j0 : su24_theta ⟨0, by omega⟩ = 1 := by simp [su24_theta]
-lemma su24_theta_j2 : su24_theta ⟨4, by omega⟩ = 1 := by simp [su24_theta]
 
 end PhysicsLogic.QFT.TQFT

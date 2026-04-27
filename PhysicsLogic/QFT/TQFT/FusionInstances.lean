@@ -55,10 +55,6 @@ noncomputable def z3_theta (a : Fin 3) : ℂ := omega3 ^ (a.val ^ 2)
 noncomputable def z3_S (i j : Fin 3) : ℂ :=
   (↑(1 / Real.sqrt 3) : ℂ) * omega3 ^ (i.val * j.val)
 
-/-- In Z₃, each pair (i,j) fuses to exactly one anyon. -/
-private lemma z3_N_total : ∀ (i j : Fin 3), ∑ k : Fin 3, z3_N i j k = 1 := by
-  native_decide
-
 /-- Assumptions packaging the nontrivial Z₃ modular-coherence and modularity proofs. -/
 structure Z3ModularAssumptions : Prop where
   pentagon : ∀ (a b c d e f k l : Fin 3),
@@ -120,7 +116,9 @@ noncomputable def z3_modular
   fusion_qdim := by
     intro i j
     simp only [mul_one]
-    have h := z3_N_total i j
+    have h_total : ∀ i j : Fin 3, ∑ k : Fin 3, z3_N i j k = 1 := by
+      native_decide
+    have h := h_total i j
     have : ∑ k : Fin 3, (z3_N i j k : ℝ) = (↑(∑ k : Fin 3, z3_N i j k) : ℝ) := by
       push_cast; ring
     rw [this, h]
@@ -457,45 +455,20 @@ noncomputable def ising_modular
   total_dim_sq_pos := by norm_num
   total_dim_sq_eq := h_phys.proof.total_dim_sq_eq
 
-/- ============= CONVENIENCE LEMMAS ============= -/
-
--- Z₃ quantum dimension lemmas
-lemma z3_qdim_all
-    (h_phys : PhysicsAssumption AssumptionId.tqftZ3ModularAxioms Z3ModularAssumptions)
-    (a : Fin 3) : (z3_modular h_phys).qdim a = 1 := rfl
+/- ============= CONVENIENCE DEFINITIONS AND THEOREMS ============= -/
 
 /-- Abelian fusion result for Z₃: a ⊗ b = (a + b) mod 3. -/
 def z3_fuse (a b : Fin 3) : Fin 3 :=
   ⟨(a.val + b.val) % 3, Nat.mod_lt _ (by omega)⟩
 
-lemma z3_fusion_result_eq (a b c : Fin 3) :
-    z3_N a b c = if c = z3_fuse a b then 1 else 0 := by
-  fin_cases a <;> fin_cases b <;> fin_cases c <;> rfl
-
--- Z₃ topological spin lemmas
-lemma z3_theta_0 : z3_theta ⟨0, by omega⟩ = 1 := by simp [z3_theta]
-
--- SU(2)₄ quantum dimension lemmas
-lemma su24_d0 : su24_qdim ⟨0, by omega⟩ = 1 := by simp [su24_qdim]
-lemma su24_d_half : su24_qdim ⟨1, by omega⟩ = Real.sqrt 3 := by simp [su24_qdim]
-lemma su24_d1 : su24_qdim ⟨2, by omega⟩ = 2 := by simp [su24_qdim]
-lemma su24_d_three_half : su24_qdim ⟨3, by omega⟩ = Real.sqrt 3 := by simp [su24_qdim]
-lemma su24_d2 : su24_qdim ⟨4, by omega⟩ = 1 := by simp [su24_qdim]
-
--- SU(2)₄ fusion value lemmas
-lemma su24_N0_11 : su24_N ⟨2, by omega⟩ ⟨2, by omega⟩ ⟨0, by omega⟩ = 1 := by native_decide
-lemma su24_N1_11 : su24_N ⟨2, by omega⟩ ⟨2, by omega⟩ ⟨2, by omega⟩ = 1 := by native_decide
-lemma su24_N2_11 : su24_N ⟨2, by omega⟩ ⟨2, by omega⟩ ⟨4, by omega⟩ = 1 := by native_decide
-lemma su24_N0_22 : su24_N ⟨4, by omega⟩ ⟨4, by omega⟩ ⟨0, by omega⟩ = 1 := by native_decide
-
 -- SU(2)₄ quantum dimension positivity
 theorem su24_qdim_pos (j : Fin 5) : su24_qdim j > 0 := by
   fin_cases j
-  · rw [su24_d0]; norm_num
-  · rw [su24_d_half]; exact Real.sqrt_pos_of_pos (by norm_num)
-  · rw [su24_d1]; norm_num
-  · rw [su24_d_three_half]; exact Real.sqrt_pos_of_pos (by norm_num)
-  · rw [su24_d2]; norm_num
+  · simp [su24_qdim]
+  · simp [su24_qdim, Real.sqrt_pos_of_pos (by norm_num : (0 : ℝ) < 3)]
+  · simp [su24_qdim]
+  · simp [su24_qdim, Real.sqrt_pos_of_pos (by norm_num : (0 : ℝ) < 3)]
+  · simp [su24_qdim]
 
 theorem su24_qdim_ne_zero_complex (j : Fin 5) : (↑(su24_qdim j) : ℂ) ≠ 0 := by
   exact_mod_cast ne_of_gt (su24_qdim_pos j)

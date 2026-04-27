@@ -140,12 +140,12 @@ require "csv"
 
 path = ARGV.fetch(0)
 budgets = {
-  "Theatre" => 19,
-  "Wrapper" => 13,
+  "Theatre" => 4,
+  "Wrapper" => 12,
   "LiteralPhysicsResult" => 0,
 }
 layer_budgets = {
-  "yes" => 32,
+  "yes" => 16,
 }
 
 classification_counts = Hash.new(0)
@@ -576,6 +576,12 @@ check_no_matches "critical trim: no residual field-wrapper theorem names" \
 check_no_matches "critical trim: no path-integral counterterm ontology field wrapper" \
   'theorem\s+BareActionPresentation\.counterterms_have_no_separate_ontology\b' \
   PhysicsLogic/QFT/PathIntegral/Regularization.lean
+check_no_matches "critical trim: no TQFT exported table-lookup lemmas" \
+  'lemma\s+(z3_N_total|z3_qdim_all|z3_fusion_result_eq|z3_theta_0|su24_d0|su24_d_half|su24_d1|su24_d_three_half|su24_d2|su24_N0_11|su24_N1_11|su24_N2_11|su24_N0_22|su24_theta_j0|su24_theta_j2)\b' \
+  PhysicsLogic/QFT/TQFT
+check_no_matches "critical trim: no MTC rank wrapper theorem" \
+  'theorem\s+mtcRank_pos\b' \
+  PhysicsLogic/QFT/TQFT/ModularTensorCategories.lean
 
 paper_benchmark_files=(
   AMPS.lean

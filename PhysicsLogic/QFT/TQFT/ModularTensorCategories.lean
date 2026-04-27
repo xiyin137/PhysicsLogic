@@ -38,9 +38,6 @@ abbrev ModularTensorCategory := ModularTensorCategoryElement
 /-- Number of simple objects (rank) in MTC -/
 def mtcRank (MTC : ModularTensorCategory) : ℕ := MTC.rank
 
-/-- Rank is at least 1 (contains the tensor unit) -/
-theorem mtcRank_pos (MTC : ModularTensorCategory) : mtcRank MTC ≥ 1 := MTC.rank_pos
-
 /-- Algebraic-core fusion multiplicities for a modular tensor category. -/
 def ModularTensorCategory.coreFusionRules (MTC : ModularTensorCategory) :
     Fin (mtcRank MTC) → Fin (mtcRank MTC) → Fin (mtcRank MTC) → ℕ :=
@@ -63,10 +60,10 @@ theorem ModularTensorCategory.coreSMatrix_nondegenerate
     ∀ (i : Fin (mtcRank MTC)),
       (∀ (j : Fin (mtcRank MTC)),
         MTC.coreSMatrix i j *
-          MTC.coreSMatrix ⟨0, mtcRank_pos MTC⟩ ⟨0, mtcRank_pos MTC⟩ =
-        MTC.coreSMatrix ⟨0, mtcRank_pos MTC⟩ j *
-          MTC.coreSMatrix i ⟨0, mtcRank_pos MTC⟩) →
-      i = ⟨0, mtcRank_pos MTC⟩ :=
+          MTC.coreSMatrix ⟨0, MTC.rank_pos⟩ ⟨0, MTC.rank_pos⟩ =
+        MTC.coreSMatrix ⟨0, MTC.rank_pos⟩ j *
+          MTC.coreSMatrix i ⟨0, MTC.rank_pos⟩) →
+      i = ⟨0, MTC.rank_pos⟩ :=
   MTC.coreData.S_nondegenerate
 
 /-- Complete modular tensor category theory.
@@ -86,7 +83,7 @@ structure MTCData (md : StandaloneManifoldData) (cs : ChernSimonsData md) where
     Fin (mtcRank MTC) → Fin (mtcRank MTC) → Fin (mtcRank MTC) → ℕ
   /-- Fusion with the unit is trivial: N_{0j}^k = δ_{jk} -/
   fusion_unit : ∀ (MTC : ModularTensorCategory) (j k : Fin (mtcRank MTC)),
-    fusionRules MTC ⟨0, mtcRank_pos MTC⟩ j k = if j = k then 1 else 0
+    fusionRules MTC ⟨0, MTC.rank_pos⟩ j k = if j = k then 1 else 0
   /-- Fusion is commutative: N_{ij}^k = N_{ji}^k -/
   fusion_comm : ∀ (MTC : ModularTensorCategory) (i j k : Fin (mtcRank MTC)),
     fusionRules MTC i j k = fusionRules MTC j i k
@@ -167,8 +164,8 @@ structure MTCData (md : StandaloneManifoldData) (cs : ChernSimonsData md) where
   totalDimension_squared : ∀ (MTC : ModularTensorCategory),
     totalDimension MTC * totalDimension MTC =
     ∑ i : Fin (mtcRank MTC),
-      (sMatrix MTC ⟨0, mtcRank_pos MTC⟩ i / sMatrix MTC ⟨0, mtcRank_pos MTC⟩ ⟨0, mtcRank_pos MTC⟩) *
-      (sMatrix MTC ⟨0, mtcRank_pos MTC⟩ i / sMatrix MTC ⟨0, mtcRank_pos MTC⟩ ⟨0, mtcRank_pos MTC⟩)
+      (sMatrix MTC ⟨0, MTC.rank_pos⟩ i / sMatrix MTC ⟨0, MTC.rank_pos⟩ ⟨0, MTC.rank_pos⟩) *
+      (sMatrix MTC ⟨0, MTC.rank_pos⟩ i / sMatrix MTC ⟨0, MTC.rank_pos⟩ ⟨0, MTC.rank_pos⟩)
   /-- Selected Verlinde dimension value for genus-`g` conformal blocks. -/
   verlindeDimension : ModularTensorCategory → ℕ → ℂ
   /-- Verlinde formula: dimension of TQFT vector space on genus g surface
@@ -177,8 +174,8 @@ structure MTCData (md : StandaloneManifoldData) (cs : ChernSimonsData md) where
   verlinde_formula : ∀ (MTC : ModularTensorCategory) (g : ℕ),
     verlindeDimension MTC g =
       ∑ i : Fin (mtcRank MTC),
-        ((sMatrix MTC ⟨0, mtcRank_pos MTC⟩ i /
-          sMatrix MTC ⟨0, mtcRank_pos MTC⟩ ⟨0, mtcRank_pos MTC⟩) /
+        ((sMatrix MTC ⟨0, MTC.rank_pos⟩ i /
+          sMatrix MTC ⟨0, MTC.rank_pos⟩ ⟨0, MTC.rank_pos⟩) /
          totalDimension MTC) ^ (2 - 2 * (g : ℤ))
   /-- Verlinde dimensions are real-valued in unitary MTC examples. -/
   verlindeDimension_real : ∀ (MTC : ModularTensorCategory) (g : ℕ),
@@ -234,8 +231,8 @@ variable {md : StandaloneManifoldData} {cs : ChernSimonsData md}
 /-- Quantum dimension of simple object X_i: d_i = S_{0i} / S_{00} -/
 noncomputable def MTCData.quantumDimension (mtc : MTCData md cs)
     (MTC : ModularTensorCategory) (i : Fin (mtcRank MTC)) : ℂ :=
-  mtc.sMatrix MTC ⟨0, mtcRank_pos MTC⟩ i /
-  mtc.sMatrix MTC ⟨0, mtcRank_pos MTC⟩ ⟨0, mtcRank_pos MTC⟩
+  mtc.sMatrix MTC ⟨0, MTC.rank_pos⟩ i /
+  mtc.sMatrix MTC ⟨0, MTC.rank_pos⟩ ⟨0, MTC.rank_pos⟩
 
 /-- Total dimension squared: D² = ∑_i d_i² -/
 noncomputable def MTCData.totalDimensionSquared (mtc : MTCData md cs)
