@@ -9,7 +9,6 @@
 --
 -- All structures take a HaagKastlerQFT as parameter, making assumptions explicit.
 import PhysicsLogic.QFT.AQFT.Axioms
-import PhysicsLogic.Assumptions
 import PhysicsLogic.Quantum
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Complex.Basic
@@ -111,18 +110,12 @@ structure GNSRepresentation {d : ℕ} {net : AlgebraNet d}
   cyclicity : ∀ (ψ : HilbertSpace) (ε : ℝ), ε > 0 →
     ∃ (A : net.Algebra O), ‖ψ - representation A cyclic_vector‖ < ε
 
-/-- GNS theorem: every state on a C*-algebra admits a GNS representation.
-    This is a fundamental theorem of C*-algebra theory.
-
-    The existential witness is law-bearing: `GNSRepresentation` includes the
-    cyclic vector, reconstruction equation, linearity, unit, multiplicativity,
-    adjoint compatibility, and cyclicity laws. -/
-def gns_existence_via_assumption {d : ℕ} {net : AlgebraNet d}
-    {O : Set (SpaceTimePointD d)} (state : StateOnAlgebra net O) :
-    let P : Prop := Nonempty (GNSRepresentation state)
-    MathSupportAssumption AssumptionId.aqftGnsExistence P → P := by
-  intro P h_phys
-  exact h_phys.proof
+/-- GNS existence target for a local algebra state.
+The witness is law-bearing: `GNSRepresentation` includes reconstruction,
+linearity, unit, multiplicativity, adjoint compatibility, and cyclicity laws. -/
+def GNSRepresentationExists.{u, v} {d : ℕ} {net : AlgebraNet.{v} d}
+    {O : Set (SpaceTimePointD d)} (state : StateOnAlgebra net O) : Prop :=
+  Nonempty (GNSRepresentation.{u, v} state)
 
 /- ============= CAUSAL STRUCTURE ============= -/
 
@@ -189,36 +182,18 @@ structure HasHaagDuality {d : ℕ} [NeZero d] (qft : HaagKastlerQFT d) where
 
 /- ============= REEH-SCHLIEDER THEOREM ============= -/
 
-/-- Reeh-Schlieder theorem: for ANY nonempty open region O, no matter how small,
-    acting with local operators A ∈ A(O) on the vacuum |Ω⟩ produces a dense
-    set in the full Hilbert space.
-
-    Physical implications:
-    - The vacuum is entangled across all of space (vacuum entanglement)
-    - No perfect localization of states is possible
-    - Even a tiny region "contains" information about the whole universe
-
-    NOTE: This does NOT mean you can create arbitrary states with bounded energy
-    from a small region. The operators needed may have arbitrarily large norm.
-
-    This is a THEOREM derivable from Haag-Kastler axioms (A1-A5). -/
-def reeh_schlieder_via_assumption {d : ℕ} [NeZero d]
+/-- Reeh-Schlieder cyclicity target in the GNS representation of a local
+vacuum state.  This records the conclusion that a real proof must derive from
+AQFT hypotheses and spectral/analytic inputs. -/
+def ReehSchliederGNSCyclicity {d : ℕ} [NeZero d]
     (qft : HaagKastlerQFT d)
     (vac : VacuumStateData qft)
     (O : Set (SpaceTimePointD d))
-    (_h_nonempty : O.Nonempty)
-    (gns : GNSRepresentation (vac.vacuumState O)) :
-    MathSupportAssumption AssumptionId.aqftReehSchlieder
-      (letI := gns.quantumStructure
-      ∀ (ψ : gns.HilbertSpace) (ε : ℝ), ε > 0 →
-        ∃ (A : qft.net.Algebra O),
-          ‖ψ - gns.representation A gns.cyclic_vector‖ < ε) →
-    letI := gns.quantumStructure
-    ∀ (ψ : gns.HilbertSpace) (ε : ℝ), ε > 0 →
-      ∃ (A : qft.net.Algebra O),
-        ‖ψ - gns.representation A gns.cyclic_vector‖ < ε := by
-  intro h_phys
-  exact h_phys.proof
+    (gns : GNSRepresentation (vac.vacuumState O)) : Prop :=
+  letI := gns.quantumStructure
+  ∀ (ψ : gns.HilbertSpace) (ε : ℝ), ε > 0 →
+    ∃ (A : qft.net.Algebra O),
+      ‖ψ - gns.representation A gns.cyclic_vector‖ < ε
 
 /- ============= SPLIT PROPERTY ============= -/
 
@@ -251,40 +226,36 @@ structure HasSplitProperty {d : ℕ} [NeZero d] (qft : HaagKastlerQFT d) where
 
 /- ============= HAAG'S THEOREM ============= -/
 
-/-- Haag's theorem: in relativistic QFT, if two theories share the same vacuum
-    state and Poincaré transformation properties, they are unitarily equivalent.
+/-- Local GNS equivalence data used by Haag-style comparison statements.
+The data is explicit: a map between GNS Hilbert spaces, preservation of inner
+products, vacuum-vector preservation, and representation intertwining. -/
+structure LocalGNSUnitaryIntertwiner {d : ℕ} [NeZero d]
+    (qft₁ qft₂ : HaagKastlerQFT d)
+    (vac₁ : VacuumStateData qft₁) (vac₂ : VacuumStateData qft₂)
+    (O : Set (SpaceTimePointD d))
+    (gns₁ : GNSRepresentation (vac₁.vacuumState O))
+    (gns₂ : GNSRepresentation (vac₂.vacuumState O)) where
+  map : gns₁.HilbertSpace → gns₂.HilbertSpace
+  preserves_inner : letI := gns₁.quantumStructure; letI := gns₂.quantumStructure
+    ∀ ψ φ : gns₁.HilbertSpace,
+      @inner ℂ gns₂.HilbertSpace _ (map ψ) (map φ) =
+        @inner ℂ gns₁.HilbertSpace _ ψ φ
+  maps_vacuum : map gns₁.cyclic_vector = gns₂.cyclic_vector
+  intertwines : ∀ (A₁ : qft₁.net.Algebra O) (A₂ : qft₂.net.Algebra O)
+    (ψ : gns₁.HilbertSpace),
+    map (gns₁.representation A₁ ψ) = gns₂.representation A₂ (map ψ)
 
-    CONSEQUENCE: The naive interaction picture (where the interaction is
-    "turned on adiabatically") CANNOT work in relativistic QFT, because
-    the interacting and free theories have different vacua, and hence
-    live in unitarily inequivalent representations.
-
-    This is why rigorous QFT requires:
-    - Renormalization (to absorb vacuum energy differences)
-    - Non-perturbative constructions (AQFT, constructive QFT, lattice)
-    - Careful treatment of the adiabatic limit
-
-    This is a THEOREM derivable from the Haag-Kastler axioms. -/
-def haag_theorem_via_assumption {d : ℕ} [NeZero d]
+/-- Haag-style expectation agreement target attached to explicit local GNS
+intertwiner data. -/
+def HaagGNSExpectationAgreement {d : ℕ} [NeZero d]
     (qft₁ qft₂ : HaagKastlerQFT d)
     (vac₁ : VacuumStateData qft₁) (vac₂ : VacuumStateData qft₂)
     (O : Set (SpaceTimePointD d))
     (gns₁ : GNSRepresentation (vac₁.vacuumState O))
     (gns₂ : GNSRepresentation (vac₂.vacuumState O))
-    (U : gns₁.HilbertSpace → gns₂.HilbertSpace)
-    /- U is unitary, intertwines representations, and maps vacuum to vacuum -/
-    (_h_maps_vacuum : U gns₁.cyclic_vector = gns₂.cyclic_vector)
-    (_h_intertwines : ∀ (A₁ : qft₁.net.Algebra O) (A₂ : qft₂.net.Algebra O)
-      (ψ : gns₁.HilbertSpace),
-      U (gns₁.representation A₁ ψ) = gns₂.representation A₂ (U ψ)) :
-    MathSupportAssumption AssumptionId.aqftHaagTheorem
-      (∀ (A₁ : qft₁.net.Algebra O) (A₂ : qft₂.net.Algebra O),
-        (vac₁.vacuumState O).omega A₁ = (vac₂.vacuumState O).omega A₂) →
-    /- Then the expectation values agree -/
-    ∀ (A₁ : qft₁.net.Algebra O) (A₂ : qft₂.net.Algebra O),
-      (vac₁.vacuumState O).omega A₁ = (vac₂.vacuumState O).omega A₂ := by
-  intro h_phys
-  exact h_phys.proof
+    (_intertwiner : LocalGNSUnitaryIntertwiner qft₁ qft₂ vac₁ vac₂ O gns₁ gns₂) : Prop :=
+  ∀ (A₁ : qft₁.net.Algebra O) (A₂ : qft₂.net.Algebra O),
+    (vac₁.vacuumState O).omega A₁ = (vac₂.vacuumState O).omega A₂
 
 /- ============= MODULAR THEORY (TOMITA-TAKESAKI) ============= -/
 
@@ -351,20 +322,12 @@ def ModularDataExists {d : ℕ} [NeZero d] {qft : HaagKastlerQFT d}
   ∃ modular : @ModularData d _ qft vac O gns,
     ∀ A : qft.net.Algebra O, modular.modular_flow 0 A = A
 
-/-- Tomita-Takesaki theorem: modular data exists for any local algebra
-    with respect to the vacuum state, provided the vacuum is cyclic
-    and separating for A(O).
-
-    This is a THEOREM from von Neumann algebra theory. -/
-def tomita_takesaki_via_assumption {d : ℕ} [NeZero d]
+/-- Tomita-Takesaki theorem target for the current modular interface. -/
+def TomitaTakesakiModularConclusion {d : ℕ} [NeZero d]
     (qft : HaagKastlerQFT d) (vac : VacuumStateData qft)
     {O : Set (SpaceTimePointD d)}
-    (gns : GNSRepresentation (vac.vacuumState O)) :
-    MathSupportAssumption AssumptionId.aqftTomitaTakesaki
-      (ModularDataExists gns) →
-    ModularDataExists gns := by
-  intro h_phys
-  exact h_phys.proof
+    (gns : GNSRepresentation (vac.vacuumState O)) : Prop :=
+  ModularDataExists gns
 
 /- ============= WEDGE REGIONS ============= -/
 
@@ -410,22 +373,15 @@ structure WedgeBoostActionData {d : ℕ} [NeZero d]
   one_parameter_group : ∀ (s t : ℝ) (A : qft.net.Algebra (standardWedge d h_dim)),
     boost_action (s + t) A = boost_action s (boost_action t A)
 
-/-- Bisognano-Wichmann theorem: for wedge regions, the modular automorphism
-    group coincides with a geometric boost action. -/
-def bisognano_wichmann_via_assumption {d : ℕ} [NeZero d]
+/-- Bisognano-Wichmann modular-flow target for the standard right wedge. -/
+def BisognanoWichmannModularFlowConclusion {d : ℕ} [NeZero d]
     (qft : HaagKastlerQFT d) (vac : VacuumStateData qft)
     (h_dim : d ≥ 2)
     (gns : GNSRepresentation (vac.vacuumState (standardWedge d h_dim)))
-    (modular : @ModularData d _ qft vac _ gns) :
-    MathSupportAssumption AssumptionId.aqftBisognanoWichmann
-      (∃ bw : WedgeBoostActionData qft h_dim,
-        ∀ (t : ℝ) (A : qft.net.Algebra (standardWedge d h_dim)),
-          modular.modular_flow t A = bw.boost_action t A) →
-    ∃ bw : WedgeBoostActionData qft h_dim,
-      ∀ (t : ℝ) (A : qft.net.Algebra (standardWedge d h_dim)),
-        modular.modular_flow t A = bw.boost_action t A := by
-  intro h_phys
-  exact h_phys.proof
+    (modular : @ModularData d _ qft vac _ gns) : Prop :=
+  ∃ bw : WedgeBoostActionData qft h_dim,
+    ∀ (t : ℝ) (A : qft.net.Algebra (standardWedge d h_dim)),
+      modular.modular_flow t A = bw.boost_action t A
 
 /- ============= COMPLETE AQFT STRUCTURE ============= -/
 

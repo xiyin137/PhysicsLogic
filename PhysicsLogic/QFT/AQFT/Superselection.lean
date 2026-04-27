@@ -11,7 +11,6 @@
 -- - Statistics = phase under particle exchange (bosons, fermions, anyons)
 -- - Doplicher-Roberts reconstruction: observables → field algebra + gauge group
 import PhysicsLogic.QFT.AQFT.Representations
-import PhysicsLogic.Assumptions
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Complex.Basic
 
@@ -99,38 +98,20 @@ def selfStatistics {d : ℕ} {Sector : Type*}
     (stats : StatisticsData d Sector) (ρ : Sector) : ℂ :=
   stats.statisticsParameter ρ ρ
 
-/-- Bose-Fermi alternative: in d ≥ 4, only bosons (ε = +1) and fermions (ε = -1) exist.
-
-    This is a THEOREM whose proof uses the topology of configuration spaces.
-    In d ≥ 4, the fundamental group of the configuration space is the symmetric
-    group S_n, whose only 1D representations are trivial and sign. -/
-def bose_fermi_alternative_via_assumption {d : ℕ} {Sector : Type*}
+/-- Bose-Fermi alternative conclusion for a selected sector in spacetime
+dimension at least four.  A proof must use the configuration-space topology and
+superselection hypotheses; this is only the typed target. -/
+def BoseFermiAlternativeConclusion {d : ℕ} {Sector : Type*}
     (stats : StatisticsData d Sector)
     (_sectors : SuperselectionSectorData d Sector)
-    (_h_dim : d ≥ 4) (ρ : Sector) :
-    MathSupportAssumption AssumptionId.aqftBoseFermiAlternative
-      (selfStatistics stats ρ = 1 ∨ selfStatistics stats ρ = -1) →
-    selfStatistics stats ρ = 1 ∨ selfStatistics stats ρ = -1 := by
-  intro h_phys
-  exact h_phys.proof
+    (_h_dim : d ≥ 4) (ρ : Sector) : Prop :=
+  selfStatistics stats ρ = 1 ∨ selfStatistics stats ρ = -1
 
-/-- In d = 3, anyonic statistics are possible: ε(ρ,ρ) = e^{iθ} for any θ.
-
-    The fundamental group π₁(Conf_n(ℝ²)) = B_n (braid group) admits
-    representations with arbitrary phase, giving rise to anyons.
-    Anyons are relevant for:
-    - Fractional quantum Hall effect
-    - Topological quantum computing
-    - Chern-Simons theories -/
-def anyons_in_3d_via_assumption {Sector : Type*}
-    (stats : StatisticsData 3 Sector) (ρ : Sector) :
-    MathSupportAssumption AssumptionId.aqftAnyonsIn3d
-      (∃ (θ : ℝ), 0 ≤ θ ∧ θ < 2 * Real.pi ∧
-        selfStatistics stats ρ = Complex.exp (Complex.I * θ)) →
-    ∃ (θ : ℝ), 0 ≤ θ ∧ θ < 2 * Real.pi ∧
-      selfStatistics stats ρ = Complex.exp (Complex.I * θ) := by
-  intro h_phys
-  exact h_phys.proof
+/-- Anyonic self-statistics target in three spacetime dimensions. -/
+def AnyonicSelfStatisticsRealization {Sector : Type*}
+    (stats : StatisticsData 3 Sector) (ρ : Sector) : Prop :=
+  ∃ (θ : ℝ), 0 ≤ θ ∧ θ < 2 * Real.pi ∧
+    selfStatistics stats ρ = Complex.exp (Complex.I * θ)
 
 /- ============= DOPLICHER-ROBERTS RECONSTRUCTION ============= -/
 
@@ -195,22 +176,15 @@ structure DoplicherRobertsData {d : ℕ} [NeZero d] (Sector : Type*)
   peter_weyl_reconstruction : ∀ f : FieldAlgebra,
     assembleFromSectors (fun ρ => sectorProjector ρ f) = f
 
-/-- Doplicher-Roberts reconstruction theorem: the reconstruction data exists
-    for any Haag-Kastler QFT with finitely many superselection sectors satisfying
-    the DHR analysis.
-
-    This is a deep THEOREM from the theory of compact group duals.  The
-    existential witness is law-bearing: `DoplicherRobertsData` includes
-    gauge-action laws, observable gauge invariance, sector representation laws,
-    and Peter-Weyl reconstruction data. -/
-def doplicher_roberts_reconstruction_via_assumption {d : ℕ} [NeZero d]
-    (Sector : Type*) (qft : HaagKastlerQFT d)
+/-- Doplicher-Roberts reconstruction existence target.
+The existential witness is law-bearing through `DoplicherRobertsData`; no
+support-token constructor is supplied in the AQFT library surface. -/
+def DoplicherRobertsReconstructionExists.{uSector, uField, uGauge, uRep, uNet, uAlg}
+    {d : ℕ} [NeZero d]
+    (Sector : Type uSector) (qft : HaagKastlerQFT.{uNet, uAlg} d)
     (_sectors : SuperselectionSectorData d Sector)
-    (_stats : StatisticsData d Sector) :
-    let P : Prop := Nonempty (DoplicherRobertsData Sector qft)
-    MathSupportAssumption AssumptionId.aqftDoplicherRobertsReconstruction P → P := by
-  intro P h_phys
-  exact h_phys.proof
+    (_stats : StatisticsData d Sector) : Prop :=
+  Nonempty (DoplicherRobertsData.{uSector, uField, uGauge, uRep, uNet, uAlg} Sector qft)
 
 /- ============= SPIN-STATISTICS THEOREM ============= -/
 
@@ -227,33 +201,14 @@ structure SpinData (d : ℕ) (Sector : Type*) where
   /-- Spin of each sector (in units of ℏ) -/
   spin : Sector → ScalingDimension
 
-/-- Spin-statistics theorem: spin determines statistics.
-
-    In d ≥ 4 spacetime dimensions:
-    - Integer spin ⟹ Bose statistics (ε = +1, symmetric wave function)
-    - Half-integer spin ⟹ Fermi statistics (ε = -1, antisymmetric wave function)
-
-    This follows from:
-    - PCT theorem (existence of an antiunitary PCT operator)
-    - Cluster decomposition (locality implies factorization at large distances)
-    - Positivity of energy (spectrum condition)
-
-    This is a THEOREM derivable from the Haag-Kastler axioms + spin structure. -/
-def spin_statistics_via_assumption {d : ℕ} {Sector : Type*}
+/-- Spin-statistics conclusion for a superselection sector. -/
+def SuperselectionSpinStatisticsConclusion {d : ℕ} {Sector : Type*}
     (stats : StatisticsData d Sector)
     (spinData : SpinData d Sector)
-    (_h_dim : d ≥ 4) (ρ : Sector) :
-    MathSupportAssumption AssumptionId.aqftSpinStatistics
-      (((∃ n : ℤ, spinData.spin ρ = (n : ScalingDimension)) → selfStatistics stats ρ = 1) ∧
-      ((∃ n : ℤ, spinData.spin ρ = (n : ScalingDimension) + (1 / 2 : ScalingDimension)) →
-        selfStatistics stats ρ = -1)) →
-    /- Integer spin implies Bose statistics -/
-    ((∃ n : ℤ, spinData.spin ρ = (n : ScalingDimension)) → selfStatistics stats ρ = 1) ∧
-    /- Half-integer spin implies Fermi statistics -/
-    ((∃ n : ℤ, spinData.spin ρ = (n : ScalingDimension) + (1 / 2 : ScalingDimension)) →
-      selfStatistics stats ρ = -1) := by
-  intro h_phys
-  exact h_phys.proof
+    (_h_dim : d ≥ 4) (ρ : Sector) : Prop :=
+  ((∃ n : ℤ, spinData.spin ρ = (n : ScalingDimension)) → selfStatistics stats ρ = 1) ∧
+  ((∃ n : ℤ, spinData.spin ρ = (n : ScalingDimension) + (1 / 2 : ScalingDimension)) →
+    selfStatistics stats ρ = -1)
 
 /- ============= COMPLETE DHR SUPERSELECTION STRUCTURE ============= -/
 

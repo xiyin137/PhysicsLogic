@@ -1,5 +1,4 @@
 import PhysicsLogic.QFT.Wightman.WightmanFunctions
-import PhysicsLogic.Assumptions
 import PhysicsLogic.SpaceTime.Causality
 import PhysicsLogic.SpaceTime.Metrics
 import PhysicsLogic.SpaceTime.Minkowski
@@ -361,46 +360,30 @@ structure WightmanQFT (H : Type _) [QuantumStateSpace H] (d : ℕ) [NeZero d] wh
   /-- Cluster decomposition -/
   cluster : ClusterDecomposition H d wft
 
-/-- Reeh-Schlieder theorem: vacuum is cyclic and separating for local algebras.
-    For any bounded region O, the set {φ(f)|0⟩ | supp(f) ⊂ O} is dense in H.
-
-    Remarkable consequence: local measurements can distinguish any two states!
-
-    This is a THEOREM (provable from W1-W4), not an axiom itself. -/
-def reeh_schlieder_via_assumption {H : Type _} [QuantumStateSpace H] {d : ℕ} [NeZero d]
-  (qft : WightmanQFT H d)
-  (phi : FieldDistribution H d)
-  (O : Set (Fin d → ℝ))
-  (_h_bounded : ∃ R : ℝ, ∀ x ∈ O, ‖x‖ < R)
-  (_h_nonempty : O.Nonempty)
-  (h_phys : MathSupportAssumption AssumptionId.wightmanReehSchlieder
-    (∀ (state : H) (ε : ℝ), ε > 0 →
-      ∃ (n : ℕ) (test_funcs : Fin n → SchwartzFunction d),
-        (∀ i, qft.supportOps.testFunctionSupport (test_funcs i) ⊆ O) ∧
-        ‖state - qft.vacuumFieldOps.applyFieldsToVacuum phi n test_funcs‖ < ε)) :
+/-- Reeh-Schlieder region-cyclicity conclusion for Wightman fields.
+The theorem still has to be proved from covariance, spectrum, locality,
+positivity, and the vacuum domain data of a concrete or sufficiently developed
+Wightman model; this definition only fixes the exact Lean target. -/
+def ReehSchliederRegionCyclicity {H : Type _} [QuantumStateSpace H]
+    {d : ℕ} [NeZero d]
+    (qft : WightmanQFT H d)
+    (phi : FieldDistribution H d)
+    (O : Set (Fin d → ℝ)) : Prop :=
   ∀ (state : H) (ε : ℝ), ε > 0 →
     ∃ (n : ℕ) (test_funcs : Fin n → SchwartzFunction d),
       (∀ i, qft.supportOps.testFunctionSupport (test_funcs i) ⊆ O) ∧
-      ‖state - qft.vacuumFieldOps.applyFieldsToVacuum phi n test_funcs‖ < ε := by
-  exact h_phys.proof
+      ‖state - qft.vacuumFieldOps.applyFieldsToVacuum phi n test_funcs‖ < ε
 
-/-- Temperedness: Wightman functions are tempered distributions.
-    They satisfy polynomial growth bounds: |W_n(x)| ≤ C(1 + |x|)^N.
-
-    This is automatic consequence of the spectrum condition (W2) and ensures that
-    Fourier transforms (momentum space formulation) are well-defined.
-
-    This is a THEOREM (provable from W2), not an axiom itself. -/
-def temperedness_via_assumption {H : Type _} [QuantumStateSpace H] {d : ℕ} [NeZero d]
-  (qft : WightmanQFT H d)
-  (phi : FieldDistribution H d)
-  (n : ℕ) :
-  MathSupportAssumption AssumptionId.wightmanTemperedness
-    (∃ (C N : ℝ), ∀ (points : Fin n → (Fin d → ℝ)),
-      ‖qft.wft.pointwiseBoundaryValue phi n points‖ ≤ C * (1 + ∑ i, ‖points i‖)^N) →
+/-- Polynomial growth target for Wightman boundary values.
+This is the typed temperedness conclusion expected from the spectrum condition,
+not a support-token discharge. -/
+def WightmanTemperedGrowthBound {H : Type _} [QuantumStateSpace H]
+    {d : ℕ} [NeZero d]
+    (qft : WightmanQFT H d)
+    (phi : FieldDistribution H d)
+    (n : ℕ) : Prop :=
   ∃ (C N : ℝ), ∀ (points : Fin n → (Fin d → ℝ)),
-    ‖qft.wft.pointwiseBoundaryValue phi n points‖ ≤ C * (1 + ∑ i, ‖points i‖)^N := by
-  intro h_phys
-  exact h_phys.proof
+    ‖qft.wft.pointwiseBoundaryValue phi n points‖ ≤
+      C * (1 + ∑ i, ‖points i‖) ^ N
 
 end PhysicsLogic.QFT.Wightman

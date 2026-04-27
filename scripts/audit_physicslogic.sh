@@ -106,6 +106,20 @@ check_no_matches "no trivial True lambdas" 'fun\s+_\s*=>\s*True\b' PhysicsLogic 
 check_no_matches "no direct True placeholders" '(:=|:)\s*True\s*(?:--.*)?$' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
 check_no_matches "no blanket unused-variable linter masks" 'set_option\s+linter\.unusedVariables\s+false\b' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
 check_no_matches "AQFT locality axioms use Mathlib multiplication" '\bnet\.mul\b' PhysicsLogic/QFT/AQFT/Axioms.lean
+check_has_matches "Wightman exposes Reeh-Schlieder theorem target" \
+  'def\s+ReehSchliederRegionCyclicity\b' PhysicsLogic/QFT/Wightman/Axioms.lean
+check_has_matches "Wightman exposes PCT theorem target" \
+  'def\s+PCTWightmanIdentity\b' PhysicsLogic/QFT/Wightman/Theorems.lean
+check_has_matches "AQFT exposes explicit local GNS intertwiner data" \
+  'structure\s+LocalGNSUnitaryIntertwiner\b' PhysicsLogic/QFT/AQFT/Representations.lean
+check_has_matches "AQFT superselection exposes spin-statistics target" \
+  'def\s+SuperselectionSpinStatisticsConclusion\b' PhysicsLogic/QFT/AQFT/Superselection.lean
+check_no_matches "Wightman and AQFT frontier files have no support-token discharge helpers" \
+  'import\s+PhysicsLogic\.Assumptions|MathSupportAssumption|PhysicsAssumption|AssumptionId\.(wightman|aqft)|_via_assumption' \
+  PhysicsLogic/QFT/Wightman/Axioms.lean \
+  PhysicsLogic/QFT/Wightman/Theorems.lean \
+  PhysicsLogic/QFT/AQFT/Representations.lean \
+  PhysicsLogic/QFT/AQFT/Superselection.lean
 check_no_matches "finite paired spectra do not use fake beta weights" '\bbetaWeight\b' PhysicsLogic --glob '*.lean'
 check_no_matches "Witten T3 compactification has no single-case label enums" 'inductive\s+(CompactManifold|BoundaryConditionChoice|BoundarySpinStructure|BoundaryGaugeTwist|PreservedSupercharge|FiniteVolumeRegulator|SourceTheoryLabel)\b' PhysicsLogic/Papers/WittenConstraints.lean
 check_no_matches "Witten SU(N) count is not assigned to raw FlatModuli cardinality" 'Fintype\.card\s*\([^)]*FlatModuli' PhysicsLogic --glob '*.lean'
