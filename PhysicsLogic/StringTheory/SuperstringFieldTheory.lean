@@ -64,8 +64,8 @@ def SuperSftFieldSpacePackage (data : SuperSftFieldSpaceData) : Prop :=
     data.ramondAuxiliaryProjector ∧
   (∃ ψ : data.State, data.ramondAuxiliaryProjector ψ = ψ)
 
-/-- Assumption-discharge definition for NS/R super-SFT field-space package from Section 10.1. -/
-def super_sft_field_space_package_via_assumption
+/-- Source-claim discharge definition for NS/R super-SFT field-space package from Section 10.1. -/
+def super_sft_field_space_package_via_source_claim
     (data : SuperSftFieldSpaceData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperSftFieldSpaceNsrAuxiliary
@@ -105,8 +105,8 @@ def SuperSftOffShellAmplitudePackage
   data.verticalBoundaryOnly ∧
   data.coversAllSpinStructures
 
-/-- Assumption-discharge definition for off-shell super-SFT chain package from Section 10.1. -/
-def super_sft_off_shell_amplitude_package_via_assumption
+/-- Source-claim discharge definition for off-shell super-SFT chain package from Section 10.1. -/
+def super_sft_off_shell_amplitude_package_via_source_claim
     (data : SuperSftOffShellAmplitudeData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperSftOffShellAmplitudeChain
@@ -130,8 +130,8 @@ def SuperSftPlumbingCompatibilityPackage
   data.degenerationCompatibilityHolds ∧
   data.spuriousSingularityAbsentInDegenerationLimit
 
-/-- Assumption-discharge definition for Ramond plumbing/PCO compatibility package from Section 10.1. -/
-def super_sft_plumbing_compatibility_package_via_assumption
+/-- Source-claim discharge definition for Ramond plumbing/PCO compatibility package from Section 10.1. -/
+def super_sft_plumbing_compatibility_package_via_source_claim
     (data : SuperSftPlumbingCompatibilityData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperSftRamondPlumbingPcoCompatibility
@@ -154,8 +154,8 @@ def SuperSftOnePiPackage (data : SuperSftOnePiData) : Prop :=
   data.onePiActionMatchesFeynmanExpansion ∧
   data.legendreTransformRelationHolds
 
-/-- Assumption-discharge definition for 1PI picture-adjusted propagator package from Section 10.2. -/
-def super_sft_one_pi_package_via_assumption
+/-- Source-claim discharge definition for 1PI picture-adjusted propagator package from Section 10.2. -/
+def super_sft_one_pi_package_via_source_claim
     (data : SuperSftOnePiData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperSftOnePiPictureAdjustedPropagator
@@ -177,8 +177,8 @@ def SuperSftRamondDegeneracyControlPackage
   data.pictureRaisingKillsAllButFiniteTower ∧
   data.propagatorContributionRemainsFinite
 
-/-- Assumption-discharge definition for Ramond-tower regularization package from Section 10.2. -/
-def super_sft_ramond_degeneracy_control_package_via_assumption
+/-- Source-claim discharge definition for Ramond-tower regularization package from Section 10.2. -/
+def super_sft_ramond_degeneracy_control_package_via_source_claim
     (data : SuperSftRamondDegeneracyControlData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperSftRamondTowerRegularization
@@ -202,8 +202,8 @@ def SuperSftBvQuantumPackage (data : SuperSftBvQuantumData) : Prop :=
   data.quantumMasterEquationHolds ∧
   data.ramondPlumbingIncludesPictureAdjustment
 
-/-- Assumption-discharge definition for BV quantum-master package for closed super-SFT from Section 10.3. -/
-def super_sft_bv_quantum_package_via_assumption
+/-- Source-claim discharge definition for BV quantum-master package for closed super-SFT from Section 10.3. -/
+def super_sft_bv_quantum_package_via_source_claim
     (data : SuperSftBvQuantumData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperSftBvQuantumMasterEquation
@@ -229,8 +229,8 @@ def SuperSftRrKineticPackage (data : SuperSftRrKineticData) : Prop :=
   data.rrTwoPointFunctionMatchesSupergravityKinetics ∧
   data.typeIibFiveFormSelfDualProjectionHandled
 
-/-- Assumption-discharge definition for RR kinetic-term matching package from Section 10.4. -/
-def super_sft_rr_kinetic_package_via_assumption
+/-- Source-claim discharge definition for RR kinetic-term matching package from Section 10.4. -/
+def super_sft_rr_kinetic_package_via_source_claim
     (data : SuperSftRrKineticData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperSftRrKineticTermMatching
@@ -257,8 +257,8 @@ def SuperSftFieldEquationPackage
   data.bracketDefinedByAuxiliaryPairing ∧
   data.infinitesimalGaugeRedundancyPresent
 
-/-- Assumption-discharge definition for super-SFT field-equation/bracket package from Section 10.5. -/
-def super_sft_field_equation_package_via_assumption
+/-- Source-claim discharge definition for super-SFT field-equation/bracket package from Section 10.5. -/
+def super_sft_field_equation_package_via_source_claim
     {FieldResidual : Type*} [Add FieldResidual] [Zero FieldResidual]
     (data : SuperSftFieldEquationData FieldResidual)
     (h_source : StringSourceClaim
@@ -281,8 +281,8 @@ def SuperSftFlatBracketPackage (data : SuperSftFlatBracketData) : Prop :=
   data.threeStringBracketUsesVerticalCorrection ∧
   data.lInfinityCompatibilityMaintained
 
-/-- Assumption-discharge definition for flat-bracket vertical-correction package from Section 10.5. -/
-def super_sft_flat_bracket_package_via_assumption
+/-- Source-claim discharge definition for flat-bracket vertical-correction package from Section 10.5. -/
+def super_sft_flat_bracket_package_via_source_claim
     (data : SuperSftFlatBracketData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperSftFlatBracketVerticalCorrection
@@ -308,8 +308,8 @@ def SuperSftPpWaveSolutionPackage (data : SuperSftPpWaveSolutionData) : Prop :=
   data.boostSymmetryTruncatesHigherMasslessBrackets ∧
   data.solvesMasslessEquationAllOrders
 
-/-- Assumption-discharge definition for pp-wave super-SFT solution package from Section 10.5. -/
-def super_sft_pp_wave_solution_package_via_assumption
+/-- Source-claim discharge definition for pp-wave super-SFT solution package from Section 10.5. -/
+def super_sft_pp_wave_solution_package_via_source_claim
     (data : SuperSftPpWaveSolutionData)
     (h_source : StringSourceClaim
       AssumptionId.stringSuperSftPpWaveSolutionPackage
