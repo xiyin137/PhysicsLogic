@@ -142,10 +142,10 @@ path = ARGV.fetch(0)
 budgets = {
   "Theatre" => 46,
   "Wrapper" => 17,
-  "LiteralPhysicsResult" => 15,
+  "LiteralPhysicsResult" => 14,
 }
 layer_budgets = {
-  "yes" => 78,
+  "yes" => 77,
 }
 
 classification_counts = Hash.new(0)
@@ -402,6 +402,15 @@ check_no_matches "StandardModel anomalies are not raw hypercharge-record formula
   PhysicsLogic/ParticlePhysics/StandardModel.lean
 check_has_matches "StandardModel derives SU3 anomaly cancellation from multiplet sum" \
   'su3SquaredU1Anomaly oneGenerationMultiplets = 0' \
+  PhysicsLogic/ParticlePhysics/StandardModel.lean
+check_no_matches "StandardModel Higgs hypercharge is not a raw literal" \
+  'def\s+higgsHypercharge\s*:\s*Hypercharge\s*:=\s*1\s*/\s*2' \
+  PhysicsLogic/ParticlePhysics/StandardModel.lean
+check_has_matches "StandardModel derives Higgs hypercharge from Yukawa neutrality" \
+  'def\s+higgsHypercharge\s+\(Y\s*:\s*OneGenerationHypercharges\)' \
+  PhysicsLogic/ParticlePhysics/StandardModel.lean
+check_has_matches "StandardModel proves up Yukawa hypercharge cancellation" \
+  'theorem\s+minimal_upYukawaHyperchargeSum_cancel\b' \
   PhysicsLogic/ParticlePhysics/StandardModel.lean
 check_no_matches "GR has no Schwarzschild literal result definitions" \
   'def\s+(schwarzschildRadius|schwarzschildHorizonArea|schwarzschildPhotonSphereRadius|schwarzschildISCORadius)\b' \

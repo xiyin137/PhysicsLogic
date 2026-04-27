@@ -288,8 +288,64 @@ def minimalFermionContent : MinimalFermionContent where
   gravitational_anomaly_cancel := minimal_gravitationalU1Anomaly_cancel
   u1_cubed_anomaly_cancel := minimal_u1CubedAnomaly_cancel
 
-/-- Minimal Higgs-sector hypercharge in the same normalization. -/
-def higgsHypercharge : Hypercharge := 1 / 2
+/-- Hypercharge sum of the up-type Yukawa monomial `q_L H u^c`. -/
+def upYukawaHyperchargeSum (Y : OneGenerationHypercharges)
+    (higgsY : Hypercharge) : Hypercharge :=
+  Y.qL + higgsY + Y.uRConj
+
+/-- Hypercharge sum of the down-type Yukawa monomial `q_L H† d^c`. -/
+def downYukawaHyperchargeSum (Y : OneGenerationHypercharges)
+    (higgsY : Hypercharge) : Hypercharge :=
+  Y.qL - higgsY + Y.dRConj
+
+/-- Hypercharge sum of the charged-lepton Yukawa monomial `l_L H† e^c`. -/
+def chargedLeptonYukawaHyperchargeSum (Y : OneGenerationHypercharges)
+    (higgsY : Hypercharge) : Hypercharge :=
+  Y.lL - higgsY + Y.eRConj
+
+/-- Higgs-sector hypercharge forced by neutrality of the up-type Yukawa
+monomial in the left-Weyl convention. -/
+def higgsHypercharge (Y : OneGenerationHypercharges) : Hypercharge :=
+  -(Y.qL + Y.uRConj)
+
+theorem minimal_higgsHypercharge_eq_half :
+    higgsHypercharge minimalHypercharges = 1 / 2 := by
+  calc
+    higgsHypercharge minimalHypercharges =
+        -((1 / 6 : ℚ) + (-2 / 3 : ℚ)) := by
+      norm_num [higgsHypercharge, minimalHypercharges]
+    _ = 1 / 2 := by norm_num
+
+theorem minimal_upYukawaHyperchargeSum_cancel :
+    upYukawaHyperchargeSum minimalHypercharges
+      (higgsHypercharge minimalHypercharges) = 0 := by
+  calc
+    upYukawaHyperchargeSum minimalHypercharges
+        (higgsHypercharge minimalHypercharges) =
+        (1 / 6 : ℚ) + (1 / 2 : ℚ) + (-2 / 3 : ℚ) := by
+      norm_num [upYukawaHyperchargeSum, higgsHypercharge, minimalHypercharges]
+    _ = 0 := by norm_num
+
+theorem minimal_downYukawaHyperchargeSum_cancel :
+    downYukawaHyperchargeSum minimalHypercharges
+      (higgsHypercharge minimalHypercharges) = 0 := by
+  calc
+    downYukawaHyperchargeSum minimalHypercharges
+        (higgsHypercharge minimalHypercharges) =
+        (1 / 6 : ℚ) - (1 / 2 : ℚ) + (1 / 3 : ℚ) := by
+      norm_num [downYukawaHyperchargeSum, higgsHypercharge, minimalHypercharges]
+    _ = 0 := by norm_num
+
+theorem minimal_chargedLeptonYukawaHyperchargeSum_cancel :
+    chargedLeptonYukawaHyperchargeSum minimalHypercharges
+      (higgsHypercharge minimalHypercharges) = 0 := by
+  calc
+    chargedLeptonYukawaHyperchargeSum minimalHypercharges
+        (higgsHypercharge minimalHypercharges) =
+        (-1 / 2 : ℚ) - (1 / 2 : ℚ) + (1 : ℚ) := by
+      norm_num [chargedLeptonYukawaHyperchargeSum, higgsHypercharge,
+        minimalHypercharges]
+    _ = 0 := by norm_num
 
 /-- First typed Standard Model slice: gauge group interface, fermion
 hypercharges, Higgs hypercharge, and anomaly-cancellation data. -/
@@ -297,7 +353,7 @@ structure StandardModelSlice where
   gaugeGroup : StandardModelGaugeGroup
   fermions : MinimalFermionContent
   higgsY : Hypercharge
-  higgsY_eq_standard : higgsY = higgsHypercharge
+  higgsY_eq_standard : higgsY = higgsHypercharge fermions.hypercharges
   gaugeSupport : SupportId
   fermionSupport : SupportId
   anomalySupport : SupportId
