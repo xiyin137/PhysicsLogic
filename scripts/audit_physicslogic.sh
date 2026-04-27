@@ -647,6 +647,10 @@ check_no_matches "Spinor appendix helpers do not advertise assumption discharges
 check_has_matches "Super-Poincare appendix helpers require aligned source claims" 'SourceClaimFor' PhysicsLogic/Symmetries/SuperPoincare.lean
 check_no_matches "Super-Poincare appendix helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/Symmetries/SuperPoincare.lean
 
+section "GeneralRelativity source-attribution gates"
+check_has_matches "Supergravity appendix helpers require aligned source claims" 'SourceClaimFor' PhysicsLogic/GeneralRelativity/Supergravity.lean
+check_no_matches "Supergravity appendix helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/GeneralRelativity/Supergravity.lean
+
 section "StringTheory source-attribution gates"
 check_has_matches "StringSourceClaim infrastructure exists" 'structure\s+StringSourceClaim\b' PhysicsLogic/StringTheory/SourceClaims.lean
 check_has_matches "StringSourceClaim discharges through SourceClaim evidence" 'claim\.evidence' PhysicsLogic/StringTheory/SourceClaims.lean
