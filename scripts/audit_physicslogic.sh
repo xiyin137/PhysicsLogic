@@ -142,10 +142,10 @@ path = ARGV.fetch(0)
 budgets = {
   "Theatre" => 46,
   "Wrapper" => 17,
-  "LiteralPhysicsResult" => 14,
+  "LiteralPhysicsResult" => 4,
 }
 layer_budgets = {
-  "yes" => 77,
+  "yes" => 67,
 }
 
 classification_counts = Hash.new(0)
@@ -469,6 +469,27 @@ check_no_matches "cTheorem reader blockers use existing setup field names" \
 check_has_matches "Free 2D boson example proves logarithmic IR unboundedness" \
   'theorem\s+masslessFreeBosonLogFluctuation_unbounded\b' \
   PhysicsLogic/Examples/Free2DBosonCFT.lean
+check_has_matches "CFT free boson has Wick-data central-charge substrate" \
+  'structure\s+FreeBosonStressTensorWickData\b' \
+  PhysicsLogic/QFT/CFT/TwoDimensional/Examples.lean
+check_has_matches "CFT free boson derives TT OPE central charge" \
+  'theorem\s+free_boson_central_charge_from_tt_ope_coefficient\b' \
+  PhysicsLogic/QFT/CFT/TwoDimensional/Examples.lean
+check_no_matches "CFT free boson has no raw double-contraction result literal" \
+  'def\s+freeBosonStressTensorDoubleContractionCoeff\s*:\s*CentralCharge\s*:=\s*2\s*\*' \
+  PhysicsLogic/QFT/CFT/TwoDimensional/Examples.lean
+check_has_matches "CFT Ising uses Kac table labels" \
+  'def\s+isingKacLabel\b' \
+  PhysicsLogic/QFT/CFT/TwoDimensional/Examples.lean
+check_has_matches "CFT Ising derives central charge from minimal model formula" \
+  'theorem\s+ising_central_charge_from_minimal_model\b' \
+  PhysicsLogic/QFT/CFT/TwoDimensional/Examples.lean
+check_has_matches "CFT Ising derives energy weight from Kac table" \
+  'theorem\s+ising_energy_weight_from_kac_table\b' \
+  PhysicsLogic/QFT/CFT/TwoDimensional/Examples.lean
+check_no_matches "CFT Ising has no raw central-charge or weight result literals" \
+  'def\s+ising_(central_charge|energy_weight|spin_weight)\s*:\s*(CentralCharge|ScalingDimension)\s*:=\s*(1\s*/\s*2|1\s*/\s*16)' \
+  PhysicsLogic/QFT/CFT/TwoDimensional/Examples.lean
 
 section "Rejected definitional-theatre recurrence gates"
 check_no_matches "critical trim: no AMPS Page-time wrapper theorems" \

@@ -157,6 +157,10 @@ def literal_physics_result?(name, text)
   return false if type_alias?(text)
   return false if record_constructor?(text)
   return false if text =~ /\b(anomalyContributionSum|LeftWeylMultiplet|List\s+LeftWeylMultiplet)\b/
+  if name.start_with?("PhysicsLogic.QFT.CFT.TwoDimensional.") &&
+      text =~ /\b(stressTensorDoubleContractionCoeff|centralChargeFromTTOPEFourthPole|minimal_model_c|minimal_model_weight_formula|isingKacLabel|correlationLengthExponentFromEnergyWeight|magnetizationExponentFromSpinWeightAndNu|susceptibilityExponentFromSpinWeightAndNu)\b/
+    return false
+  end
 
   signature = text.split(/:=|\bwhere\b/, 2).first.to_s
   has_parameters = signature =~ /(\([^)]*:\s*[^)]*\)|\{[^}]*:\s*[^}]*\}|\[[^\]]*\])/

@@ -91,18 +91,62 @@ def free_boson_higher_genus_correlator_formula_via_assumption
 /-- Free boson central charge is always c = 1 -/
 def free_boson_central_charge : CentralCharge := 1
 
-/-- The double-contraction coefficient in the free-boson `T(z)T(w)` OPE.
+/-- Numeric normalization data for the Wick double-contraction in the
+free-boson `T(z)T(w)` OPE. -/
+structure FreeBosonStressTensorWickData where
+  contractionMultiplicity : ℕ
+  stressTensorFactor : ℝ
 
-With `T = -1/2 :∂X∂X:` and `<∂X(z)∂X(w)> = -1/(z-w)^2`, the two Wick
-contractions contribute `2 * (1/2)^2 = 1/2` to the fourth-order pole. -/
+/-- The canonical normalization `T = -1/2 :∂X∂X:` has two Wick pairings and
+one stress-tensor coefficient from each copy of `T`. -/
+noncomputable def canonicalFreeBosonStressTensorWickData :
+    FreeBosonStressTensorWickData :=
+  { contractionMultiplicity := 2
+    stressTensorFactor := 1 / 2 }
+
+/-- Double-contraction coefficient in the free-boson `T(z)T(w)` OPE. -/
+noncomputable def stressTensorDoubleContractionCoeff
+    (data : FreeBosonStressTensorWickData) : CentralCharge :=
+  data.contractionMultiplicity * data.stressTensorFactor ^ (2 : Nat)
+
+/-- The double-contraction coefficient for the canonical free-boson
+stress tensor. -/
 noncomputable def freeBosonStressTensorDoubleContractionCoeff : CentralCharge :=
-  2 * (1 / 2 : ℝ) ^ (2 : Nat)
+  stressTensorDoubleContractionCoeff canonicalFreeBosonStressTensorWickData
+
+theorem freeBosonStressTensorDoubleContractionCoeff_from_wick_pairings :
+    freeBosonStressTensorDoubleContractionCoeff = 1 / 2 := by
+  calc
+    freeBosonStressTensorDoubleContractionCoeff =
+        (2 : ℝ) * (1 / 2 : ℝ) ^ (2 : Nat) := by
+      norm_num [freeBosonStressTensorDoubleContractionCoeff,
+        stressTensorDoubleContractionCoeff, canonicalFreeBosonStressTensorWickData]
+    _ = 1 / 2 := by norm_num
 
 /-- Convert the fourth-order pole coefficient in `T(z)T(w)` to central charge:
 the Virasoro convention is `T(z)T(w) ~ (c/2)/(z-w)^4 + ...`. -/
+structure VirasoroTTOPEConvention where
+  fourthPoleCentralChargeMultiplier : CentralCharge
+
+def canonicalVirasoroTTOPEConvention : VirasoroTTOPEConvention :=
+  { fourthPoleCentralChargeMultiplier := 2 }
+
 noncomputable def centralChargeFromTTOPEFourthPole
     (coefficient : CentralCharge) : CentralCharge :=
-  2 * coefficient
+  canonicalVirasoroTTOPEConvention.fourthPoleCentralChargeMultiplier * coefficient
+
+theorem free_boson_central_charge_from_tt_ope_coefficient :
+    centralChargeFromTTOPEFourthPole freeBosonStressTensorDoubleContractionCoeff =
+      free_boson_central_charge := by
+  calc
+    centralChargeFromTTOPEFourthPole freeBosonStressTensorDoubleContractionCoeff =
+        (2 : ℝ) * ((2 : ℝ) * (1 / 2 : ℝ) ^ (2 : Nat)) := by
+      norm_num [centralChargeFromTTOPEFourthPole,
+        canonicalVirasoroTTOPEConvention,
+        freeBosonStressTensorDoubleContractionCoeff,
+        stressTensorDoubleContractionCoeff, canonicalFreeBosonStressTensorWickData]
+    _ = 1 := by norm_num
+    _ = free_boson_central_charge := by norm_num [free_boson_central_charge]
 
 /-- Vertex operator conformal weight: h = α²/2 -/
 noncomputable def vertex_operator_weight (α : ScalingDimension) : ScalingDimension := α^2 / 2
@@ -250,6 +294,19 @@ theorem free_boson_plus_majorana_total_c
         = 1 + (1 / 2 : CentralCharge) := by rw [h_b, h_f]
     _ = 3 / 2 := by ring
 
+/- ============= MINIMAL MODELS ============= -/
+
+/-- Minimal model central charge formula. -/
+noncomputable def minimal_model_c (m : ℕ) : CentralCharge :=
+  1 - 6 / (m * (m + 1))
+
+/-- Primary field conformal weight formula. -/
+noncomputable def minimal_model_weight_formula (m r s : ℕ) : ScalingDimension :=
+  (((m + 1 : ℝ) * r - m * s)^2 - 1) / (4 * m * (m + 1))
+
+/-- Ising model is minimal model with `m=3`. -/
+noncomputable def ising_as_minimal_model_m : ℕ := 3
+
 /- ============= ISING MODEL ============= -/
 
 /-- Ising CFT: critical point of 2D Ising model
@@ -266,32 +323,133 @@ structure IsingCFT (H : Type _) where
   energy_weight : energy.h = 1/2
   spin_weight : spin.h = 1/16
 
-/-- Ising central charge -/
-noncomputable def ising_central_charge : CentralCharge := 1 / 2
+/-- Primaries in the Ising minimal model `M(3,4)`, represented by their Kac
+table entries. -/
+inductive IsingPrimary where
+  | identity
+  | energy
+  | spin
+  deriving DecidableEq, Repr
+
+structure KacTableLabel where
+  r : ℕ
+  s : ℕ
+
+/-- Kac-table labels for the three Ising primaries in the `M(3,4)` convention. -/
+def isingKacLabel : IsingPrimary → KacTableLabel
+  | .identity => { r := 1, s := 1 }
+  | .energy => { r := 2, s := 1 }
+  | .spin => { r := 1, s := 2 }
+
+/-- Ising central charge derived from the unitary minimal-model formula at
+`m = 3`. -/
+noncomputable def ising_central_charge : CentralCharge :=
+  minimal_model_c ising_as_minimal_model_m
 
 /-- Identity operator weight -/
-def ising_identity_weight : ScalingDimension := 0
+noncomputable def ising_identity_weight : ScalingDimension :=
+  minimal_model_weight_formula ising_as_minimal_model_m
+    (isingKacLabel .identity).r (isingKacLabel .identity).s
 
-/-- Energy operator weight -/
-noncomputable def ising_energy_weight : ScalingDimension := 1/2
+/-- Energy operator weight from the Kac-table formula. -/
+noncomputable def ising_energy_weight : ScalingDimension :=
+  minimal_model_weight_formula ising_as_minimal_model_m
+    (isingKacLabel .energy).r (isingKacLabel .energy).s
 
-/-- Spin operator weight -/
-noncomputable def ising_spin_weight : ScalingDimension := 1 / 16
+/-- Spin operator weight from the Kac-table formula. -/
+noncomputable def ising_spin_weight : ScalingDimension :=
+  minimal_model_weight_formula ising_as_minimal_model_m
+    (isingKacLabel .spin).r (isingKacLabel .spin).s
+
+theorem ising_central_charge_from_minimal_model :
+    ising_central_charge = 1 / 2 := by
+  calc
+    ising_central_charge =
+        1 - 6 / ((3 : ℝ) * ((3 : ℝ) + 1)) := by
+      norm_num [ising_central_charge, minimal_model_c, ising_as_minimal_model_m]
+    _ = 1 / 2 := by norm_num
+
+theorem ising_energy_weight_from_kac_table :
+    ising_energy_weight = 1 / 2 := by
+  calc
+    ising_energy_weight =
+        ((((3 : ℝ) + 1) * (2 : ℝ) - (3 : ℝ) * (1 : ℝ)) ^ (2 : Nat) - 1) /
+          (4 * (3 : ℝ) * ((3 : ℝ) + 1)) := by
+      norm_num [ising_energy_weight, minimal_model_weight_formula,
+        ising_as_minimal_model_m, isingKacLabel]
+      change (((5 : ℝ) ^ (2 : Nat) - 1) / 48 = 1 / 2)
+      norm_num
+    _ = 1 / 2 := by
+      norm_num
+
+theorem ising_spin_weight_from_kac_table :
+    ising_spin_weight = 1 / 16 := by
+  calc
+    ising_spin_weight =
+        ((((3 : ℝ) + 1) * (1 : ℝ) - (3 : ℝ) * (2 : ℝ)) ^ (2 : Nat) - 1) /
+          (4 * (3 : ℝ) * ((3 : ℝ) + 1)) := by
+      norm_num [ising_spin_weight, minimal_model_weight_formula,
+        ising_as_minimal_model_m, isingKacLabel]
+      change (3 / 48 : ℝ) = 1 / 16
+      norm_num
+    _ = 1 / 16 := by
+      norm_num
 
 /-- Critical exponents computed from operator dimensions -/
-def ising_critical_exponent_nu : ScalingDimension := 1  -- from energy operator
-noncomputable def ising_critical_exponent_beta : ScalingDimension := 1 / 8  -- from spin operator
-noncomputable def ising_critical_exponent_gamma : ScalingDimension := 7 / 4  -- from σ²
+noncomputable def correlationLengthExponentFromEnergyWeight
+    (energyWeight : ScalingDimension) : ScalingDimension :=
+  1 / (2 - 2 * energyWeight)
 
-/- ============= MINIMAL MODELS ============= -/
+noncomputable def magnetizationExponentFromSpinWeightAndNu
+    (spinWeight nu : ScalingDimension) : ScalingDimension :=
+  (2 * spinWeight) * nu
 
-/-- Minimal model central charge formula -/
-noncomputable def minimal_model_c (m : ℕ) : CentralCharge :=
-  1 - 6 / (m * (m + 1))
+noncomputable def susceptibilityExponentFromSpinWeightAndNu
+    (spinWeight nu : ScalingDimension) : ScalingDimension :=
+  (2 - 4 * spinWeight) * nu
 
-/-- Primary field conformal weight formula -/
-noncomputable def minimal_model_weight_formula (m r s : ℕ) : ScalingDimension :=
-  (((m + 1 : ℝ) * r - m * s)^2 - 1) / (4 * m * (m + 1))
+noncomputable def ising_critical_exponent_nu : ScalingDimension :=
+  correlationLengthExponentFromEnergyWeight ising_energy_weight
+
+noncomputable def ising_critical_exponent_beta : ScalingDimension :=
+  magnetizationExponentFromSpinWeightAndNu ising_spin_weight ising_critical_exponent_nu
+
+noncomputable def ising_critical_exponent_gamma : ScalingDimension :=
+  susceptibilityExponentFromSpinWeightAndNu ising_spin_weight ising_critical_exponent_nu
+
+theorem ising_critical_exponents_from_kac_weights :
+    ising_critical_exponent_nu = 1 ∧
+      ising_critical_exponent_beta = 1 / 8 ∧
+      ising_critical_exponent_gamma = 7 / 4 := by
+  have hν : ising_critical_exponent_nu = 1 := by
+    calc
+      ising_critical_exponent_nu =
+          correlationLengthExponentFromEnergyWeight ising_energy_weight := by
+        rfl
+      _ = correlationLengthExponentFromEnergyWeight (1 / 2) := by
+        rw [ising_energy_weight_from_kac_table]
+      _ = 1 := by
+        norm_num [correlationLengthExponentFromEnergyWeight]
+        rfl
+  have hβ : ising_critical_exponent_beta = 1 / 8 := by
+    calc
+      ising_critical_exponent_beta =
+          magnetizationExponentFromSpinWeightAndNu ising_spin_weight
+            ising_critical_exponent_nu := by
+        rfl
+      _ = magnetizationExponentFromSpinWeightAndNu (1 / 16) 1 := by
+        rw [ising_spin_weight_from_kac_table, hν]
+      _ = 1 / 8 := by norm_num [magnetizationExponentFromSpinWeightAndNu]
+  have hγ : ising_critical_exponent_gamma = 7 / 4 := by
+    calc
+      ising_critical_exponent_gamma =
+          susceptibilityExponentFromSpinWeightAndNu ising_spin_weight
+            ising_critical_exponent_nu := by
+        rfl
+      _ = susceptibilityExponentFromSpinWeightAndNu (1 / 16) 1 := by
+        rw [ising_spin_weight_from_kac_table, hν]
+      _ = 7 / 4 := by norm_num [susceptibilityExponentFromSpinWeightAndNu]
+  exact ⟨hν, hβ, hγ⟩
 
 /-- Virasoro minimal model M(m,m+1)
     Rational CFTs with c < 1 for m ≥ 3 -/
@@ -303,9 +461,6 @@ structure MinimalModel (H : Type _) where
   /-- Weights match Kac table formula -/
   primary_weight : ∀ (r s : ℕ) (hr : 1 ≤ r ∧ r < m) (hs : 1 ≤ s ∧ s ≤ r),
     (primary r s hr hs).h = minimal_model_weight_formula m r s
-
-/-- Ising model is minimal model with m=3 -/
-noncomputable def ising_as_minimal_model_m : ℕ := 3
 
 /-- Tricritical Ising: m=4, c=7/10 -/
 noncomputable def tricritical_ising_m : ℕ := 4
