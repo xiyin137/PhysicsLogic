@@ -260,6 +260,21 @@ check_has_matches "Poiseuille profile has cylindrical Laplacian theorem" \
 check_has_matches "Poiseuille profile satisfies reduced Navier-Stokes theorem" \
   'theorem\s+poiseuille_satisfies_steady_pipe_axial_navier_stokes\b' \
   PhysicsLogic/Examples/PoiseuilleFlow.lean
+check_has_matches "FluidMechanics derives kinematic viscosity identity" \
+  'theorem\s+kinematicViscosity_mul_density\b' \
+  PhysicsLogic/FluidMechanics/Basic.lean
+check_has_matches "FluidMechanics derives incompressible continuity consequence" \
+  'theorem\s+incompressible_continuity_materialDerivative_zero\b' \
+  PhysicsLogic/FluidMechanics/Conservation.lean
+check_has_matches "FluidMechanics derives potential-flow irrotationality" \
+  'theorem\s+velocityFromPotential_irrotational\b' \
+  PhysicsLogic/FluidMechanics/Euler.lean
+check_has_matches "FluidMechanics derives zero-viscosity Helmholtz equation" \
+  'theorem\s+helmholtz_first_from_zero_viscosity_transport\b' \
+  PhysicsLogic/FluidMechanics/Vorticity.lean
+check_has_matches "FluidMechanics derives subsonic/supersonic incompatibility" \
+  'theorem\s+not_subsonic_and_supersonic\b' \
+  PhysicsLogic/FluidMechanics/Compressible.lean
 check_no_matches "Kolmogorov no longer blocks on zero-theorem NavierStokes lane" \
   '`PhysicsLogic\.FluidMechanics\.NavierStokes' \
   PhysicsLogic/Papers/Kolmogorov.lean

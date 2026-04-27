@@ -29,6 +29,13 @@ def isIrrotational (v : VelocityField) : Prop :=
 noncomputable def velocityFromPotential (φ : ScalarField) : VelocityField :=
   fun x t i => ops.gradient φ x t i
 
+/-- A velocity field defined as a gradient is irrotational by the vector
+calculus identity `curl (gradient φ) = 0`. -/
+theorem velocityFromPotential_irrotational (φ : ScalarField) :
+    isIrrotational ops (velocityFromPotential ops φ) := by
+  intro x t
+  exact ops.curl_of_gradient φ x t
+
 /-- Structure for Euler flow theorems -/
 structure EulerFlowTheory (ops : DifferentialOperators) (md : MaterialDerivative ops) where
   /-- Circulation around closed curve -/

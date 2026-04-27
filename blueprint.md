@@ -118,6 +118,10 @@ These recent improvements should not be undone:
   profile, computes its cylindrical radial Laplacian, proves wall no-slip
   facts, and proves the reduced steady pressure-driven axial Navier-Stokes
   residual vanishes in the pipe interior.
+- The rest of the FluidMechanics lane now has first-pass coherence theorems:
+  kinematic-viscosity recovery, incompressible-continuity density transport,
+  potential-flow irrotationality, zero-viscosity Helmholtz vorticity transport,
+  and subsonic/supersonic incompatibility.
 - `IndexObstructionData` requires the three named Witten gap tokens:
   T3 regulator preserves SUSY, regulated-spectrum analytic control, and the
   continuum/vacuum bridge from an integer beta-independent index.
@@ -263,8 +267,8 @@ Develop each paper in step with the library substrate it needs:
 - cTheorem needs concrete RG flow data.
 - VafaWitten needs action/reflection-positivity/fermion-determinant substrate.
 - Kolmogorov now has a first Navier-Stokes canonical example via Poiseuille
-  flow, but still needs structure-function and incompressible-turbulence
-  canonical examples.
+  flow plus FluidMechanics coherence theorems, but still needs
+  structure-function and incompressible-turbulence canonical examples.
 
 ## B Plan: Balanced WC Library Substrate
 

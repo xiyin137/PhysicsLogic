@@ -1,5 +1,6 @@
 import PhysicsLogic.Assumptions
 import PhysicsLogic.Examples
+import PhysicsLogic.FluidMechanics
 import PhysicsLogic.Philosophy.Relations
 import PhysicsLogic.PaperLogic.Frontier
 import PhysicsLogic.ParticlePhysics.StandardModel
@@ -1594,6 +1595,52 @@ example (R ΔP μ L : ℝ) (hR : 0 < R) (hμ : 0 < μ) (hL : 0 < L) :
       (poiseuillePressureGradient ΔP L) μ 0
       (poiseuilleAxialVelocity R ΔP μ L) 0 R :=
   poiseuille_satisfies_steady_pipe_axial_navier_stokes R ΔP μ L hR hμ hL
+
+example (μ : ℝ) (ρ : PhysicsLogic.FluidMechanics.DensityField)
+    (x : PhysicsLogic.FluidMechanics.SpatialPoint) (t : ℝ)
+    (hρ : ρ x t ≠ 0) :
+    PhysicsLogic.FluidMechanics.kinematicViscosity μ ρ x t * ρ x t = μ :=
+  PhysicsLogic.FluidMechanics.kinematicViscosity_mul_density μ ρ x t hρ
+
+example (V c : ℝ) (hc : c ≠ 0) :
+    PhysicsLogic.FluidMechanics.machNumber V c * c = V :=
+  PhysicsLogic.FluidMechanics.machNumber_mul_speed V c hc
+
+example (ops : PhysicsLogic.FluidMechanics.DifferentialOperators)
+    (md : PhysicsLogic.FluidMechanics.MaterialDerivative ops)
+    (v : PhysicsLogic.FluidMechanics.VelocityField)
+    (ρ : PhysicsLogic.FluidMechanics.DensityField)
+    (h_incompressible : PhysicsLogic.FluidMechanics.isIncompressible ops v)
+    (h_continuity : PhysicsLogic.FluidMechanics.satisfiesContinuity ops md ρ v)
+    (x : PhysicsLogic.FluidMechanics.SpatialPoint) (t : ℝ) :
+    md.materialDerivativeScalar v ρ x t = 0 :=
+  PhysicsLogic.FluidMechanics.incompressible_continuity_materialDerivative_zero
+    ops md v ρ h_incompressible h_continuity x t
+
+example (ops : PhysicsLogic.FluidMechanics.DifferentialOperators)
+    (φ : PhysicsLogic.FluidMechanics.ScalarField) :
+    PhysicsLogic.FluidMechanics.isIrrotational ops
+      (PhysicsLogic.FluidMechanics.velocityFromPotential ops φ) :=
+  PhysicsLogic.FluidMechanics.velocityFromPotential_irrotational ops φ
+
+example (ops : PhysicsLogic.FluidMechanics.DifferentialOperators)
+    (md : PhysicsLogic.FluidMechanics.MaterialDerivative ops)
+    (v : PhysicsLogic.FluidMechanics.VelocityField)
+    (h_transport :
+      PhysicsLogic.FluidMechanics.vorticityTransportEquation ops md v 0)
+    (x : PhysicsLogic.FluidMechanics.SpatialPoint) (t : ℝ) (i : Fin 3) :
+    md.materialDerivativeVector v (PhysicsLogic.FluidMechanics.vorticity ops v) x t i =
+      ∑ j : Fin 3,
+        PhysicsLogic.FluidMechanics.vorticity ops v x t j *
+          ops.gradient (fun y s => v y s i) x t j :=
+  PhysicsLogic.FluidMechanics.helmholtz_first_from_zero_viscosity_transport
+    ops md h_transport x t i
+
+example (v : PhysicsLogic.FluidMechanics.VelocityField)
+    (c : PhysicsLogic.FluidMechanics.ScalarField) :
+    PhysicsLogic.FluidMechanics.isSubsonic v c ->
+      ¬ PhysicsLogic.FluidMechanics.isSupersonic v c :=
+  PhysicsLogic.FluidMechanics.not_subsonic_and_supersonic v c
 
 #check PhysicsLogic.Papers.Coleman2D.coleman_no_goldstone_2d
 #check PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem

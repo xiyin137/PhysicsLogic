@@ -20,6 +20,28 @@ def vorticityTransportEquation
            (∑ j : Fin 3, ω x t j * ops.gradient (fun y s => v y s i) x t j) +
            ν * ops.vectorLaplacian ω x t i
 
+/-- The vorticity transport equation includes incompressibility as its first
+component. -/
+theorem vorticityTransportEquation_incompressible
+    {v : VelocityField} {ν : ℝ}
+    (h_transport : vorticityTransportEquation ops md v ν) :
+    isIncompressible ops v :=
+  h_transport.1
+
+/-- With zero viscosity, the vorticity transport equation is exactly the
+Helmholtz stretching/advection equation. -/
+theorem helmholtz_first_from_zero_viscosity_transport
+    {v : VelocityField}
+    (h_transport : vorticityTransportEquation ops md v 0) :
+    ∀ x t i,
+      md.materialDerivativeVector v (vorticity ops v) x t i =
+        ∑ j : Fin 3,
+          vorticity ops v x t j *
+            ops.gradient (fun y s => v y s i) x t j := by
+  intro x t i
+  have h_eq := h_transport.2 x t i
+  simpa using h_eq
+
 /-- Structure for vorticity dynamics theorems -/
 structure VorticityTheory (ops : DifferentialOperators) (md : MaterialDerivative ops) where
   /-- In 2D, vorticity stretching term vanishes -/
