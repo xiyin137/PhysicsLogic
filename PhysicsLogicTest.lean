@@ -42,6 +42,7 @@ open PhysicsLogic.Quantum
 open PhysicsLogic.QFT.Wightman
 open PhysicsLogic.QFT.Supersymmetry
 open PhysicsLogic.QFT.AQFT
+open PhysicsLogic.Examples.ComplexScalarAQFT
 open PhysicsLogic.GeneralRelativity
 open PhysicsLogic.Examples.Free2DBosonCFT
 open PhysicsLogic.Examples.IntegratedOneModeWightman
@@ -1328,6 +1329,26 @@ example (k t x : ℝ) :
       (-(k ^ 2) * Real.sin (k * (x - t)))
       (-(k ^ 2) * Real.sin (k * (x - t))) = 0 :=
   (leftMovingWave_solves_massless_wave_equation k t x).2.2
+
+example (d : ℕ) [NeZero d] (O : Set (SpaceTimePointD d)) :
+    StateOnAlgebra (complexScalarAlgebraNet d) O :=
+  complexScalarState d O
+
+example (d : ℕ) [NeZero d] :
+    (fun _ : Fin d => 0) ∈
+      (zeroMomentumSpectrum d).spectrum :=
+  (zeroMomentumSpectrum d).vacuum_in_spectrum
+
+example (d : ℕ) [NeZero d]
+    {O₁ O₂ O : Set (SpaceTimePointD d)}
+    (A : (complexScalarAlgebraNet d).Algebra O₁)
+    (B : (complexScalarAlgebraNet d).Algebra O₂)
+    (h₁ : O₁ ⊆ O) (h₂ : O₂ ⊆ O) :
+    (complexScalarAlgebraNet d).inclusion h₁ A *
+        (complexScalarAlgebraNet d).inclusion h₂ B =
+      (complexScalarAlgebraNet d).inclusion h₂ B *
+        (complexScalarAlgebraNet d).inclusion h₁ A :=
+  complexScalarNet_locality d A B h₁ h₂
 
 example (M : ℝ) :
     ∃ r : ℝ, 0 < r ∧ masslessFreeBosonLogFluctuation r > M :=

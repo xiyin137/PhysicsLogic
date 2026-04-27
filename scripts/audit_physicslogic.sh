@@ -443,6 +443,18 @@ check_has_matches "Massless plane wave derives spatial second derivative" \
 check_has_matches "Massless plane wave solves wave equation" \
   'theorem\s+leftMovingWave_solves_massless_wave_equation\b' \
   PhysicsLogic/Examples/MasslessPlaneWaveScalar.lean
+check_has_matches "Complex scalar AQFT concrete net exists" \
+  'def\s+complexScalarAlgebraNet\b' \
+  PhysicsLogic/Examples/ComplexScalarAQFT.lean
+check_has_matches "Complex scalar AQFT derives local commutativity" \
+  'theorem\s+complexScalarNet_locality\b' \
+  PhysicsLogic/Examples/ComplexScalarAQFT.lean
+check_has_matches "Complex scalar AQFT proves zero-momentum spectrum closure" \
+  'theorem\s+zeroMomentumSpectrumSet_closed\b' \
+  PhysicsLogic/Examples/ComplexScalarAQFT.lean
+check_has_matches "Complex scalar AQFT packages Haag-Kastler instance" \
+  'def\s+complexScalarHaagKastlerQFT\b' \
+  PhysicsLogic/Examples/ComplexScalarAQFT.lean
 check_has_matches "FluidMechanics derives K41 second-order dimensional exponents" \
   'theorem\s+k41_secondOrderStructureDimension_forces_two_thirds\b' \
   PhysicsLogic/FluidMechanics/Basic.lean

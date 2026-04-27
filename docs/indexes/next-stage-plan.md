@@ -52,7 +52,7 @@ rather than more metadata.
 | 4 | QFT UV-completion framework typing | Closed in Lean | Use in canonical examples |
 | 5 | QFT theorem assumptions should use `MathSupportAssumption` | Closed for named sites | Keep scan gate |
 | 6 | Schwarzschild from explicit metric | Open | Stage 2 milestone |
-| 7 | Free Klein-Gordon/Wightman canonical instance | Open, with scalar pre-step | Stage 3 milestone; affine massless KG substrate now landed, full nonzero Wightman/KG remains open |
+| 7 | Free Klein-Gordon/Wightman canonical instance | Open, with scalar/AQFT pre-steps | Stage 3 milestone; affine and plane-wave massless KG substrates plus a concrete commutative AQFT load test now landed; full nonzero Wightman/KG remains open |
 | 8 | Infinite-dimensional SUSY oscillator | Open | Stage 4 milestone |
 | 9 | U(1) Maxwell canonical instance | Open | Stage 4 milestone |
 | 10 | `FormalizationStack` consumers beyond Bell | Partial | Deepen WittenConstraints and Weinberg-Witten stacks |
@@ -196,6 +196,10 @@ Deliverables:
 - Use the massless plane-wave example as the next classical KG stepping stone:
   `φ(t,x)=sin(k(x-t))` now has Lean-proved first/second time and spatial
   derivatives and a derived wave-operator cancellation.
+- Use `Examples.ComplexScalarAQFT` as the first concrete AQFT load test:
+  a commutative `ℂ` local net with derived locality, a positive normalized
+  canonical state, singleton zero-momentum spectrum closure, and Haag-Kastler
+  packaging.  It is intentionally not the free KG net.
 - Add `PhysicsLogic/Examples/KleinGordonFreeField.lean`.
 - Define a nonzero smeared two-point Wightman distribution.
 - Add Wick-style higher-point data where feasible.

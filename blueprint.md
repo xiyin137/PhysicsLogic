@@ -164,6 +164,12 @@ These recent improvements should not be undone:
   calculation for `φ(t,x)=sin(k(x-t))`: first and second time/spatial
   derivatives are derived using Mathlib `HasDerivAt` lemmas, and the
   one-spatial-dimensional massless wave-operator residual cancels.
+- `Examples.ComplexScalarAQFT` is the first concrete AQFT load test over actual
+  Mathlib algebra: each local algebra is `ℂ`, isotony and covariance use
+  identity `StarAlgHom`s, locality is derived from commutativity of complex
+  multiplication, the canonical state is proved positive by `star z * z`, and
+  the singleton zero-momentum spectrum has a sequential closure proof.  This is
+  a Haag-Kastler interface inhabitant, not the free Klein-Gordon net.
 - `QuantumInformation.Channels` now has concrete Pauli `X` and `Z` operators
   on the actual `Qubit` Hilbert carrier, proves their linearity, basis action,
   involution laws, and the `XZ = -ZX` anticommutation relation.  This begins
