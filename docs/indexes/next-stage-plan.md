@@ -62,7 +62,7 @@ rather than more metadata.
 | 14 | Semantic audit of `notes : String` | Open | Stage 5 migration sprint |
 | 15 | `Dimful` to `Quantity dimension` | Open | Stage 5 units sprint |
 | 16 | Typed `IsFrameworkInstance` relation | Closed in Lean for first client | Keep applying `FrameworkRealization` to canonical instances; first client is affine U(1) Maxwell |
-| 17 | Typed `IsLimitOf` relation | Open | Add with concrete KG/AQFT/EFT limits |
+| 17 | Typed `IsLimitOf` relation | Partial | First concrete SUSY cutoff-trace client landed; extend next to KG/Wightman-AQFT/EFT limits |
 | 18 | Black-hole first law variational identity | Closed in Lean | Keep regression tests |
 | 19 | Liouville theorem should not be a structure field | Closed in Lean | Keep regression tests |
 | 20 | Generalize canonical-instance audit witnesses | Initial record landed | Apply `CanonicalInstanceAudit` to each new partial/canonical example |
@@ -249,11 +249,13 @@ Deliverables:
 - Migrate high-risk semantic `notes : String` content into typed records.
 - Start `Dimful -> Quantity dimension` migration in new and touched modules.
 - Add `IsLimitOf` with concrete users:
+  - SUSY harmonic-oscillator cutoff spectra now instantiate the relation for
+    the real graded-trace observable and integer index `1`;
   - Wightman boundary/continuum limits;
   - Wightman-AQFT bridge limits;
   - EFT/UV theory limits.
-- Make the Wightman-AQFT bridge limit the first `IsLimitOf` consumer; EFT/UV
-  limits can follow after Maxwell or KG supplies a concrete client.
+- Make the Wightman-AQFT bridge limit the next `IsLimitOf` consumer; EFT/UV
+  limits can follow after Maxwell or KG supplies an additional concrete client.
 
 Acceptance:
 

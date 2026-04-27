@@ -1614,6 +1614,21 @@ example :
       Filter.atTop (nhds (1 : ℝ)) :=
   cutoffBlockPairedSpectrum_trace_tendsto_one oscillatorBetaOne
 
+example :
+    cutoffBlockTraceLimitToIndexOne.target = (1 : Int) :=
+  rfl
+
+example :
+    Filter.Tendsto
+      (fun cutoff : ℕ =>
+        cutoffBlockTraceLimitToIndexOne.approxValue
+          (cutoffBlockTraceLimitToIndexOne.approximants cutoff)
+          oscillatorBetaOne)
+      cutoffBlockTraceLimitToIndexOne.filter
+      (nhds (cutoffBlockTraceLimitToIndexOne.targetValue
+        cutoffBlockTraceLimitToIndexOne.target oscillatorBetaOne)) :=
+  cutoffBlockTraceLimitToIndexOne.tendsTo oscillatorBetaOne
+
 example (cutoff : ℕ) :
     ∃! state : CutoffOscillatorState cutoff, cutoffStateEnergy state = 0 :=
   cutoffZeroEnergy_unique cutoff

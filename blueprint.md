@@ -324,7 +324,9 @@ The initial priority list is:
 - `WittenConstraints.lean`: fails as a paper benchmark until Witten-index
   content is theorem-bearing.  It now has the concrete SUSY harmonic-oscillator
   cutoff theorem family and the SU(2) quantized-sector carrier theorem family,
-  but the SU(N) `T^3` computation is still open.
+  but the SU(N) `T^3` computation is still open.  The oscillator cutoff block
+  traces also instantiate `Philosophy.IsLimitOf` to the integer index `1`,
+  making the cutoff-to-index bridge a typed limit relation rather than prose.
 - `AMPS.lean`, `Coleman2D.lean`, `cTheorem.lean`, `VafaWitten.lean`,
   `Kolmogorov.lean`: review and fill gaps with theorem content.
 
@@ -387,7 +389,9 @@ The WC benchmark demand-pulls the following library work:
 - B2: SUSY harmonic oscillator canonical instance with computed Witten index
   `1`.  The finite-cutoff cancellation theorem now exists, with explicit
   cutoff states, a unique zero-energy bosonic vacuum, and a cutoff-limit
-  theorem for the constant finite trace sequence.  The analytic untruncated
+  theorem for the constant finite trace sequence.  The block spectrum now
+  provides the first concrete `IsLimitOf` instance in the repo, testing the
+  finite graded trace against the integer index `1`.  The analytic untruncated
   Hilbert-space trace theorem remains future work.
 - B3: zero-mode signature theorem: Witten index equals bosonic zero modes minus
   fermionic zero modes, with nonzero index implying a supersymmetric ground

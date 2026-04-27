@@ -1,4 +1,5 @@
 import PhysicsLogic.QFT.Supersymmetry.PairedSpectrum
+import PhysicsLogic.Philosophy.Relations
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Topology.Basic
@@ -19,6 +20,7 @@ set_option autoImplicit false
 namespace PhysicsLogic.Examples.SUSYHarmonicOscillator
 
 open PhysicsLogic.PaperLogic
+open PhysicsLogic.Philosophy
 open PhysicsLogic.QFT.Supersymmetry
 
 /-- Positive inverse temperature for oscillator trace cutoffs. -/
@@ -248,6 +250,23 @@ theorem cutoffBlockPairedSpectrum_trace_tendsto_one
       Filter.atTop (nhds (1 : ℝ)) := by
   exact tendsto_const_nhds.congr
     (fun cutoff => (cutoffBlockPairedSpectrum_trace_eq_one beta cutoff).symm)
+
+/-- The cutoff block spectra form a typed limit relation to the integer Witten
+index `1`, tested by the finite real graded trace at every positive inverse
+temperature. -/
+noncomputable def cutoffBlockTraceLimitToIndexOne :
+    IsLimitOf ℕ
+      (FiniteBlockPairedSpectrum.{0, 0, 0, 0} PositiveOscillatorBeta)
+      Int PositiveOscillatorBeta where
+  filter := Filter.atTop
+  approximants := cutoffBlockPairedSpectrum
+  target := (1 : Int)
+  approxValue := fun spectrum beta =>
+    spectrum.toFinitePairedSpectrum.gradedTraceReal beta
+  targetValue := fun index _ => (index : ℝ)
+  tendsTo := by
+    intro beta
+    simpa using cutoffBlockPairedSpectrum_trace_tendsto_one beta
 
 /-- The nonzero cutoff index produces an actual zero-energy oscillator state
 in the bosonic sector. -/

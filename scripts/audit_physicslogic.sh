@@ -314,6 +314,12 @@ check_has_matches "SUSY harmonic oscillator cutoff block trace theorem exists" \
 check_has_matches "SUSY harmonic oscillator block trace limit theorem exists" \
   'theorem\s+cutoffBlockPairedSpectrum_trace_tendsto_one\b' \
   PhysicsLogic/Examples/SUSYHarmonicOscillator.lean
+check_has_matches "Philosophy exposes typed IsLimitOf relation" \
+  'structure\s+IsLimitOf\b' \
+  PhysicsLogic/Philosophy/Relations.lean
+check_has_matches "SUSY harmonic oscillator cutoff trace instantiates IsLimitOf" \
+  'def\s+cutoffBlockTraceLimitToIndexOne\b' \
+  PhysicsLogic/Examples/SUSYHarmonicOscillator.lean
 check_has_matches "SUSY harmonic oscillator cutoff has explicit state carrier" \
   'inductive\s+CutoffOscillatorState\b' \
   PhysicsLogic/Examples/SUSYHarmonicOscillator.lean

@@ -2,6 +2,8 @@ import PhysicsLogic.Philosophy.Framework
 import Mathlib.Algebra.Group.Basic
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Set.Basic
+import Mathlib.Topology.Basic
+import Mathlib.Topology.MetricSpace.Pseudo.Real
 
 /-!
 # Generative Philosophy Relations
@@ -15,7 +17,7 @@ set_option autoImplicit false
 
 namespace PhysicsLogic.Philosophy
 
-universe u v w
+universe u v w x
 
 /-- An operational theory predicts an outcome for each admissible experiment.
 The `admissible` predicate is part of the theory: equivalence is only tested on
@@ -249,5 +251,27 @@ theorem continuum_error_eventually_small
   intro cutoff hsmall
   rw [← limit.error_eq_abs_difference cutoff obs]
   exact hcutoff₀ cutoff hsmall
+
+/-- A typed limit relation between a family of approximate objects and a target
+object, tested through real-valued observables.
+
+This is deliberately more concrete than a name-only bridge: it records the
+limit parameter/filter, the approximating objects, the selected target, the
+observable evaluations on both sides, and the convergence theorem for every
+observable. -/
+structure IsLimitOf
+    (Parameter : Type u) (Approx : Type v)
+    (Target : Type w) (Observable : Type x) where
+  filter : Filter Parameter
+  approximants : Parameter -> Approx
+  target : Target
+  approxValue : Approx -> Observable -> ℝ
+  targetValue : Target -> Observable -> ℝ
+  tendsTo :
+    ∀ obs,
+      Filter.Tendsto
+        (fun parameter => approxValue (approximants parameter) obs)
+        filter
+        (nhds (targetValue target obs))
 
 end PhysicsLogic.Philosophy
