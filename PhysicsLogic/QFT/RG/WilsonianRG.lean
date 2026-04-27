@@ -1,6 +1,5 @@
 import PhysicsLogic.QFT.RG.Basic
 import PhysicsLogic.QFT.PathIntegral.ActionAndMeasure
-import PhysicsLogic.Assumptions
 import Mathlib.Data.Complex.Basic
 
 namespace PhysicsLogic.QFT.RG.Wilsonian
@@ -163,24 +162,36 @@ structure ModeIntegration {d : ℕ} (rg : RGFramework d) where
   /-- Scale separation -/
   scale_separation : ir_action.cutoff.Λ < uv_action.cutoff.Λ
 
+/-- Mode integration with an explicit power-counting estimate for irrelevant
+operators.  This is the datum one must derive from an exact RG equation,
+scaling analysis, or a concrete blocking computation before claiming
+Wilsonian suppression. -/
+structure PowerLawModeIntegration {d : ℕ} (rg : RGFramework d) extends ModeIntegration rg where
+  /-- Uniform constant in the Wilson coefficient bound. -/
+  suppressionConstant : ℝ
+  /-- The suppression constant is nonnegative. -/
+  suppressionConstant_nonneg : 0 ≤ suppressionConstant
+  /-- Power-counting bound for every classically irrelevant operator. -/
+  irrelevant_bound : ∀ O : rg.Operator, Irrelevant rg O →
+    |wilsonCoeff ir_action O| ≤
+      suppressionConstant * |wilsonCoeff uv_action O| *
+      (ir_action.cutoff.Λ / uv_action.cutoff.Λ) ^ (rg.massDimension O - d)
+
 /-- Power counting for irrelevant operators:
     An operator of dimension Δ > d has Wilson coefficient that scales as
     g(Λ_IR) ~ g(Λ_UV) · (Λ_IR/Λ_UV)^(Δ-d)
 
-    This is a theorem about the RG flow, not an axiom. -/
-def irrelevant_suppression_via_assumption {d : ℕ} (rg : RGFramework d)
-    (mi : ModeIntegration rg)
-    (O : rg.Operator) (_h : Irrelevant rg O)
-    (h_phys :
-      PhysicsLogic.PhysicsAssumption
-        PhysicsLogic.AssumptionId.wilsonianIrrelevantSuppression
-        (∃ C : ℝ, |wilsonCoeff mi.ir_action O| ≤
-          C * |wilsonCoeff mi.uv_action O| *
-          (mi.ir_action.cutoff.Λ / mi.uv_action.cutoff.Λ) ^ (rg.massDimension O - d))) :
-  ∃ C : ℝ, |wilsonCoeff mi.ir_action O| ≤
+    The theorem is conditional on `PowerLawModeIntegration`: the bound must
+    be provided by a real RG computation, not by a repository-level support
+    token. -/
+theorem irrelevant_suppression {d : ℕ} (rg : RGFramework d)
+    (mi : PowerLawModeIntegration rg)
+    (O : rg.Operator) (h_irrelevant : Irrelevant rg O) :
+  ∃ C : ℝ, 0 ≤ C ∧ |wilsonCoeff mi.ir_action O| ≤
     C * |wilsonCoeff mi.uv_action O| *
     (mi.ir_action.cutoff.Λ / mi.uv_action.cutoff.Λ) ^ (rg.massDimension O - d) := by
-  exact h_phys.proof
+  exact ⟨mi.suppressionConstant, mi.suppressionConstant_nonneg,
+    mi.irrelevant_bound O h_irrelevant⟩
 
 /- ============= UNIVERSALITY ============= -/
 

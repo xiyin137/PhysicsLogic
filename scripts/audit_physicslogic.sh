@@ -621,6 +621,15 @@ check_has_matches "Gell-Mann-Low QCD beta0 uses one-loop Casimir formula" \
 check_no_matches "Gell-Mann-Low QCD beta0 is not a raw SU3 literal formula" \
   '11 \* 3 - 4 \* \(1 / 2 : ℝ\)' \
   PhysicsLogic/QFT/RG/GellMannLow.lean
+check_has_matches "Wilsonian RG uses explicit power-law mode-integration data" \
+  'structure\s+PowerLawModeIntegration\b' \
+  PhysicsLogic/QFT/RG/WilsonianRG.lean
+check_has_matches "Wilsonian RG derives irrelevant suppression from power-law data" \
+  'theorem\s+irrelevant_suppression\b' \
+  PhysicsLogic/QFT/RG/WilsonianRG.lean
+check_no_matches "Wilsonian irrelevant suppression has no support-token wrapper" \
+  'irrelevant_suppression_via_assumption|PhysicsAssumption|AssumptionId\.wilsonianIrrelevantSuppression|_via_assumption' \
+  PhysicsLogic/QFT/RG/WilsonianRG.lean
 check_has_matches "2D RG minimal models use unitary labels" \
   'structure\s+UnitaryMinimalModelLabel\b' \
   PhysicsLogic/QFT/RG/TwoDimensionalFlows.lean

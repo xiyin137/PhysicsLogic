@@ -1520,7 +1520,7 @@ def assumptionRegistry : List AssumptionEntry :=
   , ⟨AssumptionId.qftEuclideanMqmLongStringIntegralEquation,
       "Non-singlet long-string integral-equation interface relation is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.wilsonianIrrelevantSuppression,
-      "Irrelevant operators are power-law suppressed along Wilsonian RG flow in this abstraction layer."⟩
+      "Retired support id: Wilsonian irrelevant-operator suppression is now represented by explicit PowerLawModeIntegration data and the irrelevant_suppression theorem."⟩
   , ⟨AssumptionId.qcdAsymptoticFreedom,
       "One-loop QCD coefficient has the asymptotic-freedom sign in the Nf < 17 regime under the chosen convention."⟩
   , ⟨AssumptionId.lorentzBoostPreservesMetric,
