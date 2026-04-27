@@ -2,6 +2,7 @@
 -- Aggregator file for Quantum Information module
 
 import PhysicsLogic.QuantumInformation.PartialTrace
+import PhysicsLogic.QuantumInformation.BellCHSH
 import PhysicsLogic.QuantumInformation.Entropy
 import PhysicsLogic.QuantumInformation.Channels
 import PhysicsLogic.QuantumInformation.Correlations

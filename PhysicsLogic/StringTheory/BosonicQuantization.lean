@@ -1,4 +1,4 @@
-import PhysicsLogic.Assumptions
+import PhysicsLogic.StringTheory.SourceClaims
 import Mathlib.Algebra.Module.Basic
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Real.Basic
@@ -79,41 +79,41 @@ def BosonicMassShell (alphaPrime : StringSlope) (massSq : MassSquaredScale) (N :
 /-- BRST cohomology identification for physical bosonic-string states. -/
 def brst_physical_states_cohomology_via_assumption
     (data : BosonicBRSTData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringBosonicBrstPhysicalStatesCohomology
       (PhysicalStatesAsBRSTCohomology data)) :
     PhysicalStatesAsBRSTCohomology data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Siegel constraints imply level matching (abstraction-level assumption). -/
 def siegel_implies_level_matching_via_assumption
     {State : Type*}
     (data : BosonicSiegelConstraintData State)
     (leftLevel rightLevel : ℕ)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringBosonicSiegelImpliesLevelMatching
       (SiegelImpliesLevelMatching data leftLevel rightLevel)) :
     SiegelImpliesLevelMatching data leftLevel rightLevel :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Bosonic closed-string mass formula assumption. -/
 def bosonic_mass_spectrum_formula_via_assumption
     (alphaPrime : StringSlope) (massSq : MassSquaredScale)
     (N : ℕ)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringBosonicMassSpectrumFormula
-    (BosonicMassSpectrumFormula alphaPrime massSq N)) :
+      (BosonicMassSpectrumFormula alphaPrime massSq N)) :
     BosonicMassSpectrumFormula alphaPrime massSq N :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Section-03 canonical mass-shell theorem wrapper. -/
 def bosonic_mass_shell_via_assumption
     (alphaPrime : StringSlope) (massSq : MassSquaredScale)
     (N : ℕ)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringBosonicMassSpectrumFormula
       (BosonicMassShell alphaPrime massSq N)) :
     BosonicMassShell alphaPrime massSq N :=
-  h_phys.proof
+  h_source.discharge
 
 end PhysicsLogic.StringTheory

@@ -9,6 +9,7 @@ import PhysicsLogic.QFT.EFT
 import PhysicsLogic.QFT.FrameworkTaxonomy
 import PhysicsLogic.QFT.Frameworks
 import PhysicsLogic.QFT.GaugeTheory.QCD
+import PhysicsLogic.QFT.PathIntegral.Symmetries
 import PhysicsLogic.QFT.Renormalization
 import PhysicsLogic.QFT.CFT.TwoDimensional.CurrentAlgebras
 import PhysicsLogic.QFT.RG.WilsonianEffectiveAction
@@ -19,6 +20,7 @@ import PhysicsLogic.Papers.Coleman2D
 import PhysicsLogic.Papers.cTheorem
 import PhysicsLogic.Papers.WeinbergWitten
 import PhysicsLogic.Papers.WittenConstraints
+import PhysicsLogic.StringTheory.SourceClaims
 import PhysicsLogic.StringTheory.HeteroticStringTheory
 
 /-!
@@ -46,6 +48,7 @@ open PhysicsLogic.QFT
 open PhysicsLogic.QFT.EFT
 open PhysicsLogic.QFT.PathIntegral
 open PhysicsLogic.StringTheory
+open PhysicsLogic.Examples
 
 universe u v w x
 
@@ -60,6 +63,39 @@ def qiKleinEntry : AssumptionEntry :=
 
 def lorentzCancelEntry : AssumptionEntry :=
   ⟨AssumptionId.lorentzGroupInvMulCancel, "test entry"⟩
+
+def wittenSUNVacuumSectorEntry : AssumptionEntry :=
+  ⟨AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN, "test entry"⟩
+
+def wittenT3RegulatorEntry : AssumptionEntry :=
+  ⟨AssumptionId.wittenT3RegulatorPreservesSUSY, "test entry"⟩
+
+def wittenT3SpectrumEntry : AssumptionEntry :=
+  ⟨AssumptionId.wittenT3SpectrumDiscrete, "test entry"⟩
+
+def wittenContinuumLimitEntry : AssumptionEntry :=
+  ⟨AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent, "test entry"⟩
+
+def stringReggeEntry : AssumptionEntry :=
+  ⟨AssumptionId.stringEffectiveReggeTrajectory, "test entry"⟩
+
+def stringBosonicBrstEntry : AssumptionEntry :=
+  ⟨AssumptionId.stringBosonicBrstPhysicalStatesCohomology, "test entry"⟩
+
+def stringBackgroundEntry : AssumptionEntry :=
+  ⟨AssumptionId.stringBackgroundBetaToSpacetimeEom, "test entry"⟩
+
+def stringPrologueEntry : AssumptionEntry :=
+  ⟨AssumptionId.stringPrologueLargeNYmWeaklyCoupledFluxStrings, "test entry"⟩
+
+def stringSuperBackgroundEntry : AssumptionEntry :=
+  ⟨AssumptionId.stringSuperBackgroundNsnsTreeEffectiveAction, "test entry"⟩
+
+def stringSuperPerturbativeEntry : AssumptionEntry :=
+  ⟨AssumptionId.stringSuperPerturbativePcoFormalism, "test entry"⟩
+
+def stringConventionEntry : AssumptionEntry :=
+  ⟨AssumptionId.stringConventionsBosonicNormalizationPackage, "test entry"⟩
 
 def noCloningEntry : AssumptionEntry :=
   ⟨AssumptionId.qiNoCloning, "test entry"⟩
@@ -100,6 +136,50 @@ example :
 example : noBroadcastingEntry.classification.kind = AssumptionKind.importedMathematics := by
   native_decide
 
+example : wittenSUNVacuumSectorEntry.classification.kind =
+    AssumptionKind.importedPhysicsTheorem := by
+  native_decide
+
+example : wittenT3RegulatorEntry.classification.priority =
+    ProofPriority.mustProve := by
+  native_decide
+
+example : wittenT3SpectrumEntry.classification.priority =
+    ProofPriority.mustProve := by
+  native_decide
+
+example : wittenContinuumLimitEntry.classification.priority =
+    ProofPriority.mustProve := by
+  native_decide
+
+example : stringReggeEntry.classification.kind =
+    AssumptionKind.importedPhysicsTheorem := by
+  native_decide
+
+example : stringBosonicBrstEntry.classification.kind =
+    AssumptionKind.importedPhysicsTheorem := by
+  native_decide
+
+example : stringBackgroundEntry.classification.kind =
+    AssumptionKind.importedPhysicsTheorem := by
+  native_decide
+
+example : stringPrologueEntry.classification.replacementTarget =
+    some `PhysicsLogic.StringTheory.StringSourceClaim := by
+  native_decide
+
+example : stringSuperBackgroundEntry.classification.kind =
+    AssumptionKind.importedPhysicsTheorem := by
+  native_decide
+
+example : stringSuperPerturbativeEntry.classification.kind =
+    AssumptionKind.importedPhysicsTheorem := by
+  native_decide
+
+example : stringConventionEntry.classification.kind =
+    AssumptionKind.conventionPackage := by
+  native_decide
+
 example :
     noBroadcastingEntry.classification.replacementTarget =
       some `PhysicsLogic.QuantumInformation.no_broadcasting_via_assumption := by
@@ -133,6 +213,29 @@ example :
 
 example : SourceClaimAlignment sourceClaimToken sourceClaimToken :=
   ⟨rfl, Iff.rfl⟩
+
+def stringSourceSmokeClaim : SourceClaim :=
+  { id := mkSupportId AssumptionId.stringEffectiveReggeTrajectory
+    statement := (4 : Nat) = 4
+    evidence := rfl
+    notes := "Smoke-test string-theory source claim; not semantic content." }
+
+def stringSourceSmokeToken :
+    StringSourceClaim AssumptionId.stringEffectiveReggeTrajectory
+      ((4 : Nat) = 4) :=
+  StringSourceClaim.exact
+    AssumptionId.stringEffectiveReggeTrajectory
+    stringSourceSmokeClaim
+    rfl
+    rfl
+
+example : (4 : Nat) = 4 :=
+  stringSourceSmokeToken.discharge
+
+example :
+    stringSourceSmokeToken.claim.id =
+      mkSupportId AssumptionId.stringEffectiveReggeTrajectory :=
+  stringSourceSmokeToken.claim_id_eq
 
 def dischargeSmokeSupport : SupportId :=
   mkSupportId "test.assumption_discharge_handle"
@@ -304,6 +407,29 @@ example :
 example :
     Bell.Meta.manifest.HasTheorem `Bell.bell_theorem := by
   simp [PaperFileManifest.HasTheorem, Bell.Meta.manifest]
+
+example :
+    ¬∃ (theory : PhysicsLogic.QuantumInformation.BellCHSH.LHVT),
+      ∀ (a b : PhysicsLogic.QuantumInformation.BellCHSH.Setting),
+        PhysicsLogic.QuantumInformation.BellCHSH.lhvt_correlation theory a b =
+          PhysicsLogic.QuantumInformation.BellCHSH.quantum_correlation_singlet a b :=
+  PhysicsLogic.QuantumInformation.BellCHSH.bell_theorem
+
+example :
+    Bell.Meta.finiteCHSHFaithfulnessLedger.HasMisconception
+      `PhysicsLogic.PaperLogic.Catalog.Misconceptions.measurement_independence_optional := by
+  simp [FaithfulnessLedger.HasMisconception,
+    Bell.Meta.finiteCHSHFaithfulnessLedger]
+
+example :
+    Bell.Meta.finiteCHSHFaithfulnessLedger.HasSibling
+      `PhysicsLogic.QuantumInformation.BellCHSH.chsh_inequality := by
+  simp [FaithfulnessLedger.HasSibling,
+    Bell.Meta.finiteCHSHFaithfulnessLedger]
+
+example :
+    Bell.Meta.readerReconstruction.IsPassing :=
+  rfl
 
 example :
     PhysicsLogic.Papers.Coleman2D.Meta.manifest.maturity =
@@ -515,6 +641,21 @@ example :
       integratedOneModeAudit.missingCanonical :=
   integratedOneModeAudit.recordsMissingKleinGordon
 
+example :
+    integratedOneModeCanonicalAudit.maturity =
+      InstanceValidationMaturity.partialValidation :=
+  rfl
+
+example :
+    integratedOneModeCanonicalAudit.Validates
+      IntegratedOneModeValidatedCapability.nonzeroDistributionalTwoPoint :=
+  integratedOneModeCanonicalAudit_validates_nonzero_two_point
+
+example :
+    integratedOneModeCanonicalAudit.MissingCanonical
+      IntegratedOneModeMissingCanonicalCapability.kleinGordonEquation :=
+  integratedOneModeCanonicalAudit_missing_klein_gordon
+
 example {Theory : Type u}
     (qft : UVCompleteLocalQFT.{u, v, w, x} Theory) :
     QFTFramework.IsNonPerturbativelyDefined
@@ -691,6 +832,28 @@ noncomputable example {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
     ComplexActionFunctional F :=
   S.toComplex projection
 
+example :
+    twoPointBosonicAction.eval 0 ≠ twoPointBosonicAction.eval 1 :=
+  twoPointBosonicAction_nonconstant
+
+example {G : GrassmannAlgebra}
+    (h_nontrivial : EvenSubalgebra.zero G ≠ EvenSubalgebra.one G) :
+    (GradedActionFunctional.twoPointEvenWitness G).eval 0 ≠
+      (GradedActionFunctional.twoPointEvenWitness G).eval 1 :=
+  GradedActionFunctional.twoPointEvenWitness_nonconstant h_nontrivial
+
+example {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
+    {projection : BerezinianWeightProjection G ops} {F : Type*}
+    (audit : FermionicActionBoundaryAudit G ops projection F) (φ : F) :
+    ∃ value : EvenSubalgebra G, audit.action.eval φ = value :=
+  audit.action_values_even φ
+
+example {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
+    {projection : BerezinianWeightProjection G ops} {F : Type*}
+    (audit : FermionicActionBoundaryAudit G ops projection F) (φ : F) :
+    audit.projectedAction.eval φ = projection.toComplex (audit.action.eval φ) :=
+  audit.projected_eval_eq φ
+
 example {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
     {projection : BerezinianWeightProjection G ops}
     {F : Type*} (data : GradedPathIntegralData G ops projection F)
@@ -808,12 +971,102 @@ example :
   rfl
 
 example :
-    PhysicsLogic.Papers.WittenConstraints.manifest.declaredUniverseCount = 7 :=
+    PhysicsLogic.Papers.WittenConstraints.manifest.declaredUniverseCount = 5 :=
   rfl
 
 example :
     PhysicsLogic.Papers.WittenConstraints.manifest.WithinUniverseBudget :=
   PhysicsLogic.Papers.WittenConstraints.manifest.declaredUniverseCount_within_maturity
+
+example :
+    PhysicsLogic.Papers.WittenConstraints.finitePairedSpectrumFaithfulnessLedger.HasGapCapture
+      (PaperGapCapture.sourceClaim
+        PhysicsLogic.Papers.WittenConstraints.betaIndependenceSupport.id) := by
+  simp [FaithfulnessLedger.HasGapCapture,
+    PhysicsLogic.Papers.WittenConstraints.finitePairedSpectrumFaithfulnessLedger]
+
+example :
+    PhysicsLogic.Papers.WittenConstraints.finitePairedSpectrumFaithfulnessLedger.HasSibling
+      `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.toWittenIndexData_betaIndependent := by
+  simp [FaithfulnessLedger.HasSibling,
+    PhysicsLogic.Papers.WittenConstraints.finitePairedSpectrumFaithfulnessLedger]
+
+example :
+    PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger.HasMisconception
+      `PhysicsLogic.PaperLogic.Catalog.Misconceptions.witten_index_zero_implies_breaking := by
+  simp [FaithfulnessLedger.HasMisconception,
+    PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
+
+example :
+    PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger.HasGapCapture
+      (PaperGapCapture.assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN) := by
+  simp [FaithfulnessLedger.HasGapCapture,
+    PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
+
+example :
+    PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger.HasGapCapture
+      (PaperGapCapture.assumption AssumptionId.wittenT3RegulatorPreservesSUSY) := by
+  simp [FaithfulnessLedger.HasGapCapture,
+    PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
+
+example :
+    PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger.HasGapCapture
+      (PaperGapCapture.assumption AssumptionId.wittenT3SpectrumDiscrete) := by
+  simp [FaithfulnessLedger.HasGapCapture,
+    PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
+
+example :
+    PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger.HasGapCapture
+      (PaperGapCapture.assumption
+        AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent) := by
+  simp [FaithfulnessLedger.HasGapCapture,
+    PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
+
+example :
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction.IsPartial :=
+  rfl
+
+example :
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction.RequiresLedger
+      `PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger := by
+  simp [ReaderReconstructionTest.RequiresLedger,
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
+
+example : CompactSpace PhysicsLogic.SpaceTime.T3 := inferInstance
+
+example :
+    PhysicsLogic.Papers.WittenConstraints.t3RegulatorGeometry.manifold =
+      PhysicsLogic.SpaceTime.T3 :=
+  PhysicsLogic.Papers.WittenConstraints.t3RegulatorGeometry.identifiesWithUnitTorus
+
+example {G : Type} [Group G] :
+    PhysicsLogic.QFT.GaugeTheory.CommutingTuple.SimultaneouslyConjugate G 3
+      (PhysicsLogic.QFT.GaugeTheory.CommutingTuple.trivial G 3)
+      (PhysicsLogic.QFT.GaugeTheory.CommutingTuple.trivial G 3) :=
+  PhysicsLogic.QFT.GaugeTheory.CommutingTuple.simultaneouslyConjugate_refl G 3
+    (PhysicsLogic.QFT.GaugeTheory.CommutingTuple.trivial G 3)
+
+example {G : Type} [Group G] :
+    PhysicsLogic.QFT.GaugeTheory.FlatModuliT3 G =
+      PhysicsLogic.QFT.GaugeTheory.FlatModuli G 3 :=
+  rfl
+
+noncomputable example
+    (pairing : PositiveEnergyPairingData twoModeFockGrading) :
+    WittenIndexDefined
+      (PhysicsLogic.Papers.WittenConstraints.indexData
+        (PhysicsLogic.Papers.WittenConstraints.WittenRegulatedSystemInput.ofFinitePairedSpectrum
+          twoModeFockGrading
+          pairedSpectrumSUSYAlgebra
+          pairedSpectrumVacuumCriterion
+          pairing
+          pairedSpectrumFinitePairedSpectrum
+          ⟨validationBetaOne, validationBetaOne.positive⟩
+          PUnit.unit
+          (mkSupportId "test.witten_constraints.trace_class")
+          (mkSupportId "test.witten_constraints.discrete_spectrum"))) := by
+  intro beta _h_beta
+  rfl
 
 example : PhysicsLogic.Papers.WittenConstraints.notesAudit.length = 11 :=
   rfl
@@ -846,6 +1099,62 @@ example :
     PhysicsLogic.Paper.WeinbergWitten.manifest.reusableTypeDebt = [] := by
   simp [
     PhysicsLogic.Paper.WeinbergWitten.manifest]
+
+example :
+    PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger.HasGapCapture
+      (PaperGapCapture.sourceClaim
+        PhysicsLogic.Paper.WeinbergWitten.stressForwardLimitSupport.id) := by
+  simp [FaithfulnessLedger.HasGapCapture,
+    PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger]
+
+example :
+    PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger.HasMisconception
+      `PhysicsLogic.PaperLogic.Catalog.Misconceptions.weinberg_witten_stress_tensor_hypothesis_optional := by
+  simp [FaithfulnessLedger.HasMisconception,
+    PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger]
+
+example :
+    PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger.HasSibling
+      `PhysicsLogic.Paper.WeinbergWitten.spin_two_no_local_stress_tensor := by
+  simp [FaithfulnessLedger.HasSibling,
+    PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger]
+
+example :
+    PhysicsLogic.Paper.WeinbergWitten.currentBranchFaithfulnessLedger.HasGapCapture
+      (PaperGapCapture.assumption AssumptionId.wwCurrentBranchHelicityBound) := by
+  simp [FaithfulnessLedger.HasGapCapture,
+    PhysicsLogic.Paper.WeinbergWitten.currentBranchFaithfulnessLedger]
+
+example :
+    PhysicsLogic.Paper.WeinbergWitten.currentBranchFaithfulnessLedger.HasSibling
+      `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge := by
+  simp [FaithfulnessLedger.HasSibling,
+    PhysicsLogic.Paper.WeinbergWitten.currentBranchFaithfulnessLedger]
+
+example :
+    PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.RequiresLedger
+      `PhysicsLogic.Paper.WeinbergWitten.currentBranchFaithfulnessLedger := by
+  simp [ReaderReconstructionTest.RequiresLedger,
+    PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
+
+example :
+    PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.IsPartial :=
+  rfl
+
+example (p : PhysicsLogic.QFT.Smatrix.OnShellMomentum (0 : InvariantMass)) :
+    PhysicsLogic.QFT.Smatrix.forwardStressTensorEntry p 0 0 ≠ 0 :=
+  PhysicsLogic.QFT.Smatrix.forwardStressTensorEntry_energy_energy_nonzero p
+
+example (charge : ℝ)
+    (p : PhysicsLogic.QFT.Smatrix.OnShellMomentum (0 : InvariantMass))
+    (h_charge : charge ≠ 0) :
+    PhysicsLogic.QFT.Smatrix.forwardCurrentEntry charge p 0 ≠ 0 :=
+  PhysicsLogic.QFT.Smatrix.forwardCurrentEntry_energy_nonzero charge p h_charge
+
+example (p : PhysicsLogic.QFT.Smatrix.OnShellMomentum (0 : InvariantMass)) :
+    PhysicsLogic.QFT.Smatrix.forwardTensorModeValue
+        PhysicsLogic.QFT.Smatrix.energyEnergyTensorModeCoeff p ≠ 0 :=
+  PhysicsLogic.QFT.Smatrix.forwardTensorModeValue_energyEnergy_nonzero p
 
 example : PhysicsAssumption "test.math_support" ((1 : Nat) = 1) :=
   MathSupportAssumption.toPhysicsAssumption mathSupportToken
@@ -914,6 +1223,34 @@ example :
     WittenIndexNonzero pairedSpectrumWittenIndexData :=
   pairedSpectrumWittenIndex_nonzero
 
+example (beta : ValidationBeta) :
+    pairedSpectrumFinitePairedSpectrum.gradedTraceReal beta =
+      (pairedSpectrumFinitePairedSpectrum.zeroModeIndex : ℝ) :=
+  pairedSpectrumFinitePairedSpectrum_trace_eq_index beta
+
+example (beta₁ beta₂ : ValidationBeta) :
+    pairedSpectrumFinitePairedSpectrum.gradedTraceReal beta₁ =
+      pairedSpectrumFinitePairedSpectrum.gradedTraceReal beta₂ :=
+  pairedSpectrumFinitePairedSpectrum_betaIndependent beta₁ beta₂
+
+example (beta : ValidationBeta) :
+    (pairedSpectrumDerivedWittenIndexData.traceExpressionAt beta).realTrace =
+      ((pairedSpectrumDerivedWittenIndexData.traceValue
+        (pairedSpectrumDerivedWittenIndexData.traceExpressionAt beta)) : ℝ) :=
+  pairedSpectrumDerivedWittenTrace_real_eq_index beta
+
+example :
+    WittenIndexDefined pairedSpectrumDerivedWittenIndexData :=
+  pairedSpectrumDerivedWittenIndex_defined
+
+example :
+    WittenIndexBetaIndependent pairedSpectrumDerivedWittenIndexData :=
+  pairedSpectrumDerivedWittenIndex_betaIndependent
+
+example :
+    WittenIndexNonzero pairedSpectrumDerivedWittenIndexData :=
+  pairedSpectrumDerivedWittenIndex_nonzero
+
 example :
     SUSYQMValidationCapability.nonzeroOddSupercharge ∈
       pairedSpectrumSUSYQMExampleAudit.validatedCapabilities :=
@@ -953,6 +1290,21 @@ example :
   pairedSpectrumSUSYQM_computedIndex_sound
 
 example :
+    pairedSpectrumSUSYQMCanonicalAudit.Validates
+      SUSYQMValidationCapability.nonzeroOddSupercharge :=
+  pairedSpectrumSUSYQM_validates_nonzero_supercharge
+
+example :
+    pairedSpectrumSUSYQMCanonicalAudit.MissingCanonical
+      SUSYQMValidationCapability.infiniteDimensionalOscillator :=
+  pairedSpectrumSUSYQM_missing_infinite_oscillator
+
+example :
+    twoModeSUSYQMCanonicalAudit.MissingCanonical
+      SUSYQMValidationCapability.nonzeroOddSupercharge :=
+  twoModeSUSYQM_missing_nonzero_supercharge
+
+example :
     SUSYQMValidationCapability.z2Grading ∈
       twoModeSUSYQMExampleAudit.validatedCapabilities :=
   twoModeSUSYQM_validates_grading
@@ -975,10 +1327,26 @@ example {consts : GRConstants} (bh : BlackHole consts) :
     bh.eventHorizon = EventHorizon consts bh bh.asymptoticStructure :=
   bh.eventHorizon_eq_EventHorizon
 
+example {consts : GRConstants} {bh : BlackHole consts}
+    (thermo : BlackHoleThermodynamics consts bh) :
+    FirstLawIdentity thermo.surfaceGravity :=
+  thermo.first_law_full
+
 example {n : ℕ} (sys : PhysicsLogic.ClassicalMechanics.HamiltonianSystem n)
     (support : PhysicsLogic.ClassicalMechanics.LiouvilleTheoremSupport sys) :
     PhysicsLogic.ClassicalMechanics.LiouvilleVolumePreservationStatement sys :=
   PhysicsLogic.ClassicalMechanics.liouville_theorem_via_support support
+
+example {F Mode : Type*} {S : ActionFunctional F}
+    (data : GoldstoneModeConclusion F Mode S) :
+    data.importedConclusion.statement =
+      (∃ mode : Mode, data.generatedByBrokenCurrent mode ∧ data.energyGap mode = 0) :=
+  data.importedConclusion_statement
+
+example {F Mode : Type*} {S : ActionFunctional F}
+    (data : GoldstoneModeConclusion F Mode S) :
+    ∃ mode : Mode, data.generatedByBrokenCurrent mode ∧ data.energyGap mode = 0 :=
+  goldstone_mode_conclusion data
 
 example {consts : GRConstants} {M : MassScale} {hM : M > 0}
     (st : SchwarzschildTheory consts M hM)

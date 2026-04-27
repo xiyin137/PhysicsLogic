@@ -2,6 +2,7 @@ import PhysicsLogic.QFT.Supersymmetry.Basic
 import PhysicsLogic.QFT.Supersymmetry.Algebra
 import PhysicsLogic.QFT.Supersymmetry.QuantumMechanics
 import PhysicsLogic.QFT.Supersymmetry.Index
+import PhysicsLogic.QFT.Supersymmetry.PairedSpectrum
 import PhysicsLogic.QFT.Supersymmetry.MultipletPairing
 import PhysicsLogic.QFT.Supersymmetry.BoundaryConditions
 import PhysicsLogic.QFT.Supersymmetry.Compactification

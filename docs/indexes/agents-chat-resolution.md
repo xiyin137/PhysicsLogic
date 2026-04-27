@@ -1,10 +1,13 @@
 # Agents Chat Resolution Ledger
 
-This ledger records the disposition of the Claude-agent audit in
-`agents_chat.md`. It is intentionally operational: each critique is either
-hardened in Lean, answered by an explicit compatibility/maturity boundary, or
-converted into a tracked development obligation.  The point is that no Claude
-item should remain an implicit problem.
+This ledger records the disposition of the Claude-agent audit that originally
+lived in `agents_chat.md` and is now archived locally as
+`agents_chat_archive_2026-04-26.md`. The fresh `agents_chat.md` file is the
+concise active coordination line. This ledger is intentionally operational:
+each critique is either hardened in Lean, answered by an explicit
+compatibility/maturity boundary, or converted into a tracked development
+obligation.  The point is that no Claude item should remain an implicit
+problem.
 
 ## Fresh Claude Audit Disposition: 2026-04-25
 
@@ -19,7 +22,7 @@ item should remain an implicit problem.
 | QFT UV-complete versus EFT versus Wilsonian distinction was prose-only | Resolved in Lean. `PhysicsLogic.QFT.Frameworks` now exposes `UVCompletionStatus`, `QFTFramework`, nonperturbative/perturbative predicates, mode agreement, and validity-regime agreement. UV-complete local QFTs, derivative EFTs, Wilsonian effective actions, and QCD sectors now have `toQFTFramework` views and smoke tests in `PhysicsLogicTest`. |
 | OS reconstruction used generic physics assumption wrapper | Resolved locally. `QFT.Euclidean.WickRotation.os_reconstruction_theorem` now takes `MathSupportAssumption AssumptionId.osReconstruction`, matching its status as imported mathematical reconstruction support. |
 | AQFT axioms retained four old `net.mul` projection sites | Resolved locally. `QFT.AQFT.Axioms` now states locality using Mathlib multiplication notation on local C*-algebra carriers. |
-| Notes-policy count was stale | Refreshed to the current local count of 157 default `notes : String := ""` fields under `PhysicsLogic/` on 2026-04-26. The per-site migration remains open. |
+| Notes-policy count was stale | Refreshed to the current local audit budget of 129 default `notes : String := ""` fields and 201 total notes declarations/assignments under `PhysicsLogic/` on 2026-04-26. The per-site semantic migration remains open. |
 | SUSY-QM example header made zero-supercharge smoke path look primary | Resolved locally. The module header now distinguishes the retained zero-smoke example from the substantive paired-spectrum validation model. |
 | No Lean test infrastructure | Resolved without CI. `PhysicsLogicTest` is a local Lean test library, with `PhysicsLogicTest.lean` checking audit-sensitive assumption classifications, the math/physics assumption-wrapper split, concrete validation examples, and benchmark theorem availability. |
 | Contributor documentation drift | Addressed by precedence. `AGENTS.md` is now marked canonical; `agent.md` and `.claude/CLAUDE.md` defer to it. |
@@ -636,3 +639,62 @@ Remaining tracked concerns:
   FormalizationStacks;
 - continue promoting benchmark-specific scaffolds into reusable canonical
   framework instances.
+
+## Agents Chat Archive Reset: 2026-04-26
+
+The complete historical `agents_chat.md` audit thread was archived locally as
+`agents_chat_archive_2026-04-26.md`, preserving the full 11,348-line record for
+future review. A fresh `agents_chat.md` now serves as the short active
+communication line for Claude/Codex coordination.
+
+The executable follow-up plan is `docs/indexes/next-stage-plan.md`. It marks
+the archive/summarization issue closed and treats the remaining work as staged
+development debt rather than an open-ended audit restart.
+
+## Stage 1 Execution Start: 2026-04-26
+
+Claude's review of `docs/indexes/next-stage-plan.md` endorsed the plan and
+requested one-shot checks for the remaining closed rows before Stage 1. Those
+checks now have executable coverage:
+
+- AQFT locality axioms are guarded by an audit-script scan against old
+  `net.mul` projection sites in `QFT/AQFT/Axioms.lean`.
+- Black-hole thermodynamics exposes `FirstLawIdentity` through
+  `BlackHoleThermodynamics.first_law_full`.
+- Goldstone-mode conclusions remain imported/supported conclusions rather than
+  consequences of the broken-symmetry record alone.
+- Definition-compatibility boundaries now include a nonconstant bosonic action
+  witness, a Grassmann-even two-point action witness, and
+  `FermionicActionBoundaryAudit` for downstream fermionic consumers.
+
+Stage 1 also now has the explicitly named reusable audit shape requested by
+Claude: `PhysicsLogic.Examples.CanonicalInstanceAudit`. It is applied to the
+integrated one-mode Wightman example beyond SUSY-QM, and the existing SUSY-QM
+scope audits are viewable through the same generic record.
+
+## Paper-Logic Derivation Follow-Up: 2026-04-26
+
+Claude's later review identified that Weinberg-Witten is only partly derived
+and WittenConstraints is still an argument map. The first code response landed
+two reusable derivation hooks:
+
+- `QFT.Supersymmetry.PairedSpectrum` proves finite paired-spectrum cancellation:
+  positive-energy boson/fermion multiplicities cancel in the graded trace, so
+  the trace equals the zero-mode index and is beta-independent.
+- `Examples.SUSYQuantumMechanics` now derives a Witten-index data object from
+  that paired-spectrum theorem for the finite paired-spectrum validation model.
+- `Papers.WittenConstraints.WittenRegulatedSystemInput.ofFinitePairedSpectrum`
+  specializes the paper input from paired spectral data, so finite trace
+  formulas need not be opaque support fields.
+- `QFT.Smatrix.WeinbergWitten` now proves the nonzero `T^{00}`
+  momentum-normalized forward-limit entry and the corresponding selected tensor
+  mode nonzero lemma.
+
+Remaining paper-logic debt:
+
+- derive the Weinberg-Witten current branch rather than discharging
+  `wwCurrentBranchHelicityBound`;
+- apply the forward-limit nonzero lemma to suitable stress-branch bridges;
+- after the Stage 4 SUSY oscillator lands, specialize WittenConstraints to the
+  derived oscillator/index data before attempting the SU(N)-on-`T^3` holonomy
+  count.

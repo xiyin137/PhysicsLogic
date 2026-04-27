@@ -39,6 +39,20 @@ check_no_matches() {
   rm -f "$tmp"
 }
 
+check_has_matches() {
+  local label="$1"
+  local pattern="$2"
+  shift 2
+  local tmp
+  tmp="$(mktemp)"
+  if rg -n "$pattern" "$@" > "$tmp"; then
+    note_ok "$label"
+  else
+    note_fail "$label"
+  fi
+  rm -f "$tmp"
+}
+
 count_matches() {
   local pattern="$1"
   shift
@@ -65,6 +79,115 @@ section "Forbidden placeholder forms"
 check_no_matches "no sorry or axiom declarations" '^\s*(sorry|axiom)\b' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
 check_no_matches "no theorem pass-through naming" '^\s*theorem\s+[^:\s]*_via_assumption\b' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
 check_no_matches "no Bool checklist fields" '\bBool\b' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+check_no_matches "no Classical.choose escapes" '\bClassical\.choose\b' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+check_no_matches "no trivial True lambdas" 'fun\s+_\s*=>\s*True\b' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+check_no_matches "no direct True placeholders" '(:=|:)\s*True\s*(?:--.*)?$' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+check_no_matches "no blanket unused-variable linter masks" 'set_option\s+linter\.unusedVariables\s+false\b' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+check_no_matches "AQFT locality axioms use Mathlib multiplication" '\bnet\.mul\b' PhysicsLogic/QFT/AQFT/Axioms.lean
+check_no_matches "finite paired spectra do not use fake beta weights" '\bbetaWeight\b' PhysicsLogic --glob '*.lean'
+check_no_matches "Witten T3 compactification has no single-case label enums" 'inductive\s+(CompactManifold|BoundaryConditionChoice|BoundarySpinStructure|BoundaryGaugeTwist|PreservedSupercharge|FiniteVolumeRegulator|SourceTheoryLabel)\b' PhysicsLogic/Papers/WittenConstraints.lean
+check_no_matches "Witten SU(N) count is not assigned to raw FlatModuli cardinality" 'Fintype\.card\s*\([^)]*FlatModuli' PhysicsLogic --glob '*.lean'
+check_no_matches "Witten obstruction has no collapsed vacuumFromNonzeroIndex bridge" '\bvacuumFromNonzeroIndex\b' PhysicsLogic --glob '*.lean'
+
+section "Faithfulness ledger gates"
+check_has_matches "FaithfulnessLedger infrastructure exists" 'structure\s+FaithfulnessLedger\b' PhysicsLogic/PaperLogic/FaithfulnessLedger.lean
+check_has_matches "ReaderReconstructionTest infrastructure exists" 'structure\s+ReaderReconstructionTest\b' PhysicsLogic/PaperLogic/FaithfulnessLedger.lean
+check_has_matches "quantized vacuum-sector count boundary exists" 'structure\s+QuantizedVacuumSector\b' PhysicsLogic/QFT/GaugeTheory/FlatConnectionsOnTori.lean
+check_has_matches "Witten obstruction exposes T3 regulator-preserves-SUSY gap" 'wittenT3RegulatorPreservesSUSY' PhysicsLogic/QFT/Supersymmetry/WittenIndex.lean PhysicsLogic/Papers/WittenConstraints.lean
+check_has_matches "Witten obstruction exposes regulated-spectrum gap" 'wittenT3SpectrumDiscrete' PhysicsLogic/QFT/Supersymmetry/WittenIndex.lean PhysicsLogic/Papers/WittenConstraints.lean
+check_has_matches "Witten obstruction exposes continuum-limit gap" 'wittenContinuumLimitFromIntegerBetaIndependent' PhysicsLogic/QFT/Supersymmetry/WittenIndex.lean PhysicsLogic/Papers/WittenConstraints.lean
+check_has_matches "Witten benchmark has faithfulness ledger entries" 'def\s+.*FaithfulnessLedger\s*:\s*FaithfulnessLedger\b' PhysicsLogic/Papers/WittenConstraints.lean
+check_has_matches "Weinberg-Witten benchmark has faithfulness ledger entry" 'def\s+.*FaithfulnessLedger\s*:\s*FaithfulnessLedger\b' PhysicsLogic/Papers/WeinbergWitten.lean
+check_has_matches "Weinberg-Witten current branch has vector-rotation bridge" 'CurrentRotationNoGoBridge' PhysicsLogic/QFT/Smatrix/WeinbergWitten.lean PhysicsLogic/Papers/WeinbergWitten.lean
+check_has_matches "Weinberg-Witten current branch has derived rotation sibling" 'current_branch_helicity_bound_from_rotation_bridge' PhysicsLogic/Papers/WeinbergWitten.lean
+check_has_matches "Bell finite CHSH library theorem exists" 'theorem\s+bell_theorem\b' PhysicsLogic/QuantumInformation/BellCHSH.lean
+check_has_matches "QuantumInformation imports BellCHSH library" 'import\s+PhysicsLogic\.QuantumInformation\.BellCHSH' PhysicsLogic/QuantumInformation.lean
+check_has_matches "Bell benchmark delegates to BellCHSH library theorem" 'QuantumInformation\.BellCHSH\.bell_theorem' PhysicsLogic/Papers/Bell.lean
+check_no_matches "Bell benchmark does not redefine finite CHSH core structures" '^\s*(inductive\s+Outcome|structure\s+(HiddenVariableDistribution|LocalOutcomeFunctions|LHVT))\b' PhysicsLogic/Papers/Bell.lean
+check_has_matches "Bell benchmark has finite-CHSH faithfulness ledger" 'def\s+finiteCHSHFaithfulnessLedger\s*:\s*FaithfulnessLedger\b' PhysicsLogic/Papers/Bell.lean
+check_has_matches "Bell finite-CHSH ledger cites QuantumInformation theorem" 'libraryTheorem\s*:=\s*`PhysicsLogic\.QuantumInformation\.BellCHSH\.bell_theorem' PhysicsLogic/Papers/Bell.lean
+paper_benchmark_files=(
+  AMPS.lean
+  Bell.lean
+  Coleman2D.lean
+  Kolmogorov.lean
+  VafaWitten.lean
+  WeinbergWitten.lean
+  WittenConstraints.lean
+  cTheorem.lean
+)
+for paper_file in "${paper_benchmark_files[@]}"; do
+  check_has_matches "paper benchmark has reader reconstruction status: $paper_file" \
+    'def\s+readerReconstruction\s*:\s*ReaderReconstructionTest\b' \
+    "PhysicsLogic/Papers/$paper_file"
+done
+check_has_matches "Weinberg-Witten stress-tensor misconception is catalogued" 'weinberg_witten_stress_tensor_hypothesis_optional' PhysicsLogic/PaperLogic/Catalog/Misconceptions.lean
+
+section "StringTheory source-attribution gates"
+check_has_matches "StringSourceClaim infrastructure exists" 'structure\s+StringSourceClaim\b' PhysicsLogic/StringTheory/SourceClaims.lean
+check_has_matches "StringSourceClaim discharges through SourceClaim evidence" 'claim\.evidence' PhysicsLogic/StringTheory/SourceClaims.lean
+string_theory_physics_assumption_allowlist=(
+  AdS3CFT2.lean
+  AdS3CFTBridge.lean
+  AdS5Integrability.lean
+  AdS5MirrorTBAQSC.lean
+  AdSCFT.lean
+  ClosedStringFieldTheory.lean
+  DBraneDynamicsBosonic.lean
+  DBraneDynamicsTypeII.lean
+  DBranes.lean
+  DInstantons.lean
+  Dualities.lean
+  GeometricSingularities.lean
+  HeteroticStringTheory.lean
+  Holography.lean
+  MTheoryHolography.lean
+  MatrixTheory.lean
+  OpenStringFieldTheory.lean
+  PerturbativeScattering.lean
+  SingularityCFTBridge.lean
+  SuperstringExplicitComputations.lean
+  SuperstringFieldTheory.lean
+  SuperstringQuantization.lean
+  TypeIOrientifolds.lean
+  WilsonLinesConfinement.lean
+)
+string_theory_audited_files=()
+while IFS= read -r file; do
+  base="${file##*/}"
+  allowed=0
+  for allowed_base in "${string_theory_physics_assumption_allowlist[@]}"; do
+    if [[ "$base" == "$allowed_base" ]]; then
+      allowed=1
+      break
+    fi
+  done
+  if [[ "$allowed" == 0 ]]; then
+    string_theory_audited_files+=("$file")
+  fi
+done < <(find PhysicsLogic/StringTheory -maxdepth 1 -name '*.lean' -print | sort)
+printf 'StringTheory PhysicsAssumption allow-list: %s files\n' \
+  "${#string_theory_physics_assumption_allowlist[@]}"
+check_no_matches "StringTheory files outside allow-list have no raw PhysicsAssumption parameters" \
+  '\bPhysicsAssumption\b' "${string_theory_audited_files[@]}"
+for allowed_base in "${string_theory_physics_assumption_allowlist[@]}"; do
+  allowed_file="PhysicsLogic/StringTheory/$allowed_base"
+  if [[ ! -f "$allowed_file" ]]; then
+    note_fail "StringTheory allow-list entry exists: $allowed_base"
+  elif rg -q '\bPhysicsAssumption\b' "$allowed_file"; then
+    note_ok "StringTheory allow-list entry still carries raw PhysicsAssumption: $allowed_base"
+  else
+    note_fail "StringTheory allow-list entry should be removed: $allowed_base"
+  fi
+done
+check_has_matches "EffectiveString packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/EffectiveString.lean
+check_has_matches "Anomaly packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Anomalies.lean
+check_has_matches "Convention packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Conventions.lean
+check_has_matches "BosonicQuantization packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/BosonicQuantization.lean
+check_has_matches "Background packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Backgrounds.lean
+check_has_matches "Prologue packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Prologue.lean
+check_has_matches "Superstring background packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
+check_has_matches "Superstring perturbative packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
 
 section "Notes field drift budget"
 max_default_notes=129

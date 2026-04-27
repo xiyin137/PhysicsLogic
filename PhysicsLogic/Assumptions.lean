@@ -983,6 +983,14 @@ def stringConifoldSingularCftGlsmLiouvilleLimit : String := "string.conifold.sin
 def stringMTheoryOrbifoldSingularityGaugeSector : String := "string.mtheory.orbifold_singularity_gauge_sector"
 def stringMTheoryGTwoConeBranchesAssociativeCycles : String := "string.mtheory.g2_cone_branches_associative_cycles"
 def stringMTheoryQuantumModuliCurveTrialityInvariant : String := "string.mtheory.quantum_moduli_curve_triality_invariant"
+def wittenT3RegulatorPreservesSUSY : String :=
+  "papers.witten1982.t3_regulator_preserves_susy"
+def wittenT3SpectrumDiscrete : String :=
+  "papers.witten1982.t3_regulated_spectrum_discrete"
+def wittenContinuumLimitFromIntegerBetaIndependent : String :=
+  "papers.witten1982.continuum_limit_from_integer_beta_independent"
+def wittenSUNQuantizedVacuumSectorCardEqN : String :=
+  "qft.gauge.witten_sun_quantized_vacuum_sector_card_eq_n"
 def wwCurrentBranchHelicityBound : String := "papers.weinberg_witten.current_branch_helicity_bound"
 
 end AssumptionId
@@ -1165,6 +1173,111 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
       replacementTarget := some `PhysicsLogic.QFT.PathIntegral.BerezinianMultiplicativityStatement
       rationale :=
         "Berezinian multiplicativity is a theorem of superlinear algebra. PhysicsLogic states it against the local even-Grassmann-valued supermatrix definition and imports the proof as mathematical support until the statement is proved in the self-contained PhysicsLogic interface." }
+  else if entry.id = AssumptionId.stringEffectiveNgPolyakovEquivalence ∨
+          entry.id = AssumptionId.stringEffectiveReggeTrajectory ∨
+          entry.id = AssumptionId.stringBosonicCriticalDimension ∨
+          entry.id = AssumptionId.stringBosonicBrstPhysicalStatesCohomology ∨
+          entry.id = AssumptionId.stringBosonicSiegelImpliesLevelMatching ∨
+          entry.id = AssumptionId.stringBosonicMassSpectrumFormula ∨
+          entry.id = AssumptionId.stringBackgroundWeylBetaVanishing ∨
+          entry.id = AssumptionId.stringBackgroundBetaToSpacetimeEom ∨
+          entry.id = AssumptionId.stringBackgroundCOneTachyonMassless ∨
+          entry.id =
+            AssumptionId.stringPrologueWeinbergWittenNoLocalStressTensor ∨
+          entry.id =
+            AssumptionId.stringPrologueLargeNYmWeaklyCoupledFluxStrings ∨
+          entry.id =
+            AssumptionId.stringSuperBackgroundNsrHilbertGsoDecomposition ∨
+          entry.id =
+            AssumptionId.stringSuperBackgroundNsnsScftDeformation ∨
+          entry.id =
+            AssumptionId.stringSuperBackgroundNsnsNlsmSuperspaceAction ∨
+          entry.id =
+            AssumptionId.stringSuperBackgroundNsnsTreeEffectiveAction ∨
+          entry.id =
+            AssumptionId.stringSuperBackgroundCalabiYau22Structure ∨
+          entry.id =
+            AssumptionId.stringSuperBackgroundCalabiYauRicciFlatTopForm ∨
+          entry.id =
+            AssumptionId.stringSuperBackgroundCalabiYauInstantonBFieldPhase ∨
+          entry.id =
+            AssumptionId.stringSuperBackgroundGreenSchwarzKappaSymmetry ∨
+          entry.id =
+            AssumptionId.stringSuperBackgroundLightConeGaugeSpectrum ∨
+          entry.id =
+            AssumptionId.stringSuperBackgroundSuperspaceTorsionHConstraints ∨
+          entry.id =
+            AssumptionId.stringSuperPerturbativeGaugeFixingSupermoduli ∨
+          entry.id =
+            AssumptionId.stringSuperPerturbativeSrsReparameterization ∨
+          entry.id =
+            AssumptionId.stringSuperPerturbativeOddModuliCounting ∨
+          entry.id =
+            AssumptionId.stringSuperPerturbativeBerezinianIntegration ∨
+          entry.id =
+            AssumptionId.stringSuperPerturbativePlumbingFactorization ∨
+          entry.id =
+            AssumptionId.stringSuperPerturbativePcoFormalism ∨
+          entry.id =
+            AssumptionId.stringSuperPerturbativeSpuriousSingularityControl ∨
+          entry.id =
+            AssumptionId.stringSuperPerturbativeVerticalIntegration ∨
+          entry.id = AssumptionId.stringAnomalyTypeIibCancellation ∨
+          entry.id = AssumptionId.stringAnomalyTypeIHeteroticFactorization ∨
+          entry.id = AssumptionId.stringAnomalyGreenSchwarzCancellation then
+    { kind := AssumptionKind.importedPhysicsTheorem
+      priority := ProofPriority.medium
+      replacementTarget :=
+        some `PhysicsLogic.StringTheory.StringSourceClaim
+      rationale :=
+        "These audited StringTheory package inputs are imported source/literature claims. The touched definitions no longer discharge raw PhysicsAssumption tokens; they require SourceClaim-aligned StringSourceClaim evidence carrying the matching support id and proposition." }
+  else if entry.id = AssumptionId.stringConventionsBosonicNormalizationPackage ∨
+          entry.id = AssumptionId.stringConventionsGravitationalCouplingRelations ∨
+          entry.id = AssumptionId.stringConventionsBosonicDpTensionRelations ∨
+          entry.id = AssumptionId.stringConventionsTypeIIDpTensionRelation ∨
+          entry.id = AssumptionId.stringConventionsTypeIIDimensionlessCouplings ∨
+          entry.id = AssumptionId.stringConventionsMTheoryScaleTensionRelations then
+    { kind := AssumptionKind.conventionPackage
+      priority := ProofPriority.medium
+      replacementTarget :=
+        some `PhysicsLogic.StringTheory.StringSourceClaim
+      rationale :=
+        "These audited StringTheory convention packages are not derivations. They must be introduced through source-aligned convention claims rather than untracked raw assumptions." }
+  else if entry.id = AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN then
+    { kind := AssumptionKind.importedPhysicsTheorem
+      priority := ProofPriority.high
+      replacementTarget :=
+        some `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.SUN_card_eq_N
+      rationale :=
+        "Witten's SU(N) count is a count of the relevant quantized vacuum-sector data in the T3-regulated theory. It must not be confused with a raw cardinality theorem for the classical commuting-triple quotient." }
+  else if entry.id = AssumptionId.wittenT3RegulatorPreservesSUSY then
+    { kind := AssumptionKind.importedPhysicsTheorem
+      priority := ProofPriority.mustProve
+      replacementTarget :=
+        some `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry
+      rationale :=
+        "Witten's index obstruction uses the compact T3 regulator only if it preserves the supercharge used to pair nonzero-energy modes. This physical step must remain a named theorem obligation, not a hidden bridge." }
+  else if entry.id = AssumptionId.wittenT3SpectrumDiscrete then
+    { kind := AssumptionKind.importedPhysicsTheorem
+      priority := ProofPriority.mustProve
+      replacementTarget :=
+        some `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl
+      rationale :=
+        "The regulated Witten trace requires discrete/trace-class analytic control and beta-independence. The obstruction theorem must expose this support rather than assuming an unconstrained index value." }
+  else if entry.id =
+          AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent then
+    { kind := AssumptionKind.importedPhysicsTheorem
+      priority := ProofPriority.mustProve
+      replacementTarget :=
+        some `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge
+      rationale :=
+        "The passage from a nonzero regulated integer beta-independent index to a supersymmetric vacuum of the target four-dimensional theory is Witten's continuum/vacuum bridge and remains a named support obligation." }
+  else if entry.id = AssumptionId.ghsInequality then
+    { kind := AssumptionKind.importedMathematics
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.QFT.Euclidean.ghs_inequality
+      rationale :=
+        "The GHS inequality is mathematical support for ferromagnetic Euclidean theories. Its imported theorem boundary must depend on the displayed ferromagnetic structure rather than acting as an unconditional physics premise." }
   else if entry.id = AssumptionId.lszReductionFormula ∨
           entry.id = AssumptionId.haagRuelleEqualsLsz ∨
           entry.id = AssumptionId.osReconstruction ∨
@@ -2249,6 +2362,14 @@ def assumptionRegistry : List AssumptionEntry :=
       "The M-theory `G_2` cone package (associative/coassociative form structure, triality-related three-cycle branches, and complex modulus from `C_3` period plus calibrated three-cycle volume) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringMTheoryQuantumModuliCurveTrialityInvariant,
       "The asymptotically conical M-theory quantum-moduli package (`eta_1 eta_2 eta_3 = -1`, triality symmetry, and curve `eta_2 (1-eta_3)=1` smoothly joining the three semiclassical branches) is assumed in this abstraction layer."⟩
+  , ⟨AssumptionId.wittenT3RegulatorPreservesSUSY,
+      "Witten 1982 regulator gap: the compact T3 regulator preserves the supercharge used to pair nonzero-energy modes."⟩
+  , ⟨AssumptionId.wittenT3SpectrumDiscrete,
+      "Witten 1982 analytic-control gap: the regulated T3 theory has the discrete/trace-class spectral control needed for the Witten trace and beta-independence."⟩
+  , ⟨AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent,
+      "Witten 1982 continuum gap: the regulated integer beta-independent index controls the target four-dimensional vacuum statement."⟩
+  , ⟨AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN,
+      "Witten 1982 SU(N) T3 index count: the relevant quantized vacuum-sector carrier has N sectors. This is not a raw cardinality statement about the classical commuting-triple quotient."⟩
   , ⟨AssumptionId.wwCurrentBranchHelicityBound,
       "Weinberg-Witten current branch no-go: for |h| > 1/2 the forward matrix element ⟨p,h|J^μ|p',h⟩ of a Lorentz-covariant conserved current vanishes, forcing Q = 0. Follows from Lorentz boost scaling E^{1-2|h|}."⟩
   ]

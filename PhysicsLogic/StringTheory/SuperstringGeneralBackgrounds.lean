@@ -1,4 +1,4 @@
-import PhysicsLogic.Assumptions
+import PhysicsLogic.StringTheory.SourceClaims
 import PhysicsLogic.QFT.PathIntegral.ActionAndMeasure
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Real.Basic
@@ -30,11 +30,11 @@ def NsrSectorGsoPackage (data : NsrSectorGsoData) : Prop :=
 /-- Assumption-discharge definition for NSR/GSO sector package from Section 9.1. -/
 def nsr_sector_gso_package_via_assumption
     (data : NsrSectorGsoData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperBackgroundNsrHilbertGsoDecomposition
       (NsrSectorGsoPackage data)) :
     NsrSectorGsoPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- NSNS worldsheet deformation data by integrated `(1,1)` superprimary insertions. -/
 structure NsnsScftDeformationData where
@@ -57,11 +57,11 @@ def NsnsScftDeformationPackage (data : NsnsScftDeformationData) : Prop :=
 /-- Assumption-discharge definition for NSNS SCFT deformation package from Section 9.1. -/
 def nsns_scft_deformation_package_via_assumption
     (data : NsnsScftDeformationData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperBackgroundNsnsScftDeformation
       (NsnsScftDeformationPackage data)) :
     NsnsScftDeformationPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Supersymmetric NSNS sigma-model background data. -/
 structure SupersymmetricNsnsNlsmData where
@@ -89,11 +89,11 @@ def SupersymmetricNsnsNlsmPackage (data : SupersymmetricNsnsNlsmData) : Prop :=
 /-- Assumption-discharge definition for supersymmetric NSNS NLSM package from Section 9.1. -/
 def supersymmetric_nsns_nlsm_package_via_assumption
     (data : SupersymmetricNsnsNlsmData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperBackgroundNsnsNlsmSuperspaceAction
       (SupersymmetricNsnsNlsmPackage data)) :
     SupersymmetricNsnsNlsmPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Tree-level massless NSNS spacetime effective-action data in string frame. -/
 structure NsnsTreeEffectiveActionData where
@@ -118,11 +118,11 @@ def NsnsTreeEffectiveActionPackage (data : NsnsTreeEffectiveActionData) : Prop :
 /-- Assumption-discharge definition for NSNS tree-level effective-action package from Section 9.1. -/
 def nsns_tree_effective_action_package_via_assumption
     (data : NsnsTreeEffectiveActionData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperBackgroundNsnsTreeEffectiveAction
       (NsnsTreeEffectiveActionPackage data)) :
     NsnsTreeEffectiveActionPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Calabi-Yau `(2,2)` superconformal NLSM data. -/
 structure CalabiYauNlsmData where
@@ -145,11 +145,11 @@ def CalabiYauNlsmPackage (data : CalabiYauNlsmData) : Prop :=
 /-- Assumption-discharge definition for Calabi-Yau `(2,2)` NLSM package from Section 9.2. -/
 def calabi_yau_nlsm_package_via_assumption
     (data : CalabiYauNlsmData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperBackgroundCalabiYau22Structure
       (CalabiYauNlsmPackage data)) :
     CalabiYauNlsmPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Calabi-Yau Ricci-flat/top-form data. -/
 structure CalabiYauRicciFlatData where
@@ -172,11 +172,11 @@ def CalabiYauRicciFlatPackage (data : CalabiYauRicciFlatData) : Prop :=
 /-- Assumption-discharge definition for Calabi-Yau Ricci-flat/top-form package from Section 9.2. -/
 def calabi_yau_ricci_flat_package_via_assumption
     (data : CalabiYauRicciFlatData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperBackgroundCalabiYauRicciFlatTopForm
       (CalabiYauRicciFlatPackage data)) :
     CalabiYauRicciFlatPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Flat-`B` worldsheet-instanton phase data in Calabi-Yau sigma models. -/
 structure CalabiYauInstantonBFieldData where
@@ -197,11 +197,11 @@ def CalabiYauInstantonBFieldPackage
 /-- Assumption-discharge definition for Calabi-Yau flat-`B`/instanton-phase package from Section 9.2. -/
 def calabi_yau_instanton_b_field_package_via_assumption
     (data : CalabiYauInstantonBFieldData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperBackgroundCalabiYauInstantonBFieldPhase
       (CalabiYauInstantonBFieldPackage data)) :
     CalabiYauInstantonBFieldPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Green-Schwarz flat-background action and symmetry data. -/
 structure GreenSchwarzFlatActionData where
@@ -222,11 +222,11 @@ def GreenSchwarzFlatActionPackage (data : GreenSchwarzFlatActionData) : Prop :=
 /-- Assumption-discharge definition for Green-Schwarz flat-action/kappa package from Section 9.3. -/
 def green_schwarz_flat_action_package_via_assumption
     (data : GreenSchwarzFlatActionData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperBackgroundGreenSchwarzKappaSymmetry
       (GreenSchwarzFlatActionPackage data)) :
     GreenSchwarzFlatActionPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Light-cone gauge-fixed Green-Schwarz spectrum data. -/
 structure GreenSchwarzLightConeGaugeData where
@@ -249,11 +249,11 @@ def GreenSchwarzLightConeGaugePackage
 /-- Assumption-discharge definition for Green-Schwarz light-cone gauge package from Section 9.3. -/
 def green_schwarz_light_cone_gauge_package_via_assumption
     (data : GreenSchwarzLightConeGaugeData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperBackgroundLightConeGaugeSpectrum
       (GreenSchwarzLightConeGaugePackage data)) :
     GreenSchwarzLightConeGaugePackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Green-Schwarz superspace background-constraint data in general massless backgrounds. -/
 structure GreenSchwarzSuperspaceConstraintData where
@@ -280,10 +280,10 @@ def GreenSchwarzSuperspaceConstraintPackage
 /-- Assumption-discharge definition for Green-Schwarz superspace-constraint package from Section 9.4. -/
 def green_schwarz_superspace_constraint_package_via_assumption
     (data : GreenSchwarzSuperspaceConstraintData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperBackgroundSuperspaceTorsionHConstraints
       (GreenSchwarzSuperspaceConstraintPackage data)) :
     GreenSchwarzSuperspaceConstraintPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 end PhysicsLogic.StringTheory

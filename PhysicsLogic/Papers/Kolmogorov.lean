@@ -9,6 +9,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Topology.Basic
 import Mathlib.Order.Filter.Basic
 import PhysicsLogic.FluidMechanics
+import PhysicsLogic.PaperLogic
 
 namespace PhysicsLogic.Turbulence
 
@@ -260,5 +261,29 @@ theorem second_order_two_thirds_law (s : TurbulenceSetup) :
   rw [h_exp] at hν
   rw [← h_cons]
   exact hν ν hν_pos hν_small
+
+namespace Meta
+
+open PhysicsLogic.PaperLogic
+
+def paperId : PaperId := mkPaperId "paper.kolmogorov.1941.local_structure"
+
+/-- Reader-reconstruction status for the Kolmogorov turbulence benchmark.
+
+The second-order two-thirds-law theorem is a typed consequence of the bundled
+K41 setup, but the Navier-Stokes/incompressible-turbulence construction and
+statistical limiting hypotheses are not yet represented as reusable Lean
+interfaces. -/
+def readerReconstruction : ReaderReconstructionTest :=
+  { paper := paperId
+    benchmark := `PhysicsLogic.Turbulence.second_order_two_thirds_law
+    status := ReaderReconstructionStatus.fails
+    blockingGaps :=
+      [ `PhysicsLogic.Turbulence.TurbulenceSetup.structure_function_scaling,
+        `PhysicsLogic.Turbulence.TurbulenceSetup.exact_second_order,
+        `PhysicsLogic.FluidMechanics.NavierStokes ]
+    requiredLedgers := [] }
+
+end Meta
 
 end PhysicsLogic.Turbulence

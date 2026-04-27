@@ -19,7 +19,7 @@ needs polymorphism.
 A file with more than four explicit universe variables needs a justification in
 a docstring or a simplification plan. The current scan target is:
 
-- `PhysicsLogic/Papers/WittenConstraints.lean` -- 7 explicit universes.
+- `PhysicsLogic/Papers/WittenConstraints.lean` -- 5 explicit universes.
 
 When touching these files, prefer collapsing independent universe parameters
 into shared universes or moving witness-heavy support data behind domain records.
@@ -43,8 +43,10 @@ legacy high-universe surface.
   benchmark input surface, but it is now within the argument-map budget. The
   source theory and regulated-system records retain typed fields for gauge
   data, spectra, trace expressions, and bridge carriers while sharing universe
-  levels that had no physics meaning. Its `PaperFileManifest` declares
-  `declaredUniverseCount := 7` and proves the argument-map budget obligation.
+  levels that had no physics meaning. Its `PaperFileManifest` now declares
+  `declaredUniverseCount := 5` after collapsing the global-form, center,
+  action-value, and vacuum carriers onto existing source-theory universes, and
+  it proves the argument-map budget obligation.
 - The former reusable outliers now declare four explicit universes or fewer:
   `ClassicalFieldTheory/YangMills.lean`,
   `ClassicalFieldTheory/GaugeTheory/Bundles.lean`,

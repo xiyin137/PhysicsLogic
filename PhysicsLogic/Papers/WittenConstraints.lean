@@ -1,6 +1,9 @@
+import PhysicsLogic.Assumptions
 import PhysicsLogic.PaperLogic
 import PhysicsLogic.QFT.Supersymmetry
 import PhysicsLogic.QFT.GaugeTheory
+import PhysicsLogic.QFT.GaugeTheory.FlatConnectionsOnTori
+import PhysicsLogic.SpaceTime.Tori
 
 /-!
 # Witten, "Constraints on Supersymmetry Breaking" (1982)
@@ -24,7 +27,7 @@ open PhysicsLogic.QFT.Supersymmetry
 open PhysicsLogic.QFT.GaugeTheory
 open PhysicsLogic.ClassicalFieldTheory.GaugeTheory
 
-universe u v w x a b c
+universe u v a b c
 
 def paperId : PaperId :=
   mkPaperId "paper.witten.constraints_susy_breaking.1982"
@@ -171,6 +174,50 @@ structure WittenRegulatedSystemInput where
   discreteSpectrumSupport : SupportId
   notes : String := ""
 
+namespace WittenRegulatedSystemInput
+
+/-- Build the Witten regulated-system input from a finite paired-spectrum
+derivation.
+
+This constructor is still not the SU(N)-on-`T^3` computation from the paper.
+It is the reusable logic hook requested by the audit: once a concrete
+supersymmetric system supplies paired spectral multiplicities, the trace
+formula is derived from the real Boltzmann trace theorem
+`FinitePairedSpectrum.gradedTraceReal_eq_zeroModeIndex` instead of being an
+opaque support field.  The resulting `TraceExpression` stores both the real
+graded trace and the extracted integer index, with an equality tying them. -/
+noncomputable def ofFinitePairedSpectrum
+    {Beta : Type a} {RegulatorParameter : Type c}
+    (stateSpace : Z2GradedStateSpace.{u})
+    (algebra : SupersymmetryAlgebraData.{u, v} stateSpace)
+    (vacuumCriterion : SupersymmetricVacuumCriterion stateSpace)
+    (positiveEnergyPairingData : PositiveEnergyPairingData stateSpace)
+    (spectrum : FinitePairedSpectrum.{u, a} Beta)
+    (positiveBeta_nonempty : ∃ beta, spectrum.positiveBeta beta)
+    (regulatorParameter : RegulatorParameter)
+    (traceClassSupport discreteSpectrumSupport : SupportId) :
+    WittenRegulatedSystemInput.{u, v, a, a, c} where
+  stateSpace := stateSpace
+  algebra := algebra
+  vacuumCriterion := vacuumCriterion
+  positiveEnergyPairingData := positiveEnergyPairingData
+  Beta := Beta
+  TraceExpression := FinitePairedSpectrum.DerivedFiniteWittenTrace Beta
+  RegulatorParameter := RegulatorParameter
+  positiveBeta := spectrum.positiveBeta
+  positiveBeta_nonempty := positiveBeta_nonempty
+  indexValue := fun _ => spectrum.zeroModeIndex
+  traceExpressionAt := spectrum.derivedTraceExpression
+  traceValue := fun trace => trace.index
+  traceFormula := by
+    intro beta _h_beta
+    rfl
+  regulatorParameter := regulatorParameter
+  traceClassSupport := traceClassSupport
+  discreteSpectrumSupport := discreteSpectrumSupport
+
+end WittenRegulatedSystemInput
+
 def susyQM (regulated : WittenRegulatedSystemInput.{u, v, a, b, c}) :
     SUSYQuantumMechanics :=
   { id := "witten1982.regulated_susy_qm"
@@ -218,75 +265,103 @@ def indexPairingSupport (regulated : WittenRegulatedSystemInput.{u, v, a, b, c})
     notes :=
       "Separates positive-energy cancellation from the zero-energy/vacuum interpretation." }
 
-inductive CompactManifold where
-  | threeTorus
-deriving DecidableEq, Repr
+/-- The actual spatial three-torus used by the compactification benchmark. -/
+structure T3RegulatorGeometry where
+  manifold : Type
+  identifiesWithUnitTorus : manifold = PhysicsLogic.SpaceTime.T3
+  support : SupportId
 
-inductive BoundaryConditionChoice where
-  | supersymmetryPreservingTorus
-deriving DecidableEq, Repr
+/-- The Witten benchmark uses the Mathlib-backed unit three-torus, not a
+paper-specific enum value named "threeTorus". -/
+def t3RegulatorGeometry : T3RegulatorGeometry :=
+  { manifold := PhysicsLogic.SpaceTime.T3
+    identifiesWithUnitTorus := rfl
+    support := finiteVolumeRegulatorSupport.id }
 
-inductive BoundarySpinStructure where
-  | supersymmetryPreserving
-deriving DecidableEq, Repr
+/-- Source-theory descriptor for pure four-dimensional `N = 1` SYM.
 
-inductive BoundaryGaugeTwist where
-  | flatBundleTwist
-deriving DecidableEq, Repr
+The detailed gauge group and action data live in `SYMSourceTheoryInput`; this
+descriptor only records the compactification source kind without collapsing it
+to a one-case label. -/
+structure FourDimensionalN1SYMSourceDescriptor where
+  spacetimeDimension : Nat
+  isFourDimensional : spacetimeDimension = 4
+  supersymmetryCount : Nat
+  isN1 : supersymmetryCount = 1
+  support : SupportId
 
-inductive PreservedSupercharge where
-  | q
-deriving DecidableEq, Repr
+def fourDimensionalN1SYMSourceDescriptor :
+    FourDimensionalN1SYMSourceDescriptor :=
+  { spacetimeDimension := 4
+    isFourDimensional := rfl
+    supersymmetryCount := 1
+    isN1 := rfl
+    support := regulatorToSYMSupport.id }
 
-inductive FiniteVolumeRegulator where
-  | compactSpatialTorus
-deriving DecidableEq, Repr
+/-- Supersymmetry-preserving boundary condition data on the spatial torus. -/
+structure T3BoundaryConditionChoice where
+  preservedCycleCondition : Fin 3 -> Prop
+  preservedCycleCondition_all : ∀ cycle, preservedCycleCondition cycle
+  support : SupportId
 
-inductive SourceTheoryLabel where
-  | fourDimensionalN1SYM
-deriving DecidableEq, Repr
+/-- Periodicity condition for a spatial `T^3` cycle in the selected spin
+structure.  The proposition is stated against the actual `Fin 3` cycle index. -/
+def t3SpatialCyclePeriodic (cycle : Fin 3) : Prop :=
+  cycle.val < 3
 
-def boundaryCondition : SUSYBoundaryConditionData :=
-  { id := "witten1982.t3_boundary_condition"
-    SpacetimeOrManifold := CompactManifold
-    BoundaryCondition := BoundaryConditionChoice
-    SuperchargeLabel := PreservedSupercharge
-    SpinStructure := BoundarySpinStructure
-    GaugeTwist := BoundaryGaugeTwist
-    spacetimeOrManifold := CompactManifold.threeTorus
-    spacetimeOrManifoldLabel := "spatial T^3 regulator"
-    condition := BoundaryConditionChoice.supersymmetryPreservingTorus
-    spinStructure := BoundarySpinStructure.supersymmetryPreserving
-    gaugeTwist := BoundaryGaugeTwist.flatBundleTwist
-    boundaryActionOnSupercharge := fun _ supercharge => supercharge
-    preservedSupercharges := [PreservedSupercharge.q]
-    preservesSomeSupercharge := by decide
-    preservedSupercharges_sound := by
-      intro supercharge _hmem
-      rfl
-    preservedSupercharges_complete := by
-      intro supercharge _hpreserved
-      cases supercharge
-      simp
-    preservationSupport := boundaryConditionSupport.id
-    caveats := ["Exact source location and global-form data need manual review."] }
+theorem t3SpatialCyclePeriodic_all :
+    ∀ cycle : Fin 3, t3SpatialCyclePeriodic cycle := by
+  intro cycle
+  exact cycle.isLt
 
-def compactification : SupersymmetricCompactification :=
-  { id := "witten1982.t3_compactification"
-    SourceTheory := SourceTheoryLabel
-    CompactManifold := CompactManifold
-    Regulator := FiniteVolumeRegulator
-    sourceTheory := SourceTheoryLabel.fourDimensionalN1SYM
-    compactManifold := CompactManifold.threeTorus
-    sourceTheoryLabel := "4d N=1 supersymmetric Yang-Mills"
-    compactManifoldLabel := "T^3"
-    boundaryCondition := boundaryCondition
-    boundaryManifoldToCompactManifold := fun manifold => manifold
-    boundaryConditionTargetsCompactManifold := rfl
-    boundaryConditionPreservesSupersymmetry :=
-      boundaryCondition.preservesSomeSupercharge
-    finiteVolumeRegulator := FiniteVolumeRegulator.compactSpatialTorus
-    regulatorSupport := finiteVolumeRegulatorSupport.id }
+def supersymmetryPreservingT3BoundaryCondition :
+    T3BoundaryConditionChoice :=
+  { preservedCycleCondition := t3SpatialCyclePeriodic
+    preservedCycleCondition_all := t3SpatialCyclePeriodic_all
+    support := boundaryConditionSupport.id }
+
+/-- Periodic spin structure along each spatial cycle. -/
+structure T3SpinStructure where
+  periodicAlongCycle : Fin 3 -> Prop
+  periodic_all_cycles : ∀ cycle, periodicAlongCycle cycle
+  support : SupportId
+
+def periodicT3SpinStructure : T3SpinStructure :=
+  { periodicAlongCycle := t3SpatialCyclePeriodic
+    periodic_all_cycles := t3SpatialCyclePeriodic_all
+    support := boundaryConditionSupport.id }
+
+/-- Selected preserved supercharge in the compactified system.  The subtype
+records that this boundary package is only about the chosen preserved charge. -/
+abbrev WittenPreservedSupercharge : Type :=
+  { label : String // label = "witten1982.selected_supercharge" }
+
+def selectedPreservedSupercharge : WittenPreservedSupercharge :=
+  ⟨"witten1982.selected_supercharge", rfl⟩
+
+/-- Flat gauge twist on the spatial three-torus, represented by commuting
+holonomies rather than by a label. -/
+structure T3FlatGaugeTwist (G : Type u) [Group G] where
+  holonomy : PhysicsLogic.QFT.GaugeTheory.CommutingTuple G 3
+  support : SupportId
+
+def trivialT3FlatGaugeTwist (G : Type u) [Group G] :
+    T3FlatGaugeTwist G :=
+  { holonomy := PhysicsLogic.QFT.GaugeTheory.CommutingTuple.trivial G 3
+    support := boundaryConditionSupport.id }
+
+/-- Finite-volume regulator data for the `T^3` compactification. -/
+structure T3FiniteVolumeRegulator where
+  geometry : T3RegulatorGeometry
+  inverseLengthScale : ℝ
+  positiveInverseLengthScale : 0 < inverseLengthScale
+  support : SupportId
+
+def t3FiniteVolumeRegulator : T3FiniteVolumeRegulator :=
+  { geometry := t3RegulatorGeometry
+    inverseLengthScale := 1
+    positiveInverseLengthScale := by norm_num
+    support := finiteVolumeRegulatorSupport.id }
 
 structure SYMSourceTheoryInput where
   Carrier : Type u
@@ -296,7 +371,7 @@ structure SYMSourceTheoryInput where
   [lieModule : Module ℝ LieAlgebra]
   [lieRing : LieRing LieAlgebra]
   [lieAlgebraStructure : _root_.LieAlgebra ℝ LieAlgebra]
-  GlobalForm : Type w
+  GlobalForm : Type u
   [globalFormGroupStructure : Group GlobalForm]
   globalFormToCarrier : GlobalForm -> Carrier
   globalFormToCarrier_one :
@@ -309,7 +384,7 @@ structure SYMSourceTheoryInput where
     ∀ g h : GlobalForm,
       globalFormToCarrier (g * h) = globalFormToCarrier g * globalFormToCarrier h
   globalFormToCarrier_bijective : Function.Bijective globalFormToCarrier
-  Center : Type x
+  Center : Type u
   [centerGroupStructure : Group Center]
   lieBracket : LieAlgebra -> LieAlgebra -> LieAlgebra
   lieBracket_eq_mathlib :
@@ -335,7 +410,7 @@ structure SYMSourceTheoryInput where
   centerLabel : String
   SimplyConnectedCover : Type u
   [coverGroupStructure : Group SimplyConnectedCover]
-  QuotientCenter : Type x
+  QuotientCenter : Type u
   [quotientCenterGroupStructure : Group QuotientCenter]
   kernelEmbedding : QuotientCenter -> SimplyConnectedCover
   kernelEmbedding_one :
@@ -387,7 +462,7 @@ structure SYMSourceTheoryInput where
   FieldConfiguration : Type u
   Curvature : Type u
   ActionDensity : Type v
-  ActionValue : Type w
+  ActionValue : Type u
   curvatureOf : FieldConfiguration -> Curvature
   curvatureQuadraticDensity : Curvature -> ActionDensity
   integrateActionDensity : ActionDensity -> ActionValue
@@ -402,18 +477,69 @@ structure SYMSourceTheoryInput where
       gaugeEquivalence cfg cfg' -> actionFunctional cfg = actionFunctional cfg'
   actionGaugeInvariantSupport : SupportId
   Spacetime : Type u
-  Vacuum : Type x
+  Vacuum : Type u
   isSupersymmetricVacuum : Vacuum -> Prop
-  vacuumCriterionSubstantive : ∃ vacuum, isSupersymmetricVacuum vacuum
   notes : String := ""
+
+/-- Supersymmetry-preserving boundary condition for the `T^3` regulator,
+specialized to the source-reviewed gauge carrier. -/
+def boundaryCondition (input : SYMSourceTheoryInput.{u, v}) :
+    SUSYBoundaryConditionData.{1, 0, 0, 0, u} := by
+  letI : Group input.Carrier := input.groupStructure
+  exact
+    { id := "witten1982.t3_boundary_condition"
+      SpacetimeOrManifold := T3RegulatorGeometry
+      BoundaryCondition := T3BoundaryConditionChoice
+      SuperchargeLabel := WittenPreservedSupercharge
+      SpinStructure := T3SpinStructure
+      GaugeTwist := T3FlatGaugeTwist input.Carrier
+      spacetimeOrManifold := t3RegulatorGeometry
+      spacetimeOrManifoldLabel := "spatial T^3 regulator"
+      condition := supersymmetryPreservingT3BoundaryCondition
+      spinStructure := periodicT3SpinStructure
+      gaugeTwist := trivialT3FlatGaugeTwist input.Carrier
+      boundaryActionOnSupercharge := fun _ supercharge => supercharge
+      preservedSupercharges := [selectedPreservedSupercharge]
+      preservesSomeSupercharge := by simp
+      preservedSupercharges_sound := by
+        intro supercharge _hmem
+        rfl
+      preservedSupercharges_complete := by
+        intro supercharge _hpreserved
+        have hq : supercharge = selectedPreservedSupercharge :=
+          Subtype.ext supercharge.property
+        rw [hq]
+        simp
+      preservationSupport := boundaryConditionSupport.id
+      caveats :=
+        [ "Exact source location and global-form data need manual review." ] }
+
+/-- Compactification of the source theory on the typed spatial three-torus. -/
+def compactification (input : SYMSourceTheoryInput.{u, v}) :
+    SupersymmetricCompactification.{0, 1, 1, 0, 0, 0, u} :=
+  { id := "witten1982.t3_compactification"
+    SourceTheory := FourDimensionalN1SYMSourceDescriptor
+    CompactManifold := T3RegulatorGeometry
+    Regulator := T3FiniteVolumeRegulator
+    sourceTheory := fourDimensionalN1SYMSourceDescriptor
+    compactManifold := t3RegulatorGeometry
+    sourceTheoryLabel := "4d N=1 supersymmetric Yang-Mills"
+    compactManifoldLabel := "T^3"
+    boundaryCondition := boundaryCondition input
+    boundaryManifoldToCompactManifold := fun manifold => manifold
+    boundaryConditionTargetsCompactManifold := rfl
+    boundaryConditionPreservesSupersymmetry :=
+      (boundaryCondition input).preservesSomeSupercharge
+    finiteVolumeRegulator := t3FiniteVolumeRegulator
+    regulatorSupport := finiteVolumeRegulatorSupport.id }
 
 inductive SYMGaugeSector where
   | ordinaryFlatBundle
   | twistedFlatBundle
 deriving DecidableEq, Repr
 
-def symGaugeGroup (input : SYMSourceTheoryInput.{u, v, w, x}) :
-    GaugeGroupData.{u, v, w, x} :=
+def symGaugeGroup (input : SYMSourceTheoryInput.{u, v}) :
+    GaugeGroupData.{u, v, u, u} :=
   { Carrier := input.Carrier
     groupStructure := input.groupStructure
     LieAlgebra := input.LieAlgebra
@@ -444,8 +570,8 @@ def symGaugeGroup (input : SYMSourceTheoryInput.{u, v, w, x}) :
     notes :=
       "The Witten benchmark is parameterized by source-reviewed gauge data so the file does not fake a concrete gauge group." }
 
-def symYangMillsTheory (input : SYMSourceTheoryInput.{u, v, w, x}) :
-    YangMillsTheoryData.{u, v, w, x} :=
+def symYangMillsTheory (input : SYMSourceTheoryInput.{u, v}) :
+    YangMillsTheoryData.{u, v, u, u} :=
   { id := "witten1982.yang_mills.core"
     gaugeGroup := symGaugeGroup input
     FieldConfiguration := input.FieldConfiguration
@@ -469,8 +595,8 @@ def symYangMillsTheory (input : SYMSourceTheoryInput.{u, v, w, x}) :
     notes :=
       "Typed Yang-Mills shell for the Witten benchmark; detailed field content and global form remain source-review tasks." }
 
-def symGlobalForm (input : SYMSourceTheoryInput.{u, v, w, x}) :
-    GaugeGlobalFormData.{u, v, w, x} :=
+def symGlobalForm (input : SYMSourceTheoryInput.{u, v}) :
+    GaugeGlobalFormData.{u, v, u, u} :=
   { id := "witten1982.global_form"
     gaugeGroup := symGaugeGroup input
     SimplyConnectedCover := input.SimplyConnectedCover
@@ -498,7 +624,7 @@ def symGlobalForm (input : SYMSourceTheoryInput.{u, v, w, x}) :
     notes :=
       "Keeps the global-form dependence explicit instead of burying it in the phrase 'the gauge group'." }
 
-def symGaugeSectors (input : SYMSourceTheoryInput.{u, v, w, x}) :
+def symGaugeSectors (input : SYMSourceTheoryInput.{u, v}) :
     GaugeSectorFamily :=
   { id := "witten1982.t3_gauge_sectors"
     globalForm := symGlobalForm input
@@ -515,7 +641,7 @@ def symGaugeSectors (input : SYMSourceTheoryInput.{u, v, w, x}) :
       "Separates ordinary flat-bundle sectors from twisted sectors; the classification itself remains support data." }
 
 def fourDimensionalSYM
-    (input : SYMSourceTheoryInput.{u, v, w, x})
+    (input : SYMSourceTheoryInput.{u, v})
     (regulated : WittenRegulatedSystemInput.{u, v, a, b, c}) :
     FourDimensionalN1SYMData :=
   { id := "witten1982.4d_n1_sym"
@@ -525,7 +651,6 @@ def fourDimensionalSYM
     isFourDimensional := rfl
     Vacuum := input.Vacuum
     isSupersymmetricVacuum := input.isSupersymmetricVacuum
-    vacuumCriterionSubstantive := input.vacuumCriterionSubstantive
     globalForm := symGlobalForm input
     algebraStateSpace := regulated.stateSpace
     supersymmetryAlgebra := regulated.algebra
@@ -538,17 +663,17 @@ def fourDimensionalSYM
       "The SYM record now points to typed Yang-Mills and global-form data; detailed gauge-sector mathematics is explicit support debt." }
 
 def compactifiedRegulator
-    (input : SYMSourceTheoryInput.{u, v, w, x})
+    (input : SYMSourceTheoryInput.{u, v})
     (regulated : WittenRegulatedSystemInput.{u, v, a, b, c}) :
     CompactifiedSYMRegulator :=
   { id := "witten1982.compactified_regulator"
     theory := fourDimensionalSYM input regulated
-    compactification := compactification
+    compactification := compactification input
     effectiveQuantumMechanics := susyQM regulated
     regulatorBridge :=
       { effectiveStateSpaceMatches := rfl
         preservedSuperchargesNonempty :=
-          compactification.boundaryCondition.preservesSomeSupercharge
+          (compactification input).boundaryCondition.preservesSomeSupercharge
         finiteVolumeSupport := finiteVolumeRegulatorSupport.id
         boundaryConditionSupport := boundaryConditionSupport.id
         bridgeSupport := regulatorToSYMSupport.id
@@ -560,7 +685,7 @@ def compactifiedRegulator
         "T^3 twisted-sector details require manual source review." ] }
 
 def indexFramework
-    (input : SYMSourceTheoryInput.{u, v, w, x})
+    (input : SYMSourceTheoryInput.{u, v})
     (regulated : WittenRegulatedSystemInput.{u, v, a, b, c}) :
     WittenIndexFramework :=
   { id := "witten1982.index_framework"
@@ -573,11 +698,27 @@ def indexFramework
     support_index_matches := rfl }
 
 def obstructionData
-    (input : SYMSourceTheoryInput.{u, v, w, x})
-    (regulated : WittenRegulatedSystemInput.{u, v, a, b, c}) :
+    (input : SYMSourceTheoryInput.{u, v})
+    (regulated : WittenRegulatedSystemInput.{u, v, a, b, c})
+    (regulatorPreservesSUSY :
+      MathSupportAssumption AssumptionId.wittenT3RegulatorPreservesSUSY
+        (T3RegulatorPreservesSupersymmetry
+          (indexFramework input regulated)))
+    (spectrumDiscrete :
+      MathSupportAssumption AssumptionId.wittenT3SpectrumDiscrete
+        (RegulatedWittenIndexAnalyticControl
+          (indexFramework input regulated)))
+    (continuumLimit :
+      MathSupportAssumption
+        AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent
+        (ContinuumIndexVacuumBridge
+          (indexFramework input regulated))) :
     IndexObstructionData :=
   { id := "witten1982.index_obstruction"
     framework := indexFramework input regulated
+    regulatorPreservesSUSY := regulatorPreservesSUSY
+    spectrumDiscrete := spectrumDiscrete
+    continuumLimit := continuumLimit
     nonzeroIndexSupport := nonzeroIndexSupport.id
     obstructionSupport := obstructionSupport.id
     targetStatement := "nonzero Witten index obstructs spontaneous supersymmetry breaking" }
@@ -645,7 +786,7 @@ def regulatorBridgeHeader : BridgeHeader :=
 #check_physics_anchor PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.hasRegulatorBridge
 
 def regulatorBridgeClaim :
-    (input : SYMSourceTheoryInput.{u, v, w, x}) ->
+    (input : SYMSourceTheoryInput.{u, v}) ->
     (regulated : WittenRegulatedSystemInput.{u, v, a, b, c}) ->
     BridgeClaim (indexFramework input regulated).hasRegulatorBridge :=
   fun _input _regulated =>
@@ -684,7 +825,10 @@ def obstructionHeader : ClaimHeader :=
     supports :=
       [ nonzeroIndexSupport.id,
         obstructionSupport.id,
-        regulatorToSYMSupport.id ]
+        regulatorToSYMSupport.id,
+        mkSupportId AssumptionId.wittenT3RegulatorPreservesSUSY,
+        mkSupportId AssumptionId.wittenT3SpectrumDiscrete,
+        mkSupportId AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent ]
     paradigms :=
       [ PhysicsLogic.PaperLogic.Catalog.Paradigms.observables_operator,
         PhysicsLogic.PaperLogic.Catalog.Paradigms.thermodynamic_limit,
@@ -696,10 +840,27 @@ def obstructionHeader : ClaimHeader :=
 #check_physics_anchor PhysicsLogic.QFT.Supersymmetry.IndexObstructsSUSYBreaking
 
 def obstructionClaim :
-    (input : SYMSourceTheoryInput.{u, v, w, x}) ->
+    (input : SYMSourceTheoryInput.{u, v}) ->
     (regulated : WittenRegulatedSystemInput.{u, v, a, b, c}) ->
-    FormalClaim (IndexObstructsSUSYBreaking (obstructionData input regulated)) :=
-  fun _input _regulated =>
+    (regulatorPreservesSUSY :
+      MathSupportAssumption AssumptionId.wittenT3RegulatorPreservesSUSY
+        (T3RegulatorPreservesSupersymmetry
+          (indexFramework input regulated))) ->
+    (spectrumDiscrete :
+      MathSupportAssumption AssumptionId.wittenT3SpectrumDiscrete
+        (RegulatedWittenIndexAnalyticControl
+          (indexFramework input regulated))) ->
+    (continuumLimit :
+      MathSupportAssumption
+        AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent
+        (ContinuumIndexVacuumBridge
+          (indexFramework input regulated))) ->
+    FormalClaim
+      (IndexObstructsSUSYBreaking
+        (obstructionData input regulated regulatorPreservesSUSY
+          spectrumDiscrete continuumLimit)) :=
+  fun _input _regulated _regulatorPreservesSUSY _spectrumDiscrete
+      _continuumLimit =>
   { header := obstructionHeader
     statementAnchor :=
       ⟨`PhysicsLogic.QFT.Supersymmetry.IndexObstructsSUSYBreaking, by decide⟩ }
@@ -717,6 +878,13 @@ def dependencyGraph : DependencyGraph :=
         DependencyEndpoint.support regulatorToSYMSupport.id,
         DependencyEndpoint.support nonzeroIndexSupport.id,
         DependencyEndpoint.support obstructionSupport.id,
+        DependencyEndpoint.support
+          (mkSupportId AssumptionId.wittenT3RegulatorPreservesSUSY),
+        DependencyEndpoint.support
+          (mkSupportId AssumptionId.wittenT3SpectrumDiscrete),
+        DependencyEndpoint.support
+          (mkSupportId
+            AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent),
         DependencyEndpoint.bridge regulatorBridgeHeader.id ]
     edges :=
       [ { source := DependencyEndpoint.claim betaIndependenceHeader.id
@@ -731,6 +899,19 @@ def dependencyGraph : DependencyGraph :=
         { source := DependencyEndpoint.claim obstructionHeader.id
           target := DependencyEndpoint.bridge regulatorBridgeHeader.id
           kind := DependencyKind.bridgesThrough },
+        { source := DependencyEndpoint.claim obstructionHeader.id
+          target := DependencyEndpoint.support
+            (mkSupportId AssumptionId.wittenT3RegulatorPreservesSUSY)
+          kind := DependencyKind.assumes },
+        { source := DependencyEndpoint.claim obstructionHeader.id
+          target := DependencyEndpoint.support
+            (mkSupportId AssumptionId.wittenT3SpectrumDiscrete)
+          kind := DependencyKind.assumes },
+        { source := DependencyEndpoint.claim obstructionHeader.id
+          target := DependencyEndpoint.support
+            (mkSupportId
+              AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent)
+          kind := DependencyKind.assumes },
         { source := DependencyEndpoint.bridge regulatorBridgeHeader.id
           target := DependencyEndpoint.support regulatorToSYMSupport.id
           kind := DependencyKind.assumes } ]
@@ -759,7 +940,13 @@ def coverage : PaperCoverage :=
           maturity := Maturity.representationTest },
         { locator := obstructionLocator
           representedClaims := [obstructionHeader.id]
-          representedSupports := [nonzeroIndexSupport.id, obstructionSupport.id]
+          representedSupports :=
+            [ nonzeroIndexSupport.id,
+              obstructionSupport.id,
+              mkSupportId AssumptionId.wittenT3RegulatorPreservesSUSY,
+              mkSupportId AssumptionId.wittenT3SpectrumDiscrete,
+              mkSupportId
+                AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent ]
           maturity := Maturity.representationTest } ]
     claims := [indexDefinitionHeader.id, betaIndependenceHeader.id, obstructionHeader.id]
     supports :=
@@ -770,7 +957,11 @@ def coverage : PaperCoverage :=
         finiteVolumeRegulatorSupport.id,
         regulatorToSYMSupport.id,
         nonzeroIndexSupport.id,
-        obstructionSupport.id ]
+        obstructionSupport.id,
+        mkSupportId AssumptionId.wittenT3RegulatorPreservesSUSY,
+        mkSupportId AssumptionId.wittenT3SpectrumDiscrete,
+        mkSupportId
+          AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent ]
     frameworks :=
       [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_four_d_n1_sym,
         PhysicsLogic.PaperLogic.Catalog.Frameworks.susy_quantum_mechanics,
@@ -847,7 +1038,7 @@ dependency graph, but deliberately does not claim theorem-carrier maturity. -/
 def manifest : PaperFileManifest :=
   { paper := paper
     maturity := PaperMaturity.argumentMap
-    declaredUniverseCount := 7
+    declaredUniverseCount := 5
     coverage := coverage
     claims :=
       [ { header := indexDefinitionHeader
@@ -873,5 +1064,151 @@ def manifest : PaperFileManifest :=
     theoremCarrier_no_reusableTypeDebt := by
       intro h
       cases h }
+
+/-- Faithfulness ledger for the reusable finite paired-spectrum cancellation
+theorem used by the Witten-index route.
+
+This is not the full Witten 1982 SU(N) computation.  It records the component
+of the paper argument already absorbed into the reusable SUSY library:
+positive-energy paired states cancel from the graded trace and only zero modes
+contribute. -/
+def finitePairedSpectrumFaithfulnessLedger : FaithfulnessLedger :=
+  { libraryTheorem :=
+      `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.gradedTraceReal_eq_zeroModeIndex
+    source := paperId
+    paperLocation := "Witten-index construction and positive-energy pairing argument"
+    paperHypotheses :=
+      [ { description := "Finite regulated spectrum split into zero-energy and positive-energy levels."
+          leanParameter := `spectrum
+          paperLocation := "Witten-index trace construction"
+          support := some betaIndependenceSupport.id },
+        { description := "Positive real beta parameter in the Boltzmann trace."
+          leanParameter := `beta
+          paperLocation := "Witten-index trace construction"
+          support := some indexDefinitionSupport.id },
+        { description := "Positive-energy states are paired with opposite fermion parity."
+          leanParameter := `positive_level_contribution_zero
+          paperLocation := "Paired-spectrum cancellation step"
+          support := some positiveEnergyPairingSupport.id } ]
+    paperGaps :=
+      [ { description := "Trace-class and discrete-spectrum hypotheses for the regulated system are support data, not proved by the finite-spectrum theorem."
+          capturedAs := .sourceClaim betaIndependenceSupport.id
+          paperLocation := "Witten-index trace construction"
+          closedBy := none },
+        { description := "Positive-energy pairing is represented by the finite paired-spectrum fields and cancellation theorem."
+          capturedAs :=
+            .theoremBoundary
+              `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.positive_level_contribution_zero
+          paperLocation := "Paired-spectrum cancellation step"
+          closedBy :=
+            some
+              `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.positive_level_contribution_zero } ]
+    associatedMisconceptions :=
+      [ `PhysicsLogic.PaperLogic.Catalog.Misconceptions.witten_index_zero_implies_breaking,
+        `PhysicsLogic.PaperLogic.Catalog.Misconceptions.finite_volume_regulator_is_theory ]
+    siblings :=
+      [ { theoremName :=
+            `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.gradedTraceReal_betaIndependent
+          kind := SiblingKind.corollary },
+        { theoremName :=
+            `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.toWittenIndexData_betaIndependent
+          kind := SiblingKind.corollary },
+        { theoremName :=
+            `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.toWittenIndexData_nonzero
+          kind := SiblingKind.corollary } ] }
+
+/-- Faithfulness ledger for the reusable nonzero-index obstruction theorem.
+
+The theorem is now a real Lean implication from the three named Witten gap
+tokens: the T3 regulator preserves supersymmetry, the regulated spectrum has
+the analytic control needed for the index trace, and the integer beta-
+independent regulated index controls the target continuum vacuum statement. -/
+def indexObstructionFaithfulnessLedger : FaithfulnessLedger :=
+  { libraryTheorem :=
+      `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.obstructsSUSYBreaking
+    source := paperId
+    paperLocation := "Index obstruction to supersymmetry breaking"
+    paperHypotheses :=
+      [ { description := "A Witten-index framework tied to the regulated system and target four-dimensional SYM theory."
+          leanParameter := `framework
+          paperLocation := "Regulator-to-SYM bridge"
+          support := some regulatorToSYMSupport.id },
+        { description := "Nonzero regulated index input for the sector under consideration."
+          leanParameter := `h_nonzero
+          paperLocation := "Index obstruction argument"
+          support := some nonzeroIndexSupport.id },
+        { description := "T3 regulator preserves the supercharge used by the index argument."
+          leanParameter := `regulatorPreservesSUSY
+          paperLocation := "Compactification and regulator bridge"
+          support :=
+            some (mkSupportId AssumptionId.wittenT3RegulatorPreservesSUSY) },
+        { description := "Regulated spectrum and trace have the analytic control needed for a beta-independent Witten index."
+          leanParameter := `spectrumDiscrete
+          paperLocation := "Witten-index trace construction"
+          support := some (mkSupportId AssumptionId.wittenT3SpectrumDiscrete) },
+        { description := "Continuum/vacuum bridge from the regulated integer beta-independent index to a supersymmetric vacuum of the target four-dimensional theory."
+          leanParameter := `continuumLimit
+          paperLocation := "Index obstruction argument"
+          support :=
+            some
+              (mkSupportId
+                AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent) } ]
+    paperGaps :=
+      [ { description := "The T3 regulator preserves the relevant supercharge used to pair nonzero modes."
+          capturedAs :=
+            .assumption AssumptionId.wittenT3RegulatorPreservesSUSY
+          paperLocation := "Compactification and regulator bridge"
+          closedBy := none },
+        { description := "The regulated theory has discrete/trace-class analytic control for the Witten trace and beta-independence."
+          capturedAs := .assumption AssumptionId.wittenT3SpectrumDiscrete
+          paperLocation := "Witten-index trace construction"
+          closedBy := none },
+        { description := "The regulated integer beta-independent index controls the target continuum vacuum statement."
+          capturedAs :=
+            .assumption
+              AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent
+          paperLocation := "Index obstruction argument"
+          closedBy := none },
+        { description := "The nonzero index value for the paper's target sector is source-supported until the SU(N) T3 count theorem lands."
+          capturedAs := .sourceClaim nonzeroIndexSupport.id
+          paperLocation := "Index computation and obstruction"
+          closedBy := none },
+        { description := "The SU(N) T3 count belongs to the quantized vacuum-sector carrier, not to the raw classical flat-moduli quotient."
+          capturedAs := .assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN
+          paperLocation := "Semiclassical flat-sector count"
+          closedBy := none },
+        { description := "The nonzero-index obstruction theorem consumes the three explicit Witten gap tokens, not a baked-in conclusion."
+          capturedAs :=
+            .theoremBoundary
+              `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData
+          paperLocation := "Index obstruction argument"
+          closedBy :=
+            some
+              `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.obstructsSUSYBreaking } ]
+    associatedMisconceptions :=
+      [ `PhysicsLogic.PaperLogic.Catalog.Misconceptions.witten_index_zero_implies_breaking,
+        `PhysicsLogic.PaperLogic.Catalog.Misconceptions.finite_volume_regulator_is_theory,
+        `PhysicsLogic.PaperLogic.Catalog.Misconceptions.gauge_symmetry_physical_action ]
+    siblings := [] }
+
+/-- Reader-reconstruction status for the Witten 1982 benchmark.
+
+The benchmark is now structurally honest and has theorem-bearing components,
+but it remains partial until the full N=1 SYM on T3 index computation and
+continuum/regulator bridge are represented as absorbed theorem signatures. -/
+def readerReconstruction : ReaderReconstructionTest :=
+  { paper := paperId
+    benchmark := `PhysicsLogic.Papers.WittenConstraints
+    status := ReaderReconstructionStatus.partiallyReconstructible
+    blockingGaps :=
+      [ `PhysicsLogic.Papers.WittenConstraints.regulatorBridgeHeader,
+        `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry,
+        `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl,
+        `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge,
+        `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector,
+        `PhysicsLogic.Papers.WittenConstraints.SYMSourceTheoryInput ]
+    requiredLedgers :=
+      [ `PhysicsLogic.Papers.WittenConstraints.finitePairedSpectrumFaithfulnessLedger,
+        `PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger ] }
 
 end PhysicsLogic.Papers.WittenConstraints

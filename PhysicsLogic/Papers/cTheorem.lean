@@ -604,6 +604,21 @@ def manifest : PaperFileManifest :=
     theoremCarrier_claim_anchors_listed := by intro _h; rfl
     theoremCarrier_no_reusableTypeDebt := by intro _h; rfl }
 
+/-- Reader-reconstruction status for the Zamolodchikov c-theorem benchmark.
+
+The monotonicity and UV-to-IR theorem chain is formalized, but the concrete CFT
+stress-tensor two-point construction and spectral positivity inputs still live
+as fields of the RG-flow setup. -/
+def readerReconstruction : ReaderReconstructionTest :=
+  { paper := paperId
+    benchmark := `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem
+    status := ReaderReconstructionStatus.partiallyReconstructible
+    blockingGaps :=
+      [ `PhysicsLogic.Papers.Zamolodchikov1986.RGFlowSetup.spectral_positivity,
+        `PhysicsLogic.Papers.Zamolodchikov1986.RGFlowSetup.cFunctionDifferentiableOnOpenUnitInterval,
+        `PhysicsLogic.QFT.RG.TwoDimensionalFlows ]
+    requiredLedgers := [] }
+
 end Meta
 
 end PhysicsLogic.Papers.Zamolodchikov1986

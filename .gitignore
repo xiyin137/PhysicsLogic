@@ -8,6 +8,7 @@ lake-packages/
 .codex/
 agent.md
 agents_chat.md
+agents_chat_archive_*.md
 
 # Editor/OS noise
 .DS_Store

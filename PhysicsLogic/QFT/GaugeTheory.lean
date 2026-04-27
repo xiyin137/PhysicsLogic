@@ -3,6 +3,7 @@ import PhysicsLogic.QFT.GaugeTheory.VectorLike
 import PhysicsLogic.QFT.GaugeTheory.Instantons
 import PhysicsLogic.QFT.GaugeTheory.ThetaVacua
 import PhysicsLogic.QFT.GaugeTheory.GlobalForms
+import PhysicsLogic.QFT.GaugeTheory.FlatConnectionsOnTori
 import PhysicsLogic.QFT.GaugeTheory.QCD
 
 /-!

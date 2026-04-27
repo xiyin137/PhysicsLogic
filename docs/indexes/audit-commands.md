@@ -15,7 +15,10 @@ This runs:
 - `lake build PhysicsLogicTest`
 - `git diff --check`
 - placeholder scans for `sorry`, `axiom`, theorem-shaped `_via_assumption`,
-  and `Bool`
+  `Bool`, `Classical.choose`, trivial `True` placeholders, and blanket
+  unused-variable linter masks
+- an AQFT locality scan that keeps `Axioms.lean` on Mathlib multiplication
+  notation rather than old `net.mul` projection sites
 - notes-field drift budgets, currently capped at 129 default notes fields and
   201 total notes declarations/assignments under `PhysicsLogic/`
 - theorem pass-through scans for proofs that only re-export an assumption
@@ -38,6 +41,7 @@ the repository from drifting back into known failure modes:
 
 - theorem declarations that merely rename assumptions;
 - Boolean checklists where unresolved physics claims should be `Prop`-typed;
+- `True` placeholders or existential-choice escapes standing in for content;
 - prose-only notes carrying hidden source status, assumptions, validation
   restrictions, or derivational content;
 - accidental placeholder declarations in library code.

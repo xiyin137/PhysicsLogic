@@ -1,4 +1,4 @@
-import PhysicsLogic.Assumptions
+import PhysicsLogic.StringTheory.SourceClaims
 import Mathlib.Data.Real.Basic
 
 namespace PhysicsLogic.StringTheory
@@ -59,38 +59,38 @@ def BackgroundBetaSystemConsistency {Target : Type*}
 /-- Assumption-discharge definition for vanishing of beta functions at a Weyl-invariant background. -/
 def string_background_weyl_beta_vanishing_via_assumption {Target : Type*}
     (β : SigmaModelBetaData Target)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringBackgroundWeylBetaVanishing
       (WeylInvariantBackground β)) :
     WeylInvariantBackground β :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Assumption-discharge definition for implication from vanishing worldsheet betas to spacetime effective equations. -/
 def string_background_beta_to_spacetime_eom_via_assumption {Target : Type*}
     (β : SigmaModelBetaData Target)
     (eom : SpacetimeEffectiveEOMData Target)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringBackgroundBetaToSpacetimeEom
-    (WeylToSpacetimeEOM β eom)) :
+      (WeylToSpacetimeEOM β eom)) :
     WeylToSpacetimeEOM β eom :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Section-03 canonical theorem wrapper for background beta-system consistency. -/
 def background_beta_system_consistency_via_assumption {Target : Type*}
     (system : BackgroundBetaSystem Target)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringBackgroundBetaToSpacetimeEom
       (BackgroundBetaSystemConsistency system)) :
     BackgroundBetaSystemConsistency system :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Assumption-discharge definition for c=1 relation for the physical asymptotic scalar mode. -/
 def c_one_tachyon_massless_via_assumption
     (k0 k1 : ℝ)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringBackgroundCOneTachyonMassless
       (COneTachyonMassless k0 k1)) :
     COneTachyonMassless k0 k1 :=
-  h_phys.proof
+  h_source.discharge
 
 end PhysicsLogic.StringTheory

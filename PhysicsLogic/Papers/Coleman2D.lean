@@ -288,6 +288,21 @@ def manifest : PaperFileManifest :=
     theoremCarrier_claim_anchors_listed := by intro _h; rfl
     theoremCarrier_no_reusableTypeDebt := by intro _h; rfl }
 
+/-- Reader-reconstruction status for the Coleman 2D benchmark.
+
+The no-Goldstone implication is theorem-bearing, but the source analytic input
+is still bundled into `Coleman2DSetup` rather than reconstructed from a
+concrete free-boson or OS/Wightman instance. -/
+def readerReconstruction : ReaderReconstructionTest :=
+  { paper := paperId
+    benchmark := `PhysicsLogic.Papers.Coleman2D.coleman_no_goldstone_2d
+    status := ReaderReconstructionStatus.partiallyReconstructible
+    blockingGaps :=
+      [ `PhysicsLogic.Papers.Coleman2D.Coleman2DSetup.massless_field_fluctuation,
+        `PhysicsLogic.Papers.Coleman2D.Coleman2DSetup.goldstone_implies_lro,
+        `PhysicsLogic.Examples.Free2DBosonCFT ]
+    requiredLedgers := [] }
+
 end Meta
 
 end PhysicsLogic.Papers.Coleman2D

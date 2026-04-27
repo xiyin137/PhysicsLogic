@@ -26,7 +26,6 @@ structure FourDimensionalN1SYMData where
   isFourDimensional : spacetimeDimension = 4
   Vacuum : Type x
   isSupersymmetricVacuum : Vacuum -> Prop
-  vacuumCriterionSubstantive : ∃ vacuum, isSupersymmetricVacuum vacuum
   globalForm : GaugeGlobalFormData.{u, v, w, x}
   algebraStateSpace : Z2GradedStateSpace.{u}
   supersymmetryAlgebra : SupersymmetryAlgebraData.{u, v} algebraStateSpace

@@ -1,4 +1,6 @@
+import PhysicsLogic.Examples.CanonicalInstanceAudit
 import PhysicsLogic.QFT.Supersymmetry.Index
+import PhysicsLogic.QFT.Supersymmetry.PairedSpectrum
 import Mathlib.Tactic
 
 /-!
@@ -610,6 +612,98 @@ theorem pairedSpectrumWittenIndex_nonzero :
   simp [pairedSpectrumWittenIndexData, pairedSpectrumTraceExpressionAt,
     FiniteWittenTraceExpression.indexContribution]
 
+/-- Finite paired-spectrum data behind the paired-spectrum validation model.
+
+There is one zero-energy bosonic level and one positive-energy boson/fermion
+pair.  The real trace uses the actual finite Boltzmann weight `exp(-βE)`, with
+energy `0` on the zero mode and energy `2` on the paired excited level. -/
+def pairedSpectrumFinitePairedSpectrum :
+    FinitePairedSpectrum ValidationBeta where
+  EnergyLevel := Fin 2
+  fintypeEnergy := inferInstance
+  zeroEnergy := fun level => level = 0
+  decidableZeroEnergy := inferInstance
+  betaValue := fun beta => beta.value
+  positiveBeta := fun beta => beta.value > 0
+  positiveBeta_value_pos := by
+    intro beta h
+    exact h
+  energy := fun level => if level = 0 then 0 else 2
+  energy_nonnegative := by
+    intro level
+    by_cases h : level = 0 <;> simp [h]
+  zeroEnergy_iff_energy_zero := by
+    intro level
+    by_cases h : level = 0
+    · simp [h]
+    · simp [h]
+  bosonicMultiplicity := fun level => if level = 0 then 1 else 1
+  fermionicMultiplicity := fun level => if level = 0 then 0 else 1
+  positiveEnergy_pairing := by
+    intro level h_positive
+    simp [h_positive]
+  zeroModeIndexValue := 1
+  zeroModeIndex_eq := by
+    change (1 : Int) =
+      ∑ level : Fin 2,
+        if level = 0 then
+          Int.ofNat (if level = 0 then 1 else 1) -
+            Int.ofNat (if level = 0 then 0 else 1)
+        else
+          0
+    simp
+  support := mkSupportId "examples.susy_qm.paired_spectrum.finite_paired_spectrum"
+
+theorem pairedSpectrumFinitePairedSpectrum_trace_eq_index
+    (beta : ValidationBeta) :
+    pairedSpectrumFinitePairedSpectrum.gradedTraceReal beta =
+      (pairedSpectrumFinitePairedSpectrum.zeroModeIndex : ℝ) :=
+  pairedSpectrumFinitePairedSpectrum.gradedTraceReal_eq_zeroModeIndex beta
+
+theorem pairedSpectrumFinitePairedSpectrum_betaIndependent
+    (beta₁ beta₂ : ValidationBeta) :
+    pairedSpectrumFinitePairedSpectrum.gradedTraceReal beta₁ =
+      pairedSpectrumFinitePairedSpectrum.gradedTraceReal beta₂ :=
+  pairedSpectrumFinitePairedSpectrum.gradedTraceReal_betaIndependent beta₁ beta₂
+
+/-- Witten-index data derived from the finite paired-spectrum cancellation
+library, rather than from a hand-written constant trace formula. -/
+noncomputable def pairedSpectrumDerivedWittenIndexData :
+    WittenIndexData.{0, 0, 0, 0} :=
+  pairedSpectrumFinitePairedSpectrum.toWittenIndexData
+    "examples.susy_qm.paired_spectrum_derived_witten_index"
+    pairedSpectrumSUSYQuantumMechanics
+    ⟨validationBetaOne, validationBetaOne.positive⟩
+    PUnit.unit
+    (mkSupportId "examples.susy_qm.paired_spectrum.index_definition")
+    (mkSupportId "examples.susy_qm.paired_spectrum.derived_trace")
+    (mkSupportId "examples.susy_qm.paired_spectrum.beta_independence")
+    (mkSupportId "examples.susy_qm.paired_spectrum.positive_pairing")
+
+theorem pairedSpectrumDerivedWittenIndex_defined :
+    WittenIndexDefined pairedSpectrumDerivedWittenIndexData := by
+  intro beta _h_beta
+  rfl
+
+theorem pairedSpectrumDerivedWittenIndex_betaIndependent :
+    WittenIndexBetaIndependent pairedSpectrumDerivedWittenIndexData := by
+  intro beta₁ beta₂ _h₁ _h₂
+  rfl
+
+theorem pairedSpectrumDerivedWittenTrace_real_eq_index
+    (beta : ValidationBeta) :
+    (pairedSpectrumDerivedWittenIndexData.traceExpressionAt beta).realTrace =
+      ((pairedSpectrumDerivedWittenIndexData.traceValue
+        (pairedSpectrumDerivedWittenIndexData.traceExpressionAt beta)) : ℝ) :=
+  (pairedSpectrumDerivedWittenIndexData.traceExpressionAt beta).realTrace_eq_index
+
+theorem pairedSpectrumDerivedWittenIndex_nonzero :
+    WittenIndexNonzero pairedSpectrumDerivedWittenIndexData := by
+  refine ⟨validationBetaOne, validationBetaOne.positive, ?_⟩
+  change (pairedSpectrumFinitePairedSpectrum.zeroModeIndex) ≠ 0
+  change (1 : Int) ≠ 0
+  norm_num
+
 /-- Capabilities that a SUSY-QM validation example may exercise.  This keeps
 the scope of concrete examples queryable in Lean instead of burying it in a
 free-text note. -/
@@ -639,6 +733,27 @@ structure SUSYQMExampleAudit where
     SUSYQMValidationCapability.computedWittenIndexTrace ∈ validatedCapabilities ∨
       SUSYQMValidationCapability.computedWittenIndexTrace ∈ missingCapabilities
   support : SupportId
+
+namespace SUSYQMExampleAudit
+
+/-- View a SUSY-QM scope audit through the generic canonical-instance audit
+shape used by non-SUSY examples. -/
+def toCanonicalInstanceAudit (audit : SUSYQMExampleAudit) :
+    CanonicalInstanceAudit SUSYQMValidationCapability SUSYQMValidationCapability where
+  exampleId := audit.exampleId
+  maturity := InstanceValidationMaturity.partialValidation
+  validatedCapabilities := audit.validatedCapabilities
+  missingCanonicalCapabilities := audit.missingCapabilities
+  validated_nonempty := audit.validated_nonempty
+  noncanonical_has_missing := by
+    intro _h
+    exact audit.missing_nonempty
+  canonical_has_no_missing := by
+    intro h
+    cases h
+  support := audit.support
+
+end SUSYQMExampleAudit
 
 /-- The two-mode example validates the `Z₂` grading and the typed interfaces.
 It explicitly does not validate a nonzero supercharge, a Hamiltonian computed
@@ -680,6 +795,14 @@ def pairedSpectrumSUSYQMExampleAudit : SUSYQMExampleAudit where
   nonzeroSuperchargeClassified := by left; simp
   computedIndexClassified := by left; simp
   support := mkSupportId "examples.susy_qm.paired_spectrum_scope_audit"
+
+def twoModeSUSYQMCanonicalAudit :
+    CanonicalInstanceAudit SUSYQMValidationCapability SUSYQMValidationCapability :=
+  twoModeSUSYQMExampleAudit.toCanonicalInstanceAudit
+
+def pairedSpectrumSUSYQMCanonicalAudit :
+    CanonicalInstanceAudit SUSYQMValidationCapability SUSYQMValidationCapability :=
+  pairedSpectrumSUSYQMExampleAudit.toCanonicalInstanceAudit
 
 theorem twoModeSUSYQM_validates_grading :
     SUSYQMValidationCapability.z2Grading ∈

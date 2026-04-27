@@ -10,15 +10,15 @@ namespace PhysicsLogic.QFT.Supersymmetry
 
 open PhysicsLogic.PaperLogic
 
-universe u
+universe u v w x y
 
 structure SUSYBoundaryConditionData where
   id : String
   SpacetimeOrManifold : Type u
-  BoundaryCondition : Type u
-  SuperchargeLabel : Type u
-  SpinStructure : Type u
-  GaugeTwist : Type u
+  BoundaryCondition : Type v
+  SuperchargeLabel : Type w
+  SpinStructure : Type x
+  GaugeTwist : Type y
   spacetimeOrManifold : SpacetimeOrManifold
   spacetimeOrManifoldLabel : String
   condition : BoundaryCondition

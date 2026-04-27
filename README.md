@@ -82,7 +82,9 @@ Rules:
 Top-level library entry points:
 - `PhysicsLogic/Core.lean`: strict non-Papers aggregator.
 - `PhysicsLogic/Papers.lean`: all paper formalizations.
-- `PhysicsLogic.lean`: compatibility umbrella (`Core` + `Papers.AMPS`).
+- `PhysicsLogic.lean`: unified local health target importing the philosophy,
+  math-support, core, particle-physics, examples, papers, and string-theory
+  entry points.
 
 Core physics modules:
 - `PhysicsLogic/Philosophy/` (paradigm-first architecture spine)

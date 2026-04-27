@@ -15,6 +15,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 namespace PhysicsLogic.QFT.PathIntegral
 
 open MeasureTheory
+open PhysicsLogic.PaperLogic
 
 
 /- ============= ACTION FUNCTIONAL ============= -/
@@ -66,7 +67,83 @@ noncomputable def toComplex {G : GrassmannAlgebra} {F : Type*}
     (S : GradedActionFunctional G F) : ComplexActionFunctional F where
   eval φ := projection.toComplex (S.eval φ)
 
+/-- Two-configuration Grassmann-even action witness.
+
+This is a small regression target for the fermionic-action boundary: even for a
+minimal two-configuration theory, the action of a fermionic or mixed theory is
+`Λ⁰`-valued before any projection to complex numbers. -/
+def twoPointEvenWitness (G : GrassmannAlgebra) :
+    GradedActionFunctional G (Fin 2) where
+  eval i := if i = 0 then EvenSubalgebra.zero G else EvenSubalgebra.one G
+
+theorem twoPointEvenWitness_eval_zero (G : GrassmannAlgebra) :
+    (twoPointEvenWitness G).eval 0 = EvenSubalgebra.zero G := by
+  simp [twoPointEvenWitness]
+
+theorem twoPointEvenWitness_eval_one (G : GrassmannAlgebra) :
+    (twoPointEvenWitness G).eval 1 = EvenSubalgebra.one G := by
+  simp [twoPointEvenWitness]
+
+theorem twoPointEvenWitness_nonconstant {G : GrassmannAlgebra}
+    (h_nontrivial : EvenSubalgebra.zero G ≠ EvenSubalgebra.one G) :
+    (twoPointEvenWitness G).eval 0 ≠ (twoPointEvenWitness G).eval 1 := by
+  simpa [twoPointEvenWitness_eval_zero, twoPointEvenWitness_eval_one]
+    using h_nontrivial
+
 end GradedActionFunctional
+
+/-- Two-configuration bosonic action witness with distinct action values.
+This gives the audit suite a nonconstant `ActionFunctional` target rather than
+only arbitrary variables supplied by tests. -/
+def twoPointBosonicAction : ActionFunctional (Fin 2) where
+  eval i := if i = 0 then (0 : ActionScale) else (1 : ActionScale)
+
+theorem twoPointBosonicAction_eval_zero :
+    twoPointBosonicAction.eval 0 = (0 : ActionScale) := by
+  simp [twoPointBosonicAction]
+
+theorem twoPointBosonicAction_eval_one :
+    twoPointBosonicAction.eval 1 = (1 : ActionScale) := by
+  simp [twoPointBosonicAction]
+
+theorem twoPointBosonicAction_nonconstant :
+    twoPointBosonicAction.eval 0 ≠ twoPointBosonicAction.eval 1 := by
+  intro h
+  have h_value := congrArg Units.Dimful.value h
+  simp [twoPointBosonicAction_eval_zero, twoPointBosonicAction_eval_one] at h_value
+
+/-- Audit witness for a fermionic or mixed theory's action boundary.
+
+The faithful action remains `GradedActionFunctional`, hence `Λ⁰`-valued.
+`projectedAction` is explicitly derived through the chosen body/augmentation
+projection.  Downstream consumers can demand this record when they need to show
+that a complex-valued action did not bypass the Grassmann-even layer. -/
+structure FermionicActionBoundaryAudit
+    (G : GrassmannAlgebra) (ops : BerezinianFormulaOps G)
+    (projection : BerezinianWeightProjection G ops) (F : Type*) where
+  action : GradedActionFunctional G F
+  projectedAction : ComplexActionFunctional F
+  projectedAction_eq : projectedAction = action.toComplex projection
+  support : SupportId
+
+namespace FermionicActionBoundaryAudit
+
+theorem action_values_even
+    {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
+    {projection : BerezinianWeightProjection G ops} {F : Type*}
+    (audit : FermionicActionBoundaryAudit G ops projection F) (φ : F) :
+    ∃ value : EvenSubalgebra G, audit.action.eval φ = value :=
+  ⟨audit.action.eval φ, rfl⟩
+
+theorem projected_eval_eq
+    {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
+    {projection : BerezinianWeightProjection G ops} {F : Type*}
+    (audit : FermionicActionBoundaryAudit G ops projection F) (φ : F) :
+    audit.projectedAction.eval φ = projection.toComplex (audit.action.eval φ) := by
+  rw [audit.projectedAction_eq]
+  rfl
+
+end FermionicActionBoundaryAudit
 
 /-- Grassmann-even observable insertion. Fermionic correlators are obtained by
     inserting even composites, not by silently coercing Grassmann expressions to

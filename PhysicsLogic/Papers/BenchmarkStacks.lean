@@ -644,13 +644,19 @@ def supportStatement : Prop :=
   PhysicsLogic.Papers.WittenConstraints.obstructionHeader.supports =
     [ PhysicsLogic.Papers.WittenConstraints.nonzeroIndexSupport.id,
       PhysicsLogic.Papers.WittenConstraints.obstructionSupport.id,
-      PhysicsLogic.Papers.WittenConstraints.regulatorToSYMSupport.id ]
+      PhysicsLogic.Papers.WittenConstraints.regulatorToSYMSupport.id,
+      PhysicsLogic.PaperLogic.mkSupportId
+        PhysicsLogic.AssumptionId.wittenT3RegulatorPreservesSUSY,
+      PhysicsLogic.PaperLogic.mkSupportId
+        PhysicsLogic.AssumptionId.wittenT3SpectrumDiscrete,
+      PhysicsLogic.PaperLogic.mkSupportId
+        PhysicsLogic.AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent ]
 
 theorem supportStatement_verified : supportStatement := by
   rfl
 
 def theoremStatement : Prop :=
-  ∀ data : PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+  ∀ data : PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
     data.nonzeroIndexSupport =
       PhysicsLogic.Papers.WittenConstraints.nonzeroIndexSupport.id ->
     data.obstructionSupport =

@@ -29,8 +29,9 @@ This module formalizes the logical core of the Weinberg-Witten no-go theorem
 
 ## Formalization strategy
 
-The current branch still packages the hard QFT step as an explicit no-go
-proposition, accessed through `PhysicsAssumption`.
+The current branch preserves the source-faithful assumption-form theorem, and
+also exposes a vector-rotation sibling theorem that derives the `|h| ≤ 1/2`
+bound once a typed current-rotation bridge is supplied.
 
 The stress branch is split into two pieces.
 
@@ -99,7 +100,7 @@ def currentBranchSupport : SupportHeader :=
         PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_smatrix ]
     paradigms := [PhysicsLogic.PaperLogic.Catalog.Paradigms.locality_microcausality]
     summary :=
-      "Current-branch boost/scaling input used as an explicit, traceable assumption in this formalization." }
+      "Current-branch boost/scaling input used as an explicit, traceable assumption in the source-faithful theorem; a vector-rotation bridge sibling now isolates the algebraic weight argument." }
 
 def stressRotationSupport : SupportHeader :=
   { id := mkSupportId "support.weinberg_witten.stress_rotation_argument"
@@ -135,6 +136,179 @@ objects are owned by the QFT/S-matrix library.
 -/
 
 /-! ## Current branch consequences -/
+
+/-- The rotation actions on the incoming and outgoing states produce the
+helicity phase `e^{2 i h θ}` for the off-forward current matrix element. -/
+theorem current_branch_matrix_element_helicity_phase
+    {H : Type _} [QuantumStateSpace H]
+    (setup : CurrentRotationFrameSetup H)
+    (μ : Fin 4) (θ : ℝ) :
+    setup.rotatedCurrentMatrixElement μ θ =
+      rotationPhase (2 * setup.state.helicity) θ *
+        setup.currentMatrixElement μ setup.statePrime.ket setup.state.ket := by
+  unfold CurrentRotationFrameSetup.rotatedCurrentMatrixElement Quantum.innerProduct
+  rw [setup.outgoingRotation.rotatedState_vec, setup.incomingRotation.rotatedState_vec]
+  rw [SmearedFieldOperator.apply_smul, inner_smul_left, inner_smul_right]
+  have hphase :
+      star (rotationPhase (-setup.statePrime.helicity) θ) *
+          rotationPhase setup.state.helicity θ =
+        rotationPhase (2 * setup.state.helicity) θ := by
+    rw [star_rotationPhase, neg_neg, rotationPhase_add, setup.sameHelicity]
+    congr 1
+    ring
+  calc
+    star (rotationPhase (-setup.statePrime.helicity) θ) *
+        (rotationPhase setup.state.helicity θ *
+          innerProduct setup.statePrime.ket.vec
+            (((setup.currentField μ).toSmeared setup.matrixElementFromCurrent.smearing).apply
+              setup.state.ket.vec))
+      = (star (rotationPhase (-setup.statePrime.helicity) θ) *
+          rotationPhase setup.state.helicity θ) *
+          innerProduct setup.statePrime.ket.vec
+            (((setup.currentField μ).toSmeared setup.matrixElementFromCurrent.smearing).apply
+              setup.state.ket.vec) := by
+          ring
+    _ = rotationPhase (2 * setup.state.helicity) θ *
+          innerProduct setup.statePrime.ket.vec
+            (((setup.currentField μ).toSmeared setup.matrixElementFromCurrent.smearing).apply
+              setup.state.ket.vec) := by
+          rw [hphase]
+    _ = rotationPhase (2 * setup.state.helicity) θ *
+          setup.currentMatrixElement μ setup.statePrime.ket setup.state.ket := by
+          rw [setup.matrixElementFromCurrent.matrix_element_eq μ]
+
+/-- The state-induced helicity phase extends from individual vector-current
+components to the chosen vector rotation eigenmode. -/
+theorem current_branch_rotation_mode_helicity_phase
+    {H : Type _} [QuantumStateSpace H]
+    (setup : CurrentRotationFrameSetup H) (θ : ℝ) :
+    rotatedVectorModeValue
+        setup.vectorMode.coeff
+        setup.rotatedCurrentMatrixElement θ =
+      rotationPhase (2 * setup.state.helicity) θ *
+        vectorModeValue
+          setup.vectorMode.coeff
+          setup.currentMatrixElement
+          setup.statePrime.ket
+          setup.state.ket := by
+  unfold rotatedVectorModeValue vectorModeValue
+  simp_rw [current_branch_matrix_element_helicity_phase]
+  calc
+    ∑ μ,
+        setup.vectorMode.coeff μ *
+          (rotationPhase (2 * setup.state.helicity) θ *
+            setup.currentMatrixElement μ setup.statePrime.ket setup.state.ket)
+      =
+        ∑ μ,
+          rotationPhase (2 * setup.state.helicity) θ *
+            (setup.vectorMode.coeff μ *
+              setup.currentMatrixElement μ setup.statePrime.ket setup.state.ket) := by
+          refine Finset.sum_congr rfl ?_
+          intro μ _
+          ring
+    _ =
+        rotationPhase (2 * setup.state.helicity) θ *
+          ∑ μ,
+            setup.vectorMode.coeff μ *
+              setup.currentMatrixElement μ setup.statePrime.ket setup.state.ket := by
+          rw [← Finset.mul_sum]
+
+/-- A nonzero vector-current rotation eigenmode forces `2 h` to be one of the
+allowed vector weights `-1, 0, 1`. -/
+theorem current_branch_double_helicity_weight
+    {H : Type _} [QuantumStateSpace H]
+    (setup : CurrentRotationBranchSetup H) :
+    ∃ w : VectorRotationWeight, 2 * setup.state.helicity = w.toReal := by
+  let w := setup.vectorMode.weight
+  refine ⟨w, ?_⟩
+  apply equal_weights_of_nonzero_rotation_component setup.vectorMode_nonzero
+  intro θ
+  have h_vector :
+      rotatedVectorModeValue
+          setup.vectorMode.coeff
+          setup.rotatedCurrentMatrixElement θ =
+        rotationPhase w.toReal θ *
+          vectorModeValue
+            setup.vectorMode.coeff
+            setup.currentMatrixElement
+            setup.statePrime.ket
+            setup.state.ket := by
+    simpa [CurrentRotationBranchSetup.rotatedCurrentMatrixElement] using
+      setup.vectorMode.mode_rotation θ
+  calc
+    rotationPhase (2 * setup.state.helicity) θ *
+        vectorModeValue
+          setup.vectorMode.coeff
+          setup.currentMatrixElement
+          setup.statePrime.ket
+          setup.state.ket
+      =
+        rotatedVectorModeValue
+          setup.vectorMode.coeff
+          setup.rotatedCurrentMatrixElement θ := by
+          symm
+          exact current_branch_rotation_mode_helicity_phase
+            setup.toCurrentRotationFrameSetup θ
+    _ = rotationPhase w.toReal θ *
+        vectorModeValue
+          setup.vectorMode.coeff
+          setup.currentMatrixElement
+          setup.statePrime.ket
+          setup.state.ket :=
+      h_vector
+
+/-- Derived current-branch rotation bound: a nonzero vector-current eigenmode
+forces `|h| ≤ 1/2`. -/
+theorem current_branch_rotation_helicity_bound
+    {H : Type _} [QuantumStateSpace H]
+    (setup : CurrentRotationBranchSetup H) :
+    |setup.state.helicity| ≤ (1 / 2 : ℝ) := by
+  rcases current_branch_double_helicity_weight setup with ⟨w, hw⟩
+  have h_weight_bound : |2 * setup.state.helicity| ≤ (1 : ℝ) := by
+    rw [hw]
+    exact VectorRotationWeight.abs_toReal_le_one w
+  have h_abs_mul : |2 * setup.state.helicity| = 2 * |setup.state.helicity| := by
+    rw [abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
+  rw [h_abs_mul] at h_weight_bound
+  linarith
+
+/-- Derived current-branch spin bound from a nonzero vector-current
+rotation eigenmode. -/
+theorem current_branch_rotation_spin_bound
+    {H : Type _} [QuantumStateSpace H]
+    (setup : CurrentRotationBranchSetup H) :
+    setup.state.spin ≤ (1 / 2 : ℝ) := by
+  calc
+    setup.state.spin = |setup.state.helicity| := setup.state.spin_eq_abs_helicity
+    _ ≤ (1 / 2 : ℝ) := current_branch_rotation_helicity_bound setup
+
+/-- The vector-rotation branch closes the algebraic current no-go once a
+paper-level current setup is bridged to a nonzero vector-current eigenmode
+with the same helicity. -/
+theorem current_weinberg_witten_no_go_from_rotation_bridge
+    {H : Type _} [QuantumStateSpace H]
+    (setup : CurrentBranchSetup H)
+    (bridge : CurrentRotationNoGoBridge setup) :
+    CurrentWeinbergWittenNoGo setup := by
+  intro h_high
+  have h_bound :=
+    current_branch_rotation_helicity_bound bridge.rotationBranch
+  rw [bridge.helicity_matches] at h_bound
+  exfalso
+  exact not_lt_of_ge h_bound h_high
+
+/-- Current-branch helicity bound with the vector-rotation bridge supplied as
+typed data instead of the old one-piece current no-go assumption. -/
+theorem current_branch_helicity_bound_from_rotation_bridge
+    {H : Type _} [QuantumStateSpace H]
+    (setup : CurrentBranchSetup H)
+    (h_charge : CarriesNonzeroCurrentCharge setup)
+    (bridge : CurrentRotationNoGoBridge setup) :
+    |setup.state.helicity| ≤ (1 / 2 : ℝ) := by
+  by_contra h_not_bound
+  have h_high : (1 / 2 : ℝ) < |setup.state.helicity| := lt_of_not_ge h_not_bound
+  exact h_charge
+    ((current_weinberg_witten_no_go_from_rotation_bridge setup bridge) h_high)
 
 /-- Under the current-branch no-go claim, helicity is bounded by `1/2`. -/
 theorem current_branch_helicity_bound
@@ -484,7 +658,7 @@ def dependencyGraph : DependencyGraph :=
           target := DependencyEndpoint.claim noLocalStressTensorHeader.id
           kind := DependencyKind.uses } ]
     notes :=
-      "Weinberg-Witten theorem-carrier graph: current branch uses one explicit QFT assumption; stress branch has a Lean-proved rotation step plus a typed forward-limit bridge." }
+      "Weinberg-Witten theorem-carrier graph: current branch keeps the source-faithful assumption theorem and adds a vector-rotation bridge sibling; stress branch has a Lean-proved rotation step plus a typed forward-limit bridge." }
 
 def coverage : PaperCoverage :=
   { paper := paperId
@@ -554,5 +728,129 @@ def manifest : PaperFileManifest :=
     theoremCarrier_no_reusableTypeDebt := by
       intro _
       rfl }
+
+/-- Faithfulness ledger for the current branch.
+
+The source-faithful theorem still has the one-piece current no-go assumption.
+The new vector-rotation theorem is recorded as a sibling: it closes the
+algebraic `{-1,0,1}` weight argument once a typed current-rotation bridge is
+supplied, without pretending that the full current-charge-to-off-forward
+analytic step has been derived. -/
+def currentBranchFaithfulnessLedger : FaithfulnessLedger :=
+  { libraryTheorem :=
+      `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound
+    source := paperId
+    paperLocation := "Current branch, normalized Section II locator"
+    paperHypotheses :=
+      [ { description := "Massless one-particle state and Lorentz-covariant current setup."
+          leanParameter := `setup
+          paperLocation := "Current branch setup"
+          support := some currentBranchSupport.id },
+        { description := "The state carries nonzero charge under the current."
+          leanParameter := `h_charge
+          paperLocation := "Current branch charge premise"
+          support := some currentBranchSupport.id },
+        { description := "One-piece current no-go input for the source-faithful absorbed theorem."
+          leanParameter := `h_no_go
+          paperLocation := "Current branch boost/scaling argument"
+          support := some currentBranchSupport.id } ]
+    paperGaps :=
+      [ { description := "The source-faithful theorem keeps the current branch boost/scaling no-go as an explicit assumption."
+          capturedAs := .assumption AssumptionId.wwCurrentBranchHelicityBound
+          paperLocation := "Current branch boost/scaling argument"
+          closedBy := none },
+        { description := "The vector representation weight argument is now a Lean theorem using allowed current weights {-1,0,1}."
+          capturedAs :=
+            .theoremBoundary
+              `PhysicsLogic.Paper.WeinbergWitten.current_branch_rotation_helicity_bound
+          paperLocation := "Current branch rotation argument"
+          closedBy :=
+            some
+              `PhysicsLogic.Paper.WeinbergWitten.current_branch_rotation_helicity_bound },
+        { description := "The remaining bridge from nonzero current charge and forward-limit control to a nonzero vector-current rotation eigenmode is explicit typed data."
+          capturedAs :=
+            .theoremBoundary
+              `PhysicsLogic.QFT.Smatrix.CurrentRotationNoGoBridge
+          paperLocation := "Current branch off-forward/forward bridge"
+          closedBy :=
+            some
+              `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge } ]
+    associatedMisconceptions :=
+      [ `PhysicsLogic.PaperLogic.Catalog.Misconceptions.smatrix_primary_observable_universal ]
+    siblings :=
+      [ { theoremName :=
+            `PhysicsLogic.Paper.WeinbergWitten.current_branch_rotation_helicity_bound
+          kind := SiblingKind.gapClosure
+          closesGap :=
+            some
+              (.theoremBoundary
+                `PhysicsLogic.Paper.WeinbergWitten.current_branch_rotation_helicity_bound) },
+        { theoremName :=
+            `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge
+          kind := SiblingKind.gapClosure
+          closesGap :=
+            some
+              (.assumption AssumptionId.wwCurrentBranchHelicityBound) } ] }
+
+/-- Faithfulness ledger for the theorem-bearing stress-tensor branch.
+
+This records the exact boundary between the Lean-proved algebraic rotation
+argument and the analytic/local-QFT hypotheses packaged by
+`StressForwardLimitBridge`. -/
+def stressBranchFaithfulnessLedger : FaithfulnessLedger :=
+  { libraryTheorem :=
+      `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one
+    source := paperId
+    paperLocation := "Stress-tensor branch, normalized Section II locator"
+    paperHypotheses :=
+      [ { description := "Massless one-particle target state with spin greater than one."
+          leanParameter := `h_spin
+          paperLocation := "Stress-tensor branch setup"
+          support := some stressRotationSupport.id },
+        { description := "Local Lorentz-covariant stress-tensor data with a nonzero forward-limit mode."
+          leanParameter := `bridge
+          paperLocation := "Stress-tensor branch forward-limit argument"
+          support := some stressForwardLimitSupport.id } ]
+    paperGaps :=
+      [ { description := "Off-forward rotation argument is represented by the QFT/S-matrix stress-branch setup and proved algebraically in Lean."
+          capturedAs :=
+            .theoremBoundary
+              `PhysicsLogic.Paper.WeinbergWitten.stress_branch_helicity_bound
+          paperLocation := "Stress-tensor branch rotation argument"
+          closedBy :=
+            some `PhysicsLogic.Paper.WeinbergWitten.stress_branch_helicity_bound },
+        { description := "Forward-limit continuity and local stress-tensor normalization are packaged as bridge data, not derived analytically here."
+          capturedAs := .sourceClaim stressForwardLimitSupport.id
+          paperLocation := "Stress-tensor branch forward-limit argument"
+          closedBy := none },
+        { description := "The reusable bridge object is the theorem boundary for the analytic off-forward to forward step."
+          capturedAs :=
+            .theoremBoundary
+              `PhysicsLogic.QFT.Smatrix.StressForwardLimitBridge
+          paperLocation := "Stress-tensor branch forward-limit argument"
+          closedBy := none } ]
+    associatedMisconceptions :=
+      [ `PhysicsLogic.PaperLogic.Catalog.Misconceptions.weinberg_witten_stress_tensor_hypothesis_optional,
+        `PhysicsLogic.PaperLogic.Catalog.Misconceptions.smatrix_primary_observable_universal ]
+    siblings :=
+      [ { theoremName :=
+            `PhysicsLogic.Paper.WeinbergWitten.spin_two_no_local_stress_tensor
+          kind := SiblingKind.corollary } ] }
+
+/-- Reader-reconstruction status for the current benchmark file.
+
+The stress branch is theorem-bearing, but the current branch still depends on
+an explicit assumption and the stress branch still has an analytic
+forward-limit support boundary. -/
+def readerReconstruction : ReaderReconstructionTest :=
+  { paper := paperId
+    benchmark := `PhysicsLogic.Paper.WeinbergWitten
+    status := ReaderReconstructionStatus.partiallyReconstructible
+    blockingGaps :=
+      [ `PhysicsLogic.QFT.Smatrix.CurrentRotationNoGoBridge,
+        `PhysicsLogic.QFT.Smatrix.StressForwardLimitBridge ]
+    requiredLedgers :=
+      [ `PhysicsLogic.Paper.WeinbergWitten.currentBranchFaithfulnessLedger,
+        `PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger ] }
 
 end PhysicsLogic.Paper.WeinbergWitten

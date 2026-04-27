@@ -1,4 +1,4 @@
-import PhysicsLogic.Assumptions
+import PhysicsLogic.StringTheory.SourceClaims
 import PhysicsLogic.QFT.PathIntegral.ActionAndMeasure
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Complex.Basic
@@ -80,20 +80,20 @@ def ReggeTrajectoryLaw (tension : TensionScale) (energy : Energy) (spin : Scalin
 def nambu_goto_polyakov_equivalence_via_assumption {D : ℕ}
     (ng : NambuGotoData D)
     (poly : PolyakovData D)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringEffectiveNgPolyakovEquivalence
       (NambuGotoPolyakovEquivalent ng poly)) :
     NambuGotoPolyakovEquivalent ng poly :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Effective-string assumption: classical Regge trajectory relation. -/
 def regge_trajectory_via_assumption
     (tension : TensionScale) (energy : Energy) (spin : ScalingDimension)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringEffectiveReggeTrajectory
       (ReggeTrajectory tension energy spin)) :
     ReggeTrajectory tension energy spin :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Data-level Weyl-anomaly cancellation condition in bosonic string quantization. -/
 structure BosonicWeylCriticalityData (D : ℕ) where
@@ -151,19 +151,19 @@ theorem bosonic_weyl_anomaly_cancellation_implies_dimension_26
 /-- Criticality assumption: bosonic-string Weyl-anomaly cancellation package. -/
 def bosonic_weyl_anomaly_cancellation_via_assumption
     (D : ℕ)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringBosonicCriticalDimension
-    (BosonicWeylAnomalyCancellation D)) :
+      (BosonicWeylAnomalyCancellation D)) :
     BosonicWeylAnomalyCancellation D :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Section-02 canonical criticality theorem wrapper. -/
 def critical_bosonic_condition_via_assumption
     (D : ℕ)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringBosonicCriticalDimension
       (CriticalBosonicCondition D)) :
     CriticalBosonicCondition D :=
-  h_phys.proof
+  h_source.discharge
 
 end PhysicsLogic.StringTheory

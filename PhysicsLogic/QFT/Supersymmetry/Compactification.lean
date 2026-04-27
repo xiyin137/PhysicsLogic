@@ -10,7 +10,7 @@ namespace PhysicsLogic.QFT.Supersymmetry
 
 open PhysicsLogic.PaperLogic
 
-universe u v w
+universe u v w x y z η
 
 structure SupersymmetricCompactification where
   id : String
@@ -21,7 +21,7 @@ structure SupersymmetricCompactification where
   compactManifold : CompactManifold
   sourceTheoryLabel : String
   compactManifoldLabel : String
-  boundaryCondition : SUSYBoundaryConditionData.{v}
+  boundaryCondition : SUSYBoundaryConditionData.{v, x, y, z, η}
   boundaryManifoldToCompactManifold :
     boundaryCondition.SpacetimeOrManifold -> CompactManifold
   boundaryConditionTargetsCompactManifold :

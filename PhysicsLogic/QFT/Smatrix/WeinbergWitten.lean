@@ -82,6 +82,10 @@ abbrev ChargeFunctional (H : Type _) [QuantumStateSpace H] :=
 abbrev StressMatrixElementFunctional (H : Type _) [QuantumStateSpace H] :=
   Fin 4 → Fin 4 → PureState H → PureState H → ComplexAmplitude
 
+/-- Current matrix element `⟨bra|J^μ(0)|ket⟩`. -/
+abbrev CurrentMatrixElementFunctional (H : Type _) [QuantumStateSpace H] :=
+  Fin 4 → PureState H → PureState H → ComplexAmplitude
+
 /-- The back-to-back frame used in Weinberg-Witten-style rotation arguments:
 equal energies and opposite spatial momenta. -/
 def BackToBackSpatialMomenta
@@ -139,6 +143,21 @@ structure StressTensorMatrixElementFromField
       stressMatrixElement μ ν bra ket =
         innerProduct bra.vec (((stressTensor μ ν).toSmeared smearing).apply ket.vec)
 
+/-- Concrete relation between off-forward current matrix elements and the
+stored current distribution, through a chosen smearing profile. -/
+structure CurrentMatrixElementFromField
+    (H : Type _) [QuantumStateSpace H]
+    (currentField : LorentzVectorDistribution H)
+    (currentMatrixElement : CurrentMatrixElementFunctional H)
+    (bra ket : PureState H) where
+  /-- Smearing profile selecting the local current insertion. -/
+  smearing : SchwartzFunction 4
+  /-- The matrix element is computed from the smeared current operator. -/
+  matrix_element_eq :
+    ∀ μ,
+      currentMatrixElement μ bra ket =
+        innerProduct bra.vec (((currentField μ).toSmeared smearing).apply ket.vec)
+
 /-- Conservation equation for a concrete off-forward stress-tensor matrix
 element. -/
 def ConservedStressMatrixElement
@@ -150,6 +169,16 @@ def ConservedStressMatrixElement
     ∑ μ : Fin 4,
       ((((braMomentum.p μ - ketMomentum.p μ : ℝ) : ℂ)) *
         stressMatrixElement μ ν bra ket) = 0
+
+/-- Conservation equation for a concrete off-forward current matrix element. -/
+def ConservedCurrentMatrixElement
+    (H : Type _) [QuantumStateSpace H]
+    (currentMatrixElement : CurrentMatrixElementFunctional H)
+    (braMomentum ketMomentum : OnShellMomentum (0 : InvariantMass))
+    (bra ket : PureState H) : Prop :=
+  ∑ μ : Fin 4,
+    ((((braMomentum.p μ - ketMomentum.p μ : ℝ) : ℂ)) *
+      currentMatrixElement μ bra ket) = 0
 
 /-- Rotation phase `e^{i w θ}` used in the stress-branch argument. -/
 noncomputable def rotationPhase (weight θ : ℝ) : ComplexAmplitude :=
@@ -180,6 +209,70 @@ def TensorRotationWeight.toReal : TensorRotationWeight → ℝ
 lemma TensorRotationWeight.abs_toReal_le_two (w : TensorRotationWeight) :
     |w.toReal| ≤ (2 : ℝ) := by
   cases w <;> norm_num [TensorRotationWeight.toReal]
+
+/-- Possible rotation weights for a Lorentz vector under rotations around the
+momentum axis: the helicity-adapted vector modes carry weights `-1`, `0`, or
+`1`. -/
+inductive VectorRotationWeight
+  | minusOne
+  | zero
+  | plusOne
+deriving DecidableEq, Repr
+
+/-- Numeric value of an allowed vector rotation weight. -/
+def VectorRotationWeight.toReal : VectorRotationWeight → ℝ
+  | .minusOne => -1
+  | .zero => 0
+  | .plusOne => 1
+
+/-- Every allowed vector weight has absolute value at most `1`. -/
+lemma VectorRotationWeight.abs_toReal_le_one (w : VectorRotationWeight) :
+    |w.toReal| ≤ (1 : ℝ) := by
+  cases w <;> norm_num [VectorRotationWeight.toReal]
+
+/-- A complex linear combination of off-forward current components. -/
+noncomputable def vectorModeValue
+    {H : Type _} [QuantumStateSpace H]
+    (coeff : Fin 4 → ComplexAmplitude)
+    (currentMatrixElement : CurrentMatrixElementFunctional H)
+    (bra ket : PureState H) : ComplexAmplitude :=
+  ∑ μ, coeff μ * currentMatrixElement μ bra ket
+
+/-- The same vector linear combination, evaluated on the rotated matrix
+element. -/
+noncomputable def rotatedVectorModeValue
+    (coeff : Fin 4 → ComplexAmplitude)
+    (rotatedCurrentMatrixElement : Fin 4 → ℝ → ComplexAmplitude)
+    (θ : ℝ) : ComplexAmplitude :=
+  ∑ μ, coeff μ * rotatedCurrentMatrixElement μ θ
+
+/-- A rotation mode of the off-forward current matrix element. -/
+structure VectorRotationMode
+    (H : Type _) [QuantumStateSpace H]
+    (currentMatrixElement : CurrentMatrixElementFunctional H)
+    (bra ket : PureState H)
+    (rotatedCurrentMatrixElement : Fin 4 → ℝ → ComplexAmplitude) where
+  /-- Coefficients selecting a helicity-adapted vector mode. -/
+  coeff : Fin 4 → ComplexAmplitude
+  /-- Allowed vector weight carried by the selected mode. -/
+  weight : VectorRotationWeight
+  /-- The rotated mode carries the assigned vector phase for all angles. -/
+  mode_rotation :
+    ∀ θ,
+      rotatedVectorModeValue coeff rotatedCurrentMatrixElement θ =
+        rotationPhase weight.toReal θ *
+          vectorModeValue coeff currentMatrixElement bra ket
+
+/-- A nonzero rotation eigenmode of the off-forward current matrix element. -/
+structure VectorRotationEigenmode
+    (H : Type _) [QuantumStateSpace H]
+    (currentMatrixElement : CurrentMatrixElementFunctional H)
+    (bra ket : PureState H)
+    (rotatedCurrentMatrixElement : Fin 4 → ℝ → ComplexAmplitude)
+    extends VectorRotationMode H currentMatrixElement bra ket rotatedCurrentMatrixElement where
+  /-- The chosen vector mode is nonzero at `θ = 0`. -/
+  nonzero :
+    vectorModeValue coeff currentMatrixElement bra ket ≠ 0
 
 /-- A complex linear combination of off-forward stress-tensor components. -/
 noncomputable def tensorModeValue
@@ -241,6 +334,89 @@ noncomputable def forwardTensorModeValue
     (coeff : Fin 4 → Fin 4 → ComplexAmplitude)
     (p : OnShellMomentum (0 : InvariantMass)) : ComplexAmplitude :=
   ∑ μ, ∑ ν, coeff μ ν * forwardStressTensorEntry p μ ν
+
+/-- Forward-limit current matrix element with real charge normalization.
+
+For the current branch, the energy component is proportional to
+`q p⁰ / ((2π)^3 p⁰)`, hence nonzero when the charge normalization `q` is
+nonzero. -/
+noncomputable def forwardCurrentEntry
+    (charge : ℝ) (p : OnShellMomentum (0 : InvariantMass)) (μ : Fin 4) :
+    ComplexAmplitude :=
+  ((((charge * p.p μ) / (((2 * Real.pi) ^ (3 : ℕ)) * p.p 0) : ℝ)) : ℂ)
+
+/-- The forward-limit value of a chosen vector-current rotation mode. -/
+noncomputable def forwardVectorModeValue
+    (coeff : Fin 4 → ComplexAmplitude)
+    (charge : ℝ)
+    (p : OnShellMomentum (0 : InvariantMass)) : ComplexAmplitude :=
+  ∑ μ, coeff μ * forwardCurrentEntry charge p μ
+
+/-- Coefficients selecting the `T^{00}` forward-limit component. -/
+noncomputable def energyEnergyTensorModeCoeff :
+    Fin 4 → Fin 4 → ComplexAmplitude :=
+  fun μ ν => if μ = 0 then if ν = 0 then 1 else 0 else 0
+
+/-- Coefficients selecting the energy component of a vector-current
+forward-limit matrix element. -/
+noncomputable def energyCurrentModeCoeff :
+    Fin 4 → ComplexAmplitude :=
+  fun μ => if μ = 0 then 1 else 0
+
+/-- The momentum-normalized `T^{00}` forward-limit entry is nonzero for a
+positive-energy on-shell momentum. -/
+theorem forwardStressTensorEntry_energy_energy_nonzero
+    (p : OnShellMomentum (0 : InvariantMass)) :
+    forwardStressTensorEntry p 0 0 ≠ 0 := by
+  have hp0 : p.p 0 ≠ 0 := ne_of_gt p.positive_energy
+  have htwo : (2 : ℝ) ≠ 0 := by norm_num
+  have hpi : (Real.pi : ℝ) ≠ 0 := Real.pi_ne_zero
+  have hden :
+      ((2 * Real.pi) ^ (3 : ℕ) * p.p 0) ≠ 0 := by
+    exact mul_ne_zero (pow_ne_zero 3 (mul_ne_zero htwo hpi)) hp0
+  have hnum : p.p 0 * p.p 0 ≠ 0 := mul_ne_zero hp0 hp0
+  have hreal :
+      (p.p 0 * p.p 0) / (((2 * Real.pi) ^ (3 : ℕ)) * p.p 0) ≠ 0 :=
+    div_ne_zero hnum hden
+  unfold forwardStressTensorEntry
+  exact_mod_cast hreal
+
+/-- The selected energy-energy tensor mode has a nonzero momentum-normalized
+forward limit.  This is the concrete normalization lemma that can replace the
+`forwardMode_nonzero` field when the mode is `T^{00}`. -/
+theorem forwardTensorModeValue_energyEnergy_nonzero
+    (p : OnShellMomentum (0 : InvariantMass)) :
+    forwardTensorModeValue energyEnergyTensorModeCoeff p ≠ 0 := by
+  simpa [forwardTensorModeValue, energyEnergyTensorModeCoeff, Fin.sum_univ_four]
+    using forwardStressTensorEntry_energy_energy_nonzero p
+
+/-- The momentum-normalized energy component of the current forward limit is
+nonzero when the current charge normalization is nonzero. -/
+theorem forwardCurrentEntry_energy_nonzero
+    (charge : ℝ) (p : OnShellMomentum (0 : InvariantMass))
+    (h_charge : charge ≠ 0) :
+    forwardCurrentEntry charge p 0 ≠ 0 := by
+  have hp0 : p.p 0 ≠ 0 := ne_of_gt p.positive_energy
+  have htwo : (2 : ℝ) ≠ 0 := by norm_num
+  have hpi : (Real.pi : ℝ) ≠ 0 := Real.pi_ne_zero
+  have hden :
+      ((2 * Real.pi) ^ (3 : ℕ) * p.p 0) ≠ 0 := by
+    exact mul_ne_zero (pow_ne_zero 3 (mul_ne_zero htwo hpi)) hp0
+  have hnum : charge * p.p 0 ≠ 0 := mul_ne_zero h_charge hp0
+  have hreal :
+      (charge * p.p 0) / (((2 * Real.pi) ^ (3 : ℕ)) * p.p 0) ≠ 0 :=
+    div_ne_zero hnum hden
+  unfold forwardCurrentEntry
+  exact_mod_cast hreal
+
+/-- The selected energy-current vector mode has a nonzero forward limit when
+the charge normalization is nonzero. -/
+theorem forwardVectorModeValue_energyCurrent_nonzero
+    (charge : ℝ) (p : OnShellMomentum (0 : InvariantMass))
+    (h_charge : charge ≠ 0) :
+    forwardVectorModeValue energyCurrentModeCoeff charge p ≠ 0 := by
+  simpa [forwardVectorModeValue, energyCurrentModeCoeff, Fin.sum_univ_four]
+    using forwardCurrentEntry_energy_nonzero charge p h_charge
 
 /-- A concrete rotation action on a one-particle state with a fixed phase
 weight.
@@ -432,6 +608,96 @@ def CurrentWeinbergWittenNoGo
     {H : Type _} [QuantumStateSpace H] (setup : CurrentBranchSetup H) : Prop :=
   (1 / 2 : ℝ) < |setup.state.helicity| →
     setup.chargeFunctional setup.state.ket = 0
+
+/-- Current-branch rotation-frame data for the Weinberg-Witten vector
+argument.
+
+This is the current analogue of `StressRotationFrameSetup`: it records the
+off-forward current matrix element, the state rotation phases, and one
+helicity-adapted vector mode. The representation-theoretic weight bound
+`{-1,0,1}` is then enough to derive `|h| ≤ 1/2` for a nonzero mode. -/
+structure CurrentRotationFrameSetup (H : Type _) [QuantumStateSpace H] where
+  /-- Ambient relativistic QFT in operator language. -/
+  qft : WightmanQFT H 4
+  /-- Field-configuration space for the path-integral current package. -/
+  FieldConfig : Type*
+  /-- Path-integral presentation of the same theory. -/
+  pathIntegral : PathIntegralData FieldConfig
+  /-- Noether-current data for the relevant continuous symmetry. -/
+  noetherCurrent : NoetherCurrentData FieldConfig MinkowskiPoint 4 pathIntegral.action
+  /-- Incoming massless one-particle state `|p,h⟩`. -/
+  state : MasslessOneParticleState H
+  /-- Outgoing massless one-particle state `|p',h⟩`. -/
+  statePrime : MasslessOneParticleState H
+  /-- The incoming and outgoing states carry the same helicity label. -/
+  sameHelicity : statePrime.helicity = state.helicity
+  /-- In the chosen Lorentz frame, the momenta are back-to-back. -/
+  backToBackFrame : BackToBackSpatialMomenta state.momentum statePrime.momentum
+  /-- Operator-valued current `J^μ(x)`. -/
+  currentField : LorentzVectorDistribution H
+  /-- Off-forward matrix element `⟨p',h|J^μ(0)|p,h⟩`. -/
+  currentMatrixElement : CurrentMatrixElementFunctional H
+  /-- Concrete formula relating the matrix element to the stored current. -/
+  matrixElementFromCurrent :
+    CurrentMatrixElementFromField H currentField currentMatrixElement statePrime.ket state.ket
+  /-- Concrete off-forward conservation law for the matrix element. -/
+  conservedMatrixElement :
+    ConservedCurrentMatrixElement
+      H currentMatrixElement statePrime.momentum state.momentum statePrime.ket state.ket
+  /-- Rotation action on the incoming state `|p,h⟩`. -/
+  incomingRotation : StateRotationAction H state state.helicity
+  /-- Rotation action on the outgoing state `|p',h⟩`.
+
+  Because `\vec p' = -\vec p`, the ket transforms with the opposite phase
+  weight under rotations around the `\vec p` axis. -/
+  outgoingRotation : StateRotationAction H statePrime (-statePrime.helicity)
+  /-- A chosen rotation mode of the off-forward vector-current matrix
+  element. -/
+  vectorMode :
+    VectorRotationMode
+      H currentMatrixElement statePrime.ket state.ket
+      (fun μ θ =>
+        innerProduct
+          ((outgoingRotation.rotatedState θ).vec)
+          (((currentField μ).toSmeared matrixElementFromCurrent.smearing).apply
+            ((incomingRotation.rotatedState θ).vec)))
+
+/-- Current-branch setup with a nonzero off-forward vector rotation eigenmode. -/
+structure CurrentRotationBranchSetup (H : Type _) [QuantumStateSpace H]
+    extends CurrentRotationFrameSetup H where
+  /-- The chosen vector-current mode is nonzero off-forward. -/
+  vectorMode_nonzero :
+    vectorModeValue vectorMode.coeff currentMatrixElement statePrime.ket state.ket ≠ 0
+
+/-- Bridge from the paper-level current-branch setup to a nonzero vector
+rotation branch with the same helicity.  This is the current analogue of the
+stress forward-limit bridge, but it is deliberately smaller: it only states
+the output needed by the rotation-weight theorem. -/
+structure CurrentRotationNoGoBridge
+    {H : Type _} [QuantumStateSpace H] (setup : CurrentBranchSetup H) where
+  /-- A nonzero off-forward vector-current rotation eigenmode. -/
+  rotationBranch : CurrentRotationBranchSetup H
+  /-- The branch tests the same helicity as the paper-level current setup. -/
+  helicity_matches : rotationBranch.state.helicity = setup.state.helicity
+
+/-- Rotated off-forward current matrix element constructed from the stored
+rotation actions on the bra/ket states. -/
+noncomputable def CurrentRotationFrameSetup.rotatedCurrentMatrixElement
+    {H : Type _} [QuantumStateSpace H]
+    (setup : CurrentRotationFrameSetup H) (μ : Fin 4) (θ : ℝ) :
+    ComplexAmplitude :=
+  innerProduct
+    ((setup.outgoingRotation.rotatedState θ).vec)
+    (((setup.currentField μ).toSmeared setup.matrixElementFromCurrent.smearing).apply
+      ((setup.incomingRotation.rotatedState θ).vec))
+
+/-- Convenience alias for the rotated matrix element on a nonzero current
+branch setup. -/
+noncomputable def CurrentRotationBranchSetup.rotatedCurrentMatrixElement
+    {H : Type _} [QuantumStateSpace H]
+    (setup : CurrentRotationBranchSetup H) (μ : Fin 4) (θ : ℝ) :
+    ComplexAmplitude :=
+  setup.toCurrentRotationFrameSetup.rotatedCurrentMatrixElement μ θ
 
 /-! ## Stress-tensor branch setup -/
 

@@ -1,0 +1,230 @@
+import PhysicsLogic.QFT.Supersymmetry.Index
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Analysis.SpecialFunctions.Exp
+
+/-!
+# Paired Spectra and Witten-Index Derivations
+
+The Witten index is useful because positive-energy boson/fermion pairs cancel
+in the graded trace.  This file proves that cancellation for finite spectral
+data with explicit real energy levels and the Boltzmann factor `exp(-βE)`.
+It is intentionally finite, but it is a real derivation layer rather than
+another support slot: given multiplicity pairing away from zero energy, the
+real regulated trace equals the integer zero-mode index and is independent of
+the trace parameter.
+-/
+
+set_option autoImplicit false
+
+namespace PhysicsLogic.QFT.Supersymmetry
+
+open PhysicsLogic.PaperLogic
+open scoped BigOperators
+
+universe u v w
+
+/-- Finite spectral data for a Witten-index computation.
+
+The fields carry the physical structure used by the cancellation proof:
+positive regulator values, real nonnegative energies, a zero-energy predicate
+identified with `E = 0`, and boson/fermion multiplicities paired away from
+zero energy. -/
+structure FinitePairedSpectrum (Beta : Type v) where
+  EnergyLevel : Type u
+  fintypeEnergy : Fintype EnergyLevel
+  zeroEnergy : EnergyLevel -> Prop
+  decidableZeroEnergy : DecidablePred zeroEnergy
+  betaValue : Beta -> ℝ
+  positiveBeta : Beta -> Prop
+  positiveBeta_value_pos : ∀ beta, positiveBeta beta -> 0 < betaValue beta
+  energy : EnergyLevel -> ℝ
+  energy_nonnegative : ∀ level, 0 ≤ energy level
+  zeroEnergy_iff_energy_zero :
+    ∀ level, zeroEnergy level ↔ energy level = 0
+  bosonicMultiplicity : EnergyLevel -> Nat
+  fermionicMultiplicity : EnergyLevel -> Nat
+  positiveEnergy_pairing :
+    ∀ level, ¬ zeroEnergy level ->
+      bosonicMultiplicity level = fermionicMultiplicity level
+  zeroModeIndexValue : Int
+  zeroModeIndex_eq :
+    zeroModeIndexValue =
+      letI : Fintype EnergyLevel := fintypeEnergy
+      letI : DecidablePred zeroEnergy := decidableZeroEnergy
+      ∑ level,
+        if zeroEnergy level then
+          Int.ofNat (bosonicMultiplicity level) -
+            Int.ofNat (fermionicMultiplicity level)
+        else
+          0
+  support : SupportId
+
+namespace FinitePairedSpectrum
+
+/-- Boson-minus-fermion multiplicity at a spectral level. -/
+def levelImbalanceInt {Beta : Type v}
+    (spectrum : FinitePairedSpectrum.{u, v} Beta)
+    (level : spectrum.EnergyLevel) : Int :=
+  Int.ofNat (spectrum.bosonicMultiplicity level) -
+    Int.ofNat (spectrum.fermionicMultiplicity level)
+
+/-- Boson-minus-fermion multiplicity, viewed in the real trace formula. -/
+def levelImbalanceReal {Beta : Type v}
+    (spectrum : FinitePairedSpectrum.{u, v} Beta)
+    (level : spectrum.EnergyLevel) : ℝ :=
+  (spectrum.levelImbalanceInt level : ℝ)
+
+/-- The finite Boltzmann weight `exp(-βE)` for one spectral level. -/
+noncomputable def boltzmannWeight {Beta : Type v}
+    (spectrum : FinitePairedSpectrum.{u, v} Beta)
+    (beta : Beta) (level : spectrum.EnergyLevel) : ℝ :=
+  Real.exp (-(spectrum.betaValue beta) * spectrum.energy level)
+
+/-- Regulated finite graded trace with its real Boltzmann factor. -/
+noncomputable def gradedTraceReal {Beta : Type v}
+    (spectrum : FinitePairedSpectrum.{u, v} Beta)
+    (beta : Beta) : ℝ :=
+  letI : Fintype spectrum.EnergyLevel := spectrum.fintypeEnergy
+  ∑ level, spectrum.levelImbalanceReal level * spectrum.boltzmannWeight beta level
+
+/-- Zero-mode contribution to the finite Witten index. -/
+def zeroModeIndex {Beta : Type v}
+    (spectrum : FinitePairedSpectrum.{u, v} Beta) : Int :=
+  spectrum.zeroModeIndexValue
+
+theorem positive_level_imbalance_zero {Beta : Type v}
+    (spectrum : FinitePairedSpectrum.{u, v} Beta)
+    (level : spectrum.EnergyLevel) (h_positive : ¬ spectrum.zeroEnergy level) :
+    spectrum.levelImbalanceInt level = 0 := by
+  simp [levelImbalanceInt, spectrum.positiveEnergy_pairing level h_positive]
+
+theorem positive_level_imbalanceReal_zero {Beta : Type v}
+    (spectrum : FinitePairedSpectrum.{u, v} Beta)
+    (level : spectrum.EnergyLevel) (h_positive : ¬ spectrum.zeroEnergy level) :
+    spectrum.levelImbalanceReal level = 0 := by
+  simp [levelImbalanceReal, positive_level_imbalance_zero spectrum level h_positive]
+
+theorem zero_level_boltzmannWeight {Beta : Type v}
+    (spectrum : FinitePairedSpectrum.{u, v} Beta)
+    (beta : Beta) (level : spectrum.EnergyLevel)
+    (h_zero : spectrum.zeroEnergy level) :
+    spectrum.boltzmannWeight beta level = 1 := by
+  have h_energy : spectrum.energy level = 0 :=
+    (spectrum.zeroEnergy_iff_energy_zero level).mp h_zero
+  simp [boltzmannWeight, h_energy]
+
+/-- Positive-energy paired levels do not contribute to the graded trace. -/
+theorem positive_level_contribution_zero {Beta : Type v}
+    (spectrum : FinitePairedSpectrum.{u, v} Beta)
+    (beta : Beta) (level : spectrum.EnergyLevel)
+    (h_positive : ¬ spectrum.zeroEnergy level) :
+    spectrum.levelImbalanceReal level * spectrum.boltzmannWeight beta level = 0 := by
+  simp [positive_level_imbalanceReal_zero spectrum level h_positive]
+
+/-- Finite paired-spectrum derivation of the Witten-index trace formula. -/
+theorem gradedTraceReal_eq_zeroModeIndex {Beta : Type v}
+    (spectrum : FinitePairedSpectrum.{u, v} Beta) (beta : Beta) :
+    spectrum.gradedTraceReal beta = (spectrum.zeroModeIndex : ℝ) := by
+  rw [zeroModeIndex, spectrum.zeroModeIndex_eq, gradedTraceReal]
+  letI : Fintype spectrum.EnergyLevel := spectrum.fintypeEnergy
+  letI : DecidablePred spectrum.zeroEnergy := spectrum.decidableZeroEnergy
+  rw [Int.cast_sum]
+  apply Finset.sum_congr rfl
+  intro level _h_mem
+  by_cases h_zero : spectrum.zeroEnergy level
+  · simp [levelImbalanceReal, levelImbalanceInt, h_zero,
+      zero_level_boltzmannWeight spectrum beta level h_zero]
+  · simp [h_zero, positive_level_contribution_zero spectrum beta level h_zero]
+
+/-- Finite paired-spectrum proof of β-independence. -/
+theorem gradedTraceReal_betaIndependent {Beta : Type v}
+    (spectrum : FinitePairedSpectrum.{u, v} Beta) (beta₁ beta₂ : Beta) :
+    spectrum.gradedTraceReal beta₁ = spectrum.gradedTraceReal beta₂ := by
+  calc
+    spectrum.gradedTraceReal beta₁ = (spectrum.zeroModeIndex : ℝ) :=
+      spectrum.gradedTraceReal_eq_zeroModeIndex beta₁
+    _ = spectrum.gradedTraceReal beta₂ :=
+      (spectrum.gradedTraceReal_eq_zeroModeIndex beta₂).symm
+
+/-- Trace expression produced from a finite paired-spectrum theorem.
+
+`WittenIndexData` stores an integer-valued trace evaluation, while the
+physical finite trace here is real-valued.  This wrapper keeps the real trace
+and the derived integer index together, with a theorem relating them. -/
+structure DerivedFiniteWittenTrace (Beta : Type v) where
+  beta : Beta
+  realTrace : ℝ
+  index : Int
+  realTrace_eq_index : realTrace = (index : ℝ)
+
+/-- The real trace expression and derived integer index at a chosen regulator. -/
+noncomputable def derivedTraceExpression {Beta : Type v}
+    (spectrum : FinitePairedSpectrum.{u, v} Beta)
+    (beta : Beta) : DerivedFiniteWittenTrace Beta where
+  beta := beta
+  realTrace := spectrum.gradedTraceReal beta
+  index := spectrum.zeroModeIndex
+  realTrace_eq_index := spectrum.gradedTraceReal_eq_zeroModeIndex beta
+
+/-- Build `WittenIndexData` from a finite paired-spectrum derivation. -/
+noncomputable def toWittenIndexData {Beta : Type v} {RegulatorParameter : Type w}
+    (spectrum : FinitePairedSpectrum.{u, v} Beta)
+    (id : String) (system : SUSYQuantumMechanics)
+    (positiveBeta_nonempty : ∃ beta, spectrum.positiveBeta beta)
+    (regulatorParameter : RegulatorParameter)
+    (definitionSupport traceSupport betaIndependenceSupport
+      positiveEnergyPairingSupport : SupportId) :
+    WittenIndexData where
+  id := id
+  system := system
+  Beta := Beta
+  TraceExpression := DerivedFiniteWittenTrace Beta
+  RegulatorParameter := RegulatorParameter
+  positiveBeta := spectrum.positiveBeta
+  positiveBeta_nonempty := positiveBeta_nonempty
+  indexValue := fun _ => spectrum.zeroModeIndex
+  traceExpressionAt := spectrum.derivedTraceExpression
+  traceValue := fun trace => trace.index
+  traceFormula := by
+    intro beta _h_beta
+    rfl
+  regulatorParameter := regulatorParameter
+  definitionSupport := definitionSupport
+  traceSupport := traceSupport
+  betaIndependenceSupport := betaIndependenceSupport
+  positiveEnergyPairingSupport := positiveEnergyPairingSupport
+
+theorem toWittenIndexData_betaIndependent {Beta : Type v}
+    {RegulatorParameter : Type w}
+    (spectrum : FinitePairedSpectrum.{u, v} Beta)
+    (id : String) (system : SUSYQuantumMechanics)
+    (positiveBeta_nonempty : ∃ beta, spectrum.positiveBeta beta)
+    (regulatorParameter : RegulatorParameter)
+    (definitionSupport traceSupport betaIndependenceSupport
+      positiveEnergyPairingSupport : SupportId) :
+    WittenIndexBetaIndependent
+      (spectrum.toWittenIndexData id system positiveBeta_nonempty
+        regulatorParameter definitionSupport traceSupport betaIndependenceSupport
+        positiveEnergyPairingSupport) := by
+  intro beta₁ beta₂ _h₁ _h₂
+  rfl
+
+theorem toWittenIndexData_nonzero {Beta : Type v}
+    {RegulatorParameter : Type w}
+    (spectrum : FinitePairedSpectrum.{u, v} Beta)
+    (id : String) (system : SUSYQuantumMechanics)
+    (positiveBeta_nonempty : ∃ beta, spectrum.positiveBeta beta)
+    (regulatorParameter : RegulatorParameter)
+    (definitionSupport traceSupport betaIndependenceSupport
+      positiveEnergyPairingSupport : SupportId)
+    (h_nonzero : spectrum.zeroModeIndex ≠ 0) :
+    WittenIndexNonzero
+      (spectrum.toWittenIndexData id system positiveBeta_nonempty
+        regulatorParameter definitionSupport traceSupport betaIndependenceSupport
+        positiveEnergyPairingSupport) := by
+  obtain ⟨beta, h_beta⟩ := positiveBeta_nonempty
+  exact ⟨beta, h_beta, h_nonzero⟩
+
+end FinitePairedSpectrum
+
+end PhysicsLogic.QFT.Supersymmetry

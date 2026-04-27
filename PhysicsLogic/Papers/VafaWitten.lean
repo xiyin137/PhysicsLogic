@@ -1,4 +1,5 @@
 import PhysicsLogic.QFT.PathIntegral
+import PhysicsLogic.PaperLogic
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -223,5 +224,30 @@ theorem vafaWitten_no_vector_SSB_nonsinglet_chiral_limit (setup : VafaWittenSetu
   have h_zero := setup.massless_limit a h_massive_zero
   rw [h_zero]
   simp
+
+namespace Meta
+
+open PhysicsLogic.PaperLogic
+
+def paperId : PaperId := mkPaperId "paper.vafa_witten.1984.vector_symmetry"
+
+/-- Reader-reconstruction status for the Vafa-Witten benchmark.
+
+The reflection-odd condensate cancellation is theorem-bearing in the normalized
+setup, but the vector-like Euclidean action, fermion determinant positivity,
+and chiral-limit controls have not yet been reconstructed from reusable QCD
+or path-integral interfaces. -/
+def readerReconstruction : ReaderReconstructionTest :=
+  { paper := paperId
+    benchmark :=
+      `PhysicsLogic.Paper.VafaWitten.vafaWitten_no_vector_SSB_nonsinglet_chiral_limit
+    status := ReaderReconstructionStatus.partiallyReconstructible
+    blockingGaps :=
+      [ `PhysicsLogic.Paper.VafaWitten.VafaWittenSetup.rp_massive,
+        `PhysicsLogic.Paper.VafaWitten.VafaWittenSetup.massless_limit,
+        `PhysicsLogic.QFT.GaugeTheory.VectorLike ]
+    requiredLedgers := [] }
+
+end Meta
 
 end PhysicsLogic.Paper.VafaWitten

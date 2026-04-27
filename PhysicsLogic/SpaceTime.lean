@@ -10,3 +10,4 @@ import PhysicsLogic.SpaceTime.Geodesics
 import PhysicsLogic.SpaceTime.Hypersurfaces
 import PhysicsLogic.SpaceTime.Conformal
 import PhysicsLogic.SpaceTime.Symmetries
+import PhysicsLogic.SpaceTime.Tori

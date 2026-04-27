@@ -1,4 +1,4 @@
-import PhysicsLogic.Assumptions
+import PhysicsLogic.StringTheory.SourceClaims
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Real.Basic
@@ -39,11 +39,11 @@ def SupermoduliGaugeFixingPackage (data : SupermoduliGaugeFixingData) : Prop :=
 /-- Assumption-discharge definition for supermoduli gauge-fixing/FP package from Section 7.1. -/
 def supermoduli_gauge_fixing_package_via_assumption
     (data : SupermoduliGaugeFixingData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperPerturbativeGaugeFixingSupermoduli
       (SupermoduliGaugeFixingPackage data)) :
     SupermoduliGaugeFixingPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Coordinate-change data for the super Riemann-surface formulation. -/
 structure SuperRiemannSurfaceTransitionData where
@@ -70,11 +70,11 @@ def SuperRiemannSurfaceTransitionPackage
 /-- Assumption-discharge definition for SRS/reparameterization package from Section 7.2. -/
 def super_riemann_surface_transition_package_via_assumption
     (data : SuperRiemannSurfaceTransitionData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperPerturbativeSrsReparameterization
       (SuperRiemannSurfaceTransitionPackage data)) :
     SuperRiemannSurfaceTransitionPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Odd-supermoduli counting data for NS punctures. -/
 structure SupermoduliOddDirectionsData where
@@ -95,11 +95,11 @@ def SupermoduliOddDirectionsPackage
 /-- Assumption-discharge definition for odd-supermoduli counting package from Sections 7.3-7.4. -/
 def supermoduli_odd_directions_package_via_assumption
     (data : SupermoduliOddDirectionsData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperPerturbativeOddModuliCounting
       (SupermoduliOddDirectionsPackage data)) :
     SupermoduliOddDirectionsPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Berezinian integration data on supermoduli space. -/
 structure SupermoduliBerezinianIntegrationData where
@@ -123,11 +123,11 @@ def SupermoduliBerezinianIntegrationPackage
 /-- Assumption-discharge definition for supermoduli Berezinian integration package from Section 7.4.2. -/
 def supermoduli_berezinian_integration_package_via_assumption
     (data : SupermoduliBerezinianIntegrationData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperPerturbativeBerezinianIntegration
       (SupermoduliBerezinianIntegrationPackage data)) :
     SupermoduliBerezinianIntegrationPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Superstring plumbing-fixture and unitarity-factorization data. -/
 structure SuperstringPlumbingFactorizationData where
@@ -161,11 +161,11 @@ def SuperstringPlumbingFactorizationPackage
 /-- Assumption-discharge definition for superstring plumbing/factorization package from Section 7.5. -/
 def superstring_plumbing_factorization_package_via_assumption
     (data : SuperstringPlumbingFactorizationData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperPerturbativePlumbingFactorization
       (SuperstringPlumbingFactorizationPackage data)) :
     SuperstringPlumbingFactorizationPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Picture-changing-operator formalism data. -/
 structure PictureChangingFormalismData where
@@ -187,11 +187,11 @@ def PictureChangingFormalismPackage
 /-- Assumption-discharge definition for PCO formalism package from Section 7.6. -/
 def picture_changing_formalism_package_via_assumption
     (data : PictureChangingFormalismData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperPerturbativePcoFormalism
       (PictureChangingFormalismPackage data)) :
     PictureChangingFormalismPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Spurious-singularity control data for the PCO description. -/
 structure SpuriousSingularityControlData where
@@ -212,11 +212,11 @@ def SpuriousSingularityControlPackage
 /-- Assumption-discharge definition for spurious-singularity control package from Section 7.7. -/
 def spurious_singularity_control_package_via_assumption
     (data : SpuriousSingularityControlData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperPerturbativeSpuriousSingularityControl
       (SpuriousSingularityControlPackage data)) :
     SpuriousSingularityControlPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Vertical-integration data for globally compatible PCO contours. -/
 structure VerticalIntegrationCompatibilityData where
@@ -241,10 +241,10 @@ def VerticalIntegrationCompatibilityPackage
 /-- Assumption-discharge definition for vertical-integration compatibility package from Section 7.8. -/
 def vertical_integration_compatibility_package_via_assumption
     (data : VerticalIntegrationCompatibilityData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringSuperPerturbativeVerticalIntegration
       (VerticalIntegrationCompatibilityPackage data)) :
     VerticalIntegrationCompatibilityPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 end PhysicsLogic.StringTheory

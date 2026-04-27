@@ -324,6 +324,22 @@ def manifest : PaperFileManifest :=
     theoremCarrier_claim_anchors_listed := by intro _h; rfl
     theoremCarrier_no_reusableTypeDebt := by intro _h; rfl }
 
+/-- Reader-reconstruction status for the AMPS benchmark.
+
+The entropy contradiction theorem is formalized, but the benchmark still
+imports the Page-time entanglement input and entropy-factorization model as
+setup fields rather than deriving them from a reusable black-hole Hilbert-space
+interface. -/
+def readerReconstruction : ReaderReconstructionTest :=
+  { paper := paperId
+    benchmark := `AMPS.amps_firewall_paradox
+    status := ReaderReconstructionStatus.fails
+    blockingGaps :=
+      [ `AMPS.AMPSSetup.page_theorem,
+        `AMPS.AMPSSetup.eft_no_correlation,
+        `AMPS.BlackHole.is_old ]
+    requiredLedgers := [] }
+
 end Meta
 
 end AMPS

@@ -1,4 +1,4 @@
-import PhysicsLogic.Assumptions
+import PhysicsLogic.StringTheory.SourceClaims
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Complex.Basic
 
@@ -43,34 +43,34 @@ def LargeNYangMillsStringLimit
 /-- Prologue-level Weinberg-Witten incompatibility assumption. -/
 def weinberg_witten_no_local_stress_tensor_via_assumption
     (hasLocalStressTensor hasMasslessSpinTwo : Prop)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringPrologueWeinbergWittenNoLocalStressTensor
       (WeinbergWittenCompatibility hasLocalStressTensor hasMasslessSpinTwo)) :
     WeinbergWittenCompatibility hasLocalStressTensor hasMasslessSpinTwo :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Large-N Yang-Mills flux strings are modeled as weakly interacting strings. -/
 def largeN_ym_weakly_coupled_flux_strings_via_assumption
     (N : ℕ)
     (splittingAmplitude : ComplexAmplitude)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringPrologueLargeNYmWeaklyCoupledFluxStrings
       (LargeNFluxStringSuppression N splittingAmplitude)) :
     LargeNFluxStringSuppression N splittingAmplitude :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Section-01 canonical large-`N` flux-string package from separate
 splitting/joining suppression assumptions. -/
 theorem largeN_yang_mills_string_limit
     (N : ℕ)
     (splittingAmplitude joiningAmplitude : ComplexAmplitude)
-    (h_split : PhysicsAssumption
+    (h_split : StringSourceClaim
       AssumptionId.stringPrologueLargeNYmWeaklyCoupledFluxStrings
       (LargeNFluxStringSuppression N splittingAmplitude))
-    (h_join : PhysicsAssumption
+    (h_join : StringSourceClaim
       AssumptionId.stringPrologueLargeNYmWeaklyCoupledFluxStrings
       (LargeNFluxStringSuppression N joiningAmplitude)) :
     LargeNYangMillsStringLimit N splittingAmplitude joiningAmplitude := by
-  exact ⟨h_split, h_join⟩
+  exact ⟨h_split.discharge, h_join.discharge⟩
 
 end PhysicsLogic.StringTheory

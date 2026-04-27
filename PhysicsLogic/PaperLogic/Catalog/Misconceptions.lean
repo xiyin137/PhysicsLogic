@@ -457,6 +457,24 @@ def smatrix_primary_observable_universal : MisconceptionRecord :=
         Frameworks.qft_four_d_n1_sym ]
     affectedParadigms := [Paradigms.observables_operator] }
 
+def weinberg_witten_stress_tensor_hypothesis_optional : MisconceptionRecord :=
+  { id := "misconception.weinberg_witten.stress_tensor_hypothesis_optional"
+    correctedClaim :=
+      mkCanonicalClaimId .weinbergWittenNoLocalStressTensorSpinGtOne
+    misconception :=
+      "The Weinberg-Witten stress-tensor branch rules out high-spin massless particles without needing the local Lorentz-covariant stress-tensor and forward-limit hypotheses."
+    correction :=
+      "The no-go branch is conditional on those operator and analytic assumptions. The theorem is evaded when the required local Lorentz-covariant stress tensor or forward-limit bridge is absent."
+    formalization :=
+      .dependencyCorrection
+        ⟨`PhysicsLogic.QFT.Smatrix.StressForwardLimitBridge, by decide⟩
+    mistakenOntologicalStatuses := [.bookkeepingDevice]
+    correctedOntologicalStatuses := [.frameworkRelative]
+    affectedFrameworks :=
+      [ Frameworks.qft_wightman,
+        Frameworks.qft_smatrix ]
+    affectedParadigms := [Paradigms.locality_microcausality] }
+
 def duality_literal_identity : MisconceptionRecord :=
   { id := "misconception.duality.literal_identity"
     correctedClaim := mkCanonicalClaimId .dualityIsStructuredEquivalence
@@ -493,6 +511,7 @@ def all : List MisconceptionRecord :=
     qft_entanglement_entropy_finite,
     anomaly_is_mistake,
     smatrix_primary_observable_universal,
+    weinberg_witten_stress_tensor_hypothesis_optional,
     duality_literal_identity ]
 
 def recordsAll (p : MisconceptionRecord -> Prop) :
@@ -515,6 +534,7 @@ theorem all_correctedClaims_audited : allCorrectedClaimsAudited := by
     rg_flow_scheme_independent, thermalization_chaos_eth_identified,
     qg_locality_factorization, qft_entanglement_entropy_finite,
     anomaly_is_mistake, smatrix_primary_observable_universal,
+    weinberg_witten_stress_tensor_hypothesis_optional,
     duality_literal_identity, PhysicsLogic.Philosophy.ClaimId.IsAudited,
     PhysicsLogic.Philosophy.TaxonomyIdProvenance.IsAudited,
     PhysicsLogic.PaperLogic.mkCanonicalClaimId,

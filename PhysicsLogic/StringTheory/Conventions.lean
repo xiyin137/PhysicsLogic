@@ -1,4 +1,4 @@
-import PhysicsLogic.Assumptions
+import PhysicsLogic.StringTheory.SourceClaims
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.Real.Basic
@@ -36,11 +36,11 @@ def BosonicNormalizationConventionPackage
 /-- Assumption-discharge definition for bosonic normalization convention package. -/
 def bosonic_normalization_convention_package_via_assumption
     (data : BosonicNormalizationConventionData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringConventionsBosonicNormalizationPackage
       (BosonicNormalizationConventionPackage data)) :
     BosonicNormalizationConventionPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Cross-theory string/gravitational-coupling conversion data. -/
 structure GravitationalCouplingConventionData where
@@ -76,11 +76,11 @@ def GravitationalCouplingConventionPackage
 /-- Assumption-discharge definition for cross-theory coupling convention package. -/
 def gravitational_coupling_convention_package_via_assumption
     (data : GravitationalCouplingConventionData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringConventionsGravitationalCouplingRelations
       (GravitationalCouplingConventionPackage data)) :
     GravitationalCouplingConventionPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Bosonic open/closed coupling and Dp-brane tension convention data. -/
 structure BosonicDbraneTensionConventionData where
@@ -112,11 +112,11 @@ def BosonicDbraneTensionConventionPackage
 /-- Assumption-discharge definition for bosonic open/closed and Dp-tension convention package. -/
 def bosonic_dbrane_tension_convention_package_via_assumption
     (data : BosonicDbraneTensionConventionData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringConventionsBosonicDpTensionRelations
       (BosonicDbraneTensionConventionPackage data)) :
     BosonicDbraneTensionConventionPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Type-II Dp-brane tension convention data. -/
 structure TypeIIDbraneTensionConventionData where
@@ -140,11 +140,11 @@ def TypeIIDbraneTensionConventionPackage
 /-- Assumption-discharge definition for type-II Dp-brane tension convention package. -/
 def typeII_dbrane_tension_convention_package_via_assumption
     (data : TypeIIDbraneTensionConventionData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringConventionsTypeIIDpTensionRelation
       (TypeIIDbraneTensionConventionPackage data)) :
     TypeIIDbraneTensionConventionPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Type-II dimensionless-coupling conversion data. -/
 structure TypeIIDimensionlessCouplingConventionData where
@@ -183,11 +183,11 @@ def TypeIIDimensionlessCouplingConventionPackage
 /-- Assumption-discharge definition for type-II dimensionless-coupling convention package. -/
 def typeII_dimensionless_coupling_convention_package_via_assumption
     (data : TypeIIDimensionlessCouplingConventionData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringConventionsTypeIIDimensionlessCouplings
       (TypeIIDimensionlessCouplingConventionPackage data)) :
     TypeIIDimensionlessCouplingConventionPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- M-theory Planck-scale and brane-tension convention data. -/
 structure MTheoryScaleTensionConventionData where
@@ -221,10 +221,10 @@ def MTheoryScaleTensionConventionPackage
 /-- Assumption-discharge definition for M-theory Planck/tension convention package. -/
 def m_theory_scale_tension_convention_package_via_assumption
     (data : MTheoryScaleTensionConventionData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringConventionsMTheoryScaleTensionRelations
       (MTheoryScaleTensionConventionPackage data)) :
     MTheoryScaleTensionConventionPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 end PhysicsLogic.StringTheory

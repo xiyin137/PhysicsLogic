@@ -1,4 +1,4 @@
-import PhysicsLogic.Assumptions
+import PhysicsLogic.StringTheory.SourceClaims
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Real.Basic
@@ -21,11 +21,11 @@ def TypeIIBAnomalyCancellation (data : TypeIIBAnomalyData) : Prop :=
 /-- Assumption-discharge definition for type-IIB anomaly cancellation relation from Appendix O. -/
 def type_iib_anomaly_cancellation_via_assumption
     (data : TypeIIBAnomalyData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringAnomalyTypeIibCancellation
       (TypeIIBAnomalyCancellation data)) :
     TypeIIBAnomalyCancellation data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Type-I/heterotic factorization data for the 12-form anomaly polynomial. -/
 structure TypeIHeteroticAnomalyData where
@@ -48,11 +48,11 @@ def TypeIHeteroticFactorizedAnomaly
 /-- Assumption-discharge definition for type-I/heterotic factorized anomaly-polynomial relation from Appendix O. -/
 def type_i_heterotic_factorized_anomaly_via_assumption
     (data : TypeIHeteroticAnomalyData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringAnomalyTypeIHeteroticFactorization
       (TypeIHeteroticFactorizedAnomaly data)) :
     TypeIHeteroticFactorizedAnomaly data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Green-Schwarz cancellation interface: quantum anomaly variation plus GS-term variation. -/
 structure GreenSchwarzCancellationData where
@@ -66,10 +66,10 @@ def GreenSchwarzCancellation (data : GreenSchwarzCancellationData) : Prop :=
 /-- Assumption-discharge definition for Green-Schwarz cancellation relation from Appendix O. -/
 def green_schwarz_cancellation_via_assumption
     (data : GreenSchwarzCancellationData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringAnomalyGreenSchwarzCancellation
       (GreenSchwarzCancellation data)) :
     GreenSchwarzCancellation data :=
-  h_phys.proof
+  h_source.discharge
 
 end PhysicsLogic.StringTheory

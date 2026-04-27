@@ -1,0 +1,82 @@
+# Mission Readiness Audit
+
+Date: 2026-04-26
+
+This audit tracks the refined mission standard from `agents_chat.md`:
+PhysicsLogic should accurately define physics concepts so Lean can represent
+the logical content and flow of essential physics papers, with sound
+architecture and explicit misconception correction.
+
+The purpose is not to count theorem density for its own sake.  A paper benchmark
+may remain an argument map when the source mathematics is out of local scope,
+but the definitions, hidden assumptions, bridge interfaces, and misconception
+corrections it depends on must be accurate and load-bearing.
+
+## Gates
+
+| Gate | Required check | Current status |
+| --- | --- | --- |
+| Definition accuracy | Concepts used by benchmark papers match the physics object they claim to model. | Ongoing; high-risk fixes for Berezinian, black holes, fermionic actions, curvature, Wightman distributions, and counterterms are closed. |
+| Logical-flow capture | Paper steps are represented as typed claims, supports, bridges, or derived theorems; hidden assumptions are explicit. | Mostly in place for current paper files; Weinberg-Witten current branch remains partial. |
+| Misconception correction | Relevant misconceptions have typed `MisconceptionFormalization` payloads and nonanonymous anchors. | Catalog has typed payloads; benchmark-specific coverage review remains open. |
+| Bridge explicitness | Cross-lane arguments use typed bridge records rather than prose slogans. | Wightman-AQFT is the template; more bridges are needed for Lagrangian-Hamiltonian, classical-quantum, and Wightman-Schwinger flows. |
+| Canonical-instance load test | At least one concrete example exercises each major lane's definitions. | Stages 2-4 cover GR, Wightman/KG, SUSY, and Maxwell. |
+
+## WittenConstraints Dependency Accuracy
+
+| Dependency | Accuracy target | Status |
+| --- | --- | --- |
+| `WittenIndexData` | Trace expression, trace value, and integer index are tied by equality, not prose. | Closed for finite paired spectra; `QFT.Supersymmetry.PairedSpectrum` now uses explicit real energies and Boltzmann weights, with a theorem relating the real trace to the integer index. |
+| `SUSYQuantumMechanics` | State space, algebra, trace-class support, spectrum support, and vacuum criterion are explicit. | Usable; infinite-dimensional oscillator remains open. |
+| `Z2GradedStateSpace` | Bosonic/fermionic sectors are parity eigensectors with decomposition and intersection laws. | Closed for current interface; finite validation exists. |
+| `PositiveEnergyPairingData` | Positive-energy pairing uses a supercharge, preserves positive energy, and swaps sectors. | Interface present; canonical oscillator consumer remains open. |
+| `SUSYBoundaryConditionData` | Boundary data must state preserved supercharges and completeness. | Present; source-specific WC audit remains open. |
+| `CompactifiedSYMRegulator` | Regulator-to-SYM bridge must remain explicit, not identified with the physical theory. | Strengthened; WC now uses typed `T^3` geometry, finite-volume regulator data, spin-cycle data, selected preserved supercharge data, and flat gauge-twist holonomy. Concrete SU(N) quantized-sector computation remains deferred. |
+| `FlatModuli` | Classical flat connections on `T^n` should be commuting holonomy tuples modulo simultaneous conjugation, not labels. | Initial carrier landed in `QFT.GaugeTheory.FlatConnectionsOnTori`; raw classical moduli are kept distinct from Witten's quantized vacuum-sector count. |
+
+## Weinberg-Witten Dependency Accuracy
+
+| Dependency | Accuracy target | Status |
+| --- | --- | --- |
+| `MasslessOneParticleState` | Momentum/helicity eigenstate data with positive-energy on-shell momentum. | Present. |
+| `StressBranchSetup` | Rotation modes are selected tensor modes with allowed weights. | Stress branch has real algebraic derivations. |
+| `StressForwardLimitBridge` | Off-forward convergence and forward normalization are explicit. | Partly closed; `T^{00}` nonzero forward-mode lemma exists, bridge-wide use remains open. |
+| `CurrentBranchSetup` | Mirror vector-current branch should derive the helicity bound. | Open; currently assumption-discharged in the paper benchmark. |
+| `WightmanQFT` | Operator-distribution and locality data are distributional/smeared. | Present; free KG canonical instance remains open. |
+| `NoetherCurrentData` | Current data must be tied to action symmetry, not a bare label. | Present, but benchmark consumers need further review. |
+
+## Misconception Coverage Targets
+
+Benchmark-specific coverage review should check at least:
+
+- AMPS: firewall contradiction, complementarity, ER=EPR, and locality/factorization
+  misconceptions.
+- WittenConstraints: zero Witten index is inconclusive; finite-volume regulator
+  is not the physical theory; gauge redundancy is not physical multiplicity.
+- Weinberg-Witten: Lorentz-covariant current/stress tensor hypotheses are not
+  optional; S-matrix objects are framework-relative, not universal observables.
+- Bell: measurement independence is a distinct premise, not a hidden theorem of
+  locality and definite outcomes.
+- c-theorem/Coleman: two-dimensional IR fluctuations and monotone RG quantities
+  require the stated analytic hypotheses.
+
+## Bridge Explicitness Targets
+
+| Bridge | Current best interface | Next action |
+| --- | --- | --- |
+| Wightman to AQFT | `QFT.Bridges.WightmanAQFT` | Instantiate with free KG once Stage 3 lands. |
+| Wightman to Schwinger/OS | `QFT.Euclidean.WickRotation` and OS support records | Add typed `IsLimitOf`/continuation bridge after KG. |
+| Lagrangian to Hamiltonian | Mechanics and field-theory action records | Add a bridge record when the first canonical mechanics/field example needs it. |
+| Classical to quantum | Philosophy relations and benchmark stacks | Keep explicit support/bridge IDs; avoid prose-only quantization slogans. |
+| Gauge quotient to physical observables | Gauge-theory observable/equivalence records | Use Maxwell as the first canonical bridge client. |
+
+## Acceptance Use
+
+Before a benchmark is promoted in maturity, it should pass:
+
+- every dependent concept has a row in this audit or a more specific lane audit;
+- each hidden theorem is either locally derived or represented by a named
+  support/assumption with replacement target;
+- misconceptions relevant to the benchmark are covered by typed records;
+- any cross-lane step uses a bridge record or a deliberately named support
+  boundary.

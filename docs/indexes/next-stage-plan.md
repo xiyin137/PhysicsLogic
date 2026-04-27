@@ -1,0 +1,304 @@
+# Next Stage Development Plan
+
+Date: 2026-04-26
+
+This is the tracked execution mirror for the audit and coordination record.
+The historical `agents_chat.md` audit thread has been archived locally as
+`agents_chat_archive_2026-04-26.md`, and the fresh `agents_chat.md` file is now
+the concise active coordination line.  Both are taken seriously regardless of
+whether they are tracked by git; this file makes the current executable plan
+easy to find, review, and keep in sync with repository docs.
+
+## Vision
+
+PhysicsLogic is building a physics-faithful Lean architecture for theoretical
+physics.  The aim is not to prove every supporting mathematical theorem locally.
+The aim is to represent physics claims with the right typed objects, explicit
+assumptions, honest theorem boundaries, source/provenance links, framework
+relations, and canonical examples.
+
+The next stage should answer the central criticism from the archived
+agents-chat audit: the architecture has become substantially sound, but it must
+now prove that it is load-bearing by producing canonical physics instances
+rather than more metadata.
+
+## Planning Rules
+
+- Treat `agents_chat_archive_2026-04-26.md` as the absorbed historical audit
+  ledger and fresh `agents_chat.md` as the active coordination line.
+- Prefer execution over another broad audit pass until substantial new code
+  lands.
+- Do not add a new architectural layer unless it is tied to a canonical
+  instance, a local proof, or a concrete regression gate.
+- Keep papers as benchmark clients.  Reusable physics definitions belong in
+  domain modules.
+- Keep free-text `notes : String` commentary-only; move semantic content into
+  typed fields, support ids, anchors, or explicit laws.
+- Use `docs/indexes/mission-readiness-audit.md` as the refined mission gate:
+  accurate definitions, logical-flow capture, typed misconception correction,
+  bridge explicitness, and canonical-instance load tests.
+- Every stage must pass `scripts/audit_physicslogic.sh`.
+
+## Agents-Chat Issue Disposition
+
+| # | Audit issue | Current status | Next-stage action |
+| --- | --- | --- | --- |
+| 1 | Proper lambda-zero-valued Berezinian | Closed in Lean | Keep regression tests and downstream audit |
+| 2 | Lambda-zero-valued action functionals for fermions | Closed for core boundary | Keep `FermionicActionBoundaryAudit` in downstream consumers |
+| 3 | `BlackHole` must enforce event horizon | Closed in Lean | Keep regression tests |
+| 4 | QFT UV-completion framework typing | Closed in Lean | Use in canonical examples |
+| 5 | QFT theorem assumptions should use `MathSupportAssumption` | Closed for named sites | Keep scan gate |
+| 6 | Schwarzschild from explicit metric | Open | Stage 2 milestone |
+| 7 | Free Klein-Gordon/Wightman canonical instance | Open | Stage 3 milestone |
+| 8 | Infinite-dimensional SUSY oscillator | Open | Stage 4 milestone |
+| 9 | U(1) Maxwell canonical instance | Open | Stage 4 milestone |
+| 10 | `FormalizationStack` consumers beyond Bell | Partial | Deepen WittenConstraints and Weinberg-Witten stacks |
+| 11 | Standard Model as composite | Closed as first slice | Continue technical SM content |
+| 12 | Notes-policy count refresh | Closed, but stale prose remains | Keep docs synchronized to audit budget |
+| 13 | AQFT old projection cleanup | Closed | Keep scan gate |
+| 14 | Semantic audit of `notes : String` | Open | Stage 5 migration sprint |
+| 15 | `Dimful` to `Quantity dimension` | Open | Stage 5 units sprint |
+| 16 | Typed `IsFrameworkInstance` relation | Open | Add with canonical instances |
+| 17 | Typed `IsLimitOf` relation | Open | Add with concrete KG/AQFT/EFT limits |
+| 18 | Black-hole first law variational identity | Closed in Lean | Keep regression tests |
+| 19 | Liouville theorem should not be a structure field | Closed in Lean | Keep regression tests |
+| 20 | Generalize canonical-instance audit witnesses | Initial record landed | Apply `CanonicalInstanceAudit` to each new partial/canonical example |
+| 21 | Standardize `Catalog.Frameworks` namespace usage | Open | Stage 1 doc and cleanup |
+| 22 | Goldstone conclusion as imported conclusion | Closed in Lean | Keep regression tests |
+| 23 | Audit other wrapper-over-scalar structures | Partial | Include in downstream lambda-zero audit |
+| 24 | Definition-compatibility policy | Closed | Maintain |
+| 25 | Archive or summarize `agents_chat.md` | Closed | Archived full chat and created fresh active line |
+
+## Stage 0: Coordination And Gates
+
+Target duration: 1-2 days.
+
+Deliverables:
+
+- This tracked plan exists and is linked from the index atlas.
+- README root-target description matches `PhysicsLogic.lean`.
+- Stale notes-count references are corrected to the current audit budget:
+  129 default notes fields and 201 total notes declarations/assignments under
+  `PhysicsLogic/`.
+- The audit script checks all forbidden forms named by the blueprint:
+  `sorry`, `axiom`, `Bool`, theorem-shaped `_via_assumption`,
+  `Classical.choose`, `fun _ => True`, direct `True` placeholders, and blanket
+  unused-variable linter masks.
+- The historical agents-chat audit is archived as
+  `agents_chat_archive_2026-04-26.md`; fresh coordination continues in the
+  compact `agents_chat.md`.
+- One-time spot checks for the remaining "Closed in Lean" rows requested by
+  Claude are represented in tests or the audit gate:
+  AQFT locality uses Mathlib multiplication, black-hole first law is the full
+  variational identity, Goldstone mode conclusions are imported conclusions,
+  and definition-compatibility boundaries exercise Grassmann-even actions.
+- `docs/indexes/mission-readiness-audit.md` exists and records the
+  definition-accuracy dependencies for WittenConstraints and Weinberg-Witten.
+
+Acceptance:
+
+```bash
+scripts/audit_physicslogic.sh
+```
+
+## Stage 1: Regression And Small Semantic Fixes
+
+Target duration: 1 week.
+
+Deliverables:
+
+- Add or confirm regression assertions for:
+  - lambda-zero Berezinian and `BerezinianWeightProjection`;
+  - `GradedActionFunctional`;
+  - `BlackHole.eventHorizon_nonempty`;
+  - QFT framework UV status distinctions;
+  - AQFT Mathlib multiplication usage;
+  - Standard Model composite UV-status separation.
+- Keep the repaired GHS assumption boundary in
+  `PhysicsLogic/QFT/Euclidean/Lattice.lean`: the imported theorem uses
+  `MathSupportAssumption` and consumes the displayed ferromagnetic hypothesis.
+- Use the reusable `CanonicalInstanceAudit` record for partial and canonical
+  examples.  It is already applied to the integrated one-mode Wightman example
+  beyond SUSY-QM; each Stage 2-4 example should add a similar audit entry.
+- Start the misconception-catalog completeness pass: for each active benchmark,
+  record whether its relevant misconceptions are covered by typed
+  `MisconceptionFormalization` payloads.
+- Start the bridge-explicitness pass: compare each benchmark's cross-lane steps
+  against the bridge targets in `mission-readiness-audit.md`.
+- Keep `QFT.Supersymmetry.PairedSpectrum` as the reusable derivation layer for
+  finite paired spectra: explicit real energies and Boltzmann weights enter
+  the real graded trace, positive-energy boson/fermion multiplicities cancel,
+  and a theorem relates the real trace to the integer zero-mode index.
+- Add the Weinberg-Witten current-branch algebraic derivation as a mirror of
+  the existing stress-branch derivation, and replace the remaining
+  `wwCurrentBranchHelicityBound` assumption discharge where possible.
+- Use the new `forwardStressTensorEntry_energy_energy_nonzero` and
+  `forwardTensorModeValue_energyEnergy_nonzero` lemmas where a stress-branch
+  bridge selects the `T^{00}` tensor mode; prove analogous selected-mode
+  nonzero lemmas as needed.
+- Choose and document the convention for `PaperLogic.Catalog.Frameworks`
+  shorthand usage.
+
+Acceptance:
+
+- Every partial example has typed scope/audit data, not only prose.
+- Active benchmark dependencies have a definition-accuracy row or an explicit
+  follow-up in `mission-readiness-audit.md`.
+- The GHS theorem boundary continues to use its ferromagnetic hypothesis.
+- Downstream fermionic or mixed path-integral consumers can demand
+  `FermionicActionBoundaryAudit` when a complex action is projected from a
+  Grassmann-even action.
+- WittenConstraints can be specialized through
+  `WittenRegulatedSystemInput.ofFinitePairedSpectrum`, so finite paired-spectrum
+  trace formulas are derived from real Boltzmann traces rather than opaque or
+  integer-weight placeholders.
+- Local audit passes.
+
+## Stage 2: Schwarzschild From Coordinates
+
+Target duration: 2-3 weeks.
+
+Deliverables:
+
+- Add `PhysicsLogic/Examples/SchwarzschildFromCoordinates.lean`.
+- Define the Schwarzschild metric in coordinates.
+- Prove metric symmetry and nondegeneracy on the exterior region, or isolate the
+  hard algebra in a single named mathematical-support boundary.
+- Construct the Levi-Civita connection by the existing connection interface.
+- Build curvature from the connection and tie Ricci/Einstein tensors to that
+  curvature.
+- Assemble `SchwarzschildTheory.fromCoordinates`.
+- Build a `BlackHole` instance with explicit asymptotic and event-horizon data.
+
+Acceptance:
+
+- The canonical Schwarzschild example no longer relies on a raw
+  `metric_well_formed : PhysicsAssumption`.
+- `PhysicsLogicTest.lean` checks the constructor and the resulting black-hole
+  horizon fields.
+- If the vacuum-EFE coordinate calculation exceeds one focused week, isolate it
+  as a single named `MathSupportAssumption`
+  `AssumptionId.grSchwarzschildVacuumEFE` with a replacement target to the
+  future local theorem.
+
+## Stage 3: Free Klein-Gordon/Wightman
+
+Target duration: 2-3 weeks.
+
+Deliverables:
+
+- Add `PhysicsLogic/Examples/KleinGordonFreeField.lean`.
+- Define a nonzero smeared two-point Wightman distribution.
+- Add Wick-style higher-point data where feasible.
+- Represent positivity, spectrum, covariance, and clustering as local proofs or
+  named `MathSupportAssumption` theorem boundaries.
+- Provide pointwise boundary representatives only through the existing
+  distributional representative interface.
+- Exercise `QFT.Bridges.WightmanAQFT` with this nontrivial example.
+
+Acceptance:
+
+- A nonzero `WightmanFunctionTheory` builds.
+- `PhysicsLogicTest.lean` checks nonzero two-point behavior and bridge
+  reachability.
+- If spectral-representation positivity is not locally proved in the first
+  pass, use a single named `MathSupportAssumption` boundary while keeping the
+  nonzero distributional theory and bridge wiring concrete.
+
+## Stage 4: Second Canonical-Instance Wave
+
+Target duration: 4-6 weeks.
+
+Deliverables:
+
+- Infinite-dimensional SUSY harmonic oscillator:
+  - actual state/spectrum data;
+  - supercharge and Hamiltonian relation;
+  - positive-energy boson/fermion pairing;
+  - Witten index computed from spectral data.
+- U(1) Maxwell:
+  - gauge field, curvature, gauge equivalence;
+  - Maxwell action and field equations;
+  - gauge-invariant observables;
+  - a concrete framework/status view.
+- Add `IsFrameworkInstance` only after at least one new canonical instance uses
+  it.
+- Prefer the U(1) Maxwell example as the first `IsFrameworkInstance` user.
+
+Acceptance:
+
+- At least one additional row in `concrete-instance-program.md` moves from
+  partial/pending to canonical validation.
+- New framework-instance relation is exercised by a real instance.
+
+## Stage 5: Notes, Units, And Limits
+
+Target duration: 2-3 weeks.
+
+Deliverables:
+
+- Migrate high-risk semantic `notes : String` content into typed records.
+- Start `Dimful -> Quantity dimension` migration in new and touched modules.
+- Add `IsLimitOf` with concrete users:
+  - Wightman boundary/continuum limits;
+  - Wightman-AQFT bridge limits;
+  - EFT/UV theory limits.
+- Make the Wightman-AQFT bridge limit the first `IsLimitOf` consumer; EFT/UV
+  limits can follow after Maxwell or KG supplies a concrete client.
+
+Acceptance:
+
+- Notes budgets do not increase.
+- New unit-facing code prefers `Quantity dimension`.
+- `IsLimitOf` has at least one nontrivial consumer.
+
+## Stage 6: Paper And Frontier Readiness
+
+Target duration: 2-4 weeks.
+
+Deliverables:
+
+- Deepen WittenConstraints and Weinberg-Witten benchmark stacks beyond singleton
+  shape where the paper content supports it.
+- After the Stage 4 SUSY oscillator lands, promote WittenConstraints from
+  `argumentMap` toward `interfaceThreaded` by specializing its regulated input
+  to the derived paired-spectrum data and replacing the generic
+  `nonzero_index_input` support with the computed-index theorem.
+- Keep paper maturity manifests honest: theorem-carrier files carry theorem
+  obligations; argument-map files disclose support/source debt.
+- Extend Standard Model technical content: representations, covariant
+  derivatives, Yukawa/Higgs data, anomaly derivations, and BRST/BV
+  renormalization hooks.
+
+Acceptance:
+
+- Paper stacks expose multi-claim structure where appropriate.
+- No reusable physics definitions are owned only by `Papers/`.
+- Every promoted benchmark passes the definition-accuracy and logical-flow
+  capture gate in `mission-readiness-audit.md`.
+
+## Deferred Until Canonical Instances Land
+
+The following are important but should not displace the next canonical-instance
+work:
+
+- broad new audit cycles over already-reviewed axes;
+- physics-aware proof automation;
+- full KMS/thermal QFT;
+- functorial AdS/CFT;
+- higher-form symmetry and anomaly inflow;
+- lattice gauge theory restoration beyond the Maxwell/U(1) validation path.
+
+## Weekly Gate
+
+At the end of each development week:
+
+```bash
+lake build PhysicsLogic
+lake build PhysicsLogicTest
+scripts/audit_physicslogic.sh --skip-build
+```
+
+The week is not complete if any gate fails, notes budgets increase without an
+explicit typed migration rationale, or a new public interface lands without a
+test/example assertion.
