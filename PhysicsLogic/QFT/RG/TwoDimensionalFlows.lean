@@ -201,14 +201,73 @@ def cigar_liouville_mirror_duality_via_assumption
     CigarLiouvilleMirrorDuality data := by
   exact h_phys.proof
 
+/-- Label for a unitary Virasoro minimal model `M(m,m+1)`.
+
+    The lower bound is part of the data because the formula is not intended as
+    an arbitrary numerical assignment outside the unitary minimal-model series. -/
+structure UnitaryMinimalModelLabel where
+  m : ℕ
+  unitaryRange : 2 ≤ m
+
+/-- Formula data for the unitary minimal-model central charge
+`c_m = 1 - 6/(m(m+1))`. -/
+structure MinimalModelCentralChargeFormula where
+  vacuumCharge : ℝ
+  deficitNumerator : ℝ
+
+/-- The unitary Virasoro minimal-model central-charge formula. -/
+def unitaryMinimalModelFormula : MinimalModelCentralChargeFormula where
+  vacuumCharge := 1
+  deficitNumerator := 6
+
+/-- Evaluate the minimal-model central-charge formula at a unitary label. -/
+noncomputable def MinimalModelCentralChargeFormula.evaluate
+    (formula : MinimalModelCentralChargeFormula)
+    (label : UnitaryMinimalModelLabel) : CentralCharge :=
+  formula.vacuumCharge -
+    formula.deficitNumerator / ((label.m : ℝ) * (label.m + 1 : ℝ))
+
 /-- Unitary Virasoro minimal-model central charge
 `c_m = 1 - 6/(m(m+1))`. -/
-noncomputable def unitaryMinimalModelCentralCharge (m : ℕ) : CentralCharge :=
-  1 - 6 / ((m : ℝ) * (m + 1 : ℝ))
+noncomputable def unitaryMinimalModelCentralCharge
+    (label : UnitaryMinimalModelLabel) : CentralCharge :=
+  unitaryMinimalModelFormula.evaluate label
 
-/-- A concrete c-function interpolating linearly from tricritical Ising
-`c=7/10` at `t=0` to Ising `c=1/2` at `t=1`. -/
+/-- Ising model as the unitary minimal model `M(3,4)`. -/
+def isingMinimalModelLabel : UnitaryMinimalModelLabel where
+  m := 3
+  unitaryRange := by norm_num
+
+/-- Tricritical Ising model as the unitary minimal model `M(4,5)`. -/
+def tricriticalIsingMinimalModelLabel : UnitaryMinimalModelLabel where
+  m := 4
+  unitaryRange := by norm_num
+
+/-- Linear c-function data connecting two unitary minimal-model endpoints.
+
+    This is only a typed finite-dimensional model of the endpoint c-values and
+    an interpolation parameter; Zamolodchikov monotonicity remains a separate
+    theorem/assumption about actual RG flows. -/
+structure LinearCFunctionFlow where
+  uvEndpoint : UnitaryMinimalModelLabel
+  irEndpoint : UnitaryMinimalModelLabel
+
+/-- Evaluate the endpoint-linear c-function at a parameter `t`. -/
+noncomputable def LinearCFunctionFlow.evaluate
+    (flow : LinearCFunctionFlow) (t : ℝ) : ℝ :=
+  (1 - t) * unitaryMinimalModelCentralCharge flow.uvEndpoint +
+    t * unitaryMinimalModelCentralCharge flow.irEndpoint
+
+/-- Endpoint data for the tricritical-Ising-to-Ising minimal-model flow. -/
+def tricriticalIsingToIsingCFlowData : LinearCFunctionFlow where
+  uvEndpoint := tricriticalIsingMinimalModelLabel
+  irEndpoint := isingMinimalModelLabel
+
+/-- A concrete endpoint-linear c-function from tricritical Ising to Ising.
+
+    The numerical endpoint values are supplied by the minimal-model formula
+    evaluated at `M(4,5)` and `M(3,4)`, not by a closed literal interpolation. -/
 noncomputable def tricriticalIsingToIsingLinearCFlow (t : ℝ) : ℝ :=
-  (7 : ℝ) / 10 - (1 / 5) * t
+  tricriticalIsingToIsingCFlowData.evaluate t
 
 end PhysicsLogic.QFT.RG

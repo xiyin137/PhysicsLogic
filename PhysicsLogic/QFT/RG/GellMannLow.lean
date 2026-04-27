@@ -139,15 +139,51 @@ structure PerturbativeBeta where
   /-- Higher-loop coefficients -/
   higher : ℕ → BetaFunctionValue
 
+/-- A monomial contribution to a perturbative beta function.
+
+    This separates the loop coefficient from the power of the running coupling,
+    so named beta functions are assembled from perturbative data rather than
+    introduced as closed literal expressions. -/
+structure CouplingMonomial where
+  coefficient : BetaFunctionValue
+  couplingPower : ℕ
+
+/-- Evaluate a perturbative coupling monomial at a coupling value. -/
+noncomputable def CouplingMonomial.evaluate
+    (term : CouplingMonomial) (g : DimensionlessCoupling) : BetaFunctionValue :=
+  term.coefficient * g ^ term.couplingPower
+
+/-- The `β₀ g³` monomial carried by a one-loop beta function. -/
+def oneLoopMonomial (β₀ : BetaFunctionValue) : CouplingMonomial where
+  coefficient := β₀
+  couplingPower := 3
+
+/-- The two monomial contributions retained in a two-loop beta function. -/
+structure TwoLoopMonomialData where
+  cubic : CouplingMonomial
+  quintic : CouplingMonomial
+
+/-- Evaluate a two-loop monomial truncation. -/
+noncomputable def TwoLoopMonomialData.evaluate
+    (terms : TwoLoopMonomialData) (g : DimensionlessCoupling) :
+    BetaFunctionValue :=
+  terms.cubic.evaluate g + terms.quintic.evaluate g
+
+/-- The `β₀ g³ + β₁ g⁵` monomial data for the two-loop truncation. -/
+def twoLoopMonomials
+    (β₀ β₁ : BetaFunctionValue) : TwoLoopMonomialData where
+  cubic := oneLoopMonomial β₀
+  quintic := { coefficient := β₁, couplingPower := 5 }
+
 /-- One-loop beta function: β(g) ≈ β₀ g³ -/
 noncomputable def oneLoopBeta
     (β₀ : BetaFunctionValue) (g : DimensionlessCoupling) : BetaFunctionValue :=
-  β₀ * g^3
+  (oneLoopMonomial β₀).evaluate g
 
 /-- Two-loop beta function: β(g) ≈ β₀ g³ + β₁ g⁵ -/
 noncomputable def twoLoopBeta
     (β₀ β₁ : BetaFunctionValue) (g : DimensionlessCoupling) : BetaFunctionValue :=
-  β₀ * g^3 + β₁ * g^5
+  (twoLoopMonomials β₀ β₁).evaluate g
 
 /-- One-loop running coupling (exact solution)
 
@@ -289,6 +325,68 @@ structure CSOperatorMixing {d : ℕ} (rg : RGFramework d) where
 
 /- ============= QCD EXAMPLE ============= -/
 
+/-- Gauge-theory Casimir data entering universal perturbative beta coefficients.
+
+    `adjointCasimir = C_A`, `fundamentalCasimir = C_F`, and
+    `traceNormalization = T_F` in the conventional notation. -/
+structure GaugeCasimirData where
+  adjointCasimir : ℝ
+  fundamentalCasimir : ℝ
+  traceNormalization : ℝ
+
+/-- Universal Casimir formula data for a gauge-theory loop coefficient.
+
+    The one-loop coefficient uses `gaugeSelfWeight` and
+    `adjointMatterWeight`; the two-loop coefficient also uses
+    `fundamentalMatterWeight`.  Keeping these weights explicit prevents the
+    QCD specialization from being a closed SU(3) number hidden in a definition. -/
+structure GaugeLoopCasimirFormula where
+  gaugeSelfWeight : ℝ
+  adjointMatterWeight : ℝ
+  fundamentalMatterWeight : ℝ
+  denominator : ℝ
+
+/-- One-loop gauge beta coefficient from Casimir data in the convention
+`β(g) = β₀ g³ + ...`. -/
+noncomputable def GaugeLoopCasimirFormula.evaluateOneLoop
+    (formula : GaugeLoopCasimirFormula) (casimirs : GaugeCasimirData)
+    (N_f : ℕ) : BetaFunctionValue :=
+  -((formula.gaugeSelfWeight * casimirs.adjointCasimir -
+      formula.adjointMatterWeight * casimirs.traceNormalization * (N_f : ℝ)) /
+    formula.denominator)
+
+/-- Two-loop gauge beta coefficient from Casimir data in the convention
+`β(g) = β₀ g³ + β₁ g⁵ + ...`. -/
+noncomputable def GaugeLoopCasimirFormula.evaluateTwoLoop
+    (formula : GaugeLoopCasimirFormula) (casimirs : GaugeCasimirData)
+    (N_f : ℕ) : BetaFunctionValue :=
+  -((formula.gaugeSelfWeight * casimirs.adjointCasimir ^ 2 -
+      formula.adjointMatterWeight * casimirs.adjointCasimir *
+        casimirs.traceNormalization * (N_f : ℝ) -
+      formula.fundamentalMatterWeight * casimirs.fundamentalCasimir *
+        casimirs.traceNormalization * (N_f : ℝ)) /
+    formula.denominator)
+
+/-- SU(3) Casimirs for quarks in the fundamental representation. -/
+noncomputable def su3FundamentalCasimirs : GaugeCasimirData where
+  adjointCasimir := 3
+  fundamentalCasimir := 4 / 3
+  traceNormalization := 1 / 2
+
+/-- Universal one-loop QCD coefficient weights and normalization. -/
+noncomputable def qcdOneLoopFormula : GaugeLoopCasimirFormula where
+  gaugeSelfWeight := 11
+  adjointMatterWeight := 4
+  fundamentalMatterWeight := 0
+  denominator := 16 * Real.pi ^ 2
+
+/-- Universal two-loop QCD coefficient weights and normalization. -/
+noncomputable def qcdTwoLoopFormula : GaugeLoopCasimirFormula where
+  gaugeSelfWeight := 34
+  adjointMatterWeight := 20
+  fundamentalMatterWeight := 12
+  denominator := (16 * Real.pi ^ 2) ^ 2
+
 /-- QCD beta-function coefficients in the convention `β(g) = β₀ g³ + β₁ g⁵ + …`.
     With this convention, asymptotic freedom corresponds to `β₀ < 0`.
 
@@ -297,11 +395,10 @@ structure CSOperatorMixing {d : ℕ} (rg : RGFramework d) where
 
     For SU(3): C_A = 3, C_F = 4/3, T_F = 1/2 -/
 noncomputable def qcdBeta0 (N_f : ℕ) : BetaFunctionValue :=
-  -((11 * 3 - 4 * (1 / 2 : ℝ) * (N_f : ℝ)) / (16 * Real.pi^2))
+  qcdOneLoopFormula.evaluateOneLoop su3FundamentalCasimirs N_f
 
 noncomputable def qcdBeta1 (N_f : ℕ) : BetaFunctionValue :=
-  -((34 * 9 - 20 * 3 * (1 / 2 : ℝ) * (N_f : ℝ) -
-      12 * (4 / 3 : ℝ) * (1 / 2 : ℝ) * (N_f : ℝ)) / (16 * Real.pi^2)^2)
+  qcdTwoLoopFormula.evaluateTwoLoop su3FundamentalCasimirs N_f
 
 /-- QCD one-loop coefficient is negative for `N_f < 33/2`
     in the `β(g) = β₀ g³ + O(g⁵)` convention. -/

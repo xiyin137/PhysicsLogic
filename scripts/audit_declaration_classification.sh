@@ -119,6 +119,13 @@ def compact_body(text)
   text.lines.map { |line| line.sub(/--.*$/, "").strip }.reject(&:empty?).join(" ")
 end
 
+def code_without_comments(text)
+  text.gsub(%r{/-.*?-/}m, "")
+    .lines
+    .map { |line| line.sub(/--.*$/, "") }
+    .join
+end
+
 def body_after_assignment(text)
   if text.include?(":=")
     text.split(":=", 2).last.to_s
@@ -150,25 +157,26 @@ def type_alias?(text)
 end
 
 def literal_physics_result?(name, text)
+  code = code_without_comments(text)
   down = name.downcase
   return false if down =~ /(timeindex|xindex|yindex|zindex)$/
   return false if down =~ /(field|space|carrier|state|operator|tensor)$/
   return false unless down =~ RESULT_NAME_RE
-  return false if type_alias?(text)
-  return false if record_constructor?(text)
-  return false if text =~ /\b(anomalyContributionSum|LeftWeylMultiplet|List\s+LeftWeylMultiplet)\b/
+  return false if type_alias?(code)
+  return false if record_constructor?(code)
+  return false if code =~ /\b(anomalyContributionSum|LeftWeylMultiplet|List\s+LeftWeylMultiplet)\b/
   if name.start_with?("PhysicsLogic.QFT.CFT.TwoDimensional.") &&
-      text =~ /\b(stressTensorDoubleContractionCoeff|centralChargeFromTTOPEFourthPole|minimal_model_c|minimal_model_weight_formula|isingKacLabel|correlationLengthExponentFromEnergyWeight|magnetizationExponentFromSpinWeightAndNu|susceptibilityExponentFromSpinWeightAndNu)\b/
+      code =~ /\b(stressTensorDoubleContractionCoeff|centralChargeFromTTOPEFourthPole|minimal_model_c|minimal_model_weight_formula|isingKacLabel|correlationLengthExponentFromEnergyWeight|magnetizationExponentFromSpinWeightAndNu|susceptibilityExponentFromSpinWeightAndNu)\b/
     return false
   end
 
-  signature = text.split(/:=|\bwhere\b/, 2).first.to_s
+  signature = code.split(/:=|\bwhere\b/, 2).first.to_s
   has_parameters = signature =~ /(\([^)]*:\s*[^)]*\)|\{[^}]*:\s*[^}]*\}|\[[^\]]*\])/
   return false if has_parameters && down !~ HIGH_RISK_LITERAL_RE
 
-  rhs = body_after_assignment(text)
+  rhs = body_after_assignment(code)
   return false if rhs.empty?
-  short_block?(text) && rhs =~ /(\b\d+\b|Real\.pi|Complex\.I|Complex\.exp|Real\.sqrt|\/|\^)/
+  short_block?(code) && rhs =~ /(\b\d+\b|Real\.pi|Complex\.I|Complex\.exp|Real\.sqrt|\/|\^)/
 end
 
 def formula_def?(name, text)

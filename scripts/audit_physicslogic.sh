@@ -142,10 +142,10 @@ path = ARGV.fetch(0)
 budgets = {
   "Theatre" => 20,
   "Wrapper" => 13,
-  "LiteralPhysicsResult" => 4,
+  "LiteralPhysicsResult" => 2,
 }
 layer_budgets = {
-  "yes" => 37,
+  "yes" => 35,
 }
 
 classification_counts = Hash.new(0)
@@ -460,6 +460,36 @@ check_no_matches "AMPS reader blockers use existing setup fields" \
 check_no_matches "RG phi4 literal beta-function theatre file is removed" \
   'phi4OneLoop(Beta|Coefficient|ChannelMultiplicity|LogCounterterm)|scalarBubbleLogCoefficient\b' \
   PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+check_has_matches "Gell-Mann-Low one-loop beta uses monomial substrate" \
+  'structure\s+CouplingMonomial\b' \
+  PhysicsLogic/QFT/RG/GellMannLow.lean
+check_has_matches "Gell-Mann-Low one-loop beta evaluates the monomial substrate" \
+  '\(oneLoopMonomial β₀\)\.evaluate g' \
+  PhysicsLogic/QFT/RG/GellMannLow.lean
+check_has_matches "Gell-Mann-Low QCD beta uses Casimir data" \
+  'structure\s+GaugeCasimirData\b' \
+  PhysicsLogic/QFT/RG/GellMannLow.lean
+check_has_matches "Gell-Mann-Low QCD beta0 uses one-loop Casimir formula" \
+  'qcdOneLoopFormula\.evaluateOneLoop su3FundamentalCasimirs N_f' \
+  PhysicsLogic/QFT/RG/GellMannLow.lean
+check_no_matches "Gell-Mann-Low QCD beta0 is not a raw SU3 literal formula" \
+  '11 \* 3 - 4 \* \(1 / 2 : ℝ\)' \
+  PhysicsLogic/QFT/RG/GellMannLow.lean
+check_has_matches "2D RG minimal models use unitary labels" \
+  'structure\s+UnitaryMinimalModelLabel\b' \
+  PhysicsLogic/QFT/RG/TwoDimensionalFlows.lean
+check_has_matches "2D RG central charges use formula data" \
+  'structure\s+MinimalModelCentralChargeFormula\b' \
+  PhysicsLogic/QFT/RG/TwoDimensionalFlows.lean
+check_has_matches "2D RG c-flow uses endpoint flow data" \
+  'structure\s+LinearCFunctionFlow\b' \
+  PhysicsLogic/QFT/RG/TwoDimensionalFlows.lean
+check_has_matches "2D RG tricritical-to-Ising flow evaluates endpoint data" \
+  'tricriticalIsingToIsingCFlowData\.evaluate t' \
+  PhysicsLogic/QFT/RG/TwoDimensionalFlows.lean
+check_no_matches "2D RG tricritical-to-Ising flow is not a raw literal interpolation" \
+  '\(7 : ℝ\) / 10 - \(1 / 5\) \* t' \
+  PhysicsLogic/QFT/RG/TwoDimensionalFlows.lean
 check_no_matches "cTheorem no longer blocks on whole TwoDimensionalFlows lane" \
   '`PhysicsLogic\.QFT\.RG\.TwoDimensionalFlows\b' \
   PhysicsLogic/Papers/cTheorem.lean
