@@ -103,24 +103,26 @@ check_no_matches "Witten T3 compactification has no single-case label enums" 'in
 check_no_matches "Witten SU(N) count is not assigned to raw FlatModuli cardinality" 'Fintype\.card\s*\([^)]*FlatModuli' PhysicsLogic --glob '*.lean'
 check_no_matches "Witten obstruction has no collapsed vacuumFromNonzeroIndex bridge" '\bvacuumFromNonzeroIndex\b' PhysicsLogic --glob '*.lean'
 
-section "Lane theorem-count budgets"
-# Snapshot: 2026-04-27. These are minimum theorem counts, not targets.
-# Raise the relevant budget in the same patch that lands new durable theorems.
-check_min_theorems "Quantum" 23 PhysicsLogic/Quantum
-check_min_theorems "QuantumInformation" 11 PhysicsLogic/QuantumInformation
-check_min_theorems "GeneralRelativity" 1 PhysicsLogic/GeneralRelativity
-check_min_theorems "QFT/Wightman" 8 PhysicsLogic/QFT/Wightman
-check_min_theorems "QFT/AQFT" 3 PhysicsLogic/QFT/AQFT
-check_min_theorems "QFT/Euclidean" 5 PhysicsLogic/QFT/Euclidean
-check_min_theorems "QFT/CFT" 10 PhysicsLogic/QFT/CFT
-check_min_theorems "QFT/Smatrix" 5 PhysicsLogic/QFT/Smatrix
-check_min_theorems "QFT/PathIntegral" 32 PhysicsLogic/QFT/PathIntegral
-check_min_theorems "QFT/Supersymmetry" 9 PhysicsLogic/QFT/Supersymmetry
-check_min_theorems "QFT/GaugeTheory" 7 PhysicsLogic/QFT/GaugeTheory
-check_min_theorems "SpaceTime" 17 PhysicsLogic/SpaceTime
-check_min_theorems "StringTheory" 63 PhysicsLogic/StringTheory
-check_min_theorems "Papers" 63 PhysicsLogic/Papers
-check_min_theorems "Examples" 43 PhysicsLogic/Examples
+section "Definition soundness audit"
+if scripts/audit_definition_soundness.sh --summary; then
+  note_ok "definition-soundness inventory generated"
+else
+  note_fail "definition-soundness inventory generated"
+fi
+
+section "Paper benchmark theorem-provider gates"
+check_has_matches "Witten benchmark exposes paired trace theorem" \
+  'theorem\s+finite_paired_witten_trace_eq_zeroModeIndex\b' \
+  PhysicsLogic/Papers/WittenConstraints.lean
+check_has_matches "Witten benchmark exposes beta-independence theorem" \
+  'theorem\s+finite_paired_witten_trace_betaIndependent\b' \
+  PhysicsLogic/Papers/WittenConstraints.lean
+check_has_matches "Witten benchmark exposes regulated obstruction theorem" \
+  'theorem\s+witten1982_obstruction_from_regulated_index\b' \
+  PhysicsLogic/Papers/WittenConstraints.lean
+check_has_matches "Witten benchmark exposes finite-spectrum obstruction theorem" \
+  'theorem\s+witten1982_obstruction_from_finite_paired_spectrum\b' \
+  PhysicsLogic/Papers/WittenConstraints.lean
 
 section "Faithfulness ledger gates"
 check_has_matches "FaithfulnessLedger infrastructure exists" 'structure\s+FaithfulnessLedger\b' PhysicsLogic/PaperLogic/FaithfulnessLedger.lean

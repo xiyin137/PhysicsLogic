@@ -1007,6 +1007,24 @@ example :
   PhysicsLogic.Papers.WittenConstraints.manifest.declaredUniverseCount_within_maturity
 
 example :
+    PhysicsLogic.Papers.WittenConstraints.manifest.HasTheorem
+      `PhysicsLogic.Papers.WittenConstraints.witten1982_obstruction_from_regulated_index := by
+  simp [PaperFileManifest.HasTheorem,
+    PhysicsLogic.Papers.WittenConstraints.manifest]
+
+example (beta : ValidationBeta) :
+    PhysicsLogic.Papers.WittenConstraints.finite_paired_witten_trace_eq_zeroModeIndex
+      pairedSpectrumFinitePairedSpectrum beta =
+        pairedSpectrumFinitePairedSpectrum_trace_eq_index beta :=
+  rfl
+
+example (beta₁ beta₂ : ValidationBeta) :
+    pairedSpectrumFinitePairedSpectrum.gradedTraceReal beta₁ =
+      pairedSpectrumFinitePairedSpectrum.gradedTraceReal beta₂ :=
+  PhysicsLogic.Papers.WittenConstraints.finite_paired_witten_trace_betaIndependent
+    pairedSpectrumFinitePairedSpectrum beta₁ beta₂
+
+example :
     PhysicsLogic.Papers.WittenConstraints.finitePairedSpectrumFaithfulnessLedger.HasGapCapture
       (PaperGapCapture.sourceClaim
         PhysicsLogic.Papers.WittenConstraints.betaIndependenceSupport.id) := by
@@ -1051,7 +1069,7 @@ example :
     PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
 
 example :
-    PhysicsLogic.Papers.WittenConstraints.readerReconstruction.IsPartial :=
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction.IsFailing :=
   rfl
 
 example :
