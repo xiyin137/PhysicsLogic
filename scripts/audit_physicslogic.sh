@@ -525,6 +525,15 @@ check_has_matches "BRST exact implies closed is derived from nilpotency" \
 check_no_matches "BRST exact closure has no support-token wrapper" \
   'exact_implies_closed_via_assumption|MathSupportAssumption\s+AssumptionId\.brstExactImpliesClosed|AssumptionId\.brstExactImpliesClosed' \
   PhysicsLogic/QFT/BV/BRST.lean
+check_has_matches "BRST gauge-fixed action uses functional addition substrate" \
+  'def\s+addFieldFunctional\b' \
+  PhysicsLogic/QFT/BV/BRST.lean
+check_has_matches "BRST derives gauge-fixed action invariance" \
+  'theorem\s+gauge_fixed_brst_invariant\b' \
+  PhysicsLogic/QFT/BV/BRST.lean
+check_no_matches "BRST gauge-fixed invariance has no support-token wrapper" \
+  'gauge_fixed_brst_invariant_via_assumption|PhysicsAssumption\s+AssumptionId\.brstGaugeFixedInvariant|AssumptionId\.brstGaugeFixedInvariant' \
+  PhysicsLogic/QFT/BV/BRST.lean
 check_has_matches "BV exposes square-zero differential predicate" \
   'def\s+BVDifferentialSquareZero\b' \
   PhysicsLogic/QFT/BV/BatalinVilkovisky.lean

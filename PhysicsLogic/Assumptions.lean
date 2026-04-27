@@ -1267,6 +1267,12 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
       replacementTarget := some `PhysicsLogic.QFT.BV.BRST.exact_implies_closed
       rationale :=
         "The BRST exact-implies-closed implication is now derived directly from the square-zero BRST operator definition." }
+  else if entry.id = AssumptionId.brstGaugeFixedInvariant then
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.QFT.BV.BRST.gauge_fixed_brst_invariant
+      rationale :=
+        "BRST invariance of S_inv + sΨ is now derived from BRST additivity, invariance of S_inv, and nilpotency." }
   else if entry.id = AssumptionId.bvDifferentialNilpotent then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
@@ -1426,7 +1432,7 @@ def assumptionRegistry : List AssumptionEntry :=
   , ⟨AssumptionId.brstExactImpliesClosed,
       "Historical support id: BRST exact implies BRST closed is now derived from the nilpotent BRST operator definition."⟩
   , ⟨AssumptionId.brstGaugeFixedInvariant,
-      "BRST invariance of the gauge-fixed action is assumed in this abstraction layer."⟩
+      "Historical support id: BRST invariance of the gauge-fixed action is now derived from additivity, invariant-action closure, and nilpotency."⟩
   , ⟨AssumptionId.brstGaugeFixingDifferenceExact,
       "BRST exactness of differences between gauge-fixed actions is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.pathIntegralDiscretizedContinuumLimit,

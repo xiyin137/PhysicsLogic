@@ -100,6 +100,14 @@ structure FieldFunctional (GFS : Type*) where
   /-- Grassmann parity -/
   parity : GrassmannParity
 
+/-- Sum of two functionals with compatible ghost number and parity. -/
+def addFieldFunctional {GFS : Type*} (F G : FieldFunctional GFS)
+    (_h_ghost : F.ghost_number = G.ghost_number)
+    (_h_parity : F.parity = G.parity) : FieldFunctional GFS where
+  functional := fun φ => F.functional φ + G.functional φ
+  ghost_number := F.ghost_number
+  parity := F.parity
+
 /-- BRST transformation s
 
     A derivation on the field algebra satisfying:
@@ -117,6 +125,12 @@ structure BRSTOperator (GFS : Type*) where
   flips_parity : ∀ F : FieldFunctional GFS, (action F).parity = F.parity.flip
   /-- Nilpotency: s² = 0. The defining property of a BRST operator. -/
   nilpotent : ∀ F : FieldFunctional GFS, (action (action F)).functional = fun _ => 0
+  /-- Additivity on compatible functionals. -/
+  map_add : ∀ (F G : FieldFunctional GFS)
+      (h_ghost : F.ghost_number = G.ghost_number)
+      (h_parity : F.parity = G.parity),
+    (action (addFieldFunctional F G h_ghost h_parity)).functional =
+      fun φ => (action F).functional φ + (action G).functional φ
 
 /-- BRST transformations for Yang-Mills theory
 
@@ -229,6 +243,8 @@ structure GaugeFixedAction (GFS : Type*) where
   invariant_action : FieldFunctional GFS
   /-- Classical action has ghost number 0 -/
   inv_ghost : invariant_action.ghost_number = physicalGhostNumber
+  /-- Classical action is bosonic/even. -/
+  inv_parity : invariant_action.parity = GrassmannParity.even
   /-- Gauge-fixing fermion -/
   gf_fermion : GaugeFixingFermion GFS
   /-- BRST operator -/
@@ -236,11 +252,28 @@ structure GaugeFixedAction (GFS : Type*) where
   /-- Gauge-invariant action is BRST-closed -/
   inv_closed : BRSTClosed s invariant_action
 
+/-- The BRST variation of the gauge-fixing fermion has ghost number zero. -/
+theorem GaugeFixedAction.fixingTerm_ghost (gf : GaugeFixedAction GFS) :
+    (gf.s.action gf.gf_fermion.functional).ghost_number = physicalGhostNumber := by
+  have h := gf.s.raises_ghost gf.gf_fermion.functional
+  rw [gf.gf_fermion.ghost_constraint] at h
+  cases h_term : (gf.s.action gf.gf_fermion.functional).ghost_number with
+  | mk n =>
+      rw [h_term] at h
+      simp [physicalGhostNumber] at h ⊢
+      exact h
+
+/-- The BRST variation of the gauge-fixing fermion is even. -/
+theorem GaugeFixedAction.fixingTerm_parity (gf : GaugeFixedAction GFS) :
+    (gf.s.action gf.gf_fermion.functional).parity = GrassmannParity.even := by
+  rw [gf.s.flips_parity gf.gf_fermion.functional, gf.gf_fermion.parity_constraint]
+  rfl
+
 /-- The gauge-fixed action functional -/
 def GaugeFixedAction.action (gf : GaugeFixedAction GFS) : FieldFunctional GFS :=
-  ⟨fun φ => gf.invariant_action.functional φ + (gf.s.action gf.gf_fermion.functional).functional φ,
-   physicalGhostNumber,  -- sΨ has ghost number 0 since Ψ has ghost number -1
-   GrassmannParity.even⟩
+  addFieldFunctional gf.invariant_action (gf.s.action gf.gf_fermion.functional)
+    (by rw [gf.inv_ghost, gf.fixingTerm_ghost])
+    (by rw [gf.inv_parity, gf.fixingTerm_parity])
 
 /-- BRST invariance of the gauge-fixed action
 
@@ -248,12 +281,15 @@ def GaugeFixedAction.action (gf : GaugeFixedAction GFS) : FieldFunctional GFS :=
 
     This follows from gauge invariance of S_inv and nilpotency of s:
     s·S_gf = s·S_inv + s²·Ψ = 0 + 0 = 0 -/
-def gauge_fixed_brst_invariant_via_assumption (gf : GaugeFixedAction GFS) :
-    PhysicsAssumption AssumptionId.brstGaugeFixedInvariant
-      (BRSTClosed gf.s gf.action) →
+theorem gauge_fixed_brst_invariant (gf : GaugeFixedAction GFS) :
     BRSTClosed gf.s gf.action := by
-  intro h_phys
-  exact h_phys.proof
+  unfold BRSTClosed GaugeFixedAction.action
+  rw [gf.s.map_add]
+  funext φ
+  have h_inv := congrFun gf.inv_closed φ
+  have h_nil := congrFun (gf.s.nilpotent gf.gf_fermion.functional) φ
+  rw [h_inv, h_nil]
+  simp
 
 /-- Difference of gauge-fixed actions with same S_inv is BRST-exact
 
