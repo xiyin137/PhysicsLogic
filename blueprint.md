@@ -160,6 +160,10 @@ These recent improvements should not be undone:
   `φ(t,x,y,z)=1+2t`, computes its derivatives at the coordinate level, and
   proves its massless KG residual vanishes.  This is a classical pre-step, not
   the full free Klein-Gordon/Wightman canonical instance.
+- `Examples.MasslessPlaneWaveScalar` proves the trigonometric derivative
+  calculation for `φ(t,x)=sin(k(x-t))`: first and second time/spatial
+  derivatives are derived using Mathlib `HasDerivAt` lemmas, and the
+  one-spatial-dimensional massless wave-operator residual cancels.
 - `QuantumInformation.Channels` now has concrete Pauli `X` and `Z` operators
   on the actual `Qubit` Hilbert carrier, proves their linearity, basis action,
   involution laws, and the `XZ = -ZX` anticommutation relation.  This begins

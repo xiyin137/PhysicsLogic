@@ -193,6 +193,9 @@ Deliverables:
 - Use the new affine scalar substrate as the first theorem-bearing classical
   KG stepping stone: affine scalar fields compute `□φ = 0`, and the concrete
   `1 + 2t` example proves its massless KG residual is zero.
+- Use the massless plane-wave example as the next classical KG stepping stone:
+  `φ(t,x)=sin(k(x-t))` now has Lean-proved first/second time and spatial
+  derivatives and a derived wave-operator cancellation.
 - Add `PhysicsLogic/Examples/KleinGordonFreeField.lean`.
 - Define a nonzero smeared two-point Wightman distribution.
 - Add Wick-style higher-point data where feasible.

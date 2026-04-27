@@ -431,6 +431,18 @@ check_has_matches "Massless affine scalar example exists" \
 check_has_matches "Massless affine scalar example computes KG residual" \
   'theorem\s+timeLinearScalar_masslessKleinGordonResidual\b' \
   PhysicsLogic/Examples/MasslessAffineScalar.lean
+check_has_matches "Massless plane wave example exists" \
+  'def\s+leftMovingWave\b' \
+  PhysicsLogic/Examples/MasslessPlaneWaveScalar.lean
+check_has_matches "Massless plane wave derives time second derivative" \
+  'theorem\s+leftMovingWave_timeSecond_hasDerivAt\b' \
+  PhysicsLogic/Examples/MasslessPlaneWaveScalar.lean
+check_has_matches "Massless plane wave derives spatial second derivative" \
+  'theorem\s+leftMovingWave_spaceSecond_hasDerivAt\b' \
+  PhysicsLogic/Examples/MasslessPlaneWaveScalar.lean
+check_has_matches "Massless plane wave solves wave equation" \
+  'theorem\s+leftMovingWave_solves_massless_wave_equation\b' \
+  PhysicsLogic/Examples/MasslessPlaneWaveScalar.lean
 check_has_matches "FluidMechanics derives K41 second-order dimensional exponents" \
   'theorem\s+k41_secondOrderStructureDimension_forces_two_thirds\b' \
   PhysicsLogic/FluidMechanics/Basic.lean

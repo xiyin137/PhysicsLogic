@@ -48,6 +48,7 @@ open PhysicsLogic.Examples.IntegratedOneModeWightman
 open PhysicsLogic.Examples.ClassicalHarmonicOscillator
 open PhysicsLogic.Examples.MaxwellU1
 open PhysicsLogic.Examples.MasslessAffineScalar
+open PhysicsLogic.Examples.MasslessPlaneWaveScalar
 open PhysicsLogic.Examples.PoiseuilleFlow
 open PhysicsLogic.Examples.SU2T3VacuumSector
 open PhysicsLogic.Examples.WightmanZero
@@ -1311,6 +1312,22 @@ example (x : PhysicsLogic.SpaceTime.SpaceTimePoint) :
     AffineScalarField.typedKleinGordonResidual
       timeLinearScalar (0 : TypedMassScale) x = 0 :=
   timeLinearScalar_masslessKleinGordonResidual x
+
+example (k t x : ℝ) :
+    HasDerivAt (fun τ : ℝ => leftMovingWave k τ x)
+      (-k * Real.cos (k * (x - t))) t :=
+  leftMovingWave_time_hasDerivAt k t x
+
+example (k t x : ℝ) :
+    HasDerivAt (fun y : ℝ => leftMovingWave k t y)
+      (k * Real.cos (k * (x - t))) x :=
+  leftMovingWave_space_hasDerivAt k t x
+
+example (k t x : ℝ) :
+    masslessWaveResidual
+      (-(k ^ 2) * Real.sin (k * (x - t)))
+      (-(k ^ 2) * Real.sin (k * (x - t))) = 0 :=
+  (leftMovingWave_solves_massless_wave_equation k t x).2.2
 
 example (M : ℝ) :
     ∃ r : ℝ, 0 < r ∧ masslessFreeBosonLogFluctuation r > M :=
