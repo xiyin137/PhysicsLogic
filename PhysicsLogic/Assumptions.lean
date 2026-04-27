@@ -1162,13 +1162,13 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
   else if entry.id = AssumptionId.lorentzBoostPreservesMetric then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.SpaceTime.lorentzBoost
+      replacementTarget := some `PhysicsLogic.SpaceTime.lorentzBoostMatrix_preserves_minkowski
       rationale :=
         "Metric-preservation of explicit Lorentz transformations is linear algebra, not an irreducible physics postulate." }
   else if entry.id = AssumptionId.spatialRotationPreservesMetric then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.SpaceTime.spatialRotation
+      replacementTarget := some `PhysicsLogic.SpaceTime.spatialRotationMatrix_preserves_minkowski
       rationale :=
         "Metric-preservation of explicit Lorentz transformations is linear algebra, not an irreducible physics postulate." }
   else if entry.id = AssumptionId.lorentzInversePreservesMetric then

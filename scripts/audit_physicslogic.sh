@@ -482,6 +482,15 @@ check_has_matches "SpaceTime derives conformal causal-structure preservation" \
 check_no_matches "SpaceTime conformal preservation has no assumption-discharge helpers" \
   '_via_assumption|Assumption-discharge' \
   PhysicsLogic/SpaceTime/Conformal.lean
+check_has_matches "SpaceTime derives Lorentz boost metric preservation" \
+  'theorem\s+lorentzBoostMatrix_preserves_minkowski\b' \
+  PhysicsLogic/SpaceTime/Minkowski.lean
+check_has_matches "SpaceTime derives spatial rotation metric preservation" \
+  'theorem\s+spatialRotationMatrix_preserves_minkowski\b' \
+  PhysicsLogic/SpaceTime/Minkowski.lean
+check_no_matches "SpaceTime Minkowski transforms have no assumption-discharge helpers" \
+  'lorentzBoostPreservesMetric|spatialRotationPreservesMetric|MathSupportAssumption|PhysicsAssumption|Assumption-discharge|_via_assumption' \
+  PhysicsLogic/SpaceTime/Minkowski.lean
 check_has_matches "ClassicalFieldTheory defines affine Maxwell potentials" \
   'structure\s+AffineEMPotential\b' \
   PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean

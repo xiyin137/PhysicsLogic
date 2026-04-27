@@ -1,8 +1,8 @@
 import PhysicsLogic.SpaceTime.Metrics
-import PhysicsLogic.Assumptions
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.Tactic
 
 namespace PhysicsLogic.SpaceTime
 
@@ -272,19 +272,32 @@ noncomputable def lorentzBoostMatrix (v : ℝ) : Fin 4 → Fin 4 → ℝ :=
     | 3, 3 => 1
     | _, _ => 0
 
+/-- The explicit x-direction boost matrix preserves the Minkowski inner product. -/
+theorem lorentzBoostMatrix_preserves_minkowski (v : ℝ)
+    (h : ValidBoostVelocity v) :
+    ∀ x y : SpaceTimePoint,
+      minkowskiInnerProduct x y = minkowskiInnerProduct
+        (fun μ => ∑ ν, lorentzBoostMatrix v μ ν * x ν)
+        (fun μ => ∑ ν, lorentzBoostMatrix v μ ν * y ν) := by
+  intro x y
+  have hpos : 0 < 1 - v ^ 2 := by
+    change v ^ 2 < 1 at h
+    nlinarith [h]
+  have hnonneg : 0 ≤ 1 - v ^ 2 := le_of_lt hpos
+  have hsqrt_sq : Real.sqrt (1 - v ^ 2) ^ 2 = 1 - v ^ 2 :=
+    Real.sq_sqrt hnonneg
+  have hsqrt_ne : Real.sqrt (1 - v ^ 2) ≠ 0 :=
+    ne_of_gt (Real.sqrt_pos.2 hpos)
+  simp [minkowskiInnerProduct, lorentzBoostMatrix, Fin.sum_univ_four]
+  field_simp [hsqrt_ne]
+  rw [hsqrt_sq]
+  ring
+
 /-- Lorentz boost in x-direction -/
-noncomputable def lorentzBoost (v : ℝ) (_h : ValidBoostVelocity v)
-    (h_phys :
-      PhysicsLogic.MathSupportAssumption
-        PhysicsLogic.AssumptionId.lorentzBoostPreservesMetric
-        (∀ x y : SpaceTimePoint,
-          minkowskiInnerProduct x y = minkowskiInnerProduct
-            (fun μ => ∑ ν, lorentzBoostMatrix v μ ν * x ν)
-            (fun μ => ∑ ν, lorentzBoostMatrix v μ ν * y ν))) :
+noncomputable def lorentzBoost (v : ℝ) (h : ValidBoostVelocity v) :
     LorentzTransform where
   matrix := lorentzBoostMatrix v
-  preserves_metric := by
-    simpa [lorentzBoostMatrix] using h_phys.proof
+  preserves_metric := lorentzBoostMatrix_preserves_minkowski v h
 
 /-- Matrix entries for a spatial rotation around the z-axis. -/
 noncomputable def spatialRotationMatrix (θ : ℝ) : Fin 4 → Fin 4 → ℝ :=
@@ -298,18 +311,55 @@ noncomputable def spatialRotationMatrix (θ : ℝ) : Fin 4 → Fin 4 → ℝ :=
     | 3, 3 => 1
     | _, _ => 0
 
+/-- The explicit z-axis spatial rotation preserves the Minkowski inner product. -/
+theorem spatialRotationMatrix_preserves_minkowski (θ : ℝ) :
+    ∀ x y : SpaceTimePoint,
+      minkowskiInnerProduct x y = minkowskiInnerProduct
+        (fun μ => ∑ ν, spatialRotationMatrix θ μ ν * x ν)
+        (fun μ => ∑ ν, spatialRotationMatrix θ μ ν * y ν) := by
+  intro x y
+  have hx0 : (∑ ν, spatialRotationMatrix θ (0 : Fin 4) ν * x ν) = x 0 := by
+    simp [spatialRotationMatrix, Fin.sum_univ_four]
+  have hx1 :
+      (∑ ν, spatialRotationMatrix θ (1 : Fin 4) ν * x ν) =
+        Real.cos θ * x 1 - Real.sin θ * x 2 := by
+    simp [spatialRotationMatrix, Fin.sum_univ_four]
+    ring
+  have hx2 :
+      (∑ ν, spatialRotationMatrix θ (2 : Fin 4) ν * x ν) =
+        Real.sin θ * x 1 + Real.cos θ * x 2 := by
+    simp [spatialRotationMatrix, Fin.sum_univ_four]
+  have hx3 : (∑ ν, spatialRotationMatrix θ (3 : Fin 4) ν * x ν) = x 3 := by
+    simp [spatialRotationMatrix, Fin.sum_univ_four]
+  have hy0 : (∑ ν, spatialRotationMatrix θ (0 : Fin 4) ν * y ν) = y 0 := by
+    simp [spatialRotationMatrix, Fin.sum_univ_four]
+  have hy1 :
+      (∑ ν, spatialRotationMatrix θ (1 : Fin 4) ν * y ν) =
+        Real.cos θ * y 1 - Real.sin θ * y 2 := by
+    simp [spatialRotationMatrix, Fin.sum_univ_four]
+    ring
+  have hy2 :
+      (∑ ν, spatialRotationMatrix θ (2 : Fin 4) ν * y ν) =
+        Real.sin θ * y 1 + Real.cos θ * y 2 := by
+    simp [spatialRotationMatrix, Fin.sum_univ_four]
+  have hy3 : (∑ ν, spatialRotationMatrix θ (3 : Fin 4) ν * y ν) = y 3 := by
+    simp [spatialRotationMatrix, Fin.sum_univ_four]
+  simp [minkowskiInnerProduct, hx0, hx1, hx2, hx3, hy0, hy1, hy2, hy3]
+  have htrig : Real.cos θ ^ 2 + Real.sin θ ^ 2 = 1 := by
+    nlinarith [Real.sin_sq_add_cos_sq θ]
+  calc
+    -(x 0 * y 0) + x 1 * y 1 + x 2 * y 2 =
+        -(x 0 * y 0) + x 1 * y 1 * (Real.cos θ ^ 2 + Real.sin θ ^ 2) +
+          x 2 * y 2 * (Real.cos θ ^ 2 + Real.sin θ ^ 2) := by
+          rw [htrig]
+          ring
+    _ = _ := by
+          ring
+
 /-- Spatial rotation around z-axis -/
-noncomputable def spatialRotation (θ : ℝ)
-    (h_phys :
-      PhysicsLogic.MathSupportAssumption
-        PhysicsLogic.AssumptionId.spatialRotationPreservesMetric
-        (∀ x y : SpaceTimePoint,
-          minkowskiInnerProduct x y = minkowskiInnerProduct
-            (fun μ => ∑ ν, spatialRotationMatrix θ μ ν * x ν)
-            (fun μ => ∑ ν, spatialRotationMatrix θ μ ν * y ν))) :
+noncomputable def spatialRotation (θ : ℝ) :
     LorentzTransform where
   matrix := spatialRotationMatrix θ
-  preserves_metric := by
-    simpa [spatialRotationMatrix] using h_phys.proof
+  preserves_metric := spatialRotationMatrix_preserves_minkowski θ
 
 end PhysicsLogic.SpaceTime
