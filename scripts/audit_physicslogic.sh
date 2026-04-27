@@ -308,6 +308,14 @@ check_has_matches "Bell benchmark delegates to BellCHSH library theorem" 'Quantu
 check_no_matches "Bell benchmark does not redefine finite CHSH core structures" '^\s*(inductive\s+Outcome|structure\s+(HiddenVariableDistribution|LocalOutcomeFunctions|LHVT))\b' PhysicsLogic/Papers/Bell.lean
 check_has_matches "Bell benchmark has finite-CHSH faithfulness ledger" 'def\s+finiteCHSHFaithfulnessLedger\s*:\s*FaithfulnessLedger\b' PhysicsLogic/Papers/Bell.lean
 check_has_matches "Bell finite-CHSH ledger cites QuantumInformation theorem" 'libraryTheorem\s*:=\s*`PhysicsLogic\.QuantumInformation\.BellCHSH\.bell_theorem' PhysicsLogic/Papers/Bell.lean
+check_has_matches "QuantumInformation has concrete Pauli X operator" \
+  'def\s+pauliX\b' PhysicsLogic/QuantumInformation/Channels.lean
+check_has_matches "QuantumInformation proves Pauli X involution" \
+  'theorem\s+pauliX_involutive\b' PhysicsLogic/QuantumInformation/Channels.lean
+check_has_matches "QuantumInformation proves Pauli Z involution" \
+  'theorem\s+pauliZ_involutive\b' PhysicsLogic/QuantumInformation/Channels.lean
+check_has_matches "QuantumInformation proves X/Z anticommutation" \
+  'theorem\s+pauliX_pauliZ_anticommute\b' PhysicsLogic/QuantumInformation/Channels.lean
 paper_benchmark_files=(
   AMPS.lean
   Bell.lean

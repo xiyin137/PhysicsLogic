@@ -124,6 +124,10 @@ These recent improvements should not be undone:
   satisfies Hamilton's equations for `k=mω^2`, derives local energy
   conservation from those equations, and simplifies the exact energy to
   `(mω^2/2)(A^2+B^2)`.
+- `QuantumInformation.Channels` now has concrete Pauli `X` and `Z` operators
+  on the actual `Qubit` Hilbert carrier, proves their linearity, basis action,
+  involution laws, and the `XZ = -ZX` anticommutation relation.  This begins
+  replacing the non-Bell QI schema layer with computable finite-qubit content.
 - The rest of the FluidMechanics lane now has first-pass coherence theorems:
   kinematic-viscosity recovery, incompressible-continuity density transport,
   potential-flow irrotationality, zero-viscosity Helmholtz vorticity transport,

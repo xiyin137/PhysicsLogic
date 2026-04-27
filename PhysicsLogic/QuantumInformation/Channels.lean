@@ -2,6 +2,7 @@ import PhysicsLogic.Quantum
 import PhysicsLogic.QuantumInformation.PartialTrace
 import PhysicsLogic.Assumptions
 import Mathlib.Data.Real.Basic
+import Mathlib.Tactic
 
 namespace PhysicsLogic.QuantumInformation
 
@@ -65,5 +66,90 @@ def holevo_bound_via_assumption
   sct.theory.classicalCapacity sct.identityChannel ≤
       Real.log sct.stateDimension := by
   exact h_phys.proof
+
+/-- Build a qubit vector from its two computational-basis amplitudes. -/
+def qubitOfAmplitudes (f : Fin 2 → ℂ) : Qubit :=
+  (WithLp.equiv 2 (Fin 2 → ℂ)).symm f
+
+/-- Pure-state Pauli `X` action in the computational basis. -/
+def pauliX (ψ : Qubit) : Qubit :=
+  qubitOfAmplitudes fun i : Fin 2 =>
+    if i = (0 : Fin 2) then ψ (1 : Fin 2) else ψ (0 : Fin 2)
+
+/-- Pure-state Pauli `Z` action in the computational basis. -/
+def pauliZ (ψ : Qubit) : Qubit :=
+  qubitOfAmplitudes fun i : Fin 2 =>
+    if i = (0 : Fin 2) then ψ (0 : Fin 2) else -ψ (1 : Fin 2)
+
+theorem pauliX_add (ψ φ : Qubit) :
+    pauliX (ψ + φ) = pauliX ψ + pauliX φ := by
+  ext i
+  fin_cases i <;> simp [pauliX, qubitOfAmplitudes]
+
+theorem pauliX_smul (a : ℂ) (ψ : Qubit) :
+    pauliX (a • ψ) = a • pauliX ψ := by
+  ext i
+  fin_cases i <;> simp [pauliX, qubitOfAmplitudes]
+
+theorem pauliZ_add (ψ φ : Qubit) :
+    pauliZ (ψ + φ) = pauliZ ψ + pauliZ φ := by
+  ext i
+  fin_cases i
+  · simp [pauliZ, qubitOfAmplitudes]
+  · simp [pauliZ, qubitOfAmplitudes]
+    ring
+
+theorem pauliZ_smul (a : ℂ) (ψ : Qubit) :
+    pauliZ (a • ψ) = a • pauliZ ψ := by
+  ext i
+  fin_cases i <;> simp [pauliZ, qubitOfAmplitudes]
+
+/-- Pauli `X` as a concrete linear operator on qubits. -/
+def pauliXLinear : Qubit →ₗ[ℂ] Qubit where
+  toFun := pauliX
+  map_add' := pauliX_add
+  map_smul' := pauliX_smul
+
+/-- Pauli `Z` as a concrete linear operator on qubits. -/
+def pauliZLinear : Qubit →ₗ[ℂ] Qubit where
+  toFun := pauliZ
+  map_add' := pauliZ_add
+  map_smul' := pauliZ_smul
+
+theorem pauliX_ket0 :
+    pauliX standardBasis.ket0 = standardBasis.ket1 := by
+  ext i
+  fin_cases i <;> simp [pauliX, qubitOfAmplitudes, standardBasis]
+
+theorem pauliX_ket1 :
+    pauliX standardBasis.ket1 = standardBasis.ket0 := by
+  ext i
+  fin_cases i <;> simp [pauliX, qubitOfAmplitudes, standardBasis]
+
+theorem pauliZ_ket0 :
+    pauliZ standardBasis.ket0 = standardBasis.ket0 := by
+  ext i
+  fin_cases i <;> simp [pauliZ, qubitOfAmplitudes, standardBasis]
+
+theorem pauliZ_ket1 :
+    pauliZ standardBasis.ket1 = -standardBasis.ket1 := by
+  ext i
+  fin_cases i <;> simp [pauliZ, qubitOfAmplitudes, standardBasis]
+
+theorem pauliX_involutive (ψ : Qubit) :
+    pauliX (pauliX ψ) = ψ := by
+  ext i
+  fin_cases i <;> simp [pauliX, qubitOfAmplitudes]
+
+theorem pauliZ_involutive (ψ : Qubit) :
+    pauliZ (pauliZ ψ) = ψ := by
+  ext i
+  fin_cases i <;> simp [pauliZ, qubitOfAmplitudes]
+
+/-- Pauli `X` and `Z` anticommute on every qubit state. -/
+theorem pauliX_pauliZ_anticommute (ψ : Qubit) :
+    pauliX (pauliZ ψ) = -pauliZ (pauliX ψ) := by
+  ext i
+  fin_cases i <;> simp [pauliX, pauliZ, qubitOfAmplitudes]
 
 end PhysicsLogic.QuantumInformation

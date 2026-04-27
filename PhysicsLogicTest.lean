@@ -14,6 +14,7 @@ import PhysicsLogic.QFT.PathIntegral.Symmetries
 import PhysicsLogic.QFT.Renormalization
 import PhysicsLogic.QFT.CFT.TwoDimensional.CurrentAlgebras
 import PhysicsLogic.QFT.RG.WilsonianEffectiveAction
+import PhysicsLogic.QuantumInformation
 import PhysicsLogic.Papers.AMPS
 import PhysicsLogic.Papers.BenchmarkStacks
 import PhysicsLogic.Papers.Bell
@@ -217,6 +218,29 @@ example :
     noBroadcastingEntry.classification.replacementTarget =
       some `PhysicsLogic.QuantumInformation.no_broadcasting_via_assumption := by
   native_decide
+
+example :
+    PhysicsLogic.QuantumInformation.pauliX
+      PhysicsLogic.Quantum.standardBasis.ket0 =
+        PhysicsLogic.Quantum.standardBasis.ket1 :=
+  PhysicsLogic.QuantumInformation.pauliX_ket0
+
+example (ψ : PhysicsLogic.Quantum.Qubit) :
+    PhysicsLogic.QuantumInformation.pauliX
+      (PhysicsLogic.QuantumInformation.pauliX ψ) = ψ :=
+  PhysicsLogic.QuantumInformation.pauliX_involutive ψ
+
+example (ψ : PhysicsLogic.Quantum.Qubit) :
+    PhysicsLogic.QuantumInformation.pauliZ
+      (PhysicsLogic.QuantumInformation.pauliZ ψ) = ψ :=
+  PhysicsLogic.QuantumInformation.pauliZ_involutive ψ
+
+example (ψ : PhysicsLogic.Quantum.Qubit) :
+    PhysicsLogic.QuantumInformation.pauliX
+      (PhysicsLogic.QuantumInformation.pauliZ ψ) =
+        -PhysicsLogic.QuantumInformation.pauliZ
+          (PhysicsLogic.QuantumInformation.pauliX ψ) :=
+  PhysicsLogic.QuantumInformation.pauliX_pauliZ_anticommute ψ
 
 def mathSupportToken : MathSupportAssumption "test.math_support" ((1 : Nat) = 1) :=
   ⟨rfl⟩
