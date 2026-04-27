@@ -166,7 +166,6 @@ string_theory_physics_assumption_allowlist=(
   AdS5MirrorTBAQSC.lean
   AdSCFT.lean
   ClosedStringFieldTheory.lean
-  DBraneDynamicsBosonic.lean
   DBraneDynamicsTypeII.lean
   DBranes.lean
   Dualities.lean
@@ -221,6 +220,7 @@ check_has_matches "Superstring perturbative packages require source claims" 'Str
 check_has_matches "D-instanton packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DInstantons.lean
 check_has_matches "Holography packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Holography.lean
 check_has_matches "Perturbative scattering packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/PerturbativeScattering.lean
+check_has_matches "Bosonic D-brane dynamics packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
 
 section "Notes field drift budget"
 max_default_notes=129

@@ -1,4 +1,4 @@
-import PhysicsLogic.Assumptions
+import PhysicsLogic.StringTheory.SourceClaims
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Real.Basic
@@ -42,11 +42,11 @@ def OpenClosedBosonicPerturbationPackage
 /-- Assumption-discharge definition for Section 13.1 open+closed perturbation package. -/
 def open_closed_bosonic_perturbation_package_via_assumption
     (data : OpenClosedBosonicPerturbationData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsBosonicOpenClosedPerturbation
       (OpenClosedBosonicPerturbationPackage data)) :
     OpenClosedBosonicPerturbationPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Disc-level open-string tachyon amplitude data on a D-brane. -/
 structure DiscOpenTachyonAmplitudeData where
@@ -70,11 +70,11 @@ def DiscOpenTachyonAmplitudePackage (data : DiscOpenTachyonAmplitudeData) : Prop
 /-- Assumption-discharge definition for Section 13.2 disc tachyon-amplitude package. -/
 def disc_open_tachyon_amplitude_package_via_assumption
     (data : DiscOpenTachyonAmplitudeData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsBosonicDiscTachyonAmplitudes
       (DiscOpenTachyonAmplitudePackage data)) :
     DiscOpenTachyonAmplitudePackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Chan-Paton and gauge-structure data from disc amplitudes. -/
 structure DiscChanPatonGaugeData where
@@ -99,11 +99,11 @@ def DiscChanPatonGaugePackage (data : DiscChanPatonGaugeData) : Prop :=
 /-- Assumption-discharge definition for Section 13.2 Chan-Paton/gauge package. -/
 def disc_chan_paton_gauge_package_via_assumption
     (data : DiscChanPatonGaugeData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsBosonicDiscChanPatonGaugeStructure
       (DiscChanPatonGaugePackage data)) :
     DiscChanPatonGaugePackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Cylinder-amplitude data for bosonic D-brane dynamics. -/
 structure CylinderBosonicDbraneAmplitudeData where
@@ -131,11 +131,11 @@ def CylinderBosonicDbraneAmplitudePackage
 /-- Assumption-discharge definition for Section 13.3 cylinder-amplitude package. -/
 def cylinder_bosonic_dbrane_amplitude_package_via_assumption
     (data : CylinderBosonicDbraneAmplitudeData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsBosonicCylinderOpenClosedDuality
       (CylinderBosonicDbraneAmplitudePackage data)) :
     CylinderBosonicDbraneAmplitudePackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Nambu-Goto and tension-matching data for bosonic D-branes. -/
 structure DbraneNambuGotoTensionData where
@@ -165,11 +165,11 @@ def DbraneNambuGotoTensionPackage
 /-- Assumption-discharge definition for Section 13.4 Nambu-Goto/tension package. -/
 def dbrane_nambu_goto_tension_package_via_assumption
     (data : DbraneNambuGotoTensionData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsBosonicNambuGotoTensionMatching
       (DbraneNambuGotoTensionPackage data)) :
     DbraneNambuGotoTensionPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Dilaton and T-duality data for bosonic D-brane effective actions. -/
 structure DbraneDilatonTDualityData where
@@ -198,11 +198,11 @@ def DbraneDilatonTDualityPackage (data : DbraneDilatonTDualityData) : Prop :=
 /-- Assumption-discharge definition for Section 13.4.1 dilaton/T-duality package. -/
 def dbrane_dilaton_t_duality_package_via_assumption
     (data : DbraneDilatonTDualityData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsBosonicDilatonTDualityRelations
       (DbraneDilatonTDualityPackage data)) :
     DbraneDilatonTDualityPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Gauge-field and Born-Infeld data for bosonic D-branes. -/
 structure DbraneBornInfeldGaugeData where
@@ -226,11 +226,11 @@ def DbraneBornInfeldGaugePackage (data : DbraneBornInfeldGaugeData) : Prop :=
 /-- Assumption-discharge definition for Section 13.4.2 Born-Infeld/gauge package. -/
 def dbrane_born_infeld_gauge_package_via_assumption
     (data : DbraneBornInfeldGaugeData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsBosonicBornInfeldGaugeInvariance
       (DbraneBornInfeldGaugePackage data)) :
     DbraneBornInfeldGaugePackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Graviton/dilaton-exchange data for separated parallel bosonic D-branes. -/
 structure DbraneGravitonDilatonExchangeData where
@@ -262,11 +262,11 @@ def DbraneGravitonDilatonExchangePackage
 /-- Assumption-discharge definition for Section 13.5 graviton/dilaton exchange package. -/
 def dbrane_graviton_dilaton_exchange_package_via_assumption
     (data : DbraneGravitonDilatonExchangeData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsBosonicGravitonDilatonExchange
       (DbraneGravitonDilatonExchangePackage data)) :
     DbraneGravitonDilatonExchangePackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- `c=1` ZZ-brane and rolling-tachyon data. -/
 structure COneZzRollingTachyonData where
@@ -295,11 +295,11 @@ def COneZzRollingTachyonPackage (data : COneZzRollingTachyonData) : Prop :=
 /-- Assumption-discharge definition for Section 13.6.1 ZZ/rolling-tachyon package. -/
 def cone_zz_rolling_tachyon_package_via_assumption
     (data : COneZzRollingTachyonData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsBosonicCOneZzRollingTachyon
       (COneZzRollingTachyonPackage data)) :
     COneZzRollingTachyonPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- `c=1` FZZT-brane and long-string data. -/
 structure COneFzztLongStringData where
@@ -329,10 +329,10 @@ def COneFzztLongStringPackage (data : COneFzztLongStringData) : Prop :=
 /-- Assumption-discharge definition for Section 13.6.2 FZZT/long-string package. -/
 def cone_fzzt_long_string_package_via_assumption
     (data : COneFzztLongStringData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsBosonicCOneFzztLongStrings
       (COneFzztLongStringPackage data)) :
     COneFzztLongStringPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 end PhysicsLogic.StringTheory

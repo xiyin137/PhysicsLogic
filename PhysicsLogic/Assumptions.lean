@@ -995,6 +995,79 @@ def wwCurrentBranchHelicityBound : String := "papers.weinberg_witten.current_bra
 
 end AssumptionId
 
+/-- String-theory source/literature package inputs that have been migrated from
+raw `PhysicsAssumption` tokens to `StringSourceClaim` evidence. Keeping this as
+data avoids an ever-growing nested disjunction in the classifier. -/
+def importedStringTheorySourceClaimIds : List String :=
+  [ AssumptionId.stringEffectiveNgPolyakovEquivalence
+  , AssumptionId.stringEffectiveReggeTrajectory
+  , AssumptionId.stringBosonicCriticalDimension
+  , AssumptionId.stringBosonicBrstPhysicalStatesCohomology
+  , AssumptionId.stringBosonicSiegelImpliesLevelMatching
+  , AssumptionId.stringBosonicMassSpectrumFormula
+  , AssumptionId.stringBackgroundWeylBetaVanishing
+  , AssumptionId.stringBackgroundBetaToSpacetimeEom
+  , AssumptionId.stringBackgroundCOneTachyonMassless
+  , AssumptionId.stringPrologueWeinbergWittenNoLocalStressTensor
+  , AssumptionId.stringPrologueLargeNYmWeaklyCoupledFluxStrings
+  , AssumptionId.stringSuperBackgroundNsrHilbertGsoDecomposition
+  , AssumptionId.stringSuperBackgroundNsnsScftDeformation
+  , AssumptionId.stringSuperBackgroundNsnsNlsmSuperspaceAction
+  , AssumptionId.stringSuperBackgroundNsnsTreeEffectiveAction
+  , AssumptionId.stringSuperBackgroundCalabiYau22Structure
+  , AssumptionId.stringSuperBackgroundCalabiYauRicciFlatTopForm
+  , AssumptionId.stringSuperBackgroundCalabiYauInstantonBFieldPhase
+  , AssumptionId.stringSuperBackgroundGreenSchwarzKappaSymmetry
+  , AssumptionId.stringSuperBackgroundLightConeGaugeSpectrum
+  , AssumptionId.stringSuperBackgroundSuperspaceTorsionHConstraints
+  , AssumptionId.stringSuperPerturbativeGaugeFixingSupermoduli
+  , AssumptionId.stringSuperPerturbativeSrsReparameterization
+  , AssumptionId.stringSuperPerturbativeOddModuliCounting
+  , AssumptionId.stringSuperPerturbativeBerezinianIntegration
+  , AssumptionId.stringSuperPerturbativePlumbingFactorization
+  , AssumptionId.stringSuperPerturbativePcoFormalism
+  , AssumptionId.stringSuperPerturbativeSpuriousSingularityControl
+  , AssumptionId.stringSuperPerturbativeVerticalIntegration
+  , AssumptionId.stringDinstantonTransseriesAndModuliIntegral
+  , AssumptionId.stringDinstantonCOneZzContributionAndNormalization
+  , AssumptionId.stringDinstantonTypeIIBAxioDilatonExpansion
+  , AssumptionId.stringDinstantonOpenClosedSftZeroModeGaugeFixing
+  , AssumptionId.stringDinstantonNormalizationFromZeroModeMeasure
+  , AssumptionId.stringDinstantonMultipleIkktIntegralScaling
+  , AssumptionId.stringHolographyScalarBoundaryCondition
+  , AssumptionId.stringHolographyScalarTwoPointFunction
+  , AssumptionId.stringHolographyGaugeCurrentDictionary
+  , AssumptionId.stringHolographyGravityStressTensorDictionary
+  , AssumptionId.stringHolographyRegulatedGravityAction
+  , AssumptionId.stringHolographyWittenCubicThreePoint
+  , AssumptionId.stringHolographyMellinConstraints
+  , AssumptionId.stringHolographyMellinContactAmplitudeUnity
+  , AssumptionId.stringHolographyMellinExchangePoleSeries
+  , AssumptionId.stringHolographyMellinFlatSpaceLimit
+  , AssumptionId.stringPerturbativeGaugeFixedModuliAmplitude
+  , AssumptionId.stringPerturbativeBeltramiBInsertion
+  , AssumptionId.stringPerturbativeGhostNumberAnomaly
+  , AssumptionId.stringPerturbativeBrstBoundaryVariation
+  , AssumptionId.stringPerturbativePlumbingFixtureDegeneration
+  , AssumptionId.stringPerturbativeTreeUnitarityFactorization
+  , AssumptionId.stringPerturbativeNormalizationRecursion
+  , AssumptionId.stringPerturbativeVirasoroShapiroKernel
+  , AssumptionId.stringPerturbativeOneLoopTorusMeasure
+  , AssumptionId.stringPerturbativeCOneThermalDuality
+  , AssumptionId.stringDbraneDynamicsBosonicOpenClosedPerturbation
+  , AssumptionId.stringDbraneDynamicsBosonicDiscTachyonAmplitudes
+  , AssumptionId.stringDbraneDynamicsBosonicDiscChanPatonGaugeStructure
+  , AssumptionId.stringDbraneDynamicsBosonicCylinderOpenClosedDuality
+  , AssumptionId.stringDbraneDynamicsBosonicNambuGotoTensionMatching
+  , AssumptionId.stringDbraneDynamicsBosonicDilatonTDualityRelations
+  , AssumptionId.stringDbraneDynamicsBosonicBornInfeldGaugeInvariance
+  , AssumptionId.stringDbraneDynamicsBosonicGravitonDilatonExchange
+  , AssumptionId.stringDbraneDynamicsBosonicCOneZzRollingTachyon
+  , AssumptionId.stringDbraneDynamicsBosonicCOneFzztLongStrings
+  , AssumptionId.stringAnomalyTypeIibCancellation
+  , AssumptionId.stringAnomalyTypeIHeteroticFactorization
+  , AssumptionId.stringAnomalyGreenSchwarzCancellation ]
+
 /-- Registry entry for a tracked physical assumption. -/
 structure AssumptionEntry where
   id : String
@@ -1173,110 +1246,7 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
       replacementTarget := some `PhysicsLogic.QFT.PathIntegral.BerezinianMultiplicativityStatement
       rationale :=
         "Berezinian multiplicativity is a theorem of superlinear algebra. PhysicsLogic states it against the local even-Grassmann-valued supermatrix definition and imports the proof as mathematical support until the statement is proved in the self-contained PhysicsLogic interface." }
-  else if entry.id = AssumptionId.stringEffectiveNgPolyakovEquivalence ∨
-          entry.id = AssumptionId.stringEffectiveReggeTrajectory ∨
-          entry.id = AssumptionId.stringBosonicCriticalDimension ∨
-          entry.id = AssumptionId.stringBosonicBrstPhysicalStatesCohomology ∨
-          entry.id = AssumptionId.stringBosonicSiegelImpliesLevelMatching ∨
-          entry.id = AssumptionId.stringBosonicMassSpectrumFormula ∨
-          entry.id = AssumptionId.stringBackgroundWeylBetaVanishing ∨
-          entry.id = AssumptionId.stringBackgroundBetaToSpacetimeEom ∨
-          entry.id = AssumptionId.stringBackgroundCOneTachyonMassless ∨
-          entry.id =
-            AssumptionId.stringPrologueWeinbergWittenNoLocalStressTensor ∨
-          entry.id =
-            AssumptionId.stringPrologueLargeNYmWeaklyCoupledFluxStrings ∨
-          entry.id =
-            AssumptionId.stringSuperBackgroundNsrHilbertGsoDecomposition ∨
-          entry.id =
-            AssumptionId.stringSuperBackgroundNsnsScftDeformation ∨
-          entry.id =
-            AssumptionId.stringSuperBackgroundNsnsNlsmSuperspaceAction ∨
-          entry.id =
-            AssumptionId.stringSuperBackgroundNsnsTreeEffectiveAction ∨
-          entry.id =
-            AssumptionId.stringSuperBackgroundCalabiYau22Structure ∨
-          entry.id =
-            AssumptionId.stringSuperBackgroundCalabiYauRicciFlatTopForm ∨
-          entry.id =
-            AssumptionId.stringSuperBackgroundCalabiYauInstantonBFieldPhase ∨
-          entry.id =
-            AssumptionId.stringSuperBackgroundGreenSchwarzKappaSymmetry ∨
-          entry.id =
-            AssumptionId.stringSuperBackgroundLightConeGaugeSpectrum ∨
-          entry.id =
-            AssumptionId.stringSuperBackgroundSuperspaceTorsionHConstraints ∨
-          entry.id =
-            AssumptionId.stringSuperPerturbativeGaugeFixingSupermoduli ∨
-          entry.id =
-            AssumptionId.stringSuperPerturbativeSrsReparameterization ∨
-          entry.id =
-            AssumptionId.stringSuperPerturbativeOddModuliCounting ∨
-          entry.id =
-            AssumptionId.stringSuperPerturbativeBerezinianIntegration ∨
-          entry.id =
-            AssumptionId.stringSuperPerturbativePlumbingFactorization ∨
-          entry.id =
-            AssumptionId.stringSuperPerturbativePcoFormalism ∨
-          entry.id =
-            AssumptionId.stringSuperPerturbativeSpuriousSingularityControl ∨
-          entry.id =
-            AssumptionId.stringSuperPerturbativeVerticalIntegration ∨
-          entry.id =
-            AssumptionId.stringDinstantonTransseriesAndModuliIntegral ∨
-          entry.id =
-            AssumptionId.stringDinstantonCOneZzContributionAndNormalization ∨
-          entry.id =
-            AssumptionId.stringDinstantonTypeIIBAxioDilatonExpansion ∨
-          entry.id =
-            AssumptionId.stringDinstantonOpenClosedSftZeroModeGaugeFixing ∨
-          entry.id =
-            AssumptionId.stringDinstantonNormalizationFromZeroModeMeasure ∨
-          entry.id =
-            AssumptionId.stringDinstantonMultipleIkktIntegralScaling ∨
-          entry.id =
-            AssumptionId.stringHolographyScalarBoundaryCondition ∨
-          entry.id =
-            AssumptionId.stringHolographyScalarTwoPointFunction ∨
-          entry.id =
-            AssumptionId.stringHolographyGaugeCurrentDictionary ∨
-          entry.id =
-            AssumptionId.stringHolographyGravityStressTensorDictionary ∨
-          entry.id =
-            AssumptionId.stringHolographyRegulatedGravityAction ∨
-          entry.id =
-            AssumptionId.stringHolographyWittenCubicThreePoint ∨
-          entry.id =
-            AssumptionId.stringHolographyMellinConstraints ∨
-          entry.id =
-            AssumptionId.stringHolographyMellinContactAmplitudeUnity ∨
-          entry.id =
-            AssumptionId.stringHolographyMellinExchangePoleSeries ∨
-          entry.id =
-            AssumptionId.stringHolographyMellinFlatSpaceLimit ∨
-          entry.id =
-            AssumptionId.stringPerturbativeGaugeFixedModuliAmplitude ∨
-          entry.id =
-            AssumptionId.stringPerturbativeBeltramiBInsertion ∨
-          entry.id =
-            AssumptionId.stringPerturbativeGhostNumberAnomaly ∨
-          entry.id =
-            AssumptionId.stringPerturbativeBrstBoundaryVariation ∨
-          entry.id =
-            AssumptionId.stringPerturbativePlumbingFixtureDegeneration ∨
-          entry.id =
-            AssumptionId.stringPerturbativeTreeUnitarityFactorization ∨
-          entry.id =
-            AssumptionId.stringPerturbativeNormalizationRecursion ∨
-          entry.id =
-            AssumptionId.stringPerturbativeVirasoroShapiroKernel ∨
-          entry.id =
-            AssumptionId.stringPerturbativeOneLoopTorusMeasure ∨
-          entry.id =
-            AssumptionId.stringPerturbativeCOneThermalDuality ∨
-          entry.id = AssumptionId.stringAnomalyTypeIibCancellation ∨
-          entry.id = AssumptionId.stringAnomalyTypeIHeteroticFactorization ∨
-          entry.id = AssumptionId.stringAnomalyGreenSchwarzCancellation then
+  else if entry.id ∈ importedStringTheorySourceClaimIds then
     { kind := AssumptionKind.importedPhysicsTheorem
       priority := ProofPriority.medium
       replacementTarget :=

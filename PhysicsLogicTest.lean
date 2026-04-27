@@ -103,6 +103,9 @@ def stringHolographyEntry : AssumptionEntry :=
 def stringPerturbativeEntry : AssumptionEntry :=
   ⟨AssumptionId.stringPerturbativeGaugeFixedModuliAmplitude, "test entry"⟩
 
+def stringDbraneBosonicEntry : AssumptionEntry :=
+  ⟨AssumptionId.stringDbraneDynamicsBosonicOpenClosedPerturbation, "test entry"⟩
+
 def stringConventionEntry : AssumptionEntry :=
   ⟨AssumptionId.stringConventionsBosonicNormalizationPackage, "test entry"⟩
 
@@ -195,6 +198,10 @@ example : stringHolographyEntry.classification.kind =
 
 example : stringPerturbativeEntry.classification.replacementTarget =
     some `PhysicsLogic.StringTheory.StringSourceClaim := by
+  native_decide
+
+example : stringDbraneBosonicEntry.classification.kind =
+    AssumptionKind.importedPhysicsTheorem := by
   native_decide
 
 example : stringConventionEntry.classification.kind =
