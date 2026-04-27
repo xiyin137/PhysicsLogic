@@ -89,6 +89,25 @@ theorem bianchiIdentity_of_affine (A : AffineEMPotential) :
   intro μ ν ρ
   simp [fieldStrengthDerivative]
 
+/-- Diagonal Minkowski metric signs in the coordinate convention
+`η = diag(-1, 1, 1, 1)`. -/
+def minkowskiMetricSign (μ : Fin 4) : ℝ :=
+  if μ = (⟨0, by decide⟩ : Fin 4) then -1 else 1
+
+/-- Raise both indices of an affine field strength using the diagonal
+Minkowski metric. -/
+def raisedFieldStrength (A : AffineEMPotential) (μ ν : Fin 4) : ℝ :=
+  minkowskiMetricSign μ * minkowskiMetricSign ν * fieldStrength A μ ν
+
+/-- Lorentz contraction `F_{μν}F^{μν}` for affine field strengths. -/
+def fieldStrengthContraction (A : AffineEMPotential) : ℝ :=
+  ∑ μ : Fin 4, ∑ ν : Fin 4,
+    fieldStrength A μ ν * raisedFieldStrength A μ ν
+
+/-- Maxwell Lagrangian density `-(1/4) F_{μν}F^{μν}` for affine fields. -/
+noncomputable def maxwellLagrangianDensity (A : AffineEMPotential) : ℝ :=
+  -(1 / 4 : ℝ) * fieldStrengthContraction A
+
 /-- A finite affine U(1) Maxwell model is specified by an affine gauge
 potential.  Its source-free equation, Bianchi identity, and gauge invariance
 are derived from that coefficient data rather than stored as assumptions. -/

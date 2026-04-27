@@ -64,6 +64,27 @@ theorem constantElectricX_fieldStrength_gaugeInvariant
   rw [AffineEMPotential.fieldStrength_gaugeTransform]
   exact constantElectricX_fieldStrength_time_x E
 
+/-- The constant electric field has Lorentz contraction
+`F_{μν}F^{μν} = -2 E^2` in the `(-,+,+,+)` convention. -/
+theorem constantElectricX_fieldStrengthContraction (E : ℝ) :
+    AffineEMPotential.fieldStrengthContraction
+      (constantElectricXPotential E) = -2 * E ^ 2 := by
+  simp [AffineEMPotential.fieldStrengthContraction,
+    AffineEMPotential.raisedFieldStrength,
+    AffineEMPotential.minkowskiMetricSign,
+    AffineEMPotential.fieldStrength, AffineEMPotential.partialDerivative,
+    constantElectricXPotential, timeIndex, xIndex, Fin.sum_univ_four]
+  ring
+
+/-- The affine Maxwell Lagrangian density for the displayed electric field is
+`E^2 / 2`. -/
+theorem constantElectricX_maxwellLagrangianDensity (E : ℝ) :
+    AffineEMPotential.maxwellLagrangianDensity
+      (constantElectricXPotential E) = E ^ 2 / 2 := by
+  rw [AffineEMPotential.maxwellLagrangianDensity,
+    constantElectricX_fieldStrengthContraction]
+  ring
+
 /-- The affine Maxwell theory object selected by the constant electric-field
 example. -/
 def constantElectricXTheory (E : ℝ) :

@@ -171,8 +171,10 @@ These recent improvements should not be undone:
 - `ClassicalFieldTheory.Electromagnetic` now has a concrete affine U(1)
   Maxwell substrate: affine potentials, field strength `F=dA`, gauge
   transformation by a quadratic phase, derived gauge invariance, Bianchi, and
-  source-free constant-field Maxwell equations.  `Examples.MaxwellU1` computes
-  a constant electric field from `A_0=-Ex` and consumes those theorems.
+  source-free constant-field Maxwell equations.  It also defines the diagonal
+  Minkowski contraction `F_{μν}F^{μν}` and affine Maxwell Lagrangian density.
+  `Examples.MaxwellU1` computes a constant electric field from `A_0=-Ex`,
+  derives `F_{μν}F^{μν}=-2E^2`, and derives the Lagrangian density `E^2/2`.
 - `Philosophy.Framework` now exposes `FrameworkRealization` and the
   `IsFrameworkInstance` predicate.  `Examples.MaxwellU1` is the first concrete
   client: the constant-electric-field affine potential interprets into the

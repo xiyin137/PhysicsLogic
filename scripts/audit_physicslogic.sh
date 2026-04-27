@@ -699,6 +699,15 @@ check_has_matches "ClassicalFieldTheory derives affine Maxwell gauge invariance"
 check_has_matches "Maxwell U1 example computes electric field strength" \
   'theorem\s+constantElectricX_fieldStrength_time_x\b' \
   PhysicsLogic/Examples/MaxwellU1.lean
+check_has_matches "ClassicalFieldTheory defines affine Maxwell Lagrangian density" \
+  'def\s+maxwellLagrangianDensity\b' \
+  PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean
+check_has_matches "Maxwell U1 example computes field-strength contraction" \
+  'theorem\s+constantElectricX_fieldStrengthContraction\b' \
+  PhysicsLogic/Examples/MaxwellU1.lean
+check_has_matches "Maxwell U1 example computes Maxwell Lagrangian density" \
+  'theorem\s+constantElectricX_maxwellLagrangianDensity\b' \
+  PhysicsLogic/Examples/MaxwellU1.lean
 check_has_matches "ClassicalFieldTheory derives affine source-free Maxwell equation" \
   'theorem\s+sourceFreeMaxwell_of_affine\b' \
   PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean
