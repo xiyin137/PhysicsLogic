@@ -1,4 +1,4 @@
-import PhysicsLogic.Assumptions
+import PhysicsLogic.StringTheory.SourceClaims
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Real.Basic
@@ -37,14 +37,14 @@ def OpenClosedTypeIIPerturbationPackage
   data.openClosedCouplingDictionaryApplied /\
   data.actionFunctionalInterfaceAllowsComplexValues
 
-/-- Assumption-discharge definition for Section 14.1 open+closed type-II perturbation package. -/
+/-- Source-claim discharge for Section 14.1 open+closed type-II perturbation package. -/
 def open_closed_typeII_perturbation_package_via_assumption
     (data : OpenClosedTypeIIPerturbationData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIIOpenClosedPerturbation
       (OpenClosedTypeIIPerturbationPackage data)) :
     OpenClosedTypeIIPerturbationPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Disc open-superstring gauge-amplitude data on stacked BPS D-branes. -/
 structure DiscOpenGaugeAmplitudeData where
@@ -74,14 +74,14 @@ def DiscOpenGaugeAmplitudePackage
   data.alphaPrimeSquaredT8F4CorrectionIdentified /\
   data.noOrderAlphaPrimeFcubeCorrection
 
-/-- Assumption-discharge definition for Section 14.2 disc open-gauge amplitude package. -/
+/-- Source-claim discharge for Section 14.2 disc open-gauge amplitude package. -/
 def disc_open_gauge_amplitude_package_via_assumption
     (data : DiscOpenGaugeAmplitudeData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIIDiscOpenGaugeAmplitudes
       (DiscOpenGaugeAmplitudePackage data)) :
     DiscOpenGaugeAmplitudePackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Disc open+closed RR-coupling data for a BPS D-brane. -/
 structure DiscOpenClosedRrCouplingData where
@@ -101,14 +101,14 @@ def DiscOpenClosedRrCouplingPackage
   data.dpBraneCarriesRrChargeUnderC_pPlusOne /\
   data.couplingNormalizationMatchesBoundaryStateDictionary
 
-/-- Assumption-discharge definition for Section 14.3 disc open+closed RR-coupling package. -/
+/-- Source-claim discharge for Section 14.3 disc open+closed RR-coupling package. -/
 def disc_open_closed_rr_coupling_package_via_assumption
     (data : DiscOpenClosedRrCouplingData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIIDiscOpenClosedRrCouplings
       (DiscOpenClosedRrCouplingPackage data)) :
     DiscOpenClosedRrCouplingPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Cylinder-channel type-II interaction data between parallel D-branes. -/
 structure CylinderTypeIICancellationData where
@@ -131,14 +131,14 @@ def CylinderTypeIICancellationPackage
   data.antiBraneFlipsRrContributionSign /\
   data.largeDistanceMasslessExchangeExtraction
 
-/-- Assumption-discharge definition for Section 14.4 cylinder NSNS/RR cancellation package. -/
+/-- Source-claim discharge for Section 14.4 cylinder NSNS/RR cancellation package. -/
 def cylinder_typeII_cancellation_package_via_assumption
     (data : CylinderTypeIICancellationData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIICylinderNsnsRrCancellation
       (CylinderTypeIICancellationPackage data)) :
     CylinderTypeIICancellationPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Kappa-symmetric BPS D-brane action data in flat type-II superspace. -/
 structure BpsKappaSymmetricActionData where
@@ -166,14 +166,14 @@ def BpsKappaSymmetricActionPackage
   data.staticGaugeActionContainsGoldstinoAndBornInfeldData /\
   data.t8f4MatchingFixesTension
 
-/-- Assumption-discharge definition for Section 14.5.1 kappa-symmetric BPS action package. -/
+/-- Source-claim discharge for Section 14.5.1 kappa-symmetric BPS action package. -/
 def bps_kappa_symmetric_action_package_via_assumption
     (data : BpsKappaSymmetricActionData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIIBpsKappaSymmetricAction
       (BpsKappaSymmetricActionPackage data)) :
     BpsKappaSymmetricActionPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- BPS D-brane couplings to type-II massless closed-string backgrounds. -/
 structure BpsBackgroundCouplingData where
@@ -192,14 +192,14 @@ def BpsBackgroundCouplingPackage (data : BpsBackgroundCouplingData) : Prop :=
   data.gravitonDilatonExchangeMatchesCylinderLargeDistance /\
   data.rrCouplingsMatchDiscOpenClosedAmplitudes
 
-/-- Assumption-discharge definition for Section 14.5.2 background-coupling package. -/
+/-- Source-claim discharge for Section 14.5.2 background-coupling package. -/
 def bps_background_coupling_package_via_assumption
     (data : BpsBackgroundCouplingData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIIBpsBackgroundCouplings
       (BpsBackgroundCouplingPackage data)) :
     BpsBackgroundCouplingPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- RR-charge quantization data for electric/magnetic dual D-branes. -/
 structure RrChargeDiracQuantizationData where
@@ -222,14 +222,14 @@ def RrChargeDiracQuantizationPackage
   data.minimalChargeConditionSatisfied /\
   data.typeIIAAndTypeIIBPhysicalCouplingDictionaries
 
-/-- Assumption-discharge definition for Section 14.5.3 RR-charge quantization package. -/
+/-- Source-claim discharge for Section 14.5.3 RR-charge quantization package. -/
 def rr_charge_dirac_quantization_package_via_assumption
     (data : RrChargeDiracQuantizationData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIIRrChargeDiracQuantization
       (RrChargeDiracQuantizationPackage data)) :
     RrChargeDiracQuantizationPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- General supersymmetric wrapped-D-brane condition data. -/
 structure WrappedBraneSupersymmetryData where
@@ -246,14 +246,14 @@ def WrappedBraneSupersymmetryPackage
   data.matrixUpsilonSquaresToOneAlongConfiguration /\
   data.zeroWorldvolumeFluxLimitRecovered
 
-/-- Assumption-discharge definition for Section 14.6 wrapped-brane supersymmetry criterion package. -/
+/-- Source-claim discharge for Section 14.6 wrapped-brane supersymmetry criterion package. -/
 def wrapped_brane_supersymmetry_package_via_assumption
     (data : WrappedBraneSupersymmetryData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIIWrappedBraneSupersymmetry
       (WrappedBraneSupersymmetryPackage data)) :
     WrappedBraneSupersymmetryPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- D2-brane holomorphic-curve BPS configuration data. -/
 structure D2HolomorphicCurveBpsData where
@@ -270,14 +270,14 @@ def D2HolomorphicCurveBpsPackage (data : D2HolomorphicCurveBpsData) : Prop :=
   data.quarterBpsFractionInFlatSpace /\
   data.halfBpsFractionInCalabiYauCompactification
 
-/-- Assumption-discharge definition for Section 14.6.1 D2 holomorphic-curve BPS package. -/
+/-- Source-claim discharge for Section 14.6.1 D2 holomorphic-curve BPS package. -/
 def d2_holomorphic_curve_bps_package_via_assumption
     (data : D2HolomorphicCurveBpsData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIID2HolomorphicCurveBps
       (D2HolomorphicCurveBpsPackage data)) :
     D2HolomorphicCurveBpsPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- D3-brane special-Lagrangian BPS configuration data. -/
 structure D3SpecialLagrangianBpsData where
@@ -296,14 +296,14 @@ def D3SpecialLagrangianBpsPackage
   data.eighthBpsFractionInFlatSpace /\
   data.halfBpsFractionInCalabiYauCompactification
 
-/-- Assumption-discharge definition for Section 14.6.2 D3 special-Lagrangian BPS package. -/
+/-- Source-claim discharge for Section 14.6.2 D3 special-Lagrangian BPS package. -/
 def d3_special_lagrangian_bps_package_via_assumption
     (data : D3SpecialLagrangianBpsData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIID3SpecialLagrangianBps
       (D3SpecialLagrangianBpsPackage data)) :
     D3SpecialLagrangianBpsPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Worldvolume-flux BPS and BIon configuration data. -/
 structure WorldvolumeFluxBionData where
@@ -322,14 +322,14 @@ def WorldvolumeFluxBionPackage (data : WorldvolumeFluxBionData) : Prop :=
   data.bionEnergyDensityMatchesFundamentalStringTensionTimesCharge /\
   data.d1WithConstantElectricFieldInterpretedAsF1D1BoundState
 
-/-- Assumption-discharge definition for Section 14.6.3 worldvolume-flux/BIon package. -/
+/-- Source-claim discharge for Section 14.6.3 worldvolume-flux/BIon package. -/
 def worldvolume_flux_bion_package_via_assumption
     (data : WorldvolumeFluxBionData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIIWorldvolumeFluxBion
       (WorldvolumeFluxBionPackage data)) :
     WorldvolumeFluxBionPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- Non-Abelian low-energy effective theory data for coincident D-branes. -/
 structure StackedDbraneNonAbelianData where
@@ -352,14 +352,14 @@ def StackedDbraneNonAbelianPackage
   data.commutingScalarVacuaDiagonalizeToBranePositions /\
   data.stretchedStringMassFromEigenvalueSeparation
 
-/-- Assumption-discharge definition for Section 14.7 stacked D-brane non-Abelian package. -/
+/-- Source-claim discharge for Section 14.7 stacked D-brane non-Abelian package. -/
 def stacked_dbrane_non_abelian_package_via_assumption
     (data : StackedDbraneNonAbelianData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIINonAbelianStackedEffectiveTheory
       (StackedDbraneNonAbelianPackage data)) :
     StackedDbraneNonAbelianPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 /-- D0-brane scattering and BFSS matrix-quantum-mechanics data. -/
 structure D0ScatteringBfssData where
@@ -386,13 +386,13 @@ def D0ScatteringBfssPackage (data : D0ScatteringBfssData) : Prop :=
   data.bfssHamiltonianAndSuperchargeAlgebra /\
   data.thresholdBoundStateAndWittenIndexOneStatement
 
-/-- Assumption-discharge definition for Section 14.8 D0-scattering/BFSS package. -/
+/-- Source-claim discharge for Section 14.8 D0-scattering/BFSS package. -/
 def d0_scattering_bfss_package_via_assumption
     (data : D0ScatteringBfssData)
-    (h_phys : PhysicsAssumption
+    (h_source : StringSourceClaim
       AssumptionId.stringDbraneDynamicsTypeIID0ScatteringBfssMatrixQM
       (D0ScatteringBfssPackage data)) :
     D0ScatteringBfssPackage data :=
-  h_phys.proof
+  h_source.discharge
 
 end PhysicsLogic.StringTheory

@@ -648,7 +648,6 @@ string_theory_physics_assumption_allowlist=(
   AdS5Integrability.lean
   AdS5MirrorTBAQSC.lean
   AdSCFT.lean
-  DBraneDynamicsTypeII.lean
   Dualities.lean
   GeometricSingularities.lean
   HeteroticStringTheory.lean
@@ -699,6 +698,7 @@ check_has_matches "D-instanton packages require source claims" 'StringSourceClai
 check_has_matches "Holography packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Holography.lean
 check_has_matches "Perturbative scattering packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/PerturbativeScattering.lean
 check_has_matches "Bosonic D-brane dynamics packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
+check_has_matches "Type-II D-brane dynamics packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
 check_has_matches "D-brane packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DBranes.lean
 check_has_matches "Type I orientifold packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/TypeIOrientifolds.lean
 
