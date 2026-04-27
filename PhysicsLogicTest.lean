@@ -41,6 +41,7 @@ open PhysicsLogic.QFT.Supersymmetry
 open PhysicsLogic.QFT.AQFT
 open PhysicsLogic.GeneralRelativity
 open PhysicsLogic.Examples.IntegratedOneModeWightman
+open PhysicsLogic.Examples.ClassicalHarmonicOscillator
 open PhysicsLogic.Examples.PoiseuilleFlow
 open PhysicsLogic.Examples.SU2T3VacuumSector
 open PhysicsLogic.Examples.WightmanZero
@@ -1557,6 +1558,25 @@ example {n : ℕ} (sys : PhysicsLogic.ClassicalMechanics.HamiltonianSystem n)
     (support : PhysicsLogic.ClassicalMechanics.LiouvilleTheoremSupport sys) :
     PhysicsLogic.ClassicalMechanics.LiouvilleVolumePreservationStatement sys :=
   PhysicsLogic.ClassicalMechanics.liouville_theorem_via_support support
+
+example (m k q p : ℝ) (hm : m ≠ 0) :
+    deriv (fun p' => oscillatorHamiltonian m k q p') p = p / m :=
+  oscillatorHamiltonian_partial_p m k q p hm
+
+example (m k q p : ℝ) :
+    deriv (fun q' => oscillatorHamiltonian m k q' p) q = k * q :=
+  oscillatorHamiltonian_partial_q m k q p
+
+example (m A B ω : ℝ) (hm : m ≠ 0) :
+    SatisfiesOscillatorHamiltonEquations m (m * ω ^ 2)
+      (sinusoidalPosition A B ω) (sinusoidalMomentum m A B ω) :=
+  sinusoidalSolution_satisfiesHamiltonEquations m A B ω hm
+
+example (m A B ω t : ℝ) (hm : m ≠ 0) :
+    oscillatorHamiltonian m (m * ω ^ 2)
+      (sinusoidalPosition A B ω t) (sinusoidalMomentum m A B ω t) =
+        (m * ω ^ 2 / 2) * (A ^ 2 + B ^ 2) :=
+  sinusoidalSolution_energy_eq_amplitude m A B ω t hm
 
 example {F Mode : Type*} {S : ActionFunctional F}
     (data : GoldstoneModeConclusion F Mode S) :

@@ -118,6 +118,12 @@ These recent improvements should not be undone:
   profile, computes its cylindrical radial Laplacian, proves wall no-slip
   facts, and proves the reduced steady pressure-driven axial Navier-Stokes
   residual vanishes in the pipe interior.
+- `Examples.ClassicalHarmonicOscillator` is the first theorem-bearing
+  ClassicalMechanics canonical instance: it computes the partial derivatives
+  of `H(q,p)=p^2/(2m)+kq^2/2`, proves the displayed sinusoidal trajectory
+  satisfies Hamilton's equations for `k=mω^2`, derives local energy
+  conservation from those equations, and simplifies the exact energy to
+  `(mω^2/2)(A^2+B^2)`.
 - The rest of the FluidMechanics lane now has first-pass coherence theorems:
   kinematic-viscosity recovery, incompressible-continuity density transport,
   potential-flow irrotationality, zero-viscosity Helmholtz vorticity transport,

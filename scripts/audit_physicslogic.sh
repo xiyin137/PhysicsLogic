@@ -260,6 +260,18 @@ check_has_matches "Poiseuille profile has cylindrical Laplacian theorem" \
 check_has_matches "Poiseuille profile satisfies reduced Navier-Stokes theorem" \
   'theorem\s+poiseuille_satisfies_steady_pipe_axial_navier_stokes\b' \
   PhysicsLogic/Examples/PoiseuilleFlow.lean
+check_has_matches "Classical harmonic oscillator example exists" \
+  'def\s+oscillatorHamiltonian\b' \
+  PhysicsLogic/Examples/ClassicalHarmonicOscillator.lean
+check_has_matches "Classical oscillator derives momentum partial derivative" \
+  'theorem\s+oscillatorHamiltonian_partial_p\b' \
+  PhysicsLogic/Examples/ClassicalHarmonicOscillator.lean
+check_has_matches "Classical oscillator derives exact Hamilton equations" \
+  'theorem\s+sinusoidalSolution_satisfiesHamiltonEquations\b' \
+  PhysicsLogic/Examples/ClassicalHarmonicOscillator.lean
+check_has_matches "Classical oscillator derives conserved energy value" \
+  'theorem\s+sinusoidalSolution_energy_eq_amplitude\b' \
+  PhysicsLogic/Examples/ClassicalHarmonicOscillator.lean
 check_has_matches "FluidMechanics derives kinematic viscosity identity" \
   'theorem\s+kinematicViscosity_mul_density\b' \
   PhysicsLogic/FluidMechanics/Basic.lean
