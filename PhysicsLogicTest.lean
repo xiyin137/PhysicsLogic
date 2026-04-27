@@ -1,6 +1,7 @@
 import PhysicsLogic.Assumptions
 import PhysicsLogic.Examples
 import PhysicsLogic.FluidMechanics
+import PhysicsLogic.GeneralRelativity.Cosmology
 import PhysicsLogic.Philosophy.Relations
 import PhysicsLogic.PaperLogic.Frontier
 import PhysicsLogic.ParticlePhysics.StandardModel
@@ -73,6 +74,9 @@ def schwarzschildMetricEntry : AssumptionEntry :=
 
 def rnMetricEntry : AssumptionEntry :=
   ⟨AssumptionId.reissnerNordstromMetricWellFormed, "test entry"⟩
+
+def flrwMetricEntry : AssumptionEntry :=
+  ⟨AssumptionId.flrwMetricWellFormed, "test entry"⟩
 
 def conformalNullEntry : AssumptionEntry :=
   ⟨AssumptionId.conformalPreservesNull, "test entry"⟩
@@ -182,6 +186,14 @@ example : rnMetricEntry.classification.kind = AssumptionKind.mathematicalDebt :=
 example :
     rnMetricEntry.classification.replacementTarget =
       some `PhysicsLogic.GeneralRelativity.ReissnerNordstromMetricChartData := by
+  native_decide
+
+example : flrwMetricEntry.classification.kind = AssumptionKind.mathematicalDebt := by
+  native_decide
+
+example :
+    flrwMetricEntry.classification.replacementTarget =
+      some `PhysicsLogic.GeneralRelativity.FLRWMetricChartData := by
   native_decide
 
 example :
@@ -1721,6 +1733,11 @@ example (R ΔP μ L : ℝ) (hR : 0 < R) (hμ : 0 < μ) (hL : 0 < L) :
       (poiseuillePressureGradient ΔP L) μ 0
       (poiseuilleAxialVelocity R ΔP μ L) 0 R :=
   poiseuille_satisfies_steady_pipe_axial_navier_stokes R ΔP μ L hR hμ hL
+
+example (consts : GRConstants) (a : ℝ → ℝ) (hΛ : consts.Λ.value = 0) :
+    satisfiesFriedmann1 consts a
+      (fun t => criticalDensity consts (hubbleParameter a t)) 0 :=
+  criticalDensity_satisfies_flat_friedmann1_noLambda consts a hΛ
 
 #check PhysicsLogic.Papers.Coleman2D.coleman_no_goldstone_2d
 #check PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem

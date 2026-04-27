@@ -1165,6 +1165,12 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
       replacementTarget := some `PhysicsLogic.GeneralRelativity.ReissnerNordstromMetricChartData
       rationale :=
         "The Reissner-Nordstrom coordinate formulas are chart data on a regular domain, not a globally nondegenerate metric tensor to be admitted by support token." }
+  else if entry.id = AssumptionId.flrwMetricWellFormed then
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.high
+      replacementTarget := some `PhysicsLogic.GeneralRelativity.FLRWMetricChartData
+      rationale :=
+        "The FLRW coordinate formulas are chart data on a regular domain, with Friedmann equations supplied as equations or derivations, not a globally nondegenerate metric tensor to be admitted by support token." }
   else if entry.id = AssumptionId.lorentzGroupInvMulCancel then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.mustProve
@@ -1550,7 +1556,7 @@ def assumptionRegistry : List AssumptionEntry :=
   , ⟨AssumptionId.reissnerNordstromMetricWellFormed,
       "Historical support id: Reissner-Nordstrom coordinate formulas now live in ReissnerNordstromMetricChartData and are not promoted directly to a global metric by assumption token."⟩
   , ⟨AssumptionId.flrwMetricWellFormed,
-      "FLRW metric data is treated as a valid Lorentzian metric package in this abstraction layer."⟩
+      "Historical support id: FLRW coordinate formulas now live in FLRWMetricChartData and are not promoted directly to a global metric by assumption token."⟩
   , ⟨AssumptionId.lorentzInversePreservesMetric,
       "Historical support id: the explicit Lorentz inverse construction now preserves the Minkowski inner product by theorem."⟩
   , ⟨AssumptionId.lorentzGroupInvMulCancel,

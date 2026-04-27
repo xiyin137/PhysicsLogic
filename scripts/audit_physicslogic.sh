@@ -528,6 +528,18 @@ check_has_matches "GR derives RN metric tensor symmetry from diagonal tensor" \
 check_no_matches "GR RN chart has no global well-formedness support token" \
   'ReissnerNordstromMetricWellFormed|PhysicsAssumption|AssumptionId\.reissnerNordstromMetricWellFormed|_via_assumption' \
   PhysicsLogic/GeneralRelativity/ReissnerNordstrom.lean
+check_has_matches "GR uses FLRW chart data instead of global tensor promotion" \
+  'structure\s+FLRWMetricChartData\b' \
+  PhysicsLogic/GeneralRelativity/Cosmology.lean
+check_has_matches "GR derives FLRW metric tensor symmetry from diagonal tensor" \
+  'theorem\s+flrwMetricTensor_symmetric\b' \
+  PhysicsLogic/GeneralRelativity/Cosmology.lean
+check_has_matches "GR derives critical-density flat Friedmann equation" \
+  'theorem\s+criticalDensity_satisfies_flat_friedmann1_noLambda\b' \
+  PhysicsLogic/GeneralRelativity/Cosmology.lean
+check_no_matches "GR FLRW chart has no global well-formedness support token" \
+  'FLRWMetricWellFormed|PhysicsAssumption|AssumptionId\.flrwMetricWellFormed|_via_assumption' \
+  PhysicsLogic/GeneralRelativity/Cosmology.lean
 check_has_matches "GR derives perfect-fluid stress quadratic contraction" \
   'theorem\s+perfectFluidStressEnergy_quadratic\b' \
   PhysicsLogic/GeneralRelativity/EnergyConditions.lean

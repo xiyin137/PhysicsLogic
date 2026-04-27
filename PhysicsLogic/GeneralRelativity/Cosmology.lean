@@ -1,11 +1,25 @@
 import PhysicsLogic.GeneralRelativity.EinsteinEquations
 import PhysicsLogic.ClassicalFieldTheory.EnergyMomentum
-import PhysicsLogic.Assumptions
 import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Tactic
 
 namespace PhysicsLogic.GeneralRelativity
 
 open SpaceTime ClassicalFieldTheory
+
+/-- Radial denominator appearing in the FLRW coordinate chart. -/
+noncomputable def flrwRadialDenominator (k : ℤ) (x : SpaceTimePoint) : ℝ :=
+  1 - (k : ℝ) * (x 1)^2
+
+/-- Coordinate points where the displayed FLRW spherical chart has no coordinate
+singularity in the inverse metric or determinant. -/
+def FLRWRegularCoordinate (consts : GRConstants) (a : ℝ → ℝ) (k : ℤ)
+    (x : SpaceTimePoint) : Prop :=
+  consts.c ≠ 0 ∧
+    a (x 0) ≠ 0 ∧
+    x 1 ≠ 0 ∧
+    Real.sin (x 2) ≠ 0 ∧
+    flrwRadialDenominator k x ≠ 0
 
 /-- Friedmann-Lemaître-Robertson-Walker (FLRW) metric:
 
@@ -18,9 +32,10 @@ noncomputable def flrwMetricTensor (consts : GRConstants) (a : ℝ → ℝ) (k :
     (x : SpaceTimePoint) (mu nu : Fin 4) : ℝ :=
   let t := x 0
   let r := x 1
+  let denom := flrwRadialDenominator k x
   match mu, nu with
   | 0, 0 => -consts.c^2
-  | 1, 1 => (a t)^2 / (1 - (k : ℝ) * r^2)
+  | 1, 1 => (a t)^2 / denom
   | 2, 2 => (a t)^2 * r^2
   | 3, 3 => (a t)^2 * r^2 * (Real.sin (x 2))^2
   | _, _ => 0
@@ -30,9 +45,10 @@ noncomputable def flrwInverseMetricTensor (consts : GRConstants) (a : ℝ → �
     (x : SpaceTimePoint) (mu nu : Fin 4) : ℝ :=
   let t := x 0
   let r := x 1
+  let denom := flrwRadialDenominator k x
   match mu, nu with
   | 0, 0 => -(1 / consts.c^2)
-  | 1, 1 => (1 - (k : ℝ) * r^2) / (a t)^2
+  | 1, 1 => denom / (a t)^2
   | 2, 2 => 1 / ((a t)^2 * r^2)
   | 3, 3 => 1 / ((a t)^2 * r^2 * (Real.sin (x 2))^2)
   | _, _ => 0
@@ -40,38 +56,48 @@ noncomputable def flrwInverseMetricTensor (consts : GRConstants) (a : ℝ → �
 noncomputable def flrwMetricDeterminant (consts : GRConstants) (a : ℝ → ℝ) (k : ℤ)
     (_hk : k = -1 ∨ k = 0 ∨ k = 1)
     (x : SpaceTimePoint) : ℝ :=
-  -consts.c^2 * (a (x 0))^6 * (x 1)^4 * (Real.sin (x 2))^2 / (1 - (k : ℝ) * (x 1)^2)
+  -consts.c^2 * (a (x 0))^6 * (x 1)^4 * (Real.sin (x 2))^2 /
+    flrwRadialDenominator k x
 
-/-- Well-formedness package for abstract FLRW metric data. -/
-def FLRWMetricWellFormed (consts : GRConstants) (a : ℝ → ℝ) (k : ℤ)
-    (hk : k = -1 ∨ k = 0 ∨ k = 1) : Prop :=
-  (∀ x mu nu,
-      flrwMetricTensor consts a k hk x mu nu = flrwMetricTensor consts a k hk x nu mu) ∧
-  (∀ x, flrwMetricDeterminant consts a k hk x ≠ 0) ∧
-  (∀ x mu nu,
-      ∑ rho,
-        flrwInverseMetricTensor consts a k hk x mu rho *
-          flrwMetricTensor consts a k hk x rho nu = if mu = nu then 1 else 0)
+/-- The FLRW coordinate tensor is diagonal, hence symmetric. -/
+theorem flrwMetricTensor_symmetric
+    (consts : GRConstants) (a : ℝ → ℝ) (k : ℤ)
+    (hk : k = -1 ∨ k = 0 ∨ k = 1)
+    (x : SpaceTimePoint) (mu nu : Fin 4) :
+    flrwMetricTensor consts a k hk x mu nu =
+      flrwMetricTensor consts a k hk x nu mu := by
+  dsimp [flrwMetricTensor]
+  fin_cases mu <;> fin_cases nu <;> simp
+
+/-- Coordinate chart data tying a genuine global metric object to the FLRW
+coordinate formulas on a nonempty regular chart domain.
+
+The displayed tensor is a coordinate expression with singular loci in the
+spherical chart.  It is not promoted directly to a global `SpacetimeMetric`;
+concrete cosmology developments must supply a metric object and prove agreement
+with these formulas on the chosen regular domain. -/
+structure FLRWMetricChartData (consts : GRConstants) (a : ℝ → ℝ) (k : ℤ)
+    (hk : k = -1 ∨ k = 0 ∨ k = 1) where
+  domain : Set SpaceTimePoint
+  domain_nonempty : ∃ x, x ∈ domain
+  regular_on_domain : ∀ x, x ∈ domain → FLRWRegularCoordinate consts a k x
+  metric : SpacetimeMetric
+  metric_agrees :
+    ∀ x, x ∈ domain →
+      ∀ mu nu, metric.g x mu nu = flrwMetricTensor consts a k hk x mu nu
+  inverse_agrees :
+    ∀ x, x ∈ domain →
+      ∀ mu nu, metric.inverseMetric x mu nu =
+        flrwInverseMetricTensor consts a k hk x mu nu
+  determinant_agrees :
+    ∀ x, x ∈ domain →
+      metric.metricDeterminant x = flrwMetricDeterminant consts a k hk x
 
 noncomputable def flrwMetric (consts : GRConstants) (a : ℝ → ℝ) (k : ℤ)
     (hk : k = -1 ∨ k = 0 ∨ k = 1)
-    (h_phys :
-      PhysicsLogic.PhysicsAssumption
-        PhysicsLogic.AssumptionId.flrwMetricWellFormed
-        (FLRWMetricWellFormed consts a k hk)) :
-    SpacetimeMetric := by
-  rcases h_phys with ⟨h_symm, h_nondeg, h_inv⟩
-  refine
-    { g := flrwMetricTensor consts a k hk
-      symmetric := ?_
-      inverseMetric := flrwInverseMetricTensor consts a k hk
-      metricDeterminant := flrwMetricDeterminant consts a k hk
-      metric_nondegenerate := ?_
-      inverse_metric_identity := ?_
-      signature := fun _ mu => if mu = 0 then -1 else 1 }
-  · exact h_symm
-  · exact h_nondeg
-  · exact h_inv
+    (chart : FLRWMetricChartData consts a k hk) :
+    SpacetimeMetric :=
+  chart.metric
 
 /-- Hubble parameter: H(t) = ȧ(t)/a(t) -/
 noncomputable def hubbleParameter (a : ℝ → ℝ) (t : ℝ) : FrequencyScale :=
@@ -94,6 +120,23 @@ def satisfiesFriedmann1 (consts : GRConstants) (a : ℝ → ℝ) (ρ : ℝ → D
   ∀ t, (hubbleParameter a t).value^2 =
        (8 * Real.pi * consts.G / 3) * (ρ t).value -
          (k : ℝ) * consts.c^2 / (a t)^2 + consts.Λ.value * consts.c^2 / 3
+
+/-- In a flat, zero-cosmological-constant FLRW model, the critical-density
+formula is exactly the density that makes the first Friedmann equation read
+`H² = (8πG/3)ρ`. -/
+theorem criticalDensity_satisfies_flat_friedmann1_noLambda
+    (consts : GRConstants) (a : ℝ → ℝ)
+    (hΛ : consts.Λ.value = 0) :
+    satisfiesFriedmann1 consts a
+      (fun t => criticalDensity consts (hubbleParameter a t)) 0 := by
+  intro t
+  dsimp [satisfiesFriedmann1, criticalDensity, hubbleParameter]
+  have hG : consts.G.value ≠ 0 := by
+    have h : (0 : Units.Dimful).value < consts.G.value := consts.G_pos
+    simpa [Units.Dimful.value_zero] using ne_of_gt h
+  simp [hΛ, OfNat.ofNat]
+  field_simp [hG]
+  ring_nf
 
 /-- Second Friedmann equation (acceleration equation):
     ä/a = -(4πG/3)(ρ + 3p/c²) + Λc²/3
@@ -132,13 +175,10 @@ structure FLRWCosmology (consts : GRConstants) (k : ℤ) (hk : k = -1 ∨ k = 0 
   ρ : ℝ → DensityScale
   /-- Pressure -/
   p : ℝ → DensityScale
-  /-- Assumed well-formedness of FLRW metric data. -/
-  metric_well_formed :
-    PhysicsLogic.PhysicsAssumption
-      PhysicsLogic.AssumptionId.flrwMetricWellFormed
-      (FLRWMetricWellFormed consts a k hk)
+  /-- Chart-level FLRW coordinate data for the selected metric. -/
+  metric_chart : FLRWMetricChartData consts a k hk
   /-- Curvature theory for FLRW metric -/
-  curvature : CurvatureTheory (flrwMetric consts a k hk metric_well_formed)
+  curvature : CurvatureTheory (flrwMetric consts a k hk metric_chart)
   /-- Satisfies first Friedmann equation -/
   friedmann1 : satisfiesFriedmann1 consts a ρ k
   /-- Satisfies second Friedmann equation -/
@@ -148,7 +188,7 @@ structure FLRWCosmology (consts : GRConstants) (k : ℤ) (hk : k = -1 ∨ k = 0 
   /-- FLRW with perfect fluid satisfies Einstein equations -/
   satisfies_efe : ∀ (u : SpaceTimePoint → Fin 4 → ℝ),
     satisfiesEFE consts curvature
-                 (perfectFluidStressEnergy (flrwMetric consts a k hk metric_well_formed)
+                 (perfectFluidStressEnergy (flrwMetric consts a k hk metric_chart)
                    (fun x => (ρ (x 0)).value)
                    (fun x => (p (x 0)).value)
                    u)
@@ -171,23 +211,23 @@ structure CosmologicalSolutions (consts : GRConstants) where
   /-- Flat radiation-dominated: a ∝ t^(1/2) -/
   flat_radiation_scaling : ∃ (a : ℝ → ℝ) (ρ : ℝ → DensityScale), satisfiesFriedmann1 consts a ρ 0
 
-/-- de Sitter spacetime: Λ > 0, vacuum solution with exponential expansion -/
+/-- de Sitter scale factor in flat slicing. -/
+noncomputable def deSitterScaleFactor (consts : GRConstants) (Λ_val : CurvatureScale) :
+    ℝ → ℝ :=
+  fun t => Real.exp (Real.sqrt (Λ_val.value / 3) * consts.c * t)
+
+/-- de Sitter spacetime in flat FLRW slicing.  A caller must provide chart data
+for the exponential scale factor instead of promoting the coordinate tensor by a
+global well-formedness token. -/
 noncomputable def deSitterMetric (consts : GRConstants) (Λ_val : CurvatureScale) (_hΛ : Λ_val > 0)
-    (h_phys :
-      PhysicsLogic.PhysicsAssumption
-        PhysicsLogic.AssumptionId.flrwMetricWellFormed
-        (FLRWMetricWellFormed
-          consts
-          (fun t => Real.exp (Real.sqrt (Λ_val.value / 3) * consts.c * t))
-          0
-          (Or.inr (Or.inl rfl)))) :
+    (chart :
+      FLRWMetricChartData
+        consts
+        (deSitterScaleFactor consts Λ_val)
+        0
+        (Or.inr (Or.inl rfl))) :
     SpacetimeMetric :=
-  flrwMetric
-    consts
-    (fun t => Real.exp (Real.sqrt (Λ_val.value / 3) * consts.c * t))
-    0
-    (Or.inr (Or.inl rfl))
-    h_phys
+  flrwMetric consts (deSitterScaleFactor consts Λ_val) 0 (Or.inr (Or.inl rfl)) chart
 
 /-- Structure for de Sitter and anti-de Sitter spacetimes -/
 structure MaximalSymmetrySpacetimes (consts : GRConstants) where
