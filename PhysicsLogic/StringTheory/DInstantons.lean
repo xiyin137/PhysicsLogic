@@ -36,8 +36,8 @@ def DInstantonTransseriesPackage (data : DInstantonTransseriesData) : Prop :=
   data.effectiveActionHandledAsFunctional /\
   data.effectiveActionFunctionalAllowsComplexValues
 
-/-- Assumption-discharge definition for Section 16.1 D-instanton transseries/moduli package. -/
-def d_instanton_transseries_package_via_assumption
+/-- Source-claim discharge definition for Section 16.1 D-instanton transseries/moduli package. -/
+def d_instanton_transseries_package_via_source_claim
     (data : DInstantonTransseriesData)
     (h_source : StringSourceClaim
       AssumptionId.stringDinstantonTransseriesAndModuliIntegral
@@ -72,8 +72,8 @@ def COneZzInstantonPackage (data : COneZzInstantonData) : Prop :=
   data.normalizationMatchedToParticleHoleDualAmplitude /\
   data.nonperturbativeUnitarityDeficitInterpretedAsClosedToNonclosedTransition
 
-/-- Assumption-discharge definition for Section 16.2 `c=1` ZZ-instanton package. -/
-def c_one_zz_instanton_package_via_assumption
+/-- Source-claim discharge definition for Section 16.2 `c=1` ZZ-instanton package. -/
+def c_one_zz_instanton_package_via_source_claim
     (data : COneZzInstantonData)
     (h_source : StringSourceClaim
       AssumptionId.stringDinstantonCOneZzContributionAndNormalization
@@ -115,8 +115,8 @@ def TypeIIBDMinusOneInstantonPackage
   data.leadingOneZeroSupermoduliIntegral /\
   data.fourGravitonR4CouplingGetsInstantonCorrections
 
-/-- Assumption-discharge definition for Section 16.3 type-IIB D(-1)-instanton package. -/
-def type_iib_d_minus_one_instanton_package_via_assumption
+/-- Source-claim discharge definition for Section 16.3 type-IIB D(-1)-instanton package. -/
+def type_iib_d_minus_one_instanton_package_via_source_claim
     (data : TypeIIBDMinusOneInstantonData)
     (h_source : StringSourceClaim
       AssumptionId.stringDinstantonTypeIIBAxioDilatonExpansion
@@ -150,8 +150,8 @@ def DInstantonOpenClosedSftZeroModePackage
   data.wickRotationForWrongSignZeroModesIncluded /\
   data.openTachyonContourChosenByLefschetzOrEquivalentPrescription
 
-/-- Assumption-discharge definition for Section 16.4 open+closed SFT zero-mode package for D-instantons. -/
-def d_instanton_open_closed_sft_zero_mode_package_via_assumption
+/-- Source-claim discharge definition for Section 16.4 open+closed SFT zero-mode package for D-instantons. -/
+def d_instanton_open_closed_sft_zero_mode_package_via_source_claim
     {ClosedField OpenField : Type*}
     (data : DInstantonOpenClosedSftZeroModeData ClosedField OpenField)
     (h_source : StringSourceClaim
@@ -181,8 +181,8 @@ def DInstantonNormalizationPackage (data : DInstantonNormalizationData) : Prop :
   data.uOneGaugeAngleNormalizationFixedFromSpectatorBraneCoupling /\
   data.leadingRFourInstantonCoefficientRecovered
 
-/-- Assumption-discharge definition for Section 16.5 D-instanton normalization package. -/
-def d_instanton_normalization_package_via_assumption
+/-- Source-claim discharge definition for Section 16.5 D-instanton normalization package. -/
+def d_instanton_normalization_package_via_source_claim
     (data : DInstantonNormalizationData)
     (h_source : StringSourceClaim
       AssumptionId.stringDinstantonNormalizationFromZeroModeMeasure
@@ -215,8 +215,8 @@ def MultipleDInstantonIkktPackage (data : MultipleDInstantonIkktData) : Prop :=
   data.ikktLocalizationDivisorSumFormula /\
   data.leadingRFourCoefficientScalesWithSqrtKTimesZk
 
-/-- Assumption-discharge definition for Section 16.6 multiple D-instanton IKKT package. -/
-def multiple_d_instanton_ikkt_package_via_assumption
+/-- Source-claim discharge definition for Section 16.6 multiple D-instanton IKKT package. -/
+def multiple_d_instanton_ikkt_package_via_source_claim
     (data : MultipleDInstantonIkktData)
     (h_source : StringSourceClaim
       AssumptionId.stringDinstantonMultipleIkktIntegralScaling

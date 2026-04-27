@@ -30,8 +30,8 @@ def ClassicalBosonicOsftBvPackage
   data.vertexNormalizationRecursionSatisfied /\
   data.actionInterpretedAsFunctionalNotScalarObservable
 
-/-- Assumption-discharge definition for Section 15.1.1 classical bosonic OSFT BV package. -/
-def classical_bosonic_osft_bv_package_via_assumption
+/-- Source-claim discharge definition for Section 15.1.1 classical bosonic OSFT BV package. -/
+def classical_bosonic_osft_bv_package_via_source_claim
     {OpenField : Type*}
     (data : ClassicalBosonicOsftBvData OpenField)
     (h_source : StringSourceClaim
@@ -57,8 +57,8 @@ def OsftEquationGaugeAInfinityPackage
   data.qPsiNilpotencyEquivalentToEom /\
   data.gaugeAlgebraClosureEncodedByAInfinityRelations
 
-/-- Assumption-discharge definition for Section 15.1.2 equation/gauge `A_infinity` package. -/
-def osft_equation_gauge_ainfinity_package_via_assumption
+/-- Source-claim discharge definition for Section 15.1.2 equation/gauge `A_infinity` package. -/
+def osft_equation_gauge_ainfinity_package_via_source_claim
     (data : OsftEquationGaugeAInfinityData)
     (h_source : StringSourceClaim
       AssumptionId.stringOsftEquationGaugeAInfinityRelations
@@ -83,8 +83,8 @@ def WittenCubicOsftPackage (data : WittenCubicOsftData) : Prop :=
   data.starAssociativityHolds /\
   data.cubicEquationAndGaugeVariation
 
-/-- Assumption-discharge definition for Section 15.1.3 Witten cubic OSFT package. -/
-def witten_cubic_osft_package_via_assumption
+/-- Source-claim discharge definition for Section 15.1.3 Witten cubic OSFT package. -/
+def witten_cubic_osft_package_via_source_claim
     (data : WittenCubicOsftData)
     (h_source : StringSourceClaim
       AssumptionId.stringOsftWittenCubicStarAlgebra
@@ -111,8 +111,8 @@ def OsftTachyonCondensationLevelPackage
   data.higherLevelTruncationImprovesTensionCancellation /\
   data.exactTachyonVacuumExpectedToCancelFullBraneTension
 
-/-- Assumption-discharge definition for Section 15.2 level-truncation tachyon-condensation package. -/
-def osft_tachyon_condensation_level_package_via_assumption
+/-- Source-claim discharge definition for Section 15.2 level-truncation tachyon-condensation package. -/
+def osft_tachyon_condensation_level_package_via_source_claim
     (data : OsftTachyonCondensationLevelData)
     (h_source : StringSourceClaim
       AssumptionId.stringOsftTachyonCondensationLevelTruncation
@@ -136,8 +136,8 @@ def KbcWedgeAlgebraPackage (data : KbcWedgeAlgebraData) : Prop :=
   data.cGeneratorDefinedAtMidpointFrame /\
   data.kbcAlgebraRelationsSatisfied
 
-/-- Assumption-discharge definition for Section 15.2.1 wedge/`KBc` algebra package. -/
-def kbc_wedge_algebra_package_via_assumption
+/-- Source-claim discharge definition for Section 15.2.1 wedge/`KBc` algebra package. -/
+def kbc_wedge_algebra_package_via_source_claim
     (data : KbcWedgeAlgebraData)
     (h_source : StringSourceClaim
       AssumptionId.stringOsftKbcAlgebraWedgeStates
@@ -162,8 +162,8 @@ def TachyonVacuumKbcPackage (data : TachyonVacuumKbcData) : Prop :=
   data.noPhysicalOpenExcitationsAroundVacuum /\
   data.vacuumActionCancelsBraneTensionExactly
 
-/-- Assumption-discharge definition for Section 15.2.2 tachyon-vacuum `KBc` package. -/
-def tachyon_vacuum_kbc_package_via_assumption
+/-- Source-claim discharge definition for Section 15.2.2 tachyon-vacuum `KBc` package. -/
+def tachyon_vacuum_kbc_package_via_source_claim
     (data : TachyonVacuumKbcData)
     (h_source : StringSourceClaim
       AssumptionId.stringOsftTachyonVacuumExactSolution
@@ -189,8 +189,8 @@ def OsftMarginalDeformationPackage
   data.regularizedNonintegrableOpePrescription /\
   data.boundaryStateInterpolationCaptured
 
-/-- Assumption-discharge definition for Section 15.3.1 marginal-deformation OSFT package. -/
-def osft_marginal_deformation_package_via_assumption
+/-- Source-claim discharge definition for Section 15.3.1 marginal-deformation OSFT package. -/
+def osft_marginal_deformation_package_via_source_claim
     (data : OsftMarginalDeformationData)
     (h_source : StringSourceClaim
       AssumptionId.stringOsftMarginalDeformationKiermaierOkawa
@@ -216,8 +216,8 @@ def OsftRollingTachyonPhaseSpacePackage
   data.firstOrderSymplecticFormDeterminesEnergyVariation /\
   data.energyMatchesWorldsheetAndEllwoodInvariantExtraction
 
-/-- Assumption-discharge definition for Section 15.3.2 rolling-tachyon phase-space OSFT package. -/
-def osft_rolling_tachyon_phase_space_package_via_assumption
+/-- Source-claim discharge definition for Section 15.3.2 rolling-tachyon phase-space OSFT package. -/
+def osft_rolling_tachyon_phase_space_package_via_source_claim
     (data : OsftRollingTachyonPhaseSpaceData)
     (h_source : StringSourceClaim
       AssumptionId.stringOsftRollingTachyonCovariantPhaseSpace
@@ -243,8 +243,8 @@ def ErlerMaccaferriIntertwiningPackage
   data.flagStateConstructionOfIntertwiners /\
   data.multiBraneConfigurationsConstructedFromSingleBraneOsft
 
-/-- Assumption-discharge definition for Section 15.3.3 Erler-Maccaferri package. -/
-def erler_maccaferri_intertwining_package_via_assumption
+/-- Source-claim discharge definition for Section 15.3.3 Erler-Maccaferri package. -/
+def erler_maccaferri_intertwining_package_via_source_claim
     (data : ErlerMaccaferriIntertwiningData)
     (h_source : StringSourceClaim
       AssumptionId.stringOsftErlerMaccaferriIntertwiningSolution
@@ -274,8 +274,8 @@ def QuantumOpenClosedBosonicBvPackage
   data.wittenCubicLimitRecoveredAtLargeOpenGeodesicLength /\
   data.actionFunctionalComplexValued
 
-/-- Assumption-discharge definition for Section 15.4 quantum open+closed bosonic BV package. -/
-def quantum_open_closed_bosonic_bv_package_via_assumption
+/-- Source-claim discharge definition for Section 15.4 quantum open+closed bosonic BV package. -/
+def quantum_open_closed_bosonic_bv_package_via_source_claim
     (data : QuantumOpenClosedBosonicBvData)
     (h_source : StringSourceClaim
       AssumptionId.stringOsftQuantumOpenClosedBvVertices
@@ -304,8 +304,8 @@ def OpenClosedSuperSftBvPackage (data : OpenClosedSuperSftBvData) : Prop :=
   data.linearizedClosedEquationIncludesBoundaryStateSource /\
   data.siegelGaugeSolutionExistsWhenNoMasslessTadpoleObstruction
 
-/-- Assumption-discharge definition for Section 15.5 open+closed super-SFT BV package. -/
-def open_closed_super_sft_bv_package_via_assumption
+/-- Source-claim discharge definition for Section 15.5 open+closed super-SFT BV package. -/
+def open_closed_super_sft_bv_package_via_source_claim
     (data : OpenClosedSuperSftBvData)
     (h_source : StringSourceClaim
       AssumptionId.stringOsftOpenClosedSuperBvActionAndTadpoles

@@ -689,6 +689,9 @@ check_no_matches "Superstring perturbative helpers do not advertise assumption d
 check_has_matches "Superstring field-theory packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringFieldTheory.lean
 check_no_matches "Superstring field-theory helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/SuperstringFieldTheory.lean
 check_has_matches "D-instanton packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DInstantons.lean
+check_no_matches "D-instanton helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/DInstantons.lean
+check_has_matches "Open-string field-theory packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/OpenStringFieldTheory.lean
+check_no_matches "Open-string field-theory helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/OpenStringFieldTheory.lean
 check_has_matches "Holography packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Holography.lean
 check_has_matches "Perturbative scattering packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/PerturbativeScattering.lean
 check_has_matches "Bosonic D-brane dynamics packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
