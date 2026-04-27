@@ -655,7 +655,6 @@ string_theory_physics_assumption_allowlist=(
   HeteroticStringTheory.lean
   MTheoryHolography.lean
   MatrixTheory.lean
-  OpenStringFieldTheory.lean
   SingularityCFTBridge.lean
   SuperstringExplicitComputations.lean
   SuperstringFieldTheory.lean
