@@ -141,11 +141,11 @@ require "csv"
 path = ARGV.fetch(0)
 budgets = {
   "Theatre" => 50,
-  "Wrapper" => 19,
-  "LiteralPhysicsResult" => 39,
+  "Wrapper" => 17,
+  "LiteralPhysicsResult" => 35,
 }
 layer_budgets = {
-  "yes" => 108,
+  "yes" => 102,
 }
 
 classification_counts = Hash.new(0)
@@ -424,9 +424,9 @@ check_no_matches "AMPS reader no longer blocks on derived oldness" \
 check_no_matches "AMPS reader blockers use existing setup fields" \
   'AMPSSetup\.eft_no_correlation\b' \
   PhysicsLogic/Papers/AMPS.lean
-check_has_matches "RG phi4 one-loop beta example exists" \
-  'def\s+phi4OneLoopBeta\b' \
-  PhysicsLogic/Examples/Phi4OneLoopBetaFunction.lean
+check_no_matches "RG phi4 literal beta-function theatre file is removed" \
+  'phi4OneLoop(Beta|Coefficient|ChannelMultiplicity|LogCounterterm)|scalarBubbleLogCoefficient\b' \
+  PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
 check_no_matches "cTheorem no longer blocks on whole TwoDimensionalFlows lane" \
   '`PhysicsLogic\.QFT\.RG\.TwoDimensionalFlows\b' \
   PhysicsLogic/Papers/cTheorem.lean

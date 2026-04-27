@@ -45,7 +45,6 @@ open PhysicsLogic.Examples.Free2DBosonCFT
 open PhysicsLogic.Examples.IntegratedOneModeWightman
 open PhysicsLogic.Examples.ClassicalHarmonicOscillator
 open PhysicsLogic.Examples.MaxwellU1
-open PhysicsLogic.Examples.Phi4OneLoopBetaFunction
 open PhysicsLogic.Examples.PoiseuilleFlow
 open PhysicsLogic.Examples.SU2T3VacuumSector
 open PhysicsLogic.Examples.WightmanZero
@@ -624,7 +623,7 @@ def frontierUnitBound : NumericalBound :=
     methodSupport := frontierSmokeSupport }
 
 example : frontierUnitBound.lower ≤ frontierUnitBound.upper :=
-  NumericalBound.lower_le_upper frontierUnitBound
+  frontierUnitBound.lower_le_quantity.trans frontierUnitBound.quantity_le_upper
 
 example {P : Prop} {conjecture : Conjecture P}
     (promotion : ConjecturePromotion conjecture) :

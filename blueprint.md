@@ -176,10 +176,12 @@ These recent improvements should not be undone:
   reflection-pair cancellation wrappers and `Examples.VectorLikePositivity` have
   been removed; Vafa-Witten progress must come from QCD/path-integral
   reflection, determinant positivity, and chiral-limit substrate.
-- `Examples.Phi4OneLoopBetaFunction` now retains definitions for the symbolic
-  one-loop coefficient, log counterterm, beta expression, and engineering
-  dimensions without theorem wrappers.  A future theorem must derive the
-  coefficient from an actual one-loop integral or Feynman-rule substrate.
+- `Examples.Phi4OneLoopBetaFunction` has been removed.  The former file encoded
+  the one-loop channel count, scalar-bubble coefficient, and beta expression as
+  literals without a Feynman-rule or integral substrate.  Phi^4 may return only
+  as a Layer 1+2+3+4 development: explicit field/Feynman primitives, a
+  regularized one-loop amplitude formula, and Lean theorems deriving the
+  coefficient from that substrate.
 - `QFT.RG.TwoDimensionalFlows` retains the minimal-model and hand-built linear
   c-flow definitions without arithmetic theorem wrappers.  `cTheorem` progress
   must come from spectral positivity, Ward identities, and RG chain-rule

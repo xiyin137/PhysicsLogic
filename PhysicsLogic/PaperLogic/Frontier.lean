@@ -142,19 +142,4 @@ structure NewConceptRegistration where
   replacementTarget : Option Lean.Name := none
   notes : String := ""
 
-namespace NumericalBound
-
-theorem lower_le_upper (bound : NumericalBound) : bound.lower ≤ bound.upper :=
-  bound.lower_le_quantity.trans bound.quantity_le_upper
-
-end NumericalBound
-
-namespace SelectionRule
-
-theorem not_allowed_of_forbidden {ProcessT : Type u} (rule : SelectionRule ProcessT)
-    {process : ProcessT} (h : rule.forbidden process) : ¬ rule.allowed process :=
-  rule.exclusion process h
-
-end SelectionRule
-
 end PhysicsLogic.PaperLogic

@@ -2,7 +2,6 @@ import PhysicsLogic.Examples.CanonicalInstanceAudit
 import PhysicsLogic.Examples.ClassicalHarmonicOscillator
 import PhysicsLogic.Examples.Free2DBosonCFT
 import PhysicsLogic.Examples.MaxwellU1
-import PhysicsLogic.Examples.Phi4OneLoopBetaFunction
 import PhysicsLogic.Examples.PoiseuilleFlow
 import PhysicsLogic.Examples.SchwarzschildBlackHole
 import PhysicsLogic.Examples.SU2T3VacuumSector
