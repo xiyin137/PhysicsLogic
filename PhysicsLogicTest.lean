@@ -147,12 +147,12 @@ example :
       some `PhysicsLogic.QuantumInformation.no_universal_cloner_from_cross_terms := by
   native_decide
 
-example : noDeletingEntry.classification.kind = AssumptionKind.importedMathematics := by
+example : noDeletingEntry.classification.kind = AssumptionKind.mathematicalDebt := by
   native_decide
 
 example :
     noDeletingEntry.classification.replacementTarget =
-      some `PhysicsLogic.QuantumInformation.no_deleting_via_assumption := by
+      some `PhysicsLogic.QuantumInformation.no_universal_deleter_from_overlap := by
   native_decide
 
 example : noBroadcastingEntry.classification.kind = AssumptionKind.importedMathematics := by

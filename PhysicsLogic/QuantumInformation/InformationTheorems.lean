@@ -132,8 +132,8 @@ def strong_subadditivity_via_assumption {HA HB HC : Type _}
 
 /-- No-cloning theorem (Wootters-Zurek 1982, Dieks 1982).
 
-    This is a THEOREM (provable from linearity of quantum mechanics), not an axiom itself.
-    Takes a tensor product structure as parameter. -/
+    The obstruction below is proved from linearity plus tensor-product cross
+    terms; no support token is needed for that finite algebraic core. -/
 structure CloningMap (H : Type _) [QuantumStateSpace H]
     (T : TensorProductSpace H H) where
   /-- Candidate universal cloning map on two-copy states. -/
@@ -183,36 +183,75 @@ theorem no_universal_cloner_from_cross_terms
   exact hcross ((hclone (ψ + φ)).symm.trans
     (universal_cloner_superposition_obstruction T ip cloning ψ φ hclone))
 
-def no_cloning_via_assumption
-  (T : TensorProductSpace H H)
-  (ip : InformationProtocols H T)
-  (h_phys : MathSupportAssumption AssumptionId.qiNoCloning
-    (¬∃ (cloning : CloningMap H T),
-      ∀ (psi : H), cloning.map (T.tensor psi ip.ancillaState.vec) = T.tensor psi psi)) :
-  ¬∃ (cloning : CloningMap H T),
-    ∀ (psi : H), cloning.map (T.tensor psi ip.ancillaState.vec) = T.tensor psi psi :=
-  h_phys.proof
+/-- In the concrete computational-basis qubit tensor product, cloning the
+superposition `|0⟩+|1⟩` contains the cross terms `|01⟩` and `|10⟩`;
+the incoherent sum of cloned basis states does not. -/
+theorem qubitTensor_standardBasis_superposition_cross_terms :
+    qubitTensorProduct.tensor (standardBasis.ket0 + standardBasis.ket1)
+        (standardBasis.ket0 + standardBasis.ket1) ≠
+      qubitTensorProduct.tensor standardBasis.ket0 standardBasis.ket0 +
+        qubitTensorProduct.tensor standardBasis.ket1 standardBasis.ket1 := by
+  intro h
+  have hcoord := congrArg (fun v : QubitPair => v (1 : Fin 4)) h
+  simp [qubitTensorProduct, qubitTensorBilinear, standardBasis,
+    EuclideanSpace.single_apply] at hcoord
+  have hrhs :
+      ((EuclideanSpace.single (0 : Fin 4) (1 : ℂ) +
+          EuclideanSpace.single (3 : Fin 4) (1 : ℂ) : QubitPair) (1 : Fin 4)) = 0 := by
+    simp [EuclideanSpace.single_apply]
+  exact one_ne_zero (hcoord.trans hrhs)
 
-/-- Linear deleting-channel candidates acting on two-copy inputs. -/
+/-- Deleting-channel candidates acting on two-copy inputs.
+
+No-deleting is a statement about reversible quantum dynamics, not arbitrary
+linear maps that could throw away cross terms. The `preserves_inner` field is
+the isometry requirement used in the obstruction theorem below. -/
 structure DeletingMap (H : Type _) [QuantumStateSpace H]
     (T : TensorProductSpace H H) where
   /-- Candidate deleting map on two-copy states. -/
   map : T.carrier → T.carrier
   /-- Linearity constraint from quantum dynamics. -/
   linear : ∀ (a : ℂ) (ψ φ : T.carrier), map (a • ψ + φ) = a • map ψ + map φ
+  /-- Reversible quantum dynamics preserves transition amplitudes. -/
+  preserves_inner :
+    ∀ ψ φ : T.carrier, @inner ℂ T.carrier _ (map ψ) (map φ) =
+      @inner ℂ T.carrier _ ψ φ
 
-/-- No-deleting as an imported mathematical-support handle.
+/-- No universal deleting isometry can delete both members of a pair whose
+transition amplitude is neither `0` nor `1`.
 
-    The theorem itself is not proved here; this definition marks the local
-    assumption discharge explicitly. -/
-def no_deleting_via_assumption
+The proof is the standard inner-product obstruction: deleting would force
+`⟪ψ,φ⟫^2 = ⟪ψ,φ⟫ ⟪blank,blank⟫`; for a normalized blank this says
+`z^2 = z`, hence `z = 0` or `z = 1`. -/
+theorem no_universal_deleter_from_overlap
   (T : TensorProductSpace H H)
-  (h_phys : MathSupportAssumption AssumptionId.qiNoDeleting
-    (¬∃ (deleting : DeletingMap H T) (blank : H),
-      ∀ (psi : H), deleting.map (T.tensor psi psi) = T.tensor psi blank)) :
-  ¬∃ (deleting : DeletingMap H T) (blank : H),
-    ∀ (psi : H), deleting.map (T.tensor psi psi) = T.tensor psi blank :=
-  h_phys.proof
+  (ψ φ blank : H)
+  (hblank_norm : @inner ℂ H _ blank blank = 1)
+  (hoverlap_ne_zero : @inner ℂ H _ ψ φ ≠ 0)
+  (hoverlap_ne_one : @inner ℂ H _ ψ φ ≠ 1) :
+  ¬∃ (deleting : DeletingMap H T),
+    ∀ (psi : H), deleting.map (T.tensor psi psi) = T.tensor psi blank := by
+  intro h
+  rcases h with ⟨deleting, hdelete⟩
+  let z : ℂ := @inner ℂ H _ ψ φ
+  have hinner := deleting.preserves_inner (T.tensor ψ ψ) (T.tensor φ φ)
+  have hz_sq : z * z = z := by
+    have hinner' :
+        @inner ℂ T.carrier _ (T.tensor ψ blank) (T.tensor φ blank) =
+          @inner ℂ T.carrier _ (T.tensor ψ ψ) (T.tensor φ φ) := by
+      simpa [hdelete] using hinner
+    have hcalc : z * (@inner ℂ H _ blank blank) = z * z := by
+      simpa [z, T.inner_tensor] using hinner'
+    rw [hblank_norm] at hcalc
+    simpa using hcalc.symm
+  have hfactor : z * (z - 1) = 0 := by
+    calc
+      z * (z - 1) = z * z - z := by ring
+      _ = 0 := by rw [hz_sq]; ring
+  rcases mul_eq_zero.mp hfactor with hz0 | hzminus
+  · exact hoverlap_ne_zero (by simpa [z] using hz0)
+  · have hz1 : z = 1 := sub_eq_zero.mp hzminus
+    exact hoverlap_ne_one (by simpa [z] using hz1)
 
 /-- No-broadcasting theorem (Barnum et al. 1996).
 

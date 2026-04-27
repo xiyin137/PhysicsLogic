@@ -433,6 +433,15 @@ check_has_matches "QuantumInformation proves Pauli Z involution" \
   'theorem\s+pauliZ_involutive\b' PhysicsLogic/QuantumInformation/Channels.lean
 check_has_matches "QuantumInformation proves X/Z anticommutation" \
   'theorem\s+pauliX_pauliZ_anticommute\b' PhysicsLogic/QuantumInformation/Channels.lean
+check_has_matches "QuantumInformation derives qubit no-cloning cross terms" \
+  'theorem\s+qubitTensor_standardBasis_superposition_cross_terms\b' \
+  PhysicsLogic/QuantumInformation/InformationTheorems.lean
+check_has_matches "QuantumInformation derives no-deleting from overlap obstruction" \
+  'theorem\s+no_universal_deleter_from_overlap\b' \
+  PhysicsLogic/QuantumInformation/InformationTheorems.lean
+check_no_matches "QuantumInformation has no no-cloning/no-deleting support-token wrappers" \
+  'no_cloning_via_assumption|no_deleting_via_assumption|AssumptionId\.qiNoCloning|AssumptionId\.qiNoDeleting' \
+  PhysicsLogic/QuantumInformation/InformationTheorems.lean
 check_has_matches "Quantum derives pure density self-adjointness" \
   'theorem\s+pureToDensityOp_self_adjoint\b' PhysicsLogic/Quantum/Operators.lean
 check_has_matches "Quantum derives pure density positivity" \

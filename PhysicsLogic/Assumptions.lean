@@ -1230,7 +1230,7 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
       priority := ProofPriority.mustProve
       replacementTarget := some `PhysicsLogic.QuantumInformation.no_universal_cloner_from_cross_terms
       rationale :=
-        "No-cloning is a mathematical consequence of linearity and tensor-product cross terms. The library now proves the core superposition obstruction; the remaining assumption is legacy compatibility debt." }
+        "No-cloning is a mathematical consequence of linearity and tensor-product cross terms; the library proves this core obstruction directly." }
   else if entry.id = AssumptionId.qiKleinInequality then
     { kind := AssumptionKind.importedMathematics
       priority := ProofPriority.high
@@ -1250,11 +1250,11 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
       rationale :=
         "These are mathematical theorems of quantum information theory; they may be imported temporarily but should not be classified as physics axioms." }
   else if entry.id = AssumptionId.qiNoDeleting then
-    { kind := AssumptionKind.importedMathematics
-      priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.QuantumInformation.no_deleting_via_assumption
+    { kind := AssumptionKind.mathematicalDebt
+      priority := ProofPriority.mustProve
+      replacementTarget := some `PhysicsLogic.QuantumInformation.no_universal_deleter_from_overlap
       rationale :=
-        "No-deleting is a mathematical theorem of quantum information theory; it may be imported temporarily but should not be classified as a physics axiom." }
+        "No-deleting is a mathematical consequence of inner-product preservation and transition-amplitude algebra; the library proves the finite obstruction directly." }
   else if entry.id = AssumptionId.qiNoBroadcasting then
     { kind := AssumptionKind.importedMathematics
       priority := ProofPriority.high
@@ -1410,9 +1410,9 @@ def assumptionRegistry : List AssumptionEntry :=
   , ⟨AssumptionId.qiStrongSubadditivity,
       "Strong subadditivity inequality is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.qiNoCloning,
-      "No-cloning impossibility statement is assumed in this abstraction layer."⟩
+      "Historical support id: the finite no-cloning obstruction is now derived from linearity and tensor-product cross terms."⟩
   , ⟨AssumptionId.qiNoDeleting,
-      "No-deleting impossibility statement is assumed in this abstraction layer."⟩
+      "Historical support id: the finite no-deleting obstruction is now derived from inner-product preservation."⟩
   , ⟨AssumptionId.qiNoBroadcasting,
       "No-broadcasting impossibility statement is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.quantumPureToDensityAxioms,
