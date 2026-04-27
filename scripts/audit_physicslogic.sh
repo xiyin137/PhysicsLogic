@@ -155,6 +155,15 @@ check_has_matches "PairedSpectrum proves nonzero finite index gives zero-mode se
 check_has_matches "SUSY-QM example applies nonzero-index zero-mode theorem" \
   'theorem\s+pairedSpectrum_nonzeroIndex_zeroMode_present\b' \
   PhysicsLogic/Examples/SUSYQuantumMechanics.lean
+check_has_matches "PairedSpectrum proves finite trace integrality from cancellation" \
+  'theorem\s+gradedTraceReal_integerValued\b' \
+  PhysicsLogic/QFT/Supersymmetry/PairedSpectrum.lean
+check_has_matches "Block-derived PairedSpectrum inherits finite trace integrality" \
+  'theorem\s+gradedTraceReal_integerValued_from_blocks\b' \
+  PhysicsLogic/QFT/Supersymmetry/PairedSpectrum.lean
+check_has_matches "SUSY-QM example applies finite trace integrality theorem" \
+  'theorem\s+pairedSpectrumFiniteTrace_integerValued\b' \
+  PhysicsLogic/Examples/SUSYQuantumMechanics.lean
 
 section "Faithfulness ledger gates"
 check_has_matches "FaithfulnessLedger infrastructure exists" 'structure\s+FaithfulnessLedger\b' PhysicsLogic/PaperLogic/FaithfulnessLedger.lean

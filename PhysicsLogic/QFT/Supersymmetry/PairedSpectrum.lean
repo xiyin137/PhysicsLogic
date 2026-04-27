@@ -229,6 +229,14 @@ theorem gradedTraceReal_eq_zeroModeIndex {Beta : Type v}
       zero_level_boltzmannWeight spectrum beta level h_zero]
   · simp [h_zero, positive_level_contribution_zero spectrum beta level h_zero]
 
+/-- Finite paired-spectrum proof that the real regulated Witten trace is
+integer-valued.  The integer is not introduced as a free metadata slot: it is
+the zero-mode index obtained after positive-energy cancellation. -/
+theorem gradedTraceReal_integerValued {Beta : Type v}
+    (spectrum : FinitePairedSpectrum.{u, v} Beta) (beta : Beta) :
+    ∃ index : Int, spectrum.gradedTraceReal beta = (index : ℝ) :=
+  ⟨spectrum.zeroModeIndex, spectrum.gradedTraceReal_eq_zeroModeIndex beta⟩
+
 /-- Finite paired-spectrum proof of β-independence. -/
 theorem gradedTraceReal_betaIndependent {Beta : Type v}
     (spectrum : FinitePairedSpectrum.{u, v} Beta) (beta₁ beta₂ : Beta) :
@@ -330,6 +338,15 @@ theorem gradedTraceReal_eq_zeroModeIndex_from_blocks {Beta : Type v}
     (spectrum.toFinitePairedSpectrum).gradedTraceReal beta =
       ((spectrum.toFinitePairedSpectrum).zeroModeIndex : ℝ) :=
   (spectrum.toFinitePairedSpectrum).gradedTraceReal_eq_zeroModeIndex beta
+
+/-- Finite block-paired spectra inherit integer-valued regulated Witten traces
+from the block-derived positive-energy cancellation theorem. -/
+theorem gradedTraceReal_integerValued_from_blocks {Beta : Type v}
+    (spectrum : FiniteBlockPairedSpectrum.{u, v} Beta)
+    (beta : Beta) :
+    ∃ index : Int,
+      (spectrum.toFinitePairedSpectrum).gradedTraceReal beta = (index : ℝ) :=
+  (spectrum.toFinitePairedSpectrum).gradedTraceReal_integerValued beta
 
 /-- In a finite block-paired spectrum, a nonzero Witten index forces a
 nonempty zero-mode sector.  This is the finite algebraic core behind the

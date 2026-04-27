@@ -766,6 +766,13 @@ theorem pairedSpectrumFinitePairedSpectrum_trace_eq_index
       (pairedSpectrumFinitePairedSpectrum.zeroModeIndex : ℝ) :=
   pairedSpectrumFinitePairedSpectrum.gradedTraceReal_eq_zeroModeIndex beta
 
+/-- The concrete finite block-derived trace is integer-valued because the
+positive-energy block cancels, leaving the zero-mode index. -/
+theorem pairedSpectrumFiniteTrace_integerValued (beta : ValidationBeta) :
+    ∃ index : Int,
+      pairedSpectrumFinitePairedSpectrum.gradedTraceReal beta = (index : ℝ) :=
+  pairedSpectrumFiniteBlockPairedSpectrum.gradedTraceReal_integerValued_from_blocks beta
+
 theorem pairedSpectrumFinitePairedSpectrum_betaIndependent
     (beta₁ beta₂ : ValidationBeta) :
     pairedSpectrumFinitePairedSpectrum.gradedTraceReal beta₁ =

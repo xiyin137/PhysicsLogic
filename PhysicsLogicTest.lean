@@ -1309,6 +1309,11 @@ example (beta : ValidationBeta) :
       (pairedSpectrumFinitePairedSpectrum.zeroModeIndex : ℝ) :=
   pairedSpectrumFinitePairedSpectrum_trace_eq_index beta
 
+example (beta : ValidationBeta) :
+    ∃ index : Int,
+      pairedSpectrumFinitePairedSpectrum.gradedTraceReal beta = (index : ℝ) :=
+  pairedSpectrumFiniteTrace_integerValued beta
+
 example (beta₁ beta₂ : ValidationBeta) :
     pairedSpectrumFinitePairedSpectrum.gradedTraceReal beta₁ =
       pairedSpectrumFinitePairedSpectrum.gradedTraceReal beta₂ :=

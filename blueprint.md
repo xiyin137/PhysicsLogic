@@ -86,7 +86,7 @@ These recent improvements should not be undone:
   into a finite paired-spectrum interface, deriving multiplicity equality from
   block bijections instead of accepting it only as a spectrum field.
   It also proves the finite implication from nonzero index to a nonempty
-  zero-mode sector.
+  zero-mode sector and the finite integer-valued trace theorem.
 - `Examples.SUSYQuantumMechanics` now exposes a concrete positive-energy
   pairing block tied to the displayed supercharge and Hamiltonian action; this
   is the finite-model seed for B1, not a substitute for the full
@@ -251,7 +251,9 @@ The WC benchmark demand-pulls the following library work:
   state.
 - B4: SU(2) flat-connection/quantized-vacuum-sector content at the honest
   classical-versus-quantized boundary.
-- B5: Witten-index integrality theorem.
+- B5: Witten-index integrality theorem.  The finite block-derived substrate now
+  proves integer-valued regulated traces; the continuum/SU(N) theorem remains
+  future work.
 
 These are not optional polish.  They are the library-side definitions and
 theorems WC needs before it can become a serious benchmark.
