@@ -460,6 +460,15 @@ check_has_matches "GR derives Schwarzschild lapse zero from coordinate formula" 
 check_has_matches "GR derives Schwarzschild metric symmetry from diagonal tensor" \
   'theorem\s+schwarzschildMetricTensor_symmetric\b' \
   PhysicsLogic/GeneralRelativity/Schwarzschild.lean
+check_has_matches "SpaceTime derives conformal lightlike preservation" \
+  'theorem\s+conformal_preserves_lightlike\b' \
+  PhysicsLogic/SpaceTime/Conformal.lean
+check_has_matches "SpaceTime derives conformal causal-structure preservation" \
+  'theorem\s+conformal_preserves_causal_structure\b' \
+  PhysicsLogic/SpaceTime/Conformal.lean
+check_no_matches "SpaceTime conformal preservation has no assumption-discharge helpers" \
+  '_via_assumption|Assumption-discharge' \
+  PhysicsLogic/SpaceTime/Conformal.lean
 check_has_matches "ClassicalFieldTheory defines affine Maxwell potentials" \
   'structure\s+AffineEMPotential\b' \
   PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean

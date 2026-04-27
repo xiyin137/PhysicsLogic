@@ -1,9 +1,11 @@
 import PhysicsLogic.SpaceTime.Metrics
 import PhysicsLogic.SpaceTime.Causality
 import PhysicsLogic.SpaceTime.Curvature
-import PhysicsLogic.Assumptions
+import Mathlib.Algebra.BigOperators.Fin
 
 namespace PhysicsLogic.SpaceTime
+
+open scoped BigOperators
 
 /-- Conformally related metrics: g₂ = Ω² g₁ -/
 def ConformallyRelated (g₁ g₂ : SpacetimeMetric) : Prop :=
@@ -22,29 +24,124 @@ structure ConformalTransform (metric : SpacetimeMetric) where
     new_metric.g x μ ν = (conformal_factor x)^2 * metric.g x μ ν
   conformally_related : ConformallyRelated metric new_metric
 
-/-- Conformal transformation preserves null curves -/
-def conformal_preserves_null_via_assumption (g₁ g₂ : SpacetimeMetric)
-    (_h : ConformallyRelated g₁ g₂) (x y : SpaceTimePoint)
-    (h_phys :
-      PhysicsLogic.MathSupportAssumption
-        PhysicsLogic.AssumptionId.conformalPreservesNull
-        (Lightlike g₁ x y → Lightlike g₂ x y)) :
-  Lightlike g₁ x y → Lightlike g₂ x y := by
-  exact h_phys.proof
+/-- The coordinate inner product rescales by `Omega x ^ 2` under a conformal metric relation. -/
+theorem innerProduct_eq_conformal_factor_mul (g₁ g₂ : SpacetimeMetric)
+    (Ω : SpaceTimePoint → Dimless)
+    (hΩ : ∀ x μ ν, g₂.g x μ ν = (Ω x).value ^ (2 : ℕ) * g₁.g x μ ν)
+    (x : SpaceTimePoint) (v : Fin 4 → ℝ) :
+    innerProduct g₂ x v v = (Ω x).value ^ (2 : ℕ) * innerProduct g₁ x v v := by
+  calc
+    innerProduct g₂ x v v
+        = ∑ μ, ∑ ν, ((Ω x).value ^ (2 : ℕ)) * g₁.g x μ ν * v μ * v ν := by
+          simp [innerProduct, hΩ]
+    _ = ∑ μ, ((Ω x).value ^ (2 : ℕ)) * (∑ ν, g₁.g x μ ν * v μ * v ν) := by
+          apply Finset.sum_congr rfl
+          intro μ _hμ
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro ν _hν
+          ring
+    _ = ((Ω x).value ^ (2 : ℕ)) * ∑ μ, ∑ ν, g₁.g x μ ν * v μ * v ν := by
+          rw [Finset.mul_sum]
+    _ = ((Ω x).value ^ (2 : ℕ)) * innerProduct g₁ x v v := by
+          rfl
 
-/-- Conformal transformation preserves causal structure -/
-def conformal_preserves_causal_structure_via_assumption (g₁ g₂ : SpacetimeMetric)
-    (_h : ConformallyRelated g₁ g₂)
-    (h_phys :
-      PhysicsLogic.MathSupportAssumption
-        PhysicsLogic.AssumptionId.conformalPreservesCausalStructure
-        ((∀ x y, Timelike g₁ x y ↔ Timelike g₂ x y) ∧
-         (∀ x y, Spacelike g₁ x y ↔ Spacelike g₂ x y) ∧
-         (∀ x y, Lightlike g₁ x y ↔ Lightlike g₂ x y))) :
-  (∀ x y, Timelike g₁ x y ↔ Timelike g₂ x y) ∧
-  (∀ x y, Spacelike g₁ x y ↔ Spacelike g₂ x y) ∧
-  (∀ x y, Lightlike g₁ x y ↔ Lightlike g₂ x y) := by
-  exact h_phys.proof
+/-- A positive conformal factor has a strictly positive square at each point. -/
+theorem conformalFactor_sq_pos {Ω : SpaceTimePoint → Dimless}
+    (hΩ_pos : ∀ x, Ω x > 0) (x : SpaceTimePoint) :
+    (Ω x).value ^ (2 : ℕ) > 0 := by
+  have hxq := hΩ_pos x
+  change (0 : Dimless).value < (Ω x).value at hxq
+  have hx : (Ω x).value > 0 := by
+    simpa using hxq
+  nlinarith [sq_pos_of_pos hx]
+
+/-- Positive conformal rescaling preserves timelike coordinate separations. -/
+theorem conformal_preserves_timelike (g₁ g₂ : SpacetimeMetric)
+    (h : ConformallyRelated g₁ g₂) (x y : SpaceTimePoint) :
+    Timelike g₁ x y ↔ Timelike g₂ x y := by
+  rcases h with ⟨Ω, hΩ_pos, hΩ⟩
+  let v : Fin 4 → ℝ := fun μ => x μ - y μ
+  have h_inner := innerProduct_eq_conformal_factor_mul g₁ g₂ Ω hΩ x v
+  have h_scale_pos := conformalFactor_sq_pos hΩ_pos x
+  constructor
+  · intro ht
+    have h_neg : innerProduct g₁ x v v < 0 := by
+      simpa [Timelike, TangentTimelike, v] using ht
+    have h_scaled : innerProduct g₂ x v v < 0 := by
+      rw [h_inner]
+      nlinarith
+    simpa [Timelike, TangentTimelike, v] using h_scaled
+  · intro ht
+    have h_neg₂ : innerProduct g₂ x v v < 0 := by
+      simpa [Timelike, TangentTimelike, v] using ht
+    have h_neg₁ : innerProduct g₁ x v v < 0 := by
+      rw [h_inner] at h_neg₂
+      nlinarith
+    simpa [Timelike, TangentTimelike, v] using h_neg₁
+
+/-- Positive conformal rescaling preserves spacelike coordinate separations. -/
+theorem conformal_preserves_spacelike (g₁ g₂ : SpacetimeMetric)
+    (h : ConformallyRelated g₁ g₂) (x y : SpaceTimePoint) :
+    Spacelike g₁ x y ↔ Spacelike g₂ x y := by
+  rcases h with ⟨Ω, hΩ_pos, hΩ⟩
+  let v : Fin 4 → ℝ := fun μ => x μ - y μ
+  have h_inner := innerProduct_eq_conformal_factor_mul g₁ g₂ Ω hΩ x v
+  have h_scale_pos := conformalFactor_sq_pos hΩ_pos x
+  constructor
+  · intro hs
+    have h_pos : innerProduct g₁ x v v > 0 := by
+      simpa [Spacelike, TangentSpacelike, v] using hs
+    have h_scaled : innerProduct g₂ x v v > 0 := by
+      rw [h_inner]
+      nlinarith
+    simpa [Spacelike, TangentSpacelike, v] using h_scaled
+  · intro hs
+    have h_pos₂ : innerProduct g₂ x v v > 0 := by
+      simpa [Spacelike, TangentSpacelike, v] using hs
+    have h_pos₁ : innerProduct g₁ x v v > 0 := by
+      rw [h_inner] at h_pos₂
+      nlinarith
+    simpa [Spacelike, TangentSpacelike, v] using h_pos₁
+
+/-- Positive conformal rescaling preserves null coordinate separations. -/
+theorem conformal_preserves_lightlike (g₁ g₂ : SpacetimeMetric)
+    (h : ConformallyRelated g₁ g₂) (x y : SpaceTimePoint) :
+    Lightlike g₁ x y ↔ Lightlike g₂ x y := by
+  rcases h with ⟨Ω, hΩ_pos, hΩ⟩
+  let v : Fin 4 → ℝ := fun μ => x μ - y μ
+  have h_inner := innerProduct_eq_conformal_factor_mul g₁ g₂ Ω hΩ x v
+  have h_scale_pos := conformalFactor_sq_pos hΩ_pos x
+  constructor
+  · intro hl
+    have h_zero : innerProduct g₁ x v v = 0 := by
+      simpa [Lightlike, TangentLightlike, v] using hl
+    have h_scaled : innerProduct g₂ x v v = 0 := by
+      rw [h_inner]
+      nlinarith
+    simpa [Lightlike, TangentLightlike, v] using h_scaled
+  · intro hl
+    have h_zero₂ : innerProduct g₂ x v v = 0 := by
+      simpa [Lightlike, TangentLightlike, v] using hl
+    have h_zero₁ : innerProduct g₁ x v v = 0 := by
+      rw [h_inner] at h_zero₂
+      nlinarith
+    simpa [Lightlike, TangentLightlike, v] using h_zero₁
+
+/-- Positive conformal rescaling preserves the coordinate-separation causal classification. -/
+theorem conformal_preserves_causal_structure (g₁ g₂ : SpacetimeMetric)
+    (h : ConformallyRelated g₁ g₂) :
+    (∀ x y, Timelike g₁ x y ↔ Timelike g₂ x y) ∧
+    (∀ x y, Spacelike g₁ x y ↔ Spacelike g₂ x y) ∧
+    (∀ x y, Lightlike g₁ x y ↔ Lightlike g₂ x y) := by
+  constructor
+  · intro x y
+    exact conformal_preserves_timelike g₁ g₂ h x y
+  constructor
+  · intro x y
+    exact conformal_preserves_spacelike g₁ g₂ h x y
+  · intro x y
+    exact conformal_preserves_lightlike g₁ g₂ h x y
 
 /-- Conformally flat: locally conformally equivalent to Minkowski -/
 def ConformallyFlat (metric : SpacetimeMetric) : Prop :=

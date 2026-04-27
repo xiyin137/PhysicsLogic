@@ -1180,13 +1180,13 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
   else if entry.id = AssumptionId.conformalPreservesNull then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.SpaceTime.conformal_preserves_null_via_assumption
+      replacementTarget := some `PhysicsLogic.SpaceTime.conformal_preserves_lightlike
       rationale :=
         "Causal preservation under positive conformal rescaling is quadratic-form algebra once the metric relation is stated." }
   else if entry.id = AssumptionId.conformalPreservesCausalStructure then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.SpaceTime.conformal_preserves_causal_structure_via_assumption
+      replacementTarget := some `PhysicsLogic.SpaceTime.conformal_preserves_causal_structure
       rationale :=
         "Causal preservation under positive conformal rescaling is quadratic-form algebra once the metric relation is stated." }
   else if entry.id = AssumptionId.symSpinorCliffordAlgebraRelation then
