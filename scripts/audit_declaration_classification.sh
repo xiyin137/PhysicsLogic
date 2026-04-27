@@ -142,10 +142,11 @@ def prop_definition?(text)
 end
 
 def type_alias?(text)
-  rhs = body_after_assignment(text).strip
+  rhs = body_after_assignment(text).lines.first.to_s.strip
   return false if rhs.empty?
   return false if rhs =~ /\b(where|fun|match|if|then|else)\b/
-  rhs =~ /\A[\w'.ℝℂ]+(?:\s*(?:->|→)\s*[\w'.ℝℂ]+)*\z/
+  rhs =~ /\A[\w'.ℝℂℚ]+(?:\s*(?:->|→)\s*[\w'.ℝℂℚ]+)*\z/ ||
+    rhs =~ /\AType(?:\s+\d+)?\z/
 end
 
 def literal_physics_result?(name, text)
@@ -153,7 +154,9 @@ def literal_physics_result?(name, text)
   return false if down =~ /(timeindex|xindex|yindex|zindex)$/
   return false if down =~ /(field|space|carrier|state|operator|tensor)$/
   return false unless down =~ RESULT_NAME_RE
+  return false if type_alias?(text)
   return false if record_constructor?(text)
+  return false if text =~ /\b(anomalyContributionSum|LeftWeylMultiplet|List\s+LeftWeylMultiplet)\b/
 
   signature = text.split(/:=|\bwhere\b/, 2).first.to_s
   has_parameters = signature =~ /(\([^)]*:\s*[^)]*\)|\{[^}]*:\s*[^}]*\}|\[[^\]]*\])/

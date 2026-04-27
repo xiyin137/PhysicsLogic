@@ -636,19 +636,19 @@ example {P : Prop} {conjecture : Conjecture P}
   promotion.proofMethod
 
 example :
-    su3SquaredU1Anomaly minimalHypercharges = 0 :=
+    su3SquaredU1Anomaly oneGenerationMultiplets = 0 :=
   minimal_su3SquaredU1Anomaly_cancel
 
 example :
-    su2SquaredU1Anomaly minimalHypercharges = 0 :=
+    su2SquaredU1Anomaly oneGenerationMultiplets = 0 :=
   minimal_su2SquaredU1Anomaly_cancel
 
 example :
-    gravitationalU1Anomaly minimalHypercharges = 0 :=
+    gravitationalU1Anomaly oneGenerationMultiplets = 0 :=
   minimal_gravitationalU1Anomaly_cancel
 
 example :
-    u1CubedAnomaly minimalHypercharges = 0 :=
+    u1CubedAnomaly oneGenerationMultiplets = 0 :=
   minimal_u1CubedAnomaly_cancel
 
 example : minimalFermionContent.generations = 3 :=

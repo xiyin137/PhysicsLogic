@@ -164,43 +164,103 @@ def eRConjMultiplet : LeftWeylMultiplet where
 def oneGenerationMultiplets : List LeftWeylMultiplet :=
   [qLMultiplet, uRConjMultiplet, dRConjMultiplet, lLMultiplet, eRConjMultiplet]
 
-/-- `SU(3)^2 U(1)_Y` anomaly coefficient per generation, with common Dynkin
-index normalization suppressed. -/
-def su3SquaredU1Anomaly (Y : OneGenerationHypercharges) : Hypercharge :=
-  2 * Y.qL + Y.uRConj + Y.dRConj
+/-- Sum a one-multiplet anomaly contribution over a finite fermion list. -/
+def anomalyContributionSum (contribution : LeftWeylMultiplet → Hypercharge)
+    (multiplets : List LeftWeylMultiplet) : Hypercharge :=
+  (multiplets.map contribution).sum
 
-/-- `SU(2)^2 U(1)_Y` anomaly coefficient per generation, with common Dynkin
-index normalization suppressed. -/
-def su2SquaredU1Anomaly (Y : OneGenerationHypercharges) : Hypercharge :=
-  3 * Y.qL + Y.lL
+/-- `SU(3)^2 U(1)_Y` contribution of one left-Weyl multiplet, with the common
+Dynkin-index normalization suppressed.  Only color triplets contribute; the
+weak multiplicity counts how many such Weyl fields occur. -/
+def su3SquaredU1AnomalyContribution (multiplet : LeftWeylMultiplet) : Hypercharge :=
+  match multiplet.color with
+  | .singlet => 0
+  | .triplet => multiplet.weakMultiplicity * multiplet.hypercharge
+  | .antiTriplet => multiplet.weakMultiplicity * multiplet.hypercharge
 
-/-- Mixed gravitational-`U(1)_Y` anomaly coefficient per generation. -/
-def gravitationalU1Anomaly (Y : OneGenerationHypercharges) : Hypercharge :=
-  6 * Y.qL + 3 * Y.uRConj + 3 * Y.dRConj + 2 * Y.lL + Y.eRConj
+/-- `SU(2)^2 U(1)_Y` contribution of one left-Weyl multiplet.  Only weak
+doublets contribute; color multiplicity counts the copies. -/
+def su2SquaredU1AnomalyContribution (multiplet : LeftWeylMultiplet) : Hypercharge :=
+  match multiplet.weak with
+  | .singlet => 0
+  | .doublet => multiplet.colorMultiplicity * multiplet.hypercharge
 
-/-- Cubic `U(1)_Y^3` anomaly coefficient per generation. -/
-def u1CubedAnomaly (Y : OneGenerationHypercharges) : Hypercharge :=
-  6 * Y.qL ^ (3 : ℕ) +
-    3 * Y.uRConj ^ (3 : ℕ) +
-    3 * Y.dRConj ^ (3 : ℕ) +
-    2 * Y.lL ^ (3 : ℕ) +
-    Y.eRConj ^ (3 : ℕ)
+/-- Mixed gravitational-`U(1)_Y` contribution of one left-Weyl multiplet. -/
+def gravitationalU1AnomalyContribution (multiplet : LeftWeylMultiplet) : Hypercharge :=
+  multiplet.colorMultiplicity * multiplet.weakMultiplicity * multiplet.hypercharge
+
+/-- Cubic `U(1)_Y^3` contribution of one left-Weyl multiplet. -/
+def u1CubedAnomalyContribution (multiplet : LeftWeylMultiplet) : Hypercharge :=
+  multiplet.colorMultiplicity * multiplet.weakMultiplicity *
+    multiplet.hypercharge ^ (3 : ℕ)
+
+/-- `SU(3)^2 U(1)_Y` anomaly coefficient for a finite left-Weyl spectrum. -/
+def su3SquaredU1Anomaly (multiplets : List LeftWeylMultiplet) : Hypercharge :=
+  anomalyContributionSum su3SquaredU1AnomalyContribution multiplets
+
+/-- `SU(2)^2 U(1)_Y` anomaly coefficient for a finite left-Weyl spectrum. -/
+def su2SquaredU1Anomaly (multiplets : List LeftWeylMultiplet) : Hypercharge :=
+  anomalyContributionSum su2SquaredU1AnomalyContribution multiplets
+
+/-- Mixed gravitational-`U(1)_Y` anomaly coefficient for a finite
+left-Weyl spectrum. -/
+def gravitationalU1Anomaly (multiplets : List LeftWeylMultiplet) : Hypercharge :=
+  anomalyContributionSum gravitationalU1AnomalyContribution multiplets
+
+/-- Cubic `U(1)_Y^3` anomaly coefficient for a finite left-Weyl spectrum. -/
+def u1CubedAnomaly (multiplets : List LeftWeylMultiplet) : Hypercharge :=
+  anomalyContributionSum u1CubedAnomalyContribution multiplets
 
 theorem minimal_su3SquaredU1Anomaly_cancel :
-    su3SquaredU1Anomaly minimalHypercharges = 0 := by
-  native_decide
+    su3SquaredU1Anomaly oneGenerationMultiplets = 0 := by
+  calc
+    su3SquaredU1Anomaly oneGenerationMultiplets =
+        2 * (1 / 6 : ℚ) + 1 * (-2 / 3 : ℚ) + 1 * (1 / 3 : ℚ) + 0 + 0 := by
+      norm_num [su3SquaredU1Anomaly, anomalyContributionSum,
+        su3SquaredU1AnomalyContribution, oneGenerationMultiplets, qLMultiplet,
+        uRConjMultiplet, dRConjMultiplet, lLMultiplet, eRConjMultiplet,
+        minimalHypercharges]
+    _ = 0 := by norm_num
 
 theorem minimal_su2SquaredU1Anomaly_cancel :
-    su2SquaredU1Anomaly minimalHypercharges = 0 := by
-  native_decide
+    su2SquaredU1Anomaly oneGenerationMultiplets = 0 := by
+  calc
+    su2SquaredU1Anomaly oneGenerationMultiplets =
+        3 * (1 / 6 : ℚ) + 0 + 0 + 1 * (-1 / 2 : ℚ) + 0 := by
+      norm_num [su2SquaredU1Anomaly, anomalyContributionSum,
+        su2SquaredU1AnomalyContribution, oneGenerationMultiplets, qLMultiplet,
+        uRConjMultiplet, dRConjMultiplet, lLMultiplet, eRConjMultiplet,
+        minimalHypercharges]
+    _ = 0 := by norm_num
 
 theorem minimal_gravitationalU1Anomaly_cancel :
-    gravitationalU1Anomaly minimalHypercharges = 0 := by
-  native_decide
+    gravitationalU1Anomaly oneGenerationMultiplets = 0 := by
+  calc
+    gravitationalU1Anomaly oneGenerationMultiplets =
+        3 * 2 * (1 / 6 : ℚ) + 3 * 1 * (-2 / 3 : ℚ) +
+          3 * 1 * (1 / 3 : ℚ) + 1 * 2 * (-1 / 2 : ℚ) + 1 * 1 * (1 : ℚ) := by
+      simp [gravitationalU1Anomaly, anomalyContributionSum,
+        gravitationalU1AnomalyContribution, oneGenerationMultiplets, qLMultiplet,
+        uRConjMultiplet, dRConjMultiplet, lLMultiplet, eRConjMultiplet,
+        minimalHypercharges]
+      ring_nf
+    _ = 0 := by norm_num
 
 theorem minimal_u1CubedAnomaly_cancel :
-    u1CubedAnomaly minimalHypercharges = 0 := by
-  native_decide
+    u1CubedAnomaly oneGenerationMultiplets = 0 := by
+  calc
+    u1CubedAnomaly oneGenerationMultiplets =
+        3 * 2 * (1 / 6 : ℚ) ^ (3 : ℕ) +
+          3 * 1 * (-2 / 3 : ℚ) ^ (3 : ℕ) +
+          3 * 1 * (1 / 3 : ℚ) ^ (3 : ℕ) +
+          1 * 2 * (-1 / 2 : ℚ) ^ (3 : ℕ) +
+          1 * 1 * (1 : ℚ) ^ (3 : ℕ) := by
+      simp [u1CubedAnomaly, anomalyContributionSum,
+        u1CubedAnomalyContribution, oneGenerationMultiplets, qLMultiplet,
+        uRConjMultiplet, dRConjMultiplet, lLMultiplet, eRConjMultiplet,
+        minimalHypercharges]
+      ring_nf
+    _ = 0 := by norm_num
 
 /-- Minimal Standard Model fermion content, at the level of one-generation
 hypercharge assignments replicated over three generations. -/
@@ -211,10 +271,10 @@ structure MinimalFermionContent where
   oneGeneration_eq_minimal : oneGeneration = oneGenerationMultiplets
   hypercharges : OneGenerationHypercharges
   hypercharges_eq_minimal : hypercharges = minimalHypercharges
-  su3_anomaly_cancel : su3SquaredU1Anomaly hypercharges = 0
-  su2_anomaly_cancel : su2SquaredU1Anomaly hypercharges = 0
-  gravitational_anomaly_cancel : gravitationalU1Anomaly hypercharges = 0
-  u1_cubed_anomaly_cancel : u1CubedAnomaly hypercharges = 0
+  su3_anomaly_cancel : su3SquaredU1Anomaly oneGeneration = 0
+  su2_anomaly_cancel : su2SquaredU1Anomaly oneGeneration = 0
+  gravitational_anomaly_cancel : gravitationalU1Anomaly oneGeneration = 0
+  u1_cubed_anomaly_cancel : u1CubedAnomaly oneGeneration = 0
 
 def minimalFermionContent : MinimalFermionContent where
   generations := 3

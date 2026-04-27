@@ -140,12 +140,12 @@ require "csv"
 
 path = ARGV.fetch(0)
 budgets = {
-  "Theatre" => 49,
+  "Theatre" => 46,
   "Wrapper" => 17,
-  "LiteralPhysicsResult" => 33,
+  "LiteralPhysicsResult" => 16,
 }
 layer_budgets = {
-  "yes" => 99,
+  "yes" => 79,
 }
 
 classification_counts = Hash.new(0)
@@ -385,6 +385,15 @@ check_has_matches "QuantumInformation proves Pauli Z involution" \
   'theorem\s+pauliZ_involutive\b' PhysicsLogic/QuantumInformation/Channels.lean
 check_has_matches "QuantumInformation proves X/Z anticommutation" \
   'theorem\s+pauliX_pauliZ_anticommute\b' PhysicsLogic/QuantumInformation/Channels.lean
+check_has_matches "StandardModel anomaly coefficients sum over Weyl multiplets" \
+  'def\s+anomalyContributionSum\b' \
+  PhysicsLogic/ParticlePhysics/StandardModel.lean
+check_no_matches "StandardModel anomalies are not raw hypercharge-record formulas" \
+  'def\s+(su3SquaredU1Anomaly|su2SquaredU1Anomaly|gravitationalU1Anomaly|u1CubedAnomaly)\s+\(Y\s*:\s*OneGenerationHypercharges\)' \
+  PhysicsLogic/ParticlePhysics/StandardModel.lean
+check_has_matches "StandardModel derives SU3 anomaly cancellation from multiplet sum" \
+  'su3SquaredU1Anomaly oneGenerationMultiplets = 0' \
+  PhysicsLogic/ParticlePhysics/StandardModel.lean
 check_no_matches "GR has no Schwarzschild literal result definitions" \
   'def\s+(schwarzschildRadius|schwarzschildHorizonArea|schwarzschildPhotonSphereRadius|schwarzschildISCORadius)\b' \
   PhysicsLogic/GeneralRelativity/Schwarzschild.lean
