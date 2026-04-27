@@ -1,6 +1,5 @@
 -- ModularPhysics/Core/QFT/CFT/TwoDimensional/ModularInvariance.lean
 import PhysicsLogic.QFT.CFT.TwoDimensional.ConformalBlocks
-import PhysicsLogic.Assumptions
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Matrix.Basic
 
@@ -92,16 +91,6 @@ def TorusOnePointModularCovariance
   (∀ τ τS : ModularParameter, τS.τ = -1 / τ.τ →
     onePoint τS = weightFactor τ * onePoint τ)
 
-/-- Assumption-discharge definition for modular covariance package for torus one-point functions. -/
-def torus_one_point_modular_covariance_via_assumption
-    (onePoint : ModularParameter → ℂ)
-    (weightFactor : ModularParameter → ℂ)
-    (h_phys : PhysicsAssumption
-      AssumptionId.cftTorusOnePointModularCovariance
-      (TorusOnePointModularCovariance onePoint weightFactor)) :
-    TorusOnePointModularCovariance onePoint weightFactor := by
-  exact h_phys.proof
-
 /-- Higher-genus plumbing-fixture package:
 `w=q/z` gluing data and real-moduli counting `6h-6` for `h ≥ 2`. -/
 structure HigherGenusPlumbingData where
@@ -119,15 +108,6 @@ structure HigherGenusPlumbingData where
 /-- Coordinate-level plumbing/moduli relation expected from Appendix F. -/
 def HigherGenusPlumbingCoordinates (data : HigherGenusPlumbingData) : Prop :=
   2 ≤ data.gluedGenus → data.realModuliDimension = 6 * data.gluedGenus - 6
-
-/-- Assumption-discharge definition for Appendix-F plumbing-coordinate/moduli package. -/
-def higher_genus_plumbing_coordinates_via_assumption
-    (data : HigherGenusPlumbingData)
-    (h_phys : PhysicsAssumption
-      AssumptionId.riemannSurfaceModuliPlumbingCoordinates
-      (HigherGenusPlumbingCoordinates data)) :
-    HigherGenusPlumbingCoordinates data := by
-  exact h_phys.proof
 
 /-- Period-matrix transformation package under a symplectic cycle-basis change. -/
 structure PeriodMatrixSymplecticTransform where
@@ -164,18 +144,6 @@ def ModularCrossingConsistency
     (torusOnePointCovariance : Prop)
     (higherGenusConsistency : Prop) : Prop :=
   sphereCrossing ∧ torusOnePointCovariance → higherGenusConsistency
-
-/-- Assumption-discharge definition for Appendix-F consistency statement reducing higher-genus modular
-consistency to sphere crossing and torus one-point modular covariance. -/
-def modular_crossing_consistency_via_assumption
-    (sphereCrossing : Prop)
-    (torusOnePointCovariance : Prop)
-    (higherGenusConsistency : Prop)
-    (h_phys : PhysicsAssumption
-      AssumptionId.cftHigherGenusPantsDecompositionConsistency
-      (ModularCrossingConsistency sphereCrossing torusOnePointCovariance higherGenusConsistency)) :
-    ModularCrossingConsistency sphereCrossing torusOnePointCovariance higherGenusConsistency := by
-  exact h_phys.proof
 
 inductive ModularGenerator where
   | s

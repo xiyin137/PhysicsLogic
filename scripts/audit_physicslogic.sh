@@ -792,6 +792,15 @@ check_has_matches "CFT bootstrap uses short-distance OPE channel data" \
 check_has_matches "CFT crossing kernels use kinematics data" \
   'structure\s+CrossingKernelData\b' \
   PhysicsLogic/QFT/CFT/Bootstrap/CrossingSymmetry.lean
+check_no_matches "CFT crossing symmetry has no cross-ratio support-token constructor" \
+  'PhysicsAssumption|AssumptionId\.cftCrossRatiosPositiveFromPoints|via_assumption' \
+  PhysicsLogic/QFT/CFT/Bootstrap/CrossingSymmetry.lean
+check_no_matches "2D Virasoro core has no support-token discharge helpers" \
+  'PhysicsAssumption|AssumptionId\.cft2d(StressTensorOPEDefinesVirasoro|WeylAnomalyPolyakovFunctional|ZamolodchikovRecurrenceValidity|CrossingAssociativity)|via_assumption' \
+  PhysicsLogic/QFT/CFT/TwoDimensional/Virasoro.lean
+check_no_matches "2D modular invariance core has no support-token discharge helpers" \
+  'PhysicsAssumption|AssumptionId\.(cftTorusOnePointModularCovariance|riemannSurfaceModuliPlumbingCoordinates|cftHigherGenusPantsDecompositionConsistency)|via_assumption' \
+  PhysicsLogic/QFT/CFT/TwoDimensional/ModularInvariance.lean
 
 section "Rejected definitional-theatre recurrence gates"
 check_no_matches "critical trim: no AMPS Page-time wrapper theorems" \

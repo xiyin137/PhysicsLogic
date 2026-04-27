@@ -2,7 +2,6 @@
 import PhysicsLogic.QFT.CFT.Basic
 import PhysicsLogic.QFT.PathIntegral.ActionAndMeasure
 import PhysicsLogic.Symmetries.LieAlgebras
-import PhysicsLogic.Assumptions
 import Mathlib.Data.Complex.Basic
 
 namespace PhysicsLogic.QFT.CFT.TwoDimensional
@@ -79,18 +78,6 @@ def VirasoroFromStressTensorOPE {H : Type _} [AddCommGroup H] [Module ℂ H]
       ((centralCharge / 12) * ((n ^ (3 : ℕ) - n : ℤ) : ℂ) *
         (if n = -m then 1 else 0)) • ψ
 
-/-- Assumption-discharge definition for Appendix-E derivation of Virasoro mode commutators from the
-stress-tensor OPE. -/
-def virasoro_from_stress_tensor_ope_via_assumption
-    {H : Type _} [AddCommGroup H] [Module ℂ H]
-    (centralCharge : ℂ)
-    (L : ℤ → H → H)
-    (h_phys : PhysicsAssumption
-      AssumptionId.cft2dStressTensorOPEDefinesVirasoro
-      (VirasoroFromStressTensorOPE (H := H) centralCharge L)) :
-    VirasoroFromStressTensorOPE (H := H) centralCharge L := by
-  exact h_phys.proof
-
 /-- Cylinder energy/momentum Casimir shifts from the exponential map:
 `H = L₀ + L̄₀ - (c+c̄)/24`, `P = L₀ - L̄₀ - (c-c̄)/24`. -/
 structure CylinderCasimirShift where
@@ -145,15 +132,6 @@ def WeylAnomalyFunctionalPackage (data : WeylAnomalyFunctional) : Prop :=
   data.partitionFunctionRatio data.selectedConfiguration =
     Complex.exp (-(data.anomalyActionFunctional.eval data.selectedConfiguration))
 
-/-- Assumption-discharge definition for Appendix-E Weyl/Polyakov-anomaly functional package. -/
-def weyl_anomaly_polyakov_functional_via_assumption
-    (data : WeylAnomalyFunctional)
-    (h_phys : PhysicsAssumption
-      AssumptionId.cft2dWeylAnomalyPolyakovFunctional
-      (WeylAnomalyFunctionalPackage data)) :
-    WeylAnomalyFunctionalPackage data := by
-  exact h_phys.proof
-
 /-- Truncated Zamolodchikov-style recurrence interface for Virasoro blocks:
 global block plus residue contributions from shifted internal channels. -/
 structure VirasoroBlockRecurrence where
@@ -176,16 +154,6 @@ def VirasoroBlockRecurrencePackage (data : VirasoroBlockRecurrence) : Prop :=
         data.recurrenceCoefficient (r.1 + 2) (s.1 + 1) *
           data.shiftedBlock (r.1 + 2) (s.1 + 1) z
 
-/-- Assumption-discharge definition for validity of the Appendix-E/Zamolodchikov recurrence package for
-Virasoro conformal blocks in this abstraction layer. -/
-def virasoro_block_recurrence_validity_via_assumption
-    (data : VirasoroBlockRecurrence)
-    (h_phys : PhysicsAssumption
-      AssumptionId.cft2dZamolodchikovRecurrenceValidity
-      (VirasoroBlockRecurrencePackage data)) :
-    VirasoroBlockRecurrencePackage data := by
-  exact h_phys.proof
-
 /-- Crossing/associativity interface for sphere four-point conformal-block
 decompositions (equality of distinct OPE-channel reconstructions). -/
 structure TwoDCrossRatios where
@@ -197,15 +165,6 @@ decompositions (equality of distinct OPE-channel reconstructions). -/
 def CrossingAssociativity
     (sChannelValue tChannelValue : TwoDCrossRatios → ℂ) : Prop :=
   ∀ uv : TwoDCrossRatios, sChannelValue uv = tChannelValue uv
-
-/-- Assumption-discharge definition for crossing-equation/associativity consistency package. -/
-def crossing_associativity_via_assumption
-    (sChannelValue tChannelValue : TwoDCrossRatios → ℂ)
-    (h_phys : PhysicsAssumption
-      AssumptionId.cft2dCrossingAssociativity
-      (CrossingAssociativity sChannelValue tChannelValue)) :
-    CrossingAssociativity sChannelValue tChannelValue := by
-  exact h_phys.proof
 
 /- ============= VIRASORO ALGEBRA ============= -/
 

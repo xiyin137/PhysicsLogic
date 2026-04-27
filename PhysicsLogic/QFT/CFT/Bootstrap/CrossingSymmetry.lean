@@ -1,6 +1,5 @@
 -- ModularPhysics/Core/QFT/CFT/Bootstrap/CrossingSymmetry.lean
 import PhysicsLogic.QFT.CFT.Basic
-import PhysicsLogic.Assumptions
 import Mathlib.Data.Complex.Basic
 
 namespace PhysicsLogic.QFT.CFT.Bootstrap
@@ -34,10 +33,7 @@ def CrossRatiosPositiveFrom4Points {d : ℕ}
 
 noncomputable def crossRatiosFrom4Points {d : ℕ}
   (x₁ x₂ x₃ x₄ : Fin d → ℝ)
-  (h_phys :
-    PhysicsLogic.PhysicsAssumption
-      PhysicsLogic.AssumptionId.cftCrossRatiosPositiveFromPoints
-      (CrossRatiosPositiveFrom4Points x₁ x₂ x₃ x₄)) :
+  (h_pos : CrossRatiosPositiveFrom4Points x₁ x₂ x₃ x₄) :
   CrossRatios :=
   let x₁₂ := euclideanDistance x₁ x₂
   let x₁₃ := euclideanDistance x₁ x₃
@@ -47,7 +43,7 @@ noncomputable def crossRatiosFrom4Points {d : ℕ}
   let x₃₄ := euclideanDistance x₃ x₄
   { u := (x₁₂ * x₃₄) / (x₁₃ * x₂₄)
     v := (x₁₄ * x₂₃) / (x₁₃ * x₂₄)
-    positive := h_phys.proof }
+    positive := h_pos }
 
 /- ============= THREE OPE CHANNELS ============= -/
 
