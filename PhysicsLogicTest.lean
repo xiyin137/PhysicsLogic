@@ -43,14 +43,11 @@ open PhysicsLogic.QFT.AQFT
 open PhysicsLogic.GeneralRelativity
 open PhysicsLogic.Examples.Free2DBosonCFT
 open PhysicsLogic.Examples.IntegratedOneModeWightman
-open PhysicsLogic.Examples.AMPSPageTime
 open PhysicsLogic.Examples.ClassicalHarmonicOscillator
 open PhysicsLogic.Examples.MaxwellU1
 open PhysicsLogic.Examples.Phi4OneLoopBetaFunction
 open PhysicsLogic.Examples.PoiseuilleFlow
-open PhysicsLogic.Examples.ZamolodchikovCFlow
 open PhysicsLogic.Examples.SU2T3VacuumSector
-open PhysicsLogic.Examples.VectorLikePositivity
 open PhysicsLogic.Examples.WightmanZero
 open PhysicsLogic.Examples.SUSYHarmonicOscillator
 open PhysicsLogic.Examples.SUSYQuantumMechanics
@@ -249,18 +246,6 @@ example (ψ : PhysicsLogic.Quantum.Qubit) :
         -PhysicsLogic.QuantumInformation.pauliZ
           (PhysicsLogic.QuantumInformation.pauliX ψ) :=
   PhysicsLogic.QuantumInformation.pauliX_pauliZ_anticommute ψ
-
-example :
-    PhysicsLogic.QuantumInformation.halfEvaporatedPageSnapshot.pastPageTime :=
-  halfEvaporatedSnapshotPastPageTime
-
-example :
-    PhysicsLogic.QuantumInformation.halfEvaporatedPageSnapshot.remainingEntropy = 1 :=
-  halfEvaporatedSnapshotRemainingEntropy
-
-example :
-    _root_.AMPS.halfEvaporatedBlackHole.is_old :=
-  _root_.AMPS.halfEvaporatedBlackHole_is_old
 
 def mathSupportToken : MathSupportAssumption "test.math_support" ((1 : Nat) = 1) :=
   ⟨rfl⟩
@@ -1229,69 +1214,9 @@ example (E : ℝ) :
     AffineEMPotential.bianchiIdentity (constantElectricXPotential E) :=
   constantElectricX_bianchiIdentity E
 
-example (lambda : ℝ) :
-    phi4OneLoopBeta lambda =
-      3 * lambda ^ (2 : Nat) / (16 * Real.pi ^ (2 : Nat)) :=
-  phi4OneLoopBeta_eq lambda
-
-example :
-    phi4OneLoopBeta 0 = 0 :=
-  phi4OneLoopBeta_zero
-
-example :
-    engineeringDimension4 Phi4CompositeOperator.phiSquared < 4 :=
-  phiSquared_relevant_in_four_dimensions
-
-example :
-    engineeringDimension4 Phi4CompositeOperator.phiFourth = 4 :=
-  phiFourth_marginal_in_four_dimensions
-
-example :
-    freeBosonStressTensorDoubleContractionCoeff = 1 / 2 :=
-  ttOPE_fourthPoleCoefficient
-
-example :
-    centralChargeFromTTOPEFourthPole freeBosonStressTensorDoubleContractionCoeff =
-      free_boson_central_charge :=
-  centralCharge_from_ttOPE
-
-example :
-    vertex_operator_weight (Real.sqrt 2) = 1 :=
-  sqrtTwoVertex_holomorphicWeight_one
-
-example (R : ℝ) (hR : R ≠ 0) (n m : ℤ) :
-    momentum_winding_weight (1 / R) m n =
-      momentum_winding_weight R n m :=
-  tDuality_preserves_weights R hR n m
-
 example (M : ℝ) :
     ∃ r : ℝ, 0 < r ∧ masslessFreeBosonLogFluctuation r > M :=
   masslessFreeBosonLogFluctuation_unbounded M
-
-example :
-    PhysicsLogic.QFT.RG.unitaryMinimalModelCentralCharge 4 = 7 / 10 :=
-  tricriticalIsingCentralCharge
-
-example :
-    PhysicsLogic.QFT.RG.unitaryMinimalModelCentralCharge 3 = 1 / 2 :=
-  isingCentralCharge
-
-example (t : ℝ) :
-    deriv PhysicsLogic.QFT.RG.tricriticalIsingToIsingLinearCFlow t ≤ 0 :=
-  linearFlowMonotoneDerivative t
-
-example :
-    PhysicsLogic.QFT.RG.tricriticalIsingToIsingLinearCFlow 1 ≤
-      PhysicsLogic.QFT.RG.tricriticalIsingToIsingLinearCFlow 0 :=
-  linearFlowIRLeUV
-
-example :
-    PhysicsLogic.QFT.GaugeTheory.unitPositiveEuclideanWeight.totalWeight = 1 :=
-  unitWeight_total
-
-example :
-    0 < PhysicsLogic.QFT.GaugeTheory.unitPositiveEuclideanWeight.totalWeight :=
-  unitWeight_positive
 
 example (ψ χ : ℂ) :
     PhysicsLogic.QFT.GaugeTheory.trivialVectorLikeFermionPair.conjugatePairing ψ χ =
@@ -1713,17 +1638,6 @@ example {consts : GRConstants} {bh : BlackHole consts}
     FirstLawIdentity thermo.surfaceGravity :=
   thermo.first_law_full
 
-example (consts : GRConstants) (M : MassScale) (hc : consts.c.value ≠ 0) :
-    (schwarzschildRadius consts M).value * consts.c.value ^ (2 : Nat) =
-      2 * consts.G.value * M.value :=
-  schwarzschildRadius_value_mul_c_sq consts M hc
-
-example (consts : GRConstants) (M : MassScale) :
-    (schwarzschildHorizonArea consts M).value =
-      16 * Real.pi * consts.G.value ^ (2 : Nat) * M.value ^ (2 : Nat) /
-        consts.c.value ^ (4 : Nat) :=
-  schwarzschildHorizonArea_value consts M
-
 example {n : ℕ} (sys : PhysicsLogic.ClassicalMechanics.HamiltonianSystem n)
     (support : PhysicsLogic.ClassicalMechanics.LiouvilleTheoremSupport sys) :
     PhysicsLogic.ClassicalMechanics.LiouvilleVolumePreservationStatement sys :=
@@ -1770,24 +1684,6 @@ example {consts : GRConstants} {M : MassScale} {hM : M > 0}
   PhysicsLogic.Examples.SchwarzschildBlackHole.SchwarzschildTheory.toBlackHole_mass
     st asymp h_horizon_nonempty
 
-example (consts : GRConstants) (M : MassScale) :
-    (schwarzschildPhotonSphereRadius consts M).value =
-      (3 / 2 : ℝ) * (schwarzschildRadius consts M).value :=
-  PhysicsLogic.Examples.SchwarzschildBlackHole.photonSphereRadius_is_three_halves_horizon
-    consts M
-
-example (consts : GRConstants) (M : MassScale) :
-    (schwarzschildISCORadius consts M).value =
-      3 * (schwarzschildRadius consts M).value :=
-  PhysicsLogic.Examples.SchwarzschildBlackHole.iscoRadius_is_three_horizon
-    consts M
-
-example (consts : GRConstants) (M : MassScale) :
-    (schwarzschildISCORadius consts M).value =
-      2 * (schwarzschildPhotonSphereRadius consts M).value :=
-  PhysicsLogic.Examples.SchwarzschildBlackHole.iscoRadius_is_two_photonSphere
-    consts M
-
 example (R ΔP μ L : ℝ) :
     poiseuilleAxialVelocity R ΔP μ L R = 0 :=
   poiseuille_noSlip_at_wall R ΔP μ L
@@ -1803,52 +1699,6 @@ example (R ΔP μ L : ℝ) (hR : 0 < R) (hμ : 0 < μ) (hL : 0 < L) :
       (poiseuillePressureGradient ΔP L) μ 0
       (poiseuilleAxialVelocity R ΔP μ L) 0 R :=
   poiseuille_satisfies_steady_pipe_axial_navier_stokes R ΔP μ L hR hμ hL
-
-example (μ : ℝ) (ρ : PhysicsLogic.FluidMechanics.DensityField)
-    (x : PhysicsLogic.FluidMechanics.SpatialPoint) (t : ℝ)
-    (hρ : ρ x t ≠ 0) :
-    PhysicsLogic.FluidMechanics.kinematicViscosity μ ρ x t * ρ x t = μ :=
-  PhysicsLogic.FluidMechanics.kinematicViscosity_mul_density μ ρ x t hρ
-
-example (V c : ℝ) (hc : c ≠ 0) :
-    PhysicsLogic.FluidMechanics.machNumber V c * c = V :=
-  PhysicsLogic.FluidMechanics.machNumber_mul_speed V c hc
-
-example (ops : PhysicsLogic.FluidMechanics.DifferentialOperators)
-    (md : PhysicsLogic.FluidMechanics.MaterialDerivative ops)
-    (v : PhysicsLogic.FluidMechanics.VelocityField)
-    (ρ : PhysicsLogic.FluidMechanics.DensityField)
-    (h_incompressible : PhysicsLogic.FluidMechanics.isIncompressible ops v)
-    (h_continuity : PhysicsLogic.FluidMechanics.satisfiesContinuity ops md ρ v)
-    (x : PhysicsLogic.FluidMechanics.SpatialPoint) (t : ℝ) :
-    md.materialDerivativeScalar v ρ x t = 0 :=
-  PhysicsLogic.FluidMechanics.incompressible_continuity_materialDerivative_zero
-    ops md v ρ h_incompressible h_continuity x t
-
-example (ops : PhysicsLogic.FluidMechanics.DifferentialOperators)
-    (φ : PhysicsLogic.FluidMechanics.ScalarField) :
-    PhysicsLogic.FluidMechanics.isIrrotational ops
-      (PhysicsLogic.FluidMechanics.velocityFromPotential ops φ) :=
-  PhysicsLogic.FluidMechanics.velocityFromPotential_irrotational ops φ
-
-example (ops : PhysicsLogic.FluidMechanics.DifferentialOperators)
-    (md : PhysicsLogic.FluidMechanics.MaterialDerivative ops)
-    (v : PhysicsLogic.FluidMechanics.VelocityField)
-    (h_transport :
-      PhysicsLogic.FluidMechanics.vorticityTransportEquation ops md v 0)
-    (x : PhysicsLogic.FluidMechanics.SpatialPoint) (t : ℝ) (i : Fin 3) :
-    md.materialDerivativeVector v (PhysicsLogic.FluidMechanics.vorticity ops v) x t i =
-      ∑ j : Fin 3,
-        PhysicsLogic.FluidMechanics.vorticity ops v x t j *
-          ops.gradient (fun y s => v y s i) x t j :=
-  PhysicsLogic.FluidMechanics.helmholtz_first_from_zero_viscosity_transport
-    ops md h_transport x t i
-
-example (v : PhysicsLogic.FluidMechanics.VelocityField)
-    (c : PhysicsLogic.FluidMechanics.ScalarField) :
-    PhysicsLogic.FluidMechanics.isSubsonic v c ->
-      ¬ PhysicsLogic.FluidMechanics.isSupersonic v c :=
-  PhysicsLogic.FluidMechanics.not_subsonic_and_supersonic v c
 
 #check PhysicsLogic.Papers.Coleman2D.coleman_no_goldstone_2d
 #check PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem

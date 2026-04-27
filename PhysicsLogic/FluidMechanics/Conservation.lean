@@ -17,18 +17,6 @@ def satisfiesContinuity (ρ : DensityField) (v : VelocityField) : Prop :=
 def isIncompressible (v : VelocityField) : Prop :=
   ∀ x t, ops.divergence v x t = 0
 
-/-- For incompressible flow, the continuity equation reduces to vanishing
-material derivative of the density. -/
-theorem incompressible_continuity_materialDerivative_zero
-    (v : VelocityField) (ρ : DensityField)
-    (h_incompressible : isIncompressible ops v)
-    (h_continuity : satisfiesContinuity ops md ρ v) :
-    ∀ x t, md.materialDerivativeScalar v ρ x t = 0 := by
-  intro x t
-  have h_eq := h_continuity x t
-  rw [h_incompressible x t] at h_eq
-  simpa using h_eq
-
 /-- Structure for conservation laws -/
 structure ConservationLaws (ops : DifferentialOperators) (md : MaterialDerivative ops) where
   /-- For incompressible flow, continuity implies Dρ/Dt = 0 -/

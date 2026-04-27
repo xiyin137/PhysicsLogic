@@ -606,10 +606,10 @@ def manifest : PaperFileManifest :=
 
 /-- Reader-reconstruction status for the Zamolodchikov c-theorem benchmark.
 
-The monotonicity and UV-to-IR theorem chain is formalized, and the concrete
-tricritical-Ising-to-Ising c-flow anchor now lives in
-`Examples.ZamolodchikovCFlow`.  The Wightman spectral-positivity, Ward-identity,
-and chain-rule inputs still live as setup fields. -/
+The monotonicity and UV-to-IR theorem chain is formalized.  The Wightman
+spectral-positivity, Ward-identity, and chain-rule inputs still live as setup
+fields; literal minimal-model c-value arithmetic and hand-built linear flows are
+not counted as reader reconstruction for this benchmark. -/
 def readerReconstruction : ReaderReconstructionTest :=
   { paper := paperId
     benchmark := `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem

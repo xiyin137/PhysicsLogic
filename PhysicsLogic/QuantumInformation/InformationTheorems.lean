@@ -96,24 +96,6 @@ theorem PageEntropySnapshot.remainingEntropy_nonneg
   unfold PageEntropySnapshot.remainingEntropy
   linarith [snapshot.radiatedEntropy_le_initial]
 
-/-- Concrete Page-threshold entropy snapshot: a black hole with initial entropy
-`2` and radiated entropy `1` is exactly at Page time. -/
-def halfEvaporatedPageSnapshot : PageEntropySnapshot where
-  initialEntropy := 2
-  radiatedEntropy := 1
-  initialEntropy_nonneg := by norm_num
-  radiatedEntropy_nonneg := by norm_num
-  radiatedEntropy_le_initial := by norm_num
-
-theorem halfEvaporatedPageSnapshot_pastPageTime :
-    halfEvaporatedPageSnapshot.pastPageTime := by
-  norm_num [PageEntropySnapshot.pastPageTime, halfEvaporatedPageSnapshot]
-
-theorem halfEvaporatedPageSnapshot_remainingEntropy :
-    halfEvaporatedPageSnapshot.remainingEntropy = 1 := by
-  change (2 : ℝ) - 1 = 1
-  norm_num
-
 /-- Teleportation classical cost (2 classical bits for qubits) -/
 def teleportation_classical_cost : EntropyMeasure := 2
 

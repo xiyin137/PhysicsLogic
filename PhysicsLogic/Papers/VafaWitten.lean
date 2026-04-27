@@ -7,7 +7,6 @@ import Mathlib.Tactic.Ring
 
 namespace PhysicsLogic.Paper.VafaWitten
 
-open PhysicsLogic.QFT.GaugeTheory
 open PhysicsLogic.QFT.PathIntegral
 
 set_option autoImplicit false
@@ -202,31 +201,6 @@ theorem vafaWitten_no_vector_SSB_nonsinglet_chiral_limit (setup : VafaWittenSetu
   rw [h_zero]
   simp
 
-/-! ## Concrete finite reflection-pair benchmark
-
-This finite orbit is not QCD.  It is the reusable algebraic core of the
-Vafa-Witten cancellation: a reflection-invariant positive weight and a
-reflection-odd real order parameter have zero expectation because the two
-reflected configurations cancel.
--/
-
-def finiteReflectionPairCondensate : ReflectionPairObservable
-  | .plus => 1
-  | .minus => -1
-
-theorem finiteReflectionPairCondensate_reflection_odd :
-    ReflectionOddPairObservable finiteReflectionPairCondensate := by
-  intro A
-  cases A <;> norm_num [ReflectionPairConfig.reflect, finiteReflectionPairCondensate]
-
-theorem finite_reflection_pair_condensate_expectation_zero :
-    reflectionPairWeightedExpectation
-      unitPositiveEuclideanWeight.reflectionPairWeight
-      finiteReflectionPairCondensate = 0 :=
-  reflectionPairWeightedExpectation_eq_zero_of_invariant_odd
-    unitPositiveEuclideanWeight.reflectionPairWeight_invariant
-    finiteReflectionPairCondensate_reflection_odd
-
 namespace Meta
 
 open PhysicsLogic.PaperLogic
@@ -235,16 +209,15 @@ def paperId : PaperId := mkPaperId "paper.vafa_witten.1984.vector_symmetry"
 
 /-- Reader-reconstruction status for the Vafa-Witten benchmark.
 
-The reflection-odd condensate cancellation is theorem-bearing both in the
-normalized setup and in a concrete finite reflection-pair model.  Reusable
-vector-like positivity now has a concrete substrate in
-`Examples.VectorLikePositivity`.  The path-integral reflection invariance and
-chiral-limit controls still live as setup fields rather than being derived
-from QCD/path-integral interfaces. -/
+The normalized massive and chiral-limit cancellation proofs are theorem-bearing
+inside the paper setup.  The path-integral reflection invariance, linearity, and
+chiral-limit controls still live as setup fields rather than being derived from
+QCD/path-integral interfaces, so the benchmark does not yet reconstruct the
+source theorem from a concrete vector-like gauge theory. -/
 def readerReconstruction : ReaderReconstructionTest :=
   { paper := paperId
     benchmark :=
-      `PhysicsLogic.Paper.VafaWitten.finite_reflection_pair_condensate_expectation_zero
+      `PhysicsLogic.Paper.VafaWitten.vafaWitten_no_vector_SSB_nonsinglet_chiral_limit
     status := ReaderReconstructionStatus.partiallyReconstructible
     blockingGaps :=
       [ `PhysicsLogic.Paper.VafaWitten.VafaWittenSetup.measure_reflection_inv,

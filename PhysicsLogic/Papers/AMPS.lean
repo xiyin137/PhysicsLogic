@@ -91,19 +91,6 @@ theorem BlackHole.is_old_of_radiated_ge_half (bh : BlackHole)
     PhysicsLogic.QuantumInformation.PageEntropySnapshot.pastPageTime_of_radiated_ge_half
       bh.toPageEntropySnapshot h_half
 
-/-- Concrete Page-threshold AMPS black hole: half of the initial entropy has
-already been emitted as Hawking radiation. -/
-def halfEvaporatedBlackHole : BlackHole where
-  initialEntropy := 2
-  radiatedEntropy := 1
-  initialEntropy_nonneg := by norm_num
-  radiatedEntropy_nonneg := by norm_num
-  radiatedEntropy_le_initial := by norm_num
-
-theorem halfEvaporatedBlackHole_is_old :
-    halfEvaporatedBlackHole.is_old := by
-  norm_num [BlackHole.is_old, halfEvaporatedBlackHole]
-
 -- ========================================
 -- AMPS SETUP: FOUR-PARTITE SYSTEM E ⊗ L ⊗ Ã ⊗ B'
 -- ========================================
@@ -369,11 +356,11 @@ def manifest : PaperFileManifest :=
 
 /-- Reader-reconstruction status for the AMPS benchmark.
 
-The entropy contradiction theorem is formalized, but the benchmark still
-imports the Page-time entanglement input and entropy-factorization model as
-setup fields rather than deriving them from a reusable black-hole Hilbert-space
-interface.  The old-black-hole condition itself is now derived from the
-reusable Page entropy snapshot rather than listed as a paper-level blocker. -/
+The entropy contradiction theorem is formalized, but the benchmark still imports
+the Page-time entanglement input and entropy-factorization model as setup fields
+rather than deriving them from a reusable black-hole Hilbert-space interface.
+The `BlackHole.is_old` predicate is an entropy comparison utility, not a
+derivation of the AMPS Page-theorem input. -/
 def readerReconstruction : ReaderReconstructionTest :=
   { paper := paperId
     benchmark := `AMPS.amps_firewall_paradox

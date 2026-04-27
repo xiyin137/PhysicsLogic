@@ -55,22 +55,4 @@ theorem SchwarzschildTheory.toBlackHole_mass
     (SchwarzschildTheory.toBlackHole st asymp h_horizon_nonempty).mass = M :=
   rfl
 
-theorem photonSphereRadius_is_three_halves_horizon
-    (consts : GRConstants) (M : MassScale) :
-    (schwarzschildPhotonSphereRadius consts M).value =
-      (3 / 2 : ℝ) * (schwarzschildRadius consts M).value :=
-  schwarzschildPhotonSphereRadius_value_eq_three_halves_radius consts M
-
-theorem iscoRadius_is_three_horizon
-    (consts : GRConstants) (M : MassScale) :
-    (schwarzschildISCORadius consts M).value =
-      3 * (schwarzschildRadius consts M).value :=
-  schwarzschildISCORadius_value_eq_three_radius consts M
-
-theorem iscoRadius_is_two_photonSphere
-    (consts : GRConstants) (M : MassScale) :
-    (schwarzschildISCORadius consts M).value =
-      2 * (schwarzschildPhotonSphereRadius consts M).value :=
-  schwarzschildISCORadius_value_eq_two_photonSphereRadius consts M
-
 end PhysicsLogic.Examples.SchwarzschildBlackHole

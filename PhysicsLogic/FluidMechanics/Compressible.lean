@@ -31,16 +31,6 @@ def isTransonic (v : VelocityField) (c : ScalarField) : Prop :=
   (∃ x t, Real.sqrt (∑ i : Fin 3, (v x t i)^2) < c x t) ∧
   (∃ x t, Real.sqrt (∑ i : Fin 3, (v x t i)^2) > c x t)
 
-/-- A flow cannot be globally subsonic and globally supersonic with respect to
-the same sound-speed field. -/
-theorem not_subsonic_and_supersonic
-    (v : VelocityField) (c : ScalarField) :
-    isSubsonic v c -> ¬ isSupersonic v c := by
-  intro h_sub h_super
-  let x : SpatialPoint := fun _ => 0
-  let t : ℝ := 0
-  exact (not_lt_of_gt (h_super x t)) (h_sub x t)
-
 /-- Rankine-Hugoniot jump conditions across shock -/
 def rankineHugoniotConditions
   (v_up v_down : Fin 3 → ℝ)

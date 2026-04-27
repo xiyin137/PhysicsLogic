@@ -104,43 +104,8 @@ noncomputable def centralChargeFromTTOPEFourthPole
     (coefficient : CentralCharge) : CentralCharge :=
   2 * coefficient
 
-/-- The free-boson double contraction gives the fourth-order pole coefficient
-`1/2`. -/
-theorem freeBosonStressTensorDoubleContractionCoeff_eq_half :
-    freeBosonStressTensorDoubleContractionCoeff = 1 / 2 := by
-  norm_num [freeBosonStressTensorDoubleContractionCoeff]
-
-/-- The free-boson `T(z)T(w)` double contraction derives `c = 1`. -/
-theorem free_boson_central_charge_from_tt_ope :
-    centralChargeFromTTOPEFourthPole freeBosonStressTensorDoubleContractionCoeff =
-      free_boson_central_charge := by
-  norm_num [centralChargeFromTTOPEFourthPole,
-    freeBosonStressTensorDoubleContractionCoeff, free_boson_central_charge]
-  rfl
-
 /-- Vertex operator conformal weight: h = α²/2 -/
 noncomputable def vertex_operator_weight (α : ScalingDimension) : ScalingDimension := α^2 / 2
-
-theorem vertex_operator_weight_eq (α : ScalingDimension) :
-    vertex_operator_weight α = α ^ (2 : Nat) / 2 :=
-  rfl
-
-theorem vertex_operator_weight_zero :
-    vertex_operator_weight 0 = 0 := by
-  norm_num [vertex_operator_weight]
-  rfl
-
-theorem vertex_operator_weight_one :
-    vertex_operator_weight 1 = 1 / 2 := by
-  norm_num [vertex_operator_weight]
-
-/-- At momentum `α = sqrt 2`, the holomorphic vertex weight is exactly one,
-so the chiral vertex is marginal. -/
-theorem vertex_operator_weight_sqrt_two :
-    vertex_operator_weight (Real.sqrt 2) = 1 := by
-  unfold vertex_operator_weight
-  rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
-  norm_num
 
 /-- Momentum-winding primary conformal weights -/
 noncomputable def momentum_winding_weight
@@ -151,21 +116,6 @@ noncomputable def momentum_winding_weight
 
 /-- Self-dual radius where `R = 1/R` in the chosen units. -/
 def self_dual_radius : ScalingDimension := 1
-
-theorem momentum_winding_weight_self_dual (n m : ℤ) :
-    momentum_winding_weight self_dual_radius n m =
-      (((n : ℝ) + (m : ℝ)) ^ (2 : Nat) / 2,
-        ((n : ℝ) - (m : ℝ)) ^ (2 : Nat) / 2) := by
-  simp [momentum_winding_weight, self_dual_radius]
-
-/-- T-duality invariance of the free-boson momentum/winding weights:
-`R ↦ 1/R` and `(n,m) ↦ (m,n)` leaves `(h,hbar)` unchanged. -/
-theorem momentum_winding_weight_t_duality
-    (R : ScalingDimension) (hR : R ≠ 0) (n m : ℤ) :
-    momentum_winding_weight (1 / R) m n =
-      momentum_winding_weight R n m := by
-  simp [momentum_winding_weight]
-  constructor <;> field_simp [hR] <;> ring
 
 /-- Free boson CFT: the simplest 2D CFT
     Action: S = (1/4π) ∫ ∂φ ∂̄φ

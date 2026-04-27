@@ -65,6 +65,10 @@ The correct division of labor is:
 7. Key paper derivations should be theorem-shaped whenever feasible.
 8. If a definition encodes the wrong physics object, rewrite it.  Low-risk
    patches are not acceptable when the model is unsound.
+9. No theorem may be introduced merely to restate a literal definition, a
+   hand-assigned number, or a one-line delegation to another theorem.  Such facts
+   should remain definitions, examples, or explicitly named support gaps until
+   the proof derives content from physics-faithful primitives.
 
 ## Current Baseline To Preserve
 
@@ -131,52 +135,41 @@ These recent improvements should not be undone:
   on the actual `Qubit` Hilbert carrier, proves their linearity, basis action,
   involution laws, and the `XZ = -ZX` anticommutation relation.  This begins
   replacing the non-Bell QI schema layer with computable finite-qubit content.
-- `QuantumInformation.InformationTheorems` now has a reusable
-  `PageEntropySnapshot` with derived Page-time and remaining-entropy theorems.
-  `Examples.AMPSPageTime` consumes it on the half-evaporated entropy snapshot,
-  and `AMPS.lean` bridges its black-hole entropy data to this library substrate
-  instead of listing `BlackHole.is_old` as an unresolved paper blocker.
-- `GeneralRelativity.Schwarzschild` now derives basic Schwarzschild radius
-  and horizon-area algebra: `r_s c^2 = 2GM`, `A = 4πr_s^2`, and the substituted
-  area formula `A = 16πG^2M^2/c^4` on numeric representatives.  It also
-  derives the photon-sphere radius `3GM/c^2`, the ISCO radius `6GM/c^2`, and
-  their ratios `r_ph = 3r_s/2`, `r_ISCO = 3r_s = 2r_ph`.
+- `QuantumInformation.InformationTheorems` keeps the reusable
+  `PageEntropySnapshot` comparison interface.  Concrete half-evaporated
+  snapshot theorem wrappers are not a benchmark derivation and have been
+  removed.
+- `GeneralRelativity.Schwarzschild` keeps the Schwarzschild radius, horizon
+  area, photon-sphere, ISCO, and metric definitions.  The former value-arithmetic
+  theorems on those definitions have been removed; future GR theorem work must
+  derive geometry from the metric, connection, curvature, or geodesic equations.
 - `ClassicalFieldTheory.Electromagnetic` now has a concrete affine U(1)
   Maxwell substrate: affine potentials, field strength `F=dA`, gauge
   transformation by a quadratic phase, derived gauge invariance, Bianchi, and
   source-free constant-field Maxwell equations.  `Examples.MaxwellU1` computes
   a constant electric field from `A_0=-Ex` and consumes those theorems.
-- `QFT.GaugeTheory.VectorLike` now has theorem-bearing vector-like positivity
-  substrate: positive Euclidean measure and determinant factors multiply to a
-  positive total weight, and the trivial complex-line left/right fermion pair is
-  instantiated with explicit action and pairing theorems.  It also proves the
-  finite reflection-pair cancellation theorem: an invariant positive weight and
-  a reflection-odd real order parameter have zero weighted expectation.
-  `VafaWitten` exposes this concrete cancellation as a benchmark theorem and no
-  longer carries an unused `rp_massive` field in the paper setup.
-- `Examples.Phi4OneLoopBetaFunction` is the first concrete RG computation:
-  it builds the `phi^4` one-loop logarithmic counterterm coefficient from the
-  three contraction channels and the scalar bubble coefficient, differentiates
-  the log counterterm, proves `beta(lambda)=3 lambda^2/(16π^2)`, and checks the
-  Gaussian beta-zero condition.
-- `QFT.RG.TwoDimensionalFlows` now contains theorem-bearing unitary minimal
-  model central-charge computations and a concrete monotone linear c-flow from
-  tricritical Ising (`c=7/10`) to Ising (`c=1/2`).  `Examples.ZamolodchikovCFlow`
-  consumes these theorems, and `cTheorem` no longer lists the entire
-  two-dimensional RG lane as a reader-reconstruction blocker.
-- `QFT.CFT.TwoDimensional.Examples` now derives free-boson `c=1` from the
-  stress-tensor OPE double-contraction coefficient, proves the `sqrt(2)` vertex
-  has holomorphic weight one, and proves the momentum/winding T-duality weight
-  invariance.  `Examples.Free2DBosonCFT` consumes these CFT-lane theorems and
-  proves logarithmic IR fluctuation unboundedness; `Coleman2D` no longer lists
-  the free-boson example itself as a reader-reconstruction blocker.
-- The rest of the FluidMechanics lane now has first-pass coherence theorems:
-  kinematic-viscosity recovery, incompressible-continuity density transport,
-  potential-flow irrotationality, zero-viscosity Helmholtz vorticity transport,
-  subsonic/supersonic incompatibility, and K41 dimensional-analysis exponent
-  uniqueness for the second-order structure function, third-order structure
-  function, and one-dimensional energy spectrum.  `Examples.KolmogorovScaling`
-  consumes these dimensional exponent theorems.
+- `QFT.GaugeTheory.VectorLike` keeps the positive Euclidean weight substrate and
+  the explicit trivial complex-line fermion-pair instance.  The finite
+  reflection-pair cancellation wrappers and `Examples.VectorLikePositivity` have
+  been removed; Vafa-Witten progress must come from QCD/path-integral
+  reflection, determinant positivity, and chiral-limit substrate.
+- `Examples.Phi4OneLoopBetaFunction` now retains definitions for the symbolic
+  one-loop coefficient, log counterterm, beta expression, and engineering
+  dimensions without theorem wrappers.  A future theorem must derive the
+  coefficient from an actual one-loop integral or Feynman-rule substrate.
+- `QFT.RG.TwoDimensionalFlows` retains the minimal-model and hand-built linear
+  c-flow definitions without arithmetic theorem wrappers.  `cTheorem` progress
+  must come from spectral positivity, Ward identities, and RG chain-rule
+  derivations, not literal endpoint values.
+- `QFT.CFT.TwoDimensional.Examples` keeps the free-boson formula definitions,
+  but the central-charge, vertex-weight, and T-duality arithmetic wrappers have
+  been removed.  `Examples.Free2DBosonCFT` keeps only the logarithmic
+  fluctuation unboundedness calculation.
+- The FluidMechanics lane keeps the K41 dimensional-exponent uniqueness results
+  and the Poiseuille Navier-Stokes reduction.  First-pass coherence wrappers for
+  viscosity, continuity, potential flow, vorticity transport, and Mach-regime
+  incompatibility have been removed until they are replaced by more substantive
+  canonical-instance derivations.
 - `IndexObstructionData` requires the three named Witten gap tokens:
   T3 regulator preserves SUSY, regulated-spectrum analytic control, and the
   continuum/vacuum bridge from an integer beta-independent index.
@@ -317,15 +310,17 @@ Wightman/Smatrix definitions; otherwise keep the gaps typed and ledgered.
 
 Develop each paper in step with the library substrate it needs:
 
-- AMPS now has reusable Page-time entropy snapshot derivations and a concrete
-  half-evaporated entropy example.  It still needs Page theorem derivation,
-  pure-subsystem factorization from Hilbert-space entropy, and real Wightman
-  entropy inputs rather than paper-local setup fields.
-- Coleman2D needs free 2D boson and explicit IR divergence content.
-- cTheorem needs concrete RG flow data.
-- VafaWitten now has the finite reflection-pair cancellation core, but still
-  needs action/reflection-positivity/fermion-determinant substrate derived from
-  QCD/path-integral interfaces rather than setup fields.
+- AMPS still needs Page theorem derivation, pure-subsystem factorization from
+  Hilbert-space entropy, and real entropy inputs rather than paper-local setup
+  fields.  Concrete Page-threshold arithmetic wrappers do not count.
+- Coleman2D needs OS/Wightman spectral derivation of the massless two-dimensional
+  fluctuation input.  Free-boson literal central-charge wrappers do not count.
+- cTheorem needs concrete RG flow data tied to the spectral/positivity proof
+  chain.  Literal minimal-model c-values and hand-built linear c-functions do
+  not count.
+- VafaWitten needs action/reflection-positivity/fermion-determinant substrate
+  derived from QCD/path-integral interfaces rather than setup fields.  Finite
+  reflection-pair cancellation wrappers do not count.
 - Kolmogorov now has a first Navier-Stokes canonical example via Poiseuille
   flow plus FluidMechanics coherence theorems and concrete K41 dimensional
   exponent derivations.  It still needs statistical structure-function,
@@ -372,7 +367,10 @@ The active campaign succeeds when:
 3. WC has several theorem-bearing Witten-index results and a clear path to the
    full B1-B5 substrate;
 4. metadata layers are tied to reader value, provenance, or gap visibility;
-5. local validation passes:
+5. the `agents_chat.md` critical-trim theorem names do not reappear unless they
+   are replaced by genuinely substantive proofs and the audit gate is updated
+   with an explicit rationale;
+6. local validation passes:
 
 ```text
 lake build PhysicsLogic

@@ -244,10 +244,10 @@ def manifest : PaperFileManifest :=
 
 /-- Reader-reconstruction status for the Coleman 2D benchmark.
 
-The no-Goldstone implication is theorem-bearing, and the concrete free-boson
-logarithmic unboundedness anchor now lives in `Examples.Free2DBosonCFT`.  The
-source analytic inputs are still bundled into `Coleman2DSetup` rather than
-reconstructed from OS/Wightman spectral primitives. -/
+The no-Goldstone implication is theorem-bearing, but the source analytic inputs
+are still bundled into `Coleman2DSetup` rather than reconstructed from
+OS/Wightman spectral primitives.  Free-boson arithmetic wrappers are not counted
+as reader reconstruction for this benchmark. -/
 def readerReconstruction : ReaderReconstructionTest :=
   { paper := paperId
     benchmark := `PhysicsLogic.Papers.Coleman2D.coleman_no_goldstone_2d

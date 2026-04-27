@@ -287,21 +287,6 @@ check_has_matches "Classical oscillator derives exact Hamilton equations" \
 check_has_matches "Classical oscillator derives conserved energy value" \
   'theorem\s+sinusoidalSolution_energy_eq_amplitude\b' \
   PhysicsLogic/Examples/ClassicalHarmonicOscillator.lean
-check_has_matches "FluidMechanics derives kinematic viscosity identity" \
-  'theorem\s+kinematicViscosity_mul_density\b' \
-  PhysicsLogic/FluidMechanics/Basic.lean
-check_has_matches "FluidMechanics derives incompressible continuity consequence" \
-  'theorem\s+incompressible_continuity_materialDerivative_zero\b' \
-  PhysicsLogic/FluidMechanics/Conservation.lean
-check_has_matches "FluidMechanics derives potential-flow irrotationality" \
-  'theorem\s+velocityFromPotential_irrotational\b' \
-  PhysicsLogic/FluidMechanics/Euler.lean
-check_has_matches "FluidMechanics derives zero-viscosity Helmholtz equation" \
-  'theorem\s+helmholtz_first_from_zero_viscosity_transport\b' \
-  PhysicsLogic/FluidMechanics/Vorticity.lean
-check_has_matches "FluidMechanics derives subsonic/supersonic incompatibility" \
-  'theorem\s+not_subsonic_and_supersonic\b' \
-  PhysicsLogic/FluidMechanics/Compressible.lean
 check_has_matches "FluidMechanics derives K41 second-order dimensional exponents" \
   'theorem\s+k41_secondOrderStructureDimension_forces_two_thirds\b' \
   PhysicsLogic/FluidMechanics/Basic.lean
@@ -343,27 +328,12 @@ check_has_matches "QuantumInformation proves Pauli Z involution" \
   'theorem\s+pauliZ_involutive\b' PhysicsLogic/QuantumInformation/Channels.lean
 check_has_matches "QuantumInformation proves X/Z anticommutation" \
   'theorem\s+pauliX_pauliZ_anticommute\b' PhysicsLogic/QuantumInformation/Channels.lean
-check_has_matches "GR derives Schwarzschild radius algebra" \
-  'theorem\s+schwarzschildRadius_value_mul_c_sq\b' \
-  PhysicsLogic/GeneralRelativity/Schwarzschild.lean
 check_has_matches "GR defines Schwarzschild horizon area" \
   'def\s+schwarzschildHorizonArea\b' \
-  PhysicsLogic/GeneralRelativity/Schwarzschild.lean
-check_has_matches "GR derives Schwarzschild horizon area formula" \
-  'theorem\s+schwarzschildHorizonArea_value\b' \
   PhysicsLogic/GeneralRelativity/Schwarzschild.lean
 check_has_matches "GR defines Schwarzschild photon sphere radius" \
   'def\s+schwarzschildPhotonSphereRadius\b' \
   PhysicsLogic/GeneralRelativity/Schwarzschild.lean
-check_has_matches "GR derives photon sphere to horizon-radius ratio" \
-  'theorem\s+schwarzschildPhotonSphereRadius_value_eq_three_halves_radius\b' \
-  PhysicsLogic/GeneralRelativity/Schwarzschild.lean
-check_has_matches "GR derives ISCO to photon-sphere ratio" \
-  'theorem\s+schwarzschildISCORadius_value_eq_two_photonSphereRadius\b' \
-  PhysicsLogic/GeneralRelativity/Schwarzschild.lean
-check_has_matches "Schwarzschild example consumes geodesic radius theorem" \
-  'theorem\s+iscoRadius_is_two_photonSphere\b' \
-  PhysicsLogic/Examples/SchwarzschildBlackHole.lean
 check_has_matches "ClassicalFieldTheory defines affine Maxwell potentials" \
   'structure\s+AffineEMPotential\b' \
   PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean
@@ -382,26 +352,11 @@ check_has_matches "Vector-like gauge theory has positive Euclidean weight theore
 check_has_matches "Vector-like gauge theory has concrete trivial fermion pair" \
   'def\s+trivialVectorLikeFermionPair\b' \
   PhysicsLogic/QFT/GaugeTheory/VectorLike.lean
-check_has_matches "Vector-like gauge theory has finite reflection-pair cancellation theorem" \
-  'theorem\s+reflectionPairWeightedExpectation_eq_zero_of_invariant_odd\b' \
-  PhysicsLogic/QFT/GaugeTheory/VectorLike.lean
-check_has_matches "Vector-like positivity example consumes reusable theorem" \
-  'theorem\s+unitWeight_positive\b' \
-  PhysicsLogic/Examples/VectorLikePositivity.lean
-check_has_matches "Vector-like positivity example consumes reflection cancellation theorem" \
-  'theorem\s+reflectionPairOrderParameter_expectation_zero\b' \
-  PhysicsLogic/Examples/VectorLikePositivity.lean
 check_no_matches "VafaWitten setup has no unused rp_massive field" \
   '\brp_massive\b' \
   PhysicsLogic/Papers/VafaWitten.lean
-check_has_matches "VafaWitten exposes finite reflection-pair cancellation theorem" \
-  'theorem\s+finite_reflection_pair_condensate_expectation_zero\b' \
-  PhysicsLogic/Papers/VafaWitten.lean
 check_has_matches "QuantumInformation has Page entropy snapshot" \
   'structure\s+PageEntropySnapshot\b' \
-  PhysicsLogic/QuantumInformation/InformationTheorems.lean
-check_has_matches "QuantumInformation derives half-evaporated Page-time oldness" \
-  'theorem\s+halfEvaporatedPageSnapshot_pastPageTime\b' \
   PhysicsLogic/QuantumInformation/InformationTheorems.lean
 check_has_matches "AMPS derives old black hole from entropy snapshot" \
   'theorem\s+BlackHole\.is_old_of_radiated_ge_half\b' \
@@ -412,51 +367,42 @@ check_no_matches "AMPS reader no longer blocks on derived oldness" \
 check_no_matches "AMPS reader blockers use existing setup fields" \
   'AMPSSetup\.eft_no_correlation\b' \
   PhysicsLogic/Papers/AMPS.lean
-check_has_matches "AMPS Page-time example consumes QI theorem" \
-  'theorem\s+halfEvaporatedSnapshotPastPageTime\b' \
-  PhysicsLogic/Examples/AMPSPageTime.lean
 check_has_matches "RG phi4 one-loop beta example exists" \
   'def\s+phi4OneLoopBeta\b' \
   PhysicsLogic/Examples/Phi4OneLoopBetaFunction.lean
-check_has_matches "RG phi4 beta theorem derives coefficient" \
-  'theorem\s+phi4OneLoopBeta_eq\b' \
-  PhysicsLogic/Examples/Phi4OneLoopBetaFunction.lean
-check_has_matches "RG phi4 Gaussian beta-zero theorem exists" \
-  'theorem\s+phi4OneLoopBeta_zero\b' \
-  PhysicsLogic/Examples/Phi4OneLoopBetaFunction.lean
-check_has_matches "RG 2D minimal-model c-drop theorem exists" \
-  'theorem\s+tricriticalIsing_to_Ising_c_drop\b' \
-  PhysicsLogic/QFT/RG/TwoDimensionalFlows.lean
-check_has_matches "RG 2D linear c-flow derivative theorem exists" \
-  'theorem\s+tricriticalIsingToIsingLinearCFlow_deriv_nonpositive\b' \
-  PhysicsLogic/QFT/RG/TwoDimensionalFlows.lean
-check_has_matches "Zamolodchikov example consumes RG c-flow theorem" \
-  'theorem\s+linearFlowMonotoneDerivative\b' \
-  PhysicsLogic/Examples/ZamolodchikovCFlow.lean
 check_no_matches "cTheorem no longer blocks on whole TwoDimensionalFlows lane" \
   '`PhysicsLogic\.QFT\.RG\.TwoDimensionalFlows\b' \
   PhysicsLogic/Papers/cTheorem.lean
 check_no_matches "cTheorem reader blockers use existing setup field names" \
   'RGFlowSetup\.spectral_positivity\b' \
   PhysicsLogic/Papers/cTheorem.lean
-check_has_matches "CFT derives free-boson central charge from TT OPE" \
-  'theorem\s+free_boson_central_charge_from_tt_ope\b' \
-  PhysicsLogic/QFT/CFT/TwoDimensional/Examples.lean
-check_has_matches "CFT derives sqrt-two vertex weight" \
-  'theorem\s+vertex_operator_weight_sqrt_two\b' \
-  PhysicsLogic/QFT/CFT/TwoDimensional/Examples.lean
-check_has_matches "CFT proves free-boson T-duality weight invariance" \
-  'theorem\s+momentum_winding_weight_t_duality\b' \
-  PhysicsLogic/QFT/CFT/TwoDimensional/Examples.lean
-check_has_matches "Free 2D boson example consumes CFT theorems" \
-  'theorem\s+centralCharge_from_ttOPE\b' \
-  PhysicsLogic/Examples/Free2DBosonCFT.lean
 check_has_matches "Free 2D boson example proves logarithmic IR unboundedness" \
   'theorem\s+masslessFreeBosonLogFluctuation_unbounded\b' \
   PhysicsLogic/Examples/Free2DBosonCFT.lean
-check_no_matches "Coleman2D no longer blocks on missing Free2DBosonCFT example" \
-  '`PhysicsLogic\.Examples\.Free2DBosonCFT\b' \
-  PhysicsLogic/Papers/Coleman2D.lean
+
+section "Rejected definitional-theatre recurrence gates"
+check_no_matches "critical trim: no AMPS Page-time wrapper theorems" \
+  'theorem\s+(halfEvaporatedSnapshotPastPageTime|halfEvaporatedSnapshotRemainingEntropy|halfEvaporatedSnapshotRemainingEntropy_nonnegative|pageSnapshotPastPageTimeFromHalf|halfEvaporatedPageSnapshot_pastPageTime|halfEvaporatedPageSnapshot_remainingEntropy|halfEvaporatedBlackHole_is_old)\b' \
+  PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+check_no_matches "critical trim: no finite reflection-pair Vafa wrappers" \
+  'theorem\s+(reflectionPairWeightedExpectation_eq_zero_of_invariant_odd|reflectionPairOrderParameter_odd|reflectionPairOrderParameter_expectation_zero|finiteReflectionPairCondensate_reflection_odd|finite_reflection_pair_condensate_expectation_zero)\b' \
+  PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+check_no_matches "critical trim: no Free2D CFT arithmetic wrapper theorems" \
+  'theorem\s+(ttOPE_fourthPoleCoefficient|centralCharge_from_ttOPE|sqrtTwoVertex_holomorphicWeight_one|selfDualRadius_weights|tDuality_preserves_weights|freeBosonStressTensorDoubleContractionCoeff_eq_half|free_boson_central_charge_from_tt_ope|vertex_operator_weight_sqrt_two|momentum_winding_weight_t_duality)\b' \
+  PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+check_no_matches "critical trim: no literal minimal-model c-flow theorem wrappers" \
+  'theorem\s+(tricriticalIsingCentralCharge|isingCentralCharge|cDrop|linearFlowUVEndpoint|linearFlowIREndpoint|linearFlowMonotoneDerivative|linearFlowIRLeUV|unitaryMinimalModelCentralCharge_m3|unitaryMinimalModelCentralCharge_m4|tricriticalIsing_to_Ising_c_drop|tricriticalIsingToIsingLinearCFlow_deriv_nonpositive)\b' \
+  PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+check_no_matches "critical trim: no Schwarzschild value-arithmetic theorem wrappers" \
+  'theorem\s+(schwarzschildRadius_value_mul_c_sq|schwarzschildHorizonArea_value_radius|schwarzschildHorizonArea_value|schwarzschildPhotonSphereRadius_value_mul_c_sq|schwarzschildISCORadius_value_mul_c_sq|schwarzschildPhotonSphereRadius_value_eq_three_halves_radius|schwarzschildISCORadius_value_eq_three_radius|schwarzschildISCORadius_value_eq_two_photonSphereRadius|photonSphereRadius_is_three_halves_horizon|iscoRadius_is_three_horizon|iscoRadius_is_two_photonSphere)\b' \
+  PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+check_no_matches "critical trim: no phi4 literal beta-function theorem wrappers" \
+  'theorem\s+(phi4OneLoopCoefficient_eq|phi4OneLoopBeta_eq_logCoefficient|phi4OneLoopBeta_eq|phi4OneLoopBeta_zero|phiSquared_relevant_in_four_dimensions|phiFourth_marginal_in_four_dimensions)\b' \
+  PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+check_no_matches "critical trim: no fluid coherence theorem wrappers" \
+  'theorem\s+(kinematicViscosity_mul_density|machNumber_mul_speed|incompressible_continuity_materialDerivative_zero|velocityFromPotential_irrotational|vorticityTransportEquation_incompressible|helmholtz_first_from_zero_viscosity_transport|not_subsonic_and_supersonic)\b' \
+  PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+
 paper_benchmark_files=(
   AMPS.lean
   Bell.lean

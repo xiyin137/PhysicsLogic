@@ -145,84 +145,6 @@ def unitPositiveEuclideanWeight : PositiveEuclideanWeight where
   measureWeight_pos := by norm_num
   determinantWeight_pos := by norm_num
 
-theorem unitPositiveEuclideanWeight_totalWeight :
-    unitPositiveEuclideanWeight.totalWeight = 1 := by
-  norm_num [PositiveEuclideanWeight.totalWeight, unitPositiveEuclideanWeight]
-
-/-! ## Finite reflection-odd cancellation
-
-The Vafa-Witten parity argument uses a positive, reflection-invariant
-Euclidean weight and an order parameter that is odd under the reflection.  The
-two-point orbit below is the smallest concrete model of that mechanism: the
-two reflected configurations contribute equal weights and opposite observable
-values, so the weighted expectation cancels by algebra.
--/
-
-/-- The minimal two-configuration orbit for an involutive Euclidean reflection. -/
-inductive ReflectionPairConfig where
-  | plus
-  | minus
-deriving DecidableEq, Fintype
-
-/-- The reflection swaps the two configurations in the finite orbit. -/
-def ReflectionPairConfig.reflect : ReflectionPairConfig -> ReflectionPairConfig
-  | .plus => .minus
-  | .minus => .plus
-
-theorem ReflectionPairConfig.reflect_involutive (A : ReflectionPairConfig) :
-    ReflectionPairConfig.reflect (ReflectionPairConfig.reflect A) = A := by
-  cases A <;> rfl
-
-/-- A finite Euclidean measure weight on the two reflected configurations. -/
-abbrev ReflectionPairWeight := ReflectionPairConfig -> ℝ
-
-/-- A real order parameter on the two reflected configurations. -/
-abbrev ReflectionPairObservable := ReflectionPairConfig -> ℝ
-
-/-- The unnormalised finite expectation on the reflection pair. -/
-def reflectionPairWeightedExpectation
-    (weight : ReflectionPairWeight) (observable : ReflectionPairObservable) : ℝ :=
-  weight .plus * observable .plus + weight .minus * observable .minus
-
-/-- Reflection-invariance of the finite Euclidean weight. -/
-def ReflectionInvariantPairWeight (weight : ReflectionPairWeight) : Prop :=
-  ∀ A, weight (ReflectionPairConfig.reflect A) = weight A
-
-/-- Oddness of a real order parameter under the finite reflection. -/
-def ReflectionOddPairObservable (observable : ReflectionPairObservable) : Prop :=
-  ∀ A, observable (ReflectionPairConfig.reflect A) = -observable A
-
-theorem reflectionPairWeightedExpectation_eq_zero_of_invariant_odd
-    {weight : ReflectionPairWeight} {observable : ReflectionPairObservable}
-    (h_weight : ReflectionInvariantPairWeight weight)
-    (h_odd : ReflectionOddPairObservable observable) :
-    reflectionPairWeightedExpectation weight observable = 0 := by
-  have h_weight_plus : weight .minus = weight .plus := by
-    simpa [ReflectionInvariantPairWeight, ReflectionPairConfig.reflect] using
-      h_weight ReflectionPairConfig.plus
-  have h_odd_plus : observable .minus = -observable .plus := by
-    simpa [ReflectionOddPairObservable, ReflectionPairConfig.reflect] using
-      h_odd ReflectionPairConfig.plus
-  unfold reflectionPairWeightedExpectation
-  rw [h_weight_plus, h_odd_plus]
-  ring
-
-/-- A positive Euclidean weight gives a constant reflection-pair weight. -/
-def PositiveEuclideanWeight.reflectionPairWeight
-    (weight : PositiveEuclideanWeight) : ReflectionPairWeight :=
-  fun _ => weight.totalWeight
-
-theorem PositiveEuclideanWeight.reflectionPairWeight_invariant
-    (weight : PositiveEuclideanWeight) :
-    ReflectionInvariantPairWeight weight.reflectionPairWeight := by
-  intro A
-  rfl
-
-theorem PositiveEuclideanWeight.reflectionPairWeight_positive
-    (weight : PositiveEuclideanWeight) (A : ReflectionPairConfig) :
-    0 < weight.reflectionPairWeight A :=
-  weight.totalWeight_pos
-
 /-- The trivial vector-like pair on the complex line, with identical left and
 right gauge action and nondegenerate multiplication pairing. -/
 noncomputable def trivialVectorLikeFermionPair : FermionRepresentationPair where
@@ -248,17 +170,5 @@ noncomputable def trivialVectorLikeFermionPair : FermionRepresentationPair where
   leftRepresentationLabel := "trivial-left-complex-line"
   rightRepresentationLabel := "trivial-right-complex-line"
   support := mkSupportId "qft.gauge.vector_like.trivial_complex_pair"
-
-theorem trivialVectorLikeFermionPair_leftAction_identity (g : PUnit) (ψ : ℂ) :
-    trivialVectorLikeFermionPair.leftAction g ψ = ψ :=
-  rfl
-
-theorem trivialVectorLikeFermionPair_rightAction_identity (g : PUnit) (χ : ℂ) :
-    trivialVectorLikeFermionPair.rightAction g χ = χ :=
-  rfl
-
-theorem trivialVectorLikeFermionPair_pairing_eq_mul (ψ χ : ℂ) :
-    trivialVectorLikeFermionPair.conjugatePairing ψ χ = ψ * χ :=
-  rfl
 
 end PhysicsLogic.QFT.GaugeTheory

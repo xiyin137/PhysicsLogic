@@ -226,15 +226,6 @@ noncomputable def kinematicViscosity
   (t : ℝ) : ℝ :=
   μ / ρ x t
 
-/-- Kinematic viscosity recovers the dynamic viscosity after multiplication by
-density wherever the density is nonzero. -/
-theorem kinematicViscosity_mul_density
-    (μ : ℝ) (ρ : DensityField) (x : SpatialPoint) (t : ℝ)
-    (hρ : ρ x t ≠ 0) :
-    kinematicViscosity μ ρ x t * ρ x t = μ := by
-  unfold kinematicViscosity
-  field_simp [hρ]
-
 /-- Ideal gas law: p = ρRT -/
 noncomputable def idealGasLaw (R : ℝ) (ρ : DensityField) (T : TemperatureField) : PressureField :=
   fun x t => ρ x t * R * T x t
@@ -301,13 +292,6 @@ noncomputable def reynoldsNumber (ρ V L μ : ℝ) : ℝ := ρ * V * L / μ
 
 /-- Mach number: Ma = V/c -/
 noncomputable def machNumber (V c : ℝ) : ℝ := V / c
-
-/-- Mach number times the sound speed recovers the flow speed when the sound
-speed is nonzero. -/
-theorem machNumber_mul_speed (V c : ℝ) (hc : c ≠ 0) :
-    machNumber V c * c = V := by
-  unfold machNumber
-  field_simp [hc]
 
 /-- Froude number: Fr = V/√(gL) -/
 noncomputable def froudeNumber (V g L : ℝ) : ℝ := V / Real.sqrt (g * L)
