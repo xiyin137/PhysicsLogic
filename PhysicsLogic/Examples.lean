@@ -4,6 +4,7 @@ import PhysicsLogic.Examples.ComplexScalarAQFT
 import PhysicsLogic.Examples.CouetteFlow
 import PhysicsLogic.Examples.Free2DBosonCFT
 import PhysicsLogic.Examples.MaxwellU1
+import PhysicsLogic.Examples.PlanarPotentialFlow
 import PhysicsLogic.Examples.PlanarStagnationFlow
 import PhysicsLogic.Examples.PoiseuilleFlow
 import PhysicsLogic.Examples.SchwarzschildBlackHole

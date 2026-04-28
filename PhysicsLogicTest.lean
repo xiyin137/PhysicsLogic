@@ -54,6 +54,7 @@ open PhysicsLogic.Examples.MasslessPlaneWaveScalar
 open PhysicsLogic.Examples.CouetteFlow
 open PhysicsLogic.Examples.PoiseuilleFlow
 open PhysicsLogic.Examples.PlanarStagnationFlow
+open PhysicsLogic.Examples.PlanarPotentialFlow
 open PhysicsLogic.Examples.SU2T3VacuumSector
 open PhysicsLogic.Examples.WightmanZero
 open PhysicsLogic.Examples.SUSYHarmonicOscillator
@@ -2062,6 +2063,29 @@ example (ρ ν a : ℝ) (hρ : 0 < ρ) :
       ρ ν (fun _ _ => 0) (fun _ _ => 0)
       (stagnationU a) (stagnationV a) (stagnationPressure ρ a) :=
   stagnation_satisfies_steady_planar_incompressible_navier_stokes ρ ν a hρ
+
+example (a x y : ℝ) :
+    PhysicsLogic.FluidMechanics.planarPotentialVelocityX
+        (stagnationPotential a) x y = stagnationU a x y :=
+  stagnationPotential_velocity_x a x y
+
+example (a : ℝ) :
+    PhysicsLogic.FluidMechanics.IsPlanarPotentialFlow
+      (stagnationPotential a) (stagnationU a) (stagnationV a) :=
+  stagnation_is_planar_potential_flow a
+
+example (a x y : ℝ) :
+    PhysicsLogic.FluidMechanics.planarScalarVorticity
+        (stagnationU a) (stagnationV a) x y = 0 :=
+  stagnation_planar_vorticity_zero a x y
+
+example (a x y : ℝ) :
+    PhysicsLogic.FluidMechanics.planarVorticityAdvectionResidual
+      (stagnationU a) (stagnationV a)
+      (fun x y =>
+        PhysicsLogic.FluidMechanics.planarScalarVorticity
+          (stagnationU a) (stagnationV a) x y) x y = 0 :=
+  stagnation_vorticity_advection_residual_zero a x y
 
 example (R ΔP μ L : ℝ) (hR : 0 < R) (hμ : 0 < μ) (hL : 0 < L) :
     PhysicsLogic.FluidMechanics.SatisfiesSteadyPipeAxialNavierStokes

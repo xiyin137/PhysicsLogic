@@ -446,6 +446,27 @@ check_has_matches "Planar stagnation derives x residual" \
 check_has_matches "Planar stagnation derives y residual" \
   'theorem\s+stagnation_ns_y_residual_zero\b' \
   PhysicsLogic/Examples/PlanarStagnationFlow.lean
+check_no_matches "FluidMechanics has no uninstantiated Euler/potential/vorticity theory records" \
+  'structure\s+(EulerFlowTheory|PotentialFlowTheory|VorticityTheory)\b' \
+  PhysicsLogic/FluidMechanics/Euler.lean PhysicsLogic/FluidMechanics/Vorticity.lean
+check_has_matches "FluidMechanics has planar potential-flow interface" \
+  'def\s+IsPlanarPotentialFlow\b' \
+  PhysicsLogic/FluidMechanics/Euler.lean
+check_has_matches "FluidMechanics has planar scalar-vorticity interface" \
+  'def\s+planarScalarVorticity\b' \
+  PhysicsLogic/FluidMechanics/Vorticity.lean
+check_has_matches "Planar potential-flow example exists" \
+  'def\s+stagnationPotential\b' \
+  PhysicsLogic/Examples/PlanarPotentialFlow.lean
+check_has_matches "Planar potential-flow example derives velocity from potential" \
+  'theorem\s+stagnation_is_planar_potential_flow\b' \
+  PhysicsLogic/Examples/PlanarPotentialFlow.lean
+check_has_matches "Planar potential-flow example derives zero scalar vorticity" \
+  'theorem\s+stagnation_planar_vorticity_zero\b' \
+  PhysicsLogic/Examples/PlanarPotentialFlow.lean
+check_has_matches "Planar potential-flow example derives zero vorticity advection" \
+  'theorem\s+stagnation_vorticity_advection_residual_zero\b' \
+  PhysicsLogic/Examples/PlanarPotentialFlow.lean
 check_has_matches "Classical harmonic oscillator example exists" \
   'def\s+oscillatorHamiltonian\b' \
   PhysicsLogic/Examples/ClassicalHarmonicOscillator.lean
