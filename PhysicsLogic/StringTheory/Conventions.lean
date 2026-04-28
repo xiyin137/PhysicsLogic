@@ -23,17 +23,6 @@ noncomputable def positiveRealRationalPower (x : ℝ) (num den : ℝ) : ℝ :=
 def bosonicAmplitudeGsExponent (genus externalStates : ℕ) : ℤ :=
   (externalStates : ℤ) + 2 * (genus : ℤ) - 2
 
-/-- Adding one handle raises the bosonic closed-string coupling exponent by two. -/
-theorem bosonicAmplitudeGsExponent_handle_shift (genus externalStates : ℕ) :
-    bosonicAmplitudeGsExponent (genus + 1) externalStates =
-      bosonicAmplitudeGsExponent genus externalStates + 2 := by
-  calc
-    bosonicAmplitudeGsExponent (genus + 1) externalStates =
-        (externalStates : ℤ) + 2 * ((genus : ℤ) + 1) - 2 := by
-      simp [bosonicAmplitudeGsExponent, Nat.cast_add]
-    _ = ((externalStates : ℤ) + 2 * (genus : ℤ) - 2) + 2 := by ring
-    _ = bosonicAmplitudeGsExponent genus externalStates + 2 := by rfl
-
 /-- Sphere curvature normalization `8 pi / kappa^2`. -/
 noncomputable def sphereCurvatureNormalization (kappa : ℝ) : ℝ :=
   8 * Real.pi / kappa ^ (2 : ℕ)
@@ -97,19 +86,6 @@ theorem bosonicDbraneTensionFromOpen_positive {alphaPrime go : ℝ}
 noncomputable def typeIIDbraneTension (p : ℕ) (alphaPrime kappa : ℝ) : ℝ :=
   (Real.sqrt Real.pi / kappa) *
     positiveRealRationalPower (4 * Real.pi ^ (2 : ℕ) * alphaPrime) (3 - (p : ℝ)) 2
-
-/-- The type-II D3-brane tension has zero `alpha'` exponent. -/
-theorem typeIID3braneTension_eq_sqrt_pi_over_kappa (alphaPrime kappa : ℝ) :
-    typeIIDbraneTension 3 alphaPrime kappa = Real.sqrt Real.pi / kappa := by
-  calc
-    typeIIDbraneTension 3 alphaPrime kappa =
-        (Real.sqrt Real.pi / kappa) *
-          positiveRealRationalPower (4 * Real.pi ^ (2 : ℕ) * alphaPrime)
-            (3 - (3 : ℝ)) 2 := by
-      rfl
-    _ = (Real.sqrt Real.pi / kappa) * 1 := by
-      simp [positiveRealRationalPower]
-    _ = Real.sqrt Real.pi / kappa := by ring
 
 /-- M2-brane tension in terms of the eleven-dimensional Planck mass. -/
 noncomputable def mTheoryMembraneTension (planckMass11 : ℝ) : ℝ :=
