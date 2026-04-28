@@ -34,15 +34,6 @@ def D1D5InstantonChargeMap (data : D1D5InstantonChargeData) : Prop :=
   | .t4 => data.instantonNumber = data.q1
   | .k3 => data.instantonNumber = data.q1 + data.q5
 
-/-- Source-claim discharge definition for D1/D5 instanton-number mapping for `T^4` and K3 compactifications. -/
-def d1_d5_instanton_charge_map_via_source_claim
-    (data : D1D5InstantonChargeData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3D1D5InstantonChargeMap
-      (D1D5InstantonChargeMap data)) :
-    D1D5InstantonChargeMap data :=
-  h_source.discharge
-
 /-- Low-energy branch-structure data for the 2D `(4,4)` D1-D5 gauge theory. -/
 structure D1D5BranchStructureData where
   fiDeformationScale : MassSquaredScale
@@ -55,15 +46,6 @@ def D1D5BranchStructurePackage (data : D1D5BranchStructureData) : Prop :=
   data.higgsBranchFromDTermQuotient ∧
   data.higgsBranchMatchesAdhmInstantonModuli ∧
   (data.fiDeformationScale > 0 → data.coulombBranchLifted)
-
-/-- Source-claim discharge definition for D1-D5 branch-structure package with FI-induced lifting of Coulomb branch. -/
-def d1_d5_branch_structure_package_via_source_claim
-    (data : D1D5BranchStructureData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3D1D5BranchStructure
-      (D1D5BranchStructurePackage data)) :
-    D1D5BranchStructurePackage data :=
-  h_source.discharge
 
 /-- Dimension data for the D1-D5 Higgs-branch instanton moduli space. -/
 structure D1D5InstantonModuliDimensionData where
@@ -81,15 +63,6 @@ def D1D5InstantonModuliDimensionPackage
   match data.internalSpace with
   | .t4 => data.moduliDimension = 4 * data.q1 * data.q5
   | .k3 => data.moduliDimension = 4 * (data.q1 * data.q5 + 1)
-
-/-- Source-claim discharge definition for D1-D5 instanton-moduli dimension relation. -/
-def d1_d5_instanton_moduli_dimension_package_via_source_claim
-    (data : D1D5InstantonModuliDimensionData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3D1D5InstantonModuliDimension
-      (D1D5InstantonModuliDimensionPackage data)) :
-    D1D5InstantonModuliDimensionPackage data :=
-  h_source.discharge
 
 /-- Near-horizon geometric parameter data for the D1-D5 black-brane system. -/
 structure D1D5NearHorizonData where
@@ -118,15 +91,6 @@ def D1D5NearHorizonPackage (data : D1D5NearHorizonData) : Prop :=
   data.geometryIsAdS3TimesS3TimesM4 ∧
   data.fluxQuantizationMatchesQ5Q1Charges
 
-/-- Source-claim discharge definition for D1-D5 near-horizon/decoupling package. -/
-def d1_d5_near_horizon_package_via_source_claim
-    (data : D1D5NearHorizonData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3D1D5NearHorizonGeometry
-      (D1D5NearHorizonPackage data)) :
-    D1D5NearHorizonPackage data :=
-  h_source.discharge
-
 /-- Brown-Henneaux central-charge data for the D1-D5 AdS3 dual pair. -/
 structure D1D5CentralChargeData where
   q1 : ℕ
@@ -139,15 +103,6 @@ def D1D5CentralChargePackage (data : D1D5CentralChargeData) : Prop :=
   data.q1 > 0 ∧
   data.q5 > 0 ∧
   data.centralCharge = 6 * (data.q1 : ℝ) * (data.q5 : ℝ)
-
-/-- Source-claim discharge definition for Brown-Henneaux/D1-D5 central-charge relation. -/
-def d1_d5_central_charge_package_via_source_claim
-    (data : D1D5CentralChargeData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3D1D5CentralCharge
-      (D1D5CentralChargePackage data)) :
-    D1D5CentralChargePackage data :=
-  h_source.discharge
 
 /-- Conformal-manifold/U-duality data for D1-D5 CFT moduli. -/
 structure D1D5ConformalManifoldData where
@@ -171,15 +126,6 @@ def D1D5ConformalManifoldPackage (data : D1D5ConformalManifoldData) : Prop :=
   data.moduliSpaceMatchesQuaternionicCoset ∧
   data.gamma0SubgroupActsOnTau
 
-/-- Source-claim discharge definition for D1-D5 conformal-manifold/U-duality package. -/
-def d1_d5_conformal_manifold_package_via_source_claim
-    (data : D1D5ConformalManifoldData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3D1D5ConformalManifoldUduality
-      (D1D5ConformalManifoldPackage data)) :
-    D1D5ConformalManifoldPackage data :=
-  h_source.discharge
-
 /-- Symmetric-product orbifold locus data in the D1-D5 conformal manifold. -/
 structure D1D5SymmetricOrbifoldData where
   q1 : ℕ
@@ -197,15 +143,6 @@ def D1D5SymmetricOrbifoldPackage (data : D1D5SymmetricOrbifoldData) : Prop :=
   data.orbifoldSymmetricLocusAtReTauHalf ∧
   (data.fiDeformationScale > 0 → data.coulombBranchLifted)
 
-/-- Source-claim discharge definition for symmetric-product orbifold/FI-lift package for D1-D5 CFT. -/
-def d1_d5_symmetric_orbifold_package_via_source_claim
-    (data : D1D5SymmetricOrbifoldData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3D1D5SymmetricOrbifoldLocus
-      (D1D5SymmetricOrbifoldPackage data)) :
-    D1D5SymmetricOrbifoldPackage data :=
-  h_source.discharge
-
 /-- Bosonic AdS3 WZW parameter data. -/
 structure AdS3BosonicWZWData where
   radius : LengthScale
@@ -218,15 +155,6 @@ def AdS3BosonicWZWLevelRadiusRelation (data : AdS3BosonicWZWData) : Prop :=
   data.radius > 0 ∧
   data.alphaPrime > 0 ∧
   data.levelK = data.radius ^ (2 : ℕ) / data.alphaPrime
-
-/-- Source-claim discharge definition for bosonic AdS3 WZW level/radius relation. -/
-def ads3_bosonic_wzw_level_radius_relation_via_source_claim
-    (data : AdS3BosonicWZWData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3BosonicWzwLevelRadius
-      (AdS3BosonicWZWLevelRadiusRelation data)) :
-    AdS3BosonicWZWLevelRadiusRelation data :=
-  h_source.discharge
 
 /-- Bosonic `SL(2,R)` spectral-flow mode-eigenvalue data. -/
 structure AdS3BosonicSpectralFlowData where
@@ -250,15 +178,6 @@ def AdS3BosonicSpectralFlowPackage (data : AdS3BosonicSpectralFlowData) : Prop :
     data.flowedVirasoroModeEigenvalue n =
       data.virasoroModeEigenvalue n + (data.flowW : ℝ) * data.j3ModeEigenvalue n -
         (data.levelK / 4) * (data.flowW : ℝ) ^ (2 : ℕ) * (if n = 0 then 1 else 0))
-
-/-- Source-claim discharge definition for bosonic AdS3 spectral-flow automorphism package. -/
-def ads3_bosonic_spectral_flow_package_via_source_claim
-    (data : AdS3BosonicSpectralFlowData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3BosonicSpectralFlow
-      (AdS3BosonicSpectralFlowPackage data)) :
-    AdS3BosonicSpectralFlowPackage data :=
-  h_source.discharge
 
 /-- Bosonic `SL(2,R)` spectral-flow data in operator form on a CFT state space. -/
 structure AdS3BosonicSpectralFlowOperatorData
@@ -288,16 +207,6 @@ def AdS3BosonicSpectralFlowOperatorPackage
         ((((data.levelK / 4) * (data.flowW : ℝ) ^ (2 : ℕ) * (if n = 0 then 1 else 0) : ℝ) : ℂ) •
           (1 : ModeEndomorphism H)))
 
-/-- Source-claim discharge definition for bosonic AdS3 spectral-flow automorphism package in operator form. -/
-def ads3_bosonic_spectral_flow_operator_package_via_source_claim
-    {H : Type*} [AddCommGroup H] [Module ℂ H]
-    (data : AdS3BosonicSpectralFlowOperatorData H)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3BosonicSpectralFlow
-      (AdS3BosonicSpectralFlowOperatorPackage data)) :
-    AdS3BosonicSpectralFlowOperatorPackage data :=
-  h_source.discharge
-
 /-- AdS3 bosonic-string representation-space data. -/
 structure AdS3BosonicPhysicalSpectrumData where
   levelK : ScalingDimension
@@ -318,15 +227,6 @@ def AdS3BosonicPhysicalSpectrumPackage
   data.continuousParameter ≥ 0 ∧
   data.includesDiscreteSpectralFlowedRepresentations ∧
   data.includesContinuousSpectralFlowedRepresentations
-
-/-- Source-claim discharge definition for bosonic AdS3 physical-spectrum representation package. -/
-def ads3_bosonic_physical_spectrum_package_via_source_claim
-    (data : AdS3BosonicPhysicalSpectrumData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3BosonicPhysicalSpectrum
-      (AdS3BosonicPhysicalSpectrumPackage data)) :
-    AdS3BosonicPhysicalSpectrumPackage data :=
-  h_source.discharge
 
 /-- Bosonic AdS3 string mass-shell/spacetime-energy data. -/
 structure AdS3BosonicMassShellData where
@@ -352,15 +252,6 @@ def AdS3BosonicMassShellPackage (data : AdS3BosonicMassShellData) : Prop :=
       (data.levelK / 4) * (data.flowW : ℝ) ^ (2 : ℕ) +
       data.currentDescendantLevel + data.virasoroDescendantLevel + data.internalWeight - 1 = 0
 
-/-- Source-claim discharge definition for bosonic AdS3 mass-shell/energy package. -/
-def ads3_bosonic_mass_shell_package_via_source_claim
-    (data : AdS3BosonicMassShellData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3BosonicMassShell
-      (AdS3BosonicMassShellPackage data)) :
-    AdS3BosonicMassShellPackage data :=
-  h_source.discharge
-
 /-- Purely `(NS,NS)` AdS3xS3xM4 superstring background data. -/
 structure AdS3NSNSSuperstringBackgroundData where
   levelK : ScalingDimension
@@ -379,15 +270,6 @@ def AdS3NSNSSuperstringBackgroundPackage
   data.radius ^ (2 : ℕ) = data.levelK * data.alphaPrime ∧
   data.worldsheetMatterFactorizationClaim ∧
   data.matterCentralCharge = 15
-
-/-- Source-claim discharge definition for purely-NSNS AdS3 superstring worldsheet package. -/
-def ads3_nsns_superstring_background_package_via_source_claim
-    (data : AdS3NSNSSuperstringBackgroundData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3NsnsSuperstringWorldsheet
-      (AdS3NSNSSuperstringBackgroundPackage data)) :
-    AdS3NSNSSuperstringBackgroundPackage data :=
-  h_source.discharge
 
 /-- `(NS,NS)` AdS3 superstring mass-shell/BPS data. -/
 structure AdS3NSNSSuperstringMassShellData where
@@ -417,15 +299,6 @@ def AdS3NSNSSuperstringMassShellPackage
       data.adsDescendantLevel + data.suDescendantLevel + data.internalWeight = (1 : ℝ) / 2 ∧
   data.j0Three ≥ data.suSpin + data.internalWeight
 
-/-- Source-claim discharge definition for NSNS AdS3 superstring mass-shell/BPS package. -/
-def ads3_nsns_superstring_mass_shell_package_via_source_claim
-    (data : AdS3NSNSSuperstringMassShellData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3NsnsSuperstringMassShell
-      (AdS3NSNSSuperstringMassShellPackage data)) :
-    AdS3NSNSSuperstringMassShellPackage data :=
-  h_source.discharge
-
 /-- Mixed `(NS,NS)`/`(R,R)` flux parameterization data in AdS3xS3xM4. -/
 structure AdS3MixedFluxData where
   stringCoupling : DimensionlessCoupling
@@ -449,15 +322,6 @@ def AdS3MixedFluxPackage (data : AdS3MixedFluxData) : Prop :=
         ((data.nsFluxK5 : ℝ) ^ (2 : ℕ) +
           (data.stringCoupling * (data.rrFluxQ5 : ℝ)) ^ (2 : ℕ)) ∧
   data.mu = data.stringCoupling * (data.rrFluxQ5 : ℝ) / (data.nsFluxK5 : ℝ)
-
-/-- Source-claim discharge definition for AdS3 mixed-flux parameterization package. -/
-def ads3_mixed_flux_package_via_source_claim
-    (data : AdS3MixedFluxData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3MixedFluxParameterization
-      (AdS3MixedFluxPackage data)) :
-    AdS3MixedFluxPackage data :=
-  h_source.discharge
 
 /-- Long-string transition data across `(NS,NS)` and mixed `(NS,NS)/(R,R)` AdS3 fluxes. -/
 structure AdS3MixedFluxLongStringTransitionData where
@@ -488,15 +352,6 @@ def AdS3MixedFluxLongStringTransitionPackage
   (data.mu ≠ 0 → ¬ data.shortLongDistinctionSharp) ∧
   (data.mu ≠ 0 → ¬ data.longStringsReachBoundaryAtFiniteEnergy)
 
-/-- Source-claim discharge definition for mixed-flux long-string transition package in AdS3. -/
-def ads3_mixed_flux_long_string_transition_package_via_source_claim
-    (data : AdS3MixedFluxLongStringTransitionData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3MixedFluxLongStringSpectrumTransition
-      (AdS3MixedFluxLongStringTransitionPackage data)) :
-    AdS3MixedFluxLongStringTransitionPackage data :=
-  h_source.discharge
-
 /-- Data for the mixed-flux parameter-definition block `mu = g_B Q5 / K5`, `k = K5`. -/
 structure AdS3MixedFluxMuKDefinitionData where
   stringCoupling : DimensionlessCoupling
@@ -515,15 +370,6 @@ def AdS3MixedFluxMuKDefinitionPackage
   data.levelK > 0 ∧
   data.levelK = (data.nsFluxK5 : ℝ) ∧
   data.mu = data.stringCoupling * (data.rrFluxQ5 : ℝ) / (data.nsFluxK5 : ℝ)
-
-/-- Source-claim discharge definition for mixed-flux `mu`/`k` definition package in AdS3. -/
-def ads3_mixed_flux_mu_k_definition_package_via_source_claim
-    (data : AdS3MixedFluxMuKDefinitionData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3MixedFluxMuKDefinition
-      (AdS3MixedFluxMuKDefinitionPackage data)) :
-    AdS3MixedFluxMuKDefinitionPackage data :=
-  h_source.discharge
 
 /-- Data for the mixed-flux pulsating turning-point relation in AdS3. -/
 structure AdS3MixedFluxPulsatingTurningPointData where
@@ -551,15 +397,6 @@ def AdS3MixedFluxPulsatingTurningPointPackage
       Real.sqrt (1 + data.maximalRadius.value ^ (2 : ℕ)) -
       data.k5Flux * data.maximalRadius.value ^ (2 : ℕ)
 
-/-- Source-claim discharge definition for mixed-flux pulsating turning-point package in AdS3. -/
-def ads3_mixed_flux_pulsating_turning_point_package_via_source_claim
-    (data : AdS3MixedFluxPulsatingTurningPointData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3MixedFluxPulsatingTurningPoint
-      (AdS3MixedFluxPulsatingTurningPointPackage data)) :
-    AdS3MixedFluxPulsatingTurningPointPackage data :=
-  h_source.discharge
-
 /-- Data for mixed-flux pulsating integral quantization in AdS3. -/
 structure AdS3MixedFluxPulsatingIntegralQuantizationData where
   alphaPrime : StringSlope
@@ -584,15 +421,6 @@ def AdS3MixedFluxPulsatingIntegralQuantizationPackage
   data.bohrSommerfeldIntegral =
     data.bohrSommerfeldPeriod * (data.excitationNumber : ScalingDimension)
 
-/-- Source-claim discharge definition for mixed-flux pulsating integral-quantization package in AdS3. -/
-def ads3_mixed_flux_pulsating_integral_quantization_package_via_source_claim
-    (data : AdS3MixedFluxPulsatingIntegralQuantizationData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3MixedFluxPulsatingIntegralQuantization
-      (AdS3MixedFluxPulsatingIntegralQuantizationPackage data)) :
-    AdS3MixedFluxPulsatingIntegralQuantizationPackage data :=
-  h_source.discharge
-
 /-- Data for the mixed-flux pulsating Bohr-Sommerfeld quantization package in AdS3. -/
 structure AdS3MixedFluxPulsatingBohrSommerfeldData where
   turningPoint : AdS3MixedFluxPulsatingTurningPointData
@@ -608,15 +436,6 @@ def AdS3MixedFluxPulsatingBohrSommerfeldPackage
   data.turningPoint.alphaPrime = data.integral.alphaPrime ∧
   data.turningPoint.radiusSquared = data.integral.radiusSquared ∧
   data.turningPoint.maximalRadius = data.integral.maximalRadius
-
-/-- Source-claim discharge definition for mixed-flux pulsating Bohr-Sommerfeld package in AdS3. -/
-def ads3_mixed_flux_pulsating_bohr_sommerfeld_package_via_source_claim
-    (data : AdS3MixedFluxPulsatingBohrSommerfeldData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3MixedFluxPulsatingBohrSommerfeld
-      (AdS3MixedFluxPulsatingBohrSommerfeldPackage data)) :
-    AdS3MixedFluxPulsatingBohrSommerfeldPackage data :=
-  h_source.discharge
 
 /-- Circular pulsating-string energy-shift data at small mixed-flux parameter `mu`. -/
 structure AdS3MixedFluxPulsatingData where
@@ -637,15 +456,6 @@ def AdS3MixedFluxPulsatingPackage (data : AdS3MixedFluxPulsatingData) : Prop :=
         (Real.sqrt (data.n * data.k) / 2 +
           (2 * data.n * data.k - 3 * data.n * Real.sqrt (data.n * data.k)) /
             (2 * (2 * Real.sqrt data.n - Real.sqrt data.k) ^ (2 : ℕ)))
-
-/-- Source-claim discharge definition for small-`mu` mixed-flux correction package for circular pulsating strings. -/
-def ads3_mixed_flux_pulsating_package_via_source_claim
-    (data : AdS3MixedFluxPulsatingData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3MixedFluxPulsatingShift
-      (AdS3MixedFluxPulsatingPackage data)) :
-    AdS3MixedFluxPulsatingPackage data :=
-  h_source.discharge
 
 /-- Data for compositional reconstruction of the mixed-flux small-`mu`
 pulsating spectrum from the `mu`/`k` definition and Bohr-Sommerfeld units. -/
@@ -723,15 +533,6 @@ def AdS3MixedFluxPulsatingThresholdPackage
   data.nsnsLongStringThresholdDimension = data.levelK / 2 ∧
   data.shortStringScalingDimensionAtPole = data.nsnsLongStringThresholdDimension
 
-/-- Source-claim discharge definition for mixed-flux pulsating-threshold package in AdS3. -/
-def ads3_mixed_flux_pulsating_threshold_package_via_source_claim
-    (data : AdS3MixedFluxPulsatingThresholdData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3MixedFluxPulsatingThresholdPole
-      (AdS3MixedFluxPulsatingThresholdPackage data)) :
-    AdS3MixedFluxPulsatingThresholdPackage data :=
-  h_source.discharge
-
 /-- RR-deformation SFT recursion data in mixed-flux AdS3xS3xM4 backgrounds. -/
 structure AdS3MixedFluxSftRrDeformationData where
   mu : ScalingDimension
@@ -757,15 +558,6 @@ def AdS3MixedFluxSftRrDeformationPackage
   data.secondOrderEquationCoefficient = (-(1 / 2 : ℝ)) ∧
   data.largeKNormalizationMatching
 
-/-- Source-claim discharge definition for mixed-flux RR-deformation SFT package. -/
-def ads3_mixed_flux_sft_rr_deformation_package_via_source_claim
-    (data : AdS3MixedFluxSftRrDeformationData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3MixedFluxSftRrDeformation
-      (AdS3MixedFluxSftRrDeformationPackage data)) :
-    AdS3MixedFluxSftRrDeformationPackage data :=
-  h_source.discharge
-
 /-- RR-deformation mass-shift data from four-string amplitudes in mixed-flux AdS3. -/
 structure AdS3MixedFluxMassShiftFromFourPointData where
   mu : ScalingDimension
@@ -790,15 +582,6 @@ def AdS3MixedFluxMassShiftFromFourPointPackage
     data.scalingDimensionZero - ((data.alphaPrime * data.massSquaredShift).value / 2) ∧
   data.massSquaredShift.value =
     data.mu ^ (2 : Nat) * data.fourPointAmplitude / data.alphaPrime.value
-
-/-- Source-claim discharge definition for mixed-flux RR-deformation mass-shift package from four-point amplitudes. -/
-def ads3_mixed_flux_mass_shift_from_four_point_package_via_source_claim
-    (data : AdS3MixedFluxMassShiftFromFourPointData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3MixedFluxMassShiftFromFourPoint
-      (AdS3MixedFluxMassShiftFromFourPointPackage data)) :
-    AdS3MixedFluxMassShiftFromFourPointPackage data :=
-  h_source.discharge
 
 /-- Data for consistency between semiclassical pulsating shifts and RR
 four-point mass-shift relations in mixed-flux AdS3. -/
@@ -912,15 +695,6 @@ def AdS3MixedFluxFiniteKWzwFourPointReductionPackage
   data.reductionToSuFourPointFunctions ∧
   data.largeKFiniteNOverKAgreementWithSemiclassical
 
-/-- Source-claim discharge definition for finite-`k` WZW four-point-reduction package for mixed-flux AdS3. -/
-def ads3_mixed_flux_finite_k_wzw_four_point_reduction_package_via_source_claim
-    (data : AdS3MixedFluxFiniteKWzwFourPointReductionData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3MixedFluxFiniteKWzwFourPointReduction
-      (AdS3MixedFluxFiniteKWzwFourPointReductionPackage data)) :
-    AdS3MixedFluxFiniteKWzwFourPointReductionPackage data :=
-  h_source.discharge
-
 /-- Finite-`k` WZW OPE-constant normalization data for mixed-flux AdS3 RR deformation. -/
 structure AdS3MixedFluxWzwOpeStructureConstantData where
   levelK : ScalingDimension
@@ -945,15 +719,6 @@ def AdS3MixedFluxWzwOpeStructureConstantPackage
   data.cSlMinusHalfMinusHalfMinusOne = (4 / 3 : ℝ) / data.cSuHalfHalfOne ∧
   data.cSuLargeKAsymptoticValue = 2 / Real.sqrt 3 ∧
   data.cSlLargeKAsymptoticValue = 2 / Real.sqrt 3
-
-/-- Source-claim discharge definition for finite-`k` WZW OPE-constant package for mixed-flux AdS3 RR deformation. -/
-def ads3_mixed_flux_wzw_ope_structure_constant_package_via_source_claim
-    (data : AdS3MixedFluxWzwOpeStructureConstantData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3MixedFluxWzwOpeStructureConstants
-      (AdS3MixedFluxWzwOpeStructureConstantPackage data)) :
-    AdS3MixedFluxWzwOpeStructureConstantPackage data :=
-  h_source.discharge
 
 /-- Data for the explicit mixed-flux RR-deformation two-string bracket `[W^(1) ⊗ W^(1)]`. -/
 structure AdS3MixedFluxRrTwoStringBracketData where
@@ -988,15 +753,6 @@ def AdS3MixedFluxRrTwoStringBracketPackage
   data.slRelativeSign = -1 ∧
   data.suRelativeSign = 1 ∧
   data.projectedZeroWeightVanishesAtFiniteK
-
-/-- Source-claim discharge definition for mixed-flux RR-deformation two-string-bracket package. -/
-def ads3_mixed_flux_rr_two_string_bracket_package_via_source_claim
-    (data : AdS3MixedFluxRrTwoStringBracketData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS3MixedFluxRrTwoStringBracketStructure
-      (AdS3MixedFluxRrTwoStringBracketPackage data)) :
-    AdS3MixedFluxRrTwoStringBracketPackage data :=
-  h_source.discharge
 
 /-- Data for compositional reconstruction of the mixed-flux RR-deformation SFT
 second-order block from explicit two-string-bracket data. -/
