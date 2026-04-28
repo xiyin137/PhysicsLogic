@@ -43,7 +43,12 @@ architectural clarity, not full mathematical rigor.
 - `DBranes.lean`: Section-12 interfaces for bosonic/type-II/non-BPS D-brane boundary conditions and boundary states, open-string spectra, Chan-Paton gauge enhancement, intersecting ND sectors, and D-branes-at-angles stability/BPS conditions.
 - `DBraneDynamicsBosonic.lean`: Section-13 interfaces for open+closed perturbation with boundaries, disc and cylinder amplitude structure, D-brane DBI effective dynamics, graviton/dilaton exchange matching, and `c=1` ZZ/FZZT long-string sectors.
 - `DBraneDynamicsTypeII.lean`: Section-14 interfaces for open+closed type-II perturbation, disc/cylinder D-brane amplitudes, kappa-symmetric BPS effective actions, RR charge quantization, wrapped-brane supersymmetry, non-Abelian stacked-brane theory, and D0/BFSS dynamics.
-- `OpenStringFieldTheory.lean`: Section-15 interfaces for classical/quantum open string field theory, cubic star-algebra dynamics, tachyon condensation and `KBc`/analytic solutions, marginal and rolling-tachyon deformations, Erler-Maccaferri background-independence constructions, and open+closed (super)SFT BV packages.
+- `OpenStringFieldTheory.lean`: theorem-bearing Section-15 substrate for
+  classical open-SFT action evaluation, disk tree moduli dimension, cubic OSFT
+  equation/gauge residuals, level-zero tachyon potential, wedge-width algebra,
+  `KBc` homotopy exactness, marginal and rolling-tachyon residuals,
+  Erler-Maccaferri projection idempotence, and open+closed BV residual
+  cancellation. The old source-claim package layer is retired.
 - `DInstantons.lean`: Section-16 interfaces for D-instanton transseries/moduli integration, `c=1` ZZ and type-IIB D(-1) sectors, open+closed-SFT zero-mode gauge treatment, normalization extraction, and multiple-instanton IKKT scaling packages.
 - `TypeIOrientifolds.lean`: theorem-bearing Section-17 substrate for unoriented/type-I one-loop topology bookkeeping, the type-I RR projection, O9/D9 tadpole cancellation, the `SO(32)` Chan-Paton dimension consequence, O9/two-O8 charge conservation, and the non-BPS D0 D0-D9 flavor count induced by tadpole cancellation.
 - `Dualities.lean`: Section-18 interfaces for non-perturbative dualities across heterotic/type-I, NS5 sectors, type-IIB S-duality and `(p,q)` states, black-brane dictionaries, D7/F-theory, M-theory and heterotic-M-theory maps, and massive-IIA/D8 structures.

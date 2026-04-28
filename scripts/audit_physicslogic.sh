@@ -1420,8 +1420,21 @@ check_no_matches "Superstring field-theory retired support ids are absent" \
   'stringSuperSft' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_has_matches "D-instanton packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DInstantons.lean
 check_no_matches "D-instanton helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/DInstantons.lean
-check_has_matches "Open-string field-theory packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/OpenStringFieldTheory.lean
-check_no_matches "Open-string field-theory helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/OpenStringFieldTheory.lean
+check_no_matches "Open-string field-theory has no retired source-claim packages" \
+  'StringSourceClaim|AssumptionId|stringOsft|_via_source_claim|_via_assumption|Assumption-discharge|Package' \
+  PhysicsLogic/StringTheory/OpenStringFieldTheory.lean
+check_has_matches "Open-string field-theory derives four-puncture disk dimension" \
+  'theorem\s+diskFourOpenTreeDimension_eq_one\b' PhysicsLogic/StringTheory/OpenStringFieldTheory.lean
+check_has_matches "Open-string field-theory derives cubic equation cancellation" \
+  'theorem\s+wittenCubicOsft_solution_of_star_cancels_brst\b' PhysicsLogic/StringTheory/OpenStringFieldTheory.lean
+check_has_matches "Open-string field-theory derives wedge-width associativity" \
+  'theorem\s+wedgeWidthProduct_assoc\b' PhysicsLogic/StringTheory/OpenStringFieldTheory.lean
+check_has_matches "Open-string field-theory derives tachyon-vacuum homotopy exactness" \
+  'theorem\s+kbcHomotopy_closed_is_exact\b' PhysicsLogic/StringTheory/OpenStringFieldTheory.lean
+check_has_matches "Open-string field-theory derives Erler-Maccaferri projection idempotence" \
+  'theorem\s+erlerMaccaferriProjection_idempotent\b' PhysicsLogic/StringTheory/OpenStringFieldTheory.lean
+check_no_matches "Open-string field-theory retired support ids are absent" \
+  'stringOsft' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_has_matches "Holography packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Holography.lean
 check_no_matches "Holography helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/Holography.lean
 check_has_matches "Perturbative scattering packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/PerturbativeScattering.lean

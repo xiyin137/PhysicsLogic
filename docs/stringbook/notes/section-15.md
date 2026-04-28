@@ -1,6 +1,6 @@
 # Section 15: Open string field theory
 
-- Status: extraction complete; physics-interface hardening in progress
+- Status: source-claim package layer retired; theorem-bearing substrate in progress
 - Source page start: 305
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
 - Draft Lean target: `PhysicsLogic/StringTheory/OpenStringFieldTheory.lean`
@@ -60,38 +60,46 @@
   `disconeptsup`, `qbpsilinsup`, `qbpsilinsupsol`).
 
 ## Candidate Formalization Units
-- `ClassicalBosonicOsftBvPackage`
-- `OsftEquationGaugeAInfinityPackage`
-- `WittenCubicOsftPackage`
-- `OsftTachyonCondensationLevelPackage`
-- `KbcWedgeAlgebraPackage`
-- `TachyonVacuumKbcPackage`
-- `OsftMarginalDeformationPackage`
-- `OsftRollingTachyonPhaseSpacePackage`
-- `ErlerMaccaferriIntertwiningPackage`
-- `QuantumOpenClosedBosonicBvPackage`
-- `OpenClosedSuperSftBvPackage`
+- `ClassicalOpenStringFieldAlgebra`
+- `openDiskTreeDimension`
+- `ClassicalBosonicOsftBvData`
+- `wittenCubicOsftResidual`
+- `wittenCubicGaugeVariation`
+- `levelZeroTachyonPotential`
+- `wedgeWidthProduct`
+- `KbcHomotopyData`
+- `MarginalDeformationSecondOrderData`
+- `RollingTachyonPhaseSpaceData`
+- `ErlerMaccaferriIntertwiningData`
+- `QuantumOpenClosedBosonicBvData`
+- `OpenClosedSuperSftBvData`
 
 ## Formalization Progress
 - Implemented in `PhysicsLogic/StringTheory/OpenStringFieldTheory.lean` with
-  all listed package units assumption-wired.
-- Physics-interface hardening pass:
-  replaced checklist booleans in `*Data` structures with claim-typed fields
-  (`OpenSftClaim := Prop`) and removed `= true` placeholders from package
-  predicates.
+  the former `*Package` / `*_via_source_claim` layer removed.
+- The file now proves finite algebraic facts: the four-puncture disk has one
+  modulus, cubic OSFT residuals vanish under explicit star/BRST cancellation,
+  the level-zero tachyon equation residual factors into its algebraic branches,
+  wedge-width composition is associative, a `KBc` homotopy identity makes closed
+  states exact, Erler-Maccaferri intertwiners produce an idempotent projection,
+  and open+closed BV residuals vanish under displayed cancellation hypotheses.
 
-## Assumption Candidates
-- Mapped `AssumptionId`: `stringOsftClassicalBvAInfinityStructure`.
-- Mapped `AssumptionId`: `stringOsftEquationGaugeAInfinityRelations`.
-- Mapped `AssumptionId`: `stringOsftWittenCubicStarAlgebra`.
-- Mapped `AssumptionId`: `stringOsftTachyonCondensationLevelTruncation`.
-- Mapped `AssumptionId`: `stringOsftKbcAlgebraWedgeStates`.
-- Mapped `AssumptionId`: `stringOsftTachyonVacuumExactSolution`.
-- Mapped `AssumptionId`: `stringOsftMarginalDeformationKiermaierOkawa`.
-- Mapped `AssumptionId`: `stringOsftRollingTachyonCovariantPhaseSpace`.
-- Mapped `AssumptionId`: `stringOsftErlerMaccaferriIntertwiningSolution`.
-- Mapped `AssumptionId`: `stringOsftQuantumOpenClosedBvVertices`.
-- Mapped `AssumptionId`: `stringOsftOpenClosedSuperBvActionAndTadpoles`.
+## Retired Assumption Candidates
+- Removed from the active assumption registry:
+  `stringOsftClassicalBvAInfinityStructure`,
+  `stringOsftEquationGaugeAInfinityRelations`,
+  `stringOsftWittenCubicStarAlgebra`,
+  `stringOsftTachyonCondensationLevelTruncation`,
+  `stringOsftKbcAlgebraWedgeStates`,
+  `stringOsftTachyonVacuumExactSolution`,
+  `stringOsftMarginalDeformationKiermaierOkawa`,
+  `stringOsftRollingTachyonCovariantPhaseSpace`,
+  `stringOsftErlerMaccaferriIntertwiningSolution`,
+  `stringOsftQuantumOpenClosedBvVertices`, and
+  `stringOsftOpenClosedSuperBvActionAndTadpoles`.
+- Full boundary moduli chains, BV master equation geometry, analytic tachyon
+  vacuum, marginal deformation OPE regularization, rolling-tachyon phase space,
+  and open+closed super-SFT tadpole analysis remain future theorem frontiers.
 
 ## Subsections
 - [x] 15.1 Classical bosonic open string field theory (p.305)
@@ -115,4 +123,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Retired package assumptions removed from `PhysicsLogic/Assumptions.lean`

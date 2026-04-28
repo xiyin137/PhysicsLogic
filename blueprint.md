@@ -385,6 +385,22 @@ These recent improvements should not be undone:
   chain geometry, PCO vertical-integration independence, quantum BV master
   equation, RR supergravity matching, and all-order pp-wave construction remain
   future theorem-bearing frontiers.
+- `StringTheory.OpenStringFieldTheory` no longer exports Section-15
+  source-claim package records for classical BV, `A_infinity` equations,
+  Witten cubic OSFT, level-truncation tachyon condensation, `KBc` wedge algebra,
+  tachyon-vacuum, marginal/rolling tachyon, Erler-Maccaferri, or open+closed BV
+  constructions.  Its stale `stringOsft*` support ids have been removed from
+  the active assumption registry.  The lane now derives finite substrate facts:
+  the four-puncture disk moduli dimension, classical action reduction under
+  vanishing correction terms, cubic equation and gauge residual cancellation,
+  the level-zero tachyon residual factorization,
+  wedge-width associativity and identity, `KBc` homotopy exactness,
+  marginal/rolling-tachyon residual cancellation, Erler-Maccaferri projection
+  idempotence, and open+closed bosonic/super BV residual cancellation.  Full
+  boundary moduli-chain geometry, BV master equations, analytic tachyon vacuum,
+  marginal OPE regularization, rolling-tachyon phase-space construction, and
+  open+closed super-SFT tadpole analysis remain future theorem-bearing
+  frontiers.
 - `StringTheory.Conventions` no longer stores Appendix-A convention tables as
   source-claim packages.  It keeps explicit coupling and tension formulas and
   derives the bosonic handle exponent shift, the heterotic Yang-Mills coupling

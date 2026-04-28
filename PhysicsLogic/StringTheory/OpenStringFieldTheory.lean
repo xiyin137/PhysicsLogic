@@ -1,316 +1,285 @@
-import PhysicsLogic.StringTheory.SourceClaims
 import PhysicsLogic.QFT.PathIntegral.ActionAndMeasure
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import PhysicsLogic.Units
+import Mathlib.Algebra.Module.Basic
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Real.Basic
+import Mathlib.Tactic
 
 namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
 
+universe u
 
-/-- Classical bosonic OSFT BV package data from open-string off-shell geometry. -/
-structure ClassicalBosonicOsftBvData (OpenField : Type*) where
-  openFieldSpaceSplitIntoFieldAndAntifieldSectors : SourceClaim
-  dualBasesAndOddSymplecticPairingSpecified : SourceClaim
-  cyclicOpenVerticesFromBoundaryModuliChains : SourceClaim
-  geometricMasterEquationForOpenVertices : SourceClaim
-  vertexNormalizationRecursionSatisfied : SourceClaim
-  classicalActionFunctional : QFT.PathIntegral.ComplexActionFunctional OpenField
-  actionInterpretedAsFunctionalNotScalarObservable : SourceClaim
-/-- Section 15.1.1 package:
-BV formulation of classical bosonic OSFT with cyclic vertices, odd symplectic
-pairing, and geometric-master-equation consistency. -/
-def ClassicalBosonicOsftBvPackage
-    {OpenField : Type*} (data : ClassicalBosonicOsftBvData OpenField) : Prop :=
-  data.openFieldSpaceSplitIntoFieldAndAntifieldSectors /\
-  data.dualBasesAndOddSymplecticPairingSpecified /\
-  data.cyclicOpenVerticesFromBoundaryModuliChains /\
-  data.geometricMasterEquationForOpenVertices /\
-  data.vertexNormalizationRecursionSatisfied /\
-  data.actionInterpretedAsFunctionalNotScalarObservable
+/-!
+Section 15 open string field theory is represented here by finite algebraic
+substrate and explicit residual computations.  The former source-claim layer
+for the full BV, `A_infinity`, Witten cubic, tachyon-vacuum, marginal,
+rolling-tachyon, Erler-Maccaferri, and open/closed constructions has been
+retired.  Those full constructions remain future theorem frontiers until the
+worldsheet-boundary and moduli-space machinery can derive them.
+-/
 
-/-- Source-claim discharge definition for Section 15.1.1 classical bosonic OSFT BV package. -/
-def classical_bosonic_osft_bv_package_via_source_claim
-    {OpenField : Type*}
-    (data : ClassicalBosonicOsftBvData OpenField)
-    (h_source : StringSourceClaim
-      AssumptionId.stringOsftClassicalBvAInfinityStructure
-      (ClassicalBosonicOsftBvPackage data)) :
-    ClassicalBosonicOsftBvPackage data :=
-  h_source.discharge
+/-- Complex-linear endomorphism used for BRST-like open-string operators. -/
+abbrev OpenStringEndomorphism
+    (State : Type u) [AddCommGroup State] [Module ℂ State] :=
+  Module.End ℂ State
 
-/-- Classical bosonic OSFT equation/gauge-structure data. -/
-structure OsftEquationGaugeAInfinityData where
-  brstOperatorAndHigherBracketsDefineAInfinityStructure : SourceClaim
-  classicalEquationOfMotionUsesOpenBrackets : SourceClaim
-  gaugeTransformationGeneratedByQPsi : SourceClaim
-  qPsiNilpotencyEquivalentToEom : SourceClaim
-  gaugeAlgebraClosureEncodedByAInfinityRelations : SourceClaim
-/-- Section 15.1.2 package:
-OSFT equations, gauge transformations, and `A_infinity` consistency. -/
-def OsftEquationGaugeAInfinityPackage
-    (data : OsftEquationGaugeAInfinityData) : Prop :=
-  data.brstOperatorAndHigherBracketsDefineAInfinityStructure /\
-  data.classicalEquationOfMotionUsesOpenBrackets /\
-  data.gaugeTransformationGeneratedByQPsi /\
-  data.qPsiNilpotencyEquivalentToEom /\
-  data.gaugeAlgebraClosureEncodedByAInfinityRelations
+/-- Binary product standing for the open-string star product. -/
+abbrev OpenStringStarProduct (State : Type u) := State → State → State
 
-/-- Source-claim discharge definition for Section 15.1.2 equation/gauge `A_infinity` package. -/
-def osft_equation_gauge_ainfinity_package_via_source_claim
-    (data : OsftEquationGaugeAInfinityData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringOsftEquationGaugeAInfinityRelations
-      (OsftEquationGaugeAInfinityPackage data)) :
-    OsftEquationGaugeAInfinityPackage data :=
-  h_source.discharge
+/-- Pairing used by cyclic open-string vertices. -/
+abbrev OpenStringPairing (State : Type u) := State → State → ComplexAmplitude
 
-/-- Witten cubic OSFT data and star-algebra properties. -/
-structure WittenCubicOsftData where
-  quadraticDifferentialDecompositionIntoStrips : SourceClaim
-  cubicVerticesAloneCoverTreeOpenModuli : SourceClaim
-  starProductDefinedFromThreeStringVertex : SourceClaim
-  starAssociativityHolds : SourceClaim
-  cubicEquationAndGaugeVariation : SourceClaim
+/-- Minimal data for a classical open-string field algebra.  The laws are
+explicit fields because the general OSFT star product is not constructed here;
+concrete theorem-bearing examples below use finite scalar reductions. -/
+structure ClassicalOpenStringFieldAlgebra
+    (State : Type u) [AddCommGroup State] [Module ℂ State] where
+  brstOperator : OpenStringEndomorphism State
+  starProduct : OpenStringStarProduct State
+  pairing : OpenStringPairing State
+  brst_square_zero : brstOperator * brstOperator = 0
+  star_associative :
+    ∀ a b c : State, starProduct (starProduct a b) c = starProduct a (starProduct b c)
+  cyclic_pairing :
+    ∀ a b c : State, pairing a (starProduct b c) = pairing (starProduct a b) c
 
-/-- Section 15.1.3 package:
-Witten cubic OSFT with associative star product and cubic interaction. -/
-def WittenCubicOsftPackage (data : WittenCubicOsftData) : Prop :=
-  data.quadraticDifferentialDecompositionIntoStrips /\
-  data.cubicVerticesAloneCoverTreeOpenModuli /\
-  data.starProductDefinedFromThreeStringVertex /\
-  data.starAssociativityHolds /\
-  data.cubicEquationAndGaugeVariation
+/-- Real dimension of the tree-level disk moduli space with boundary
+punctures after quotienting by `PSL(2,R)`. -/
+def openDiskTreeDimension (boundaryPunctures : ℕ) : ℤ :=
+  (boundaryPunctures : ℤ) - 3
 
-/-- Source-claim discharge definition for Section 15.1.3 Witten cubic OSFT package. -/
-def witten_cubic_osft_package_via_source_claim
-    (data : WittenCubicOsftData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringOsftWittenCubicStarAlgebra
-      (WittenCubicOsftPackage data)) :
-    WittenCubicOsftPackage data :=
-  h_source.discharge
+/-- Four boundary punctures leave one real modulus on the disk. -/
+theorem diskFourOpenTreeDimension_eq_one :
+    openDiskTreeDimension 4 = 1 := by
+  norm_num [openDiskTreeDimension]
 
-/-- Open-string tachyon-condensation level-truncation data. -/
-structure OsftTachyonCondensationLevelData where
-  tachyonModeIncludedInOpenStringFieldAnsatz : SourceClaim
-  levelZeroPotentialHasNontrivialLocalExtremum : SourceClaim
-  levelZeroEnergyFractionCancellation : Dimless
-  higherLevelTruncationImprovesTensionCancellation : SourceClaim
-  exactTachyonVacuumExpectedToCancelFullBraneTension : SourceClaim
-/-- Section 15.2 package:
-level-truncation evidence for open-string tachyon condensation and tension
-cancelation. -/
-def OsftTachyonCondensationLevelPackage
-    (data : OsftTachyonCondensationLevelData) : Prop :=
-  data.levelZeroEnergyFractionCancellation > 0 /\
-  data.levelZeroEnergyFractionCancellation < 1 /\
-  data.tachyonModeIncludedInOpenStringFieldAnsatz /\
-  data.levelZeroPotentialHasNontrivialLocalExtremum /\
-  data.higherLevelTruncationImprovesTensionCancellation /\
-  data.exactTachyonVacuumExpectedToCancelFullBraneTension
+/-- Classical BV action data split into kinetic, interaction, and BV correction
+functionals. -/
+structure ClassicalBosonicOsftBvData (OpenField : Type u) where
+  kineticTerm : QFT.PathIntegral.ComplexActionFunctional OpenField
+  cubicInteraction : QFT.PathIntegral.ComplexActionFunctional OpenField
+  bvCorrection : QFT.PathIntegral.ComplexActionFunctional OpenField
 
-/-- Source-claim discharge definition for Section 15.2 level-truncation tachyon-condensation package. -/
-def osft_tachyon_condensation_level_package_via_source_claim
-    (data : OsftTachyonCondensationLevelData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringOsftTachyonCondensationLevelTruncation
-      (OsftTachyonCondensationLevelPackage data)) :
-    OsftTachyonCondensationLevelPackage data :=
-  h_source.discharge
+/-- The finite action model `S = S_2 + S_3 + S_BV`. -/
+def classicalBosonicOsftBvAction
+    {OpenField : Type u} (data : ClassicalBosonicOsftBvData OpenField) :
+    QFT.PathIntegral.ComplexActionFunctional OpenField where
+  eval ψ := data.kineticTerm.eval ψ + data.cubicInteraction.eval ψ +
+    data.bvCorrection.eval ψ
 
-/-- Wedge-state and `KBc` algebra data. -/
-structure KbcWedgeAlgebraData where
-  wedgeSemigroupUnderStarProduct : SourceClaim
-  sliverFrameRepresentation : SourceClaim
-  kAndBDefinedAsStripInsertions : SourceClaim
-  cGeneratorDefinedAtMidpointFrame : SourceClaim
-  kbcAlgebraRelationsSatisfied : SourceClaim
-/-- Section 15.2.1 package:
-wedge states and `KBc` algebra relations used in analytic OSFT solutions. -/
-def KbcWedgeAlgebraPackage (data : KbcWedgeAlgebraData) : Prop :=
-  data.wedgeSemigroupUnderStarProduct /\
-  data.sliverFrameRepresentation /\
-  data.kAndBDefinedAsStripInsertions /\
-  data.cGeneratorDefinedAtMidpointFrame /\
-  data.kbcAlgebraRelationsSatisfied
+/-- If the cubic term and BV correction vanish on a state, the action reduces
+to the kinetic term on that state. -/
+theorem classicalBosonicOsftBvAction_reduces_to_kinetic
+    {OpenField : Type u} (data : ClassicalBosonicOsftBvData OpenField)
+    (ψ : OpenField)
+    (h_cubic : data.cubicInteraction.eval ψ = 0)
+    (h_bv : data.bvCorrection.eval ψ = 0) :
+    (classicalBosonicOsftBvAction data).eval ψ = data.kineticTerm.eval ψ := by
+  simp [classicalBosonicOsftBvAction, h_cubic, h_bv]
 
-/-- Source-claim discharge definition for Section 15.2.1 wedge/`KBc` algebra package. -/
-def kbc_wedge_algebra_package_via_source_claim
-    (data : KbcWedgeAlgebraData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringOsftKbcAlgebraWedgeStates
-      (KbcWedgeAlgebraPackage data)) :
-    KbcWedgeAlgebraPackage data :=
-  h_source.discharge
+/-- OSFT equation data in the form `Q Ψ + μ_2(Ψ,Ψ)`. -/
+structure WittenCubicOsftData (State : Type u) [AddGroup State] where
+  brstComponent : State → State
+  starProduct : OpenStringStarProduct State
 
-/-- Tachyon-vacuum solution data in the `KBc` formulation. -/
-structure TachyonVacuumKbcData where
-  explicitKbcTachyonVacuumSolution : SourceClaim
-  solutionSatisfiesCubicEquation : SourceClaim
-  homotopyOperatorShowsTrivialCohomology : SourceClaim
-  noPhysicalOpenExcitationsAroundVacuum : SourceClaim
-  vacuumActionCancelsBraneTensionExactly : SourceClaim
-/-- Section 15.2.2 package:
-analytic `KBc` tachyon-vacuum solution with trivial open-string cohomology and
-exact brane-tension cancellation. -/
-def TachyonVacuumKbcPackage (data : TachyonVacuumKbcData) : Prop :=
-  data.explicitKbcTachyonVacuumSolution /\
-  data.solutionSatisfiesCubicEquation /\
-  data.homotopyOperatorShowsTrivialCohomology /\
-  data.noPhysicalOpenExcitationsAroundVacuum /\
-  data.vacuumActionCancelsBraneTensionExactly
+/-- Cubic OSFT equation residual. -/
+def wittenCubicOsftResidual
+    {State : Type u} [AddGroup State]
+    (data : WittenCubicOsftData State) (ψ : State) : State :=
+  data.brstComponent ψ + data.starProduct ψ ψ
 
-/-- Source-claim discharge definition for Section 15.2.2 tachyon-vacuum `KBc` package. -/
-def tachyon_vacuum_kbc_package_via_source_claim
-    (data : TachyonVacuumKbcData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringOsftTachyonVacuumExactSolution
-      (TachyonVacuumKbcPackage data)) :
-    TachyonVacuumKbcPackage data :=
-  h_source.discharge
+/-- Predicate that a field solves the finite cubic OSFT equation. -/
+def IsWittenCubicOsftSolution
+    {State : Type u} [AddGroup State]
+    (data : WittenCubicOsftData State) (ψ : State) : Prop :=
+  wittenCubicOsftResidual data ψ = 0
 
-/-- Exactly-marginal-deformation solution data in bosonic OSFT. -/
-structure OsftMarginalDeformationData where
-  perturbativeStringFieldExpansionInLambda : SourceClaim
-  kiermaierOkawaLeftRightSolutionsConstructed : SourceClaim
-  realityConditionRecoveredByGaugeTransformAndUSquareRoot : SourceClaim
-  regularizedNonintegrableOpePrescription : SourceClaim
-  boundaryStateInterpolationCaptured : SourceClaim
-/-- Section 15.3.1 package:
-Kiermaier-Okawa exactly-marginal-deformation solutions, including regularized
-OPE treatment and real-solution reconstruction. -/
-def OsftMarginalDeformationPackage
-    (data : OsftMarginalDeformationData) : Prop :=
-  data.perturbativeStringFieldExpansionInLambda /\
-  data.kiermaierOkawaLeftRightSolutionsConstructed /\
-  data.realityConditionRecoveredByGaugeTransformAndUSquareRoot /\
-  data.regularizedNonintegrableOpePrescription /\
-  data.boundaryStateInterpolationCaptured
+/-- A displayed cancellation between the star-square term and the BRST term
+derives the cubic OSFT equation of motion. -/
+theorem wittenCubicOsft_solution_of_star_cancels_brst
+    {State : Type u} [AddGroup State]
+    (data : WittenCubicOsftData State) (ψ : State)
+    (h_cancel : data.starProduct ψ ψ = -data.brstComponent ψ) :
+    IsWittenCubicOsftSolution data ψ := by
+  simp [IsWittenCubicOsftSolution, wittenCubicOsftResidual, h_cancel]
 
-/-- Source-claim discharge definition for Section 15.3.1 marginal-deformation OSFT package. -/
-def osft_marginal_deformation_package_via_source_claim
-    (data : OsftMarginalDeformationData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringOsftMarginalDeformationKiermaierOkawa
-      (OsftMarginalDeformationPackage data)) :
-    OsftMarginalDeformationPackage data :=
-  h_source.discharge
+/-- Cubic gauge-variation residual `QΛ + Ψ * Λ - Λ * Ψ`. -/
+def wittenCubicGaugeVariation
+    {State : Type u} [AddGroup State]
+    (data : WittenCubicOsftData State) (ψ Λ : State) : State :=
+  data.brstComponent Λ + data.starProduct ψ Λ - data.starProduct Λ ψ
 
-/-- Rolling-tachyon OSFT data from covariant phase space. -/
-structure OsftRollingTachyonPhaseSpaceData where
-  rollingTachyonRepresentedAsTimeDependentOsftSolution : SourceClaim
-  covariantPresymplecticConstructionAppliedToOsft : SourceClaim
-  midpointProjectorRegularizationOfSymplecticOperator : SourceClaim
-  firstOrderSymplecticFormDeterminesEnergyVariation : SourceClaim
-  energyMatchesWorldsheetAndEllwoodInvariantExtraction : SourceClaim
-/-- Section 15.3.2 package:
-rolling-tachyon dynamics from OSFT covariant phase space and Ellwood-invariant
-energy extraction. -/
-def OsftRollingTachyonPhaseSpacePackage
-    (data : OsftRollingTachyonPhaseSpaceData) : Prop :=
-  data.rollingTachyonRepresentedAsTimeDependentOsftSolution /\
-  data.covariantPresymplecticConstructionAppliedToOsft /\
-  data.midpointProjectorRegularizationOfSymplecticOperator /\
-  data.firstOrderSymplecticFormDeterminesEnergyVariation /\
-  data.energyMatchesWorldsheetAndEllwoodInvariantExtraction
+/-- A BRST-closed parameter commuting with the background has zero cubic gauge
+variation in the finite model. -/
+theorem wittenCubicGaugeVariation_zero_of_closed_commuting
+    {State : Type u} [AddGroup State]
+    (data : WittenCubicOsftData State) (ψ Λ : State)
+    (h_closed : data.brstComponent Λ = 0)
+    (h_comm : data.starProduct ψ Λ = data.starProduct Λ ψ) :
+    wittenCubicGaugeVariation data ψ Λ = 0 := by
+  simp [wittenCubicGaugeVariation, h_closed, h_comm]
 
-/-- Source-claim discharge definition for Section 15.3.2 rolling-tachyon phase-space OSFT package. -/
-def osft_rolling_tachyon_phase_space_package_via_source_claim
-    (data : OsftRollingTachyonPhaseSpaceData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringOsftRollingTachyonCovariantPhaseSpace
-      (OsftRollingTachyonPhaseSpacePackage data)) :
-    OsftRollingTachyonPhaseSpacePackage data :=
-  h_source.discharge
+/-- Level-zero tachyon potential in the finite cubic truncation
+`V(t) = -t^2/2 + t^3/3`. -/
+noncomputable def levelZeroTachyonPotential (t : ℝ) : ℝ :=
+  -(1 / 2) * t ^ 2 + (1 / 3) * t ^ 3
 
-/-- Erler-Maccaferri intertwining-solution data. -/
-structure ErlerMaccaferriIntertwiningData where
-  backgroundIndependenceImplementedViaIntertwiningFields : SourceClaim
-  solutionBuiltFromTwoTachyonVacuaAndIntertwiners : SourceClaim
-  homotopyOperatorsUsedToEstablishSigmaBarSigmaIdentity : SourceClaim
-  flagStateConstructionOfIntertwiners : SourceClaim
-  multiBraneConfigurationsConstructedFromSingleBraneOsft : SourceClaim
-/-- Section 15.3.3 package:
-Erler-Maccaferri solutions interpolating between BCFT backgrounds via
-intertwining/flag-state constructions. -/
-def ErlerMaccaferriIntertwiningPackage
-    (data : ErlerMaccaferriIntertwiningData) : Prop :=
-  data.backgroundIndependenceImplementedViaIntertwiningFields /\
-  data.solutionBuiltFromTwoTachyonVacuaAndIntertwiners /\
-  data.homotopyOperatorsUsedToEstablishSigmaBarSigmaIdentity /\
-  data.flagStateConstructionOfIntertwiners /\
-  data.multiBraneConfigurationsConstructedFromSingleBraneOsft
+/-- Algebraic equation residual for the level-zero cubic potential. -/
+def levelZeroTachyonEquationResidual (t : ℝ) : ℝ :=
+  t ^ 2 - t
 
-/-- Source-claim discharge definition for Section 15.3.3 Erler-Maccaferri package. -/
-def erler_maccaferri_intertwining_package_via_source_claim
-    (data : ErlerMaccaferriIntertwiningData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringOsftErlerMaccaferriIntertwiningSolution
-      (ErlerMaccaferriIntertwiningPackage data)) :
-    ErlerMaccaferriIntertwiningPackage data :=
-  h_source.discharge
+/-- The level-zero tachyon equation residual factors into the two algebraic
+branches `t = 0` and `t = 1`. -/
+theorem levelZeroTachyonEquationResidual_factor (t : ℝ) :
+    levelZeroTachyonEquationResidual t = t * (t - 1) := by
+  unfold levelZeroTachyonEquationResidual
+  ring
 
-/-- Quantum open+closed bosonic SFT BV data. -/
+/-- Wedge-state widths compose by adding strip widths. -/
+def wedgeWidthProduct (α β : ℝ) : ℝ :=
+  α + β
+
+/-- Wedge-state width composition is associative. -/
+theorem wedgeWidthProduct_assoc (α β γ : ℝ) :
+    wedgeWidthProduct (wedgeWidthProduct α β) γ =
+      wedgeWidthProduct α (wedgeWidthProduct β γ) := by
+  simp [wedgeWidthProduct]
+  ring
+
+/-- The zero-width identity leaves a wedge width unchanged on both sides. -/
+theorem wedgeWidthProduct_zero_identity (α : ℝ) :
+    wedgeWidthProduct 0 α = α ∧ wedgeWidthProduct α 0 = α := by
+  constructor <;> simp [wedgeWidthProduct]
+
+/-- Homotopy data for a deformed BRST operator around the analytic tachyon
+vacuum. -/
+structure KbcHomotopyData (State : Type u) [AddCommGroup State] where
+  qOperator : State → State
+  homotopy : State → State
+  homotopy_zero : homotopy 0 = 0
+  homotopy_identity :
+    ∀ ψ : State, qOperator (homotopy ψ) + homotopy (qOperator ψ) = ψ
+
+/-- Closedness under a deformed BRST operator. -/
+def IsQClosed {State : Type u} [Zero State]
+    (qOperator : State → State) (ψ : State) : Prop :=
+  qOperator ψ = 0
+
+/-- Exactness under a deformed BRST operator. -/
+def IsQExact {State : Type u} (qOperator : State → State) (ψ : State) : Prop :=
+  ∃ χ : State, qOperator χ = ψ
+
+/-- A homotopy identity proves that every closed state is exact, the finite
+algebraic shadow of trivial tachyon-vacuum cohomology. -/
+theorem kbcHomotopy_closed_is_exact
+    {State : Type u} [AddCommGroup State]
+    (data : KbcHomotopyData State) {ψ : State}
+    (h_closed : IsQClosed data.qOperator ψ) :
+    IsQExact data.qOperator ψ := by
+  refine ⟨data.homotopy ψ, ?_⟩
+  have h_identity := data.homotopy_identity ψ
+  rw [IsQClosed] at h_closed
+  rw [h_closed, data.homotopy_zero] at h_identity
+  simpa using h_identity
+
+/-- Second-order marginal-deformation residual in the finite perturbative
+model: the counterterm must cancel the quadratic OPE obstruction. -/
+structure MarginalDeformationSecondOrderData where
+  firstOrderCoefficient : ComplexAmplitude
+  secondOrderCounterterm : ComplexAmplitude
+  opeObstructionCoefficient : ComplexAmplitude
+
+def marginalDeformationSecondOrderResidual
+    (data : MarginalDeformationSecondOrderData) : ComplexAmplitude :=
+  data.secondOrderCounterterm +
+    data.opeObstructionCoefficient * data.firstOrderCoefficient ^ 2
+
+theorem marginalDeformationResidual_zero_of_counterterm
+    (data : MarginalDeformationSecondOrderData)
+    (h_counterterm :
+      data.secondOrderCounterterm =
+        -data.opeObstructionCoefficient * data.firstOrderCoefficient ^ 2) :
+    marginalDeformationSecondOrderResidual data = 0 := by
+  rw [marginalDeformationSecondOrderResidual, h_counterterm]
+  ring
+
+/-- Rolling-tachyon covariant phase-space energy comparison. -/
+structure RollingTachyonPhaseSpaceData where
+  symplecticEnergyFlux : ComplexAmplitude
+  ellwoodEnergyVariation : ComplexAmplitude
+
+def rollingTachyonEnergyMismatch
+    (data : RollingTachyonPhaseSpaceData) : ComplexAmplitude :=
+  data.symplecticEnergyFlux - data.ellwoodEnergyVariation
+
+/-- Matching covariant phase-space and Ellwood/worldsheet energy extractions
+sets the finite mismatch to zero. -/
+theorem rollingTachyonEnergyMismatch_zero_of_match
+    (data : RollingTachyonPhaseSpaceData)
+    (h_match : data.symplecticEnergyFlux = data.ellwoodEnergyVariation) :
+    rollingTachyonEnergyMismatch data = 0 := by
+  simp [rollingTachyonEnergyMismatch, h_match]
+
+/-- Erler-Maccaferri intertwining maps between two BCFT backgrounds. -/
+structure ErlerMaccaferriIntertwiningData (State : Type u) where
+  sigma : State → State
+  sigmaBar : State → State
+
+def erlerMaccaferriProjection
+    {State : Type u} (data : ErlerMaccaferriIntertwiningData State)
+    (ψ : State) : State :=
+  data.sigma (data.sigmaBar ψ)
+
+/-- If `sigmaBar ∘ sigma = id`, then the induced projection
+`sigma ∘ sigmaBar` is idempotent. -/
+theorem erlerMaccaferriProjection_idempotent
+    {State : Type u} (data : ErlerMaccaferriIntertwiningData State)
+    (h_leftInverse : ∀ ψ : State, data.sigmaBar (data.sigma ψ) = ψ)
+    (ψ : State) :
+    erlerMaccaferriProjection data (erlerMaccaferriProjection data ψ) =
+      erlerMaccaferriProjection data ψ := by
+  simp [erlerMaccaferriProjection, h_leftInverse]
+
+/-- Quantum open+closed bosonic BV residual from classical, quantum, and disc
+one-point pieces. -/
 structure QuantumOpenClosedBosonicBvData where
-  fieldSpaceIncludesClosedAndOpenStringSectors : SourceClaim
-  quantumBvActionWithGenusBoundaryVertices : SourceClaim
-  exceptionalDiscOnePointVertexTreatmentIncluded : SourceClaim
-  geometricMasterEquationForOpenClosedVertices : SourceClaim
-  hyperbolicVertexConstructionConditionsApplied : SourceClaim
-  wittenCubicLimitRecoveredAtLargeOpenGeodesicLength : SourceClaim
-  actionFunctionalComplexValued : SourceClaim
-/-- Section 15.4 package:
-BV formulation of quantum open+closed bosonic SFT with geometric/hyperbolic
-vertex constructions and exceptional disc one-point treatment. -/
-def QuantumOpenClosedBosonicBvPackage
-    (data : QuantumOpenClosedBosonicBvData) : Prop :=
-  data.fieldSpaceIncludesClosedAndOpenStringSectors /\
-  data.quantumBvActionWithGenusBoundaryVertices /\
-  data.exceptionalDiscOnePointVertexTreatmentIncluded /\
-  data.geometricMasterEquationForOpenClosedVertices /\
-  data.hyperbolicVertexConstructionConditionsApplied /\
-  data.wittenCubicLimitRecoveredAtLargeOpenGeodesicLength /\
-  data.actionFunctionalComplexValued
+  classicalResidual : ComplexAmplitude
+  quantumCorrection : ComplexAmplitude
+  exceptionalDiscOnePoint : ComplexAmplitude
 
-/-- Source-claim discharge definition for Section 15.4 quantum open+closed bosonic BV package. -/
-def quantum_open_closed_bosonic_bv_package_via_source_claim
+def quantumOpenClosedBosonicBvResidual
+    (data : QuantumOpenClosedBosonicBvData) : ComplexAmplitude :=
+  data.classicalResidual + data.quantumCorrection + data.exceptionalDiscOnePoint
+
+theorem quantumOpenClosedBosonicBvResidual_zero_of_disc_cancels
     (data : QuantumOpenClosedBosonicBvData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringOsftQuantumOpenClosedBvVertices
-      (QuantumOpenClosedBosonicBvPackage data)) :
-    QuantumOpenClosedBosonicBvPackage data :=
-  h_source.discharge
+    (h_disc :
+      data.exceptionalDiscOnePoint =
+        -(data.classicalResidual + data.quantumCorrection)) :
+    quantumOpenClosedBosonicBvResidual data = 0 := by
+  rw [quantumOpenClosedBosonicBvResidual, h_disc]
+  ring
 
-/-- Open+closed superstring field-theory BV data with auxiliary Ramond sectors. -/
+/-- Open+closed super-SFT linearized sourced equation residual. -/
 structure OpenClosedSuperSftBvData where
-  openSuperstringFieldSpaceIncludesNsAndRamondPictures : SourceClaim
-  auxiliaryRamondPictureFieldSpaceIntroduced : SourceClaim
-  bVSymplecticPairingAcrossPhysicalAndAuxiliaryFields : SourceClaim
-  fullOpenClosedSuperBvActionWithDiscOnePointAuxiliaryTerm : SourceClaim
-  superstringVerticesUsePcoFiberChainsAndGeometricMasterRelations : SourceClaim
-  linearizedClosedEquationIncludesBoundaryStateSource : SourceClaim
-  siegelGaugeSolutionExistsWhenNoMasslessTadpoleObstruction : SourceClaim
-/-- Section 15.5 package:
-BV open+closed superstring field theory with auxiliary Ramond sectors, PCO
-geometry, and sourced closed-string equations around D-branes. -/
-def OpenClosedSuperSftBvPackage (data : OpenClosedSuperSftBvData) : Prop :=
-  data.openSuperstringFieldSpaceIncludesNsAndRamondPictures /\
-  data.auxiliaryRamondPictureFieldSpaceIntroduced /\
-  data.bVSymplecticPairingAcrossPhysicalAndAuxiliaryFields /\
-  data.fullOpenClosedSuperBvActionWithDiscOnePointAuxiliaryTerm /\
-  data.superstringVerticesUsePcoFiberChainsAndGeometricMasterRelations /\
-  data.linearizedClosedEquationIncludesBoundaryStateSource /\
-  data.siegelGaugeSolutionExistsWhenNoMasslessTadpoleObstruction
+  linearizedClosedBrst : ComplexAmplitude
+  boundaryStateSource : ComplexAmplitude
+  auxiliaryRamondContribution : ComplexAmplitude
 
-/-- Source-claim discharge definition for Section 15.5 open+closed super-SFT BV package. -/
-def open_closed_super_sft_bv_package_via_source_claim
+def openClosedSuperSftLinearResidual
+    (data : OpenClosedSuperSftBvData) : ComplexAmplitude :=
+  data.linearizedClosedBrst + data.boundaryStateSource +
+    data.auxiliaryRamondContribution
+
+theorem openClosedSuperSftLinearResidual_zero_of_auxiliary_cancels
     (data : OpenClosedSuperSftBvData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringOsftOpenClosedSuperBvActionAndTadpoles
-      (OpenClosedSuperSftBvPackage data)) :
-    OpenClosedSuperSftBvPackage data :=
-  h_source.discharge
+    (h_auxiliary :
+      data.auxiliaryRamondContribution =
+        -(data.linearizedClosedBrst + data.boundaryStateSource)) :
+    openClosedSuperSftLinearResidual data = 0 := by
+  rw [openClosedSuperSftLinearResidual, h_auxiliary]
+  ring
 
 end PhysicsLogic.StringTheory

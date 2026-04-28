@@ -804,17 +804,6 @@ def stringDbraneDynamicsTypeIID3SpecialLagrangianBps : String := "string.dbrane_
 def stringDbraneDynamicsTypeIIWorldvolumeFluxBion : String := "string.dbrane_dynamics_type_ii.worldvolume_flux_bion"
 def stringDbraneDynamicsTypeIINonAbelianStackedEffectiveTheory : String := "string.dbrane_dynamics_type_ii.non_abelian_stacked_effective_theory"
 def stringDbraneDynamicsTypeIID0ScatteringBfssMatrixQM : String := "string.dbrane_dynamics_type_ii.d0_scattering_bfss_matrix_qm"
-def stringOsftClassicalBvAInfinityStructure : String := "string.osft.classical_bv_a_infinity_structure"
-def stringOsftEquationGaugeAInfinityRelations : String := "string.osft.equation_gauge_a_infinity_relations"
-def stringOsftWittenCubicStarAlgebra : String := "string.osft.witten_cubic_star_algebra"
-def stringOsftTachyonCondensationLevelTruncation : String := "string.osft.tachyon_condensation_level_truncation"
-def stringOsftKbcAlgebraWedgeStates : String := "string.osft.kbc_algebra_wedge_states"
-def stringOsftTachyonVacuumExactSolution : String := "string.osft.tachyon_vacuum_exact_solution"
-def stringOsftMarginalDeformationKiermaierOkawa : String := "string.osft.marginal_deformation_kiermaier_okawa"
-def stringOsftRollingTachyonCovariantPhaseSpace : String := "string.osft.rolling_tachyon_covariant_phase_space"
-def stringOsftErlerMaccaferriIntertwiningSolution : String := "string.osft.erler_maccaferri_intertwining_solution"
-def stringOsftQuantumOpenClosedBvVertices : String := "string.osft.quantum_open_closed_bv_vertices"
-def stringOsftOpenClosedSuperBvActionAndTadpoles : String := "string.osft.open_closed_super_bv_action_and_tadpoles"
 def stringDinstantonTransseriesAndModuliIntegral : String :=
   "string.dinstanton.transseries_and_moduli_integral"
 def stringDinstantonCOneZzContributionAndNormalization : String :=
@@ -1996,28 +1985,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "The type-II stacked-D-brane non-Abelian effective-theory package (maximally supersymmetric Yang-Mills content, commutator potential, and brane-separation vacuum interpretation) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringDbraneDynamicsTypeIID0ScatteringBfssMatrixQM,
       "The type-II D0 scattering/BFSS package (moving-brane cylinder amplitude, `v^4/r^7` long-distance behavior, matrix-QM supercharge algebra, and threshold-bound-state statement) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringOsftClassicalBvAInfinityStructure,
-      "The classical bosonic OSFT BV package (field/antifield split, cyclic vertices from boundary moduli, and geometric master-equation consistency) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringOsftEquationGaugeAInfinityRelations,
-      "The bosonic OSFT equation/gauge package (`Q_B` plus open-string brackets forming `A_infinity`, with `Q_Psi` gauge generator and nilpotency/equation equivalence) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringOsftWittenCubicStarAlgebra,
-      "Witten's cubic OSFT package (quadratic-differential strip decomposition, associative star product, cubic action, and corresponding gauge transformations) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringOsftTachyonCondensationLevelTruncation,
-      "The OSFT level-truncation tachyon-condensation package (nontrivial tachyon potential extrema with improved higher-level tension cancellation approaching full brane-tension removal) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringOsftKbcAlgebraWedgeStates,
-      "The wedge-state/`KBc` algebra package (wedge semigroup, sliver-frame representation, and `K,B,c` BRST/anticommutation relations) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringOsftTachyonVacuumExactSolution,
-      "The analytic `KBc` tachyon-vacuum package (exact OSFT solution, trivial `Q_Psi` cohomology, and exact D-brane tension cancellation) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringOsftMarginalDeformationKiermaierOkawa,
-      "The Kiermaier-Okawa marginal-deformation OSFT package (left/right complex solutions, regularized OPE prescription, and real-solution reconstruction by gauge dressing) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringOsftRollingTachyonCovariantPhaseSpace,
-      "The rolling-tachyon OSFT package (covariant phase-space symplectic form with midpoint projection regularization and energy extraction consistent with Ellwood/worldsheet data) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringOsftErlerMaccaferriIntertwiningSolution,
-      "The Erler-Maccaferri OSFT package (intertwining fields, homotopy/flag-state construction, and background-independent multi-brane solutions) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringOsftQuantumOpenClosedBvVertices,
-      "The quantum open+closed bosonic SFT BV package (genus/boundary vertices, exceptional disc one-point treatment, and hyperbolic/geometric vertex consistency including Witten-cubic limit) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringOsftOpenClosedSuperBvActionAndTadpoles,
-      "The open+closed super-SFT BV package (NS/R plus auxiliary picture field spaces, PCO-chain vertices, and linearized closed-string source/tadpole structure around D-branes) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringDinstantonTransseriesAndModuliIntegral,
       "The D-instanton transseries/moduli package (perturbative plus D-instanton sectors, disconnected-worldsheet exponentiation, and non-perturbative treatment of boundary divergences) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringDinstantonCOneZzContributionAndNormalization,
