@@ -2193,12 +2193,21 @@ example (consts : GRConstants) :
 
 example {metric : SpaceTime.SpacetimeMetric}
     (consts : GRConstants)
+    (curv : SpaceTime.CurvatureTheory metric)
+    (hVac : VacuumEFE consts curv) :
+    satisfiesEFE consts curv zeroStressEnergyTensor :=
+  vacuumEFE_satisfiesEFE_zeroStress consts curv hVac
+
+example {metric : SpaceTime.SpacetimeMetric}
+    (consts : GRConstants)
     (conn : SpaceTime.ConnectionTheory metric)
     (curv : SpaceTime.CurvatureTheory metric)
     (T : TensorField 4 4)
-    (data : DifferentiatedEFEConservationData consts conn curv T) :
+    (hdiv : ∀ x nu,
+      curv.covariantDivergenceEinstein x nu =
+        einsteinStressCoupling consts * stressEnergyDivergence conn T x nu) :
     StressEnergyConserved conn T :=
-  stress_energy_conservation_from_efe consts conn curv T data
+  stress_energy_conservation_from_efe consts conn curv T hdiv
 
 example (h : TensorField 4 4)
     (h_symm : ∀ x μ ν, h x μ ν = h x ν μ)

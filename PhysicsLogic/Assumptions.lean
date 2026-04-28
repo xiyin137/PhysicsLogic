@@ -1146,7 +1146,7 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
       priority := ProofPriority.high
       replacementTarget := some `PhysicsLogic.GeneralRelativity.stress_energy_conservation_from_efe
       rationale :=
-        "The contracted Bianchi identity and the resulting conservation law are differential-geometric mathematics; they should be imported or proved from the curvature/connection layer, not treated as a physics postulate." }
+        "The contracted Bianchi identity and the differentiated Einstein equation imply stress-energy conservation after dividing by the nonzero Einstein coupling; the differentiated relation remains an explicit tensor-calculus frontier, not a physics assumption token." }
   else if entry.id = AssumptionId.perfectFluidEnergyConditions then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
@@ -1438,7 +1438,7 @@ def mathematicalSupportAssumptions (registry : List AssumptionEntry) : List Assu
 /-- Central registry for tracked physical assumptions used in non-Papers modules. -/
 def assumptionRegistry : List AssumptionEntry :=
   [ ⟨AssumptionId.bianchiImpliesConservation,
-      "Historical support id: stress-energy conservation is now derived from contracted Bianchi plus differentiated EFE data in stress_energy_conservation_from_efe."⟩
+      "Historical support id: stress-energy conservation is now derived from contracted Bianchi plus an explicit differentiated-EFE relation in stress_energy_conservation_from_efe."⟩
   , ⟨AssumptionId.perfectFluidEnergyConditions,
       "Historical support id: perfect-fluid WEC/NEC now has concrete Minkowski rest-frame stress-tensor contraction theorems; the fully covariant frame inequality remains explicit mathematical debt."⟩
   , ⟨AssumptionId.holevoBound,

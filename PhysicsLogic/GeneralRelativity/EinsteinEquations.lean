@@ -1,12 +1,11 @@
 import PhysicsLogic.SpaceTime.Curvature
 import PhysicsLogic.ClassicalFieldTheory.EnergyMomentum
-import PhysicsLogic.QFT.PathIntegral.ActionAndMeasure
 import PhysicsLogic.Units
 import Mathlib.Tactic
 
 namespace PhysicsLogic.GeneralRelativity
 
-open SpaceTime ClassicalFieldTheory QFT.PathIntegral
+open SpaceTime ClassicalFieldTheory
 
 /-- Structure for fundamental constants of general relativity -/
 structure GRConstants where
@@ -57,30 +56,19 @@ def VacuumEFE (consts : GRConstants) (curv : CurvatureTheory metric) : Prop :=
   ∀ (x : SpaceTimePoint) (μ ν : Fin 4),
     einsteinTensor curv x μ ν + consts.Λ * metric.g x μ ν = 0
 
-/-- Structure for Einstein field equation theory -/
-structure EFETheory (consts : GRConstants) (metric : SpacetimeMetric) where
-  /-- Stress-energy tensor selected by the matter action and variational setup. -/
-  stressEnergy : TensorField 4 4
-  /-- Connection theory for this metric -/
-  connection : ConnectionTheory metric
-  /-- Curvature theory for this metric -/
-  curvature : CurvatureTheory metric
-  /-- Einstein-Hilbert action functional:
-      `S_EH[g] = (c⁴/16πG) ∫ (R[g] - 2Λ) √(-g) d⁴x`. -/
-  einsteinHilbertActionFunctional : ActionFunctional SpacetimeMetric
-  /-- Matter action functional `S_matter[g, T]` in this abstraction layer. -/
-  matterActionFunctional : ActionFunctional (TensorField 4 4 × SpacetimeMetric)
-  /-- EFE from variational principle for the stress tensor associated with the
-      chosen matter action. This must not quantify over arbitrary `T`; the
-      curvature and metric determine only the stress tensor selected by the
-      variational problem. -/
-  efe_from_variational_principle : satisfiesEFE consts curvature stressEnergy
+/-- The zero stress-energy tensor used in vacuum Einstein equations. -/
+def zeroStressEnergyTensor : TensorField 4 4 :=
+  fun _ _ _ => 0
 
-/-- Total action: S = S_EH + S_matter -/
-noncomputable def totalAction
-    (efe : EFETheory consts metric) : ActionScale :=
-  efe.einsteinHilbertActionFunctional.eval metric +
-    efe.matterActionFunctional.eval (efe.stressEnergy, metric)
+/-- A vacuum solution is an Einstein-equation solution with zero stress-energy
+tensor. -/
+theorem vacuumEFE_satisfiesEFE_zeroStress
+    (consts : GRConstants) (curv : CurvatureTheory metric)
+    (hVac : VacuumEFE consts curv) :
+    satisfiesEFE consts curv zeroStressEnergyTensor := by
+  intro x μ ν
+  rw [hVac x μ ν]
+  simp [zeroStressEnergyTensor]
 
 /-- Coordinate expression for the covariant divergence of a stress-energy
 tensor with respect to the supplied connection. -/
@@ -94,37 +82,25 @@ def StressEnergyConserved
     (conn : ConnectionTheory metric) (T : TensorField 4 4) : Prop :=
   ∀ x nu, stressEnergyDivergence conn T x nu = 0
 
-/-- Differentiated Einstein-equation data needed to convert the contracted
-Bianchi identity into stress-energy conservation.
-
-The field `divergence_relation` is the differentiated EFE after metric
-compatibility has removed the cosmological term.  Keeping it explicit is honest:
-the current curvature layer stores the contracted Bianchi identity but does not
-yet derive the differentiated EFE from tensor-calculus linearity. -/
-structure DifferentiatedEFEConservationData
-    (consts : GRConstants) (conn : ConnectionTheory metric)
-    (curv : CurvatureTheory metric) (T : TensorField 4 4) where
-  efe : satisfiesEFE consts curv T
-  divergence_relation : ∀ x nu,
-    curv.covariantDivergenceEinstein x nu =
-      einsteinStressCoupling consts * stressEnergyDivergence conn T x nu
-
-/-- Contracted Bianchi identity plus the differentiated EFE imply
+/-- Contracted Bianchi identity plus the differentiated Einstein equation imply
 stress-energy conservation:
     `∇_μ G^μν = 0` and `∇_μ G^μν = (8πG/c⁴)∇_μT^μν`
     imply `∇_μT^μν = 0`, because `8πG/c⁴` is nonzero.
 
-    This is a THEOREM (follows from contracted Bianchi identity), not an axiom itself.
+The differentiated relation is still an explicit hypothesis because the current
+tensor-calculus layer does not yet derive it from differentiating `satisfiesEFE`.
 -/
 theorem stress_energy_conservation_from_efe (consts : GRConstants)
     (conn : ConnectionTheory metric)
     (curv : CurvatureTheory metric)
     (T : TensorField 4 4)
-    (data : DifferentiatedEFEConservationData consts conn curv T) :
+    (hdiv : ∀ x nu,
+      curv.covariantDivergenceEinstein x nu =
+        einsteinStressCoupling consts * stressEnergyDivergence conn T x nu) :
     StressEnergyConserved conn T := by
   intro x nu
   have hBianchi := curv.contracted_bianchi x nu
-  have hRelation := data.divergence_relation x nu
+  have hRelation := hdiv x nu
   rw [hBianchi] at hRelation
   exact (mul_eq_zero.mp hRelation.symm).resolve_left
     (einsteinStressCoupling_ne_zero consts)

@@ -775,7 +775,13 @@ check_has_matches "GR cosmology derives redshift scale-factor ratio" \
 check_has_matches "GR cosmology derives CMB temperature scaling value" \
   'theorem\s+cmbTemperatureFromScaleFactor_value\b' \
   PhysicsLogic/GeneralRelativity/Cosmology.lean
-check_has_matches "GR derives stress conservation from differentiated EFE data" \
+check_no_matches "GR Einstein equations have no field-bundle theory records" \
+  'structure\s+(EFETheory|DifferentiatedEFEConservationData)\b|def\s+totalAction\b' \
+  PhysicsLogic/GeneralRelativity/EinsteinEquations.lean
+check_has_matches "GR derives vacuum EFE as zero-stress EFE" \
+  'theorem\s+vacuumEFE_satisfiesEFE_zeroStress\b' \
+  PhysicsLogic/GeneralRelativity/EinsteinEquations.lean
+check_has_matches "GR derives stress conservation from differentiated EFE relation" \
   'theorem\s+stress_energy_conservation_from_efe\b' \
   PhysicsLogic/GeneralRelativity/EinsteinEquations.lean
 check_no_matches "GR Bianchi conservation has no support-token wrapper" \

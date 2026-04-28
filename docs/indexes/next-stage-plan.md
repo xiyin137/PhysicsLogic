@@ -77,6 +77,7 @@ rather than more metadata.
 | 29 | GR gravitational-wave theorem-record cleanup | Partial | `GWTheory`, `GWSources`, and `GWDetection` records removed; chirp-mass positivity and plus/cross detector-response contractions now derive concrete amplitudes; continue toward TT plane-wave and quadrupole-power derivations |
 | 30 | GR cosmology theorem-record cleanup | Partial | Cosmological parameter, solution, maximal-symmetry, and observation records removed; de Sitter positivity/Hubble, redshift-ratio, and CMB-scaling value theorems landed; continue toward concrete matter/radiation FLRW solutions |
 | 31 | GR energy-condition cleanup | Partial | `PerfectFluidEnergyConditionData` and its combined wrapper removed; generic stress-contraction/NEC/WEC predicates remain, and a concrete Minkowski rest-frame perfect fluid now derives its stress contraction, WEC, and NEC from `ρ ≥ 0`, `ρ+p ≥ 0`, and timelike/null metric equations |
+| 32 | GR Einstein-equation cleanup | Partial | `EFETheory`, `DifferentiatedEFEConservationData`, and unused total-action wrapper removed; vacuum EFE now derives zero-stress EFE, and stress conservation consumes the explicit differentiated-EFE relation directly |
 
 ## Stage 0: Coordination And Gates
 
@@ -103,9 +104,10 @@ Deliverables:
   RN/Kerr have no uninstantiated censorship/compactification/singularity theorem
   records, gravitational-wave source/detection records are replaced by concrete
   chirp/detector theorems, cosmology solution/observation records are replaced
-  by de Sitter/redshift/CMB formula theorems, perfect-fluid energy-condition
-  bundles are replaced by concrete Minkowski rest-frame stress-contraction
-  theorems, Goldstone mode conclusions are
+  by de Sitter/redshift/CMB formula theorems, EFE field-bundle records are
+  replaced by zero-stress and differentiated-relation theorems, perfect-fluid
+  energy-condition bundles are replaced by concrete Minkowski rest-frame
+  stress-contraction theorems, Goldstone mode conclusions are
   imported conclusions, and definition-compatibility boundaries exercise
   Grassmann-even actions.
 - `docs/indexes/mission-readiness-audit.md` exists and records the

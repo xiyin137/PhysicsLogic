@@ -257,6 +257,12 @@ These recent improvements should not be undone:
   predicates and derives de Sitter scale-factor positivity, constant de Sitter
   Hubble rate, the redshift scale-factor ratio, and CMB temperature-scaling
   value from explicit formulas.
+- `GeneralRelativity.EinsteinEquations` no longer packages the Einstein field
+  equations in `EFETheory`, `DifferentiatedEFEConservationData`, or an unused
+  total-action wrapper.  It keeps the EFE/vacuum/conservation predicates,
+  proves that vacuum EFE is EFE with zero stress-energy, and derives
+  stress-energy conservation directly from contracted Bianchi plus the explicit
+  differentiated-EFE relation.
 - `GeneralRelativity.EnergyConditions` no longer packages perfect-fluid energy
   conditions in `PerfectFluidEnergyConditionData` or a combined theorem wrapper.
   It keeps the generic WEC/NEC predicates and stress-tensor contraction theorem,
