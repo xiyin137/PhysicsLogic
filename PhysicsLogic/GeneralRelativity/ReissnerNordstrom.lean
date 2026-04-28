@@ -1,5 +1,6 @@
 import PhysicsLogic.GeneralRelativity.Singularities
 import PhysicsLogic.ClassicalFieldTheory.Fields
+import Mathlib.Tactic
 
 namespace PhysicsLogic.GeneralRelativity
 
@@ -91,21 +92,42 @@ noncomputable def reissnerNordstromMetric
     SpacetimeMetric :=
   chart.metric
 
+/-- Mass-length parameter `GM/c²` in the Reissner-Nordstrom horizon
+quadratic. -/
+noncomputable def rnMassLengthValue (consts : GRConstants) (M : MassScale) : ℝ :=
+  (consts.G : ℝ) * M.value / (consts.c : ℝ)^2
+
+/-- Charge-length-squared parameter `GQ²/c⁴` in the Reissner-Nordstrom horizon
+quadratic. -/
+noncomputable def rnChargeLengthSq (consts : GRConstants) (Q : ChargeScale) : ℝ :=
+  (consts.G : ℝ) * Q.value^2 / (consts.c : ℝ)^4
+
+/-- Discriminant of the Reissner-Nordstrom radial horizon quadratic. -/
+noncomputable def rnHorizonDiscriminant
+    (consts : GRConstants) (M : MassScale) (Q : ChargeScale) : ℝ :=
+  (rnMassLengthValue consts M)^2 - rnChargeLengthSq consts Q
+
 /-- Inner (Cauchy) horizon -/
 noncomputable def rnInnerHorizon (consts : GRConstants) (M : MassScale) (Q : ChargeScale) :
     LengthScale :=
-  ((consts.G : ℝ) * M.value / (consts.c : ℝ)^2 -
-    Real.sqrt
-      (((consts.G : ℝ) * M.value / (consts.c : ℝ)^2)^2 -
-        (consts.G : ℝ) * Q.value^2 / (consts.c : ℝ)^4) : ℝ)
+  (rnMassLengthValue consts M -
+    Real.sqrt (rnHorizonDiscriminant consts M Q) : ℝ)
 
 /-- Outer (event) horizon -/
 noncomputable def rnOuterHorizon (consts : GRConstants) (M : MassScale) (Q : ChargeScale) :
     LengthScale :=
-  ((consts.G : ℝ) * M.value / (consts.c : ℝ)^2 +
-    Real.sqrt
-      (((consts.G : ℝ) * M.value / (consts.c : ℝ)^2)^2 -
-        (consts.G : ℝ) * Q.value^2 / (consts.c : ℝ)^4) : ℝ)
+  (rnMassLengthValue consts M +
+    Real.sqrt (rnHorizonDiscriminant consts M Q) : ℝ)
+
+/-- When the Reissner-Nordstrom horizon discriminant vanishes, the inner and
+outer horizon radii coincide. -/
+theorem rnHorizons_coincide_of_zero_discriminant
+    (consts : GRConstants) (M : MassScale) (Q : ChargeScale)
+    (hdisc : rnHorizonDiscriminant consts M Q = 0) :
+    (rnInnerHorizon consts M Q).value = (rnOuterHorizon consts M Q).value := by
+  dsimp [rnInnerHorizon, rnOuterHorizon]
+  rw [hdisc, Real.sqrt_zero]
+  ring
 
 /-- Structure for Reissner-Nordström black hole theory -/
 structure RNTheory (consts : GRConstants) (M : MassScale) (Q : ChargeScale) where
@@ -140,20 +162,5 @@ structure RNBlackHoleParams (consts : GRConstants) where
 def IsExtremalRN (consts : GRConstants) (params : RNBlackHoleParams consts) : Prop :=
   params.charge.value ^ (2 : ℕ) =
     (((consts.G : ℝ) * params.mass / (consts.c : ℝ)^2) ^ (2 : ℕ))
-
-/-- Structure for RN singularity and horizon analysis -/
-structure RNSingularityTheory (consts : GRConstants)
-    (M : MassScale) (Q : ChargeScale) (rn : RNTheory consts M Q) where
-  /-- Naked singularity if Q² > (GM/c²)² (violates weak cosmic censorship?) -/
-  naked_singularity_if_overcharged :
-    Q.value^2 > (((consts.G : ℝ) * M.value / (consts.c : ℝ)^2) ^ (2 : ℕ)) →
-    ∃ x, CurvatureSingularity rn.curvature x
-  /-- Cauchy horizon is unstable (mass inflation):
-      The curvature becomes unbounded near the inner horizon for
-      sub-extremal black holes. This is a consequence of blue-shift
-      instability: perturbations are infinitely amplified at the Cauchy horizon. -/
-  cauchy_horizon_instability :
-    Q.value^2 < (((consts.G : ℝ) * M.value / (consts.c : ℝ)^2) ^ (2 : ℕ)) →
-    ∃ x, CurvatureSingularity rn.curvature x
 
 end PhysicsLogic.GeneralRelativity

@@ -239,6 +239,11 @@ These recent improvements should not be undone:
   concrete inverse-radius curvature blow-up from an explicit radial witness;
   global censorship or compactification claims must return only with concrete
   spacetime instances.
+- `GeneralRelativity.Kerr` and `GeneralRelativity.ReissnerNordstrom` no longer
+  store energy-extraction or singularity analyses as theorem-record fields.
+  Their horizon radii are factored through explicit discriminants, with Lean
+  theorems deriving inner/outer horizon coincidence in the extremal
+  zero-discriminant case.
 - `ClassicalFieldTheory.Electromagnetic` now has a concrete affine U(1)
   Maxwell substrate: affine potentials, field strength `F=dA`, gauge
   transformation by a quadratic phase, derived gauge invariance, Bianchi, and

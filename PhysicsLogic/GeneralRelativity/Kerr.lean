@@ -1,4 +1,5 @@
 import PhysicsLogic.GeneralRelativity.Schwarzschild
+import Mathlib.Tactic
 
 namespace PhysicsLogic.GeneralRelativity
 
@@ -11,23 +12,42 @@ structure KerrBlackHoleParams (consts : GRConstants) where
   angularMomentum : LengthScale  -- Specific angular momentum a = J/M
   bound : |angularMomentum.value| ≤ (consts.G * mass / consts.c^2).value  -- Extremality bound
 
+/-- Mass-length parameter `GM/c²` in the Kerr horizon quadratic. -/
+noncomputable def kerrMassLengthValue (consts : GRConstants) (M : MassScale) : ℝ :=
+  (consts.G * M / consts.c^2).value
+
+/-- Discriminant of the Kerr radial horizon quadratic. -/
+noncomputable def kerrHorizonDiscriminant
+    (consts : GRConstants) (M : MassScale) (a : LengthScale) : ℝ :=
+  (kerrMassLengthValue consts M)^2 - a.value^2
+
 /-- Outer (event) horizon radius -/
-noncomputable def kerrOuterHorizon (consts : GRConstants) (M : MassScale) (a : LengthScale) :
-    LengthScale :=
-  let rG := (consts.G * M / consts.c^2).value
-  (rG + Real.sqrt (rG^2 - a.value^2) : ℝ)
+noncomputable def kerrOuterHorizon
+    (consts : GRConstants) (M : MassScale) (a : LengthScale) : LengthScale :=
+  (kerrMassLengthValue consts M +
+    Real.sqrt (kerrHorizonDiscriminant consts M a) : ℝ)
 
 /-- Inner (Cauchy) horizon radius -/
-noncomputable def kerrInnerHorizon (consts : GRConstants) (M : MassScale) (a : LengthScale) :
-    LengthScale :=
-  let rG := (consts.G * M / consts.c^2).value
-  (rG - Real.sqrt (rG^2 - a.value^2) : ℝ)
+noncomputable def kerrInnerHorizon
+    (consts : GRConstants) (M : MassScale) (a : LengthScale) : LengthScale :=
+  (kerrMassLengthValue consts M -
+    Real.sqrt (kerrHorizonDiscriminant consts M a) : ℝ)
+
+/-- When the Kerr horizon discriminant vanishes, the inner and outer horizon
+radii coincide. -/
+theorem kerrHorizons_coincide_of_zero_discriminant
+    (consts : GRConstants) (M : MassScale) (a : LengthScale)
+    (hdisc : kerrHorizonDiscriminant consts M a = 0) :
+    (kerrInnerHorizon consts M a).value = (kerrOuterHorizon consts M a).value := by
+  dsimp [kerrInnerHorizon, kerrOuterHorizon]
+  rw [hdisc, Real.sqrt_zero]
+  ring
 
 /-- Ergosphere outer boundary -/
 noncomputable def ergoregionBoundary (consts : GRConstants) (M : MassScale) (a : LengthScale)
     (θ : ℝ) : LengthScale :=
-  let rG := (consts.G * M / consts.c^2).value
-  (rG + Real.sqrt (rG^2 - a.value^2 * (Real.cos θ)^2) : ℝ)
+  (kerrMassLengthValue consts M +
+    Real.sqrt ((kerrMassLengthValue consts M)^2 - a.value^2 * (Real.cos θ)^2) : ℝ)
 
 /-- Structure for Kerr spacetime theory -/
 structure KerrTheory (consts : GRConstants) (M : MassScale) (a : LengthScale) where
@@ -63,28 +83,5 @@ def Ergosphere (consts : GRConstants) (kt : KerrTheory consts M a) : Set SpaceTi
 /-- Extremal Kerr: a = GM/c² (maximal rotation) -/
 def IsExtremalKerr (consts : GRConstants) (params : KerrBlackHoleParams consts) : Prop :=
   |params.angularMomentum.value| = (consts.G * params.mass / consts.c^2).value
-
-/-- Structure for Kerr black hole energy extraction -/
-structure KerrEnergyExtraction (consts : GRConstants) (kt : KerrTheory consts M a) where
-  /-- Penrose process: extract energy from rotating black hole
-      Maximum efficiency bounded by `1 - 1/sqrt(2)` for extremal Kerr -/
-  penroseProcessEfficiency : ℝ
-  /-- Efficiency bound -/
-  efficiency_bound : penroseProcessEfficiency ≤ 1 - (1 / Real.sqrt 2)
-  /-- Efficiency formula -/
-  efficiency_formula : penroseProcessEfficiency =
-    1 - Real.sqrt (1 - (a.value * consts.c.value^2 / (consts.G.value * M.value))^2)
-  /-- Superradiance amplification factor -/
-  superradianceAmplification : FrequencyScale → ScalingDimension  -- as function of frequency
-
-/-- Structure for Kerr singularity -/
-structure KerrSingularity (consts : GRConstants) (kt : KerrTheory consts M a) where
-  /-- Ring singularity location -/
-  ringLocation : Set SpaceTimePoint
-  /-- All points in ring are singular: curvature invariants diverge.
-      NOTE: In Lean, 1/0 = 0, so we use proper unboundedness definition. -/
-  ring_is_singular : ∀ x ∈ ringLocation,
-    ∀ C : ℝ, ∀ ε > 0, ∃ y : SpaceTimePoint, ‖y - x‖ < ε ∧
-      ∃ μ ν ρ σ, |kt.curvature.riemannTensor y μ ν ρ σ| > C
 
 end PhysicsLogic.GeneralRelativity

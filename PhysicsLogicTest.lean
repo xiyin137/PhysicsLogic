@@ -3,6 +3,8 @@ import PhysicsLogic.Examples
 import PhysicsLogic.FluidMechanics
 import PhysicsLogic.GeneralRelativity.Cosmology
 import PhysicsLogic.GeneralRelativity.GravitationalWaves
+import PhysicsLogic.GeneralRelativity.Kerr
+import PhysicsLogic.GeneralRelativity.ReissnerNordstrom
 import PhysicsLogic.GeneralRelativity.Singularities
 import PhysicsLogic.Philosophy.Relations
 import PhysicsLogic.PaperLogic.Frontier
@@ -1961,6 +1963,16 @@ example (consts : GRConstants)
 example (strength : ℝ) (hstrength : 0 < strength) :
     RadialInvariantBlowsUpAtOrigin (inverseRadiusInvariant strength) :=
   inverseRadiusInvariant_blowsUpAtOrigin strength hstrength
+
+example (consts : GRConstants) (M : MassScale) (Q : ChargeScale)
+    (hdisc : rnHorizonDiscriminant consts M Q = 0) :
+    (rnInnerHorizon consts M Q).value = (rnOuterHorizon consts M Q).value :=
+  rnHorizons_coincide_of_zero_discriminant consts M Q hdisc
+
+example (consts : GRConstants) (M : MassScale) (a : LengthScale)
+    (hdisc : kerrHorizonDiscriminant consts M a = 0) :
+    (kerrInnerHorizon consts M a).value = (kerrOuterHorizon consts M a).value :=
+  kerrHorizons_coincide_of_zero_discriminant consts M a hdisc
 
 example {n : ℕ} (sys : PhysicsLogic.ClassicalMechanics.HamiltonianSystem n)
     (support : PhysicsLogic.ClassicalMechanics.LiouvilleTheoremSupport sys) :
