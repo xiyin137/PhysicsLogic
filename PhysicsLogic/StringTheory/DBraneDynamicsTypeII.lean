@@ -96,8 +96,9 @@ def typeIIBoundarySpinStructureCount
     (genus boundaryMinusOne : ℕ) : ℕ :=
   2 ^ (4 * genus + 2 * boundaryMinusOne + 1)
 
-/-- Adding an additional boundary multiplies the spin-structure count by four. -/
-theorem typeIIBoundarySpinStructureCount_nextBoundary
+/-- Local arithmetic check: adding an additional boundary multiplies the
+spin-structure count by four. -/
+example
     (genus boundaryMinusOne : ℕ) :
     typeIIBoundarySpinStructureCount genus (boundaryMinusOne + 1)
       = 4 * typeIIBoundarySpinStructureCount genus boundaryMinusOne := by
@@ -115,8 +116,9 @@ def typeIIOpenClosedNormalizationDenominator
     (genus boundaries : ℕ) : ℕ :=
   2 ^ (2 * genus + boundaries)
 
-/-- Adding a boundary doubles the open-closed normalization denominator. -/
-theorem typeIIOpenClosedNormalization_boundary
+/-- Local arithmetic check: adding a boundary doubles the open-closed
+normalization denominator. -/
+example
     (genus boundaries : ℕ) :
     typeIIOpenClosedNormalizationDenominator genus (boundaries + 1)
       = 2 * typeIIOpenClosedNormalizationDenominator genus boundaries := by
@@ -129,8 +131,9 @@ theorem typeIIOpenClosedNormalization_boundary
   norm_num
   ring
 
-/-- Adding a handle multiplies the open-closed normalization denominator by four. -/
-theorem typeIIOpenClosedNormalization_handle
+/-- Local arithmetic check: adding a handle multiplies the open-closed
+normalization denominator by four. -/
+example
     (genus boundaries : ℕ) :
     typeIIOpenClosedNormalizationDenominator (genus + 1) boundaries
       = 4 * typeIIOpenClosedNormalizationDenominator genus boundaries := by
@@ -155,8 +158,9 @@ def typeIIDiscYangMillsCoupling
     (alphaPrime openCoupling : ℝ) : ℝ :=
   openCoupling / Real.sqrt (8 * alphaPrime)
 
-/-- The disc gauge-coupling formula recovers the open coupling after rescaling. -/
-theorem typeIIDiscYangMillsCoupling_rescale
+/-- Local arithmetic check: the disc gauge-coupling formula recovers the open
+coupling after rescaling. -/
+example
     {alphaPrime openCoupling : ℝ} (h_alpha : 0 < alphaPrime) :
     typeIIDiscYangMillsCoupling alphaPrime openCoupling
         * Real.sqrt (8 * alphaPrime)
@@ -172,11 +176,9 @@ def typeIIFourGaugeAlphaPrimeSquaredCoefficient
     (alphaPrime yangMillsCoupling : ℝ) : ℝ :=
   Real.pi ^ 2 * alphaPrime ^ 2 / (48 * yangMillsCoupling ^ 2)
 
-/--
-The four-gauge-field correction has the Section 14 denominator
-`48 g_YM^2`.
--/
-theorem typeIIFourGaugeAlphaPrimeSquaredCoefficient_rescale
+/-- Local arithmetic check: the four-gauge-field correction has the Section 14
+denominator `48 g_YM^2`. -/
+example
     {alphaPrime yangMillsCoupling : ℝ}
     (h_g : yangMillsCoupling ≠ 0) :
     typeIIFourGaugeAlphaPrimeSquaredCoefficient
@@ -196,8 +198,9 @@ def typeIIOpenStringDbraneTension
     (alphaPrime openCoupling : ℝ) : ℝ :=
   2 / (Real.pi ^ 2 * alphaPrime * openCoupling ^ 2)
 
-/-- The open-string D-brane tension formula recovers its numerator after rescaling. -/
-theorem typeIIOpenStringDbraneTension_rescale
+/-- Local arithmetic check: the open-string D-brane tension formula recovers its
+numerator after rescaling. -/
+example
     {alphaPrime openCoupling : ℝ}
     (h_alpha : alphaPrime ≠ 0) (h_open : openCoupling ≠ 0) :
     typeIIOpenStringDbraneTension alphaPrime openCoupling
@@ -218,16 +221,18 @@ section CylinderAndCharges
 def typeIICylinderExchangeTotal (nsns rr : ℝ) : ℝ :=
   nsns + rr
 
-/-- BPS branes cancel the cylinder force when the RR exchange is minus NSNS. -/
-theorem typeIICylinderBpsCancellation
+/-- Local arithmetic check: BPS branes cancel the cylinder force when the RR
+exchange is minus NSNS in the displayed split. -/
+example
     {nsns rr : ℝ} (h_rr : rr = -nsns) :
     typeIICylinderExchangeTotal nsns rr = 0 := by
   unfold typeIICylinderExchangeTotal
   rw [h_rr]
   ring
 
-/-- A brane-antibrane flips the RR sign and doubles the attractive exchange. -/
-theorem typeIICylinderBraneAntibraneDoubling
+/-- Local arithmetic check: a brane-antibrane flips the RR sign and doubles the
+attractive exchange in the displayed split. -/
+example
     (nsns : ℝ) :
     typeIICylinderExchangeTotal nsns nsns = 2 * nsns := by
   unfold typeIICylinderExchangeTotal
@@ -241,11 +246,9 @@ def typeIIRrChargeProduct (kappa : ℝ) : ℝ :=
 def typeIIDiracPairingUnits (kappa : ℝ) : ℝ :=
   2 * kappa ^ 2 * typeIIRrChargeProduct kappa
 
-/--
-The Section 14 charge product gives the minimal Dirac pairing `2 pi` whenever
-the gravitational coupling is nonzero.
--/
-theorem typeIIDiracPairingUnits_minimal
+/-- Local arithmetic check: the Section 14 charge product gives the minimal
+Dirac pairing `2 pi` whenever the gravitational coupling is nonzero. -/
+example
     {kappa : ℝ} (h_kappa : kappa ≠ 0) :
     typeIIDiracPairingUnits kappa = 2 * Real.pi := by
   have h_sq : kappa ^ 2 ≠ 0 := pow_ne_zero 2 h_kappa
@@ -257,8 +260,9 @@ def typeIIBStringCouplingFromD1Tension
     (alphaPrime d1Tension : ℝ) : ℝ :=
   1 / (2 * Real.pi * alphaPrime * d1Tension)
 
-/-- Rescaling the D1-tension formula recovers the unit numerator. -/
-theorem typeIIBStringCouplingFromD1Tension_rescale
+/-- Local arithmetic check: rescaling the D1-tension formula recovers the unit
+numerator. -/
+example
     {alphaPrime d1Tension : ℝ}
     (h_alpha : alphaPrime ≠ 0) (h_tension : d1Tension ≠ 0) :
     typeIIBStringCouplingFromD1Tension alphaPrime d1Tension
@@ -276,8 +280,9 @@ def typeIIAStringCouplingFromD0Mass
     (alphaPrime d0Mass : ℝ) : ℝ :=
   1 / (Real.sqrt alphaPrime * d0Mass)
 
-/-- Rescaling the D0-mass formula recovers the unit numerator. -/
-theorem typeIIAStringCouplingFromD0Mass_rescale
+/-- Local arithmetic check: rescaling the D0-mass formula recovers the unit
+numerator. -/
+example
     {alphaPrime d0Mass : ℝ}
     (h_alpha : 0 < alphaPrime) (h_mass : d0Mass ≠ 0) :
     typeIIAStringCouplingFromD0Mass alphaPrime d0Mass
@@ -295,8 +300,9 @@ def typeIIAD0MassFromStringCoupling
     (alphaPrime stringCoupling : ℝ) : ℝ :=
   1 / (stringCoupling * Real.sqrt alphaPrime)
 
-/-- Rescaling the Type-IIA D0 mass formula recovers the unit numerator. -/
-theorem typeIIAD0MassFromStringCoupling_rescale
+/-- Local arithmetic check: rescaling the Type-IIA D0 mass formula recovers the
+unit numerator. -/
+example
     {alphaPrime stringCoupling : ℝ}
     (h_alpha : 0 < alphaPrime) (h_coupling : stringCoupling ≠ 0) :
     typeIIAD0MassFromStringCoupling alphaPrime stringCoupling
@@ -321,8 +327,9 @@ def typeIIBionElectricFieldFromSlope
     (alphaPrime transverseSlope : ℝ) : ℝ :=
   -transverseSlope / (2 * Real.pi * alphaPrime)
 
-/-- The BIon electric field solves the first-order BPS relation. -/
-theorem typeIIBionElectricField_solves_bps_equation
+/-- Local arithmetic check: the displayed BIon electric field solves the
+first-order BPS relation. -/
+example
     {alphaPrime transverseSlope : ℝ} (h_alpha : alphaPrime ≠ 0) :
     transverseSlope
         + 2 * Real.pi * alphaPrime
@@ -339,8 +346,9 @@ def typeIIBionEnergyDensityPerDistance
     (alphaPrime q : ℝ) : ℝ :=
   q / (2 * Real.pi * alphaPrime)
 
-/-- The BIon spike energy density is `q` times the fundamental-string tension. -/
-theorem typeIIBionEnergyDensity_fundamentalStringTension
+/-- Local arithmetic check: the BIon spike energy density is `q` times the
+fundamental-string tension. -/
+example
     (alphaPrime q : ℝ) :
     typeIIBionEnergyDensityPerDistance alphaPrime q
       = q * fundamentalStringTension alphaPrime := by
@@ -360,8 +368,9 @@ def typeIIStackedDbraneStretchedMass
     (alphaPrime separation : ℝ) : ℝ :=
   separation / (2 * Real.pi * alphaPrime)
 
-/-- Rescaling the stretched-string mass recovers the geometric separation. -/
-theorem typeIIStackedDbraneStretchedMass_rescale
+/-- Local arithmetic check: rescaling the stretched-string mass recovers the
+geometric separation. -/
+example
     {alphaPrime separation : ℝ} (h_alpha : alphaPrime ≠ 0) :
     typeIIStackedDbraneStretchedMass alphaPrime separation
         * (2 * Real.pi * alphaPrime)
@@ -384,8 +393,9 @@ def typeIID0LongDistancePotentialLeading
       * velocity ^ 4
       / separation ^ 7)
 
-/-- Rescaling by `r^7` recovers the Section 14 D0 scattering numerator. -/
-theorem typeIID0LongDistancePotentialLeading_rescale
+/-- Local arithmetic check: rescaling by `r^7` recovers the Section 14 D0
+scattering numerator. -/
+example
     {alphaPrime velocity separation : ℝ} (h_sep : separation ≠ 0) :
     typeIID0LongDistancePotentialLeading alphaPrime velocity separation
         * separation ^ 7
@@ -403,8 +413,9 @@ def typeIIBfssCenterOfMassKinetic
     (massScale : ℝ) (rank : ℕ) (momentum : ℝ) : ℝ :=
   massScale / (2 * (rank : ℝ)) * momentum ^ 2
 
-/-- Rescaling the BFSS center-of-mass term recovers `M p^2`. -/
-theorem typeIIBfssCenterOfMassKinetic_rescale
+/-- Local arithmetic check: rescaling the BFSS center-of-mass term recovers
+`M p^2`. -/
+example
     {massScale momentum : ℝ} {rank : ℕ}
     (h_rank : (rank : ℝ) ≠ 0) :
     typeIIBfssCenterOfMassKinetic massScale rank momentum

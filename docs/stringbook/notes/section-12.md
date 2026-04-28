@@ -65,19 +65,21 @@
 
 ## Formalization Progress
 - Replaced the Section-12 source-claim packages in
-  `PhysicsLogic/StringTheory/DBranes.lean` with theorem-bearing finite
-  substrate.
-- Current derived facts include the critical 26D and 10D Neumann/Dirichlet
-  splits, oscillator reflection involutivity, open bosonic level-zero
-  tachyonicity and level-one masslessness, constant-scalar brane translation,
-  endpoint charge cancellation, Chan-Paton diagonal/off-diagonal decomposition,
-  stretched-string denominator recovery, Type-II half-supersymmetry count,
-  GSO-projected open superstring masslessness, unprojected NS tachyonicity,
-  brane-antibrane RR charge cancellation and doubled tension, non-BPS
-  `sqrt 2` normalization squared, ND-sector mass numerator recovery, ND=4
-  masslessness, ND=2 tachyonicity, quarter-BPS ND=4 count, D1-D1' angle
-  tachyonicity, D2-D2' angle-pair sum zero, equal-angle masslessness, and
-  zero-modulus recovery of the intersecting-D2 locus.
+  `PhysicsLogic/StringTheory/DBranes.lean` with typed D-brane substrate plus a
+  theorem/local-check split.
+- Current exported derived facts include the critical 26D and 10D
+  Neumann/Dirichlet splits, oscillator reflection involutivity, open bosonic
+  level-zero tachyonicity, Chan-Paton diagonal/off-diagonal decomposition and
+  positivity, stretched-string zero iff coincidence, Type-II half-supersymmetry
+  count, GSO-projected open superstring masslessness, unprojected NS
+  tachyonicity, brane-antibrane RR charge cancellation, ND=2 tachyonicity,
+  broken supersymmetry in the `d_ND = 2 mod 4` case, and equal-angle
+  masslessness.
+- Formula-unfolding checks for mass-shell denominator recovery, constant-scalar
+  displacement, endpoint charge sums, brane-antibrane tension doubling,
+  non-BPS normalization squaring, ND=4 masslessness, the elementary quarter-BPS
+  count, D1-D1' angle tachyonicity, D2-D2' angle-pair cancellation, and
+  zero-modulus recovery are retained only as local `example`s.
 
 ## Assumption Candidates
 - Retired from the active registry:

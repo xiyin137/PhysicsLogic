@@ -55,29 +55,34 @@
 
 ## Candidate Formalization Units
 - `openClosedBosonicModuliDimension`
-- `openClosedBosonicModuliDimension_open_plumbing`
+- open-closed moduli-dimension arithmetic checks, kept as local examples
 - `discThreeOpenTachyonReducedAmplitude`
 - `openTachyonCubicPotentialTerm`
 - `chanPatonMatrixModeCount`
-- `bosonicDbraneTensionFromOpen_denominator_recovery`
-- `tDual_circle_normalization_preserved`
-- `gaugeInvariantBPlusF_shift`
-- `d2BornInfeldFactor_eq_tdual_tilt`
-- `bosonicDbraneMasslessExchangeBracket_eq_six`
+- `bosonicDbraneTensionFromOpen`
+- `tDualRadius`
+- `gaugeInvariantBPlusF`
+- `d2BornInfeldFactor`
+- `bosonicDbraneMasslessExchangeBracket`
 - `cOneZzBraneMass`
-- `fzztBoundaryPrimaryWeight_ge_one`
-- `zzFzzt_energy_eq_tension_mul_length`
-- `longStringRenormalizedEnergy_recovery`
+- `fzztBoundaryPrimaryWeight`
+- `zzFzztOpenStringEnergy`
+- `longStringRenormalizedEnergy`
 
 ## Formalization Progress
 - Implemented in `PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean` with
-  explicit formula definitions and Lean theorems for the finite Section-13
-  substrate.
+  explicit formula definitions and local Lean examples for the finite Section-13
+  arithmetic substrate.
 - Removed the old source-claim package records and retired the
   `stringDbraneDynamicsBosonic*` support ids from the active assumption
   registry.
 - Source pass consulted `references/stringbook/string notes.tex` lines
   7526-8075 before encoding the replacement.
+- Public theorem-shaped arithmetic exports have been demoted: plumbing
+  dimension identities, normalization rescalings, `B+F` gauge-shift arithmetic,
+  Born-Infeld/T-dual tilt equality, exchange-bracket simplification, ZZ/FZZT
+  energy arithmetic, and long-string subtraction now remain local checks rather
+  than advertised physics derivations.
 - Remaining frontiers: full boundary-CFT crossing, moduli-space integration,
   tachyon condensation, derivative corrections to DBI, exact Liouville ZZ/FZZT
   bootstrap, and the matrix-model long-string duality.
@@ -112,5 +117,5 @@
 - [x] Definitions and notation captured
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
-- [x] Candidate Lean declarations drafted
+- [x] Candidate Lean formula declarations drafted
 - [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`

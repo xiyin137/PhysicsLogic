@@ -73,7 +73,16 @@ theorem perfectFluidStressEnergy_quadratic
     stressQuadratic (perfectFluidStressEnergy metric ρ p u) x v =
       (ρ x + p x) * (coordinateContraction (u x) v)^2 +
         p x * metricQuadratic metric x v := by
-  simp [stressQuadratic, perfectFluidStressEnergy, coordinateContraction,
+  have hstress_sum :
+      stressQuadratic (perfectFluidStressEnergy metric ρ p u) x v =
+        Finset.sum Finset.univ
+          (fun μ : Fin 4 =>
+            Finset.sum Finset.univ
+              (fun ν : Fin 4 =>
+                (perfectFluidStressEnergy metric ρ p u) x μ ν * v μ * v ν)) := by
+    rfl
+  rw [hstress_sum]
+  simp [perfectFluidStressEnergy, coordinateContraction,
     metricQuadratic, Fin.sum_univ_four]
   ring
 
@@ -126,7 +135,15 @@ theorem metricQuadratic_minkowski
     (x : SpaceTimePoint) (v : Fin 4 → ℝ) :
     metricQuadratic minkowskiMetric x v =
       -(v 0)^2 + (v 1)^2 + (v 2)^2 + (v 3)^2 := by
-  simp [metricQuadratic, minkowskiMetric, Fin.sum_univ_four]
+  have hmetric_sum :
+      metricQuadratic minkowskiMetric x v =
+        Finset.sum Finset.univ
+          (fun μ : Fin 4 =>
+            Finset.sum Finset.univ
+              (fun ν : Fin 4 => minkowskiMetric.g x μ ν * v μ * v ν)) := by
+    rfl
+  rw [hmetric_sum]
+  simp [minkowskiMetric, Fin.sum_univ_four]
   ring
 
 /-- The covariant rest velocity contracts with a vector as `-v⁰`. -/
@@ -148,6 +165,14 @@ theorem minkowskiRestPerfectFluid_stressQuadratic
     (ρ p : ℝ) (x : SpaceTimePoint) (v : Fin 4 → ℝ) :
     stressQuadratic (minkowskiRestPerfectFluidStressEnergy ρ p) x v =
       ρ * (v 0)^2 + p * ((v 1)^2 + (v 2)^2 + (v 3)^2) := by
+  have hstress_sum :
+      stressQuadratic (minkowskiRestPerfectFluidStressEnergy ρ p) x v =
+        Finset.sum Finset.univ
+          (fun μ : Fin 4 =>
+            Finset.sum Finset.univ
+              (fun ν : Fin 4 =>
+                (minkowskiRestPerfectFluidStressEnergy ρ p) x μ ν * v μ * v ν)) := by
+    rfl
   rw [minkowskiRestPerfectFluidStressEnergy, perfectFluidStressEnergy_quadratic]
   rw [coordinateContraction_minkowskiRestCovariantVelocity,
     metricQuadratic_minkowski]
@@ -162,6 +187,13 @@ theorem minkowskiRestPerfectFluid_satisfies_weakEnergyCondition
     WeakEnergyCondition minkowskiMetric
       (minkowskiRestPerfectFluidStressEnergy ρ p) := by
   intro x t ht
+  have hmetric_sum :
+      metricQuadratic minkowskiMetric x t =
+        Finset.sum Finset.univ
+          (fun μ : Fin 4 =>
+            Finset.sum Finset.univ
+              (fun ν : Fin 4 => minkowskiMetric.g x μ ν * t μ * t ν)) := by
+    rfl
   change 0 ≤ stressQuadratic (minkowskiRestPerfectFluidStressEnergy ρ p) x t
   rw [minkowskiRestPerfectFluid_stressQuadratic]
   have ht0 : 0 ≤ (t 0)^2 := sq_nonneg (t 0)
@@ -172,7 +204,8 @@ theorem minkowskiRestPerfectFluid_satisfies_weakEnergyCondition
   have hspace : 0 ≤ spatialNorm := by nlinarith
   have htimelike :
       -((t 0)^2) + (t 1)^2 + (t 2)^2 + (t 3)^2 < 0 := by
-    simpa [metricQuadratic_minkowski] using ht
+    rw [hmetric_sum] at ht
+    simpa [minkowskiMetric, Fin.sum_univ_four, pow_two] using ht
   have hgap : 0 ≤ (t 0)^2 - spatialNorm := by nlinarith
   calc
     ρ * (t 0)^2 + p * ((t 1)^2 + (t 2)^2 + (t 3)^2)
@@ -188,6 +221,13 @@ theorem minkowskiRestPerfectFluid_satisfies_nullEnergyCondition
     NullEnergyCondition minkowskiMetric
       (minkowskiRestPerfectFluidStressEnergy ρ p) := by
   intro x k hk
+  have hmetric_sum :
+      metricQuadratic minkowskiMetric x k =
+        Finset.sum Finset.univ
+          (fun μ : Fin 4 =>
+            Finset.sum Finset.univ
+              (fun ν : Fin 4 => minkowskiMetric.g x μ ν * k μ * k ν)) := by
+    rfl
   change 0 ≤ stressQuadratic (minkowskiRestPerfectFluidStressEnergy ρ p) x k
   rw [minkowskiRestPerfectFluid_stressQuadratic]
   have hk1 : 0 ≤ (k 1)^2 := sq_nonneg (k 1)
@@ -197,7 +237,8 @@ theorem minkowskiRestPerfectFluid_satisfies_nullEnergyCondition
   have hspace : 0 ≤ spatialNorm := by nlinarith
   have hnull :
       -((k 0)^2) + (k 1)^2 + (k 2)^2 + (k 3)^2 = 0 := by
-    simpa [metricQuadratic_minkowski] using hk
+    rw [hmetric_sum] at hk
+    simpa [minkowskiMetric, Fin.sum_univ_four, pow_two] using hk
   have htime_eq : (k 0)^2 = spatialNorm := by nlinarith
   calc
     ρ * (k 0)^2 + p * ((k 1)^2 + (k 2)^2 + (k 3)^2)

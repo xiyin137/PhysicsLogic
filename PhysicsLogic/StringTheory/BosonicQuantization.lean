@@ -196,9 +196,8 @@ def closedBosonicFirstMasslessLevel : ClosedBosonicLevel where
   leftLevel := 1
   rightLevel := 1
 
-/-- The tachyon level evaluates to `m^2 = -4 / alpha'`. -/
-theorem closedBosonic_tachyon_massSq
-    (alphaPrime : ℝ) :
+/-- Local formula check: the tachyon level evaluates to `m^2 = -4 / alpha'`. -/
+example (alphaPrime : ℝ) :
     closedBosonicMassSq alphaPrime closedBosonicTachyonLevel =
       -4 / alphaPrime := by
   calc
@@ -207,9 +206,8 @@ theorem closedBosonic_tachyon_massSq
       simp [closedBosonicMassSq, closedBosonicTachyonLevel]
     _ = -4 / alphaPrime := by ring
 
-/-- The first closed bosonic level has zero mass-squared. -/
-theorem closedBosonic_firstMassless_massSq_eq_zero
-    (alphaPrime : ℝ) :
+/-- Local formula check: the first closed bosonic level has zero mass-squared. -/
+example (alphaPrime : ℝ) :
     closedBosonicMassSq alphaPrime closedBosonicFirstMasslessLevel = 0 := by
   calc
     closedBosonicMassSq alphaPrime closedBosonicFirstMasslessLevel =
@@ -277,10 +275,9 @@ theorem closedBosonicRaiseLevel_preserves_levelMatched
   unfold closedBosonicLevelMatched closedBosonicRaiseLevel at *
   simp [h_match]
 
-/-- Raising both oscillator levels by `k` shifts the closed bosonic
+/-- Local formula check: raising both oscillator levels by `k` shifts the closed bosonic
 mass-squared by `(4 / alpha') * k`. -/
-theorem closedBosonicMassSq_raiseLevel
-    (alphaPrime : ℝ) (level : ClosedBosonicLevel) (k : ℕ) :
+example (alphaPrime : ℝ) (level : ClosedBosonicLevel) (k : ℕ) :
     closedBosonicMassSq alphaPrime (closedBosonicRaiseLevel level k) =
       closedBosonicMassSq alphaPrime level +
         (4 / alphaPrime) * (k : ℝ) := by
@@ -294,8 +291,9 @@ theorem closedBosonicMassSq_raiseLevel_gt
     (level : ClosedBosonicLevel) {k : ℕ} (h_k : 0 < k) :
     closedBosonicMassSq alphaPrime level <
       closedBosonicMassSq alphaPrime (closedBosonicRaiseLevel level k) := by
-  have h_step : 0 < (4 / alphaPrime : ℝ) * (k : ℝ) := by positivity
-  rw [closedBosonicMassSq_raiseLevel]
-  linarith
+  simp only [closedBosonicMassSq, closedBosonicRaiseLevel, Nat.cast_add]
+  have h_coeff : 0 < (4 / alphaPrime : ℝ) := by positivity
+  have h_k_real : 0 < (k : ℝ) := by exact_mod_cast h_k
+  nlinarith
 
 end PhysicsLogic.StringTheory

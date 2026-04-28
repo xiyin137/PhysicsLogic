@@ -75,8 +75,15 @@ noncomputable def diagonalQubitVonNeumannEntropy
 /-- The diagonal entropy of the maximally mixed qubit matrix is `log 2`. -/
 theorem maximallyMixedQubit_entropy_eq_log_two :
     diagonalQubitVonNeumannEntropy maximallyMixedQubitKernel = Real.log 2 := by
-  unfold diagonalQubitVonNeumannEntropy maximallyMixedQubitKernel
-  simp
+  have h_diag :
+      ∀ i : Fin 2, (maximallyMixedQubitKernel i i).re = (1 / 2 : ℝ) := by
+    intro i
+    fin_cases i <;> simp [maximallyMixedQubitKernel]
+  change -((maximallyMixedQubitKernel 0 0).re * Real.log (maximallyMixedQubitKernel 0 0).re +
+      (maximallyMixedQubitKernel 1 1).re * Real.log (maximallyMixedQubitKernel 1 1).re) =
+    Real.log 2
+  rw [h_diag 0, h_diag 1]
+  rw [show (1 / 2 : ℝ) = (2 : ℝ)⁻¹ by norm_num, Real.log_inv]
   ring
 
 /-- Tracing out the second qubit of Bell `Φ+` gives entropy `log 2` by a finite
@@ -84,18 +91,16 @@ partial-trace sum followed by the two-level entropy calculation. -/
 theorem bellPhiPlus_partialTraceSecond_entropy_eq_log_two :
     diagonalQubitVonNeumannEntropy
       (partialTraceSecondMatrix bellPhiPlusKernel) = Real.log 2 := by
-  unfold diagonalQubitVonNeumannEntropy partialTraceSecondMatrix bellPhiPlusKernel
-  simp
-  ring
+  rw [partialTraceSecond_bellPhiPlus_eq_maximallyMixed]
+  exact maximallyMixedQubit_entropy_eq_log_two
 
 /-- Tracing out the first qubit of Bell `Φ+` gives entropy `log 2` by the same
 finite reduced-density computation. -/
 theorem bellPhiPlus_partialTraceFirst_entropy_eq_log_two :
     diagonalQubitVonNeumannEntropy
       (partialTraceFirstMatrix bellPhiPlusKernel) = Real.log 2 := by
-  unfold diagonalQubitVonNeumannEntropy partialTraceFirstMatrix bellPhiPlusKernel
-  simp
-  ring
+  rw [partialTraceFirst_bellPhiPlus_eq_maximallyMixed]
+  exact maximallyMixedQubit_entropy_eq_log_two
 
 variable {H : Type _} [QuantumStateSpace H]
 

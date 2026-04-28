@@ -21,9 +21,9 @@ in the stable range: `dim_R M_{h,n} = 6h - 6 + 2n`. -/
 def closedStringModuliRealDimension (genus punctures : ℕ) : ℤ :=
   6 * (genus : ℤ) - 6 + 2 * (punctures : ℤ)
 
-/-- Sewing two once-extra-punctured surfaces through a complex plumbing
-parameter has the expected real dimension count. -/
-theorem separatingPlumbing_moduliDimension
+/-- Local arithmetic check: sewing two once-extra-punctured surfaces through a
+complex plumbing parameter has the expected real dimension count. -/
+example
     (genus₁ genus₂ external₁ external₂ : ℕ) :
     closedStringModuliRealDimension (genus₁ + genus₂) (external₁ + external₂) =
       closedStringModuliRealDimension genus₁ (external₁ + 1) +
@@ -31,9 +31,10 @@ theorem separatingPlumbing_moduliDimension
   simp [closedStringModuliRealDimension]
   ring
 
-/-- Self-plumbing two punctures of one surface increases genus by one and adds
-the same complex plumbing parameter to the dimension count. -/
-theorem selfPlumbing_moduliDimension (genus external : ℕ) :
+/-- Local arithmetic check: self-plumbing two punctures of one surface increases
+genus by one and adds the same complex plumbing parameter to the dimension
+count. -/
+example (genus external : ℕ) :
     closedStringModuliRealDimension (genus + 1) external =
       closedStringModuliRealDimension genus (external + 2) + 2 := by
   simp [closedStringModuliRealDimension]
@@ -92,8 +93,9 @@ noncomputable def plumbingFixtureCoordinate
     (sewingParameter localCoordinate : ℂ) : ℂ :=
   sewingParameter / localCoordinate
 
-/-- The plumbing relation is equivalently `z' z = q` away from the puncture. -/
-theorem plumbingFixtureCoordinate_mul_local
+/-- Local arithmetic check: the plumbing relation is equivalently `z' z = q`
+away from the puncture. -/
+example
     {sewingParameter localCoordinate : ℂ}
     (h_local : localCoordinate ≠ 0) :
     plumbingFixtureCoordinate sewingParameter localCoordinate *
@@ -105,9 +107,9 @@ theorem plumbingFixtureCoordinate_mul_local
 noncomputable def plumbingCylinderLength (sewingParameter : ℂ) : ℝ :=
   -Real.log ‖sewingParameter‖
 
-/-- A nonzero plumbing parameter inside the unit disk gives a positive cylinder
-length. -/
-theorem plumbingCylinderLength_pos {sewingParameter : ℂ}
+/-- Local analytic check: a nonzero plumbing parameter inside the unit disk gives
+a positive cylinder length for the displayed formula. -/
+example {sewingParameter : ℂ}
     (h_nonzero : sewingParameter ≠ 0) (h_unit : ‖sewingParameter‖ < 1) :
     0 < plumbingCylinderLength sewingParameter := by
   unfold plumbingCylinderLength
@@ -136,9 +138,9 @@ noncomputable def treeChannelPropagator
     (momentumSq massSq epsilon : ℝ) : ℂ :=
   1 / treeChannelDenominator momentumSq massSq epsilon
 
-/-- Multiplying the channel propagator by its denominator gives one whenever
-the `i epsilon` regulator is nonzero. -/
-theorem treeChannelPropagator_mul_denominator
+/-- Local arithmetic check: multiplying the channel propagator by its
+denominator gives one whenever the `i epsilon` regulator is nonzero. -/
+example
     {momentumSq massSq epsilon : ℝ} (h_epsilon : epsilon ≠ 0) :
     treeChannelPropagator momentumSq massSq epsilon *
         treeChannelDenominator momentumSq massSq epsilon = 1 := by
@@ -156,9 +158,9 @@ noncomputable def factorizationPrefactor
   (-Complex.I) *
     ((8 * Real.pi / (alphaPrime.value * sphereNorm) : ℝ) : ℂ)
 
-/-- Substituting `K_{S^2}=8 pi/alpha'` collapses the factorization prefactor to
-the phase `-i`. -/
-theorem factorizationPrefactor_at_sphereNormalization
+/-- Local arithmetic check: substituting `K_{S^2}=8 pi/alpha'` collapses the
+factorization prefactor to the phase `-i`. -/
+example
     {alphaPrime : StringSlope} (h_alpha : alphaPrime.value ≠ 0) :
     factorizationPrefactor alphaPrime (sphereNormalization alphaPrime) =
       -Complex.I := by
@@ -176,9 +178,9 @@ noncomputable def tachyonMandelstamU
     (alphaPrime : StringSlope) (s t : ℝ) : ℝ :=
   16 / alphaPrime.value - s - t
 
-/-- The displayed definition of `u` enforces the bosonic tachyon kinematic
-constraint. -/
-theorem tachyonMandelstam_sum
+/-- Local arithmetic check: the displayed definition of `u` enforces the bosonic
+tachyon kinematic constraint. -/
+example
     {alphaPrime : StringSlope} (h_alpha : alphaPrime.value ≠ 0)
     (s t : ℝ) :
     s + t + tachyonMandelstamU alphaPrime s t =
@@ -195,9 +197,10 @@ noncomputable def virasoroShapiroReducedAmplitude
   (((8 * Real.pi / alphaPrime.value) *
       stringCoupling ^ (2 : ℕ) : ℝ) : ℂ) * kernel
 
-/-- If the Virasoro-Shapiro kernel is nonzero, dividing the reduced amplitude by
-the kernel recovers the conventional tree-level coefficient. -/
-theorem virasoroShapiroReducedAmplitude_div_kernel
+/-- Local arithmetic check: if the Virasoro-Shapiro kernel is nonzero, dividing
+the reduced amplitude by the kernel recovers the conventional tree-level
+coefficient. -/
+example
     {alphaPrime : StringSlope} {stringCoupling : DimensionlessCoupling}
     {kernel : ComplexAmplitude} (h_kernel : kernel ≠ 0) :
     virasoroShapiroReducedAmplitude alphaPrime stringCoupling kernel / kernel =
@@ -215,9 +218,9 @@ noncomputable def torusGhostMeasureWeight
     (etaAbsFourth tauIm : ℝ) : ProbabilityWeight :=
   etaAbsFourth / (2 * tauIm)
 
-/-- The torus ghost-measure weight is positive when `tau_2` and the eta factor
-are positive. -/
-theorem torusGhostMeasureWeight_pos
+/-- Local arithmetic check: the torus ghost-measure weight is positive when
+`tau_2` and the eta factor are positive. -/
+example
     {etaAbsFourth tauIm : ℝ}
     (h_eta : 0 < etaAbsFourth) (h_tau : 0 < tauIm) :
     0 < torusGhostMeasureWeight etaAbsFourth tauIm := by
@@ -245,9 +248,9 @@ noncomputable def cOneThermalVacuumDensity
   (1 / 12 : ℝ) *
     (radius.value / alphaPrime.value + 1 / radius.value)
 
-/-- The finite `c=1` thermal vacuum-density expression is invariant under
-`R -> alpha'/R`. -/
-theorem cOneThermalVacuumDensity_dual
+/-- Local arithmetic check: the finite `c=1` thermal vacuum-density expression
+is invariant under `R -> alpha'/R`. -/
+example
     {alphaPrime : StringSlope} {radius : LengthScale}
     (h_alpha : alphaPrime.value ≠ 0) (h_radius : radius.value ≠ 0) :
     cOneThermalVacuumDensity alphaPrime

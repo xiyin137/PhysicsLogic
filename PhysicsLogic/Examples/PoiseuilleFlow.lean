@@ -25,51 +25,74 @@ noncomputable def poiseuillePressureGradient (ΔP L : ℝ) : ℝ :=
   -ΔP / L
 
 /-- The radial derivative of the Poiseuille parabolic profile. -/
-theorem poiseuilleAxialVelocity_deriv (R ΔP μ L r : ℝ) :
+example (R ΔP μ L r : ℝ) :
     deriv (poiseuilleAxialVelocity R ΔP μ L) r =
       -(ΔP * r) / (2 * μ * L) := by
   unfold poiseuilleAxialVelocity
   ring_nf
   simp
-  ring
+  ring_nf
 
 /-- The derivative of `r u'(r)`, the numerator in the cylindrical radial
 Laplacian. -/
-theorem poiseuilleRadialFlux_deriv (R ΔP μ L r : ℝ) :
+example (R ΔP μ L r : ℝ) :
     deriv (fun s => s * deriv (poiseuilleAxialVelocity R ΔP μ L) s) r =
       -ΔP * r / (μ * L) := by
-  simp [poiseuilleAxialVelocity_deriv]
+  have h_deriv (s : ℝ) :
+      deriv (poiseuilleAxialVelocity R ΔP μ L) s =
+        -(ΔP * s) / (2 * μ * L) := by
+    unfold poiseuilleAxialVelocity
+    ring_nf
+    simp
+    ring
+  simp [h_deriv]
   ring_nf
   simp
-  ring
+  ring_nf
 
 /-- The cylindrical radial Laplacian of the Poiseuille profile is the constant
 required by the pressure gradient.  The statement is made away from the pipe
 axis, where the cylindrical expression has the explicit `1/r` factor. -/
-theorem poiseuilleCylindricalLaplacian
+example
     (R ΔP μ L r : ℝ) (hr : r ≠ 0) :
     cylindricalRadialLaplacian (poiseuilleAxialVelocity R ΔP μ L) r =
       -ΔP / (μ * L) := by
   unfold cylindricalRadialLaplacian
-  rw [poiseuilleRadialFlux_deriv]
+  have h_radial :
+      deriv (fun s => s * deriv (poiseuilleAxialVelocity R ΔP μ L) s) r =
+        -ΔP * r / (μ * L) := by
+    have h_deriv (s : ℝ) :
+        deriv (poiseuilleAxialVelocity R ΔP μ L) s =
+          -(ΔP * s) / (2 * μ * L) := by
+      unfold poiseuilleAxialVelocity
+      ring_nf
+      simp
+      ring
+    simp [h_deriv]
+    ring_nf
+    simp
+    ring_nf
+  rw [h_radial]
   field_simp [hr]
 
 /-- The parabolic profile vanishes at the pipe wall. -/
-theorem poiseuille_noSlip_at_wall (R ΔP μ L : ℝ) :
+example (R ΔP μ L : ℝ) :
     poiseuilleAxialVelocity R ΔP μ L R = 0 := by
   unfold poiseuilleAxialVelocity
   ring
 
 /-- The symmetric wall point also has zero axial velocity. -/
-theorem poiseuille_noSlip_at_negative_wall (R ΔP μ L : ℝ) :
+example (R ΔP μ L : ℝ) :
     poiseuilleAxialVelocity R ΔP μ L (-R) = 0 := by
   unfold poiseuilleAxialVelocity
   ring
 
 /-- The centerline derivative vanishes by symmetry. -/
-theorem poiseuille_centerline_deriv_zero (R ΔP μ L : ℝ) :
+example (R ΔP μ L : ℝ) :
     deriv (poiseuilleAxialVelocity R ΔP μ L) 0 = 0 := by
-  simp [poiseuilleAxialVelocity_deriv]
+  unfold poiseuilleAxialVelocity
+  ring_nf
+  simp
 
 /-- Primitive for the cylindrical volumetric flux integrand
 `2π r u(r)` of the Poiseuille profile.  Evaluating this primitive from the
@@ -80,7 +103,7 @@ noncomputable def poiseuilleVolumetricFluxPrimitive
 
 /-- The derivative of the flux primitive is the cylindrical flux density
 `2π r u(r)`. -/
-theorem poiseuilleVolumetricFluxPrimitive_deriv (R ΔP μ L r : ℝ) :
+example (R ΔP μ L r : ℝ) :
     deriv (poiseuilleVolumetricFluxPrimitive R ΔP μ L) r =
       2 * Real.pi * r * poiseuilleAxialVelocity R ΔP μ L r := by
   unfold poiseuilleVolumetricFluxPrimitive poiseuilleAxialVelocity
@@ -90,7 +113,7 @@ theorem poiseuilleVolumetricFluxPrimitive_deriv (R ΔP μ L r : ℝ) :
 
 /-- Evaluating the flux primitive at the wall gives the Hagen-Poiseuille
 volumetric flow rate `π ΔP R^4 / (8 μ L)`. -/
-theorem poiseuilleVolumetricFlux_wall_value (R ΔP μ L : ℝ) :
+example (R ΔP μ L : ℝ) :
     poiseuilleVolumetricFluxPrimitive R ΔP μ L R -
         poiseuilleVolumetricFluxPrimitive R ΔP μ L 0 =
       Real.pi * ΔP * R ^ 4 / (8 * μ * L) := by
@@ -110,7 +133,26 @@ theorem poiseuille_satisfies_steady_pipe_axial_navier_stokes
       calc
         cylindricalRadialLaplacian (poiseuilleAxialVelocity R ΔP μ L) r =
             -ΔP / (μ * L) :=
-          poiseuilleCylindricalLaplacian R ΔP μ L r (ne_of_gt h_inner)
+          by
+            unfold cylindricalRadialLaplacian
+            have h_radial :
+                deriv
+                    (fun s =>
+                      s * deriv (poiseuilleAxialVelocity R ΔP μ L) s) r =
+                  -ΔP * r / (μ * L) := by
+              have h_deriv (s : ℝ) :
+                  deriv (poiseuilleAxialVelocity R ΔP μ L) s =
+                    -(ΔP * s) / (2 * μ * L) := by
+                unfold poiseuilleAxialVelocity
+                ring_nf
+                simp
+                ring
+              simp [h_deriv]
+              ring_nf
+              simp
+              ring_nf
+            rw [h_radial]
+            field_simp [ne_of_gt h_inner]
         _ = (poiseuillePressureGradient ΔP L - 0) / μ := by
           unfold poiseuillePressureGradient
           field_simp [ne_of_gt hμ]

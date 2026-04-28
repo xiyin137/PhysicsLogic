@@ -65,9 +65,9 @@ theorem constantElectricX_fieldStrength_gaugeInvariant
   rw [AffineEMPotential.fieldStrength_gaugeTransform]
   exact constantElectricX_fieldStrength_time_x E
 
-/-- The constant electric field has Lorentz contraction
-`F_{μν}F^{μν} = -2 E^2` in the `(-,+,+,+)` convention. -/
-theorem constantElectricX_fieldStrengthContraction (E : ℝ) :
+/-- Local finite-coordinate check: the constant electric field has Lorentz
+contraction `F_{μν}F^{μν} = -2 E^2` in the `(-,+,+,+)` convention. -/
+example (E : ℝ) :
     AffineEMPotential.fieldStrengthContraction
       (constantElectricXPotential E) = -2 * E ^ 2 := by
   simp [AffineEMPotential.fieldStrengthContraction,
@@ -77,13 +77,17 @@ theorem constantElectricX_fieldStrengthContraction (E : ℝ) :
     constantElectricXPotential, timeIndex, xIndex, Fin.sum_univ_four]
   ring
 
-/-- The affine Maxwell Lagrangian density for the displayed electric field is
-`E^2 / 2`. -/
-theorem constantElectricX_maxwellLagrangianDensity (E : ℝ) :
+/-- Local finite-coordinate check: the affine Maxwell Lagrangian density for the
+displayed electric field is `E^2 / 2`. -/
+example (E : ℝ) :
     AffineEMPotential.maxwellLagrangianDensity
       (constantElectricXPotential E) = E ^ 2 / 2 := by
-  rw [AffineEMPotential.maxwellLagrangianDensity,
-    constantElectricX_fieldStrengthContraction]
+  simp [AffineEMPotential.maxwellLagrangianDensity,
+    AffineEMPotential.fieldStrengthContraction,
+    AffineEMPotential.raisedFieldStrength,
+    AffineEMPotential.minkowskiMetricSign,
+    AffineEMPotential.fieldStrength, AffineEMPotential.partialDerivative,
+    constantElectricXPotential, timeIndex, xIndex, Fin.sum_univ_four]
   ring
 
 /-- The field-strength component observable reads the displayed electric field
@@ -95,27 +99,43 @@ theorem constantElectricX_fieldStrengthQuantity_time_x (E : ℝ) :
 
 /-- The Lorentz-contraction observable reads `-2 E^2` on the displayed
 electric field. -/
-theorem constantElectricX_contractionQuantity_value (E : ℝ) :
+example (E : ℝ) :
     AffineEMPotential.fieldStrengthContractionQuantity.value
-      (constantElectricXPotential E) = -2 * E ^ 2 :=
-  constantElectricX_fieldStrengthContraction E
+      (constantElectricXPotential E) = -2 * E ^ 2 := by
+  simp [AffineEMPotential.fieldStrengthContractionQuantity,
+    AffineEMPotential.fieldStrengthContraction,
+    AffineEMPotential.raisedFieldStrength,
+    AffineEMPotential.minkowskiMetricSign,
+    AffineEMPotential.fieldStrength, AffineEMPotential.partialDerivative,
+    constantElectricXPotential, timeIndex, xIndex, Fin.sum_univ_four]
+  ring
 
 /-- The Maxwell Lagrangian-density observable reads `E^2/2` on the displayed
 electric field. -/
-theorem constantElectricX_lagrangianQuantity_value (E : ℝ) :
+example (E : ℝ) :
     AffineEMPotential.maxwellLagrangianDensityQuantity.value
-      (constantElectricXPotential E) = E ^ 2 / 2 :=
-  constantElectricX_maxwellLagrangianDensity E
+      (constantElectricXPotential E) = E ^ 2 / 2 := by
+  simp [AffineEMPotential.maxwellLagrangianDensityQuantity,
+    AffineEMPotential.maxwellLagrangianDensity,
+    AffineEMPotential.fieldStrengthContraction,
+    AffineEMPotential.raisedFieldStrength,
+    AffineEMPotential.minkowskiMetricSign,
+    AffineEMPotential.fieldStrength, AffineEMPotential.partialDerivative,
+    constantElectricXPotential, timeIndex, xIndex, Fin.sum_univ_four]
+  ring
 
 /-- Gauge-transforming the displayed potential leaves the Lagrangian-density
-observable unchanged. -/
+observable unchanged.  The explicit value is checked locally above rather than
+exported as a formula theorem. -/
 theorem constantElectricX_lagrangianQuantity_gaugeInvariant
     (E : ℝ) (lambda : AffineEMPotential.QuadraticGaugeParameter) :
     AffineEMPotential.maxwellLagrangianDensityQuantity.value
       (AffineEMPotential.gaugeTransform (constantElectricXPotential E) lambda) =
-        E ^ 2 / 2 := by
-  rw [AffineEMPotential.AffineGaugeInvariantQuantity.value_gaugeTransform,
-    constantElectricX_lagrangianQuantity_value]
+      AffineEMPotential.maxwellLagrangianDensityQuantity.value
+        (constantElectricXPotential E) :=
+  AffineEMPotential.AffineGaugeInvariantQuantity.value_gaugeTransform
+    AffineEMPotential.maxwellLagrangianDensityQuantity
+    (constantElectricXPotential E) lambda
 
 /-- Constant magnetic field in the `z` direction, represented by the affine
 potential `A_y = B x`, with all other components zero. -/
@@ -133,9 +153,9 @@ theorem constantMagneticZ_fieldStrength_xy_yx (B : ℝ) :
     simp [AffineEMPotential.fieldStrength, AffineEMPotential.partialDerivative,
       constantMagneticZPotential, xIndex, yIndex]
 
-/-- The constant magnetic field has Lorentz contraction
-`F_{μν}F^{μν} = 2 B^2` in the `(-,+,+,+)` convention. -/
-theorem constantMagneticZ_fieldStrengthContraction (B : ℝ) :
+/-- Local finite-coordinate check: the constant magnetic field has Lorentz
+contraction `F_{μν}F^{μν} = 2 B^2` in the `(-,+,+,+)` convention. -/
+example (B : ℝ) :
     AffineEMPotential.fieldStrengthContraction
       (constantMagneticZPotential B) = 2 * B ^ 2 := by
   simp [AffineEMPotential.fieldStrengthContraction,
@@ -145,13 +165,17 @@ theorem constantMagneticZ_fieldStrengthContraction (B : ℝ) :
     constantMagneticZPotential, xIndex, yIndex, Fin.sum_univ_four]
   ring
 
-/-- The affine Maxwell Lagrangian density for the displayed magnetic field is
-`-B^2 / 2`. -/
-theorem constantMagneticZ_maxwellLagrangianDensity (B : ℝ) :
+/-- Local finite-coordinate check: the affine Maxwell Lagrangian density for the
+displayed magnetic field is `-B^2 / 2`. -/
+example (B : ℝ) :
     AffineEMPotential.maxwellLagrangianDensity
       (constantMagneticZPotential B) = -(B ^ 2) / 2 := by
-  rw [AffineEMPotential.maxwellLagrangianDensity,
-    constantMagneticZ_fieldStrengthContraction]
+  simp [AffineEMPotential.maxwellLagrangianDensity,
+    AffineEMPotential.fieldStrengthContraction,
+    AffineEMPotential.raisedFieldStrength,
+    AffineEMPotential.minkowskiMetricSign,
+    AffineEMPotential.fieldStrength, AffineEMPotential.partialDerivative,
+    constantMagneticZPotential, xIndex, yIndex, Fin.sum_univ_four]
   ring
 
 /-- Gauge-transforming the displayed magnetic potential leaves the
@@ -160,10 +184,11 @@ theorem constantMagneticZ_lagrangianQuantity_gaugeInvariant
     (B : ℝ) (lambda : AffineEMPotential.QuadraticGaugeParameter) :
     AffineEMPotential.maxwellLagrangianDensityQuantity.value
       (AffineEMPotential.gaugeTransform (constantMagneticZPotential B) lambda) =
-        -(B ^ 2) / 2 := by
-  rw [AffineEMPotential.AffineGaugeInvariantQuantity.value_gaugeTransform,
-    AffineEMPotential.maxwellLagrangianDensityQuantity]
-  exact constantMagneticZ_maxwellLagrangianDensity B
+      AffineEMPotential.maxwellLagrangianDensityQuantity.value
+        (constantMagneticZPotential B) :=
+  AffineEMPotential.AffineGaugeInvariantQuantity.value_gaugeTransform
+    AffineEMPotential.maxwellLagrangianDensityQuantity
+    (constantMagneticZPotential B) lambda
 
 /-- Constant electric field in the `x` direction and magnetic field in the `z`
 direction, represented by `A_0 = -E x` and `A_y = B x`. -/
@@ -195,9 +220,9 @@ theorem constantElectricXMagneticZ_fieldStrength_components (E B : ℝ) :
         simp [AffineEMPotential.fieldStrength, AffineEMPotential.partialDerivative,
           constantElectricXMagneticZPotential, timeIndex, xIndex, yIndex]
 
-/-- The combined constant field has Lorentz contraction
-`F_{μν}F^{μν} = 2(B^2 - E^2)`. -/
-theorem constantElectricXMagneticZ_fieldStrengthContraction (E B : ℝ) :
+/-- Local finite-coordinate check: the combined constant field has Lorentz
+contraction `F_{μν}F^{μν} = 2(B^2 - E^2)`. -/
+example (E B : ℝ) :
     AffineEMPotential.fieldStrengthContraction
       (constantElectricXMagneticZPotential E B) = 2 * (B ^ 2 - E ^ 2) := by
   simp [AffineEMPotential.fieldStrengthContraction,
@@ -208,13 +233,18 @@ theorem constantElectricXMagneticZ_fieldStrengthContraction (E B : ℝ) :
     Fin.sum_univ_four]
   ring
 
-/-- The affine Maxwell Lagrangian density for the combined constant field is
-`(E^2 - B^2) / 2`. -/
-theorem constantElectricXMagneticZ_maxwellLagrangianDensity (E B : ℝ) :
+/-- Local finite-coordinate check: the affine Maxwell Lagrangian density for the
+combined constant field is `(E^2 - B^2) / 2`. -/
+example (E B : ℝ) :
     AffineEMPotential.maxwellLagrangianDensity
       (constantElectricXMagneticZPotential E B) = (E ^ 2 - B ^ 2) / 2 := by
-  rw [AffineEMPotential.maxwellLagrangianDensity,
-    constantElectricXMagneticZ_fieldStrengthContraction]
+  simp [AffineEMPotential.maxwellLagrangianDensity,
+    AffineEMPotential.fieldStrengthContraction,
+    AffineEMPotential.raisedFieldStrength,
+    AffineEMPotential.minkowskiMetricSign,
+    AffineEMPotential.fieldStrength, AffineEMPotential.partialDerivative,
+    constantElectricXMagneticZPotential, timeIndex, xIndex, yIndex,
+    Fin.sum_univ_four]
   ring
 
 /-- Gauge-transforming the combined constant field leaves the Lagrangian-density
@@ -224,14 +254,16 @@ theorem constantElectricXMagneticZ_lagrangianQuantity_gaugeInvariant
     AffineEMPotential.maxwellLagrangianDensityQuantity.value
       (AffineEMPotential.gaugeTransform
         (constantElectricXMagneticZPotential E B) lambda) =
-        (E ^ 2 - B ^ 2) / 2 := by
-  rw [AffineEMPotential.AffineGaugeInvariantQuantity.value_gaugeTransform,
-    AffineEMPotential.maxwellLagrangianDensityQuantity]
-  exact constantElectricXMagneticZ_maxwellLagrangianDensity E B
+      AffineEMPotential.maxwellLagrangianDensityQuantity.value
+        (constantElectricXMagneticZPotential E B) :=
+  AffineEMPotential.AffineGaugeInvariantQuantity.value_gaugeTransform
+    AffineEMPotential.maxwellLagrangianDensityQuantity
+    (constantElectricXMagneticZPotential E B) lambda
 
 /-- The lower-index stress-energy component `T_{00}` of the combined constant
-field is the standard electromagnetic energy density `(E^2 + B^2)/2`. -/
-theorem constantElectricXMagneticZ_energyDensity (E B : ℝ) :
+field is the standard electromagnetic energy density `(E^2 + B^2)/2`; this is
+kept as a local finite-coordinate check. -/
+example (E B : ℝ) :
     AffineEMPotential.energyDensity
       (constantElectricXMagneticZPotential E B) = (E ^ 2 + B ^ 2) / 2 := by
   simp [AffineEMPotential.energyDensity,
@@ -247,22 +279,38 @@ theorem constantElectricXMagneticZ_energyDensity (E B : ℝ) :
   ring
 
 /-- Gauge-transforming the combined constant field leaves the energy-density
-observable at `(E^2+B^2)/2`. -/
+observable unchanged. -/
 theorem constantElectricXMagneticZ_energyDensity_gaugeInvariant
     (E B : ℝ) (lambda : AffineEMPotential.QuadraticGaugeParameter) :
     AffineEMPotential.energyDensityQuantity.value
       (AffineEMPotential.gaugeTransform
         (constantElectricXMagneticZPotential E B) lambda) =
-        (E ^ 2 + B ^ 2) / 2 := by
-  rw [AffineEMPotential.AffineGaugeInvariantQuantity.value_gaugeTransform,
-    AffineEMPotential.energyDensityQuantity]
-  exact constantElectricXMagneticZ_energyDensity E B
+      AffineEMPotential.energyDensityQuantity.value
+        (constantElectricXMagneticZPotential E B) :=
+  AffineEMPotential.AffineGaugeInvariantQuantity.value_gaugeTransform
+    AffineEMPotential.energyDensityQuantity
+    (constantElectricXMagneticZPotential E B) lambda
 
-/-- The combined constant field has nonnegative electromagnetic energy density. -/
-theorem constantElectricXMagneticZ_energyDensity_nonnegative (E B : ℝ) :
+/-- Local finite-coordinate check: the combined constant field has nonnegative
+electromagnetic energy density. -/
+example (E B : ℝ) :
     0 ≤ AffineEMPotential.energyDensity
       (constantElectricXMagneticZPotential E B) := by
-  rw [constantElectricXMagneticZ_energyDensity]
+  have h_energy :
+      AffineEMPotential.energyDensity
+        (constantElectricXMagneticZPotential E B) = (E ^ 2 + B ^ 2) / 2 := by
+    simp [AffineEMPotential.energyDensity,
+      AffineEMPotential.stressEnergyTensor,
+      AffineEMPotential.raiseSecondFieldStrength,
+      AffineEMPotential.minkowskiMetric,
+      AffineEMPotential.minkowskiMetricSign,
+      AffineEMPotential.fieldStrengthContraction,
+      AffineEMPotential.raisedFieldStrength,
+      AffineEMPotential.fieldStrength, AffineEMPotential.partialDerivative,
+      constantElectricXMagneticZPotential, timeIndex, xIndex, yIndex,
+      Fin.sum_univ_four]
+    ring
+  rw [h_energy]
   nlinarith [sq_nonneg E, sq_nonneg B]
 
 /-- The combined constant field has lower-index off-diagonal stress component

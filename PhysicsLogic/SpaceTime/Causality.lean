@@ -94,101 +94,70 @@ def ChronologicalPast (metric : SpacetimeMetric) (p : SpaceTimePoint) : Set Spac
 def CausalDiamond (metric : SpacetimeMetric) (p q : SpaceTimePoint) : Set SpaceTimePoint :=
   CausalFuture metric p ∩ CausalPast metric q
 
+/-- For the Minkowski metric, the metric inner product of a coordinate
+separation is exactly the Minkowski interval. -/
+theorem minkowski_innerProduct_separation_eq_interval (x y : SpaceTimePoint) :
+    innerProduct minkowskiMetric x (fun μ => x μ - y μ) (fun μ => x μ - y μ) =
+      minkowskiInterval x y := by
+  have h_metric :
+      ∀ μ ν, minkowskiMetric.g x μ ν =
+        if μ = ν then if μ = 0 then -1 else 1 else 0 := by
+    intro μ ν
+    fin_cases μ <;> fin_cases ν <;> simp [minkowskiMetric]
+  simp [innerProduct, minkowskiInterval, minkowskiInnerProduct, h_metric,
+    Fin.sum_univ_four]
+  ring
+
 /-- Lorentz transformation preserves causal structure (Minkowski only). -/
 theorem lorentz_preserves_timelike (Λ : LorentzTransform) (x y : SpaceTimePoint) :
     Timelike minkowskiMetric x y → Timelike minkowskiMetric (Λ.apply x) (Λ.apply y) := by
   intro h_timelike
-  have h_interval_eq :
-      innerProduct minkowskiMetric x (fun μ => x μ - y μ) (fun μ => x μ - y μ) =
-        minkowskiInterval x y := by
-    simp [innerProduct, minkowskiMetric, minkowskiInnerProduct, minkowskiInterval,
-      Fin.sum_univ_four]
-    ring
   have h_inner_neg :
       innerProduct minkowskiMetric x (fun μ => x μ - y μ) (fun μ => x μ - y μ) < 0 := by
     simpa [Timelike, TangentTimelike] using h_timelike
   have h_interval_neg : minkowskiInterval x y < 0 := by
-    simpa [h_interval_eq] using h_inner_neg
-  have h_interval_inv :
-      minkowskiInterval (Λ.apply x) (Λ.apply y) = minkowskiInterval x y :=
-    lorentz_preserves_interval Λ x y
+    simpa [minkowski_innerProduct_separation_eq_interval x y] using h_inner_neg
   have h_image_interval_neg : minkowskiInterval (Λ.apply x) (Λ.apply y) < 0 := by
-    simpa [h_interval_inv] using h_interval_neg
-  have h_image_interval_eq :
-      innerProduct minkowskiMetric (Λ.apply x)
-          (fun μ => Λ.apply x μ - Λ.apply y μ) (fun μ => Λ.apply x μ - Λ.apply y μ) =
-        minkowskiInterval (Λ.apply x) (Λ.apply y) := by
-    simp [innerProduct, minkowskiMetric, minkowskiInnerProduct, minkowskiInterval,
-      Fin.sum_univ_four]
-    ring
+    simpa [lorentz_preserves_interval Λ x y] using h_interval_neg
   have h_image_inner_neg :
       innerProduct minkowskiMetric (Λ.apply x)
           (fun μ => Λ.apply x μ - Λ.apply y μ) (fun μ => Λ.apply x μ - Λ.apply y μ) < 0 := by
-    simpa [h_image_interval_eq] using h_image_interval_neg
+    simpa [minkowski_innerProduct_separation_eq_interval (Λ.apply x) (Λ.apply y)]
+      using h_image_interval_neg
   simpa [Timelike, TangentTimelike] using h_image_inner_neg
 
 theorem lorentz_preserves_spacelike (Λ : LorentzTransform) (x y : SpaceTimePoint) :
     Spacelike minkowskiMetric x y → Spacelike minkowskiMetric (Λ.apply x) (Λ.apply y) := by
   intro h_spacelike
-  have h_interval_eq :
-      innerProduct minkowskiMetric x (fun μ => x μ - y μ) (fun μ => x μ - y μ) =
-        minkowskiInterval x y := by
-    simp [innerProduct, minkowskiMetric, minkowskiInnerProduct, minkowskiInterval,
-      Fin.sum_univ_four]
-    ring
   have h_inner_pos :
       innerProduct minkowskiMetric x (fun μ => x μ - y μ) (fun μ => x μ - y μ) > 0 := by
     simpa [Spacelike, TangentSpacelike] using h_spacelike
   have h_interval_pos : minkowskiInterval x y > 0 := by
-    simpa [h_interval_eq] using h_inner_pos
-  have h_interval_inv :
-      minkowskiInterval (Λ.apply x) (Λ.apply y) = minkowskiInterval x y :=
-    lorentz_preserves_interval Λ x y
+    simpa [minkowski_innerProduct_separation_eq_interval x y] using h_inner_pos
   have h_image_interval_pos : minkowskiInterval (Λ.apply x) (Λ.apply y) > 0 := by
-    simpa [h_interval_inv] using h_interval_pos
-  have h_image_interval_eq :
-      innerProduct minkowskiMetric (Λ.apply x)
-          (fun μ => Λ.apply x μ - Λ.apply y μ) (fun μ => Λ.apply x μ - Λ.apply y μ) =
-        minkowskiInterval (Λ.apply x) (Λ.apply y) := by
-    simp [innerProduct, minkowskiMetric, minkowskiInnerProduct, minkowskiInterval,
-      Fin.sum_univ_four]
-    ring
+    simpa [lorentz_preserves_interval Λ x y] using h_interval_pos
   have h_image_inner_pos :
       innerProduct minkowskiMetric (Λ.apply x)
           (fun μ => Λ.apply x μ - Λ.apply y μ) (fun μ => Λ.apply x μ - Λ.apply y μ) > 0 := by
-    simpa [h_image_interval_eq] using h_image_interval_pos
+    simpa [minkowski_innerProduct_separation_eq_interval (Λ.apply x) (Λ.apply y)]
+      using h_image_interval_pos
   simpa [Spacelike, TangentSpacelike] using h_image_inner_pos
 
 theorem lorentz_preserves_lightlike (Λ : LorentzTransform) (x y : SpaceTimePoint) :
     Lightlike minkowskiMetric x y → Lightlike minkowskiMetric (Λ.apply x) (Λ.apply y) := by
   intro h_lightlike
-  have h_interval_eq :
-      innerProduct minkowskiMetric x (fun μ => x μ - y μ) (fun μ => x μ - y μ) =
-        minkowskiInterval x y := by
-    simp [innerProduct, minkowskiMetric, minkowskiInnerProduct, minkowskiInterval,
-      Fin.sum_univ_four]
-    ring
   have h_inner_zero :
       innerProduct minkowskiMetric x (fun μ => x μ - y μ) (fun μ => x μ - y μ) = 0 := by
     simpa [Lightlike, TangentLightlike] using h_lightlike
   have h_interval_zero : minkowskiInterval x y = 0 := by
-    simpa [h_interval_eq] using h_inner_zero
-  have h_interval_inv :
-      minkowskiInterval (Λ.apply x) (Λ.apply y) = minkowskiInterval x y :=
-    lorentz_preserves_interval Λ x y
+    simpa [minkowski_innerProduct_separation_eq_interval x y] using h_inner_zero
   have h_image_interval_zero : minkowskiInterval (Λ.apply x) (Λ.apply y) = 0 := by
-    simpa [h_interval_inv] using h_interval_zero
-  have h_image_interval_eq :
-      innerProduct minkowskiMetric (Λ.apply x)
-          (fun μ => Λ.apply x μ - Λ.apply y μ) (fun μ => Λ.apply x μ - Λ.apply y μ) =
-        minkowskiInterval (Λ.apply x) (Λ.apply y) := by
-    simp [innerProduct, minkowskiMetric, minkowskiInnerProduct, minkowskiInterval,
-      Fin.sum_univ_four]
-    ring
+    simpa [lorentz_preserves_interval Λ x y] using h_interval_zero
   have h_image_inner_zero :
       innerProduct minkowskiMetric (Λ.apply x)
           (fun μ => Λ.apply x μ - Λ.apply y μ) (fun μ => Λ.apply x μ - Λ.apply y μ) = 0 := by
-    simpa [h_image_interval_eq] using h_image_interval_zero
+    simpa [minkowski_innerProduct_separation_eq_interval (Λ.apply x) (Λ.apply y)]
+      using h_image_interval_zero
   simpa [Lightlike, TangentLightlike] using h_image_inner_zero
 
 end PhysicsLogic.SpaceTime

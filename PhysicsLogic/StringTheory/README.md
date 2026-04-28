@@ -23,21 +23,26 @@ architectural clarity, not full mathematical rigor.
 - `Backgrounds.lean`: theorem-bearing Section-03 background substrate:
   componentwise beta/EOM identification, flat finite-coordinate zero-beta
   consistency, and `c=1` lightlike mass-shell derivations.
-- `SuperstringGeneralBackgrounds.lean`: theorem-bearing Section-09 substrate for
-  NS/R picture bookkeeping, NSNS deformation weights and action coefficients,
+- `SuperstringGeneralBackgrounds.lean`: Section-09 formula substrate for NS/R
+  picture bookkeeping, NSNS deformation weights and action coefficients,
   Calabi-Yau free-field central charge and supersymmetry counts, flat-`B`
   instanton phases, Green-Schwarz BPS/light-cone counts, and superspace
-  torsion/`H` signs.
-- `PerturbativeScattering.lean`: theorem-bearing Section-04 substrate for
-  moduli-dimension plumbing counts, ghost-number selection, Beltrami/contour
-  mismatch, BRST boundary cancellation, plumbing-cylinder length, tree-channel
-  propagators, sphere normalization, Virasoro-Shapiro kinematics, torus measure
-  positivity, and `c=1` thermal T-duality.
-- `SuperstringPerturbation.lean`: theorem-bearing Section-07 substrate for
-  spin-structure counts, supermoduli even/odd dimension formulas, PCO count and
-  tree-level picture balance, diagonal Berezinians, NS plumbing coordinates and
-  regulated propagators, beta-gamma zero-mode determinants, PCO differential
-  insertions, and vertical-integration endpoint cancellation.
+  torsion/`H` signs. Arithmetic checks over these definitions are local
+  examples; exported theorem content is limited to closed NSR sector
+  picture-bookkeeping facts.
+- `PerturbativeScattering.lean`: Section-04 perturbative-scattering formula
+  substrate for moduli counts, ghost-number selection, Beltrami/contour and BRST
+  boundary predicates, plumbing coordinates, tree-channel denominators, sphere
+  normalization, Virasoro-Shapiro kinematics, torus measures, and `c=1` thermal
+  density. Arithmetic checks over these definitions are local examples, not
+  exported physics theorems.
+- `SuperstringPerturbation.lean`: Section-07 formula substrate for
+  spin-structure counts, supermoduli even/odd dimensions, PCO counts, diagonal
+  Berezinians, NS plumbing coordinates, regulated propagators, beta-gamma
+  zero-mode determinants, PCO differential insertions, and vertical-integration
+  endpoint data. Arithmetic checks over these definitions are local examples;
+  exported theorem content is limited to reusable parity, picture-balance,
+  cylinder-positivity, denominator, and PCO-contour coherence facts.
 - `SuperstringExplicitComputations.lean`: Section-08 interfaces for explicit tree/loop superstring amplitudes (NSNS and RR), spin-structure/PCO prescriptions, higher-genus ghost correlator formulas, and higher-loop vacuum/coupling-function constraints.
 - `ClosedStringFieldTheory.lean`: theorem-bearing Section-05 substrate for
   closed-string kinematic kernels, off-shell cycle dimensions, scalar
@@ -52,20 +57,27 @@ architectural clarity, not full mathematical rigor.
   flat-bracket homotopy cancellation, and pp-wave residual cancellation. The old
   source-claim package layer is retired.
 - `HeteroticStringTheory.lean`: Section-11 interfaces for heterotic worldsheet/GSO/spectrum structure, perturbative/effective couplings, non-BPS mass renormalization, background `(0,1)` sigma-model anomalies, Calabi-Yau gauge-bundle/Strominger conditions, and quantum-corrected FI/vacuum packages.
-- `DBranes.lean`: theorem-bearing Section-12 substrate for
-  bosonic/type-II/non-BPS D-brane boundary splits, boundary-state reflection
-  signs, open-string mass-shell formulas, Chan-Paton diagonal/off-diagonal mode
-  counting, stretched-string masses, BPS supercharge/RR-charge bookkeeping,
-  brane-antibrane/non-BPS normalization facts, intersecting ND-sector masses,
-  and angle-dependent tachyon/equal-angle masslessness criteria. The old
+- `DBranes.lean`: Section-12 substrate for bosonic/type-II/non-BPS D-brane
+  boundary splits, boundary-state reflection signs, open-string mass-shell
+  formulas, Chan-Paton diagonal/off-diagonal mode counting, stretched-string
+  masses, BPS supercharge/RR-charge bookkeeping, brane-antibrane normalization
+  data, intersecting ND-sector masses, and angle-dependent criteria. Exported
+  theorem content is limited to reusable split/sign/tachyonicity/coincidence
+  and Chan-Paton facts; formula-unfolding checks are local examples. The old
   source-claim package layer is retired.
-- `DBraneDynamicsBosonic.lean`: theorem-bearing Section-13 substrate for open+closed moduli-dimension plumbing, disc tachyon normalization, Chan-Paton mode counts, bosonic D-brane tension/T-duality/DBI gauge formulas, graviton-dilaton exchange simplification, and `c=1` ZZ/FZZT long-string energy relations. The old source-claim package layer is retired.
-- `DBraneDynamicsTypeII.lean`: theorem-bearing Section-14 substrate for
-  boundary supermoduli/spin-structure counts, open-closed normalization
-  denominators, disc Yang-Mills and `alpha'^2 F^4` coefficients, BPS cylinder
-  cancellation, minimal RR Dirac pairing, Type-IIA/IIB coupling rescalings,
-  BIon first-order normalization and F1 energy density, stretched-string masses,
-  and leading D0/BFSS kinetic and scattering terms. The old source-claim package
+- `DBraneDynamicsBosonic.lean`: Section-13 formula substrate for open+closed
+  moduli-dimension plumbing, disc tachyon normalization, Chan-Paton mode counts,
+  bosonic D-brane tension/T-duality/DBI gauge formulas, graviton-dilaton
+  exchange coefficients, and `c=1` ZZ/FZZT long-string energy formulas.
+  Formula-unfolding checks are local examples, not exported physics theorems.
+  The old source-claim package layer is retired.
+- `DBraneDynamicsTypeII.lean`: Section-14 formula substrate for boundary
+  supermoduli/spin-structure counts, open-closed normalization denominators,
+  disc Yang-Mills and `alpha'^2 F^4` coefficients, BPS cylinder terms, RR Dirac
+  pairing, Type-IIA/IIB coupling formulas, BIon/F1 densities,
+  stretched-string masses, and leading D0/BFSS kinetic and scattering terms.
+  Only the non-arithmetic boundary-supermoduli shift remains exported as a
+  theorem; formula rescalings are local examples. The old source-claim package
   layer is retired; full kappa-symmetric DBI/WZ, wrapped-calibration, and BFSS
   threshold-index claims remain future theorem-bearing frontiers.
 - `OpenStringFieldTheory.lean`: theorem-bearing Section-15 substrate for
@@ -74,12 +86,14 @@ architectural clarity, not full mathematical rigor.
   `KBc` homotopy exactness, marginal and rolling-tachyon residuals,
   Erler-Maccaferri projection idempotence, and open+closed BV residual
   cancellation. The old source-claim package layer is retired.
-- `DInstantons.lean`: theorem-bearing Section-16 substrate for finite
-  D-instanton transseries algebra, semiclassical instanton weights, `c=1` ZZ
-  action positivity, type-IIB D(-1) axio-dilaton action components, zero-mode
-  gauge-volume repair, single-instanton normalization powers, Chan-Paton mode
-  counts, and finite IKKT positive-term sums. The old source-claim package
-  layer is retired.
+- `DInstantons.lean`: Section-16 formula substrate for finite D-instanton
+  transseries algebra, semiclassical instanton weights, `c=1` ZZ actions,
+  type-IIB D(-1) axio-dilaton actions, zero-mode gauge-volume repair,
+  single-instanton normalization powers, Chan-Paton mode counts, and finite
+  IKKT positive-term sums. Formula-unfolding checks are local examples;
+  exported theorem content is limited to D(-1)/anti-D(-1) action components and
+  finite IKKT nonnegativity. The old
+  source-claim package layer is retired.
 - `TypeIOrientifolds.lean`: theorem-bearing Section-17 substrate for unoriented/type-I one-loop topology bookkeeping, the type-I RR projection, O9/D9 tadpole cancellation, the `SO(32)` Chan-Paton dimension consequence, O9/two-O8 charge conservation, and the non-BPS D0 D0-D9 flavor count induced by tadpole cancellation.
 - `Dualities.lean`: Section-18 interfaces for non-perturbative dualities across heterotic/type-I, NS5 sectors, type-IIB S-duality and `(p,q)` states, black-brane dictionaries, D7/F-theory, M-theory and heterotic-M-theory maps, and massive-IIA/D8 structures.
 - `GeometricSingularities.lean`: Section-19 interfaces for NS5/Taub-NUT orbifold duality, orbifold conformal manifolds and fractional branes, DSLST coset/Liouville structures, conifold transitions and worldsheet instantons, and M-theory orbifold/`G_2` singularity moduli packages.

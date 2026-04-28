@@ -10,14 +10,14 @@ set_option autoImplicit false
 
 /-!
 Section 09 superstrings in general backgrounds are represented here by finite
-theorem-bearing substrate: NS/R sector picture bookkeeping, marginal NSNS
-deformation weights, NSNS sigma-model and tree-action coefficients,
-Calabi-Yau central-charge and supersymmetry counts, flat-`B` instanton phase
-bookkeeping, Green-Schwarz BPS/light-cone counts, and the sign pattern in the
-Green-Schwarz superspace torsion and `H` constraints.  Full SCFT deformation
-theory, Yau's theorem, kappa-symmetry variation of the curved superspace
-action, and explicit nontrivial supergravity backgrounds remain theorem
-frontiers.
+typed substrate plus retained theorem content: NS/R sector picture bookkeeping,
+NSNS deformation weights, sigma-model and tree-action coefficients, Calabi-Yau
+central-charge and supersymmetry formulas, flat-`B` instanton phase bookkeeping,
+Green-Schwarz BPS/light-cone formulas, and the sign pattern in the superspace
+torsion and `H` constraints.  Formula-unfolding checks are local examples rather
+than exported physics theorems.  Full SCFT deformation theory, Yau's theorem,
+kappa-symmetry variation of the curved superspace action, and explicit
+nontrivial supergravity backgrounds remain theorem frontiers.
 -/
 
 /-- Holomorphic or antiholomorphic NSR spin-structure sector. -/
@@ -90,9 +90,9 @@ noncomputable def nsnsMasslessSuperprimaryWeight : SuperprimaryWeight where
   left := (1 / 2 : ScalingDimension)
   right := (1 / 2 : ScalingDimension)
 
-/-- The integrated descendant of a `(1/2,1/2)` NSNS superprimary is marginal,
+/-- Local check: the integrated descendant of a `(1/2,1/2)` NSNS superprimary is marginal,
 with weight `(1,1)`. -/
-theorem nsnsIntegratedDescendantWeight_massless :
+example :
     nsnsIntegratedDescendantWeight nsnsMasslessSuperprimaryWeight =
       { left := (1 : ScalingDimension), right := (1 : ScalingDimension) } := by
   rw [nsnsIntegratedDescendantWeight, nsnsMasslessSuperprimaryWeight]
@@ -108,8 +108,8 @@ noncomputable def nsnsComponentBosonicKineticCoefficient
     (alphaPrime : ℝ) : ℝ :=
   (1 / (4 * Real.pi)) * (2 / alphaPrime)
 
-/-- The component kinetic coefficient matches the superspace normalization. -/
-theorem nsnsComponentBosonicKineticCoefficient_eq_superspace
+/-- Local check: the component kinetic coefficient matches the superspace normalization. -/
+example
     (alphaPrime : ℝ) :
     nsnsComponentBosonicKineticCoefficient alphaPrime =
       nsnsSuperspaceActionCoefficient alphaPrime := by
@@ -123,9 +123,9 @@ noncomputable def nsnsTreeIntegrand
   Real.exp (-2 * dilaton) *
     (ricciScalar - hNormSq / 12 + 4 * dilatonGradientNormSq)
 
-/-- With vanishing curvature and dilaton-gradient term, the NSNS tree-action
+/-- Local check: with vanishing curvature and dilaton-gradient term, the NSNS tree-action
 integrand reduces to the expected `-H^2/12` contribution. -/
-theorem nsnsTreeIntegrand_pureH
+example
     (dilaton hNormSq : ℝ) :
     nsnsTreeIntegrand dilaton 0 hNormSq 0 =
       -(Real.exp (-2 * dilaton) * hNormSq) / 12 := by
@@ -156,8 +156,8 @@ noncomputable def nlsmFreeFieldC
     (content : CalabiYauNlsmFreeFieldContent) : CentralCharge :=
   (content.realBosons : ℝ) + (content.realMajoranaFermions : ℝ) / 2
 
-/-- The Calabi-Yau NLSM central charge is `3n`. -/
-theorem calabiYauNlsmCentralCharge_eq_three_mul
+/-- Local check: the Calabi-Yau NLSM central charge is `3n`. -/
+example
     (complexDimension : ℕ) :
     nlsmFreeFieldC (calabiYauNlsmFreeFieldContent complexDimension) =
       3 * (complexDimension : ℝ) := by
@@ -170,8 +170,8 @@ noncomputable def calabiYauSpectralFlowWeight
     (complexDimension : ℕ) : ScalingDimension :=
   (complexDimension : ℝ) / 2
 
-/-- On a Calabi-Yau threefold the spectral-flow operator has weight `3/2`. -/
-theorem calabiYauThreefoldSpectralFlowWeight :
+/-- Local check: on a Calabi-Yau threefold the spectral-flow operator has weight `3/2`. -/
+example :
     calabiYauSpectralFlowWeight 3 = (3 / 2 : ScalingDimension) := by
   calc
     calabiYauSpectralFlowWeight 3 = (3 : ℝ) / 2 := by
@@ -185,9 +185,9 @@ compactification, for the range `1 ≤ n ≤ 4` used in the source discussion. -
 def calabiYauCompactificationSuperchargeCount (complexDimension : ℕ) : ℕ :=
   2 ^ (6 - complexDimension)
 
-/-- A Calabi-Yau threefold compactification yields eight spacetime
+/-- Local check: a Calabi-Yau threefold compactification yields eight spacetime
 supercharges by the `2^(6-n)` count. -/
-theorem calabiYauThreefoldSuperchargeCount :
+example :
     calabiYauCompactificationSuperchargeCount 3 = 8 := by
   calc
     calabiYauCompactificationSuperchargeCount 3 = 2 ^ (6 - 3) := by
@@ -201,9 +201,9 @@ noncomputable def flatBInstantonPhaseExponent
     (alphaPrime bPeriod : ℝ) : ℝ :=
   bPeriod / (2 * Real.pi * alphaPrime)
 
-/-- Flat-`B` instanton phases add over homology classes because the period is
+/-- Local check: flat-`B` instanton phases add over homology classes because the period is
 additive. -/
-theorem flatBInstantonPhaseExponent_add
+example
     (alphaPrime bPeriod₁ bPeriod₂ : ℝ) :
     flatBInstantonPhaseExponent alphaPrime (bPeriod₁ + bPeriod₂) =
       flatBInstantonPhaseExponent alphaPrime bPeriod₁ +
@@ -211,8 +211,8 @@ theorem flatBInstantonPhaseExponent_add
   simp [flatBInstantonPhaseExponent]
   ring_nf
 
-/-- The perturbative flat-`B` contribution vanishes when the period is zero. -/
-theorem flatBInstantonPhaseExponent_zero_period
+/-- Local check: the perturbative flat-`B` contribution vanishes when the period is zero. -/
+example
     (alphaPrime : ℝ) :
     flatBInstantonPhaseExponent alphaPrime 0 = 0 := by
   rw [flatBInstantonPhaseExponent]
@@ -223,9 +223,9 @@ noncomputable def stretchedSuperstringBpsEnergy
     (alphaPrime stretchLength : ℝ) : ℝ :=
   |stretchLength| / (2 * Real.pi * alphaPrime)
 
-/-- Multiplying the saturated BPS energy by `2π alpha'` recovers the stretched
+/-- Local check: multiplying the saturated BPS energy by `2π alpha'` recovers the stretched
 length. -/
-theorem stretchedSuperstringBpsEnergy_mul_denominator
+example
     {alphaPrime stretchLength : ℝ} (h_alpha : alphaPrime ≠ 0) :
     stretchedSuperstringBpsEnergy alphaPrime stretchLength *
         (2 * Real.pi * alphaPrime) =
@@ -241,9 +241,9 @@ def greenSchwarzTransverseBosonCount (spacetimeDimension : ℕ) : ℕ :=
 def kappaGaugePhysicalFermionCount (fermionicCoordinateCount : ℕ) : ℕ :=
   fermionicCoordinateCount / 2
 
-/-- Ten-dimensional Green-Schwarz light-cone gauge leaves eight transverse
+/-- Local check: ten-dimensional Green-Schwarz light-cone gauge leaves eight transverse
 bosons. -/
-theorem greenSchwarzTransverseBosonCount_ten :
+example :
     greenSchwarzTransverseBosonCount 10 = 8 := by
   calc
     greenSchwarzTransverseBosonCount 10 = 10 - 2 := by
@@ -251,9 +251,9 @@ theorem greenSchwarzTransverseBosonCount_ten :
     _ = 8 := by
       norm_num
 
-/-- The 32 target-superspace fermionic coordinates reduce to 16 physical
+/-- Local check: the 32 target-superspace fermionic coordinates reduce to 16 physical
 fermionic modes after kappa gauge fixing. -/
-theorem kappaGaugePhysicalFermionCount_thirtyTwo :
+example :
     kappaGaugePhysicalFermionCount 32 = 16 := by
   calc
     kappaGaugePhysicalFermionCount 32 = 32 / 2 := by
@@ -261,9 +261,9 @@ theorem kappaGaugePhysicalFermionCount_thirtyTwo :
     _ = 16 := by
       norm_num
 
-/-- Each chiral Green-Schwarz light-cone sector carries eight physical
+/-- Local check: each chiral Green-Schwarz light-cone sector carries eight physical
 fermions. -/
-theorem greenSchwarzLightConeChiralFermionCount :
+example :
     kappaGaugePhysicalFermionCount 16 = 8 := by
   calc
     kappaGaugePhysicalFermionCount 16 = 16 / 2 := by
@@ -293,9 +293,9 @@ def gsHVectorSpinorCoefficient : GreenSchwarzSpinorBlock → ℤ
   | .rightRight => -1
   | .mixed => 0
 
-/-- The left/right dimension-zero `H` signs cancel, matching the absence of a
+/-- Local check: the left/right dimension-zero `H` signs cancel, matching the absence of a
 mixed-block vector torsion coefficient. -/
-theorem gsHVectorSpinorCoefficient_left_right_cancel :
+example :
     gsHVectorSpinorCoefficient .leftLeft +
         gsHVectorSpinorCoefficient .rightRight =
       gsTorsionVectorCoefficient .mixed := by

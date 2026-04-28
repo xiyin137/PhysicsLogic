@@ -35,10 +35,14 @@
   `closedBosonicLevelMismatch_zero_iff_levelMatched`,
   `siegelConstraint_implies_levelMatched`,
   `BosonicMassShell`,
-  `closedBosonic_tachyon_massSq`,
-  `closedBosonic_firstMassless_massSq_eq_zero`,
+  `closedBosonicMassSq`,
+  `closedBosonicTachyonLevel`,
+  `closedBosonicFirstMasslessLevel`,
   `closedBosonicMassSq_zero_iff_massless_level`,
   `closedBosonicMassSq_raiseLevel_gt`.
+  The tachyon, first-massless, and raw level-shift mass equalities are kept as
+  local Lean checks of the formula substrate rather than exported theorem
+  products.
 - Implemented in `PhysicsLogic/StringTheory/Backgrounds.lean`:
   `BackgroundBetaSystem`,
   `BetaEOMIdentification`,

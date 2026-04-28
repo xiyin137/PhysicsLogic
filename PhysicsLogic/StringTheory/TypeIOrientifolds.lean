@@ -78,9 +78,8 @@ theorem typeI_oneLoop_dilaton_weight_exponent_zero
     (TypeIOneLoopTopology.worldsheetTopology t).dilatonWeightExponent = 0 := by
   have hχ : (TypeIOneLoopTopology.worldsheetTopology t).eulerCharacteristic = 0 :=
     typeI_oneLoopTopologies_have_zero_eulerCharacteristic t
-  unfold UnorientedWorldsheetTopology.dilatonWeightExponent
-  rw [hχ]
-  norm_num
+  change -((TypeIOneLoopTopology.worldsheetTopology t).eulerCharacteristic) = 0
+  simp [hχ]
 
 /-- Type-IIB Ramond-Ramond potentials affected by the type-I `Omega` projection. -/
 inductive TypeIIBRRPotential where
@@ -149,19 +148,20 @@ theorem typeI_so32_dimension_from_tadpole (d9Branes : Nat)
     typeIChanPatonGaugeDimension d9Branes = 496 := by
   have h_count : d9Branes = 32 :=
     (typeI_tadpole_cancel_iff_d9_count_eq_32 d9Branes).mp h_cancel
-  rw [h_count]
-  unfold typeIChanPatonGaugeDimension
-  norm_num
+  have h_dimension_at_32 : typeIChanPatonGaugeDimension 32 = 496 := by
+    change 32 * (32 - 1) / 2 = 496
+    norm_num
+  simpa [h_count] using h_dimension_at_32
 
 theorem orientifold_tdual_pair_charge_conservation (exponent : Nat) :
     2 * orientifoldMinusChargeFromExponent exponent =
       orientifoldMinusChargeFromExponent (exponent + 1) := by
-  unfold orientifoldMinusChargeFromExponent
-  have hpow : ((2 : Int) ^ (exponent + 1)) = 2 * ((2 : Int) ^ exponent) := by
-    rw [pow_succ]
-    ring
-  rw [hpow]
-  ring
+  change 2 * -((2 : Int) ^ exponent) = -((2 : Int) ^ (exponent + 1))
+  calc
+    2 * -((2 : Int) ^ exponent) = -(2 * ((2 : Int) ^ exponent)) := by ring
+    _ = -(((2 : Int) ^ exponent) * 2) := by ring
+    _ = -((2 : Int) ^ (exponent + 1)) := by
+      exact congrArg (fun z : Int => -z) (pow_succ (2 : Int) exponent).symm
 
 theorem o9Minus_charge_equals_two_o8Minus_charges :
     orientifoldMinusChargeFromExponent 5 =

@@ -1,6 +1,6 @@
 # The AMPS Firewall Paradox in Lean 4
 
-This document is a faithful interpretation of the content formalized in `AMPS_clean.lean`.
+This document is a faithful interpretation of the content formalized in `AMPS.lean`.
 
 ## Setup
 
@@ -37,23 +37,21 @@ For an old black hole, the three postulates are mutually inconsistent.
 
 Proof: `product_from_purity` applied to `unitarity` and `eft` gives S(EL) = S(E) + S(L), i.e., I(E:L) = 0. But `page_theorem` applied to `is_old` gives S(EL) < S(E) + S(L), i.e., I(E:L) > 0. These are contradictory.
 
-## Mutual information analysis (proven)
+## Mutual information analysis
 
 Mutual information is defined as I(E:L) = S(E) + S(L) − S(EL) and I(L:Ã) = S(L) + S(Ã) − S(LÃ).
 
-1. **EFT implies maximal L-Ã entanglement** (`eft_maximal_LA_entanglement`): I(L:Ã) = 2S(L). From `eft`, S(LÃ) = 0; from `schmidt_L_A`, S(L) = S(Ã); so I(L:Ã) = S(L) + S(L) − 0 = 2S(L). This is the maximum possible mutual information for a bipartite system, saturated by pure entangled states.
+1. **EFT implies maximal L-Ã entanglement**: I(L:Ã) = 2S(L). From `eft`, S(LÃ) = 0; from `schmidt_L_A`, S(L) = S(Ã); so I(L:Ã) = S(L) + S(L) − 0 = 2S(L). This calculation remains Lean-checked locally rather than exported as a public theorem.
 
-2. **EFT + unitarity kill E-L correlations** (`eft_no_EL_correlation`): I(E:L) = 0. Direct consequence of `product_from_purity`: S(EL) = S(E) + S(L) gives I(E:L) = 0.
+2. **EFT + unitarity kill E-L correlations**: I(E:L) = 0. Direct consequence of `product_from_purity`: S(EL) = S(E) + S(L) gives I(E:L) = 0.
 
-3. **The paradox in mutual information form** (`amps_mutual_info_contradiction`): For an old black hole, I(E:L) = 0 ∧ I(E:L) > 0. All of L's correlations go to its interior partner Ã (I(L:Ã) = 2S(L)), leaving none for E (I(E:L) = 0). But Page's theorem requires L to be correlated with E (I(E:L) > 0).
+3. **The paradox in mutual information form**: For an old black hole, I(E:L) = 0 ∧ I(E:L) > 0. All of L's correlations go to its interior partner Ã (I(L:Ã) = 2S(L)), leaving none for E (I(E:L) = 0). But Page's theorem requires L to be correlated with E (I(E:L) > 0). The Lean file checks this form locally while keeping the public theorem surface focused on `amps_firewall_paradox`.
 
-## Equivalence principle (proven)
+## Equivalence principle
 
 The equivalence principle (`equivalence_principle`) is defined as I(L:Ã) > 0: the Hawking pair is entangled, representing a smooth horizon.
 
-    eft_implies_equivalence : S(L) > 0 → equivalence_principle
-
-From `eft_maximal_LA_entanglement`, I(L:Ã) = 2S(L). If S(L) > 0 (the Hawking mode is nontrivial), then I(L:Ã) > 0. The equivalence principle is therefore not an independent postulate but a consequence of EFT.
+The Lean file locally checks that when S(L) > 0, the EFT calculation I(L:Ã) = 2S(L) implies `equivalence_principle`. This is kept as support arithmetic rather than a public theorem export.
 
 ## Alternative resolutions (defined)
 
@@ -65,13 +63,11 @@ Three resolutions are identified, corresponding to giving up each postulate:
 
 3. **ER=EPR** (comment only, not formalized): The tensor product decomposition E ⊗ L ⊗ Ã ⊗ B' is invalid. The early radiation and interior are connected by an Einstein-Rosen bridge, so `product_from_purity` does not apply. This cannot be expressed as a condition on entropy values within the four-partite model, since it questions the model itself.
 
-## Conditional entropy (proven)
+## Conditional entropy
 
 The conditional entropy S(L|E) = S(EL) − S(E) measures how much uncertainty remains about L given knowledge of E. Unlike classical conditional entropy, the quantum version can be negative, indicating entanglement.
 
-    conditional_entropy_equals_S_L : S(L|E) = S(L)
-
-From `product_from_purity`, S(EL) = S(E) + S(L), so S(L|E) = S(L). Conditioning on E does not reduce uncertainty about L, confirming that L and E are uncorrelated under unitarity + EFT.
+From `product_from_purity`, S(EL) = S(E) + S(L), so S(L|E) = S(L). Conditioning on E does not reduce uncertainty about L, confirming that L and E are uncorrelated under unitarity + EFT. The equality is Lean-checked locally.
 
 ## What is and isn't proven
 

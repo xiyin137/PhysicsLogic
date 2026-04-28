@@ -78,15 +78,16 @@
 
 ## Formalization Progress
 - Replaced all Section-14 `StringSourceClaim`/`AssumptionId` package records in
-  `PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean` with theorem-bearing
-  finite algebraic substrates.
-- Lean now proves boundary-supermoduli shift identities, boundary
-  spin-structure and open-closed denominator recursions, disc Yang-Mills and
+  `PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean` with finite formula
+  substrate.
+- Lean now exports the boundary-supermoduli shift identity as theorem content.
+  Boundary spin-structure/open-closed denominator recursions, disc Yang-Mills and
   `alpha'^2 F^4` denominator recoveries, BPS cylinder cancellation, minimal RR
   Dirac pairing, Type-IIA/IIB coupling rescalings, BIon first-order
   normalization, BIon/F1 energy-density matching, stretched-string mass
   recovery, leading D0 scattering numerator recovery, and BFSS center-of-mass
-  kinetic rescaling.
+  kinetic rescaling are retained as local arithmetic examples rather than
+  theorem-shaped physics claims.
 - Full kappa-symmetric DBI/WZ invariance, wrapped-brane calibration theorems,
   non-Abelian SYM derivation from string amplitudes, and the BFSS threshold
   bound-state index remain future theorem-bearing frontiers and are not active
@@ -120,5 +121,6 @@
 - [x] Definitions and notation captured
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
-- [x] Candidate Lean declarations implemented
+- [x] Candidate Lean declarations implemented as formula substrate, with
+  arithmetic rescalings kept local unless promoted by a nontrivial derivation
 - [x] Stale package assumptions retired from `PhysicsLogic/Assumptions.lean`

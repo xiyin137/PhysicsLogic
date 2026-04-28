@@ -29,9 +29,9 @@ def openClosedBosonicModuliDimension
     (genus boundaries closedPunctures openPunctures : ℤ) : ℤ :=
   6 * genus - 6 + 3 * boundaries + 2 * closedPunctures + openPunctures
 
-/-- Open-string plumbing adds one gluing modulus to the sum of the two
-component moduli dimensions. -/
-theorem openClosedBosonicModuliDimension_open_plumbing
+/-- Local arithmetic check: open-string plumbing adds one gluing modulus to the
+sum of the two component moduli dimensions. -/
+example
     (h1 h2 b1 b2 n1 n2 m1 m2 : ℤ) :
     openClosedBosonicModuliDimension (h1 + h2) (b1 + b2 - 1)
         (n1 + n2) (m1 + m2 - 2) =
@@ -40,9 +40,9 @@ theorem openClosedBosonicModuliDimension_open_plumbing
   unfold openClosedBosonicModuliDimension
   ring
 
-/-- Pinching an internal open-string strip trades one boundary for two open
-punctures and leaves one plumbing modulus. -/
-theorem openClosedBosonicModuliDimension_open_loop_pinching
+/-- Local arithmetic check: pinching an internal open-string strip trades one
+boundary for two open punctures and leaves one plumbing modulus. -/
+example
     (genus boundaries closedPunctures openPunctures : ℤ) :
     openClosedBosonicModuliDimension genus boundaries closedPunctures
         openPunctures =
@@ -55,9 +55,9 @@ theorem openClosedBosonicModuliDimension_open_loop_pinching
 noncomputable def openStringNormalizationKo (alphaPrime : ℝ) : ℝ :=
   -(1 / alphaPrime)
 
-/-- The Section 13.1 normalization choice recovers the unit residue factor
-`-1` after multiplying by `alpha'`. -/
-theorem openStringNormalizationKo_mul_alphaPrime {alphaPrime : ℝ}
+/-- Local arithmetic check: the Section 13.1 normalization choice recovers the
+unit residue factor `-1` after multiplying by `alpha'`. -/
+example {alphaPrime : ℝ}
     (h_alpha : alphaPrime ≠ 0) :
     openStringNormalizationKo alphaPrime * alphaPrime = -1 := by
   unfold openStringNormalizationKo
@@ -69,8 +69,9 @@ noncomputable def discThreeOpenTachyonReducedAmplitude
     (alphaPrime openCoupling : ℝ) : ℝ :=
   -(2 * openCoupling / alphaPrime)
 
-/-- The displayed disc three-tachyon amplitude has numerator `-2 g_o`. -/
-theorem discThreeOpenTachyonReducedAmplitude_mul_alphaPrime
+/-- Local arithmetic check: the displayed disc three-tachyon amplitude has
+numerator `-2 g_o`. -/
+example
     {alphaPrime openCoupling : ℝ} (h_alpha : alphaPrime ≠ 0) :
     discThreeOpenTachyonReducedAmplitude alphaPrime openCoupling *
         alphaPrime =
@@ -83,9 +84,9 @@ noncomputable def openTachyonCubicPotentialTerm
     (alphaPrime openCoupling tachyonField : ℝ) : ℝ :=
   -(openCoupling / (3 * alphaPrime)) * tachyonField ^ (3 : ℕ)
 
-/-- At unit field value, the cubic potential coefficient is the three-point
-amplitude divided by the `3!` symmetry factor. -/
-theorem openTachyonCubicPotentialTerm_unit_field
+/-- Local arithmetic check: at unit field value, the cubic potential coefficient
+is the three-point amplitude divided by the `3!` symmetry factor. -/
+example
     {alphaPrime openCoupling : ℝ} (h_alpha : alphaPrime ≠ 0) :
     openTachyonCubicPotentialTerm alphaPrime openCoupling 1 =
       discThreeOpenTachyonReducedAmplitude alphaPrime openCoupling / 6 := by
@@ -108,8 +109,9 @@ theorem chanPatonMatrixModeCount_pos {stackSize : ℕ}
 def bosonicClosedMasslessMultiplicity (spacetimeDimension : ℕ) : ℕ :=
   spacetimeDimension - 2
 
-/-- Bosonic D-brane tension formula from the open-string coupling convention. -/
-theorem bosonicDbraneTensionFromOpen_denominator_recovery
+/-- Local arithmetic check: bosonic D-brane tension formula from the open-string
+coupling convention. -/
+example
     {alphaPrime openCoupling : ℝ}
     (h_alpha : alphaPrime ≠ 0) (h_open : openCoupling ≠ 0) :
     bosonicDbraneTensionFromOpen alphaPrime openCoupling *
@@ -134,9 +136,9 @@ noncomputable def compactCircleAmplitudeNormalization
     (radius stringCoupling : ℝ) : ℝ :=
   2 * Real.pi * radius / stringCoupling ^ (2 : ℕ)
 
-/-- T-duality preserves the compact-circle normalization factor
-`V_R g_s^{-2}`. -/
-theorem tDual_circle_normalization_preserved
+/-- Local arithmetic check: T-duality preserves the compact-circle normalization
+factor `V_R g_s^{-2}`. -/
+example
     {alphaPrime radius stringCoupling : ℝ}
     (h_alpha : 0 < alphaPrime) (h_radius : radius ≠ 0)
     (h_string : stringCoupling ≠ 0) :
@@ -156,9 +158,9 @@ noncomputable def gaugeInvariantBPlusF
     (alphaPrime bFieldPullback fieldStrength : ℝ) : ℝ :=
   bFieldPullback + 2 * Real.pi * alphaPrime * fieldStrength
 
-/-- The compensating `B`-field/worldvolume-gauge transformation leaves
-`B + 2 pi alpha' F` unchanged. -/
-theorem gaugeInvariantBPlusF_shift
+/-- Local arithmetic check: the compensating `B`-field/worldvolume-gauge
+transformation leaves `B + 2 pi alpha' F` unchanged. -/
+example
     {alphaPrime bFieldPullback fieldStrength lambda : ℝ}
     (h_alpha : alphaPrime ≠ 0) :
     gaugeInvariantBPlusF alphaPrime (bFieldPullback + lambda)
@@ -178,8 +180,9 @@ noncomputable def tDualGaugeDisplacementSlope
     (alphaPrime fieldStrength12 : ℝ) : ℝ :=
   -(2 * Real.pi * alphaPrime * fieldStrength12)
 
-/-- The D2 Born-Infeld square root is the T-dual D1 tilt square root. -/
-theorem d2BornInfeldFactor_eq_tdual_tilt
+/-- Local arithmetic check: the D2 Born-Infeld square root is the T-dual D1 tilt
+square root. -/
+example
     (alphaPrime fieldStrength12 : ℝ) :
     d2BornInfeldFactor alphaPrime fieldStrength12 =
       Real.sqrt
@@ -203,9 +206,9 @@ noncomputable def bosonicDbraneMasslessExchangeBracket (p : ℝ) : ℝ :=
   bosonicDbraneDilatonExchangeCoefficient p +
     bosonicDbraneGravitonExchangeCoefficient p
 
-/-- The dilaton and graviton contractions simplify to the universal coefficient
-`6`, matching the cylinder massless term. -/
-theorem bosonicDbraneMasslessExchangeBracket_eq_six (p : ℝ) :
+/-- Local arithmetic check: the dilaton and graviton contractions simplify to
+the universal coefficient `6`, matching the displayed cylinder massless term. -/
+example (p : ℝ) :
     bosonicDbraneMasslessExchangeBracket p = 6 := by
   unfold bosonicDbraneMasslessExchangeBracket
     bosonicDbraneDilatonExchangeCoefficient
@@ -218,9 +221,9 @@ noncomputable def cOneZzBraneMass
     (alphaPrime stringCoupling : ℝ) : ℝ :=
   1 / (4 * Real.pi * Real.sqrt alphaPrime * stringCoupling)
 
-/-- The displayed ZZ-brane mass recovers unit numerator after multiplication by
-its denominator. -/
-theorem cOneZzBraneMass_denominator_recovery
+/-- Local arithmetic check: the displayed ZZ-brane mass recovers unit numerator
+after multiplication by its denominator. -/
+example
     {alphaPrime stringCoupling : ℝ}
     (h_alpha : 0 < alphaPrime) (h_string : stringCoupling ≠ 0) :
     cOneZzBraneMass alphaPrime stringCoupling *
@@ -231,8 +234,9 @@ theorem cOneZzBraneMass_denominator_recovery
   have h_pi_ne : Real.pi ≠ 0 := Real.pi_ne_zero
   field_simp [h_sqrt_ne, h_pi_ne, h_string]
 
-/-- Positive string coupling and slope give positive ZZ-brane mass. -/
-theorem cOneZzBraneMass_pos {alphaPrime stringCoupling : ℝ}
+/-- Local arithmetic check: positive string coupling and slope give positive
+ZZ-brane mass for the displayed formula. -/
+example {alphaPrime stringCoupling : ℝ}
     (h_alpha : 0 < alphaPrime) (h_string : 0 < stringCoupling) :
     0 < cOneZzBraneMass alphaPrime stringCoupling := by
   unfold cOneZzBraneMass
@@ -244,9 +248,9 @@ noncomputable def rollingTachyonEnergyQuadratic
     (fermiLevel lambda : ℝ) : ℝ :=
   fermiLevel * (1 - Real.pi ^ (2 : ℕ) * lambda ^ (2 : ℕ))
 
-/-- The quadratic rolling-tachyon truncation lowers the energy by
-`mu pi^2 lambda^2`. -/
-theorem rollingTachyonEnergyQuadratic_drop
+/-- Local arithmetic check: the quadratic rolling-tachyon truncation lowers the
+energy by `mu pi^2 lambda^2`. -/
+example
     (fermiLevel lambda : ℝ) :
     rollingTachyonEnergyQuadratic fermiLevel lambda - fermiLevel =
       -(fermiLevel * Real.pi ^ (2 : ℕ) * lambda ^ (2 : ℕ)) := by
@@ -257,9 +261,9 @@ theorem rollingTachyonEnergyQuadratic_drop
 noncomputable def fzztBoundaryPrimaryWeight (liouvilleMomentum : ℝ) : ℝ :=
   1 + liouvilleMomentum ^ (2 : ℕ)
 
-/-- Real FZZT diagonal primaries have weight at least one, so no relevant
-boundary deformation occurs in this real slice. -/
-theorem fzztBoundaryPrimaryWeight_ge_one (liouvilleMomentum : ℝ) :
+/-- Local arithmetic check: real FZZT diagonal primaries have weight at least one
+in this displayed real-slice formula. -/
+example (liouvilleMomentum : ℝ) :
     1 ≤ fzztBoundaryPrimaryWeight liouvilleMomentum := by
   unfold fzztBoundaryPrimaryWeight
   nlinarith [sq_nonneg liouvilleMomentum]
@@ -278,9 +282,9 @@ noncomputable def zzFzztOpenStringEnergy
     (alphaPrime sParameter : ℝ) : ℝ :=
   sParameter / Real.sqrt alphaPrime
 
-/-- For real positive `s`, the ZZ-FZZT energy is fundamental-string tension
-times the displayed spatial separation. -/
-theorem zzFzzt_energy_eq_tension_mul_length
+/-- Local arithmetic check: for real positive `s`, the ZZ-FZZT energy is
+fundamental-string tension times the displayed spatial separation. -/
+example
     {alphaPrime sParameter : ℝ} (h_alpha : 0 < alphaPrime) :
     fundamentalStringTension alphaPrime *
         zzFzztSeparation alphaPrime sParameter =
@@ -299,9 +303,10 @@ noncomputable def longStringRenormalizedEnergy
     (alphaPrime sParameter omega : ℝ) : ℝ :=
   omega - 2 * sParameter / Real.sqrt alphaPrime
 
-/-- If the bare energy is written as the divergent leading term plus a finite
-part, the long-string subtraction recovers that finite part. -/
-theorem longStringRenormalizedEnergy_recovery
+/-- Local arithmetic check: if the bare energy is written as the divergent
+leading term plus a finite part, the long-string subtraction recovers that
+finite part. -/
+example
     {alphaPrime sParameter epsilon : ℝ} :
     longStringRenormalizedEnergy alphaPrime sParameter
         (2 * sParameter / Real.sqrt alphaPrime + epsilon) = epsilon := by

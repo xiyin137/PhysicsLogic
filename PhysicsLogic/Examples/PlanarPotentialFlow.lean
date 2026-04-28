@@ -26,19 +26,35 @@ noncomputable def stagnationPotential (a : ℝ) (x y : ℝ) : ℝ :=
 theorem stagnationPotential_dx (a x y : ℝ) :
     deriv (fun s => stagnationPotential a s y) x =
       stagnationU a x y := by
-  unfold stagnationPotential stagnationU
-  ring_nf
-  simp
-  ring
+  have h_deriv :
+      HasDerivAt (fun s => stagnationPotential a s y) (stagnationU a x y) x := by
+    unfold stagnationPotential stagnationU
+    have h_x_sq : HasDerivAt (fun s : ℝ => s ^ 2) (2 * x) x := by
+      simpa using (hasDerivAt_id x).pow 2
+    have h_y_sq : HasDerivAt (fun _ : ℝ => y ^ 2) 0 x := by
+      simpa using hasDerivAt_const x (y ^ 2)
+    have h_diff := h_x_sq.sub h_y_sq
+    have h_scaled := h_diff.const_mul (a / 2)
+    convert h_scaled using 1
+    ring
+  exact h_deriv.deriv
 
 /-- The y-derivative of the potential is `v = -ay`. -/
 theorem stagnationPotential_dy (a x y : ℝ) :
     deriv (fun s => stagnationPotential a x s) y =
       stagnationV a x y := by
-  unfold stagnationPotential stagnationV
-  ring_nf
-  simp
-  ring
+  have h_deriv :
+      HasDerivAt (fun s => stagnationPotential a x s) (stagnationV a x y) y := by
+    unfold stagnationPotential stagnationV
+    have h_x_sq : HasDerivAt (fun _ : ℝ => x ^ 2) 0 y := by
+      simpa using hasDerivAt_const y (x ^ 2)
+    have h_y_sq : HasDerivAt (fun s : ℝ => s ^ 2) (2 * y) y := by
+      simpa using (hasDerivAt_id y).pow 2
+    have h_diff := h_x_sq.sub h_y_sq
+    have h_scaled := h_diff.const_mul (a / 2)
+    convert h_scaled using 1
+    ring
+  exact h_deriv.deriv
 
 /-- The displayed potential generates the x-component of the stagnation
 velocity field. -/
@@ -69,9 +85,11 @@ theorem stagnation_is_planar_potential_flow (a : ℝ) :
 /-- The planar scalar vorticity of the potential stagnation flow vanishes. -/
 theorem stagnation_planar_vorticity_zero (a x y : ℝ) :
     planarScalarVorticity (stagnationU a) (stagnationV a) x y = 0 := by
-  unfold planarScalarVorticity
+  change
+    deriv (fun s => stagnationV a s y) x -
+      deriv (fun s => stagnationU a x s) y = 0
   rw [stagnationV_dx, stagnationU_dy]
-  ring
+  exact sub_self 0
 
 /-- The scalar-vorticity field of the stagnation flow is identically zero. -/
 theorem stagnation_planar_vorticity_field_zero (a : ℝ) :

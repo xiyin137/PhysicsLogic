@@ -1,6 +1,6 @@
 # Section 09: Superstrings in general backgrounds
 
-- Status: source-claim package layer retired; theorem-bearing substrate in progress
+- Status: source-claim package layer retired; formula substrate with local checks
 - Source page start: 184
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
 - Draft Lean target: `PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean`
@@ -50,13 +50,16 @@
 ## Formalization Progress
 - The previous `*Package` / `StringSourceClaim` layer has been removed from
   `PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean`.
-- The replacement proves finite facts corresponding to the explicit Section-09
-  formulas: closed NSR sector picture sums, marginality of
-  the integrated NSNS descendant, equality of superspace and component
+- The replacement keeps finite formula substrate corresponding to the explicit
+  Section-09 formulas: closed NSR sector picture sums, marginality of the
+  integrated NSNS descendant, equality of superspace and component
   normalizations, the pure-`H` term in the tree integrand, Calabi-Yau central
   charge `3n`, threefold spectral-flow weight `3/2`, threefold supercharge
   count `8`, flat-`B` period additivity, BPS denominator recovery, GS light-cone
   field counts, and the opposite signs of the dimension-zero `H` constraints.
+  The closed-sector picture sums remain exported theorem facts; the remaining
+  formula-unfolding checks are anonymous local `example`s, not public theorem
+  exports.
 - `references/stringbook/string notes.tex` lines 5065-5480 were consulted for
   this rewrite.  Full SCFT deformation theory, Ricci-flat/Yau existence,
   kappa-symmetry variation in curved superspace, and explicit non-flat

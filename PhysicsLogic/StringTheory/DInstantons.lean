@@ -13,11 +13,13 @@ open scoped BigOperators
 
 /-!
 Section 16 D-instanton content is represented here by explicit finite
-non-perturbative formulae and residual checks.  The former source-claim package
-layer for transseries, `c=1` ZZ instantons, type-IIB D(-1) instantons,
-open+closed zero-mode gauge fixing, normalization extraction, and multi-instanton
-IKKT reduction has been retired.  Full moduli-space integration, supermoduli
-measures, and matrix-integral localization remain future theorem frontiers.
+non-perturbative formula substrate plus retained theorem content.  The former
+source-claim package layer for transseries, `c=1` ZZ instantons, type-IIB D(-1)
+instantons, open+closed zero-mode gauge fixing, normalization extraction, and
+multi-instanton IKKT reduction has been retired.  Formula-unfolding checks are
+local examples rather than exported physics theorems.  Full moduli-space
+integration, supermoduli measures, and matrix-integral localization remain
+future theorem frontiers.
 -/
 
 /-- A three-sector truncation of the closed-string non-perturbative transseries. -/
@@ -31,9 +33,9 @@ def dInstantonTransseriesAmplitude
     (data : DInstantonTransseriesTruncation) : ComplexAmplitude :=
   data.perturbativeSector + data.oneInstantonSector + data.higherInstantonSector
 
-/-- Subtracting the perturbative sector leaves precisely the displayed
+/-- Local check: subtracting the perturbative sector leaves precisely the displayed
 non-perturbative sectors in the finite truncation. -/
-theorem dInstantonTransseries_nonperturbative_part
+example
     (data : DInstantonTransseriesTruncation) :
     dInstantonTransseriesAmplitude data - data.perturbativeSector =
       data.oneInstantonSector + data.higherInstantonSector := by
@@ -50,14 +52,14 @@ noncomputable def dInstantonBoltzmannWeight
     (data : DInstantonSectorData) : ProbabilityWeight :=
   Real.exp (-(data.instantonAction / data.stringCoupling))
 
-/-- Instanton weights are strictly positive for every real input. -/
-theorem dInstantonBoltzmannWeight_pos (data : DInstantonSectorData) :
+/-- Local check: instanton weights are strictly positive for every real input. -/
+example (data : DInstantonSectorData) :
     0 < dInstantonBoltzmannWeight data := by
   exact Real.exp_pos _
 
-/-- Additivity of the action gives multiplicativity of the semiclassical
+/-- Local check: additivity of the action gives multiplicativity of the semiclassical
 instanton weights at fixed nonzero coupling. -/
-theorem dInstantonBoltzmannWeight_mul_of_add_action
+example
     {g action₁ action₂ : ℝ} (hg : g ≠ 0) :
     dInstantonBoltzmannWeight ⟨g, action₁ + action₂⟩ =
       dInstantonBoltzmannWeight ⟨g, action₁⟩ *
@@ -74,8 +76,8 @@ theorem dInstantonBoltzmannWeight_mul_of_add_action
 noncomputable def cOneZzInstantonAction (gₛ : DimensionlessCoupling) : ℝ :=
   1 / (2 * gₛ)
 
-/-- The ZZ-instanton action is positive at positive string coupling. -/
-theorem cOneZzInstantonAction_pos {gₛ : DimensionlessCoupling}
+/-- Local check: the ZZ-instanton action is positive at positive string coupling. -/
+example {gₛ : DimensionlessCoupling}
     (hgₛ : 0 < gₛ) :
     0 < cOneZzInstantonAction gₛ := by
   unfold cOneZzInstantonAction
@@ -118,8 +120,8 @@ theorem antiDMinusOneInstantonAction_components (tau1 tau2 : ℝ) :
   · simp [antiDMinusOneInstantonAction, typeIIBAxioDilaton]
   · simp [antiDMinusOneInstantonAction, typeIIBAxioDilaton]
 
-/-- Positivity of the D(-1) Euclidean action follows from `tau2 > 0`. -/
-theorem dMinusOneInstantonAction_realPart_pos {tau1 tau2 : ℝ}
+/-- Local check: positivity of the D(-1) Euclidean action follows from `tau2 > 0`. -/
+example {tau1 tau2 : ℝ}
     (h_tau2 : 0 < tau2) :
     0 < (dMinusOneInstantonAction tau1 tau2).re := by
   have h_components := dMinusOneInstantonAction_components tau1 tau2
@@ -136,9 +138,9 @@ noncomputable def dInstantonZeroModeGaugeFixedMeasure
     (data : DInstantonZeroModeGaugeData) : ℝ :=
   data.faddeevPopovIntegral / data.gaugeOrbitVolume
 
-/-- Multiplying the repaired measure by the nonzero gauge volume recovers the
+/-- Local check: multiplying the repaired measure by the nonzero gauge volume recovers the
 original Faddeev-Popov integral. -/
-theorem dInstantonZeroModeGaugeFixedMeasure_mul_volume
+example
     (data : DInstantonZeroModeGaugeData)
     (h_volume : data.gaugeOrbitVolume ≠ 0) :
     dInstantonZeroModeGaugeFixedMeasure data * data.gaugeOrbitVolume =
@@ -151,8 +153,8 @@ noncomputable def singleDInstantonZeroModeNormalization
     (tau2 : ℝ) : ℝ :=
   1 / tau2 ^ 7
 
-/-- The displayed zero-mode normalization is positive at positive `tau2`. -/
-theorem singleDInstantonZeroModeNormalization_pos {tau2 : ℝ}
+/-- Local check: the displayed zero-mode normalization is positive at positive `tau2`. -/
+example {tau2 : ℝ}
     (h_tau2 : 0 < tau2) :
     0 < singleDInstantonZeroModeNormalization tau2 := by
   unfold singleDInstantonZeroModeNormalization
@@ -163,8 +165,8 @@ noncomputable def leadingSingleDInstantonRFourCoefficient
     (tau2 : ℝ) : ℝ :=
   4 * Real.pi * (1 / tau2 ^ 3)
 
-/-- The leading `R^4` coefficient is positive at positive `tau2`. -/
-theorem leadingSingleDInstantonRFourCoefficient_pos {tau2 : ℝ}
+/-- Local check: the leading `R^4` coefficient is positive at positive `tau2`. -/
+example {tau2 : ℝ}
     (h_tau2 : 0 < tau2) :
     0 < leadingSingleDInstantonRFourCoefficient tau2 := by
   unfold leadingSingleDInstantonRFourCoefficient
@@ -174,8 +176,8 @@ theorem leadingSingleDInstantonRFourCoefficient_pos {tau2 : ℝ}
 def chanPatonMatrixZeroModeCount (k : ℕ) : ℕ :=
   k * k
 
-/-- Positive instanton number gives a positive Chan-Paton matrix mode count. -/
-theorem chanPatonMatrixZeroModeCount_pos {k : ℕ} (hk : 0 < k) :
+/-- Local check: positive instanton number gives a positive Chan-Paton matrix mode count. -/
+example {k : ℕ} (hk : 0 < k) :
     0 < chanPatonMatrixZeroModeCount k := by
   unfold chanPatonMatrixZeroModeCount
   exact Nat.mul_pos hk hk

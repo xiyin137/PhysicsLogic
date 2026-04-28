@@ -29,10 +29,10 @@
 
 ## Candidate Formalization Units
 - `WorldsheetSpinParity` and positive-genus spin-structure count formulas.
-- `supermoduliEvenRealDimension`, `supermoduliBerezinianEvenDegree`, and
-  plumbing dimension theorems.
-- `supermoduliOddComplexDimension`, `requiredHolomorphicPcoCount`, and PCO
-  picture-balance theorems.
+- `supermoduliEvenRealDimension`, `supermoduliBerezinianEvenDegree`, and local
+  plumbing dimension checks.
+- `supermoduliOddComplexDimension`, `requiredHolomorphicPcoCount`, local
+  odd-moduli checks, and exported PCO picture-balance facts.
 - `diagonalOneOneBerezinian` for split `1|1` transition Jacobians.
 - `superPlumbingEvenCoordinate`, `superPlumbingCylinderLength`, and regulated
   superstring channel propagators.
@@ -45,7 +45,12 @@
 ## Hardening Notes
 - Replaced the previous package/`StringSourceClaim` layer in
   `PhysicsLogic/StringTheory/SuperstringPerturbation.lean` with finite Lean
-  formulas and theorems derived from those formulas.
+  formulas plus exported theorem content for reusable parity, picture-balance,
+  cylinder-positivity, denominator, and PCO-contour coherence facts.
+- Formula-unfolding identities for supermoduli dimensions, local plumbing maps,
+  Berezinians, propagator denominator recovery, beta-gamma determinants, and
+  theta-denominator cancellation are retained as anonymous local `example`s,
+  not public theorem exports.
 - Consulted `references/stringbook/string notes.tex` lines 3759-4480 before the
   rewrite.  The encoded facts now correspond to the explicit Section-07 formulas
   for spin-structure counts, `d_o = 2h-2+n_NS+n_R/2`, PCO replacement

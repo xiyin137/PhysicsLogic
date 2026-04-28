@@ -28,8 +28,7 @@
 
 ## Candidate Formalization Units
 - `closedStringModuliRealDimension`
-- `separatingPlumbing_moduliDimension`
-- `selfPlumbing_moduliDimension`
+- plumbing-dimension arithmetic checks, kept as local examples
 - `ghostNumberAnomaly_selection_from_moduli_count`
 - `beltramiContourMismatch`
 - `brstBoundaryVariation`
@@ -45,17 +44,16 @@
 ## Formalization Progress
 - Implemented in `PhysicsLogic/StringTheory/PerturbativeScattering.lean` with
   the former `*Package` / `*_via_source_claim` layer removed.
-- The file now proves finite formula facts: separating and self-plumbing
-  moduli-dimension counts; the holomorphic ghost-number selection rule from
-  unintegrated `c` insertions and holomorphic `b` insertions; equality from
-  vanishing Beltrami/contour mismatch; BRST variation cancellation when the
-  boundary term cancels the total derivative; `z' z = q` for the plumbing map;
-  positive cylinder length for `0 < |q| < 1`; nonvanishing of the
-  `P^2+M^2-i epsilon` denominator and inverse-propagator cancellation;
-  collapse of the factorization prefactor at `K_{S^2}=8 pi/alpha'`;
-  Virasoro-Shapiro tachyon kinematics and coefficient extraction; positivity
-  of the torus ghost-measure weight; and the `c=1` thermal density invariance
-  under `R -> alpha'/R`.
+- The file now exports reusable finite facts for the holomorphic ghost-number
+  selection rule from unintegrated `c` insertions and holomorphic `b`
+  insertions, equality from vanishing Beltrami/contour mismatch, BRST variation
+  cancellation when the boundary term cancels the total derivative, and
+  nonvanishing of the `P^2+M^2-i epsilon` denominator. Arithmetic checks over
+  plumbing dimensions, `z' z = q`, cylinder length, inverse-propagator
+  cancellation, factorization prefactors, Virasoro-Shapiro coefficient
+  extraction, torus ghost-measure positivity, and the `c=1` thermal density
+  duality are retained as local examples rather than exported theorem-shaped
+  physics claims.
 
 ## Retired Assumption Candidates
 - Removed from the active assumption registry:
@@ -94,4 +92,5 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Package assumptions retired from `PhysicsLogic/Assumptions.lean`
-- [x] Lean declarations replaced by theorem-bearing finite substrate
+- [x] Lean declarations replaced by finite formula substrate with only
+  non-arithmetic reusable facts exported as theorems

@@ -57,9 +57,10 @@ theorem fieldStrength_gaugeTransform
     (A : AffineEMPotential) (lambda : QuadraticGaugeParameter)
     (μ ν : Fin 4) :
     fieldStrength (gaugeTransform A lambda) μ ν = fieldStrength A μ ν := by
-  simp [fieldStrength, partialDerivative, gaugeTransform]
+  change A.linear ν μ + lambda.hessian ν μ -
+      (A.linear μ ν + lambda.hessian μ ν) = A.linear ν μ - A.linear μ ν
   rw [lambda.hessian_symm ν μ]
-  ring
+  exact add_sub_add_right_eq_sub (A.linear ν μ) (A.linear μ ν) (lambda.hessian μ ν)
 
 /-- Since affine field strengths are constant, their coordinate derivatives
 vanish. -/
@@ -146,10 +147,45 @@ theorem stressEnergyTensor_symm
 /-- The affine Maxwell stress-energy tensor is traceless. -/
 theorem stressEnergyTrace_zero (A : AffineEMPotential) :
     stressEnergyTrace A = 0 := by
-  simp [stressEnergyTrace, stressEnergyTensor, raiseSecondFieldStrength,
-    fieldStrengthContraction, raisedFieldStrength, fieldStrength,
-    partialDerivative, minkowskiMetric, minkowskiMetricSign, Fin.sum_univ_four]
-  ring
+  have hKinetic :
+      (∑ μ : Fin 4, minkowskiMetricSign μ *
+          ∑ α : Fin 4, fieldStrength A μ α * raiseSecondFieldStrength A μ α)
+        = fieldStrengthContraction A := by
+    rw [fieldStrengthContraction]
+    refine Finset.sum_congr rfl ?_
+    intro μ hμ
+    simp [raisedFieldStrength, raiseSecondFieldStrength, Finset.mul_sum,
+      mul_left_comm, mul_comm]
+  have hMetricTrace :
+      (∑ μ : Fin 4, minkowskiMetricSign μ * minkowskiMetric μ μ) = (4 : ℝ) := by
+    have hMetricDiagonalUnit :
+        ∀ μ : Fin 4, minkowskiMetricSign μ * minkowskiMetric μ μ = (1 : ℝ) := by
+      intro μ
+      fin_cases μ <;> simp [minkowskiMetric, minkowskiMetricSign]
+    calc
+      (∑ μ : Fin 4, minkowskiMetricSign μ * minkowskiMetric μ μ) =
+          ∑ _μ : Fin 4, (1 : ℝ) := by
+        refine Finset.sum_congr rfl ?_
+        intro μ hμ
+        exact hMetricDiagonalUnit μ
+      _ = 4 := by
+        norm_num [Fin.sum_univ_four]
+  have hTraceExpansion :
+      stressEnergyTrace A =
+        (∑ μ : Fin 4, minkowskiMetricSign μ *
+          (∑ α : Fin 4, fieldStrength A μ α * raiseSecondFieldStrength A μ α)) -
+        (1 / 4 : ℝ) * fieldStrengthContraction A *
+          (∑ μ : Fin 4, minkowskiMetricSign μ * minkowskiMetric μ μ) := by
+    unfold stressEnergyTrace stressEnergyTensor
+    simp_rw [mul_sub]
+    rw [Finset.sum_sub_distrib]
+    simp [Finset.mul_sum, mul_assoc, mul_left_comm, mul_comm]
+  calc
+    stressEnergyTrace A = fieldStrengthContraction A -
+        (1 / 4 : ℝ) * fieldStrengthContraction A * 4 := by
+      rw [hTraceExpansion, hKinetic, hMetricTrace]
+    _ = 0 := by
+      ring
 
 theorem raisedFieldStrength_gaugeTransform
     (A : AffineEMPotential) (lambda : QuadraticGaugeParameter)

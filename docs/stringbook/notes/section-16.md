@@ -1,6 +1,6 @@
 # Section 16: D-instantons
 
-- Status: source-claim package layer retired; theorem-bearing substrate in progress
+- Status: source-claim package layer retired; formula substrate with retained theorem content
 - Source page start: 333
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
 - Draft Lean target: `PhysicsLogic/StringTheory/DInstantons.lean`
@@ -61,18 +61,16 @@
 ## Formalization Progress
 - Implemented in `PhysicsLogic/StringTheory/DInstantons.lean` with the former
   `*Package` / `*_via_source_claim` layer removed.
-- The file now proves finite formula facts: subtracting the perturbative
-  sector from a three-sector transseries leaves the displayed non-perturbative
-  sectors; additive instanton actions give multiplicative semiclassical
-  weights; generic exponential instanton weights are positive and the `c=1`
-  ZZ action is positive at positive coupling; the type-IIB D(-1)
-  axio-dilaton action has real part `2 pi tau2` and imaginary part
-  `-2 pi tau1`, while the anti-instanton has the same real part and opposite
-  axion-dependent imaginary part; the zero-mode gauge-volume repair recovers
-  the original Faddeev-Popov integral; the displayed single-instanton
-  normalization powers are positive; positive instanton number gives positive
-  Chan-Paton matrix mode count; and the finite IKKT positive-term sum is
-  nonnegative.
+- The file now keeps finite formula substrate for the three-sector
+  transseries, semiclassical instanton weights, `c=1` ZZ action, type-IIB
+  D(-1)/anti-D(-1) action formulas, zero-mode gauge-volume repair,
+  single-instanton normalization powers, Chan-Paton mode counts, and the finite
+  IKKT positive-term sum. Exported theorem content is limited to the type-IIB
+  D(-1) and anti-D(-1) action-component computations and finite IKKT
+  nonnegativity; formula-unfolding checks such as
+  transseries subtraction, action-additivity weight multiplication, denominator
+  recovery, Chan-Paton count positivity, and positive-power checks are anonymous
+  local `example`s rather than public theorem exports.
 
 ## Retired Assumption Candidates
 - Removed from the active assumption registry:

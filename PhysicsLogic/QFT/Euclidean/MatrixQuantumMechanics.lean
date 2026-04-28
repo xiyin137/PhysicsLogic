@@ -20,7 +20,7 @@ def matrixCanonicalCommutatorCoefficient {N : ℕ}
   Complex.I * deltaFinComplex b c * deltaFinComplex a d
 
 /-- The diagonal canonical matrix commutator coefficient is `i`. -/
-lemma matrixCanonicalCommutatorCoefficient_same_indices {N : ℕ}
+example {N : ℕ}
     (a b : Fin N) :
     matrixCanonicalCommutatorCoefficient a b b a = Complex.I := by
   unfold matrixCanonicalCommutatorCoefficient deltaFinComplex
@@ -30,7 +30,7 @@ lemma matrixCanonicalCommutatorCoefficient_same_indices {N : ℕ}
   ring
 
 /-- A mismatch in either delta factor kills the canonical commutator coefficient. -/
-lemma matrixCanonicalCommutatorCoefficient_zero_of_mismatch {N : ℕ}
+example {N : ℕ}
     {a b c d : Fin N} (hbc : b ≠ c) :
     matrixCanonicalCommutatorCoefficient a b c d = 0 := by
   unfold matrixCanonicalCommutatorCoefficient deltaFinComplex
@@ -80,7 +80,7 @@ noncomputable def cOneGroundDensity (mu lambda : ℝ) : ℝ :=
   (1 / Real.pi) * Real.sqrt (lambda ^ (2 : ℕ) - 2 * mu)
 
 /-- The branch-difference density equals the standard `c=1` ground density. -/
-theorem cOneFermiDensity_eq_groundDensity (mu lambda : ℝ) :
+example (mu lambda : ℝ) :
     cOneFermiDensity mu lambda = cOneGroundDensity mu lambda := by
   unfold cOneFermiDensity cOneGroundDensity cOneFermiPPlus cOneFermiPMinus
   have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
@@ -97,7 +97,7 @@ noncomputable def collectiveBornOneToTwoAmplitude
   Complex.I * ((((omega1 + omega2) * omega1 * omega2) / mu) : ℂ)
 
 /-- The tree-level `1 -> 2` collective-field amplitude is symmetric in the two outgoing legs. -/
-theorem collectiveBornOneToTwoAmplitude_symm
+example
     (mu omega1 omega2 : ℝ) :
     collectiveBornOneToTwoAmplitude mu omega1 omega2 =
       collectiveBornOneToTwoAmplitude mu omega2 omega1 := by
@@ -110,7 +110,7 @@ noncomputable def longStringRenormalizedEnergy
   bareEnergy - (cutoffL - 1) / Real.pi
 
 /-- Adding back the long-string counterterm recovers the bare energy. -/
-theorem longStringRenormalizedEnergy_add_counterterm
+example
     (cutoffL bareEnergy : ℝ) :
     longStringRenormalizedEnergy cutoffL bareEnergy +
       (cutoffL - 1) / Real.pi = bareEnergy := by

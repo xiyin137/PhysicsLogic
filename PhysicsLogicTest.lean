@@ -1181,17 +1181,25 @@ example (lambda : ℝ) :
 
 example (mu lambda : ℝ) :
     cOneFermiDensity mu lambda = cOneGroundDensity mu lambda :=
-  cOneFermiDensity_eq_groundDensity mu lambda
+  by
+    unfold cOneFermiDensity cOneGroundDensity cOneFermiPPlus cOneFermiPMinus
+    have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
+    field_simp [hpi]
+    ring
 
 example (mu omega1 omega2 : ℝ) :
     collectiveBornOneToTwoAmplitude mu omega1 omega2 =
       collectiveBornOneToTwoAmplitude mu omega2 omega1 :=
-  collectiveBornOneToTwoAmplitude_symm mu omega1 omega2
+  by
+    unfold collectiveBornOneToTwoAmplitude
+    ring
 
 example (cutoffL bareEnergy : ℝ) :
     longStringRenormalizedEnergy cutoffL bareEnergy +
       (cutoffL - 1) / Real.pi = bareEnergy :=
-  longStringRenormalizedEnergy_add_counterterm cutoffL bareEnergy
+  by
+    unfold longStringRenormalizedEnergy
+    ring
 
 example (data : PhysicsLogic.QFT.CFT.TwoDimensional.AdS3Sl2BosonicWzwData)
     (h_phys : PhysicsAssumption
@@ -1409,30 +1417,11 @@ example (E : ℝ) (lambda : AffineEMPotential.QuadraticGaugeParameter) :
         (⟨0, by decide⟩ : Fin 4) (⟨1, by decide⟩ : Fin 4) = E :=
   constantElectricX_fieldStrength_gaugeInvariant E lambda
 
-example (E : ℝ) :
-    AffineEMPotential.fieldStrengthContraction
-      (constantElectricXPotential E) = -2 * E ^ 2 :=
-  constantElectricX_fieldStrengthContraction E
-
-example (E : ℝ) :
-    AffineEMPotential.maxwellLagrangianDensity
-      (constantElectricXPotential E) = E ^ 2 / 2 :=
-  constantElectricX_maxwellLagrangianDensity E
-
-example (E : ℝ) :
-    AffineEMPotential.fieldStrengthContractionQuantity.value
-      (constantElectricXPotential E) = -2 * E ^ 2 :=
-  constantElectricX_contractionQuantity_value E
-
-example (E : ℝ) :
-    AffineEMPotential.maxwellLagrangianDensityQuantity.value
-      (constantElectricXPotential E) = E ^ 2 / 2 :=
-  constantElectricX_lagrangianQuantity_value E
-
 example (E : ℝ) (lambda : AffineEMPotential.QuadraticGaugeParameter) :
     AffineEMPotential.maxwellLagrangianDensityQuantity.value
       (AffineEMPotential.gaugeTransform (constantElectricXPotential E) lambda) =
-        E ^ 2 / 2 :=
+      AffineEMPotential.maxwellLagrangianDensityQuantity.value
+        (constantElectricXPotential E) :=
   constantElectricX_lagrangianQuantity_gaugeInvariant E lambda
 
 example (B : ℝ) :
@@ -1442,20 +1431,11 @@ example (B : ℝ) :
         (⟨2, by decide⟩ : Fin 4) (⟨1, by decide⟩ : Fin 4) = -B :=
   constantMagneticZ_fieldStrength_xy_yx B
 
-example (B : ℝ) :
-    AffineEMPotential.fieldStrengthContraction
-      (constantMagneticZPotential B) = 2 * B ^ 2 :=
-  constantMagneticZ_fieldStrengthContraction B
-
-example (B : ℝ) :
-    AffineEMPotential.maxwellLagrangianDensity
-      (constantMagneticZPotential B) = -(B ^ 2) / 2 :=
-  constantMagneticZ_maxwellLagrangianDensity B
-
 example (B : ℝ) (lambda : AffineEMPotential.QuadraticGaugeParameter) :
     AffineEMPotential.maxwellLagrangianDensityQuantity.value
       (AffineEMPotential.gaugeTransform (constantMagneticZPotential B) lambda) =
-        -(B ^ 2) / 2 :=
+      AffineEMPotential.maxwellLagrangianDensityQuantity.value
+        (constantMagneticZPotential B) :=
   constantMagneticZ_lagrangianQuantity_gaugeInvariant B lambda
 
 example (E B : ℝ) :
@@ -1473,33 +1453,20 @@ example (E B : ℝ) :
         (⟨2, by decide⟩ : Fin 4) (⟨1, by decide⟩ : Fin 4) = -B :=
   constantElectricXMagneticZ_fieldStrength_components E B
 
-example (E B : ℝ) :
-    AffineEMPotential.fieldStrengthContraction
-      (constantElectricXMagneticZPotential E B) = 2 * (B ^ 2 - E ^ 2) :=
-  constantElectricXMagneticZ_fieldStrengthContraction E B
-
-example (E B : ℝ) :
-    AffineEMPotential.maxwellLagrangianDensity
-      (constantElectricXMagneticZPotential E B) = (E ^ 2 - B ^ 2) / 2 :=
-  constantElectricXMagneticZ_maxwellLagrangianDensity E B
-
 example (E B : ℝ) (lambda : AffineEMPotential.QuadraticGaugeParameter) :
     AffineEMPotential.maxwellLagrangianDensityQuantity.value
       (AffineEMPotential.gaugeTransform
         (constantElectricXMagneticZPotential E B) lambda) =
-        (E ^ 2 - B ^ 2) / 2 :=
+      AffineEMPotential.maxwellLagrangianDensityQuantity.value
+        (constantElectricXMagneticZPotential E B) :=
   constantElectricXMagneticZ_lagrangianQuantity_gaugeInvariant E B lambda
-
-example (E B : ℝ) :
-    AffineEMPotential.energyDensity
-      (constantElectricXMagneticZPotential E B) = (E ^ 2 + B ^ 2) / 2 :=
-  constantElectricXMagneticZ_energyDensity E B
 
 example (E B : ℝ) (lambda : AffineEMPotential.QuadraticGaugeParameter) :
     AffineEMPotential.energyDensityQuantity.value
       (AffineEMPotential.gaugeTransform
         (constantElectricXMagneticZPotential E B) lambda) =
-        (E ^ 2 + B ^ 2) / 2 :=
+      AffineEMPotential.energyDensityQuantity.value
+        (constantElectricXMagneticZPotential E B) :=
   constantElectricXMagneticZ_energyDensity_gaugeInvariant E B lambda
 
 example (A : AffineEMPotential) (μ ν : Fin 4) :
@@ -1510,11 +1477,6 @@ example (A : AffineEMPotential) (μ ν : Fin 4) :
 example (A : AffineEMPotential) :
     AffineEMPotential.stressEnergyTrace A = 0 :=
   AffineEMPotential.stressEnergyTrace_zero A
-
-example (E B : ℝ) :
-    0 ≤ AffineEMPotential.energyDensity
-      (constantElectricXMagneticZPotential E B) :=
-  constantElectricXMagneticZ_energyDensity_nonnegative E B
 
 example (E B : ℝ) :
     AffineEMPotential.stressEnergyTensor
@@ -2139,27 +2101,6 @@ example {consts : GRConstants} {M : MassScale} {hM : M > 0} :
   (PhysicsLogic.Examples.SchwarzschildBlackHole.schwarzschildHorizonAxisWitness
     (consts := consts) (M := M) (hM := hM)).2
 
-example (R ΔP μ L : ℝ) :
-    poiseuilleAxialVelocity R ΔP μ L R = 0 :=
-  poiseuille_noSlip_at_wall R ΔP μ L
-
-example (R ΔP μ L r : ℝ) (hr : r ≠ 0) :
-    PhysicsLogic.FluidMechanics.cylindricalRadialLaplacian
-        (poiseuilleAxialVelocity R ΔP μ L) r =
-      -ΔP / (μ * L) :=
-  poiseuilleCylindricalLaplacian R ΔP μ L r hr
-
-example (R ΔP μ L r : ℝ) :
-    deriv (poiseuilleVolumetricFluxPrimitive R ΔP μ L) r =
-      2 * Real.pi * r * poiseuilleAxialVelocity R ΔP μ L r :=
-  poiseuilleVolumetricFluxPrimitive_deriv R ΔP μ L r
-
-example (R ΔP μ L : ℝ) :
-    poiseuilleVolumetricFluxPrimitive R ΔP μ L R -
-        poiseuilleVolumetricFluxPrimitive R ΔP μ L 0 =
-      Real.pi * ΔP * R ^ 4 / (8 * μ * L) :=
-  poiseuilleVolumetricFlux_wall_value R ΔP μ L
-
 example (U h y : ℝ) :
     PhysicsLogic.FluidMechanics.planarShearLaplacian
         (couetteVelocity U h) y = 0 :=
@@ -2173,28 +2114,6 @@ example (U h μ : ℝ) (hh : 0 < h) :
     PhysicsLogic.FluidMechanics.SatisfiesSteadyPlanarShearNavierStokes
       0 μ 0 (couetteVelocity U h) 0 h :=
   couette_satisfies_steady_planar_shear_navier_stokes U h μ hh
-
-example (a x y : ℝ) :
-    PhysicsLogic.FluidMechanics.planarDivergence
-        (stagnationU a) (stagnationV a) x y = 0 :=
-  stagnation_divergence_zero a x y
-
-example (a x y : ℝ) :
-    PhysicsLogic.FluidMechanics.steadyPlanarConvectiveX
-        (stagnationU a) (stagnationV a) x y = a ^ 2 * x :=
-  stagnation_convective_x a x y
-
-example (ρ ν a x y : ℝ) (hρ : ρ ≠ 0) :
-    PhysicsLogic.FluidMechanics.steadyPlanarNSXResidual ρ ν
-        (fun _ _ => 0)
-        (stagnationU a) (stagnationV a) (stagnationPressure ρ a) x y = 0 :=
-  stagnation_ns_x_residual_zero ρ ν a x y hρ
-
-example (ρ ν a x y : ℝ) (hρ : ρ ≠ 0) :
-    PhysicsLogic.FluidMechanics.steadyPlanarNSYResidual ρ ν
-        (fun _ _ => 0)
-        (stagnationU a) (stagnationV a) (stagnationPressure ρ a) x y = 0 :=
-  stagnation_ns_y_residual_zero ρ ν a x y hρ
 
 example (ρ ν a : ℝ) (hρ : 0 < ρ) :
     PhysicsLogic.FluidMechanics.SatisfiesSteadyPlanarIncompressibleNavierStokes

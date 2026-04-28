@@ -132,7 +132,7 @@ def levelZeroTachyonEquationResidual (t : ℝ) : ℝ :=
 
 /-- The level-zero tachyon equation residual factors into the two algebraic
 branches `t = 0` and `t = 1`. -/
-theorem levelZeroTachyonEquationResidual_factor (t : ℝ) :
+example (t : ℝ) :
     levelZeroTachyonEquationResidual t = t * (t - 1) := by
   unfold levelZeroTachyonEquationResidual
   ring
@@ -142,7 +142,7 @@ def wedgeWidthProduct (α β : ℝ) : ℝ :=
   α + β
 
 /-- Wedge-state width composition is associative. -/
-theorem wedgeWidthProduct_assoc (α β γ : ℝ) :
+example (α β γ : ℝ) :
     wedgeWidthProduct (wedgeWidthProduct α β) γ =
       wedgeWidthProduct α (wedgeWidthProduct β γ) := by
   simp [wedgeWidthProduct]
@@ -196,7 +196,7 @@ def marginalDeformationSecondOrderResidual
   data.secondOrderCounterterm +
     data.opeObstructionCoefficient * data.firstOrderCoefficient ^ 2
 
-theorem marginalDeformationResidual_zero_of_counterterm
+example
     (data : MarginalDeformationSecondOrderData)
     (h_counterterm :
       data.secondOrderCounterterm =
@@ -253,7 +253,7 @@ def quantumOpenClosedBosonicBvResidual
     (data : QuantumOpenClosedBosonicBvData) : ComplexAmplitude :=
   data.classicalResidual + data.quantumCorrection + data.exceptionalDiscOnePoint
 
-theorem quantumOpenClosedBosonicBvResidual_zero_of_disc_cancels
+example
     (data : QuantumOpenClosedBosonicBvData)
     (h_disc :
       data.exceptionalDiscOnePoint =
@@ -273,7 +273,7 @@ def openClosedSuperSftLinearResidual
   data.linearizedClosedBrst + data.boundaryStateSource +
     data.auxiliaryRamondContribution
 
-theorem openClosedSuperSftLinearResidual_zero_of_auxiliary_cancels
+example
     (data : OpenClosedSuperSftBvData)
     (h_auxiliary :
       data.auxiliaryRamondContribution =

@@ -404,17 +404,14 @@ check_has_matches "FluidMechanics pipe residual has theorem-bearing algebra" \
 check_has_matches "Poiseuille canonical example exists" \
   'def\s+poiseuilleAxialVelocity\b' \
   PhysicsLogic/Examples/PoiseuilleFlow.lean
-check_has_matches "Poiseuille profile has cylindrical Laplacian theorem" \
-  'theorem\s+poiseuilleCylindricalLaplacian\b' \
-  PhysicsLogic/Examples/PoiseuilleFlow.lean
-check_has_matches "Poiseuille profile derives cylindrical flux primitive" \
-  'theorem\s+poiseuilleVolumetricFluxPrimitive_deriv\b' \
-  PhysicsLogic/Examples/PoiseuilleFlow.lean
-check_has_matches "Poiseuille profile derives Hagen-Poiseuille flow-rate value" \
-  'theorem\s+poiseuilleVolumetricFlux_wall_value\b' \
+check_has_matches "Poiseuille keeps volumetric flux primitive substrate" \
+  'def\s+poiseuilleVolumetricFluxPrimitive\b' \
   PhysicsLogic/Examples/PoiseuilleFlow.lean
 check_has_matches "Poiseuille profile satisfies reduced Navier-Stokes theorem" \
   'theorem\s+poiseuille_satisfies_steady_pipe_axial_navier_stokes\b' \
+  PhysicsLogic/Examples/PoiseuilleFlow.lean
+check_no_matches "Poiseuille exports no theorem-shaped arithmetic on definitions" \
+  '(theorem|lemma)\s+(poiseuilleAxialVelocity_deriv|poiseuilleRadialFlux_deriv|poiseuilleCylindricalLaplacian|poiseuille_noSlip_at_wall|poiseuille_noSlip_at_negative_wall|poiseuille_centerline_deriv_zero|poiseuilleVolumetricFluxPrimitive_deriv|poiseuilleVolumetricFlux_wall_value)\b' \
   PhysicsLogic/Examples/PoiseuilleFlow.lean
 check_has_matches "FluidMechanics has planar shear Navier-Stokes reduction" \
   'def\s+SatisfiesSteadyPlanarShearNavierStokes\b' \
@@ -440,14 +437,11 @@ check_has_matches "FluidMechanics has planar incompressible residual interface" 
 check_has_matches "Planar stagnation example exists" \
   'def\s+stagnationU\b' \
   PhysicsLogic/Examples/PlanarStagnationFlow.lean
-check_has_matches "Planar stagnation derives incompressibility" \
-  'theorem\s+stagnation_divergence_zero\b' \
+check_has_matches "Planar stagnation satisfies reduced Navier-Stokes theorem" \
+  'theorem\s+stagnation_satisfies_steady_planar_incompressible_navier_stokes\b' \
   PhysicsLogic/Examples/PlanarStagnationFlow.lean
-check_has_matches "Planar stagnation derives x residual" \
-  'theorem\s+stagnation_ns_x_residual_zero\b' \
-  PhysicsLogic/Examples/PlanarStagnationFlow.lean
-check_has_matches "Planar stagnation derives y residual" \
-  'theorem\s+stagnation_ns_y_residual_zero\b' \
+check_no_matches "Planar stagnation exports no theorem-shaped arithmetic on definitions" \
+  '(theorem|lemma)\s+(stagnationPressure_dx|stagnationPressure_dy|stagnation_divergence_zero|stagnation_convective_x|stagnation_convective_y|stagnationU_laplacian_zero|stagnationV_laplacian_zero|stagnation_ns_x_residual_zero|stagnation_ns_y_residual_zero)\b' \
   PhysicsLogic/Examples/PlanarStagnationFlow.lean
 check_no_matches "FluidMechanics has no uninstantiated Euler/potential/vorticity theory records" \
   'structure\s+(EulerFlowTheory|PotentialFlowTheory|VorticityTheory)\b' \
@@ -964,20 +958,8 @@ check_has_matches "ClassicalFieldTheory derives affine Maxwell stress-energy sym
 check_has_matches "ClassicalFieldTheory derives affine Maxwell stress-energy tracelessness" \
   'theorem\s+stressEnergyTrace_zero\b' \
   PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean
-check_has_matches "Maxwell U1 example computes field-strength contraction" \
-  'theorem\s+constantElectricX_fieldStrengthContraction\b' \
-  PhysicsLogic/Examples/MaxwellU1.lean
-check_has_matches "Maxwell U1 example computes Maxwell Lagrangian density" \
-  'theorem\s+constantElectricX_maxwellLagrangianDensity\b' \
-  PhysicsLogic/Examples/MaxwellU1.lean
 check_has_matches "Maxwell U1 example computes magnetic field strength" \
   'theorem\s+constantMagneticZ_fieldStrength_xy_yx\b' \
-  PhysicsLogic/Examples/MaxwellU1.lean
-check_has_matches "Maxwell U1 example computes magnetic field contraction" \
-  'theorem\s+constantMagneticZ_fieldStrengthContraction\b' \
-  PhysicsLogic/Examples/MaxwellU1.lean
-check_has_matches "Maxwell U1 example computes magnetic Maxwell Lagrangian density" \
-  'theorem\s+constantMagneticZ_maxwellLagrangianDensity\b' \
   PhysicsLogic/Examples/MaxwellU1.lean
 check_has_matches "Maxwell U1 magnetic observable is gauge invariant" \
   'theorem\s+constantMagneticZ_lagrangianQuantity_gaugeInvariant\b' \
@@ -985,23 +967,14 @@ check_has_matches "Maxwell U1 magnetic observable is gauge invariant" \
 check_has_matches "Maxwell U1 example computes combined electric and magnetic components" \
   'theorem\s+constantElectricXMagneticZ_fieldStrength_components\b' \
   PhysicsLogic/Examples/MaxwellU1.lean
-check_has_matches "Maxwell U1 example computes combined electromagnetic contraction" \
-  'theorem\s+constantElectricXMagneticZ_fieldStrengthContraction\b' \
-  PhysicsLogic/Examples/MaxwellU1.lean
-check_has_matches "Maxwell U1 example computes combined electromagnetic Lagrangian density" \
-  'theorem\s+constantElectricXMagneticZ_maxwellLagrangianDensity\b' \
-  PhysicsLogic/Examples/MaxwellU1.lean
 check_has_matches "Maxwell U1 combined observable is gauge invariant" \
   'theorem\s+constantElectricXMagneticZ_lagrangianQuantity_gaugeInvariant\b' \
-  PhysicsLogic/Examples/MaxwellU1.lean
-check_has_matches "Maxwell U1 example computes electromagnetic energy density" \
-  'theorem\s+constantElectricXMagneticZ_energyDensity\b' \
   PhysicsLogic/Examples/MaxwellU1.lean
 check_has_matches "Maxwell U1 energy density observable is gauge invariant" \
   'theorem\s+constantElectricXMagneticZ_energyDensity_gaugeInvariant\b' \
   PhysicsLogic/Examples/MaxwellU1.lean
-check_has_matches "Maxwell U1 example proves electromagnetic energy density nonnegative" \
-  'theorem\s+constantElectricXMagneticZ_energyDensity_nonnegative\b' \
+check_no_matches "Maxwell U1 exports no theorem-shaped arithmetic on definitions" \
+  '(theorem|lemma)\s+(constantElectricX_fieldStrengthContraction|constantElectricX_maxwellLagrangianDensity|constantElectricX_contractionQuantity_value|constantElectricX_lagrangianQuantity_value|constantMagneticZ_fieldStrengthContraction|constantMagneticZ_maxwellLagrangianDensity|constantElectricXMagneticZ_fieldStrengthContraction|constantElectricXMagneticZ_maxwellLagrangianDensity|constantElectricXMagneticZ_energyDensity|constantElectricXMagneticZ_energyDensity_nonnegative)\b' \
   PhysicsLogic/Examples/MaxwellU1.lean
 check_has_matches "Maxwell U1 example computes off-diagonal stress-energy component" \
   'theorem\s+constantElectricXMagneticZ_stressEnergy_time_y\b' \
@@ -1018,9 +991,6 @@ check_has_matches "ClassicalFieldTheory exposes field-strength component observa
 check_has_matches "ClassicalFieldTheory exposes Maxwell Lagrangian observable" \
   'def\s+maxwellLagrangianDensityQuantity\b' \
   PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean
-check_has_matches "Maxwell U1 example evaluates Lagrangian observable" \
-  'theorem\s+constantElectricX_lagrangianQuantity_value\b' \
-  PhysicsLogic/Examples/MaxwellU1.lean
 check_has_matches "Maxwell U1 example proves Lagrangian observable gauge invariance" \
   'theorem\s+constantElectricX_lagrangianQuantity_gaugeInvariant\b' \
   PhysicsLogic/Examples/MaxwellU1.lean
@@ -1057,11 +1027,14 @@ check_no_matches "VafaWitten setup has no unused rp_massive field" \
 check_has_matches "QuantumInformation has Page entropy snapshot" \
   'structure\s+PageEntropySnapshot\b' \
   PhysicsLogic/QuantumInformation/InformationTheorems.lean
-check_has_matches "AMPS derives old black hole from entropy snapshot" \
-  'theorem\s+BlackHole\.is_old_of_radiated_ge_half\b' \
+check_has_matches "AMPS exposes black-hole Page entropy snapshot" \
+  'def\s+BlackHole\.toPageEntropySnapshot\b' \
   PhysicsLogic/Papers/AMPS.lean
 check_no_matches "AMPS has no Page-snapshot oldness equivalence wrapper" \
-  'theorem\s+BlackHole\.is_old_iff_pageSnapshot_pastPageTime\b' \
+  'theorem\s+BlackHole\.(is_old_of_radiated_ge_half|is_old_iff_pageSnapshot_pastPageTime)\b' \
+  PhysicsLogic/Papers/AMPS.lean
+check_no_matches "AMPS exports no theorem-shaped entropy formula arithmetic" \
+  'theorem\s+(eft_maximal_LA_entanglement|eft_no_EL_correlation|page_theorem_mutual_info_positive|amps_mutual_info_contradiction|eft_implies_equivalence|conditional_entropy_equals_S_L)\b' \
   PhysicsLogic/Papers/AMPS.lean
 check_no_matches "AMPS reader no longer blocks on derived oldness" \
   '`AMPS\.BlackHole\.is_old\b' \
@@ -1184,12 +1157,15 @@ check_no_matches "Euclidean MQM has no retired assumption-discharge packages" \
   PhysicsLogic/QFT/Euclidean/MatrixQuantumMechanics.lean
 check_has_matches "Euclidean MQM derives inverted oscillator derivative" \
   'theorem\s+cOneInvertedHarmonicPotential_hasDerivAt\b' PhysicsLogic/QFT/Euclidean/MatrixQuantumMechanics.lean
-check_has_matches "Euclidean MQM derives Fermi density identity" \
-  'theorem\s+cOneFermiDensity_eq_groundDensity\b' PhysicsLogic/QFT/Euclidean/MatrixQuantumMechanics.lean
-check_has_matches "Euclidean MQM derives Born amplitude symmetry" \
-  'theorem\s+collectiveBornOneToTwoAmplitude_symm\b' PhysicsLogic/QFT/Euclidean/MatrixQuantumMechanics.lean
-check_has_matches "Euclidean MQM derives long-string counterterm identity" \
-  'theorem\s+longStringRenormalizedEnergy_add_counterterm\b' PhysicsLogic/QFT/Euclidean/MatrixQuantumMechanics.lean
+check_has_matches "Euclidean MQM keeps Fermi density substrate" \
+  'def\s+cOneFermiDensity\b' PhysicsLogic/QFT/Euclidean/MatrixQuantumMechanics.lean
+check_has_matches "Euclidean MQM keeps Born amplitude substrate" \
+  'def\s+collectiveBornOneToTwoAmplitude\b' PhysicsLogic/QFT/Euclidean/MatrixQuantumMechanics.lean
+check_has_matches "Euclidean MQM keeps long-string renormalized-energy substrate" \
+  'def\s+longStringRenormalizedEnergy\b' PhysicsLogic/QFT/Euclidean/MatrixQuantumMechanics.lean
+check_no_matches "Euclidean MQM exports no theorem-shaped arithmetic on definitions" \
+  '(theorem|lemma)\s+(matrixCanonicalCommutatorCoefficient_same_indices|matrixCanonicalCommutatorCoefficient_zero_of_mismatch|cOneFermiDensity_eq_groundDensity|collectiveBornOneToTwoAmplitude_symm|longStringRenormalizedEnergy_add_counterterm)\b' \
+  PhysicsLogic/QFT/Euclidean/MatrixQuantumMechanics.lean
 check_no_matches "Euclidean MQM retired assumption ids are absent" \
   'qftEuclideanMqm' PhysicsLogic/Assumptions.lean
 
@@ -1355,12 +1331,17 @@ check_has_matches "BosonicQuantization derives integer mismatch level matching" 
   'theorem\s+closedBosonicLevelMismatch_zero_iff_levelMatched\b' PhysicsLogic/StringTheory/BosonicQuantization.lean
 check_has_matches "BosonicQuantization derives Siegel-level matching" \
   'theorem\s+siegelConstraint_implies_levelMatched\b' PhysicsLogic/StringTheory/BosonicQuantization.lean
-check_has_matches "BosonicQuantization derives tachyon mass formula" \
-  'theorem\s+closedBosonic_tachyon_massSq\b' PhysicsLogic/StringTheory/BosonicQuantization.lean
+check_has_matches "BosonicQuantization keeps closed bosonic mass formula substrate" \
+  'def\s+closedBosonicMassSq\b' PhysicsLogic/StringTheory/BosonicQuantization.lean
+check_has_matches "BosonicQuantization keeps tachyon and first-massless level substrate" \
+  'def\s+closedBosonic(Tachyon|FirstMassless)Level\b' PhysicsLogic/StringTheory/BosonicQuantization.lean
 check_has_matches "BosonicQuantization derives massless level criterion" \
   'theorem\s+closedBosonicMassSq_zero_iff_massless_level\b' PhysicsLogic/StringTheory/BosonicQuantization.lean
 check_has_matches "BosonicQuantization derives strict positive mass spacing" \
   'theorem\s+closedBosonicMassSq_raiseLevel_gt\b' PhysicsLogic/StringTheory/BosonicQuantization.lean
+check_no_matches "BosonicQuantization exports no theorem-shaped mass formula arithmetic" \
+  '(theorem|lemma)\s+(closedBosonic_tachyon_massSq|closedBosonic_firstMassless_massSq_eq_zero|closedBosonicMassSq_raiseLevel)\b' \
+  PhysicsLogic/StringTheory/BosonicQuantization.lean
 check_no_matches "BosonicQuantization retired assumption ids are absent" \
   'stringBosonic' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_no_matches "Backgrounds has no retired source-claim packages" \
@@ -1403,33 +1384,47 @@ check_no_matches "Closed SFT retired support ids are absent" \
 check_no_matches "Superstring background has no retired source-claim packages" \
   'StringSourceClaim|AssumptionId|stringSuperBackground|_via_source_claim|_via_assumption|Assumption-discharge|Package' \
   PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
-check_has_matches "Superstring background derives NSNS descendant marginality" \
-  'theorem\s+nsnsIntegratedDescendantWeight_massless\b' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
-check_has_matches "Superstring background derives NSNS component normalization" \
-  'theorem\s+nsnsComponentBosonicKineticCoefficient_eq_superspace\b' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
-check_has_matches "Superstring background derives Calabi-Yau central charge" \
-  'theorem\s+calabiYauNlsmCentralCharge_eq_three_mul\b' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
-check_has_matches "Superstring background derives flat-B period additivity" \
-  'theorem\s+flatBInstantonPhaseExponent_add\b' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
-check_has_matches "Superstring background derives GS BPS denominator recovery" \
-  'theorem\s+stretchedSuperstringBpsEnergy_mul_denominator\b' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
-check_has_matches "Superstring background derives GS superspace sign cancellation" \
-  'theorem\s+gsHVectorSpinorCoefficient_left_right_cancel\b' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
+check_has_matches "Superstring background derives closed NSR mixed-picture bookkeeping" \
+  'theorem\s+closedNsrMixedCanonicalPicture\b' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
+check_has_matches "Superstring background derives closed NSR RR-picture bookkeeping" \
+  'theorem\s+closedNsrRamondRamondCanonicalPicture\b' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
+check_has_matches "Superstring background keeps NSNS descendant substrate" \
+  'def\s+nsnsIntegratedDescendantWeight\b' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
+check_has_matches "Superstring background keeps NSNS tree-action substrate" \
+  'def\s+nsnsTreeIntegrand\b' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
+check_has_matches "Superstring background keeps Calabi-Yau free-field substrate" \
+  'structure\s+CalabiYauNlsmFreeFieldContent\b' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
+check_has_matches "Superstring background keeps flat-B phase substrate" \
+  'def\s+flatBInstantonPhaseExponent\b' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
+check_has_matches "Superstring background keeps GS BPS energy substrate" \
+  'def\s+stretchedSuperstringBpsEnergy\b' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
+check_has_matches "Superstring background keeps GS spinor coefficient substrate" \
+  'def\s+gsHVectorSpinorCoefficient\b' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
+check_no_matches "Superstring background exports no theorem-shaped arithmetic on definitions" \
+  '(theorem|lemma)\s+(nsnsIntegratedDescendantWeight_massless|nsnsComponentBosonicKineticCoefficient_eq_superspace|nsnsTreeIntegrand_pureH|calabiYauNlsmCentralCharge_eq_three_mul|calabiYauThreefoldSpectralFlowWeight|calabiYauThreefoldSuperchargeCount|flatBInstantonPhaseExponent_add|flatBInstantonPhaseExponent_zero_period|stretchedSuperstringBpsEnergy_mul_denominator|greenSchwarzTransverseBosonCount_ten|kappaGaugePhysicalFermionCount_thirtyTwo|greenSchwarzLightConeChiralFermionCount|gsHVectorSpinorCoefficient_left_right_cancel)\b' \
+  PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
 check_no_matches "Superstring background retired support ids are absent" \
   'stringSuperBackground' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_no_matches "Superstring perturbation has no retired source-claim packages" \
   'StringSourceClaim|AssumptionId|stringSuperPerturbative|_via_source_claim|_via_assumption|Assumption-discharge|Package' \
   PhysicsLogic/StringTheory/SuperstringPerturbation.lean
-check_has_matches "Superstring perturbation derives even-dimension plumbing" \
-  'theorem\s+separatingNsPlumbing_evenDimension\b' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
-check_has_matches "Superstring perturbation derives odd-dimension plumbing" \
-  'theorem\s+separatingNsPlumbing_oddDimension\b' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
+check_has_matches "Superstring perturbation keeps supermoduli even-dimension substrate" \
+  'def\s+supermoduliEvenRealDimension\b' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
+check_has_matches "Superstring perturbation keeps supermoduli odd-dimension substrate" \
+  'def\s+supermoduliOddComplexDimension\b' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
 check_has_matches "Superstring perturbation derives PCO picture balance" \
   'theorem\s+genusZeroNs_requiredPcos_pictureBalance\b' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
-check_has_matches "Superstring perturbation derives beta-gamma determinant integral" \
-  'theorem\s+betaGammaZeroModeDeltaIntegral_mul_det\b' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
+check_has_matches "Superstring perturbation derives plumbing cylinder positivity" \
+  'theorem\s+superPlumbingCylinderLength_pos\b' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
+check_has_matches "Superstring perturbation derives channel denominator nonvanishing" \
+  'theorem\s+superstringChannelDenominator_ne_zero\b' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
+check_has_matches "Superstring perturbation keeps beta-gamma determinant substrate" \
+  'def\s+PcoCoordinatesNondegenerate\b' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
 check_has_matches "Superstring perturbation derives vertical PCO cancellation" \
   'theorem\s+verticalCompletedPcoContour_eq_horizontal\b' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
+check_no_matches "Superstring perturbation exports no theorem-shaped arithmetic on definitions" \
+  '(theorem|lemma)\s+(supermoduliEvenRealDimension_eq_twice_berezinianEvenDegree|separatingNsPlumbing_evenDimension|nonseparatingNsPlumbing_evenDimension|nsPuncture_adds_one_oddModulus|ramondPair_adds_one_oddModulus|separatingNsPlumbing_oddDimension|nonseparatingNsPlumbing_oddDimension|diagonalOneOneBerezinian_squareRoot|superPlumbingEvenCoordinate_mul_local|superstringChannelPropagator_mul_denominator|separatingNsFactorization_normalization|betaGammaZeroModeDeltaIntegral_mul_det|pcoRegularizedIntegrand_mul_theta)\b' \
+  PhysicsLogic/StringTheory/SuperstringPerturbation.lean
 check_no_matches "Superstring perturbation retired support ids are absent" \
   'stringSuperPerturbative' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_no_matches "Superstring field-theory has no retired source-claim packages" \
@@ -1449,18 +1444,25 @@ check_no_matches "Superstring field-theory retired support ids are absent" \
 check_no_matches "D-instanton lane has no retired source-claim packages" \
   'StringSourceClaim|AssumptionId|stringDinstanton|_via_source_claim|_via_assumption|Assumption-discharge|Package' \
   PhysicsLogic/StringTheory/DInstantons.lean
-check_has_matches "D-instanton lane derives transseries nonperturbative part" \
-  'theorem\s+dInstantonTransseries_nonperturbative_part\b' PhysicsLogic/StringTheory/DInstantons.lean
-check_has_matches "D-instanton lane derives instanton weight multiplicativity" \
-  'theorem\s+dInstantonBoltzmannWeight_mul_of_add_action\b' PhysicsLogic/StringTheory/DInstantons.lean
+check_has_matches "D-instanton lane keeps transseries amplitude substrate" \
+  'def\s+dInstantonTransseriesAmplitude\b' PhysicsLogic/StringTheory/DInstantons.lean
+check_has_matches "D-instanton lane keeps instanton weight substrate" \
+  'def\s+dInstantonBoltzmannWeight\b' PhysicsLogic/StringTheory/DInstantons.lean
+check_has_matches "D-instanton lane keeps c=1 ZZ action substrate" \
+  'def\s+cOneZzInstantonAction\b' PhysicsLogic/StringTheory/DInstantons.lean
 check_has_matches "D-instanton lane derives D(-1) action components" \
   'theorem\s+dMinusOneInstantonAction_components\b' PhysicsLogic/StringTheory/DInstantons.lean
 check_has_matches "D-instanton lane derives anti-D(-1) action components" \
   'theorem\s+antiDMinusOneInstantonAction_components\b' PhysicsLogic/StringTheory/DInstantons.lean
-check_has_matches "D-instanton lane derives zero-mode gauge-volume recovery" \
-  'theorem\s+dInstantonZeroModeGaugeFixedMeasure_mul_volume\b' PhysicsLogic/StringTheory/DInstantons.lean
+check_has_matches "D-instanton lane keeps zero-mode gauge-measure substrate" \
+  'def\s+dInstantonZeroModeGaugeFixedMeasure\b' PhysicsLogic/StringTheory/DInstantons.lean
+check_has_matches "D-instanton lane keeps single-instanton normalization substrate" \
+  'def\s+singleDInstantonZeroModeNormalization\b' PhysicsLogic/StringTheory/DInstantons.lean
 check_has_matches "D-instanton lane derives IKKT finite-sum nonnegativity" \
   'theorem\s+ikktPositiveTermSum_nonneg\b' PhysicsLogic/StringTheory/DInstantons.lean
+check_no_matches "D-instanton lane exports no theorem-shaped arithmetic on definitions" \
+  '(theorem|lemma)\s+(dInstantonTransseries_nonperturbative_part|dInstantonBoltzmannWeight_pos|dInstantonBoltzmannWeight_mul_of_add_action|cOneZzInstantonAction_pos|dMinusOneInstantonAction_realPart_pos|dInstantonZeroModeGaugeFixedMeasure_mul_volume|singleDInstantonZeroModeNormalization_pos|leadingSingleDInstantonRFourCoefficient_pos|chanPatonMatrixZeroModeCount_pos)\b' \
+  PhysicsLogic/StringTheory/DInstantons.lean
 check_no_matches "D-instanton retired support ids are absent" \
   'stringDinstanton' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_no_matches "Open-string field-theory has no retired source-claim packages" \
@@ -1470,12 +1472,15 @@ check_has_matches "Open-string field-theory derives four-puncture disk dimension
   'theorem\s+diskFourOpenTreeDimension_eq_one\b' PhysicsLogic/StringTheory/OpenStringFieldTheory.lean
 check_has_matches "Open-string field-theory derives cubic equation cancellation" \
   'theorem\s+wittenCubicOsft_solution_of_star_cancels_brst\b' PhysicsLogic/StringTheory/OpenStringFieldTheory.lean
-check_has_matches "Open-string field-theory derives wedge-width associativity" \
-  'theorem\s+wedgeWidthProduct_assoc\b' PhysicsLogic/StringTheory/OpenStringFieldTheory.lean
+check_has_matches "Open-string field-theory keeps wedge-width substrate" \
+  'def\s+wedgeWidthProduct\b' PhysicsLogic/StringTheory/OpenStringFieldTheory.lean
 check_has_matches "Open-string field-theory derives tachyon-vacuum homotopy exactness" \
   'theorem\s+kbcHomotopy_closed_is_exact\b' PhysicsLogic/StringTheory/OpenStringFieldTheory.lean
 check_has_matches "Open-string field-theory derives Erler-Maccaferri projection idempotence" \
   'theorem\s+erlerMaccaferriProjection_idempotent\b' PhysicsLogic/StringTheory/OpenStringFieldTheory.lean
+check_no_matches "Open-string field-theory exports no theorem-shaped arithmetic on definitions" \
+  '(theorem|lemma)\s+(levelZeroTachyonEquationResidual_factor|wedgeWidthProduct_assoc|marginalDeformationResidual_zero_of_counterterm|quantumOpenClosedBosonicBvResidual_zero_of_disc_cancels|openClosedSuperSftLinearResidual_zero_of_auxiliary_cancels)\b' \
+  PhysicsLogic/StringTheory/OpenStringFieldTheory.lean
 check_no_matches "Open-string field-theory retired support ids are absent" \
   'stringOsft' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_no_matches "Holography has no retired source-claim packages" \
@@ -1493,35 +1498,35 @@ check_no_matches "Holography retired support ids are absent" \
 check_no_matches "Perturbative scattering has no retired source-claim packages" \
   'StringSourceClaim|AssumptionId|stringPerturbative|_via_source_claim|_via_assumption|Assumption-discharge|Package' \
   PhysicsLogic/StringTheory/PerturbativeScattering.lean
-check_has_matches "Perturbative scattering derives separating plumbing dimension" \
-  'theorem\s+separatingPlumbing_moduliDimension\b' PhysicsLogic/StringTheory/PerturbativeScattering.lean
+check_has_matches "Perturbative scattering keeps closed-string moduli dimension substrate" \
+  'def\s+closedStringModuliRealDimension\b' PhysicsLogic/StringTheory/PerturbativeScattering.lean
 check_has_matches "Perturbative scattering derives ghost-number selection" \
   'theorem\s+ghostNumberAnomaly_selection_from_moduli_count\b' PhysicsLogic/StringTheory/PerturbativeScattering.lean
-check_has_matches "Perturbative scattering derives plumbing coordinate identity" \
-  'theorem\s+plumbingFixtureCoordinate_mul_local\b' PhysicsLogic/StringTheory/PerturbativeScattering.lean
 check_has_matches "Perturbative scattering derives channel denominator nonzero" \
   'theorem\s+treeChannelDenominator_ne_zero\b' PhysicsLogic/StringTheory/PerturbativeScattering.lean
-check_has_matches "Perturbative scattering derives c=1 thermal duality" \
-  'theorem\s+cOneThermalVacuumDensity_dual\b' PhysicsLogic/StringTheory/PerturbativeScattering.lean
+check_has_matches "Perturbative scattering keeps c=1 thermal density substrate" \
+  'def\s+cOneThermalVacuumDensity\b' PhysicsLogic/StringTheory/PerturbativeScattering.lean
+check_no_matches "Perturbative scattering exports no theorem-shaped arithmetic on definitions" \
+  '(theorem|lemma)\s+(separatingPlumbing_moduliDimension|selfPlumbing_moduliDimension|plumbingFixtureCoordinate_mul_local|plumbingCylinderLength_pos|treeChannelPropagator_mul_denominator|factorizationPrefactor_at_sphereNormalization|tachyonMandelstam_sum|virasoroShapiroReducedAmplitude_div_kernel|torusGhostMeasureWeight_pos|cOneThermalVacuumDensity_dual)\b' \
+  PhysicsLogic/StringTheory/PerturbativeScattering.lean
 check_no_matches "Perturbative scattering retired support ids are absent" \
   'stringPerturbative' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_no_matches "Bosonic D-brane dynamics has no retired source-claim packages" \
   'StringSourceClaim|AssumptionId|stringDbraneDynamicsBosonic|_via_source_claim|_via_assumption|Assumption-discharge|Package' \
   PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
-check_has_matches "Bosonic D-brane dynamics derives open plumbing dimension" \
-  'theorem\s+openClosedBosonicModuliDimension_open_plumbing\b' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
-check_has_matches "Bosonic D-brane dynamics derives disc tachyon normalization" \
-  'theorem\s+discThreeOpenTachyonReducedAmplitude_mul_alphaPrime\b' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
-check_has_matches "Bosonic D-brane dynamics derives T-dual circle normalization" \
-  'theorem\s+tDual_circle_normalization_preserved\b' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
-check_has_matches "Bosonic D-brane dynamics derives B plus F gauge invariance" \
-  'theorem\s+gaugeInvariantBPlusF_shift\b' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
-check_has_matches "Bosonic D-brane dynamics derives massless exchange bracket" \
-  'theorem\s+bosonicDbraneMasslessExchangeBracket_eq_six\b' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
-check_has_matches "Bosonic D-brane dynamics derives ZZ-FZZT energy relation" \
-  'theorem\s+zzFzzt_energy_eq_tension_mul_length\b' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
-check_has_matches "Bosonic D-brane dynamics derives long-string subtraction" \
-  'theorem\s+longStringRenormalizedEnergy_recovery\b' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
+check_has_matches "Bosonic D-brane dynamics keeps open-closed moduli substrate" \
+  'def\s+openClosedBosonicModuliDimension\b' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
+check_has_matches "Bosonic D-brane dynamics keeps disc tachyon formula substrate" \
+  'def\s+discThreeOpenTachyonReducedAmplitude\b' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
+check_has_matches "Bosonic D-brane dynamics keeps B plus F formula substrate" \
+  'def\s+gaugeInvariantBPlusF\b' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
+check_has_matches "Bosonic D-brane dynamics keeps massless exchange bracket substrate" \
+  'def\s+bosonicDbraneMasslessExchangeBracket\b' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
+check_has_matches "Bosonic D-brane dynamics keeps ZZ-FZZT energy substrate" \
+  'def\s+zzFzztOpenStringEnergy\b' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
+check_no_matches "Bosonic D-brane dynamics exports no theorem-shaped arithmetic on definitions" \
+  '(theorem|lemma)\s+(openClosedBosonicModuliDimension_open_plumbing|openClosedBosonicModuliDimension_open_loop_pinching|openStringNormalizationKo_mul_alphaPrime|discThreeOpenTachyonReducedAmplitude_mul_alphaPrime|openTachyonCubicPotentialTerm_unit_field|bosonicDbraneTensionFromOpen_denominator_recovery|tDual_circle_normalization_preserved|gaugeInvariantBPlusF_shift|d2BornInfeldFactor_eq_tdual_tilt|bosonicDbraneMasslessExchangeBracket_eq_six|cOneZzBraneMass_denominator_recovery|cOneZzBraneMass_pos|rollingTachyonEnergyQuadratic_drop|fzztBoundaryPrimaryWeight_ge_one|zzFzzt_energy_eq_tension_mul_length|longStringRenormalizedEnergy_recovery)\b' \
+  PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
 check_no_matches "Bosonic D-brane dynamics retired support ids are absent" \
   'stringDbraneDynamicsBosonic' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_no_matches "Type-II D-brane dynamics has no retired source-claim packages" \
@@ -1529,14 +1534,17 @@ check_no_matches "Type-II D-brane dynamics has no retired source-claim packages"
   PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
 check_has_matches "Type-II D-brane dynamics derives boundary supermoduli shifts" \
   'theorem\s+typeIIBoundarySupermoduli_boundary_shift\b' PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
-check_has_matches "Type-II D-brane dynamics derives disc Yang-Mills rescaling" \
-  'theorem\s+typeIIDiscYangMillsCoupling_rescale\b' PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
-check_has_matches "Type-II D-brane dynamics derives RR Dirac pairing" \
-  'theorem\s+typeIIDiracPairingUnits_minimal\b' PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
-check_has_matches "Type-II D-brane dynamics derives BIon BPS relation" \
-  'theorem\s+typeIIBionElectricField_solves_bps_equation\b' PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
-check_has_matches "Type-II D-brane dynamics derives D0 scattering numerator" \
-  'theorem\s+typeIID0LongDistancePotentialLeading_rescale\b' PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
+check_has_matches "Type-II D-brane dynamics keeps disc Yang-Mills formula substrate" \
+  'def\s+typeIIDiscYangMillsCoupling\b' PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
+check_has_matches "Type-II D-brane dynamics keeps RR Dirac-pairing formula substrate" \
+  'def\s+typeIIDiracPairingUnits\b' PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
+check_has_matches "Type-II D-brane dynamics keeps BIon electric-field formula substrate" \
+  'def\s+typeIIBionElectricFieldFromSlope\b' PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
+check_has_matches "Type-II D-brane dynamics keeps D0 scattering formula substrate" \
+  'def\s+typeIID0LongDistancePotentialLeading\b' PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
+check_no_matches "Type-II D-brane dynamics exports no theorem-shaped arithmetic on definitions" \
+  '(theorem|lemma)\s+(typeIIBoundarySpinStructureCount_nextBoundary|typeIIOpenClosedNormalization_boundary|typeIIOpenClosedNormalization_handle|typeIIDiscYangMillsCoupling_rescale|typeIIFourGaugeAlphaPrimeSquaredCoefficient_rescale|typeIIOpenStringDbraneTension_rescale|typeIICylinderBpsCancellation|typeIICylinderBraneAntibraneDoubling|typeIIDiracPairingUnits_minimal|typeIIBStringCouplingFromD1Tension_rescale|typeIIAStringCouplingFromD0Mass_rescale|typeIIAD0MassFromStringCoupling_rescale|typeIIBionElectricField_solves_bps_equation|typeIIBionEnergyDensity_fundamentalStringTension|typeIIStackedDbraneStretchedMass_rescale|typeIID0LongDistancePotentialLeading_rescale|typeIIBfssCenterOfMassKinetic_rescale)\b' \
+  PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
 check_no_matches "Type-II D-brane dynamics retired support ids are absent" \
   'stringDbraneDynamicsTypeII' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_no_matches "D-brane core has no retired source-claim packages" \
@@ -1550,16 +1558,19 @@ check_has_matches "D-brane core derives open bosonic tachyonicity" \
   'theorem\s+openBosonicDbrane_level_zero_tachyonic\b' PhysicsLogic/StringTheory/DBranes.lean
 check_has_matches "D-brane core derives Chan-Paton decomposition" \
   'theorem\s+dbraneChanPatonMatrixModeCount_decomposition\b' PhysicsLogic/StringTheory/DBranes.lean
-check_has_matches "D-brane core derives stretched-string mass recovery" \
-  'theorem\s+dbraneStretchedStringMass_denominator_recovery\b' PhysicsLogic/StringTheory/DBranes.lean
+check_has_matches "D-brane core keeps stretched-string mass substrate" \
+  'def\s+dbraneStretchedStringMass\b' PhysicsLogic/StringTheory/DBranes.lean
 check_has_matches "D-brane core derives RR charge cancellation" \
   'theorem\s+braneAntibraneNetRrCharge_zero\b' PhysicsLogic/StringTheory/DBranes.lean
 check_has_matches "D-brane core derives intersecting ND tachyonicity" \
   'theorem\s+intersectingDbraneNsMassSq_nd_two_tachyonic\b' PhysicsLogic/StringTheory/DBranes.lean
-check_has_matches "D-brane core derives D1 angle tachyonicity" \
-  'theorem\s+d1d1PrimeLowestNsMassSq_tachyonic\b' PhysicsLogic/StringTheory/DBranes.lean
+check_has_matches "D-brane core keeps D1 angle mass substrate" \
+  'def\s+d1d1PrimeLowestNsMassSq\b' PhysicsLogic/StringTheory/DBranes.lean
 check_has_matches "D-brane core derives equal-angle masslessness" \
   'theorem\s+d2d2Prime_equalAngles_massless\b' PhysicsLogic/StringTheory/DBranes.lean
+check_no_matches "D-brane core exports no theorem-shaped arithmetic on definitions" \
+  '(theorem|lemma)\s+(openBosonicDbraneMassSq_alphaPrime_recovery|openBosonicDbrane_level_one_massless_numerator|dbraneTranslatedPosition_displacement|orientedOpenStringEndpointCharges_total_zero|dbraneStretchedStringMass_denominator_recovery|openSuperstringDbraneMassSq_alphaPrime_recovery|braneAntibranePairTension_eq_two|nonBpsBoundaryStateNorm_sq|intersectingDbraneNsMassSq_alphaPrime_recovery|intersectingDbraneNsMassSq_nd_four_massless|intersectingDbranePreservedSupercharges_mod_four_quarter|d1d1PrimeLowestNsMassSq_denominator_recovery|d1d1PrimeLowestNsMassSq_tachyonic|d2d2PrimeModePair_sum_zero|d2d2PrimeSmoothingPolynomial_zero_modulus)\b' \
+  PhysicsLogic/StringTheory/DBranes.lean
 check_no_matches "D-brane core retired support ids are absent" \
   'stringDbrane(BosonicBoundary|OpenBosonic|BoundaryMarginal|ChanPaton|TypeII|OpenSuperstring|Bps|NonBps|Intersecting|AtAngles)' \
   PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean

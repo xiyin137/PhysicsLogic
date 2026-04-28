@@ -40,16 +40,23 @@ noncomputable def downstreamPressureFromMomentum
 /-- The x-axis velocity has normal component equal to its scalar speed. -/
 theorem xVelocity_dot_xNormal (u : ℝ) :
     (∑ i : Fin 3, xVelocity u i * xNormal i) = u := by
+  have h_components :
+      ∀ i : Fin 3, xVelocity u i * xNormal i = if i = 0 then u else 0 := by
+    intro i
+    fin_cases i <;> simp [xVelocity, xNormal]
   rw [Fin.sum_univ_three]
-  norm_num [xVelocity, xNormal]
+  simp [h_components]
 
 /-- The downstream velocity definition enforces mass-flux continuity. -/
 theorem downstream_mass_flux_eq
     (ρUp ρDown uUp : ℝ) (hρDown : ρDown ≠ 0) :
     ρUp * uUp =
       ρDown * downstreamVelocityFromMassFlux ρUp ρDown uUp := by
-  unfold downstreamVelocityFromMassFlux
-  field_simp [hρDown]
+  calc
+    ρUp * uUp =
+        ρDown * (ρUp * uUp / ρDown) := by
+      field_simp [hρDown]
+    _ = ρDown * downstreamVelocityFromMassFlux ρUp ρDown uUp := by rfl
 
 /-- The downstream pressure definition enforces normal-momentum continuity. -/
 theorem downstream_pressure_momentum_eq
@@ -57,8 +64,13 @@ theorem downstream_pressure_momentum_eq
     pUp + ρUp * uUp ^ 2 =
       downstreamPressureFromMomentum ρUp ρDown pUp uUp uDown +
         ρDown * uDown ^ 2 := by
-  unfold downstreamPressureFromMomentum
-  ring
+  calc
+    pUp + ρUp * uUp ^ 2 =
+        (pUp + ρUp * uUp ^ 2 - ρDown * uDown ^ 2) +
+          ρDown * uDown ^ 2 := by
+      ring
+    _ = downstreamPressureFromMomentum ρUp ρDown pUp uUp uDown +
+        ρDown * uDown ^ 2 := by rfl
 
 /-- A concrete one-dimensional normal shock satisfies the Rankine-Hugoniot mass
 and normal-momentum jump conditions by construction of the downstream state. -/

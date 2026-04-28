@@ -20,13 +20,12 @@
 - `cOneInvertedHarmonicPotential_hasDerivAt`: derivative of the potential.
 - `cOneFermiPPlus`, `cOneFermiPMinus`, `cOneFermiDensity`,
   `cOneGroundDensity`: semiclassical Fermi-surface branches and density.
-- `cOneFermiDensity_eq_groundDensity`: density algebra theorem.
 - `collectiveBornOneToTwoAmplitude` and
-  `collectiveBornOneToTwoAmplitude_symm`: tree-level amplitude formula and
-  outgoing-leg symmetry theorem.
+  local outgoing-leg symmetry check: tree-level amplitude formula and
+  finite algebra sanity check.
 - `longStringRenormalizedEnergy` and
-  `longStringRenormalizedEnergy_add_counterterm`: non-singlet long-string
-  counterterm formula and solved identity.
+  local counterterm-recovery check: non-singlet long-string counterterm
+  formula and finite algebra sanity check.
 
 ## Assumption Candidates
 - No active MQM assumption ids remain in the registry after the package cleanup.
@@ -37,10 +36,12 @@
 ## Current Formalization Mapping
 - Retired the old assumption-discharge package records from
   `PhysicsLogic/QFT/Euclidean/MatrixQuantumMechanics.lean`.
-- Current Lean content derives local algebraic/calculus facts: diagonal
-  canonical commutator coefficients, the inverted-oscillator derivative,
-  the Fermi branch-density identity, Born-amplitude outgoing-leg symmetry,
-  and long-string counterterm recovery.
+- Current Lean content keeps local algebraic checks for diagonal canonical
+  commutator coefficients, Fermi branch-density, Born-amplitude outgoing-leg
+  symmetry, and long-string counterterm recovery. The public theorem product
+  in this lane is the inverted-oscillator derivative; the rest remains
+  formula substrate until singlet reduction, instantons, reflection, and
+  integral equations have real theorem-bearing interfaces.
 
 ## Subsections
 - [x] Q.1 One-matrix quantum mechanics (p.809)

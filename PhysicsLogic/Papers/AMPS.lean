@@ -79,7 +79,7 @@ def BlackHole.toPageEntropySnapshot (bh : BlackHole) :
   radiatedEntropy_nonneg := bh.radiatedEntropy_nonneg
   radiatedEntropy_le_initial := bh.radiatedEntropy_le_initial
 
-theorem BlackHole.is_old_of_radiated_ge_half (bh : BlackHole)
+example (bh : BlackHole)
     (h_half : bh.radiatedEntropy ≥ bh.initialEntropy / 2) :
     bh.is_old := by
   unfold BlackHole.is_old
@@ -158,20 +158,20 @@ noncomputable def mutual_info_LA {bh : BlackHole} (s : AMPSSetup bh) : ℝ :=
   s.S_L + s.S_A - s.S_LA
 
 /-- EFT implies L and Ã are maximally entangled: I(L:Ã) = 2S(L). -/
-theorem eft_maximal_LA_entanglement {bh : BlackHole} (setup : AMPSSetup bh) :
+example {bh : BlackHole} (setup : AMPSSetup bh) :
     mutual_info_LA setup = 2 * setup.S_L := by
   unfold mutual_info_LA
   linarith [setup.schmidt_L_A setup.eft, setup.eft]
 
 /-- EFT + unitarity force L to be uncorrelated with E: I(E:L) = 0. -/
-theorem eft_no_EL_correlation {bh : BlackHole} (setup : AMPSSetup bh) :
+example {bh : BlackHole} (setup : AMPSSetup bh) :
     mutual_info_EL setup = 0 := by
   unfold mutual_info_EL
   linarith [setup.product_from_purity setup.unitarity setup.eft]
 
 /-- Page's theorem says precisely that an old black hole has positive
 mutual information between the early radiation and the next outgoing mode. -/
-theorem page_theorem_mutual_info_positive {bh : BlackHole} (setup : AMPSSetup bh)
+example {bh : BlackHole} (setup : AMPSSetup bh)
     (h_old : bh.is_old) :
     mutual_info_EL setup > 0 := by
   unfold mutual_info_EL
@@ -179,10 +179,16 @@ theorem page_theorem_mutual_info_positive {bh : BlackHole} (setup : AMPSSetup bh
 
 /-- The AMPS paradox in mutual information form:
     I(E:L) = 0 from EFT + unitarity, but I(E:L) > 0 from Page's theorem. -/
-theorem amps_mutual_info_contradiction {bh : BlackHole} (setup : AMPSSetup bh)
+example {bh : BlackHole} (setup : AMPSSetup bh)
     (h_old : bh.is_old) :
     mutual_info_EL setup = 0 ∧ mutual_info_EL setup > 0 := by
-  exact ⟨eft_no_EL_correlation setup, page_theorem_mutual_info_positive setup h_old⟩
+  have h_no_correlation : mutual_info_EL setup = 0 := by
+    unfold mutual_info_EL
+    linarith [setup.product_from_purity setup.unitarity setup.eft]
+  have h_page_positive : mutual_info_EL setup > 0 := by
+    unfold mutual_info_EL
+    linarith [setup.page_theorem h_old]
+  exact ⟨h_no_correlation, h_page_positive⟩
 
 -- ========================================
 -- EQUIVALENCE PRINCIPLE
@@ -194,11 +200,12 @@ theorem amps_mutual_info_contradiction {bh : BlackHole} (setup : AMPSSetup bh)
 def equivalence_principle {bh : BlackHole} (setup : AMPSSetup bh) : Prop :=
   mutual_info_LA setup > 0
 
-theorem eft_implies_equivalence {bh : BlackHole} (setup : AMPSSetup bh)
+example {bh : BlackHole} (setup : AMPSSetup bh)
     (h_nontrivial : setup.S_L > 0) :
     equivalence_principle setup := by
   unfold equivalence_principle
-  linarith [eft_maximal_LA_entanglement setup]
+  unfold mutual_info_LA
+  linarith [setup.schmidt_L_A setup.eft, setup.eft]
 
 -- ========================================
 -- ALTERNATIVE RESOLUTIONS
@@ -235,7 +242,7 @@ noncomputable def conditional_entropy_L_given_E {bh : BlackHole} (s : AMPSSetup 
   s.S_EL - s.S_E
 
 /-- EFT + unitarity imply S(L|E) = S(L): L and E are uncorrelated. -/
-theorem conditional_entropy_equals_S_L {bh : BlackHole} (setup : AMPSSetup bh) :
+example {bh : BlackHole} (setup : AMPSSetup bh) :
     conditional_entropy_L_given_E setup = setup.S_L := by
   unfold conditional_entropy_L_given_E
   linarith [setup.product_from_purity setup.unitarity setup.eft]

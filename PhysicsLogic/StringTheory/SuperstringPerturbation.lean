@@ -13,11 +13,13 @@ set_option autoImplicit false
 
 /-!
 Section 07 superstring perturbation theory is represented here by finite
-theorem-bearing substrate: supermoduli dimension counts, PCO bookkeeping,
-diagonal Berezinian factors, plumbing-fixture identities, beta-gamma zero-mode
-determinants, and vertical-integration cancellation identities.  The full
-supermanifold integration theory, SCFT OPE derivation of the PCO, and analytic
-control of spurious singularities remain future theorem frontiers.
+typed substrate plus retained theorem content: spin-structure signs, supermoduli
+dimension and PCO bookkeeping, diagonal Berezinian factors, plumbing-fixture
+formulas, beta-gamma zero-mode determinants, and vertical-integration
+cancellation identities.  Formula-unfolding checks are local examples rather
+than exported physics theorems.  The full supermanifold integration theory,
+SCFT OPE derivation of the PCO, and analytic control of spurious singularities
+remain future theorem frontiers.
 -/
 
 /-- Spin-structure parity on the reduced worldsheet. -/
@@ -55,17 +57,17 @@ def supermoduliEvenRealDimension (genus punctures : ℕ) : ℤ :=
 def supermoduliBerezinianEvenDegree (genus punctures : ℕ) : ℤ :=
   3 * (genus : ℤ) - 3 + (punctures : ℤ)
 
-/-- The even real dimension is twice the chiral Berezinian even degree. -/
-theorem supermoduliEvenRealDimension_eq_twice_berezinianEvenDegree
+/-- Local check: the even real dimension is twice the chiral Berezinian even degree. -/
+example
     (genus punctures : ℕ) :
     supermoduliEvenRealDimension genus punctures =
       2 * supermoduliBerezinianEvenDegree genus punctures := by
   simp [supermoduliEvenRealDimension, supermoduliBerezinianEvenDegree]
   ring
 
-/-- Separating NS plumbing has the expected real even-dimension count: two
+/-- Local check: separating NS plumbing has the expected real even-dimension count: two
 additional local punctures plus the complex sewing parameter. -/
-theorem separatingNsPlumbing_evenDimension
+example
     (leftGenus rightGenus leftExternal rightExternal : ℕ) :
     supermoduliEvenRealDimension (leftGenus + rightGenus)
         (leftExternal + rightExternal) =
@@ -74,9 +76,9 @@ theorem separatingNsPlumbing_evenDimension
   simp [supermoduliEvenRealDimension]
   ring
 
-/-- Nonseparating NS plumbing turns two local NS punctures into a handle and
+/-- Local check: nonseparating NS plumbing turns two local NS punctures into a handle and
 adds the same complex sewing parameter to the even dimension count. -/
-theorem nonseparatingNsPlumbing_evenDimension (genus external : ℕ) :
+example (genus external : ℕ) :
     supermoduliEvenRealDimension (genus + 1) external =
       supermoduliEvenRealDimension genus (external + 2) + 2 := by
   simp [supermoduliEvenRealDimension]
@@ -93,24 +95,24 @@ def supermoduliBerezinianOddDegree
     (genus nsPunctures ramondPairs : ℕ) : ℤ :=
   supermoduliOddComplexDimension genus nsPunctures ramondPairs
 
-/-- Each NS puncture contributes one odd modulus. -/
-theorem nsPuncture_adds_one_oddModulus
+/-- Local check: each NS puncture contributes one odd modulus. -/
+example
     (genus nsPunctures ramondPairs : ℕ) :
     supermoduliOddComplexDimension genus (nsPunctures + 1) ramondPairs =
       supermoduliOddComplexDimension genus nsPunctures ramondPairs + 1 := by
   simp [supermoduliOddComplexDimension]
   ring
 
-/-- Each pair of Ramond punctures contributes one odd modulus. -/
-theorem ramondPair_adds_one_oddModulus
+/-- Local check: each pair of Ramond punctures contributes one odd modulus. -/
+example
     (genus nsPunctures ramondPairs : ℕ) :
     supermoduliOddComplexDimension genus nsPunctures (ramondPairs + 1) =
       supermoduliOddComplexDimension genus nsPunctures ramondPairs + 1 := by
   simp [supermoduliOddComplexDimension]
   ring
 
-/-- Separating NS plumbing leaves the total odd-moduli count additive. -/
-theorem separatingNsPlumbing_oddDimension
+/-- Local check: separating NS plumbing leaves the total odd-moduli count additive. -/
+example
     (leftGenus rightGenus leftExternalNS rightExternalNS
       leftRamondPairs rightRamondPairs : ℕ) :
     supermoduliOddComplexDimension (leftGenus + rightGenus)
@@ -123,9 +125,9 @@ theorem separatingNsPlumbing_oddDimension
   simp [supermoduliOddComplexDimension]
   ring
 
-/-- Nonseparating NS plumbing raises genus and consumes two local NS punctures
+/-- Local check: nonseparating NS plumbing raises genus and consumes two local NS punctures
 without changing the odd-moduli count. -/
-theorem nonseparatingNsPlumbing_oddDimension
+example
     (genus externalNS ramondPairs : ℕ) :
     supermoduliOddComplexDimension (genus + 1) externalNS ramondPairs =
       supermoduliOddComplexDimension genus (externalNS + 2) ramondPairs := by
@@ -167,9 +169,9 @@ noncomputable def diagonalOneOneBerezinian
     (evenJacobian oddJacobian : ℂ) : ℂ :=
   evenJacobian / oddJacobian
 
-/-- For a split superconformal transition with odd Jacobian `h` and even
+/-- Local check: for a split superconformal transition with odd Jacobian `h` and even
 Jacobian `h^2`, the diagonal Berezinian is `h`. -/
-theorem diagonalOneOneBerezinian_squareRoot
+example
     {oddJacobian : ℂ} (h_odd : oddJacobian ≠ 0) :
     diagonalOneOneBerezinian (oddJacobian ^ (2 : ℕ)) oddJacobian =
       oddJacobian := by
@@ -181,8 +183,8 @@ noncomputable def superPlumbingEvenCoordinate
     (sewingParameter localCoordinate : ℂ) : ℂ :=
   sewingParameter / localCoordinate
 
-/-- Away from the puncture, super-plumbing satisfies `z' z = q`. -/
-theorem superPlumbingEvenCoordinate_mul_local
+/-- Local check: away from the puncture, super-plumbing satisfies `z' z = q`. -/
+example
     {sewingParameter localCoordinate : ℂ} (h_local : localCoordinate ≠ 0) :
     superPlumbingEvenCoordinate sewingParameter localCoordinate *
         localCoordinate = sewingParameter := by
@@ -223,8 +225,8 @@ noncomputable def superstringChannelPropagator
     (momentumSq massSq epsilon : ℝ) : ℂ :=
   1 / superstringChannelDenominator momentumSq massSq epsilon
 
-/-- Multiplying the regulated propagator by its denominator gives one. -/
-theorem superstringChannelPropagator_mul_denominator
+/-- Local check: multiplying the regulated propagator by its denominator gives one. -/
+example
     {momentumSq massSq epsilon : ℝ} (h_epsilon : epsilon ≠ 0) :
     superstringChannelPropagator momentumSq massSq epsilon *
         superstringChannelDenominator momentumSq massSq epsilon = 1 := by
@@ -245,7 +247,7 @@ def separatingNsFactorizationPhase : ℂ :=
 
 /-- If a pair of lower-genus normalizations satisfies the Section-07 recursion,
 the factored amplitude coefficient is the higher-genus normalization. -/
-theorem separatingNsFactorization_normalization
+example
     {leftNorm rightNorm gluedNorm : ℂ}
     (h_recursion : leftNorm * rightNorm = separatingNsFactorizationPhase * gluedNorm) :
     (Complex.I * leftNorm * rightNorm) = gluedNorm := by
@@ -267,9 +269,9 @@ def PcoCoordinatesNondegenerate {pcoCount : ℕ}
     (evaluation : BetaGammaZeroModeMatrix pcoCount) : Prop :=
   Matrix.det evaluation ≠ 0
 
-/-- For nondegenerate PCO coordinates, multiplying by the determinant recovers
+/-- Local check: for nondegenerate PCO coordinates, multiplying by the determinant recovers
 the unit Berezin integral over the beta zero modes. -/
-theorem betaGammaZeroModeDeltaIntegral_mul_det {pcoCount : ℕ}
+example {pcoCount : ℕ}
     {evaluation : BetaGammaZeroModeMatrix pcoCount}
     (h_nonzero : PcoCoordinatesNondegenerate evaluation) :
     (1 / Matrix.det evaluation) * Matrix.det evaluation = 1 := by
@@ -282,9 +284,9 @@ noncomputable def pcoRegularizedIntegrand
     (betaGammaDeterminant numeratorCorrection thetaSection : ℂ) : ℂ :=
   betaGammaDeterminant * numeratorCorrection / thetaSection
 
-/-- Away from the spurious-singularity divisor, the regularized integrand has the
+/-- Local check: away from the spurious-singularity divisor, the regularized integrand has the
 displayed determinant/theta numerator. -/
-theorem pcoRegularizedIntegrand_mul_theta
+example
     {betaGammaDeterminant numeratorCorrection thetaSection : ℂ}
     (h_theta : thetaSection ≠ 0) :
     pcoRegularizedIntegrand betaGammaDeterminant numeratorCorrection thetaSection *

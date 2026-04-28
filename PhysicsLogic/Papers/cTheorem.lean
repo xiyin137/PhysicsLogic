@@ -118,11 +118,9 @@ noncomputable def momentum_space_kernel (p_squared : ℝ) : ℝ :=
 
 theorem momentum_kernel_negative (p_squared : ℝ) (h : p_squared > 0) :
   momentum_space_kernel p_squared < 0 := by
-  unfold momentum_space_kernel
-  simp [h]
-  apply div_neg_of_neg_of_pos
-  · norm_num
-  · apply mul_pos h; exact Real.sqrt_pos.mpr h
+  change (if p_squared > 0 then -1 / (p_squared * sqrt p_squared) else 0) < 0
+  rw [if_pos h]
+  exact div_neg_of_neg_of_pos neg_one_lt_zero (mul_pos h (Real.sqrt_pos.mpr h))
 
 /-- Positive version of kernel: -K(p²) > 0 for p² > 0 -/
 noncomputable def positive_kernel_function (p_squared : ℝ) : ℝ :=
@@ -130,8 +128,8 @@ noncomputable def positive_kernel_function (p_squared : ℝ) : ℝ :=
 
 theorem kernel_positivity (p_squared : ℝ) (h : p_squared > 0) :
   positive_kernel_function p_squared > 0 := by
-  unfold positive_kernel_function
-  linarith [momentum_kernel_negative p_squared h]
+  change -momentum_space_kernel p_squared > 0
+  exact neg_pos.mpr (momentum_kernel_negative p_squared h)
 
 /-! ## Complete Setup for the c-Theorem
 
@@ -314,23 +312,25 @@ theorem sign_beta_times_derivative
   (setup : CTheoremSetup H)
   (i : Fin setup.theory.n_couplings) :
   setup.theory.beta_functions i * setup.coupling_derivative i ≤ 0 := by
-  unfold CTheoremSetup.coupling_derivative
-  have h := spectral_weighted_positive setup i
+  change setup.theory.beta_functions i *
+      (-(3 / (4 * Real.pi^2)) * setup.theory.beta_functions i *
+        setup.spectral_weighted_integral i) ≤ 0
+  have h_spectral_weight := spectral_weighted_positive setup i
   have h_const : (0 : ℝ) < 3 / (4 * Real.pi^2) := by
     apply div_pos
     · norm_num
     · apply mul_pos; norm_num; apply sq_pos_of_pos Real.pi_pos
+  have h_nonneg :
+      setup.theory.beta_functions i ^ 2 * (3 / (4 * Real.pi^2)) *
+        setup.spectral_weighted_integral i ≥ 0 := by
+    exact mul_nonneg
+      (mul_nonneg (sq_nonneg _) (le_of_lt h_const))
+      h_spectral_weight
   -- Goal: β * (-(3/(4π²)) * β * integral) ≤ 0
   -- = -β² * (3/(4π²)) * integral ≤ 0
   calc setup.theory.beta_functions i * (-(3 / (4 * Real.pi^2)) * setup.theory.beta_functions i * setup.spectral_weighted_integral i)
       = -(setup.theory.beta_functions i ^ 2 * (3 / (4 * Real.pi^2)) * setup.spectral_weighted_integral i) := by ring
-    _ ≤ 0 := by
-        apply neg_nonpos_of_nonneg
-        apply mul_nonneg
-        apply mul_nonneg
-        · exact sq_nonneg _
-        · linarith
-        · exact h
+    _ ≤ 0 := neg_nonpos_of_nonneg h_nonneg
 
 /-- Helper lemma: sum of non-positive terms is non-positive -/
 theorem sum_nonpositive {n : ℕ} (f : Fin n → ℝ) (h : ∀ i, f i ≤ 0) :

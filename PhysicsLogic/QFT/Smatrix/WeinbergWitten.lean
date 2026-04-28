@@ -408,7 +408,8 @@ theorem forwardStressTensorEntry_energy_energy_nonzero
   have hreal :
       (p.p 0 * p.p 0) / (((2 * Real.pi) ^ (3 : ℕ)) * p.p 0) ≠ 0 :=
     div_ne_zero hnum hden
-  unfold forwardStressTensorEntry
+  change (((p.p 0 * p.p 0) /
+    (((2 * Real.pi) ^ (3 : ℕ)) * p.p 0) : ℝ) : ℂ) ≠ 0
   exact_mod_cast hreal
 
 /-- The selected energy-energy tensor mode has a nonzero momentum-normalized
@@ -438,7 +439,8 @@ theorem forwardCurrentEntry_energy_nonzero
   have hreal :
       (charge * p.p 0) / (((2 * Real.pi) ^ (3 : ℕ)) * p.p 0) ≠ 0 :=
     div_ne_zero hnum hden
-  unfold forwardCurrentEntry
+  change ((((charge * p.p 0) /
+    (((2 * Real.pi) ^ (3 : ℕ)) * p.p 0) : ℝ) : ℂ) ≠ 0)
   exact_mod_cast hreal
 
 /-- The selected energy-current vector mode has a nonzero forward limit when
@@ -504,39 +506,18 @@ lemma SmearedFieldOperator.apply_smul
 /-- Rotation phases add in the expected way. -/
 lemma rotationPhase_add (a b θ : ℝ) :
     rotationPhase a θ * rotationPhase b θ = rotationPhase (a + b) θ := by
-  calc
-    rotationPhase a θ * rotationPhase b θ
-      = Complex.exp (Complex.I * (((a * θ : ℝ) : ℂ))) *
-          Complex.exp (Complex.I * (((b * θ : ℝ) : ℂ))) := rfl
-    _ = Complex.exp
-          ((Complex.I * (((a * θ : ℝ) : ℂ))) +
-            (Complex.I * (((b * θ : ℝ) : ℂ)))) := by
-          rw [← Complex.exp_add]
-    _ = Complex.exp (Complex.I * ((((a + b) * θ : ℝ) : ℂ))) := by
-          congr 1
-          rw [show ((a + b) * θ : ℝ) = a * θ + b * θ by ring, Complex.ofReal_add, mul_add]
-    _ = rotationPhase (a + b) θ := rfl
+  simpa [rotationPhase, add_mul, Complex.ofReal_add, mul_add]
+    using
+      (Complex.exp_add
+        (Complex.I * (((a * θ : ℝ) : ℂ)))
+        (Complex.I * (((b * θ : ℝ) : ℂ)))).symm
 
 /-- Complex conjugation flips the sign of the rotation weight. -/
 lemma star_rotationPhase (a θ : ℝ) :
     star (rotationPhase a θ) = rotationPhase (-a) θ := by
-  calc
-    star (rotationPhase a θ)
-      = Complex.exp (conj (Complex.I * (((a * θ : ℝ) : ℂ)))) := by
-          simpa [rotationPhase] using
-            (Complex.exp_conj (Complex.I * (((a * θ : ℝ) : ℂ)))).symm
-    _ = Complex.exp (Complex.I * ((((-a) * θ : ℝ) : ℂ))) := by
-          congr 1
-          rw [map_mul, Complex.conj_I, Complex.conj_ofReal]
-          calc
-            -Complex.I * (((a * θ : ℝ) : ℂ))
-              = Complex.I * (-(((a * θ : ℝ) : ℂ))) := by ring
-            _ = Complex.I * ((((-a) * θ : ℝ) : ℂ)) := by
-              congr 1
-              rw [← Complex.ofReal_neg]
-              congr 1
-              ring
-    _ = rotationPhase (-a) θ := rfl
+  simpa [rotationPhase, Complex.ofReal_mul, map_mul, mul_comm, mul_left_comm,
+    mul_assoc] using
+    (Complex.exp_conj (Complex.I * (((a * θ : ℝ) : ℂ)))).symm
 
 lemma rotationPhase_sub_mul (a b θ : ℝ) :
     rotationPhase (a - b) θ =
@@ -556,10 +537,13 @@ lemma rotationPhase_self_mul_inv (b θ : ℝ) :
     rotationPhase b θ * Complex.exp (-(Complex.I * (((b * θ : ℝ) : ℂ)))) =
         Complex.exp
           ((Complex.I * (((b * θ : ℝ) : ℂ))) + (-(Complex.I * (((b * θ : ℝ) : ℂ))))) := by
-            rw [rotationPhase, ← Complex.exp_add]
+            simpa [rotationPhase] using
+              (Complex.exp_add
+                (Complex.I * (((b * θ : ℝ) : ℂ)))
+                (-(Complex.I * (((b * θ : ℝ) : ℂ))))).symm
     _ = Complex.exp 0 := by
           congr 1
-          ring_nf
+          simp
     _ = 1 := by simp
 
 /-- If two rotation phases agree at the same angle, then the phase difference is `1`. -/

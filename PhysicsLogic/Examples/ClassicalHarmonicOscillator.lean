@@ -29,14 +29,42 @@ def phaseOscillatorHamiltonian (m k : ℝ) : Hamiltonian 1 :=
 theorem oscillatorHamiltonian_partial_p
     (m k q p : ℝ) (hm : m ≠ 0) :
     deriv (fun p' => oscillatorHamiltonian m k q p') p = p / m := by
-  simp [oscillatorHamiltonian]
-  field_simp [hm]
+  have h_deriv :
+      HasDerivAt (fun p' => oscillatorHamiltonian m k q p') (p / m) p := by
+    unfold oscillatorHamiltonian
+    have h_square : HasDerivAt (fun p' : ℝ => p' ^ 2) (2 * p) p := by
+      simpa using (hasDerivAt_id p).pow 2
+    have h_kinetic :
+        HasDerivAt (fun p' : ℝ => p' ^ 2 / (2 * m))
+          ((2 * p) / (2 * m)) p := by
+      simpa using h_square.div_const (2 * m)
+    have h_potential :
+        HasDerivAt (fun _ : ℝ => k * q ^ 2 / 2) 0 p := by
+      simpa using hasDerivAt_const p (k * q ^ 2 / 2)
+    have h_sum := h_kinetic.add h_potential
+    convert h_sum using 1
+    field_simp [hm]
+    ring
+  exact h_deriv.deriv
 
 /-- The coordinate derivative of the oscillator Hamiltonian is `k q`. -/
 theorem oscillatorHamiltonian_partial_q (m k q p : ℝ) :
     deriv (fun q' => oscillatorHamiltonian m k q' p) q = k * q := by
-  simp [oscillatorHamiltonian]
-  ring
+  have h_deriv :
+      HasDerivAt (fun q' => oscillatorHamiltonian m k q' p) (k * q) q := by
+    unfold oscillatorHamiltonian
+    have h_kinetic :
+        HasDerivAt (fun _ : ℝ => p ^ 2 / (2 * m)) 0 q := by
+      simpa using hasDerivAt_const q (p ^ 2 / (2 * m))
+    have h_square : HasDerivAt (fun q' : ℝ => q' ^ 2) (2 * q) q := by
+      simpa using (hasDerivAt_id q).pow 2
+    have h_potential :
+        HasDerivAt (fun q' : ℝ => k * q' ^ 2 / 2) ((k * (2 * q)) / 2) q := by
+      simpa using ((h_square.const_mul k).div_const 2)
+    have h_sum := h_kinetic.add h_potential
+    convert h_sum using 1
+    ring
+  exact h_deriv.deriv
 
 /-- Scalar Hamilton equations for the one-dimensional oscillator. -/
 def SatisfiesOscillatorHamiltonEquations
@@ -93,8 +121,14 @@ theorem sinusoidalPosition_hasDerivAt (A B ω t : ℝ) :
     HasDerivAt (sinusoidalPosition A B ω)
       (ω * (-A * Real.sin (ω * t) + B * Real.cos (ω * t))) t := by
   unfold sinusoidalPosition
-  have hcos := cos_omega_hasDerivAt ω t
-  have hsin := sin_omega_hasDerivAt ω t
+  have hcos :
+      HasDerivAt (fun s => Real.cos (ω * s))
+        (-ω * Real.sin (ω * t)) t :=
+    cos_omega_hasDerivAt ω t
+  have hsin :
+      HasDerivAt (fun s => Real.sin (ω * s))
+        (ω * Real.cos (ω * t)) t :=
+    sin_omega_hasDerivAt ω t
   have h := (hcos.const_mul A).add (hsin.const_mul B)
   convert h using 1
   ring

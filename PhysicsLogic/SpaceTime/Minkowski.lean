@@ -39,20 +39,20 @@ noncomputable def minkowskiInterval (x y : SpaceTimePoint) : ℝ :=
   minkowskiInnerProduct (fun μ => x μ - y μ) (fun μ => x μ - y μ)
 
 /-- Minkowski metric is symmetric -/
-theorem minkowski_symm (x y : SpaceTimePoint) :
+example (x y : SpaceTimePoint) :
   minkowskiInnerProduct x y = minkowskiInnerProduct y x := by
   simp [minkowskiInnerProduct]
   ring
 
 /-- Minkowski metric is bilinear -/
-theorem minkowski_bilinear (a b : ℝ) (x y z : SpaceTimePoint) :
+example (a b : ℝ) (x y z : SpaceTimePoint) :
   minkowskiInnerProduct (fun μ => a * x μ + b * y μ) z =
   a * minkowskiInnerProduct x z + b * minkowskiInnerProduct y z := by
   simp [minkowskiInnerProduct]
   ring
 
 /-- Interval is symmetric -/
-theorem interval_symm (x y : SpaceTimePoint) :
+example (x y : SpaceTimePoint) :
   minkowskiInterval x y = minkowskiInterval y x := by
   simp [minkowskiInterval, minkowskiInnerProduct]
   ring
@@ -202,7 +202,7 @@ def restrictedPoincareImageGen {d : ℕ} [NeZero d]
   poincareImageGen g.toPoincare O
 
 /-- In 4D, the general Minkowski inner product specializes to the explicit 4D form. -/
-theorem minkowskiInnerProductGen_four (x y : Fin 4 → ℝ) :
+example (x y : Fin 4 → ℝ) :
     minkowskiInnerProductGen x y = minkowskiInnerProduct x y := by
   simp [minkowskiInnerProductGen, minkowskiInnerProduct, Fin.sum_univ_four]
   ring
@@ -240,7 +240,20 @@ def LorentzTransform.toGen (Λ : LorentzTransform) : LorentzTransformGen 4 where
   matrix := Λ.matrix
   preserves_metric := by
     intro x y
-    simpa [minkowskiInnerProductGen_four] using Λ.preserves_metric x y
+    have hxy : minkowskiInnerProductGen x y = minkowskiInnerProduct x y := by
+      simp [minkowskiInnerProductGen, minkowskiInnerProduct, Fin.sum_univ_four]
+      ring
+    have hΛxy :
+        minkowskiInnerProductGen
+          (fun μ => ∑ ν, Λ.matrix μ ν * x ν)
+          (fun μ => ∑ ν, Λ.matrix μ ν * y ν) =
+        minkowskiInnerProduct
+          (fun μ => ∑ ν, Λ.matrix μ ν * x ν)
+          (fun μ => ∑ ν, Λ.matrix μ ν * y ν) := by
+      simp [minkowskiInnerProductGen, minkowskiInnerProduct, Fin.sum_univ_four]
+      ring
+    rw [hxy, hΛxy]
+    exact Λ.preserves_metric x y
 
 /-- Lorentz transformation preserves intervals -/
 theorem lorentz_preserves_interval (Λ : LorentzTransform) (x y : SpaceTimePoint) :
@@ -280,6 +293,7 @@ theorem lorentzBoostMatrix_preserves_minkowski (v : ℝ)
         (fun μ => ∑ ν, lorentzBoostMatrix v μ ν * x ν)
         (fun μ => ∑ ν, lorentzBoostMatrix v μ ν * y ν) := by
   intro x y
+  let γ := 1 / Real.sqrt (1 - v ^ 2)
   have hpos : 0 < 1 - v ^ 2 := by
     change v ^ 2 < 1 at h
     nlinarith [h]
@@ -288,7 +302,26 @@ theorem lorentzBoostMatrix_preserves_minkowski (v : ℝ)
     Real.sq_sqrt hnonneg
   have hsqrt_ne : Real.sqrt (1 - v ^ 2) ≠ 0 :=
     ne_of_gt (Real.sqrt_pos.2 hpos)
-  simp [minkowskiInnerProduct, lorentzBoostMatrix, Fin.sum_univ_four]
+  have hx_components :
+      (fun μ => ∑ ν, lorentzBoostMatrix v μ ν * x ν) =
+        fun μ =>
+          if μ = 0 then γ * x 0 - γ * v * x 1
+          else if μ = 1 then -γ * v * x 0 + γ * x 1
+          else if μ = 2 then x 2
+          else x 3 := by
+    ext μ
+    fin_cases μ <;> simp [lorentzBoostMatrix, Fin.sum_univ_four, γ]; ring
+  have hy_components :
+      (fun μ => ∑ ν, lorentzBoostMatrix v μ ν * y ν) =
+        fun μ =>
+          if μ = 0 then γ * y 0 - γ * v * y 1
+          else if μ = 1 then -γ * v * y 0 + γ * y 1
+          else if μ = 2 then y 2
+          else y 3 := by
+    ext μ
+    fin_cases μ <;> simp [lorentzBoostMatrix, Fin.sum_univ_four, γ]; ring
+  rw [hx_components, hy_components]
+  simp [minkowskiInnerProduct, γ]
   field_simp [hsqrt_ne]
   rw [hsqrt_sq]
   ring
@@ -318,33 +351,26 @@ theorem spatialRotationMatrix_preserves_minkowski (θ : ℝ) :
         (fun μ => ∑ ν, spatialRotationMatrix θ μ ν * x ν)
         (fun μ => ∑ ν, spatialRotationMatrix θ μ ν * y ν) := by
   intro x y
-  have hx0 : (∑ ν, spatialRotationMatrix θ (0 : Fin 4) ν * x ν) = x 0 := by
-    simp [spatialRotationMatrix, Fin.sum_univ_four]
-  have hx1 :
-      (∑ ν, spatialRotationMatrix θ (1 : Fin 4) ν * x ν) =
-        Real.cos θ * x 1 - Real.sin θ * x 2 := by
-    simp [spatialRotationMatrix, Fin.sum_univ_four]
-    ring
-  have hx2 :
-      (∑ ν, spatialRotationMatrix θ (2 : Fin 4) ν * x ν) =
-        Real.sin θ * x 1 + Real.cos θ * x 2 := by
-    simp [spatialRotationMatrix, Fin.sum_univ_four]
-  have hx3 : (∑ ν, spatialRotationMatrix θ (3 : Fin 4) ν * x ν) = x 3 := by
-    simp [spatialRotationMatrix, Fin.sum_univ_four]
-  have hy0 : (∑ ν, spatialRotationMatrix θ (0 : Fin 4) ν * y ν) = y 0 := by
-    simp [spatialRotationMatrix, Fin.sum_univ_four]
-  have hy1 :
-      (∑ ν, spatialRotationMatrix θ (1 : Fin 4) ν * y ν) =
-        Real.cos θ * y 1 - Real.sin θ * y 2 := by
-    simp [spatialRotationMatrix, Fin.sum_univ_four]
-    ring
-  have hy2 :
-      (∑ ν, spatialRotationMatrix θ (2 : Fin 4) ν * y ν) =
-        Real.sin θ * y 1 + Real.cos θ * y 2 := by
-    simp [spatialRotationMatrix, Fin.sum_univ_four]
-  have hy3 : (∑ ν, spatialRotationMatrix θ (3 : Fin 4) ν * y ν) = y 3 := by
-    simp [spatialRotationMatrix, Fin.sum_univ_four]
-  simp [minkowskiInnerProduct, hx0, hx1, hx2, hx3, hy0, hy1, hy2, hy3]
+  have hx_components :
+      (fun μ => ∑ ν, spatialRotationMatrix θ μ ν * x ν) =
+        fun μ =>
+          if μ = 0 then x 0
+          else if μ = 1 then Real.cos θ * x 1 - Real.sin θ * x 2
+          else if μ = 2 then Real.sin θ * x 1 + Real.cos θ * x 2
+          else x 3 := by
+    ext μ
+    fin_cases μ <;> simp [spatialRotationMatrix, Fin.sum_univ_four]; ring
+  have hy_components :
+      (fun μ => ∑ ν, spatialRotationMatrix θ μ ν * y ν) =
+        fun μ =>
+          if μ = 0 then y 0
+          else if μ = 1 then Real.cos θ * y 1 - Real.sin θ * y 2
+          else if μ = 2 then Real.sin θ * y 1 + Real.cos θ * y 2
+          else y 3 := by
+    ext μ
+    fin_cases μ <;> simp [spatialRotationMatrix, Fin.sum_univ_four]; ring
+  rw [hx_components, hy_components]
+  simp [minkowskiInnerProduct]
   have htrig : Real.cos θ ^ 2 + Real.sin θ ^ 2 = 1 := by
     nlinarith [Real.sin_sq_add_cos_sq θ]
   calc

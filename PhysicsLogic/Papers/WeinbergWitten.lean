@@ -153,9 +153,21 @@ theorem current_branch_matrix_element_helicity_phase
       star (rotationPhase (-setup.statePrime.helicity) θ) *
           rotationPhase setup.state.helicity θ =
         rotationPhase (2 * setup.state.helicity) θ := by
-    rw [star_rotationPhase, neg_neg, rotationPhase_add, setup.sameHelicity]
-    congr 1
-    ring
+    have hstar :
+        star (rotationPhase (-setup.statePrime.helicity) θ) =
+          rotationPhase setup.state.helicity θ := by
+      simpa [setup.sameHelicity] using
+        star_rotationPhase (-setup.statePrime.helicity) θ
+    calc
+      star (rotationPhase (-setup.statePrime.helicity) θ) *
+          rotationPhase setup.state.helicity θ =
+          rotationPhase setup.state.helicity θ *
+            rotationPhase setup.state.helicity θ := by
+            rw [hstar]
+      _ = rotationPhase (setup.state.helicity + setup.state.helicity) θ :=
+            rotationPhase_add setup.state.helicity setup.state.helicity θ
+      _ = rotationPhase (2 * setup.state.helicity) θ := by
+            simp [two_mul]
   calc
     star (rotationPhase (-setup.statePrime.helicity) θ) *
         (rotationPhase setup.state.helicity θ *
@@ -167,7 +179,7 @@ theorem current_branch_matrix_element_helicity_phase
           innerProduct setup.statePrime.ket.vec
             (((setup.currentField μ).toSmeared setup.matrixElementFromCurrent.smearing).apply
               setup.state.ket.vec) := by
-          ring
+          ac_rfl
     _ = rotationPhase (2 * setup.state.helicity) θ *
           innerProduct setup.statePrime.ket.vec
             (((setup.currentField μ).toSmeared setup.matrixElementFromCurrent.smearing).apply
@@ -205,7 +217,7 @@ theorem current_branch_rotation_mode_helicity_phase
               setup.currentMatrixElement μ setup.statePrime.ket setup.state.ket) := by
           refine Finset.sum_congr rfl ?_
           intro μ _
-          ring
+          ac_rfl
     _ =
         rotationPhase (2 * setup.state.helicity) θ *
           ∑ μ,
@@ -383,9 +395,21 @@ theorem stress_branch_matrix_element_helicity_phase
       star (rotationPhase (-setup.statePrime.helicity) θ) *
           rotationPhase setup.state.helicity θ =
         rotationPhase (2 * setup.state.helicity) θ := by
-    rw [star_rotationPhase, neg_neg, rotationPhase_add, setup.sameHelicity]
-    congr 1
-    ring
+    have hstar :
+        star (rotationPhase (-setup.statePrime.helicity) θ) =
+          rotationPhase setup.state.helicity θ := by
+      simpa [setup.sameHelicity] using
+        star_rotationPhase (-setup.statePrime.helicity) θ
+    calc
+      star (rotationPhase (-setup.statePrime.helicity) θ) *
+          rotationPhase setup.state.helicity θ =
+          rotationPhase setup.state.helicity θ *
+            rotationPhase setup.state.helicity θ := by
+            rw [hstar]
+      _ = rotationPhase (setup.state.helicity + setup.state.helicity) θ :=
+            rotationPhase_add setup.state.helicity setup.state.helicity θ
+      _ = rotationPhase (2 * setup.state.helicity) θ := by
+            simp [two_mul]
   calc
     star (rotationPhase (-setup.statePrime.helicity) θ) *
         (rotationPhase setup.state.helicity θ *
@@ -397,7 +421,7 @@ theorem stress_branch_matrix_element_helicity_phase
           innerProduct setup.statePrime.ket.vec
             (((setup.stressTensor μ ν).toSmeared setup.matrixElementFromTensor.smearing).apply
               setup.state.ket.vec) := by
-          ring
+          ac_rfl
     _ = rotationPhase (2 * setup.state.helicity) θ *
           innerProduct setup.statePrime.ket.vec
             (((setup.stressTensor μ ν).toSmeared setup.matrixElementFromTensor.smearing).apply
@@ -437,7 +461,7 @@ theorem stress_branch_rotation_mode_helicity_phase
           intro μ _
           refine Finset.sum_congr rfl ?_
           intro ν _
-          ring
+          ac_rfl
     _ = ∑ μ,
           rotationPhase (2 * setup.state.helicity) θ *
             ∑ ν,

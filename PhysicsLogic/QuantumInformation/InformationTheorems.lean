@@ -86,14 +86,14 @@ theorem PageEntropySnapshot.pastPageTime_of_radiated_ge_half
     (snapshot : PageEntropySnapshot)
     (h_half : snapshot.radiatedEntropy ≥ snapshot.initialEntropy / 2) :
     snapshot.pastPageTime := by
-  unfold PageEntropySnapshot.pastPageTime
+  change 2 * snapshot.radiatedEntropy ≥ snapshot.initialEntropy
   linarith
 
 theorem PageEntropySnapshot.remainingEntropy_nonneg
     (snapshot : PageEntropySnapshot) :
     0 ≤ snapshot.remainingEntropy := by
-  unfold PageEntropySnapshot.remainingEntropy
-  linarith [snapshot.radiatedEntropy_le_initial]
+  change 0 ≤ snapshot.initialEntropy - snapshot.radiatedEntropy
+  exact sub_nonneg.mpr snapshot.radiatedEntropy_le_initial
 
 /-- Teleportation classical cost (2 classical bits for qubits) -/
 def teleportation_classical_cost : EntropyMeasure := 2
@@ -250,10 +250,12 @@ theorem no_universal_deleter_from_overlap
     calc
       z * (z - 1) = z * z - z := by ring
       _ = 0 := by rw [hz_sq]; ring
-  rcases mul_eq_zero.mp hfactor with hz0 | hzminus
-  · exact hoverlap_ne_zero (by simpa [z] using hz0)
-  · have hz1 : z = 1 := sub_eq_zero.mp hzminus
-    exact hoverlap_ne_one (by simpa [z] using hz1)
+  cases mul_eq_zero.mp hfactor with
+  | inl hz0 =>
+      exact hoverlap_ne_zero (by simpa [z] using hz0)
+  | inr hzminus =>
+      have hz1 : z = 1 := sub_eq_zero.mp hzminus
+      exact hoverlap_ne_one (by simpa [z] using hz1)
 
 /-- No-broadcasting theorem (Barnum et al. 1996).
 

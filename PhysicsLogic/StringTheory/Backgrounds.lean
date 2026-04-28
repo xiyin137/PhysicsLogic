@@ -83,9 +83,12 @@ importing it as a source claim. -/
 theorem cOneTachyonMassless_of_lightlike
     {k0 k1 : ℝ} (h_lightlike : COneLightlikeMomentum k0 k1) :
     COneTachyonMassless k0 k1 := by
-  rcases h_lightlike with h_eq | h_neg
-  · rw [COneTachyonMassless, h_eq]
-  · rw [COneTachyonMassless, h_neg]
+  cases h_lightlike with
+  | inl h_eq =>
+      simp [COneTachyonMassless, h_eq]
+  | inr h_neg =>
+    change k0 * k0 = k1 * k1
+    rw [h_neg]
     ring
 
 /-- The same lightlike condition cancels the displayed mass-shell residual. -/
@@ -93,8 +96,8 @@ theorem cOneMassShellResidual_eq_zero_of_lightlike
     {k0 k1 : ℝ} (h_lightlike : COneLightlikeMomentum k0 k1) :
     cOneMassShellResidual k0 k1 = 0 := by
   have h_massless := cOneTachyonMassless_of_lightlike h_lightlike
-  unfold cOneMassShellResidual COneTachyonMassless at *
-  linarith
+  change k0 * k0 - k1 * k1 = 0
+  exact sub_eq_zero.mpr h_massless
 
 /-- Section-03 canonical interface bundling sigma-model backgrounds, beta-system,
 and effective equations of motion data. -/
@@ -158,10 +161,10 @@ noncomputable def euclideanCoordinateMetric (n : ℕ)
 /-- The displayed finite-coordinate Euclidean metric is symmetric. -/
 theorem euclideanCoordinateMetric_symm (n : ℕ) (v w : Fin n → ℝ) :
     euclideanCoordinateMetric n v w = euclideanCoordinateMetric n w v := by
-  unfold euclideanCoordinateMetric
-  apply Finset.sum_congr rfl
-  intro i _hi
-  ring
+  change (∑ i, v i * w i) = ∑ i, w i * v i
+  exact Finset.sum_congr rfl (by
+    intro i _hi
+    exact mul_comm (v i) (w i))
 
 /-- Flat finite-coordinate background with zero `B`-field and constant dilaton. -/
 noncomputable def flatCoordinateBackground (n : ℕ) :
