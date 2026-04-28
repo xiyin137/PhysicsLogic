@@ -71,6 +71,32 @@ theorem poiseuille_centerline_deriv_zero (R ΔP μ L : ℝ) :
     deriv (poiseuilleAxialVelocity R ΔP μ L) 0 = 0 := by
   simp [poiseuilleAxialVelocity_deriv]
 
+/-- Primitive for the cylindrical volumetric flux integrand
+`2π r u(r)` of the Poiseuille profile.  Evaluating this primitive from the
+axis to the wall gives the Hagen-Poiseuille flow-rate law. -/
+noncomputable def poiseuilleVolumetricFluxPrimitive
+    (R ΔP μ L : ℝ) (r : ℝ) : ℝ :=
+  (Real.pi * ΔP / (2 * μ * L)) * (R ^ 2 * r ^ 2 / 2 - r ^ 4 / 4)
+
+/-- The derivative of the flux primitive is the cylindrical flux density
+`2π r u(r)`. -/
+theorem poiseuilleVolumetricFluxPrimitive_deriv (R ΔP μ L r : ℝ) :
+    deriv (poiseuilleVolumetricFluxPrimitive R ΔP μ L) r =
+      2 * Real.pi * r * poiseuilleAxialVelocity R ΔP μ L r := by
+  unfold poiseuilleVolumetricFluxPrimitive poiseuilleAxialVelocity
+  ring_nf
+  norm_num
+  ring_nf
+
+/-- Evaluating the flux primitive at the wall gives the Hagen-Poiseuille
+volumetric flow rate `π ΔP R^4 / (8 μ L)`. -/
+theorem poiseuilleVolumetricFlux_wall_value (R ΔP μ L : ℝ) :
+    poiseuilleVolumetricFluxPrimitive R ΔP μ L R -
+        poiseuilleVolumetricFluxPrimitive R ΔP μ L 0 =
+      Real.pi * ΔP * R ^ 4 / (8 * μ * L) := by
+  unfold poiseuilleVolumetricFluxPrimitive
+  ring
+
 /-- Poiseuille's parabolic profile satisfies the steady, pressure-driven,
 axisymmetric axial Navier-Stokes balance in the pipe interior. -/
 theorem poiseuille_satisfies_steady_pipe_axial_navier_stokes

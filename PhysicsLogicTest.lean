@@ -2009,6 +2009,17 @@ example (R ΔP μ L r : ℝ) (hr : r ≠ 0) :
       -ΔP / (μ * L) :=
   poiseuilleCylindricalLaplacian R ΔP μ L r hr
 
+example (R ΔP μ L r : ℝ) :
+    deriv (poiseuilleVolumetricFluxPrimitive R ΔP μ L) r =
+      2 * Real.pi * r * poiseuilleAxialVelocity R ΔP μ L r :=
+  poiseuilleVolumetricFluxPrimitive_deriv R ΔP μ L r
+
+example (R ΔP μ L : ℝ) :
+    poiseuilleVolumetricFluxPrimitive R ΔP μ L R -
+        poiseuilleVolumetricFluxPrimitive R ΔP μ L 0 =
+      Real.pi * ΔP * R ^ 4 / (8 * μ * L) :=
+  poiseuilleVolumetricFlux_wall_value R ΔP μ L
+
 example (U h y : ℝ) :
     PhysicsLogic.FluidMechanics.planarShearLaplacian
         (couetteVelocity U h) y = 0 :=

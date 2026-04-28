@@ -404,6 +404,12 @@ check_has_matches "Poiseuille canonical example exists" \
 check_has_matches "Poiseuille profile has cylindrical Laplacian theorem" \
   'theorem\s+poiseuilleCylindricalLaplacian\b' \
   PhysicsLogic/Examples/PoiseuilleFlow.lean
+check_has_matches "Poiseuille profile derives cylindrical flux primitive" \
+  'theorem\s+poiseuilleVolumetricFluxPrimitive_deriv\b' \
+  PhysicsLogic/Examples/PoiseuilleFlow.lean
+check_has_matches "Poiseuille profile derives Hagen-Poiseuille flow-rate value" \
+  'theorem\s+poiseuilleVolumetricFlux_wall_value\b' \
+  PhysicsLogic/Examples/PoiseuilleFlow.lean
 check_has_matches "Poiseuille profile satisfies reduced Navier-Stokes theorem" \
   'theorem\s+poiseuille_satisfies_steady_pipe_axial_navier_stokes\b' \
   PhysicsLogic/Examples/PoiseuilleFlow.lean

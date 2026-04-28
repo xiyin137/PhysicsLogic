@@ -146,8 +146,10 @@ These recent improvements should not be undone:
 - `Examples.PoiseuilleFlow` is the first theorem-bearing FluidMechanics
   canonical instance: it differentiates the explicit parabolic pipe-flow
   profile, computes its cylindrical radial Laplacian, proves wall no-slip
-  facts, and proves the reduced steady pressure-driven axial Navier-Stokes
-  residual vanishes in the pipe interior.
+  facts, derives the cylindrical volumetric-flux primitive and
+  Hagen-Poiseuille flow-rate value `π ΔP R^4/(8 μ L)`, and proves the reduced
+  steady pressure-driven axial Navier-Stokes residual vanishes in the pipe
+  interior.
 - `Examples.CouetteFlow` adds a second theorem-bearing FluidMechanics load test:
   it differentiates the explicit linear planar shear profile, proves the planar
   shear Laplacian vanishes, proves plate boundary velocities, and proves the
