@@ -53,6 +53,7 @@ open PhysicsLogic.Examples.MasslessAffineScalar
 open PhysicsLogic.Examples.MasslessPlaneWaveScalar
 open PhysicsLogic.Examples.CouetteFlow
 open PhysicsLogic.Examples.PoiseuilleFlow
+open PhysicsLogic.Examples.PlanarStagnationFlow
 open PhysicsLogic.Examples.SU2T3VacuumSector
 open PhysicsLogic.Examples.WightmanZero
 open PhysicsLogic.Examples.SUSYHarmonicOscillator
@@ -2033,6 +2034,34 @@ example (U h μ : ℝ) (hh : 0 < h) :
     PhysicsLogic.FluidMechanics.SatisfiesSteadyPlanarShearNavierStokes
       0 μ 0 (couetteVelocity U h) 0 h :=
   couette_satisfies_steady_planar_shear_navier_stokes U h μ hh
+
+example (a x y : ℝ) :
+    PhysicsLogic.FluidMechanics.planarDivergence
+        (stagnationU a) (stagnationV a) x y = 0 :=
+  stagnation_divergence_zero a x y
+
+example (a x y : ℝ) :
+    PhysicsLogic.FluidMechanics.steadyPlanarConvectiveX
+        (stagnationU a) (stagnationV a) x y = a ^ 2 * x :=
+  stagnation_convective_x a x y
+
+example (ρ ν a x y : ℝ) (hρ : ρ ≠ 0) :
+    PhysicsLogic.FluidMechanics.steadyPlanarNSXResidual ρ ν
+        (fun _ _ => 0)
+        (stagnationU a) (stagnationV a) (stagnationPressure ρ a) x y = 0 :=
+  stagnation_ns_x_residual_zero ρ ν a x y hρ
+
+example (ρ ν a x y : ℝ) (hρ : ρ ≠ 0) :
+    PhysicsLogic.FluidMechanics.steadyPlanarNSYResidual ρ ν
+        (fun _ _ => 0)
+        (stagnationU a) (stagnationV a) (stagnationPressure ρ a) x y = 0 :=
+  stagnation_ns_y_residual_zero ρ ν a x y hρ
+
+example (ρ ν a : ℝ) (hρ : 0 < ρ) :
+    PhysicsLogic.FluidMechanics.SatisfiesSteadyPlanarIncompressibleNavierStokes
+      ρ ν (fun _ _ => 0) (fun _ _ => 0)
+      (stagnationU a) (stagnationV a) (stagnationPressure ρ a) :=
+  stagnation_satisfies_steady_planar_incompressible_navier_stokes ρ ν a hρ
 
 example (R ΔP μ L : ℝ) (hR : 0 < R) (hμ : 0 < μ) (hL : 0 < L) :
     PhysicsLogic.FluidMechanics.SatisfiesSteadyPipeAxialNavierStokes

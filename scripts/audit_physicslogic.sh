@@ -428,6 +428,24 @@ check_has_matches "Couette profile derives both plate boundary values" \
 check_has_matches "Couette profile satisfies reduced Navier-Stokes theorem" \
   'theorem\s+couette_satisfies_steady_planar_shear_navier_stokes\b' \
   PhysicsLogic/Examples/CouetteFlow.lean
+check_no_matches "FluidMechanics has no uninstantiated Taylor-Green exact-solution schema" \
+  'structure\s+ExactNSSolutions\b|def\s+taylorGreenVortex\b' \
+  PhysicsLogic/FluidMechanics/NavierStokes.lean
+check_has_matches "FluidMechanics has planar incompressible residual interface" \
+  'def\s+SatisfiesSteadyPlanarIncompressibleNavierStokes\b' \
+  PhysicsLogic/FluidMechanics/NavierStokes.lean
+check_has_matches "Planar stagnation example exists" \
+  'def\s+stagnationU\b' \
+  PhysicsLogic/Examples/PlanarStagnationFlow.lean
+check_has_matches "Planar stagnation derives incompressibility" \
+  'theorem\s+stagnation_divergence_zero\b' \
+  PhysicsLogic/Examples/PlanarStagnationFlow.lean
+check_has_matches "Planar stagnation derives x residual" \
+  'theorem\s+stagnation_ns_x_residual_zero\b' \
+  PhysicsLogic/Examples/PlanarStagnationFlow.lean
+check_has_matches "Planar stagnation derives y residual" \
+  'theorem\s+stagnation_ns_y_residual_zero\b' \
+  PhysicsLogic/Examples/PlanarStagnationFlow.lean
 check_has_matches "Classical harmonic oscillator example exists" \
   'def\s+oscillatorHamiltonian\b' \
   PhysicsLogic/Examples/ClassicalHarmonicOscillator.lean

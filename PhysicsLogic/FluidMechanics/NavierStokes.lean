@@ -1,7 +1,5 @@
 import PhysicsLogic.FluidMechanics.Basic
 import PhysicsLogic.FluidMechanics.Conservation
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
 
 namespace PhysicsLogic.FluidMechanics
 
@@ -118,25 +116,62 @@ theorem steadyPlanarShearResidual_zero_of_viscous_balance
   rw [h_balance]
   ring
 
-/- ============= EXACT SOLUTIONS ============= -/
+/- ============= PLANAR INCOMPRESSIBLE RESIDUALS ============= -/
 
-/-- Taylor-Green vortex: prototype for studying transition to turbulence -/
-noncomputable def taylorGreenVortex (A ν : ℝ) : VelocityField :=
-  fun x t i =>
-    match i with
-    | 0 => A * Real.sin (x 0) * Real.cos (x 1) * Real.cos (x 2) * Real.exp (-3 * ν * t)
-    | 1 => -A * Real.cos (x 0) * Real.sin (x 1) * Real.cos (x 2) * Real.exp (-3 * ν * t)
-    | 2 => 0
+/-- Divergence of a two-dimensional planar velocity field `(u(x,y), v(x,y))`. -/
+noncomputable def planarDivergence
+    (u v : ℝ → ℝ → ℝ) (x y : ℝ) : ℝ :=
+  deriv (fun s => u s y) x + deriv (fun s => v x s) y
 
-/-- Structure for exact Navier-Stokes solutions -/
-structure ExactNSSolutions (ops : DifferentialOperators) (md : MaterialDerivative ops) where
-  /-- Taylor-Green vortex is incompressible -/
-  taylor_green_incompressible : ∀ (A ν : ℝ),
-    isIncompressible ops (taylorGreenVortex A ν)
-  /-- Taylor-Green vortex satisfies Navier-Stokes (with zero forcing) -/
-  taylor_green_navier_stokes : ∀ (A ν ρ : ℝ),
-    ν > 0 → ρ > 0 →
-    ∃ (p : PressureField),
-      NavierStokesIncompressible ops md ρ ν (taylorGreenVortex A ν) p (fun _ _ _ => 0)
+/-- The x-component `(u∂ₓ + v∂ᵧ)u` of steady planar convective acceleration. -/
+noncomputable def steadyPlanarConvectiveX
+    (u v : ℝ → ℝ → ℝ) (x y : ℝ) : ℝ :=
+  u x y * deriv (fun s => u s y) x +
+    v x y * deriv (fun s => u x s) y
+
+/-- The y-component `(u∂ₓ + v∂ᵧ)v` of steady planar convective acceleration. -/
+noncomputable def steadyPlanarConvectiveY
+    (u v : ℝ → ℝ → ℝ) (x y : ℝ) : ℝ :=
+  u x y * deriv (fun s => v s y) x +
+    v x y * deriv (fun s => v x s) y
+
+/-- Two-dimensional scalar Laplacian `∂ₓₓ w + ∂ᵧᵧ w`. -/
+noncomputable def planarScalarLaplacian
+    (w : ℝ → ℝ → ℝ) (x y : ℝ) : ℝ :=
+  deriv (fun s => deriv (fun r => w r y) s) x +
+    deriv (fun s => deriv (fun r => w x r) s) y
+
+/-- Residual of the x-momentum equation
+`(u∂ₓ+v∂ᵧ)u = -(1/ρ)∂ₓp + νΔu + fₓ`. -/
+noncomputable def steadyPlanarNSXResidual
+    (ρ ν : ℝ) (fx : ℝ → ℝ → ℝ)
+    (u v : ℝ → ℝ → ℝ) (p : ℝ → ℝ → ℝ)
+    (x y : ℝ) : ℝ :=
+  steadyPlanarConvectiveX u v x y +
+    (1 / ρ) * deriv (fun s => p s y) x -
+    ν * planarScalarLaplacian u x y -
+    fx x y
+
+/-- Residual of the y-momentum equation
+`(u∂ₓ+v∂ᵧ)v = -(1/ρ)∂ᵧp + νΔv + fᵧ`. -/
+noncomputable def steadyPlanarNSYResidual
+    (ρ ν : ℝ) (fy : ℝ → ℝ → ℝ)
+    (u v : ℝ → ℝ → ℝ) (p : ℝ → ℝ → ℝ)
+    (x y : ℝ) : ℝ :=
+  steadyPlanarConvectiveY u v x y +
+    (1 / ρ) * deriv (fun s => p x s) y -
+    ν * planarScalarLaplacian v x y -
+    fy x y
+
+/-- Steady two-dimensional incompressible Navier-Stokes equations in residual
+form for a planar velocity `(u,v)`, pressure `p`, viscosity `ν`, density `ρ`,
+and body force `(fx,fy)`. -/
+def SatisfiesSteadyPlanarIncompressibleNavierStokes
+    (ρ ν : ℝ) (fx fy : ℝ → ℝ → ℝ)
+    (u v : ℝ → ℝ → ℝ) (p : ℝ → ℝ → ℝ) : Prop :=
+  ∀ x y,
+    planarDivergence u v x y = 0 ∧
+      steadyPlanarNSXResidual ρ ν fx u v p x y = 0 ∧
+      steadyPlanarNSYResidual ρ ν fy u v p x y = 0
 
 end PhysicsLogic.FluidMechanics

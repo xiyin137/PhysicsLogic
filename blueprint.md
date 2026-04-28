@@ -154,6 +154,12 @@ These recent improvements should not be undone:
   it differentiates the explicit linear planar shear profile, proves the planar
   shear Laplacian vanishes, proves plate boundary velocities, and proves the
   reduced steady planar shear Navier-Stokes residual vanishes.
+- `Examples.PlanarStagnationFlow` replaces the old uninstantiated
+  `ExactNSSolutions` Taylor-Green schema with a less-reduced planar
+  incompressible Navier-Stokes computation: it derives the velocity
+  derivatives, divergence, convective acceleration, pressure gradient,
+  vanishing viscous Laplacians, and both steady momentum residuals from
+  explicit formulas.
 - `Examples.ClassicalHarmonicOscillator` is the first theorem-bearing
   ClassicalMechanics canonical instance: it computes the partial derivatives
   of `H(q,p)=p^2/(2m)+kq^2/2`, proves the displayed sinusoidal trajectory
@@ -253,10 +259,12 @@ These recent improvements should not be undone:
   been removed.  `Examples.Free2DBosonCFT` keeps only the logarithmic
   fluctuation unboundedness calculation.
 - The FluidMechanics lane keeps the K41 dimensional-exponent uniqueness results
-  plus Poiseuille and Couette reduced Navier-Stokes examples.  First-pass
-  coherence wrappers for viscosity, continuity, potential flow, vorticity
-  transport, and Mach-regime incompatibility have been removed until they are
-  replaced by more substantive canonical-instance derivations.
+  plus Poiseuille, Couette, and planar stagnation-flow Navier-Stokes examples.
+  First-pass coherence wrappers for viscosity, continuity, potential flow,
+  vorticity transport, and Mach-regime incompatibility have been removed until
+  they are replaced by more substantive canonical-instance derivations.  Do not
+  reintroduce uninhabited "exact solution" records whose physics content is
+  stored as fields rather than derived in concrete examples.
 - `IndexObstructionData` requires the three named Witten gap tokens:
   T3 regulator preserves SUSY, regulated-spectrum analytic control, and the
   continuum/vacuum bridge from an integer beta-independent index.
@@ -422,11 +430,11 @@ Develop each paper in step with the library substrate it needs:
 - VafaWitten needs action/reflection-positivity/fermion-determinant substrate
   derived from QCD/path-integral interfaces rather than setup fields.  Finite
   reflection-pair cancellation wrappers do not count.
-- Kolmogorov now has a first Navier-Stokes canonical example via Poiseuille
-  flow plus FluidMechanics coherence theorems and concrete K41 dimensional
-  exponent derivations.  It still needs statistical structure-function,
-  inertial-range, exact four-fifths coefficient, and incompressible-turbulence
-  canonical examples.
+- Kolmogorov now has Navier-Stokes canonical examples via Poiseuille pipe flow,
+  Couette shear flow, and planar stagnation flow, plus concrete K41
+  dimensional-exponent derivations.  It still needs statistical
+  structure-function, inertial-range, exact four-fifths coefficient, and
+  incompressible-turbulence canonical examples.
 
 ## B Plan: Balanced WC Library Substrate
 
