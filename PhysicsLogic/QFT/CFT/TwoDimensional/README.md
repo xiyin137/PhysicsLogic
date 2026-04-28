@@ -18,7 +18,9 @@ Declarations encode reusable structural packages via `PhysicsAssumption` labels.
 
 ## Notes
 - Section-19 orbifold-conformal-manifold content is shared with
-  `PhysicsLogic/StringTheory/GeometricSingularities.lean` through
-  `PhysicsLogic/StringTheory/SingularityCFTBridge.lean`.
+  `PhysicsLogic/StringTheory/GeometricSingularities.lean`.  The old
+  `PhysicsLogic/StringTheory/SingularityCFTBridge.lean` wrapper layer is now
+  only an import boundary, so new cross-lane content should land as formulas or
+  theorems in the underlying string/CFT modules.
 - This lane avoids chapter-order mirroring; modules are grouped by reusable CFT
   physics structures.

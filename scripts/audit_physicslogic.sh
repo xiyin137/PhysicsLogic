@@ -1436,7 +1436,7 @@ check_has_matches "Superstring quantization derives exact BRST states are closed
 check_no_matches "Superstring quantization retired assumption ids are absent" 'stringSuperstring(Polyakov|Ghost|Picture|TypeII|Brst|Siegel|Physical|Ocq|Mass|Spacetime)' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md
 check_has_matches "Superstring explicit-computation packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringExplicitComputations.lean
 check_has_matches "AdS/CFT packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/AdSCFT.lean
-check_has_matches "Singularity/CFT bridge consumes established packages" '_from_packages' PhysicsLogic/StringTheory/SingularityCFTBridge.lean
+check_no_matches "Singularity/CFT bridge wrapper layer remains retired" '^(structure|def|theorem|lemma)\s+.*(Bridge(Data|Package)|_bridge_package|from_packages)' PhysicsLogic/StringTheory/SingularityCFTBridge.lean
 check_has_matches "AdS5 integrability packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/AdS5Integrability.lean
 check_has_matches "AdS5 mirror/TBA/QSC packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/AdS5MirrorTBAQSC.lean
 check_has_matches "Geometric singularity packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/GeometricSingularities.lean

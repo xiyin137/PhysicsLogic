@@ -331,6 +331,12 @@ These recent improvements should not be undone:
   `AdS3CFT2.lean` or the shared 2D-CFT lanes directly; bridge vocabulary may
   return only as a functorial or theorem-bearing construction with concrete
   consumers.
+- `StringTheory.SingularityCFTBridge` has likewise been reduced to a
+  compatibility import boundary.  The old Section-19 orbifold/DSLST/Liouville/
+  conifold bridge declarations were package restatements, not singularity/CFT
+  derivations.  Future work belongs in `GeometricSingularities.lean` and the
+  shared 2D-CFT modules until there is a concrete functorial or theorem-bearing
+  dictionary.
 - `StringTheory.MatrixTheory` no longer stores Section-26 BFSS/DVV and
   matrix-string claims as source-claim package records.  It now begins with the
   finite BFSS bosonic matrix substrate: finite coordinate matrices, matrix

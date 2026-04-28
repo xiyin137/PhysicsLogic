@@ -18,7 +18,7 @@ for those artifacts is maintained here.
 | `Code repository/G2 conical geometry.nb` | Section 19.6.2 `G_2` conical metrics/forms | `PhysicsLogic/StringTheory/GeometricSingularities.lean` |
 | `Code repository/GS kappa symmetry.nb` | Section 9 and 14 kappa symmetry structure | `PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean`, `PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean` |
 | `Code repository/Instanton and anomalies.nb` | D-instantons and anomaly checks | `PhysicsLogic/StringTheory/DInstantons.lean`, `PhysicsLogic/StringTheory/Anomalies.lean` |
-| `Code repository/Liouville CFT.nb` | Liouville and DSLST links | `PhysicsLogic/StringTheory/GeometricSingularities.lean`, `PhysicsLogic/StringTheory/SingularityCFTBridge.lean` |
+| `Code repository/Liouville CFT.nb` | Liouville and DSLST links | `PhysicsLogic/StringTheory/GeometricSingularities.lean`, `PhysicsLogic/QFT/CFT/TwoDimensional/SigmaModels.lean` |
 | `Code repository/Type II basic worldsheet calculations.nb` | Section 6 superstring quantization calculations | `PhysicsLogic/StringTheory/SuperstringQuantization.lean` |
 | `Code repository/Type II torus 4-graviton amplitude check.nb` | One-loop Type II 4-graviton checks | `PhysicsLogic/StringTheory/SuperstringExplicitComputations.lean` |
 | `Code repository/conifold geometry.nb` | Section 19.5 conifold geometry checks | `PhysicsLogic/StringTheory/GeometricSingularities.lean` |
