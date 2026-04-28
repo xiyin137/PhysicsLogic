@@ -291,6 +291,17 @@ These recent improvements should not be undone:
   `16` for the Pauli-like noncommuting example.  BFSS thermodynamics,
   S-matrix convergence, DVV twist-field, and matrix-string amplitude claims are
   not active library content until rebuilt from typed substrate.
+- `StringTheory.SuperstringQuantization` no longer exports Section-6
+  superstring source-claim package records.  It now contains theorem-bearing
+  RNS quantization substrate: central-charge accounting derives the
+  ten-dimensional criticality criterion, NS/R level arithmetic derives the
+  first massless levels, type-II GSO chirality distinguishes IIA from IIB,
+  closed RNS mass-squared zero is equivalent to level zero under positive
+  `alpha'` and level matching, and the surviving BRST complex proves exact
+  states are closed from square-zero nilpotency.  Full super-Polyakov gauge
+  fixing, BRST-current OPEs, picture-changing cohomology, massless
+  vertex-operator classification, and spacetime-SUSY current algebra may return
+  only with theorem-bearing substrate or explicit future support boundaries.
 - `QFT.Euclidean.MatrixQuantumMechanics` no longer exports Appendix-Q MQM
   assumption-discharge packages.  It keeps coefficient/formula-level MQM
   substrate and theorem-bearing checks: diagonal canonical commutator

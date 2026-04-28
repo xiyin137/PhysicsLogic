@@ -32,6 +32,7 @@ import PhysicsLogic.Papers.WittenConstraints
 import PhysicsLogic.StringTheory.SourceClaims
 import PhysicsLogic.StringTheory.HeteroticStringTheory
 import PhysicsLogic.StringTheory.MatrixTheory
+import PhysicsLogic.StringTheory.SuperstringQuantization
 
 /-!
 # PhysicsLogic Smoke Tests
@@ -1092,6 +1093,29 @@ example (data : HeteroticWorldsheetData)
       (HeteroticWorldsheetPackage data)) :
     HeteroticWorldsheetPackage data :=
   PhysicsLogic.StringTheory.heterotic_worldsheet_package_via_source_claim data h_source
+
+example (D : ℕ) :
+    rnsTotalC D = 0 ↔ D = 10 :=
+  rns_totalC_zero_iff_dimension_ten D
+
+example :
+    openSectorLevelValue WorldsheetFermionSector.neveuSchwarz (1 / 2) = 0 :=
+  neveuSchwarz_half_level_is_massless
+
+example (variant : TypeIIVariant) :
+    typeIIGSOIsChiral (typeIIGSOChoice variant) ↔ variant = TypeIIVariant.iib :=
+  typeIIGSOChoice_chiral_iff_iib variant
+
+example {alphaPrime : ℝ} (h_alpha : 0 < alphaPrime)
+    (level : ClosedRNSLevel) (h_match : closedRNSLevelMatched level) :
+    closedRNSMassSq alphaPrime level = 0 ↔
+      level.leftOscillator = 0 ∧ level.rightOscillator = 0 :=
+  closedRNSMassSq_zero_iff_level_zero h_alpha level h_match
+
+example (C : SuperBRSTComplex) (psi : C.State)
+    (h_exact : SuperBRSTExact C psi) :
+    SuperBRSTClosed C psi :=
+  superBRST_exact_is_closed C psi h_exact
 
 example {rankN transverseDim : ℕ}
     (positions : Fin transverseDim → Fin rankN → ℝ) :

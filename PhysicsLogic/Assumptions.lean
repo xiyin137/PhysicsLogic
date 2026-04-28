@@ -489,18 +489,6 @@ def stringBosonicBrstPhysicalStatesCohomology : String :=
 def stringBosonicSiegelImpliesLevelMatching : String :=
   "string.bosonic.siegel_implies_level_matching"
 def stringBosonicMassSpectrumFormula : String := "string.bosonic.mass_spectrum_formula"
-def stringSuperstringPolyakovGaugePackage : String := "string.superstring.polyakov_gauge_package"
-def stringSuperstringGhostSystemPackage : String := "string.superstring.ghost_system_package"
-def stringSuperstringPictureNumberPackage : String := "string.superstring.picture_number_package"
-def stringSuperstringTypeIIGsoProjection : String := "string.superstring.type_ii_gso_projection"
-def stringSuperstringBrstCurrentPackage : String := "string.superstring.brst_current_package"
-def stringSuperstringBrstNilpotencyCritical : String := "string.superstring.brst_nilpotency_critical"
-def stringSuperstringSiegelConstraintPackage : String := "string.superstring.siegel_constraint_package"
-def stringSuperstringPhysicalCohomologyPackage : String := "string.superstring.physical_cohomology_package"
-def stringSuperstringOcqRepresentativePackage : String := "string.superstring.ocq_representative_package"
-def stringSuperstringMassSpectrumPackage : String := "string.superstring.mass_spectrum_package"
-def stringSuperstringMasslessSectorPackage : String := "string.superstring.massless_sector_package"
-def stringSuperstringSpacetimeSusyAlgebra : String := "string.superstring.spacetime_susy_algebra"
 def stringBackgroundWeylBetaVanishing : String := "string.background.weyl_beta_vanishing"
 def stringBackgroundBetaToSpacetimeEom : String := "string.background.beta_to_spacetime_eom"
 def stringBackgroundCOneTachyonMassless : String := "string.background.c1_tachyon_massless"
@@ -1740,30 +1728,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "Siegel constraints imply level-matching/zero-weight conditions in this abstraction layer."⟩
   , ⟨AssumptionId.stringBosonicMassSpectrumFormula,
       "The bosonic closed-string mass-shell relation m^2 = 4/alpha' * (N - 1) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperstringPolyakovGaugePackage,
-      "The super-Polyakov worldsheet package (local worldsheet supersymmetry, super-Weyl invariance, conformal-gauge free-field reduction, and matter central-charge relation c_m=(3/2)D) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperstringGhostSystemPackage,
-      "The superconformal ghost package (`beta-gamma` OPE sign, `bc`+`beta-gamma` central-charge accounting, and total `c_gh=-15`) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperstringPictureNumberPackage,
-      "The picture-number package (`H'[A]` eta_0 condition, genus-dependent ghost-charge anomaly `2g-2`, and canonical NS/R pictures `-1` and `-1/2`) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperstringTypeIIGsoProjection,
-      "Type-II chiral GSO projection rules distinguishing IIA (`(-)^F=(-)^F'~=1`) and IIB (`(-)^F=(-)^F~=1`) are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperstringBrstCurrentPackage,
-      "The superstring BRST superfield/current and oscillator-relation package (`{Q_B,b_n}=L_n`, `[Q_B,beta_r]=-(1/2)G_r`) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperstringBrstNilpotencyCritical,
-      "Critical-dimension superstring BRST nilpotency (`D=10` implies `Q_B^2=0`) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperstringSiegelConstraintPackage,
-      "The superstring Siegel-constraint package (`b_0=b~_0=0` and Ramond `beta_0` constraints) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperstringPhysicalCohomologyPackage,
-      "Physical superstring states are identified with BRST cohomology classes subject to Siegel constraints in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperstringOcqRepresentativePackage,
-      "The NS/R OCQ representative package (`c e^{-phi}V` with `h(V)=1/2`, and `c e^{-phi/2}S` with Ramond highest-weight constraints) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperstringMassSpectrumPackage,
-      "The type-II superstring mass-shell package (`L_0=L~_0=0`, level matching, and `m^2=4N/alpha'` with `N` in nonnegative integers after GSO projection) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperstringMasslessSectorPackage,
-      "Massless type-II `(NS,NS)`, `(R,R)`, and mixed fermionic-sector on-shell/transversality/Dirac-condition packages (including gauge redundancies where applicable) are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperstringSpacetimeSusyAlgebra,
-      "The worldsheet-current realization of spacetime supersymmetry algebra (`{Q,Q}=(sqrt(alpha')/4)Gamma.P`, similarly for right movers, and left-right anticommutator zero up to picture-raising) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringBackgroundWeylBetaVanishing,
       "Vanishing of sigma-model beta functions at a Weyl-invariant string background is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringBackgroundBetaToSpacetimeEom,

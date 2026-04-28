@@ -1,6 +1,6 @@
 # Section 06: Quantization of superstrings
 
-- Status: extraction complete; physics-interface hardening in progress
+- Status: extraction complete; package layer retired for theorem-bearing RNS substrate
 - Source page start: 117
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
 - Draft Lean target: `PhysicsLogic/StringTheory/SuperstringQuantization.lean`
@@ -35,47 +35,42 @@
   (`stsusycurrents`, `qalphaminsh`, `susyope`, `susyalgaa`, `susyalgab`)
   up to picture-raising.
 
-## Candidate Formalization Units
-- `SuperPolyakovGaugePackage`
-- `SuperconformalGhostPackage`
-- `PictureNumberPackage`
-- `TypeIIGsoProjectionPackage`
-- `SuperBRSTCurrentPackage`
-- `SuperBRSTNilpotentInCriticalDimension`
-- `SuperstringSiegelConstraintPackage`
-- `SuperstringPhysicalCohomologyPackage`
-- `SuperstringOcqRepresentativePackage`
-- `SuperstringMassSpectrumPackage`
-- `SuperstringMasslessSectorPackage`
-- `SpacetimeSupersymmetryAlgebraPackage`
-
-## Assumption Candidates
-- Candidate new `AssumptionId`: `stringSuperstringPolyakovGaugePackage`.
-- Candidate new `AssumptionId`: `stringSuperstringGhostSystemPackage`.
-- Candidate new `AssumptionId`: `stringSuperstringPictureNumberPackage`.
-- Candidate new `AssumptionId`: `stringSuperstringTypeIIGsoProjection`.
-- Candidate new `AssumptionId`: `stringSuperstringBrstCurrentPackage`.
-- Candidate new `AssumptionId`: `stringSuperstringBrstNilpotencyCritical`.
-- Candidate new `AssumptionId`: `stringSuperstringSiegelConstraintPackage`.
-- Candidate new `AssumptionId`: `stringSuperstringPhysicalCohomologyPackage`.
-- Candidate new `AssumptionId`: `stringSuperstringOcqRepresentativePackage`.
-- Candidate new `AssumptionId`: `stringSuperstringMassSpectrumPackage`.
-- Candidate new `AssumptionId`: `stringSuperstringMasslessSectorPackage`.
-- Candidate new `AssumptionId`: `stringSuperstringSpacetimeSusyAlgebra`.
+## Retired Formalization Units
+- The previous `SuperPolyakovGaugePackage`,
+  `SuperconformalGhostPackage`, `PictureNumberPackage`,
+  `TypeIIGsoProjectionPackage`, `SuperBRSTCurrentPackage`,
+  `SuperBRSTNilpotentInCriticalDimension`,
+  `SuperstringSiegelConstraintPackage`,
+  `SuperstringPhysicalCohomologyPackage`,
+  `SuperstringOcqRepresentativePackage`,
+  `SuperstringMassSpectrumPackage`,
+  `SuperstringMasslessSectorPackage`, and
+  `SpacetimeSupersymmetryAlgebraPackage` records were retired from the active
+  library because they were source-claim package surfaces, not derivations.
+- Their active `AssumptionId` rows were removed.  Full super-Polyakov gauge
+  fixing, BRST-current OPEs, picture-changing cohomology, massless
+  vertex-operator classification, and spacetime-SUSY current algebra must
+  return only as typed substrates with theorem-bearing examples or as explicit
+  future support boundaries.
 
 ## Current Formalization Mapping
-- `PhysicsLogic/StringTheory/SuperstringQuantization.lean`:
-  `SuperstringSiegelConstraintPackage` is encoded as operator-on-state
-  constraints (b0, b0-tilde, and Ramond beta0) rather than
-  scalar placeholders.
-- `PhysicsLogic/StringTheory/SuperstringQuantization.lean`:
-  `TypeIIGsoProjectionPackage`, `SuperBRSTCurrentPackage`,
-  `SuperstringOcqRepresentativePackage`, and massless-sector packages now use
-  phase/operator/residual equations instead of Bool flags.
-- `PhysicsLogic/StringTheory/SuperstringQuantization.lean`:
-  Ramond-sector Siegel constraints now use explicit sector claims
-  (`inRamond*Sector : Prop`) with implication constraints rather than Bool
-  branching.
+- `PhysicsLogic/StringTheory/SuperstringQuantization.lean` now contains the
+  theorem-bearing RNS quantization substrate:
+  `rnsMatterC`, `superGhostCFromComponents`, and `rnsTotalC`, with
+  `rns_totalC_zero_iff_dimension_ten` deriving `D = 10` from central-charge
+  cancellation.
+- The same file keeps NS/R level arithmetic:
+  `neveuSchwarz_half_level_is_massless`,
+  `ramond_ground_level_is_massless`, and `genusPictureShift_succ_succ`.
+- The type-II GSO distinction is represented by `TypeIIGSOChoice`, with
+  `typeIIGSOChoice_chiral_iff_iib` and
+  `typeIIGSOChoice_iia_right_is_opposite_left`.
+- The closed type-II mass formula is represented by `ClosedRNSLevel`,
+  `closedRNSMassSq`, `closedRNSMassSq_nonnegative`, and
+  `closedRNSMassSq_zero_iff_level_zero`.
+- The surviving BRST interface is the mathematical square-zero complex
+  `SuperBRSTComplex`; `superBRST_exact_is_closed` derives exact states are
+  closed from nilpotency.
 
 ## Subsections
 - [x] 6.1 Supersymmetric extension of Polyakov's action (p.117)
@@ -99,4 +94,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Retired package assumptions removed from `PhysicsLogic/Assumptions.lean`

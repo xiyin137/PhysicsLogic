@@ -172,7 +172,7 @@ def string_critical_dimension_slogan : MisconceptionRecord :=
       "Critical-dimension statements depend on worldsheet field content, ghost systems, anomaly cancellation, supersymmetry, background choice, and quantization framework. They should not be encoded as trivial constants."
     formalization :=
       .dependencyCorrection
-        ⟨`PhysicsLogic.StringTheory.SuperstringQuantization.SuperWeylCriticalityData, by decide⟩
+        ⟨`PhysicsLogic.StringTheory.rns_totalC_zero_iff_dimension_ten, by decide⟩
     mistakenOntologicalStatuses := [.bookkeepingDevice]
     correctedOntologicalStatuses := [.frameworkRelative]
     affectedParadigms := [Paradigms.observables_operator] }

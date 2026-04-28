@@ -8,7 +8,7 @@ architectural clarity, not full mathematical rigor.
 - `QuantumGravityInterface.lean`: quantum-gravity motivation layer and large-N string viewpoint.
 - `Worldsheet.lean`: worldsheet and effective-string interfaces.
 - `Quantization.lean`: BRST/Siegel/cohomology and mass-spectrum interfaces for bosonic and type-II superstrings.
-- `SuperstringQuantization.lean`: Section-06 superstring quantization interfaces for super-Polyakov gauge symmetry, superconformal ghosts/picture number, type-II GSO projection, BRST structure, physical-state cohomology, massless spectrum, and spacetime supersymmetry algebra.
+- `SuperstringQuantization.lean`: theorem-bearing Section-06 RNS substrate: central-charge accounting for the `D=10` criterion, NS/R massless level arithmetic, picture-number shift, type-II GSO chirality, closed RNS level-zero mass criterion, and square-zero BRST cohomology algebra.
 - `Backgrounds.lean`: sigma-model background fields, Weyl-beta constraints, and spacetime-EOM interface.
 - `SuperstringGeneralBackgrounds.lean`: Section-09 interfaces for general NSNS backgrounds, Calabi-Yau `(2,2)` sigma-model structure, Green-Schwarz `kappa`-symmetric formulations, and type-II superspace torsion/`H` constraints.
 - `PerturbativeScattering.lean`: perturbative worldsheet/moduli, ghost anomaly, plumbing-fixture factorization, and tree/loop scattering interface packages.
