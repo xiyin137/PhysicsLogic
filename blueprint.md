@@ -248,6 +248,12 @@ These recent improvements should not be undone:
   and detector behavior as uninstantiated `GWTheory`/`GWSources`/`GWDetection`
   records.  It keeps binary data and derives positive chirp mass plus explicit
   plus/cross detector-response amplitudes from concrete tensor contractions.
+- `GeneralRelativity.Cosmology` no longer stores cosmological parameters,
+  standard solutions, maximal-symmetry spacetimes, or observational cosmology as
+  uninstantiated theorem-record fields.  It keeps FLRW chart/equation
+  predicates and derives de Sitter scale-factor positivity, constant de Sitter
+  Hubble rate, the redshift scale-factor ratio, and CMB temperature-scaling
+  value from explicit formulas.
 - `ClassicalFieldTheory.Electromagnetic` now has a concrete affine U(1)
   Maxwell substrate: affine potentials, field strength `F=dA`, gauge
   transformation by a quadratic phase, derived gauge invariance, Bianchi, and

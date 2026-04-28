@@ -757,6 +757,18 @@ check_has_matches "GR derives critical-density flat Friedmann equation" \
 check_no_matches "GR FLRW chart has no global well-formedness support token" \
   'FLRWMetricWellFormed|PhysicsAssumption|AssumptionId\.flrwMetricWellFormed|_via_assumption' \
   PhysicsLogic/GeneralRelativity/Cosmology.lean
+check_no_matches "GR cosmology has no uninstantiated parameter/solution/observation theorem records" \
+  'structure\s+(CosmologicalParameters|FLRWCosmology|CosmologicalSolutions|MaximalSymmetrySpacetimes|ObservationalCosmology)\b' \
+  PhysicsLogic/GeneralRelativity/Cosmology.lean
+check_has_matches "GR cosmology derives de Sitter Hubble parameter" \
+  'theorem\s+hubbleParameter_deSitterScaleFactor\b' \
+  PhysicsLogic/GeneralRelativity/Cosmology.lean
+check_has_matches "GR cosmology derives redshift scale-factor ratio" \
+  'theorem\s+cosmologicalRedshift_one_plus\b' \
+  PhysicsLogic/GeneralRelativity/Cosmology.lean
+check_has_matches "GR cosmology derives CMB temperature scaling value" \
+  'theorem\s+cmbTemperatureFromScaleFactor_value\b' \
+  PhysicsLogic/GeneralRelativity/Cosmology.lean
 check_has_matches "GR derives stress conservation from differentiated EFE data" \
   'theorem\s+stress_energy_conservation_from_efe\b' \
   PhysicsLogic/GeneralRelativity/EinsteinEquations.lean

@@ -2158,6 +2158,24 @@ example (consts : GRConstants) (a : ℝ → ℝ) (hΛ : consts.Λ.value = 0) :
       (fun t => criticalDensity consts (hubbleParameter a t)) 0 :=
   criticalDensity_satisfies_flat_friedmann1_noLambda consts a hΛ
 
+example (consts : GRConstants) (Λval : CurvatureScale) (t : ℝ) :
+    0 < deSitterScaleFactor consts Λval t :=
+  deSitterScaleFactor_positive consts Λval t
+
+example (consts : GRConstants) (Λval : CurvatureScale) (t : ℝ) :
+    (hubbleParameter (deSitterScaleFactor consts Λval) t).value =
+      deSitterHubbleConstant consts Λval :=
+  hubbleParameter_deSitterScaleFactor consts Λval t
+
+example (a : ℝ → ℝ) (t₀ t : ℝ) :
+    1 + cosmologicalRedshift a t₀ t = a t₀ / a t :=
+  cosmologicalRedshift_one_plus a t₀ t
+
+example (a : ℝ → ℝ) (T₀ : TemperatureScale) (t₀ t : ℝ) :
+    (cmbTemperatureFromScaleFactor a T₀ t₀ t).value =
+      T₀.value * a t₀ / a t :=
+  cmbTemperatureFromScaleFactor_value a T₀ t₀ t
+
 example (consts : GRConstants) :
     einsteinStressCoupling consts ≠ 0 :=
   einsteinStressCoupling_ne_zero consts
