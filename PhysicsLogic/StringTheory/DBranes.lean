@@ -1,357 +1,444 @@
-import PhysicsLogic.StringTheory.SourceClaims
 import PhysicsLogic.StringTheory.EffectiveString
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Data.Real.Sqrt
+import Mathlib.Tactic
 
 namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
 
+/-!
+# D-Branes
 
-/-- Bosonic D-brane boundary-condition data. -/
-structure BosonicDbraneBoundaryData where
-  spacetimeDimension : Nat
-  /-- Explicit anomaly-cancellation data for the ambient bosonic background. -/
-  criticalityData : BosonicWeylCriticalityData spacetimeDimension
-  braneSpatialDimension : Nat
-  conformalStressTensorBoundaryCondition : SourceClaim
-  ghostBoundaryConditionsPreserveBrst : SourceClaim
-  neumannDirichletSplitImplemented : SourceClaim
-  doublingTrickAnalyticContinuation : SourceClaim
-  worldsheetDiffeomorphismInvariantBoundary : SourceClaim
-/-- Bosonic D-brane boundary package:
-conformal/BRST-preserving boundary conditions with ND split and doubling-trick
-realization in a bosonic Weyl-anomaly-canceling background. -/
-def BosonicDbraneBoundaryPackage (data : BosonicDbraneBoundaryData) : Prop :=
-  BosonicWeylCriticalityPackage data.criticalityData /\
-  data.braneSpatialDimension < data.spacetimeDimension /\
-  data.conformalStressTensorBoundaryCondition /\
-  data.ghostBoundaryConditionsPreserveBrst /\
-  data.neumannDirichletSplitImplemented /\
-  data.doublingTrickAnalyticContinuation /\
-  data.worldsheetDiffeomorphismInvariantBoundary
+Section 12 is represented here by finite algebraic consequences of the
+D-brane boundary conditions and open-string spectra.  The file deliberately
+does not contain source-claim packages: boundary-condition bookkeeping,
+mass-shell formulae, Chan-Paton multiplicities, RR charge signs, ND-sector
+spectra, and angle-dependent tachyon criteria are Lean definitions with
+theorems over them.
+-/
 
-/-- Any bosonic D-brane boundary package is automatically in the critical
-bosonic dimension by Weyl-anomaly cancellation. -/
-theorem BosonicDbraneBoundaryPackage.spacetime_dimension_eq_26
-    (data : BosonicDbraneBoundaryData)
-    (h : BosonicDbraneBoundaryPackage data) :
-    data.spacetimeDimension = 26 :=
-  Int.ofNat.inj (data.criticalityData.dimension_eq_26 h.1)
+/-- Boundary-condition kind for a target-space coordinate at a D-brane endpoint. -/
+inductive DbraneBoundaryKind where
+  | neumann
+  | dirichlet
+deriving DecidableEq, Repr
 
-/-- Source-claim discharge for bosonic D-brane boundary-condition package from Section 12.1. -/
-def bosonic_dbrane_boundary_package_via_source_claim
-    (data : BosonicDbraneBoundaryData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneBosonicBoundaryConditions
-      (BosonicDbraneBoundaryPackage data)) :
-    BosonicDbraneBoundaryPackage data :=
-  h_source.discharge
+/-- Coordinate `mu` is Neumann for `0 <= mu <= p` and Dirichlet otherwise. -/
+def bosonicDbraneBoundaryKind (p : ℕ) (mu : Fin 26) : DbraneBoundaryKind :=
+  if (mu : ℕ) ≤ p then DbraneBoundaryKind.neumann else DbraneBoundaryKind.dirichlet
 
-/-- Bosonic D-brane boundary-state data. -/
-structure BosonicDbraneBoundaryStateData where
-  boundaryStateExists : SourceClaim
-  oscillatorGluingConditionsSatisfied : SourceClaim
-  ghostGluingConditionsSatisfied : SourceClaim
-  cylinderOpenClosedDualityFixesNormalization : SourceClaim
-  momentumZeroModeLocalizationOnTransversePosition : SourceClaim
-/-- Bosonic D-brane boundary-state package:
-boundary-state gluing conditions and normalization fixed by cylinder
-open/closed channel duality. -/
-def BosonicDbraneBoundaryStatePackage
-    (data : BosonicDbraneBoundaryStateData) : Prop :=
-  data.boundaryStateExists /\
-  data.oscillatorGluingConditionsSatisfied /\
-  data.ghostGluingConditionsSatisfied /\
-  data.cylinderOpenClosedDualityFixesNormalization /\
-  data.momentumZeroModeLocalizationOnTransversePosition
+/-- Number of Neumann directions for a flat Dp-brane, including time. -/
+def dbraneNeumannDirectionCount (p : ℕ) : ℕ :=
+  p + 1
 
-/-- Source-claim discharge for bosonic D-brane boundary-state package from Section 12.1. -/
-def bosonic_dbrane_boundary_state_package_via_source_claim
-    (data : BosonicDbraneBoundaryStateData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneBosonicBoundaryStateNormalization
-      (BosonicDbraneBoundaryStatePackage data)) :
-    BosonicDbraneBoundaryStatePackage data :=
-  h_source.discharge
+/-- Number of Dirichlet directions in a `D`-dimensional target. -/
+def dbraneDirichletDirectionCount (D p : ℕ) : ℕ :=
+  D - (p + 1)
 
-/-- Open-bosonic-string spectrum data on a D-brane. -/
-structure OpenBosonicDbraneSpectrumData where
-  alphaPrime : StringSlope
-  momentumParallelSq : MomentumSquaredScale
-  oscillatorLevel : Nat
-  massShellResidual : Dimless
-  siegelConstraint : SourceClaim
-  brstCohomology : SourceClaim
-  levelZeroTachyonPresent : SourceClaim
-  levelOneVectorAndScalarsPresent : SourceClaim
-  levelOneGaugeRedundancyPresent : SourceClaim
-/-- Open bosonic D-brane spectrum package:
-mass-shell relation `alpha' k_parallel^2 + N - 1 = 0`, tachyon at level zero,
-and massless vector/scalar multiplet data at level one. -/
-def OpenBosonicDbraneSpectrumPackage
-    (data : OpenBosonicDbraneSpectrumData) : Prop :=
-  data.alphaPrime > 0 /\
-  data.massShellResidual =
-    data.alphaPrime * data.momentumParallelSq + (data.oscillatorLevel : ScalingDimension) - 1 /\
-  data.massShellResidual = 0 /\
-  data.siegelConstraint /\
-  data.brstCohomology /\
-  data.levelZeroTachyonPresent /\
-  data.levelOneVectorAndScalarsPresent /\
-  data.levelOneGaugeRedundancyPresent
+/-- In the critical bosonic string, a Dp-brane split accounts for all 26 target
+coordinates. -/
+theorem bosonicDbraneCriticalSplit_total {p : ℕ} (hp : p < 26) :
+    dbraneNeumannDirectionCount p + dbraneDirichletDirectionCount 26 p = 26 := by
+  unfold dbraneNeumannDirectionCount dbraneDirichletDirectionCount
+  omega
 
-/-- Source-claim discharge for open-bosonic D-brane spectrum package from Section 12.1.1. -/
-def open_bosonic_dbrane_spectrum_package_via_source_claim
-    (data : OpenBosonicDbraneSpectrumData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneOpenBosonicSpectrum
-      (OpenBosonicDbraneSpectrumPackage data)) :
-    OpenBosonicDbraneSpectrumPackage data :=
-  h_source.discharge
+/-- The transverse scalar count at bosonic level one is the Dirichlet count. -/
+theorem bosonicDbrane_transverseScalarCount {p : ℕ} (hp : p < 26) :
+    dbraneDirichletDirectionCount 26 p = 25 - p := by
+  unfold dbraneDirichletDirectionCount
+  omega
 
-/-- Boundary-marginal open-string deformation data on a D-brane worldvolume. -/
-structure DbraneWorldvolumeDeformationData where
-  gaugeBoundaryCouplingPresent : SourceClaim
-  transverseScalarBoundaryCouplingPresent : SourceClaim
-  linearizedBoundaryMarginalityConstraints : SourceClaim
-  constantScalarBackgroundShiftsBranePosition : SourceClaim
-  openStringEndpointCarriesOppositeCharges : SourceClaim
-/-- D-brane worldvolume deformation package:
-massless open-string modes induce gauge/scalar boundary deformations, with
-constant transverse scalar profile shifting D-brane position. -/
-def DbraneWorldvolumeDeformationPackage
-    (data : DbraneWorldvolumeDeformationData) : Prop :=
-  data.gaugeBoundaryCouplingPresent /\
-  data.transverseScalarBoundaryCouplingPresent /\
-  data.linearizedBoundaryMarginalityConstraints /\
-  data.constantScalarBackgroundShiftsBranePosition /\
-  data.openStringEndpointCarriesOppositeCharges
+/-- Boundary-state oscillator reflection sign: Neumann and Dirichlet square to
+the identity gluing operation. -/
+def dbraneBoundaryReflectionSign : DbraneBoundaryKind → ℤ
+  | DbraneBoundaryKind.neumann => 1
+  | DbraneBoundaryKind.dirichlet => -1
 
-/-- Source-claim discharge for D-brane worldvolume deformation package from Section 12.1.2. -/
-def dbrane_worldvolume_deformation_package_via_source_claim
-    (data : DbraneWorldvolumeDeformationData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneBoundaryMarginalDeformations
-      (DbraneWorldvolumeDeformationPackage data)) :
-    DbraneWorldvolumeDeformationPackage data :=
-  h_source.discharge
+/-- Applying the D-brane oscillator reflection twice is the identity sign. -/
+theorem dbraneBoundaryReflectionSign_sq (kind : DbraneBoundaryKind) :
+    dbraneBoundaryReflectionSign kind ^ (2 : ℕ) = 1 := by
+  cases kind <;> norm_num [dbraneBoundaryReflectionSign]
 
-/-- Chan-Paton and gauge-enhancement data for multiple D-branes. -/
-structure DbraneChanPatonData where
-  stackSize : Nat
-  alphaPrime : StringSlope
-  transverseSeparationNorm : LengthScale
-  wBosonMass : InvariantMass
-  chanPatonMatrixFactorization : SourceClaim
-  stretchedStringsCarryBifundamentalCharges : SourceClaim
-  coincidentLimitEnhancesGaugeGroupToUStackSize : SourceClaim
-/-- Chan-Paton package:
-`H_(B^n,B^n) ~ H_(B,B) tensor Mat(n)` and W-boson mass
-`m = |Delta x|/(2 pi alpha')` with `U(n)` enhancement at coincidence. -/
-def DbraneChanPatonPackage (data : DbraneChanPatonData) : Prop :=
-  data.stackSize > 0 /\
-  data.alphaPrime > 0 /\
-  data.wBosonMass = data.transverseSeparationNorm / (2 * Real.pi * data.alphaPrime) /\
-  data.chanPatonMatrixFactorization /\
-  data.stretchedStringsCarryBifundamentalCharges /\
-  data.coincidentLimitEnhancesGaugeGroupToUStackSize
+/-- Open bosonic string mass squared on a D-brane:
+`m^2 = (N - 1) / alpha'`. -/
+noncomputable def openBosonicDbraneMassSq (alphaPrime : ℝ) (level : ℕ) : ℝ :=
+  ((level : ℝ) - 1) / alphaPrime
 
-/-- Source-claim discharge for Chan-Paton/gauge-enhancement package from Section 12.1.3. -/
-def dbrane_chan_paton_package_via_source_claim
-    (data : DbraneChanPatonData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneChanPatonGaugeEnhancement
-      (DbraneChanPatonPackage data)) :
-    DbraneChanPatonPackage data :=
-  h_source.discharge
+/-- Multiplying the open bosonic D-brane mass formula by `alpha'` recovers the
+oscillator numerator `N - 1`. -/
+theorem openBosonicDbraneMassSq_alphaPrime_recovery {alphaPrime : ℝ}
+    (level : ℕ) (h_alpha : alphaPrime ≠ 0) :
+    openBosonicDbraneMassSq alphaPrime level * alphaPrime = (level : ℝ) - 1 := by
+  unfold openBosonicDbraneMassSq
+  field_simp [h_alpha]
 
-/-- BPS type-II D-brane boundary-condition and supersymmetry data. -/
-structure TypeIIBpsDbraneBoundaryData where
-  braneSpatialDimension : Nat
-  superconformalBoundaryConditionsSatisfied : SourceClaim
-  worldsheetFermionGluingSatisfied : SourceClaim
-  ramondSpinFieldBoundaryConditionChosen : SourceClaim
-  iiaOrIibParityConstraintSatisfied : SourceClaim
-  preservesHalfSpacetimeSupercharges : SourceClaim
-/-- Type-II BPS D-brane boundary package:
-superconformal gluing plus Ramond-sector boundary conditions preserving half of
-spacetime supersymmetry. -/
-def TypeIIBpsDbraneBoundaryPackage
-    (data : TypeIIBpsDbraneBoundaryData) : Prop :=
-  data.braneSpatialDimension < 10 /\
-  data.superconformalBoundaryConditionsSatisfied /\
-  data.worldsheetFermionGluingSatisfied /\
-  data.ramondSpinFieldBoundaryConditionChosen /\
-  data.iiaOrIibParityConstraintSatisfied /\
-  data.preservesHalfSpacetimeSupercharges
+/-- The level-zero bosonic open-string state is tachyonic for positive
+`alpha'`. -/
+theorem openBosonicDbrane_level_zero_tachyonic {alphaPrime : ℝ}
+    (h_alpha : 0 < alphaPrime) :
+    openBosonicDbraneMassSq alphaPrime 0 < 0 := by
+  have h_num : (-1 : ℝ) < 0 := by norm_num
+  simpa [openBosonicDbraneMassSq] using div_neg_of_neg_of_pos h_num h_alpha
 
-/-- Source-claim discharge for type-II BPS D-brane boundary/supersymmetry package from Section 12.2. -/
-def type_ii_bps_dbrane_boundary_package_via_source_claim
-    (data : TypeIIBpsDbraneBoundaryData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneTypeIIBpsBoundarySupersymmetry
-      (TypeIIBpsDbraneBoundaryPackage data)) :
-    TypeIIBpsDbraneBoundaryPackage data :=
-  h_source.discharge
+/-- The level-one bosonic open-string vector/scalar multiplet has vanishing
+mass-shell numerator after multiplication by nonzero `alpha'`. -/
+theorem openBosonicDbrane_level_one_massless_numerator {alphaPrime : ℝ}
+    (h_alpha : alphaPrime ≠ 0) :
+    openBosonicDbraneMassSq alphaPrime 1 * alphaPrime = 0 := by
+  have h_recovery :=
+    openBosonicDbraneMassSq_alphaPrime_recovery (alphaPrime := alphaPrime) 1 h_alpha
+  norm_num at h_recovery
+  exact h_recovery
 
-/-- Open-superstring spectrum data on a BPS type-II D-brane. -/
-structure OpenSuperstringDbraneSpectrumData where
-  alphaPrime : StringSlope
-  momentumParallelSq : MomentumSquaredScale
-  oscillatorWeight : Nat
-  massShellResidual : Dimless
-  nsMasslessVectorAndTransverseScalarsPresent : SourceClaim
-  rMasslessGoldstinoMultipletPresent : SourceClaim
-  gsoProjectionRemovesNsTachyon : SourceClaim
-  brstAndSiegelConstraints : SourceClaim
+/-- Constant transverse scalar background shifts the D-brane position. -/
+noncomputable def dbraneTranslatedPosition (x0 deltaX : ℝ) : ℝ :=
+  x0 + deltaX
 
-/-- Open superstring D-brane spectrum package:
-mass shell `alpha' k^2 + N = 0` with GSO projection removing the NS tachyon and
-producing massless NS/R worldvolume multiplets. -/
-def OpenSuperstringDbraneSpectrumPackage
-    (data : OpenSuperstringDbraneSpectrumData) : Prop :=
-  data.alphaPrime > 0 /\
-  data.massShellResidual =
-    data.alphaPrime * data.momentumParallelSq + (data.oscillatorWeight : ScalingDimension) /\
-  data.massShellResidual = 0 /\
-  data.nsMasslessVectorAndTransverseScalarsPresent /\
-  data.rMasslessGoldstinoMultipletPresent /\
-  data.gsoProjectionRemovesNsTachyon /\
-  data.brstAndSiegelConstraints
+/-- The displacement generated by a constant transverse scalar is exactly
+`deltaX`. -/
+theorem dbraneTranslatedPosition_displacement (x0 deltaX : ℝ) :
+    dbraneTranslatedPosition x0 deltaX - x0 = deltaX := by
+  unfold dbraneTranslatedPosition
+  ring
 
-/-- Source-claim discharge for open-superstring D-brane spectrum package from Section 12.2.1. -/
-def open_superstring_dbrane_spectrum_package_via_source_claim
-    (data : OpenSuperstringDbraneSpectrumData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneOpenSuperstringSpectrum
-      (OpenSuperstringDbraneSpectrumPackage data)) :
-    OpenSuperstringDbraneSpectrumPackage data :=
-  h_source.discharge
+/-- Opposite endpoint charges of an oriented open string. -/
+def orientedOpenStringEndpointCharges (unitCharge : ℤ) : ℤ × ℤ :=
+  (-unitCharge, unitCharge)
 
-/-- Boundary-state and RR-charge data for BPS type-II D-branes. -/
-structure BpsDbraneBoundaryStateRrData where
-  nsnsBoundaryStateComponentPresent : SourceClaim
-  rrBoundaryStateComponentPresent : SourceClaim
-  spinStructureAverageImposesGso : SourceClaim
-  rrChargeNonzeroForBpsDbrane : SourceClaim
-  antiDbraneFlipsRrChargeSign : SourceClaim
-  cylinderModularCrossingRelationsSatisfied : SourceClaim
-/-- BPS boundary-state RR package:
-BPS D-branes carry NSNS and RR boundary-state components, satisfy modular
-crossing consistency, and source RR gauge potentials with orientation sign. -/
-def BpsDbraneBoundaryStateRrPackage
-    (data : BpsDbraneBoundaryStateRrData) : Prop :=
-  data.nsnsBoundaryStateComponentPresent /\
-  data.rrBoundaryStateComponentPresent /\
-  data.spinStructureAverageImposesGso /\
-  data.rrChargeNonzeroForBpsDbrane /\
-  data.antiDbraneFlipsRrChargeSign /\
-  data.cylinderModularCrossingRelationsSatisfied
+/-- The gauge coupling on the two ends carries equal and opposite charge. -/
+theorem orientedOpenStringEndpointCharges_total_zero (unitCharge : ℤ) :
+    (orientedOpenStringEndpointCharges unitCharge).1 +
+        (orientedOpenStringEndpointCharges unitCharge).2 = 0 := by
+  unfold orientedOpenStringEndpointCharges
+  ring
 
-/-- Source-claim discharge for BPS boundary-state/RR-charge package from Section 12.2.2. -/
-def bps_dbrane_boundary_state_rr_package_via_source_claim
-    (data : BpsDbraneBoundaryStateRrData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneBpsBoundaryStateRrCharge
-      (BpsDbraneBoundaryStateRrPackage data)) :
-    BpsDbraneBoundaryStateRrPackage data :=
-  h_source.discharge
+/-- Chan-Paton matrix mode count for a stack of `n` coincident D-branes. -/
+def dbraneChanPatonMatrixModeCount (stackSize : ℕ) : ℕ :=
+  stackSize * stackSize
 
-/-- Non-BPS D-brane construction data from brane-antibrane sectors. -/
-structure NonBpsDbraneConstructionData where
-  oppositeGsoProjectionInBraneAntibraneSector : SourceClaim
-  braneAntibraneOpenStringTachyonPresent : SourceClaim
-  projectedNonBpsBoundaryStatePureNsns : SourceClaim
-  nonBpsDbraneRrChargeVanishes : SourceClaim
-  allSpacetimeSupersymmetriesBroken : SourceClaim
-  openStringTachyonSignalsClassicalInstability : SourceClaim
-/-- Non-BPS D-brane package:
-brane-antibrane projection yields non-BPS D-branes with no RR charge, full SUSY
-breaking, and open-string tachyon instability. -/
-def NonBpsDbraneConstructionPackage
-    (data : NonBpsDbraneConstructionData) : Prop :=
-  data.oppositeGsoProjectionInBraneAntibraneSector /\
-  data.braneAntibraneOpenStringTachyonPresent /\
-  data.projectedNonBpsBoundaryStatePureNsns /\
-  data.nonBpsDbraneRrChargeVanishes /\
-  data.allSpacetimeSupersymmetriesBroken /\
-  data.openStringTachyonSignalsClassicalInstability
+/-- Diagonal open strings on a coincident stack keep both ends on the same brane. -/
+def dbraneChanPatonDiagonalModeCount (stackSize : ℕ) : ℕ :=
+  stackSize
 
-/-- Source-claim discharge for non-BPS D-brane construction package from Section 12.3. -/
-def non_bps_dbrane_construction_package_via_source_claim
-    (data : NonBpsDbraneConstructionData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneNonBpsConstruction
-      (NonBpsDbraneConstructionPackage data)) :
-    NonBpsDbraneConstructionPackage data :=
-  h_source.discharge
+/-- Off-diagonal open strings stretch between distinct branes in the stack. -/
+def dbraneChanPatonOffDiagonalModeCount (stackSize : ℕ) : ℕ :=
+  stackSize * (stackSize - 1)
 
-/-- Intersecting D-brane spectrum and supersymmetry data. -/
-structure IntersectingDbraneNdData where
-  alphaPrime : StringSlope
-  ndDirectionCount : Nat
-  nsIntersectionMassSq : MassSquaredScale
-  rIntersectionFermionsMassless : SourceClaim
-  ndCongruentZeroModFourPreservesQuarterBps : SourceClaim
-  ndCongruentTwoModFourBreaksSupersymmetry : SourceClaim
-/-- Intersecting D-brane ND package:
-`m_NS^2 = ((d_ND/8)-1/2)/alpha'` with massless R fermions at intersections, and
-SUSY determined by `d_ND mod 4`. -/
-def IntersectingDbraneNdPackage (data : IntersectingDbraneNdData) : Prop :=
-  data.alphaPrime > 0 /\
-  data.ndDirectionCount % 2 = 0 /\
-  data.nsIntersectionMassSq =
-    ((data.ndDirectionCount : ScalingDimension) / 8 - (1 / 2 : ScalingDimension)) /
-      data.alphaPrime /\
-  data.rIntersectionFermionsMassless /\
-  data.ndCongruentZeroModFourPreservesQuarterBps /\
-  data.ndCongruentTwoModFourBreaksSupersymmetry
+/-- Chan-Paton matrix modes split into diagonal `U(1)^n` modes and
+off-diagonal stretched-string modes. -/
+theorem dbraneChanPatonMatrixModeCount_decomposition (stackSize : ℕ) :
+    dbraneChanPatonMatrixModeCount stackSize =
+      dbraneChanPatonDiagonalModeCount stackSize +
+        dbraneChanPatonOffDiagonalModeCount stackSize := by
+  unfold dbraneChanPatonMatrixModeCount dbraneChanPatonDiagonalModeCount
+    dbraneChanPatonOffDiagonalModeCount
+  cases stackSize with
+  | zero => norm_num
+  | succ n =>
+      simp
+      ring
 
-/-- Source-claim discharge for intersecting D-brane ND-spectrum package from Section 12.4.1. -/
-def intersecting_dbrane_nd_package_via_source_claim
-    (data : IntersectingDbraneNdData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneIntersectingNdSpectrum
-      (IntersectingDbraneNdPackage data)) :
-    IntersectingDbraneNdPackage data :=
-  h_source.discharge
+/-- A nonempty stack has a positive Chan-Paton sector. -/
+theorem dbraneChanPatonMatrixModeCount_pos {stackSize : ℕ}
+    (h_stack : 0 < stackSize) :
+    0 < dbraneChanPatonMatrixModeCount stackSize := by
+  unfold dbraneChanPatonMatrixModeCount
+  exact Nat.mul_pos h_stack h_stack
 
-/-- D-branes-at-angles data for low-lying open-string modes and BPS condition. -/
-structure DbranesAtAnglesData where
-  alphaPrime : StringSlope
-  thetaOne : ThetaAngle
-  thetaTwo : ThetaAngle
-  d1d1PrimeLowestNsMassSq : MassSquaredScale
-  d2d2PrimeModeOneMassSq : MassSquaredScale
-  d2d2PrimeModeTwoMassSq : MassSquaredScale
-  equalAnglesImpliesNoTachyon : SourceClaim
-  equalAnglesImpliesQuarterBps : SourceClaim
-/-- D-branes-at-angles package:
-for D1-D1' the lowest NS mode has `m^2 = -theta/(2 pi alpha')`; for D2-D2'
-the two low NS modes have masses proportional to `theta_1-theta_2`, and
-`theta_1 = theta_2` gives tachyon-free quarter-BPS configuration. -/
-def DbranesAtAnglesPackage (data : DbranesAtAnglesData) : Prop :=
-  data.alphaPrime > 0 /\
-  0 < data.thetaOne /\ data.thetaOne < Real.pi /\
-  0 < data.thetaTwo /\ data.thetaTwo < Real.pi /\
-  data.d1d1PrimeLowestNsMassSq =
-    -data.thetaOne / (2 * Real.pi * data.alphaPrime) /\
-  data.d2d2PrimeModeOneMassSq =
-    (data.thetaOne - data.thetaTwo) / (2 * Real.pi * data.alphaPrime) /\
-  data.d2d2PrimeModeTwoMassSq =
-    (data.thetaTwo - data.thetaOne) / (2 * Real.pi * data.alphaPrime) /\
-  data.equalAnglesImpliesNoTachyon /\
-  data.equalAnglesImpliesQuarterBps
+/-- Stretched open-string `W`-boson mass
+`m = |Delta x| / (2 pi alpha')`, with the separation norm supplied as a
+nonnegative real parameter by the caller. -/
+noncomputable def dbraneStretchedStringMass
+    (alphaPrime separationNorm : ℝ) : ℝ :=
+  separationNorm / (2 * Real.pi * alphaPrime)
 
-/-- Source-claim discharge for D-branes-at-angles package from Section 12.4.2. -/
-def dbranes_at_angles_package_via_source_claim
-    (data : DbranesAtAnglesData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneAtAnglesStabilityBpsCondition
-      (DbranesAtAnglesPackage data)) :
-    DbranesAtAnglesPackage data :=
-  h_source.discharge
+/-- The stretched-string mass formula recovers the separation after multiplying
+by its denominator. -/
+theorem dbraneStretchedStringMass_denominator_recovery
+    {alphaPrime separationNorm : ℝ} (h_alpha : alphaPrime ≠ 0) :
+    dbraneStretchedStringMass alphaPrime separationNorm *
+        (2 * Real.pi * alphaPrime) =
+      separationNorm := by
+  unfold dbraneStretchedStringMass
+  field_simp [h_alpha, Real.pi_ne_zero]
+
+/-- With nonzero `alpha'`, the stretched-string mass vanishes exactly in the
+coincident-brane limit. -/
+theorem dbraneStretchedStringMass_zero_iff_coincident
+    {alphaPrime separationNorm : ℝ} (h_alpha : alphaPrime ≠ 0) :
+    dbraneStretchedStringMass alphaPrime separationNorm = 0 ↔
+      separationNorm = 0 := by
+  constructor
+  · intro h_mass
+    have h_scaled :=
+      congrArg (fun mass => mass * (2 * Real.pi * alphaPrime)) h_mass
+    simpa [dbraneStretchedStringMass_denominator_recovery
+        (alphaPrime := alphaPrime) (separationNorm := separationNorm) h_alpha] using h_scaled
+  · intro h_separation
+    rw [h_separation]
+    unfold dbraneStretchedStringMass
+    ring
+
+/-- Type-II theory choice. -/
+inductive TypeIITheory where
+  | IIA
+  | IIB
+deriving DecidableEq, Repr
+
+/-- GSO-compatible D-brane parity: IIA has even `p`, IIB has odd `p`. -/
+def typeIIDbraneParityCompatible (theory : TypeIITheory) (p : ℕ) : Prop :=
+  match theory with
+  | TypeIITheory.IIA => p % 2 = 0
+  | TypeIITheory.IIB => p % 2 = 1
+
+/-- Type-II target-space split for a Dp-brane accounts for all 10 coordinates. -/
+theorem typeIIDbraneCriticalSplit_total {p : ℕ} (hp : p < 10) :
+    dbraneNeumannDirectionCount p + dbraneDirichletDirectionCount 10 p = 10 := by
+  unfold dbraneNeumannDirectionCount dbraneDirichletDirectionCount
+  omega
+
+/-- A BPS D-brane in Type II preserves 16 of the 32 spacetime supercharges. -/
+def typeIIBpsDbranePreservedSupercharges : ℕ :=
+  16
+
+/-- Type-II spacetime supersymmetry has 32 real supercharges. -/
+def typeIITotalSupercharges : ℕ :=
+  32
+
+/-- The preserved supercharges of a flat BPS Type-II D-brane are exactly one
+half of the ambient Type-II supercharges. -/
+theorem typeIIBpsDbrane_half_supersymmetry :
+    2 * typeIIBpsDbranePreservedSupercharges = typeIITotalSupercharges := by
+  norm_num [typeIIBpsDbranePreservedSupercharges, typeIITotalSupercharges]
+
+/-- Open superstring mass squared on a BPS D-brane after the GSO projection:
+`m^2 = N / alpha'`. -/
+noncomputable def openSuperstringDbraneMassSq
+    (alphaPrime oscillatorWeight : ℝ) : ℝ :=
+  oscillatorWeight / alphaPrime
+
+/-- Multiplying the Type-II open-string mass formula by `alpha'` recovers the
+oscillator weight. -/
+theorem openSuperstringDbraneMassSq_alphaPrime_recovery
+    {alphaPrime oscillatorWeight : ℝ} (h_alpha : alphaPrime ≠ 0) :
+    openSuperstringDbraneMassSq alphaPrime oscillatorWeight * alphaPrime =
+      oscillatorWeight := by
+  unfold openSuperstringDbraneMassSq
+  field_simp [h_alpha]
+
+/-- The GSO-projected NS and R ground multiplet at oscillator weight zero is
+massless. -/
+theorem openSuperstringDbrane_weight_zero_massless (alphaPrime : ℝ) :
+    openSuperstringDbraneMassSq alphaPrime 0 = 0 := by
+  simp [openSuperstringDbraneMassSq]
+
+/-- Unprojected open NS tachyon mass squared in a brane-antibrane or non-BPS
+sector: `m^2 = -1 / (2 alpha')`. -/
+noncomputable def openSuperstringUnprojectedNsTachyonMassSq
+    (alphaPrime : ℝ) : ℝ :=
+  -(1 / 2 : ℝ) / alphaPrime
+
+/-- The unprojected NS ground state is tachyonic for positive `alpha'`. -/
+theorem openSuperstringUnprojectedNsTachyon_tachyonic {alphaPrime : ℝ}
+    (h_alpha : 0 < alphaPrime) :
+    openSuperstringUnprojectedNsTachyonMassSq alphaPrime < 0 := by
+  have h_num : -(1 / 2 : ℝ) < 0 := by norm_num
+  simpa [openSuperstringUnprojectedNsTachyonMassSq] using
+    div_neg_of_neg_of_pos h_num h_alpha
+
+/-- Orientation of a BPS D-brane boundary state. -/
+inductive DbraneOrientation where
+  | brane
+  | antiBrane
+deriving DecidableEq, Repr
+
+/-- RR charge sign carried by a brane or anti-brane. -/
+def dbraneRrChargeSign : DbraneOrientation → ℤ
+  | DbraneOrientation.brane => 1
+  | DbraneOrientation.antiBrane => -1
+
+/-- Flipping orientation flips the RR charge sign. -/
+theorem dbraneRrChargeSign_brane_antibrane_cancel (chargeQuantum : ℤ) :
+    chargeQuantum * dbraneRrChargeSign DbraneOrientation.brane +
+        chargeQuantum * dbraneRrChargeSign DbraneOrientation.antiBrane = 0 := by
+  norm_num [dbraneRrChargeSign]
+
+/-- Brane-antibrane total RR charge. -/
+def braneAntibraneNetRrCharge (chargeQuantum : ℤ) : ℤ :=
+  chargeQuantum * dbraneRrChargeSign DbraneOrientation.brane +
+    chargeQuantum * dbraneRrChargeSign DbraneOrientation.antiBrane
+
+/-- A coincident brane-antibrane pair has zero net RR charge. -/
+theorem braneAntibraneNetRrCharge_zero (chargeQuantum : ℤ) :
+    braneAntibraneNetRrCharge chargeQuantum = 0 := by
+  unfold braneAntibraneNetRrCharge
+  exact dbraneRrChargeSign_brane_antibrane_cancel chargeQuantum
+
+/-- Brane-antibrane tension before tachyon condensation. -/
+noncomputable def braneAntibranePairTension (singleTension : ℝ) : ℝ :=
+  singleTension + singleTension
+
+/-- The brane-antibrane pair has twice the single-brane NSNS tension. -/
+theorem braneAntibranePairTension_eq_two (singleTension : ℝ) :
+    braneAntibranePairTension singleTension = 2 * singleTension := by
+  unfold braneAntibranePairTension
+  ring
+
+/-- Non-BPS D-brane boundary-state normalization relative to the BPS NSNS
+component. -/
+noncomputable def nonBpsBoundaryStateNorm (bpsNsnsNorm : ℝ) : ℝ :=
+  Real.sqrt 2 * bpsNsnsNorm
+
+/-- Squaring the non-BPS `sqrt 2` normalization doubles the BPS NSNS norm
+square. -/
+theorem nonBpsBoundaryStateNorm_sq (bpsNsnsNorm : ℝ) :
+    nonBpsBoundaryStateNorm bpsNsnsNorm ^ (2 : ℕ) =
+      2 * bpsNsnsNorm ^ (2 : ℕ) := by
+  unfold nonBpsBoundaryStateNorm
+  rw [mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+
+/-- Lowest NS-sector mass squared for a Dp-Dp' intersection with `d_ND` mixed
+Neumann-Dirichlet directions:
+`m^2 = (d_ND / 8 - 1/2) / alpha'`. -/
+noncomputable def intersectingDbraneNsMassSq
+    (alphaPrime : ℝ) (ndDirectionCount : ℕ) : ℝ :=
+  ((ndDirectionCount : ℝ) / 8 - 1 / 2) / alphaPrime
+
+/-- Multiplying the ND-sector NS mass formula by `alpha'` recovers the conformal
+weight numerator. -/
+theorem intersectingDbraneNsMassSq_alphaPrime_recovery
+    {alphaPrime : ℝ} (ndDirectionCount : ℕ) (h_alpha : alphaPrime ≠ 0) :
+    intersectingDbraneNsMassSq alphaPrime ndDirectionCount * alphaPrime =
+      (ndDirectionCount : ℝ) / 8 - 1 / 2 := by
+  unfold intersectingDbraneNsMassSq
+  field_simp [h_alpha]
+
+/-- Four ND directions give massless lowest NS-sector intersection bosons. -/
+theorem intersectingDbraneNsMassSq_nd_four_massless (alphaPrime : ℝ) :
+    intersectingDbraneNsMassSq alphaPrime 4 = 0 := by
+  have h_num : ((4 : ℝ) / 8 - 1 / 2) = 0 := by norm_num
+  change (((4 : ℝ) / 8 - 1 / 2) / alphaPrime = 0)
+  rw [h_num, zero_div]
+
+/-- Two ND directions give a tachyonic lowest NS-sector mode for positive
+`alpha'`. -/
+theorem intersectingDbraneNsMassSq_nd_two_tachyonic {alphaPrime : ℝ}
+    (h_alpha : 0 < alphaPrime) :
+    intersectingDbraneNsMassSq alphaPrime 2 < 0 := by
+  have h_num : ((2 : ℝ) / 8 - 1 / 2) < 0 := by norm_num
+  simpa [intersectingDbraneNsMassSq] using div_neg_of_neg_of_pos h_num h_alpha
+
+/-- Preserved Type-II supercharges for the elementary ND congruence criterion:
+`d_ND = 0 mod 4` keeps one quarter of the 32 supercharges, otherwise this
+coarse invariant records no common supercharge. -/
+def intersectingDbranePreservedSupercharges (ndDirectionCount : ℕ) : ℕ :=
+  if ndDirectionCount % 4 = 0 then 8 else 0
+
+/-- The `d_ND = 0 mod 4` case preserves one quarter of the Type-II
+supercharges in this elementary projector-count model. -/
+theorem intersectingDbranePreservedSupercharges_mod_four_quarter
+    {ndDirectionCount : ℕ} (h_mod : ndDirectionCount % 4 = 0) :
+    intersectingDbranePreservedSupercharges ndDirectionCount =
+      typeIITotalSupercharges / 4 := by
+  have h_total : typeIITotalSupercharges / 4 = 8 := by
+    norm_num [typeIITotalSupercharges]
+  have h_eval :
+      (if ndDirectionCount % 4 = 0 then 8 else 0) = 8 := by
+    rw [if_pos h_mod]
+  calc
+    intersectingDbranePreservedSupercharges ndDirectionCount =
+        (if ndDirectionCount % 4 = 0 then 8 else 0) := by rfl
+    _ = 8 := h_eval
+    _ = typeIITotalSupercharges / 4 := by rw [h_total]
+
+/-- The `d_ND = 2 mod 4` case has no common supercharge in this elementary
+projector-count model. -/
+theorem intersectingDbranePreservedSupercharges_two_mod_four_breaks
+    {ndDirectionCount : ℕ} (h_mod : ndDirectionCount % 4 = 2) :
+    intersectingDbranePreservedSupercharges ndDirectionCount = 0 := by
+  have h_not_zero : ndDirectionCount % 4 ≠ 0 := by
+    omega
+  unfold intersectingDbranePreservedSupercharges
+  rw [if_neg h_not_zero]
+
+/-- D1-D1' lowest GSO-projected NS mass at angle `theta`:
+`m^2 = -theta / (2 pi alpha')`. -/
+noncomputable def d1d1PrimeLowestNsMassSq
+    (alphaPrime theta : ℝ) : ℝ :=
+  -theta / (2 * Real.pi * alphaPrime)
+
+/-- Multiplying the D1-D1' angled mass by its denominator recovers `-theta`. -/
+theorem d1d1PrimeLowestNsMassSq_denominator_recovery
+    {alphaPrime theta : ℝ} (h_alpha : alphaPrime ≠ 0) :
+    d1d1PrimeLowestNsMassSq alphaPrime theta *
+        (2 * Real.pi * alphaPrime) =
+      -theta := by
+  unfold d1d1PrimeLowestNsMassSq
+  field_simp [h_alpha, Real.pi_ne_zero]
+
+/-- A nonzero positive D1-D1' angle produces a tachyon. -/
+theorem d1d1PrimeLowestNsMassSq_tachyonic
+    {alphaPrime theta : ℝ} (h_alpha : 0 < alphaPrime) (h_theta : 0 < theta) :
+    d1d1PrimeLowestNsMassSq alphaPrime theta < 0 := by
+  unfold d1d1PrimeLowestNsMassSq
+  have h_num : -theta < 0 := by linarith
+  have h_den : 0 < 2 * Real.pi * alphaPrime := by positivity
+  exact div_neg_of_neg_of_pos h_num h_den
+
+/-- First low NS mass for a D2-D2' system rotated by two angles. -/
+noncomputable def d2d2PrimeModeOneMassSq
+    (alphaPrime thetaOne thetaTwo : ℝ) : ℝ :=
+  (thetaOne - thetaTwo) / (2 * Real.pi * alphaPrime)
+
+/-- Second low NS mass for a D2-D2' system rotated by two angles. -/
+noncomputable def d2d2PrimeModeTwoMassSq
+    (alphaPrime thetaOne thetaTwo : ℝ) : ℝ :=
+  (thetaTwo - thetaOne) / (2 * Real.pi * alphaPrime)
+
+/-- The two low D2-D2' angle masses sum to zero because their numerators are
+opposite. -/
+theorem d2d2PrimeModePair_sum_zero
+    {alphaPrime thetaOne thetaTwo : ℝ} (h_alpha : alphaPrime ≠ 0) :
+    d2d2PrimeModeOneMassSq alphaPrime thetaOne thetaTwo +
+        d2d2PrimeModeTwoMassSq alphaPrime thetaOne thetaTwo =
+      0 := by
+  unfold d2d2PrimeModeOneMassSq d2d2PrimeModeTwoMassSq
+  field_simp [h_alpha, Real.pi_ne_zero]
+  ring
+
+/-- Equal angles make both displayed D2-D2' low modes massless. -/
+theorem d2d2Prime_equalAngles_massless
+    {alphaPrime theta : ℝ} (h_alpha : alphaPrime ≠ 0) :
+    d2d2PrimeModeOneMassSq alphaPrime theta theta = 0 ∧
+      d2d2PrimeModeTwoMassSq alphaPrime theta theta = 0 := by
+  constructor
+  · unfold d2d2PrimeModeOneMassSq
+    field_simp [h_alpha, Real.pi_ne_zero]
+    ring
+  · unfold d2d2PrimeModeTwoMassSq
+    field_simp [h_alpha, Real.pi_ne_zero]
+    ring
+
+/-- Algebraic locus for the two intersecting D2-branes at equal angles:
+`V(V - U tan theta) = 0`. -/
+noncomputable def d2d2PrimeIntersectionPolynomial
+    (theta U V : ℝ) : ℝ :=
+  V * (V - U * Real.tan theta)
+
+/-- Smoothing by the massless open-string modulus deforms the locus to
+`V(V - U tan theta) = t`. -/
+noncomputable def d2d2PrimeSmoothingPolynomial
+    (theta modulus U V : ℝ) : ℝ :=
+  d2d2PrimeIntersectionPolynomial theta U V - modulus
+
+/-- Turning off the open-string modulus recovers the singular intersecting
+D2-D2' locus. -/
+theorem d2d2PrimeSmoothingPolynomial_zero_modulus
+    (theta U V : ℝ) :
+    d2d2PrimeSmoothingPolynomial theta 0 U V =
+      d2d2PrimeIntersectionPolynomial theta U V := by
+  unfold d2d2PrimeSmoothingPolynomial
+  ring
 
 end PhysicsLogic.StringTheory

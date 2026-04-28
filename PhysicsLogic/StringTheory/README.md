@@ -52,7 +52,13 @@ architectural clarity, not full mathematical rigor.
   flat-bracket homotopy cancellation, and pp-wave residual cancellation. The old
   source-claim package layer is retired.
 - `HeteroticStringTheory.lean`: Section-11 interfaces for heterotic worldsheet/GSO/spectrum structure, perturbative/effective couplings, non-BPS mass renormalization, background `(0,1)` sigma-model anomalies, Calabi-Yau gauge-bundle/Strominger conditions, and quantum-corrected FI/vacuum packages.
-- `DBranes.lean`: Section-12 interfaces for bosonic/type-II/non-BPS D-brane boundary conditions and boundary states, open-string spectra, Chan-Paton gauge enhancement, intersecting ND sectors, and D-branes-at-angles stability/BPS conditions.
+- `DBranes.lean`: theorem-bearing Section-12 substrate for
+  bosonic/type-II/non-BPS D-brane boundary splits, boundary-state reflection
+  signs, open-string mass-shell formulas, Chan-Paton diagonal/off-diagonal mode
+  counting, stretched-string masses, BPS supercharge/RR-charge bookkeeping,
+  brane-antibrane/non-BPS normalization facts, intersecting ND-sector masses,
+  and angle-dependent tachyon/equal-angle masslessness criteria. The old
+  source-claim package layer is retired.
 - `DBraneDynamicsBosonic.lean`: theorem-bearing Section-13 substrate for open+closed moduli-dimension plumbing, disc tachyon normalization, Chan-Paton mode counts, bosonic D-brane tension/T-duality/DBI gauge formulas, graviton-dilaton exchange simplification, and `c=1` ZZ/FZZT long-string energy relations. The old source-claim package layer is retired.
 - `DBraneDynamicsTypeII.lean`: theorem-bearing Section-14 substrate for
   boundary supermoduli/spin-structure counts, open-closed normalization

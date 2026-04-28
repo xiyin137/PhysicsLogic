@@ -724,17 +724,6 @@ def stringHeteroticTwoLoopVacuumEnergyFromBoundary : String :=
   "string.heterotic.two_loop_vacuum_energy_from_boundary"
 def stringHeteroticShiftedVacuumSupersymmetryRestoration : String :=
   "string.heterotic.shifted_vacuum_supersymmetry_restoration"
-def stringDbraneBosonicBoundaryConditions : String := "string.dbrane.bosonic_boundary_conditions"
-def stringDbraneBosonicBoundaryStateNormalization : String := "string.dbrane.bosonic_boundary_state_normalization"
-def stringDbraneOpenBosonicSpectrum : String := "string.dbrane.open_bosonic_spectrum"
-def stringDbraneBoundaryMarginalDeformations : String := "string.dbrane.boundary_marginal_deformations"
-def stringDbraneChanPatonGaugeEnhancement : String := "string.dbrane.chan_paton_gauge_enhancement"
-def stringDbraneTypeIIBpsBoundarySupersymmetry : String := "string.dbrane.type_ii_bps_boundary_supersymmetry"
-def stringDbraneOpenSuperstringSpectrum : String := "string.dbrane.open_superstring_spectrum"
-def stringDbraneBpsBoundaryStateRrCharge : String := "string.dbrane.bps_boundary_state_rr_charge"
-def stringDbraneNonBpsConstruction : String := "string.dbrane.non_bps_construction"
-def stringDbraneIntersectingNdSpectrum : String := "string.dbrane.intersecting_nd_spectrum"
-def stringDbraneAtAnglesStabilityBpsCondition : String := "string.dbrane.at_angles_stability_bps_condition"
 def stringDualityHeteroticTypeIStrongWeak : String :=
   "string.duality.heterotic_type_i_strong_weak"
 def stringDualityTypeIINS5BpsSoliton : String :=
@@ -1736,28 +1725,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "The heterotic two-loop vacuum-energy package (genus-two boundary/degeneration reduction with spurious-residue control and torus-current factorization) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringHeteroticShiftedVacuumSupersymmetryRestoration,
       "The shifted heterotic vacuum package (charged-scalar VEV cancels FI `D`-term and restores spacetime supersymmetry when both charge signs are present) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneBosonicBoundaryConditions,
-      "The bosonic D-brane boundary-condition package (conformal/BRST-preserving boundary constraints with Neumann-Dirichlet split and doubling-trick realization in a bosonic Weyl-anomaly-canceling background) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneBosonicBoundaryStateNormalization,
-      "The bosonic D-brane boundary-state package (oscillator/ghost gluing plus boundary-state normalization fixed by cylinder open/closed duality) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneOpenBosonicSpectrum,
-      "The open bosonic D-brane spectrum package (`alpha' k_parallel^2 + N - 1 = 0`, level-0 tachyon, and level-1 vector/scalar states with gauge redundancy) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneBoundaryMarginalDeformations,
-      "The D-brane boundary marginal-deformation package (worldvolume gauge/scalar couplings, linearized marginality equations, and transverse position shifts) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneChanPatonGaugeEnhancement,
-      "The Chan-Paton gauge-enhancement package (`H_(B^n,B^n) ~ H_(B,B) tensor Mat(n)`, stretched-string `W` mass, and `U(n)` enhancement at coincidence) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneTypeIIBpsBoundarySupersymmetry,
-      "The type-II BPS D-brane boundary package (superconformal/fermion gluing, parity constraints, and half-supersymmetry preservation) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneOpenSuperstringSpectrum,
-      "The open superstring D-brane spectrum package (`alpha' k^2 + N = 0` with GSO removal of NS tachyon and massless NS/R worldvolume multiplets) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneBpsBoundaryStateRrCharge,
-      "The BPS D-brane boundary-state package (NSNS+RR components, modular-crossing consistency, RR charge, and anti-brane sign flip) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneNonBpsConstruction,
-      "The non-BPS D-brane construction package (brane-antibrane projection, pure-NSNS boundary state, vanishing RR charge, full SUSY breaking, and tachyon instability) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneIntersectingNdSpectrum,
-      "The intersecting D-brane ND-spectrum package (`m_NS^2 = ((d_ND/8)-1/2)/alpha'`, massless R intersection fermions, and `d_ND mod 4` supersymmetry pattern) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneAtAnglesStabilityBpsCondition,
-      "The D-branes-at-angles package (angle-dependent lowest NS masses, tachyon criterion, and equal-angle quarter-BPS condition) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringDualityHeteroticTypeIStrongWeak,
       "The heterotic/type-I duality package (Einstein-frame dictionary, opposite-dilaton map, D1/fundamental-string and NS5/D5 matching, and non-BPS state correspondence) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringDualityTypeIINS5BpsSoliton,

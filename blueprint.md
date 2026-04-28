@@ -468,6 +468,25 @@ These recent improvements should not be undone:
   moduli-space forms, ghost CFT correlators, BRST contour manipulations,
   tachyon-amplitude regularization, and higher-loop modular integrals remain
   future theorem-bearing frontiers.
+- `StringTheory.DBranes` no longer exports Section-12 source-claim packages for
+  bosonic/type-II/non-BPS boundary data, open-string spectra, Chan-Paton
+  enhancement, intersecting ND sectors, or D-branes at angles.  Its stale
+  `stringDbrane*` support ids have been removed from the active assumption
+  registry.  The lane now derives finite substrate facts: the critical 26D and
+  10D Neumann/Dirichlet splits, boundary-state reflection involutivity, open
+  bosonic mass-shell numerator recovery with level-zero tachyonicity and
+  level-one masslessness, constant-scalar position shifts, endpoint charge
+  cancellation, Chan-Paton diagonal/off-diagonal decomposition, stretched-string
+  mass denominator recovery, Type-II half-supersymmetry count, GSO-projected
+  open-superstring masslessness, unprojected NS tachyonicity, RR-charge
+  cancellation for brane-antibrane pairs, non-BPS `sqrt 2` normalization
+  squared, ND-sector mass numerator recovery with ND=4 masslessness and ND=2
+  tachyonicity, the elementary ND quarter-BPS count, D1-D1' angle tachyonicity,
+  D2-D2' angle-pair cancellation, equal-angle masslessness, and zero-modulus
+  recovery of the intersecting-D2 locus.  Boundary-CFT gluing construction,
+  BRST cohomology equivalences, full cylinder crossing, Ramond spin-field
+  Clifford analysis, and general angle supersymmetry-projector eigenspaces
+  remain future theorem-bearing frontiers.
 - `StringTheory.DBraneDynamicsBosonic` no longer exports Section-13
   source-claim package records for open+closed boundary perturbation, disc
   amplitudes, Chan-Paton gauge structure, cylinder duality, Nambu-Goto/DBI

@@ -1529,8 +1529,30 @@ check_has_matches "Type-II D-brane dynamics derives D0 scattering numerator" \
   'theorem\s+typeIID0LongDistancePotentialLeading_rescale\b' PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
 check_no_matches "Type-II D-brane dynamics retired support ids are absent" \
   'stringDbraneDynamicsTypeII' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
-check_has_matches "D-brane packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DBranes.lean
-check_no_matches "D-brane helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/DBranes.lean
+check_no_matches "D-brane core has no retired source-claim packages" \
+  'StringSourceClaim|AssumptionId|stringDbrane(BosonicBoundary|OpenBosonic|BoundaryMarginal|ChanPaton|TypeII|OpenSuperstring|Bps|NonBps|Intersecting|AtAngles)|_via_source_claim|_via_assumption|Assumption-discharge|Package' \
+  PhysicsLogic/StringTheory/DBranes.lean
+check_has_matches "D-brane core derives critical ND split" \
+  'theorem\s+bosonicDbraneCriticalSplit_total\b' PhysicsLogic/StringTheory/DBranes.lean
+check_has_matches "D-brane core derives oscillator gluing involution" \
+  'theorem\s+dbraneBoundaryReflectionSign_sq\b' PhysicsLogic/StringTheory/DBranes.lean
+check_has_matches "D-brane core derives open bosonic tachyonicity" \
+  'theorem\s+openBosonicDbrane_level_zero_tachyonic\b' PhysicsLogic/StringTheory/DBranes.lean
+check_has_matches "D-brane core derives Chan-Paton decomposition" \
+  'theorem\s+dbraneChanPatonMatrixModeCount_decomposition\b' PhysicsLogic/StringTheory/DBranes.lean
+check_has_matches "D-brane core derives stretched-string mass recovery" \
+  'theorem\s+dbraneStretchedStringMass_denominator_recovery\b' PhysicsLogic/StringTheory/DBranes.lean
+check_has_matches "D-brane core derives RR charge cancellation" \
+  'theorem\s+braneAntibraneNetRrCharge_zero\b' PhysicsLogic/StringTheory/DBranes.lean
+check_has_matches "D-brane core derives intersecting ND tachyonicity" \
+  'theorem\s+intersectingDbraneNsMassSq_nd_two_tachyonic\b' PhysicsLogic/StringTheory/DBranes.lean
+check_has_matches "D-brane core derives D1 angle tachyonicity" \
+  'theorem\s+d1d1PrimeLowestNsMassSq_tachyonic\b' PhysicsLogic/StringTheory/DBranes.lean
+check_has_matches "D-brane core derives equal-angle masslessness" \
+  'theorem\s+d2d2Prime_equalAngles_massless\b' PhysicsLogic/StringTheory/DBranes.lean
+check_no_matches "D-brane core retired support ids are absent" \
+  'stringDbrane(BosonicBoundary|OpenBosonic|BoundaryMarginal|ChanPaton|TypeII|OpenSuperstring|Bps|NonBps|Intersecting|AtAngles)' \
+  PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_no_matches "Matrix theory has no retired source-claim packages" 'StringSourceClaim|BFSSUpliftParameterPackage|BFSSNearHorizonPackage|BFSSBlackHoleThermalPackage|BFSSMicrocanonicalEntropyPackage|BFSSMomentumMapPackage|BFSSSmatrixConjecturePackage|MatrixStringGaugeCouplingPackage|MatrixStringSymmetricOrbifoldPackage|DVVTwistDeformationPackage|DVVCoefficientNormalizationPackage|MatrixStringTreeAmplitudePackage|MatrixStringLargeNConjecturePackage|_via_source_claim|_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/MatrixTheory.lean
 check_has_matches "Matrix theory derives diagonal D0 zero potential" 'theorem\s+diagonalD0Configuration_bfssPotential_zero\b' PhysicsLogic/StringTheory/MatrixTheory.lean
 check_has_matches "Matrix theory derives noncommuting two-D0 potential" 'theorem\s+twoD0NoncommutingConfiguration_bfssPotential_eq_sixteen\b' PhysicsLogic/StringTheory/MatrixTheory.lean

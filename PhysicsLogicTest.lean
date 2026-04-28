@@ -126,9 +126,6 @@ def wittenContinuumLimitEntry : AssumptionEntry :=
 def stringHolographyEntry : AssumptionEntry :=
   ⟨AssumptionId.stringHolographyScalarBoundaryCondition, "test entry"⟩
 
-def stringDbraneBosonicEntry : AssumptionEntry :=
-  ⟨AssumptionId.stringDbraneBosonicBoundaryConditions, "test entry"⟩
-
 def noCloningEntry : AssumptionEntry :=
   ⟨AssumptionId.qiNoCloning, "test entry"⟩
 
@@ -219,10 +216,6 @@ example : wittenContinuumLimitEntry.classification.priority =
 
 example : stringHolographyEntry.classification.kind =
     AssumptionKind.importedPhysicsTheorem := by
-  native_decide
-
-example : stringDbraneBosonicEntry.classification.kind =
-    AssumptionKind.irreduciblePhysicsPremise := by
   native_decide
 
 example :

@@ -1,6 +1,6 @@
 # Section 12: D-branes
 
-- Status: extraction complete; physics-interface hardening in progress
+- Status: extraction complete; source-claim package layer retired
 - Source page start: 241
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
 - Draft Lean target: `PhysicsLogic/StringTheory/DBranes.lean`
@@ -40,39 +40,64 @@
   `zlldoulbndmix`, `zlmodexp`, `psizmodexp`, `twolowns`, `dangltach`,
   `openddtwos`, `epsdtdt`, `uvgeomsimp`, `deformttuv`).
 
-## Candidate Formalization Units
-- `BosonicDbraneBoundaryPackage`
-- `BosonicDbraneBoundaryStatePackage`
-- `OpenBosonicDbraneSpectrumPackage`
-- `DbraneWorldvolumeDeformationPackage`
-- `DbraneChanPatonPackage`
-- `TypeIIBpsDbraneBoundaryPackage`
-- `OpenSuperstringDbraneSpectrumPackage`
-- `BpsDbraneBoundaryStateRrPackage`
-- `NonBpsDbraneConstructionPackage`
-- `IntersectingDbraneNdPackage`
-- `DbranesAtAnglesPackage`
+## Formalization Units
+- `DbraneBoundaryKind`, `bosonicDbraneBoundaryKind`,
+  `dbraneNeumannDirectionCount`, `dbraneDirichletDirectionCount`
+- `dbraneBoundaryReflectionSign`
+- `openBosonicDbraneMassSq`, `openSuperstringDbraneMassSq`,
+  `openSuperstringUnprojectedNsTachyonMassSq`
+- `dbraneTranslatedPosition`, `orientedOpenStringEndpointCharges`
+- `dbraneChanPatonMatrixModeCount`,
+  `dbraneChanPatonDiagonalModeCount`,
+  `dbraneChanPatonOffDiagonalModeCount`,
+  `dbraneStretchedStringMass`
+- `TypeIITheory`, `typeIIDbraneParityCompatible`,
+  `typeIIBpsDbranePreservedSupercharges`, `typeIITotalSupercharges`
+- `DbraneOrientation`, `dbraneRrChargeSign`,
+  `braneAntibraneNetRrCharge`, `braneAntibranePairTension`,
+  `nonBpsBoundaryStateNorm`
+- `intersectingDbraneNsMassSq`,
+  `intersectingDbranePreservedSupercharges`
+- `d1d1PrimeLowestNsMassSq`, `d2d2PrimeModeOneMassSq`,
+  `d2d2PrimeModeTwoMassSq`,
+  `d2d2PrimeIntersectionPolynomial`,
+  `d2d2PrimeSmoothingPolynomial`
 
 ## Formalization Progress
-- Implemented in `PhysicsLogic/StringTheory/DBranes.lean` with all listed
-  package units assumption-wired.
-- Physics-interface hardening pass:
-  replaced checklist booleans in `*Data` structures with claim-typed fields
-  (`DbraneClaim := Prop`) and removed `= true` placeholders from package
-  predicates.
+- Replaced the Section-12 source-claim packages in
+  `PhysicsLogic/StringTheory/DBranes.lean` with theorem-bearing finite
+  substrate.
+- Current derived facts include the critical 26D and 10D Neumann/Dirichlet
+  splits, oscillator reflection involutivity, open bosonic level-zero
+  tachyonicity and level-one masslessness, constant-scalar brane translation,
+  endpoint charge cancellation, Chan-Paton diagonal/off-diagonal decomposition,
+  stretched-string denominator recovery, Type-II half-supersymmetry count,
+  GSO-projected open superstring masslessness, unprojected NS tachyonicity,
+  brane-antibrane RR charge cancellation and doubled tension, non-BPS
+  `sqrt 2` normalization squared, ND-sector mass numerator recovery, ND=4
+  masslessness, ND=2 tachyonicity, quarter-BPS ND=4 count, D1-D1' angle
+  tachyonicity, D2-D2' angle-pair sum zero, equal-angle masslessness, and
+  zero-modulus recovery of the intersecting-D2 locus.
 
 ## Assumption Candidates
-- Mapped `AssumptionId`: `stringDbraneBosonicBoundaryConditions`.
-- Mapped `AssumptionId`: `stringDbraneBosonicBoundaryStateNormalization`.
-- Mapped `AssumptionId`: `stringDbraneOpenBosonicSpectrum`.
-- Mapped `AssumptionId`: `stringDbraneBoundaryMarginalDeformations`.
-- Mapped `AssumptionId`: `stringDbraneChanPatonGaugeEnhancement`.
-- Mapped `AssumptionId`: `stringDbraneTypeIIBpsBoundarySupersymmetry`.
-- Mapped `AssumptionId`: `stringDbraneOpenSuperstringSpectrum`.
-- Mapped `AssumptionId`: `stringDbraneBpsBoundaryStateRrCharge`.
-- Mapped `AssumptionId`: `stringDbraneNonBpsConstruction`.
-- Mapped `AssumptionId`: `stringDbraneIntersectingNdSpectrum`.
-- Mapped `AssumptionId`: `stringDbraneAtAnglesStabilityBpsCondition`.
+- Retired from the active registry:
+  `stringDbraneBosonicBoundaryConditions`,
+  `stringDbraneBosonicBoundaryStateNormalization`,
+  `stringDbraneOpenBosonicSpectrum`,
+  `stringDbraneBoundaryMarginalDeformations`,
+  `stringDbraneChanPatonGaugeEnhancement`,
+  `stringDbraneTypeIIBpsBoundarySupersymmetry`,
+  `stringDbraneOpenSuperstringSpectrum`,
+  `stringDbraneBpsBoundaryStateRrCharge`,
+  `stringDbraneNonBpsConstruction`,
+  `stringDbraneIntersectingNdSpectrum`,
+  `stringDbraneAtAnglesStabilityBpsCondition`.
+- Remaining frontiers are explicit theorem work, not active assumptions:
+  BRST cohomology equivalences, boundary CFT gluing construction from
+  oscillator algebras, full cylinder modular crossing, Ramond spin-field
+  Clifford analysis, GSO projection as a constructed Hilbert-space quotient,
+  tachyon-condensation endpoint geometry, and rigorous supersymmetry-projector
+  eigenspace counts for general brane angles.
 
 ## Subsections
 - [x] 12.1 D-branes in critical bosonic string theory (p.241)
@@ -94,4 +119,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Stale Section-12 assumptions retired from `PhysicsLogic/Assumptions.lean`
