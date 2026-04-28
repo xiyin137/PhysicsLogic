@@ -631,6 +631,12 @@ check_no_matches "GR has no Schwarzschild literal result definitions" \
 check_has_matches "GR derives Schwarzschild lapse zero from coordinate formula" \
   'theorem\s+schwarzschildLapseFactor_vanishes_at_twice_gravitationalLength\b' \
   PhysicsLogic/GeneralRelativity/Schwarzschild.lean
+check_has_matches "GR computes explicit Schwarzschild horizon axis point" \
+  'def\s+schwarzschildAxisPointAtTwiceGravLength\b' \
+  PhysicsLogic/GeneralRelativity/Schwarzschild.lean
+check_has_matches "GR proves explicit Schwarzschild horizon point lies on lapse-zero set" \
+  'theorem\s+schwarzschildAxisPointAtTwiceGravLength_mem\b' \
+  PhysicsLogic/GeneralRelativity/Schwarzschild.lean
 check_has_matches "GR derives Schwarzschild metric symmetry from diagonal tensor" \
   'theorem\s+schwarzschildMetricTensor_symmetric\b' \
   PhysicsLogic/GeneralRelativity/Schwarzschild.lean

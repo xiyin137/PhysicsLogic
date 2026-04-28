@@ -51,7 +51,7 @@ rather than more metadata.
 | 3 | `BlackHole` must enforce event horizon | Closed in Lean | Keep regression tests |
 | 4 | QFT UV-completion framework typing | Closed in Lean | Use in canonical examples |
 | 5 | QFT theorem assumptions should use `MathSupportAssumption` | Closed for named sites | Keep scan gate |
-| 6 | Schwarzschild from explicit metric | Open | Stage 2 milestone |
+| 6 | Schwarzschild from explicit metric | Partial | Coordinate lapse, diagonal metric symmetry, and explicit lapse-zero horizon axis point landed; Stage 2 still needs connection/curvature/EFE derivation |
 | 7 | Free Klein-Gordon/Wightman canonical instance | Open, with scalar/AQFT pre-steps | Stage 3 milestone; affine and plane-wave massless KG substrates plus a concrete commutative AQFT load test now landed; full nonzero Wightman/KG remains open |
 | 8 | Infinite-dimensional SUSY oscillator | Open | Stage 4 milestone |
 | 9 | U(1) Maxwell canonical instance | Open | Stage 4 milestone |

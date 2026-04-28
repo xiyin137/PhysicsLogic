@@ -48,6 +48,31 @@ def SchwarzschildHorizon
     (consts : GRConstants) (M : MassScale) : Set SpaceTimePoint :=
   {x | schwarzschildLapseFactor consts M (spatialRadius x) = 0}
 
+/-- A coordinate point on the positive `x¹` axis at radial coordinate `r`. -/
+noncomputable def schwarzschildAxisPoint (r : LengthScale) : SpaceTimePoint :=
+  fun i => if i = (1 : Fin 4) then r.value else 0
+
+/-- The spatial radius of an axis point is the absolute value of its displayed
+radial coordinate. -/
+theorem spatialRadius_schwarzschildAxisPoint_value (r : LengthScale) :
+    (spatialRadius (schwarzschildAxisPoint r)).value = |r.value| := by
+  simp [spatialRadius, schwarzschildAxisPoint, Real.sqrt_sq_eq_abs]
+
+/-- For nonnegative displayed radius, the axis point has exactly that spatial
+radius. -/
+theorem spatialRadius_schwarzschildAxisPoint_of_nonneg
+    (r : LengthScale) (hr : 0 ≤ r.value) :
+    spatialRadius (schwarzschildAxisPoint r) = r := by
+  cases r with
+  | mk rv =>
+    simp [spatialRadius, schwarzschildAxisPoint, Real.sqrt_sq_eq_abs,
+      abs_of_nonneg hr]
+
+/-- The displayed Schwarzschild horizon point on the positive `x¹` axis. -/
+noncomputable def schwarzschildAxisPointAtTwiceGravLength
+    (consts : GRConstants) (M : MassScale) : SpaceTimePoint :=
+  schwarzschildAxisPoint (2 * gravitationalLengthScale consts M)
+
 /-- The lapse factor vanishes at twice the mass length.  This is the algebraic
 coordinate calculation behind the usual `r = 2GM/c²` statement. -/
 theorem schwarzschildLapseFactor_vanishes_at_twice_gravitationalLength
@@ -80,6 +105,35 @@ theorem schwarzschildLapseFactor_vanishes_at_twice_gravitationalLength
     rfl
   rw [htwo]
   norm_num
+
+/-- The explicit positive-axis point at `r = 2GM/c²` belongs to the lapse-zero
+Schwarzschild horizon set. -/
+theorem schwarzschildAxisPointAtTwiceGravLength_mem
+    (consts : GRConstants) (M : MassScale) (hM : M > 0) :
+    schwarzschildAxisPointAtTwiceGravLength consts M ∈ SchwarzschildHorizon consts M := by
+  change schwarzschildLapseFactor consts M
+    (spatialRadius (schwarzschildAxisPointAtTwiceGravLength consts M)) = 0
+  have hGpos : 0 < consts.G.value := by
+    have h := consts.G_pos
+    change (0 : GravitationalCouplingScale) < consts.G at h
+    change (0 : GravitationalCouplingScale).value < consts.G.value at h
+    simpa using h
+  have hMpos : 0 < M.value := by
+    have h := hM
+    change (0 : MassScale) < M at h
+    change (0 : MassScale).value < M.value at h
+    simpa using h
+  have h_nonneg : 0 ≤ (2 * gravitationalLengthScale consts M).value := by
+    dsimp [gravitationalLengthScale]
+    apply mul_nonneg
+    · change (0 : ℝ) ≤ (2 : ℝ)
+      norm_num
+    · apply div_nonneg
+      · exact mul_nonneg hGpos.le hMpos.le
+      · exact sq_nonneg consts.c.value
+  rw [schwarzschildAxisPointAtTwiceGravLength,
+    spatialRadius_schwarzschildAxisPoint_of_nonneg _ h_nonneg]
+  exact schwarzschildLapseFactor_vanishes_at_twice_gravitationalLength consts M hM
 
 /-- Schwarzschild metric in Schwarzschild coordinates (t,r,θ,φ):
 

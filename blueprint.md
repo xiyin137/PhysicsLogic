@@ -200,9 +200,10 @@ These recent improvements should not be undone:
 - `GeneralRelativity.Schwarzschild` no longer exports Schwarzschild radius,
   horizon-area, photon-sphere, or ISCO values as literal result definitions.  It
   keeps the coordinate mass length, lapse factor, horizon zero-locus, explicit
-  metric tensor, and a derived diagonal-symmetry theorem.  Future GR theorem
-  work must derive area, photon-sphere, and ISCO claims from the metric,
-  connection, curvature, or geodesic equations.
+  metric tensor, a derived diagonal-symmetry theorem, and an explicit axis point
+  proved to lie on the lapse-zero horizon set.  Future GR theorem work must
+  derive area, photon-sphere, and ISCO claims from the metric, connection,
+  curvature, or geodesic equations.
 - `ClassicalFieldTheory.Electromagnetic` now has a concrete affine U(1)
   Maxwell substrate: affine potentials, field strength `F=dA`, gauge
   transformation by a quadratic phase, derived gauge invariance, Bianchi, and

@@ -1889,6 +1889,14 @@ example {F Mode : Type*} {S : ActionFunctional F}
     ∃ mode : Mode, data.generatedByBrokenCurrent mode ∧ data.energyGap mode = 0 :=
   goldstone_mode_conclusion data
 
+example (r : LengthScale) (hr : 0 ≤ r.value) :
+    spatialRadius (schwarzschildAxisPoint r) = r :=
+  spatialRadius_schwarzschildAxisPoint_of_nonneg r hr
+
+example {consts : GRConstants} {M : MassScale} {hM : M > 0} :
+    schwarzschildAxisPointAtTwiceGravLength consts M ∈ SchwarzschildHorizon consts M :=
+  schwarzschildAxisPointAtTwiceGravLength_mem consts M hM
+
 example {consts : GRConstants} {M : MassScale} {hM : M > 0}
     (st : SchwarzschildTheory consts M hM)
     (asymp :
