@@ -1,6 +1,6 @@
 # Next Stage Development Plan
 
-Date: 2026-04-26
+Date: 2026-04-28
 
 This is the tracked execution mirror for the audit and coordination record.
 The historical `agents_chat.md` audit thread has been archived locally as
@@ -79,6 +79,7 @@ rather than more metadata.
 | 31 | GR energy-condition cleanup | Partial | `PerfectFluidEnergyConditionData` and its combined wrapper removed; generic stress-contraction/NEC/WEC predicates remain, and a concrete Minkowski rest-frame perfect fluid now derives its stress contraction, WEC, and NEC from `ρ ≥ 0`, `ρ+p ≥ 0`, and timelike/null metric equations |
 | 32 | GR Einstein-equation cleanup | Partial | `EFETheory`, `DifferentiatedEFEConservationData`, and unused total-action wrapper removed; vacuum EFE now derives zero-stress EFE, and stress conservation consumes the explicit differentiated-EFE relation directly |
 | 33 | GR supergravity source-claim package cleanup | Partial | Appendix-N source-claim package records removed from `Supergravity.lean` and the active assumption registry; the lane now derives the 11D massless multiplet graviton, three-form, gravitino, boson/fermion-balance, and total-state counts from explicit little-group formulas. Remaining supergravity geometry/form/action topics need typed substrate or theorem-bearing examples before promotion |
+| 34 | String MatrixTheory source-package cleanup | Partial | BFSS/DVV/matrix-string source-claim package records removed from `MatrixTheory.lean` and the active assumption registry; the lane now derives finite BFSS commutator-potential facts for separated diagonal D0 backgrounds and a Pauli-like noncommuting two-D0 configuration. BFSS thermodynamics, S-matrix, DVV, and matrix-string amplitude claims need typed substrate before returning |
 
 ## Stage 0: Coordination And Gates
 

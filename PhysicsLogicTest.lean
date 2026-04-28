@@ -30,6 +30,7 @@ import PhysicsLogic.Papers.WeinbergWitten
 import PhysicsLogic.Papers.WittenConstraints
 import PhysicsLogic.StringTheory.SourceClaims
 import PhysicsLogic.StringTheory.HeteroticStringTheory
+import PhysicsLogic.StringTheory.MatrixTheory
 
 /-!
 # PhysicsLogic Smoke Tests
@@ -1089,6 +1090,19 @@ example (data : HeteroticWorldsheetData)
       (HeteroticWorldsheetPackage data)) :
     HeteroticWorldsheetPackage data :=
   PhysicsLogic.StringTheory.heterotic_worldsheet_package_via_source_claim data h_source
+
+example {rankN transverseDim : ℕ}
+    (positions : Fin transverseDim → Fin rankN → ℝ) :
+    bfssBosonicCommutatorPotential (diagonalD0Configuration positions) = 0 :=
+  diagonalD0Configuration_bfssPotential_zero positions
+
+example :
+    matrixEntryNormSq (matrixCommutator twoD0SigmaZ twoD0SigmaX) = 8 :=
+  twoD0SigmaZ_sigmaX_commutator_normSq
+
+example :
+    bfssBosonicCommutatorPotential twoD0NoncommutingConfiguration = 16 :=
+  twoD0NoncommutingConfiguration_bfssPotential_eq_sixteen
 
 example (data : PhysicsLogic.QFT.CFT.TwoDimensional.AdS3Sl2BosonicWzwData)
     (h_phys : PhysicsAssumption

@@ -743,24 +743,6 @@ def stringKlebanovCascadeSeibergDualStep : String :=
   "string.conifold.klebanov_cascade_seiberg_dual_step"
 def stringKlebanovStrasslerConfinement : String :=
   "string.conifold.klebanov_strassler_confinement"
-def stringMatrixBfssUpliftParameters : String :=
-  "string.matrix.bfss_uplift_parameters"
-def stringMatrixBfssNearHorizonDuality : String :=
-  "string.matrix.bfss_near_horizon_duality"
-def stringMatrixBfssBlackHoleThermodynamics : String :=
-  "string.matrix.bfss_black_hole_thermodynamics"
-def stringMatrixBfssMicrocanonicalEntropyScaling : String :=
-  "string.matrix.bfss_microcanonical_entropy_scaling"
-def stringMatrixBfssMomentumMap : String :=
-  "string.matrix.bfss_momentum_map"
-def stringMatrixBfssSmatrixConjecture : String :=
-  "string.matrix.bfss_smatrix_conjecture"
-def stringMatrixGaugeCouplingDuality : String := "string.matrix.gauge_coupling_duality"
-def stringMatrixSymmetricOrbifoldIrLimit : String := "string.matrix.symmetric_orbifold_ir_limit"
-def stringMatrixDvvTwistDeformation : String := "string.matrix.dvv_twist_deformation"
-def stringMatrixDvvCoefficientNormalization : String := "string.matrix.dvv_coefficient_normalization"
-def stringMatrixTreeAmplitudeMatching : String := "string.matrix.tree_amplitude_matching"
-def stringMatrixStringConjectureLargeN : String := "string.matrix.string_conjecture_large_n"
 def stringConventionsBosonicNormalizationPackage : String := "string.conventions.bosonic_normalization_package"
 def stringConventionsGravitationalCouplingRelations : String := "string.conventions.gravitational_coupling_relations"
 def stringConventionsBosonicDpTensionRelations : String := "string.conventions.bosonic_dp_tension_relations"
@@ -2064,30 +2046,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "The cascade rank-step map `(N+M,N) -> (N,N-M)` of Seiberg-dual flow is assumed at the interface level in this abstraction layer."⟩
   , ⟨AssumptionId.stringKlebanovStrasslerConfinement,
       "Klebanov-Strassler confining-string tension and glueball-scale relations at the warped-conifold tip are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringMatrixBfssUpliftParameters,
-      "The BFSS uplift parameter relations linking D0-brane harmonic coefficient `c0` to type-IIA and M-theory scales are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringMatrixBfssNearHorizonDuality,
-      "The BFSS near-horizon harmonic profile/source package (`f0(r) ~ c0 N/r^7`, with `T_yy` scaling) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringMatrixBfssBlackHoleThermodynamics,
-      "The near-extremal D0 black-hole thermodynamic relation for inverse temperature and Hawking temperature in the BFSS regime is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringMatrixBfssMicrocanonicalEntropyScaling,
-      "Canonical and microcanonical BFSS entropy scaling relations (`S ~ N^(7/5) betaBar^(-9/5)` and `S ~ N^(1/2) (E/M)^(9/14)`) are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringMatrixBfssMomentumMap,
-      "The D0-charge to asymptotic supergraviton momentum/energy map (`E`, `P_y`, `P_i`) in BFSS kinematics is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringMatrixBfssSmatrixConjecture,
-      "The BFSS conjecture that reduced MQM amplitudes converge to reduced M-theory supergraviton amplitudes in the large-`N` limit is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringMatrixGaugeCouplingDuality,
-      "The matrix-string coupling relation `g_A = 1/(sqrt(2 pi) g_YM R)` from the duality chain is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringMatrixSymmetricOrbifoldIrLimit,
-      "The matrix-string infrared symmetric-product-orbifold package (`Sym^N(R^8)` with cycle decomposition sectors) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringMatrixDvvTwistDeformation,
-      "The DVV twist-field deformation package with weight `(3/2,3/2)` and coupling proportional to `a0/g_YM` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringMatrixDvvCoefficientNormalization,
-      "The DVV-coupling normalization value `a0 = -2^(5/2) pi^(3/2)` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringMatrixTreeAmplitudeMatching,
-      "The leading matrix-string to covariant-string tree-level amplitude matching relation with lightcone assignment `k_i^+ = N_i` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringMatrixStringConjectureLargeN,
-      "The matrix-string conjecture that normalized connected amplitudes converge to covariant string connected amplitudes in the large-`N` limit is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringConventionsBosonicNormalizationPackage,
       "Appendix-A bosonic normalization conventions (`N_{h,n}=g_s^(n+2h-2)` and `K_{S^2}=8 pi/kappa^2`) are assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringConventionsGravitationalCouplingRelations,

@@ -282,6 +282,15 @@ These recent improvements should not be undone:
   relations, Green-Schwarz fluxes, special/quaternionic Kahler geometry, and
   gauged-potential packages may return only with typed geometric substrate or
   theorem-bearing examples.
+- `StringTheory.MatrixTheory` no longer stores Section-26 BFSS/DVV and
+  matrix-string claims as source-claim package records.  It now begins with the
+  finite BFSS bosonic matrix substrate: finite coordinate matrices, matrix
+  commutators, the quartic commutator potential, separated diagonal D0
+  configurations, and a concrete noncommuting two-D0 configuration.  Lean
+  derives zero potential for every separated diagonal background and potential
+  `16` for the Pauli-like noncommuting example.  BFSS thermodynamics,
+  S-matrix convergence, DVV twist-field, and matrix-string amplitude claims are
+  not active library content until rebuilt from typed substrate.
 - `ClassicalFieldTheory.Electromagnetic` now has a concrete affine U(1)
   Maxwell substrate: affine potentials, field strength `F=dA`, gauge
   transformation by a quadratic phase, derived gauge invariance, Bianchi, and

@@ -31,40 +31,34 @@
     large-`N` amplitude conjecture.
 
 ## Candidate Formalization Units
-- `BFSSUpliftParameterPackage`
-- `BFSSNearHorizonPackage`
-- `BFSSBlackHoleThermalPackage`
-- `BFSSMicrocanonicalEntropyPackage`
-- `BFSSMomentumMapPackage`
-- `BFSSSmatrixConjecturePackage`
-- `MatrixStringGaugeCouplingPackage`
-- `MatrixStringSymmetricOrbifoldPackage`
-- `DVVTwistDeformationPackage`
-- `DVVCoefficientNormalizationPackage`
-- `MatrixStringTreeAmplitudePackage`
-- `MatrixStringLargeNConjecturePackage`
+- `BFSSBosonicConfiguration`
+- `matrixCommutator`
+- `bfssBosonicCommutatorPotential`
+- `diagonalD0Configuration`
+- `diagonalD0Configuration_bfssPotential_zero`
+- `twoD0NoncommutingConfiguration`
+- `twoD0NoncommutingConfiguration_bfssPotential_eq_sixteen`
 
 ## Formalization Progress
-- Implemented in `PhysicsLogic/StringTheory/MatrixTheory.lean` with all listed
-  package units assumption-wired.
-- Physics-interface hardening pass:
-  replaced the matrix-string symmetric-orbifold moduli-space string label with
-  a claim-typed field (`MatrixTheoryClaim := Prop`) and removed the literal
-  string-equality placeholder from `MatrixStringSymmetricOrbifoldPackage`.
+- Retired the previous BFSS/DVV/matrix-string source-claim package records from
+  `PhysicsLogic/StringTheory/MatrixTheory.lean` and from the active assumption
+  registry. They were source-interface scaffolding, not derivations.
+- Current Lean content is the finite BFSS bosonic matrix substrate. It defines
+  finite real coordinate matrices, the matrix commutator, the quartic
+  commutator potential, separated diagonal D0 backgrounds, and a concrete
+  two-D0 noncommuting configuration.
+- The file now proves that all separated diagonal D0 backgrounds have zero
+  quartic commutator potential, and that the concrete Pauli-like two-D0
+  configuration has potential `16` derived from matrix multiplication.
+- The BFSS thermodynamic relations, S-matrix conjecture, DVV twist field, and
+  matrix-string amplitude-matching statements remain reading targets until they
+  are rebuilt from typed worldsheet, D-brane, thermodynamic, or CFT substrate.
 
 ## Assumption Candidates
-- Candidate new `AssumptionId`: `stringMatrixBfssUpliftParameters`.
-- Candidate new `AssumptionId`: `stringMatrixBfssNearHorizonDuality`.
-- Candidate new `AssumptionId`: `stringMatrixBfssBlackHoleThermodynamics`.
-- Candidate new `AssumptionId`: `stringMatrixBfssMicrocanonicalEntropyScaling`.
-- Candidate new `AssumptionId`: `stringMatrixBfssMomentumMap`.
-- Candidate new `AssumptionId`: `stringMatrixBfssSmatrixConjecture`.
-- Candidate new `AssumptionId`: `stringMatrixGaugeCouplingDuality`.
-- Candidate new `AssumptionId`: `stringMatrixSymmetricOrbifoldIrLimit`.
-- Candidate new `AssumptionId`: `stringMatrixDvvTwistDeformation`.
-- Candidate new `AssumptionId`: `stringMatrixDvvCoefficientNormalization`.
-- Candidate new `AssumptionId`: `stringMatrixTreeAmplitudeMatching`.
-- Candidate new `AssumptionId`: `stringMatrixStringConjectureLargeN`.
+- No active Section-26 assumption ids remain in the registry after the
+  source-package deletion. Future hard claims should re-enter either as
+  theorem-bearing Lean derivations or as narrow typed gaps with replacement
+  targets attached to the substrate needed to prove them.
 
 ## Subsections
 - [x] 26.1 M-theory and the D0-brane quantum mechanics (p.636)
