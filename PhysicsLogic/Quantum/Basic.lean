@@ -42,33 +42,6 @@ theorem PureState.phaseEquivalent_refl {H : Type _} [QuantumStateSpace H]
     (ψ : PureState H) : ψ.phaseEquivalent ψ := by
   exact ⟨1, norm_one, by simp⟩
 
-theorem PhaseEquivalent.symm {H : Type _} [QuantumStateSpace H]
-    {ψ φ : H} (h : PhaseEquivalent ψ φ) : PhaseEquivalent φ ψ := by
-  rcases h with ⟨phase, hnorm, hvec⟩
-  have hphase_ne : phase ≠ 0 := by
-    intro hzero
-    have hnorm0 : ‖phase‖ = 0 := by
-      rw [hzero]
-      exact norm_zero
-    rw [hnorm] at hnorm0
-    norm_num at hnorm0
-  refine ⟨phase⁻¹, ?_, ?_⟩
-  · simp [hnorm]
-  · rw [hvec]
-    simp [hphase_ne]
-
-theorem PhaseEquivalent.trans {H : Type _} [QuantumStateSpace H]
-    {ψ φ χ : H}
-    (h₁ : PhaseEquivalent ψ φ) (h₂ : PhaseEquivalent φ χ) :
-    PhaseEquivalent ψ χ := by
-  rcases h₁ with ⟨phase₁, hnorm₁, hvec₁⟩
-  rcases h₂ with ⟨phase₂, hnorm₂, hvec₂⟩
-  refine ⟨phase₂ * phase₁, ?_, ?_⟩
-  · rw [norm_mul, hnorm₂, hnorm₁]
-    norm_num
-  · rw [hvec₂, hvec₁]
-    simp [mul_smul]
-
 /-- The setoid implementing the physical ray quotient for pure states. -/
 def PureState.phaseSetoid (H : Type _) [QuantumStateSpace H] :
     Setoid (PureState H) where
@@ -77,10 +50,27 @@ def PureState.phaseSetoid (H : Type _) [QuantumStateSpace H] :
     { refl := PureState.phaseEquivalent_refl
       symm := by
         intro ψ φ h
-        exact PhaseEquivalent.symm h
+        rcases h with ⟨phase, hnorm, hvec⟩
+        have hphase_ne : phase ≠ 0 := by
+          intro hzero
+          have hnorm0 : ‖phase‖ = 0 := by
+            rw [hzero]
+            exact norm_zero
+          rw [hnorm] at hnorm0
+          norm_num at hnorm0
+        refine ⟨phase⁻¹, ?_, ?_⟩
+        · simp [hnorm]
+        · rw [hvec]
+          simp [hphase_ne]
       trans := by
         intro ψ φ χ h₁ h₂
-        exact PhaseEquivalent.trans h₁ h₂ }
+        rcases h₁ with ⟨phase₁, hnorm₁, hvec₁⟩
+        rcases h₂ with ⟨phase₂, hnorm₂, hvec₂⟩
+        refine ⟨phase₂ * phase₁, ?_, ?_⟩
+        · rw [norm_mul, hnorm₂, hnorm₁]
+          norm_num
+        · rw [hvec₂, hvec₁]
+          simp [mul_smul] }
 
 /-- A pure physical state is a quotient of normalized Hilbert-space vectors by
 unit complex phase. This deliberately has quotient semantics: arbitrary

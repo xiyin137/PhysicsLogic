@@ -930,7 +930,7 @@ PhysicsLogic/QFT/Wightman/WightmanFunctions.lean,114,PhysicsLogic.QFT.Wightman.W
 PhysicsLogic/QFT/Wightman/WightmanFunctions.lean,132,PhysicsLogic.QFT.Wightman.ClusterDecomposition,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/Quantum/Basic.lean,9,PhysicsLogic.Quantum.QuantumStateSpace,class,needs-review,yes,yes,yes,needs-review,fix,typeclass extends existing mathematical structure
 PhysicsLogic/Quantum/Basic.lean,27,PhysicsLogic.Quantum.PureState,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
-PhysicsLogic/Quantum/Basic.lean,120,PhysicsLogic.Quantum.QubitBasis,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
+PhysicsLogic/Quantum/Basic.lean,110,PhysicsLogic.Quantum.QubitBasis,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/Quantum/Composite.lean,15,PhysicsLogic.Quantum.TensorProductSpace,structure,needs-review,needs-review,yes,yes,needs-review,fix,contains Type carrier needing laws or intended-instance documentation
 PhysicsLogic/Quantum/Composite.lean,52,PhysicsLogic.Quantum.HilbertTensorProductSpace,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/Quantum/Composite.lean,159,PhysicsLogic.Quantum.BellState,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
