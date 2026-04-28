@@ -265,6 +265,35 @@ theorem constantElectricXMagneticZ_energyDensity_nonnegative (E B : ℝ) :
   rw [constantElectricXMagneticZ_energyDensity]
   nlinarith [sq_nonneg E, sq_nonneg B]
 
+/-- The combined constant field has lower-index off-diagonal stress component
+`T_{0y}=T_{y0}=-EB`. -/
+theorem constantElectricXMagneticZ_stressEnergy_time_y (E B : ℝ) :
+    AffineEMPotential.stressEnergyTensor
+        (constantElectricXMagneticZPotential E B) timeIndex yIndex = -(E * B) ∧
+      AffineEMPotential.stressEnergyTensor
+        (constantElectricXMagneticZPotential E B) yIndex timeIndex = -(E * B) := by
+  constructor
+  · simp [AffineEMPotential.stressEnergyTensor,
+      AffineEMPotential.raiseSecondFieldStrength,
+      AffineEMPotential.minkowskiMetric,
+      AffineEMPotential.minkowskiMetricSign,
+      AffineEMPotential.fieldStrengthContraction,
+      AffineEMPotential.raisedFieldStrength,
+      AffineEMPotential.fieldStrength, AffineEMPotential.partialDerivative,
+      constantElectricXMagneticZPotential, timeIndex, xIndex, yIndex,
+      Fin.sum_univ_four]
+  ·
+    simp [AffineEMPotential.stressEnergyTensor,
+      AffineEMPotential.raiseSecondFieldStrength,
+      AffineEMPotential.minkowskiMetric,
+      AffineEMPotential.minkowskiMetricSign,
+      AffineEMPotential.fieldStrengthContraction,
+      AffineEMPotential.raisedFieldStrength,
+      AffineEMPotential.fieldStrength, AffineEMPotential.partialDerivative,
+      constantElectricXMagneticZPotential, timeIndex, xIndex, yIndex,
+      Fin.sum_univ_four]
+    ring
+
 /-- The affine Maxwell theory object selected by the constant electric-field
 example. -/
 def constantElectricXTheory (E : ℝ) :

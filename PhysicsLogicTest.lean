@@ -1408,10 +1408,23 @@ example (A : AffineEMPotential) (μ ν : Fin 4) :
       AffineEMPotential.stressEnergyTensor A ν μ :=
   AffineEMPotential.stressEnergyTensor_symm A μ ν
 
+example (A : AffineEMPotential) :
+    AffineEMPotential.stressEnergyTrace A = 0 :=
+  AffineEMPotential.stressEnergyTrace_zero A
+
 example (E B : ℝ) :
     0 ≤ AffineEMPotential.energyDensity
       (constantElectricXMagneticZPotential E B) :=
   constantElectricXMagneticZ_energyDensity_nonnegative E B
+
+example (E B : ℝ) :
+    AffineEMPotential.stressEnergyTensor
+        (constantElectricXMagneticZPotential E B)
+        (⟨0, by decide⟩ : Fin 4) (⟨2, by decide⟩ : Fin 4) = -(E * B) ∧
+      AffineEMPotential.stressEnergyTensor
+        (constantElectricXMagneticZPotential E B)
+        (⟨2, by decide⟩ : Fin 4) (⟨0, by decide⟩ : Fin 4) = -(E * B) :=
+  constantElectricXMagneticZ_stressEnergy_time_y E B
 
 example (E : ℝ) :
     AffineEMPotential.sourceFreeMaxwell (constantElectricXPotential E) :=

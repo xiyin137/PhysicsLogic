@@ -219,7 +219,9 @@ These recent improvements should not be undone:
   Lagrangian densities `E^2/2` and `-B^2/2`.  It also computes the combined
   constant field with `A_0=-Ex` and `A_y=Bx`, deriving
   `F_{μν}F^{μν}=2(B^2-E^2)`, Lagrangian density `(E^2-B^2)/2`,
-  and lower-index stress-energy energy density `T_{00}=(E^2+B^2)/2`.
+  lower-index stress-energy energy density `T_{00}=(E^2+B^2)/2`, and
+  off-diagonal stress component `T_{0y}=T_{y0}=-EB`; the affine stress-energy
+  tensor is also proved symmetric and traceless.
   The same affine substrate now exposes gauge-invariant quantities for
   field-strength components, `F_{μν}F^{μν}`, and the Maxwell Lagrangian density,
   with `Examples.MaxwellU1` evaluating those observables on the concrete field.

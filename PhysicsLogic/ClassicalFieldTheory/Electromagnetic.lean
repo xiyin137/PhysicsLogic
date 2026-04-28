@@ -129,6 +129,10 @@ noncomputable def stressEnergyTensor (A : AffineEMPotential)
 noncomputable def energyDensity (A : AffineEMPotential) : ℝ :=
   stressEnergyTensor A (⟨0, by decide⟩ : Fin 4) (⟨0, by decide⟩ : Fin 4)
 
+/-- Minkowski trace `η^{μν}T_{μν}` of the affine Maxwell stress-energy tensor. -/
+noncomputable def stressEnergyTrace (A : AffineEMPotential) : ℝ :=
+  ∑ μ : Fin 4, minkowskiMetricSign μ * stressEnergyTensor A μ μ
+
 theorem stressEnergyTensor_symm
     (A : AffineEMPotential) (μ ν : Fin 4) :
     stressEnergyTensor A μ ν = stressEnergyTensor A ν μ := by
@@ -138,6 +142,14 @@ theorem stressEnergyTensor_symm
       partialDerivative, minkowskiMetric, minkowskiMetricSign,
       Fin.sum_univ_four] <;>
     ring
+
+/-- The affine Maxwell stress-energy tensor is traceless. -/
+theorem stressEnergyTrace_zero (A : AffineEMPotential) :
+    stressEnergyTrace A = 0 := by
+  simp [stressEnergyTrace, stressEnergyTensor, raiseSecondFieldStrength,
+    fieldStrengthContraction, raisedFieldStrength, fieldStrength,
+    partialDerivative, minkowskiMetric, minkowskiMetricSign, Fin.sum_univ_four]
+  ring
 
 theorem raisedFieldStrength_gaugeTransform
     (A : AffineEMPotential) (lambda : QuadraticGaugeParameter)

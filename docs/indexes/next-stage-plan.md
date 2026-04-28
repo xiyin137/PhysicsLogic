@@ -54,7 +54,7 @@ rather than more metadata.
 | 6 | Schwarzschild from explicit metric | Partial | Coordinate lapse, diagonal metric symmetry, and explicit lapse-zero horizon axis point landed; Stage 2 still needs connection/curvature/EFE derivation |
 | 7 | Free Klein-Gordon/Wightman canonical instance | Open, with scalar/AQFT pre-steps | Stage 3 milestone; affine and plane-wave massless KG substrates plus a concrete commutative AQFT load test now landed; full nonzero Wightman/KG remains open |
 | 8 | Infinite-dimensional SUSY oscillator | Open | Stage 4 milestone |
-| 9 | U(1) Maxwell canonical instance | Partial | Affine electric, magnetic, and combined constant-field computations, gauge-invariant action/energy observables, and first framework realization landed; full quantized Maxwell remains open |
+| 9 | U(1) Maxwell canonical instance | Partial | Affine electric, magnetic, and combined constant-field computations, gauge-invariant action/energy/stress observables, and first framework realization landed; full quantized Maxwell remains open |
 | 10 | `FormalizationStack` consumers beyond Bell | Partial | Deepen WittenConstraints and Weinberg-Witten stacks |
 | 11 | Standard Model as composite | Closed as first slice | Continue technical SM content |
 | 12 | Notes-policy count refresh | Closed, but stale prose remains | Keep docs synchronized to audit budget |
