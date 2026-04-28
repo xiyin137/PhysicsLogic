@@ -291,6 +291,15 @@ These recent improvements should not be undone:
   `16` for the Pauli-like noncommuting example.  BFSS thermodynamics,
   S-matrix convergence, DVV twist-field, and matrix-string amplitude claims are
   not active library content until rebuilt from typed substrate.
+- `QFT.Euclidean.MatrixQuantumMechanics` no longer exports Appendix-Q MQM
+  assumption-discharge packages.  It keeps coefficient/formula-level MQM
+  substrate and theorem-bearing checks: diagonal canonical commutator
+  coefficients, the derivative of the `c=1` inverted harmonic potential, the
+  Fermi branch-density identity, outgoing-leg symmetry of the Born `1 -> 2`
+  formula, and the long-string counterterm recovery identity.  Singlet-sector
+  reduction, instanton corrections, reflection amplitudes, and integral
+  equations remain outside the active library until they are rebuilt with real
+  substrate or narrow typed gaps.
 - `ClassicalFieldTheory.Electromagnetic` now has a concrete affine U(1)
   Maxwell substrate: affine potentials, field strength `F=dA`, gauge
   transformation by a quadratic phase, derived gauge invariance, Bianchi, and

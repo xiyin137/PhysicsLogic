@@ -1175,6 +1175,21 @@ check_no_matches "2D modular invariance core has no support-token discharge help
   'PhysicsAssumption|AssumptionId\.(cftTorusOnePointModularCovariance|riemannSurfaceModuliPlumbingCoordinates|cftHigherGenusPantsDecompositionConsistency)|via_assumption' \
   PhysicsLogic/QFT/CFT/TwoDimensional/ModularInvariance.lean
 
+section "Euclidean matrix quantum mechanics gates"
+check_no_matches "Euclidean MQM has no retired assumption-discharge packages" \
+  'PhysicsAssumption|AssumptionId\.qftEuclideanMqm|_via_assumption|Assumption-discharge|MatrixCanonicalCommutationRelation|MatrixModelSingletReduction|COneFermiSeaProfile|CollectiveFieldTauPackage|CollectiveBornOneToTwoAmplitude|ReflectionHoleRelation|COneInstantonOneToNCorrection|LongStringRenormalizedEnergyRelation|LongStringIntegralEquationRelation' \
+  PhysicsLogic/QFT/Euclidean/MatrixQuantumMechanics.lean
+check_has_matches "Euclidean MQM derives inverted oscillator derivative" \
+  'theorem\s+cOneInvertedHarmonicPotential_hasDerivAt\b' PhysicsLogic/QFT/Euclidean/MatrixQuantumMechanics.lean
+check_has_matches "Euclidean MQM derives Fermi density identity" \
+  'theorem\s+cOneFermiDensity_eq_groundDensity\b' PhysicsLogic/QFT/Euclidean/MatrixQuantumMechanics.lean
+check_has_matches "Euclidean MQM derives Born amplitude symmetry" \
+  'theorem\s+collectiveBornOneToTwoAmplitude_symm\b' PhysicsLogic/QFT/Euclidean/MatrixQuantumMechanics.lean
+check_has_matches "Euclidean MQM derives long-string counterterm identity" \
+  'theorem\s+longStringRenormalizedEnergy_add_counterterm\b' PhysicsLogic/QFT/Euclidean/MatrixQuantumMechanics.lean
+check_no_matches "Euclidean MQM retired assumption ids are absent" \
+  'qftEuclideanMqm' PhysicsLogic/Assumptions.lean
+
 section "Rejected definitional-theatre recurrence gates"
 check_no_matches "critical trim: no AMPS Page-time wrapper theorems" \
   'theorem\s+(halfEvaporatedSnapshotPastPageTime|halfEvaporatedSnapshotRemainingEntropy|halfEvaporatedSnapshotRemainingEntropy_nonnegative|pageSnapshotPastPageTimeFromHalf|halfEvaporatedPageSnapshot_pastPageTime|halfEvaporatedPageSnapshot_remainingEntropy|halfEvaporatedBlackHole_is_old)\b' \

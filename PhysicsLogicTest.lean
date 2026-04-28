@@ -19,6 +19,7 @@ import PhysicsLogic.QFT.GaugeTheory.QCD
 import PhysicsLogic.QFT.PathIntegral.Symmetries
 import PhysicsLogic.QFT.Renormalization
 import PhysicsLogic.QFT.CFT.TwoDimensional.CurrentAlgebras
+import PhysicsLogic.QFT.Euclidean.MatrixQuantumMechanics
 import PhysicsLogic.QFT.RG.WilsonianEffectiveAction
 import PhysicsLogic.QuantumInformation
 import PhysicsLogic.Papers.AMPS
@@ -71,6 +72,7 @@ open PhysicsLogic.ClassicalFieldTheory
 open PhysicsLogic.QFT
 open PhysicsLogic.QFT.EFT
 open PhysicsLogic.QFT.CFT.TwoDimensional
+open PhysicsLogic.QFT.Euclidean
 open PhysicsLogic.QFT.PathIntegral
 open PhysicsLogic.StringTheory
 open PhysicsLogic.Examples
@@ -1103,6 +1105,24 @@ example :
 example :
     bfssBosonicCommutatorPotential twoD0NoncommutingConfiguration = 16 :=
   twoD0NoncommutingConfiguration_bfssPotential_eq_sixteen
+
+example (lambda : ℝ) :
+    HasDerivAt cOneInvertedHarmonicPotential (-lambda) lambda :=
+  cOneInvertedHarmonicPotential_hasDerivAt lambda
+
+example (mu lambda : ℝ) :
+    cOneFermiDensity mu lambda = cOneGroundDensity mu lambda :=
+  cOneFermiDensity_eq_groundDensity mu lambda
+
+example (mu omega1 omega2 : ℝ) :
+    collectiveBornOneToTwoAmplitude mu omega1 omega2 =
+      collectiveBornOneToTwoAmplitude mu omega2 omega1 :=
+  collectiveBornOneToTwoAmplitude_symm mu omega1 omega2
+
+example (cutoffL bareEnergy : ℝ) :
+    longStringRenormalizedEnergy cutoffL bareEnergy +
+      (cutoffL - 1) / Real.pi = bareEnergy :=
+  longStringRenormalizedEnergy_add_counterterm cutoffL bareEnergy
 
 example (data : PhysicsLogic.QFT.CFT.TwoDimensional.AdS3Sl2BosonicWzwData)
     (h_phys : PhysicsAssumption

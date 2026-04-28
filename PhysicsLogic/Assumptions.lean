@@ -308,26 +308,6 @@ def tqftSu24RibbonAxioms : String := "qft.tqft.su24_ribbon_axioms"
 def tqftIsingModularAxioms : String := "qft.tqft.ising_modular_axioms"
 def osReconstruction : String := "euclidean.os_reconstruction"
 def ghsInequality : String := "euclidean.ghs_inequality"
-def qftEuclideanMqmCanonicalCommutation : String :=
-  "qft.euclidean.mqm.canonical_commutation"
-def qftEuclideanMqmSingletReduction : String :=
-  "qft.euclidean.mqm.singlet_reduction"
-def qftEuclideanMqmCOneInvertedPotential : String :=
-  "qft.euclidean.mqm.c1_inverted_potential"
-def qftEuclideanMqmFermiSeaProfile : String :=
-  "qft.euclidean.mqm.fermi_sea_profile"
-def qftEuclideanMqmCollectiveTauHamiltonian : String :=
-  "qft.euclidean.mqm.collective_tau_hamiltonian"
-def qftEuclideanMqmCollectiveBornOneToTwo : String :=
-  "qft.euclidean.mqm.collective_born_1to2"
-def qftEuclideanMqmReflectionHoleRelation : String :=
-  "qft.euclidean.mqm.reflection_hole_relation"
-def qftEuclideanMqmInstantonOneToN : String :=
-  "qft.euclidean.mqm.instanton_1ton"
-def qftEuclideanMqmLongStringRenormalizedEnergy : String :=
-  "qft.euclidean.mqm.long_string_renormalized_energy"
-def qftEuclideanMqmLongStringIntegralEquation : String :=
-  "qft.euclidean.mqm.long_string_integral_equation"
 def wilsonianIrrelevantSuppression : String := "rg.wilsonian.irrelevant_suppression"
 def qcdAsymptoticFreedom : String := "rg.gellmannlow.qcd_asymptotic_freedom"
 def lorentzBoostPreservesMetric : String := "spacetime.lorentz_boost_preserves_metric"
@@ -1488,26 +1468,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "OS axioms provide analytic continuation to Wightman data in this abstract reconstruction interface."⟩
   , ⟨AssumptionId.ghsInequality,
       "Ferromagnetic Euclidean theories satisfy the stated GHS-type correlation inequality."⟩
-  , ⟨AssumptionId.qftEuclideanMqmCanonicalCommutation,
-      "Canonical matrix-coordinate/momentum commutation relations for one-matrix quantum mechanics are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.qftEuclideanMqmSingletReduction,
-      "Reduction of the gauged one-matrix model singlet sector to non-interacting fermions after Vandermonde redefinition is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.qftEuclideanMqmCOneInvertedPotential,
-      "The `c=1` matrix-model inverted-harmonic potential relation `V(λ) = -1/2 λ^2` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.qftEuclideanMqmFermiSeaProfile,
-      "Semiclassical `c=1` Fermi-sea profile and eigenvalue-density relations are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.qftEuclideanMqmCollectiveTauHamiltonian,
-      "Collective-field coordinate map `λ = sqrt(2μ) cosh τ` and the `1/(μ sinh^2 τ)` interaction-prefactor structure are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.qftEuclideanMqmCollectiveBornOneToTwo,
-      "Born-level collective-field `1 -> 2` amplitude relation proportional to `i ω ω1 ω2 / μ` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.qftEuclideanMqmReflectionHoleRelation,
-      "Non-perturbative particle/hole reflection-amplitude inverse relation in `c=1` matrix quantum mechanics is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.qftEuclideanMqmInstantonOneToN,
-      "Leading instanton correction formula for `1 -> n` amplitudes in `c=1` matrix quantum mechanics is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.qftEuclideanMqmLongStringRenormalizedEnergy,
-      "Non-singlet long-string renormalized-energy relation `ε = E - (L-1)/π` with boundary profile condition is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.qftEuclideanMqmLongStringIntegralEquation,
-      "Non-singlet long-string integral-equation interface relation is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.wilsonianIrrelevantSuppression,
       "Retired support id: Wilsonian irrelevant-operator suppression is now represented by explicit PowerLawModeIntegration data and the irrelevant_suppression theorem."⟩
   , ⟨AssumptionId.qcdAsymptoticFreedom,

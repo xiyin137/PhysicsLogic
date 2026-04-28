@@ -14,40 +14,33 @@
 - Captures leading instanton corrections to `1 -> n` amplitudes and the non-singlet long-string renormalized-energy/integral-equation structure.
 
 ## Candidate Formalization Units
-- `MatrixCanonicalCommutationRelation`: one-matrix canonical commutator package.
-- `MatrixModelSingletReduction`: gauged-singlet/Vandermonde reduction to free-fermion sector.
-- `COneInvertedHarmonicPotential`: `c=1` potential relation.
-- `COneFermiSeaProfile`: semiclassical Fermi-surface/eigenvalue-density package.
-- `CollectiveFieldTauPackage`: `λ-τ` map and interaction-prefactor structure.
-- `CollectiveBornOneToTwoAmplitude`: tree-level collective-field amplitude relation.
-- `ReflectionHoleRelation`: particle/hole reflection inverse relation.
-- `COneInstantonOneToNCorrection`: leading instanton correction package.
-- `LongStringRenormalizedEnergyRelation`, `LongStringIntegralEquationRelation`: non-singlet long-string interfaces.
+- `matrixCanonicalCommutatorCoefficient`: coefficient-level canonical
+  commutator formula.
+- `cOneInvertedHarmonicPotential`: inverted harmonic oscillator potential.
+- `cOneInvertedHarmonicPotential_hasDerivAt`: derivative of the potential.
+- `cOneFermiPPlus`, `cOneFermiPMinus`, `cOneFermiDensity`,
+  `cOneGroundDensity`: semiclassical Fermi-surface branches and density.
+- `cOneFermiDensity_eq_groundDensity`: density algebra theorem.
+- `collectiveBornOneToTwoAmplitude` and
+  `collectiveBornOneToTwoAmplitude_symm`: tree-level amplitude formula and
+  outgoing-leg symmetry theorem.
+- `longStringRenormalizedEnergy` and
+  `longStringRenormalizedEnergy_add_counterterm`: non-singlet long-string
+  counterterm formula and solved identity.
 
 ## Assumption Candidates
-- Candidate new `AssumptionId`: `qftEuclideanMqmCanonicalCommutation`.
-- Candidate new `AssumptionId`: `qftEuclideanMqmSingletReduction`.
-- Candidate new `AssumptionId`: `qftEuclideanMqmCOneInvertedPotential`.
-- Candidate new `AssumptionId`: `qftEuclideanMqmFermiSeaProfile`.
-- Candidate new `AssumptionId`: `qftEuclideanMqmCollectiveTauHamiltonian`.
-- Candidate new `AssumptionId`: `qftEuclideanMqmCollectiveBornOneToTwo`.
-- Candidate new `AssumptionId`: `qftEuclideanMqmReflectionHoleRelation`.
-- Candidate new `AssumptionId`: `qftEuclideanMqmInstantonOneToN`.
-- Candidate new `AssumptionId`: `qftEuclideanMqmLongStringRenormalizedEnergy`.
-- Candidate new `AssumptionId`: `qftEuclideanMqmLongStringIntegralEquation`.
+- No active MQM assumption ids remain in the registry after the package cleanup.
+  Future instanton, singlet-sector, reflection, and integral-equation claims
+  should return only as narrow typed gaps with replacement targets, or as
+  theorem-bearing Lean derivations from the matrix-model substrate.
 
 ## Current Formalization Mapping
-- Implemented in `PhysicsLogic/QFT/Euclidean/MatrixQuantumMechanics.lean`:
-  `MatrixCanonicalCommutationRelation`,
-  `MatrixModelSingletReduction`,
-  `COneInvertedHarmonicPotential`,
-  `COneFermiSeaProfile`,
-  `CollectiveFieldTauPackage`,
-  `CollectiveBornOneToTwoAmplitude`,
-  `ReflectionHoleRelation`,
-  `COneInstantonOneToNCorrection`,
-  `LongStringRenormalizedEnergyRelation`,
-  `LongStringIntegralEquationRelation`.
+- Retired the old assumption-discharge package records from
+  `PhysicsLogic/QFT/Euclidean/MatrixQuantumMechanics.lean`.
+- Current Lean content derives local algebraic/calculus facts: diagonal
+  canonical commutator coefficients, the inverted-oscillator derivative,
+  the Fermi branch-density identity, Born-amplitude outgoing-leg symmetry,
+  and long-string counterterm recovery.
 
 ## Subsections
 - [x] Q.1 One-matrix quantum mechanics (p.809)
