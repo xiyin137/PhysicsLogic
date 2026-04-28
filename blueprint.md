@@ -148,6 +148,10 @@ These recent improvements should not be undone:
   profile, computes its cylindrical radial Laplacian, proves wall no-slip
   facts, and proves the reduced steady pressure-driven axial Navier-Stokes
   residual vanishes in the pipe interior.
+- `Examples.CouetteFlow` adds a second theorem-bearing FluidMechanics load test:
+  it differentiates the explicit linear planar shear profile, proves the planar
+  shear Laplacian vanishes, proves plate boundary velocities, and proves the
+  reduced steady planar shear Navier-Stokes residual vanishes.
 - `Examples.ClassicalHarmonicOscillator` is the first theorem-bearing
   ClassicalMechanics canonical instance: it computes the partial derivatives
   of `H(q,p)=p^2/(2m)+kq^2/2`, proves the displayed sinusoidal trajectory
@@ -240,10 +244,10 @@ These recent improvements should not be undone:
   been removed.  `Examples.Free2DBosonCFT` keeps only the logarithmic
   fluctuation unboundedness calculation.
 - The FluidMechanics lane keeps the K41 dimensional-exponent uniqueness results
-  and the Poiseuille Navier-Stokes reduction.  First-pass coherence wrappers for
-  viscosity, continuity, potential flow, vorticity transport, and Mach-regime
-  incompatibility have been removed until they are replaced by more substantive
-  canonical-instance derivations.
+  plus Poiseuille and Couette reduced Navier-Stokes examples.  First-pass
+  coherence wrappers for viscosity, continuity, potential flow, vorticity
+  transport, and Mach-regime incompatibility have been removed until they are
+  replaced by more substantive canonical-instance derivations.
 - `IndexObstructionData` requires the three named Witten gap tokens:
   T3 regulator preserves SUSY, regulated-spectrum analytic control, and the
   continuum/vacuum bridge from an integer beta-independent index.

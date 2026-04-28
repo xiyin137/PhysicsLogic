@@ -51,6 +51,7 @@ open PhysicsLogic.Examples.ClassicalHarmonicOscillator
 open PhysicsLogic.Examples.MaxwellU1
 open PhysicsLogic.Examples.MasslessAffineScalar
 open PhysicsLogic.Examples.MasslessPlaneWaveScalar
+open PhysicsLogic.Examples.CouetteFlow
 open PhysicsLogic.Examples.PoiseuilleFlow
 open PhysicsLogic.Examples.SU2T3VacuumSector
 open PhysicsLogic.Examples.WightmanZero
@@ -1917,6 +1918,20 @@ example (R ΔP μ L r : ℝ) (hr : r ≠ 0) :
         (poiseuilleAxialVelocity R ΔP μ L) r =
       -ΔP / (μ * L) :=
   poiseuilleCylindricalLaplacian R ΔP μ L r hr
+
+example (U h y : ℝ) :
+    PhysicsLogic.FluidMechanics.planarShearLaplacian
+        (couetteVelocity U h) y = 0 :=
+  couetteVelocity_planarShearLaplacian_zero U h y
+
+example (U h : ℝ) (hh : h ≠ 0) :
+    couetteVelocity U h 0 = 0 ∧ couetteVelocity U h h = U :=
+  couetteVelocity_plate_values U h hh
+
+example (U h μ : ℝ) (hh : 0 < h) :
+    PhysicsLogic.FluidMechanics.SatisfiesSteadyPlanarShearNavierStokes
+      0 μ 0 (couetteVelocity U h) 0 h :=
+  couette_satisfies_steady_planar_shear_navier_stokes U h μ hh
 
 example (R ΔP μ L : ℝ) (hR : 0 < R) (hμ : 0 < μ) (hL : 0 < L) :
     PhysicsLogic.FluidMechanics.SatisfiesSteadyPipeAxialNavierStokes

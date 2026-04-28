@@ -1,6 +1,7 @@
 import PhysicsLogic.Examples.CanonicalInstanceAudit
 import PhysicsLogic.Examples.ClassicalHarmonicOscillator
 import PhysicsLogic.Examples.ComplexScalarAQFT
+import PhysicsLogic.Examples.CouetteFlow
 import PhysicsLogic.Examples.Free2DBosonCFT
 import PhysicsLogic.Examples.MaxwellU1
 import PhysicsLogic.Examples.PoiseuilleFlow

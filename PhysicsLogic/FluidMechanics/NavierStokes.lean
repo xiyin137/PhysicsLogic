@@ -86,6 +86,38 @@ theorem steadyPipeAxialResidual_zero_of_laplacian_eq
   field_simp [hμ]
   ring
 
+/- ============= PLANAR SHEAR REDUCTION ============= -/
+
+/-- One-dimensional planar Laplacian for a streamwise velocity profile `u(y)`:
+`d²u/dy²`.  This is the reduced viscous term for steady parallel shear flows. -/
+noncomputable def planarShearLaplacian (u : ℝ → ℝ) (y : ℝ) : ℝ :=
+  deriv (deriv u) y
+
+/-- Streamwise residual of the steady planar shear Navier-Stokes balance
+`0 = -dp/dx + μ d²u/dy² + f_x`. -/
+noncomputable def steadyPlanarShearResidual
+    (pressureGradient μ streamwiseForce : ℝ) (u : ℝ → ℝ) (y : ℝ) : ℝ :=
+  -pressureGradient + μ * planarShearLaplacian u y + streamwiseForce
+
+/-- The one-dimensional planar shear balance obtained from steady, fully
+developed, incompressible flow between parallel plates. -/
+def SatisfiesSteadyPlanarShearNavierStokes
+    (pressureGradient μ streamwiseForce : ℝ) (u : ℝ → ℝ)
+    (lowerWall upperWall : ℝ) : Prop :=
+  ∀ y, lowerWall < y -> y < upperWall ->
+    steadyPlanarShearResidual pressureGradient μ streamwiseForce u y = 0
+
+/-- If the viscous term balances pressure gradient and body force, the reduced
+steady planar shear residual vanishes. -/
+theorem steadyPlanarShearResidual_zero_of_viscous_balance
+    {pressureGradient μ streamwiseForce : ℝ} {u : ℝ → ℝ} {y : ℝ}
+    (h_balance :
+      μ * planarShearLaplacian u y = pressureGradient - streamwiseForce) :
+    steadyPlanarShearResidual pressureGradient μ streamwiseForce u y = 0 := by
+  unfold steadyPlanarShearResidual
+  rw [h_balance]
+  ring
+
 /- ============= EXACT SOLUTIONS ============= -/
 
 /-- Taylor-Green vortex: prototype for studying transition to turbulence -/

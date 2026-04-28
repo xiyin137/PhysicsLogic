@@ -72,6 +72,7 @@ rather than more metadata.
 | 24 | Audit other wrapper-over-scalar structures | Partial | Include in downstream lambda-zero audit |
 | 25 | Definition-compatibility policy | Closed | Maintain |
 | 26 | Archive or summarize `agents_chat.md` | Closed | Archived full chat and created fresh active line |
+| 27 | FluidMechanics exact-solution load tests | Partial | Poiseuille pipe flow and Couette planar shear now carry reduced Navier-Stokes derivations; continue toward less-reduced incompressible examples |
 
 ## Stage 0: Coordination And Gates
 

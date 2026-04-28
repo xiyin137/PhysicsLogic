@@ -407,6 +407,21 @@ check_has_matches "Poiseuille profile has cylindrical Laplacian theorem" \
 check_has_matches "Poiseuille profile satisfies reduced Navier-Stokes theorem" \
   'theorem\s+poiseuille_satisfies_steady_pipe_axial_navier_stokes\b' \
   PhysicsLogic/Examples/PoiseuilleFlow.lean
+check_has_matches "FluidMechanics has planar shear Navier-Stokes reduction" \
+  'def\s+SatisfiesSteadyPlanarShearNavierStokes\b' \
+  PhysicsLogic/FluidMechanics/NavierStokes.lean
+check_has_matches "Couette canonical example exists" \
+  'def\s+couetteVelocity\b' \
+  PhysicsLogic/Examples/CouetteFlow.lean
+check_has_matches "Couette profile has planar shear Laplacian theorem" \
+  'theorem\s+couetteVelocity_planarShearLaplacian_zero\b' \
+  PhysicsLogic/Examples/CouetteFlow.lean
+check_has_matches "Couette profile derives both plate boundary values" \
+  'theorem\s+couetteVelocity_plate_values\b' \
+  PhysicsLogic/Examples/CouetteFlow.lean
+check_has_matches "Couette profile satisfies reduced Navier-Stokes theorem" \
+  'theorem\s+couette_satisfies_steady_planar_shear_navier_stokes\b' \
+  PhysicsLogic/Examples/CouetteFlow.lean
 check_has_matches "Classical harmonic oscillator example exists" \
   'def\s+oscillatorHamiltonian\b' \
   PhysicsLogic/Examples/ClassicalHarmonicOscillator.lean
