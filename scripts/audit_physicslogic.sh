@@ -1325,8 +1325,11 @@ if (( ${#string_theory_physics_assumption_allowlist[@]} > 0 )); then
     fi
   done
 fi
-check_has_matches "EffectiveString packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/EffectiveString.lean
-check_no_matches "EffectiveString helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/EffectiveString.lean
+check_no_matches "EffectiveString has no retired source-claim packages" 'StringSourceClaim|AssumptionId|stringEffective|BosonicCriticalDimension|_via_source_claim|_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/EffectiveString.lean
+check_has_matches "EffectiveString derives folded closed-string Regge trajectory" 'theorem\s+foldedClosedString_reggeTrajectory\b' PhysicsLogic/StringTheory/EffectiveString.lean
+check_has_matches "EffectiveString derives bosonic critical dimension from total central charge" 'theorem\s+bosonicTotalCentralCharge_zero_iff_dimension_eq_26\b' PhysicsLogic/StringTheory/EffectiveString.lean
+check_has_matches "EffectiveString exposes criticality iff theorem" 'theorem\s+criticalBosonicCondition_iff_dimension_eq_26\b' PhysicsLogic/StringTheory/EffectiveString.lean
+check_no_matches "EffectiveString retired assumption ids are absent" 'stringEffective(NgPolyakovEquivalence|ReggeTrajectory)|stringBosonicCriticalDimension' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_no_matches "String anomaly lane has no retired source-claim packages" 'StringSourceClaim|AssumptionId|stringAnomaly|TypeIIBAnomalyData|TypeIHeteroticAnomalyData|GreenSchwarzCancellationData|_via_source_claim|_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/Anomalies.lean
 check_has_matches "String anomaly lane derives type-IIB coefficient cancellation" 'theorem\s+typeIIBTotalAnomalyCoefficients_eq_zero\b' PhysicsLogic/StringTheory/Anomalies.lean
 check_has_matches "String anomaly lane evaluates type-IIB cancellation polynomial" 'theorem\s+typeIIBAnomalyPolynomial_eval_eq_zero\b' PhysicsLogic/StringTheory/Anomalies.lean

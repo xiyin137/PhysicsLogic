@@ -481,9 +481,6 @@ def stringPrologueWeinbergWittenNoLocalStressTensor : String :=
   "string.prologue.weinberg_witten_no_local_stress_tensor"
 def stringPrologueLargeNYmWeaklyCoupledFluxStrings : String :=
   "string.prologue.large_n_ym_weakly_coupled_flux_strings"
-def stringEffectiveNgPolyakovEquivalence : String := "string.effective.ng_polyakov_equivalence"
-def stringEffectiveReggeTrajectory : String := "string.effective.regge_trajectory"
-def stringBosonicCriticalDimension : String := "string.bosonic.critical_dimension_26"
 def stringBosonicBrstPhysicalStatesCohomology : String :=
   "string.bosonic.brst_physical_states_cohomology"
 def stringBosonicSiegelImpliesLevelMatching : String :=
@@ -959,10 +956,7 @@ end AssumptionId
 raw `PhysicsAssumption` tokens to `StringSourceClaim` evidence. Keeping this as
 data avoids an ever-growing nested disjunction in the classifier. -/
 def importedStringTheorySourceClaimIds : List String :=
-  [ AssumptionId.stringEffectiveNgPolyakovEquivalence
-  , AssumptionId.stringEffectiveReggeTrajectory
-  , AssumptionId.stringBosonicCriticalDimension
-  , AssumptionId.stringBosonicBrstPhysicalStatesCohomology
+  [ AssumptionId.stringBosonicBrstPhysicalStatesCohomology
   , AssumptionId.stringBosonicSiegelImpliesLevelMatching
   , AssumptionId.stringBosonicMassSpectrumFormula
   , AssumptionId.stringBackgroundWeylBetaVanishing
@@ -1689,12 +1683,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "The prologue-level Weinberg-Witten incompatibility between local stress tensor and massless spin-2 states is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringPrologueLargeNYmWeaklyCoupledFluxStrings,
       "Large-N Yang-Mills flux strings are treated as weakly interacting with splitting/joining amplitudes suppressed in 1/N."⟩
-  , ⟨AssumptionId.stringEffectiveNgPolyakovEquivalence,
-      "Classical equivalence between Nambu-Goto and Polyakov formulations is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringEffectiveReggeTrajectory,
-      "The rotating closed-string Regge relation E^2 = 4 pi T J is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringBosonicCriticalDimension,
-      "Weyl-anomaly cancellation selecting the critical bosonic dimension D = 26 is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringBosonicBrstPhysicalStatesCohomology,
       "Physical bosonic-string states are identified with BRST cohomology classes in this abstraction layer."⟩
   , ⟨AssumptionId.stringBosonicSiegelImpliesLevelMatching,

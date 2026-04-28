@@ -35,6 +35,7 @@ import PhysicsLogic.StringTheory.MatrixTheory
 import PhysicsLogic.StringTheory.SuperstringQuantization
 import PhysicsLogic.StringTheory.Conventions
 import PhysicsLogic.StringTheory.Anomalies
+import PhysicsLogic.StringTheory.EffectiveString
 
 /-!
 # PhysicsLogic Smoke Tests
@@ -117,9 +118,6 @@ def wittenT3SpectrumEntry : AssumptionEntry :=
 
 def wittenContinuumLimitEntry : AssumptionEntry :=
   ⟨AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent, "test entry"⟩
-
-def stringReggeEntry : AssumptionEntry :=
-  ⟨AssumptionId.stringEffectiveReggeTrajectory, "test entry"⟩
 
 def stringBosonicBrstEntry : AssumptionEntry :=
   ⟨AssumptionId.stringBosonicBrstPhysicalStatesCohomology, "test entry"⟩
@@ -234,10 +232,6 @@ example : wittenT3SpectrumEntry.classification.priority =
 
 example : wittenContinuumLimitEntry.classification.priority =
     ProofPriority.mustProve := by
-  native_decide
-
-example : stringReggeEntry.classification.kind =
-    AssumptionKind.importedPhysicsTheorem := by
   native_decide
 
 example : stringBosonicBrstEntry.classification.kind =
@@ -390,16 +384,16 @@ example : SourceClaimAlignment sourceClaimToken sourceClaimToken :=
   ⟨rfl, Iff.rfl⟩
 
 def stringSourceSmokeClaim : SourceClaim :=
-  { id := mkSupportId AssumptionId.stringEffectiveReggeTrajectory
+  { id := mkSupportId AssumptionId.stringBosonicBrstPhysicalStatesCohomology
     statement := (4 : Nat) = 4
     evidence := rfl
     notes := "Smoke-test string-theory source claim; not semantic content." }
 
 def stringSourceSmokeToken :
-    StringSourceClaim AssumptionId.stringEffectiveReggeTrajectory
+    StringSourceClaim AssumptionId.stringBosonicBrstPhysicalStatesCohomology
       ((4 : Nat) = 4) :=
   StringSourceClaim.exact
-    AssumptionId.stringEffectiveReggeTrajectory
+    AssumptionId.stringBosonicBrstPhysicalStatesCohomology
     stringSourceSmokeClaim
     rfl
     rfl
@@ -409,8 +403,18 @@ example : (4 : Nat) = 4 :=
 
 example :
     stringSourceSmokeToken.claim.id =
-      mkSupportId AssumptionId.stringEffectiveReggeTrajectory :=
+      mkSupportId AssumptionId.stringBosonicBrstPhysicalStatesCohomology :=
   stringSourceSmokeToken.claim_id_eq
+
+example (tension : TensionScale) (ω : ℝ) (hω : ω ≠ 0) :
+    PhysicsLogic.StringTheory.ReggeTrajectory tension
+      (PhysicsLogic.StringTheory.foldedClosedStringEnergy tension ω)
+      (PhysicsLogic.StringTheory.foldedClosedStringSpin tension ω) :=
+  PhysicsLogic.StringTheory.foldedClosedString_reggeTrajectory tension ω hω
+
+example (D : ℕ) :
+    PhysicsLogic.StringTheory.CriticalBosonicCondition D ↔ D = 26 :=
+  PhysicsLogic.StringTheory.criticalBosonicCondition_iff_dimension_eq_26 D
 
 def dischargeSmokeSupport : SupportId :=
   mkSupportId "test.assumption_discharge_handle"

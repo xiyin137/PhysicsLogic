@@ -282,6 +282,14 @@ These recent improvements should not be undone:
   relations, Green-Schwarz fluxes, special/quaternionic Kahler geometry, and
   gauged-potential packages may return only with typed geometric substrate or
   theorem-bearing examples.
+- `StringTheory.EffectiveString` no longer exports Section-02 source-claim
+  wrappers for the Regge trajectory or bosonic critical dimension.  It keeps
+  NG/Polyakov action interfaces as honest open structure, derives the folded
+  rotating closed-string Regge relation from the explicit `E = 2πT/ω` and
+  `J = πT/ω²` formulas, and derives `D=26` from the gauge-fixed total central
+  charge `c_total = D - 26`.  NG/Polyakov classical equivalence may return as a
+  theorem only after the metric equation-of-motion and gauge-fixing argument are
+  represented in Lean.
 - `StringTheory.MatrixTheory` no longer stores Section-26 BFSS/DVV and
   matrix-string claims as source-claim package records.  It now begins with the
   finite BFSS bosonic matrix substrate: finite coordinate matrices, matrix

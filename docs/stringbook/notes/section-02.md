@@ -1,6 +1,6 @@
 # Section 02: The effective string and its quantization
 
-- Status: initial extraction complete
+- Status: source-claim wrappers retired for Regge and criticality formulas
 - Source page start: 25
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
 - Draft Lean target: `PhysicsLogic/StringTheory/EffectiveString.lean`
@@ -24,15 +24,20 @@
   `ReggeTrajectoryLaw`,
   `PolyakovModel`,
   `CriticalBosonicCondition`.
-- Existing assumption wiring already used:
-  `stringEffectiveNgPolyakovEquivalence`,
-  `stringEffectiveReggeTrajectory`,
-  `stringBosonicCriticalDimension`.
+- Formula-level Lean content now derives the folded rotating closed-string Regge
+  relation from `E = 2πT/ω` and `J = πT/ω²`, and derives
+  `CriticalBosonicCondition D ↔ D = 26` from the total central charge
+  `c_total = D - 26`.
+- The former assumption IDs `stringEffectiveReggeTrajectory` and
+  `stringBosonicCriticalDimension` are retired.  The NG/Polyakov equivalence
+  remains a typed relation, not an active theorem, until the metric
+  equation-of-motion and gauge-fixing argument are formalized.
 
 ## Assumption Candidates
-- `string.effective.ng_polyakov_equivalence`
-- `string.effective.regge_trajectory`
-- `string.bosonic.critical_dimension_26`
+- No active assumption candidate remains for the Regge trajectory or bosonic
+  critical dimension in this file.
+- `NambuGotoPolyakovEquivalent` is an open derivation target rather than an
+  assumption row.
 
 ## Subsections
 - [x] 2.1 Nambu-Goto theory (p.25)
@@ -49,4 +54,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Regge and critical-dimension assumptions retired after formula proofs

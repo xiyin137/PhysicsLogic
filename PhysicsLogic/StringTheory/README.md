@@ -7,6 +7,9 @@ architectural clarity, not full mathematical rigor.
 ## Files
 - `QuantumGravityInterface.lean`: quantum-gravity motivation layer and large-N string viewpoint.
 - `Worldsheet.lean`: worldsheet and effective-string interfaces.
+- `EffectiveString.lean`: Section-02 effective-string substrate with NG/Polyakov
+  action interfaces, folded rotating closed-string `E^2 = 4πTJ` derivation, and
+  bosonic Weyl-criticality `D=26` theorem from `c_total = D - 26`.
 - `Quantization.lean`: BRST/Siegel/cohomology and mass-spectrum interfaces for bosonic and type-II superstrings.
 - `SuperstringQuantization.lean`: theorem-bearing Section-06 RNS substrate: central-charge accounting for the `D=10` criterion, NS/R massless level arithmetic, picture-number shift, type-II GSO chirality, closed RNS level-zero mass criterion, and square-zero BRST cohomology algebra.
 - `Backgrounds.lean`: sigma-model background fields, Weyl-beta constraints, and spacetime-EOM interface.
@@ -74,8 +77,11 @@ Source modules currently backing those lanes:
 - `MatrixTheory.lean`
 
 ## Conventions
-- Source-facing string packages are discharged through `StringSourceClaim`
-  evidence with aligned support ids and statements.
+- Source-facing string packages are temporary gap boundaries only; lanes such as
+  `EffectiveString.lean`, `Conventions.lean`, and `Anomalies.lean` retire them
+  once explicit formulas and theorems exist.
+- Remaining source-facing string packages are discharged through
+  `StringSourceClaim` evidence with aligned support ids and statements.
 - Cross-lane bridge builders consume established package propositions directly;
   they must not introduce raw `PhysicsAssumption` parameters.
 - Avoid hidden assumptions and raw-string assumption labels.

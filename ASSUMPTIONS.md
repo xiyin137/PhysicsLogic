@@ -1,6 +1,6 @@
 # Physics Assumptions Report
 
-- Registered assumptions in the Lean registry: `514`
+- Registered assumptions in the Lean registry: `511`
 - Assumptions referenced in non-Papers modules: registry scan pending after the latest structural hardening pass.
 - Assumptions with zero references outside registry: `0`
 
@@ -169,7 +169,6 @@ This does not discharge the mathematics; it makes the debt type-visible.
 | `stringBackgroundBetaToSpacetimeEom` | `string.background.beta_to_spacetime_eom` | 2 | 0 | 2 | The link from vanishing worldsheet beta functions to spacetime effective equations is assumed in this abstraction layer. |
 | `stringBackgroundCOneTachyonMassless` | `string.background.c1_tachyon_massless` | 1 | 0 | 1 | In the c=1 background layer, the asymptotic scalar mode is treated as massless (k0^2 = k1^2). |
 | `stringBackgroundWeylBetaVanishing` | `string.background.weyl_beta_vanishing` | 1 | 0 | 1 | Vanishing of sigma-model beta functions at a Weyl-invariant string background is assumed in this abstraction layer. |
-| `stringBosonicCriticalDimension` | `string.bosonic.critical_dimension_26` | 2 | 0 | 2 | Weyl-anomaly cancellation selecting the critical bosonic dimension D = 26 is assumed in this abstraction layer. |
 | `stringBosonicMassSpectrumFormula` | `string.bosonic.mass_spectrum_formula` | 2 | 0 | 2 | The bosonic closed-string mass-shell relation m^2 = 4/alpha' * (N - 1) is assumed in this abstraction layer. |
 | `stringConifoldGeometryDeformedResolvedMetrics` | `string.conifold.geometry_deformed_resolved_metrics` | 1 | 0 | 1 | The conifold-geometry package (singular conifold with `T^{1,1}` base, deformed and resolved Ricci-flat branches, and flop exchange of the two small resolutions) is assumed in this abstraction layer. |
 | `stringConifoldSingularCftGlsmLiouvilleLimit` | `string.conifold.singular_cft_glsm_liouville_limit` | 1 | 0 | 1 | The singular-conifold CFT package (`U(1)` GLSM with two positive and two negative chiral charges, FI-controlled small resolutions, and conifold-point `N=2` Liouville infrared description) is assumed in this abstraction layer. |
@@ -215,8 +214,6 @@ This does not discharge the mathematics; it makes the debt type-visible.
 | `stringDslstMasslessSpectrumSixDInterpretation` | `string.dslst.massless_spectrum_sixd_interpretation` | 1 | 0 | 1 | The DSLST massless-spectrum package (orbifold/GSO constraints, NSNS and RR massless sectors, and six-dimensional NS5 effective-theory interpretation near the little-string limit) is assumed in this abstraction layer. |
 | `stringDslstSl2CosetCigarSpectrum` | `string.dslst.sl2_coset_cigar_spectrum` | 1 | 0 | 1 | The DSLST `SL(2,R)_k/U(1)` cigar package (continuous/discrete spectra, winding integrality, reflection relation, and spectral-flow constraints) is assumed in this abstraction layer. |
 | `stringDslstSu2CosetNTwoStructure` | `string.dslst.su2_coset_n2_structure` | 1 | 0 | 1 | The DSLST `SU(2)_k/U(1)` coset package (`N=2` SCA, spectral-flow/field-identification constraints, modular selection rules, and emergent `Z_k` structure) is assumed in this abstraction layer. |
-| `stringEffectiveNgPolyakovEquivalence` | `string.effective.ng_polyakov_equivalence` | 1 | 0 | 1 | Classical equivalence between Nambu-Goto and Polyakov formulations is assumed in this abstraction layer. |
-| `stringEffectiveReggeTrajectory` | `string.effective.regge_trajectory` | 1 | 0 | 1 | The rotating closed-string Regge relation E^2 = 4 pi T J is assumed in this abstraction layer. |
 | `stringMTheoryGTwoConeBranchesAssociativeCycles` | `string.mtheory.g2_cone_branches_associative_cycles` | 1 | 0 | 1 | The M-theory `G_2` cone package (associative/coassociative form structure, triality-related three-cycle branches, and complex modulus from `C_3` period plus calibrated three-cycle volume) is assumed in this abstraction layer. |
 | `stringMTheoryOrbifoldSingularityGaugeSector` | `string.mtheory.orbifold_singularity_gauge_sector` | 1 | 0 | 1 | The M-theory orbifold package (strong-coupling D6 limit to `C^2/Z_k`, localized 7D `SU(k)` gauge sector, and M2/instanton-tension matching) is assumed in this abstraction layer. |
 | `stringMTheoryQuantumModuliCurveTrialityInvariant` | `string.mtheory.quantum_moduli_curve_triality_invariant` | 1 | 0 | 1 | The asymptotically conical M-theory quantum-moduli package (`eta_1 eta_2 eta_3 = -1`, triality symmetry, and curve `eta_2 (1-eta_3)=1` smoothly joining the three semiclassical branches) is assumed in this abstraction layer. |

@@ -1,8 +1,6 @@
-import PhysicsLogic.StringTheory.SourceClaims
 import PhysicsLogic.QFT.PathIntegral.ActionAndMeasure
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Complex.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Tactic
 
 namespace PhysicsLogic.StringTheory
 
@@ -76,29 +74,48 @@ def ReggeTrajectory (tension : TensionScale) (energy : Energy) (spin : ScalingDi
 def ReggeTrajectoryLaw (tension : TensionScale) (energy : Energy) (spin : ScalingDimension) : Prop :=
   ReggeTrajectory tension energy spin
 
-/-- Effective-string source claim: NG and Polyakov classical actions are equivalent. -/
-def nambu_goto_polyakov_equivalence_via_source_claim {D : ℕ}
-    (ng : NambuGotoData D)
-    (poly : PolyakovData D)
-    (h_source : StringSourceClaim
-      AssumptionId.stringEffectiveNgPolyakovEquivalence
-      (NambuGotoPolyakovEquivalent ng poly)) :
-    NambuGotoPolyakovEquivalent ng poly :=
-  h_source.discharge
+/-- Energy of the folded rotating closed string with angular speed `ω`.
 
-/-- Effective-string source claim: classical Regge trajectory relation. -/
-def regge_trajectory_via_source_claim
-    (tension : TensionScale) (energy : Energy) (spin : ScalingDimension)
-    (h_source : StringSourceClaim
-      AssumptionId.stringEffectiveReggeTrajectory
-      (ReggeTrajectory tension energy spin)) :
-    ReggeTrajectory tension energy spin :=
-  h_source.discharge
+Section 2 evaluates the canonical Hamiltonian as `E = 2πT / ω` after the
+stationarity condition sets the folded endpoint radius to `R = 1 / ω`. -/
+noncomputable def foldedClosedStringEnergy
+    (tension : TensionScale) (ω : ℝ) : Energy :=
+  ⟨(2 * Real.pi * tension.value) / ω⟩
+
+/-- Angular momentum of the folded rotating closed string:
+`J = πT / ω^2`. -/
+noncomputable def foldedClosedStringSpin
+    (tension : TensionScale) (ω : ℝ) : ScalingDimension :=
+  (Real.pi * tension.value) / (ω ^ (2 : ℕ))
+
+/-- The folded rotating closed string satisfies the zero-intercept Regge law
+`E^2 = 4πTJ` by substituting the canonical `E` and `J` formulas. -/
+theorem foldedClosedString_reggeTrajectory
+    (tension : TensionScale) (ω : ℝ) (hω : ω ≠ 0) :
+    ReggeTrajectory tension
+      (foldedClosedStringEnergy tension ω)
+      (foldedClosedStringSpin tension ω) := by
+  rw [ReggeTrajectory, foldedClosedStringEnergy, foldedClosedStringSpin]
+  field_simp [hω]
+  ring_nf
 
 /-- Data-level Weyl-anomaly cancellation condition in bosonic string quantization. -/
 structure BosonicWeylCriticalityData (D : ℕ) where
   matterCentralCharge : ℤ
   ghostCentralCharge : ℤ
+
+/-- Free-boson Virasoro `c` for `D` target-space coordinates. -/
+def bosonicMatterC (D : ℕ) : ℤ :=
+  (D : ℤ)
+
+/-- Central charge of a fermionic `bc` ghost system with `b`-field conformal
+weight `weight`: `c_bc = -2 (6 weight^2 - 6 weight + 1)`. -/
+def bcGhostC (weight : ℤ) : ℤ :=
+  -2 * (6 * weight ^ (2 : ℕ) - 6 * weight + 1)
+
+/-- Total gauge-fixed bosonic-string central charge `c_total = D - 26`. -/
+def bosonicTotalC (D : ℕ) : ℤ :=
+  bosonicMatterC D + bcGhostC 2
 
 /-- Bosonic Weyl-criticality package:
 free-boson matter central charge, `bc` ghost central charge, and total anomaly
@@ -106,9 +123,21 @@ cancellation.  The critical dimension is then a theorem, not a hard-coded
 constant or a hidden `Nonempty` witness. -/
 def BosonicWeylCriticalityPackage {D : ℕ}
     (data : BosonicWeylCriticalityData D) : Prop :=
-  data.matterCentralCharge = (D : ℤ) ∧
-  data.ghostCentralCharge = -26 ∧
+  data.matterCentralCharge = bosonicMatterC D ∧
+  data.ghostCentralCharge = bcGhostC 2 ∧
   data.matterCentralCharge + data.ghostCentralCharge = 0
+
+/-- Vanishing of the explicit total central charge is equivalent to the
+critical bosonic dimension. -/
+theorem bosonicTotalCentralCharge_zero_iff_dimension_eq_26 (D : ℕ) :
+    bosonicTotalC D = 0 ↔ D = 26 := by
+  constructor
+  · intro h
+    simp [bosonicTotalC, bosonicMatterC, bcGhostC] at h
+    omega
+  · intro h
+    subst h
+    norm_num [bosonicTotalC, bosonicMatterC, bcGhostC]
 
 /-- In bosonic quantization, central-charge cancellation with the `bc` ghost sector
 forces the matter central charge to 26, hence `D = 26` for free bosons. -/
@@ -116,49 +145,28 @@ theorem BosonicWeylCriticalityData.dimension_eq_26
     {D : ℕ} (data : BosonicWeylCriticalityData D)
     (h_pkg : BosonicWeylCriticalityPackage data) : (D : ℤ) = 26 := by
   rcases h_pkg with ⟨h_matter_charge, h_ghost_charge, h_cancel⟩
-  have h_matter :
-      data.matterCentralCharge = -data.ghostCentralCharge :=
-    eq_neg_of_add_eq_zero_left h_cancel
-  rw [h_ghost_charge] at h_matter
-  have h_matter26 : data.matterCentralCharge = 26 := by
-    simpa using h_matter
-  calc
-    (D : ℤ) = data.matterCentralCharge := by simp [h_matter_charge]
-    _ = 26 := h_matter26
+  have h_total : bosonicTotalC D = 0 := by
+    rw [bosonicTotalC, ← h_matter_charge, ← h_ghost_charge]
+    exact h_cancel
+  have h_dim : D = 26 :=
+    (bosonicTotalCentralCharge_zero_iff_dimension_eq_26 D).mp h_total
+  exact_mod_cast h_dim
 
 /-- Weyl-anomaly cancellation package for bosonic string quantization.
-This is modeled as consistency data, not as a hard-coded numeric definition. -/
+The anomaly coefficient is the explicit total central charge `D - 26`, so the
+consistency condition is formula-level rather than a source-claim token. -/
 def BosonicWeylAnomalyCancellation (D : ℕ) : Prop :=
-  ∃ data : BosonicWeylCriticalityData D, BosonicWeylCriticalityPackage data
+  bosonicTotalC D = 0
 
 /-- Section-02 canonical criticality interface: bosonic Weyl-anomaly cancellation
-as a consistency package (not a hard-coded dimension value). -/
+as explicit total-central-charge cancellation. -/
 def CriticalBosonicCondition (D : ℕ) : Prop :=
   BosonicWeylAnomalyCancellation D
 
-/-- Weyl-anomaly cancellation in the bosonic theory implies `D = 26`
-as a theorem, not as a definitional abbreviation. -/
-theorem bosonic_weyl_anomaly_cancellation_implies_dimension_eq_26
-    {D : ℕ} (h : BosonicWeylAnomalyCancellation D) : (D : ℤ) = 26 := by
-  rcases h with ⟨data, h_pkg⟩
-  exact data.dimension_eq_26 h_pkg
-
-/-- Criticality source claim: bosonic-string Weyl-anomaly cancellation package. -/
-def bosonic_weyl_anomaly_cancellation_via_source_claim
-    (D : ℕ)
-    (h_source : StringSourceClaim
-      AssumptionId.stringBosonicCriticalDimension
-      (BosonicWeylAnomalyCancellation D)) :
-    BosonicWeylAnomalyCancellation D :=
-  h_source.discharge
-
-/-- Section-02 canonical criticality source-claim interface. -/
-def critical_bosonic_condition_via_source_claim
-    (D : ℕ)
-    (h_source : StringSourceClaim
-      AssumptionId.stringBosonicCriticalDimension
-      (CriticalBosonicCondition D)) :
-    CriticalBosonicCondition D :=
-  h_source.discharge
+/-- The canonical Section-02 criticality condition is exactly `D = 26`. -/
+theorem criticalBosonicCondition_iff_dimension_eq_26 (D : ℕ) :
+    CriticalBosonicCondition D ↔ D = 26 := by
+  rw [CriticalBosonicCondition, BosonicWeylAnomalyCancellation]
+  exact bosonicTotalCentralCharge_zero_iff_dimension_eq_26 D
 
 end PhysicsLogic.StringTheory
