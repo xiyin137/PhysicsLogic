@@ -52,36 +52,35 @@
   `crosscapp`, `crosscapprr`, `orientcc`).
 
 ## Candidate Formalization Units
-- `UnorientedWorldsheetParityPackage`
-- `CrosscapStateBosonicPackage`
-- `TypeIClosedOpenProjectionPackage`
-- `TypeITadpoleCancellationPackage`
-- `TypeIAmplitudeNormalizationPackage`
-- `TypeIVacuumAmplitudePackage`
-- `TypeIEffectiveActionPackage`
-- `TypeIBpsD1D5Package`
-- `TypeINonBpsD0Package`
-- `OrientifoldPlanePackage`
+- `UnorientedWorldsheetTopology`
+- `TypeIOneLoopTopology`
+- `TypeIIBRRPotential`
+- `typeINinePlaneTotalRRCharge`
+- `typeIChanPatonGaugeDimension`
+- `orientifoldMinusChargeFromExponent`
+- `typeINonBpsD0D9FermionFlavorCount`
 
 ## Formalization Progress
-- Implemented in `PhysicsLogic/StringTheory/TypeIOrientifolds.lean` with all
-  listed package units assumption-wired.
-- Physics-interface hardening pass:
-  replaced checklist booleans in `*Data` structures with claim-typed fields
-  (`TypeIOrientifoldClaim := Prop`) and removed `= true` placeholders from
-  package predicates.
+- The old package layer has been retired from
+  `PhysicsLogic/StringTheory/TypeIOrientifolds.lean`; the active file no
+  longer imports `StringSourceClaim`, exposes `*Package` predicates, or
+  discharges Section-17 content through source-claim wrappers.
+- Lean now derives the four one-loop topology Euler characteristics, the
+  one-loop dilaton-weight exponent, the type-I RR projection survival criterion
+  retaining only `C_2`, the O9/D9 RR tadpole cancellation equivalence
+  `N = 32`, the `SO(32)` antisymmetric Chan-Paton dimension `496` from that
+  tadpole equation, the O9/two-O8 charge-conservation identity, and the
+  non-BPS D0 D0-D9 fermion flavor count from tadpole cancellation.
+- Crosscap oscillator states, Klein-bottle/Mobius normalization, open+closed
+  amplitude normalization, effective-action coupling matching, D1/D5 spectra,
+  and full orientifold charge/tension dictionaries remain future theorem
+  substrate rather than active source-claim packages.
 
 ## Assumption Candidates
-- Mapped `AssumptionId`: `stringTypeIUnorientedWorldsheetParityProjection`.
-- Mapped `AssumptionId`: `stringTypeICrosscapStateAndKleinBottleDuality`.
-- Mapped `AssumptionId`: `stringTypeIClosedOpenOmegaProjectionSpectrum`.
-- Mapped `AssumptionId`: `stringTypeITadpoleCancellationSO32`.
-- Mapped `AssumptionId`: `stringTypeIAmplitudeNormalizationUnorientedOpenClosed`.
-- Mapped `AssumptionId`: `stringTypeIVacuumAmplitudeTopologyAndCancellation`.
-- Mapped `AssumptionId`: `stringTypeIEffectiveActionGaugeGravityCouplings`.
-- Mapped `AssumptionId`: `stringTypeIBpsD1D5BraneSpectrum`.
-- Mapped `AssumptionId`: `stringTypeINonBpsD0StabilityAndFermions`.
-- Mapped `AssumptionId`: `stringOrientifoldPlaneCrosscapChargeDictionary`.
+- No active Section-17 package assumption is considered discharged by this
+  note.  Future gaps should return as narrow typed support boundaries only when
+  a theorem-bearing Lean substrate names the missing mathematical or physical
+  step.
 
 ## Subsections
 - [x] 17.1 Unoriented strings (p.352)

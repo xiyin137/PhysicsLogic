@@ -325,6 +325,18 @@ These recent improvements should not be undone:
   removes the residual type-I/heterotic Majorana-Weyl term, and records the
   Green-Schwarz counter-variation formula.  The full descent-form and
   characteristic-class derivations remain in the QFT/path-integral frontier.
+- `StringTheory.TypeIOrientifolds` no longer stores Section-17 type-I and
+  orientifold claims as source-claim package records, and its stale package
+  support ids have been removed from the active assumption registry.  It now
+  derives concrete unoriented/type-I formula facts: the four one-loop topologies have
+  `chi = 0`, the type-I RR projection retains exactly the two-form potential,
+  the O9/D9 tadpole equation is equivalent to `N = 32`, the resulting
+  antisymmetric Chan-Paton algebra dimension is `496`, two O8-minus charges
+  match one O9-minus charge under T-duality bookkeeping, and the non-BPS D0
+  D0-D9 fermion flavor count follows from tadpole cancellation.  Crosscap
+  oscillator states, Klein-bottle/Mobius normalization, D1/D5 spectra,
+  amplitude normalization, and effective-action matching remain future theorem
+  substrate rather than active package assumptions.
 - `QFT.Euclidean.MatrixQuantumMechanics` no longer exports Appendix-Q MQM
   assumption-discharge packages.  It keeps coefficient/formula-level MQM
   substrate and theorem-bearing checks: diagonal canonical commutator

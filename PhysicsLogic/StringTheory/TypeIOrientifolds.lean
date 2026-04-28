@@ -1,321 +1,185 @@
-import PhysicsLogic.StringTheory.SourceClaims
-import PhysicsLogic.QFT.PathIntegral.ActionAndMeasure
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Tactic
 
 namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
 
+/-- Topological data for a compact unoriented string worldsheet. -/
+structure UnorientedWorldsheetTopology where
+  handles : Nat
+  boundaries : Nat
+  crosscaps : Nat
 
-/-- Unoriented-string worldsheet parity and spectrum-projection data. -/
-structure UnorientedWorldsheetParityData where
-  orientationReversingDiffeomorphismsGauged : SourceClaim
-  worldsheetParityOmegaDefinedOnCylinderAndPlane : SourceClaim
-  physicalStatesProjectedToOmegaInvariantSubspace : SourceClaim
-  nsnsBFieldProjectedOutByParity : SourceClaim
-  eulerCharacteristicWithCrosscaps : SourceClaim
-  unorientedSurfaceDescribedByOrientedDoubleCover : SourceClaim
-/-- Section 17.1 package:
-unoriented-string construction via gauged orientation reversal and
-`Omega`-projected spectrum. -/
-def UnorientedWorldsheetParityPackage
-    (data : UnorientedWorldsheetParityData) : Prop :=
-  data.orientationReversingDiffeomorphismsGauged /\
-  data.worldsheetParityOmegaDefinedOnCylinderAndPlane /\
-  data.physicalStatesProjectedToOmegaInvariantSubspace /\
-  data.nsnsBFieldProjectedOutByParity /\
-  data.eulerCharacteristicWithCrosscaps /\
-  data.unorientedSurfaceDescribedByOrientedDoubleCover
+namespace UnorientedWorldsheetTopology
 
-/-- Source-claim discharge for Section 17.1 unoriented-worldsheet parity package. -/
-def unoriented_worldsheet_parity_package_via_source_claim
-    (data : UnorientedWorldsheetParityData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringTypeIUnorientedWorldsheetParityProjection
-      (UnorientedWorldsheetParityPackage data)) :
-    UnorientedWorldsheetParityPackage data :=
-  h_source.discharge
+/-- Euler characteristic `chi = 2 - 2h - b - c` for unoriented worldsheets. -/
+def eulerCharacteristic (surface : UnorientedWorldsheetTopology) : Int :=
+  2 - 2 * (surface.handles : Int) - (surface.boundaries : Int) -
+    (surface.crosscaps : Int)
 
-/-- Bosonic crosscap-state and Klein-bottle modular-crossing data. -/
-structure CrosscapStateBosonicData where
-  alphaPrime : StringSlope
-  crosscapBoundaryIdentificationImposed : SourceClaim
-  oscillatorGluingConditionsSolved : SourceClaim
-  explicitCrosscapStateExponentialForm : SourceClaim
-  kleinBottleCrossChannelRelation : SourceClaim
-  crosscapNormalizationMagnitudeDetermined : SourceClaim
-  mobiusComparisonFixesSignChoice : SourceClaim
-  crosscapSourcesMasslessTadpoleWithoutBraneCancellation : SourceClaim
-/-- Section 17.2 package:
-crosscap-state construction, modular crossing, and normalization/sign data. -/
-def CrosscapStateBosonicPackage (data : CrosscapStateBosonicData) : Prop :=
-  data.alphaPrime > 0 /\
-  data.crosscapBoundaryIdentificationImposed /\
-  data.oscillatorGluingConditionsSolved /\
-  data.explicitCrosscapStateExponentialForm /\
-  data.kleinBottleCrossChannelRelation /\
-  data.crosscapNormalizationMagnitudeDetermined /\
-  data.mobiusComparisonFixesSignChoice /\
-  data.crosscapSourcesMasslessTadpoleWithoutBraneCancellation
+/-- The exponent in the string-coupling weight `g_s^{-chi}`. -/
+def dilatonWeightExponent (surface : UnorientedWorldsheetTopology) : Int :=
+  -surface.eulerCharacteristic
 
-/-- Source-claim discharge for Section 17.2 crosscap-state package. -/
-def crosscap_state_bosonic_package_via_source_claim
-    (data : CrosscapStateBosonicData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringTypeICrosscapStateAndKleinBottleDuality
-      (CrosscapStateBosonicPackage data)) :
-    CrosscapStateBosonicPackage data :=
-  h_source.discharge
+end UnorientedWorldsheetTopology
 
-/-- Type-I open/closed `Omega`-projection data from type-IIB parent theory. -/
-structure TypeIClosedOpenProjectionData where
-  startedFromTypeIIBWithParityInvariantGso : SourceClaim
-  omegaActionOnMatterGhostSuperghostSpecified : SourceClaim
-  omegaSquaredMatchesFParityInClosedSector : SourceClaim
-  rrProjectionRetainsOnlyTwoFormPotential : SourceClaim
-  openStripOmegaActionAndDoublingTrick : SourceClaim
-  chanPatonOmegaActionUsesCMatrixConstraint : SourceClaim
-  openMasslessGaugeBosonsFormSoOrSpAlgebra : SourceClaim
-  typeIConsistencySelectsSo32Candidate : SourceClaim
-/-- Section 17.3 package:
-type-I projection from type-IIB with `Omega` action in open/closed sectors and
-Chan-Paton algebra reduction. -/
-def TypeIClosedOpenProjectionPackage
-    (data : TypeIClosedOpenProjectionData) : Prop :=
-  data.startedFromTypeIIBWithParityInvariantGso /\
-  data.omegaActionOnMatterGhostSuperghostSpecified /\
-  data.omegaSquaredMatchesFParityInClosedSector /\
-  data.rrProjectionRetainsOnlyTwoFormPotential /\
-  data.openStripOmegaActionAndDoublingTrick /\
-  data.chanPatonOmegaActionUsesCMatrixConstraint /\
-  data.openMasslessGaugeBosonsFormSoOrSpAlgebra /\
-  data.typeIConsistencySelectsSo32Candidate
+/-- The four one-loop vacuum topologies in type-I perturbation theory. -/
+inductive TypeIOneLoopTopology where
+  | torus
+  | kleinBottle
+  | cylinder
+  | mobiusStrip
+  deriving DecidableEq, Repr
 
-/-- Source-claim discharge for Section 17.3 type-I open/closed projection package. -/
-def type_i_closed_open_projection_package_via_source_claim
-    (data : TypeIClosedOpenProjectionData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringTypeIClosedOpenOmegaProjectionSpectrum
-      (TypeIClosedOpenProjectionPackage data)) :
-    TypeIClosedOpenProjectionPackage data :=
-  h_source.discharge
+namespace TypeIOneLoopTopology
 
-/-- Type-I tadpole-cancellation data with crosscap and D9 boundary states. -/
-structure TypeITadpoleCancellationData where
-  d9BraneCount : Nat
-  crosscapStateBuiltInNsnsAndRrSectors : SourceClaim
-  kleinBottleCrossChannelNormalizationsComputed : SourceClaim
-  mobiusComparisonWithD9BoundaryStatePerformed : SourceClaim
-  nsnsTadpoleCancellationVerified : SourceClaim
-  rrTadpoleCancellationVerified : SourceClaim
-  soTypeChanPatonSelectionRequired : SourceClaim
-  orientifoldInterpretedAsClosedStringSource : SourceClaim
-/-- Section 17.4 package:
-massless tadpole cancellation in type-I requires the `SO(32)` D9 system. -/
-def TypeITadpoleCancellationPackage
-    (data : TypeITadpoleCancellationData) : Prop :=
-  data.d9BraneCount = 32 /\
-  data.crosscapStateBuiltInNsnsAndRrSectors /\
-  data.kleinBottleCrossChannelNormalizationsComputed /\
-  data.mobiusComparisonWithD9BoundaryStatePerformed /\
-  data.nsnsTadpoleCancellationVerified /\
-  data.rrTadpoleCancellationVerified /\
-  data.soTypeChanPatonSelectionRequired /\
-  data.orientifoldInterpretedAsClosedStringSource
+/-- Handles, boundaries, and crosscaps for each type-I one-loop vacuum topology. -/
+def worldsheetTopology : TypeIOneLoopTopology → UnorientedWorldsheetTopology
+  | .torus => { handles := 1, boundaries := 0, crosscaps := 0 }
+  | .kleinBottle => { handles := 0, boundaries := 0, crosscaps := 2 }
+  | .cylinder => { handles := 0, boundaries := 2, crosscaps := 0 }
+  | .mobiusStrip => { handles := 0, boundaries := 1, crosscaps := 1 }
 
-/-- Source-claim discharge for Section 17.4 type-I tadpole-cancellation package. -/
-def type_i_tadpole_cancellation_package_via_source_claim
-    (data : TypeITadpoleCancellationData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringTypeITadpoleCancellationSO32
-      (TypeITadpoleCancellationPackage data)) :
-    TypeITadpoleCancellationPackage data :=
-  h_source.discharge
+end TypeIOneLoopTopology
 
-/-- Type-I amplitude normalization data on oriented+unoriented open+closed supermoduli. -/
-structure TypeIAmplitudeNormalizationData where
-  orientedAndUnorientedWorldsheetClassesIncluded : SourceClaim
-  pcoAndSpinStructureFiberBundleIntegration : SourceClaim
-  unitarityFixesEulerCharacteristicNormalization : SourceClaim
-  omegaInvariantIntermediateStateFactorization : SourceClaim
-  openPropagatorNormalizationConstraintApplied : SourceClaim
-  omegaInvariantOpenClosedSftExtensionWithCrosscapsAvailable : SourceClaim
-/-- Section 17.5 package:
-type-I open+closed amplitude normalization on oriented/unoriented moduli space. -/
-def TypeIAmplitudeNormalizationPackage
-    (data : TypeIAmplitudeNormalizationData) : Prop :=
-  data.orientedAndUnorientedWorldsheetClassesIncluded /\
-  data.pcoAndSpinStructureFiberBundleIntegration /\
-  data.unitarityFixesEulerCharacteristicNormalization /\
-  data.omegaInvariantIntermediateStateFactorization /\
-  data.openPropagatorNormalizationConstraintApplied /\
-  data.omegaInvariantOpenClosedSftExtensionWithCrosscapsAvailable
+/-- Canonical list of the one-loop type-I vacuum topologies. -/
+def typeIOneLoopTopologies : List TypeIOneLoopTopology :=
+  [.torus, .kleinBottle, .cylinder, .mobiusStrip]
 
-/-- Source-claim discharge for Section 17.5 type-I amplitude normalization package. -/
-def type_i_amplitude_normalization_package_via_source_claim
-    (data : TypeIAmplitudeNormalizationData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringTypeIAmplitudeNormalizationUnorientedOpenClosed
-      (TypeIAmplitudeNormalizationPackage data)) :
-    TypeIAmplitudeNormalizationPackage data :=
-  h_source.discharge
+theorem typeI_oneLoopTopology_mem_iff (t : TypeIOneLoopTopology) :
+    t ∈ typeIOneLoopTopologies ↔
+      t = .torus ∨ t = .kleinBottle ∨ t = .cylinder ∨ t = .mobiusStrip := by
+  constructor
+  · intro h
+    simp [typeIOneLoopTopologies] at h
+    exact h
+  · intro h
+    rcases h with rfl | rfl | rfl | rfl
+    · simp [typeIOneLoopTopologies]
+    · simp [typeIOneLoopTopologies]
+    · simp [typeIOneLoopTopologies]
+    · simp [typeIOneLoopTopologies]
 
-/-- Type-I one-loop vacuum-topology and cancellation data. -/
-structure TypeIVacuumAmplitudeData where
-  torusKleinBottleCylinderMobiusTopologiesIncluded : SourceClaim
-  closedOneLoopOmegaInvariantInterpretation : SourceClaim
-  openOneLoopOmegaInvariantInterpretation : SourceClaim
-  uvDivergenceAsMasslessClosedExchangeIdentified : SourceClaim
-  tadpoleCancellationRemovesMasslessExchangeDivergences : SourceClaim
-  supersymmetryImpliesTotalVacuumAmplitudeVanishing : SourceClaim
-/-- Section 17.5.1 package:
-vacuum amplitude from the four one-loop topologies and tadpole-controlled
-consistency. -/
-def TypeIVacuumAmplitudePackage (data : TypeIVacuumAmplitudeData) : Prop :=
-  data.torusKleinBottleCylinderMobiusTopologiesIncluded /\
-  data.closedOneLoopOmegaInvariantInterpretation /\
-  data.openOneLoopOmegaInvariantInterpretation /\
-  data.uvDivergenceAsMasslessClosedExchangeIdentified /\
-  data.tadpoleCancellationRemovesMasslessExchangeDivergences /\
-  data.supersymmetryImpliesTotalVacuumAmplitudeVanishing
+theorem typeI_oneLoopTopologies_have_zero_eulerCharacteristic
+    (t : TypeIOneLoopTopology) :
+    (TypeIOneLoopTopology.worldsheetTopology t).eulerCharacteristic = 0 := by
+  cases t
+  · norm_num [TypeIOneLoopTopology.worldsheetTopology,
+      UnorientedWorldsheetTopology.eulerCharacteristic]
+  · norm_num [TypeIOneLoopTopology.worldsheetTopology,
+      UnorientedWorldsheetTopology.eulerCharacteristic]
+  · norm_num [TypeIOneLoopTopology.worldsheetTopology,
+      UnorientedWorldsheetTopology.eulerCharacteristic]
+  · norm_num [TypeIOneLoopTopology.worldsheetTopology,
+      UnorientedWorldsheetTopology.eulerCharacteristic]
 
-/-- Source-claim discharge for Section 17.5.1 type-I vacuum amplitude package. -/
-def type_i_vacuum_amplitude_package_via_source_claim
-    (data : TypeIVacuumAmplitudeData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringTypeIVacuumAmplitudeTopologyAndCancellation
-      (TypeIVacuumAmplitudePackage data)) :
-    TypeIVacuumAmplitudePackage data :=
-  h_source.discharge
+theorem typeI_oneLoop_dilaton_weight_exponent_zero
+    (t : TypeIOneLoopTopology) :
+    (TypeIOneLoopTopology.worldsheetTopology t).dilatonWeightExponent = 0 := by
+  have hχ : (TypeIOneLoopTopology.worldsheetTopology t).eulerCharacteristic = 0 :=
+    typeI_oneLoopTopologies_have_zero_eulerCharacteristic t
+  unfold UnorientedWorldsheetTopology.dilatonWeightExponent
+  rw [hχ]
+  norm_num
 
-/-- Type-I spacetime effective-action data with gauge/gravity couplings. -/
-structure TypeIEffectiveActionData (FieldConfig : Type*) where
-  stringCoupling : DimensionlessCoupling
-  alphaPrime : StringSlope
-  gravitationalCoupling : CouplingScale
-  yangMillsCouplingSq : CouplingScale
-  effectiveActionFunctional : QFT.PathIntegral.ComplexActionFunctional FieldConfig
-  sphereAndDiscDilatonWeightsIncluded : SourceClaim
-  gravityAndGaugeCouplingsMatchedToThreePointAmplitudes : SourceClaim
-  rrChernSimonsCouplingsToGaugeFieldsIncluded : SourceClaim
-  greenSchwarzAnomalyCouplingsPresent : SourceClaim
-  actionInterpretedAsFunctionalNotScalarObservable : SourceClaim
-/-- Section 17.5.2 package:
-type-I massless effective action with gauge/gravity coupling dictionary and
-RR Chern-Simons/Green-Schwarz couplings. -/
-def TypeIEffectiveActionPackage
-    {FieldConfig : Type*} (data : TypeIEffectiveActionData FieldConfig) : Prop :=
-  data.stringCoupling > 0 /\
-  data.alphaPrime > 0 /\
-  data.gravitationalCoupling > 0 /\
-  data.yangMillsCouplingSq > 0 /\
-  data.sphereAndDiscDilatonWeightsIncluded /\
-  data.gravityAndGaugeCouplingsMatchedToThreePointAmplitudes /\
-  data.rrChernSimonsCouplingsToGaugeFieldsIncluded /\
-  data.greenSchwarzAnomalyCouplingsPresent /\
-  data.actionInterpretedAsFunctionalNotScalarObservable
+/-- Type-IIB Ramond-Ramond potentials affected by the type-I `Omega` projection. -/
+inductive TypeIIBRRPotential where
+  | scalarC0
+  | twoFormC2
+  | fourFormC4
+  deriving DecidableEq, Repr
 
-/-- Source-claim discharge for Section 17.5.2 type-I effective-action package. -/
-def type_i_effective_action_package_via_source_claim
-    {FieldConfig : Type*}
-    (data : TypeIEffectiveActionData FieldConfig)
-    (h_source : StringSourceClaim
-      AssumptionId.stringTypeIEffectiveActionGaugeGravityCouplings
-      (TypeIEffectiveActionPackage data)) :
-    TypeIEffectiveActionPackage data :=
-  h_source.discharge
+namespace TypeIIBRRPotential
 
-/-- Type-I BPS D1/D5 brane-spectrum and Chan-Paton-projection data. -/
-structure TypeIBpsD1D5Data where
-  d1AndD5AllowedByOmegaConsistencyCondition : SourceClaim
-  d1ChanPatonProjectionUsesSymmetricMatrix : SourceClaim
-  d5ChanPatonProjectionUsesAntisymmetricMatrix : SourceClaim
-  d1MasslessWorldvolumeModesAndChiralRamondSpectrumIdentified : SourceClaim
-  d1d9SectorHasChiralMasslessFermionsInSo32Vector : SourceClaim
-  d5d5SectorCarriesSpGaugeMultipletData : SourceClaim
-  d5d9SectorCarriesSixDimensionalHypermultipletData : SourceClaim
-/-- Section 17.6.1 package:
-BPS D1/D5 branes in type-I from `Omega` projections of type-IIB D-brane sectors. -/
-def TypeIBpsD1D5Package (data : TypeIBpsD1D5Data) : Prop :=
-  data.d1AndD5AllowedByOmegaConsistencyCondition /\
-  data.d1ChanPatonProjectionUsesSymmetricMatrix /\
-  data.d5ChanPatonProjectionUsesAntisymmetricMatrix /\
-  data.d1MasslessWorldvolumeModesAndChiralRamondSpectrumIdentified /\
-  data.d1d9SectorHasChiralMasslessFermionsInSo32Vector /\
-  data.d5d5SectorCarriesSpGaugeMultipletData /\
-  data.d5d9SectorCarriesSixDimensionalHypermultipletData
+/-- The `Omega` eigenvalue convention used by the type-I projection. -/
+def omegaEigenvalue : TypeIIBRRPotential → Int
+  | .scalarC0 => -1
+  | .twoFormC2 => 1
+  | .fourFormC4 => -1
 
-/-- Source-claim discharge for Section 17.6.1 type-I BPS D1/D5 package. -/
-def type_i_bps_d1_d5_package_via_source_claim
-    (data : TypeIBpsD1D5Data)
-    (h_source : StringSourceClaim
-      AssumptionId.stringTypeIBpsD1D5BraneSpectrum
-      (TypeIBpsD1D5Package data)) :
-    TypeIBpsD1D5Package data :=
-  h_source.discharge
+end TypeIIBRRPotential
 
-/-- Type-I non-BPS D0-brane projection/stability data. -/
-structure TypeINonBpsD0Data where
-  constructedFromTypeIibNonBpsBoundaryCondition : SourceClaim
-  omegaProjectionRemovesOpenStringTachyon : SourceClaim
-  bosonicCollectiveCoordinateModesRetained : SourceClaim
-  ramondGoldstinoModesPartiallyRetained : SourceClaim
-  d0d9MasslessFermionCount : Nat
-  residualZTwoGaugeSymmetryRetained : SourceClaim
-  classicallyStableAfterProjection : SourceClaim
-/-- Section 17.6.2 package:
-type-I non-BPS D0-brane with tachyon projection and `SO(32)` spinor-state
-quantization data from D0-D9 fermionic modes. -/
-def TypeINonBpsD0Package (data : TypeINonBpsD0Data) : Prop :=
-  data.constructedFromTypeIibNonBpsBoundaryCondition /\
-  data.omegaProjectionRemovesOpenStringTachyon /\
-  data.bosonicCollectiveCoordinateModesRetained /\
-  data.ramondGoldstinoModesPartiallyRetained /\
-  data.d0d9MasslessFermionCount = 32 /\
-  data.residualZTwoGaugeSymmetryRetained /\
-  data.classicallyStableAfterProjection
+/-- A type-I parent RR field survives precisely when it is `Omega` even. -/
+def typeIRRProjectionSurvives (field : TypeIIBRRPotential) : Prop :=
+  field.omegaEigenvalue = 1
 
-/-- Source-claim discharge for Section 17.6.2 type-I non-BPS D0 package. -/
-def type_i_non_bps_d0_package_via_source_claim
-    (data : TypeINonBpsD0Data)
-    (h_source : StringSourceClaim
-      AssumptionId.stringTypeINonBpsD0StabilityAndFermions
-      (TypeINonBpsD0Package data)) :
-    TypeINonBpsD0Package data :=
-  h_source.discharge
+theorem typeI_rr_projection_survives_iff_twoForm (field : TypeIIBRRPotential) :
+    typeIRRProjectionSurvives field ↔ field = .twoFormC2 := by
+  constructor
+  · intro h
+    cases field
+    · norm_num [typeIRRProjectionSurvives, TypeIIBRRPotential.omegaEigenvalue] at h
+    · rfl
+    · norm_num [typeIRRProjectionSurvives, TypeIIBRRPotential.omegaEigenvalue] at h
+  · intro h
+    rw [h]
+    norm_num [typeIRRProjectionSurvives, TypeIIBRRPotential.omegaEigenvalue]
 
-/-- Orientifold-plane crosscap/charge dictionary data. -/
-structure OrientifoldPlaneData where
-  p : Nat
-  omegaTimesInvolutionQuotientDefined : SourceClaim
-  typeIIBEvenPAndTypeIIAOddPCompatibility : SourceClaim
-  opCrosscapStatesDefinedInNsnsAndRrSectors : SourceClaim
-  opNormalizationFixedByKleinBottleAndMobiusMatching : SourceClaim
-  opPlusMinusFamiliesFromSoSpChoiceIdentified : SourceClaim
-  opTensionAndRrChargeRelativeToDpDetermined : SourceClaim
-  tDualityMapFromO9ToTwoO8Planes : SourceClaim
+/-- The dimension of the antisymmetric Chan-Paton algebra for an `SO(n)` stack. -/
+def typeIChanPatonGaugeDimension (n : Nat) : Nat :=
+  n * (n - 1) / 2
 
-/-- Section 17.7 package:
-orientifold-plane construction from `Omega * I`, crosscap normalization, and
-`O p^+ / O p^-` charge-tension dictionary. -/
-def OrientifoldPlanePackage (data : OrientifoldPlaneData) : Prop :=
-  data.p ≤ 9 /\
-  data.omegaTimesInvolutionQuotientDefined /\
-  data.typeIIBEvenPAndTypeIIAOddPCompatibility /\
-  data.opCrosscapStatesDefinedInNsnsAndRrSectors /\
-  data.opNormalizationFixedByKleinBottleAndMobiusMatching /\
-  data.opPlusMinusFamiliesFromSoSpChoiceIdentified /\
-  data.opTensionAndRrChargeRelativeToDpDetermined /\
-  data.tDualityMapFromO9ToTwoO8Planes
+/-- RR charge of a stack of D-branes in D-brane charge units. -/
+def dBraneStackRRCharge (braneCount : Nat) : Int :=
+  braneCount
 
-/-- Source-claim discharge for Section 17.7 orientifold-plane package. -/
-def orientifold_plane_package_via_source_claim
-    (data : OrientifoldPlaneData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringOrientifoldPlaneCrosscapChargeDictionary
-      (OrientifoldPlanePackage data)) :
-    OrientifoldPlanePackage data :=
-  h_source.discharge
+/-- `O^-` orientifold-plane charge in D-brane charge units, indexed by the power of two. -/
+def orientifoldMinusChargeFromExponent (exponent : Nat) : Int :=
+  -((2 : Int) ^ exponent)
+
+/-- Total RR tadpole for the type-I O9/D9 system. -/
+def typeINinePlaneTotalRRCharge (d9Branes : Nat) : Int :=
+  dBraneStackRRCharge d9Branes + orientifoldMinusChargeFromExponent 5
+
+theorem typeI_tadpole_cancel_iff_d9_count_eq_32 (d9Branes : Nat) :
+    typeINinePlaneTotalRRCharge d9Branes = 0 ↔ d9Branes = 32 := by
+  unfold typeINinePlaneTotalRRCharge dBraneStackRRCharge
+    orientifoldMinusChargeFromExponent
+  constructor
+  · intro h_cancel
+    have h_int : (d9Branes : Int) = 32 := by
+      omega
+    exact_mod_cast h_int
+  · intro h_count
+    subst d9Branes
+    norm_num
+
+theorem typeI_so32_dimension_from_tadpole (d9Branes : Nat)
+    (h_cancel : typeINinePlaneTotalRRCharge d9Branes = 0) :
+    typeIChanPatonGaugeDimension d9Branes = 496 := by
+  have h_count : d9Branes = 32 :=
+    (typeI_tadpole_cancel_iff_d9_count_eq_32 d9Branes).mp h_cancel
+  rw [h_count]
+  unfold typeIChanPatonGaugeDimension
+  norm_num
+
+theorem orientifold_tdual_pair_charge_conservation (exponent : Nat) :
+    2 * orientifoldMinusChargeFromExponent exponent =
+      orientifoldMinusChargeFromExponent (exponent + 1) := by
+  unfold orientifoldMinusChargeFromExponent
+  have hpow : ((2 : Int) ^ (exponent + 1)) = 2 * ((2 : Int) ^ exponent) := by
+    rw [pow_succ]
+    ring
+  rw [hpow]
+  ring
+
+theorem o9Minus_charge_equals_two_o8Minus_charges :
+    orientifoldMinusChargeFromExponent 5 =
+      2 * orientifoldMinusChargeFromExponent 4 := by
+  have h_dual := orientifold_tdual_pair_charge_conservation 4
+  norm_num at h_dual ⊢
+  exact h_dual.symm
+
+/-- Number of D0-D9 real fermion flavors for a non-BPS D0 probe of a D9 stack. -/
+def typeINonBpsD0D9FermionFlavorCount (d9Branes : Nat) : Nat :=
+  d9Branes
+
+theorem typeI_nonBpsD0_d9_fermion_flavors_from_tadpole (d9Branes : Nat)
+    (h_cancel : typeINinePlaneTotalRRCharge d9Branes = 0) :
+    typeINonBpsD0D9FermionFlavorCount d9Branes = 32 := by
+  have h_count : d9Branes = 32 :=
+    (typeI_tadpole_cancel_iff_d9_count_eq_32 d9Branes).mp h_cancel
+  unfold typeINonBpsD0D9FermionFlavorCount
+  exact h_count
 
 end PhysicsLogic.StringTheory
