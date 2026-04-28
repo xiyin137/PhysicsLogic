@@ -1387,8 +1387,19 @@ check_has_matches "Prologue derives large-N rank weakening" \
   'theorem\s+largeNYangMillsStringLimit_weaken_rank\b' PhysicsLogic/StringTheory/Prologue.lean
 check_no_matches "Prologue retired assumption ids are absent" \
   'stringPrologue' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
-check_has_matches "Closed string field-theory packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/ClosedStringFieldTheory.lean
-check_no_matches "Closed string field-theory helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/ClosedStringFieldTheory.lean
+check_no_matches "Closed string field-theory has no retired source-claim packages" \
+  'StringSourceClaim|AssumptionId\.stringSft|_via_source_claim|_via_assumption|Assumption-discharge|Package' PhysicsLogic/StringTheory/ClosedStringFieldTheory.lean
+check_has_matches "Closed SFT derives off-shell sphere cycle dimension" \
+  'theorem\s+sphereThreeOffShellAmplitude_cycleDimension\b' PhysicsLogic/StringTheory/ClosedStringFieldTheory.lean
+check_has_matches "Closed SFT derives BRST exterior cancellation" \
+  'theorem\s+brstVariation_add_exteriorDerivative_eq_zero\b' PhysicsLogic/StringTheory/ClosedStringFieldTheory.lean
+check_has_matches "Closed SFT derives classical equation solution from bracket cancellation" \
+  'theorem\s+classicalStringFieldSolution_of_bracket_cancels_brst\b' PhysicsLogic/StringTheory/ClosedStringFieldTheory.lean
+check_has_matches "Closed SFT evaluates zero massless dictionary" \
+  'theorem\s+zeroMasslessFieldDictionary_values\b' PhysicsLogic/StringTheory/ClosedStringFieldTheory.lean
+check_no_matches "Closed SFT retired support ids are absent" \
+  'stringSft(Closed|OffShell|Brst|Plumbing|Siegel|OnePi|Classical|StringBracket|LInfinity|Massless|Background)' \
+  PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_has_matches "Superstring background packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
 check_has_matches "Superstring perturbative packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
 check_no_matches "Superstring background helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean

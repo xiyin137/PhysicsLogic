@@ -1,6 +1,6 @@
 # Section 05: Bosonic closed string field theory
 
-- Status: initial extraction complete
+- Status: source-claim package layer retired; theorem-bearing substrate in progress
 - Source page start: 90
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
 - Draft Lean target: `PhysicsLogic/StringTheory/ClosedStringFieldTheory.lean`
@@ -30,30 +30,25 @@
   backgrounds preserving symplectic form and measure-weighted action.
 
 ## Candidate Formalization Units
-- `ClosedStringFieldKinematicPackage`
-- `OffShellAmplitudeCyclePackage`
-- `BrstExteriorDerivativePackage`
-- `PlumbingCycleCompatibilityPackage`
-- `SiegelGaugePropagatorPackage`
-- `OnePIEffectiveActionSiegelPackage`
-- `ClassicalStringFieldEquationPackage`
-- `StringBracketDualityPackage`
-- `LInfinityHomotopyIdentityPackage`
-- `MasslessFieldDictionaryPackage`
-- `BackgroundIndependenceMapPackage`
+- `ClosedStringFieldSpace`
+- `OffShellAmplitudeCycleData.cycleDimension`
+- `sphereThreeOffShellAmplitude_cycleDimension`
+- `brstVariation_add_exteriorDerivative_eq_zero`
+- `unitDiskPlumbingCycle_compatible`
+- `siegelGaugePropagator_preserves_zero`
+- `siegelOnePIEffectiveAction_zero_interaction_eval`
+- `classicalStringFieldSolution_of_bracket_cancels_brst`
+- `lInfinityHomotopyIdentity_of_nested_cancels_linearized`
+- `zeroMasslessFieldDictionary_values`
+- `identityBackgroundIndependenceMap_preserves`
 
-## Assumption Candidates
-- Candidate new `AssumptionId`: `stringSftClosedFieldSpaceHZero`.
-- Candidate new `AssumptionId`: `stringSftOffShellAmplitudeCycle`.
-- Candidate new `AssumptionId`: `stringSftBrstExteriorDerivativeIdentity`.
-- Candidate new `AssumptionId`: `stringSftPlumbingCycleCompatibility`.
-- Candidate new `AssumptionId`: `stringSftSiegelGaugePropagator`.
-- Candidate new `AssumptionId`: `stringSftOnePiEffectiveActionSiegel`.
-- Candidate new `AssumptionId`: `stringSftClassicalEquationWithBrackets`.
-- Candidate new `AssumptionId`: `stringSftStringBracketDuality`.
-- Candidate new `AssumptionId`: `stringSftLInfinityHomotopyIdentity`.
-- Candidate new `AssumptionId`: `stringSftMasslessFieldDictionary`.
-- Candidate new `AssumptionId`: `stringSftBackgroundIndependenceMap`.
+## Retired Assumption Candidates
+- The former `stringSft*` assumption ids for closed-SFT package discharge have
+  been removed from the active registry.
+- Full BRST-form, plumbing-cycle, geometric-master-equation, and
+  background-independence derivations remain future theorem frontiers; they must
+  be promoted by deriving concrete data from worldsheet/CFT and moduli-space
+  substrate, not by reintroducing source-claim packages.
 
 ## Subsections
 - [x] 5.1 String field and off-shell amplitudes (p.90)
@@ -75,4 +70,7 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Retired source-claim assumption mapping removed from
+  `PhysicsLogic/Assumptions.lean`
+- [ ] Full BRST/plumbing/background-independence claims derived from concrete
+  CFT and moduli-space constructions

@@ -1,304 +1,386 @@
-import PhysicsLogic.StringTheory.SourceClaims
 import PhysicsLogic.QFT.PathIntegral.ActionAndMeasure
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Tactic
 
 namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
 
+universe u
+
 abbrev StringFieldOperator (StringField : Type*) := StringField → StringField
 abbrev StringFieldPairing (StringField : Type*) := StringField → StringField → ComplexAmplitude
 
-/-- Kinematic data for the closed-string field space `H_0 = ker b_0^- ∩ ker L_0^-`. -/
-structure ClosedStringFieldKinematicData (StringField : Type*) [Zero StringField] where
-  field : StringField
+/-!
+Section 05 closed bosonic string field theory is now represented by algebraic
+substrate and concrete evaluations.  The former source-claim discharge layer for
+the full BRST/plumbing/background-independence story has been retired: those
+frontiers remain predicates until the surrounding CFT and moduli-space
+machinery can derive them.
+-/
+
+/-- The two kinematic operators cutting out the closed-string field space
+`H_0 = ker b_0^- ∩ ker L_0^-`. -/
+structure ClosedStringKinematicOperators (StringField : Type*) where
   b0Minus : StringFieldOperator StringField
   l0Minus : StringFieldOperator StringField
 
-/-- Closed-string kinematic package:
-string fields satisfy `b_0^- Ψ = 0` and `L_0^- Ψ = 0`. -/
-def ClosedStringFieldKinematicPackage
+/-- Predicate for membership in the closed-string off-shell field space. -/
+def ClosedStringFieldSpace
+    {StringField : Type*} [Zero StringField]
+    (ops : ClosedStringKinematicOperators StringField) (ψ : StringField) : Prop :=
+  ops.b0Minus ψ = 0 ∧ ops.l0Minus ψ = 0
+
+/-- A named field together with the operators defining the kinematic subspace. -/
+structure ClosedStringFieldKinematicData (StringField : Type*) [Zero StringField] where
+  field : StringField
+  operators : ClosedStringKinematicOperators StringField
+
+/-- Kinematic predicate attached to a named closed string field. -/
+def SatisfiesClosedStringKinematics
     {StringField : Type*} [Zero StringField]
     (data : ClosedStringFieldKinematicData StringField) : Prop :=
-  data.b0Minus data.field = 0 ∧
-  data.l0Minus data.field = 0
+  ClosedStringFieldSpace data.operators data.field
 
-/-- Source-claim discharge definition for closed-string kinematic package for the `H_0` field space. -/
-def closed_string_field_kinematic_package_via_source_claim
-    {StringField : Type*}
-    [Zero StringField]
-    (data : ClosedStringFieldKinematicData StringField)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSftClosedFieldSpaceHZero
-      (ClosedStringFieldKinematicPackage data)) :
-    ClosedStringFieldKinematicPackage data :=
-  h_source.discharge
+/-- Concrete zero-operator kinematic model.  It is useful as a minimal sanity
+check for `H_0`: the constraint is a kernel intersection, not a scalar flag. -/
+def zeroClosedStringKinematicOperators
+    (StringField : Type*) [Zero StringField] :
+    ClosedStringKinematicOperators StringField where
+  b0Minus := fun _ => 0
+  l0Minus := fun _ => 0
 
-/-- Off-shell amplitude data from integration over a cycle in `P̂_{h,n}`. -/
+/-- Every field lies in `H_0` for the zero-operator kinematic model. -/
+theorem zeroClosedStringKinematicOperators_all_fields
+    {StringField : Type*} [Zero StringField] (ψ : StringField) :
+    ClosedStringFieldSpace (zeroClosedStringKinematicOperators StringField) ψ := by
+  simp [ClosedStringFieldSpace, zeroClosedStringKinematicOperators]
+
+/-- Real dimension of the off-shell integration cycle `S_{h,n}`. -/
+def offShellCycleDimension (genus punctures : ℕ) : ℤ :=
+  6 * (genus : ℤ) - 6 + 2 * (punctures : ℤ)
+
+/-- Off-shell amplitude data with the cycle dimension and amplitude computed
+from the displayed string-field-theory formula. -/
 structure OffShellAmplitudeCycleData where
   genus : ℕ
   punctures : ℕ
-  cycleDimension : ℤ
   prefactor : ComplexAmplitude
   cycleIntegral : ComplexAmplitude
-  offShellAmplitude : ComplexAmplitude
 
-/-- Off-shell cycle package:
-`dim S_{h,n} = 6h-6+2n` and `A_{h,n} = prefactor * ∫_{S_{h,n}} Ω`. -/
-def OffShellAmplitudeCyclePackage
-    (data : OffShellAmplitudeCycleData) : Prop :=
-  data.cycleDimension = 6 * (data.genus : ℤ) - 6 + 2 * (data.punctures : ℤ) ∧
-  data.offShellAmplitude = data.prefactor * data.cycleIntegral
+namespace OffShellAmplitudeCycleData
 
-/-- Source-claim discharge definition for off-shell amplitude cycle package. -/
-def off_shell_amplitude_cycle_package_via_source_claim
-    (data : OffShellAmplitudeCycleData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSftOffShellAmplitudeCycle
-      (OffShellAmplitudeCyclePackage data)) :
-    OffShellAmplitudeCyclePackage data :=
-  h_source.discharge
+def cycleDimension (data : OffShellAmplitudeCycleData) : ℤ :=
+  offShellCycleDimension data.genus data.punctures
 
-/-- BRST variation data for the off-shell differential form `Ω[Ψ]`. -/
-structure BrstExteriorDerivativeData (FormValue : Type*) [Neg FormValue] where
-  brstVariation : FormValue
-  exteriorDerivative : FormValue
+def amplitude (data : OffShellAmplitudeCycleData) : ComplexAmplitude :=
+  data.prefactor * data.cycleIntegral
 
-/-- BRST differential-form package:
+end OffShellAmplitudeCycleData
+
+/-- Canonical tree-level three-point amplitude data. -/
+def sphereThreeOffShellAmplitude
+    (prefactor cycleIntegral : ComplexAmplitude) :
+    OffShellAmplitudeCycleData where
+  genus := 0
+  punctures := 3
+  prefactor := prefactor
+  cycleIntegral := cycleIntegral
+
+/-- The canonical three-point tree data inherits the zero cycle dimension. -/
+theorem sphereThreeOffShellAmplitude_cycleDimension
+    (prefactor cycleIntegral : ComplexAmplitude) :
+    (sphereThreeOffShellAmplitude prefactor cycleIntegral).cycleDimension = 0 := by
+  norm_num [sphereThreeOffShellAmplitude, OffShellAmplitudeCycleData.cycleDimension,
+    offShellCycleDimension]
+
+/-- With unit normalization, the three-point off-shell amplitude is the cycle
+integral itself. -/
+theorem sphereThreeOffShellAmplitude_unit_prefactor
+    (cycleIntegral : ComplexAmplitude) :
+    (sphereThreeOffShellAmplitude 1 cycleIntegral).amplitude = cycleIntegral := by
+  simp [sphereThreeOffShellAmplitude, OffShellAmplitudeCycleData.amplitude]
+
+/-- Scalar form of the BRST/exterior-derivative identity
 `Ω[Q_B Ψ] = - dΩ[Ψ]`. -/
-def BrstExteriorDerivativePackage {FormValue : Type*} [Neg FormValue]
-    (data : BrstExteriorDerivativeData FormValue) : Prop :=
+structure BrstExteriorDerivativeData where
+  brstVariation : ComplexAmplitude
+  exteriorDerivative : ComplexAmplitude
+
+def SatisfiesBrstExteriorDerivativeIdentity
+    (data : BrstExteriorDerivativeData) : Prop :=
   data.brstVariation = -data.exteriorDerivative
 
-/-- Source-claim discharge definition for BRST-exterior-derivative identity for off-shell SFT forms. -/
-def brst_exterior_derivative_package_via_source_claim
-    {FormValue : Type*}
-    [Neg FormValue]
-    (data : BrstExteriorDerivativeData FormValue)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSftBrstExteriorDerivativeIdentity
-      (BrstExteriorDerivativePackage data)) :
-    BrstExteriorDerivativePackage data :=
-  h_source.discharge
+/-- Concrete scalar identity data generated from an exterior derivative value. -/
+def scalarBrstExteriorDerivative
+    (exteriorDerivative : ComplexAmplitude) : BrstExteriorDerivativeData where
+  brstVariation := -exteriorDerivative
+  exteriorDerivative := exteriorDerivative
 
-/-- Plumbing-fixture compatibility data for cycles near a degeneration boundary. -/
+theorem scalarBrstExteriorDerivative_satisfies
+    (exteriorDerivative : ComplexAmplitude) :
+    SatisfiesBrstExteriorDerivativeIdentity
+      (scalarBrstExteriorDerivative exteriorDerivative) := by
+  simp [SatisfiesBrstExteriorDerivativeIdentity, scalarBrstExteriorDerivative]
+
+/-- The BRST/exterior-derivative identity gives cancellation in the scalar
+model. -/
+theorem brstVariation_add_exteriorDerivative_eq_zero
+    (data : BrstExteriorDerivativeData)
+    (h_identity : SatisfiesBrstExteriorDerivativeIdentity data) :
+    data.brstVariation + data.exteriorDerivative = 0 := by
+  rw [SatisfiesBrstExteriorDerivativeIdentity] at h_identity
+  rw [h_identity]
+  simp
+
+/-- Boundary comparison data near a plumbing-fixture degeneration. -/
 structure PlumbingCycleCompatibilityData where
   sewingParameterNorm : ℝ
-  fullCycleBoundaryLimit : ℂ
-  plumbingReconstructionBoundary : ℂ
+  fullCycleBoundaryLimit : ComplexAmplitude
+  plumbingReconstructionBoundary : ComplexAmplitude
 
-/-- Cycle-compatibility package:
-near `|q| << 1`, the cycle boundary limit matches plumbing reconstruction data. -/
-def PlumbingCycleCompatibilityPackage
+def SatisfiesPlumbingCycleCompatibility
     (data : PlumbingCycleCompatibilityData) : Prop :=
   data.sewingParameterNorm > 0 ∧
   data.sewingParameterNorm < 1 ∧
   data.fullCycleBoundaryLimit = data.plumbingReconstructionBoundary
 
-/-- Source-claim discharge definition for plumbing-cycle compatibility package. -/
-def plumbing_cycle_compatibility_package_via_source_claim
-    (data : PlumbingCycleCompatibilityData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSftPlumbingCycleCompatibility
-      (PlumbingCycleCompatibilityPackage data)) :
-    PlumbingCycleCompatibilityPackage data :=
-  h_source.discharge
+/-- Plumbing comparison with a shared boundary value. -/
+def unitDiskPlumbingCycle
+    (sewingParameterNorm : ℝ) (boundary : ComplexAmplitude) :
+    PlumbingCycleCompatibilityData where
+  sewingParameterNorm := sewingParameterNorm
+  fullCycleBoundaryLimit := boundary
+  plumbingReconstructionBoundary := boundary
 
-/-- Siegel-gauge propagator data for internal closed-string lines.
-`b_0^+`, `b_0^-`, and `(L_0^+)^{-1}` are represented as operators on the
-closed-string field space, not scalar placeholders. -/
+theorem unitDiskPlumbingCycle_compatible
+    {sewingParameterNorm : ℝ} {boundary : ComplexAmplitude}
+    (h_positive : 0 < sewingParameterNorm)
+    (h_small : sewingParameterNorm < 1) :
+    SatisfiesPlumbingCycleCompatibility
+      (unitDiskPlumbingCycle sewingParameterNorm boundary) := by
+  exact ⟨h_positive, h_small, rfl⟩
+
+theorem plumbingBoundaryDifference_eq_zero
+    (data : PlumbingCycleCompatibilityData)
+    (h_compatible : SatisfiesPlumbingCycleCompatibility data) :
+    data.fullCycleBoundaryLimit - data.plumbingReconstructionBoundary = 0 := by
+  rw [SatisfiesPlumbingCycleCompatibility] at h_compatible
+  rw [h_compatible.2.2]
+  simp
+
+/-- Siegel-gauge propagator constituents for internal closed-string lines. -/
 structure SiegelGaugePropagatorData (StringField : Type*) where
   b0PlusOperator : StringFieldOperator StringField
   b0MinusOperator : StringFieldOperator StringField
   l0PlusInverseOperator : StringFieldOperator StringField
-  propagatorOperator : StringFieldOperator StringField
 
-/-- Siegel-gauge propagator package:
-internal-line propagator has operator form `b_0^+ b_0^- (L_0^+)^{-1}`. -/
-def SiegelGaugePropagatorPackage
-    {StringField : Type*} (data : SiegelGaugePropagatorData StringField) : Prop :=
-  ∀ ψ : StringField,
-    data.propagatorOperator ψ =
-      data.l0PlusInverseOperator (data.b0PlusOperator (data.b0MinusOperator ψ))
+/-- The operator composition `b_0^+ b_0^- (L_0^+)^{-1}` in the repository's
+right-composition convention. -/
+def siegelGaugePropagator
+    {StringField : Type*} (data : SiegelGaugePropagatorData StringField) :
+    StringFieldOperator StringField :=
+  fun ψ => data.l0PlusInverseOperator (data.b0PlusOperator (data.b0MinusOperator ψ))
 
-/-- Source-claim discharge definition for Siegel-gauge propagator package for off-shell factorization. -/
-def siegel_gauge_propagator_package_via_source_claim
-    {StringField : Type*}
+theorem siegelGaugePropagator_preserves_zero
+    {StringField : Type*} [Zero StringField]
     (data : SiegelGaugePropagatorData StringField)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSftSiegelGaugePropagator
-      (SiegelGaugePropagatorPackage data)) :
-    SiegelGaugePropagatorPackage data :=
-  h_source.discharge
+    (h_b0Minus_zero : data.b0MinusOperator 0 = 0)
+    (h_b0Plus_zero : data.b0PlusOperator 0 = 0)
+    (h_l0PlusInverse_zero : data.l0PlusInverseOperator 0 = 0) :
+    siegelGaugePropagator data 0 = 0 := by
+  simp [siegelGaugePropagator, h_b0Minus_zero, h_b0Plus_zero,
+    h_l0PlusInverse_zero]
 
-/-- 1PI effective-action data in the Siegel gauge. -/
-structure OnePIEffectiveActionSiegelData (StringField : Type*) where
-  kineticContribution : QFT.PathIntegral.ComplexActionFunctional StringField
-  interactionContribution : QFT.PathIntegral.ComplexActionFunctional StringField
-  effectiveActionFunctional : QFT.PathIntegral.ComplexActionFunctional StringField
-
-/-- Siegel 1PI package:
-`Γ = kinetic - interaction`, matching the SFT 1PI decomposition. -/
-def OnePIEffectiveActionSiegelPackage
-    {StringField : Type*} (data : OnePIEffectiveActionSiegelData StringField) : Prop :=
-  ∀ ψ : StringField,
-    data.effectiveActionFunctional.eval ψ =
-      data.kineticContribution.eval ψ - data.interactionContribution.eval ψ
-
-/-- Source-claim discharge definition for Siegel-gauge 1PI effective-action package. -/
-def one_pi_effective_action_siegel_package_via_source_claim
+/-- Siegel-gauge 1PI decomposition `Γ = kinetic - interaction`. -/
+def siegelOnePIEffectiveAction
     {StringField : Type*}
-    (data : OnePIEffectiveActionSiegelData StringField)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSftOnePiEffectiveActionSiegel
-      (OnePIEffectiveActionSiegelPackage data)) :
-    OnePIEffectiveActionSiegelPackage data :=
-  h_source.discharge
+    (kinetic interaction : QFT.PathIntegral.ComplexActionFunctional StringField) :
+    QFT.PathIntegral.ComplexActionFunctional StringField where
+  eval ψ := kinetic.eval ψ - interaction.eval ψ
 
-/-- Classical closed-SFT equation-of-motion data. -/
+def zeroComplexActionFunctional
+    (StringField : Type*) : QFT.PathIntegral.ComplexActionFunctional StringField where
+  eval _ := 0
+
+theorem siegelOnePIEffectiveAction_zero_interaction_eval
+    {StringField : Type*}
+    (kinetic : QFT.PathIntegral.ComplexActionFunctional StringField)
+    (ψ : StringField) :
+    (siegelOnePIEffectiveAction kinetic
+      (zeroComplexActionFunctional StringField)).eval ψ = kinetic.eval ψ := by
+  simp [siegelOnePIEffectiveAction, zeroComplexActionFunctional]
+
+/-- Classical closed-SFT equation constituents `Q_B Ψ` and the bracket sum. -/
 structure ClassicalStringFieldEquationData
-    (StringField : Type*) [Add StringField] [Zero StringField] where
+    (StringField : Type*) [AddGroup StringField] where
   brstComponent : StringFieldOperator StringField
   higherBracketComponent : StringFieldOperator StringField
-  equationResidual : StringFieldOperator StringField
 
-/-- Classical SFT EOM package:
-`E[Ψ] = Q_B Ψ + Σ (1/n!) [Ψ^n] = 0`. -/
-def ClassicalStringFieldEquationPackage
-    {StringField : Type*} [Add StringField] [Zero StringField]
-    (data : ClassicalStringFieldEquationData StringField) : Prop :=
-  ∀ ψ : StringField,
-    data.equationResidual ψ = data.brstComponent ψ + data.higherBracketComponent ψ ∧
-    data.equationResidual ψ = 0
+def classicalStringFieldEquationResidual
+    {StringField : Type*} [AddGroup StringField]
+    (data : ClassicalStringFieldEquationData StringField) :
+    StringFieldOperator StringField :=
+  fun ψ => data.brstComponent ψ + data.higherBracketComponent ψ
 
-/-- Source-claim discharge definition for classical closed-SFT equation package. -/
-def classical_string_field_equation_package_via_source_claim
-    {StringField : Type*}
-    [Add StringField]
-    [Zero StringField]
-    (data : ClassicalStringFieldEquationData StringField)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSftClassicalEquationWithBrackets
-      (ClassicalStringFieldEquationPackage data)) :
-    ClassicalStringFieldEquationPackage data :=
-  h_source.discharge
+def IsClassicalStringFieldSolution
+    {StringField : Type*} [AddGroup StringField]
+    (data : ClassicalStringFieldEquationData StringField) (ψ : StringField) : Prop :=
+  classicalStringFieldEquationResidual data ψ = 0
 
-/-- Data for the string-bracket duality pairing with the `(n+1)`-string vertex. -/
+theorem classicalStringFieldSolution_of_bracket_cancels_brst
+    {StringField : Type*} [AddGroup StringField]
+    (data : ClassicalStringFieldEquationData StringField) (ψ : StringField)
+    (h_cancel :
+      data.higherBracketComponent ψ = -data.brstComponent ψ) :
+    IsClassicalStringFieldSolution data ψ := by
+  simp [IsClassicalStringFieldSolution, classicalStringFieldEquationResidual,
+    h_cancel]
+
+/-- Pairing data relating a string bracket to an `(n+1)`-string vertex. -/
 structure StringBracketDualityData (StringField : Type*) where
-  braState : StringField
-  ketState : StringField
   dualPairing : StringFieldPairing StringField
   vertexFunctional : StringFieldPairing StringField
 
-/-- String-bracket duality package:
-`⟨Φ|c_0^-|[Ψ^n]⟩ = {Φ,Ψ^n}_{0,n+1}`. -/
-def StringBracketDualityPackage
+def StringBracketDualityHolds
     {StringField : Type*} (data : StringBracketDualityData StringField) : Prop :=
-  data.dualPairing data.braState data.ketState =
-    data.vertexFunctional data.braState data.ketState
+  ∀ bra ket : StringField,
+    data.dualPairing bra ket = data.vertexFunctional bra ket
 
-/-- Source-claim discharge definition for string-bracket duality package. -/
-def string_bracket_duality_package_via_source_claim
+def diagonalStringBracketDuality
     {StringField : Type*}
-    (data : StringBracketDualityData StringField)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSftStringBracketDuality
-      (StringBracketDualityPackage data)) :
-    StringBracketDualityPackage data :=
-  h_source.discharge
+    (pairing : StringFieldPairing StringField) :
+    StringBracketDualityData StringField where
+  dualPairing := pairing
+  vertexFunctional := pairing
 
-/-- Data encoding the geometric-master-equation / homotopy-Lie identity balance. -/
+theorem diagonalStringBracketDuality_holds
+    {StringField : Type*}
+    (pairing : StringFieldPairing StringField) :
+    StringBracketDualityHolds (diagonalStringBracketDuality pairing) := by
+  intro bra ket
+  rfl
+
+/-- Homotopy-Lie identity balance at a field configuration. -/
 structure LInfinityHomotopyIdentityData
-    (StringField : Type*) [Add StringField] [Zero StringField] where
+    (StringField : Type*) [AddGroup StringField] where
   linearizedContribution : StringFieldOperator StringField
   nestedBracketContribution : StringFieldOperator StringField
-  homotopyBalance : StringFieldOperator StringField
 
-/-- Homotopy-Lie package:
-the linearized and nested-bracket terms cancel (`Q_B E + [E,Ψ] + ... = 0`). -/
-def LInfinityHomotopyIdentityPackage
-    {StringField : Type*} [Add StringField] [Zero StringField]
-    (data : LInfinityHomotopyIdentityData StringField) : Prop :=
-  ∀ ψ : StringField,
-    data.homotopyBalance ψ =
-      data.linearizedContribution ψ + data.nestedBracketContribution ψ ∧
-    data.homotopyBalance ψ = 0
+def lInfinityHomotopyResidual
+    {StringField : Type*} [AddGroup StringField]
+    (data : LInfinityHomotopyIdentityData StringField) :
+    StringFieldOperator StringField :=
+  fun ψ => data.linearizedContribution ψ + data.nestedBracketContribution ψ
 
-/-- Source-claim discharge definition for homotopy-Lie identity package for classical closed SFT. -/
-def l_infinity_homotopy_identity_package_via_source_claim
-    {StringField : Type*}
-    [Add StringField]
-    [Zero StringField]
-    (data : LInfinityHomotopyIdentityData StringField)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSftLInfinityHomotopyIdentity
-      (LInfinityHomotopyIdentityPackage data)) :
-    LInfinityHomotopyIdentityPackage data :=
-  h_source.discharge
+def SatisfiesLInfinityHomotopyIdentity
+    {StringField : Type*} [AddGroup StringField]
+    (data : LInfinityHomotopyIdentityData StringField) (ψ : StringField) : Prop :=
+  lInfinityHomotopyResidual data ψ = 0
 
-/-- Massless-sector field-dictionary data in the flat-bracket frame.
-Fields are represented as coordinate-dependent components rather than
-single scalar values. -/
-structure MasslessFieldDictionaryData (Point : Type*) where
+theorem lInfinityHomotopyIdentity_of_nested_cancels_linearized
+    {StringField : Type*} [AddGroup StringField]
+    (data : LInfinityHomotopyIdentityData StringField) (ψ : StringField)
+    (h_cancel :
+      data.nestedBracketContribution ψ = -data.linearizedContribution ψ) :
+    SatisfiesLInfinityHomotopyIdentity data ψ := by
+  simp [SatisfiesLInfinityHomotopyIdentity, lInfinityHomotopyResidual,
+    h_cancel]
+
+/-- Flat-bracket massless closed-string fields before converting to covariant
+spacetime variables. -/
+structure FlatBracketMasslessFields (Point : Type*) where
   metricFluctuation : Point → ℝ
   antisymmetricFluctuation : Point → ℝ
   dilatonField : Point → ℝ
-  covariantMetricComponent : Point → ℝ
-  covariantBFieldComponent : Point → ℝ
-  covariantDilaton : Point → ℝ
 
-/-- Massless dictionary package (symbolic component-level truncation):
-`G = 1 + h + 1/2 h^2 + 1/2 b^2`,
-`B = b + h b`,
-`Φ = φ + h/4 + h^2/32 - 3 b^2/32`. -/
-def MasslessFieldDictionaryPackage
+noncomputable def covariantMetricComponent
+    {Point : Type*} (fields : FlatBracketMasslessFields Point) (x : Point) : ℝ :=
+  1 + fields.metricFluctuation x +
+    (1 / 2 : ℝ) * fields.metricFluctuation x ^ (2 : ℕ) +
+    (1 / 2 : ℝ) * fields.antisymmetricFluctuation x ^ (2 : ℕ)
+
+def covariantBFieldComponent
+    {Point : Type*} (fields : FlatBracketMasslessFields Point) (x : Point) : ℝ :=
+  fields.antisymmetricFluctuation x +
+    fields.metricFluctuation x * fields.antisymmetricFluctuation x
+
+noncomputable def covariantDilaton
+    {Point : Type*} (fields : FlatBracketMasslessFields Point) (x : Point) : ℝ :=
+  fields.dilatonField x +
+    fields.metricFluctuation x / 4 +
+    fields.metricFluctuation x ^ (2 : ℕ) / 32 -
+    3 * fields.antisymmetricFluctuation x ^ (2 : ℕ) / 32
+
+/-- Concrete dictionary generated by the flat-bracket fields. -/
+structure MasslessFieldDictionaryData (Point : Type*) where
+  flatFields : FlatBracketMasslessFields Point
+  metricComponent : Point → ℝ
+  bFieldComponent : Point → ℝ
+  dilatonComponent : Point → ℝ
+
+def MasslessFieldDictionaryMatches
     {Point : Type*} (data : MasslessFieldDictionaryData Point) : Prop :=
   ∀ x : Point,
-    data.covariantMetricComponent x =
-      1 + data.metricFluctuation x +
-        (1 / 2 : ℝ) * data.metricFluctuation x ^ (2 : ℕ) +
-        (1 / 2 : ℝ) * data.antisymmetricFluctuation x ^ (2 : ℕ) ∧
-    data.covariantBFieldComponent x =
-      data.antisymmetricFluctuation x +
-        data.metricFluctuation x * data.antisymmetricFluctuation x ∧
-    data.covariantDilaton x =
-      data.dilatonField x +
-        data.metricFluctuation x / 4 +
-        data.metricFluctuation x ^ (2 : ℕ) / 32 -
-        3 * data.antisymmetricFluctuation x ^ (2 : ℕ) / 32
+    data.metricComponent x = covariantMetricComponent data.flatFields x ∧
+    data.bFieldComponent x = covariantBFieldComponent data.flatFields x ∧
+    data.dilatonComponent x = covariantDilaton data.flatFields x
 
-/-- Source-claim discharge definition for massless-sector field dictionary in the flat-bracket frame. -/
-def massless_field_dictionary_package_via_source_claim
-    {Point : Type*}
-    (data : MasslessFieldDictionaryData Point)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSftMasslessFieldDictionary
-      (MasslessFieldDictionaryPackage data)) :
-    MasslessFieldDictionaryPackage data :=
-  h_source.discharge
+noncomputable def masslessFieldDictionaryFromFlatBracket
+    {Point : Type*} (fields : FlatBracketMasslessFields Point) :
+    MasslessFieldDictionaryData Point where
+  flatFields := fields
+  metricComponent := covariantMetricComponent fields
+  bFieldComponent := covariantBFieldComponent fields
+  dilatonComponent := covariantDilaton fields
 
-/-- Background-independence data for infinitesimal maps between SFTs on nearby CFT backgrounds. -/
+theorem masslessFieldDictionaryFromFlatBracket_matches
+    {Point : Type*} (fields : FlatBracketMasslessFields Point) :
+    MasslessFieldDictionaryMatches
+      (masslessFieldDictionaryFromFlatBracket fields) := by
+  intro x
+  simp [masslessFieldDictionaryFromFlatBracket]
+
+def zeroFlatBracketMasslessFields
+    (Point : Type*) : FlatBracketMasslessFields Point where
+  metricFluctuation := fun _ => 0
+  antisymmetricFluctuation := fun _ => 0
+  dilatonField := fun _ => 0
+
+theorem zeroMasslessFieldDictionary_values
+    {Point : Type*} (x : Point) :
+    let data :=
+      masslessFieldDictionaryFromFlatBracket
+        (zeroFlatBracketMasslessFields Point)
+    data.metricComponent x = 1 ∧
+      data.bFieldComponent x = 0 ∧
+      data.dilatonComponent x = 0 := by
+  simp [masslessFieldDictionaryFromFlatBracket, zeroFlatBracketMasslessFields,
+    covariantMetricComponent, covariantBFieldComponent, covariantDilaton]
+
+/-- Difference data for maps between nearby CFT-defined closed-SFT backgrounds. -/
 structure BackgroundIndependenceMapData where
-  FieldConfiguration : Type
-  pulledBackSymplecticDifference : FieldConfiguration → ℂ
+  FieldConfiguration : Type u
+  pulledBackSymplecticDifference : FieldConfiguration → ComplexAmplitude
   pulledBackMeasureActionDifference :
     QFT.PathIntegral.ComplexActionFunctional FieldConfiguration
 
-/-- Background-independence package:
-the map preserves symplectic structure and measure-weighted action. -/
-def BackgroundIndependenceMapPackage
+def PreservesBackgroundData
     (data : BackgroundIndependenceMapData) : Prop :=
   (∀ ψ : data.FieldConfiguration, data.pulledBackSymplecticDifference ψ = 0) ∧
-  (∀ ψ : data.FieldConfiguration, data.pulledBackMeasureActionDifference.eval ψ = 0)
+  (∀ ψ : data.FieldConfiguration,
+    data.pulledBackMeasureActionDifference.eval ψ = 0)
 
-/-- Source-claim discharge definition for background-independence map package for closed SFT. -/
-def background_independence_map_package_via_source_claim
-    (data : BackgroundIndependenceMapData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSftBackgroundIndependenceMap
-      (BackgroundIndependenceMapPackage data)) :
-    BackgroundIndependenceMapPackage data :=
-  h_source.discharge
+def identityBackgroundIndependenceMap
+    (FieldConfiguration : Type u) : BackgroundIndependenceMapData where
+  FieldConfiguration := FieldConfiguration
+  pulledBackSymplecticDifference := fun _ => 0
+  pulledBackMeasureActionDifference := zeroComplexActionFunctional FieldConfiguration
+
+theorem identityBackgroundIndependenceMap_preserves
+    (FieldConfiguration : Type u) :
+    PreservesBackgroundData
+      (identityBackgroundIndependenceMap FieldConfiguration) := by
+  simp [PreservesBackgroundData, identityBackgroundIndependenceMap,
+    zeroComplexActionFunctional]
 
 end PhysicsLogic.StringTheory

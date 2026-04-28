@@ -324,6 +324,20 @@ These recent improvements should not be undone:
   alternatives `k0 = k1` or `k0 = -k1`.  Full sigma-model beta-function
   formulae, dilaton curvature terms, and CFT deformation/OPE derivations remain
   future theorem-bearing substrate.
+- `StringTheory.ClosedStringFieldTheory` no longer exports Section-05
+  source-claim package records for the closed-SFT field space, off-shell
+  amplitudes, BRST differential forms, plumbing compatibility, Siegel
+  propagators, 1PI action, bracket equations, massless dictionary, or
+  background-independence maps.  Its stale `stringSft*` support ids have been
+  removed from the active assumption registry.  The lane now derives concrete
+  substrate facts: the three-punctured sphere cycle dimension, unit-normalized
+  tree amplitude evaluation, scalar BRST/exterior cancellation, plumbing
+  boundary cancellation in the unit-disk model, zero-preservation for composed
+  Siegel propagators, zero-interaction 1PI evaluation, classical and
+  `L_infinity` cancellation criteria, zero-field massless dictionary values, and
+  preservation by the identity background map.  Full worldsheet BRST forms,
+  moduli-space cycle construction, geometric master equation, and genuine
+  background independence remain future theorem-bearing frontiers.
 - `StringTheory.AdS3CFTBridge` has been reduced to a compatibility import
   boundary.  The old Section-22 cross-lane bridge declarations were deleted
   because they packaged string-side and CFT-side assumptions under new names

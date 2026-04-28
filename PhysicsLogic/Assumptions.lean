@@ -742,17 +742,6 @@ def stringSuperExplicitHigherLoopVacuumVanishing : String :=
   "string.super_explicit.higher_loop_vacuum_vanishing"
 def stringSuperExplicitFourGravitonCouplingFunction : String :=
   "string.super_explicit.four_graviton_coupling_function"
-def stringSftClosedFieldSpaceHZero : String := "string.sft.closed_field_space_h_zero"
-def stringSftOffShellAmplitudeCycle : String := "string.sft.off_shell_amplitude_cycle"
-def stringSftBrstExteriorDerivativeIdentity : String := "string.sft.brst_exterior_derivative_identity"
-def stringSftPlumbingCycleCompatibility : String := "string.sft.plumbing_cycle_compatibility"
-def stringSftSiegelGaugePropagator : String := "string.sft.siegel_gauge_propagator"
-def stringSftOnePiEffectiveActionSiegel : String := "string.sft.one_pi_effective_action_siegel"
-def stringSftClassicalEquationWithBrackets : String := "string.sft.classical_equation_with_brackets"
-def stringSftStringBracketDuality : String := "string.sft.string_bracket_duality"
-def stringSftLInfinityHomotopyIdentity : String := "string.sft.l_infinity_homotopy_identity"
-def stringSftMasslessFieldDictionary : String := "string.sft.massless_field_dictionary"
-def stringSftBackgroundIndependenceMap : String := "string.sft.background_independence_map"
 def stringSuperSftFieldSpaceNsrAuxiliary : String :=
   "string.super_sft.field_space_nsr_auxiliary"
 def stringSuperSftOffShellAmplitudeChain : String :=
@@ -1931,28 +1920,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "The higher-loop vacuum-amplitude vanishing package (`h>=2`) from supersymmetry/BRST contour reduction with vertical slits and `oint dxi = 0` is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringSuperExplicitFourGravitonCouplingFunction,
       "The full four-supergraviton coupling-function package `A_4 ~ K_NS f(s,t;g_s)`, including the perturbative `alpha'^0` one-loop shift and absence of further perturbative `alpha'^0` corrections, is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSftClosedFieldSpaceHZero,
-      "The closed-string-field kinematic space constraint package (`b_0^- Psi = 0`, `L_0^- Psi = 0`) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSftOffShellAmplitudeCycle,
-      "The off-shell SFT amplitude construction by integration over a `(6h-6+2n)`-cycle in `P-hat_{h,n}` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSftBrstExteriorDerivativeIdentity,
-      "The off-shell BRST identity `Omega[Q_B Psi] = - d Omega[Psi]` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSftPlumbingCycleCompatibility,
-      "Compatibility of off-shell integration cycles with plumbing-fixture sewing limits near degeneration boundaries is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSftSiegelGaugePropagator,
-      "The Siegel-gauge internal-line propagator kernel `b_0^+ b_0^- / L_0^+` in off-shell SFT factorization is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSftOnePiEffectiveActionSiegel,
-      "The Siegel-gauge 1PI effective-action decomposition into kinetic minus interaction contributions is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSftClassicalEquationWithBrackets,
-      "The classical closed-SFT equation package `E[Psi] = Q_B Psi + sum (1/n!)[Psi^n] = 0` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSftStringBracketDuality,
-      "Duality between the string bracket and `(n+1)`-string vertex pairing (`<Phi|c_0^-|[Psi^n]> = {Phi,Psi^n}`) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSftLInfinityHomotopyIdentity,
-      "The homotopy-Lie (L-infinity) identity balance implied by the geometric master equation is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSftMasslessFieldDictionary,
-      "The low-derivative massless-field dictionary between flat-bracket SFT variables and covariant spacetime fields (`G`, `B`, `Phi`) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSftBackgroundIndependenceMap,
-      "Background-independence maps between nearby CFT-defined SFTs preserving symplectic data and measure-weighted action are assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringSuperSftFieldSpaceNsrAuxiliary,
       "The closed super-SFT NS/R field-space package (`Q_B` nilpotency, `b_0^-`/`L_0^-` constraints, GSO projection, auxiliary Ramond `-3/2` picture sector) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringSuperSftOffShellAmplitudeChain,

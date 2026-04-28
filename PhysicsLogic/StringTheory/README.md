@@ -27,7 +27,12 @@ architectural clarity, not full mathematical rigor.
 - `PerturbativeScattering.lean`: perturbative worldsheet/moduli, ghost anomaly, plumbing-fixture factorization, and tree/loop scattering interface packages.
 - `SuperstringPerturbation.lean`: Section-07 interfaces for supermoduli gauge-fixing, SRS reparameterization invariance, odd-moduli/Berezinian integration, superstring plumbing-unitarity, and PCO/spurious-singularity/vertical-integration packages.
 - `SuperstringExplicitComputations.lean`: Section-08 interfaces for explicit tree/loop superstring amplitudes (NSNS and RR), spin-structure/PCO prescriptions, higher-genus ghost correlator formulas, and higher-loop vacuum/coupling-function constraints.
-- `ClosedStringFieldTheory.lean`: off-shell closed-string field space, Siegel-gauge 1PI structure, classical bracket EOM, and background-independence interfaces.
+- `ClosedStringFieldTheory.lean`: theorem-bearing Section-05 substrate for
+  closed-string kinematic kernels, off-shell cycle dimensions, scalar
+  BRST/exterior cancellation, Siegel propagator composition, 1PI action
+  evaluation, classical bracket-cancellation solutions, the massless field
+  dictionary, and the identity background-independence map. The old source-claim
+  package layer is retired.
 - `SuperstringFieldTheory.lean`: Section-10 interfaces for closed super-SFT NS/R field space, off-shell/1PI/BV structures, Ramond-picture control, RR kinetic matching, and super-SFT field-equation/pp-wave solution packages.
 - `HeteroticStringTheory.lean`: Section-11 interfaces for heterotic worldsheet/GSO/spectrum structure, perturbative/effective couplings, non-BPS mass renormalization, background `(0,1)` sigma-model anomalies, Calabi-Yau gauge-bundle/Strominger conditions, and quantum-corrected FI/vacuum packages.
 - `DBranes.lean`: Section-12 interfaces for bosonic/type-II/non-BPS D-brane boundary conditions and boundary states, open-string spectra, Chan-Paton gauge enhancement, intersecting ND sectors, and D-branes-at-angles stability/BPS conditions.
