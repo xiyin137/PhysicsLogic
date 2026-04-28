@@ -1327,8 +1327,12 @@ if (( ${#string_theory_physics_assumption_allowlist[@]} > 0 )); then
 fi
 check_has_matches "EffectiveString packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/EffectiveString.lean
 check_no_matches "EffectiveString helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/EffectiveString.lean
-check_has_matches "Anomaly packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Anomalies.lean
-check_no_matches "Anomaly helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/Anomalies.lean
+check_no_matches "String anomaly lane has no retired source-claim packages" 'StringSourceClaim|AssumptionId|stringAnomaly|TypeIIBAnomalyData|TypeIHeteroticAnomalyData|GreenSchwarzCancellationData|_via_source_claim|_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/Anomalies.lean
+check_has_matches "String anomaly lane derives type-IIB coefficient cancellation" 'theorem\s+typeIIBTotalAnomalyCoefficients_eq_zero\b' PhysicsLogic/StringTheory/Anomalies.lean
+check_has_matches "String anomaly lane evaluates type-IIB cancellation polynomial" 'theorem\s+typeIIBAnomalyPolynomial_eval_eq_zero\b' PhysicsLogic/StringTheory/Anomalies.lean
+check_has_matches "String anomaly lane derives type-I heterotic dimension-496 factorization" 'theorem\s+typeIHeteroticTotal_dim496_factorizes\b' PhysicsLogic/StringTheory/Anomalies.lean
+check_has_matches "String anomaly lane exposes Green-Schwarz counter-variation formula" 'def\s+greenSchwarzCounterVariation\b' PhysicsLogic/StringTheory/Anomalies.lean
+check_no_matches "String anomaly retired assumption ids are absent" 'stringAnomaly(TypeIibCancellation|TypeIHeteroticFactorization|GreenSchwarzCancellation)' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md
 check_no_matches "Convention lane has no retired source-claim packages" 'StringSourceClaim|AssumptionId|stringConventions|ConventionData|ConventionPackage|_via_source_claim|_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/Conventions.lean
 check_has_matches "Convention lane derives genus handle coupling shift" 'theorem\s+bosonicAmplitudeGsExponent_handle_shift\b' PhysicsLogic/StringTheory/Conventions.lean
 check_has_matches "Convention lane derives heterotic coupling conversion" 'theorem\s+heteroticYangMills_eq_two_kappa_over_sqrt\b' PhysicsLogic/StringTheory/Conventions.lean

@@ -309,6 +309,14 @@ These recent improvements should not be undone:
   D-brane tension under physical hypotheses, the type-IIB D3 tension
   simplification, and the M2/M5 tension relation.  Full dimensionful unit
   typing and cross-lane quantity semantics remain future work.
+- `StringTheory.Anomalies` no longer stores Appendix-O string anomaly claims as
+  source-claim package records.  It keeps rational coefficient triples for the
+  10D Majorana-Weyl, gravitino, and self-dual four-form 12-form anomaly
+  polynomials, proves the type-IIB coefficient cancellation, evaluates that
+  cancellation on arbitrary curvature monomials, proves that dimension `496`
+  removes the residual type-I/heterotic Majorana-Weyl term, and records the
+  Green-Schwarz counter-variation formula.  The full descent-form and
+  characteristic-class derivations remain in the QFT/path-integral frontier.
 - `QFT.Euclidean.MatrixQuantumMechanics` no longer exports Appendix-Q MQM
   assumption-discharge packages.  It keeps coefficient/formula-level MQM
   substrate and theorem-bearing checks: diagonal canonical commutator

@@ -1,6 +1,6 @@
 # Appendix O: Anomalies
 
-- Status: initial extraction complete
+- Status: string anomaly package assumptions retired; coefficient theorems active
 - Source page start: 789
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
 - Draft Lean target: `PhysicsLogic/QFT/PathIntegral/Anomalies.lean`, `PhysicsLogic/StringTheory/Anomalies.lean`
@@ -19,7 +19,9 @@
 - `MultiU1CubicAnomalyCoefficients`, `MultiU1CountertermShift`: cubic charge coefficients and local-counterterm shift interface.
 - `GaugeDescentRelations`, `ChiralFermionGaugeAnomalyPolynomial`: general gauge-descent and anomaly-polynomial interfaces.
 - `GravitationalDescentRelations`, `GravitationalAnomalyPolynomial`, `D10MajoranaWeylAnomalyPolynomial`: gravitational anomaly interfaces including explicit 10D MW coefficients.
-- `TypeIIBAnomalyCancellation`, `TypeIHeteroticFactorizedAnomaly`, `GreenSchwarzCancellation`: superstring anomaly-cancellation interfaces.
+- `Anomaly12Coefficients`, `typeIIBTotalAnomalyCoefficients`,
+  `typeIHeteroticFactorizedPolynomial`, `greenSchwarzCounterVariation`:
+  superstring anomaly-cancellation coefficient formulas.
 
 ## Assumption Candidates
 - Candidate new `AssumptionId`: `qftAnomalyAxial2dCurrentDivergence`.
@@ -32,9 +34,9 @@
 - Candidate new `AssumptionId`: `qftAnomalyGravitationalDescent4kPlus2`.
 - Candidate new `AssumptionId`: `qftAnomalyGravitationalAhatPolynomial`.
 - Candidate new `AssumptionId`: `qftAnomalyGravitationalD10MwPolynomial`.
-- Candidate new `AssumptionId`: `stringAnomalyTypeIibCancellation`.
-- Candidate new `AssumptionId`: `stringAnomalyTypeIHeteroticFactorization`.
-- Candidate new `AssumptionId`: `stringAnomalyGreenSchwarzCancellation`.
+- Retired string package ids: `stringAnomalyTypeIibCancellation`,
+  `stringAnomalyTypeIHeteroticFactorization`,
+  `stringAnomalyGreenSchwarzCancellation`.
 
 ## Current Formalization Mapping
 - Implemented in `PhysicsLogic/QFT/PathIntegral/Anomalies.lean`:
@@ -49,9 +51,14 @@
   `GravitationalAnomalyPolynomial`,
   `D10MajoranaWeylAnomalyPolynomial`.
 - Implemented in `PhysicsLogic/StringTheory/Anomalies.lean`:
-  `TypeIIBAnomalyCancellation`,
-  `TypeIHeteroticFactorizedAnomaly`,
-  `GreenSchwarzCancellation`.
+  `Anomaly12Coefficients`,
+  `d10MajoranaWeylHalfCoefficients`,
+  `d10GravitinoCoefficients`,
+  `d10SelfDualFourFormCoefficients`,
+  `typeIIBTotalAnomalyCoefficients_eq_zero`,
+  `typeIIBAnomalyPolynomial_eval_eq_zero`,
+  `typeIHeteroticTotal_dim496_factorizes`,
+  `greenSchwarzCounterVariation`.
 
 ## Subsections
 - [x] O.1 Axial anomaly (p.789)
@@ -67,4 +74,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] String anomaly package assumptions retired from `PhysicsLogic/Assumptions.lean`

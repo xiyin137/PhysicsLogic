@@ -512,12 +512,6 @@ def stringSuperBackgroundLightConeGaugeSpectrum : String :=
   "string.super_background.light_cone_gauge_spectrum"
 def stringSuperBackgroundSuperspaceTorsionHConstraints : String :=
   "string.super_background.superspace_torsion_h_constraints"
-def stringAnomalyTypeIibCancellation : String :=
-  "string.anomaly.type_iib_cancellation"
-def stringAnomalyTypeIHeteroticFactorization : String :=
-  "string.anomaly.type_i_heterotic_factorization"
-def stringAnomalyGreenSchwarzCancellation : String :=
-  "string.anomaly.green_schwarz_cancellation"
 def stringHolographyScalarBoundaryCondition : String :=
   "string.holography.scalar_boundary_condition"
 def stringHolographyScalarTwoPointFunction : String :=
@@ -1029,10 +1023,7 @@ def importedStringTheorySourceClaimIds : List String :=
   , AssumptionId.stringDbraneDynamicsBosonicBornInfeldGaugeInvariance
   , AssumptionId.stringDbraneDynamicsBosonicGravitonDilatonExchange
   , AssumptionId.stringDbraneDynamicsBosonicCOneZzRollingTachyon
-  , AssumptionId.stringDbraneDynamicsBosonicCOneFzztLongStrings
-  , AssumptionId.stringAnomalyTypeIibCancellation
-  , AssumptionId.stringAnomalyTypeIHeteroticFactorization
-  , AssumptionId.stringAnomalyGreenSchwarzCancellation ]
+  , AssumptionId.stringDbraneDynamicsBosonicCOneFzztLongStrings ]
 
 /-- Registry entry for a tracked physical assumption. -/
 structure AssumptionEntry where
@@ -1736,12 +1727,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "The Green-Schwarz light-cone/kappa-gauge package (`Gamma^+ theta=0` with free transverse-field spectrum of 8 bosons and 8+8 fermions) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringSuperBackgroundSuperspaceTorsionHConstraints,
       "The Green-Schwarz superspace package (super-vielbein metric relation, torsion and `H` constraint sets, and resulting kappa invariance for on-shell type-II supergravity backgrounds) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringAnomalyTypeIibCancellation,
-      "Cancellation of type-IIB 10D anomaly-polynomial contributions between dilatino, gravitino, and self-dual four-form sectors is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringAnomalyTypeIHeteroticFactorization,
-      "The factorized 12-form anomaly-polynomial relation for type-I/heterotic theories at dim(G)=496 is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringAnomalyGreenSchwarzCancellation,
-      "Green-Schwarz cancellation of quantum anomaly variation by B-field counter-variation is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringHolographyScalarBoundaryCondition,
       "The standard holographic scalar boundary condition `lim_{z->0} z^(Delta-d) phi = phi_0` is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringHolographyScalarTwoPointFunction,

@@ -34,6 +34,7 @@ import PhysicsLogic.StringTheory.HeteroticStringTheory
 import PhysicsLogic.StringTheory.MatrixTheory
 import PhysicsLogic.StringTheory.SuperstringQuantization
 import PhysicsLogic.StringTheory.Conventions
+import PhysicsLogic.StringTheory.Anomalies
 
 /-!
 # PhysicsLogic Smoke Tests
@@ -1133,6 +1134,20 @@ example (planckMass11 : ℝ) :
     mTheoryFivebraneTension planckMass11 =
       mTheoryMembraneTension planckMass11 ^ (2 : ℕ) / (2 * Real.pi) :=
   mTheoryFivebraneTension_eq_membrane_sq_div_two_pi planckMass11
+
+example :
+    typeIIBTotalAnomalyCoefficients = Anomaly12Coefficients.zero :=
+  typeIIBTotalAnomalyCoefficients_eq_zero
+
+example (trR6 trR4trR2 trR2Cubed : ℂ) :
+    Anomaly12Coefficients.eval typeIIBTotalAnomalyCoefficients
+      trR6 trR4trR2 trR2Cubed = 0 :=
+  typeIIBAnomalyPolynomial_eval_eq_zero trR6 trR4trR2 trR2Cubed
+
+example (mwPolynomial x8 trR2 trAdjF2 : ℂ) :
+    typeIHeteroticTotalAfterTraceIdentities 496 mwPolynomial x8 trR2 trAdjF2 =
+      typeIHeteroticFactorizedPolynomial x8 trR2 trAdjF2 :=
+  typeIHeteroticTotal_dim496_factorizes mwPolynomial x8 trR2 trAdjF2
 
 example {rankN transverseDim : ℕ}
     (positions : Fin transverseDim → Fin rankN → ℝ) :
