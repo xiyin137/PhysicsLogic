@@ -481,11 +481,6 @@ def stringPrologueWeinbergWittenNoLocalStressTensor : String :=
   "string.prologue.weinberg_witten_no_local_stress_tensor"
 def stringPrologueLargeNYmWeaklyCoupledFluxStrings : String :=
   "string.prologue.large_n_ym_weakly_coupled_flux_strings"
-def stringBosonicBrstPhysicalStatesCohomology : String :=
-  "string.bosonic.brst_physical_states_cohomology"
-def stringBosonicSiegelImpliesLevelMatching : String :=
-  "string.bosonic.siegel_implies_level_matching"
-def stringBosonicMassSpectrumFormula : String := "string.bosonic.mass_spectrum_formula"
 def stringBackgroundWeylBetaVanishing : String := "string.background.weyl_beta_vanishing"
 def stringBackgroundBetaToSpacetimeEom : String := "string.background.beta_to_spacetime_eom"
 def stringBackgroundCOneTachyonMassless : String := "string.background.c1_tachyon_massless"
@@ -936,10 +931,7 @@ end AssumptionId
 raw `PhysicsAssumption` tokens to `StringSourceClaim` evidence. Keeping this as
 data avoids an ever-growing nested disjunction in the classifier. -/
 def importedStringTheorySourceClaimIds : List String :=
-  [ AssumptionId.stringBosonicBrstPhysicalStatesCohomology
-  , AssumptionId.stringBosonicSiegelImpliesLevelMatching
-  , AssumptionId.stringBosonicMassSpectrumFormula
-  , AssumptionId.stringBackgroundWeylBetaVanishing
+  [ AssumptionId.stringBackgroundWeylBetaVanishing
   , AssumptionId.stringBackgroundBetaToSpacetimeEom
   , AssumptionId.stringBackgroundCOneTachyonMassless
   , AssumptionId.stringPrologueWeinbergWittenNoLocalStressTensor
@@ -1663,12 +1655,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "The prologue-level Weinberg-Witten incompatibility between local stress tensor and massless spin-2 states is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringPrologueLargeNYmWeaklyCoupledFluxStrings,
       "Large-N Yang-Mills flux strings are treated as weakly interacting with splitting/joining amplitudes suppressed in 1/N."⟩
-  , ⟨AssumptionId.stringBosonicBrstPhysicalStatesCohomology,
-      "Physical bosonic-string states are identified with BRST cohomology classes in this abstraction layer."⟩
-  , ⟨AssumptionId.stringBosonicSiegelImpliesLevelMatching,
-      "Siegel constraints imply level-matching/zero-weight conditions in this abstraction layer."⟩
-  , ⟨AssumptionId.stringBosonicMassSpectrumFormula,
-      "The bosonic closed-string mass-shell relation m^2 = 4/alpha' * (N - 1) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringBackgroundWeylBetaVanishing,
       "Vanishing of sigma-model beta functions at a Weyl-invariant string background is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringBackgroundBetaToSpacetimeEom,

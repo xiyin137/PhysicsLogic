@@ -1346,8 +1346,23 @@ check_has_matches "Convention lane derives bosonic D-brane tension positivity" '
 check_has_matches "Convention lane derives type-IIB D3 tension simplification" 'theorem\s+typeIID3braneTension_eq_sqrt_pi_over_kappa\b' PhysicsLogic/StringTheory/Conventions.lean
 check_has_matches "Convention lane derives M2/M5 tension relation" 'theorem\s+mTheoryFivebraneTension_eq_membrane_sq_div_two_pi\b' PhysicsLogic/StringTheory/Conventions.lean
 check_no_matches "Convention lane retired assumption ids are absent" 'stringConventions' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md
-check_has_matches "BosonicQuantization packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/BosonicQuantization.lean
-check_no_matches "BosonicQuantization helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/BosonicQuantization.lean
+check_no_matches "BosonicQuantization has no retired source-claim packages" \
+  'StringSourceClaim|AssumptionId|stringBosonic|BosonicBRSTData|BosonicSiegelConstraintData|SiegelImpliesLevelMatching|_via_source_claim|_via_assumption|Assumption-discharge' \
+  PhysicsLogic/StringTheory/BosonicQuantization.lean
+check_has_matches "BosonicQuantization derives BRST exact states are closed" \
+  'theorem\s+brst_exact_is_closed\b' PhysicsLogic/StringTheory/BosonicQuantization.lean
+check_has_matches "BosonicQuantization derives integer mismatch level matching" \
+  'theorem\s+closedBosonicLevelMismatch_zero_iff_levelMatched\b' PhysicsLogic/StringTheory/BosonicQuantization.lean
+check_has_matches "BosonicQuantization derives Siegel-level matching" \
+  'theorem\s+siegelConstraint_implies_levelMatched\b' PhysicsLogic/StringTheory/BosonicQuantization.lean
+check_has_matches "BosonicQuantization derives tachyon mass formula" \
+  'theorem\s+closedBosonic_tachyon_massSq\b' PhysicsLogic/StringTheory/BosonicQuantization.lean
+check_has_matches "BosonicQuantization derives massless level criterion" \
+  'theorem\s+closedBosonicMassSq_zero_iff_massless_level\b' PhysicsLogic/StringTheory/BosonicQuantization.lean
+check_has_matches "BosonicQuantization derives strict positive mass spacing" \
+  'theorem\s+closedBosonicMassSq_raiseLevel_gt\b' PhysicsLogic/StringTheory/BosonicQuantization.lean
+check_no_matches "BosonicQuantization retired assumption ids are absent" \
+  'stringBosonic' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_has_matches "Background packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Backgrounds.lean
 check_no_matches "Background helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/Backgrounds.lean
 check_has_matches "Prologue packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Prologue.lean

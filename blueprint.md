@@ -290,6 +290,19 @@ These recent improvements should not be undone:
   charge `c_total = D - 26`.  NG/Polyakov classical equivalence may return as a
   theorem only after the metric equation-of-motion and gauge-fixing argument are
   represented in Lean.
+- `StringTheory.BosonicQuantization` no longer exports Section-03 source-claim
+  wrappers for BRST physical-state cohomology, Siegel level matching, or the
+  closed bosonic mass formula, and its stale support ids have been removed from
+  the active assumption registry.  It now starts from a square-zero BRST complex
+  and explicit closed-string oscillator levels: Lean builds the closed-state
+  submodule, exact-state image, and quotient setoid for BRST cohomology; proves
+  BRST exact states are closed; proves vanishing integer level mismatch is
+  equivalent to level matching; derives Siegel-level matching; evaluates the
+  tachyon and first massless mass-shell values; proves zero mass at positive
+  `alphaPrime` plus level matching is exactly `N_L=N_R=1`; and proves positive
+  simultaneous oscillator increments strictly raise mass-squared.  Full
+  BRST-current OPEs, DDF equivalence, and old-covariant classification remain
+  future theorem-bearing substrate.
 - `StringTheory.MatrixTheory` no longer stores Section-26 BFSS/DVV and
   matrix-string claims as source-claim package records.  It now begins with the
   finite BFSS bosonic matrix substrate: finite coordinate matrices, matrix

@@ -10,7 +10,12 @@ architectural clarity, not full mathematical rigor.
 - `EffectiveString.lean`: Section-02 effective-string substrate with NG/Polyakov
   action interfaces, folded rotating closed-string `E^2 = 4πTJ` derivation, and
   bosonic Weyl-criticality `D=26` theorem from `c_total = D - 26`.
-- `Quantization.lean`: BRST/Siegel/cohomology and mass-spectrum interfaces for bosonic and type-II superstrings.
+- `Quantization.lean`: aggregator for bosonic and type-II quantization lanes.
+- `BosonicQuantization.lean`: theorem-bearing Section-03 bosonic substrate:
+  square-zero BRST closed/exact submodules, the BRST cohomology quotient setoid,
+  exact-implies-closed, integer level matching from the Siegel-level mismatch,
+  closed bosonic tachyon/massless mass-shell computations, and positive
+  oscillator-level mass spacing.
 - `SuperstringQuantization.lean`: theorem-bearing Section-06 RNS substrate: central-charge accounting for the `D=10` criterion, NS/R massless level arithmetic, picture-number shift, type-II GSO chirality, closed RNS level-zero mass criterion, and square-zero BRST cohomology algebra.
 - `Backgrounds.lean`: sigma-model background fields, Weyl-beta constraints, and spacetime-EOM interface.
 - `SuperstringGeneralBackgrounds.lean`: Section-09 interfaces for general NSNS backgrounds, Calabi-Yau `(2,2)` sigma-model structure, Green-Schwarz `kappa`-symmetric formulations, and type-II superspace torsion/`H` constraints.

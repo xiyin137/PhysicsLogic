@@ -31,6 +31,7 @@ import PhysicsLogic.Papers.cTheorem
 import PhysicsLogic.Papers.WeinbergWitten
 import PhysicsLogic.Papers.WittenConstraints
 import PhysicsLogic.StringTheory.SourceClaims
+import PhysicsLogic.StringTheory.BosonicQuantization
 import PhysicsLogic.StringTheory.HeteroticStringTheory
 import PhysicsLogic.StringTheory.MatrixTheory
 import PhysicsLogic.StringTheory.SuperstringQuantization
@@ -119,9 +120,6 @@ def wittenT3SpectrumEntry : AssumptionEntry :=
 
 def wittenContinuumLimitEntry : AssumptionEntry :=
   ⟨AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent, "test entry"⟩
-
-def stringBosonicBrstEntry : AssumptionEntry :=
-  ⟨AssumptionId.stringBosonicBrstPhysicalStatesCohomology, "test entry"⟩
 
 def stringBackgroundEntry : AssumptionEntry :=
   ⟨AssumptionId.stringBackgroundBetaToSpacetimeEom, "test entry"⟩
@@ -233,10 +231,6 @@ example : wittenT3SpectrumEntry.classification.priority =
 
 example : wittenContinuumLimitEntry.classification.priority =
     ProofPriority.mustProve := by
-  native_decide
-
-example : stringBosonicBrstEntry.classification.kind =
-    AssumptionKind.importedPhysicsTheorem := by
   native_decide
 
 example : stringBackgroundEntry.classification.kind =
@@ -385,16 +379,16 @@ example : SourceClaimAlignment sourceClaimToken sourceClaimToken :=
   ⟨rfl, Iff.rfl⟩
 
 def stringSourceSmokeClaim : SourceClaim :=
-  { id := mkSupportId AssumptionId.stringBosonicBrstPhysicalStatesCohomology
+  { id := mkSupportId AssumptionId.stringBackgroundBetaToSpacetimeEom
     statement := (4 : Nat) = 4
     evidence := rfl
     notes := "Smoke-test string-theory source claim; not semantic content." }
 
 def stringSourceSmokeToken :
-    StringSourceClaim AssumptionId.stringBosonicBrstPhysicalStatesCohomology
+    StringSourceClaim AssumptionId.stringBackgroundBetaToSpacetimeEom
       ((4 : Nat) = 4) :=
   StringSourceClaim.exact
-    AssumptionId.stringBosonicBrstPhysicalStatesCohomology
+    AssumptionId.stringBackgroundBetaToSpacetimeEom
     stringSourceSmokeClaim
     rfl
     rfl
@@ -404,8 +398,35 @@ example : (4 : Nat) = 4 :=
 
 example :
     stringSourceSmokeToken.claim.id =
-      mkSupportId AssumptionId.stringBosonicBrstPhysicalStatesCohomology :=
+      mkSupportId AssumptionId.stringBackgroundBetaToSpacetimeEom :=
   stringSourceSmokeToken.claim_id_eq
+
+example (C : PhysicsLogic.StringTheory.BRSTComplex) (psi : C.State)
+    (h_exact : PhysicsLogic.StringTheory.BRSTExact C psi) :
+    PhysicsLogic.StringTheory.BRSTClosed C psi :=
+  PhysicsLogic.StringTheory.brst_exact_is_closed C psi h_exact
+
+example (level : PhysicsLogic.StringTheory.ClosedBosonicLevel) :
+    PhysicsLogic.StringTheory.closedBosonicLevelMismatch level = 0 ↔
+      PhysicsLogic.StringTheory.closedBosonicLevelMatched level :=
+  PhysicsLogic.StringTheory.closedBosonicLevelMismatch_zero_iff_levelMatched level
+
+example {alphaPrime : ℝ} (h_alpha : 0 < alphaPrime)
+    (level : PhysicsLogic.StringTheory.ClosedBosonicLevel)
+    (h_match : PhysicsLogic.StringTheory.closedBosonicLevelMatched level) :
+    PhysicsLogic.StringTheory.closedBosonicMassSq alphaPrime level = 0 ↔
+      level.leftLevel = 1 ∧ level.rightLevel = 1 :=
+  PhysicsLogic.StringTheory.closedBosonicMassSq_zero_iff_massless_level
+    h_alpha level h_match
+
+example {alphaPrime : ℝ} (h_alpha : 0 < alphaPrime)
+    (level : PhysicsLogic.StringTheory.ClosedBosonicLevel)
+    {k : ℕ} (h_k : 0 < k) :
+    PhysicsLogic.StringTheory.closedBosonicMassSq alphaPrime level <
+      PhysicsLogic.StringTheory.closedBosonicMassSq alphaPrime
+        (PhysicsLogic.StringTheory.closedBosonicRaiseLevel level k) :=
+  PhysicsLogic.StringTheory.closedBosonicMassSq_raiseLevel_gt
+    h_alpha level h_k
 
 example (tension : TensionScale) (ω : ℝ) (hω : ω ≠ 0) :
     PhysicsLogic.StringTheory.ReggeTrajectory tension

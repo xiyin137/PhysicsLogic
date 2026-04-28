@@ -1,6 +1,6 @@
 # Section 03: Quantization of the bosonic string
 
-- Status: initial extraction complete
+- Status: theorem-bearing substrate partial
 - Source page start: 39
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
 - Draft Lean target: `PhysicsLogic/StringTheory/Quantization.lean`, `PhysicsLogic/StringTheory/Backgrounds.lean`
@@ -13,32 +13,44 @@
 - Background deformation is encoded both as generalized sigma-model couplings \((G,B,\Phi)\) and as CFT deformations; Weyl-invariance conditions lead to spacetime effective equations.
 
 ## Candidate Formalization Units
-- `BRSTComplex` + `BRSTClosed`/`BRSTExact` interfaces.
-- `SiegelConstraint` and abstract implication to level matching.
-- `BosonicMassShell` relation for level \(N\).
+- `BRSTComplex`, closed/exact submodules, and the closed-state quotient setoid
+  for BRST cohomology.
+- `SiegelConstraint` as vanishing integer left-minus-right level mismatch.
+- `ClosedBosonicLevel`, `BosonicMassShell`, and mass-level spacing formulas.
 - `BackgroundBetaSystem` interface linking worldsheet Weyl conditions to spacetime effective-field equations.
 
 ## Formalization Progress
 - Implemented in `PhysicsLogic/StringTheory/BosonicQuantization.lean`:
   `BRSTComplex`,
+  `BRSTClosedSubmodule`,
+  `BRSTExactSubmodule`,
+  `BRSTCohomologyRel`,
+  `BRSTCohomologySetoid`,
+  `BRSTCohomologyClass`,
   `BRSTClosed`,
   `BRSTExact`,
+  `brst_exact_is_closed`,
+  `ClosedBosonicLevel`,
   `SiegelConstraint`,
-  `BosonicMassShell`.
+  `closedBosonicLevelMismatch_zero_iff_levelMatched`,
+  `siegelConstraint_implies_levelMatched`,
+  `BosonicMassShell`,
+  `closedBosonic_tachyon_massSq`,
+  `closedBosonic_firstMassless_massSq_eq_zero`,
+  `closedBosonicMassSq_zero_iff_massless_level`,
+  `closedBosonicMassSq_raiseLevel_gt`.
 - Implemented in `PhysicsLogic/StringTheory/Backgrounds.lean`:
   `BackgroundBetaSystem`.
-- Existing assumption wiring already used:
+- Retired active bosonic source-claim ids:
   `stringBosonicBrstPhysicalStatesCohomology`,
   `stringBosonicSiegelImpliesLevelMatching`,
-  `stringBosonicMassSpectrumFormula`,
+  `stringBosonicMassSpectrumFormula`.
+- Existing assumption wiring still used outside the bosonic quantization file:
   `stringBackgroundWeylBetaVanishing`,
   `stringBackgroundBetaToSpacetimeEom`,
   `stringBackgroundCOneTachyonMassless`.
 
 ## Assumption Candidates
-- `string.bosonic.brst_physical_states_cohomology`
-- `string.bosonic.siegel_implies_level_matching`
-- `string.bosonic.mass_spectrum_formula`
 - `string.background.weyl_beta_vanishing`
 - `string.background.beta_to_spacetime_eom`
 - `string.background.c1_tachyon_massless`
