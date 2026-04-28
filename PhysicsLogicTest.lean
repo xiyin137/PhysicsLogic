@@ -123,9 +123,6 @@ def wittenT3SpectrumEntry : AssumptionEntry :=
 def wittenContinuumLimitEntry : AssumptionEntry :=
   ⟨AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent, "test entry"⟩
 
-def stringSuperBackgroundEntry : AssumptionEntry :=
-  ⟨AssumptionId.stringSuperBackgroundNsnsTreeEffectiveAction, "test entry"⟩
-
 def stringHolographyEntry : AssumptionEntry :=
   ⟨AssumptionId.stringHolographyScalarBoundaryCondition, "test entry"⟩
 
@@ -218,10 +215,6 @@ example : wittenT3SpectrumEntry.classification.priority =
 
 example : wittenContinuumLimitEntry.classification.priority =
     ProofPriority.mustProve := by
-  native_decide
-
-example : stringSuperBackgroundEntry.classification.kind =
-    AssumptionKind.importedPhysicsTheorem := by
   native_decide
 
 example : stringHolographyEntry.classification.kind =
@@ -346,16 +339,16 @@ example : SourceClaimAlignment sourceClaimToken sourceClaimToken :=
   ⟨rfl, Iff.rfl⟩
 
 def stringSourceSmokeClaim : SourceClaim :=
-  { id := mkSupportId AssumptionId.stringSuperBackgroundNsnsTreeEffectiveAction
+  { id := mkSupportId AssumptionId.stringHolographyScalarBoundaryCondition
     statement := (4 : Nat) = 4
     evidence := rfl
     notes := "Smoke-test string-theory source claim; not semantic content." }
 
 def stringSourceSmokeToken :
-    StringSourceClaim AssumptionId.stringSuperBackgroundNsnsTreeEffectiveAction
+    StringSourceClaim AssumptionId.stringHolographyScalarBoundaryCondition
       ((4 : Nat) = 4) :=
   StringSourceClaim.exact
-    AssumptionId.stringSuperBackgroundNsnsTreeEffectiveAction
+    AssumptionId.stringHolographyScalarBoundaryCondition
     stringSourceSmokeClaim
     rfl
     rfl
@@ -365,7 +358,7 @@ example : (4 : Nat) = 4 :=
 
 example :
     stringSourceSmokeToken.claim.id =
-      mkSupportId AssumptionId.stringSuperBackgroundNsnsTreeEffectiveAction :=
+      mkSupportId AssumptionId.stringHolographyScalarBoundaryCondition :=
   stringSourceSmokeToken.claim_id_eq
 
 example (Target : Type*) :

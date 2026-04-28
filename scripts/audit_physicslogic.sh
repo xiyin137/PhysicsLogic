@@ -1400,8 +1400,23 @@ check_has_matches "Closed SFT evaluates zero massless dictionary" \
 check_no_matches "Closed SFT retired support ids are absent" \
   'stringSft(Closed|OffShell|Brst|Plumbing|Siegel|OnePi|Classical|StringBracket|LInfinity|Massless|Background)' \
   PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
-check_has_matches "Superstring background packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
-check_no_matches "Superstring background helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
+check_no_matches "Superstring background has no retired source-claim packages" \
+  'StringSourceClaim|AssumptionId|stringSuperBackground|_via_source_claim|_via_assumption|Assumption-discharge|Package' \
+  PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
+check_has_matches "Superstring background derives NSNS descendant marginality" \
+  'theorem\s+nsnsIntegratedDescendantWeight_massless\b' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
+check_has_matches "Superstring background derives NSNS component normalization" \
+  'theorem\s+nsnsComponentBosonicKineticCoefficient_eq_superspace\b' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
+check_has_matches "Superstring background derives Calabi-Yau central charge" \
+  'theorem\s+calabiYauNlsmCentralCharge_eq_three_mul\b' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
+check_has_matches "Superstring background derives flat-B period additivity" \
+  'theorem\s+flatBInstantonPhaseExponent_add\b' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
+check_has_matches "Superstring background derives GS BPS denominator recovery" \
+  'theorem\s+stretchedSuperstringBpsEnergy_mul_denominator\b' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
+check_has_matches "Superstring background derives GS superspace sign cancellation" \
+  'theorem\s+gsHVectorSpinorCoefficient_left_right_cancel\b' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
+check_no_matches "Superstring background retired support ids are absent" \
+  'stringSuperBackground' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_no_matches "Superstring perturbation has no retired source-claim packages" \
   'StringSourceClaim|AssumptionId|stringSuperPerturbative|_via_source_claim|_via_assumption|Assumption-discharge|Package' \
   PhysicsLogic/StringTheory/SuperstringPerturbation.lean

@@ -23,7 +23,11 @@ architectural clarity, not full mathematical rigor.
 - `Backgrounds.lean`: theorem-bearing Section-03 background substrate:
   componentwise beta/EOM identification, flat finite-coordinate zero-beta
   consistency, and `c=1` lightlike mass-shell derivations.
-- `SuperstringGeneralBackgrounds.lean`: Section-09 interfaces for general NSNS backgrounds, Calabi-Yau `(2,2)` sigma-model structure, Green-Schwarz `kappa`-symmetric formulations, and type-II superspace torsion/`H` constraints.
+- `SuperstringGeneralBackgrounds.lean`: theorem-bearing Section-09 substrate for
+  NS/R picture bookkeeping, NSNS deformation weights and action coefficients,
+  Calabi-Yau free-field central charge and supersymmetry counts, flat-`B`
+  instanton phases, Green-Schwarz BPS/light-cone counts, and superspace
+  torsion/`H` signs.
 - `PerturbativeScattering.lean`: theorem-bearing Section-04 substrate for
   moduli-dimension plumbing counts, ghost-number selection, Beltrami/contour
   mismatch, BRST boundary cancellation, plumbing-cylinder length, tree-channel

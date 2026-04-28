@@ -1,6 +1,6 @@
 # Section 09: Superstrings in general backgrounds
 
-- Status: extraction complete; physics-interface hardening in progress
+- Status: source-claim package layer retired; theorem-bearing substrate in progress
 - Source page start: 184
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
 - Draft Lean target: `PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean`
@@ -34,39 +34,45 @@
   on-shell type-II supergravity superspaces.
 
 ## Candidate Formalization Units
-- `NsrSectorGsoPackage`
-- `NsnsScftDeformationPackage`
-- `SupersymmetricNsnsNlsmPackage`
-- `NsnsTreeEffectiveActionPackage`
-- `CalabiYauNlsmPackage`
-- `CalabiYauRicciFlatPackage`
-- `CalabiYauInstantonBFieldPackage`
-- `GreenSchwarzFlatActionPackage`
-- `GreenSchwarzLightConeGaugePackage`
-- `GreenSchwarzSuperspaceConstraintPackage`
+- `NsrBoundaryCondition`, `ClosedNsrSector`, and
+  `closedNsrCanonicalPicture`.
+- `SuperprimaryWeight` and `nsnsIntegratedDescendantWeight`.
+- `nsnsSuperspaceActionCoefficient`,
+  `nsnsComponentBosonicKineticCoefficient`, and `nsnsTreeIntegrand`.
+- `calabiYauNlsmFreeFieldContent`, `nlsmFreeFieldC`,
+  `calabiYauSpectralFlowWeight`, and `calabiYauCompactificationSuperchargeCount`.
+- `flatBInstantonPhaseExponent`.
+- `stretchedSuperstringBpsEnergy`, `greenSchwarzTransverseBosonCount`, and
+  `kappaGaugePhysicalFermionCount`.
+- `GreenSchwarzSpinorBlock`, `gsTorsionVectorCoefficient`, and
+  `gsHVectorSpinorCoefficient`.
 
 ## Formalization Progress
-- Implemented in `PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean`
-  with all listed package units assumption-wired.
-- Physics-interface hardening pass:
-  replaced checklist booleans in `*Data` structures with claim-typed fields
-  (`SuperBackgroundClaim := Prop`) and removed `= true` placeholders from
-  package predicates.
-- For Calabi-Yau flat-`B` instanton-phase semantics, replaced boolean-negative
-  encoding with explicit claim field:
-  `doesNotAffectPerturbativeAlphaPrimeExpansion`.
+- The previous `*Package` / `StringSourceClaim` layer has been removed from
+  `PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean`.
+- The replacement proves finite facts corresponding to the explicit Section-09
+  formulas: closed NSR sector picture sums, marginality of
+  the integrated NSNS descendant, equality of superspace and component
+  normalizations, the pure-`H` term in the tree integrand, Calabi-Yau central
+  charge `3n`, threefold spectral-flow weight `3/2`, threefold supercharge
+  count `8`, flat-`B` period additivity, BPS denominator recovery, GS light-cone
+  field counts, and the opposite signs of the dimension-zero `H` constraints.
+- `references/stringbook/string notes.tex` lines 5065-5480 were consulted for
+  this rewrite.  Full SCFT deformation theory, Ricci-flat/Yau existence,
+  kappa-symmetry variation in curved superspace, and explicit non-flat
+  supergravity backgrounds remain theorem frontiers.
 
-## Assumption Candidates
-- Candidate new `AssumptionId`: `stringSuperBackgroundNsrHilbertGsoDecomposition`.
-- Candidate new `AssumptionId`: `stringSuperBackgroundNsnsScftDeformation`.
-- Candidate new `AssumptionId`: `stringSuperBackgroundNsnsNlsmSuperspaceAction`.
-- Candidate new `AssumptionId`: `stringSuperBackgroundNsnsTreeEffectiveAction`.
-- Candidate new `AssumptionId`: `stringSuperBackgroundCalabiYau22Structure`.
-- Candidate new `AssumptionId`: `stringSuperBackgroundCalabiYauRicciFlatTopForm`.
-- Candidate new `AssumptionId`: `stringSuperBackgroundCalabiYauInstantonBFieldPhase`.
-- Candidate new `AssumptionId`: `stringSuperBackgroundGreenSchwarzKappaSymmetry`.
-- Candidate new `AssumptionId`: `stringSuperBackgroundLightConeGaugeSpectrum`.
-- Candidate new `AssumptionId`: `stringSuperBackgroundSuperspaceTorsionHConstraints`.
+## Retired Assumption Candidates
+- Retired `AssumptionId`: `stringSuperBackgroundNsrHilbertGsoDecomposition`.
+- Retired `AssumptionId`: `stringSuperBackgroundNsnsScftDeformation`.
+- Retired `AssumptionId`: `stringSuperBackgroundNsnsNlsmSuperspaceAction`.
+- Retired `AssumptionId`: `stringSuperBackgroundNsnsTreeEffectiveAction`.
+- Retired `AssumptionId`: `stringSuperBackgroundCalabiYau22Structure`.
+- Retired `AssumptionId`: `stringSuperBackgroundCalabiYauRicciFlatTopForm`.
+- Retired `AssumptionId`: `stringSuperBackgroundCalabiYauInstantonBFieldPhase`.
+- Retired `AssumptionId`: `stringSuperBackgroundGreenSchwarzKappaSymmetry`.
+- Retired `AssumptionId`: `stringSuperBackgroundLightConeGaugeSpectrum`.
+- Retired `AssumptionId`: `stringSuperBackgroundSuperspaceTorsionHConstraints`.
 
 ## Subsections
 - [x] 9.1 General (NS,NS) backgrounds (p.184)

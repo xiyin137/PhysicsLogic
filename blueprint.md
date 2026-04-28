@@ -371,6 +371,23 @@ These recent improvements should not be undone:
   fixing, BRST-current OPEs, picture-changing cohomology, massless
   vertex-operator classification, and spacetime-SUSY current algebra may return
   only with theorem-bearing substrate or explicit future support boundaries.
+- `StringTheory.SuperstringGeneralBackgrounds` no longer exports Section-09
+  source-claim package records for NSR/GSO sector decomposition, NSNS
+  deformations, supersymmetric NLSMs, NSNS tree action, Calabi-Yau `(2,2)`
+  structure, flat-`B` instanton phases, Green-Schwarz kappa symmetry,
+  light-cone spectrum, or type-II superspace constraints.  Its stale
+  `stringSuperBackground*` support ids have been removed from the active
+  assumption registry.  The lane now derives finite substrate facts: closed NSR
+  picture sums, marginality of the integrated
+  NSNS descendant, component/superspace normalization equality, the pure-`H`
+  term in the tree integrand, Calabi-Yau central charge `3n` from explicit
+  free-field content, threefold spectral-flow weight `3/2`, threefold
+  supercharge count `8`, flat-`B` period additivity, BPS denominator recovery,
+  GS light-cone field counts, and dimension-zero `H` sign cancellation.  Full
+  SCFT deformation theory,
+  Ricci-flat/Yau existence, kappa-symmetry variation in curved superspace, and
+  explicit non-flat supergravity backgrounds remain future theorem-bearing
+  frontiers.
 - `StringTheory.SuperstringPerturbation` no longer exports Section-7
   source-claim package records for supermoduli gauge fixing, SRS transitions,
   odd-moduli counting, Berezinian integration, plumbing/factorization,

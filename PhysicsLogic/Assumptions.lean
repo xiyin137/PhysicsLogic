@@ -477,26 +477,6 @@ def aqftBoseFermiAlternative : String := "qft.aqft.bose_fermi_alternative"
 def aqftAnyonsIn3d : String := "qft.aqft.anyons_in_3d"
 def aqftDoplicherRobertsReconstruction : String := "qft.aqft.doplicher_roberts_reconstruction"
 def aqftSpinStatistics : String := "qft.aqft.spin_statistics"
-def stringSuperBackgroundNsrHilbertGsoDecomposition : String :=
-  "string.super_background.nsr_hilbert_gso_decomposition"
-def stringSuperBackgroundNsnsScftDeformation : String :=
-  "string.super_background.nsns_scft_deformation"
-def stringSuperBackgroundNsnsNlsmSuperspaceAction : String :=
-  "string.super_background.nsns_nlsm_superspace_action"
-def stringSuperBackgroundNsnsTreeEffectiveAction : String :=
-  "string.super_background.nsns_tree_effective_action"
-def stringSuperBackgroundCalabiYau22Structure : String :=
-  "string.super_background.calabi_yau_22_structure"
-def stringSuperBackgroundCalabiYauRicciFlatTopForm : String :=
-  "string.super_background.calabi_yau_ricci_flat_top_form"
-def stringSuperBackgroundCalabiYauInstantonBFieldPhase : String :=
-  "string.super_background.calabi_yau_instanton_bfield_phase"
-def stringSuperBackgroundGreenSchwarzKappaSymmetry : String :=
-  "string.super_background.green_schwarz_kappa_symmetry"
-def stringSuperBackgroundLightConeGaugeSpectrum : String :=
-  "string.super_background.light_cone_gauge_spectrum"
-def stringSuperBackgroundSuperspaceTorsionHConstraints : String :=
-  "string.super_background.superspace_torsion_h_constraints"
 def stringHolographyScalarBoundaryCondition : String :=
   "string.holography.scalar_boundary_condition"
 def stringHolographyScalarTwoPointFunction : String :=
@@ -844,17 +824,7 @@ end AssumptionId
 raw `PhysicsAssumption` tokens to `StringSourceClaim` evidence. Keeping this as
 data avoids an ever-growing nested disjunction in the classifier. -/
 def importedStringTheorySourceClaimIds : List String :=
-  [ AssumptionId.stringSuperBackgroundNsrHilbertGsoDecomposition
-  , AssumptionId.stringSuperBackgroundNsnsScftDeformation
-  , AssumptionId.stringSuperBackgroundNsnsNlsmSuperspaceAction
-  , AssumptionId.stringSuperBackgroundNsnsTreeEffectiveAction
-  , AssumptionId.stringSuperBackgroundCalabiYau22Structure
-  , AssumptionId.stringSuperBackgroundCalabiYauRicciFlatTopForm
-  , AssumptionId.stringSuperBackgroundCalabiYauInstantonBFieldPhase
-  , AssumptionId.stringSuperBackgroundGreenSchwarzKappaSymmetry
-  , AssumptionId.stringSuperBackgroundLightConeGaugeSpectrum
-  , AssumptionId.stringSuperBackgroundSuperspaceTorsionHConstraints
-  , AssumptionId.stringHolographyScalarBoundaryCondition
+  [ AssumptionId.stringHolographyScalarBoundaryCondition
   , AssumptionId.stringHolographyScalarTwoPointFunction
   , AssumptionId.stringHolographyGaugeCurrentDictionary
   , AssumptionId.stringHolographyGravityStressTensorDictionary
@@ -1535,26 +1505,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "Existence of Doplicher-Roberts reconstruction data is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.aqftSpinStatistics,
       "Spin-statistics implication statements are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperBackgroundNsrHilbertGsoDecomposition,
-      "The general-background NSR Hilbert-space decomposition with NS/R picture assignments and modular-invariant chiral GSO projection is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperBackgroundNsnsScftDeformation,
-      "The NSNS superconformal deformation package by integrated `(1,1)` superprimary descendants (first-order invariance plus higher-order counterterm requirement) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperBackgroundNsnsNlsmSuperspaceAction,
-      "The supersymmetric NSNS NLSM package with `(G,B,Phi)` backgrounds, `H=dB`, worldsheet `(1,1)` supersymmetry, and classical Weyl invariance is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperBackgroundNsnsTreeEffectiveAction,
-      "The tree-level NSNS spacetime effective-action structure `e^(-2Phi)(R - H^2/12 + 4(dPhi)^2)` with expected low-order `alpha'` correction pattern is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperBackgroundCalabiYau22Structure,
-      "The Calabi-Yau sigma-model package (Kahler target, `(2,2)` superconformal symmetry, and `U(1)xU(1)` R-current structure) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperBackgroundCalabiYauRicciFlatTopForm,
-      "The Calabi-Yau Ricci-flat package (`R_{I\\bar J}=0`, holomorphic top form, `c1=0`, Yau existence/uniqueness in a Kahler class, and `SU(n)`-holonomy spinor consequences) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperBackgroundCalabiYauInstantonBFieldPhase,
-      "The flat-`B` Calabi-Yau package (`H=0` gives topological worldsheet coupling with non-perturbative instanton-phase shifts and no perturbative `alpha'` dynamics change) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperBackgroundGreenSchwarzKappaSymmetry,
-      "The Green-Schwarz flat-background package (`S=S1+S2`, spacetime supersymmetry, and kappa symmetry projecting out half of worldsheet fermions) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperBackgroundLightConeGaugeSpectrum,
-      "The Green-Schwarz light-cone/kappa-gauge package (`Gamma^+ theta=0` with free transverse-field spectrum of 8 bosons and 8+8 fermions) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperBackgroundSuperspaceTorsionHConstraints,
-      "The Green-Schwarz superspace package (super-vielbein metric relation, torsion and `H` constraint sets, and resulting kappa invariance for on-shell type-II supergravity backgrounds) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringHolographyScalarBoundaryCondition,
       "The standard holographic scalar boundary condition `lim_{z->0} z^(Delta-d) phi = phi_0` is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringHolographyScalarTwoPointFunction,
