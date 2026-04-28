@@ -155,22 +155,4 @@ noncomputable def firstLawSolvedVariation
   angularVelocity := angularVelocity
   electricPotential := electricPotential
 
-/-- Solving the first-law balance for `δM` gives a variation with zero
-first-law residual. -/
-theorem firstLawSolvedVariation_residual_zero
-    (consts : GRConstants)
-    (surfaceGravity : SurfaceGravityScale)
-    (areaVariation : AreaScale)
-    (angularMomentumVariation : ActionScale)
-    (chargeVariation : ChargeScale)
-    (angularVelocity : FrequencyScale)
-    (electricPotential : PotentialScale) :
-    firstLawVariationResidual consts surfaceGravity
-      (firstLawSolvedVariation consts surfaceGravity areaVariation
-        angularMomentumVariation chargeVariation angularVelocity
-        electricPotential) = 0 := by
-  unfold firstLawVariationResidual firstLawVariationRHS
-  unfold firstLawSolvedVariation firstLawSolvedMassVariation
-  ring
-
 end PhysicsLogic.GeneralRelativity

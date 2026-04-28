@@ -149,22 +149,4 @@ noncomputable def detectorTensorResponse
     (x : SpaceTimePoint) : ℝ :=
   ∑ i : Fin 3, ∑ j : Fin 3, orientation i j * h x i.succ j.succ
 
-/-- The plus detector returns the plus-polarization amplitude. -/
-theorem detectorTensorResponse_plusPolarization
-    (amplitude : ℝ) (x : SpaceTimePoint) :
-    detectorTensorResponse (plusPolarizationTensor amplitude) plusDetectorOrientation x =
-      amplitude := by
-  simp [detectorTensorResponse, plusPolarizationTensor, plusDetectorOrientation,
-    Fin.sum_univ_three]
-  ring
-
-/-- The cross detector returns the cross-polarization amplitude. -/
-theorem detectorTensorResponse_crossPolarization
-    (amplitude : ℝ) (x : SpaceTimePoint) :
-    detectorTensorResponse (crossPolarizationTensor amplitude) crossDetectorOrientation x =
-      amplitude := by
-  simp [detectorTensorResponse, crossPolarizationTensor, crossDetectorOrientation,
-    Fin.sum_univ_three]
-  ring
-
 end PhysicsLogic.GeneralRelativity

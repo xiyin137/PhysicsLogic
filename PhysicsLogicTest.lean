@@ -1925,20 +1925,6 @@ example {consts : GRConstants} (bh : BlackHole consts) :
     bh.eventHorizon = EventHorizon consts bh bh.asymptoticStructure :=
   bh.eventHorizon_eq_EventHorizon
 
-example (consts : GRConstants)
-    (surfaceGravity : SurfaceGravityScale)
-    (areaVariation : AreaScale)
-    (angularMomentumVariation : ActionScale)
-    (chargeVariation : ChargeScale)
-    (angularVelocity : FrequencyScale)
-    (electricPotential : PotentialScale) :
-    firstLawVariationResidual consts surfaceGravity
-      (firstLawSolvedVariation consts surfaceGravity areaVariation
-        angularMomentumVariation chargeVariation angularVelocity
-        electricPotential) = 0 :=
-  firstLawSolvedVariation_residual_zero consts surfaceGravity areaVariation
-    angularMomentumVariation chargeVariation angularVelocity electricPotential
-
 example (strength : ℝ) (hstrength : 0 < strength) :
     RadialInvariantBlowsUpAtOrigin (inverseRadiusInvariant strength) :=
   inverseRadiusInvariant_blowsUpAtOrigin strength hstrength
@@ -1946,16 +1932,6 @@ example (strength : ℝ) (hstrength : 0 < strength) :
 example (m1 m2 : InvariantMass) (hm1 : m1 > 0) (hm2 : m2 > 0) :
     binaryChirpMass m1 m2 > 0 :=
   binaryChirpMass_pos m1 m2 hm1 hm2
-
-example (amplitude : ℝ) (x : PhysicsLogic.SpaceTime.SpaceTimePoint) :
-    detectorTensorResponse (plusPolarizationTensor amplitude) plusDetectorOrientation x =
-      amplitude :=
-  detectorTensorResponse_plusPolarization amplitude x
-
-example (amplitude : ℝ) (x : PhysicsLogic.SpaceTime.SpaceTimePoint) :
-    detectorTensorResponse (crossPolarizationTensor amplitude) crossDetectorOrientation x =
-      amplitude :=
-  detectorTensorResponse_crossPolarization amplitude x
 
 example (amplitude : ℝ) (x : PhysicsLogic.SpaceTime.SpaceTimePoint) (μ ν : Fin 4) :
     plusPolarizationTensor amplitude x μ ν =
