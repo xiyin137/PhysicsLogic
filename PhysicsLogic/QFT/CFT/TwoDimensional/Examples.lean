@@ -88,9 +88,6 @@ def free_boson_higher_genus_correlator_formula_via_assumption
     FreeBosonHigherGenusCorrelatorFormula data := by
   exact h_phys.proof
 
-/-- Free boson central charge is always c = 1 -/
-def free_boson_central_charge : CentralCharge := 1
-
 /-- Numeric normalization data for the Wick double-contraction in the
 free-boson `T(z)T(w)` OPE. -/
 structure FreeBosonStressTensorWickData where
@@ -137,7 +134,7 @@ noncomputable def centralChargeFromTTOPEFourthPole
 
 theorem free_boson_central_charge_from_tt_ope_coefficient :
     centralChargeFromTTOPEFourthPole freeBosonStressTensorDoubleContractionCoeff =
-      free_boson_central_charge := by
+      1 := by
   calc
     centralChargeFromTTOPEFourthPole freeBosonStressTensorDoubleContractionCoeff =
         (2 : ℝ) * ((2 : ℝ) * (1 / 2 : ℝ) ^ (2 : Nat)) := by
@@ -146,7 +143,6 @@ theorem free_boson_central_charge_from_tt_ope_coefficient :
         freeBosonStressTensorDoubleContractionCoeff,
         stressTensorDoubleContractionCoeff, canonicalFreeBosonStressTensorWickData]
     _ = 1 := by norm_num
-    _ = free_boson_central_charge := by norm_num [free_boson_central_charge]
 
 /-- Vertex operator conformal weight: h = α²/2 -/
 noncomputable def vertex_operator_weight (α : ScalingDimension) : ScalingDimension := α^2 / 2
@@ -157,9 +153,6 @@ noncomputable def momentum_winding_weight
   let h := ((n : ℝ)/R + m*R)^2 / 2
   let h_bar := ((n : ℝ)/R - m*R)^2 / 2
   (h, h_bar)
-
-/-- Self-dual radius where `R = 1/R` in the chosen units. -/
-def self_dual_radius : ScalingDimension := 1
 
 /-- Free boson CFT: the simplest 2D CFT
     Action: S = (1/4π) ∫ ∂φ ∂̄φ
@@ -304,9 +297,6 @@ noncomputable def minimal_model_c (m : ℕ) : CentralCharge :=
 noncomputable def minimal_model_weight_formula (m r s : ℕ) : ScalingDimension :=
   (((m + 1 : ℝ) * r - m * s)^2 - 1) / (4 * m * (m + 1))
 
-/-- Ising model is minimal model with `m=3`. -/
-noncomputable def ising_as_minimal_model_m : ℕ := 3
-
 /- ============= ISING MODEL ============= -/
 
 /-- Ising CFT: critical point of 2D Ising model
@@ -344,21 +334,21 @@ def isingKacLabel : IsingPrimary → KacTableLabel
 /-- Ising central charge derived from the unitary minimal-model formula at
 `m = 3`. -/
 noncomputable def ising_central_charge : CentralCharge :=
-  minimal_model_c ising_as_minimal_model_m
+  minimal_model_c 3
 
 /-- Identity operator weight -/
 noncomputable def ising_identity_weight : ScalingDimension :=
-  minimal_model_weight_formula ising_as_minimal_model_m
+  minimal_model_weight_formula 3
     (isingKacLabel .identity).r (isingKacLabel .identity).s
 
 /-- Energy operator weight from the Kac-table formula. -/
 noncomputable def ising_energy_weight : ScalingDimension :=
-  minimal_model_weight_formula ising_as_minimal_model_m
+  minimal_model_weight_formula 3
     (isingKacLabel .energy).r (isingKacLabel .energy).s
 
 /-- Spin operator weight from the Kac-table formula. -/
 noncomputable def ising_spin_weight : ScalingDimension :=
-  minimal_model_weight_formula ising_as_minimal_model_m
+  minimal_model_weight_formula 3
     (isingKacLabel .spin).r (isingKacLabel .spin).s
 
 theorem ising_central_charge_from_minimal_model :
@@ -366,7 +356,7 @@ theorem ising_central_charge_from_minimal_model :
   calc
     ising_central_charge =
         1 - 6 / ((3 : ℝ) * ((3 : ℝ) + 1)) := by
-      norm_num [ising_central_charge, minimal_model_c, ising_as_minimal_model_m]
+      norm_num [ising_central_charge, minimal_model_c]
     _ = 1 / 2 := by norm_num
 
 theorem ising_energy_weight_from_kac_table :
@@ -376,7 +366,7 @@ theorem ising_energy_weight_from_kac_table :
         ((((3 : ℝ) + 1) * (2 : ℝ) - (3 : ℝ) * (1 : ℝ)) ^ (2 : Nat) - 1) /
           (4 * (3 : ℝ) * ((3 : ℝ) + 1)) := by
       norm_num [ising_energy_weight, minimal_model_weight_formula,
-        ising_as_minimal_model_m, isingKacLabel]
+        isingKacLabel]
       change (((5 : ℝ) ^ (2 : Nat) - 1) / 48 = 1 / 2)
       norm_num
     _ = 1 / 2 := by
@@ -389,7 +379,7 @@ theorem ising_spin_weight_from_kac_table :
         ((((3 : ℝ) + 1) * (1 : ℝ) - (3 : ℝ) * (2 : ℝ)) ^ (2 : Nat) - 1) /
           (4 * (3 : ℝ) * ((3 : ℝ) + 1)) := by
       norm_num [ising_spin_weight, minimal_model_weight_formula,
-        ising_as_minimal_model_m, isingKacLabel]
+        isingKacLabel]
       change (3 / 48 : ℝ) = 1 / 16
       norm_num
     _ = 1 / 16 := by
@@ -461,12 +451,6 @@ structure MinimalModel (H : Type _) where
   /-- Weights match Kac table formula -/
   primary_weight : ∀ (r s : ℕ) (hr : 1 ≤ r ∧ r < m) (hs : 1 ≤ s ∧ s ≤ r),
     (primary r s hr hs).h = minimal_model_weight_formula m r s
-
-/-- Tricritical Ising: m=4, c=7/10 -/
-noncomputable def tricritical_ising_m : ℕ := 4
-
-/-- 3-state Potts: m=5, c=4/5 -/
-noncomputable def three_state_potts_m : ℕ := 5
 
 /- ============= LIOUVILLE THEORY ============= -/
 
