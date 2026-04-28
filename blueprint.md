@@ -216,7 +216,9 @@ These recent improvements should not be undone:
   `Examples.MaxwellU1` computes a constant electric field from `A_0=-Ex`
   and a constant magnetic field from `A_y=Bx`, derives contractions
   `F_{μν}F^{μν}=-2E^2` and `F_{μν}F^{μν}=2B^2`, and derives the
-  Lagrangian densities `E^2/2` and `-B^2/2`.
+  Lagrangian densities `E^2/2` and `-B^2/2`.  It also computes the combined
+  constant field with `A_0=-Ex` and `A_y=Bx`, deriving
+  `F_{μν}F^{μν}=2(B^2-E^2)` and Lagrangian density `(E^2-B^2)/2`.
   The same affine substrate now exposes gauge-invariant quantities for
   field-strength components, `F_{μν}F^{μν}`, and the Maxwell Lagrangian density,
   with `Examples.MaxwellU1` evaluating those observables on the concrete field.

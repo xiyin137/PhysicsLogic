@@ -829,6 +829,18 @@ check_has_matches "Maxwell U1 example computes magnetic Maxwell Lagrangian densi
 check_has_matches "Maxwell U1 magnetic observable is gauge invariant" \
   'theorem\s+constantMagneticZ_lagrangianQuantity_gaugeInvariant\b' \
   PhysicsLogic/Examples/MaxwellU1.lean
+check_has_matches "Maxwell U1 example computes combined electric and magnetic components" \
+  'theorem\s+constantElectricXMagneticZ_fieldStrength_components\b' \
+  PhysicsLogic/Examples/MaxwellU1.lean
+check_has_matches "Maxwell U1 example computes combined electromagnetic contraction" \
+  'theorem\s+constantElectricXMagneticZ_fieldStrengthContraction\b' \
+  PhysicsLogic/Examples/MaxwellU1.lean
+check_has_matches "Maxwell U1 example computes combined electromagnetic Lagrangian density" \
+  'theorem\s+constantElectricXMagneticZ_maxwellLagrangianDensity\b' \
+  PhysicsLogic/Examples/MaxwellU1.lean
+check_has_matches "Maxwell U1 combined observable is gauge invariant" \
+  'theorem\s+constantElectricXMagneticZ_lagrangianQuantity_gaugeInvariant\b' \
+  PhysicsLogic/Examples/MaxwellU1.lean
 check_has_matches "ClassicalFieldTheory defines affine gauge-invariant quantities" \
   'structure\s+AffineGaugeInvariantQuantity\b' \
   PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean
