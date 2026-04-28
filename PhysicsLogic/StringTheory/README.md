@@ -26,7 +26,7 @@ architectural clarity, not full mathematical rigor.
 - `Dualities.lean`: Section-18 interfaces for non-perturbative dualities across heterotic/type-I, NS5 sectors, type-IIB S-duality and `(p,q)` states, black-brane dictionaries, D7/F-theory, M-theory and heterotic-M-theory maps, and massive-IIA/D8 structures.
 - `GeometricSingularities.lean`: Section-19 interfaces for NS5/Taub-NUT orbifold duality, orbifold conformal manifolds and fractional branes, DSLST coset/Liouville structures, conifold transitions and worldsheet instantons, and M-theory orbifold/`G_2` singularity moduli packages.
 - `SingularityCFTBridge.lean`: cross-lane interfaces tying Section-19 orbifold/DSLST/conifold inputs to established 2D-CFT packages (orbifold modularity, gauged-WZW/coset flow, cigar-Liouville mirror, NLSM Weyl-anomaly conditions).
-- `Conventions.lean`: Appendix-A convention interfaces for string/gravity couplings, D-brane tensions, and M-theory scale dictionaries.
+- `Conventions.lean`: theorem-bearing Appendix-A convention formulas for string/gravity couplings, D-brane tensions, genus coupling shifts, and the M2/M5 tension dictionary.
 - `Anomalies.lean`: type-IIB and type-I/heterotic anomaly-polynomial and Green-Schwarz-cancellation interfaces.
 - `Holography.lean`: AdS/CFT scalar, current, stress-tensor, Witten-diagram, and Mellin-amplitude interfaces.
 - `AdSCFT.lean`: Section-20 AdS/CFT interfaces for decoupling limits, parameter map, Coulomb branch, operator/state map, spectra, giant gravitons, and thermodynamics.

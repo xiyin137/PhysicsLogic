@@ -302,6 +302,13 @@ These recent improvements should not be undone:
   fixing, BRST-current OPEs, picture-changing cohomology, massless
   vertex-operator classification, and spacetime-SUSY current algebra may return
   only with theorem-bearing substrate or explicit future support boundaries.
+- `StringTheory.Conventions` no longer stores Appendix-A convention tables as
+  source-claim packages.  It keeps explicit coupling and tension formulas and
+  derives the bosonic handle exponent shift, the heterotic Yang-Mills coupling
+  rewrite through `kappa`, positivity of the bosonic open-to-closed coupling and
+  D-brane tension under physical hypotheses, the type-IIB D3 tension
+  simplification, and the M2/M5 tension relation.  Full dimensionful unit
+  typing and cross-lane quantity semantics remain future work.
 - `QFT.Euclidean.MatrixQuantumMechanics` no longer exports Appendix-Q MQM
   assumption-discharge packages.  It keeps coefficient/formula-level MQM
   substrate and theorem-bearing checks: diagonal canonical commutator

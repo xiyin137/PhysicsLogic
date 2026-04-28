@@ -711,12 +711,6 @@ def stringKlebanovCascadeSeibergDualStep : String :=
   "string.conifold.klebanov_cascade_seiberg_dual_step"
 def stringKlebanovStrasslerConfinement : String :=
   "string.conifold.klebanov_strassler_confinement"
-def stringConventionsBosonicNormalizationPackage : String := "string.conventions.bosonic_normalization_package"
-def stringConventionsGravitationalCouplingRelations : String := "string.conventions.gravitational_coupling_relations"
-def stringConventionsBosonicDpTensionRelations : String := "string.conventions.bosonic_dp_tension_relations"
-def stringConventionsTypeIIDpTensionRelation : String := "string.conventions.type_ii_dp_tension_relation"
-def stringConventionsTypeIIDimensionlessCouplings : String := "string.conventions.type_ii_dimensionless_couplings"
-def stringConventionsMTheoryScaleTensionRelations : String := "string.conventions.m_theory_scale_tension_relations"
 def stringPerturbativeGaugeFixedModuliAmplitude : String := "string.perturbative.gauge_fixed_moduli_amplitude"
 def stringPerturbativeBeltramiBInsertion : String := "string.perturbative.beltrami_b_insertion"
 def stringPerturbativeGhostNumberAnomaly : String := "string.perturbative.ghost_number_anomaly"
@@ -1261,18 +1255,6 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
         some `PhysicsLogic.StringTheory.StringSourceClaim
       rationale :=
         "These audited StringTheory package inputs are imported source/literature claims. The touched definitions no longer discharge raw PhysicsAssumption tokens; they require SourceClaim-aligned StringSourceClaim evidence carrying the matching support id and proposition." }
-  else if entry.id = AssumptionId.stringConventionsBosonicNormalizationPackage ∨
-          entry.id = AssumptionId.stringConventionsGravitationalCouplingRelations ∨
-          entry.id = AssumptionId.stringConventionsBosonicDpTensionRelations ∨
-          entry.id = AssumptionId.stringConventionsTypeIIDpTensionRelation ∨
-          entry.id = AssumptionId.stringConventionsTypeIIDimensionlessCouplings ∨
-          entry.id = AssumptionId.stringConventionsMTheoryScaleTensionRelations then
-    { kind := AssumptionKind.conventionPackage
-      priority := ProofPriority.medium
-      replacementTarget :=
-        some `PhysicsLogic.StringTheory.StringSourceClaim
-      rationale :=
-        "These audited StringTheory convention packages are not derivations. They must be introduced through source-aligned convention claims rather than untracked raw assumptions." }
   else if entry.id = AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN then
     { kind := AssumptionKind.importedPhysicsTheorem
       priority := ProofPriority.high
@@ -1970,18 +1952,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "The cascade rank-step map `(N+M,N) -> (N,N-M)` of Seiberg-dual flow is assumed at the interface level in this abstraction layer."⟩
   , ⟨AssumptionId.stringKlebanovStrasslerConfinement,
       "Klebanov-Strassler confining-string tension and glueball-scale relations at the warped-conifold tip are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringConventionsBosonicNormalizationPackage,
-      "Appendix-A bosonic normalization conventions (`N_{h,n}=g_s^(n+2h-2)` and `K_{S^2}=8 pi/kappa^2`) are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringConventionsGravitationalCouplingRelations,
-      "Cross-theory coupling conventions `kappa=2 pi g_s` (bosonic), `kappa=(pi/2) g_s` (type II), `kappa=pi g_s` (heterotic), and heterotic `g_YM` relations are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringConventionsBosonicDpTensionRelations,
-      "Appendix-A bosonic open/closed coupling and Dp-brane tension relations (`g_s=g_o^2`, `T_p=1/(2 pi^2 alpha' g_o^2)`, and `T_p` in terms of `kappa`) are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringConventionsTypeIIDpTensionRelation,
-      "Appendix-A type-II Dp-brane tension relation `T_p=(sqrt(pi)/kappa)(4 pi^2 alpha')^((3-p)/2)` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringConventionsTypeIIDimensionlessCouplings,
-      "Appendix-A type-II dimensionless-coupling relations among `g_A`, `g_B`, D-brane tensions, `kappa`, and `g_s` are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringConventionsMTheoryScaleTensionRelations,
-      "Appendix-A M-theory scale/tension relations linking `kappa_11`, `alpha'`, `g_A`, `M_11`, `T_M2`, and `T_M5` are assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringPerturbativeGaugeFixedModuliAmplitude,
       "The gauge-fixed moduli-space formula for genus-`h` closed-string amplitudes (`A_h = N_{h,n} ∫_{M_{h,n}} Ω`) with `dim_R(M_{h,n}) = 6h-6+2n` is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringPerturbativeBeltramiBInsertion,

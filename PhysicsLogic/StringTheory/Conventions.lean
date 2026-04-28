@@ -1,230 +1,135 @@
-import PhysicsLogic.StringTheory.SourceClaims
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Data.Real.Basic
 import Mathlib.Data.Real.Sqrt
+import Mathlib.Tactic
 
 namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
 
-/-- Positive real power represented via logarithm/exponential. -/
+/-!
+# String-Theory Convention Formulae
+
+Appendix-A convention data is useful only when downstream modules can compute
+with it.  This file therefore keeps explicit formulae and small algebraic
+theorems, not source-claim packages over convention tables.
+-/
+
+/-- Positive real rational power represented via logarithm/exponential. -/
 noncomputable def positiveRealRationalPower (x : ℝ) (num den : ℝ) : ℝ :=
   Real.exp ((num / den) * Real.log x)
 
-/-- Bosonic-string normalization data used in Appendix-A convention tables. -/
-structure BosonicNormalizationConventionData where
-  genus : ℕ
-  externalStates : ℕ
-  stringCoupling : DimensionlessCoupling
-  gravitationalCoupling : CouplingScale
-  amplitudeNormalization : Dimless
-  sphereCurvatureNormalization : Dimless
+/-- Genus/external-state exponent in the bosonic closed-string factor
+`g_s^(n + 2h - 2)`. -/
+def bosonicAmplitudeGsExponent (genus externalStates : ℕ) : ℤ :=
+  (externalStates : ℤ) + 2 * (genus : ℤ) - 2
 
-/-- Bosonic normalization package:
-`N_{h,n} = g_s^(n+2h-2)` and `K_{S^2} = 8π/κ^2`. -/
-def BosonicNormalizationConventionPackage
-    (data : BosonicNormalizationConventionData) : Prop :=
-  data.stringCoupling > 0 ∧
-  data.gravitationalCoupling > 0 ∧
-  data.amplitudeNormalization =
-    positiveRealRationalPower data.stringCoupling
-      ((data.externalStates : ℝ) + 2 * (data.genus : ℝ) - 2) 1 ∧
-  data.sphereCurvatureNormalization =
-    8 * Real.pi / data.gravitationalCoupling ^ (2 : ℕ)
+/-- Adding one handle raises the bosonic closed-string coupling exponent by two. -/
+theorem bosonicAmplitudeGsExponent_handle_shift (genus externalStates : ℕ) :
+    bosonicAmplitudeGsExponent (genus + 1) externalStates =
+      bosonicAmplitudeGsExponent genus externalStates + 2 := by
+  calc
+    bosonicAmplitudeGsExponent (genus + 1) externalStates =
+        (externalStates : ℤ) + 2 * ((genus : ℤ) + 1) - 2 := by
+      simp [bosonicAmplitudeGsExponent, Nat.cast_add]
+    _ = ((externalStates : ℤ) + 2 * (genus : ℤ) - 2) + 2 := by ring
+    _ = bosonicAmplitudeGsExponent genus externalStates + 2 := by rfl
 
-/-- Source-claim discharge definition for bosonic normalization convention package. -/
-def bosonic_normalization_convention_package_via_source_claim
-    (data : BosonicNormalizationConventionData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringConventionsBosonicNormalizationPackage
-      (BosonicNormalizationConventionPackage data)) :
-    BosonicNormalizationConventionPackage data :=
-  h_source.discharge
+/-- Sphere curvature normalization `8 pi / kappa^2`. -/
+noncomputable def sphereCurvatureNormalization (kappa : ℝ) : ℝ :=
+  8 * Real.pi / kappa ^ (2 : ℕ)
 
-/-- Cross-theory string/gravitational-coupling conversion data. -/
-structure GravitationalCouplingConventionData where
-  alphaPrime : StringSlope
-  bosonicStringCoupling : DimensionlessCoupling
-  bosonicGravitationalCoupling : CouplingScale
-  typeIIStringCoupling : DimensionlessCoupling
-  typeIIGravitationalCoupling : CouplingScale
-  heteroticStringCoupling : DimensionlessCoupling
-  heteroticGravitationalCoupling : CouplingScale
-  heteroticYangMillsCoupling : CouplingScale
+/-- Bosonic string convention `kappa = 2 pi g_s`. -/
+noncomputable def bosonicKappa (gs : ℝ) : ℝ :=
+  2 * Real.pi * gs
 
-/-- Coupling-convention package:
-bosonic `κ = 2π g_s`, type-II `κ = (π/2) g_s`, heterotic `κ = π g_s`,
-and heterotic `g_YM = 2π g_s / sqrt(α') = 2κ / sqrt(α')`. -/
-def GravitationalCouplingConventionPackage
-    (data : GravitationalCouplingConventionData) : Prop :=
-  data.alphaPrime > 0 ∧
-  data.bosonicStringCoupling > 0 ∧
-  data.typeIIStringCoupling > 0 ∧
-  data.heteroticStringCoupling > 0 ∧
-  data.bosonicGravitationalCoupling =
-    2 * Real.pi * data.bosonicStringCoupling ∧
-  data.typeIIGravitationalCoupling =
-    (Real.pi / 2) * data.typeIIStringCoupling ∧
-  data.heteroticGravitationalCoupling =
-    Real.pi * data.heteroticStringCoupling ∧
-  data.heteroticYangMillsCoupling =
-    2 * Real.pi * data.heteroticStringCoupling / Real.sqrt data.alphaPrime ∧
-  data.heteroticYangMillsCoupling =
-    2 * data.heteroticGravitationalCoupling / Real.sqrt data.alphaPrime
+/-- Type-II string convention `kappa = (pi/2) g_s`. -/
+noncomputable def typeIIKappa (gs : ℝ) : ℝ :=
+  (Real.pi / 2) * gs
 
-/-- Source-claim discharge definition for cross-theory coupling convention package. -/
-def gravitational_coupling_convention_package_via_source_claim
-    (data : GravitationalCouplingConventionData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringConventionsGravitationalCouplingRelations
-      (GravitationalCouplingConventionPackage data)) :
-    GravitationalCouplingConventionPackage data :=
-  h_source.discharge
+/-- Heterotic string convention `kappa = pi g_s`. -/
+noncomputable def heteroticKappa (gs : ℝ) : ℝ :=
+  Real.pi * gs
 
-/-- Bosonic open/closed coupling and Dp-brane tension convention data. -/
-structure BosonicDbraneTensionConventionData where
-  braneDimension : ℕ
-  alphaPrime : StringSlope
-  openStringCoupling : DimensionlessCoupling
-  closedStringCoupling : DimensionlessCoupling
-  gravitationalCoupling : CouplingScale
-  dbraneTension : TensionScale
+/-- Heterotic Yang-Mills coupling convention `g_YM = 2 pi g_s / sqrt(alpha')`. -/
+noncomputable def heteroticYangMillsCoupling (gs alphaPrime : ℝ) : ℝ :=
+  2 * Real.pi * gs / Real.sqrt alphaPrime
 
-/-- Bosonic Dp-brane convention package:
-`g_s = g_o^2`,
-`T_p = 1/(2π^2 α' g_o^2)`,
-and `T_p = (sqrt(π)/(16κ))(4π^2 α')^((11-p)/2)`. -/
-def BosonicDbraneTensionConventionPackage
-    (data : BosonicDbraneTensionConventionData) : Prop :=
-  data.alphaPrime > 0 ∧
-  data.openStringCoupling > 0 ∧
-  data.gravitationalCoupling > 0 ∧
-  data.closedStringCoupling = data.openStringCoupling ^ (2 : ℕ) ∧
-  data.dbraneTension =
-    1 / (2 * Real.pi ^ (2 : ℕ) * data.alphaPrime * data.openStringCoupling ^ (2 : ℕ)) ∧
-  data.dbraneTension =
-    (Real.sqrt Real.pi / (16 * data.gravitationalCoupling)) *
-      positiveRealRationalPower
-        (4 * Real.pi ^ (2 : ℕ) * data.alphaPrime)
-        (11 - (data.braneDimension : ℝ)) 2
+/-- The heterotic Yang-Mills formula is equivalently `2 kappa / sqrt(alpha')`. -/
+theorem heteroticYangMills_eq_two_kappa_over_sqrt (gs alphaPrime : ℝ) :
+    heteroticYangMillsCoupling gs alphaPrime =
+      2 * heteroticKappa gs / Real.sqrt alphaPrime := by
+  calc
+    heteroticYangMillsCoupling gs alphaPrime =
+        2 * Real.pi * gs / Real.sqrt alphaPrime := by rfl
+    _ = 2 * (Real.pi * gs) / Real.sqrt alphaPrime := by ring
+    _ = 2 * heteroticKappa gs / Real.sqrt alphaPrime := by rfl
 
-/-- Source-claim discharge definition for bosonic open/closed and Dp-tension convention package. -/
-def bosonic_dbrane_tension_convention_package_via_source_claim
-    (data : BosonicDbraneTensionConventionData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringConventionsBosonicDpTensionRelations
-      (BosonicDbraneTensionConventionPackage data)) :
-    BosonicDbraneTensionConventionPackage data :=
-  h_source.discharge
+/-- Bosonic open/closed coupling map `g_s = g_o^2`. -/
+noncomputable def bosonicClosedCouplingFromOpen (go : ℝ) : ℝ :=
+  go ^ (2 : ℕ)
 
-/-- Type-II Dp-brane tension convention data. -/
-structure TypeIIDbraneTensionConventionData where
-  braneDimension : ℕ
-  alphaPrime : StringSlope
-  gravitationalCoupling : CouplingScale
-  dbraneTension : TensionScale
+/-- Bosonic D-brane tension from open-string variables. -/
+noncomputable def bosonicDbraneTensionFromOpen (alphaPrime go : ℝ) : ℝ :=
+  1 / (2 * Real.pi ^ (2 : ℕ) * alphaPrime * go ^ (2 : ℕ))
 
-/-- Type-II Dp-brane convention package:
-`T_p = (sqrt(π)/κ)(4π^2 α')^((3-p)/2)`. -/
-def TypeIIDbraneTensionConventionPackage
-    (data : TypeIIDbraneTensionConventionData) : Prop :=
-  data.alphaPrime > 0 ∧
-  data.gravitationalCoupling > 0 ∧
-  data.dbraneTension =
-    (Real.sqrt Real.pi / data.gravitationalCoupling) *
-      positiveRealRationalPower
-        (4 * Real.pi ^ (2 : ℕ) * data.alphaPrime)
-        (3 - (data.braneDimension : ℝ)) 2
+/-- Nonzero open coupling gives positive closed coupling under `g_s = g_o^2`. -/
+theorem bosonicClosedCouplingFromOpen_positive {go : ℝ} (hgo : go ≠ 0) :
+    0 < bosonicClosedCouplingFromOpen go := by
+  have hsq : 0 < go ^ (2 : ℕ) := sq_pos_of_ne_zero hgo
+  calc
+    0 < go ^ (2 : ℕ) := hsq
+    _ = bosonicClosedCouplingFromOpen go := by rfl
 
-/-- Source-claim discharge definition for type-II Dp-brane tension convention package. -/
-def typeII_dbrane_tension_convention_package_via_source_claim
-    (data : TypeIIDbraneTensionConventionData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringConventionsTypeIIDpTensionRelation
-      (TypeIIDbraneTensionConventionPackage data)) :
-    TypeIIDbraneTensionConventionPackage data :=
-  h_source.discharge
+/-- Positive `alpha'` and nonzero open coupling give positive bosonic D-brane tension. -/
+theorem bosonicDbraneTensionFromOpen_positive {alphaPrime go : ℝ}
+    (h_alpha : 0 < alphaPrime) (h_go : go ≠ 0) :
+    0 < bosonicDbraneTensionFromOpen alphaPrime go := by
+  have h_pi_sq : 0 < Real.pi ^ (2 : ℕ) := sq_pos_of_ne_zero Real.pi_ne_zero
+  have h_go_sq : 0 < go ^ (2 : ℕ) := sq_pos_of_ne_zero h_go
+  have h_denom : 0 < 2 * Real.pi ^ (2 : ℕ) * alphaPrime * go ^ (2 : ℕ) := by
+    positivity
+  calc
+    0 < (1 : ℝ) / (2 * Real.pi ^ (2 : ℕ) * alphaPrime * go ^ (2 : ℕ)) :=
+      one_div_pos.mpr h_denom
+    _ = bosonicDbraneTensionFromOpen alphaPrime go := by rfl
 
-/-- Type-II dimensionless-coupling conversion data. -/
-structure TypeIIDimensionlessCouplingConventionData where
-  alphaPrime : StringSlope
-  gravitationalCoupling : CouplingScale
-  stringCoupling : DimensionlessCoupling
-  d1Tension : TensionScale
-  d0Tension : TensionScale
-  typeIIBDimensionlessCoupling : Dimless
-  typeIIADimensionlessCoupling : Dimless
+/-- Type-II Dp-brane tension convention. -/
+noncomputable def typeIIDbraneTension (p : ℕ) (alphaPrime kappa : ℝ) : ℝ :=
+  (Real.sqrt Real.pi / kappa) *
+    positiveRealRationalPower (4 * Real.pi ^ (2 : ℕ) * alphaPrime) (3 - (p : ℝ)) 2
 
-/-- Type-II dimensionless-coupling package:
-`g_B = 1/(2π α' T_1) = κ/(8π^(7/2) α'^2) = g_s/(16π^(5/2) α'^2)` and
-`g_A = 1/(sqrt(α') T_0) = g_s/(16π^(5/2) α'^2)`. -/
-def TypeIIDimensionlessCouplingConventionPackage
-    (data : TypeIIDimensionlessCouplingConventionData) : Prop :=
-  data.alphaPrime > 0 ∧
-  data.gravitationalCoupling > 0 ∧
-  data.stringCoupling > 0 ∧
-  data.d1Tension > 0 ∧
-  data.d0Tension > 0 ∧
-  data.typeIIBDimensionlessCoupling =
-    1 / (2 * Real.pi * data.alphaPrime * data.d1Tension) ∧
-  data.typeIIBDimensionlessCoupling =
-    data.gravitationalCoupling /
-      (8 * positiveRealRationalPower Real.pi 7 2 * data.alphaPrime ^ (2 : ℕ)) ∧
-  data.typeIIBDimensionlessCoupling =
-    data.stringCoupling /
-      (16 * positiveRealRationalPower Real.pi 5 2 * data.alphaPrime ^ (2 : ℕ)) ∧
-  data.typeIIADimensionlessCoupling =
-    1 / (Real.sqrt data.alphaPrime * data.d0Tension) ∧
-  data.typeIIADimensionlessCoupling =
-    data.stringCoupling /
-      (16 * positiveRealRationalPower Real.pi 5 2 * data.alphaPrime ^ (2 : ℕ))
+/-- The type-II D3-brane tension has zero `alpha'` exponent. -/
+theorem typeIID3braneTension_eq_sqrt_pi_over_kappa (alphaPrime kappa : ℝ) :
+    typeIIDbraneTension 3 alphaPrime kappa = Real.sqrt Real.pi / kappa := by
+  calc
+    typeIIDbraneTension 3 alphaPrime kappa =
+        (Real.sqrt Real.pi / kappa) *
+          positiveRealRationalPower (4 * Real.pi ^ (2 : ℕ) * alphaPrime)
+            (3 - (3 : ℝ)) 2 := by
+      rfl
+    _ = (Real.sqrt Real.pi / kappa) * 1 := by
+      simp [positiveRealRationalPower]
+    _ = Real.sqrt Real.pi / kappa := by ring
 
-/-- Source-claim discharge definition for type-II dimensionless-coupling convention package. -/
-def typeII_dimensionless_coupling_convention_package_via_source_claim
-    (data : TypeIIDimensionlessCouplingConventionData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringConventionsTypeIIDimensionlessCouplings
-      (TypeIIDimensionlessCouplingConventionPackage data)) :
-    TypeIIDimensionlessCouplingConventionPackage data :=
-  h_source.discharge
+/-- M2-brane tension in terms of the eleven-dimensional Planck mass. -/
+noncomputable def mTheoryMembraneTension (planckMass11 : ℝ) : ℝ :=
+  planckMass11 ^ (3 : ℕ) / (2 * Real.pi) ^ (2 : ℕ)
 
-/-- M-theory Planck-scale and brane-tension convention data. -/
-structure MTheoryScaleTensionConventionData where
-  alphaPrime : StringSlope
-  stringCouplingIIA : DimensionlessCoupling
-  gravitationalCoupling11Squared : CouplingScale
-  planckMass11 : MassScale
-  membraneTension : TensionScale
-  fivebraneTension : TensionScale
+/-- M5-brane tension in terms of the eleven-dimensional Planck mass. -/
+noncomputable def mTheoryFivebraneTension (planckMass11 : ℝ) : ℝ :=
+  planckMass11 ^ (6 : ℕ) / (2 * Real.pi) ^ (5 : ℕ)
 
-/-- M-theory convention package:
-`κ_11^2 = 2^7 π^8 α'^(9/2) g_A^3 = 2^7 π^8 M_11^(-9)`,
-`T_M2 = M_11^3/(2π)^2`, and `T_M5 = M_11^6/(2π)^5`. -/
-def MTheoryScaleTensionConventionPackage
-    (data : MTheoryScaleTensionConventionData) : Prop :=
-  data.alphaPrime > 0 ∧
-  data.stringCouplingIIA > 0 ∧
-  data.planckMass11 > 0 ∧
-  data.gravitationalCoupling11Squared =
-    (2 : ℝ) ^ (7 : ℕ) * Real.pi ^ (8 : ℕ) *
-      positiveRealRationalPower data.alphaPrime 9 2 *
-      data.stringCouplingIIA ^ (3 : ℕ) ∧
-  data.gravitationalCoupling11Squared =
-    (2 : ℝ) ^ (7 : ℕ) * Real.pi ^ (8 : ℕ) /
-      data.planckMass11 ^ (9 : ℕ) ∧
-  data.membraneTension =
-    data.planckMass11 ^ (3 : ℕ) / (2 * Real.pi) ^ (2 : ℕ) ∧
-  data.fivebraneTension =
-    data.planckMass11 ^ (6 : ℕ) / (2 * Real.pi) ^ (5 : ℕ)
-
-/-- Source-claim discharge definition for M-theory Planck/tension convention package. -/
-def m_theory_scale_tension_convention_package_via_source_claim
-    (data : MTheoryScaleTensionConventionData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringConventionsMTheoryScaleTensionRelations
-      (MTheoryScaleTensionConventionPackage data)) :
-    MTheoryScaleTensionConventionPackage data :=
-  h_source.discharge
+/-- The M5 tension is the square of the M2 tension divided by `2 pi`. -/
+theorem mTheoryFivebraneTension_eq_membrane_sq_div_two_pi (planckMass11 : ℝ) :
+    mTheoryFivebraneTension planckMass11 =
+      mTheoryMembraneTension planckMass11 ^ (2 : ℕ) / (2 * Real.pi) := by
+  have h_two_pi_ne : (2 * Real.pi : ℝ) ≠ 0 := by positivity
+  calc
+    mTheoryFivebraneTension planckMass11 =
+        planckMass11 ^ (6 : ℕ) / (2 * Real.pi) ^ (5 : ℕ) := by rfl
+    _ = (planckMass11 ^ (3 : ℕ) / (2 * Real.pi) ^ (2 : ℕ)) ^ (2 : ℕ) /
+          (2 * Real.pi) := by
+      field_simp [h_two_pi_ne]
+    _ = mTheoryMembraneTension planckMass11 ^ (2 : ℕ) / (2 * Real.pi) := by rfl
 
 end PhysicsLogic.StringTheory

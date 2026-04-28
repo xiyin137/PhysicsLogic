@@ -1,6 +1,6 @@
 # Appendix A: Frequently used formulae and conventions
 
-- Status: initial extraction complete
+- Status: package assumptions retired; theorem-bearing convention formulas active
 - Source page start: 651
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
 - Draft Lean target: `PhysicsLogic/StringTheory/Conventions.lean`
@@ -27,7 +27,17 @@
 - Appendix formulas cross-feed the QFT and holography lanes through shared
   coupling/normalization conventions.
 
-## Candidate Formalization Units
+## Active Formalization Units
+- `bosonicAmplitudeGsExponent`
+- `sphereCurvatureNormalization`
+- `bosonicKappa`, `typeIIKappa`, `heteroticKappa`
+- `heteroticYangMillsCoupling`
+- `bosonicClosedCouplingFromOpen`
+- `bosonicDbraneTensionFromOpen`
+- `typeIIDbraneTension`
+- `mTheoryMembraneTension`, `mTheoryFivebraneTension`
+
+## Retired Package Units
 - `BosonicNormalizationConventionPackage`
 - `GravitationalCouplingConventionPackage`
 - `BosonicDbraneTensionConventionPackage`
@@ -35,22 +45,18 @@
 - `TypeIIDimensionlessCouplingConventionPackage`
 - `MTheoryScaleTensionConventionPackage`
 
-## Assumption Candidates
-- Candidate new `AssumptionId`: `stringConventionsBosonicNormalizationPackage`.
-- Candidate new `AssumptionId`: `stringConventionsGravitationalCouplingRelations`.
-- Candidate new `AssumptionId`: `stringConventionsBosonicDpTensionRelations`.
-- Candidate new `AssumptionId`: `stringConventionsTypeIIDpTensionRelation`.
-- Candidate new `AssumptionId`: `stringConventionsTypeIIDimensionlessCouplings`.
-- Candidate new `AssumptionId`: `stringConventionsMTheoryScaleTensionRelations`.
+The corresponding `stringConventions*` assumption ids have been removed from
+the active registry.  Appendix-A convention formulas now live as explicit
+formula definitions with derived algebraic facts, not as source-claim packages.
 
 ## Current Formalization Mapping
 - Implemented in `PhysicsLogic/StringTheory/Conventions.lean`:
-  `BosonicNormalizationConventionPackage`,
-  `GravitationalCouplingConventionPackage`,
-  `BosonicDbraneTensionConventionPackage`,
-  `TypeIIDbraneTensionConventionPackage`,
-  `TypeIIDimensionlessCouplingConventionPackage`,
-  `MTheoryScaleTensionConventionPackage`.
+  `bosonicAmplitudeGsExponent_handle_shift`,
+  `heteroticYangMills_eq_two_kappa_over_sqrt`,
+  `bosonicClosedCouplingFromOpen_positive`,
+  `bosonicDbraneTensionFromOpen_positive`,
+  `typeIID3braneTension_eq_sqrt_pi_over_kappa`, and
+  `mTheoryFivebraneTension_eq_membrane_sq_div_two_pi`.
 
 ## Subsections
 - (none listed in TOC)
@@ -62,5 +68,5 @@
 - [x] Definitions and notation captured
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
-- [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Candidate Lean declarations replaced by formula/theorem content
+- [x] Retired package assumptions removed from `PhysicsLogic/Assumptions.lean`

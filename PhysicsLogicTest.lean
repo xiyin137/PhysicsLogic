@@ -33,6 +33,7 @@ import PhysicsLogic.StringTheory.SourceClaims
 import PhysicsLogic.StringTheory.HeteroticStringTheory
 import PhysicsLogic.StringTheory.MatrixTheory
 import PhysicsLogic.StringTheory.SuperstringQuantization
+import PhysicsLogic.StringTheory.Conventions
 
 /-!
 # PhysicsLogic Smoke Tests
@@ -145,9 +146,6 @@ def stringPerturbativeEntry : AssumptionEntry :=
 
 def stringDbraneBosonicEntry : AssumptionEntry :=
   ⟨AssumptionId.stringDbraneDynamicsBosonicOpenClosedPerturbation, "test entry"⟩
-
-def stringConventionEntry : AssumptionEntry :=
-  ⟨AssumptionId.stringConventionsBosonicNormalizationPackage, "test entry"⟩
 
 def noCloningEntry : AssumptionEntry :=
   ⟨AssumptionId.qiNoCloning, "test entry"⟩
@@ -275,10 +273,6 @@ example : stringPerturbativeEntry.classification.replacementTarget =
 
 example : stringDbraneBosonicEntry.classification.kind =
     AssumptionKind.importedPhysicsTheorem := by
-  native_decide
-
-example : stringConventionEntry.classification.kind =
-    AssumptionKind.conventionPackage := by
   native_decide
 
 example :
@@ -1116,6 +1110,29 @@ example (C : SuperBRSTComplex) (psi : C.State)
     (h_exact : SuperBRSTExact C psi) :
     SuperBRSTClosed C psi :=
   superBRST_exact_is_closed C psi h_exact
+
+example (genus externalStates : ℕ) :
+    bosonicAmplitudeGsExponent (genus + 1) externalStates =
+      bosonicAmplitudeGsExponent genus externalStates + 2 :=
+  bosonicAmplitudeGsExponent_handle_shift genus externalStates
+
+example (gs alphaPrime : ℝ) :
+    heteroticYangMillsCoupling gs alphaPrime =
+      2 * heteroticKappa gs / Real.sqrt alphaPrime :=
+  heteroticYangMills_eq_two_kappa_over_sqrt gs alphaPrime
+
+example {alphaPrime go : ℝ} (h_alpha : 0 < alphaPrime) (h_go : go ≠ 0) :
+    0 < bosonicDbraneTensionFromOpen alphaPrime go :=
+  bosonicDbraneTensionFromOpen_positive h_alpha h_go
+
+example (alphaPrime kappa : ℝ) :
+    typeIIDbraneTension 3 alphaPrime kappa = Real.sqrt Real.pi / kappa :=
+  typeIID3braneTension_eq_sqrt_pi_over_kappa alphaPrime kappa
+
+example (planckMass11 : ℝ) :
+    mTheoryFivebraneTension planckMass11 =
+      mTheoryMembraneTension planckMass11 ^ (2 : ℕ) / (2 * Real.pi) :=
+  mTheoryFivebraneTension_eq_membrane_sq_div_two_pi planckMass11
 
 example {rankN transverseDim : ℕ}
     (positions : Fin transverseDim → Fin rankN → ℝ) :
