@@ -91,9 +91,6 @@ def rnMetricEntry : AssumptionEntry :=
 def flrwMetricEntry : AssumptionEntry :=
   ⟨AssumptionId.flrwMetricWellFormed, "test entry"⟩
 
-def metricPerturbationEntry : AssumptionEntry :=
-  ⟨AssumptionId.metricPerturbationWellFormed, "test entry"⟩
-
 def conformalNullEntry : AssumptionEntry :=
   ⟨AssumptionId.conformalPreservesNull, "test entry"⟩
 
@@ -210,15 +207,6 @@ example : flrwMetricEntry.classification.kind = AssumptionKind.mathematicalDebt 
 example :
     flrwMetricEntry.classification.replacementTarget =
       some `PhysicsLogic.GeneralRelativity.FLRWMetricChartData := by
-  native_decide
-
-example : metricPerturbationEntry.classification.kind =
-    AssumptionKind.mathematicalDebt := by
-  native_decide
-
-example :
-    metricPerturbationEntry.classification.replacementTarget =
-      some `PhysicsLogic.GeneralRelativity.MinkowskiPerturbationMetricData := by
   native_decide
 
 example :
@@ -1988,6 +1976,16 @@ example (amplitude : ℝ) (x : PhysicsLogic.SpaceTime.SpaceTimePoint) :
     detectorTensorResponse (crossPolarizationTensor amplitude) crossDetectorOrientation x =
       amplitude :=
   detectorTensorResponse_crossPolarization amplitude x
+
+example (amplitude : ℝ) (x : PhysicsLogic.SpaceTime.SpaceTimePoint) (μ ν : Fin 4) :
+    plusPolarizationTensor amplitude x μ ν =
+      plusPolarizationTensor amplitude x ν μ :=
+  plusPolarizationTensor_symmetric amplitude x μ ν
+
+example (amplitude : ℝ) (x : PhysicsLogic.SpaceTime.SpaceTimePoint) (μ ν : Fin 4) :
+    crossPolarizationTensor amplitude x μ ν =
+      crossPolarizationTensor amplitude x ν μ :=
+  crossPolarizationTensor_symmetric amplitude x μ ν
 
 example : elevenDGravitonDof = 44 :=
   elevenD_graviton_physicalDof

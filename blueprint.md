@@ -250,7 +250,11 @@ These recent improvements should not be undone:
 - `GeneralRelativity.GravitationalWaves` no longer stores wave speed, source,
   and detector behavior as uninstantiated `GWTheory`/`GWSources`/`GWDetection`
   records.  It keeps binary data and derives positive chirp mass plus explicit
-  plus/cross detector-response amplitudes from concrete tensor contractions.
+  plus/cross strain-tensor symmetry and detector-response amplitudes from
+  concrete tensor contractions.  The former `PerturbedMetric` and
+  `MinkowskiPerturbationMetricData` promotion records are removed; linearized
+  `η+h` expressions stay at the linearized tensor level until a genuine
+  nondegenerate metric instance is constructed.
 - `GeneralRelativity.Cosmology` no longer stores cosmological parameters,
   standard solutions, maximal-symmetry spacetimes, or observational cosmology as
   uninstantiated theorem-record fields.  It keeps FLRW chart/equation

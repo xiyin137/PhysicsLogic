@@ -799,15 +799,24 @@ check_no_matches "GR singularities have no uninstantiated conjecture theorem rec
 check_has_matches "GR singularities derive inverse-radius blow-up" \
   'theorem\s+inverseRadiusInvariant_blowsUpAtOrigin\b' \
   PhysicsLogic/GeneralRelativity/Singularities.lean
-check_has_matches "GR keeps linearized perturbations out of fake global metrics" \
-  'structure\s+MinkowskiPerturbationMetricData\b' \
+check_no_matches "GR gravitational waves have no fake global perturbation metric packages" \
+  'structure\s+(PerturbedMetric|MinkowskiPerturbationMetricData)\b|def\s+metricPerturbation\b' \
   PhysicsLogic/GeneralRelativity/GravitationalWaves.lean
 check_has_matches "GR derives linearized perturbation metric symmetry" \
   'theorem\s+linearizedMetricTensor_symmetric\b' \
   PhysicsLogic/GeneralRelativity/GravitationalWaves.lean
+check_has_matches "GR derives plus polarization tensor symmetry" \
+  'theorem\s+plusPolarizationTensor_symmetric\b' \
+  PhysicsLogic/GeneralRelativity/GravitationalWaves.lean
+check_has_matches "GR derives cross polarization tensor symmetry" \
+  'theorem\s+crossPolarizationTensor_symmetric\b' \
+  PhysicsLogic/GeneralRelativity/GravitationalWaves.lean
 check_no_matches "GR gravitational waves have no perturbation support-token metric constructor" \
   'PhysicsAssumption|AssumptionId\.metricPerturbationWellFormed|_via_assumption' \
   PhysicsLogic/GeneralRelativity/GravitationalWaves.lean
+check_no_matches "GR metric perturbation support id is retired" \
+  'metricPerturbationWellFormed|MinkowskiPerturbationMetricData' \
+  PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_no_matches "GR gravitational waves have no uninstantiated theory/source/detection records" \
   'structure\s+(GWTheory|GWSources|GWDetection)\b' \
   PhysicsLogic/GeneralRelativity/GravitationalWaves.lean

@@ -332,7 +332,6 @@ def wilsonianIrrelevantSuppression : String := "rg.wilsonian.irrelevant_suppress
 def qcdAsymptoticFreedom : String := "rg.gellmannlow.qcd_asymptotic_freedom"
 def lorentzBoostPreservesMetric : String := "spacetime.lorentz_boost_preserves_metric"
 def spatialRotationPreservesMetric : String := "spacetime.spatial_rotation_preserves_metric"
-def metricPerturbationWellFormed : String := "gr.metric_perturbation_well_formed"
 def reissnerNordstromMetricWellFormed : String := "gr.reissner_nordstrom_metric_well_formed"
 def flrwMetricWellFormed : String := "gr.flrw_metric_well_formed"
 def lorentzInversePreservesMetric : String := "sym.lorentz.inverse_preserves_metric"
@@ -1155,12 +1154,6 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
       replacementTarget := some `PhysicsLogic.GeneralRelativity.FLRWMetricChartData
       rationale :=
         "The FLRW coordinate formulas are chart data on a regular domain, with Friedmann equations supplied as equations or derivations, not a globally nondegenerate metric tensor to be admitted by support token." }
-  else if entry.id = AssumptionId.metricPerturbationWellFormed then
-    { kind := AssumptionKind.mathematicalDebt
-      priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.GeneralRelativity.MinkowskiPerturbationMetricData
-      rationale :=
-        "Linearized perturbation formulas are first-order tensor expressions; a genuine metric agreeing with η+h must be supplied as metric data, not constructed by assuming η-h is an exact inverse." }
   else if entry.id = AssumptionId.lorentzGroupInvMulCancel then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.mustProve
@@ -1541,8 +1534,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "The explicit x-direction boost matrix preserves the Minkowski inner product."⟩
   , ⟨AssumptionId.spatialRotationPreservesMetric,
       "The explicit spatial z-rotation matrix preserves the Minkowski inner product."⟩
-  , ⟨AssumptionId.metricPerturbationWellFormed,
-      "Historical support id: first-order perturbation formulas now live behind MinkowskiPerturbationMetricData instead of constructing a global metric by assumption token."⟩
   , ⟨AssumptionId.reissnerNordstromMetricWellFormed,
       "Historical support id: Reissner-Nordstrom coordinate formulas now live in ReissnerNordstromMetricChartData and are not promoted directly to a global metric by assumption token."⟩
   , ⟨AssumptionId.flrwMetricWellFormed,

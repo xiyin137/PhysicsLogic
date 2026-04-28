@@ -8,13 +8,6 @@ namespace PhysicsLogic.GeneralRelativity
 
 open SpaceTime ClassicalFieldTheory
 
-/-- Perturbed metric: g_μν = η_μν + h_μν where |h| ≪ 1 -/
-structure PerturbedMetric where
-  background : SpacetimeMetric
-  perturbation : TensorField 4 4
-  perturbation_symmetric : ∀ x μ ν, perturbation x μ ν = perturbation x ν μ
-  small : ∀ x μ ν, |perturbation x μ ν| < 1
-
 /-- Linearized metric tensor `η_μν + h_μν` in a Minkowski background.
 
 This is a first-order coordinate expression, not by itself a full
@@ -38,24 +31,6 @@ theorem linearizedMetricTensor_symmetric
     linearizedMetricTensor h x μ ν = linearizedMetricTensor h x ν μ := by
   dsimp [linearizedMetricTensor]
   rw [minkowskiMetric.symmetric x μ ν, h_symm x μ ν]
-
-/-- Data required to identify a genuine metric whose coordinate tensor is
-`η + h` on the selected linearized-gravity patch.
-
-The old constructor asserted that `η - h` was an exact inverse and that the
-Minkowski determinant remained exact.  This package instead keeps the exact
-metric object separate from first-order perturbation formulas. -/
-structure MinkowskiPerturbationMetricData (h : TensorField 4 4) where
-  perturbation_symmetric : ∀ x μ ν, h x μ ν = h x ν μ
-  small : ∀ x μ ν, |h x μ ν| < 1
-  metric : SpacetimeMetric
-  metric_agrees : ∀ x μ ν, metric.g x μ ν = linearizedMetricTensor h x μ ν
-
-/-- The genuine metric supplied by perturbation data. -/
-noncomputable def metricPerturbation (h : TensorField 4 4)
-    (data : MinkowskiPerturbationMetricData h) :
-    SpacetimeMetric :=
-  data.metric
 
 /-- Linearized Einstein equations: □h̄_μν = -(16πG/c⁴)T_μν
 
@@ -140,6 +115,20 @@ components. -/
 def crossPolarizationTensor (amplitude : ℝ) : TensorField 4 4 :=
   fun _ μ ν =>
     if (μ = 1 ∧ ν = 2) ∨ (μ = 2 ∧ ν = 1) then amplitude else 0
+
+/-- The plus-polarization strain tensor is symmetric. -/
+theorem plusPolarizationTensor_symmetric
+    (amplitude : ℝ) (x : SpaceTimePoint) (μ ν : Fin 4) :
+    plusPolarizationTensor amplitude x μ ν =
+      plusPolarizationTensor amplitude x ν μ := by
+  fin_cases μ <;> fin_cases ν <;> simp [plusPolarizationTensor]
+
+/-- The cross-polarization strain tensor is symmetric. -/
+theorem crossPolarizationTensor_symmetric
+    (amplitude : ℝ) (x : SpaceTimePoint) (μ ν : Fin 4) :
+    crossPolarizationTensor amplitude x μ ν =
+      crossPolarizationTensor amplitude x ν μ := by
+  fin_cases μ <;> fin_cases ν <;> simp [crossPolarizationTensor]
 
 /-- Ideal plus-arm detector tensor on the transverse spatial plane. -/
 noncomputable def plusDetectorOrientation : Fin 3 → Fin 3 → ℝ :=

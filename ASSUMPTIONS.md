@@ -126,7 +126,6 @@ This does not discharge the mathematics; it makes the debt type-visible.
 | `lorentzGroupInvMulCancel` | `sym.lorentz.group.inv_mul_cancel` | 1 | 0 | 1 | Lorentz inverse is a left inverse in the chosen abstraction. |
 | `lorentzInversePreservesMetric` | `sym.lorentz.inverse_preserves_metric` | 6 | 0 | 6 | The explicit Lorentz inverse construction preserves the Minkowski inner product. |
 | `lszReductionFormula` | `qft.smatrix.lsz.reduction_formula` | 1 | 0 | 1 | The LSZ reduction identity for amplitudes is assumed in the current abstraction layer. |
-| `metricPerturbationWellFormed` | `gr.metric_perturbation_well_formed` | 1 | 0 | 1 | First-order perturbed metric data is treated as a valid Lorentzian metric package in this linearized model. |
 | `osReconstruction` | `euclidean.os_reconstruction` | 1 | 0 | 1 | OS axioms provide analytic continuation to Wightman data in this abstract reconstruction interface. |
 | `perfectFluidEnergyConditions` | `gr.perfect_fluid_energy_conditions` | 1 | 0 | 1 | Perfect-fluid stress tensor satisfies WEC and NEC under the declared equation-of-state bounds. |
 | `poincareGroupInvMulCancel` | `sym.poincare.group.inv_mul_cancel` | 1 | 0 | 1 | Poincare inverse is a left inverse in the chosen abstraction. |
