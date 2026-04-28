@@ -46,6 +46,18 @@ SUBSTANTIVE_PROOF_RE = /
   inner_smul|star_|map_add|map_smul)\b
 /x
 
+ARITHMETIC_ON_DEFINITION_RE = /
+  \b(unfold|simp\s*\[|rw\s*\[|ring_nf|ring|field_simp|norm_num|
+  linarith|nlinarith|positivity)\b
+/x
+
+PHYSICS_DERIVATION_SIGNAL_RE = /
+  \b(induction|cases|fin_cases|by_cases|constructor|ext|Filter\.Tendsto|
+  HasDerivAt|Differentiable|Continuous|Finset\.sum|Fintype\.card|Equiv|
+  Bijective|inner_smul|star_|map_add|map_smul|integral|measure|spectrum|
+  cohomology|commutator|anticommutator|Jacobi|Noether|conservation)\b
+/x
+
 SIMPLE_THEATRE_RE = /\b(rfl|decide|norm_num|native_decide)\b/
 GAP_RE = /\b(MathSupportAssumption|PhysicsAssumption|PhysicsAxiomatization|SourceClaim|AssumptionDischargeHandle|AssumptionId|replacementTarget)\b/
 
@@ -223,6 +235,16 @@ def theatre_theorem?(text)
   false
 end
 
+def arithmetic_on_definition_theorem?(text)
+  body = compact_body(body_after_assignment(text))
+  return false if body.empty?
+  return false unless body =~ ARITHMETIC_ON_DEFINITION_RE
+  return false if body =~ PHYSICS_DERIVATION_SIGNAL_RE
+
+  text =~ /\b(unfold|simp\s*\[|rw\s*\[)\b/ &&
+    body =~ /\b(ring_nf|ring|field_simp|norm_num|linarith|nlinarith|positivity)\b/
+end
+
 def substantive_theorem?(text)
   text =~ SUBSTANTIVE_PROOF_RE && !short_block?(text)
 end
@@ -347,6 +369,13 @@ Dir.glob("PhysicsLogic/**/*.lean").sort.each do |file|
           layer_violation = "yes"
           action = "delete-or-inline-underlying-result"
           reason = "short theorem delegates to an existing declaration without adding derivation"
+        elsif arithmetic_on_definition_theorem?(text)
+          layer = "ArithmeticOnDefinition"
+          proof_or_def_kind = "definition-arithmetic"
+          classification = "ArithmeticOnDefinition"
+          layer_violation = "review"
+          action = "downgrade-to-example-or-replace-with-physics-derivation"
+          reason = "proof unfolds local definitions and closes by arithmetic; do not count as physics derivation"
         elsif substantive_theorem?(text)
           layer = "L4-substantive"
           proof_or_def_kind = "multi-step-proof"

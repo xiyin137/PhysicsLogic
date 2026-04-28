@@ -123,9 +123,6 @@ def wittenT3SpectrumEntry : AssumptionEntry :=
 def wittenContinuumLimitEntry : AssumptionEntry :=
   ⟨AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent, "test entry"⟩
 
-def stringHolographyEntry : AssumptionEntry :=
-  ⟨AssumptionId.stringHolographyScalarBoundaryCondition, "test entry"⟩
-
 def noCloningEntry : AssumptionEntry :=
   ⟨AssumptionId.qiNoCloning, "test entry"⟩
 
@@ -212,10 +209,6 @@ example : wittenT3SpectrumEntry.classification.priority =
 
 example : wittenContinuumLimitEntry.classification.priority =
     ProofPriority.mustProve := by
-  native_decide
-
-example : stringHolographyEntry.classification.kind =
-    AssumptionKind.importedPhysicsTheorem := by
   native_decide
 
 example :
@@ -332,16 +325,16 @@ example : SourceClaimAlignment sourceClaimToken sourceClaimToken :=
   ⟨rfl, Iff.rfl⟩
 
 def stringSourceSmokeClaim : SourceClaim :=
-  { id := mkSupportId AssumptionId.stringHolographyScalarBoundaryCondition
+  { id := mkSupportId AssumptionId.stringAdSCftD3DecouplingLimit
     statement := (4 : Nat) = 4
     evidence := rfl
     notes := "Smoke-test string-theory source claim; not semantic content." }
 
 def stringSourceSmokeToken :
-    StringSourceClaim AssumptionId.stringHolographyScalarBoundaryCondition
+    StringSourceClaim AssumptionId.stringAdSCftD3DecouplingLimit
       ((4 : Nat) = 4) :=
   StringSourceClaim.exact
-    AssumptionId.stringHolographyScalarBoundaryCondition
+    AssumptionId.stringAdSCftD3DecouplingLimit
     stringSourceSmokeClaim
     rfl
     rfl
@@ -351,7 +344,7 @@ example : (4 : Nat) = 4 :=
 
 example :
     stringSourceSmokeToken.claim.id =
-      mkSupportId AssumptionId.stringHolographyScalarBoundaryCondition :=
+      mkSupportId AssumptionId.stringAdSCftD3DecouplingLimit :=
   stringSourceSmokeToken.claim_id_eq
 
 example (Target : Type*) :

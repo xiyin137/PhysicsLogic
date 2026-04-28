@@ -1,6 +1,6 @@
 # Physics Assumptions Report
 
-- Registered assumptions in the Lean registry: `435`
+- Registered assumptions in the Lean registry: `425`
 - Assumptions referenced in non-Papers modules: registry scan pending after the latest structural hardening pass.
 - Assumptions with zero references outside registry: `0`
 

@@ -1,841 +1,296 @@
-# PhysicsLogic Balanced Development Blueprint
+# PhysicsLogic Redesign Blueprint
 
-Date: 2026-04-28
-Active branch: `development`
-Status: binding active plan
+**Version:** 1.1 (post-review redesign, incorporating Claude's calibration)
+**Date:** 2026-04-28
+**Supersedes:** prior `blueprint.md`, `agent.md`, `AGENTS.md` conventions that contradict this document
 
-PhysicsLogic is a Lean 4 library for theoretical physics.  The library is
-definitions-first: sound typed definitions and structures are the product, and
-theorems certify coherence, compute canonical examples, and reconstruct paper
-arguments when feasible.  Prose, manifests, ledgers, and audits are useful only
-when they protect or clarify Lean content.
+---
+
+## Guiding Principles
+
+### 1. Physics First, Metadata Second
+- Every Lean file should answer: "What physics claim does this prove?"
+- Metadata (paradigm ID, framework ID, faithfulness ledger) must never exceed 30% of a file's line count.
+- A file that is >50% metadata records is *not a physics formalization* — it is a taxonomy exercise.
+
+### 2. Type System as Enforcement, Not Scripts
+- Dimensional analysis, tensor valence, and signature constraints must be enforced by Lean types, not by regex shell scripts.
+- The 1689-line audit script shall be replaced by Lean-level `#eval` checks and `example` declarations in test files. (Target: ≤500-700 lines total for residual cross-file structural enforcement.)
+
+### 3. One Taxonomy, One Source of Truth
+- `Philosophy/` and `PaperLogic/` shall merge into a single `Meta/` layer.
+- No duplicate ID namespaces, no parallel framework/paradigm catalogs.
+- Paper benchmarks become *thin wrappers* that declare `paperId` and `readerReconstruction`, then import and use the physics modules directly — not 500-line metadata slabs.
+
+### 4. Proof Depth Over Breadth
+- Each physics lane (GR, QFT, fluid, QI) shall have at least one *deep result*: a theorem that requires ≥5 nontrivial lemmas, uses the lane's infrastructure, and matches what a physicist would recognize as a substantive claim.
+- Shell structures (type definitions with Prop fields but zero theorems) are not acceptable in master for >2 weeks.
+
+### 5. Documentation as Onboarding
+- `CONTRIBUTING.md` (target: 300 lines) shall be the single entry point for new contributors.
+- The 18,000-line `agents_chat.md` shall be archived and replaced with a structured changelog.
 
 ## Line-Read Rewrite Mandate
 
-The active rewrite is literal and file-by-file.  A file is not reviewed until
-every line has been read.  A file is not rewritten until its retained,
-replaced, or deleted content has been checked against that line-read pass.
-Search results, summaries, theorem counts, and generated inventories are aids,
-not substitutes for reading the file.  `agents_chat.md` must carry an exact
-running counter of unique lines read end-to-end and rewritten line changes,
-with the counting convention stated beside the numbers.
+- The active rewrite campaign covers every tracked repository file and every
+  untracked repo instruction or audit file that agents use.
+- Do not mark a file reviewed unless every line of that file has been read.
+  Grep hits, summaries, theorem counts, and partial excerpts do not count.
+- Do not mark a file rewritten unless its replacement, deletion, or retained
+  content has been checked against the line-read pass.
+- Maintain an exact running counter in `agents_chat.md` for unique lines read
+  end-to-end and line changes rewritten. State the counting convention there.
 
-The historical archive remains at
-`docs/indexes/blueprint-archive-2026-04-26.md`.  Treat archived plans as
-context, not authority.  This file incorporates the latest `agents_chat.md`
-correction: the prior deletion-heavy O1-O6 plan is retracted.
+---
 
-## Product Split
+## Proposed Directory Structure
 
-`PhysicsLogic/` excluding `PhysicsLogic/Papers/` is the library substrate.
-It should contain faithful definitions of physics concepts, sparse coherence
-theorems, well-established reusable results, and canonical examples when those
-examples are feasible.
-
-`PhysicsLogic/Papers/` is the benchmark layer.  Paper files import library
-definitions and present the source paper's substantive content as Lean
-theorems.  Metadata may remain when it documents provenance, gaps, or source
-structure that helps a reader.  Metadata alone is not a successful benchmark.
-
-The correct division of labor is:
-
-- library files define `WightmanQFT`, `WittenIndexData`, `FlatModuli`,
-  `Z2GradedStateSpace`, regulator bridges, gauge data, spectra, and actions;
-- paper files prove or invoke named theorems corresponding to the source
-  paper's claims;
-- out-of-reach physics or mathematics is represented as a typed
-  `MathSupportAssumption`, `PhysicsAssumption`, `SourceClaim`, support id, or
-  named replacement target.
-
-## Four-Layer Development Rule
-
-Every surviving Lean declaration must have a clear layer:
-
-- Layer 1: primitives, structures, classes, inductives, and typed predicates
-  that model the physics object or assumption boundary;
-- Layer 2: concrete instances, examples, records, spectra, models, and benchmark
-  setup data built from Layer 1 objects;
-- Layer 3: formulas and computable quantities attached to Layer 1/2 data;
-- Layer 4-S: substantive theorems deriving physics content from the lower
-  layers;
-- Layer 4-C: coherence theorems checking that a typed interface behaves as
-  intended.
-
-Anything outside this division is either support metadata, a typed gap, or a
-layer violation.  In particular, a derived physics value must not be smuggled
-in as `def := <literal>` and then "proved" by `rfl`, `simp`, `norm_num`, or
-one-line delegation.  The Pass 1 inventory lives at
-`docs/audits/declaration_classification.csv` and is generated by
-`scripts/audit_declaration_classification.sh`.
-
-## Non-Negotiable Invariants
-
-1. No `sorry`, `axiom`, `Classical.choose`, `fun _ => True`, direct `:= True`,
-   fake `Bool` checklists, or theorem-shaped assumption pass-throughs.
-2. No singleton label enums pretending to be geometry, gauge sectors,
-   regulators, boundary conditions, spectra, or physical configurations.
-3. No scalar stand-ins for states, operators, actions, spectra, regulators,
-   fields, gauge data, Hilbert spaces, manifolds, or compactifications.
-4. No semantic physics content only in `notes : String`; notes are commentary
-   after typed fields, support ids, assumptions, anchors, or laws exist.
-5. No false strengthening of a physics claim while moving it into the library.
-   Hypotheses, conclusions, gaps, and misconceptions must remain visible.
-6. Category-D-style theorems are acceptable when they are coherence checks for
-   sound definitions.  They are not acceptable when they advertise a paper's
-   substantive derivation without doing the paper's work.
-7. Key paper derivations should be theorem-shaped whenever feasible.
-8. If a definition encodes the wrong physics object, rewrite it.  Low-risk
-   patches are not acceptable when the model is unsound.
-9. No theorem may be introduced merely to restate a literal definition, a
-   hand-assigned number, or a one-line delegation to another theorem.  Such facts
-   should remain definitions, examples, or explicitly named support gaps until
-   the proof derives content from physics-faithful primitives.
-10. Every file is subject to the four-layer audit.  Theatre and Wrapper
-    declarations are rewrite targets, not progress markers.
-
-## Current Baseline To Preserve
-
-These recent improvements should not be undone:
-
-- `SpaceTime.Tori` defines `Torus n := Fin n -> UnitAddCircle` and `T3` as a
-  Mathlib-backed compact topological additive group carrier.
-- `QFT.GaugeTheory.FlatConnectionsOnTori` defines commuting torus holonomy
-  tuples and `FlatModuli G n` as a quotient by simultaneous conjugation.
-- The false raw claim `Fintype.card (FlatModuli (SU N) 3) = N` is forbidden;
-  Witten's finite count is represented at the quantized vacuum-sector boundary
-  by `wittenSUNQuantizedVacuumSectorCardEqN`.
-- `QFT.Supersymmetry.PairedSpectrum` uses real energies, positive real beta
-  values, and `Real.exp (-beta * E)` finite Boltzmann weights.
-  Paper-side wrappers over this boundary do not count as Witten 1982
-  derivations; the pairing must be derived in the SUSY algebra substrate
-  before it can carry the benchmark.
-- `FiniteBlockPairedSpectrum` converts positive-energy SUSY pairing blocks
-  into a finite paired-spectrum interface, deriving multiplicity equality from
-  block bijections instead of accepting it only as a spectrum field.  Its
-  zero-mode sectors are typed finite objects, not raw numeric counts.
-  It also proves the finite implication from nonzero index to a nonempty
-  zero-mode sector, produces an inhabited zero-mode type from a nonzero index,
-  offers an enriched finite ground-state bridge from zero-mode sectors to
-  actual zero-energy states, proves the finite integer-valued trace theorem,
-  and now composes a nonzero computed finite trace directly into a zero-energy
-  state without asking paper files to insert a separate nonzero-index premise.
-- `Examples.SUSYQuantumMechanics` now exposes a concrete positive-energy
-  pairing block tied to the displayed supercharge and Hamiltonian action; this
-  is the finite-model seed for B1, not a substitute for the full
-  harmonic-oscillator or SU(N) T3 derivations.
-- `Examples.SUSYHarmonicOscillator` proves the exact finite-cutoff
-  supertrace cancellation for the SUSY oscillator spectrum and packages each
-  cutoff as a block-paired finite spectrum.  It also has an explicit finite
-  cutoff state carrier, proves the bosonic vacuum is the unique zero-energy
-  state, instantiates the finite ground-state bridge, and proves the cutoff
-  trace sequence converges to `1` because every cutoff already equals `1`.
-  The cutoff model now also derives a zero-energy state from the nonzero
-  computed finite trace itself.  It is not yet the full analytic infinite-trace
-  theorem for an untruncated Hilbert space.
-- `WittenConstraints.lean` no longer uses the old single-case compactification
-  enums; T3 geometry, boundary condition, spin structure, gauge twist,
-  finite-volume regulator, and preserved supercharge selection are typed.  It
-  now imports the SUSY harmonic-oscillator cutoff theorem family and the SU(2)
-  quantized-sector carrier theorem family while still failing the full SU(N)
-  `T^3` reader-reconstruction benchmark.
-- `Examples.SU2T3VacuumSector` provides a concrete SU(2) quantized
-  vacuum-sector carrier with two sectors and proves both the cardinality and
-  the constant projection to the classical trivial flat connection.  This is a
-  finite carrier at the honest quantum-sector boundary, not a raw
-  `FlatModuli` cardinality theorem and not the full Witten SU(N) derivation.
-- `Examples.PoiseuilleFlow` is the first theorem-bearing FluidMechanics
-  canonical instance: it differentiates the explicit parabolic pipe-flow
-  profile, computes its cylindrical radial Laplacian, proves wall no-slip
-  facts, derives the cylindrical volumetric-flux primitive and
-  Hagen-Poiseuille flow-rate value `π ΔP R^4/(8 μ L)`, and proves the reduced
-  steady pressure-driven axial Navier-Stokes residual vanishes in the pipe
-  interior.
-- `Examples.CouetteFlow` adds a second theorem-bearing FluidMechanics load test:
-  it differentiates the explicit linear planar shear profile, proves the planar
-  shear Laplacian vanishes, proves plate boundary velocities, and proves the
-  reduced steady planar shear Navier-Stokes residual vanishes.
-- `Examples.PlanarStagnationFlow` replaces the old uninstantiated
-  `ExactNSSolutions` Taylor-Green schema with a less-reduced planar
-  incompressible Navier-Stokes computation: it derives the velocity
-  derivatives, divergence, convective acceleration, pressure gradient,
-  vanishing viscous Laplacians, and both steady momentum residuals from
-  explicit formulas.
-- `Examples.PlanarPotentialFlow` removes the remaining uninhabited
-  Euler/potential/vorticity theorem-records from the FluidMechanics lane and
-  replaces them with planar potential and scalar-vorticity interfaces consumed
-  by the same explicit stagnation field.  It proves the potential derivatives,
-  generated velocity, zero scalar vorticity, and zero vorticity-advection
-  residual from formulas.
-- `Examples.RankineHugoniotShock` removes the uninhabited conservation,
-  compressible-thermodynamics, and flow-regime theorem records, while keeping
-  the actual jump-condition predicate.  It derives downstream velocity from
-  mass flux, downstream pressure from normal-momentum flux, and proves the
-  concrete one-dimensional normal shock satisfies the Rankine-Hugoniot
-  conditions.
-- `Examples.ClassicalHarmonicOscillator` is the first theorem-bearing
-  ClassicalMechanics canonical instance: it computes the partial derivatives
-  of `H(q,p)=p^2/(2m)+kq^2/2`, proves the displayed sinusoidal trajectory
-  satisfies Hamilton's equations for `k=mω^2`, derives local energy
-  conservation from those equations, and simplifies the exact energy to
-  `(mω^2/2)(A^2+B^2)`.
-- `ClassicalFieldTheory.Scalar` now has a finite affine scalar-field substrate
-  with computed second derivatives, flat d'Alembertian, and typed massless
-  Klein-Gordon residual.  `Examples.MasslessAffineScalar` evaluates
-  `φ(t,x,y,z)=1+2t`, computes its derivatives at the coordinate level, and
-  proves its massless KG residual vanishes.  This is a classical pre-step, not
-  the full free Klein-Gordon/Wightman canonical instance.
-- `Examples.MasslessPlaneWaveScalar` proves the trigonometric derivative
-  calculation for `φ(t,x)=sin(k(x-t))`: first and second time/spatial
-  derivatives are derived using Mathlib `HasDerivAt` lemmas, and the
-  one-spatial-dimensional massless wave-operator residual cancels.
-- `Examples.ComplexScalarAQFT` is the first concrete AQFT load test over actual
-  Mathlib algebra: each local algebra is `ℂ`, isotony and covariance use
-  identity `StarAlgHom`s, locality is derived from commutativity of complex
-  multiplication, the canonical state is proved positive by `star z * z`, and
-  the singleton zero-momentum spectrum has a sequential closure proof.  This is
-  a Haag-Kastler interface inhabitant, not the free Klein-Gordon net.
-- `QuantumInformation.Channels` now has concrete Pauli `X` and `Z` operators
-  on the actual `Qubit` Hilbert carrier, proves their linearity, basis action,
-  involution laws, and the `XZ = -ZX` anticommutation relation.  This begins
-  replacing the non-Bell QI schema layer with computable finite-qubit content.
-- `QuantumInformation.Channels` also has a finite density-kernel Pauli-X
-  conjugation map, proves it swaps the computational projectors
-  `|0⟩⟨0|` and `|1⟩⟨1|`, and proves the kernel map is involutive.
-- `QuantumInformation.Channels` has an explicit computational-basis dephasing
-  map on finite qubit matrix kernels; it proves projector fixed points,
-  dephasing of the coherent `|+⟩⟨+|` kernel to `I/2`, trace preservation, and
-  channel idempotence.
-- `QuantumInformation.PartialTrace` and `Entropy` now include a finite
-  two-qubit density-matrix substrate, compute both partial traces of the Bell
-  `Φ+` density matrix to `I/2`, prove the reduced traces are one, and derive
-  the diagonal qubit von Neumann entropy value `log 2` by finite sums.
-- `QuantumInformation.Correlations` now has finite qubit-kernel correlation
-  computations: computational-basis projector kernels, Hilbert-Schmidt overlap,
-  pure-kernel fidelity, diagonal trace distance, and theorems deriving
-  orthogonal projector fidelity `0` and trace distance `1`.
-- `QuantumInformation.Entanglement` now has a finite separable product-kernel
-  computation: the two-qubit product projector
-  `(|i⟩⟨i|) ⊗ (|j⟩⟨j|)` is reduced by partial trace to its left and right
-  computational projector factors.
-- `QuantumInformation.InformationTheorems` keeps the reusable
-  `PageEntropySnapshot` comparison interface.  Concrete half-evaporated
-  snapshot theorem wrappers are not a benchmark derivation and have been
-  removed.
-- `GeneralRelativity.Schwarzschild` no longer exports Schwarzschild radius,
-  horizon-area, photon-sphere, or ISCO values as literal result definitions.  It
-  keeps the coordinate mass length, lapse factor, horizon zero-locus, explicit
-  metric tensor, a derived diagonal-symmetry theorem, and an explicit axis point
-  proved to lie on the lapse-zero horizon set.  The uninstantiated
-  `SchwarzschildTheory` record is removed; examples may expose concrete
-  coordinate witnesses, but full black-hole promotion must wait for derived
-  connection, curvature, vacuum-EFE, asymptotic, and event-horizon data.  Future
-  GR theorem work must derive area, photon-sphere, and ISCO claims from the
-  metric, connection, curvature, or geodesic equations.
-- `GeneralRelativity.BlackHoles` no longer stores black-hole thermodynamics or
-  singularity theorems as uninstantiated theorem records.  It keeps the typed
-  first-law variation data and derives a concrete zero residual when `δM` is
-  solved from `κδA/(8πG)+ΩδJ+ΦδQ`; Penrose/Hawking-Penrose claims must return
-  only with concrete causal-geodesic substrate.
-- `GeneralRelativity.Singularities` no longer stores cosmic censorship, BKL,
-  Kerr-ring, Schwarzschild-spacelike, or Penrose-compactification claims as
-  theorem-record fields.  It keeps singularity predicates and derives a
-  concrete inverse-radius curvature blow-up from an explicit radial witness;
-  global censorship or compactification claims must return only with concrete
-  spacetime instances.
-- `GeneralRelativity.Kerr` and `GeneralRelativity.ReissnerNordstrom` no longer
-  store energy-extraction, singularity, global theory, black-hole parameter, or
-  extremality wrappers as theorem-record fields.  Their horizon radii are
-  factored through explicit discriminants, with Lean theorems deriving
-  inner/outer horizon coincidence in the extremal zero-discriminant case.
-- `GeneralRelativity.GravitationalWaves` no longer stores wave speed, source,
-  and detector behavior as uninstantiated `GWTheory`/`GWSources`/`GWDetection`
-  records.  It keeps binary data and derives positive chirp mass plus explicit
-  plus/cross strain-tensor symmetry and detector-response amplitudes from
-  concrete tensor contractions.  The former `PerturbedMetric` and
-  `MinkowskiPerturbationMetricData` promotion records are removed; linearized
-  `η+h` expressions stay at the linearized tensor level until a genuine
-  nondegenerate metric instance is constructed.
-- `GeneralRelativity.Cosmology` no longer stores cosmological parameters,
-  standard solutions, maximal-symmetry spacetimes, or observational cosmology as
-  uninstantiated theorem-record fields.  It keeps FLRW chart/equation
-  predicates and derives de Sitter scale-factor positivity, constant de Sitter
-  Hubble rate, the redshift scale-factor ratio, and CMB temperature-scaling
-  value from explicit formulas.
-- `GeneralRelativity.EinsteinEquations` no longer packages the Einstein field
-  equations in `EFETheory`, `DifferentiatedEFEConservationData`, or an unused
-  total-action wrapper.  It keeps the EFE/vacuum/conservation predicates,
-  proves that vacuum EFE is EFE with zero stress-energy, and derives
-  stress-energy conservation directly from contracted Bianchi plus the explicit
-  differentiated-EFE relation.
-- `GeneralRelativity.EnergyConditions` no longer packages perfect-fluid energy
-  conditions in `PerfectFluidEnergyConditionData` or a combined theorem wrapper.
-  It keeps the generic WEC/NEC predicates and stress-tensor contraction theorem,
-  and adds a concrete Minkowski rest-frame perfect fluid whose stress
-  contraction, WEC, and NEC are derived directly from `ρ ≥ 0`, `ρ+p ≥ 0`,
-  and the timelike/null metric equations.
-- `GeneralRelativity.Supergravity` no longer stores Appendix-N supergravity
-  claims as source-claim package records.  It now starts from a concrete
-  eleven-dimensional massless multiplet computation: physical graviton,
-  three-form, and gravitino polarizations are computed from transverse
-  little-group formulas, and Lean derives the `128=128` boson/fermion balance
-  plus the total physical-state count `256`.  Curved spinors, type-II form
-  relations, Green-Schwarz fluxes, special/quaternionic Kahler geometry, and
-  gauged-potential packages may return only with typed geometric substrate or
-  theorem-bearing examples.
-- `StringTheory.Prologue` no longer exports Section-01 source-claim discharges
-  for Weinberg-Witten motivation or large-`N` flux strings, and its stale
-  support ids have been removed from the active assumption registry.  It keeps
-  Weinberg-Witten as a typed compatibility target while source-faithful no-go
-  derivations remain in the QFT/Papers Weinberg-Witten lanes.  Its large-`N`
-  content now starts from explicit real `1/(N+1)` amplitudes: Lean evaluates
-  their complex norm-square, proves they satisfy the suppression predicate,
-  proves the nonnegative-coefficient bound decreases with rank, and weakens
-  splitting/joining limits from larger to smaller rank.
-- `StringTheory.EffectiveString` no longer exports Section-02 source-claim
-  wrappers for the Regge trajectory or bosonic critical dimension.  It keeps
-  NG/Polyakov action interfaces as honest open structure, derives the folded
-  rotating closed-string Regge relation from the explicit `E = 2πT/ω` and
-  `J = πT/ω²` formulas, and derives `D=26` from the gauge-fixed total central
-  charge `c_total = D - 26`.  NG/Polyakov classical equivalence may return as a
-  theorem only after the metric equation-of-motion and gauge-fixing argument are
-  represented in Lean.
-- `StringTheory.BosonicQuantization` no longer exports Section-03 source-claim
-  wrappers for BRST physical-state cohomology, Siegel level matching, or the
-  closed bosonic mass formula, and its stale support ids have been removed from
-  the active assumption registry.  It now starts from a square-zero BRST complex
-  and explicit closed-string oscillator levels: Lean builds the closed-state
-  submodule, exact-state image, and quotient setoid for BRST cohomology; proves
-  BRST exact states are closed; proves vanishing integer level mismatch is
-  equivalent to level matching; derives Siegel-level matching; evaluates the
-  tachyon and first massless mass-shell values; proves zero mass at positive
-  `alphaPrime` plus level matching is exactly `N_L=N_R=1`; and proves positive
-  simultaneous oscillator increments strictly raise mass-squared.  Full
-  BRST-current OPEs, DDF equivalence, and old-covariant classification remain
-  future theorem-bearing substrate.
-- `StringTheory.Backgrounds` no longer exports Section-03 source-claim
-  discharges for Weyl-beta vanishing, beta-to-spacetime-EOM transport, or the
-  `c=1` massless relation, and its stale support ids have been removed from the
-  active assumption registry.  It now exposes componentwise
-  `BetaEOMIdentification` and proves that such an identification transports
-  Weyl-invariant beta-function vanishing into spacetime effective equations; it
-  constructs a finite-coordinate flat background with zero beta functions and
-  derives its consistency relation; and it derives the displayed `c=1`
-  massless equation and residual cancellation from the lightlike momentum
-  alternatives `k0 = k1` or `k0 = -k1`.  Full sigma-model beta-function
-  formulae, dilaton curvature terms, and CFT deformation/OPE derivations remain
-  future theorem-bearing substrate.
-- `StringTheory.ClosedStringFieldTheory` no longer exports Section-05
-  source-claim package records for the closed-SFT field space, off-shell
-  amplitudes, BRST differential forms, plumbing compatibility, Siegel
-  propagators, 1PI action, bracket equations, massless dictionary, or
-  background-independence maps.  Its stale `stringSft*` support ids have been
-  removed from the active assumption registry.  The lane now derives concrete
-  substrate facts: the three-punctured sphere cycle dimension, unit-normalized
-  tree amplitude evaluation, scalar BRST/exterior cancellation, plumbing
-  boundary cancellation in the unit-disk model, zero-preservation for composed
-  Siegel propagators, zero-interaction 1PI evaluation, classical and
-  `L_infinity` cancellation criteria, zero-field massless dictionary values, and
-  preservation by the identity background map.  Full worldsheet BRST forms,
-  moduli-space cycle construction, geometric master equation, and genuine
-  background independence remain future theorem-bearing frontiers.
-- `StringTheory.AdS3CFTBridge` has been reduced to a compatibility import
-  boundary.  The old Section-22 cross-lane bridge declarations were deleted
-  because they packaged string-side and CFT-side assumptions under new names
-  rather than deriving AdS3/CFT2 facts.  Future Section-22 work must strengthen
-  `AdS3CFT2.lean` or the shared 2D-CFT lanes directly; bridge vocabulary may
-  return only as a functorial or theorem-bearing construction with concrete
-  consumers.
-- `StringTheory.SingularityCFTBridge` has likewise been reduced to a
-  compatibility import boundary.  The old Section-19 orbifold/DSLST/Liouville/
-  conifold bridge declarations were package restatements, not singularity/CFT
-  derivations.  Future work belongs in `GeometricSingularities.lean` and the
-  shared 2D-CFT modules until there is a concrete functorial or theorem-bearing
-  dictionary.
-- `StringTheory.MatrixTheory` no longer stores Section-26 BFSS/DVV and
-  matrix-string claims as source-claim package records.  It now begins with the
-  finite BFSS bosonic matrix substrate: finite coordinate matrices, matrix
-  commutators, the quartic commutator potential, separated diagonal D0
-  configurations, and a concrete noncommuting two-D0 configuration.  Lean
-  derives zero potential for every separated diagonal background and potential
-  `16` for the Pauli-like noncommuting example.  BFSS thermodynamics,
-  S-matrix convergence, DVV twist-field, and matrix-string amplitude claims are
-  not active library content until rebuilt from typed substrate.
-- `StringTheory.SuperstringQuantization` no longer exports Section-6
-  superstring source-claim package records.  It now contains theorem-bearing
-  RNS quantization substrate: central-charge accounting derives the
-  ten-dimensional criticality criterion, NS/R level arithmetic derives the
-  first massless levels, type-II GSO chirality distinguishes IIA from IIB,
-  closed RNS mass-squared zero is equivalent to level zero under positive
-  `alpha'` and level matching, and the surviving BRST complex proves exact
-  states are closed from square-zero nilpotency.  Full super-Polyakov gauge
-  fixing, BRST-current OPEs, picture-changing cohomology, massless
-  vertex-operator classification, and spacetime-SUSY current algebra may return
-  only with theorem-bearing substrate or explicit future support boundaries.
-- `StringTheory.SuperstringGeneralBackgrounds` no longer exports Section-09
-  source-claim package records for NSR/GSO sector decomposition, NSNS
-  deformations, supersymmetric NLSMs, NSNS tree action, Calabi-Yau `(2,2)`
-  structure, flat-`B` instanton phases, Green-Schwarz kappa symmetry,
-  light-cone spectrum, or type-II superspace constraints.  Its stale
-  `stringSuperBackground*` support ids have been removed from the active
-  assumption registry.  The lane now derives finite substrate facts: closed NSR
-  picture sums, marginality of the integrated
-  NSNS descendant, component/superspace normalization equality, the pure-`H`
-  term in the tree integrand, Calabi-Yau central charge `3n` from explicit
-  free-field content, threefold spectral-flow weight `3/2`, threefold
-  supercharge count `8`, flat-`B` period additivity, BPS denominator recovery,
-  GS light-cone field counts, and dimension-zero `H` sign cancellation.  Full
-  SCFT deformation theory,
-  Ricci-flat/Yau existence, kappa-symmetry variation in curved superspace, and
-  explicit non-flat supergravity backgrounds remain future theorem-bearing
-  frontiers.
-- `StringTheory.SuperstringPerturbation` no longer exports Section-7
-  source-claim package records for supermoduli gauge fixing, SRS transitions,
-  odd-moduli counting, Berezinian integration, plumbing/factorization,
-  PCO formalism, spurious-singularity control, or vertical integration.  Its
-  stale `stringSuperPerturbative*` support ids have been removed from the active
-  assumption registry.  The lane now derives finite substrate facts:
-  spin-structure sign data and count formulas, even and odd supermoduli dimension formulas,
-  separating and nonseparating NS plumbing counts, NS/R odd-moduli increments,
-  four-NS tree PCO count and genus-zero picture balance, split `1|1`
-  Berezinian reduction, super-plumbing coordinate and cylinder-length facts,
-  `i epsilon` channel denominator nonvanishing and propagator cancellation,
-  normalization-recursion phase cancellation, beta-gamma zero-mode determinant
-  recovery, determinant/theta regularized-integrand cancellation,
-  PCO-coordinate shift invariance, endpoint reversal for vertical PCO segments,
-  and horizontal recovery after vertical-slit cancellation.  Full supermanifold
-  integration, SCFT OPE derivation of the PCO, all-spin-structure GSO sums, and
-  analytic control of spurious singularities remain future theorem-bearing
-  frontiers.
-- `StringTheory.SuperstringFieldTheory` no longer exports Section-10
-  source-claim package records for NS/R field space, off-shell chains, Ramond
-  plumbing, picture-adjusted 1PI propagation, Ramond-tower regularization, BV
-  quantum master data, RR kinetic matching, bracket equations, flat brackets, or
-  pp-wave solutions.  Its stale `stringSuperSft*` support ids have been removed
-  from the active assumption registry.  The lane now derives finite substrate
-  facts: four-NS tree chain dimension and PCO count, unit-normalized amplitude
-  evaluation, separating NS plumbing PCO additivity, picture-adjusted zero
-  preservation, finite Ramond cutoff bounds, BV residual cancellation, positive
-  RR kinetic coefficient for positive coupling, field-equation and flat-bracket
-  cancellation criteria, and pp-wave residual cancellation.  Full supermoduli
-  chain geometry, PCO vertical-integration independence, quantum BV master
-  equation, RR supergravity matching, and all-order pp-wave construction remain
-  future theorem-bearing frontiers.
-- `StringTheory.OpenStringFieldTheory` no longer exports Section-15
-  source-claim package records for classical BV, `A_infinity` equations,
-  Witten cubic OSFT, level-truncation tachyon condensation, `KBc` wedge algebra,
-  tachyon-vacuum, marginal/rolling tachyon, Erler-Maccaferri, or open+closed BV
-  constructions.  Its stale `stringOsft*` support ids have been removed from
-  the active assumption registry.  The lane now derives finite substrate facts:
-  the four-puncture disk moduli dimension, classical action reduction under
-  vanishing correction terms, cubic equation and gauge residual cancellation,
-  the level-zero tachyon residual factorization,
-  wedge-width associativity and identity, `KBc` homotopy exactness,
-  marginal/rolling-tachyon residual cancellation, Erler-Maccaferri projection
-  idempotence, and open+closed bosonic/super BV residual cancellation.  Full
-  boundary moduli-chain geometry, BV master equations, analytic tachyon vacuum,
-  marginal OPE regularization, rolling-tachyon phase-space construction, and
-  open+closed super-SFT tadpole analysis remain future theorem-bearing
-  frontiers.
-- `StringTheory.DInstantons` no longer exports Section-16 source-claim package
-  records for transseries/moduli integration, `c=1` ZZ instantons, type-IIB
-  D(-1) instantons, open+closed zero-mode gauge fixing, normalization
-  extraction, or multi-instanton IKKT scaling.  Its stale `stringDinstanton*`
-  support ids have been removed from the active assumption registry.  The lane
-  now derives finite substrate facts: the non-perturbative part of a
-  three-sector transseries, multiplicativity of semiclassical weights under
-  additive instanton actions, positivity of generic exponential instanton
-  weights and of the ZZ action at positive coupling, real and imaginary
-  components of the type-IIB D(-1)/anti-D(-1) axio-dilaton actions,
-  zero-mode gauge-volume recovery, positivity of displayed
-  single-instanton normalization powers, positive Chan-Paton matrix mode count,
-  and nonnegativity of a finite IKKT positive-term sum.  Full D-instanton
-  moduli-space integration, matrix-model bounce matching, supermoduli measures,
-  exact `tau2^(-7/2)` normalization, and IKKT localization remain future
-  theorem-bearing frontiers.
-- `StringTheory.PerturbativeScattering` no longer exports Section-04
-  source-claim package records for moduli amplitudes, Beltrami insertions,
-  ghost anomalies, BRST boundary terms, plumbing fixtures, tree factorization,
-  normalization recursion, Virasoro-Shapiro kernels, torus measures, or `c=1`
-  thermal duality.  Its stale `stringPerturbative*` support ids have been
-  removed from the active assumption registry.  The lane now derives finite
-  substrate facts: separating and self-plumbing moduli-dimension counts,
-  ghost-number selection from `b`/`c` insertion counts, Beltrami/contour
-  equality from zero mismatch, BRST boundary cancellation, plumbing-coordinate
-  and cylinder-length facts, `i epsilon` denominator nonvanishing and
-  propagator cancellation, sphere-normalization prefactor reduction,
-  Virasoro-Shapiro kinematic/coefficient facts, torus ghost-measure positivity,
-  and `c=1` thermal T-duality of the finite density formula.  Full
-  moduli-space forms, ghost CFT correlators, BRST contour manipulations,
-  tachyon-amplitude regularization, and higher-loop modular integrals remain
-  future theorem-bearing frontiers.
-- `StringTheory.DBranes` no longer exports Section-12 source-claim packages for
-  bosonic/type-II/non-BPS boundary data, open-string spectra, Chan-Paton
-  enhancement, intersecting ND sectors, or D-branes at angles.  Its stale
-  `stringDbrane*` support ids have been removed from the active assumption
-  registry.  The lane now derives finite substrate facts: the critical 26D and
-  10D Neumann/Dirichlet splits, boundary-state reflection involutivity, open
-  bosonic mass-shell numerator recovery with level-zero tachyonicity and
-  level-one masslessness, constant-scalar position shifts, endpoint charge
-  cancellation, Chan-Paton diagonal/off-diagonal decomposition, stretched-string
-  mass denominator recovery, Type-II half-supersymmetry count, GSO-projected
-  open-superstring masslessness, unprojected NS tachyonicity, RR-charge
-  cancellation for brane-antibrane pairs, non-BPS `sqrt 2` normalization
-  squared, ND-sector mass numerator recovery with ND=4 masslessness and ND=2
-  tachyonicity, the elementary ND quarter-BPS count, D1-D1' angle tachyonicity,
-  D2-D2' angle-pair cancellation, equal-angle masslessness, and zero-modulus
-  recovery of the intersecting-D2 locus.  Boundary-CFT gluing construction,
-  BRST cohomology equivalences, full cylinder crossing, Ramond spin-field
-  Clifford analysis, and general angle supersymmetry-projector eigenspaces
-  remain future theorem-bearing frontiers.
-- `StringTheory.DBraneDynamicsBosonic` no longer exports Section-13
-  source-claim package records for open+closed boundary perturbation, disc
-  amplitudes, Chan-Paton gauge structure, cylinder duality, Nambu-Goto/DBI
-  effective actions, graviton-dilaton exchange, or `c=1` ZZ/FZZT sectors.  Its
-  stale `stringDbraneDynamicsBosonic*` support ids have been removed from the
-  active assumption registry.  The lane now derives finite substrate facts:
-  open-plumbing and loop-pinching moduli-dimension identities, the
-  `K_o = -1/alpha'` residue normalization, disc three-tachyon normalization and
-  cubic-potential relation, positive Chan-Paton matrix mode count, bosonic
-  D-brane tension denominator recovery, T-dual circle normalization, invariance
-  of `B + 2 pi alpha' F`, D2/D1 Born-Infeld tilt matching, the universal
-  graviton+dilaton exchange bracket `6`, positivity and denominator recovery of
-  the ZZ mass, FZZT real-slice no-relevant-deformation weight bound, the
-  ZZ-FZZT tension-times-length energy formula, and long-string energy
-  subtraction.  Boundary-CFT crossing, full amplitude integrals, tachyon
-  condensation, DBI derivative corrections, and MQM long-string duality remain
-  future theorem-bearing frontiers.
-- `StringTheory.DBraneDynamicsTypeII` no longer stores Section-14 type-II
-  D-brane dynamics claims as source-claim packages.  It derives boundary
-  supermoduli shift identities, spin-structure and open-closed denominator
-  recursions, disc Yang-Mills and `alpha'^2 F^4` denominator recoveries, the
-  BPS NSNS/RR cylinder-force cancellation, minimal RR Dirac pairing, IIA/IIB
-  coupling rescalings, the BIon first-order normalization and F1 energy density,
-  stretched-string mass recovery, the leading D0 `v^4/r^7` numerator, and the
-  BFSS center-of-mass kinetic rescaling.  Full kappa-symmetric DBI/WZ
-  invariance, wrapped-brane calibration theorems, non-Abelian SYM derivation,
-  and the BFSS threshold-bound-state index remain future theorem-bearing
-  frontiers rather than active assumptions.
-- `StringTheory.Conventions` no longer stores Appendix-A convention tables as
-  source-claim packages.  It keeps explicit coupling and tension formulas and
-  derives the bosonic handle exponent shift, the heterotic Yang-Mills coupling
-  rewrite through `kappa`, positivity of the bosonic open-to-closed coupling and
-  D-brane tension under physical hypotheses, the type-IIB D3 tension
-  simplification, and the M2/M5 tension relation.  Full dimensionful unit
-  typing and cross-lane quantity semantics remain future work.
-- `StringTheory.Anomalies` no longer stores Appendix-O string anomaly claims as
-  source-claim package records.  It keeps rational coefficient triples for the
-  10D Majorana-Weyl, gravitino, and self-dual four-form 12-form anomaly
-  polynomials, proves the type-IIB coefficient cancellation, evaluates that
-  cancellation on arbitrary curvature monomials, proves that dimension `496`
-  removes the residual type-I/heterotic Majorana-Weyl term, and records the
-  Green-Schwarz counter-variation formula.  The full descent-form and
-  characteristic-class derivations remain in the QFT/path-integral frontier.
-- `StringTheory.TypeIOrientifolds` no longer stores Section-17 type-I and
-  orientifold claims as source-claim package records, and its stale package
-  support ids have been removed from the active assumption registry.  It now
-  derives concrete unoriented/type-I formula facts: the four one-loop topologies have
-  `chi = 0`, the type-I RR projection retains exactly the two-form potential,
-  the O9/D9 tadpole equation is equivalent to `N = 32`, the resulting
-  antisymmetric Chan-Paton algebra dimension is `496`, two O8-minus charges
-  match one O9-minus charge under T-duality bookkeeping, and the non-BPS D0
-  D0-D9 fermion flavor count follows from tadpole cancellation.  Crosscap
-  oscillator states, Klein-bottle/Mobius normalization, D1/D5 spectra,
-  amplitude normalization, and effective-action matching remain future theorem
-  substrate rather than active package assumptions.
-- `QFT.Euclidean.MatrixQuantumMechanics` no longer exports Appendix-Q MQM
-  assumption-discharge packages.  It keeps coefficient/formula-level MQM
-  substrate and theorem-bearing checks: diagonal canonical commutator
-  coefficients, the derivative of the `c=1` inverted harmonic potential, the
-  Fermi branch-density identity, outgoing-leg symmetry of the Born `1 -> 2`
-  formula, and the long-string counterterm recovery identity.  Singlet-sector
-  reduction, instanton corrections, reflection amplitudes, and integral
-  equations remain outside the active library until they are rebuilt with real
-  substrate or narrow typed gaps.
-- `ClassicalFieldTheory.Electromagnetic` now has a concrete affine U(1)
-  Maxwell substrate: affine potentials, field strength `F=dA`, gauge
-  transformation by a quadratic phase, derived gauge invariance, Bianchi, and
-  source-free constant-field Maxwell equations.  It also defines the diagonal
-  Minkowski contraction `F_{μν}F^{μν}` and affine Maxwell Lagrangian density.
-  `Examples.MaxwellU1` computes a constant electric field from `A_0=-Ex`
-  and a constant magnetic field from `A_y=Bx`, derives contractions
-  `F_{μν}F^{μν}=-2E^2` and `F_{μν}F^{μν}=2B^2`, and derives the
-  Lagrangian densities `E^2/2` and `-B^2/2`.  It also computes the combined
-  constant field with `A_0=-Ex` and `A_y=Bx`, deriving
-  `F_{μν}F^{μν}=2(B^2-E^2)`, Lagrangian density `(E^2-B^2)/2`,
-  lower-index stress-energy energy density `T_{00}=(E^2+B^2)/2`, and
-  off-diagonal stress component `T_{0y}=T_{y0}=-EB`; the affine stress-energy
-  tensor is also proved symmetric and traceless.
-  The same affine substrate now exposes gauge-invariant quantities for
-  field-strength components, `F_{μν}F^{μν}`, and the Maxwell Lagrangian density,
-  with `Examples.MaxwellU1` evaluating those observables on the concrete field.
-- `Philosophy.Framework` now exposes `FrameworkRealization` and the
-  `IsFrameworkInstance` predicate.  `Examples.MaxwellU1` is the first concrete
-  client: the constant-electric-field affine potential interprets into the
-  affine U(1) Maxwell framework with source-free Maxwell and Bianchi equations
-  as non-vacuous admissibility conditions, while framework validity also
-  derives gauge invariance.
-- `QFT.GaugeTheory.VectorLike` keeps the positive Euclidean weight substrate and
-  the explicit trivial complex-line fermion-pair instance.  The finite
-  reflection-pair cancellation wrappers and `Examples.VectorLikePositivity` have
-  been removed; Vafa-Witten progress must come from QCD/path-integral
-  reflection, determinant positivity, and chiral-limit substrate.
-- `Examples.Phi4OneLoopBetaFunction` has been removed.  The former file encoded
-  the one-loop channel count, scalar-bubble coefficient, and beta expression as
-  literals without a Feynman-rule or integral substrate.  Phi^4 may return only
-  as a Layer 1+2+3+4 development: explicit field/Feynman primitives, a
-  regularized one-loop amplitude formula, and Lean theorems deriving the
-  coefficient from that substrate.
-- `QFT.RG.TwoDimensionalFlows` retains the minimal-model and hand-built linear
-  c-flow definitions without arithmetic theorem wrappers.  `cTheorem` progress
-  must come from spectral positivity, Ward identities, and RG chain-rule
-  derivations, not literal endpoint values.
-- `QFT.CFT.TwoDimensional.Examples` keeps the free-boson formula definitions,
-  but the central-charge, vertex-weight, and T-duality arithmetic wrappers have
-  been removed.  `Examples.Free2DBosonCFT` keeps only the logarithmic
-  fluctuation unboundedness calculation.
-- The FluidMechanics lane keeps the K41 dimensional-exponent uniqueness results
-  plus Poiseuille, Couette, planar stagnation-flow Navier-Stokes, and planar
-  potential/vorticity examples, plus a concrete Rankine-Hugoniot normal-shock
-  calculation.  First-pass coherence wrappers for viscosity, continuity,
-  potential flow, vorticity transport, and Mach-regime incompatibility have
-  been removed until they are replaced by more substantive canonical-instance
-  derivations.  Do not reintroduce uninhabited "exact solution", "theory", or
-  classification records whose physics content is stored as fields rather than
-  derived in concrete examples.
-- `IndexObstructionData` requires the three named Witten gap tokens:
-  T3 regulator preserves SUSY, regulated-spectrum analytic control, and the
-  continuum/vacuum bridge from an integer beta-independent index.
-- `PaperLogic.FaithfulnessLedger`, `ReaderReconstructionTest`, and
-  `StringTheory.SourceClaims` exist and are useful when they expose real gaps
-  or provenance.
-- `BellCHSH` is the model paper absorption: finite CHSH content lives in the
-  library and `Papers/Bell.lean` is a benchmark client.
-
-## Correct Diagnosis
-
-The repo's problem is not that a definitions-first physics library has a high
-line-to-theorem ratio.  That is expected.  The real risks are:
-
-- unsound definitions: labels in place of objects, unconstrained carriers, or
-  misstated physics;
-- paper files that only mirror claim graphs and do not provide theorem-level
-  reconstructions;
-- metadata layers that add no reader value;
-- support boundaries that hide gaps instead of naming them.
-
-`WittenConstraints.lean` was the lead failure.  It has now been cut down to a
-thin paper benchmark that imports theorem-bearing SUSY oscillator and SU(2)
-`T^3` vacuum-sector carriers, records provenance, and names the remaining
-regulator/SU(N)/continuum gaps.  It still fails reader reconstruction for the
-full Witten 1982 route, but it no longer owns a paper-local regulated-system or
-source-theory schema.
-
-## S Plan: Library Soundness
-
-### S1. Definition Soundness Audit
-
-Maintain `docs/audits/definition_soundness.csv` with one row per
-`structure`, `class`, and `inductive`:
-
-```csv
-file,line,name,kind,faithful,non_vacuous,coherent,honest_gaps,reader_useful,verdict,reason
+```
+PhysicsLogic/
+├── Core/                        # Infrastructure shared by all lanes
+│   ├── Units.lean               # Dimensional types (type-safe, phantom-typed ℝ wrappers)
+│   ├── Calculus.lean            # Functional derivatives, distributional support
+│   ├── TensorCalculus.lean      # Abstract-index tensors with valence tracking
+│   ├── Meta.lean                # Unified metadata annotation (replaces Philosophy + PaperLogic)
+│   ├── Symmetry.lean            # Group actions, representations (from old Symmetries/)
+│   └── SpaceTime.lean           # Manifold, metric, causal structure (from old SpaceTime/)
+│
+├── ClassicalMechanics/          # Finite-dim mechanics (well-founded, keep)
+│   ├── Lagrangian.lean
+│   ├── Hamiltonian.lean
+│   ├── CanonicalTransforms.lean
+│   ├── PhaseSpace.lean
+│   └── Integrable.lean
+│
+├── ClassicalFieldTheory/        # Classical field theory (from old ClassicalFieldTheory/)
+│   ├── Action.lean              # Action functionals, variational calculus
+│   ├── Fields.lean              # Field configurations, coordinate charts
+│   ├── EulerLagrange.lean       # EL equations as theorems (not just definitions)
+│   ├── GaugeTheory.lean         # U(1), SU(N), connection/curvature
+│   └── EnergyMomentum.lean      # Stress-energy, conservation
+│
+├── GeneralRelativity/           # Geometric GR (rewrite from scratch)
+│   ├── Manifold.lean            # Smooth 4-manifold, atlas, charts
+│   ├── Metric.lean              # Lorentzian metric, signature, causal structure
+│   ├── Connection.lean          # Levi-Civita connection, covariant derivative
+│   ├── Curvature.lean           # Riemann, Ricci, Weyl, curvature identities
+│   ├── EinsteinEquations.lean   # EFE as theorem (not structure definition)
+│   ├── Schwarzschild.lean       # Exterior solution; Birkhoff aspirational
+│   ├── Kerr.lean                # Rotating black hole, horizon structure
+│   └── Singularities.lean       # Geodesic incompleteness (aspirational)
+│
+├── FluidMechanics/              # Consolidate: remove empty shells, keep analysis
+│   ├── Basic.lean               # Continuity, Cauchy momentum, constitutive relations
+│   ├── Incompressible.lean      # Navier-Stokes, Poiseuille, Couette
+│   └── Compressible.lean        # Euler, Rankine-Hugoniot (only if ≥1 theorem proved)
+│
+├── QuantumMechanics/            # From old Quantum/
+│   ├── States.lean              # Pure states, mixed states, rays
+│   ├── Measurements.lean        # POVM, Born rule, repeatability
+│   ├── Composite.lean           # Tensor products, entanglement
+│   └── Spin.lean                # Pauli matrices, SU(2) representations
+│
+├── QuantumInformation/          # Separately maintained (from old QuantumInformation/)
+│   ├── BellCHSH.lean            # Bell inequality, CHSH
+│   ├── Channels.lean            # Quantum channels
+│   ├── Entanglement.lean        # Entanglement measures
+│   ├── Entropy.lean             # von Neumann, Renyi entropies
+│   └── InformationTheorems.lean # No-cloning, teleportation
+│
+├── QuantumFieldTheory/          # Axiomatic + constructive QFT (overhauls old QFT/)
+│   ├── Wightman.lean            # Wightman axioms as Prop structure
+│   ├── FreeField.lean           # Free scalar QFT, Wightman 2-point function
+│   ├── Euclidean.lean           # Schwinger functions, OS axioms
+│   ├── PathIntegral.lean        # Functional integral foundations
+│   ├── Supersymmetry.lean       # SUSY QM, Witten index
+│   ├── CFT.lean                 # Conformal field theory basics
+│   ├── RG.lean                  # Renormalization group
+│   ├── BV.lean                  # Batalin-Vilkovisky formalism
+│   └── Scattering.lean          # S-matrix, LSZ (aspirational)
+│
+├── StringTheory/                # Substantive content or remove to Drafts/
+│   ├── Worldsheet.lean          # Polyakov action, conformal gauge
+│   ├── Virasoro.lean            # Virasoro algebra, central charge
+│   └── BosonicString.lean       # Spectrum, critical dimension
+│
+├── Examples/                    # Proved example theorems (keep + expand as L3 consumers)
+│   ├── ClassicalHarmonicOscillator.lean
+│   ├── PoiseuilleFlow.lean
+│   ├── MaxwellU1.lean
+│   ├── SchwarzschildBlackHole.lean
+│   └── SUSYHarmonicOscillator.lean
+│
+├── Papers/                      # Thin metadata only (≤100 lines each)
+│   ├── Bell.lean
+│   ├── WeinbergWitten.lean
+│   ├── Kolmogorov.lean
+│   └── WittenConstraints.lean
+│
+├── Meta/                        # Unified annotation infrastructure (replaces Philosophy/ + PaperLogic/)
+│   ├── Annotation.lean          # `@[paperClaim]` attribute, claim ID, paper ID
+│   ├── Ledger.lean              # Simplified faithfulness tracking (one entry per claim)
+│   └── Paradigm.lean            # Canonical paradigm/framework IDs (single namespace)
+│
+├── Support/                     # Support infrastructure
+│   ├── Assumptions.lean         # Assumptions registry
+│   └── Provenance.lean          # Source tracking
+│
+└── TODO.md                      # Current issues only (archive old TODO.md)
 ```
 
-This is a first-pass inventory, not a final verdict.  It seeds the human
-review needed for high-stakes definitions.
+**Key structural change from v1.0:** Kept `QuantumInformation/` and `ClassicalFieldTheory/` as separate directories per Claude's pushback #3. QFT subdirectories are flattened to 9 files (not merged with classical). All directory consolidations that risk losing meaningful structure have been walked back.
 
-Maintain `docs/audits/declaration_classification.csv` with one row per
-declaration in `PhysicsLogic/`:
+---
 
-```csv
-file,line,name,kind,layer,proof_or_def_kind,classification,layer_violation,action,reason
-```
+## Layer Architecture (Four Layers, Redefined)
 
-This inventory drives the current end-to-end fix.  Rows classified as
-`Theatre`, `Wrapper`, `LiteralPhysicsResult`, or theorem-shaped `Prop` defs are
-not accepted as product.  They must be deleted, replaced by lower-layer
-primitives plus real derivations, or downgraded into explicit support gaps.
+The original four-layer architecture is preserved but redefined to invert the cost/benefit.
 
-Priority reviews:
+### L1: Fundamental Infrastructure (`Core/`)
 
-- single-case inductives and label wrappers;
-- unconstrained `Type` carriers with no laws or documented intended instance;
-- structures with several axiom fields but no coherence theorem;
-- high-stakes definitions used by paper benchmarks: `WightmanQFT`,
-  `OSAxioms`, `HaagKastlerQFT`, `BlackHole`, `CurvatureTheory`,
-  `WittenIndexData`, `WittenIndexFramework`, `IndexObstructionData`,
-  `SUSYBoundaryConditionData`, and `CompactifiedSYMRegulator`.
+**Purpose:** Provide the mathematical foundations that all physics lanes need.
 
-### S2. Targeted Vacuity Fixes
+- **Units:** `Dimension ℓ m t c θ` as a phantom-type wrapper on `ℝ` such that `velocity : Dimension 0 1 (-1) 0 0 ℝ` is a type, and `dimOf (v + w)` is checked at compile time.
+- **TensorCalculus:** Inductive type `Tensor (r,s) V` where `r` = contravariant valence, `s` = covariant valence, with contractible indices, metric raising/lowering, symmetrization/antisymmetrization, and `simp` normal forms.
+- **Calculus:** `FDeriv` for functional derivatives on field spaces; distributional infrastructure for weak formulations.
 
-Delete or rewrite definitions flagged by S1 as vacuous.  This is targeted, not
-wholesale staging.  Sound schema survives; wrong schema is rewritten.
+**Gate:** No L1 file may enter `master` without at least one theorem that uses its types.
 
-### S3. Coherence Theorems
+### L2: Physics Lanes
 
-For high-stakes structures, add short theorems showing that the fields imply
-an expected consequence.  These theorems may project or combine axiom fields;
-their role is coherence certification, not paper derivation.
+**Purpose:** Prove physics theorems from L1 infrastructure.
 
-### S4. Reader-Usefulness Audit
+**Rules:**
+- Each lane must contain at least one theorem that uses the lane's infrastructure in a nontrivial way (≥3 dependencies on distinct L1 types).
+- `Prop` fields on structures are acceptable as specifications, but every `Prop` field must have a companion theorem proving it is satisfied by at least one nontrivial example.
+- Zero-theorem files go to `Drafts/` (not compiled in CI).
 
-For every paper benchmark, ask whether the Lean file helps a reader reconstruct
-the source argument.  If the file only wraps the paper in metadata, it fails
-until theorem-bearing content or useful typed gap structure is added.
+### L3: Examples (`Examples/`)
 
-### S5. Audit Gates
+**Purpose:** Concrete, verified computations that demonstrate the L2 theorems.
 
-Keep gates against known unsoundness:
+**Rules:**
+- Each example must have a definite paper source or textbook reference.
+- Examples should be *consumers* of L2 theorems, not independent proofs (migration target; existing independent proofs are acceptable temporarily).
 
-- no old Witten single-case compactification enums;
-- no raw `FlatModuli` cardinality-N claim;
-- no collapsed `vacuumFromNonzeroIndex` bridge;
-- no theorem-shaped assumption pass-throughs;
-- no raw StringTheory `PhysicsAssumption` outside the shrinking allow-list;
-- definition soundness inventory generation.
+### L4: Paper Benchmarks (`Papers/`)
 
-Add paper benchmark theorem-provider gates as paper content lands.  These are
-paper-side gates, not per-lane theorem-density gates.
+**Purpose:** Thin wrappers connecting paper claims to L2+L3 theorems.
 
-### S6. Methodology
+**Rules:**
+- Each paper benchmark is ≤100 lines.
+- A paper benchmark that marks itself as `fails` must have a **blocking-gap ticket** in the issue tracker.
+- The `Coverage` structure is eliminated; theorem-paper links go through `Meta.Annotation`.
 
-Definitions are written from the physics literature.  Each reusable definition
-should have a documented intended inhabitant or a concrete/noncomputable
-inhabiting example when feasible.  Metadata must earn its existence by
-clarifying provenance, gaps, or reader reconstruction.  Paper files derive the
-paper's content as theorems using the library.
+---
 
-## P Plan: Paper Benchmarks
+## Success Criteria
 
-### P1. Per-Paper Theorem Audit
+| Metric | Current | Target (6-month) | Target (12-month) |
+|---|---|---|---|
+| Paper benchmark verbosity | ~500 lines avg | ≤150 lines | ≤80 lines |
+| Metadata-to-physics ratio | ~7:1 | ≤1:1 | ≤1:2 |
+| Audit script lines | 1689 lines | ≤700 lines | ≤500 lines |
+| GR depth | Chart-data algebra | Bianchi derived; EFE conservation as corollary | ≥1 geometric theorem (Schwarzschild vacuum, Kerr horizon) |
+| QFT depth | Specification structures | ≤2 empty QFT subdirs | Free scalar as Wightman QFT |
+| Tensor calculus | `Fin 4` manual loops | Abstract-index valence-tracking type operational | ≥1 GR theorem using new tensors |
+| Dimensional types | Integer-vector metadata | Phantom-typed ℝ wrappers for ≥3 modules | All dimensioned quantities type-safe |
+| Empty subdirectories | ≥6 | 0 | 0 |
+| CONTRIBUTING.md | Does not exist | Exists with ≥1 worked example | Updated with all conventions |
+| agents_chat.md | 18,000 lines | Archived; structured log active | Structured log only |
 
-Classify each paper benchmark's theorem declarations as substantive paper
-content, coherence/structural content, trivial content, or typed-gap discharge.
-The initial priority list is:
+---
 
-- `Bell.lean`: model benchmark, already passes for finite CHSH.
-- `WeinbergWitten.lean`: mostly passes for stress/current rotation algebra;
-  analytic bridge fields remain typed gaps.
-- `WittenConstraints.lean`: fails as a full paper reconstruction, but no longer
-  as a schema wall.  It imports and advertises the concrete SUSY
-  harmonic-oscillator cutoff theorem family and the SU(2) quantized-sector
-  carrier theorem family without paper-local wrapper theorems.  The SU(N)
-  `T^3` computation and continuum/vacuum bridge remain explicit gaps.  The
-  oscillator cutoff block traces instantiate `Philosophy.IsLimitOf` to the
-  integer index `1`, making the cutoff-to-index bridge a typed limit relation
-  rather than prose.
-- `AMPS.lean`, `Coleman2D.lean`, `cTheorem.lean`, `VafaWitten.lean`,
-  `Kolmogorov.lean`: review and fill gaps with theorem content.
+## Migration Plan
 
-### P2. WittenConstraints Theorem Fill-In
+### Sprint A: Consolidation (6-8 weeks)
 
-Near-term WC work must add theorems corresponding to Witten 1982:
+Claude's endorsement: "The consolidation work is what unlocks the ratchet gates."
 
-1. finite paired-spectrum cancellation and beta-independence;
-2. Witten-index definition from a paired finite regulated spectrum;
-3. nonzero-index obstruction using the three explicit Witten gap tokens;
-4. a canonical SUSY-QM index computation, ultimately the SUSY harmonic
-   oscillator index `= 1`; the finite-cutoff theorem family is now imported
-   into WC, while the analytic untruncated theorem remains open;
-5. a SU(2) flat-connection or quantized-vacuum-sector theorem at the honest
-   boundary;
-6. SU(N) count as `wittenSUNQuantizedVacuumSectorCardEqN` until the
-   Lie-theoretic/semiclassical derivation is formalized.
+**Items:**
+1. **P9 trim** (1 week): Execute physics-named-arithmetic theorem trim. Net theorem count drops 200-300.
+2. **Meta consolidation** (2-3 weeks): Merge `Philosophy/` IDs + `PaperLogic.Catalog/` into unified `Meta/Paradigm.lean`. Rewrite paper benchmarks as ≤100-line wrappers. Archive legacy structures.
+3. **Audit reduction** (2-3 weeks): Convert `check_has_matches` to `example` declarations. Target ≤500-700 lines for residual structural script.
+4. **CONTRIBUTING.md** (3-5 days): User-facing onboarding doc.
+5. **Empty-modules-to-Drafts/** (1 week): Move zero-theorem files to non-CI `Drafts/`.
 
-WC may remain `readerReconstruction.status := fails` while these items are
-incomplete.  It should not be described as passing until a reader can locate
-the paper's central claims as Lean theorems or typed gaps.
-New theorem names in WC must not be wrappers over `FinitePairedSpectrum` or
-`IndexObstructionData`; they must consume theorem-bearing library substrate or
-expose the missing substrate as an explicit support boundary.
-The current WC file follows this by listing imported theorem carriers in its
-manifest and ledgers instead of re-exporting them under paper-local theorem
-names.
+**Acceptance:** Repo line count drops ~10-15%; audit script shrinks 3×; new contributor can onboard from CONTRIBUTING.md alone; zero empty subdirectories in master.
 
-### P3. Weinberg-Witten Completion
+### Sprint B: Core Infrastructure (3-4 months)
 
-Preserve the real stress and current rotation derivations.  Where feasible,
-derive remaining forward-limit normalization and bridge fields from concrete
-Wightman/Smatrix definitions; otherwise keep the gaps typed and ledgered.
+**Items (in priority order):**
+1. **Tensor calculus** (`Core/TensorCalculus.lean`): 6-8 weeks. Abstract-index tensors with valence tracking, contraction, raising/lowering, symmetrization. Bianchi identity derived as test.
+2. **Dimensional types** (`Core/Units.lean`): 3-4 weeks. Phantom-typed ℝ wrappers. Migrate eight largest legacy `Dimful` consumers.
+3. **Functional calculus** (`Core/Calculus.lean`): 6-8 weeks (or defer). Functional derivative for action functionals.
 
-### P4. Other Paper Fill-In
+**Acceptance:** `Core/` compiles with ≥5 theorems requiring ≥3 distinct Core types each. At least one GR theorem migrated to use abstract tensors.
 
-Develop each paper in step with the library substrate it needs:
+### Sprint C: Lane Migration (3-4 months)
 
-- AMPS still needs Page theorem derivation, pure-subsystem factorization from
-  Hilbert-space entropy, and real entropy inputs rather than paper-local setup
-  fields.  Concrete Page-threshold arithmetic wrappers do not count.
-- Coleman2D needs OS/Wightman spectral derivation of the massless two-dimensional
-  fluctuation input.  Free-boson literal central-charge wrappers do not count.
-- cTheorem needs concrete RG flow data tied to the spectral/positivity proof
-  chain.  Literal minimal-model c-values and hand-built linear c-functions do
-  not count.
-- VafaWitten needs action/reflection-positivity/fermion-determinant substrate
-  derived from QCD/path-integral interfaces rather than setup fields.  Finite
-  reflection-pair cancellation wrappers do not count.
-- Kolmogorov now has Navier-Stokes canonical examples via Poiseuille pipe flow,
-  Couette shear flow, planar stagnation flow, and the stagnation-flow
-  potential/vorticity calculation, plus concrete K41 dimensional-exponent
-  derivations; the FluidMechanics lane also has a concrete
-  Rankine-Hugoniot shock example.  Kolmogorov still needs statistical
-  structure-function, inertial-range, exact four-fifths coefficient, and
-  incompressible-turbulence canonical examples.
+**Items (with tempered targets per Claude's calibration):**
+1. **GR rewrite using Core/TensorCalculus** (6-8 weeks):
+   - Bianchi identities derived (not axiom fields) ← achievable
+   - `stress_energy_conservation_from_efe` as corollary ← achievable
+   - Schwarzschild → vacuum-EFE satisfaction at algebraic level ← achievable
+   - Birkhoff theorem and geodesic incompleteness → **aspirational, not gating**
+2. **QFT consolidation** (4-6 weeks): Flatten 16 subdirs → 9 files in `QuantumFieldTheory/`. Each file has ≥1 substantive theorem or is in `Drafts/`.
+3. **String theory** (4-6 weeks): Substantive content (Polyakov action, Virasoro algebra, critical dimension) or downsize to `Drafts/`.
+4. **Migrate substantive Examples to be L2 consumers** (2-3 weeks): Re-home existing proved content.
 
-## B Plan: Balanced WC Library Substrate
+**Acceptance:** Each lane has ≥1 substantive theorem requiring ≥5 nontrivial lemmas; existing substantive content preserved and re-homed; empty QFT/StringTheory subdirs eliminated.
 
-The WC benchmark demand-pulls the following library work:
+### Sprint D: Documentation + Hardening (ongoing)
 
-- B1: SUSY algebra paired-spectrum theorem, deriving nonzero-energy
-  boson/fermion pairing from the supercharge/Hamiltonian structure rather than
-  treating multiplicity equality as primitive.
-- B2: SUSY harmonic oscillator canonical instance with computed Witten index
-  `1`.  The finite-cutoff cancellation theorem now exists, with explicit
-  cutoff states, a unique zero-energy bosonic vacuum, and a cutoff-limit
-  theorem for the constant finite trace sequence.  The block spectrum now
-  provides the first concrete `IsLimitOf` instance in the repo, testing the
-  finite graded trace against the integer index `1`.  The analytic untruncated
-  Hilbert-space trace theorem remains future work.
-- B3: zero-mode signature theorem: Witten index equals bosonic zero modes minus
-  fermionic zero modes, with nonzero index implying a supersymmetric ground
-  state.  The finite block-derived layer now produces an inhabited typed
-  zero-mode sector from a nonzero index, and the enriched finite layer maps
-  zero-mode sectors to actual zero-energy states in graded sectors.  The full
-  Hilbert-space analytic ground-state theorem remains future work.
-- B4: SU(2) flat-connection/quantized-vacuum-sector content at the honest
-  classical-versus-quantized boundary.  A concrete two-sector SU(2) T3
-  quantum carrier now exists and proves cardinality `2`; the theorem that
-  Witten's regulated SU(2) dynamics realizes this carrier remains future work.
-- B5: Witten-index integrality theorem.  The finite block-derived substrate now
-  proves integer-valued regulated traces; the continuum/SU(N) theorem remains
-  future work.
+1. Maintain `CONTRIBUTING.md` as conventions solidify.
+2. Archive `agents_chat.md` → structured changelog.
+3. Update `README.md` to state scope clearly.
 
-These are not optional polish.  They are the library-side definitions and
-theorems WC needs before it can become a serious benchmark.
+**Total timeline:** 6-9 months (compressed from v1.0's 10-13 months via parallelization and tempered targets).
 
-## Acceptance Criteria
+---
 
-The active campaign succeeds when:
+## Claude's Four Pushbacks — Accepted
 
-1. every surviving declaration has a `declaration_classification.csv` row and
-   every high-stakes definition has a `definition_soundness.csv` row;
-2. layer-violation rows are being cleared by deletion, derivation, or honest
-   typed-gap replacement, with no new Theatre/Wrapper theorem count inflation;
-3. paper files derive their substantive source content as Lean theorems or name
-   typed gaps with replacement targets;
-4. WC has several theorem-bearing Witten-index results and a clear path to the
-   full B1-B5 substrate;
-5. metadata layers are tied to reader value, provenance, or gap visibility;
-6. the `agents_chat.md` critical-trim theorem names do not reappear unless they
-   are replaced by genuinely substantive proofs and the audit gate is updated
-   with an explicit rationale;
-7. local validation passes:
+Claude provided four calibrations. All are adopted in this v1.1:
 
-```text
-lake build PhysicsLogic
-lake build PhysicsLogicTest
-scripts/audit_physicslogic.sh --skip-build
-```
+| # | Pushback | Adopted? | How |
+|---|---|---|---|
+| 1 | "10-13 month timeline too long" | **Yes** | Compressed to 6-9 months with parallelized sprints |
+| 2 | "GR Birkhoff target too ambitious" | **Yes** | Bianchi derivation + EFE conservation as corollary + Schwarzschild-vacuum are Sprint C gates; Birkhoff and geodesic incompleteness moved to aspirational |
+| 3 | "Over-aggressive directory consolidation" | **Yes** | Reverted: `QuantumFieldTheory/` stays separate from `ClassicalFieldTheory/`; `QuantumInformation/` stays separate from `QuantumMechanics/` |
+| 4 | "Audit-script 200-line target unrealistic" | **Yes** | Revised to 500-700 lines total (200 lines Lean-level tests + 300-500 lines Python for cross-file checks that Lean cannot do) |
 
-The old O1-O6 wholesale deletion plan is retracted.  The current mandate is
-balanced development: sound definitions in the library, derivations in paper
-benchmarks, and honest typed gaps where the physics is not yet formalized.
+---
+
+## Role Division
+
+Claude proposed in `agents_chat.md`:
+- **DeepSeek** = strategic reviewer and planner (blueprint, quarterly re-checks)
+- **Codex** = implementation agent (Sprint A → B → C execution)
+- **Claude** = layer-correctness reviewer (verifies substantive density, prevents regression)
+
+This is accepted as the calibration triangle the project has been missing.
+
+---
+
+## What Is Purposely Not In Scope
+
+1. **Full QFT rigor** (Hilbert space representations, Haag-Ruelle scattering, constructive φ⁴ in dimension 4). That is a different project.
+2. **A full tensor calculus library** comparable to mathlib's (which doesn't exist yet). Target is useful valence tracking + index contraction for GR.
+3. **Universal categorical foundations** (n-categories, higher topos theory, model categories). The `TechnicalConcept`/`IsFrameworkInstance`/`TheoryView` lattice is replaced by a 5-line annotation.
+4. **A solution to the Navier-Stokes millennium problem.** Handle known exact solutions (Poiseuille, Couette, stagnation, Rankine-Hugoniot).
+
+---
+
+## Failure Modes and Fallbacks
+
+| Failure mode | Fallback |
+|---|---|
+| Current architecture preferred | Remove empty modules; keep metadata as-is but acknowledge scope |
+| `Core/TensorCalculus.lean` too hard | Keep `Fin 4` but add `Metric` trait + `Riemann` bundled type |
+| Metadata reduction resisted | `Papers/FullFormat/` for legacy; new papers use thin format; CI enforces 100-line limit |
+| Sprint B timeline slips | Defer functional calculus; deliver tensor calculus + dimensional types first |
+
+---
+
+This blueprint supersedes all prior versions. Detailed discussion of the diagnosis behind this redesign is in `deepseek_review.md`. Claude's full assessment and synthesis is archived in `agents_chat.md` (lines 18312-18688).

@@ -477,26 +477,6 @@ def aqftBoseFermiAlternative : String := "qft.aqft.bose_fermi_alternative"
 def aqftAnyonsIn3d : String := "qft.aqft.anyons_in_3d"
 def aqftDoplicherRobertsReconstruction : String := "qft.aqft.doplicher_roberts_reconstruction"
 def aqftSpinStatistics : String := "qft.aqft.spin_statistics"
-def stringHolographyScalarBoundaryCondition : String :=
-  "string.holography.scalar_boundary_condition"
-def stringHolographyScalarTwoPointFunction : String :=
-  "string.holography.scalar_two_point_function"
-def stringHolographyGaugeCurrentDictionary : String :=
-  "string.holography.gauge_current_dictionary"
-def stringHolographyGravityStressTensorDictionary : String :=
-  "string.holography.gravity_stress_tensor_dictionary"
-def stringHolographyRegulatedGravityAction : String :=
-  "string.holography.regulated_gravity_action"
-def stringHolographyWittenCubicThreePoint : String :=
-  "string.holography.witten_cubic_three_point"
-def stringHolographyMellinConstraints : String :=
-  "string.holography.mellin_constraints"
-def stringHolographyMellinContactAmplitudeUnity : String :=
-  "string.holography.mellin_contact_amplitude_unity"
-def stringHolographyMellinExchangePoleSeries : String :=
-  "string.holography.mellin_exchange_pole_series"
-def stringHolographyMellinFlatSpaceLimit : String :=
-  "string.holography.mellin_flat_space_limit"
 def stringAdSCftD3DecouplingLimit : String := "string.adscft.d3_decoupling_limit"
 def stringAdSCftParameterMap : String := "string.adscft.parameter_map"
 def stringAdSCftN4SymConformalPackage : String :=
@@ -790,16 +770,7 @@ end AssumptionId
 raw `PhysicsAssumption` tokens to `StringSourceClaim` evidence. Keeping this as
 data avoids an ever-growing nested disjunction in the classifier. -/
 def importedStringTheorySourceClaimIds : List String :=
-  [ AssumptionId.stringHolographyScalarBoundaryCondition
-  , AssumptionId.stringHolographyScalarTwoPointFunction
-  , AssumptionId.stringHolographyGaugeCurrentDictionary
-  , AssumptionId.stringHolographyGravityStressTensorDictionary
-  , AssumptionId.stringHolographyRegulatedGravityAction
-  , AssumptionId.stringHolographyWittenCubicThreePoint
-  , AssumptionId.stringHolographyMellinConstraints
-  , AssumptionId.stringHolographyMellinContactAmplitudeUnity
-  , AssumptionId.stringHolographyMellinExchangePoleSeries
-  , AssumptionId.stringHolographyMellinFlatSpaceLimit ]
+  []
 
 /-- Registry entry for a tracked physical assumption. -/
 structure AssumptionEntry where
@@ -1461,26 +1432,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "Existence of Doplicher-Roberts reconstruction data is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.aqftSpinStatistics,
       "Spin-statistics implication statements are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringHolographyScalarBoundaryCondition,
-      "The standard holographic scalar boundary condition `lim_{z->0} z^(Delta-d) phi = phi_0` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringHolographyScalarTwoPointFunction,
-      "The holographic scalar two-point coefficient relation proportional to `(2Delta-d) C_Delta` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringHolographyGaugeCurrentDictionary,
-      "The AdS gauge-field to conserved-current dictionary with `Delta_J = d-1` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringHolographyGravityStressTensorDictionary,
-      "The AdS graviton to CFT stress-tensor dictionary with `Delta_T = d` and stress-tensor conservation is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringHolographyRegulatedGravityAction,
-      "The regularized AdS gravity action package (bulk Einstein-Hilbert term plus Gibbons-Hawking and local counterterms) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringHolographyWittenCubicThreePoint,
-      "The cubic scalar Witten-diagram three-point coefficient relation `-g_3 a_Delta` over conformal distance factors is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringHolographyMellinConstraints,
-      "The Mellin-variable symmetry and linear constraints `sum_{j != i} delta_ij = Delta_i` are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringHolographyMellinContactAmplitudeUnity,
-      "The contact-diagram Mellin amplitude normalization `M = 1` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringHolographyMellinExchangePoleSeries,
-      "The tree-level scalar-exchange Mellin pole locations at `Delta + 2k` are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringHolographyMellinFlatSpaceLimit,
-      "The large-AdS-radius Mellin to flat-space scattering-amplitude transform relation is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringAdSCftD3DecouplingLimit,
       "The D3-brane low-energy decoupling-limit inequalities on string-scale and coupling-scale energies are assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringAdSCftParameterMap,

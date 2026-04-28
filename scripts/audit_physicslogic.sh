@@ -1478,8 +1478,18 @@ check_has_matches "Open-string field-theory derives Erler-Maccaferri projection 
   'theorem\s+erlerMaccaferriProjection_idempotent\b' PhysicsLogic/StringTheory/OpenStringFieldTheory.lean
 check_no_matches "Open-string field-theory retired support ids are absent" \
   'stringOsft' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
-check_has_matches "Holography packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Holography.lean
-check_no_matches "Holography helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/Holography.lean
+check_no_matches "Holography has no retired source-claim packages" \
+  'StringSourceClaim|AssumptionId|stringHolography|_via_source_claim|_via_assumption|Assumption-discharge|Package' \
+  PhysicsLogic/StringTheory/Holography.lean
+check_has_matches "Holography keeps scalar AdS dimension formula substrate" \
+  'def\s+scalarAdSOperatorDimension\b' PhysicsLogic/StringTheory/Holography.lean
+check_has_matches "Holography keeps three-point Mellin variable substrate" \
+  'def\s+threePointMellinVariables\b' PhysicsLogic/StringTheory/Holography.lean
+check_no_matches "Holography exports no theorem-shaped arithmetic on definitions" \
+  'theorem\s+(scalarAdS|scalarBoundary|scalarTwoPoint|adsGauge|adsStress|regulatedAdS|scalarCubic|threePointMellin|contactMellin|scalarExchangePole|mellinFlatSpace)' \
+  PhysicsLogic/StringTheory/Holography.lean
+check_no_matches "Holography retired support ids are absent" \
+  'stringHolography' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_no_matches "Perturbative scattering has no retired source-claim packages" \
   'StringSourceClaim|AssumptionId|stringPerturbative|_via_source_claim|_via_assumption|Assumption-discharge|Package' \
   PhysicsLogic/StringTheory/PerturbativeScattering.lean

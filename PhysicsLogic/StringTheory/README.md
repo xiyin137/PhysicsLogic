@@ -89,7 +89,11 @@ architectural clarity, not full mathematical rigor.
   theorem-shaped delegations.
 - `Conventions.lean`: theorem-bearing Appendix-A convention formulas for string/gravity couplings, D-brane tensions, genus coupling shifts, and the M2/M5 tension dictionary.
 - `Anomalies.lean`: theorem-bearing Appendix-O anomaly substrate: type-IIB 12-form coefficient cancellation, type-I/heterotic dimension-496 factorization, and the Green-Schwarz counter-variation formula.
-- `Holography.lean`: AdS/CFT scalar, current, stress-tensor, Witten-diagram, and Mellin-amplitude interfaces.
+- `Holography.lean`: Appendix-R holographic-correlator formula substrate for
+  scalar boundary dimensions, current/stress dimensions, regulated action
+  composition, Witten-diagram coefficients, Mellin variables, exchange poles,
+  and flat-space correction bounds. The old source-claim package layer is
+  retired; arithmetic checks are not exported as physics theorems.
 - `AdSCFT.lean`: Section-20 AdS/CFT interfaces for decoupling limits, parameter map, Coulomb branch, operator/state map, spectra, giant gravitons, and thermodynamics.
 - `MTheoryHolography.lean`: Section-21 interfaces for M2/M5 near-horizon duals, 3D `N=8` SYM/ABJM structure, and 6D `(0,2)` SCFT compactification packages.
 - `AdS3CFT2.lean`: Section-22 interfaces for D1-D5/AdS3-CFT2 moduli and decoupling, AdS3 WZW/spectral-flow spectra, and mixed `(NS,NS)`/`(R,R)` flux deformation packages including explicit `mu`/`k` definition (`mu=g_B Q5/K5`, `k=K5`), long-string threshold/discretization transition, pulsating turning-point relation (`r0` maximal, `dot r=0`, `Delta(r0)`), pulsating integral-quantization unit, compositional Bohr-Sommerfeld package, compositional reconstruction package for the small-`mu` pulsating spectrum from `mu`/`k` + Bohr-Sommerfeld units, pulsating-threshold pole relation (`n=k/4`, `Delta=k/2` in NSNS), RR-deformation SFT recursion, explicit `W^(1)⊗W^(1)` two-string-bracket structure, second-order RR-SFT compositional package tied to finite-`k` bracket vanishing, four-point mass-shift extraction, RR-spectrum-from-second-order package, pulsating/mass-shift consistency package (matching semiclassical `Delta(mu)` with RR `delta m^2` relation), finite-`k` WZW reduction constraints, finite-`k` WZW OPE-constant normalization data, compositional RR-spectrum correction package assembling SFT/bracket/reduction/OPE units into the mass-shift law, and end-to-end semiclassical/quantum match packages via both general RR-compositional and second-order-RR-SFT-derived routes.
