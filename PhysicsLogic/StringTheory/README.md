@@ -53,7 +53,7 @@ architectural clarity, not full mathematical rigor.
   source-claim package layer is retired.
 - `HeteroticStringTheory.lean`: Section-11 interfaces for heterotic worldsheet/GSO/spectrum structure, perturbative/effective couplings, non-BPS mass renormalization, background `(0,1)` sigma-model anomalies, Calabi-Yau gauge-bundle/Strominger conditions, and quantum-corrected FI/vacuum packages.
 - `DBranes.lean`: Section-12 interfaces for bosonic/type-II/non-BPS D-brane boundary conditions and boundary states, open-string spectra, Chan-Paton gauge enhancement, intersecting ND sectors, and D-branes-at-angles stability/BPS conditions.
-- `DBraneDynamicsBosonic.lean`: Section-13 interfaces for open+closed perturbation with boundaries, disc and cylinder amplitude structure, D-brane DBI effective dynamics, graviton/dilaton exchange matching, and `c=1` ZZ/FZZT long-string sectors.
+- `DBraneDynamicsBosonic.lean`: theorem-bearing Section-13 substrate for open+closed moduli-dimension plumbing, disc tachyon normalization, Chan-Paton mode counts, bosonic D-brane tension/T-duality/DBI gauge formulas, graviton-dilaton exchange simplification, and `c=1` ZZ/FZZT long-string energy relations. The old source-claim package layer is retired.
 - `DBraneDynamicsTypeII.lean`: Section-14 interfaces for open+closed type-II perturbation, disc/cylinder D-brane amplitudes, kappa-symmetric BPS effective actions, RR charge quantization, wrapped-brane supersymmetry, non-Abelian stacked-brane theory, and D0/BFSS dynamics.
 - `OpenStringFieldTheory.lean`: theorem-bearing Section-15 substrate for
   classical open-SFT action evaluation, disk tree moduli dimension, cubic OSFT

@@ -127,7 +127,7 @@ def stringHolographyEntry : AssumptionEntry :=
   ⟨AssumptionId.stringHolographyScalarBoundaryCondition, "test entry"⟩
 
 def stringDbraneBosonicEntry : AssumptionEntry :=
-  ⟨AssumptionId.stringDbraneDynamicsBosonicOpenClosedPerturbation, "test entry"⟩
+  ⟨AssumptionId.stringDbraneBosonicBoundaryConditions, "test entry"⟩
 
 def noCloningEntry : AssumptionEntry :=
   ⟨AssumptionId.qiNoCloning, "test entry"⟩
@@ -222,7 +222,7 @@ example : stringHolographyEntry.classification.kind =
   native_decide
 
 example : stringDbraneBosonicEntry.classification.kind =
-    AssumptionKind.importedPhysicsTheorem := by
+    AssumptionKind.irreduciblePhysicsPremise := by
   native_decide
 
 example :

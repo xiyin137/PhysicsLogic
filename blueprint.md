@@ -468,6 +468,23 @@ These recent improvements should not be undone:
   moduli-space forms, ghost CFT correlators, BRST contour manipulations,
   tachyon-amplitude regularization, and higher-loop modular integrals remain
   future theorem-bearing frontiers.
+- `StringTheory.DBraneDynamicsBosonic` no longer exports Section-13
+  source-claim package records for open+closed boundary perturbation, disc
+  amplitudes, Chan-Paton gauge structure, cylinder duality, Nambu-Goto/DBI
+  effective actions, graviton-dilaton exchange, or `c=1` ZZ/FZZT sectors.  Its
+  stale `stringDbraneDynamicsBosonic*` support ids have been removed from the
+  active assumption registry.  The lane now derives finite substrate facts:
+  open-plumbing and loop-pinching moduli-dimension identities, the
+  `K_o = -1/alpha'` residue normalization, disc three-tachyon normalization and
+  cubic-potential relation, positive Chan-Paton matrix mode count, bosonic
+  D-brane tension denominator recovery, T-dual circle normalization, invariance
+  of `B + 2 pi alpha' F`, D2/D1 Born-Infeld tilt matching, the universal
+  graviton+dilaton exchange bracket `6`, positivity and denominator recovery of
+  the ZZ mass, FZZT real-slice no-relevant-deformation weight bound, the
+  ZZ-FZZT tension-times-length energy formula, and long-string energy
+  subtraction.  Boundary-CFT crossing, full amplitude integrals, tachyon
+  condensation, DBI derivative corrections, and MQM long-string duality remain
+  future theorem-bearing frontiers.
 - `StringTheory.Conventions` no longer stores Appendix-A convention tables as
   source-claim packages.  It keeps explicit coupling and tension formulas and
   derives the bosonic handle exponent shift, the heterotic Yang-Mills coupling

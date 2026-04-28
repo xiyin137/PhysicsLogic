@@ -1,6 +1,7 @@
 # Section 13: D-brane dynamics in bosonic string theory
 
-- Status: extraction complete; physics-interface hardening in progress
+- Status: extraction complete; source-claim package layer retired; theorem-bearing
+  substrate in progress
 - Source page start: 261
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
 - Draft Lean target: `PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean`
@@ -53,36 +54,45 @@
   `elamrolttare`, `fzztbdrydt`, `cylidzzfzrt`, `sctablerfz`).
 
 ## Candidate Formalization Units
-- `OpenClosedBosonicPerturbationPackage`
-- `DiscOpenTachyonAmplitudePackage`
-- `DiscChanPatonGaugePackage`
-- `CylinderBosonicDbraneAmplitudePackage`
-- `DbraneNambuGotoTensionPackage`
-- `DbraneDilatonTDualityPackage`
-- `DbraneBornInfeldGaugePackage`
-- `DbraneGravitonDilatonExchangePackage`
-- `COneZzRollingTachyonPackage`
-- `COneFzztLongStringPackage`
+- `openClosedBosonicModuliDimension`
+- `openClosedBosonicModuliDimension_open_plumbing`
+- `discThreeOpenTachyonReducedAmplitude`
+- `openTachyonCubicPotentialTerm`
+- `chanPatonMatrixModeCount`
+- `bosonicDbraneTensionFromOpen_denominator_recovery`
+- `tDual_circle_normalization_preserved`
+- `gaugeInvariantBPlusF_shift`
+- `d2BornInfeldFactor_eq_tdual_tilt`
+- `bosonicDbraneMasslessExchangeBracket_eq_six`
+- `cOneZzBraneMass`
+- `fzztBoundaryPrimaryWeight_ge_one`
+- `zzFzzt_energy_eq_tension_mul_length`
+- `longStringRenormalizedEnergy_recovery`
 
 ## Formalization Progress
 - Implemented in `PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean` with
-  all listed package units assumption-wired.
-- Physics-interface hardening pass:
-  replaced boolean checklist fields in `*Data` structures with claim-typed
-  fields (`DbraneBosonicClaim := Prop`) and removed `= true` placeholders from
-  package predicates.
+  explicit formula definitions and Lean theorems for the finite Section-13
+  substrate.
+- Removed the old source-claim package records and retired the
+  `stringDbraneDynamicsBosonic*` support ids from the active assumption
+  registry.
+- Source pass consulted `references/stringbook/string notes.tex` lines
+  7526-8075 before encoding the replacement.
+- Remaining frontiers: full boundary-CFT crossing, moduli-space integration,
+  tachyon condensation, derivative corrections to DBI, exact Liouville ZZ/FZZT
+  bootstrap, and the matrix-model long-string duality.
 
-## Assumption Candidates
-- Mapped `AssumptionId`: `stringDbraneDynamicsBosonicOpenClosedPerturbation`.
-- Mapped `AssumptionId`: `stringDbraneDynamicsBosonicDiscTachyonAmplitudes`.
-- Mapped `AssumptionId`: `stringDbraneDynamicsBosonicDiscChanPatonGaugeStructure`.
-- Mapped `AssumptionId`: `stringDbraneDynamicsBosonicCylinderOpenClosedDuality`.
-- Mapped `AssumptionId`: `stringDbraneDynamicsBosonicNambuGotoTensionMatching`.
-- Mapped `AssumptionId`: `stringDbraneDynamicsBosonicDilatonTDualityRelations`.
-- Mapped `AssumptionId`: `stringDbraneDynamicsBosonicBornInfeldGaugeInvariance`.
-- Mapped `AssumptionId`: `stringDbraneDynamicsBosonicGravitonDilatonExchange`.
-- Mapped `AssumptionId`: `stringDbraneDynamicsBosonicCOneZzRollingTachyon`.
-- Mapped `AssumptionId`: `stringDbraneDynamicsBosonicCOneFzztLongStrings`.
+## Retired Assumption Candidates
+- Retired `AssumptionId`: `stringDbraneDynamicsBosonicOpenClosedPerturbation`.
+- Retired `AssumptionId`: `stringDbraneDynamicsBosonicDiscTachyonAmplitudes`.
+- Retired `AssumptionId`: `stringDbraneDynamicsBosonicDiscChanPatonGaugeStructure`.
+- Retired `AssumptionId`: `stringDbraneDynamicsBosonicCylinderOpenClosedDuality`.
+- Retired `AssumptionId`: `stringDbraneDynamicsBosonicNambuGotoTensionMatching`.
+- Retired `AssumptionId`: `stringDbraneDynamicsBosonicDilatonTDualityRelations`.
+- Retired `AssumptionId`: `stringDbraneDynamicsBosonicBornInfeldGaugeInvariance`.
+- Retired `AssumptionId`: `stringDbraneDynamicsBosonicGravitonDilatonExchange`.
+- Retired `AssumptionId`: `stringDbraneDynamicsBosonicCOneZzRollingTachyon`.
+- Retired `AssumptionId`: `stringDbraneDynamicsBosonicCOneFzztLongStrings`.
 
 ## Subsections
 - [x] 13.1 Open+closed bosonic string perturbation theory (p.261)

@@ -1495,8 +1495,25 @@ check_has_matches "Perturbative scattering derives c=1 thermal duality" \
   'theorem\s+cOneThermalVacuumDensity_dual\b' PhysicsLogic/StringTheory/PerturbativeScattering.lean
 check_no_matches "Perturbative scattering retired support ids are absent" \
   'stringPerturbative' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
-check_has_matches "Bosonic D-brane dynamics packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
-check_no_matches "Bosonic D-brane dynamics helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
+check_no_matches "Bosonic D-brane dynamics has no retired source-claim packages" \
+  'StringSourceClaim|AssumptionId|stringDbraneDynamicsBosonic|_via_source_claim|_via_assumption|Assumption-discharge|Package' \
+  PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
+check_has_matches "Bosonic D-brane dynamics derives open plumbing dimension" \
+  'theorem\s+openClosedBosonicModuliDimension_open_plumbing\b' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
+check_has_matches "Bosonic D-brane dynamics derives disc tachyon normalization" \
+  'theorem\s+discThreeOpenTachyonReducedAmplitude_mul_alphaPrime\b' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
+check_has_matches "Bosonic D-brane dynamics derives T-dual circle normalization" \
+  'theorem\s+tDual_circle_normalization_preserved\b' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
+check_has_matches "Bosonic D-brane dynamics derives B plus F gauge invariance" \
+  'theorem\s+gaugeInvariantBPlusF_shift\b' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
+check_has_matches "Bosonic D-brane dynamics derives massless exchange bracket" \
+  'theorem\s+bosonicDbraneMasslessExchangeBracket_eq_six\b' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
+check_has_matches "Bosonic D-brane dynamics derives ZZ-FZZT energy relation" \
+  'theorem\s+zzFzzt_energy_eq_tension_mul_length\b' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
+check_has_matches "Bosonic D-brane dynamics derives long-string subtraction" \
+  'theorem\s+longStringRenormalizedEnergy_recovery\b' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
+check_no_matches "Bosonic D-brane dynamics retired support ids are absent" \
+  'stringDbraneDynamicsBosonic' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_has_matches "Type-II D-brane dynamics packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
 check_no_matches "Type-II D-brane dynamics helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
 check_has_matches "D-brane packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DBranes.lean

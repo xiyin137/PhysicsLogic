@@ -735,16 +735,6 @@ def stringDbraneBpsBoundaryStateRrCharge : String := "string.dbrane.bps_boundary
 def stringDbraneNonBpsConstruction : String := "string.dbrane.non_bps_construction"
 def stringDbraneIntersectingNdSpectrum : String := "string.dbrane.intersecting_nd_spectrum"
 def stringDbraneAtAnglesStabilityBpsCondition : String := "string.dbrane.at_angles_stability_bps_condition"
-def stringDbraneDynamicsBosonicOpenClosedPerturbation : String := "string.dbrane_dynamics_bosonic.open_closed_perturbation"
-def stringDbraneDynamicsBosonicDiscTachyonAmplitudes : String := "string.dbrane_dynamics_bosonic.disc_tachyon_amplitudes"
-def stringDbraneDynamicsBosonicDiscChanPatonGaugeStructure : String := "string.dbrane_dynamics_bosonic.disc_chan_paton_gauge_structure"
-def stringDbraneDynamicsBosonicCylinderOpenClosedDuality : String := "string.dbrane_dynamics_bosonic.cylinder_open_closed_duality"
-def stringDbraneDynamicsBosonicNambuGotoTensionMatching : String := "string.dbrane_dynamics_bosonic.nambu_goto_tension_matching"
-def stringDbraneDynamicsBosonicDilatonTDualityRelations : String := "string.dbrane_dynamics_bosonic.dilaton_t_duality_relations"
-def stringDbraneDynamicsBosonicBornInfeldGaugeInvariance : String := "string.dbrane_dynamics_bosonic.born_infeld_gauge_invariance"
-def stringDbraneDynamicsBosonicGravitonDilatonExchange : String := "string.dbrane_dynamics_bosonic.graviton_dilaton_exchange"
-def stringDbraneDynamicsBosonicCOneZzRollingTachyon : String := "string.dbrane_dynamics_bosonic.c_one_zz_rolling_tachyon"
-def stringDbraneDynamicsBosonicCOneFzztLongStrings : String := "string.dbrane_dynamics_bosonic.c_one_fzzt_long_strings"
 def stringDbraneDynamicsTypeIIOpenClosedPerturbation : String := "string.dbrane_dynamics_type_ii.open_closed_perturbation"
 def stringDbraneDynamicsTypeIIDiscOpenGaugeAmplitudes : String := "string.dbrane_dynamics_type_ii.disc_open_gauge_amplitudes"
 def stringDbraneDynamicsTypeIIDiscOpenClosedRrCouplings : String := "string.dbrane_dynamics_type_ii.disc_open_closed_rr_couplings"
@@ -833,17 +823,7 @@ def importedStringTheorySourceClaimIds : List String :=
   , AssumptionId.stringHolographyMellinConstraints
   , AssumptionId.stringHolographyMellinContactAmplitudeUnity
   , AssumptionId.stringHolographyMellinExchangePoleSeries
-  , AssumptionId.stringHolographyMellinFlatSpaceLimit
-  , AssumptionId.stringDbraneDynamicsBosonicOpenClosedPerturbation
-  , AssumptionId.stringDbraneDynamicsBosonicDiscTachyonAmplitudes
-  , AssumptionId.stringDbraneDynamicsBosonicDiscChanPatonGaugeStructure
-  , AssumptionId.stringDbraneDynamicsBosonicCylinderOpenClosedDuality
-  , AssumptionId.stringDbraneDynamicsBosonicNambuGotoTensionMatching
-  , AssumptionId.stringDbraneDynamicsBosonicDilatonTDualityRelations
-  , AssumptionId.stringDbraneDynamicsBosonicBornInfeldGaugeInvariance
-  , AssumptionId.stringDbraneDynamicsBosonicGravitonDilatonExchange
-  , AssumptionId.stringDbraneDynamicsBosonicCOneZzRollingTachyon
-  , AssumptionId.stringDbraneDynamicsBosonicCOneFzztLongStrings ]
+  , AssumptionId.stringHolographyMellinFlatSpaceLimit ]
 
 /-- Registry entry for a tracked physical assumption. -/
 structure AssumptionEntry where
@@ -1791,26 +1771,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "The intersecting D-brane ND-spectrum package (`m_NS^2 = ((d_ND/8)-1/2)/alpha'`, massless R intersection fermions, and `d_ND mod 4` supersymmetry pattern) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringDbraneAtAnglesStabilityBpsCondition,
       "The D-branes-at-angles package (angle-dependent lowest NS masses, tachyon criterion, and equal-angle quarter-BPS condition) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneDynamicsBosonicOpenClosedPerturbation,
-      "The bosonic D-brane-dynamics open+closed perturbation package (moduli-space amplitude sum, boundary orientation/sign conventions, open-channel plumbing-factorization, and unitarity normalization recursion) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneDynamicsBosonicDiscTachyonAmplitudes,
-      "The bosonic D-brane-dynamics disc tachyon-amplitude package (disc normalization, three-tachyon coupling, and four-point Veneziano channel structure) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneDynamicsBosonicDiscChanPatonGaugeStructure,
-      "The bosonic D-brane-dynamics disc Chan-Paton/gauge package (trace ordering, nonabelian commutator structures, and adjoint tachyon couplings on coincident branes) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneDynamicsBosonicCylinderOpenClosedDuality,
-      "The bosonic D-brane-dynamics cylinder package (open-trace/closed-boundary-state dual representations, modular crossing, and massless closed-exchange extraction) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneDynamicsBosonicNambuGotoTensionMatching,
-      "The bosonic D-brane-dynamics Nambu-Goto package (worldvolume reparameterization invariance, induced-metric expansion, and low-energy tension matching to open-string amplitudes) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneDynamicsBosonicDilatonTDualityRelations,
-      "The bosonic D-brane-dynamics dilaton/T-duality package (dilaton prefactor, radius/coupling duality map, and Dp-to-D(p-1) energy-density consistency) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneDynamicsBosonicBornInfeldGaugeInvariance,
-      "The bosonic D-brane-dynamics Born-Infeld gauge package (B-field/worldvolume gauge invariance and `G+B+2 pi alpha'F` DBI dependence for slowly varying fields) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneDynamicsBosonicGravitonDilatonExchange,
-      "The bosonic D-brane-dynamics graviton/dilaton exchange package (Einstein-frame linearization, gauge-fixed propagators, and matching to cylinder massless exchange) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneDynamicsBosonicCOneZzRollingTachyon,
-      "The `c=1` bosonic D-brane-dynamics ZZ/rolling-tachyon package (cylinder-crossing boundary state, open tachyon instability, and rolling-tachyon marginal deformation with MQM interpretation) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneDynamicsBosonicCOneFzztLongStrings,
-      "The `c=1` bosonic D-brane-dynamics FZZT/long-string package (boundary-wavefunction crossing relations, stability range, ZZ-FZZT stretched-string energy relation, and long-string MQM duality) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringDbraneDynamicsTypeIIOpenClosedPerturbation,
       "The type-II D-brane-dynamics open+closed perturbation package (BSRS transition/boundary-spin data, supermoduli/PCO prescriptions with vertical integration, and normalization conventions) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringDbraneDynamicsTypeIIDiscOpenGaugeAmplitudes,

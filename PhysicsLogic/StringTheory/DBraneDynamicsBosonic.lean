@@ -1,338 +1,311 @@
-import PhysicsLogic.StringTheory.SourceClaims
+import PhysicsLogic.StringTheory.Conventions
+import PhysicsLogic.Units
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Basic
 import Mathlib.Data.Real.Sqrt
+import Mathlib.Tactic
 
 namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
 
+/-!
+# Bosonic D-Brane Dynamics
 
-/-- Open+closed perturbative bosonic-string data in the presence of D-brane boundaries. -/
-structure OpenClosedBosonicPerturbationData where
-  alphaPrime : StringSlope
-  openStringNormalizationKo : ScalingDimension
-  representativeAmplitude : ComplexAmplitude
-  representativeReducedAmplitude : ComplexAmplitude
-  moduliIntegralAmplitudeFunctionalComplex : SourceClaim
-  openClosedAmplitudeHasGenusBoundaryExpansion : SourceClaim
-  moduliDimensionRuleApplied : SourceClaim
-  boundaryOrientationConventionFixed : SourceClaim
-  bpzStripConjugationDefined : SourceClaim
-  openPlumbingFixtureMap : SourceClaim
-  openChannelFactorizationPoleMatching : SourceClaim
-  momentumDeltaFactorSeparated : SourceClaim
-/-- Section 13.1 package:
-open+closed amplitudes as moduli-space integrals with boundary orientation,
-open-channel factorization, and normalization recursion constraints. -/
-def OpenClosedBosonicPerturbationPackage
-    (data : OpenClosedBosonicPerturbationData) : Prop :=
-  data.alphaPrime > 0 /\
-  data.openStringNormalizationKo = -(1 / data.alphaPrime) /\
-  data.moduliIntegralAmplitudeFunctionalComplex /\
-  data.openClosedAmplitudeHasGenusBoundaryExpansion /\
-  data.moduliDimensionRuleApplied /\
-  data.boundaryOrientationConventionFixed /\
-  data.bpzStripConjugationDefined /\
-  data.openPlumbingFixtureMap /\
-  data.openChannelFactorizationPoleMatching /\
-  data.momentumDeltaFactorSeparated
+Section 13 is no longer represented by source-claim packages.  This file keeps
+the finite algebraic substrate that can be checked directly in Lean: open/closed
+worldsheet dimension bookkeeping, normalization consequences, disc tachyon and
+Chan-Paton formulas, D-brane effective-action identities, graviton-dilaton
+exchange simplification, and the `c = 1` ZZ/FZZT energy relations.
 
-/-- Source-claim discharge definition for Section 13.1 open+closed perturbation package. -/
-def open_closed_bosonic_perturbation_package_via_source_claim
-    (data : OpenClosedBosonicPerturbationData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneDynamicsBosonicOpenClosedPerturbation
-      (OpenClosedBosonicPerturbationPackage data)) :
-    OpenClosedBosonicPerturbationPackage data :=
-  h_source.discharge
+Full moduli-space integration, boundary CFT crossing, tachyon condensation,
+derivative corrections to DBI, and matrix-model long-string duality remain
+future theorem frontiers.
+-/
 
-/-- Disc-level open-string tachyon amplitude data on a D-brane. -/
-structure DiscOpenTachyonAmplitudeData where
-  alphaPrime : StringSlope
-  openCoupling : DimensionlessCoupling
-  reducedThreeTachyonAmplitude : ScalingDimension
-  discGhostMatterNormalizationFixed : SourceClaim
-  tachyonCubicEffectiveInteractionMatchesThreePoint : SourceClaim
-  fourTachyonVenezianoChannelDecomposition : SourceClaim
-  tachyonCondensationInterpretationRetained : SourceClaim
-/-- Section 13.2 disc-amplitude package:
-3-point tachyon coupling and 4-point Veneziano channel structure on the disc. -/
-def DiscOpenTachyonAmplitudePackage (data : DiscOpenTachyonAmplitudeData) : Prop :=
-  data.alphaPrime > 0 /\
-  data.reducedThreeTachyonAmplitude = -(2 * data.openCoupling / data.alphaPrime) /\
-  data.discGhostMatterNormalizationFixed /\
-  data.tachyonCubicEffectiveInteractionMatchesThreePoint /\
-  data.fourTachyonVenezianoChannelDecomposition /\
-  data.tachyonCondensationInterpretationRetained
+/-- Real dimension of the bosonic open+closed moduli space
+`M_{h,n;b,m}` from Section 13.1.  Integer arguments make plumbing identities
+literal algebra rather than partial subtraction on natural numbers. -/
+def openClosedBosonicModuliDimension
+    (genus boundaries closedPunctures openPunctures : ℤ) : ℤ :=
+  6 * genus - 6 + 3 * boundaries + 2 * closedPunctures + openPunctures
 
-/-- Source-claim discharge definition for Section 13.2 disc tachyon-amplitude package. -/
-def disc_open_tachyon_amplitude_package_via_source_claim
-    (data : DiscOpenTachyonAmplitudeData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneDynamicsBosonicDiscTachyonAmplitudes
-      (DiscOpenTachyonAmplitudePackage data)) :
-    DiscOpenTachyonAmplitudePackage data :=
-  h_source.discharge
+/-- Open-string plumbing adds one gluing modulus to the sum of the two
+component moduli dimensions. -/
+theorem openClosedBosonicModuliDimension_open_plumbing
+    (h1 h2 b1 b2 n1 n2 m1 m2 : ℤ) :
+    openClosedBosonicModuliDimension (h1 + h2) (b1 + b2 - 1)
+        (n1 + n2) (m1 + m2 - 2) =
+      openClosedBosonicModuliDimension h1 b1 n1 m1 +
+        openClosedBosonicModuliDimension h2 b2 n2 m2 + 1 := by
+  unfold openClosedBosonicModuliDimension
+  ring
 
-/-- Chan-Paton and gauge-structure data from disc amplitudes. -/
-structure DiscChanPatonGaugeData where
-  stackSize : Nat
-  chanPatonFactorization : SourceClaim
-  threeTachyonAmplitudeHasTraceOrdering : SourceClaim
-  gaugeBosonTwoTachyonAmplitudeCommutatorStructure : SourceClaim
-  nonAbelianCovariantDerivativeInEffectiveAction : SourceClaim
-  adjointTachyonRepresentation : SourceClaim
+/-- Pinching an internal open-string strip trades one boundary for two open
+punctures and leaves one plumbing modulus. -/
+theorem openClosedBosonicModuliDimension_open_loop_pinching
+    (genus boundaries closedPunctures openPunctures : ℤ) :
+    openClosedBosonicModuliDimension genus boundaries closedPunctures
+        openPunctures =
+      openClosedBosonicModuliDimension genus (boundaries - 1) closedPunctures
+        (openPunctures + 2) + 1 := by
+  unfold openClosedBosonicModuliDimension
+  ring
 
-/-- Section 13.2 Chan-Paton package:
-disc amplitudes on coincident D-branes produce nonabelian trace/commutator
-structures and adjoint tachyon couplings. -/
-def DiscChanPatonGaugePackage (data : DiscChanPatonGaugeData) : Prop :=
-  data.stackSize > 0 /\
-  data.chanPatonFactorization /\
-  data.threeTachyonAmplitudeHasTraceOrdering /\
-  data.gaugeBosonTwoTachyonAmplitudeCommutatorStructure /\
-  data.nonAbelianCovariantDerivativeInEffectiveAction /\
-  data.adjointTachyonRepresentation
+/-- Open-string one-particle normalization constant `K_o = -1/alpha'`. -/
+noncomputable def openStringNormalizationKo (alphaPrime : ℝ) : ℝ :=
+  -(1 / alphaPrime)
 
-/-- Source-claim discharge definition for Section 13.2 Chan-Paton/gauge package. -/
-def disc_chan_paton_gauge_package_via_source_claim
-    (data : DiscChanPatonGaugeData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneDynamicsBosonicDiscChanPatonGaugeStructure
-      (DiscChanPatonGaugePackage data)) :
-    DiscChanPatonGaugePackage data :=
-  h_source.discharge
+/-- The Section 13.1 normalization choice recovers the unit residue factor
+`-1` after multiplying by `alpha'`. -/
+theorem openStringNormalizationKo_mul_alphaPrime {alphaPrime : ℝ}
+    (h_alpha : alphaPrime ≠ 0) :
+    openStringNormalizationKo alphaPrime * alphaPrime = -1 := by
+  unfold openStringNormalizationKo
+  field_simp [h_alpha]
 
-/-- Cylinder-amplitude data for bosonic D-brane dynamics. -/
-structure CylinderBosonicDbraneAmplitudeData where
-  cylinderOpenTraceRepresentation : SourceClaim
-  cylinderClosedBoundaryStateRepresentation : SourceClaim
-  openClosedChannelModularCrossing : SourceClaim
-  twoBoundaryInteractionPotentialInterpretation : SourceClaim
-  tachyonExchangeIrDivergenceIdentified : SourceClaim
-  masslessClosedExchangeTermExtracted : SourceClaim
-  masslessClosedExchangeMultiplicity : Nat
+/-- Reduced disc three-open-tachyon amplitude
+`A_3 = -2 g_o / alpha'`. -/
+noncomputable def discThreeOpenTachyonReducedAmplitude
+    (alphaPrime openCoupling : ℝ) : ℝ :=
+  -(2 * openCoupling / alphaPrime)
 
-/-- Section 13.3 package:
-cylinder amplitudes in open and closed channels with modular duality and
-massless-exchange extraction. -/
-def CylinderBosonicDbraneAmplitudePackage
-    (data : CylinderBosonicDbraneAmplitudeData) : Prop :=
-  data.cylinderOpenTraceRepresentation /\
-  data.cylinderClosedBoundaryStateRepresentation /\
-  data.openClosedChannelModularCrossing /\
-  data.twoBoundaryInteractionPotentialInterpretation /\
-  data.tachyonExchangeIrDivergenceIdentified /\
-  data.masslessClosedExchangeTermExtracted /\
-  data.masslessClosedExchangeMultiplicity = 24
+/-- The displayed disc three-tachyon amplitude has numerator `-2 g_o`. -/
+theorem discThreeOpenTachyonReducedAmplitude_mul_alphaPrime
+    {alphaPrime openCoupling : ℝ} (h_alpha : alphaPrime ≠ 0) :
+    discThreeOpenTachyonReducedAmplitude alphaPrime openCoupling *
+        alphaPrime =
+      -2 * openCoupling := by
+  unfold discThreeOpenTachyonReducedAmplitude
+  field_simp [h_alpha]
 
-/-- Source-claim discharge definition for Section 13.3 cylinder-amplitude package. -/
-def cylinder_bosonic_dbrane_amplitude_package_via_source_claim
-    (data : CylinderBosonicDbraneAmplitudeData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneDynamicsBosonicCylinderOpenClosedDuality
-      (CylinderBosonicDbraneAmplitudePackage data)) :
-    CylinderBosonicDbraneAmplitudePackage data :=
-  h_source.discharge
+/-- Cubic tachyon potential term in the low-energy disc effective action. -/
+noncomputable def openTachyonCubicPotentialTerm
+    (alphaPrime openCoupling tachyonField : ℝ) : ℝ :=
+  -(openCoupling / (3 * alphaPrime)) * tachyonField ^ (3 : ℕ)
 
-/-- Nambu-Goto and tension-matching data for bosonic D-branes. -/
-structure DbraneNambuGotoTensionData where
-  alphaPrime : StringSlope
-  openCoupling : DimensionlessCoupling
-  braneTension : TensionScale
-  worldvolumeReparameterizationGaugeRedundancy : SourceClaim
-  inducedMetricFromEmbeddingFields : SourceClaim
-  staticGaugeExpansionToQuarticDerivativeOrder : SourceClaim
-  masslessNgBosonsMatchedToOpenStringModes : SourceClaim
-  tensionMatchedFromLowEnergyDiscAmplitude : SourceClaim
-/-- Section 13.4 package:
-Nambu-Goto worldvolume dynamics and low-energy matching of D-brane tension to
-open-string coupling data. -/
-def DbraneNambuGotoTensionPackage
-    (data : DbraneNambuGotoTensionData) : Prop :=
-  data.alphaPrime > 0 /\
-  data.openCoupling ≠ 0 /\
-  data.braneTension =
-    1 / (2 * (Real.pi ^ (2 : Nat)) * data.alphaPrime * data.openCoupling ^ (2 : Nat)) /\
-  data.worldvolumeReparameterizationGaugeRedundancy /\
-  data.inducedMetricFromEmbeddingFields /\
-  data.staticGaugeExpansionToQuarticDerivativeOrder /\
-  data.masslessNgBosonsMatchedToOpenStringModes /\
-  data.tensionMatchedFromLowEnergyDiscAmplitude
+/-- At unit field value, the cubic potential coefficient is the three-point
+amplitude divided by the `3!` symmetry factor. -/
+theorem openTachyonCubicPotentialTerm_unit_field
+    {alphaPrime openCoupling : ℝ} (h_alpha : alphaPrime ≠ 0) :
+    openTachyonCubicPotentialTerm alphaPrime openCoupling 1 =
+      discThreeOpenTachyonReducedAmplitude alphaPrime openCoupling / 6 := by
+  unfold openTachyonCubicPotentialTerm discThreeOpenTachyonReducedAmplitude
+  field_simp [h_alpha]
+  ring
 
-/-- Source-claim discharge definition for Section 13.4 Nambu-Goto/tension package. -/
-def dbrane_nambu_goto_tension_package_via_source_claim
-    (data : DbraneNambuGotoTensionData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneDynamicsBosonicNambuGotoTensionMatching
-      (DbraneNambuGotoTensionPackage data)) :
-    DbraneNambuGotoTensionPackage data :=
-  h_source.discharge
+/-- Chan-Paton matrix mode count for a stack of coincident bosonic D-branes. -/
+def chanPatonMatrixModeCount (stackSize : ℕ) : ℕ :=
+  stackSize * stackSize
 
-/-- Dilaton and T-duality data for bosonic D-brane effective actions. -/
-structure DbraneDilatonTDualityData where
-  alphaPrime : StringSlope
-  compactRadius : LengthScale
-  dualRadius : LengthScale
-  stringCoupling : DimensionlessCoupling
-  dualStringCoupling : DimensionlessCoupling
-  dilatonExponentialPrefactorInAction : SourceClaim
-  leftRightReflectionInDualCoordinate : SourceClaim
-  tensionDimensionalReductionRelation : SourceClaim
-  energyDensityMatchUnderTDuality : SourceClaim
-/-- Section 13.4.1 package:
-dilaton prefactor and T-duality relations for radius/coupling and tension
-consistency across Dp <-> D(p-1) descriptions. -/
-def DbraneDilatonTDualityPackage (data : DbraneDilatonTDualityData) : Prop :=
-  data.alphaPrime > 0 /\
-  data.compactRadius > 0 /\
-  data.dualRadius = data.alphaPrime / data.compactRadius /\
-  data.dualStringCoupling = Real.sqrt data.alphaPrime / data.compactRadius * data.stringCoupling /\
-  data.dilatonExponentialPrefactorInAction /\
-  data.leftRightReflectionInDualCoordinate /\
-  data.tensionDimensionalReductionRelation /\
-  data.energyDensityMatchUnderTDuality
+/-- A nonempty stack has a positive Chan-Paton matrix sector. -/
+theorem chanPatonMatrixModeCount_pos {stackSize : ℕ}
+    (h_stack : 0 < stackSize) :
+    0 < chanPatonMatrixModeCount stackSize := by
+  unfold chanPatonMatrixModeCount
+  exact Nat.mul_pos h_stack h_stack
 
-/-- Source-claim discharge definition for Section 13.4.1 dilaton/T-duality package. -/
-def dbrane_dilaton_t_duality_package_via_source_claim
-    (data : DbraneDilatonTDualityData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneDynamicsBosonicDilatonTDualityRelations
-      (DbraneDilatonTDualityPackage data)) :
-    DbraneDilatonTDualityPackage data :=
-  h_source.discharge
+/-- Massless oscillator multiplicity in the closed bosonic cylinder channel. -/
+def bosonicClosedMasslessMultiplicity (spacetimeDimension : ℕ) : ℕ :=
+  spacetimeDimension - 2
 
-/-- Gauge-field and Born-Infeld data for bosonic D-branes. -/
-structure DbraneBornInfeldGaugeData where
-  worldsheetBoundaryCouplingIncludesBandA : SourceClaim
-  bFieldGaugeVariationCompensatedByWorldvolumeGaugeShift : SourceClaim
-  gaugeInvariantCombinationBplusTwoPiAlphaPrimeF : SourceClaim
-  tDualityDerivationOfFieldStrengthDependence : SourceClaim
-  bornInfeldSqrtDetStructureForSlowlyVaryingFields : SourceClaim
-  dbiActionIncludesDilatonAndPullbackBField : SourceClaim
-/-- Section 13.4.2 package:
-gauge invariance and T-duality determine the DBI dependence on
-`G + B + 2 pi alpha' F` (up to derivative corrections). -/
-def DbraneBornInfeldGaugePackage (data : DbraneBornInfeldGaugeData) : Prop :=
-  data.worldsheetBoundaryCouplingIncludesBandA /\
-  data.bFieldGaugeVariationCompensatedByWorldvolumeGaugeShift /\
-  data.gaugeInvariantCombinationBplusTwoPiAlphaPrimeF /\
-  data.tDualityDerivationOfFieldStrengthDependence /\
-  data.bornInfeldSqrtDetStructureForSlowlyVaryingFields /\
-  data.dbiActionIncludesDilatonAndPullbackBField
+/-- Bosonic D-brane tension formula from the open-string coupling convention. -/
+theorem bosonicDbraneTensionFromOpen_denominator_recovery
+    {alphaPrime openCoupling : ℝ}
+    (h_alpha : alphaPrime ≠ 0) (h_open : openCoupling ≠ 0) :
+    bosonicDbraneTensionFromOpen alphaPrime openCoupling *
+        (2 * Real.pi ^ (2 : ℕ) * alphaPrime * openCoupling ^ (2 : ℕ)) =
+      1 := by
+  unfold bosonicDbraneTensionFromOpen
+  have h_pi_ne : Real.pi ≠ 0 := Real.pi_ne_zero
+  field_simp [h_alpha, h_open, h_pi_ne]
 
-/-- Source-claim discharge definition for Section 13.4.2 Born-Infeld/gauge package. -/
-def dbrane_born_infeld_gauge_package_via_source_claim
-    (data : DbraneBornInfeldGaugeData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneDynamicsBosonicBornInfeldGaugeInvariance
-      (DbraneBornInfeldGaugePackage data)) :
-    DbraneBornInfeldGaugePackage data :=
-  h_source.discharge
+/-- T-dual radius `R' = alpha' / R`. -/
+noncomputable def tDualRadius (alphaPrime radius : ℝ) : ℝ :=
+  alphaPrime / radius
 
-/-- Graviton/dilaton-exchange data for separated parallel bosonic D-branes. -/
-structure DbraneGravitonDilatonExchangeData where
-  alphaPrime : StringSlope
-  kappa : CouplingScale
-  braneTension : TensionScale
-  einsteinFrameRescaling : SourceClaim
-  linearizedBraneCouplingsExtracted : SourceClaim
-  deDonderGaugeFixing : SourceClaim
-  gravitonAndDilatonPropagators : SourceClaim
-  masslessExchangeMatchesCylinderConstantTerm : SourceClaim
-  kappaTensionNormalizationConsistencyChecked : SourceClaim
-/-- Section 13.5 package:
-effective-theory graviton/dilaton exchange between D-branes matches the
-massless term in the cylinder-channel expansion and reproduces tension/coupling
-consistency relations. -/
-def DbraneGravitonDilatonExchangePackage
-    (data : DbraneGravitonDilatonExchangeData) : Prop :=
-  data.alphaPrime > 0 /\
-  data.kappa ≠ 0 /\
-  data.braneTension > 0 /\
-  data.einsteinFrameRescaling /\
-  data.linearizedBraneCouplingsExtracted /\
-  data.deDonderGaugeFixing /\
-  data.gravitonAndDilatonPropagators /\
-  data.masslessExchangeMatchesCylinderConstantTerm /\
-  data.kappaTensionNormalizationConsistencyChecked
+/-- T-dual coupling `g_s' = sqrt(alpha') g_s / R`. -/
+noncomputable def tDualStringCoupling
+    (alphaPrime radius stringCoupling : ℝ) : ℝ :=
+  Real.sqrt alphaPrime / radius * stringCoupling
 
-/-- Source-claim discharge definition for Section 13.5 graviton/dilaton exchange package. -/
-def dbrane_graviton_dilaton_exchange_package_via_source_claim
-    (data : DbraneGravitonDilatonExchangeData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneDynamicsBosonicGravitonDilatonExchange
-      (DbraneGravitonDilatonExchangePackage data)) :
-    DbraneGravitonDilatonExchangePackage data :=
-  h_source.discharge
+/-- Circle factor in the sphere-amplitude normalization, up to the common
+constant `2 pi`. -/
+noncomputable def compactCircleAmplitudeNormalization
+    (radius stringCoupling : ℝ) : ℝ :=
+  2 * Real.pi * radius / stringCoupling ^ (2 : ℕ)
 
-/-- `c=1` ZZ-brane and rolling-tachyon data. -/
-structure COneZzRollingTachyonData where
-  alphaPrime : StringSlope
-  stringCoupling : DimensionlessCoupling
-  zzBraneMass : InvariantMass
-  zzBoundaryStateFromCylinderCrossing : SourceClaim
-  zzOpenSpectrumContainsTachyon : SourceClaim
-  zzMassMatchesMqmFermionThreshold : SourceClaim
-  rollingTachyonBoundaryDeformationExactlyMarginal : SourceClaim
-  rollingTachyonEnergyExpansionControlled : SourceClaim
-/-- Section 13.6.1 package:
-ZZ-brane boundary-state normalization, open-string tachyon instability, and
-rolling-tachyon marginal deformation with MQM interpretation. -/
-def COneZzRollingTachyonPackage (data : COneZzRollingTachyonData) : Prop :=
-  data.alphaPrime > 0 /\
-  data.stringCoupling > 0 /\
-  data.zzBraneMass =
-    1 / (4 * Real.pi * Real.sqrt data.alphaPrime * data.stringCoupling) /\
-  data.zzBoundaryStateFromCylinderCrossing /\
-  data.zzOpenSpectrumContainsTachyon /\
-  data.zzMassMatchesMqmFermionThreshold /\
-  data.rollingTachyonBoundaryDeformationExactlyMarginal /\
-  data.rollingTachyonEnergyExpansionControlled
+/-- T-duality preserves the compact-circle normalization factor
+`V_R g_s^{-2}`. -/
+theorem tDual_circle_normalization_preserved
+    {alphaPrime radius stringCoupling : ℝ}
+    (h_alpha : 0 < alphaPrime) (h_radius : radius ≠ 0)
+    (h_string : stringCoupling ≠ 0) :
+    compactCircleAmplitudeNormalization
+        (tDualRadius alphaPrime radius)
+        (tDualStringCoupling alphaPrime radius stringCoupling) =
+      compactCircleAmplitudeNormalization radius stringCoupling := by
+  unfold compactCircleAmplitudeNormalization tDualRadius tDualStringCoupling
+  have h_sqrt_ne : Real.sqrt alphaPrime ≠ 0 :=
+    ne_of_gt (Real.sqrt_pos.2 h_alpha)
+  have h_alpha_ne : alphaPrime ≠ 0 := ne_of_gt h_alpha
+  field_simp [h_radius, h_string, h_sqrt_ne, h_alpha_ne]
+  rw [Real.sq_sqrt (le_of_lt h_alpha)]
 
-/-- Source-claim discharge definition for Section 13.6.1 ZZ/rolling-tachyon package. -/
-def cone_zz_rolling_tachyon_package_via_source_claim
-    (data : COneZzRollingTachyonData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneDynamicsBosonicCOneZzRollingTachyon
-      (COneZzRollingTachyonPackage data)) :
-    COneZzRollingTachyonPackage data :=
-  h_source.discharge
+/-- Gauge-invariant worldvolume combination `B + 2 pi alpha' F`. -/
+noncomputable def gaugeInvariantBPlusF
+    (alphaPrime bFieldPullback fieldStrength : ℝ) : ℝ :=
+  bFieldPullback + 2 * Real.pi * alphaPrime * fieldStrength
 
-/-- `c=1` FZZT-brane and long-string data. -/
-structure COneFzztLongStringData where
-  alphaPrime : StringSlope
-  sParameter : Real
-  zzFzztOpenStringEnergy : Energy
-  fzztBoundaryWavefunctionFromCylinderCrossing : SourceClaim
-  fzztUnitaryRangeConstraint : SourceClaim
-  fzztStableRangeWithoutRelevantBoundaryDeformation : SourceClaim
-  longStringDoubleScalingLimit : SourceClaim
-  longStringRenormalizedEnergyFinite : SourceClaim
-  adjointMqmDualityForLongStringScattering : SourceClaim
-/-- Section 13.6.2 package:
-FZZT boundary data, stability range, ZZ-FZZT stretched-string energy relation,
-and long-string dual MQM interpretation. -/
-def COneFzztLongStringPackage (data : COneFzztLongStringData) : Prop :=
-  data.alphaPrime > 0 /\
-  data.sParameter >= 0 /\
-  data.zzFzztOpenStringEnergy = data.sParameter / Real.sqrt data.alphaPrime /\
-  data.fzztBoundaryWavefunctionFromCylinderCrossing /\
-  data.fzztUnitaryRangeConstraint /\
-  data.fzztStableRangeWithoutRelevantBoundaryDeformation /\
-  data.longStringDoubleScalingLimit /\
-  data.longStringRenormalizedEnergyFinite /\
-  data.adjointMqmDualityForLongStringScattering
+/-- The compensating `B`-field/worldvolume-gauge transformation leaves
+`B + 2 pi alpha' F` unchanged. -/
+theorem gaugeInvariantBPlusF_shift
+    {alphaPrime bFieldPullback fieldStrength lambda : ℝ}
+    (h_alpha : alphaPrime ≠ 0) :
+    gaugeInvariantBPlusF alphaPrime (bFieldPullback + lambda)
+        (fieldStrength - lambda / (2 * Real.pi * alphaPrime)) =
+      gaugeInvariantBPlusF alphaPrime bFieldPullback fieldStrength := by
+  unfold gaugeInvariantBPlusF
+  have h_pi_ne : Real.pi ≠ 0 := Real.pi_ne_zero
+  field_simp [h_alpha, h_pi_ne]
+  ring
 
-/-- Source-claim discharge definition for Section 13.6.2 FZZT/long-string package. -/
-def cone_fzzt_long_string_package_via_source_claim
-    (data : COneFzztLongStringData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneDynamicsBosonicCOneFzztLongStrings
-      (COneFzztLongStringPackage data)) :
-    COneFzztLongStringPackage data :=
-  h_source.discharge
+/-- Born-Infeld square-root factor for the Section 13.4.2 D2 example. -/
+noncomputable def d2BornInfeldFactor (alphaPrime fieldStrength12 : ℝ) : ℝ :=
+  Real.sqrt (1 + (2 * Real.pi * alphaPrime * fieldStrength12) ^ (2 : ℕ))
+
+/-- T-dual D1 displacement slope induced by the D2 gauge field. -/
+noncomputable def tDualGaugeDisplacementSlope
+    (alphaPrime fieldStrength12 : ℝ) : ℝ :=
+  -(2 * Real.pi * alphaPrime * fieldStrength12)
+
+/-- The D2 Born-Infeld square root is the T-dual D1 tilt square root. -/
+theorem d2BornInfeldFactor_eq_tdual_tilt
+    (alphaPrime fieldStrength12 : ℝ) :
+    d2BornInfeldFactor alphaPrime fieldStrength12 =
+      Real.sqrt
+        (1 + tDualGaugeDisplacementSlope alphaPrime fieldStrength12 ^ (2 : ℕ)) := by
+  unfold d2BornInfeldFactor tDualGaugeDisplacementSlope
+  apply congrArg Real.sqrt
+  ring
+
+/-- Dilaton contribution to the parallel Dp-brane massless exchange bracket. -/
+noncomputable def bosonicDbraneDilatonExchangeCoefficient (p : ℝ) : ℝ :=
+  6 * ((p - 11) / 12) ^ (2 : ℕ)
+
+/-- Graviton contribution after contracting the brane stress tensor with the
+de-Donder propagator trace structure. -/
+noncomputable def bosonicDbraneGravitonExchangeCoefficient (p : ℝ) : ℝ :=
+  (1 / 2) * (2 * (p + 1) - (p + 1) ^ (2 : ℕ) / 12)
+
+/-- Total massless graviton+dilaton bracket in the Section 13.5 exchange
+amplitude. -/
+noncomputable def bosonicDbraneMasslessExchangeBracket (p : ℝ) : ℝ :=
+  bosonicDbraneDilatonExchangeCoefficient p +
+    bosonicDbraneGravitonExchangeCoefficient p
+
+/-- The dilaton and graviton contractions simplify to the universal coefficient
+`6`, matching the cylinder massless term. -/
+theorem bosonicDbraneMasslessExchangeBracket_eq_six (p : ℝ) :
+    bosonicDbraneMasslessExchangeBracket p = 6 := by
+  unfold bosonicDbraneMasslessExchangeBracket
+    bosonicDbraneDilatonExchangeCoefficient
+    bosonicDbraneGravitonExchangeCoefficient
+  ring
+
+/-- `c = 1` ZZ-brane mass
+`M_ZZ = 1 / (4 pi sqrt(alpha') g_s)`. -/
+noncomputable def cOneZzBraneMass
+    (alphaPrime stringCoupling : ℝ) : ℝ :=
+  1 / (4 * Real.pi * Real.sqrt alphaPrime * stringCoupling)
+
+/-- The displayed ZZ-brane mass recovers unit numerator after multiplication by
+its denominator. -/
+theorem cOneZzBraneMass_denominator_recovery
+    {alphaPrime stringCoupling : ℝ}
+    (h_alpha : 0 < alphaPrime) (h_string : stringCoupling ≠ 0) :
+    cOneZzBraneMass alphaPrime stringCoupling *
+        (4 * Real.pi * Real.sqrt alphaPrime * stringCoupling) = 1 := by
+  unfold cOneZzBraneMass
+  have h_sqrt_ne : Real.sqrt alphaPrime ≠ 0 :=
+    ne_of_gt (Real.sqrt_pos.2 h_alpha)
+  have h_pi_ne : Real.pi ≠ 0 := Real.pi_ne_zero
+  field_simp [h_sqrt_ne, h_pi_ne, h_string]
+
+/-- Positive string coupling and slope give positive ZZ-brane mass. -/
+theorem cOneZzBraneMass_pos {alphaPrime stringCoupling : ℝ}
+    (h_alpha : 0 < alphaPrime) (h_string : 0 < stringCoupling) :
+    0 < cOneZzBraneMass alphaPrime stringCoupling := by
+  unfold cOneZzBraneMass
+  positivity
+
+/-- Quadratic truncation of the rolling-tachyon energy
+`E(lambda) = mu (1 - pi^2 lambda^2)`. -/
+noncomputable def rollingTachyonEnergyQuadratic
+    (fermiLevel lambda : ℝ) : ℝ :=
+  fermiLevel * (1 - Real.pi ^ (2 : ℕ) * lambda ^ (2 : ℕ))
+
+/-- The quadratic rolling-tachyon truncation lowers the energy by
+`mu pi^2 lambda^2`. -/
+theorem rollingTachyonEnergyQuadratic_drop
+    (fermiLevel lambda : ℝ) :
+    rollingTachyonEnergyQuadratic fermiLevel lambda - fermiLevel =
+      -(fermiLevel * Real.pi ^ (2 : ℕ) * lambda ^ (2 : ℕ)) := by
+  unfold rollingTachyonEnergyQuadratic
+  ring
+
+/-- Boundary-primary weight in the real-parameter FZZT diagonal strip spectrum. -/
+noncomputable def fzztBoundaryPrimaryWeight (liouvilleMomentum : ℝ) : ℝ :=
+  1 + liouvilleMomentum ^ (2 : ℕ)
+
+/-- Real FZZT diagonal primaries have weight at least one, so no relevant
+boundary deformation occurs in this real slice. -/
+theorem fzztBoundaryPrimaryWeight_ge_one (liouvilleMomentum : ℝ) :
+    1 ≤ fzztBoundaryPrimaryWeight liouvilleMomentum := by
+  unfold fzztBoundaryPrimaryWeight
+  nlinarith [sq_nonneg liouvilleMomentum]
+
+/-- Fundamental-string tension in the same convention as the ZZ-FZZT length
+comparison. -/
+noncomputable def fundamentalStringTension (alphaPrime : ℝ) : ℝ :=
+  1 / (2 * Real.pi * alphaPrime)
+
+/-- Asymptotic separation between a real FZZT brane and the ZZ brane. -/
+noncomputable def zzFzztSeparation (alphaPrime sParameter : ℝ) : ℝ :=
+  2 * Real.pi * Real.sqrt alphaPrime * sParameter
+
+/-- Mass-shell energy of the open string stretched between ZZ and FZZT(s). -/
+noncomputable def zzFzztOpenStringEnergy
+    (alphaPrime sParameter : ℝ) : ℝ :=
+  sParameter / Real.sqrt alphaPrime
+
+/-- For real positive `s`, the ZZ-FZZT energy is fundamental-string tension
+times the displayed spatial separation. -/
+theorem zzFzzt_energy_eq_tension_mul_length
+    {alphaPrime sParameter : ℝ} (h_alpha : 0 < alphaPrime) :
+    fundamentalStringTension alphaPrime *
+        zzFzztSeparation alphaPrime sParameter =
+      zzFzztOpenStringEnergy alphaPrime sParameter := by
+  unfold fundamentalStringTension zzFzztSeparation zzFzztOpenStringEnergy
+  have h_sqrt_ne : Real.sqrt alphaPrime ≠ 0 :=
+    ne_of_gt (Real.sqrt_pos.2 h_alpha)
+  have h_alpha_ne : alphaPrime ≠ 0 := ne_of_gt h_alpha
+  have h_pi_ne : Real.pi ≠ 0 := Real.pi_ne_zero
+  field_simp [h_sqrt_ne, h_alpha_ne, h_pi_ne]
+  rw [Real.sq_sqrt (le_of_lt h_alpha)]
+
+/-- Long-string renormalized energy in the `s -> infinity`,
+`omega -> infinity` scaling window. -/
+noncomputable def longStringRenormalizedEnergy
+    (alphaPrime sParameter omega : ℝ) : ℝ :=
+  omega - 2 * sParameter / Real.sqrt alphaPrime
+
+/-- If the bare energy is written as the divergent leading term plus a finite
+part, the long-string subtraction recovers that finite part. -/
+theorem longStringRenormalizedEnergy_recovery
+    {alphaPrime sParameter epsilon : ℝ} :
+    longStringRenormalizedEnergy alphaPrime sParameter
+        (2 * sParameter / Real.sqrt alphaPrime + epsilon) = epsilon := by
+  unfold longStringRenormalizedEnergy
+  ring
 
 end PhysicsLogic.StringTheory
