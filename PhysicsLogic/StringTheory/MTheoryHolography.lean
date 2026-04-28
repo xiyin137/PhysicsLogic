@@ -286,17 +286,6 @@ def six_d_zero_two_superconformal_package_via_source_claim
     SixDZeroTwoSuperconformalPackage data :=
   h_source.discharge
 
-/-- In the 6D `(0,2)` multiplet package, the stress-tensor primary has scaling
-dimension `Delta=4`, derived from the `D[0,k]` law at `k=2`. -/
-theorem six_d_zero_two_stress_tensor_primary_dimension_eq_four
-    (data : SixDZeroTwoSuperconformalData)
-    (h_pkg : SixDZeroTwoSuperconformalPackage data) :
-    sixDZeroTwoStressTensorPrimaryDimension data = 4 := by
-  unfold sixDZeroTwoStressTensorPrimaryDimension
-  have h_dim := h_pkg.2.2.2 2 (by norm_num)
-  norm_num at h_dim
-  exact h_dim
-
 /-- Circle-compactification data from 6D `(0,2)` SCFT to 5D maximally supersymmetric YM. -/
 structure SixDZeroTwoToFiveDData where
   compactificationRadius : LengthScale

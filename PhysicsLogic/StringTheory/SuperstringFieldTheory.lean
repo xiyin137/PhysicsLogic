@@ -154,19 +154,6 @@ theorem fourPointNsTreeChain_amplitude_eq_integral
     (fourPointNsTreeChain integral).amplitude = integral := by
   simp [fourPointNsTreeChain, SuperSftOffShellAmplitudeData.amplitude]
 
-/-- Separating NS plumbing adds genera and external punctures while consuming one
-NS puncture on each side. -/
-theorem separatingNsPlumbing_holomorphicPcoCount_additive
-    (leftGenus rightGenus leftExternalNS rightExternalNS
-      leftRamondPairs rightRamondPairs : ℕ) :
-    superSftPcoCount (leftGenus + rightGenus)
-        (leftExternalNS + rightExternalNS)
-        (leftRamondPairs + rightRamondPairs) =
-      superSftPcoCount leftGenus (leftExternalNS + 1) leftRamondPairs +
-        superSftPcoCount rightGenus (rightExternalNS + 1) rightRamondPairs := by
-  simp [superSftPcoCount]
-  ring
-
 /-- Picture-adjusted Siegel propagator data. -/
 structure PictureAdjustedSiegelPropagator (State : Type u) where
   siegelPropagator : State → State
@@ -230,13 +217,6 @@ theorem superSftQuantumMasterResidual_zero_of_correction_cancels
 /-- RR kinetic coefficient appearing in the normalized two-point kinetic term. -/
 noncomputable def rrKineticCoefficient (stringCoupling : DimensionlessCoupling) : ℝ :=
   1 / (2 * stringCoupling ^ 2)
-
-/-- Positive string coupling gives a positive RR kinetic coefficient. -/
-theorem rrKineticCoefficient_pos
-    {stringCoupling : DimensionlessCoupling} (h_coupling : 0 < stringCoupling) :
-    0 < rrKineticCoefficient stringCoupling := by
-  unfold rrKineticCoefficient
-  positivity
 
 /-- Super-SFT field-equation data with residual computed from BRST and higher
 bracket terms. -/

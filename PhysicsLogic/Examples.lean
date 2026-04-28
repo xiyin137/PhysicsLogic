@@ -8,7 +8,6 @@ import PhysicsLogic.Examples.PlanarPotentialFlow
 import PhysicsLogic.Examples.PlanarStagnationFlow
 import PhysicsLogic.Examples.PoiseuilleFlow
 import PhysicsLogic.Examples.RankineHugoniotShock
-import PhysicsLogic.Examples.SchwarzschildBlackHole
 import PhysicsLogic.Examples.SU2T3VacuumSector
 import PhysicsLogic.Examples.SUSYHarmonicOscillator
 import PhysicsLogic.Examples.SUSYQuantumMechanics

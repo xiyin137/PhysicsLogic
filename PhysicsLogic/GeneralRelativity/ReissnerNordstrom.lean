@@ -118,14 +118,4 @@ noncomputable def rnOuterHorizon (consts : GRConstants) (M : MassScale) (Q : Cha
   (rnMassLengthValue consts M +
     Real.sqrt (rnHorizonDiscriminant consts M Q) : ℝ)
 
-/-- When the Reissner-Nordstrom horizon discriminant vanishes, the inner and
-outer horizon radii coincide. -/
-theorem rnHorizons_coincide_of_zero_discriminant
-    (consts : GRConstants) (M : MassScale) (Q : ChargeScale)
-    (hdisc : rnHorizonDiscriminant consts M Q = 0) :
-    (rnInnerHorizon consts M Q).value = (rnOuterHorizon consts M Q).value := by
-  dsimp [rnInnerHorizon, rnOuterHorizon]
-  rw [hdisc, Real.sqrt_zero]
-  ring
-
 end PhysicsLogic.GeneralRelativity

@@ -24,16 +24,6 @@ noncomputable def kerrInnerHorizon
   (kerrMassLengthValue consts M -
     Real.sqrt (kerrHorizonDiscriminant consts M a) : ℝ)
 
-/-- When the Kerr horizon discriminant vanishes, the inner and outer horizon
-radii coincide. -/
-theorem kerrHorizons_coincide_of_zero_discriminant
-    (consts : GRConstants) (M : MassScale) (a : LengthScale)
-    (hdisc : kerrHorizonDiscriminant consts M a = 0) :
-    (kerrInnerHorizon consts M a).value = (kerrOuterHorizon consts M a).value := by
-  dsimp [kerrInnerHorizon, kerrOuterHorizon]
-  rw [hdisc, Real.sqrt_zero]
-  ring
-
 /-- Ergosphere outer boundary -/
 noncomputable def ergoregionBoundary (consts : GRConstants) (M : MassScale) (a : LengthScale)
     (θ : ℝ) : LengthScale :=

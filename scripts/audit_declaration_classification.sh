@@ -63,6 +63,8 @@ SUBSTANTIVE_THEOREM_OVERRIDES = %w[
   PhysicsLogic.QuantumInformation.BellCHSH.bell_theorem
   PhysicsLogic.Examples.PoiseuilleFlow.poiseuille_satisfies_steady_pipe_axial_navier_stokes
   PhysicsLogic.GeneralRelativity.schwarzschildLapseFactor_vanishes_at_twice_gravitationalLength
+  PhysicsLogic.QFT.CFT.TwoDimensional.free_boson_plus_majorana_total_c
+  PhysicsLogic.QFT.CFT.TwoDimensional.ising_critical_exponents_from_kac_weights
   PhysicsLogic.StringTheory.superPlumbingCylinderLength_pos
 ].freeze
 

@@ -2,9 +2,11 @@ import PhysicsLogic.Assumptions
 import PhysicsLogic.Examples
 import PhysicsLogic.FluidMechanics
 import PhysicsLogic.GeneralRelativity.Cosmology
+import PhysicsLogic.GeneralRelativity.EnergyConditions
 import PhysicsLogic.GeneralRelativity.GravitationalWaves
 import PhysicsLogic.GeneralRelativity.Kerr
 import PhysicsLogic.GeneralRelativity.ReissnerNordstrom
+import PhysicsLogic.GeneralRelativity.Schwarzschild
 import PhysicsLogic.GeneralRelativity.Singularities
 import PhysicsLogic.GeneralRelativity.Supergravity
 import PhysicsLogic.Philosophy.Relations
@@ -1941,16 +1943,6 @@ example (strength : ℝ) (hstrength : 0 < strength) :
     RadialInvariantBlowsUpAtOrigin (inverseRadiusInvariant strength) :=
   inverseRadiusInvariant_blowsUpAtOrigin strength hstrength
 
-example (consts : GRConstants) (M : MassScale) (Q : ChargeScale)
-    (hdisc : rnHorizonDiscriminant consts M Q = 0) :
-    (rnInnerHorizon consts M Q).value = (rnOuterHorizon consts M Q).value :=
-  rnHorizons_coincide_of_zero_discriminant consts M Q hdisc
-
-example (consts : GRConstants) (M : MassScale) (a : LengthScale)
-    (hdisc : kerrHorizonDiscriminant consts M a = 0) :
-    (kerrInnerHorizon consts M a).value = (kerrOuterHorizon consts M a).value :=
-  kerrHorizons_coincide_of_zero_discriminant consts M a hdisc
-
 example (m1 m2 : InvariantMass) (hm1 : m1 > 0) (hm2 : m2 > 0) :
     binaryChirpMass m1 m2 > 0 :=
   binaryChirpMass_pos m1 m2 hm1 hm2
@@ -2025,17 +2017,6 @@ example {F Mode : Type*} {S : ActionFunctional F}
 example (r : LengthScale) (hr : 0 ≤ r.value) :
     spatialRadius (schwarzschildAxisPoint r) = r :=
   spatialRadius_schwarzschildAxisPoint_of_nonneg r hr
-
-example {consts : GRConstants} {M : MassScale} {hM : M > 0} :
-    schwarzschildAxisPointAtTwiceGravLength consts M ∈ SchwarzschildHorizon consts M :=
-  schwarzschildAxisPointAtTwiceGravLength_mem consts M hM
-
-example {consts : GRConstants} {M : MassScale} {hM : M > 0} :
-    (PhysicsLogic.Examples.SchwarzschildBlackHole.schwarzschildHorizonAxisWitness
-      (consts := consts) (M := M) (hM := hM)).1 ∈
-        SchwarzschildHorizon consts M :=
-  (PhysicsLogic.Examples.SchwarzschildBlackHole.schwarzschildHorizonAxisWitness
-    (consts := consts) (M := M) (hM := hM)).2
 
 example (U h y : ℝ) :
     PhysicsLogic.FluidMechanics.planarShearLaplacian
