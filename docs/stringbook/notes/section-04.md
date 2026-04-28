@@ -1,6 +1,6 @@
 # Section 04: Bosonic string interactions
 
-- Status: initial extraction complete
+- Status: source-claim package layer retired; theorem-bearing substrate in progress
 - Source page start: 63
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
 - Draft Lean target: `PhysicsLogic/StringTheory/PerturbativeScattering.lean`
@@ -27,28 +27,51 @@
   one-loop duality check under `R -> α'/R`.
 
 ## Candidate Formalization Units
-- `ModuliGaugeFixedAmplitudePackage`
-- `BeltramiGhostInsertionPackage`
-- `GhostNumberAnomalyPackage`
-- `BrstBoundaryVariationPackage`
-- `PlumbingFixtureDegenerationPackage`
-- `TreeUnitarityFactorizationPackage`
-- `PerturbativeNormalizationRecursionPackage`
-- `VirasoroShapiroAmplitudePackage`
-- `OneLoopTorusMeasurePackage`
-- `COneThermalDualityPackage`
+- `closedStringModuliRealDimension`
+- `separatingPlumbing_moduliDimension`
+- `selfPlumbing_moduliDimension`
+- `ghostNumberAnomaly_selection_from_moduli_count`
+- `beltramiContourMismatch`
+- `brstBoundaryVariation`
+- `plumbingFixtureCoordinate`
+- `plumbingCylinderLength`
+- `treeChannelDenominator`
+- `sphereNormalization`
+- `tachyonMandelstamU`
+- `virasoroShapiroReducedAmplitude`
+- `torusGhostMeasureWeight`
+- `cOneThermalVacuumDensity`
 
-## Assumption Candidates
-- Candidate new `AssumptionId`: `stringPerturbativeGaugeFixedModuliAmplitude`.
-- Candidate new `AssumptionId`: `stringPerturbativeBeltramiBInsertion`.
-- Candidate new `AssumptionId`: `stringPerturbativeGhostNumberAnomaly`.
-- Candidate new `AssumptionId`: `stringPerturbativeBrstBoundaryVariation`.
-- Candidate new `AssumptionId`: `stringPerturbativePlumbingFixtureDegeneration`.
-- Candidate new `AssumptionId`: `stringPerturbativeTreeUnitarityFactorization`.
-- Candidate new `AssumptionId`: `stringPerturbativeNormalizationRecursion`.
-- Candidate new `AssumptionId`: `stringPerturbativeVirasoroShapiroKernel`.
-- Candidate new `AssumptionId`: `stringPerturbativeOneLoopTorusMeasure`.
-- Candidate new `AssumptionId`: `stringPerturbativeCOneThermalDuality`.
+## Formalization Progress
+- Implemented in `PhysicsLogic/StringTheory/PerturbativeScattering.lean` with
+  the former `*Package` / `*_via_source_claim` layer removed.
+- The file now proves finite formula facts: separating and self-plumbing
+  moduli-dimension counts; the holomorphic ghost-number selection rule from
+  unintegrated `c` insertions and holomorphic `b` insertions; equality from
+  vanishing Beltrami/contour mismatch; BRST variation cancellation when the
+  boundary term cancels the total derivative; `z' z = q` for the plumbing map;
+  positive cylinder length for `0 < |q| < 1`; nonvanishing of the
+  `P^2+M^2-i epsilon` denominator and inverse-propagator cancellation;
+  collapse of the factorization prefactor at `K_{S^2}=8 pi/alpha'`;
+  Virasoro-Shapiro tachyon kinematics and coefficient extraction; positivity
+  of the torus ghost-measure weight; and the `c=1` thermal density invariance
+  under `R -> alpha'/R`.
+
+## Retired Assumption Candidates
+- Removed from the active assumption registry:
+  `stringPerturbativeGaugeFixedModuliAmplitude`,
+  `stringPerturbativeBeltramiBInsertion`,
+  `stringPerturbativeGhostNumberAnomaly`,
+  `stringPerturbativeBrstBoundaryVariation`,
+  `stringPerturbativePlumbingFixtureDegeneration`,
+  `stringPerturbativeTreeUnitarityFactorization`,
+  `stringPerturbativeNormalizationRecursion`,
+  `stringPerturbativeVirasoroShapiroKernel`,
+  `stringPerturbativeOneLoopTorusMeasure`, and
+  `stringPerturbativeCOneThermalDuality`.
+- Full moduli-space forms, ghost CFT correlators, BRST contour arguments,
+  analytic tachyon regularization, and higher-loop modular-integral analysis
+  remain future theorem-bearing frontiers.
 
 ## Subsections
 - [x] 4.1 Conformal gauge with moduli (p.63)
@@ -70,5 +93,5 @@
 - [x] Definitions and notation captured
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
-- [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Package assumptions retired from `PhysicsLogic/Assumptions.lean`
+- [x] Lean declarations replaced by theorem-bearing finite substrate

@@ -132,9 +132,6 @@ def stringSuperPerturbativeEntry : AssumptionEntry :=
 def stringHolographyEntry : AssumptionEntry :=
   ⟨AssumptionId.stringHolographyScalarBoundaryCondition, "test entry"⟩
 
-def stringPerturbativeEntry : AssumptionEntry :=
-  ⟨AssumptionId.stringPerturbativeGaugeFixedModuliAmplitude, "test entry"⟩
-
 def stringDbraneBosonicEntry : AssumptionEntry :=
   ⟨AssumptionId.stringDbraneDynamicsBosonicOpenClosedPerturbation, "test entry"⟩
 
@@ -236,10 +233,6 @@ example : stringSuperPerturbativeEntry.classification.kind =
 
 example : stringHolographyEntry.classification.kind =
     AssumptionKind.importedPhysicsTheorem := by
-  native_decide
-
-example : stringPerturbativeEntry.classification.replacementTarget =
-    some `PhysicsLogic.StringTheory.StringSourceClaim := by
   native_decide
 
 example : stringDbraneBosonicEntry.classification.kind =

@@ -24,7 +24,11 @@ architectural clarity, not full mathematical rigor.
   componentwise beta/EOM identification, flat finite-coordinate zero-beta
   consistency, and `c=1` lightlike mass-shell derivations.
 - `SuperstringGeneralBackgrounds.lean`: Section-09 interfaces for general NSNS backgrounds, Calabi-Yau `(2,2)` sigma-model structure, Green-Schwarz `kappa`-symmetric formulations, and type-II superspace torsion/`H` constraints.
-- `PerturbativeScattering.lean`: perturbative worldsheet/moduli, ghost anomaly, plumbing-fixture factorization, and tree/loop scattering interface packages.
+- `PerturbativeScattering.lean`: theorem-bearing Section-04 substrate for
+  moduli-dimension plumbing counts, ghost-number selection, Beltrami/contour
+  mismatch, BRST boundary cancellation, plumbing-cylinder length, tree-channel
+  propagators, sphere normalization, Virasoro-Shapiro kinematics, torus measure
+  positivity, and `c=1` thermal T-duality.
 - `SuperstringPerturbation.lean`: Section-07 interfaces for supermoduli gauge-fixing, SRS reparameterization invariance, odd-moduli/Berezinian integration, superstring plumbing-unitarity, and PCO/spurious-singularity/vertical-integration packages.
 - `SuperstringExplicitComputations.lean`: Section-08 interfaces for explicit tree/loop superstring amplitudes (NSNS and RR), spin-structure/PCO prescriptions, higher-genus ghost correlator formulas, and higher-loop vacuum/coupling-function constraints.
 - `ClosedStringFieldTheory.lean`: theorem-bearing Section-05 substrate for

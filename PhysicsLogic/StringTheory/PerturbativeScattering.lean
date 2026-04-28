@@ -1,275 +1,261 @@
-import PhysicsLogic.StringTheory.SourceClaims
+import PhysicsLogic.Units
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Real.Basic
+import Mathlib.Tactic
 
 namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
 
-/-- Gauge-fixed perturbative string-amplitude data on `M_{h,n}`. -/
-structure ModuliGaugeFixedAmplitudeData where
-  genus : ℕ
-  punctures : ℕ
-  moduliRealDimension : ℤ
-  normalization : ComplexAmplitude
-  moduliIntegral : ComplexAmplitude
-  connectedAmplitude : ComplexAmplitude
+/-!
+Section 04 perturbative bosonic string interactions are represented here by
+finite formula substrate rather than source-claim packages.  Full moduli-space
+forms, BRST contour manipulations, ghost CFT correlators, and analytic
+regularization of tachyon amplitudes remain future theorem frontiers.
+-/
 
-/-- Gauge-fixed perturbative package:
-`dim_R(M_{h,n}) = 6h-6+2n` and `A_h = N_{h,n} * ∫_{M_{h,n}} Ω`. -/
-def ModuliGaugeFixedAmplitudePackage
-    (data : ModuliGaugeFixedAmplitudeData) : Prop :=
-  data.moduliRealDimension =
-    6 * (data.genus : ℤ) - 6 + 2 * (data.punctures : ℤ) ∧
-  data.connectedAmplitude = data.normalization * data.moduliIntegral
+/-- Real dimension of the closed-string punctured Riemann-surface moduli space
+in the stable range: `dim_R M_{h,n} = 6h - 6 + 2n`. -/
+def closedStringModuliRealDimension (genus punctures : ℕ) : ℤ :=
+  6 * (genus : ℤ) - 6 + 2 * (punctures : ℤ)
 
-/-- Source-claim discharge definition for gauge-fixed moduli-space amplitude package. -/
-def moduli_gauge_fixed_amplitude_package_via_source_claim
-    (data : ModuliGaugeFixedAmplitudeData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringPerturbativeGaugeFixedModuliAmplitude
-      (ModuliGaugeFixedAmplitudePackage data)) :
-    ModuliGaugeFixedAmplitudePackage data :=
-  h_source.discharge
+/-- Sewing two once-extra-punctured surfaces through a complex plumbing
+parameter has the expected real dimension count. -/
+theorem separatingPlumbing_moduliDimension
+    (genus₁ genus₂ external₁ external₂ : ℕ) :
+    closedStringModuliRealDimension (genus₁ + genus₂) (external₁ + external₂) =
+      closedStringModuliRealDimension genus₁ (external₁ + 1) +
+        closedStringModuliRealDimension genus₂ (external₂ + 1) + 2 := by
+  simp [closedStringModuliRealDimension]
+  ring
 
-/-- Beltrami-differential versus contour-representation data for `b`-ghost insertions. -/
-structure BeltramiGhostInsertionData where
-  beltramiIntegralRepresentation : ℂ
-  contourRepresentation : ℂ
+/-- Self-plumbing two punctures of one surface increases genus by one and adds
+the same complex plumbing parameter to the dimension count. -/
+theorem selfPlumbing_moduliDimension (genus external : ℕ) :
+    closedStringModuliRealDimension (genus + 1) external =
+      closedStringModuliRealDimension genus (external + 2) + 2 := by
+  simp [closedStringModuliRealDimension]
+  ring
 
-/-- Holomorphic-data package for `B_{t^k}` insertion:
-Beltrami and contour representations agree. -/
-def BeltramiGhostInsertionPackage (data : BeltramiGhostInsertionData) : Prop :=
-  data.beltramiIntegralRepresentation = data.contourRepresentation
+/-- Holomorphic complex dimension, equivalently the number of holomorphic
+`b`-ghost insertions in the gauge-fixed bosonic amplitude. -/
+def holomorphicBInsertionCount (genus punctures : ℕ) : ℤ :=
+  3 * (genus : ℤ) - 3 + (punctures : ℤ)
 
-/-- Source-claim discharge definition for Beltrami/contour `b`-ghost insertion equivalence package. -/
-def beltrami_ghost_insertion_package_via_source_claim
-    (data : BeltramiGhostInsertionData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringPerturbativeBeltramiBInsertion
-      (BeltramiGhostInsertionPackage data)) :
-    BeltramiGhostInsertionPackage data :=
-  h_source.discharge
+/-- Ghost number carried by `n` unintegrated holomorphic tachyon insertions. -/
+def tachyonUnintegratedGhostNumber (punctures : ℕ) : ℤ :=
+  punctures
 
-/-- Ghost-number anomaly data for `bc` and `\tilde b \tilde c` systems on genus-`h` worldsheets. -/
-structure GhostNumberAnomalyData where
-  genus : ℕ
-  divergenceCoefficient : ℚ
-  requiredHolomorphicGhostNumber : ℤ
-  requiredAntiholomorphicGhostNumber : ℤ
+/-- Genus-dependent holomorphic ghost-number selection rule. -/
+def requiredHolomorphicGhostNumber (genus : ℕ) : ℤ :=
+  3 - 3 * (genus : ℤ)
 
-/-- Ghost-number anomaly package:
-`∇_a j_gh^a = -(3/4) R` and non-vanishing correlators require ghost number `3-3h`
-in each chiral sector. -/
-def GhostNumberAnomalyPackage (data : GhostNumberAnomalyData) : Prop :=
-  data.divergenceCoefficient = (-3 : ℚ) / 4 ∧
-  data.requiredHolomorphicGhostNumber = 3 - 3 * (data.genus : ℤ) ∧
-  data.requiredAntiholomorphicGhostNumber = 3 - 3 * (data.genus : ℤ)
+/-- The count of unintegrated `c` insertions minus holomorphic `b` insertions
+reproduces the genus-dependent ghost-number anomaly selection rule. -/
+theorem ghostNumberAnomaly_selection_from_moduli_count
+    (genus punctures : ℕ) :
+    tachyonUnintegratedGhostNumber punctures -
+        holomorphicBInsertionCount genus punctures =
+      requiredHolomorphicGhostNumber genus := by
+  simp [tachyonUnintegratedGhostNumber, holomorphicBInsertionCount,
+    requiredHolomorphicGhostNumber]
 
-/-- Source-claim discharge definition for ghost-number anomaly package. -/
-def ghost_number_anomaly_package_via_source_claim
-    (data : GhostNumberAnomalyData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringPerturbativeGhostNumberAnomaly
-      (GhostNumberAnomalyPackage data)) :
-    GhostNumberAnomalyPackage data :=
-  h_source.discharge
+/-- Difference between Beltrami and contour representatives of a `b`-ghost
+moduli insertion.  Vanishing is the local equality condition used below. -/
+def beltramiContourMismatch (beltrami contour : ℂ) : ℂ :=
+  beltrami - contour
 
-/-- BRST variation data for moduli-space forms. -/
-structure BrstBoundaryVariationData where
-  formVariation : ℂ
-  totalDerivativeContribution : ℂ
-  boundaryContribution : ℂ
+/-- Vanishing Beltrami/contour mismatch recovers equality of the two local
+representations. -/
+theorem beltramiContour_eq_of_mismatch_zero {beltrami contour : ℂ}
+    (h_zero : beltramiContourMismatch beltrami contour = 0) :
+    beltrami = contour := by
+  exact sub_eq_zero.mp h_zero
 
-/-- BRST/moduli-boundary package:
-variation of the integrated moduli form is exact up to boundary terms. -/
-def BrstBoundaryVariationPackage (data : BrstBoundaryVariationData) : Prop :=
-  data.formVariation =
-    data.totalDerivativeContribution + data.boundaryContribution
+/-- BRST variation of a moduli integrand split into a total derivative plus a
+boundary contribution. -/
+def brstBoundaryVariation (totalDerivative boundary : ℂ) : ℂ :=
+  totalDerivative + boundary
 
-/-- Source-claim discharge definition for BRST boundary-variation package on string moduli space. -/
-def brst_boundary_variation_package_via_source_claim
-    (data : BrstBoundaryVariationData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringPerturbativeBrstBoundaryVariation
-      (BrstBoundaryVariationPackage data)) :
-    BrstBoundaryVariationPackage data :=
-  h_source.discharge
+/-- If the boundary term cancels the total derivative contribution, the
+integrated BRST variation vanishes. -/
+theorem brstBoundaryVariation_zero_of_boundary_cancel
+    {totalDerivative boundary : ℂ}
+    (h_cancel : totalDerivative = -boundary) :
+    brstBoundaryVariation totalDerivative boundary = 0 := by
+  simp [brstBoundaryVariation, h_cancel]
 
-/-- Plumbing-fixture degeneration data for a pinching worldsheet channel. -/
-structure PlumbingFixtureDegenerationData where
-  sewingParameter : ℂ
-  localCoordinateZ : ℂ
-  localCoordinateZPrime : ℂ
-  cylinderModulus : ScalingDimension
+/-- Plumbing fixture coordinate `z' = q/z`. -/
+noncomputable def plumbingFixtureCoordinate
+    (sewingParameter localCoordinate : ℂ) : ℂ :=
+  sewingParameter / localCoordinate
 
-/-- Plumbing-fixture package:
-`z' = q/z`, `|q|<1`, and cylinder modulus `-log|q|`. -/
-def PlumbingFixtureDegenerationPackage
-    (data : PlumbingFixtureDegenerationData) : Prop :=
-  data.sewingParameter ≠ 0 ∧
-  ‖data.sewingParameter‖ < 1 ∧
-  data.localCoordinateZ ≠ 0 ∧
-  data.localCoordinateZPrime = data.sewingParameter / data.localCoordinateZ ∧
-  data.cylinderModulus = -Real.log ‖data.sewingParameter‖
+/-- The plumbing relation is equivalently `z' z = q` away from the puncture. -/
+theorem plumbingFixtureCoordinate_mul_local
+    {sewingParameter localCoordinate : ℂ}
+    (h_local : localCoordinate ≠ 0) :
+    plumbingFixtureCoordinate sewingParameter localCoordinate *
+        localCoordinate = sewingParameter := by
+  unfold plumbingFixtureCoordinate
+  field_simp [h_local]
 
-/-- Source-claim discharge definition for plumbing-fixture degeneration package. -/
-def plumbing_fixture_degeneration_package_via_source_claim
-    (data : PlumbingFixtureDegenerationData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringPerturbativePlumbingFixtureDegeneration
-      (PlumbingFixtureDegenerationPackage data)) :
-    PlumbingFixtureDegenerationPackage data :=
-  h_source.discharge
+/-- Cylinder length associated to a plumbing parameter, `-log |q|`. -/
+noncomputable def plumbingCylinderLength (sewingParameter : ℂ) : ℝ :=
+  -Real.log ‖sewingParameter‖
 
-/-- Tree-level channel-factorization data for reduced amplitudes. -/
-structure TreeUnitarityFactorizationData where
-  channelMomentumSq : ComplexMomentumSquaredInvariant
-  intermediateMassSq : ComplexMassSquaredInvariant
-  iEpsilon : ℝ
-  fullReducedAmplitude : ComplexAmplitude
-  leftReducedAmplitude : ComplexAmplitude
-  rightReducedAmplitude : ComplexAmplitude
+/-- A nonzero plumbing parameter inside the unit disk gives a positive cylinder
+length. -/
+theorem plumbingCylinderLength_pos {sewingParameter : ℂ}
+    (h_nonzero : sewingParameter ≠ 0) (h_unit : ‖sewingParameter‖ < 1) :
+    0 < plumbingCylinderLength sewingParameter := by
+  unfold plumbingCylinderLength
+  have h_norm_pos : 0 < ‖sewingParameter‖ := norm_pos_iff.mpr h_nonzero
+  have h_log_neg : Real.log ‖sewingParameter‖ < 0 :=
+    Real.log_neg h_norm_pos h_unit
+  linarith
 
-/-- Tree-level unitarity/factorization package:
-`A ~ A_L * 1/(P^2+M^2-iε) * A_R` near a one-particle channel pole. -/
-def TreeUnitarityFactorizationPackage
-    (data : TreeUnitarityFactorizationData) : Prop :=
-  data.iEpsilon > 0 ∧
-  data.fullReducedAmplitude =
-    data.leftReducedAmplitude *
-      (1 / (data.channelMomentumSq + data.intermediateMassSq - Complex.I * data.iEpsilon)) *
-      data.rightReducedAmplitude
+/-- Real-channel denominator `P^2 + M^2 - i epsilon`. -/
+noncomputable def treeChannelDenominator
+    (momentumSq massSq epsilon : ℝ) : ℂ :=
+  (momentumSq + massSq : ℂ) - Complex.I * (epsilon : ℂ)
 
-/-- Source-claim discharge definition for tree-level unitarity/factorization package. -/
-def tree_unitarity_factorization_package_via_source_claim
-    (data : TreeUnitarityFactorizationData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringPerturbativeTreeUnitarityFactorization
-      (TreeUnitarityFactorizationPackage data)) :
-    TreeUnitarityFactorizationPackage data :=
-  h_source.discharge
+/-- The `i epsilon` prescription keeps the real-channel denominator nonzero
+when `epsilon` is nonzero. -/
+theorem treeChannelDenominator_ne_zero
+    {momentumSq massSq epsilon : ℝ} (h_epsilon : epsilon ≠ 0) :
+    treeChannelDenominator momentumSq massSq epsilon ≠ 0 := by
+  intro h_zero
+  have h_imag := congrArg Complex.im h_zero
+  simp [treeChannelDenominator] at h_imag
+  exact h_epsilon h_imag
 
-/-- Normalization-recursion data from channel factorization. -/
-structure PerturbativeNormalizationRecursionData where
-  alphaPrime : StringSlope
-  sphereNormalization : ProbabilityWeight
-  leftChannelNormalization : ComplexAmplitude
-  rightChannelNormalization : ComplexAmplitude
-  parentChannelNormalization : ComplexAmplitude
-  factorizationPrefactor : ComplexAmplitude
+/-- One-particle channel propagator factor. -/
+noncomputable def treeChannelPropagator
+    (momentumSq massSq epsilon : ℝ) : ℂ :=
+  1 / treeChannelDenominator momentumSq massSq epsilon
 
-/-- Normalization-recursion package:
-`K_{S^2}=8π/α'` and channel factorization gives recursion among `N_{h,n}` factors. -/
-def PerturbativeNormalizationRecursionPackage
-    (data : PerturbativeNormalizationRecursionData) : Prop :=
-  data.alphaPrime > 0 ∧
-  data.sphereNormalization = 8 * Real.pi / data.alphaPrime ∧
-  data.factorizationPrefactor =
-    (-Complex.I) * (8 * Real.pi / (data.alphaPrime * data.sphereNormalization)) ∧
-  data.leftChannelNormalization * data.rightChannelNormalization =
-    data.parentChannelNormalization * data.factorizationPrefactor
+/-- Multiplying the channel propagator by its denominator gives one whenever
+the `i epsilon` regulator is nonzero. -/
+theorem treeChannelPropagator_mul_denominator
+    {momentumSq massSq epsilon : ℝ} (h_epsilon : epsilon ≠ 0) :
+    treeChannelPropagator momentumSq massSq epsilon *
+        treeChannelDenominator momentumSq massSq epsilon = 1 := by
+  unfold treeChannelPropagator
+  field_simp [treeChannelDenominator_ne_zero h_epsilon]
 
-/-- Source-claim discharge definition for perturbative normalization-recursion package. -/
-def perturbative_normalization_recursion_package_via_source_claim
-    (data : PerturbativeNormalizationRecursionData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringPerturbativeNormalizationRecursion
-      (PerturbativeNormalizationRecursionPackage data)) :
-    PerturbativeNormalizationRecursionPackage data :=
-  h_source.discharge
+/-- Sphere normalization fixed by perturbative factorization,
+`K_{S^2}=8 pi / alpha'`. -/
+noncomputable def sphereNormalization (alphaPrime : StringSlope) : ℝ :=
+  8 * Real.pi / alphaPrime.value
 
-/-- Four-tachyon Virasoro-Shapiro data. -/
-structure VirasoroShapiroAmplitudeData where
-  alphaPrime : StringSlope
-  stringCoupling : DimensionlessCoupling
-  mandelstamS : ℝ
-  mandelstamT : ℝ
-  mandelstamU : ℝ
-  virasoroShapiroKernel : ComplexAmplitude
-  reducedAmplitude : ComplexAmplitude
+/-- Factorization prefactor before substituting the sphere normalization. -/
+noncomputable def factorizationPrefactor
+    (alphaPrime : StringSlope) (sphereNorm : ℝ) : ℂ :=
+  (-Complex.I) *
+    ((8 * Real.pi / (alphaPrime.value * sphereNorm) : ℝ) : ℂ)
 
-/-- Virasoro-Shapiro package:
-`s+t+u = 16/α'` (tachyon kinematics) and
-`\hat A_0 = (8π/α') g_s^2 F(s,t,u)`. -/
-def VirasoroShapiroAmplitudePackage
-    (data : VirasoroShapiroAmplitudeData) : Prop :=
-  data.alphaPrime > 0 ∧
-  data.stringCoupling > 0 ∧
-  data.mandelstamS + data.mandelstamT + data.mandelstamU =
-    16 / data.alphaPrime ∧
-  data.reducedAmplitude =
-    ((8 * Real.pi / data.alphaPrime) * data.stringCoupling ^ (2 : ℕ)) *
-      data.virasoroShapiroKernel
+/-- Substituting `K_{S^2}=8 pi/alpha'` collapses the factorization prefactor to
+the phase `-i`. -/
+theorem factorizationPrefactor_at_sphereNormalization
+    {alphaPrime : StringSlope} (h_alpha : alphaPrime.value ≠ 0) :
+    factorizationPrefactor alphaPrime (sphereNormalization alphaPrime) =
+      -Complex.I := by
+  unfold factorizationPrefactor sphereNormalization
+  rw [show
+    8 * Real.pi /
+        (alphaPrime.value * (8 * Real.pi / alphaPrime.value)) =
+      (1 : ℝ) by
+    field_simp [h_alpha, Real.pi_ne_zero]]
+  simp
 
-/-- Source-claim discharge definition for four-tachyon Virasoro-Shapiro package. -/
-def virasoro_shapiro_amplitude_package_via_source_claim
-    (data : VirasoroShapiroAmplitudeData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringPerturbativeVirasoroShapiroKernel
-      (VirasoroShapiroAmplitudePackage data)) :
-    VirasoroShapiroAmplitudePackage data :=
-  h_source.discharge
+/-- The tachyon four-point Mandelstam variable fixed by
+`s + t + u = 16 / alpha'`. -/
+noncomputable def tachyonMandelstamU
+    (alphaPrime : StringSlope) (s t : ℝ) : ℝ :=
+  16 / alphaPrime.value - s - t
 
-/-- One-loop torus-moduli data for closed-string perturbation theory. -/
-structure OneLoopTorusMeasureData where
-  tauRe : ℝ
-  tauIm : ℝ
-  etaAbsFourth : ℝ
-  ghostMeasureWeight : ProbabilityWeight
-  matterIntegratedCorrelator : ComplexAmplitude
-  oneLoopAmplitude : ComplexAmplitude
+/-- The displayed definition of `u` enforces the bosonic tachyon kinematic
+constraint. -/
+theorem tachyonMandelstam_sum
+    {alphaPrime : StringSlope} (h_alpha : alphaPrime.value ≠ 0)
+    (s t : ℝ) :
+    s + t + tachyonMandelstamU alphaPrime s t =
+      16 / alphaPrime.value := by
+  unfold tachyonMandelstamU
+  field_simp [h_alpha]
+  ring
 
-/-- One-loop torus-measure package:
-`tau` lies in the standard fundamental-domain inequalities and
-the ghost measure weight is `|eta(tau)|^4/(2 tau_2)`. -/
-def OneLoopTorusMeasurePackage
-    (data : OneLoopTorusMeasureData) : Prop :=
-  |data.tauRe| ≤ 1 / 2 ∧
-  data.tauIm > 0 ∧
-  data.tauRe ^ (2 : ℕ) + data.tauIm ^ (2 : ℕ) ≥ 1 ∧
-  data.etaAbsFourth > 0 ∧
-  data.ghostMeasureWeight = data.etaAbsFourth / (2 * data.tauIm) ∧
-  data.oneLoopAmplitude =
-    (1 / 2 : ℂ) * data.ghostMeasureWeight * data.matterIntegratedCorrelator
+/-- Reduced Virasoro-Shapiro amplitude as a kernel times the conventional
+tree-level coefficient. -/
+noncomputable def virasoroShapiroReducedAmplitude
+    (alphaPrime : StringSlope) (stringCoupling : DimensionlessCoupling)
+    (kernel : ComplexAmplitude) : ComplexAmplitude :=
+  (((8 * Real.pi / alphaPrime.value) *
+      stringCoupling ^ (2 : ℕ) : ℝ) : ℂ) * kernel
 
-/-- Source-claim discharge definition for one-loop torus-measure package. -/
-def one_loop_torus_measure_package_via_source_claim
-    (data : OneLoopTorusMeasureData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringPerturbativeOneLoopTorusMeasure
-      (OneLoopTorusMeasurePackage data)) :
-    OneLoopTorusMeasurePackage data :=
-  h_source.discharge
+/-- If the Virasoro-Shapiro kernel is nonzero, dividing the reduced amplitude by
+the kernel recovers the conventional tree-level coefficient. -/
+theorem virasoroShapiroReducedAmplitude_div_kernel
+    {alphaPrime : StringSlope} {stringCoupling : DimensionlessCoupling}
+    {kernel : ComplexAmplitude} (h_kernel : kernel ≠ 0) :
+    virasoroShapiroReducedAmplitude alphaPrime stringCoupling kernel / kernel =
+      (((8 * Real.pi / alphaPrime.value) *
+        stringCoupling ^ (2 : ℕ) : ℝ) : ℂ) := by
+  unfold virasoroShapiroReducedAmplitude
+  field_simp [h_kernel]
 
-/-- `c=1` thermal-circle T-duality data in the one-loop vacuum sector. -/
-structure COneThermalDualityData where
-  alphaPrime : StringSlope
-  thermalRadius : LengthScale
-  dualRadius : LengthScale
-  vacuumAmplitudeDensity : DensityScale
+/-- One-loop torus fundamental-domain predicate. -/
+def InClosedStringTorusFundamentalDomain (tauRe tauIm : ℝ) : Prop :=
+  |tauRe| ≤ 1 / 2 ∧ 0 < tauIm ∧ 1 ≤ tauRe ^ (2 : ℕ) + tauIm ^ (2 : ℕ)
 
-/-- `c=1` thermal duality package:
-`R_dual = α'/R` and
-`A_1/V_phi = (1/12)(R/α' + 1/R)` is invariant under `R <-> α'/R`. -/
-def COneThermalDualityPackage (data : COneThermalDualityData) : Prop :=
-  data.alphaPrime > 0 ∧
-  data.thermalRadius > 0 ∧
-  data.dualRadius = data.alphaPrime / data.thermalRadius ∧
-  data.vacuumAmplitudeDensity =
-    (1 / 12 : ℝ) * (data.thermalRadius / data.alphaPrime + 1 / data.thermalRadius) ∧
-  data.vacuumAmplitudeDensity =
-    (1 / 12 : ℝ) * (data.dualRadius / data.alphaPrime + 1 / data.dualRadius)
+/-- Bosonic ghost-measure weight `|eta(tau)|^4/(2 tau_2)`. -/
+noncomputable def torusGhostMeasureWeight
+    (etaAbsFourth tauIm : ℝ) : ProbabilityWeight :=
+  etaAbsFourth / (2 * tauIm)
 
-/-- Source-claim discharge definition for `c=1` thermal T-duality package at one loop. -/
-def c_one_thermal_duality_package_via_source_claim
-    (data : COneThermalDualityData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringPerturbativeCOneThermalDuality
-      (COneThermalDualityPackage data)) :
-    COneThermalDualityPackage data :=
-  h_source.discharge
+/-- The torus ghost-measure weight is positive when `tau_2` and the eta factor
+are positive. -/
+theorem torusGhostMeasureWeight_pos
+    {etaAbsFourth tauIm : ℝ}
+    (h_eta : 0 < etaAbsFourth) (h_tau : 0 < tauIm) :
+    0 < torusGhostMeasureWeight etaAbsFourth tauIm := by
+  unfold torusGhostMeasureWeight
+  positivity
+
+/-- One-loop torus amplitude with the conventional `1/2` modular quotient
+factor. -/
+noncomputable def torusOneLoopAmplitude
+    (etaAbsFourth tauIm : ℝ) (matterCorrelator : ComplexAmplitude) :
+    ComplexAmplitude :=
+  (1 / 2 : ℂ) *
+    ((torusGhostMeasureWeight etaAbsFourth tauIm : ℝ) : ℂ) *
+      matterCorrelator
+
+/-- Thermal T-dual radius `R_dual = alpha'/R`. -/
+noncomputable def cOneThermalDualRadius
+    (alphaPrime : StringSlope) (radius : LengthScale) : LengthScale :=
+  ⟨alphaPrime.value / radius.value⟩
+
+/-- `c=1` one-loop thermal-circle vacuum-density expression
+`(1/12)(R/alpha' + 1/R)`. -/
+noncomputable def cOneThermalVacuumDensity
+    (alphaPrime : StringSlope) (radius : LengthScale) : ℝ :=
+  (1 / 12 : ℝ) *
+    (radius.value / alphaPrime.value + 1 / radius.value)
+
+/-- The finite `c=1` thermal vacuum-density expression is invariant under
+`R -> alpha'/R`. -/
+theorem cOneThermalVacuumDensity_dual
+    {alphaPrime : StringSlope} {radius : LengthScale}
+    (h_alpha : alphaPrime.value ≠ 0) (h_radius : radius.value ≠ 0) :
+    cOneThermalVacuumDensity alphaPrime
+        (cOneThermalDualRadius alphaPrime radius) =
+      cOneThermalVacuumDensity alphaPrime radius := by
+  unfold cOneThermalVacuumDensity cOneThermalDualRadius
+  simp
+  field_simp [h_alpha, h_radius]
+  ring
 
 end PhysicsLogic.StringTheory

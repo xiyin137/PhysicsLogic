@@ -690,16 +690,6 @@ def stringKlebanovCascadeSeibergDualStep : String :=
   "string.conifold.klebanov_cascade_seiberg_dual_step"
 def stringKlebanovStrasslerConfinement : String :=
   "string.conifold.klebanov_strassler_confinement"
-def stringPerturbativeGaugeFixedModuliAmplitude : String := "string.perturbative.gauge_fixed_moduli_amplitude"
-def stringPerturbativeBeltramiBInsertion : String := "string.perturbative.beltrami_b_insertion"
-def stringPerturbativeGhostNumberAnomaly : String := "string.perturbative.ghost_number_anomaly"
-def stringPerturbativeBrstBoundaryVariation : String := "string.perturbative.brst_boundary_variation"
-def stringPerturbativePlumbingFixtureDegeneration : String := "string.perturbative.plumbing_fixture_degeneration"
-def stringPerturbativeTreeUnitarityFactorization : String := "string.perturbative.tree_unitarity_factorization"
-def stringPerturbativeNormalizationRecursion : String := "string.perturbative.normalization_recursion"
-def stringPerturbativeVirasoroShapiroKernel : String := "string.perturbative.virasoro_shapiro_kernel"
-def stringPerturbativeOneLoopTorusMeasure : String := "string.perturbative.one_loop_torus_measure"
-def stringPerturbativeCOneThermalDuality : String := "string.perturbative.c_one_thermal_duality"
 def stringSuperPerturbativeGaugeFixingSupermoduli : String :=
   "string.super_perturbative.gauge_fixing_supermoduli"
 def stringSuperPerturbativeSrsReparameterization : String :=
@@ -898,16 +888,6 @@ def importedStringTheorySourceClaimIds : List String :=
   , AssumptionId.stringHolographyMellinContactAmplitudeUnity
   , AssumptionId.stringHolographyMellinExchangePoleSeries
   , AssumptionId.stringHolographyMellinFlatSpaceLimit
-  , AssumptionId.stringPerturbativeGaugeFixedModuliAmplitude
-  , AssumptionId.stringPerturbativeBeltramiBInsertion
-  , AssumptionId.stringPerturbativeGhostNumberAnomaly
-  , AssumptionId.stringPerturbativeBrstBoundaryVariation
-  , AssumptionId.stringPerturbativePlumbingFixtureDegeneration
-  , AssumptionId.stringPerturbativeTreeUnitarityFactorization
-  , AssumptionId.stringPerturbativeNormalizationRecursion
-  , AssumptionId.stringPerturbativeVirasoroShapiroKernel
-  , AssumptionId.stringPerturbativeOneLoopTorusMeasure
-  , AssumptionId.stringPerturbativeCOneThermalDuality
   , AssumptionId.stringDbraneDynamicsBosonicOpenClosedPerturbation
   , AssumptionId.stringDbraneDynamicsBosonicDiscTachyonAmplitudes
   , AssumptionId.stringDbraneDynamicsBosonicDiscChanPatonGaugeStructure
@@ -1809,26 +1789,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "The cascade rank-step map `(N+M,N) -> (N,N-M)` of Seiberg-dual flow is assumed at the interface level in this abstraction layer."⟩
   , ⟨AssumptionId.stringKlebanovStrasslerConfinement,
       "Klebanov-Strassler confining-string tension and glueball-scale relations at the warped-conifold tip are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringPerturbativeGaugeFixedModuliAmplitude,
-      "The gauge-fixed moduli-space formula for genus-`h` closed-string amplitudes (`A_h = N_{h,n} ∫_{M_{h,n}} Ω`) with `dim_R(M_{h,n}) = 6h-6+2n` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringPerturbativeBeltramiBInsertion,
-      "Equivalence between Beltrami-differential and contour representations of `b`-ghost insertions in perturbative string amplitudes is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringPerturbativeGhostNumberAnomaly,
-      "The worldsheet ghost-number anomaly package (`∇·j_gh = -(3/4)R` and genus-dependent ghost-number selection rule) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringPerturbativeBrstBoundaryVariation,
-      "BRST variation of moduli-space integrands being exact up to boundary contributions is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringPerturbativePlumbingFixtureDegeneration,
-      "The plumbing-fixture degeneration map `z' = q/z` with `|q|<1` and cylinder-length relation `-log|q|` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringPerturbativeTreeUnitarityFactorization,
-      "Tree-level one-particle channel factorization of reduced amplitudes with denominator `(P^2+M^2-iε)` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringPerturbativeNormalizationRecursion,
-      "Perturbative normalization recursion from factorization, including the sphere normalization `K_{S^2}=8 pi/alpha'`, is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringPerturbativeVirasoroShapiroKernel,
-      "The four-tachyon Virasoro-Shapiro reduced-amplitude package (`s+t+u=16/alpha'`, `A_0=(8 pi/alpha') g_s^2 F`) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringPerturbativeOneLoopTorusMeasure,
-      "The one-loop torus fundamental-domain/measure package with ghost factor `|eta(τ)|^4/(2 τ_2)` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringPerturbativeCOneThermalDuality,
-      "The `c=1` one-loop thermal-circle duality package (`R_dual=alpha'/R` and duality-invariant vacuum-density expression) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringSuperPerturbativeGaugeFixingSupermoduli,
       "The supermoduli gauge-fixing package for perturbative superstrings (`exp(iS)` weight with complex action functional, dimension bookkeeping, and FP-reduced amplitude map) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringSuperPerturbativeSrsReparameterization,

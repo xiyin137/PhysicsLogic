@@ -1452,8 +1452,21 @@ check_no_matches "Open-string field-theory retired support ids are absent" \
   'stringOsft' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_has_matches "Holography packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Holography.lean
 check_no_matches "Holography helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/Holography.lean
-check_has_matches "Perturbative scattering packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/PerturbativeScattering.lean
-check_no_matches "Perturbative scattering helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/PerturbativeScattering.lean
+check_no_matches "Perturbative scattering has no retired source-claim packages" \
+  'StringSourceClaim|AssumptionId|stringPerturbative|_via_source_claim|_via_assumption|Assumption-discharge|Package' \
+  PhysicsLogic/StringTheory/PerturbativeScattering.lean
+check_has_matches "Perturbative scattering derives separating plumbing dimension" \
+  'theorem\s+separatingPlumbing_moduliDimension\b' PhysicsLogic/StringTheory/PerturbativeScattering.lean
+check_has_matches "Perturbative scattering derives ghost-number selection" \
+  'theorem\s+ghostNumberAnomaly_selection_from_moduli_count\b' PhysicsLogic/StringTheory/PerturbativeScattering.lean
+check_has_matches "Perturbative scattering derives plumbing coordinate identity" \
+  'theorem\s+plumbingFixtureCoordinate_mul_local\b' PhysicsLogic/StringTheory/PerturbativeScattering.lean
+check_has_matches "Perturbative scattering derives channel denominator nonzero" \
+  'theorem\s+treeChannelDenominator_ne_zero\b' PhysicsLogic/StringTheory/PerturbativeScattering.lean
+check_has_matches "Perturbative scattering derives c=1 thermal duality" \
+  'theorem\s+cOneThermalVacuumDensity_dual\b' PhysicsLogic/StringTheory/PerturbativeScattering.lean
+check_no_matches "Perturbative scattering retired support ids are absent" \
+  'stringPerturbative' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_has_matches "Bosonic D-brane dynamics packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
 check_no_matches "Bosonic D-brane dynamics helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
 check_has_matches "Type-II D-brane dynamics packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean

@@ -417,6 +417,22 @@ These recent improvements should not be undone:
   moduli-space integration, matrix-model bounce matching, supermoduli measures,
   exact `tau2^(-7/2)` normalization, and IKKT localization remain future
   theorem-bearing frontiers.
+- `StringTheory.PerturbativeScattering` no longer exports Section-04
+  source-claim package records for moduli amplitudes, Beltrami insertions,
+  ghost anomalies, BRST boundary terms, plumbing fixtures, tree factorization,
+  normalization recursion, Virasoro-Shapiro kernels, torus measures, or `c=1`
+  thermal duality.  Its stale `stringPerturbative*` support ids have been
+  removed from the active assumption registry.  The lane now derives finite
+  substrate facts: separating and self-plumbing moduli-dimension counts,
+  ghost-number selection from `b`/`c` insertion counts, Beltrami/contour
+  equality from zero mismatch, BRST boundary cancellation, plumbing-coordinate
+  and cylinder-length facts, `i epsilon` denominator nonvanishing and
+  propagator cancellation, sphere-normalization prefactor reduction,
+  Virasoro-Shapiro kinematic/coefficient facts, torus ghost-measure positivity,
+  and `c=1` thermal T-duality of the finite density formula.  Full
+  moduli-space forms, ghost CFT correlators, BRST contour manipulations,
+  tachyon-amplitude regularization, and higher-loop modular integrals remain
+  future theorem-bearing frontiers.
 - `StringTheory.Conventions` no longer stores Appendix-A convention tables as
   source-claim packages.  It keeps explicit coupling and tension formulas and
   derives the bosonic handle exponent shift, the heterotic Yang-Mills coupling
