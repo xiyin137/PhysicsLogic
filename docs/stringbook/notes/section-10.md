@@ -1,6 +1,6 @@
 # Section 10: Closed superstring field theory
 
-- Status: extraction complete; physics-interface hardening in progress
+- Status: source-claim package layer retired; theorem-bearing substrate in progress
 - Source page start: 198
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
 - Draft Lean target: `PhysicsLogic/StringTheory/SuperstringFieldTheory.lean`
@@ -34,36 +34,38 @@
   `ppwavesf`, `ffppss`, `mmppss`).
 
 ## Candidate Formalization Units
-- `SuperSftFieldSpacePackage`
-- `SuperSftOffShellAmplitudePackage`
-- `SuperSftPlumbingCompatibilityPackage`
-- `SuperSftOnePiPackage`
-- `SuperSftRamondDegeneracyControlPackage`
-- `SuperSftBvQuantumPackage`
-- `SuperSftRrKineticPackage`
-- `SuperSftFieldEquationPackage`
-- `SuperSftFlatBracketPackage`
-- `SuperSftPpWaveSolutionPackage`
+- `SuperSftPhysicalState`
+- `fourPointNsTreeChain_chainDimension`
+- `fourPointNsTreeChain_holomorphicPcoCount`
+- `fourPointNsTreeChain_amplitude_eq_integral`
+- `separatingNsPlumbing_holomorphicPcoCount_additive`
+- `pictureAdjustedPropagator_preserves_zero`
+- `ramondPictureTower_activeModeCount_le_total`
+- `superSftQuantumMasterResidual_zero_of_correction_cancels`
+- `rrKineticCoefficient_pos`
+- `superSftFieldEquation_solution_of_bracket_cancels_brst`
+- `superSftFlatBracketHomotopy_of_vertical_cancels`
+- `superSftPpWaveMasslessSolution_of_backreaction_cancels_flux`
 
 ## Formalization Progress
-- Implemented in `PhysicsLogic/StringTheory/SuperstringFieldTheory.lean` with
-  all listed package units wired to `AssumptionId`.
-- Physics-interface hardening pass:
-  replaced boolean checklist fields in `SuperSft*Data` structures with
-  claim-typed fields (`SuperSftClaim := Prop`) and removed `= true`
-  placeholders from package predicates.
+- The former `SuperSft*Package` and `*_via_source_claim` layer has been removed
+  from `PhysicsLogic/StringTheory/SuperstringFieldTheory.lean`.
+- The file now contains theorem-bearing finite substrate for the pieces that can
+  honestly be computed before the full supermoduli/SCFT development exists:
+  four-NS chain dimension/PCO counts, NS plumbing PCO additivity,
+  picture-adjusted zero preservation, finite Ramond cutoff bounds, BV residual
+  cancellation, RR kinetic positivity, field-equation cancellation, flat-bracket
+  vertical-correction cancellation, and pp-wave residual cancellation.
 
-## Assumption Candidates
-- Mapped `AssumptionId`: `stringSuperSftFieldSpaceNsrAuxiliary`.
-- Mapped `AssumptionId`: `stringSuperSftOffShellAmplitudeChain`.
-- Mapped `AssumptionId`: `stringSuperSftRamondPlumbingPcoCompatibility`.
-- Mapped `AssumptionId`: `stringSuperSftOnePiPictureAdjustedPropagator`.
-- Mapped `AssumptionId`: `stringSuperSftRamondTowerRegularization`.
-- Mapped `AssumptionId`: `stringSuperSftBvQuantumMasterEquation`.
-- Mapped `AssumptionId`: `stringSuperSftRrKineticTermMatching`.
-- Mapped `AssumptionId`: `stringSuperSftFieldEquationBracketPackage`.
-- Mapped `AssumptionId`: `stringSuperSftFlatBracketVerticalCorrection`.
-- Mapped `AssumptionId`: `stringSuperSftPpWaveSolutionPackage`.
+## Retired Assumption Candidates
+- The former `stringSuperSft*` assumption ids for Section-10 package discharge
+  have been removed from the active registry.
+- Full NS/R Hilbert-space construction, supermoduli chain geometry, PCO
+  vertical-integration independence, quantum BV master equation, RR
+  supergravity matching, and all-order pp-wave construction remain future
+  theorem frontiers. They must return through concrete superconformal,
+  supermoduli, BV, or spacetime-field substrate, not by reintroducing package
+  assumptions.
 
 ## Subsections
 - [x] 10.1 The space of NS and R string fields and off-shell superstring amplitudes (p.198)
@@ -80,4 +82,7 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Retired source-claim assumption mapping removed from
+  `PhysicsLogic/Assumptions.lean`
+- [ ] Full supermoduli, BV, RR matching, and all-order pp-wave claims derived
+  from concrete substrate

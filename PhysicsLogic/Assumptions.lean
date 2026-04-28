@@ -742,26 +742,6 @@ def stringSuperExplicitHigherLoopVacuumVanishing : String :=
   "string.super_explicit.higher_loop_vacuum_vanishing"
 def stringSuperExplicitFourGravitonCouplingFunction : String :=
   "string.super_explicit.four_graviton_coupling_function"
-def stringSuperSftFieldSpaceNsrAuxiliary : String :=
-  "string.super_sft.field_space_nsr_auxiliary"
-def stringSuperSftOffShellAmplitudeChain : String :=
-  "string.super_sft.off_shell_amplitude_chain"
-def stringSuperSftRamondPlumbingPcoCompatibility : String :=
-  "string.super_sft.ramond_plumbing_pco_compatibility"
-def stringSuperSftOnePiPictureAdjustedPropagator : String :=
-  "string.super_sft.one_pi_picture_adjusted_propagator"
-def stringSuperSftRamondTowerRegularization : String :=
-  "string.super_sft.ramond_tower_regularization"
-def stringSuperSftBvQuantumMasterEquation : String :=
-  "string.super_sft.bv_quantum_master_equation"
-def stringSuperSftRrKineticTermMatching : String :=
-  "string.super_sft.rr_kinetic_term_matching"
-def stringSuperSftFieldEquationBracketPackage : String :=
-  "string.super_sft.field_equation_bracket_package"
-def stringSuperSftFlatBracketVerticalCorrection : String :=
-  "string.super_sft.flat_bracket_vertical_correction"
-def stringSuperSftPpWaveSolutionPackage : String :=
-  "string.super_sft.pp_wave_solution_package"
 def stringHeteroticWorldsheetChiralSupersymmetry : String :=
   "string.heterotic.worldsheet_chiral_supersymmetry"
 def stringHeteroticLambdaGsoCurrentAlgebras : String :=
@@ -1920,26 +1900,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "The higher-loop vacuum-amplitude vanishing package (`h>=2`) from supersymmetry/BRST contour reduction with vertical slits and `oint dxi = 0` is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringSuperExplicitFourGravitonCouplingFunction,
       "The full four-supergraviton coupling-function package `A_4 ~ K_NS f(s,t;g_s)`, including the perturbative `alpha'^0` one-loop shift and absence of further perturbative `alpha'^0` corrections, is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperSftFieldSpaceNsrAuxiliary,
-      "The closed super-SFT NS/R field-space package (`Q_B` nilpotency, `b_0^-`/`L_0^-` constraints, GSO projection, auxiliary Ramond `-3/2` picture sector) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperSftOffShellAmplitudeChain,
-      "The off-shell closed super-SFT amplitude-chain package (`dim S = 6h-6+2n`, NS/R-dependent PCO counts, vertical-boundary chain data over spin structures) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperSftRamondPlumbingPcoCompatibility,
-      "The Ramond plumbing compatibility package (averaged PCO insertions, degeneration compatibility, and spurious-singularity control) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperSftOnePiPictureAdjustedPropagator,
-      "The super-SFT 1PI package with picture-adjusted Siegel propagator (`(b_0^+ b_0^- / L_0^+) G`) and Legendre-equivalent effective action is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperSftRamondTowerRegularization,
-      "The Ramond-tower regularization package (infinite `B_0^n` degeneracy controlled by picture-raising so only finitely many nonzero propagator contributions survive) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperSftBvQuantumMasterEquation,
-      "The BV quantum closed super-SFT package (canonical BV pairing, geometric master equation, and quantum master equation with Ramond picture adjustment) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperSftRrKineticTermMatching,
-      "The RR kinetic-term matching package (auxiliary-field super-SFT kinetic structure reproducing supergravity RR two-point data, including type-IIB self-duality handling) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperSftFieldEquationBracketPackage,
-      "The super-SFT field-equation package (`Q_B Psi + sum (1/n!)[Psi^n] = 0`) with bracket data induced by 1PI auxiliary pairing is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperSftFlatBracketVerticalCorrection,
-      "The flat-frame super-SFT bracket package (`G`-adjusted two-string bracket and vertical-correction three-string bracket with homotopy compatibility) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperSftPpWaveSolutionPackage,
-      "The pp-wave massless-solution package (RR five-form plus NSNS metric deformation solving the massless super-SFT equation to all orders via boost-charge selection) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringHeteroticWorldsheetChiralSupersymmetry,
       "The heterotic worldsheet package (chiral local supersymmetry, `(0,1)` gauge-fixed SCFT, central-charge/anomaly cancellation with 32 left-moving fermions) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringHeteroticLambdaGsoCurrentAlgebras,

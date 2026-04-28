@@ -33,7 +33,12 @@ architectural clarity, not full mathematical rigor.
   evaluation, classical bracket-cancellation solutions, the massless field
   dictionary, and the identity background-independence map. The old source-claim
   package layer is retired.
-- `SuperstringFieldTheory.lean`: Section-10 interfaces for closed super-SFT NS/R field space, off-shell/1PI/BV structures, Ramond-picture control, RR kinetic matching, and super-SFT field-equation/pp-wave solution packages.
+- `SuperstringFieldTheory.lean`: theorem-bearing Section-10 substrate for
+  closed super-SFT NS/R kinematic kernels, off-shell chain/PCO bookkeeping, NS
+  plumbing additivity, picture-adjusted propagator zero preservation, finite
+  Ramond-tower cutoff bounds, BV residual cancellation, RR kinetic positivity,
+  flat-bracket homotopy cancellation, and pp-wave residual cancellation. The old
+  source-claim package layer is retired.
 - `HeteroticStringTheory.lean`: Section-11 interfaces for heterotic worldsheet/GSO/spectrum structure, perturbative/effective couplings, non-BPS mass renormalization, background `(0,1)` sigma-model anomalies, Calabi-Yau gauge-bundle/Strominger conditions, and quantum-corrected FI/vacuum packages.
 - `DBranes.lean`: Section-12 interfaces for bosonic/type-II/non-BPS D-brane boundary conditions and boundary states, open-string spectra, Chan-Paton gauge enhancement, intersecting ND sectors, and D-branes-at-angles stability/BPS conditions.
 - `DBraneDynamicsBosonic.lean`: Section-13 interfaces for open+closed perturbation with boundaries, disc and cylinder amplitude structure, D-brane DBI effective dynamics, graviton/dilaton exchange matching, and `c=1` ZZ/FZZT long-string sectors.

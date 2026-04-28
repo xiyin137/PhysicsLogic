@@ -371,6 +371,20 @@ These recent improvements should not be undone:
   fixing, BRST-current OPEs, picture-changing cohomology, massless
   vertex-operator classification, and spacetime-SUSY current algebra may return
   only with theorem-bearing substrate or explicit future support boundaries.
+- `StringTheory.SuperstringFieldTheory` no longer exports Section-10
+  source-claim package records for NS/R field space, off-shell chains, Ramond
+  plumbing, picture-adjusted 1PI propagation, Ramond-tower regularization, BV
+  quantum master data, RR kinetic matching, bracket equations, flat brackets, or
+  pp-wave solutions.  Its stale `stringSuperSft*` support ids have been removed
+  from the active assumption registry.  The lane now derives finite substrate
+  facts: four-NS tree chain dimension and PCO count, unit-normalized amplitude
+  evaluation, separating NS plumbing PCO additivity, picture-adjusted zero
+  preservation, finite Ramond cutoff bounds, BV residual cancellation, positive
+  RR kinetic coefficient for positive coupling, field-equation and flat-bracket
+  cancellation criteria, and pp-wave residual cancellation.  Full supermoduli
+  chain geometry, PCO vertical-integration independence, quantum BV master
+  equation, RR supergravity matching, and all-order pp-wave construction remain
+  future theorem-bearing frontiers.
 - `StringTheory.Conventions` no longer stores Appendix-A convention tables as
   source-claim packages.  It keeps explicit coupling and tension formulas and
   derives the bosonic handle exponent shift, the heterotic Yang-Mills coupling

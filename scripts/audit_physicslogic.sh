@@ -1404,8 +1404,20 @@ check_has_matches "Superstring background packages require source claims" 'Strin
 check_has_matches "Superstring perturbative packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
 check_no_matches "Superstring background helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
 check_no_matches "Superstring perturbative helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
-check_has_matches "Superstring field-theory packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringFieldTheory.lean
-check_no_matches "Superstring field-theory helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/SuperstringFieldTheory.lean
+check_no_matches "Superstring field-theory has no retired source-claim packages" \
+  'StringSourceClaim|AssumptionId|stringSuperSft|_via_source_claim|_via_assumption|Assumption-discharge|Package' \
+  PhysicsLogic/StringTheory/SuperstringFieldTheory.lean
+check_has_matches "Superstring field-theory derives four-NS chain dimension" \
+  'theorem\s+fourPointNsTreeChain_chainDimension\b' PhysicsLogic/StringTheory/SuperstringFieldTheory.lean
+check_has_matches "Superstring field-theory derives NS plumbing PCO additivity" \
+  'theorem\s+separatingNsPlumbing_holomorphicPcoCount_additive\b' PhysicsLogic/StringTheory/SuperstringFieldTheory.lean
+check_has_matches "Superstring field-theory derives RR kinetic positivity" \
+  'theorem\s+rrKineticCoefficient_pos\b' PhysicsLogic/StringTheory/SuperstringFieldTheory.lean
+check_has_matches "Superstring field-theory derives pp-wave residual cancellation" \
+  'theorem\s+superSftPpWaveMasslessSolution_of_backreaction_cancels_flux\b' \
+  PhysicsLogic/StringTheory/SuperstringFieldTheory.lean
+check_no_matches "Superstring field-theory retired support ids are absent" \
+  'stringSuperSft' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_has_matches "D-instanton packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DInstantons.lean
 check_no_matches "D-instanton helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/DInstantons.lean
 check_has_matches "Open-string field-theory packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/OpenStringFieldTheory.lean
