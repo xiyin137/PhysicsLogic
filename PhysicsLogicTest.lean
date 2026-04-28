@@ -31,6 +31,7 @@ import PhysicsLogic.Papers.cTheorem
 import PhysicsLogic.Papers.WeinbergWitten
 import PhysicsLogic.Papers.WittenConstraints
 import PhysicsLogic.StringTheory.SourceClaims
+import PhysicsLogic.StringTheory.Backgrounds
 import PhysicsLogic.StringTheory.Prologue
 import PhysicsLogic.StringTheory.BosonicQuantization
 import PhysicsLogic.StringTheory.HeteroticStringTheory
@@ -121,9 +122,6 @@ def wittenT3SpectrumEntry : AssumptionEntry :=
 
 def wittenContinuumLimitEntry : AssumptionEntry :=
   ⟨AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent, "test entry"⟩
-
-def stringBackgroundEntry : AssumptionEntry :=
-  ⟨AssumptionId.stringBackgroundBetaToSpacetimeEom, "test entry"⟩
 
 def stringSuperBackgroundEntry : AssumptionEntry :=
   ⟨AssumptionId.stringSuperBackgroundNsnsTreeEffectiveAction, "test entry"⟩
@@ -229,10 +227,6 @@ example : wittenT3SpectrumEntry.classification.priority =
 
 example : wittenContinuumLimitEntry.classification.priority =
     ProofPriority.mustProve := by
-  native_decide
-
-example : stringBackgroundEntry.classification.kind =
-    AssumptionKind.importedPhysicsTheorem := by
   native_decide
 
 example : stringSuperBackgroundEntry.classification.kind =
@@ -373,16 +367,16 @@ example : SourceClaimAlignment sourceClaimToken sourceClaimToken :=
   ⟨rfl, Iff.rfl⟩
 
 def stringSourceSmokeClaim : SourceClaim :=
-  { id := mkSupportId AssumptionId.stringBackgroundBetaToSpacetimeEom
+  { id := mkSupportId AssumptionId.stringSuperBackgroundNsnsTreeEffectiveAction
     statement := (4 : Nat) = 4
     evidence := rfl
     notes := "Smoke-test string-theory source claim; not semantic content." }
 
 def stringSourceSmokeToken :
-    StringSourceClaim AssumptionId.stringBackgroundBetaToSpacetimeEom
+    StringSourceClaim AssumptionId.stringSuperBackgroundNsnsTreeEffectiveAction
       ((4 : Nat) = 4) :=
   StringSourceClaim.exact
-    AssumptionId.stringBackgroundBetaToSpacetimeEom
+    AssumptionId.stringSuperBackgroundNsnsTreeEffectiveAction
     stringSourceSmokeClaim
     rfl
     rfl
@@ -392,8 +386,29 @@ example : (4 : Nat) = 4 :=
 
 example :
     stringSourceSmokeToken.claim.id =
-      mkSupportId AssumptionId.stringBackgroundBetaToSpacetimeEom :=
+      mkSupportId AssumptionId.stringSuperBackgroundNsnsTreeEffectiveAction :=
   stringSourceSmokeToken.claim_id_eq
+
+example (Target : Type*) :
+    PhysicsLogic.StringTheory.WeylInvariantBackground
+      (PhysicsLogic.StringTheory.zeroSigmaModelBetaData Target) :=
+  PhysicsLogic.StringTheory.zeroSigmaModelBetaData_weylInvariant Target
+
+example {Target : Type*} {β : PhysicsLogic.StringTheory.SigmaModelBetaData Target}
+    {eom : PhysicsLogic.StringTheory.SpacetimeEffectiveEOMData Target}
+    (identification : PhysicsLogic.StringTheory.BetaEOMIdentification β eom) :
+    PhysicsLogic.StringTheory.WeylToSpacetimeEOM β eom :=
+  PhysicsLogic.StringTheory.betaEOMIdentification_weylToSpacetimeEOM identification
+
+example (n : ℕ) :
+    PhysicsLogic.StringTheory.BackgroundBetaSystemConsistency
+      (PhysicsLogic.StringTheory.flatCoordinateBackgroundBetaSystem n) :=
+  PhysicsLogic.StringTheory.flatCoordinateBackgroundBetaSystem_consistency n
+
+example {k0 k1 : ℝ}
+    (h_lightlike : PhysicsLogic.StringTheory.COneLightlikeMomentum k0 k1) :
+    PhysicsLogic.StringTheory.COneTachyonMassless k0 k1 :=
+  PhysicsLogic.StringTheory.cOneTachyonMassless_of_lightlike h_lightlike
 
 example (N : ℕ) (c : ProbabilityWeight) :
     Complex.normSq

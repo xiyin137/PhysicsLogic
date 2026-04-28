@@ -40,20 +40,26 @@
   `closedBosonicMassSq_zero_iff_massless_level`,
   `closedBosonicMassSq_raiseLevel_gt`.
 - Implemented in `PhysicsLogic/StringTheory/Backgrounds.lean`:
-  `BackgroundBetaSystem`.
-- Retired active bosonic source-claim ids:
+  `BackgroundBetaSystem`,
+  `BetaEOMIdentification`,
+  `betaEOMIdentification_weylToSpacetimeEOM`,
+  `zeroSigmaModelBetaData_weylInvariant`,
+  `flatCoordinateBackgroundBetaSystem_consistency`,
+  `COneLightlikeMomentum`,
+  `cOneTachyonMassless_of_lightlike`,
+  `cOneMassShellResidual_eq_zero_of_lightlike`.
+- Retired active Section-03 source-claim ids:
   `stringBosonicBrstPhysicalStatesCohomology`,
   `stringBosonicSiegelImpliesLevelMatching`,
-  `stringBosonicMassSpectrumFormula`.
-- Existing assumption wiring still used outside the bosonic quantization file:
+  `stringBosonicMassSpectrumFormula`,
   `stringBackgroundWeylBetaVanishing`,
   `stringBackgroundBetaToSpacetimeEom`,
   `stringBackgroundCOneTachyonMassless`.
 
 ## Assumption Candidates
-- `string.background.weyl_beta_vanishing`
-- `string.background.beta_to_spacetime_eom`
-- `string.background.c1_tachyon_massless`
+- None active for the current Section-03 substrate.  The background layer now
+  derives beta-to-EOM transport from componentwise identification and derives the
+  displayed `c=1` massless relation from the lightlike momentum condition.
 
 ## Subsections
 - [x] 3.1 BRST quantization (p.39)
@@ -74,4 +80,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Retired assumptions removed from `PhysicsLogic/Assumptions.lean`

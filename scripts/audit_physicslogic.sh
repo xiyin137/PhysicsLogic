@@ -1363,8 +1363,17 @@ check_has_matches "BosonicQuantization derives strict positive mass spacing" \
   'theorem\s+closedBosonicMassSq_raiseLevel_gt\b' PhysicsLogic/StringTheory/BosonicQuantization.lean
 check_no_matches "BosonicQuantization retired assumption ids are absent" \
   'stringBosonic' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
-check_has_matches "Background packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Backgrounds.lean
-check_no_matches "Background helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/Backgrounds.lean
+check_no_matches "Backgrounds has no retired source-claim packages" \
+  'StringSourceClaim|AssumptionId|stringBackground|_via_source_claim|_via_assumption|Assumption-discharge' \
+  PhysicsLogic/StringTheory/Backgrounds.lean
+check_has_matches "Backgrounds derives beta-to-EOM from component identification" \
+  'theorem\s+betaEOMIdentification_weylToSpacetimeEOM\b' PhysicsLogic/StringTheory/Backgrounds.lean
+check_has_matches "Backgrounds derives flat coordinate zero-beta consistency" \
+  'theorem\s+flatCoordinateBackgroundBetaSystem_consistency\b' PhysicsLogic/StringTheory/Backgrounds.lean
+check_has_matches "Backgrounds derives c=1 massless relation from lightlike momentum" \
+  'theorem\s+cOneTachyonMassless_of_lightlike\b' PhysicsLogic/StringTheory/Backgrounds.lean
+check_no_matches "Background retired assumption ids are absent" \
+  'stringBackground' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_no_matches "Prologue has no retired source-claim packages" \
   'StringSourceClaim|AssumptionId|stringPrologue|_via_source_claim|_via_assumption|Assumption-discharge' \
   PhysicsLogic/StringTheory/Prologue.lean

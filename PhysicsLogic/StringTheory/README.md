@@ -20,7 +20,9 @@ architectural clarity, not full mathematical rigor.
   closed bosonic tachyon/massless mass-shell computations, and positive
   oscillator-level mass spacing.
 - `SuperstringQuantization.lean`: theorem-bearing Section-06 RNS substrate: central-charge accounting for the `D=10` criterion, NS/R massless level arithmetic, picture-number shift, type-II GSO chirality, closed RNS level-zero mass criterion, and square-zero BRST cohomology algebra.
-- `Backgrounds.lean`: sigma-model background fields, Weyl-beta constraints, and spacetime-EOM interface.
+- `Backgrounds.lean`: theorem-bearing Section-03 background substrate:
+  componentwise beta/EOM identification, flat finite-coordinate zero-beta
+  consistency, and `c=1` lightlike mass-shell derivations.
 - `SuperstringGeneralBackgrounds.lean`: Section-09 interfaces for general NSNS backgrounds, Calabi-Yau `(2,2)` sigma-model structure, Green-Schwarz `kappa`-symmetric formulations, and type-II superspace torsion/`H` constraints.
 - `PerturbativeScattering.lean`: perturbative worldsheet/moduli, ghost anomaly, plumbing-fixture factorization, and tree/loop scattering interface packages.
 - `SuperstringPerturbation.lean`: Section-07 interfaces for supermoduli gauge-fixing, SRS reparameterization invariance, odd-moduli/Berezinian integration, superstring plumbing-unitarity, and PCO/spurious-singularity/vertical-integration packages.

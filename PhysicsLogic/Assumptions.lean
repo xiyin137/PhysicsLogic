@@ -477,9 +477,6 @@ def aqftBoseFermiAlternative : String := "qft.aqft.bose_fermi_alternative"
 def aqftAnyonsIn3d : String := "qft.aqft.anyons_in_3d"
 def aqftDoplicherRobertsReconstruction : String := "qft.aqft.doplicher_roberts_reconstruction"
 def aqftSpinStatistics : String := "qft.aqft.spin_statistics"
-def stringBackgroundWeylBetaVanishing : String := "string.background.weyl_beta_vanishing"
-def stringBackgroundBetaToSpacetimeEom : String := "string.background.beta_to_spacetime_eom"
-def stringBackgroundCOneTachyonMassless : String := "string.background.c1_tachyon_massless"
 def stringSuperBackgroundNsrHilbertGsoDecomposition : String :=
   "string.super_background.nsr_hilbert_gso_decomposition"
 def stringSuperBackgroundNsnsScftDeformation : String :=
@@ -927,10 +924,7 @@ end AssumptionId
 raw `PhysicsAssumption` tokens to `StringSourceClaim` evidence. Keeping this as
 data avoids an ever-growing nested disjunction in the classifier. -/
 def importedStringTheorySourceClaimIds : List String :=
-  [ AssumptionId.stringBackgroundWeylBetaVanishing
-  , AssumptionId.stringBackgroundBetaToSpacetimeEom
-  , AssumptionId.stringBackgroundCOneTachyonMassless
-  , AssumptionId.stringSuperBackgroundNsrHilbertGsoDecomposition
+  [ AssumptionId.stringSuperBackgroundNsrHilbertGsoDecomposition
   , AssumptionId.stringSuperBackgroundNsnsScftDeformation
   , AssumptionId.stringSuperBackgroundNsnsNlsmSuperspaceAction
   , AssumptionId.stringSuperBackgroundNsnsTreeEffectiveAction
@@ -1645,12 +1639,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "Existence of Doplicher-Roberts reconstruction data is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.aqftSpinStatistics,
       "Spin-statistics implication statements are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringBackgroundWeylBetaVanishing,
-      "Vanishing of sigma-model beta functions at a Weyl-invariant string background is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringBackgroundBetaToSpacetimeEom,
-      "The link from vanishing worldsheet beta functions to spacetime effective equations is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringBackgroundCOneTachyonMassless,
-      "In the c=1 background layer, the asymptotic scalar mode is treated as massless (k0^2 = k1^2)."⟩
   , ⟨AssumptionId.stringSuperBackgroundNsrHilbertGsoDecomposition,
       "The general-background NSR Hilbert-space decomposition with NS/R picture assignments and modular-invariant chiral GSO projection is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringSuperBackgroundNsnsScftDeformation,

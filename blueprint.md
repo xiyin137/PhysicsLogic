@@ -312,6 +312,18 @@ These recent improvements should not be undone:
   simultaneous oscillator increments strictly raise mass-squared.  Full
   BRST-current OPEs, DDF equivalence, and old-covariant classification remain
   future theorem-bearing substrate.
+- `StringTheory.Backgrounds` no longer exports Section-03 source-claim
+  discharges for Weyl-beta vanishing, beta-to-spacetime-EOM transport, or the
+  `c=1` massless relation, and its stale support ids have been removed from the
+  active assumption registry.  It now exposes componentwise
+  `BetaEOMIdentification` and proves that such an identification transports
+  Weyl-invariant beta-function vanishing into spacetime effective equations; it
+  constructs a finite-coordinate flat background with zero beta functions and
+  derives its consistency relation; and it derives the displayed `c=1`
+  massless equation and residual cancellation from the lightlike momentum
+  alternatives `k0 = k1` or `k0 = -k1`.  Full sigma-model beta-function
+  formulae, dilaton curvature terms, and CFT deformation/OPE derivations remain
+  future theorem-bearing substrate.
 - `StringTheory.MatrixTheory` no longer stores Section-26 BFSS/DVV and
   matrix-string claims as source-claim package records.  It now begins with the
   finite BFSS bosonic matrix substrate: finite coordinate matrices, matrix

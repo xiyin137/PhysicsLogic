@@ -1,6 +1,6 @@
 # Physics Assumptions Report
 
-- Registered assumptions in the Lean registry: `506`
+- Registered assumptions in the Lean registry: `503`
 - Assumptions referenced in non-Papers modules: registry scan pending after the latest structural hardening pass.
 - Assumptions with zero references outside registry: `0`
 
@@ -166,9 +166,6 @@ This does not discharge the mathematics; it makes the debt type-visible.
 | `stringAdSCftDictionary` | `string.adscft.dictionary` | 1 | 0 | 1 | The generating-functional AdS/CFT dictionary relation equating bulk partition data with boundary correlator data is assumed in this abstraction layer. |
 | `stringAdSCftParameterMap` | `string.adscft.parameter_map` | 1 | 0 | 1 | The AdS5/CFT4 parameter relations `g_B = g_YM^2/(2pi)`, `lambda = 2 g_YM^2 N`, and `R^4/alpha'^2 = lambda` are assumed in this abstraction layer. |
 | `stringAdSCftStateOperatorMap` | `string.adscft.state_operator_map` | 1 | 0 | 1 | The global-AdS/CFT state-operator map relation equating global energy with conformal dimension is assumed in this abstraction layer. |
-| `stringBackgroundBetaToSpacetimeEom` | `string.background.beta_to_spacetime_eom` | 2 | 0 | 2 | The link from vanishing worldsheet beta functions to spacetime effective equations is assumed in this abstraction layer. |
-| `stringBackgroundCOneTachyonMassless` | `string.background.c1_tachyon_massless` | 1 | 0 | 1 | In the c=1 background layer, the asymptotic scalar mode is treated as massless (k0^2 = k1^2). |
-| `stringBackgroundWeylBetaVanishing` | `string.background.weyl_beta_vanishing` | 1 | 0 | 1 | Vanishing of sigma-model beta functions at a Weyl-invariant string background is assumed in this abstraction layer. |
 | `stringConifoldGeometryDeformedResolvedMetrics` | `string.conifold.geometry_deformed_resolved_metrics` | 1 | 0 | 1 | The conifold-geometry package (singular conifold with `T^{1,1}` base, deformed and resolved Ricci-flat branches, and flop exchange of the two small resolutions) is assumed in this abstraction layer. |
 | `stringConifoldSingularCftGlsmLiouvilleLimit` | `string.conifold.singular_cft_glsm_liouville_limit` | 1 | 0 | 1 | The singular-conifold CFT package (`U(1)` GLSM with two positive and two negative chiral charges, FI-controlled small resolutions, and conifold-point `N=2` Liouville infrared description) is assumed in this abstraction layer. |
 | `stringConifoldTypeIiaTransitionWrappedD2Hypermultiplet` | `string.conifold.type_iia_transition_wrapped_d2_hypermultiplet` | 1 | 0 | 1 | The type-IIA conifold-transition package (complexified Kahler modulus, perturbative cubic prepotential from PQ symmetry, wrapped-D2/D0 sectors, and EFT resolution of the singular point) is assumed in this abstraction layer. |
