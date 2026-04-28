@@ -1042,13 +1042,6 @@ example (data : HeteroticWorldsheetData) :
     SourceClaim :=
   data.localChiralSupersymmetry
 
-example (data : HeteroticWorldsheetData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringHeteroticWorldsheetChiralSupersymmetry
-      (HeteroticWorldsheetPackage data)) :
-    HeteroticWorldsheetPackage data :=
-  PhysicsLogic.StringTheory.heterotic_worldsheet_package_via_source_claim data h_source
-
 example (D : ℕ) :
     rnsTotalC D = 0 ↔ D = 10 :=
   rns_totalC_zero_iff_dimension_ten D

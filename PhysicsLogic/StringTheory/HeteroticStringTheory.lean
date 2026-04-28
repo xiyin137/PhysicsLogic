@@ -74,16 +74,6 @@ theorem HeteroticWorldsheetData.left_moving_fermion_count_eq_thirty_two
   have h_dim : (data.spacetimeDimension : ℝ) = 10 := data.spacetime_dimension_eq_ten
   nlinarith [h_left_cancel, h_dim]
 
-/-- Source-claim discharge for the heterotic worldsheet/chiral-supersymmetry
-package from Section 11.1. -/
-def heterotic_worldsheet_package_via_source_claim
-    (data : HeteroticWorldsheetData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringHeteroticWorldsheetChiralSupersymmetry
-      (HeteroticWorldsheetPackage data)) :
-    HeteroticWorldsheetPackage data :=
-  h_source.discharge
-
 /-- Worldsheet package consequences: the critical heterotic field-content counts
 follow from left/right central-charge cancellation bookkeeping. -/
 theorem heterotic_worldsheet_package_implies_critical_counts
@@ -121,16 +111,6 @@ def HeteroticLambdaGsoPackage (data : HeteroticLambdaGsoData) : Prop :=
   data.narainGamma8PlusGamma8Realization ∧
   data.modularInvariantProjection
 
-/-- Source-claim discharge for the heterotic `λ`-sector
-GSO/current-algebra package from Section 11.1. -/
-def heterotic_lambda_gso_package_via_source_claim
-    (data : HeteroticLambdaGsoData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringHeteroticLambdaGsoCurrentAlgebras
-      (HeteroticLambdaGsoPackage data)) :
-    HeteroticLambdaGsoPackage data :=
-  h_source.discharge
-
 /-- Physical-state and spectrum data for the heterotic BRST construction. -/
 structure HeteroticSpectrumData where
   alphaPrime : StringSlope
@@ -157,16 +137,6 @@ def HeteroticSpectrumPackage (data : HeteroticSpectrumData) : Prop :=
   data.masslessNOneSupergravityMultipletPresent ∧
   data.masslessGaugeMultipletPresent
 
-/-- Source-claim discharge for the heterotic physical-spectrum package
-from Section 11.1. -/
-def heterotic_spectrum_package_via_source_claim
-    (data : HeteroticSpectrumData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringHeteroticPhysicalSpectrumCohomology
-      (HeteroticSpectrumPackage data)) :
-    HeteroticSpectrumPackage data :=
-  h_source.discharge
-
 /-- Perturbative heterotic amplitude prescription data. -/
 structure HeteroticAmplitudePrescriptionData where
   genus : ℕ
@@ -191,16 +161,6 @@ def HeteroticAmplitudePrescriptionPackage
   data.pcoReplacementEquivalent ∧
   data.spuriousSingularitiesControlled ∧
   data.amplitude = data.normalizationPrefactor * data.contourIntegral
-
-/-- Source-claim discharge for the perturbative heterotic amplitude
-prescription from Section 11.2. -/
-def heterotic_amplitude_prescription_package_via_source_claim
-    (data : HeteroticAmplitudePrescriptionData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringHeteroticPerturbativeAmplitudePrescription
-      (HeteroticAmplitudePrescriptionPackage data)) :
-    HeteroticAmplitudePrescriptionPackage data :=
-  h_source.discharge
 
 /-- Tree-level coupling data in the 10D heterotic effective description. -/
 structure HeteroticTreeEffectiveCouplingData where
@@ -229,16 +189,6 @@ def HeteroticTreeEffectiveCouplingPackage
   data.gaugeThreePointMatchesYangMillsWithoutFcube ∧
   data.lowEnergyCompletionIsTenDimensionalNOneSupergravity
 
-/-- Source-claim discharge for the heterotic tree-level
-effective-coupling package from Section 11.2. -/
-def heterotic_tree_effective_coupling_package_via_source_claim
-    (data : HeteroticTreeEffectiveCouplingData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringHeteroticTreeLevelEffectiveCouplings
-      (HeteroticTreeEffectiveCouplingPackage data)) :
-    HeteroticTreeEffectiveCouplingPackage data :=
-  h_source.discharge
-
 /-- Green-Schwarz anomaly-cancellation data in heterotic perturbation theory. -/
 structure HeteroticGreenSchwarzData where
   parityOddBTwoWedgeX8CouplingPresent : SourceClaim
@@ -255,16 +205,6 @@ def HeteroticGreenSchwarzPackage (data : HeteroticGreenSchwarzData) : Prop :=
   data.oddSpinStructureOneLoopFivePointContributionPresent ∧
   data.oneLoopBfFourExtractionConsistent ∧
   data.anomalyCancellationByBFieldVariation
-
-/-- Source-claim discharge for the heterotic Green-Schwarz
-anomaly-coupling package from Section 11.2. -/
-def heterotic_green_schwarz_package_via_source_claim
-    (data : HeteroticGreenSchwarzData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringHeteroticGreenSchwarzAnomalyCoupling
-      (HeteroticGreenSchwarzPackage data)) :
-    HeteroticGreenSchwarzPackage data :=
-  h_source.discharge
 
 /-- Data for non-BPS `SO(32)` spinor-state mass renormalization. -/
 structure HeteroticNonBpsSpinorMassRenormalizationData where
@@ -291,16 +231,6 @@ def HeteroticNonBpsSpinorMassRenormalizationPackage
   data.stableAgainstDecayToMasslessStates ∧
   data.offShellOnePiFrameworkRequired ∧
   data.torusTwoPointAmplitudeControlsShift
-
-/-- Source-claim discharge for the heterotic non-BPS spinor
-mass-renormalization package from Section 11.3. -/
-def heterotic_non_bps_spinor_mass_renormalization_package_via_source_claim
-    (data : HeteroticNonBpsSpinorMassRenormalizationData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringHeteroticNonBpsSpinorMassRenormalization
-      (HeteroticNonBpsSpinorMassRenormalizationPackage data)) :
-    HeteroticNonBpsSpinorMassRenormalizationPackage data :=
-  h_source.discharge
 
 /-- Background-field `(0,1)` sigma-model data for heterotic strings. -/
 structure HeteroticBackgroundNlsmData where
@@ -333,16 +263,6 @@ def HeteroticBackgroundNlsmPackage (data : HeteroticBackgroundNlsmData) : Prop :
   data.oneLoopGaugeBetaIsCovariantDivergence ∧
   data.twoLoopMetricBetaIncludesRiemannSqAndFSq
 
-/-- Source-claim discharge for the heterotic background `(0,1)`
-sigma-model package from Section 11.4. -/
-def heterotic_background_nlsm_package_via_source_claim
-    (data : HeteroticBackgroundNlsmData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringHeteroticBackgroundNlsmGaugeLorentzAnomaly
-      (HeteroticBackgroundNlsmPackage data)) :
-    HeteroticBackgroundNlsmPackage data :=
-  h_source.discharge
-
 /-- Calabi-Yau compactification with gauge-bundle data in heterotic strings. -/
 structure HeteroticCalabiYauGaugeBundleData where
   complexDimension : ℕ
@@ -366,16 +286,6 @@ def HeteroticCalabiYauGaugeBundlePackage
   data.hHatThreeVanishesForFlatBInStandardEmbedding ∧
   data.preservesFourDimensionalNOneSupersymmetry ∧
   data.unbrokenGaugeGroupSO26TimesU1OrE6TimesE8
-
-/-- Source-claim discharge for the heterotic Calabi-Yau
-standard-embedding package from Section 11.5. -/
-def heterotic_calabi_yau_gauge_bundle_package_via_source_claim
-    (data : HeteroticCalabiYauGaugeBundleData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringHeteroticCalabiYauStandardEmbedding
-      (HeteroticCalabiYauGaugeBundlePackage data)) :
-    HeteroticCalabiYauGaugeBundlePackage data :=
-  h_source.discharge
 
 /-- Strominger-system data for heterotic supersymmetric backgrounds. -/
 structure HeteroticStromingerSystemData where
@@ -402,16 +312,6 @@ def HeteroticStromingerSystemPackage
   data.secondChernCharacterConstraintSatisfied ∧
   data.torsionalConnectionHasSU3Holonomy ∧
   data.expMinusTwoPhiOmegaClosedAndHolomorphic
-
-/-- Source-claim discharge for the heterotic Strominger-system package
-from Section 11.5. -/
-def heterotic_strominger_system_package_via_source_claim
-    (data : HeteroticStromingerSystemData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringHeteroticStromingerSystem
-      (HeteroticStromingerSystemPackage data)) :
-    HeteroticStromingerSystemPackage data :=
-  h_source.discharge
 
 /-- 4D effective-theory/FI-potential data in quantum-corrected heterotic vacua. -/
 structure HeteroticFourDEffectiveTheoryData where
@@ -441,16 +341,6 @@ def HeteroticFourDEffectiveTheoryPackage
   data.axionShiftCancelsUOneAnomaly ∧
   data.dilatonInChiralMultiplet
 
-/-- Source-claim discharge for the heterotic 4D effective/FI package
-from Section 11.6.1. -/
-def heterotic_four_d_effective_theory_package_via_source_claim
-    (data : HeteroticFourDEffectiveTheoryData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringHeteroticFourDEffectiveFiPotential
-      (HeteroticFourDEffectiveTheoryPackage data)) :
-    HeteroticFourDEffectiveTheoryPackage data :=
-  h_source.discharge
-
 /-- One-loop Fayet-Iliopoulos mass-term data for charged heterotic scalars. -/
 structure HeteroticOneLoopFiMassTermData where
   charge : ℤ
@@ -477,16 +367,6 @@ def HeteroticOneLoopFiMassTermPackage
   data.oddSpinStructureContributionVanishes ∧
   data.ramondIndexTraceDeterminesIntegral
 
-/-- Source-claim discharge for the heterotic one-loop FI mass package
-from Section 11.6.2. -/
-def heterotic_one_loop_fi_mass_term_package_via_source_claim
-    (data : HeteroticOneLoopFiMassTermData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringHeteroticOneLoopFiMassTerm
-      (HeteroticOneLoopFiMassTermPackage data)) :
-    HeteroticOneLoopFiMassTermPackage data :=
-  h_source.discharge
-
 /-- Two-loop vacuum-energy data in the quantum-corrected heterotic vacuum analysis. -/
 structure HeteroticTwoLoopVacuumEnergyData where
   anomalyCoefficient : ℤ
@@ -504,16 +384,6 @@ def HeteroticTwoLoopVacuumEnergyPackage
   data.factorizesIntoTorusCurrentIntegrals ∧
   (data.anomalyCoefficient ≠ 0 → data.twoLoopVacuumAmplitude ≠ 0)
 
-/-- Source-claim discharge for the heterotic two-loop vacuum-energy
-package from Section 11.6.3. -/
-def heterotic_two_loop_vacuum_energy_package_via_source_claim
-    (data : HeteroticTwoLoopVacuumEnergyData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringHeteroticTwoLoopVacuumEnergyFromBoundary
-      (HeteroticTwoLoopVacuumEnergyPackage data)) :
-    HeteroticTwoLoopVacuumEnergyPackage data :=
-  h_source.discharge
-
 /-- Shifted-vacuum data for quantum restoration of supersymmetry. -/
 structure HeteroticShiftedVacuumData where
   h11 : ℕ
@@ -530,15 +400,5 @@ def HeteroticShiftedVacuumPackage (data : HeteroticShiftedVacuumData) : Prop :=
   data.hasBothPositiveAndNegativeUOneCharges ∧
   data.nonzeroChargedScalarVevCancelsDTerm ∧
   data.supersymmetryRestoredInShiftedVacuum
-
-/-- Source-claim discharge for the shifted-vacuum
-supersymmetry-restoration package from Section 11.6.4. -/
-def heterotic_shifted_vacuum_package_via_source_claim
-    (data : HeteroticShiftedVacuumData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringHeteroticShiftedVacuumSupersymmetryRestoration
-      (HeteroticShiftedVacuumPackage data)) :
-    HeteroticShiftedVacuumPackage data :=
-  h_source.discharge
 
 end PhysicsLogic.StringTheory

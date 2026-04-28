@@ -29,15 +29,6 @@ def D3DecouplingLimit (data : D3DecouplingLimitData) : Prop :=
   data.stringLength * data.energyScale < 1 ∧
   data.couplingScale * data.stringLength * data.energyScale < 1
 
-/-- Source-claim discharge for D3-brane decoupling-limit regime underlying AdS/CFT. -/
-def d3_decoupling_limit_via_source_claim
-    (data : D3DecouplingLimitData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdSCftD3DecouplingLimit
-      (D3DecouplingLimit data)) :
-    D3DecouplingLimit data :=
-  h_source.discharge
-
 /-- AdS/CFT parameter map data for the D3-brane system. -/
 structure AdSCFTParameterMapData where
   gaugeCoupling : DimensionlessCoupling
@@ -56,15 +47,6 @@ def AdSCFTParameterMap (data : AdSCFTParameterMapData) : Prop :=
   data.tHooftCoupling = 2 * data.gaugeCoupling ^ (2 : ℕ) * (data.rankN : ℝ) ∧
   data.adsRadius ^ (4 : ℕ) / data.alphaPrime ^ (2 : ℕ) = data.tHooftCoupling
 
-/-- Source-claim discharge for D3 AdS/CFT parameter map. -/
-def ads_cft_parameter_map_via_source_claim
-    (data : AdSCFTParameterMapData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdSCftParameterMap
-      (AdSCFTParameterMap data)) :
-    AdSCFTParameterMap data :=
-  h_source.discharge
-
 /-- Minimal package for `N=4` SYM conformal/superconformal structure.
 The trace of the stress tensor is represented operatorially (not as a scalar). -/
 structure NFourSYMConformalData (State : Type*) [Zero State] where
@@ -78,16 +60,6 @@ def NFourSYMConformalPackage {State : Type*} [Zero State]
   data.betaFunctionValue = 0 ∧
   (∀ (x : Fin 4 → ℝ) (ψ : State), data.traceStressTensorOperator x ψ = 0) ∧
   data.hasPsu224SuperconformalSymmetry
-
-/-- Source-claim discharge for `N=4` SYM conformal/superconformal package. -/
-def n_four_sym_conformal_package_via_source_claim
-    {State : Type*} [Zero State]
-    (data : NFourSYMConformalData State)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdSCftN4SymConformalPackage
-      (NFourSYMConformalPackage data)) :
-    NFourSYMConformalPackage data :=
-  h_source.discharge
 
 /-- Coulomb-branch vacuum data for diagonalized scalar vevs. -/
 structure CoulombBranchVacuumData (N : ℕ) where
@@ -108,16 +80,6 @@ def CoulombBranchVacuumPackage {N : ℕ}
   ∀ a b : Fin N, a ≠ b →
     (data.wBosonMass a b).value = Real.sqrt (CoulombBranchSeparationSq data a b)
 
-/-- Source-claim discharge for Coulomb-branch vacuum/moduli package for `N=4` SYM. -/
-def coulomb_branch_vacuum_package_via_source_claim
-    {N : ℕ}
-    (data : CoulombBranchVacuumData N)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdSCftCoulombBranchVacuumPackage
-      (CoulombBranchVacuumPackage data)) :
-    CoulombBranchVacuumPackage data :=
-  h_source.discharge
-
 /-- Probe-D3 and Coulomb-branch EFT matching data. -/
 structure ProbeD3CoulombMatchingData (FieldConfig : Type*) where
   probeAction : QFT.PathIntegral.ComplexActionFunctional FieldConfig
@@ -128,16 +90,6 @@ probe D3 effective action matches Coulomb-branch `U(1)` effective action. -/
 def ProbeD3CoulombMatching {FieldConfig : Type*}
     (data : ProbeD3CoulombMatchingData FieldConfig) : Prop :=
   ∀ cfg : FieldConfig, data.probeAction.eval cfg = data.coulombAction.eval cfg
-
-/-- Source-claim discharge for probe-D3/Coulomb-branch matching relation. -/
-def probe_d3_coulomb_matching_via_source_claim
-    {FieldConfig : Type*}
-    (data : ProbeD3CoulombMatchingData FieldConfig)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdSCftProbeD3CoulombMatching
-      (ProbeD3CoulombMatching data)) :
-    ProbeD3CoulombMatching data :=
-  h_source.discharge
 
 /-- Coordinate data for the Poincare-to-global Euclidean AdS map. -/
 structure PoincareGlobalCoordinateData where
@@ -156,15 +108,6 @@ def PoincareGlobalCoordinateMap (data : PoincareGlobalCoordinateData) : Prop :=
   Real.tanh data.rho =
     data.radialNorm / Real.sqrt (data.radialNorm ^ (2 : ℕ) + data.poincareZ ^ (2 : ℕ))
 
-/-- Source-claim discharge for Poincare-to-global Euclidean AdS coordinate map. -/
-def poincare_global_coordinate_map_via_source_claim
-    (data : PoincareGlobalCoordinateData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdSCftPoincareGlobalCoordinateMap
-      (PoincareGlobalCoordinateMap data)) :
-    PoincareGlobalCoordinateMap data :=
-  h_source.discharge
-
 /-- State/operator map data for global AdS energy (in AdS units) and CFT dimension. -/
 structure StateOperatorMapData where
   operatorDimension : ScalingDimension
@@ -173,15 +116,6 @@ structure StateOperatorMapData where
 /-- State/operator map relation: `E_global = Δ`. -/
 def StateOperatorMapRelation (data : StateOperatorMapData) : Prop :=
   data.globalAdSEnergyInAdSUnits = data.operatorDimension
-
-/-- Source-claim discharge for global-AdS/CFT state-operator map relation. -/
-def state_operator_map_relation_via_source_claim
-    (data : StateOperatorMapData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdSCftStateOperatorMap
-      (StateOperatorMapRelation data)) :
-    StateOperatorMapRelation data :=
-  h_source.discharge
 
 /-- Global holographic-dictionary data at generating-functional level. -/
 structure AdSCFTDictionaryData (Source : Type*) where
@@ -192,16 +126,6 @@ structure AdSCFTDictionaryData (Source : Type*) where
 def AdSCFTDictionaryRelation {Source : Type*}
     (data : AdSCFTDictionaryData Source) : Prop :=
   ∀ source : Source, data.qgPartitionFunctional source = data.cftGeneratingFunctional source
-
-/-- Source-claim discharge for AdS/CFT generating-functional dictionary relation. -/
-def ads_cft_dictionary_relation_via_source_claim
-    {Source : Type*}
-    (data : AdSCFTDictionaryData Source)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdSCftDictionary
-      (AdSCFTDictionaryRelation data)) :
-    AdSCFTDictionaryRelation data :=
-  h_source.discharge
 
 /-- Supergraviton chiral-primary package data in `N=4` SYM. -/
 structure SupergravitonChiralPrimaryData where
@@ -216,15 +140,6 @@ def SupergravitonChiralPrimaryPackage (data : SupergravitonChiralPrimaryData) : 
   data.conformalWeight = (data.n : ℝ) ∧
   data.halfBpsProtected
 
-/-- Source-claim discharge for supergraviton/chiral-primary correspondence package. -/
-def supergraviton_chiral_primary_package_via_source_claim
-    (data : SupergravitonChiralPrimaryData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdSCftSupergravitonChiralPrimaries
-      (SupergravitonChiralPrimaryPackage data)) :
-    SupergravitonChiralPrimaryPackage data :=
-  h_source.discharge
-
 /-- Massive-string scaling data at large 't Hooft coupling. -/
 structure MassiveStringScalingData where
   excitationLevel : ℕ
@@ -237,15 +152,6 @@ def MassiveStringStrongCouplingScaling (data : MassiveStringScalingData) : Prop 
   data.tHooftCoupling > 0 ∧
   data.conformalWeight =
     2 * Real.sqrt (data.excitationLevel : ℝ) * Real.sqrt (Real.sqrt data.tHooftCoupling)
-
-/-- Source-claim discharge for massive-string strong-coupling scaling relation. -/
-def massive_string_strong_coupling_scaling_via_source_claim
-    (data : MassiveStringScalingData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdSCftMassiveStringScaling
-      (MassiveStringStrongCouplingScaling data)) :
-    MassiveStringStrongCouplingScaling data :=
-  h_source.discharge
 
 /-- Large-spin folded-string twist data. -/
 structure SpinningStringTwistData where
@@ -262,15 +168,6 @@ def SpinningStringLargeSpinTwist (data : SpinningStringTwistData) : Prop :=
   data.twist =
     (Real.sqrt data.tHooftCoupling / Real.pi) *
       Real.log (data.spin / Real.sqrt data.tHooftCoupling)
-
-/-- Source-claim discharge for folded-string large-spin twist relation. -/
-def spinning_string_large_spin_twist_via_source_claim
-    (data : SpinningStringTwistData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdSCftSpinningStringTwist
-      (SpinningStringLargeSpinTwist data)) :
-    SpinningStringLargeSpinTwist data :=
-  h_source.discharge
 
 /-- Giant-graviton data for BPS relation and operator dual. -/
 structure GiantGravitonData where
@@ -289,15 +186,6 @@ def GiantGravitonDualityPackage (data : GiantGravitonData) : Prop :=
     data.maximalGiantMatchesDeterminantOperator) ∧
   (data.angularMomentum < (data.rankN : ℝ) →
     data.submaximalGiantMatchesSubdeterminantOperator)
-
-/-- Source-claim discharge for giant-graviton BPS/dual-operator package. -/
-def giant_graviton_duality_package_via_source_claim
-    (data : GiantGravitonData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdSCftGiantGravitonDuality
-      (GiantGravitonDualityPackage data)) :
-    GiantGravitonDualityPackage data :=
-  h_source.discharge
 
 /-- Hawking-Page thermodynamic saddle data in AdS5. -/
 structure HawkingPageTransitionData where
@@ -324,15 +212,6 @@ def HawkingPageTransitionPackage (data : HawkingPageTransitionData) : Prop :=
       data.fiveDimGravityCoupling ^ (2 : ℕ)) *
       data.horizonRadius ^ (2 : ℕ) * (data.horizonRadius ^ (2 : ℕ) - 1)
 
-/-- Source-claim discharge for Hawking-Page transition package for global AdS5 thermodynamics. -/
-def hawking_page_transition_package_via_source_claim
-    (data : HawkingPageTransitionData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdSCftHawkingPageTransition
-      (HawkingPageTransitionPackage data)) :
-    HawkingPageTransitionPackage data :=
-  h_source.discharge
-
 /-- Strong-coupling thermal free-energy coefficient data for `N=4` SYM. -/
 structure NFourThermalStrongCouplingData where
   freeEnergyDensityCoefficient : ScalingDimension
@@ -340,14 +219,5 @@ structure NFourThermalStrongCouplingData where
 /-- Infinite-coupling thermal coefficient relation: `f(∞) = π^2/8`. -/
 def NFourThermalStrongCouplingLimit (data : NFourThermalStrongCouplingData) : Prop :=
   data.freeEnergyDensityCoefficient = Real.pi ^ (2 : ℕ) / 8
-
-/-- Source-claim discharge for strong-coupling thermal free-energy coefficient relation. -/
-def n_four_thermal_strong_coupling_limit_via_source_claim
-    (data : NFourThermalStrongCouplingData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdSCftThermalStrongCoupling
-      (NFourThermalStrongCouplingLimit data)) :
-    NFourThermalStrongCouplingLimit data :=
-  h_source.discharge
 
 end PhysicsLogic.StringTheory

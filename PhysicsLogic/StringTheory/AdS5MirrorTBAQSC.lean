@@ -26,15 +26,6 @@ def MirrorDoubleWickMapPackage (data : MirrorDoubleWickData) : Prop :=
   (data.physicalEnergy : ℂ) = Complex.I * (data.mirrorMomentum : ℂ) ∧
   (data.physicalMomentum : ℂ) = Complex.I * (data.mirrorEnergy : ℂ)
 
-/-- Source-claim discharge for mirror double-Wick map package. -/
-def mirror_double_wick_map_package_via_source_claim
-    (data : MirrorDoubleWickData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS5MirrorDoubleWickMap
-      (MirrorDoubleWickMapPackage data)) :
-    MirrorDoubleWickMapPackage data :=
-  h_source.discharge
-
 /-- Mirror-magnon dispersion data. -/
 structure MirrorMagnonDispersionData where
   mirrorMomentum : DimensionlessMomentum
@@ -47,15 +38,6 @@ def MirrorMagnonDispersionPackage (data : MirrorMagnonDispersionData) : Prop :=
   data.interpolatingCoupling > 0 ∧
   Real.sinh (data.mirrorEnergy / 2) =
     Real.sqrt (1 + data.mirrorMomentum ^ (2 : ℕ)) / (4 * data.interpolatingCoupling)
-
-/-- Source-claim discharge for mirror-magnon dispersion package. -/
-def mirror_magnon_dispersion_package_via_source_claim
-    (data : MirrorMagnonDispersionData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS5MirrorMagnonDispersion
-      (MirrorMagnonDispersionPackage data)) :
-    MirrorMagnonDispersionPackage data :=
-  h_source.discharge
 
 /-- One-species TBA data. -/
 structure OneSpeciesMirrorTBAData where
@@ -73,15 +55,6 @@ def OneSpeciesMirrorTBAPackage (data : OneSpeciesMirrorTBAData) : Prop :=
     data.pseudoEnergy u =
       (data.inverseTemperature.value : ℂ) * data.singleParticleEnergy u +
         data.chemicalPotential + data.convolutionTerm u
-
-/-- Source-claim discharge for one-species mirror-TBA package. -/
-def one_species_mirror_tba_package_via_source_claim
-    (data : OneSpeciesMirrorTBAData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS5MirrorSingleSpeciesTba
-      (OneSpeciesMirrorTBAPackage data)) :
-    OneSpeciesMirrorTBAPackage data :=
-  h_source.discharge
 
 /-- Excited-state TBA data with defect rapidities. -/
 structure MirrorExcitedStateTBAData where
@@ -103,15 +76,6 @@ def MirrorExcitedStateQuantizationPackage (data : MirrorExcitedStateTBAData) : P
     data.shiftedPseudoEnergy (data.defectSpectralParameter j) =
       -2 * Real.pi * Complex.I * ((data.quantumNumber j : ℂ) + (1 / 2 : ℂ)))
 
-/-- Source-claim discharge for excited-state mirror-TBA quantization package. -/
-def mirror_excited_state_quantization_package_via_source_claim
-    (data : MirrorExcitedStateTBAData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS5MirrorExcitedStateQuantization
-      (MirrorExcitedStateQuantizationPackage data)) :
-    MirrorExcitedStateQuantizationPackage data :=
-  h_source.discharge
-
 /-- Generic mirror Bethe-Yang factorization data. -/
 structure MirrorBetheYangFactorizationData (Excitation : Type*) where
   mirrorVolume : ScalingDimension
@@ -128,16 +92,6 @@ def MirrorBetheYangFactorizationPackage {Excitation : Type*}
     data.phaseFactor e =
         Complex.exp (Complex.I * data.momentum e * (data.mirrorVolume : ℂ)) ∧
       data.phaseFactor e = data.factorizedScattering e
-
-/-- Source-claim discharge for mirror Bethe-Yang factorization package. -/
-def mirror_bethe_yang_factorization_package_via_source_claim
-    {Excitation : Type*}
-    (data : MirrorBetheYangFactorizationData Excitation)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS5MirrorBetheYangSystem
-      (MirrorBetheYangFactorizationPackage data)) :
-    MirrorBetheYangFactorizationPackage data :=
-  h_source.discharge
 
 /-- Mirror Bethe-string classification data. -/
 structure MirrorBetheStringData where
@@ -156,15 +110,6 @@ def MirrorBetheStringPackage (data : MirrorBetheStringData) : Prop :=
   data.hasLevelIIYParticleAndYwStringFamilies ∧
   data.hasLevelIIIWStringFamily
 
-/-- Source-claim discharge for mirror Bethe-string classification package. -/
-def mirror_bethe_string_package_via_source_claim
-    (data : MirrorBetheStringData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS5MirrorBetheStrings
-      (MirrorBetheStringPackage data)) :
-    MirrorBetheStringPackage data :=
-  h_source.discharge
-
 /-- Multi-species mirror-TBA data. -/
 structure MirrorMultiSpeciesTBAData (Species : Type*) where
   inverseTemperature : InverseTemperatureScale
@@ -182,16 +127,6 @@ def MirrorMultiSpeciesTBAPackage {Species : Type*}
     data.pseudoEnergy A u =
       (data.inverseTemperature.value : ℂ) * data.sourceEnergy A u +
         data.chemicalPotential A + data.convolutionTerm A u
-
-/-- Source-claim discharge for multi-species mirror-TBA package. -/
-def mirror_multi_species_tba_package_via_source_claim
-    {Species : Type*}
-    (data : MirrorMultiSpeciesTBAData Species)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS5MirrorTbaEquationSystem
-      (MirrorMultiSpeciesTBAPackage data)) :
-    MirrorMultiSpeciesTBAPackage data :=
-  h_source.discharge
 
 /-- Y-system/Hirota data on a T-hook-like index set. -/
 structure MirrorYSystemData where
@@ -216,15 +151,6 @@ def MirrorYSystemPackage (data : MirrorYSystemData) : Prop :=
       data.t (n + 1) m * data.t (n - 1) m +
         data.t n (m + 1) * data.t n (m - 1))
 
-/-- Source-claim discharge for mirror Y-system/Hirota package. -/
-def mirror_y_system_package_via_source_claim
-    (data : MirrorYSystemData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS5MirrorYSystemHirota
-      (MirrorYSystemPackage data)) :
-    MirrorYSystemPackage data :=
-  h_source.discharge
-
 /-- Finite-volume mirror-energy data for excited states. -/
 structure FiniteVolumeMirrorEnergyData where
   boundStateCount : ℕ
@@ -240,15 +166,6 @@ def FiniteVolumeMirrorEnergyPackage (data : FiniteVolumeMirrorEnergyData) : Prop
     (∑ j : Fin data.physicalDefectCount, Complex.I * data.physicalDefectMomentum j) -
       data.mirrorDensityContribution
 
-/-- Source-claim discharge for finite-volume mirror-energy package. -/
-def finite_volume_mirror_energy_package_via_source_claim
-    (data : FiniteVolumeMirrorEnergyData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS5MirrorFiniteVolumeEnergy
-      (FiniteVolumeMirrorEnergyPackage data)) :
-    FiniteVolumeMirrorEnergyPackage data :=
-  h_source.discharge
-
 /-- Konishi wrapping-correction data in the mirror-TBA framework. -/
 structure KonishiWrappingData where
   asymptoticScalingDimension : ScalingDimension
@@ -261,15 +178,6 @@ structure KonishiWrappingData where
 def KonishiWrappingCorrectionPackage (data : KonishiWrappingData) : Prop :=
   data.circumference = 4 ∧
   data.fullScalingDimension = data.asymptoticScalingDimension + data.wrappingCorrection
-
-/-- Source-claim discharge for Konishi wrapping-correction package. -/
-def konishi_wrapping_correction_package_via_source_claim
-    (data : KonishiWrappingData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS5MirrorKonishiWrapping
-      (KonishiWrappingCorrectionPackage data)) :
-    KonishiWrappingCorrectionPackage data :=
-  h_source.discharge
 
 private def idx1 : Fin 4 := ⟨0, by decide⟩
 private def idx2 : Fin 4 := ⟨1, by decide⟩
@@ -299,15 +207,6 @@ def QuantumSpectralCurvePMuPackage (data : QuantumSpectralCurvePMuData) : Prop :
       data.p a u * data.pMonodromy b u - data.p b u * data.pMonodromy a u) ∧
   (∀ a : Fin 4, ∀ u : ℂ,
     data.pMonodromy a u = ∑ b : Fin 4, data.mu a b u * data.pRaised b u)
-
-/-- Source-claim discharge for `Pmu` quantum-spectral-curve package. -/
-def quantum_spectral_curve_pmu_package_via_source_claim
-    (data : QuantumSpectralCurvePMuData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS5MirrorQuantumSpectralCurvePMu
-      (QuantumSpectralCurvePMuPackage data)) :
-    QuantumSpectralCurvePMuPackage data :=
-  h_source.discharge
 
 /-- Large-`u` asymptotic data for the `Pmu` system. -/
 structure PMuAsymptoticData where
@@ -350,15 +249,6 @@ def PMuAsymptoticPackage (data : PMuAsymptoticData) : Prop :=
         (((data.chargeJ + data.lorentzSpin) ^ (2 : ℕ) - data.scalingDimension ^ (2 : ℕ)) : ℂ) /
         (16 * data.chargeJ * (data.chargeJ + 1) : ℂ))
 
-/-- Source-claim discharge for large-`u` asymptotic package for the `Pmu` system. -/
-def p_mu_asymptotic_package_via_source_claim
-    (data : PMuAsymptoticData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS5MirrorPMuAsymptotics
-      (PMuAsymptoticPackage data)) :
-    PMuAsymptoticPackage data :=
-  h_source.discharge
-
 /-- Weak-coupling Baxter-reduction data for the `Pmu` system. -/
 structure WeakCouplingBaxterData where
   chainLength : ℕ
@@ -379,15 +269,6 @@ def WeakCouplingBaxterPackage (data : WeakCouplingBaxterData) : Prop :=
         data.baxterQ (u - Complex.I) / (u - Complex.I / 2) ^ data.chainLength) ∧
   data.oneLoopAnomalousDimension =
     2 * ∑ j : Fin data.spin, 1 / (data.oneLoopRoot j ^ (2 : ℕ) + (1 / 4 : ℝ))
-
-/-- Source-claim discharge for weak-coupling Baxter-reduction package. -/
-def weak_coupling_baxter_package_via_source_claim
-    (data : WeakCouplingBaxterData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS5MirrorWeakCouplingBaxter
-      (WeakCouplingBaxterPackage data)) :
-    WeakCouplingBaxterPackage data :=
-  h_source.discharge
 
 /-- Small-spin expansion data for solving the `Pmu` system. -/
 structure SmallSpinExpansionData where
@@ -413,14 +294,5 @@ def SmallSpinExpansionPackage (data : SmallSpinExpansionData) : Prop :=
   data.mu23Leading = 1 ∧
   data.mu24Leading = -Complex.sinh (2 * Real.pi) ∧
   data.mu34Leading = 0
-
-/-- Source-claim discharge for small-spin expansion package for the `Pmu` system. -/
-def small_spin_expansion_package_via_source_claim
-    (data : SmallSpinExpansionData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringAdS5MirrorSmallSpinExpansion
-      (SmallSpinExpansionPackage data)) :
-    SmallSpinExpansionPackage data :=
-  h_source.discharge
 
 end PhysicsLogic.StringTheory
