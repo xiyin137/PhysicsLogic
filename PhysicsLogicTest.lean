@@ -126,9 +126,6 @@ def wittenContinuumLimitEntry : AssumptionEntry :=
 def stringSuperBackgroundEntry : AssumptionEntry :=
   ⟨AssumptionId.stringSuperBackgroundNsnsTreeEffectiveAction, "test entry"⟩
 
-def stringSuperPerturbativeEntry : AssumptionEntry :=
-  ⟨AssumptionId.stringSuperPerturbativePcoFormalism, "test entry"⟩
-
 def stringHolographyEntry : AssumptionEntry :=
   ⟨AssumptionId.stringHolographyScalarBoundaryCondition, "test entry"⟩
 
@@ -224,10 +221,6 @@ example : wittenContinuumLimitEntry.classification.priority =
   native_decide
 
 example : stringSuperBackgroundEntry.classification.kind =
-    AssumptionKind.importedPhysicsTheorem := by
-  native_decide
-
-example : stringSuperPerturbativeEntry.classification.kind =
     AssumptionKind.importedPhysicsTheorem := by
   native_decide
 

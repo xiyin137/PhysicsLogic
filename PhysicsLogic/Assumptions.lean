@@ -690,22 +690,6 @@ def stringKlebanovCascadeSeibergDualStep : String :=
   "string.conifold.klebanov_cascade_seiberg_dual_step"
 def stringKlebanovStrasslerConfinement : String :=
   "string.conifold.klebanov_strassler_confinement"
-def stringSuperPerturbativeGaugeFixingSupermoduli : String :=
-  "string.super_perturbative.gauge_fixing_supermoduli"
-def stringSuperPerturbativeSrsReparameterization : String :=
-  "string.super_perturbative.srs_reparameterization"
-def stringSuperPerturbativeOddModuliCounting : String :=
-  "string.super_perturbative.odd_moduli_counting"
-def stringSuperPerturbativeBerezinianIntegration : String :=
-  "string.super_perturbative.berezinian_integration"
-def stringSuperPerturbativePlumbingFactorization : String :=
-  "string.super_perturbative.plumbing_factorization"
-def stringSuperPerturbativePcoFormalism : String :=
-  "string.super_perturbative.pco_formalism"
-def stringSuperPerturbativeSpuriousSingularityControl : String :=
-  "string.super_perturbative.spurious_singularity_control"
-def stringSuperPerturbativeVerticalIntegration : String :=
-  "string.super_perturbative.vertical_integration"
 def stringSuperExplicitTreeLevelPcoAmplitude : String :=
   "string.super_explicit.tree_level_pco_amplitude"
 def stringSuperExplicitNsnsPictureRaising : String :=
@@ -870,14 +854,6 @@ def importedStringTheorySourceClaimIds : List String :=
   , AssumptionId.stringSuperBackgroundGreenSchwarzKappaSymmetry
   , AssumptionId.stringSuperBackgroundLightConeGaugeSpectrum
   , AssumptionId.stringSuperBackgroundSuperspaceTorsionHConstraints
-  , AssumptionId.stringSuperPerturbativeGaugeFixingSupermoduli
-  , AssumptionId.stringSuperPerturbativeSrsReparameterization
-  , AssumptionId.stringSuperPerturbativeOddModuliCounting
-  , AssumptionId.stringSuperPerturbativeBerezinianIntegration
-  , AssumptionId.stringSuperPerturbativePlumbingFactorization
-  , AssumptionId.stringSuperPerturbativePcoFormalism
-  , AssumptionId.stringSuperPerturbativeSpuriousSingularityControl
-  , AssumptionId.stringSuperPerturbativeVerticalIntegration
   , AssumptionId.stringHolographyScalarBoundaryCondition
   , AssumptionId.stringHolographyScalarTwoPointFunction
   , AssumptionId.stringHolographyGaugeCurrentDictionary
@@ -1789,22 +1765,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "The cascade rank-step map `(N+M,N) -> (N,N-M)` of Seiberg-dual flow is assumed at the interface level in this abstraction layer."⟩
   , ⟨AssumptionId.stringKlebanovStrasslerConfinement,
       "Klebanov-Strassler confining-string tension and glueball-scale relations at the warped-conifold tip are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperPerturbativeGaugeFixingSupermoduli,
-      "The supermoduli gauge-fixing package for perturbative superstrings (`exp(iS)` weight with complex action functional, dimension bookkeeping, and FP-reduced amplitude map) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperPerturbativeSrsReparameterization,
-      "The super-Riemann-surface transition package preserving the superconformal distribution and worldsheet diffeomorphism/reparameterization invariance is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperPerturbativeOddModuliCounting,
-      "The odd-supermoduli counting package (`dim_odd = 2g-2+n_NS`) with matching odd-Beltrami and PCO insertion counts is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperPerturbativeBerezinianIntegration,
-      "The supermoduli Berezinian integration package (degree bookkeeping and codimension-one corrected global integral) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperPerturbativePlumbingFactorization,
-      "The superstring plumbing-fixture and one-particle-channel factorization package (`w' = q/w`, `|q|<1`, propagator pole structure) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperPerturbativePcoFormalism,
-      "The picture-changing formalism package (PCO count equals odd-moduli dimension, BRST-closed integrand, BRST-exact position shifts) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperPerturbativeSpuriousSingularityControl,
-      "The spurious-singularity control package from beta-gamma/theta-section determinant structure with cancellation of unphysical poles is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperPerturbativeVerticalIntegration,
-      "The full PCO-contour vertical-integration package (horizontal plus vertical contour contributions with BRST-exact patch jumps) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringSuperExplicitTreeLevelPcoAmplitude,
       "The tree-level superstring explicit-computation package for PCO counting (`d_o = n_NS + n_R/2 - 2` by chirality) and normalization `A_0 = i^(n-3) ∫_{S_{0,n}} Ω~` is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringSuperExplicitNsnsPictureRaising,

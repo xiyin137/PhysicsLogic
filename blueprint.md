@@ -371,6 +371,24 @@ These recent improvements should not be undone:
   fixing, BRST-current OPEs, picture-changing cohomology, massless
   vertex-operator classification, and spacetime-SUSY current algebra may return
   only with theorem-bearing substrate or explicit future support boundaries.
+- `StringTheory.SuperstringPerturbation` no longer exports Section-7
+  source-claim package records for supermoduli gauge fixing, SRS transitions,
+  odd-moduli counting, Berezinian integration, plumbing/factorization,
+  PCO formalism, spurious-singularity control, or vertical integration.  Its
+  stale `stringSuperPerturbative*` support ids have been removed from the active
+  assumption registry.  The lane now derives finite substrate facts:
+  spin-structure sign data and count formulas, even and odd supermoduli dimension formulas,
+  separating and nonseparating NS plumbing counts, NS/R odd-moduli increments,
+  four-NS tree PCO count and genus-zero picture balance, split `1|1`
+  Berezinian reduction, super-plumbing coordinate and cylinder-length facts,
+  `i epsilon` channel denominator nonvanishing and propagator cancellation,
+  normalization-recursion phase cancellation, beta-gamma zero-mode determinant
+  recovery, determinant/theta regularized-integrand cancellation,
+  PCO-coordinate shift invariance, endpoint reversal for vertical PCO segments,
+  and horizontal recovery after vertical-slit cancellation.  Full supermanifold
+  integration, SCFT OPE derivation of the PCO, all-spin-structure GSO sums, and
+  analytic control of spurious singularities remain future theorem-bearing
+  frontiers.
 - `StringTheory.SuperstringFieldTheory` no longer exports Section-10
   source-claim package records for NS/R field space, off-shell chains, Ramond
   plumbing, picture-adjusted 1PI propagation, Ramond-tower regularization, BV

@@ -29,7 +29,11 @@ architectural clarity, not full mathematical rigor.
   mismatch, BRST boundary cancellation, plumbing-cylinder length, tree-channel
   propagators, sphere normalization, Virasoro-Shapiro kinematics, torus measure
   positivity, and `c=1` thermal T-duality.
-- `SuperstringPerturbation.lean`: Section-07 interfaces for supermoduli gauge-fixing, SRS reparameterization invariance, odd-moduli/Berezinian integration, superstring plumbing-unitarity, and PCO/spurious-singularity/vertical-integration packages.
+- `SuperstringPerturbation.lean`: theorem-bearing Section-07 substrate for
+  spin-structure counts, supermoduli even/odd dimension formulas, PCO count and
+  tree-level picture balance, diagonal Berezinians, NS plumbing coordinates and
+  regulated propagators, beta-gamma zero-mode determinants, PCO differential
+  insertions, and vertical-integration endpoint cancellation.
 - `SuperstringExplicitComputations.lean`: Section-08 interfaces for explicit tree/loop superstring amplitudes (NSNS and RR), spin-structure/PCO prescriptions, higher-genus ghost correlator formulas, and higher-loop vacuum/coupling-function constraints.
 - `ClosedStringFieldTheory.lean`: theorem-bearing Section-05 substrate for
   closed-string kinematic kernels, off-shell cycle dimensions, scalar

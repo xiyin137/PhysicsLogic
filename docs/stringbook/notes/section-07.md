@@ -1,6 +1,6 @@
 # Section 07: Superstring perturbation theory: the general formalism
 
-- Status: extraction complete; physics-interface hardening in progress
+- Status: source-claim package layer retired; theorem-bearing substrate in progress
 - Source page start: 137
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
 - Draft Lean target: `PhysicsLogic/StringTheory/SuperstringPerturbation.lean`
@@ -28,38 +28,42 @@
   with vertical integration (`verttaut`, `vertamp`, `fullpcoconts`, `pcocompat`).
 
 ## Candidate Formalization Units
-- `SupermoduliGaugeFixingPackage`
-- `SuperRiemannSurfaceTransitionPackage`
-- `SupermoduliOddDirectionsPackage`
-- `SupermoduliBerezinianIntegrationPackage`
-- `SuperstringPlumbingFactorizationPackage`
-- `PictureChangingFormalismPackage`
-- `SpuriousSingularityControlPackage`
-- `VerticalIntegrationCompatibilityPackage`
-- `WorldsheetSpinParity`
+- `WorldsheetSpinParity` and positive-genus spin-structure count formulas.
+- `supermoduliEvenRealDimension`, `supermoduliBerezinianEvenDegree`, and
+  plumbing dimension theorems.
+- `supermoduliOddComplexDimension`, `requiredHolomorphicPcoCount`, and PCO
+  picture-balance theorems.
+- `diagonalOneOneBerezinian` for split `1|1` transition Jacobians.
+- `superPlumbingEvenCoordinate`, `superPlumbingCylinderLength`, and regulated
+  superstring channel propagators.
+- `BetaGammaZeroModeMatrix`, `PcoCoordinatesNondegenerate`, and the determinant
+  formula for beta-gamma zero-mode delta integrals.
+- `pcoDifferentialInsertion`, `verticalPcoEndpointContribution`, and
+  `verticalCompletedPcoContour` for local PCO-coordinate changes and
+  codimension-one vertical interpolation.
 
 ## Hardening Notes
-- Tightened SRS transition data in
-  `PhysicsLogic/StringTheory/SuperstringPerturbation.lean` with explicit
-  `(0|1)` distribution-rank conditions and non-integrability claim, while
-  keeping the interface physics-level.
-- Replaced Bool marker fields with named proposition claims in the Section-07
-  packages (SRS transition, PCO formalism, spurious-singularity control,
-  vertical integration) to avoid truth-value smuggling.
-- Consulted `StringGeometry-Supermanifolds` and
-  `StringGeometry-RiemannSurfaces` for terminology alignment
-  (spin parity, superconformal distribution), without importing heavy
-  foundational machinery into PhysicsLogic.
+- Replaced the previous package/`StringSourceClaim` layer in
+  `PhysicsLogic/StringTheory/SuperstringPerturbation.lean` with finite Lean
+  formulas and theorems derived from those formulas.
+- Consulted `references/stringbook/string notes.tex` lines 3759-4480 before the
+  rewrite.  The encoded facts now correspond to the explicit Section-07 formulas
+  for spin-structure counts, `d_o = 2h-2+n_NS+n_R/2`, PCO replacement
+  `X-dxi`, beta-gamma determinant denominators, plumbing maps, and
+  vertical-integration endpoint corrections.
+- The file deliberately does not claim the full supermanifold integration
+  theorem, SCFT OPE derivation of the PCO, or analytic removal of all spurious
+  singularities.  Those remain future theorem-bearing frontiers.
 
-## Assumption Candidates
-- Candidate new `AssumptionId`: `stringSuperPerturbativeGaugeFixingSupermoduli`.
-- Candidate new `AssumptionId`: `stringSuperPerturbativeSrsReparameterization`.
-- Candidate new `AssumptionId`: `stringSuperPerturbativeOddModuliCounting`.
-- Candidate new `AssumptionId`: `stringSuperPerturbativeBerezinianIntegration`.
-- Candidate new `AssumptionId`: `stringSuperPerturbativePlumbingFactorization`.
-- Candidate new `AssumptionId`: `stringSuperPerturbativePcoFormalism`.
-- Candidate new `AssumptionId`: `stringSuperPerturbativeSpuriousSingularityControl`.
-- Candidate new `AssumptionId`: `stringSuperPerturbativeVerticalIntegration`.
+## Retired Assumption Candidates
+- Retired `AssumptionId`: `stringSuperPerturbativeGaugeFixingSupermoduli`.
+- Retired `AssumptionId`: `stringSuperPerturbativeSrsReparameterization`.
+- Retired `AssumptionId`: `stringSuperPerturbativeOddModuliCounting`.
+- Retired `AssumptionId`: `stringSuperPerturbativeBerezinianIntegration`.
+- Retired `AssumptionId`: `stringSuperPerturbativePlumbingFactorization`.
+- Retired `AssumptionId`: `stringSuperPerturbativePcoFormalism`.
+- Retired `AssumptionId`: `stringSuperPerturbativeSpuriousSingularityControl`.
+- Retired `AssumptionId`: `stringSuperPerturbativeVerticalIntegration`.
 
 ## Subsections
 - [x] 7.1 Superconformal gauge with supermoduli (p.137)

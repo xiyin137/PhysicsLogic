@@ -1401,9 +1401,22 @@ check_no_matches "Closed SFT retired support ids are absent" \
   'stringSft(Closed|OffShell|Brst|Plumbing|Siegel|OnePi|Classical|StringBracket|LInfinity|Massless|Background)' \
   PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_has_matches "Superstring background packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
-check_has_matches "Superstring perturbative packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
 check_no_matches "Superstring background helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean
-check_no_matches "Superstring perturbative helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
+check_no_matches "Superstring perturbation has no retired source-claim packages" \
+  'StringSourceClaim|AssumptionId|stringSuperPerturbative|_via_source_claim|_via_assumption|Assumption-discharge|Package' \
+  PhysicsLogic/StringTheory/SuperstringPerturbation.lean
+check_has_matches "Superstring perturbation derives even-dimension plumbing" \
+  'theorem\s+separatingNsPlumbing_evenDimension\b' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
+check_has_matches "Superstring perturbation derives odd-dimension plumbing" \
+  'theorem\s+separatingNsPlumbing_oddDimension\b' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
+check_has_matches "Superstring perturbation derives PCO picture balance" \
+  'theorem\s+genusZeroNs_requiredPcos_pictureBalance\b' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
+check_has_matches "Superstring perturbation derives beta-gamma determinant integral" \
+  'theorem\s+betaGammaZeroModeDeltaIntegral_mul_det\b' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
+check_has_matches "Superstring perturbation derives vertical PCO cancellation" \
+  'theorem\s+verticalCompletedPcoContour_eq_horizontal\b' PhysicsLogic/StringTheory/SuperstringPerturbation.lean
+check_no_matches "Superstring perturbation retired support ids are absent" \
+  'stringSuperPerturbative' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_no_matches "Superstring field-theory has no retired source-claim packages" \
   'StringSourceClaim|AssumptionId|stringSuperSft|_via_source_claim|_via_assumption|Assumption-discharge|Package' \
   PhysicsLogic/StringTheory/SuperstringFieldTheory.lean
