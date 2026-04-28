@@ -94,10 +94,20 @@ theorem bianchiIdentity_of_affine (A : AffineEMPotential) :
 def minkowskiMetricSign (μ : Fin 4) : ℝ :=
   if μ = (⟨0, by decide⟩ : Fin 4) then -1 else 1
 
+/-- Diagonal Minkowski metric `η_{μν}` in the coordinate convention
+`η = diag(-1, 1, 1, 1)`. -/
+def minkowskiMetric (μ ν : Fin 4) : ℝ :=
+  if μ = ν then minkowskiMetricSign μ else 0
+
 /-- Raise both indices of an affine field strength using the diagonal
 Minkowski metric. -/
 def raisedFieldStrength (A : AffineEMPotential) (μ ν : Fin 4) : ℝ :=
   minkowskiMetricSign μ * minkowskiMetricSign ν * fieldStrength A μ ν
+
+/-- Raise only the second index of an affine field strength:
+`F_μ{}^ν = η^{νρ}F_{μρ}`. -/
+def raiseSecondFieldStrength (A : AffineEMPotential) (μ ν : Fin 4) : ℝ :=
+  minkowskiMetricSign ν * fieldStrength A μ ν
 
 /-- Lorentz contraction `F_{μν}F^{μν}` for affine field strengths. -/
 def fieldStrengthContraction (A : AffineEMPotential) : ℝ :=
@@ -108,12 +118,40 @@ def fieldStrengthContraction (A : AffineEMPotential) : ℝ :=
 noncomputable def maxwellLagrangianDensity (A : AffineEMPotential) : ℝ :=
   -(1 / 4 : ℝ) * fieldStrengthContraction A
 
+/-- Lower-index Maxwell stress-energy tensor
+`T_{μν} = F_{μα}F_ν{}^α - (1/4)η_{μν}F_{αβ}F^{αβ}` for affine fields. -/
+noncomputable def stressEnergyTensor (A : AffineEMPotential)
+    (μ ν : Fin 4) : ℝ :=
+  (∑ α : Fin 4, fieldStrength A μ α * raiseSecondFieldStrength A ν α) -
+    (1 / 4 : ℝ) * minkowskiMetric μ ν * fieldStrengthContraction A
+
+/-- Electromagnetic energy density `T_{00}` for affine fields. -/
+noncomputable def energyDensity (A : AffineEMPotential) : ℝ :=
+  stressEnergyTensor A (⟨0, by decide⟩ : Fin 4) (⟨0, by decide⟩ : Fin 4)
+
+theorem stressEnergyTensor_symm
+    (A : AffineEMPotential) (μ ν : Fin 4) :
+    stressEnergyTensor A μ ν = stressEnergyTensor A ν μ := by
+  fin_cases μ <;> fin_cases ν <;>
+    simp [stressEnergyTensor, raiseSecondFieldStrength,
+      fieldStrengthContraction, raisedFieldStrength, fieldStrength,
+      partialDerivative, minkowskiMetric, minkowskiMetricSign,
+      Fin.sum_univ_four] <;>
+    ring
+
 theorem raisedFieldStrength_gaugeTransform
     (A : AffineEMPotential) (lambda : QuadraticGaugeParameter)
     (μ ν : Fin 4) :
     raisedFieldStrength (gaugeTransform A lambda) μ ν =
       raisedFieldStrength A μ ν := by
   simp [raisedFieldStrength, fieldStrength_gaugeTransform]
+
+theorem raiseSecondFieldStrength_gaugeTransform
+    (A : AffineEMPotential) (lambda : QuadraticGaugeParameter)
+    (μ ν : Fin 4) :
+    raiseSecondFieldStrength (gaugeTransform A lambda) μ ν =
+      raiseSecondFieldStrength A μ ν := by
+  simp [raiseSecondFieldStrength, fieldStrength_gaugeTransform]
 
 theorem fieldStrengthContraction_gaugeTransform
     (A : AffineEMPotential) (lambda : QuadraticGaugeParameter) :
@@ -128,6 +166,19 @@ theorem maxwellLagrangianDensity_gaugeTransform
       maxwellLagrangianDensity A := by
   rw [maxwellLagrangianDensity, fieldStrengthContraction_gaugeTransform,
     maxwellLagrangianDensity]
+
+theorem stressEnergyTensor_gaugeTransform
+    (A : AffineEMPotential) (lambda : QuadraticGaugeParameter)
+    (μ ν : Fin 4) :
+    stressEnergyTensor (gaugeTransform A lambda) μ ν =
+      stressEnergyTensor A μ ν := by
+  simp [stressEnergyTensor, fieldStrength_gaugeTransform,
+    raiseSecondFieldStrength_gaugeTransform, fieldStrengthContraction_gaugeTransform]
+
+theorem energyDensity_gaugeTransform
+    (A : AffineEMPotential) (lambda : QuadraticGaugeParameter) :
+    energyDensity (gaugeTransform A lambda) = energyDensity A := by
+  simp [energyDensity, stressEnergyTensor_gaugeTransform]
 
 /-- Gauge-invariant real-valued quantities on affine electromagnetic
 potentials.  Concrete observables below supply the value function and prove
@@ -165,6 +216,13 @@ noncomputable def maxwellLagrangianDensityQuantity :
     AffineGaugeInvariantQuantity where
   value := maxwellLagrangianDensity
   gaugeInvariant := maxwellLagrangianDensity_gaugeTransform
+
+/-- Electromagnetic energy density `T_{00}` as an affine gauge-invariant
+quantity. -/
+noncomputable def energyDensityQuantity :
+    AffineGaugeInvariantQuantity where
+  value := energyDensity
+  gaugeInvariant := energyDensity_gaugeTransform
 
 /-- A finite affine U(1) Maxwell model is specified by an affine gauge
 potential.  Its source-free equation, Bianchi identity, and gauge invariance

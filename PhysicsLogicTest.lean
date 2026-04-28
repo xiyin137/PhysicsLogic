@@ -1391,6 +1391,28 @@ example (E B : ℝ) (lambda : AffineEMPotential.QuadraticGaugeParameter) :
         (E ^ 2 - B ^ 2) / 2 :=
   constantElectricXMagneticZ_lagrangianQuantity_gaugeInvariant E B lambda
 
+example (E B : ℝ) :
+    AffineEMPotential.energyDensity
+      (constantElectricXMagneticZPotential E B) = (E ^ 2 + B ^ 2) / 2 :=
+  constantElectricXMagneticZ_energyDensity E B
+
+example (E B : ℝ) (lambda : AffineEMPotential.QuadraticGaugeParameter) :
+    AffineEMPotential.energyDensityQuantity.value
+      (AffineEMPotential.gaugeTransform
+        (constantElectricXMagneticZPotential E B) lambda) =
+        (E ^ 2 + B ^ 2) / 2 :=
+  constantElectricXMagneticZ_energyDensity_gaugeInvariant E B lambda
+
+example (A : AffineEMPotential) (μ ν : Fin 4) :
+    AffineEMPotential.stressEnergyTensor A μ ν =
+      AffineEMPotential.stressEnergyTensor A ν μ :=
+  AffineEMPotential.stressEnergyTensor_symm A μ ν
+
+example (E B : ℝ) :
+    0 ≤ AffineEMPotential.energyDensity
+      (constantElectricXMagneticZPotential E B) :=
+  constantElectricXMagneticZ_energyDensity_nonnegative E B
+
 example (E : ℝ) :
     AffineEMPotential.sourceFreeMaxwell (constantElectricXPotential E) :=
   AffineEMPotential.sourceFreeMaxwell_of_affine _

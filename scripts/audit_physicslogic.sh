@@ -811,6 +811,15 @@ check_has_matches "Maxwell U1 example computes electric field strength" \
 check_has_matches "ClassicalFieldTheory defines affine Maxwell Lagrangian density" \
   'def\s+maxwellLagrangianDensity\b' \
   PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean
+check_has_matches "ClassicalFieldTheory defines affine Maxwell stress-energy tensor" \
+  'def\s+stressEnergyTensor\b' \
+  PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean
+check_has_matches "ClassicalFieldTheory proves affine Maxwell stress-energy gauge invariance" \
+  'theorem\s+stressEnergyTensor_gaugeTransform\b' \
+  PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean
+check_has_matches "ClassicalFieldTheory derives affine Maxwell stress-energy symmetry" \
+  'theorem\s+stressEnergyTensor_symm\b' \
+  PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean
 check_has_matches "Maxwell U1 example computes field-strength contraction" \
   'theorem\s+constantElectricX_fieldStrengthContraction\b' \
   PhysicsLogic/Examples/MaxwellU1.lean
@@ -840,6 +849,15 @@ check_has_matches "Maxwell U1 example computes combined electromagnetic Lagrangi
   PhysicsLogic/Examples/MaxwellU1.lean
 check_has_matches "Maxwell U1 combined observable is gauge invariant" \
   'theorem\s+constantElectricXMagneticZ_lagrangianQuantity_gaugeInvariant\b' \
+  PhysicsLogic/Examples/MaxwellU1.lean
+check_has_matches "Maxwell U1 example computes electromagnetic energy density" \
+  'theorem\s+constantElectricXMagneticZ_energyDensity\b' \
+  PhysicsLogic/Examples/MaxwellU1.lean
+check_has_matches "Maxwell U1 energy density observable is gauge invariant" \
+  'theorem\s+constantElectricXMagneticZ_energyDensity_gaugeInvariant\b' \
+  PhysicsLogic/Examples/MaxwellU1.lean
+check_has_matches "Maxwell U1 example proves electromagnetic energy density nonnegative" \
+  'theorem\s+constantElectricXMagneticZ_energyDensity_nonnegative\b' \
   PhysicsLogic/Examples/MaxwellU1.lean
 check_has_matches "ClassicalFieldTheory defines affine gauge-invariant quantities" \
   'structure\s+AffineGaugeInvariantQuantity\b' \

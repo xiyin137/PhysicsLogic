@@ -229,6 +229,42 @@ theorem constantElectricXMagneticZ_lagrangianQuantity_gaugeInvariant
     AffineEMPotential.maxwellLagrangianDensityQuantity]
   exact constantElectricXMagneticZ_maxwellLagrangianDensity E B
 
+/-- The lower-index stress-energy component `T_{00}` of the combined constant
+field is the standard electromagnetic energy density `(E^2 + B^2)/2`. -/
+theorem constantElectricXMagneticZ_energyDensity (E B : ℝ) :
+    AffineEMPotential.energyDensity
+      (constantElectricXMagneticZPotential E B) = (E ^ 2 + B ^ 2) / 2 := by
+  simp [AffineEMPotential.energyDensity,
+    AffineEMPotential.stressEnergyTensor,
+    AffineEMPotential.raiseSecondFieldStrength,
+    AffineEMPotential.minkowskiMetric,
+    AffineEMPotential.minkowskiMetricSign,
+    AffineEMPotential.fieldStrengthContraction,
+    AffineEMPotential.raisedFieldStrength,
+    AffineEMPotential.fieldStrength, AffineEMPotential.partialDerivative,
+    constantElectricXMagneticZPotential, timeIndex, xIndex, yIndex,
+    Fin.sum_univ_four]
+  ring
+
+/-- Gauge-transforming the combined constant field leaves the energy-density
+observable at `(E^2+B^2)/2`. -/
+theorem constantElectricXMagneticZ_energyDensity_gaugeInvariant
+    (E B : ℝ) (lambda : AffineEMPotential.QuadraticGaugeParameter) :
+    AffineEMPotential.energyDensityQuantity.value
+      (AffineEMPotential.gaugeTransform
+        (constantElectricXMagneticZPotential E B) lambda) =
+        (E ^ 2 + B ^ 2) / 2 := by
+  rw [AffineEMPotential.AffineGaugeInvariantQuantity.value_gaugeTransform,
+    AffineEMPotential.energyDensityQuantity]
+  exact constantElectricXMagneticZ_energyDensity E B
+
+/-- The combined constant field has nonnegative electromagnetic energy density. -/
+theorem constantElectricXMagneticZ_energyDensity_nonnegative (E B : ℝ) :
+    0 ≤ AffineEMPotential.energyDensity
+      (constantElectricXMagneticZPotential E B) := by
+  rw [constantElectricXMagneticZ_energyDensity]
+  nlinarith [sq_nonneg E, sq_nonneg B]
+
 /-- The affine Maxwell theory object selected by the constant electric-field
 example. -/
 def constantElectricXTheory (E : ℝ) :
