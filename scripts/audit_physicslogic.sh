@@ -341,26 +341,32 @@ check_has_matches "SUSY harmonic oscillator derives zero-energy state from nonze
 check_has_matches "Witten benchmark imports concrete oscillator example" \
   'import\s+PhysicsLogic\.Examples\.SUSYHarmonicOscillator\b' \
   PhysicsLogic/Papers/WittenConstraints.lean
-check_has_matches "Witten benchmark exposes oscillator cutoff trace limit theorem" \
-  'theorem\s+susyHarmonicOscillator_cutoffTrace_tendsto_one\b' \
+check_no_matches "Witten benchmark has no paper-local oscillator theorem wrappers" \
+  'theorem\s+susyHarmonicOscillator_' \
   PhysicsLogic/Papers/WittenConstraints.lean
-check_has_matches "Witten benchmark exposes oscillator unique zero-energy theorem" \
-  'theorem\s+susyHarmonicOscillator_cutoff_uniqueZeroEnergy\b' \
+check_has_matches "Witten benchmark manifest lists oscillator cutoff trace theorem" \
+  'PhysicsLogic\.Examples\.SUSYHarmonicOscillator\.cutoffSupertrace_eq_one' \
   PhysicsLogic/Papers/WittenConstraints.lean
-check_has_matches "Witten benchmark exposes oscillator nonzero-index ground-state theorem" \
-  'theorem\s+susyHarmonicOscillator_cutoff_nonzeroIndex_hasZeroEnergyState\b' \
+check_has_matches "Witten benchmark manifest lists oscillator cutoff limit theorem" \
+  'PhysicsLogic\.Examples\.SUSYHarmonicOscillator\.cutoffSupertrace_tendsto_one' \
   PhysicsLogic/Papers/WittenConstraints.lean
-check_has_matches "Witten benchmark exposes oscillator nonzero-trace ground-state theorem" \
-  'theorem\s+susyHarmonicOscillator_cutoff_nonzeroTrace_hasZeroEnergyState\b' \
+check_has_matches "Witten benchmark manifest lists oscillator nonzero-trace ground-state theorem" \
+  'PhysicsLogic\.Examples\.SUSYHarmonicOscillator\.cutoffBlockSpectrum_nonzeroTrace_zeroEnergyState' \
   PhysicsLogic/Papers/WittenConstraints.lean
 check_has_matches "Witten benchmark imports concrete SU2 T3 sector example" \
   'import\s+PhysicsLogic\.Examples\.SU2T3VacuumSector\b' \
   PhysicsLogic/Papers/WittenConstraints.lean
-check_has_matches "Witten benchmark exposes SU2 T3 sector cardinality theorem" \
-  'theorem\s+su2T3_quantizedVacuumSector_card_eq_two\b' \
+check_no_matches "Witten benchmark has no paper-local SU2 theorem wrappers" \
+  'theorem\s+su2T3_quantizedVacuumSector_' \
   PhysicsLogic/Papers/WittenConstraints.lean
-check_has_matches "Witten benchmark exposes SU2 T3 classical projection theorem" \
-  'theorem\s+su2T3_quantizedVacuumSector_classical_projection_constant\b' \
+check_has_matches "Witten benchmark manifest lists SU2 T3 sector cardinality theorem" \
+  'PhysicsLogic\.Examples\.SU2T3VacuumSector\.su2QuantizedVacuumSectorT3_card_eq_two' \
+  PhysicsLogic/Papers/WittenConstraints.lean
+check_has_matches "Witten benchmark manifest lists SU2 T3 classical projection theorem" \
+  'PhysicsLogic\.Examples\.SU2T3VacuumSector\.su2QuantizedVacuumSectorT3_classical_projection_constant' \
+  PhysicsLogic/Papers/WittenConstraints.lean
+check_no_matches "Witten benchmark has no paper-local regulated/source-theory schemas" \
+  'structure\s+(WittenRegulatedSystemInput|SYMSourceTheoryInput)\b|def\s+(susyQM|indexData|indexFramework|obstructionData)\b' \
   PhysicsLogic/Papers/WittenConstraints.lean
 check_no_matches "Witten benchmark has no singleton string selected supercharge" \
   'selectedPreservedSupercharge|witten1982\.selected_supercharge|\{ label : String // label = "witten1982\.selected_supercharge" \}' \
@@ -377,9 +383,6 @@ check_has_matches "Witten framework derives regulator SUSY preservation from bri
 check_has_matches "Witten framework derives analytic control from trace and beta data" \
   'theorem\s+WittenIndexFramework\.regulatedAnalyticControl\b' \
   PhysicsLogic/QFT/Supersymmetry/WittenIndex.lean
-check_has_matches "Witten benchmark derives regulated analytic control for paper input" \
-  'theorem\s+regulatedIndexAnalyticControl\b' \
-  PhysicsLogic/Papers/WittenConstraints.lean
 check_no_matches "Witten obstruction data has no support-token assumption fields" \
   'MathSupportAssumption\s+AssumptionId\.(wittenT3RegulatorPreservesSUSY|wittenT3SpectrumDiscrete|wittenContinuumLimitFromIntegerBetaIndependent)|regulatorPreservesSUSY\s*:\s*MathSupportAssumption|spectrumDiscrete\s*:\s*MathSupportAssumption|continuumLimit\s*:\s*MathSupportAssumption' \
   PhysicsLogic/QFT/Supersymmetry/WittenIndex.lean PhysicsLogic/Papers/WittenConstraints.lean

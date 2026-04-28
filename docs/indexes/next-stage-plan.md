@@ -173,10 +173,9 @@ Acceptance:
 - Downstream fermionic or mixed path-integral consumers can demand
   `FermionicActionBoundaryAudit` when a complex action is projected from a
   Grassmann-even action.
-- WittenConstraints can be specialized through
-  `WittenRegulatedSystemInput.ofFinitePairedSpectrum`, so finite paired-spectrum
-  trace formulas are derived from real Boltzmann traces rather than opaque or
-  integer-weight placeholders.
+- WittenConstraints no longer owns a paper-local regulated-system schema. It
+  imports and advertises theorem-bearing finite paired-spectrum and SU(2) `T^3`
+  carriers, while the full SU(N) and continuum bridges remain explicit gaps.
 - Local audit passes.
 
 ## Stage 2: Schwarzschild From Coordinates
@@ -307,12 +306,13 @@ Deliverables:
 
 - Deepen WittenConstraints and Weinberg-Witten benchmark stacks beyond singleton
   shape where the paper content supports it.
-- After the Stage 4 SUSY oscillator lands, promote WittenConstraints from
-  `argumentMap` toward `interfaceThreaded` by specializing its regulated input
-  to the derived paired-spectrum data and replacing the generic
-  `nonzero_index_input` support with the computed-index theorem.
+- After the full Stage 4 SUSY oscillator and SU(N) `T^3` count land, promote
+  WittenConstraints beyond its current partially-proved theorem-index role by
+  replacing the generic `nonzero_index_input` support with computed-index and
+  continuum/vacuum bridge theorems.
 - Keep paper maturity manifests honest: theorem-carrier files carry theorem
-  obligations; argument-map files disclose support/source debt.
+  obligations; partially proved benchmark files advertise imported theorem
+  carriers and disclose support/source debt.
 - Extend Standard Model technical content: representations, covariant
   derivatives, Yukawa/Higgs data, anomaly derivations, and BRST/BV
   renormalization hooks.

@@ -17,9 +17,8 @@ needs polymorphism.
 ## Review Trigger
 
 A file with more than four explicit universe variables needs a justification in
-a docstring or a simplification plan. The current scan target is:
-
-- `PhysicsLogic/Papers/WittenConstraints.lean` -- 5 explicit universes.
+a docstring or a simplification plan. There is no current tracked paper-file
+exception after the Witten benchmark rewrite.
 
 When touching these files, prefer collapsing independent universe parameters
 into shared universes or moving witness-heavy support data behind domain records.
@@ -39,14 +38,11 @@ legacy high-universe surface.
   gauge twists. `Compactification.lean` now uses three universes instead of
   seven and points at the one-universe boundary-condition record. These were
   mechanical universe splits, not physics distinctions.
-- `PhysicsLogic/Papers/WittenConstraints.lean` still carries a high-universe
-  benchmark input surface, but it is now within the argument-map budget. The
-  source theory and regulated-system records retain typed fields for gauge
-  data, spectra, trace expressions, and bridge carriers while sharing universe
-  levels that had no physics meaning. Its `PaperFileManifest` now declares
-  `declaredUniverseCount := 5` after collapsing the global-form, center,
-  action-value, and vacuum carriers onto existing source-theory universes, and
-  it proves the argument-map budget obligation.
+- `PhysicsLogic/Papers/WittenConstraints.lean` no longer carries the
+  high-universe benchmark input surface. The paper-local source-theory and
+  regulated-system records were deleted; its `PaperFileManifest` now declares
+  `declaredUniverseCount := 0` and treats the file as a theorem-index benchmark
+  over imported SUSY oscillator and SU(2) `T^3` theorem carriers.
 - The former reusable outliers now declare four explicit universes or fewer:
   `ClassicalFieldTheory/YangMills.lean`,
   `ClassicalFieldTheory/GaugeTheory/Bundles.lean`,

@@ -406,10 +406,12 @@ line-to-theorem ratio.  That is expected.  The real risks are:
 - metadata layers that add no reader value;
 - support boundaries that hide gaps instead of naming them.
 
-`WittenConstraints.lean` is the lead failure.  It imports useful typed
-substrate, but as a paper benchmark it still lacks enough theorem-bearing
-Witten 1982 content.  It must become a theorem provider, not just an argument
-map.
+`WittenConstraints.lean` was the lead failure.  It has now been cut down to a
+thin paper benchmark that imports theorem-bearing SUSY oscillator and SU(2)
+`T^3` vacuum-sector carriers, records provenance, and names the remaining
+regulator/SU(N)/continuum gaps.  It still fails reader reconstruction for the
+full Witten 1982 route, but it no longer owns a paper-local regulated-system or
+source-theory schema.
 
 ## S Plan: Library Soundness
 
@@ -445,8 +447,7 @@ Priority reviews:
 - high-stakes definitions used by paper benchmarks: `WightmanQFT`,
   `OSAxioms`, `HaagKastlerQFT`, `BlackHole`, `CurvatureTheory`,
   `WittenIndexData`, `WittenIndexFramework`, `IndexObstructionData`,
-  `SUSYBoundaryConditionData`, `CompactifiedSYMRegulator`, and
-  `SYMSourceTheoryInput`.
+  `SUSYBoundaryConditionData`, and `CompactifiedSYMRegulator`.
 
 ### S2. Targeted Vacuity Fixes
 
@@ -498,12 +499,14 @@ The initial priority list is:
 - `Bell.lean`: model benchmark, already passes for finite CHSH.
 - `WeinbergWitten.lean`: mostly passes for stress/current rotation algebra;
   analytic bridge fields remain typed gaps.
-- `WittenConstraints.lean`: fails as a paper benchmark until Witten-index
-  content is theorem-bearing.  It now has the concrete SUSY harmonic-oscillator
-  cutoff theorem family and the SU(2) quantized-sector carrier theorem family,
-  but the SU(N) `T^3` computation is still open.  The oscillator cutoff block
-  traces also instantiate `Philosophy.IsLimitOf` to the integer index `1`,
-  making the cutoff-to-index bridge a typed limit relation rather than prose.
+- `WittenConstraints.lean`: fails as a full paper reconstruction, but no longer
+  as a schema wall.  It imports and advertises the concrete SUSY
+  harmonic-oscillator cutoff theorem family and the SU(2) quantized-sector
+  carrier theorem family without paper-local wrapper theorems.  The SU(N)
+  `T^3` computation and continuum/vacuum bridge remain explicit gaps.  The
+  oscillator cutoff block traces instantiate `Philosophy.IsLimitOf` to the
+  integer index `1`, making the cutoff-to-index bridge a typed limit relation
+  rather than prose.
 - `AMPS.lean`, `Coleman2D.lean`, `cTheorem.lean`, `VafaWitten.lean`,
   `Kolmogorov.lean`: review and fill gaps with theorem content.
 
@@ -528,6 +531,9 @@ the paper's central claims as Lean theorems or typed gaps.
 New theorem names in WC must not be wrappers over `FinitePairedSpectrum` or
 `IndexObstructionData`; they must consume theorem-bearing library substrate or
 expose the missing substrate as an explicit support boundary.
+The current WC file follows this by listing imported theorem carriers in its
+manifest and ledgers instead of re-exporting them under paper-local theorem
+names.
 
 ### P3. Weinberg-Witten Completion
 

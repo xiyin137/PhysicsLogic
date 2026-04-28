@@ -16,6 +16,7 @@ import PhysicsLogic.QFT.EFT
 import PhysicsLogic.QFT.FrameworkTaxonomy
 import PhysicsLogic.QFT.Frameworks
 import PhysicsLogic.QFT.GaugeTheory.QCD
+import PhysicsLogic.QFT.GaugeTheory.VectorLike
 import PhysicsLogic.QFT.PathIntegral.Symmetries
 import PhysicsLogic.QFT.Renormalization
 import PhysicsLogic.QFT.CFT.TwoDimensional.CurrentAlgebras
@@ -1222,11 +1223,11 @@ example {d : Nat} (net : AlgebraNet d)
 
 example :
     PhysicsLogic.Papers.WittenConstraints.manifest.maturity =
-      PaperMaturity.argumentMap :=
+      PaperMaturity.partiallyProved :=
   rfl
 
 example :
-    PhysicsLogic.Papers.WittenConstraints.manifest.declaredUniverseCount = 5 :=
+    PhysicsLogic.Papers.WittenConstraints.manifest.declaredUniverseCount = 0 :=
   rfl
 
 example :
@@ -1235,99 +1236,94 @@ example :
 
 example :
     PhysicsLogic.Papers.WittenConstraints.manifest.HasTheorem
-      `PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoffTrace_tendsto_one := by
+      `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffSupertrace_eq_one := by
   simp [PaperFileManifest.HasTheorem,
     PhysicsLogic.Papers.WittenConstraints.manifest]
 
 example :
     PhysicsLogic.Papers.WittenConstraints.manifest.HasTheorem
-      `PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoff_uniqueZeroEnergy := by
+      `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffSupertrace_tendsto_one := by
   simp [PaperFileManifest.HasTheorem,
     PhysicsLogic.Papers.WittenConstraints.manifest]
 
 example :
     PhysicsLogic.Papers.WittenConstraints.manifest.HasTheorem
-      `PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoff_nonzeroIndex_hasZeroEnergyState := by
+      `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffBlockSpectrum_nonzeroTrace_zeroEnergyState := by
   simp [PaperFileManifest.HasTheorem,
     PhysicsLogic.Papers.WittenConstraints.manifest]
 
 example :
     PhysicsLogic.Papers.WittenConstraints.manifest.HasTheorem
-      `PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoff_nonzeroTrace_hasZeroEnergyState := by
+      `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_card_eq_two := by
   simp [PaperFileManifest.HasTheorem,
     PhysicsLogic.Papers.WittenConstraints.manifest]
 
 example :
     PhysicsLogic.Papers.WittenConstraints.manifest.HasTheorem
-      `PhysicsLogic.Papers.WittenConstraints.su2T3_quantizedVacuumSector_card_eq_two := by
+      `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_classical_projection_constant := by
   simp [PaperFileManifest.HasTheorem,
     PhysicsLogic.Papers.WittenConstraints.manifest]
 
 example :
     PhysicsLogic.Papers.WittenConstraints.manifest.HasTheorem
-      `PhysicsLogic.Papers.WittenConstraints.su2T3_quantizedVacuumSector_classical_projection_constant := by
+      `PhysicsLogic.Papers.WittenConstraints.t3PreservedSupercharges_complete := by
   simp [PaperFileManifest.HasTheorem,
     PhysicsLogic.Papers.WittenConstraints.manifest]
 
 example :
     Filter.Tendsto (fun cutoff : ℕ => cutoffSupertrace oscillatorBetaOne cutoff)
       Filter.atTop (nhds (1 : ℝ)) :=
-  PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoffTrace_tendsto_one
-    oscillatorBetaOne
+  cutoffSupertrace_tendsto_one oscillatorBetaOne
 
 example (cutoff : ℕ) :
     ∃! state : CutoffOscillatorState cutoff, cutoffStateEnergy state = 0 :=
-  PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoff_uniqueZeroEnergy
-    cutoff
+  cutoffZeroEnergy_unique cutoff
 
 example (cutoff : ℕ) :
     ∃ state : CutoffOscillatorState cutoff,
       cutoffStateEnergy state = 0 ∧
         (CutoffBosonicSector state ∨ CutoffFermionicSector state) :=
-  PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoff_nonzeroIndex_hasZeroEnergyState
-    cutoff
+  cutoffBlockSpectrum_nonzeroIndex_zeroEnergyState cutoff
 
 example (cutoff : ℕ) :
     ∃ state : CutoffOscillatorState cutoff,
       cutoffStateEnergy state = 0 ∧
         (CutoffBosonicSector state ∨ CutoffFermionicSector state) :=
-  PhysicsLogic.Papers.WittenConstraints.susyHarmonicOscillator_cutoff_nonzeroTrace_hasZeroEnergyState
-    ⟨1, by norm_num⟩ cutoff
+  cutoffBlockSpectrum_nonzeroTrace_zeroEnergyState ⟨1, by norm_num⟩ cutoff
 
 example :
     PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.CardinalityEquals
       su2QuantizedVacuumSectorT3 2 :=
-  PhysicsLogic.Papers.WittenConstraints.su2T3_quantizedVacuumSector_card_eq_two
+  su2QuantizedVacuumSectorT3_card_eq_two
 
 example (sector : su2QuantizedVacuumSectorT3.Sector) :
     su2QuantizedVacuumSectorT3.classicalFlatConnection sector =
       trivialSU2FlatConnectionT3 :=
-  PhysicsLogic.Papers.WittenConstraints.su2T3_quantizedVacuumSector_classical_projection_constant
-    sector
+  su2QuantizedVacuumSectorT3_classical_projection_constant sector
 
 example :
-    PhysicsLogic.Papers.WittenConstraints.finitePairedSpectrumFaithfulnessLedger.HasGapCapture
-      (PaperGapCapture.sourceClaim
-        PhysicsLogic.Papers.WittenConstraints.betaIndependenceSupport.id) := by
+    PhysicsLogic.Papers.WittenConstraints.finiteOscillatorFaithfulnessLedger.HasGapCapture
+      (PaperGapCapture.theoremBoundary
+        `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffBlockTraceLimitToIndexOne) := by
   simp [FaithfulnessLedger.HasGapCapture,
-    PhysicsLogic.Papers.WittenConstraints.finitePairedSpectrumFaithfulnessLedger]
+    PhysicsLogic.Papers.WittenConstraints.finiteOscillatorFaithfulnessLedger]
 
 example :
-    PhysicsLogic.Papers.WittenConstraints.finitePairedSpectrumFaithfulnessLedger.HasSibling
-      `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.toWittenIndexData_betaIndependent := by
+    PhysicsLogic.Papers.WittenConstraints.finiteOscillatorFaithfulnessLedger.HasSibling
+      `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffBlockPairedSpectrum_trace_eq_one := by
   simp [FaithfulnessLedger.HasSibling,
-    PhysicsLogic.Papers.WittenConstraints.finitePairedSpectrumFaithfulnessLedger]
+    PhysicsLogic.Papers.WittenConstraints.finiteOscillatorFaithfulnessLedger]
+
+example :
+    PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger.HasGapCapture
+      (PaperGapCapture.assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN) := by
+  simp [FaithfulnessLedger.HasGapCapture,
+    PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger]
 
 example :
     PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger.HasMisconception
       `PhysicsLogic.PaperLogic.Catalog.Misconceptions.witten_index_zero_implies_breaking := by
   simp [FaithfulnessLedger.HasMisconception,
-    PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
-
-example :
-    PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger.HasGapCapture
-      (PaperGapCapture.assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN) := by
-  simp [FaithfulnessLedger.HasGapCapture,
     PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
 
 example :
@@ -1352,6 +1348,12 @@ example :
 example :
     PhysicsLogic.Papers.WittenConstraints.readerReconstruction.IsFailing :=
   rfl
+
+example :
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction.RequiresLedger
+      `PhysicsLogic.Papers.WittenConstraints.finiteOscillatorFaithfulnessLedger := by
+  simp [ReaderReconstructionTest.RequiresLedger,
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
 
 example :
     PhysicsLogic.Papers.WittenConstraints.readerReconstruction.RequiresLedger
@@ -1596,24 +1598,10 @@ example (ψ χ : ℂ) :
       ψ * χ :=
   rfl
 
-noncomputable example
-    (pairing : PositiveEnergyPairingData twoModeFockGrading) :
-    WittenIndexDefined
-      (PhysicsLogic.Papers.WittenConstraints.indexData
-        (PhysicsLogic.Papers.WittenConstraints.WittenRegulatedSystemInput.ofFinitePairedSpectrum
-          twoModeFockGrading
-          pairedSpectrumSUSYAlgebra
-          pairedSpectrumVacuumCriterion
-          pairing
-          pairedSpectrumFinitePairedSpectrum
-          ⟨validationBetaOne, validationBetaOne.positive⟩
-          PUnit.unit
-          (mkSupportId "test.witten_constraints.trace_class")
-          (mkSupportId "test.witten_constraints.discrete_spectrum"))) := by
-  intro beta _h_beta
-  rfl
+example : WittenIndexDefined pairedSpectrumWittenIndexData :=
+  pairedSpectrumWittenIndexData.traceFormula
 
-example : PhysicsLogic.Papers.WittenConstraints.notesAudit.length = 11 :=
+example : PhysicsLogic.Papers.WittenConstraints.notesAudit.length = 5 :=
   rfl
 
 example (entry : ClosedNotesAuditRecord)
