@@ -546,6 +546,17 @@ check_has_matches "QuantumInformation Pauli-X kernel channel swaps projector zer
 check_has_matches "QuantumInformation Pauli-X kernel channel is involutive" \
   'theorem\s+qubitKernelPauliXConjugation_involutive\b' \
   PhysicsLogic/QuantumInformation/Channels.lean
+check_has_matches "QuantumInformation has finite dephasing kernel channel" \
+  'def\s+qubitKernelDephase\b' PhysicsLogic/QuantumInformation/Channels.lean
+check_has_matches "QuantumInformation dephases coherent kernel to mixed kernel" \
+  'theorem\s+qubitKernelDephase_balancedCoherent_eq_maximallyMixed\b' \
+  PhysicsLogic/QuantumInformation/Channels.lean
+check_has_matches "QuantumInformation finite dephasing preserves trace" \
+  'theorem\s+qubitKernelDephase_trace_preserving\b' \
+  PhysicsLogic/QuantumInformation/Channels.lean
+check_has_matches "QuantumInformation finite dephasing is idempotent" \
+  'theorem\s+qubitKernelDephase_idempotent\b' \
+  PhysicsLogic/QuantumInformation/Channels.lean
 check_has_matches "QuantumInformation derives qubit no-cloning cross terms" \
   'theorem\s+qubitTensor_standardBasis_superposition_cross_terms\b' \
   PhysicsLogic/QuantumInformation/InformationTheorems.lean

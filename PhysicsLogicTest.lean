@@ -352,6 +352,19 @@ example (ρ : QubitMatrixKernel) :
     qubitKernelPauliXConjugation (qubitKernelPauliXConjugation ρ) = ρ :=
   qubitKernelPauliXConjugation_involutive ρ
 
+example :
+    qubitKernelDephase balancedCoherentQubitKernel =
+      maximallyMixedQubitKernel :=
+  qubitKernelDephase_balancedCoherent_eq_maximallyMixed
+
+example (ρ : QubitMatrixKernel) :
+    qubitMatrixTrace (qubitKernelDephase ρ) = qubitMatrixTrace ρ :=
+  qubitKernelDephase_trace_preserving ρ
+
+example (ρ : QubitMatrixKernel) :
+    qubitKernelDephase (qubitKernelDephase ρ) = qubitKernelDephase ρ :=
+  qubitKernelDephase_idempotent ρ
+
 def mathSupportToken : MathSupportAssumption "test.math_support" ((1 : Nat) = 1) :=
   ⟨rfl⟩
 

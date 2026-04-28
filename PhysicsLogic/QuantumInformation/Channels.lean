@@ -183,4 +183,42 @@ theorem qubitKernelPauliXConjugation_involutive (ρ : QubitMatrixKernel) :
   fin_cases a <;> fin_cases a' <;>
     simp [qubitKernelPauliXConjugation, qubitPauliXIndexFlip]
 
+/-- Computational-basis dephasing on finite qubit matrix kernels.  This keeps
+the diagonal density entries and erases the off-diagonal coherences. -/
+noncomputable def qubitKernelDephase (ρ : QubitMatrixKernel) : QubitMatrixKernel :=
+  fun a a' => if a = a' then ρ a a' else 0
+
+/-- The coherent `|+⟩⟨+|` qubit density kernel in the computational basis. -/
+noncomputable def balancedCoherentQubitKernel : QubitMatrixKernel :=
+  fun _ _ => (1 / 2 : ℂ)
+
+/-- Computational-basis projectors are fixed by computational-basis dephasing. -/
+theorem qubitKernelDephase_computationalProjector (i : Fin 2) :
+    qubitKernelDephase (computationalProjectorKernel i) =
+      computationalProjectorKernel i := by
+  ext a a'
+  fin_cases i <;> fin_cases a <;> fin_cases a' <;>
+    simp [qubitKernelDephase, computationalProjectorKernel]
+
+/-- Dephasing the coherent `|+⟩⟨+|` kernel gives the maximally mixed qubit
+kernel `I / 2`. -/
+theorem qubitKernelDephase_balancedCoherent_eq_maximallyMixed :
+    qubitKernelDephase balancedCoherentQubitKernel = maximallyMixedQubitKernel := by
+  ext a a'
+  fin_cases a <;> fin_cases a' <;>
+    simp [qubitKernelDephase, balancedCoherentQubitKernel, maximallyMixedQubitKernel]
+
+/-- Finite computational-basis dephasing preserves the qubit matrix trace. -/
+theorem qubitKernelDephase_trace_preserving (ρ : QubitMatrixKernel) :
+    qubitMatrixTrace (qubitKernelDephase ρ) = qubitMatrixTrace ρ := by
+  unfold qubitMatrixTrace
+  simp [qubitKernelDephase]
+
+/-- Computational-basis dephasing is an idempotent finite channel. -/
+theorem qubitKernelDephase_idempotent (ρ : QubitMatrixKernel) :
+    qubitKernelDephase (qubitKernelDephase ρ) = qubitKernelDephase ρ := by
+  ext a a'
+  fin_cases a <;> fin_cases a' <;>
+    simp [qubitKernelDephase]
+
 end PhysicsLogic.QuantumInformation

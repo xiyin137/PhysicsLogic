@@ -177,6 +177,10 @@ These recent improvements should not be undone:
 - `QuantumInformation.Channels` also has a finite density-kernel Pauli-X
   conjugation map, proves it swaps the computational projectors
   `|0⟩⟨0|` and `|1⟩⟨1|`, and proves the kernel map is involutive.
+- `QuantumInformation.Channels` has an explicit computational-basis dephasing
+  map on finite qubit matrix kernels; it proves projector fixed points,
+  dephasing of the coherent `|+⟩⟨+|` kernel to `I/2`, trace preservation, and
+  channel idempotence.
 - `QuantumInformation.PartialTrace` and `Entropy` now include a finite
   two-qubit density-matrix substrate, compute both partial traces of the Bell
   `Φ+` density matrix to `I/2`, prove the reduced traces are one, and derive
