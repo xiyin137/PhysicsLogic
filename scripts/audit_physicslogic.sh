@@ -730,8 +730,8 @@ check_no_matches "GR Schwarzschild chart has no global well-formedness support t
 check_no_matches "GR Schwarzschild and Kerr no longer need raw PhysicsAssumption" \
   'PhysicsAssumption' \
   PhysicsLogic/GeneralRelativity/Schwarzschild.lean PhysicsLogic/GeneralRelativity/Kerr.lean
-check_no_matches "GR Kerr has no uninstantiated energy-extraction/singularity theorem records" \
-  'structure\s+(KerrEnergyExtraction|KerrSingularity)\b' \
+check_no_matches "GR Kerr has no uninstantiated theory/parameter theorem records" \
+  'structure\s+(KerrEnergyExtraction|KerrSingularity|KerrTheory|KerrBlackHoleParams)\b|def\s+(Ergosphere|IsExtremalKerr)\b' \
   PhysicsLogic/GeneralRelativity/Kerr.lean
 check_has_matches "GR Kerr derives extremal horizon coincidence" \
   'theorem\s+kerrHorizons_coincide_of_zero_discriminant\b' \
@@ -745,8 +745,8 @@ check_has_matches "GR derives RN metric tensor symmetry from diagonal tensor" \
 check_no_matches "GR RN chart has no global well-formedness support token" \
   'ReissnerNordstromMetricWellFormed|PhysicsAssumption|AssumptionId\.reissnerNordstromMetricWellFormed|_via_assumption' \
   PhysicsLogic/GeneralRelativity/ReissnerNordstrom.lean
-check_no_matches "GR RN has no uninstantiated singularity theorem record" \
-  'structure\s+RNSingularityTheory\b' \
+check_no_matches "GR RN has no uninstantiated theory/parameter theorem records" \
+  'structure\s+(RNSingularityTheory|RNTheory|RNBlackHoleParams)\b|def\s+IsExtremalRN\b' \
   PhysicsLogic/GeneralRelativity/ReissnerNordstrom.lean
 check_has_matches "GR RN derives extremal horizon coincidence" \
   'theorem\s+rnHorizons_coincide_of_zero_discriminant\b' \

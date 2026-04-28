@@ -1,7 +1,8 @@
-import PhysicsLogic.GeneralRelativity.Kerr
+import PhysicsLogic.GeneralRelativity.EinsteinEquations
 import PhysicsLogic.SpaceTime.Hypersurfaces
 import PhysicsLogic.SpaceTime.Conformal
 import PhysicsLogic.SpaceTime.Geodesics
+import PhysicsLogic.SpaceTime.Symmetries
 import PhysicsLogic.ClassicalFieldTheory.Fields
 
 namespace PhysicsLogic.GeneralRelativity

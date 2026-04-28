@@ -243,10 +243,10 @@ These recent improvements should not be undone:
   global censorship or compactification claims must return only with concrete
   spacetime instances.
 - `GeneralRelativity.Kerr` and `GeneralRelativity.ReissnerNordstrom` no longer
-  store energy-extraction or singularity analyses as theorem-record fields.
-  Their horizon radii are factored through explicit discriminants, with Lean
-  theorems deriving inner/outer horizon coincidence in the extremal
-  zero-discriminant case.
+  store energy-extraction, singularity, global theory, black-hole parameter, or
+  extremality wrappers as theorem-record fields.  Their horizon radii are
+  factored through explicit discriminants, with Lean theorems deriving
+  inner/outer horizon coincidence in the extremal zero-discriminant case.
 - `GeneralRelativity.GravitationalWaves` no longer stores wave speed, source,
   and detector behavior as uninstantiated `GWTheory`/`GWSources`/`GWDetection`
   records.  It keeps binary data and derives positive chirp mass plus explicit
