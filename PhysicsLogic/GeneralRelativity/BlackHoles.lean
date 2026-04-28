@@ -101,43 +101,75 @@ def FirstLawIdentity {consts : GRConstants} {bh : BlackHole consts}
       δ.angularVelocity.value * δ.angularMomentumVariation.value +
       δ.electricPotential.value * δ.chargeVariation.value
 
-/-- Structure for black hole thermodynamics -/
-structure BlackHoleThermodynamics (consts : GRConstants) (bh : BlackHole consts) where
-  /-- Surface gravity κ at horizon -/
-  surfaceGravity : (ξ : SpaceTimePoint → Fin 4 → ScalingDimension) →
-    TimelikeKilling bh.connection ξ → SurfaceGravityScale
-  /-- Bekenstein-Hawking entropy: S_BH = (k_B c³/4ℏG) A -/
-  bekensteinHawkingEntropy : EntropyMeasure
-  /-- Hawking temperature: T_H = ℏκ/(2πk_B c) -/
-  hawkingTemperature : SurfaceGravityScale → TemperatureScale  -- function of κ
-  /-- Horizon area as a function of time -/
-  horizonArea : TimeScale → AreaScale
-  /-- Positive surface gravity implies positive Hawking temperature. -/
-  surface_gravity_temperature_sign : ∀ (ξ : SpaceTimePoint → Fin 4 → ScalingDimension)
-      (h : TimelikeKilling bh.connection ξ),
-    surfaceGravity ξ h > 0 → hawkingTemperature (surfaceGravity ξ h) > 0
-  /-- Full variational first law `δM = κδA/(8πG) + ΩδJ + ΦδQ`. -/
-  first_law_full : FirstLawIdentity surfaceGravity
-  /-- Hawking area theorem: horizon area never decreases (classical, assuming NEC) -/
-  hawking_area_theorem : ∀ (T : TensorField 4 4),
-    NullEnergyCondition bh.metric T →
-    ∀ (t₁ t₂ : TimeScale), t₁ ≤ t₂ → horizonArea t₁ ≤ horizonArea t₂
+/-- Numeric right-hand side of the black-hole first law for a displayed
+variation: `κ δA/(8πG) + Ω δJ + Φ δQ`. -/
+noncomputable def firstLawVariationRHS
+    (consts : GRConstants)
+    (surfaceGravity : SurfaceGravityScale)
+    (δ : BlackHoleVariation) : ℝ :=
+  surfaceGravity.value * δ.areaVariation.value /
+      (8 * Real.pi * consts.G.value) +
+    δ.angularVelocity.value * δ.angularMomentumVariation.value +
+    δ.electricPotential.value * δ.chargeVariation.value
 
-/-- Structure for singularity theorems -/
-structure SingularityTheorems where
-  /-- Penrose singularity theorem: trapped surface + NEC → geodesic incompleteness.
-      Some causal geodesic cannot be extended to arbitrary parameter values. -/
-  penrose_theorem : ∀ (metric : SpacetimeMetric) (ct : ConnectionTheory metric)
-    (T : TensorField 4 4),
-    NullEnergyCondition metric T →
-    (∃ S, TrappedSurface metric S) →
-    ∃ (γ : Curve), Geodesic ct γ ∧ ∃ t_max, ∀ t > t_max, γ t = γ t_max
-  /-- Hawking-Penrose singularity theorem: SEC + global hyperbolicity → some
-      causal geodesic is incomplete (cannot be extended indefinitely). -/
-  hawking_penrose_theorem : ∀ (metric : SpacetimeMetric) (ct : ConnectionTheory metric)
-    (T : TensorField 4 4),
-    StrongEnergyCondition metric T →
-    GloballyHyperbolic metric →
-    ∃ (γ : Curve), Geodesic ct γ ∧ ∃ t_max, ∀ t > t_max, γ t = γ t_max
+/-- Numeric first-law residual, with zero meaning that the displayed
+variation obeys the first-law balance for the supplied surface gravity. -/
+noncomputable def firstLawVariationResidual
+    (consts : GRConstants)
+    (surfaceGravity : SurfaceGravityScale)
+    (δ : BlackHoleVariation) : ℝ :=
+  δ.massVariation.value - firstLawVariationRHS consts surfaceGravity δ
+
+/-- Mass variation obtained by solving the first-law balance for `δM`. -/
+noncomputable def firstLawSolvedMassVariation
+    (consts : GRConstants)
+    (surfaceGravity : SurfaceGravityScale)
+    (areaVariation : AreaScale)
+    (angularMomentumVariation : ActionScale)
+    (chargeVariation : ChargeScale)
+    (angularVelocity : FrequencyScale)
+    (electricPotential : PotentialScale) : InvariantMass where
+  value :=
+    surfaceGravity.value * areaVariation.value /
+        (8 * Real.pi * consts.G.value) +
+      angularVelocity.value * angularMomentumVariation.value +
+      electricPotential.value * chargeVariation.value
+
+/-- Variation data whose mass variation is determined by the black-hole
+first-law right-hand side. -/
+noncomputable def firstLawSolvedVariation
+    (consts : GRConstants)
+    (surfaceGravity : SurfaceGravityScale)
+    (areaVariation : AreaScale)
+    (angularMomentumVariation : ActionScale)
+    (chargeVariation : ChargeScale)
+    (angularVelocity : FrequencyScale)
+    (electricPotential : PotentialScale) : BlackHoleVariation where
+  massVariation := firstLawSolvedMassVariation consts surfaceGravity
+    areaVariation angularMomentumVariation chargeVariation angularVelocity
+    electricPotential
+  areaVariation := areaVariation
+  angularMomentumVariation := angularMomentumVariation
+  chargeVariation := chargeVariation
+  angularVelocity := angularVelocity
+  electricPotential := electricPotential
+
+/-- Solving the first-law balance for `δM` gives a variation with zero
+first-law residual. -/
+theorem firstLawSolvedVariation_residual_zero
+    (consts : GRConstants)
+    (surfaceGravity : SurfaceGravityScale)
+    (areaVariation : AreaScale)
+    (angularMomentumVariation : ActionScale)
+    (chargeVariation : ChargeScale)
+    (angularVelocity : FrequencyScale)
+    (electricPotential : PotentialScale) :
+    firstLawVariationResidual consts surfaceGravity
+      (firstLawSolvedVariation consts surfaceGravity areaVariation
+        angularMomentumVariation chargeVariation angularVelocity
+        electricPotential) = 0 := by
+  unfold firstLawVariationResidual firstLawVariationRHS
+  unfold firstLawSolvedVariation firstLawSolvedMassVariation
+  ring
 
 end PhysicsLogic.GeneralRelativity

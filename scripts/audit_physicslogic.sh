@@ -751,6 +751,12 @@ check_has_matches "GR derives stress conservation from differentiated EFE data" 
 check_no_matches "GR Bianchi conservation has no support-token wrapper" \
   'bianchi_implies_conservation_via_assumption|PhysicsAssumption|MathSupportAssumption|AssumptionId\.bianchiImpliesConservation|_via_assumption' \
   PhysicsLogic/GeneralRelativity/EinsteinEquations.lean
+check_no_matches "GR black holes have no uninstantiated thermodynamics/singularity theorem records" \
+  'structure\s+(BlackHoleThermodynamics|SingularityTheorems)\b' \
+  PhysicsLogic/GeneralRelativity/BlackHoles.lean
+check_has_matches "GR black-hole first law derives solved residual" \
+  'theorem\s+firstLawSolvedVariation_residual_zero\b' \
+  PhysicsLogic/GeneralRelativity/BlackHoles.lean
 check_has_matches "GR keeps linearized perturbations out of fake global metrics" \
   'structure\s+MinkowskiPerturbationMetricData\b' \
   PhysicsLogic/GeneralRelativity/GravitationalWaves.lean

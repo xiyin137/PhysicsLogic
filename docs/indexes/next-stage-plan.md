@@ -63,7 +63,7 @@ rather than more metadata.
 | 15 | `Dimful` to `Quantity dimension` | Open | Stage 5 units sprint |
 | 16 | Typed `IsFrameworkInstance` relation | Closed in Lean for first client | Keep applying `FrameworkRealization` to canonical instances; first client is affine U(1) Maxwell |
 | 17 | Typed `IsLimitOf` relation | Partial | First concrete SUSY cutoff-trace client landed; extend next to KG/Wightman-AQFT/EFT limits |
-| 18 | Black-hole first law variational identity | Closed in Lean | Keep regression tests |
+| 18 | Black-hole first law variational identity | Partial | Thermodynamics/singularity theorem records removed; first-law solved variation now proves zero residual; continue toward concrete horizon-area and surface-gravity derivations |
 | 19 | Liouville theorem should not be a structure field | Closed in Lean | Keep regression tests |
 | 20 | Generalize canonical-instance audit witnesses | Initial record landed | Apply `CanonicalInstanceAudit` to each new partial/canonical example |
 | 21 | Standardize `Catalog.Frameworks` namespace usage | Closed in docs and first client | Paper manifests may use catalog shorthand; core/domain files use philosophy/domain IDs directly |
@@ -94,9 +94,10 @@ Deliverables:
   compact `agents_chat.md`.
 - One-time spot checks for the remaining "Closed in Lean" rows requested by
   Claude are represented in tests or the audit gate:
-  AQFT locality uses Mathlib multiplication, black-hole first law is the full
-  variational identity, Goldstone mode conclusions are imported conclusions,
-  and definition-compatibility boundaries exercise Grassmann-even actions.
+  AQFT locality uses Mathlib multiplication, black-hole first law has a typed
+  variational identity plus a solved-residual derivation, Goldstone mode
+  conclusions are imported conclusions, and definition-compatibility boundaries
+  exercise Grassmann-even actions.
 - `docs/indexes/mission-readiness-audit.md` exists and records the
   definition-accuracy dependencies for WittenConstraints and Weinberg-Witten.
 

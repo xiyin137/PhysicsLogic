@@ -228,6 +228,11 @@ These recent improvements should not be undone:
   proved to lie on the lapse-zero horizon set.  Future GR theorem work must
   derive area, photon-sphere, and ISCO claims from the metric, connection,
   curvature, or geodesic equations.
+- `GeneralRelativity.BlackHoles` no longer stores black-hole thermodynamics or
+  singularity theorems as uninstantiated theorem records.  It keeps the typed
+  first-law variation data and derives a concrete zero residual when `δM` is
+  solved from `κδA/(8πG)+ΩδJ+ΦδQ`; Penrose/Hawking-Penrose claims must return
+  only with concrete causal-geodesic substrate.
 - `ClassicalFieldTheory.Electromagnetic` now has a concrete affine U(1)
   Maxwell substrate: affine potentials, field strength `F=dA`, gauge
   transformation by a quadratic phase, derived gauge invariance, Bianchi, and

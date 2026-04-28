@@ -1943,10 +1943,19 @@ example {consts : GRConstants} (bh : BlackHole consts) :
     bh.eventHorizon = EventHorizon consts bh bh.asymptoticStructure :=
   bh.eventHorizon_eq_EventHorizon
 
-example {consts : GRConstants} {bh : BlackHole consts}
-    (thermo : BlackHoleThermodynamics consts bh) :
-    FirstLawIdentity thermo.surfaceGravity :=
-  thermo.first_law_full
+example (consts : GRConstants)
+    (surfaceGravity : SurfaceGravityScale)
+    (areaVariation : AreaScale)
+    (angularMomentumVariation : ActionScale)
+    (chargeVariation : ChargeScale)
+    (angularVelocity : FrequencyScale)
+    (electricPotential : PotentialScale) :
+    firstLawVariationResidual consts surfaceGravity
+      (firstLawSolvedVariation consts surfaceGravity areaVariation
+        angularMomentumVariation chargeVariation angularVelocity
+        electricPotential) = 0 :=
+  firstLawSolvedVariation_residual_zero consts surfaceGravity areaVariation
+    angularMomentumVariation chargeVariation angularVelocity electricPotential
 
 example {n : ℕ} (sys : PhysicsLogic.ClassicalMechanics.HamiltonianSystem n)
     (support : PhysicsLogic.ClassicalMechanics.LiouvilleTheoremSupport sys) :
