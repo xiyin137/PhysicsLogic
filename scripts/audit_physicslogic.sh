@@ -757,6 +757,12 @@ check_no_matches "GR black holes have no uninstantiated thermodynamics/singulari
 check_has_matches "GR black-hole first law derives solved residual" \
   'theorem\s+firstLawSolvedVariation_residual_zero\b' \
   PhysicsLogic/GeneralRelativity/BlackHoles.lean
+check_no_matches "GR singularities have no uninstantiated conjecture theorem records" \
+  'structure\s+(GenericityCondition|CosmicCensorshipTheory|SingularityAnalysis|ConformalCompactification)\b' \
+  PhysicsLogic/GeneralRelativity/Singularities.lean
+check_has_matches "GR singularities derive inverse-radius blow-up" \
+  'theorem\s+inverseRadiusInvariant_blowsUpAtOrigin\b' \
+  PhysicsLogic/GeneralRelativity/Singularities.lean
 check_has_matches "GR keeps linearized perturbations out of fake global metrics" \
   'structure\s+MinkowskiPerturbationMetricData\b' \
   PhysicsLogic/GeneralRelativity/GravitationalWaves.lean

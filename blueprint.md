@@ -233,6 +233,12 @@ These recent improvements should not be undone:
   first-law variation data and derives a concrete zero residual when `δM` is
   solved from `κδA/(8πG)+ΩδJ+ΦδQ`; Penrose/Hawking-Penrose claims must return
   only with concrete causal-geodesic substrate.
+- `GeneralRelativity.Singularities` no longer stores cosmic censorship, BKL,
+  Kerr-ring, Schwarzschild-spacelike, or Penrose-compactification claims as
+  theorem-record fields.  It keeps singularity predicates and derives a
+  concrete inverse-radius curvature blow-up from an explicit radial witness;
+  global censorship or compactification claims must return only with concrete
+  spacetime instances.
 - `ClassicalFieldTheory.Electromagnetic` now has a concrete affine U(1)
   Maxwell substrate: affine potentials, field strength `F=dA`, gauge
   transformation by a quadratic phase, derived gauge invariance, Bianchi, and

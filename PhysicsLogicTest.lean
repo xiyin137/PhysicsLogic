@@ -3,6 +3,7 @@ import PhysicsLogic.Examples
 import PhysicsLogic.FluidMechanics
 import PhysicsLogic.GeneralRelativity.Cosmology
 import PhysicsLogic.GeneralRelativity.GravitationalWaves
+import PhysicsLogic.GeneralRelativity.Singularities
 import PhysicsLogic.Philosophy.Relations
 import PhysicsLogic.PaperLogic.Frontier
 import PhysicsLogic.ParticlePhysics.StandardModel
@@ -1956,6 +1957,10 @@ example (consts : GRConstants)
         electricPotential) = 0 :=
   firstLawSolvedVariation_residual_zero consts surfaceGravity areaVariation
     angularMomentumVariation chargeVariation angularVelocity electricPotential
+
+example (strength : ℝ) (hstrength : 0 < strength) :
+    RadialInvariantBlowsUpAtOrigin (inverseRadiusInvariant strength) :=
+  inverseRadiusInvariant_blowsUpAtOrigin strength hstrength
 
 example {n : ℕ} (sys : PhysicsLogic.ClassicalMechanics.HamiltonianSystem n)
     (support : PhysicsLogic.ClassicalMechanics.LiouvilleTheoremSupport sys) :
