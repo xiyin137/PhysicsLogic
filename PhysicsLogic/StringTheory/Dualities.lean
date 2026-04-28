@@ -27,15 +27,6 @@ def HeteroticTypeIDualityPackage
   data.oneLoopHetAndTreeTypeIAnomalyCouplingsMatch /\
   data.nonBpsTypeID0MatchesHetSo32SpinorStates
 
-/-- Source-claim discharge for Section 18.1 heterotic/type-I duality package. -/
-def heterotic_type_i_duality_package_via_source_claim
-    (data : HeteroticTypeIDualityData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDualityHeteroticTypeIStrongWeak
-      (HeteroticTypeIDualityPackage data)) :
-    HeteroticTypeIDualityPackage data :=
-  h_source.discharge
-
 /-- Type-II NS5-brane BPS supergravity-solution data. -/
 structure TypeIINs5BpsData where
   ns5Charge : Nat
@@ -54,15 +45,6 @@ def TypeIINs5BpsPackage (data : TypeIINs5BpsData) : Prop :=
   data.ns5StringFrameSolutionWithHarmonicUofr /\
   data.ns5TensionScalesAsInverseStringCouplingSquared
 
-/-- Source-claim discharge for Section 18.2.1 type-II NS5 BPS package. -/
-def type_ii_ns5_bps_package_via_source_claim
-    (data : TypeIINs5BpsData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDualityTypeIINS5BpsSoliton
-      (TypeIINs5BpsPackage data)) :
-    TypeIINs5BpsPackage data :=
-  h_source.discharge
-
 /-- NS5 throat worldsheet SCFT data. -/
 structure Ns5ThroatScftData where
   levelK : Nat
@@ -78,15 +60,6 @@ def Ns5ThroatScftPackage (data : Ns5ThroatScftData) : Prop :=
   data.worldsheetFactorizationR15LinearDilatonSU2k /\
   data.littleStringTheoryInterpretation /\
   data.exactWzwDescriptionForLevelAtLeastTwo
-
-/-- Source-claim discharge for Section 18.2.2 NS5-throat SCFT package. -/
-def ns5_throat_scft_package_via_source_claim
-    (data : Ns5ThroatScftData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDualityNS5ThroatLittleStringScft
-      (Ns5ThroatScftPackage data)) :
-    Ns5ThroatScftPackage data :=
-  h_source.discharge
 
 /-- Heterotic NS5/gauge-instanton correspondence data. -/
 structure HeteroticNs5InstantonData where
@@ -107,15 +80,6 @@ def HeteroticNs5InstantonPackage
   data.smallInstantonLimitMatchesHeteroticNs5 /\
   data.heteroticNs5ToTypeID5DualityConsistency
 
-/-- Source-claim discharge for Section 18.2.3 heterotic NS5/gauge-instanton package. -/
-def heterotic_ns5_instanton_package_via_source_claim
-    (data : HeteroticNs5InstantonData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDualityHeteroticNS5GaugeInstantonSmallInstanton
-      (HeteroticNs5InstantonPackage data)) :
-    HeteroticNs5InstantonPackage data :=
-  h_source.discharge
-
 /-- Type-IIB S-duality and modular-coupling data. -/
 structure TypeIibSdualityData where
   lowEnergySl2RActsOnAxioDilatonAndTwoForms : SourceClaim
@@ -132,15 +96,6 @@ def TypeIibSdualityPackage (data : TypeIibSdualityData) : Prop :=
   data.eisensteinEThreeHalfSolutionSelectedByDualityAndAsymptotics /\
   data.oneLoopAndDInstantonChecksMatchModularPrediction
 
-/-- Source-claim discharge for Section 18.3 type-IIB S-duality package. -/
-def type_iib_s_duality_package_via_source_claim
-    (data : TypeIibSdualityData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDualityTypeIIBSdualityModularInvariantCouplings
-      (TypeIibSdualityPackage data)) :
-    TypeIibSdualityPackage data :=
-  h_source.discharge
-
 /-- `(p,q)` string and 5-brane bound-state data in type IIB. -/
 structure PqStringsFiveBranesData where
   d1WorldvolumeElectricFluxQuantization : SourceClaim
@@ -156,15 +111,6 @@ def PqStringsFiveBranesPackage (data : PqStringsFiveBranesData) : Prop :=
   data.pOneBoundStateTensionFormula /\
   data.generalPqStringTensionFormula /\
   data.sl2zOrbitGeneratesPqFiveBraneFamily
-
-/-- Source-claim discharge for Section 18.4 `(p,q)` strings/5-branes package. -/
-def pq_strings_five_branes_package_via_source_claim
-    (data : PqStringsFiveBranesData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDualityPQStringsAndFiveBranes
-      (PqStringsFiveBranesPackage data)) :
-    PqStringsFiveBranesPackage data :=
-  h_source.discharge
 
 /-- Black p-brane supergravity dictionary data. -/
 structure BlackPBraneData where
@@ -185,15 +131,6 @@ def BlackPBranePackage (data : BlackPBraneData) : Prop :=
   data.radiusAndChargeDictionaryWithBraneNumber /\
   data.supergravityValidityConditionsLargeNAndLargeEffectiveCoupling
 
-/-- Source-claim discharge for Section 18.5 black p-brane package. -/
-def black_p_brane_package_via_source_claim
-    (data : BlackPBraneData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDualityBlackPBraneSupergravityDictionary
-      (BlackPBranePackage data)) :
-    BlackPBranePackage data :=
-  h_source.discharge
-
 /-- D7/F-theory monodromy-geometry dictionary data. -/
 structure D7FTheoryData where
   axioDilatonHasSl2ZMonodromyProfile : SourceClaim
@@ -209,15 +146,6 @@ def D7FTheoryPackage (data : D7FTheoryData) : Prop :=
   data.supersymmetryKillingSpinorConstraintApplied /\
   data.fTheoryOnEllipticK3Interpretation /\
   data.senLimitMatchedToTypeIIBOrientifold
-
-/-- Source-claim discharge for Section 18.6 D7/F-theory package. -/
-def d7_f_theory_package_via_source_claim
-    (data : D7FTheoryData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDualityD7BraneFTheoryEllipticMonodromy
-      (D7FTheoryPackage data)) :
-    D7FTheoryPackage data :=
-  h_source.discharge
 
 /-- M-theory / type-IIA circle-reduction dictionary data. -/
 structure MTheoryTypeIIACircleData where
@@ -236,15 +164,6 @@ def MTheoryTypeIIACirclePackage
   data.elevenDimensionalPlanckScaleDictionary /\
   data.mTheoryAsStrongCouplingCompletionOfTypeIIA
 
-/-- Source-claim discharge for Section 18.7 M-theory/type-IIA circle package. -/
-def m_theory_type_iia_circle_package_via_source_claim
-    (data : MTheoryTypeIIACircleData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDualityMTheoryTypeIIACircleRelation
-      (MTheoryTypeIIACirclePackage data)) :
-    MTheoryTypeIIACirclePackage data :=
-  h_source.discharge
-
 /-- M2/M5 tension-and-wrapping dictionary data. -/
 structure M2M5DictionaryData where
   m2ElectricChargeUnderC3 : SourceClaim
@@ -261,15 +180,6 @@ def M2M5DictionaryPackage (data : M2M5DictionaryData) : Prop :=
   data.wrappedM2MatchesFundamentalStringTension /\
   data.wrappedM5MatchesD4Tension
 
-/-- Source-claim discharge for Section 18.7.1 M2/M5 dictionary package. -/
-def m2_m5_dictionary_package_via_source_claim
-    (data : M2M5DictionaryData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDualityM2M5BraneTensionDictionary
-      (M2M5DictionaryPackage data)) :
-    M2M5DictionaryPackage data :=
-  h_source.discharge
-
 /-- D6 / Kaluza-Klein monopole uplift data. -/
 structure D6KkMonopoleData where
   taubNUTMetricUsedForMonopoleGeometry : SourceClaim
@@ -285,15 +195,6 @@ def D6KkMonopolePackage (data : D6KkMonopoleData) : Prop :=
   data.smoothCoreUpToExpectedOrbifoldIdentification /\
   data.halfBpsKillingSpinorsPreserved /\
   data.upliftDictionaryMatchesTypeIIAParameterRelations
-
-/-- Source-claim discharge for Section 18.7.2 D6/KK-monopole package. -/
-def d6_kk_monopole_package_via_source_claim
-    (data : D6KkMonopoleData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDualityD6KaluzaKleinMonopoleUplift
-      (D6KkMonopolePackage data)) :
-    D6KkMonopolePackage data :=
-  h_source.discharge
 
 /-- M-theory higher-derivative protected-coupling data. -/
 structure MTheoryHigherDerivativeData where
@@ -312,15 +213,6 @@ def MTheoryHigherDerivativePackage
   data.protectedTermsSurviveStrongCouplingLimit /\
   data.genericHigherDerivativeMTheoryCorrectionsUnknownBeyondProtectedSector
 
-/-- Source-claim discharge for Section 18.7.4 M-theory higher-derivative package. -/
-def m_theory_higher_derivative_package_via_source_claim
-    (data : MTheoryHigherDerivativeData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDualityMTheoryHigherDerivativeProtectedTerms
-      (MTheoryHigherDerivativePackage data)) :
-    MTheoryHigherDerivativePackage data :=
-  h_source.discharge
-
 /-- Circle-compactified hetE/hetO Narain-lattice T-duality data. -/
 structure HeteroticCircleTdualityData where
   narainLatticeWilsonLineDeformation : SourceClaim
@@ -338,15 +230,6 @@ def HeteroticCircleTdualityPackage
   data.radiusInversionWithRightMoverSignFlipApplied /\
   data.dualCompactificationBackgroundGaugeBreakingToSo16TimesSo16
 
-/-- Source-claim discharge for Section 18.8.1 heterotic-circle T-duality package. -/
-def heterotic_circle_tduality_package_via_source_claim
-    (data : HeteroticCircleTdualityData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDualityHeteroticE8SO32CircleTduality
-      (HeteroticCircleTdualityPackage data)) :
-    HeteroticCircleTdualityPackage data :=
-  h_source.discharge
-
 /-- Strong-coupling hetE to M-theory-on-interval dictionary data. -/
 structure HeteroticStrongCouplingIntervalData where
   dualityChainHetEToMTheoryInterval : SourceClaim
@@ -363,15 +246,6 @@ def HeteroticStrongCouplingIntervalPackage
   data.boundaryGaugeSymmetryEnhancedToE8TimesE8 /\
   data.heteroticStringRealizedAsStretchedM2 /\
   data.boundaryGaugeCouplingMatchesPlanckScaleDictionary
-
-/-- Source-claim discharge for strong-coupling hetE/M-theory-interval package. -/
-def heterotic_strong_coupling_interval_package_via_source_claim
-    (data : HeteroticStrongCouplingIntervalData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDualityHeteroticStrongCouplingMTheoryInterval
-      (HeteroticStrongCouplingIntervalPackage data)) :
-    HeteroticStrongCouplingIntervalPackage data :=
-  h_source.discharge
 
 /-- Horava-Witten bulk-boundary anomaly-inflow data. -/
 structure HoravaWittenBoundaryData (BulkField BoundaryField : Type*) where
@@ -399,16 +273,6 @@ def HoravaWittenBoundaryPackage
   data.actionTreatedAsFunctionalNotScalarObservable /\
   data.actionFunctionalAllowsComplexValues
 
-/-- Source-claim discharge for Section 18.8.3 Horava-Witten boundary/anomaly package. -/
-def horava_witten_boundary_package_via_source_claim
-    {BulkField BoundaryField : Type*}
-    (data : HoravaWittenBoundaryData BulkField BoundaryField)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDualityHoravaWittenBoundaryAnomalyInflow
-      (HoravaWittenBoundaryPackage data)) :
-    HoravaWittenBoundaryPackage data :=
-  h_source.discharge
-
 /-- Massive IIA / D8 / Romans-mass data. -/
 structure MassiveIiaRomansD8Data where
   romansMassQuantizedInD8ChargeUnits : SourceClaim
@@ -427,14 +291,5 @@ def MassiveIiaRomansD8Package (data : MassiveIiaRomansD8Data) : Prop :=
   data.dilatonPotentialFromRomansMassIncluded /\
   data.isolatedD8GloballyInconsistentWithoutAdditionalSources /\
   data.supersymmetricO8D8IntervalConfigurations
-
-/-- Source-claim discharge for Section 18.9 massive-IIA Romans/D8 package. -/
-def massive_iia_romans_d8_package_via_source_claim
-    (data : MassiveIiaRomansD8Data)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDualityMassiveIIARomansD8System
-      (MassiveIiaRomansD8Package data)) :
-    MassiveIiaRomansD8Package data :=
-  h_source.discharge
 
 end PhysicsLogic.StringTheory

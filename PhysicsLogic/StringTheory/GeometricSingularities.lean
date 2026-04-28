@@ -31,15 +31,6 @@ def Ns5TaubNutDualityPackage (data : Ns5TaubNutDualityData) : Prop :=
   data.decompactificationLimitGivesC2Quotient /\
   data.normalizableMarginalDeformationsMatchBranePositions
 
-/-- Source-claim discharge definition for Section 19.1 NS5/Taub-NUT duality package. -/
-def ns5_taub_nut_duality_package_via_source_claim
-    (data : Ns5TaubNutDualityData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSingularityNs5TaubNutTDuality
-      (Ns5TaubNutDualityPackage data)) :
-    Ns5TaubNutDualityPackage data :=
-  h_source.discharge
-
 /-- `C^2/Z_k` orbifold twisted-sector and exactly marginal deformation data. -/
 structure OrbifoldTwistMarginalData where
   orbifoldOrder : Nat
@@ -61,15 +52,6 @@ def OrbifoldTwistMarginalPackage (data : OrbifoldTwistMarginalData) : Prop :=
   data.marginalDescendantsFromNFourSupercharges /\
   data.exactMarginalityFromBpsSelectionRules
 
-/-- Source-claim discharge definition for Section 19.2.1 orbifold twist/marginal package. -/
-def orbifold_twist_marginal_package_via_source_claim
-    (data : OrbifoldTwistMarginalData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSingularityOrbifoldNFourTwistMarginal
-      (OrbifoldTwistMarginalPackage data)) :
-    OrbifoldTwistMarginalPackage data :=
-  h_source.discharge
-
 /-- `C^2/Z_k` conformal-manifold geometry data. -/
 structure OrbifoldConformalManifoldData where
   orbifoldOrder : Nat
@@ -90,15 +72,6 @@ def OrbifoldConformalManifoldPackage
   data.singularAndRegularFixedPointsDistinguished /\
   data.ns5RelativeModuliQuotientByPermutation
 
-/-- Source-claim discharge definition for Section 19.2.2 orbifold conformal-manifold package. -/
-def orbifold_conformal_manifold_package_via_source_claim
-    (data : OrbifoldConformalManifoldData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSingularityOrbifoldConformalManifoldSingularPoints
-      (OrbifoldConformalManifoldPackage data)) :
-    OrbifoldConformalManifoldPackage data :=
-  h_source.discharge
-
 /-- Massless wrapped-brane and gauge-enhancement data near orbifold singular points. -/
 structure OrbifoldWrappedBraneGaugeEnhancementData where
   typeIIAStringCoupling : DimensionlessCoupling
@@ -115,15 +88,6 @@ def OrbifoldWrappedBraneGaugeEnhancementPackage
   data.wrappedD2MassVanishesAtSingularPoint /\
   data.sixDimensionalAbelianToSUkEnhancement /\
   data.wrappedD2IdentifiedWithWBoson
-
-/-- Source-claim discharge definition for Section 19.2.3 singular-orbifold wrapped-brane package. -/
-def orbifold_wrapped_brane_gauge_enhancement_package_via_source_claim
-    (data : OrbifoldWrappedBraneGaugeEnhancementData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSingularityOrbifoldWrappedDbraneGaugeEnhancement
-      (OrbifoldWrappedBraneGaugeEnhancementPackage data)) :
-    OrbifoldWrappedBraneGaugeEnhancementPackage data :=
-  h_source.discharge
 
 /-- D-branes in orbifold boundary-state/fractional-brane data. -/
 structure OrbifoldFractionalBraneData where
@@ -145,15 +109,6 @@ def OrbifoldFractionalBranePackage (data : OrbifoldFractionalBraneData) : Prop :
   data.fractionalMassOneOverKOfBulkDzero /\
   data.aleDeformationMapsFractionalDzeroToWrappedDtwo
 
-/-- Source-claim discharge definition for Section 19.3 orbifold D-brane package. -/
-def orbifold_fractional_brane_package_via_source_claim
-    (data : OrbifoldFractionalBraneData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSingularityOrbifoldFractionalBraneBoundaryState
-      (OrbifoldFractionalBranePackage data)) :
-    OrbifoldFractionalBranePackage data :=
-  h_source.discharge
-
 /-- DSLST double-scaling background and exact coset realization data. -/
 structure DslstDoubleScalingData where
   ns5Count : Nat
@@ -172,15 +127,6 @@ def DslstDoubleScalingPackage (data : DslstDoubleScalingData) : Prop :=
   data.doubleScalingLimitRhoZeroWithFixedRescaledCoupling /\
   data.tDualCigarTimesBellWithZkQuotient /\
   data.exactSl2TimesSu2CosetQuotientDescription
-
-/-- Source-claim discharge definition for Section 19.4 DSLST double-scaling/coset package. -/
-def dslst_double_scaling_package_via_source_claim
-    (data : DslstDoubleScalingData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDslstDoubleScalingCosetBackground
-      (DslstDoubleScalingPackage data)) :
-    DslstDoubleScalingPackage data :=
-  h_source.discharge
 
 /-- `N=2` supersymmetric `SU(2)_k/U(1)` coset data in DSLST. -/
 structure DslstSu2CosetData where
@@ -203,15 +149,6 @@ def DslstSu2CosetPackage (data : DslstSu2CosetData) : Prop :=
   data.modularInvariantSelectionRules /\
   data.emergentZkSymmetryFromStrongCoupling
 
-/-- Source-claim discharge definition for Section 19.4.1 `SU(2)_k/U(1)` coset package. -/
-def dslst_su2_coset_package_via_source_claim
-    (data : DslstSu2CosetData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDslstSu2CosetNTwoStructure
-      (DslstSu2CosetPackage data)) :
-    DslstSu2CosetPackage data :=
-  h_source.discharge
-
 /-- `N=2` supersymmetric `SL(2,R)_k/U(1)` coset data in DSLST. -/
 structure DslstSl2CosetData where
   levelK : Nat
@@ -233,15 +170,6 @@ def DslstSl2CosetPackage (data : DslstSl2CosetData) : Prop :=
   data.spectralFlowConstraintsForCigarSpectrum /\
   data.exactCigarSigmaModelDictionary
 
-/-- Source-claim discharge definition for Section 19.4.2 `SL(2,R)_k/U(1)` coset package. -/
-def dslst_sl2_coset_package_via_source_claim
-    (data : DslstSl2CosetData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDslstSl2CosetCigarSpectrum
-      (DslstSl2CosetPackage data)) :
-    DslstSl2CosetPackage data :=
-  h_source.discharge
-
 /-- Mirror relation between cigar coset and `N=2` Liouville data. -/
 structure DslstLiouvilleMirrorData where
   levelK : Nat
@@ -260,15 +188,6 @@ def DslstLiouvilleMirrorPackage (data : DslstLiouvilleMirrorData) : Prop :=
   data.liouvilleInteractionFromChiralPrimaryDeformation /\
   data.superspaceLiouvilleAction /\
   data.cigarLiouvilleMirrorEquivalence
-
-/-- Source-claim discharge definition for Section 19.4.3 cigar/Liouville mirror package. -/
-def dslst_liouville_mirror_package_via_source_claim
-    (data : DslstLiouvilleMirrorData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDslstCigarLiouvilleMirrorDuality
-      (DslstLiouvilleMirrorPackage data)) :
-    DslstLiouvilleMirrorPackage data :=
-  h_source.discharge
 
 /-- DSLST physical-state spectrum and six-dimensional interpretation data. -/
 structure DslstMasslessSpectrumData where
@@ -290,15 +209,6 @@ def DslstMasslessSpectrumPackage (data : DslstMasslessSpectrumData) : Prop :=
   data.masslessRrQuantumNumbers /\
   data.sixDimensionalRelativeNs5ModuliInterpretation /\
   data.littleStringLimitAtVanishingSeparation
-
-/-- Source-claim discharge definition for Section 19.4.4 DSLST massless-spectrum package. -/
-def dslst_massless_spectrum_package_via_source_claim
-    (data : DslstMasslessSpectrumData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDslstMasslessSpectrumSixDInterpretation
-      (DslstMasslessSpectrumPackage data)) :
-    DslstMasslessSpectrumPackage data :=
-  h_source.discharge
 
 /-- Conifold geometry data for singular, deformed, and resolved phases. -/
 structure ConifoldGeometryData where
@@ -322,15 +232,6 @@ def ConifoldGeometryPackage (data : ConifoldGeometryData) : Prop :=
   data.minimalThreeSphereAtTip /\
   data.resolvedConifoldRicciFlatMetric /\
   data.flopTransitionExchangingTwoSpheres
-
-/-- Source-claim discharge definition for Section 19.5.1 conifold geometry package. -/
-def conifold_geometry_package_via_source_claim
-    (data : ConifoldGeometryData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringConifoldGeometryDeformedResolvedMetrics
-      (ConifoldGeometryPackage data)) :
-    ConifoldGeometryPackage data :=
-  h_source.discharge
 
 /-- Type-IIB conifold transition data with wrapped D3-hypermultiplet resolution. -/
 structure ConifoldTypeIibTransitionData where
@@ -356,15 +257,6 @@ def ConifoldTypeIibTransitionPackage
   data.oneLoopHyperContributionReproducesLogPrepotentialTerm /\
   data.coulombAndHiggsBranchesMapToDeformedAndResolvedPhases
 
-/-- Source-claim discharge definition for Section 19.5.2 type-IIB conifold transition package. -/
-def conifold_type_iib_transition_package_via_source_claim
-    (data : ConifoldTypeIibTransitionData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringConifoldTypeIibTransitionWrappedD3Hypermultiplet
-      (ConifoldTypeIibTransitionPackage data)) :
-    ConifoldTypeIibTransitionPackage data :=
-  h_source.discharge
-
 /-- Type-IIA conifold transition data with complexified Kahler modulus and wrapped D2 states. -/
 structure ConifoldTypeIiaTransitionData where
   complexifiedKahlerModulus : Complex
@@ -386,15 +278,6 @@ def ConifoldTypeIiaTransitionPackage
   data.worldsheetInstantonsBreakContinuousShiftToIntegerLattice /\
   data.wrappedD2D0TowerRealization /\
   data.oneLoopHypermultipletShiftMatchesLogSingularity
-
-/-- Source-claim discharge definition for Section 19.5.3 type-IIA conifold transition package. -/
-def conifold_type_iia_transition_package_via_source_claim
-    (data : ConifoldTypeIiaTransitionData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringConifoldTypeIiaTransitionWrappedD2Hypermultiplet
-      (ConifoldTypeIiaTransitionPackage data)) :
-    ConifoldTypeIiaTransitionPackage data :=
-  h_source.discharge
 
 /-- Worldsheet-instanton data for the resolved-conifold prepotential. -/
 structure ConifoldWorldsheetInstantonData where
@@ -426,15 +309,6 @@ def ConifoldWorldsheetInstantonPackage
   data.degreeKContributionWeightExpTwoPiIKt /\
   data.instantonCoefficientAkEqualsInverseKCube
 
-/-- Source-claim discharge definition for Section 19.5.4 conifold worldsheet-instanton package. -/
-def conifold_worldsheet_instanton_package_via_source_claim
-    (data : ConifoldWorldsheetInstantonData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringConifoldWorldsheetInstantonExpansion
-      (ConifoldWorldsheetInstantonPackage data)) :
-    ConifoldWorldsheetInstantonPackage data :=
-  h_source.discharge
-
 /-- Singular-conifold CFT data from GLSM and effective Liouville limit. -/
 structure ConifoldSingularCftData where
   fiParameter : Real
@@ -452,15 +326,6 @@ def ConifoldSingularCftPackage (data : ConifoldSingularCftData) : Prop :=
   data.dualTwistedSuperpotentialDescription /\
   data.conifoldPointRunawayDirectionAndExtraLightModes /\
   data.nTwoLiouvilleInfraredDescriptionAtKOne
-
-/-- Source-claim discharge definition for Section 19.5.5 singular-conifold CFT package. -/
-def conifold_singular_cft_package_via_source_claim
-    (data : ConifoldSingularCftData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringConifoldSingularCftGlsmLiouvilleLimit
-      (ConifoldSingularCftPackage data)) :
-    ConifoldSingularCftPackage data :=
-  h_source.discharge
 
 /-- M-theory orbifold-singularity data from the `C^2/Z_k` locus. -/
 structure MTheoryOrbifoldSingularityData where
@@ -486,15 +351,6 @@ def MTheoryOrbifoldSingularityPackage
   data.instantonStringToM2Identification /\
   data.m2TensionMatchesInstantonAction
 
-/-- Source-claim discharge definition for Section 19.6.1 M-theory orbifold-singularity package. -/
-def m_theory_orbifold_singularity_package_via_source_claim
-    (data : MTheoryOrbifoldSingularityData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringMTheoryOrbifoldSingularityGaugeSector
-      (MTheoryOrbifoldSingularityPackage data)) :
-    MTheoryOrbifoldSingularityPackage data :=
-  h_source.discharge
-
 /-- `G_2` cone smoothing data and three-branch geometric transition structure. -/
 structure MTheoryGTwoConeData where
   coneScale : LengthScale
@@ -519,15 +375,6 @@ def MTheoryGTwoConePackage (data : MTheoryGTwoConeData) : Prop :=
   data.complexModulusCombinesVolumeAndCThreePeriod /\
   data.m2InstantonActionAsMinusTwoPiIT
 
-/-- Source-claim discharge definition for Section 19.6.2 `G_2` cone/branch package. -/
-def m_theory_g_two_cone_package_via_source_claim
-    (data : MTheoryGTwoConeData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringMTheoryGTwoConeBranchesAssociativeCycles
-      (MTheoryGTwoConePackage data)) :
-    MTheoryGTwoConePackage data :=
-  h_source.discharge
-
 /-- Quantum moduli-space data for asymptotically conical M-theory vacua. -/
 structure MTheoryQuantumModuliData where
   eta1 : Complex
@@ -549,14 +396,5 @@ def MTheoryQuantumModuliPackage (data : MTheoryQuantumModuliData) : Prop :=
   data.trialityInvarianceConstraints /\
   data.quantumCurveEquation /\
   data.smoothConnectionOfThreeSemiclassicalBranches
-
-/-- Source-claim discharge definition for Section 19.6.3 M-theory quantum-moduli-curve package. -/
-def m_theory_quantum_moduli_package_via_source_claim
-    (data : MTheoryQuantumModuliData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringMTheoryQuantumModuliCurveTrialityInvariant
-      (MTheoryQuantumModuliPackage data)) :
-    MTheoryQuantumModuliPackage data :=
-  h_source.discharge
 
 end PhysicsLogic.StringTheory
