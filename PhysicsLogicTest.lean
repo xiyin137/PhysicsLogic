@@ -55,6 +55,7 @@ open PhysicsLogic.Examples.CouetteFlow
 open PhysicsLogic.Examples.PoiseuilleFlow
 open PhysicsLogic.Examples.PlanarStagnationFlow
 open PhysicsLogic.Examples.PlanarPotentialFlow
+open PhysicsLogic.Examples.RankineHugoniotShock
 open PhysicsLogic.Examples.SU2T3VacuumSector
 open PhysicsLogic.Examples.WightmanZero
 open PhysicsLogic.Examples.SUSYHarmonicOscillator
@@ -2086,6 +2087,25 @@ example (a x y : ℝ) :
         PhysicsLogic.FluidMechanics.planarScalarVorticity
           (stagnationU a) (stagnationV a) x y) x y = 0 :=
   stagnation_vorticity_advection_residual_zero a x y
+
+example (u : ℝ) :
+    (∑ i : Fin 3, xVelocity u i * xNormal i) = u :=
+  xVelocity_dot_xNormal u
+
+example (ρUp ρDown uUp : ℝ) (hρDown : ρDown ≠ 0) :
+    ρUp * uUp =
+      ρDown * downstreamVelocityFromMassFlux ρUp ρDown uUp :=
+  downstream_mass_flux_eq ρUp ρDown uUp hρDown
+
+example (ρUp ρDown pUp uUp : ℝ) (hρDown : ρDown ≠ 0) :
+    PhysicsLogic.FluidMechanics.rankineHugoniotConditions
+      (xVelocity uUp)
+      (xVelocity (downstreamVelocityFromMassFlux ρUp ρDown uUp))
+      ρUp ρDown pUp
+      (downstreamPressureFromMomentum ρUp ρDown pUp uUp
+        (downstreamVelocityFromMassFlux ρUp ρDown uUp))
+      xNormal :=
+  normalShock_rankineHugoniotConditions ρUp ρDown pUp uUp hρDown
 
 example (R ΔP μ L : ℝ) (hR : 0 < R) (hμ : 0 < μ) (hL : 0 < L) :
     PhysicsLogic.FluidMechanics.SatisfiesSteadyPipeAxialNavierStokes

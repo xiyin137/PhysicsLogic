@@ -17,14 +17,6 @@ def satisfiesContinuity (ρ : DensityField) (v : VelocityField) : Prop :=
 def isIncompressible (v : VelocityField) : Prop :=
   ∀ x t, ops.divergence v x t = 0
 
-/-- Structure for conservation laws -/
-structure ConservationLaws (ops : DifferentialOperators) (md : MaterialDerivative ops) where
-  /-- For incompressible flow, continuity implies Dρ/Dt = 0 -/
-  incompressible_implies_constant_density : ∀ (v : VelocityField) (ρ : DensityField),
-    isIncompressible ops v →
-    satisfiesContinuity ops md ρ v →
-    (∀ x t, md.materialDerivativeScalar v ρ x t = 0)
-
 /-- Momentum conservation (Cauchy equation): ρDv/Dt = ∇·σ + f -/
 def satisfiesMomentumEquation
   (ρ : DensityField)

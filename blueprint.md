@@ -166,6 +166,12 @@ These recent improvements should not be undone:
   by the same explicit stagnation field.  It proves the potential derivatives,
   generated velocity, zero scalar vorticity, and zero vorticity-advection
   residual from formulas.
+- `Examples.RankineHugoniotShock` removes the uninhabited conservation,
+  compressible-thermodynamics, and flow-regime theorem records, while keeping
+  the actual jump-condition predicate.  It derives downstream velocity from
+  mass flux, downstream pressure from normal-momentum flux, and proves the
+  concrete one-dimensional normal shock satisfies the Rankine-Hugoniot
+  conditions.
 - `Examples.ClassicalHarmonicOscillator` is the first theorem-bearing
   ClassicalMechanics canonical instance: it computes the partial derivatives
   of `H(q,p)=p^2/(2m)+kq^2/2`, proves the displayed sinusoidal trajectory
@@ -266,12 +272,13 @@ These recent improvements should not be undone:
   fluctuation unboundedness calculation.
 - The FluidMechanics lane keeps the K41 dimensional-exponent uniqueness results
   plus Poiseuille, Couette, planar stagnation-flow Navier-Stokes, and planar
-  potential/vorticity examples.  First-pass coherence wrappers for viscosity,
-  continuity, potential flow, vorticity transport, and Mach-regime
-  incompatibility have been removed until they are replaced by more substantive
-  canonical-instance derivations.  Do not reintroduce uninhabited "exact
-  solution" or "theory" records whose physics content is stored as fields
-  rather than derived in concrete examples.
+  potential/vorticity examples, plus a concrete Rankine-Hugoniot normal-shock
+  calculation.  First-pass coherence wrappers for viscosity, continuity,
+  potential flow, vorticity transport, and Mach-regime incompatibility have
+  been removed until they are replaced by more substantive canonical-instance
+  derivations.  Do not reintroduce uninhabited "exact solution", "theory", or
+  classification records whose physics content is stored as fields rather than
+  derived in concrete examples.
 - `IndexObstructionData` requires the three named Witten gap tokens:
   T3 regulator preserves SUSY, regulated-spectrum analytic control, and the
   continuum/vacuum bridge from an integer beta-independent index.
@@ -440,9 +447,10 @@ Develop each paper in step with the library substrate it needs:
 - Kolmogorov now has Navier-Stokes canonical examples via Poiseuille pipe flow,
   Couette shear flow, planar stagnation flow, and the stagnation-flow
   potential/vorticity calculation, plus concrete K41 dimensional-exponent
-  derivations.  It still needs statistical structure-function, inertial-range,
-  exact four-fifths coefficient, and incompressible-turbulence canonical
-  examples.
+  derivations; the FluidMechanics lane also has a concrete
+  Rankine-Hugoniot shock example.  Kolmogorov still needs statistical
+  structure-function, inertial-range, exact four-fifths coefficient, and
+  incompressible-turbulence canonical examples.
 
 ## B Plan: Balanced WC Library Substrate
 

@@ -467,6 +467,21 @@ check_has_matches "Planar potential-flow example derives zero scalar vorticity" 
 check_has_matches "Planar potential-flow example derives zero vorticity advection" \
   'theorem\s+stagnation_vorticity_advection_residual_zero\b' \
   PhysicsLogic/Examples/PlanarPotentialFlow.lean
+check_no_matches "FluidMechanics has no uninstantiated conservation/compressible regime records" \
+  'structure\s+(ConservationLaws|CompressibleFlowTheory|FlowRegimeTheory)\b' \
+  PhysicsLogic/FluidMechanics/Conservation.lean PhysicsLogic/FluidMechanics/Compressible.lean
+check_has_matches "Rankine-Hugoniot shock example exists" \
+  'def\s+downstreamVelocityFromMassFlux\b' \
+  PhysicsLogic/Examples/RankineHugoniotShock.lean
+check_has_matches "Rankine-Hugoniot shock derives mass flux continuity" \
+  'theorem\s+downstream_mass_flux_eq\b' \
+  PhysicsLogic/Examples/RankineHugoniotShock.lean
+check_has_matches "Rankine-Hugoniot shock derives normal momentum continuity" \
+  'theorem\s+downstream_pressure_momentum_eq\b' \
+  PhysicsLogic/Examples/RankineHugoniotShock.lean
+check_has_matches "Rankine-Hugoniot shock satisfies jump conditions" \
+  'theorem\s+normalShock_rankineHugoniotConditions\b' \
+  PhysicsLogic/Examples/RankineHugoniotShock.lean
 check_has_matches "Classical harmonic oscillator example exists" \
   'def\s+oscillatorHamiltonian\b' \
   PhysicsLogic/Examples/ClassicalHarmonicOscillator.lean
