@@ -129,9 +129,6 @@ def stringSuperBackgroundEntry : AssumptionEntry :=
 def stringSuperPerturbativeEntry : AssumptionEntry :=
   ⟨AssumptionId.stringSuperPerturbativePcoFormalism, "test entry"⟩
 
-def stringDInstantonEntry : AssumptionEntry :=
-  ⟨AssumptionId.stringDinstantonTransseriesAndModuliIntegral, "test entry"⟩
-
 def stringHolographyEntry : AssumptionEntry :=
   ⟨AssumptionId.stringHolographyScalarBoundaryCondition, "test entry"⟩
 
@@ -235,10 +232,6 @@ example : stringSuperBackgroundEntry.classification.kind =
 
 example : stringSuperPerturbativeEntry.classification.kind =
     AssumptionKind.importedPhysicsTheorem := by
-  native_decide
-
-example : stringDInstantonEntry.classification.replacementTarget =
-    some `PhysicsLogic.StringTheory.StringSourceClaim := by
   native_decide
 
 example : stringHolographyEntry.classification.kind =

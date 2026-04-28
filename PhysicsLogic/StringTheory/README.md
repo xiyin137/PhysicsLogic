@@ -49,7 +49,12 @@ architectural clarity, not full mathematical rigor.
   `KBc` homotopy exactness, marginal and rolling-tachyon residuals,
   Erler-Maccaferri projection idempotence, and open+closed BV residual
   cancellation. The old source-claim package layer is retired.
-- `DInstantons.lean`: Section-16 interfaces for D-instanton transseries/moduli integration, `c=1` ZZ and type-IIB D(-1) sectors, open+closed-SFT zero-mode gauge treatment, normalization extraction, and multiple-instanton IKKT scaling packages.
+- `DInstantons.lean`: theorem-bearing Section-16 substrate for finite
+  D-instanton transseries algebra, semiclassical instanton weights, `c=1` ZZ
+  action positivity, type-IIB D(-1) axio-dilaton action components, zero-mode
+  gauge-volume repair, single-instanton normalization powers, Chan-Paton mode
+  counts, and finite IKKT positive-term sums. The old source-claim package
+  layer is retired.
 - `TypeIOrientifolds.lean`: theorem-bearing Section-17 substrate for unoriented/type-I one-loop topology bookkeeping, the type-I RR projection, O9/D9 tadpole cancellation, the `SO(32)` Chan-Paton dimension consequence, O9/two-O8 charge conservation, and the non-BPS D0 D0-D9 flavor count induced by tadpole cancellation.
 - `Dualities.lean`: Section-18 interfaces for non-perturbative dualities across heterotic/type-I, NS5 sectors, type-IIB S-duality and `(p,q)` states, black-brane dictionaries, D7/F-theory, M-theory and heterotic-M-theory maps, and massive-IIA/D8 structures.
 - `GeometricSingularities.lean`: Section-19 interfaces for NS5/Taub-NUT orbifold duality, orbifold conformal manifolds and fractional branes, DSLST coset/Liouville structures, conifold transitions and worldsheet instantons, and M-theory orbifold/`G_2` singularity moduli packages.

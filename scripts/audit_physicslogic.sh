@@ -1418,8 +1418,23 @@ check_has_matches "Superstring field-theory derives pp-wave residual cancellatio
   PhysicsLogic/StringTheory/SuperstringFieldTheory.lean
 check_no_matches "Superstring field-theory retired support ids are absent" \
   'stringSuperSft' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
-check_has_matches "D-instanton packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DInstantons.lean
-check_no_matches "D-instanton helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/DInstantons.lean
+check_no_matches "D-instanton lane has no retired source-claim packages" \
+  'StringSourceClaim|AssumptionId|stringDinstanton|_via_source_claim|_via_assumption|Assumption-discharge|Package' \
+  PhysicsLogic/StringTheory/DInstantons.lean
+check_has_matches "D-instanton lane derives transseries nonperturbative part" \
+  'theorem\s+dInstantonTransseries_nonperturbative_part\b' PhysicsLogic/StringTheory/DInstantons.lean
+check_has_matches "D-instanton lane derives instanton weight multiplicativity" \
+  'theorem\s+dInstantonBoltzmannWeight_mul_of_add_action\b' PhysicsLogic/StringTheory/DInstantons.lean
+check_has_matches "D-instanton lane derives D(-1) action components" \
+  'theorem\s+dMinusOneInstantonAction_components\b' PhysicsLogic/StringTheory/DInstantons.lean
+check_has_matches "D-instanton lane derives anti-D(-1) action components" \
+  'theorem\s+antiDMinusOneInstantonAction_components\b' PhysicsLogic/StringTheory/DInstantons.lean
+check_has_matches "D-instanton lane derives zero-mode gauge-volume recovery" \
+  'theorem\s+dInstantonZeroModeGaugeFixedMeasure_mul_volume\b' PhysicsLogic/StringTheory/DInstantons.lean
+check_has_matches "D-instanton lane derives IKKT finite-sum nonnegativity" \
+  'theorem\s+ikktPositiveTermSum_nonneg\b' PhysicsLogic/StringTheory/DInstantons.lean
+check_no_matches "D-instanton retired support ids are absent" \
+  'stringDinstanton' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_no_matches "Open-string field-theory has no retired source-claim packages" \
   'StringSourceClaim|AssumptionId|stringOsft|_via_source_claim|_via_assumption|Assumption-discharge|Package' \
   PhysicsLogic/StringTheory/OpenStringFieldTheory.lean

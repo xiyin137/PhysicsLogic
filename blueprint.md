@@ -401,6 +401,22 @@ These recent improvements should not be undone:
   marginal OPE regularization, rolling-tachyon phase-space construction, and
   open+closed super-SFT tadpole analysis remain future theorem-bearing
   frontiers.
+- `StringTheory.DInstantons` no longer exports Section-16 source-claim package
+  records for transseries/moduli integration, `c=1` ZZ instantons, type-IIB
+  D(-1) instantons, open+closed zero-mode gauge fixing, normalization
+  extraction, or multi-instanton IKKT scaling.  Its stale `stringDinstanton*`
+  support ids have been removed from the active assumption registry.  The lane
+  now derives finite substrate facts: the non-perturbative part of a
+  three-sector transseries, multiplicativity of semiclassical weights under
+  additive instanton actions, positivity of generic exponential instanton
+  weights and of the ZZ action at positive coupling, real and imaginary
+  components of the type-IIB D(-1)/anti-D(-1) axio-dilaton actions,
+  zero-mode gauge-volume recovery, positivity of displayed
+  single-instanton normalization powers, positive Chan-Paton matrix mode count,
+  and nonnegativity of a finite IKKT positive-term sum.  Full D-instanton
+  moduli-space integration, matrix-model bounce matching, supermoduli measures,
+  exact `tau2^(-7/2)` normalization, and IKKT localization remain future
+  theorem-bearing frontiers.
 - `StringTheory.Conventions` no longer stores Appendix-A convention tables as
   source-claim packages.  It keeps explicit coupling and tension formulas and
   derives the bosonic handle exponent shift, the heterotic Yang-Mills coupling

@@ -1,6 +1,6 @@
 # Section 16: D-instantons
 
-- Status: extraction complete; physics-interface hardening in progress
+- Status: source-claim package layer retired; theorem-bearing substrate in progress
 - Source page start: 333
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
 - Draft Lean target: `PhysicsLogic/StringTheory/DInstantons.lean`
@@ -46,29 +46,47 @@
   (`leadingdinsmulti`, `siegsupinstsubmulti`, `sintexpxxkk`, `nkkzerores`).
 
 ## Candidate Formalization Units
-- `DInstantonTransseriesPackage`
-- `COneZzInstantonPackage`
-- `TypeIIBDMinusOneInstantonPackage`
-- `DInstantonOpenClosedSftZeroModePackage`
-- `DInstantonNormalizationPackage`
-- `MultipleDInstantonIkktPackage`
+- `DInstantonTransseriesTruncation`
+- `DInstantonSectorData`
+- `dInstantonBoltzmannWeight`
+- `cOneZzInstantonAction`
+- `typeIIBAxioDilaton`
+- `dMinusOneInstantonAction`
+- `DInstantonZeroModeGaugeData`
+- `singleDInstantonZeroModeNormalization`
+- `leadingSingleDInstantonRFourCoefficient`
+- `chanPatonMatrixZeroModeCount`
+- `ikktPositiveTermSum`
 
 ## Formalization Progress
-- Implemented in `PhysicsLogic/StringTheory/DInstantons.lean` with all listed
-  package units assumption-wired.
-- Physics-interface hardening pass:
-  replaced checklist booleans in `*Data` structures with claim-typed fields
-  (`DInstantonClaim := Prop`) and removed `= true` placeholders from package
-  predicates, including transseries/effective-action and open+closed SFT
-  zero-mode interfaces.
+- Implemented in `PhysicsLogic/StringTheory/DInstantons.lean` with the former
+  `*Package` / `*_via_source_claim` layer removed.
+- The file now proves finite formula facts: subtracting the perturbative
+  sector from a three-sector transseries leaves the displayed non-perturbative
+  sectors; additive instanton actions give multiplicative semiclassical
+  weights; generic exponential instanton weights are positive and the `c=1`
+  ZZ action is positive at positive coupling; the type-IIB D(-1)
+  axio-dilaton action has real part `2 pi tau2` and imaginary part
+  `-2 pi tau1`, while the anti-instanton has the same real part and opposite
+  axion-dependent imaginary part; the zero-mode gauge-volume repair recovers
+  the original Faddeev-Popov integral; the displayed single-instanton
+  normalization powers are positive; positive instanton number gives positive
+  Chan-Paton matrix mode count; and the finite IKKT positive-term sum is
+  nonnegative.
 
-## Assumption Candidates
-- Mapped `AssumptionId`: `stringDinstantonTransseriesAndModuliIntegral`.
-- Mapped `AssumptionId`: `stringDinstantonCOneZzContributionAndNormalization`.
-- Mapped `AssumptionId`: `stringDinstantonTypeIIBAxioDilatonExpansion`.
-- Mapped `AssumptionId`: `stringDinstantonOpenClosedSftZeroModeGaugeFixing`.
-- Mapped `AssumptionId`: `stringDinstantonNormalizationFromZeroModeMeasure`.
-- Mapped `AssumptionId`: `stringDinstantonMultipleIkktIntegralScaling`.
+## Retired Assumption Candidates
+- Removed from the active assumption registry:
+  `stringDinstantonTransseriesAndModuliIntegral`,
+  `stringDinstantonCOneZzContributionAndNormalization`,
+  `stringDinstantonTypeIIBAxioDilatonExpansion`,
+  `stringDinstantonOpenClosedSftZeroModeGaugeFixing`,
+  `stringDinstantonNormalizationFromZeroModeMeasure`, and
+  `stringDinstantonMultipleIkktIntegralScaling`.
+- Full moduli-space integration over D-instanton boundary conditions,
+  disconnected-worldsheet exponentiation from worldsheet topology,
+  matrix-model bounce matching, supermoduli zero-mode measures, the exact
+  `tau2^(-7/2)` normalization, and IKKT localization remain future theorem
+  frontiers.
 
 ## Subsections
 - [x] 16.1 The effect of D-instantons (p.333)
@@ -86,4 +104,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Retired package assumptions removed from `PhysicsLogic/Assumptions.lean`

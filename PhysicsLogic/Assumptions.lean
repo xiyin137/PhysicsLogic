@@ -804,18 +804,6 @@ def stringDbraneDynamicsTypeIID3SpecialLagrangianBps : String := "string.dbrane_
 def stringDbraneDynamicsTypeIIWorldvolumeFluxBion : String := "string.dbrane_dynamics_type_ii.worldvolume_flux_bion"
 def stringDbraneDynamicsTypeIINonAbelianStackedEffectiveTheory : String := "string.dbrane_dynamics_type_ii.non_abelian_stacked_effective_theory"
 def stringDbraneDynamicsTypeIID0ScatteringBfssMatrixQM : String := "string.dbrane_dynamics_type_ii.d0_scattering_bfss_matrix_qm"
-def stringDinstantonTransseriesAndModuliIntegral : String :=
-  "string.dinstanton.transseries_and_moduli_integral"
-def stringDinstantonCOneZzContributionAndNormalization : String :=
-  "string.dinstanton.c_one_zz_contribution_and_normalization"
-def stringDinstantonTypeIIBAxioDilatonExpansion : String :=
-  "string.dinstanton.type_iib_axio_dilaton_expansion"
-def stringDinstantonOpenClosedSftZeroModeGaugeFixing : String :=
-  "string.dinstanton.open_closed_sft_zero_mode_gauge_fixing"
-def stringDinstantonNormalizationFromZeroModeMeasure : String :=
-  "string.dinstanton.normalization_from_zero_mode_measure"
-def stringDinstantonMultipleIkktIntegralScaling : String :=
-  "string.dinstanton.multiple_ikkt_integral_scaling"
 def stringDualityHeteroticTypeIStrongWeak : String :=
   "string.duality.heterotic_type_i_strong_weak"
 def stringDualityTypeIINS5BpsSoliton : String :=
@@ -900,12 +888,6 @@ def importedStringTheorySourceClaimIds : List String :=
   , AssumptionId.stringSuperPerturbativePcoFormalism
   , AssumptionId.stringSuperPerturbativeSpuriousSingularityControl
   , AssumptionId.stringSuperPerturbativeVerticalIntegration
-  , AssumptionId.stringDinstantonTransseriesAndModuliIntegral
-  , AssumptionId.stringDinstantonCOneZzContributionAndNormalization
-  , AssumptionId.stringDinstantonTypeIIBAxioDilatonExpansion
-  , AssumptionId.stringDinstantonOpenClosedSftZeroModeGaugeFixing
-  , AssumptionId.stringDinstantonNormalizationFromZeroModeMeasure
-  , AssumptionId.stringDinstantonMultipleIkktIntegralScaling
   , AssumptionId.stringHolographyScalarBoundaryCondition
   , AssumptionId.stringHolographyScalarTwoPointFunction
   , AssumptionId.stringHolographyGaugeCurrentDictionary
@@ -1985,18 +1967,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "The type-II stacked-D-brane non-Abelian effective-theory package (maximally supersymmetric Yang-Mills content, commutator potential, and brane-separation vacuum interpretation) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringDbraneDynamicsTypeIID0ScatteringBfssMatrixQM,
       "The type-II D0 scattering/BFSS package (moving-brane cylinder amplitude, `v^4/r^7` long-distance behavior, matrix-QM supercharge algebra, and threshold-bound-state statement) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDinstantonTransseriesAndModuliIntegral,
-      "The D-instanton transseries/moduli package (perturbative plus D-instanton sectors, disconnected-worldsheet exponentiation, and non-perturbative treatment of boundary divergences) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDinstantonCOneZzContributionAndNormalization,
-      "The `c=1` ZZ-instanton package (instanton action dictionary, dual matrix-model bounce interpretation, and normalized leading `1 -> n` non-perturbative amplitude) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDinstantonTypeIIBAxioDilatonExpansion,
-      "The type-IIB D(-1)-instanton package (axio-dilaton action map, discrete axion-shift remnant, and instanton-corrected four-supergraviton coupling structure) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDinstantonOpenClosedSftZeroModeGaugeFixing,
-      "The D-instanton open+closed-SFT zero-mode package (collective-mode/moduli reparameterization, relaxed Siegel gauge, FP replacement by gauge-volume factor, and contour/Wick-rotation prescriptions) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDinstantonNormalizationFromZeroModeMeasure,
-      "The D-instanton normalization package (open-string zero-mode measure extraction with gauge-angle fixing and leading `R^4`-sector coefficient matching) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDinstantonMultipleIkktIntegralScaling,
-      "The multiple D-instanton IKKT package (`U(k)` Chan-Paton/zero-mode promotion, matrix-integral normalization, and `sqrt(k) Z(k)` scaling of leading `R^4` corrections) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringDualityHeteroticTypeIStrongWeak,
       "The heterotic/type-I duality package (Einstein-frame dictionary, opposite-dilaton map, D1/fundamental-string and NS5/D5 matching, and non-BPS state correspondence) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringDualityTypeIINS5BpsSoliton,
