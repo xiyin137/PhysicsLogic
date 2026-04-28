@@ -480,22 +480,6 @@ def cft2dBoundaryFreeFermionCoefficients : String :=
   "qft.cft.2d.boundary_free_fermion_coefficients"
 def cft2dBoundaryFreeFermionSectorIdentification : String :=
   "qft.cft.2d.boundary_free_fermion_sector_identification"
-def grSupergravityCurvedSpinorGeometry : String := "gr.supergravity.curved_spinor_geometry"
-def grSupergravity11dCorePackage : String := "gr.supergravity.11d_core_package"
-def stringSupergravityTypeIIAFormRelations : String :=
-  "string.supergravity.type_iia_form_relations"
-def stringSupergravityTypeIIBPseudoActionConstraints : String :=
-  "string.supergravity.type_iib_pseudo_action_constraints"
-def stringSupergravityTypeIGreenSchwarzHatH : String :=
-  "string.supergravity.type_i_green_schwarz_hat_h"
-def grSupergravityN2SpecialKahlerPotential : String :=
-  "gr.supergravity.n2.special_kahler_potential"
-def grSupergravityN2QuaternionicRicciRelation : String :=
-  "gr.supergravity.n2.quaternionic_ricci_relation"
-def grSupergravityN2GaugedScalarPotential : String :=
-  "gr.supergravity.n2.gauged_scalar_potential"
-def grSupergravityN1GaugeAndPotentialPackage : String :=
-  "gr.supergravity.n1.gauge_and_potential_package"
 def lszReductionFormula : String := "qft.smatrix.lsz.reduction_formula"
 def haagRuelleEqualsLsz : String := "qft.smatrix.haag_ruelle_equals_lsz"
 def wightmanPctTheorem : String := "qft.wightman.pct_theorem"
@@ -1771,24 +1755,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "Free-fermion Ising boundary-state coefficient relations (including `N_1`, `N_2`, `N_3`) are assumed in this abstraction layer."⟩
   , ⟨AssumptionId.cft2dBoundaryFreeFermionSectorIdentification,
       "Identification of `NN`/`DD` boundary operator sectors with projected/unprojected NS-sector content in Ising BCFT is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.grSupergravityCurvedSpinorGeometry,
-      "Frame-field, curved-gamma, and spinor-covariant-derivative compatibility relations in curved space are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.grSupergravity11dCorePackage,
-      "The core 11D supergravity multiplet-content and 4-form field-strength package is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSupergravityTypeIIAFormRelations,
-      "Type IIA modified RR/NS form-field relations are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSupergravityTypeIIBPseudoActionConstraints,
-      "Type IIB pseudo-action form constraints, including self-duality of the five-form sector, are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSupergravityTypeIGreenSchwarzHatH,
-      "Green-Schwarz modified three-form relation in type I supergravity is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.grSupergravityN2SpecialKahlerPotential,
-      "The 4D N=2 special-Kahler potential relation from local prepotential data is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.grSupergravityN2QuaternionicRicciRelation,
-      "The quaternionic-Kahler Ricci-curvature relation for 4D N=2 hypermultiplet target geometry is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.grSupergravityN2GaugedScalarPotential,
-      "The 4D N=2 gauged-supergravity scalar-potential decomposition interface is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.grSupergravityN1GaugeAndPotentialPackage,
-      "The 4D N=1 supergravity scalar-potential decomposition and gauge-kinetic shift package is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.lszReductionFormula,
       "The LSZ reduction identity for amplitudes is assumed in the current abstraction layer."⟩
   , ⟨AssumptionId.haagRuelleEqualsLsz,

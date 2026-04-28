@@ -1254,8 +1254,15 @@ check_has_matches "Super-Poincare appendix helpers require aligned source claims
 check_no_matches "Super-Poincare appendix helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/Symmetries/SuperPoincare.lean
 
 section "GeneralRelativity source-attribution gates"
-check_has_matches "Supergravity appendix helpers require aligned source claims" 'SourceClaimFor' PhysicsLogic/GeneralRelativity/Supergravity.lean
-check_no_matches "Supergravity appendix helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/GeneralRelativity/Supergravity.lean
+check_no_matches "Supergravity has no retired source-claim package helpers" \
+  'SourceClaimFor|_via_source_claim|CurvedSpinorGeometryData|ElevenDSugraData|TypeIIAFormData|TypeIIBFormData|TypeISupergravityData|N2SpecialKahlerData|QuaternionicKahlerData|N2GaugedPotentialData|N1SupergravityData' \
+  PhysicsLogic/GeneralRelativity/Supergravity.lean
+check_has_matches "Supergravity derives the 11D multiplet bose-fermi balance" \
+  'theorem\s+elevenD_supergravity_bose_fermi_balance\b' \
+  PhysicsLogic/GeneralRelativity/Supergravity.lean
+check_has_matches "Supergravity derives the 11D total physical-state count" \
+  'theorem\s+elevenD_supergravity_total_physicalDof\b' \
+  PhysicsLogic/GeneralRelativity/Supergravity.lean
 
 section "StringTheory source-attribution gates"
 check_has_matches "StringSourceClaim infrastructure exists" 'structure\s+StringSourceClaim\b' PhysicsLogic/StringTheory/SourceClaims.lean

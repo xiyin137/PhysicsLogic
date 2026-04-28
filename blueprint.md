@@ -1,6 +1,6 @@
 # PhysicsLogic Balanced Development Blueprint
 
-Date: 2026-04-27
+Date: 2026-04-28
 Active branch: `development`
 Status: binding active plan
 
@@ -269,6 +269,15 @@ These recent improvements should not be undone:
   and adds a concrete Minkowski rest-frame perfect fluid whose stress
   contraction, WEC, and NEC are derived directly from `ρ ≥ 0`, `ρ+p ≥ 0`,
   and the timelike/null metric equations.
+- `GeneralRelativity.Supergravity` no longer stores Appendix-N supergravity
+  claims as source-claim package records.  It now starts from a concrete
+  eleven-dimensional massless multiplet computation: physical graviton,
+  three-form, and gravitino polarizations are computed from transverse
+  little-group formulas, and Lean derives the `128=128` boson/fermion balance
+  plus the total physical-state count `256`.  Curved spinors, type-II form
+  relations, Green-Schwarz fluxes, special/quaternionic Kahler geometry, and
+  gauged-potential packages may return only with typed geometric substrate or
+  theorem-bearing examples.
 - `ClassicalFieldTheory.Electromagnetic` now has a concrete affine U(1)
   Maxwell substrate: affine potentials, field strength `F=dA`, gauge
   transformation by a quadratic phase, derived gauge invariance, Bianchi, and

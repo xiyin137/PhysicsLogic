@@ -1,6 +1,6 @@
 # Appendix N: Supergravity
 
-- Status: initial extraction complete
+- Status: reading extraction retained; theorem-bearing 11D count implemented
 - Source page start: 779
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
 - Draft Lean target: `PhysicsLogic/GeneralRelativity/Supergravity.lean`, `PhysicsLogic/StringTheory/Backgrounds.lean`
@@ -14,53 +14,45 @@
 - Summarizes 4D `${\cal N}=1` supergravity couplings: Kahler target geometry, holomorphic Killing vectors/moment maps, gauge-kinetic constraints, and scalar potential decomposition.
 
 ## Candidate Formalization Units
-- `CurvedSpinorGeometryCompatibility`: frame/metric/gamma compatibility package.
-- `ElevenDSugraCorePackage`: 11D multiplet content and 4-form relation interface.
-- `TypeIIAFormRelations`, `TypeIIBPseudoActionConstraints`: type II modified-form and self-duality interfaces.
-- `TypeIGreenSchwarzHatH`: type I anomaly-canceling `Hhat` interface.
-- `N2SpecialKahlerPotential`, `QuaternionicKahlerRicciRelation`: 4D `${\cal N}=2` geometry interfaces.
-- `N2GaugedScalarPotentialDecomposition`: 4D `${\cal N}=2` gauged-potential decomposition interface.
-- `N1SupergravityGaugeAndPotentialPackage`: 4D `${\cal N}=1` scalar-potential/gauge-kinetic package.
+- `elevenDGravitonDof`, `elevenDThreeFormDof`, and
+  `elevenDGravitinoDof`: physical degree-of-freedom counts for the massless
+  eleven-dimensional supergravity multiplet.
+- Curved-spinor geometry, type-II form relations, type-I Green-Schwarz flux,
+  special-Kahler geometry, quaternionic-Kahler geometry, and gauged-potential
+  packages remain reading targets.  They should not return as source-claim
+  package records; each needs typed differential-geometric substrate or a
+  concrete theorem-bearing example.
 
 ## Assumption Candidates
-- Candidate new `AssumptionId`: `grSupergravityCurvedSpinorGeometry`.
-- Candidate new `AssumptionId`: `grSupergravity11dCorePackage`.
-- Candidate new `AssumptionId`: `stringSupergravityTypeIIAFormRelations`.
-- Candidate new `AssumptionId`: `stringSupergravityTypeIIBPseudoActionConstraints`.
-- Candidate new `AssumptionId`: `stringSupergravityTypeIGreenSchwarzHatH`.
-- Candidate new `AssumptionId`: `grSupergravityN2SpecialKahlerPotential`.
-- Candidate new `AssumptionId`: `grSupergravityN2QuaternionicRicciRelation`.
-- Candidate new `AssumptionId`: `grSupergravityN2GaugedScalarPotential`.
-- Candidate new `AssumptionId`: `grSupergravityN1GaugeAndPotentialPackage`.
+- No active assumption IDs are maintained for Appendix N package summaries.
+  The old source-claim wrappers were retired because they did not provide
+  derived physics content.
 
 ## Current Formalization Mapping
 - Implemented in `PhysicsLogic/GeneralRelativity/Supergravity.lean`:
-  `CurvedSpinorGeometryCompatibility`,
-  `ElevenDSugraCorePackage`,
-  `TypeIIAFormRelations`,
-  `TypeIIBPseudoActionConstraints`,
-  `TypeIGreenSchwarzHatH`,
-  `N2SpecialKahlerPotential`,
-  `QuaternionicKahlerRicciRelation`,
-  `N2GaugedScalarPotentialDecomposition`,
-  `N1SupergravityGaugeAndPotentialPackage`.
+  `elevenD_graviton_physicalDof`,
+  `elevenD_threeForm_physicalDof`,
+  `elevenD_gravitino_physicalDof`,
+  `elevenD_bosonic_physicalDof`,
+  `elevenD_supergravity_bose_fermi_balance`, and
+  `elevenD_supergravity_total_physicalDof`.
 
 ## Subsections
-- [x] N.1 Spinor fields in curved space (p.779)
+- [ ] N.1 Spinor fields in curved space (p.779)
 - [x] N.2 11-dimensional supergravity (p.779)
-- [x] N.3 Type II supergravity (p.780)
-- [x] N.4 Type I supergravity (p.783)
-- [x] N.5 4D ${\cal N}=2$ supergravity (p.784)
-- [x] N.6 4D ${\cal N}=1$ supergravity (p.787)
+- [ ] N.3 Type II supergravity (p.780)
+- [ ] N.4 Type I supergravity (p.783)
+- [ ] N.5 4D ${\cal N}=2$ supergravity (p.784)
+- [ ] N.6 4D ${\cal N}=1$ supergravity (p.787)
 
 ## Subsubsections
-- [x] N.5.1 Special K\"ahler geometry (p.785)
-- [x] N.5.2 Quaternionic-K\"ahler geometry (p.786)
-- [x] N.5.3 Recipes for gauging (p.787)
+- [ ] N.5.1 Special K\"ahler geometry (p.785)
+- [ ] N.5.2 Quaternionic-K\"ahler geometry (p.786)
+- [ ] N.5.3 Recipes for gauging (p.787)
 
 ## Extraction Checklist
-- [x] Definitions and notation captured
-- [x] Main claims and equations extracted
+- [x] Multiplet degree-of-freedom definitions and equations captured
+- [ ] Remaining geometric/form/action equations require typed substrate
 - [x] Dependency chain to prior sections identified
-- [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Multiplet Lean declarations implemented
+- [ ] Remaining candidates deliberately not mapped to active assumptions

@@ -6,6 +6,7 @@ import PhysicsLogic.GeneralRelativity.GravitationalWaves
 import PhysicsLogic.GeneralRelativity.Kerr
 import PhysicsLogic.GeneralRelativity.ReissnerNordstrom
 import PhysicsLogic.GeneralRelativity.Singularities
+import PhysicsLogic.GeneralRelativity.Supergravity
 import PhysicsLogic.Philosophy.Relations
 import PhysicsLogic.PaperLogic.Frontier
 import PhysicsLogic.ParticlePhysics.StandardModel
@@ -1987,6 +1988,18 @@ example (amplitude : ℝ) (x : PhysicsLogic.SpaceTime.SpaceTimePoint) :
     detectorTensorResponse (crossPolarizationTensor amplitude) crossDetectorOrientation x =
       amplitude :=
   detectorTensorResponse_crossPolarization amplitude x
+
+example : elevenDGravitonDof = 44 :=
+  elevenD_graviton_physicalDof
+
+example : elevenDThreeFormDof = 84 :=
+  elevenD_threeForm_physicalDof
+
+example : elevenDBosonicDof = elevenDFermionicDof :=
+  elevenD_supergravity_bose_fermi_balance
+
+example : elevenDTotalPhysicalDof = 256 :=
+  elevenD_supergravity_total_physicalDof
 
 example {n : ℕ} (sys : PhysicsLogic.ClassicalMechanics.HamiltonianSystem n)
     (support : PhysicsLogic.ClassicalMechanics.LiouvilleTheoremSupport sys) :

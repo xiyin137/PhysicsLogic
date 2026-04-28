@@ -120,8 +120,6 @@ This does not discharge the mathematics; it makes the debt type-visible.
 | `conformalPreservesNull` | `spacetime.conformal_preserves_null` | 1 | 0 | 1 | Conformal rescaling preserves null separation in the current abstraction layer. |
 | `flrwMetricWellFormed` | `gr.flrw_metric_well_formed` | 3 | 0 | 3 | FLRW metric data is treated as a valid Lorentzian metric package in this abstraction layer. |
 | `ghsInequality` | `euclidean.ghs_inequality` | 1 | 0 | 1 | Ferromagnetic Euclidean theories satisfy the stated GHS-type correlation inequality. |
-| `grSupergravity11dCorePackage` | `gr.supergravity.11d_core_package` | 1 | 0 | 1 | The core 11D supergravity multiplet-content and 4-form field-strength package is assumed in this abstraction layer. |
-| `grSupergravityCurvedSpinorGeometry` | `gr.supergravity.curved_spinor_geometry` | 1 | 0 | 1 | Frame-field, curved-gamma, and spinor-covariant-derivative compatibility relations in curved space are assumed in this abstraction layer. |
 | `haagRuelleEqualsLsz` | `qft.smatrix.haag_ruelle_equals_lsz` | 1 | 0 | 1 | Haag-Ruelle and LSZ constructions give identical scattering amplitudes in the current abstraction layer. |
 | `holevoBound` | `qi.holevo_bound` | 1 | 0 | 1 | Classical capacity of the identity channel is bounded by log(dim) in this abstract channel model. |
 | `lorentzBoostPreservesMetric` | `spacetime.lorentz_boost_preserves_metric` | 1 | 0 | 1 | The explicit x-direction boost matrix preserves the Minkowski inner product. |
