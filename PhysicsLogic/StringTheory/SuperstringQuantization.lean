@@ -118,15 +118,6 @@ theorem ramond_ground_level_is_massless :
 def genusPictureShift (genus : ℕ) : ℤ :=
   2 * (genus : ℤ) - 2
 
-/-- Adding a handle raises the picture-number shift by two. -/
-theorem genusPictureShift_succ_succ (genus : ℕ) :
-    genusPictureShift (genus + 1) = genusPictureShift genus + 2 := by
-  calc
-    genusPictureShift (genus + 1) = 2 * ((genus : ℤ) + 1) - 2 := by
-      simp [genusPictureShift, Nat.cast_add]
-    _ = (2 * (genus : ℤ) - 2) + 2 := by ring
-    _ = genusPictureShift genus + 2 := by rfl
-
 /-- Chiralities retained by a chiral GSO projection. -/
 inductive GSOChirality where
   | plus

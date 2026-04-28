@@ -52,21 +52,6 @@ noncomputable def typedKleinGordonResidual
     (phi : AffineScalarField) (mass : TypedMassScale) : ScalarField :=
   fun x => dalembertian phi x + mass.value ^ (2 : ℕ) * toScalarField phi x
 
-/-- Every affine scalar field solves the massless flat Klein-Gordon equation. -/
-theorem massless_typedKleinGordon
-    (phi : AffineScalarField) :
-    ∀ x, typedKleinGordonResidual phi (0 : TypedMassScale) x = 0 := by
-  intro x
-  calc
-    typedKleinGordonResidual phi (0 : TypedMassScale) x =
-        dalembertian phi x +
-          (0 : TypedMassScale).value ^ (2 : ℕ) * toScalarField phi x := rfl
-    _ = 0 + 0 ^ (2 : ℕ) * toScalarField phi x := by
-      rw [dalembertian_eq_zero phi x]
-      rfl
-    _ = 0 := by
-      ring
-
 end AffineScalarField
 
 /-- Structure for scalar field theory -/
