@@ -1,6 +1,6 @@
 # Section 14: D-brane dynamics in type II superstring theory
 
-- Status: extraction complete; physics-interface hardening in progress
+- Status: extraction complete; Section-14 source-claim packages retired
 - Source page start: 280
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
 - Draft Lean target: `PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean`
@@ -60,42 +60,43 @@
   `cabpsig`, `bfssham`, `xprescal`, `qqhdzer`, `hsplithp`).
 
 ## Candidate Formalization Units
-- `OpenClosedTypeIIPerturbationPackage`
-- `DiscOpenGaugeAmplitudePackage`
-- `DiscOpenClosedRrCouplingPackage`
-- `CylinderTypeIICancellationPackage`
-- `BpsKappaSymmetricActionPackage`
-- `BpsBackgroundCouplingPackage`
-- `RrChargeDiracQuantizationPackage`
-- `WrappedBraneSupersymmetryPackage`
-- `D2HolomorphicCurveBpsPackage`
-- `D3SpecialLagrangianBpsPackage`
-- `WorldvolumeFluxBionPackage`
-- `StackedDbraneNonAbelianPackage`
-- `D0ScatteringBfssPackage`
+- `typeIIBoundarySupermoduliEvenCore`
+- `typeIIBoundarySupermoduliOddCoreTwice`
+- `typeIIBoundarySpinStructureCount`
+- `typeIIOpenClosedNormalizationDenominator`
+- `typeIIDiscYangMillsCoupling`
+- `typeIIFourGaugeAlphaPrimeSquaredCoefficient`
+- `typeIICylinderExchangeTotal`
+- `typeIIDiracPairingUnits`
+- `typeIIBStringCouplingFromD1Tension`
+- `typeIIAStringCouplingFromD0Mass`
+- `typeIIBionElectricFieldFromSlope`
+- `typeIIBionEnergyDensityPerDistance`
+- `typeIIStackedDbraneStretchedMass`
+- `typeIID0LongDistancePotentialLeading`
+- `typeIIBfssCenterOfMassKinetic`
 
 ## Formalization Progress
-- Implemented in `PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean` with
-  all listed package units assumption-wired.
-- Physics-interface hardening pass:
-  replaced checklist booleans in `*Data` structures with claim-typed fields
-  (`TypeIIDbraneClaim := Prop`) and removed `= true` placeholders from package
-  predicates.
+- Replaced all Section-14 `StringSourceClaim`/`AssumptionId` package records in
+  `PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean` with theorem-bearing
+  finite algebraic substrates.
+- Lean now proves boundary-supermoduli shift identities, boundary
+  spin-structure and open-closed denominator recursions, disc Yang-Mills and
+  `alpha'^2 F^4` denominator recoveries, BPS cylinder cancellation, minimal RR
+  Dirac pairing, Type-IIA/IIB coupling rescalings, BIon first-order
+  normalization, BIon/F1 energy-density matching, stretched-string mass
+  recovery, leading D0 scattering numerator recovery, and BFSS center-of-mass
+  kinetic rescaling.
+- Full kappa-symmetric DBI/WZ invariance, wrapped-brane calibration theorems,
+  non-Abelian SYM derivation from string amplitudes, and the BFSS threshold
+  bound-state index remain future theorem-bearing frontiers and are not active
+  assumptions.
 
 ## Assumption Candidates
-- Mapped `AssumptionId`: `stringDbraneDynamicsTypeIIOpenClosedPerturbation`.
-- Mapped `AssumptionId`: `stringDbraneDynamicsTypeIIDiscOpenGaugeAmplitudes`.
-- Mapped `AssumptionId`: `stringDbraneDynamicsTypeIIDiscOpenClosedRrCouplings`.
-- Mapped `AssumptionId`: `stringDbraneDynamicsTypeIICylinderNsnsRrCancellation`.
-- Mapped `AssumptionId`: `stringDbraneDynamicsTypeIIBpsKappaSymmetricAction`.
-- Mapped `AssumptionId`: `stringDbraneDynamicsTypeIIBpsBackgroundCouplings`.
-- Mapped `AssumptionId`: `stringDbraneDynamicsTypeIIRrChargeDiracQuantization`.
-- Mapped `AssumptionId`: `stringDbraneDynamicsTypeIIWrappedBraneSupersymmetry`.
-- Mapped `AssumptionId`: `stringDbraneDynamicsTypeIID2HolomorphicCurveBps`.
-- Mapped `AssumptionId`: `stringDbraneDynamicsTypeIID3SpecialLagrangianBps`.
-- Mapped `AssumptionId`: `stringDbraneDynamicsTypeIIWorldvolumeFluxBion`.
-- Mapped `AssumptionId`: `stringDbraneDynamicsTypeIINonAbelianStackedEffectiveTheory`.
-- Mapped `AssumptionId`: `stringDbraneDynamicsTypeIID0ScatteringBfssMatrixQM`.
+- Retired from `PhysicsLogic/Assumptions.lean`: all
+  `stringDbraneDynamicsTypeII*` support identifiers.
+- Remaining deep claims in this section must return through concrete primitives
+  and theorems, not through package-level assumptions.
 
 ## Subsections
 - [x] 14.1 Open+closed superstring perturbation theory (p.280)
@@ -119,5 +120,5 @@
 - [x] Definitions and notation captured
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
-- [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Candidate Lean declarations implemented
+- [x] Stale package assumptions retired from `PhysicsLogic/Assumptions.lean`

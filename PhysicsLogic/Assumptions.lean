@@ -735,19 +735,6 @@ def stringDbraneBpsBoundaryStateRrCharge : String := "string.dbrane.bps_boundary
 def stringDbraneNonBpsConstruction : String := "string.dbrane.non_bps_construction"
 def stringDbraneIntersectingNdSpectrum : String := "string.dbrane.intersecting_nd_spectrum"
 def stringDbraneAtAnglesStabilityBpsCondition : String := "string.dbrane.at_angles_stability_bps_condition"
-def stringDbraneDynamicsTypeIIOpenClosedPerturbation : String := "string.dbrane_dynamics_type_ii.open_closed_perturbation"
-def stringDbraneDynamicsTypeIIDiscOpenGaugeAmplitudes : String := "string.dbrane_dynamics_type_ii.disc_open_gauge_amplitudes"
-def stringDbraneDynamicsTypeIIDiscOpenClosedRrCouplings : String := "string.dbrane_dynamics_type_ii.disc_open_closed_rr_couplings"
-def stringDbraneDynamicsTypeIICylinderNsnsRrCancellation : String := "string.dbrane_dynamics_type_ii.cylinder_nsns_rr_cancellation"
-def stringDbraneDynamicsTypeIIBpsKappaSymmetricAction : String := "string.dbrane_dynamics_type_ii.bps_kappa_symmetric_action"
-def stringDbraneDynamicsTypeIIBpsBackgroundCouplings : String := "string.dbrane_dynamics_type_ii.bps_background_couplings"
-def stringDbraneDynamicsTypeIIRrChargeDiracQuantization : String := "string.dbrane_dynamics_type_ii.rr_charge_dirac_quantization"
-def stringDbraneDynamicsTypeIIWrappedBraneSupersymmetry : String := "string.dbrane_dynamics_type_ii.wrapped_brane_supersymmetry"
-def stringDbraneDynamicsTypeIID2HolomorphicCurveBps : String := "string.dbrane_dynamics_type_ii.d2_holomorphic_curve_bps"
-def stringDbraneDynamicsTypeIID3SpecialLagrangianBps : String := "string.dbrane_dynamics_type_ii.d3_special_lagrangian_bps"
-def stringDbraneDynamicsTypeIIWorldvolumeFluxBion : String := "string.dbrane_dynamics_type_ii.worldvolume_flux_bion"
-def stringDbraneDynamicsTypeIINonAbelianStackedEffectiveTheory : String := "string.dbrane_dynamics_type_ii.non_abelian_stacked_effective_theory"
-def stringDbraneDynamicsTypeIID0ScatteringBfssMatrixQM : String := "string.dbrane_dynamics_type_ii.d0_scattering_bfss_matrix_qm"
 def stringDualityHeteroticTypeIStrongWeak : String :=
   "string.duality.heterotic_type_i_strong_weak"
 def stringDualityTypeIINS5BpsSoliton : String :=
@@ -1771,32 +1758,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "The intersecting D-brane ND-spectrum package (`m_NS^2 = ((d_ND/8)-1/2)/alpha'`, massless R intersection fermions, and `d_ND mod 4` supersymmetry pattern) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringDbraneAtAnglesStabilityBpsCondition,
       "The D-branes-at-angles package (angle-dependent lowest NS masses, tachyon criterion, and equal-angle quarter-BPS condition) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneDynamicsTypeIIOpenClosedPerturbation,
-      "The type-II D-brane-dynamics open+closed perturbation package (BSRS transition/boundary-spin data, supermoduli/PCO prescriptions with vertical integration, and normalization conventions) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneDynamicsTypeIIDiscOpenGaugeAmplitudes,
-      "The type-II D-brane-dynamics disc open-gauge package (Chan-Paton ordered 3/4-point amplitudes, Yang-Mills matching, and leading `alpha'^2 t8 F^4` correction) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneDynamicsTypeIIDiscOpenClosedRrCouplings,
-      "The type-II D-brane-dynamics disc open+closed RR package (RR/NS disc amplitude, `A wedge F_p` and transverse-displacement couplings, and Dp RR charge identification) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneDynamicsTypeIICylinderNsnsRrCancellation,
-      "The type-II D-brane-dynamics cylinder package (NSNS/RR channel decomposition, Jacobi-theta cancellation for parallel BPS branes, and anti-brane RR-sign reversal) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneDynamicsTypeIIBpsKappaSymmetricAction,
-      "The type-II BPS D-brane kappa-symmetric action package (supersymmetric DBI+WZ structure, projector constraints, static-gauge reduction, and tension matching) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneDynamicsTypeIIBpsBackgroundCouplings,
-      "The type-II BPS D-brane background-coupling package (DBI dependence on `G,B,Phi,F`, RR Wess-Zumino sum, and force-cancellation consistency) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneDynamicsTypeIIRrChargeDiracQuantization,
-      "The type-II D-brane RR-charge quantization package (electric/magnetic dual sourcing, Dirac quantization, and physical coupling dictionaries) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneDynamicsTypeIIWrappedBraneSupersymmetry,
-      "The type-II wrapped-D-brane supersymmetry package (kappa-projector criterion and preserved-supercharge condition for classical embeddings) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneDynamicsTypeIID2HolomorphicCurveBps,
-      "The type-II D2 holomorphic-curve BPS package (complex-holomorphic embedding projectors with flat/compactified preserved-supersymmetry fractions) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneDynamicsTypeIID3SpecialLagrangianBps,
-      "The type-II D3 special-Lagrangian BPS package (phase-aligned SLag condition and corresponding supersymmetry projectors) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneDynamicsTypeIIWorldvolumeFluxBion,
-      "The type-II worldvolume-flux BPS package (BIon condition, quarter-BPS projector, and F1-charge/tension interpretation) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneDynamicsTypeIINonAbelianStackedEffectiveTheory,
-      "The type-II stacked-D-brane non-Abelian effective-theory package (maximally supersymmetric Yang-Mills content, commutator potential, and brane-separation vacuum interpretation) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringDbraneDynamicsTypeIID0ScatteringBfssMatrixQM,
-      "The type-II D0 scattering/BFSS package (moving-brane cylinder amplitude, `v^4/r^7` long-distance behavior, matrix-QM supercharge algebra, and threshold-bound-state statement) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringDualityHeteroticTypeIStrongWeak,
       "The heterotic/type-I duality package (Einstein-frame dictionary, opposite-dilaton map, D1/fundamental-string and NS5/D5 matching, and non-BPS state correspondence) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringDualityTypeIINS5BpsSoliton,

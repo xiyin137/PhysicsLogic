@@ -485,6 +485,17 @@ These recent improvements should not be undone:
   subtraction.  Boundary-CFT crossing, full amplitude integrals, tachyon
   condensation, DBI derivative corrections, and MQM long-string duality remain
   future theorem-bearing frontiers.
+- `StringTheory.DBraneDynamicsTypeII` no longer stores Section-14 type-II
+  D-brane dynamics claims as source-claim packages.  It derives boundary
+  supermoduli shift identities, spin-structure and open-closed denominator
+  recursions, disc Yang-Mills and `alpha'^2 F^4` denominator recoveries, the
+  BPS NSNS/RR cylinder-force cancellation, minimal RR Dirac pairing, IIA/IIB
+  coupling rescalings, the BIon first-order normalization and F1 energy density,
+  stretched-string mass recovery, the leading D0 `v^4/r^7` numerator, and the
+  BFSS center-of-mass kinetic rescaling.  Full kappa-symmetric DBI/WZ
+  invariance, wrapped-brane calibration theorems, non-Abelian SYM derivation,
+  and the BFSS threshold-bound-state index remain future theorem-bearing
+  frontiers rather than active assumptions.
 - `StringTheory.Conventions` no longer stores Appendix-A convention tables as
   source-claim packages.  It keeps explicit coupling and tension formulas and
   derives the bosonic handle exponent shift, the heterotic Yang-Mills coupling

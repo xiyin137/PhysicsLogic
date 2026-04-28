@@ -1,398 +1,423 @@
-import PhysicsLogic.StringTheory.SourceClaims
+import PhysicsLogic.StringTheory.Conventions
+import PhysicsLogic.StringTheory.DBraneDynamicsBosonic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Basic
 import Mathlib.Data.Real.Sqrt
+import Mathlib.Tactic
 
-namespace PhysicsLogic.StringTheory
+/-!
+# Type-II D-brane dynamics computations
 
-set_option autoImplicit false
+This file replaces the former source-claim packages for String Book Section 14.
+The objects below are finite algebraic substrates for the formulas that can be
+checked directly in Lean: boundary supermoduli dimension bookkeeping, disc
+normalizations, BPS cylinder cancellation, RR charge quantization, BIon
+normalization, stacked-brane masses, and the leading D0 scattering term.
 
+Deep analytic or field-theoretic claims from the same section remain outside the
+trusted core until their primitives are available.  In particular, kappa-symmetry
+of the full super-DBI action, the wrapped-brane calibration theorem, and the
+BFSS threshold-bound-state index are not represented here as theorem conclusions.
+-/
 
-/-- Open+closed type-II perturbative data on super Riemann surfaces with boundary. -/
-structure OpenClosedTypeIIPerturbationData where
-  alphaPrime : StringSlope
-  openStringNormalizationKo : ScalingDimension
-  representativeAmplitude : ComplexAmplitude
-  representativeReducedAmplitude : ComplexAmplitude
-  boundarySuperRiemannSurfaceTransitionRules : SourceClaim
-  supermoduliDimensionRuleApplied : SourceClaim
-  boundarySpinStructureSummationIncluded : SourceClaim
-  pcoFiberIntegrationAndVerticalCorrections : SourceClaim
-  discGhostMatterNormalizationConventionFixed : SourceClaim
-  openClosedCouplingDictionaryApplied : SourceClaim
-  actionFunctionalInterfaceAllowsComplexValues : SourceClaim
-/-- Section 14.1 package:
-type-II open+closed amplitudes on BSRS supermoduli with spin-structure sums and
-PCO/vertical-integration prescriptions. -/
-def OpenClosedTypeIIPerturbationPackage
-    (data : OpenClosedTypeIIPerturbationData) : Prop :=
-  data.alphaPrime > 0 /\
-  data.openStringNormalizationKo = -(1 / data.alphaPrime) /\
-  data.boundarySuperRiemannSurfaceTransitionRules /\
-  data.supermoduliDimensionRuleApplied /\
-  data.boundarySpinStructureSummationIncluded /\
-  data.pcoFiberIntegrationAndVerticalCorrections /\
-  data.discGhostMatterNormalizationConventionFixed /\
-  data.openClosedCouplingDictionaryApplied /\
-  data.actionFunctionalInterfaceAllowsComplexValues
+namespace PhysicsLogic
+namespace StringTheory
 
-/-- Source-claim discharge for Section 14.1 open+closed type-II perturbation package. -/
-def open_closed_typeII_perturbation_package_via_source_claim
-    (data : OpenClosedTypeIIPerturbationData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneDynamicsTypeIIOpenClosedPerturbation
-      (OpenClosedTypeIIPerturbationPackage data)) :
-    OpenClosedTypeIIPerturbationPackage data :=
-  h_source.discharge
+noncomputable section
 
-/-- Disc open-superstring gauge-amplitude data on stacked BPS D-branes. -/
-structure DiscOpenGaugeAmplitudeData where
-  alphaPrime : StringSlope
-  openCoupling : DimensionlessCoupling
-  yMGaugeCoupling : CouplingScale
-  stackSize : Nat
-  chanPatonTraceOrderingIncluded : SourceClaim
-  threeGaugeBosonAmplitudeMatchesYangMillsVertex : SourceClaim
-  fourGaugeBosonAmplitudeHasGammaFunctionChannelStructure : SourceClaim
-  leadingLowEnergyLimitMatchesYangMillsFourPoint : SourceClaim
-  alphaPrimeSquaredT8F4CorrectionIdentified : SourceClaim
-  noOrderAlphaPrimeFcubeCorrection : SourceClaim
-/-- Section 14.2 package:
-disc open-superstring amplitudes on a D-brane stack, including Yang-Mills
-matching and the first `alpha'^2 t8 F^4` correction. -/
-def DiscOpenGaugeAmplitudePackage
-    (data : DiscOpenGaugeAmplitudeData) : Prop :=
-  data.alphaPrime > 0 /\
-  data.openCoupling > 0 /\
-  data.stackSize > 0 /\
-  data.yMGaugeCoupling = data.openCoupling / Real.sqrt (8 * data.alphaPrime) /\
-  data.chanPatonTraceOrderingIncluded /\
-  data.threeGaugeBosonAmplitudeMatchesYangMillsVertex /\
-  data.fourGaugeBosonAmplitudeHasGammaFunctionChannelStructure /\
-  data.leadingLowEnergyLimitMatchesYangMillsFourPoint /\
-  data.alphaPrimeSquaredT8F4CorrectionIdentified /\
-  data.noOrderAlphaPrimeFcubeCorrection
+section BoundarySupermoduli
 
-/-- Source-claim discharge for Section 14.2 disc open-gauge amplitude package. -/
-def disc_open_gauge_amplitude_package_via_source_claim
-    (data : DiscOpenGaugeAmplitudeData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneDynamicsTypeIIDiscOpenGaugeAmplitudes
-      (DiscOpenGaugeAmplitudePackage data)) :
-    DiscOpenGaugeAmplitudePackage data :=
-  h_source.discharge
+/-- Even complex-dimension core for boundary super-Riemann surfaces:
+`6 h - 6 + 3 b + n_NS + n_R`. -/
+def typeIIBoundarySupermoduliEvenCore
+    (genus boundaries nsPunctures rPunctures : ℤ) : ℤ :=
+  6 * genus - 6 + 3 * boundaries + nsPunctures + rPunctures
 
-/-- Disc open+closed RR-coupling data for a BPS D-brane. -/
-structure DiscOpenClosedRrCouplingData where
-  rrClosedAndNsOpenDiscAmplitudeComputed : SourceClaim
-  worldvolumeChernSimonsCouplingA_wedge_FpIdentified : SourceClaim
-  transverseDisplacementCouplingToF_pPlusTwoIdentified : SourceClaim
-  dpBraneCarriesRrChargeUnderC_pPlusOne : SourceClaim
-  couplingNormalizationMatchesBoundaryStateDictionary : SourceClaim
-/-- Section 14.3 package:
-disc amplitudes with one RR closed-string and one NS open-string insertion,
-fixing Chern-Simons/worldvolume-displacement RR couplings. -/
-def DiscOpenClosedRrCouplingPackage
-    (data : DiscOpenClosedRrCouplingData) : Prop :=
-  data.rrClosedAndNsOpenDiscAmplitudeComputed /\
-  data.worldvolumeChernSimonsCouplingA_wedge_FpIdentified /\
-  data.transverseDisplacementCouplingToF_pPlusTwoIdentified /\
-  data.dpBraneCarriesRrChargeUnderC_pPlusOne /\
-  data.couplingNormalizationMatchesBoundaryStateDictionary
+/--
+Twice the odd dimension core for boundary super-Riemann surfaces:
+`2 * (4 h - 4 + 2 b + n_NS + n_R / 2)`.
 
-/-- Source-claim discharge for Section 14.3 disc open+closed RR-coupling package. -/
-def disc_open_closed_rr_coupling_package_via_source_claim
-    (data : DiscOpenClosedRrCouplingData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneDynamicsTypeIIDiscOpenClosedRrCouplings
-      (DiscOpenClosedRrCouplingPackage data)) :
-    DiscOpenClosedRrCouplingPackage data :=
-  h_source.discharge
+The doubled form avoids half-integers while retaining the source formula.
+-/
+def typeIIBoundarySupermoduliOddCoreTwice
+    (genus boundaries nsPunctures rPunctures : ℤ) : ℤ :=
+  2 * (4 * genus - 4 + 2 * boundaries + nsPunctures) + rPunctures
 
-/-- Cylinder-channel type-II interaction data between parallel D-branes. -/
-structure CylinderTypeIICancellationData where
-  nsnsCylinderAmplitudeComputed : SourceClaim
-  rrCylinderAmplitudeComputed : SourceClaim
-  jacobiThetaIdentityUsedForSectorCancellation : SourceClaim
-  parallelBpsBranePotentialCancels : SourceClaim
-  antiBraneFlipsRrContributionSign : SourceClaim
-  largeDistanceMasslessExchangeExtraction : SourceClaim
+/-- Total even real dimension after including the complex conjugate sector. -/
+def typeIIBoundarySupermoduliEvenRealDimension
+    (genus boundaries nsPunctures rPunctures : ℤ) : ℤ :=
+  2 * typeIIBoundarySupermoduliEvenCore
+    genus boundaries nsPunctures rPunctures
 
-/-- Section 14.4 package:
-type-II cylinder NSNS/RR exchange structure and BPS-force cancellation for
-parallel D-branes. -/
-def CylinderTypeIICancellationPackage
-    (data : CylinderTypeIICancellationData) : Prop :=
-  data.nsnsCylinderAmplitudeComputed /\
-  data.rrCylinderAmplitudeComputed /\
-  data.jacobiThetaIdentityUsedForSectorCancellation /\
-  data.parallelBpsBranePotentialCancels /\
-  data.antiBraneFlipsRrContributionSign /\
-  data.largeDistanceMasslessExchangeExtraction
+/--
+Adding a boundary component shifts the source dimension formula by the expected
+`3` even complex moduli and `4` doubled odd moduli.
+-/
+theorem typeIIBoundarySupermoduli_boundary_shift
+    (genus boundaries nsPunctures rPunctures : ℤ) :
+    typeIIBoundarySupermoduliEvenCore
+        genus (boundaries + 1) nsPunctures rPunctures
+      - typeIIBoundarySupermoduliEvenCore
+        genus boundaries nsPunctures rPunctures = 3 ∧
+    typeIIBoundarySupermoduliOddCoreTwice
+        genus (boundaries + 1) nsPunctures rPunctures
+      - typeIIBoundarySupermoduliOddCoreTwice
+        genus boundaries nsPunctures rPunctures = 4 := by
+  constructor
+  · unfold typeIIBoundarySupermoduliEvenCore
+    ring
+  · unfold typeIIBoundarySupermoduliOddCoreTwice
+    ring
 
-/-- Source-claim discharge for Section 14.4 cylinder NSNS/RR cancellation package. -/
-def cylinder_typeII_cancellation_package_via_source_claim
-    (data : CylinderTypeIICancellationData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneDynamicsTypeIICylinderNsnsRrCancellation
-      (CylinderTypeIICancellationPackage data)) :
-    CylinderTypeIICancellationPackage data :=
-  h_source.discharge
+/--
+Adding one Neveu-Schwarz puncture shifts the source dimension formula by one
+even complex modulus and two doubled odd moduli.
+-/
+theorem typeIIBoundarySupermoduli_ns_puncture_shift
+    (genus boundaries nsPunctures rPunctures : ℤ) :
+    typeIIBoundarySupermoduliEvenCore
+        genus boundaries (nsPunctures + 1) rPunctures
+      - typeIIBoundarySupermoduliEvenCore
+        genus boundaries nsPunctures rPunctures = 1 ∧
+    typeIIBoundarySupermoduliOddCoreTwice
+        genus boundaries (nsPunctures + 1) rPunctures
+      - typeIIBoundarySupermoduliOddCoreTwice
+        genus boundaries nsPunctures rPunctures = 2 := by
+  constructor
+  · unfold typeIIBoundarySupermoduliEvenCore
+    ring
+  · unfold typeIIBoundarySupermoduliOddCoreTwice
+    ring
 
-/-- Kappa-symmetric BPS D-brane action data in flat type-II superspace. -/
-structure BpsKappaSymmetricActionData where
-  alphaPrime : StringSlope
-  openCoupling : DimensionlessCoupling
-  braneTension : TensionScale
-  supersymmetryInvariantPiAndCalFConstructed : SourceClaim
-  dbiPlusWessZuminoAction : SourceClaim
-  kappaSymmetryProjectorSquaresToOne : SourceClaim
-  staticGaugeAndKappaGaugeFixingImplemented : SourceClaim
-  staticGaugeActionContainsGoldstinoAndBornInfeldData : SourceClaim
-  t8f4MatchingFixesTension : SourceClaim
-/-- Section 14.5.1 package:
-flat-space supersymmetric/kappa-symmetric DBI+WZ action and its static-gauge
-reduction to maximally supersymmetric worldvolume dynamics. -/
-def BpsKappaSymmetricActionPackage
-    (data : BpsKappaSymmetricActionData) : Prop :=
-  data.alphaPrime > 0 /\
-  data.openCoupling > 0 /\
-  data.braneTension = 2 / (Real.pi ^ (2 : Nat) * data.alphaPrime * data.openCoupling ^ (2 : Nat)) /\
-  data.supersymmetryInvariantPiAndCalFConstructed /\
-  data.dbiPlusWessZuminoAction /\
-  data.kappaSymmetryProjectorSquaresToOne /\
-  data.staticGaugeAndKappaGaugeFixingImplemented /\
-  data.staticGaugeActionContainsGoldstinoAndBornInfeldData /\
-  data.t8f4MatchingFixesTension
+/--
+For at least one boundary, the source spin-structure count
+`2 ^ (4 h + 2 b - 1)` is encoded by writing `boundaryMinusOne = b - 1`.
+-/
+def typeIIBoundarySpinStructureCount
+    (genus boundaryMinusOne : ℕ) : ℕ :=
+  2 ^ (4 * genus + 2 * boundaryMinusOne + 1)
 
-/-- Source-claim discharge for Section 14.5.1 kappa-symmetric BPS action package. -/
-def bps_kappa_symmetric_action_package_via_source_claim
-    (data : BpsKappaSymmetricActionData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneDynamicsTypeIIBpsKappaSymmetricAction
-      (BpsKappaSymmetricActionPackage data)) :
-    BpsKappaSymmetricActionPackage data :=
-  h_source.discharge
+/-- Adding an additional boundary multiplies the spin-structure count by four. -/
+theorem typeIIBoundarySpinStructureCount_nextBoundary
+    (genus boundaryMinusOne : ℕ) :
+    typeIIBoundarySpinStructureCount genus (boundaryMinusOne + 1)
+      = 4 * typeIIBoundarySpinStructureCount genus boundaryMinusOne := by
+  unfold typeIIBoundarySpinStructureCount
+  have h_exp :
+      4 * genus + 2 * (boundaryMinusOne + 1) + 1
+        = (4 * genus + 2 * boundaryMinusOne + 1) + 2 := by
+    omega
+  rw [h_exp, pow_add]
+  norm_num
+  ring
 
-/-- BPS D-brane couplings to type-II massless closed-string backgrounds. -/
-structure BpsBackgroundCouplingData where
-  dbiTermIncludesDilatonMetricBAndWorldvolumeF : SourceClaim
-  wessZuminoTermIncludesRrPotentialSum : SourceClaim
-  rrChargeDensityEqualsTension : SourceClaim
-  gravitonDilatonExchangeMatchesCylinderLargeDistance : SourceClaim
-  rrCouplingsMatchDiscOpenClosedAmplitudes : SourceClaim
-/-- Section 14.5.2 package:
-bosonic part of the BPS D-brane action in general backgrounds, including RR
-Wess-Zumino couplings and force-cancellation consistency. -/
-def BpsBackgroundCouplingPackage (data : BpsBackgroundCouplingData) : Prop :=
-  data.dbiTermIncludesDilatonMetricBAndWorldvolumeF /\
-  data.wessZuminoTermIncludesRrPotentialSum /\
-  data.rrChargeDensityEqualsTension /\
-  data.gravitonDilatonExchangeMatchesCylinderLargeDistance /\
-  data.rrCouplingsMatchDiscOpenClosedAmplitudes
+/-- Denominator power `2 ^ (2 h + b)` in the open-closed perturbation expansion. -/
+def typeIIOpenClosedNormalizationDenominator
+    (genus boundaries : ℕ) : ℕ :=
+  2 ^ (2 * genus + boundaries)
 
-/-- Source-claim discharge for Section 14.5.2 background-coupling package. -/
-def bps_background_coupling_package_via_source_claim
-    (data : BpsBackgroundCouplingData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneDynamicsTypeIIBpsBackgroundCouplings
-      (BpsBackgroundCouplingPackage data)) :
-    BpsBackgroundCouplingPackage data :=
-  h_source.discharge
+/-- Adding a boundary doubles the open-closed normalization denominator. -/
+theorem typeIIOpenClosedNormalization_boundary
+    (genus boundaries : ℕ) :
+    typeIIOpenClosedNormalizationDenominator genus (boundaries + 1)
+      = 2 * typeIIOpenClosedNormalizationDenominator genus boundaries := by
+  unfold typeIIOpenClosedNormalizationDenominator
+  have h_exp :
+      2 * genus + (boundaries + 1)
+        = (2 * genus + boundaries) + 1 := by
+    omega
+  rw [h_exp, pow_add]
+  norm_num
+  ring
 
-/-- RR-charge quantization data for electric/magnetic dual D-branes. -/
-structure RrChargeDiracQuantizationData where
-  kappa : Real
-  rrChargeDensityDp : ChargeDensityScale
-  rrChargeDensityDual : ChargeDensityScale
-  magneticFluxFromDualBraneSource : SourceClaim
-  diracQuantizationFromBraneActionSingleValuedness : SourceClaim
-  minimalChargeConditionSatisfied : SourceClaim
-  typeIIAAndTypeIIBPhysicalCouplingDictionaries : SourceClaim
+/-- Adding a handle multiplies the open-closed normalization denominator by four. -/
+theorem typeIIOpenClosedNormalization_handle
+    (genus boundaries : ℕ) :
+    typeIIOpenClosedNormalizationDenominator (genus + 1) boundaries
+      = 4 * typeIIOpenClosedNormalizationDenominator genus boundaries := by
+  unfold typeIIOpenClosedNormalizationDenominator
+  have h_exp :
+      2 * (genus + 1) + boundaries
+        = (2 * genus + boundaries) + 2 := by
+    omega
+  rw [h_exp, pow_add]
+  norm_num
+  ring
 
-/-- Section 14.5.3 package:
-RR electric/magnetic duality and Dirac quantization of D-brane charges. -/
-def RrChargeDiracQuantizationPackage
-    (data : RrChargeDiracQuantizationData) : Prop :=
-  data.kappa ≠ 0 /\
-  data.rrChargeDensityDp * data.rrChargeDensityDual = Real.pi / (data.kappa ^ (2 : Nat)) /\
-  data.magneticFluxFromDualBraneSource /\
-  data.diracQuantizationFromBraneActionSingleValuedness /\
-  data.minimalChargeConditionSatisfied /\
-  data.typeIIAAndTypeIIBPhysicalCouplingDictionaries
+end BoundarySupermoduli
 
-/-- Source-claim discharge for Section 14.5.3 RR-charge quantization package. -/
-def rr_charge_dirac_quantization_package_via_source_claim
-    (data : RrChargeDiracQuantizationData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneDynamicsTypeIIRrChargeDiracQuantization
-      (RrChargeDiracQuantizationPackage data)) :
-    RrChargeDiracQuantizationPackage data :=
-  h_source.discharge
+section DiscAmplitudes
 
-/-- General supersymmetric wrapped-D-brane condition data. -/
-structure WrappedBraneSupersymmetryData where
-  kappaProjectorConditionImplemented : SourceClaim
-  supersymmetryPreservationAsLinearProjectorConstraint : SourceClaim
-  matrixUpsilonSquaresToOneAlongConfiguration : SourceClaim
-  zeroWorldvolumeFluxLimitRecovered : SourceClaim
-/-- Section 14.6 package:
-supersymmetric wrapped-D-brane criterion from kappa projector constraints. -/
-def WrappedBraneSupersymmetryPackage
-    (data : WrappedBraneSupersymmetryData) : Prop :=
-  data.kappaProjectorConditionImplemented /\
-  data.supersymmetryPreservationAsLinearProjectorConstraint /\
-  data.matrixUpsilonSquaresToOneAlongConfiguration /\
-  data.zeroWorldvolumeFluxLimitRecovered
+/--
+Disc gauge coupling in the Section 14 convention:
+`g_YM = g_o / sqrt (8 alpha')`.
+-/
+def typeIIDiscYangMillsCoupling
+    (alphaPrime openCoupling : ℝ) : ℝ :=
+  openCoupling / Real.sqrt (8 * alphaPrime)
 
-/-- Source-claim discharge for Section 14.6 wrapped-brane supersymmetry criterion package. -/
-def wrapped_brane_supersymmetry_package_via_source_claim
-    (data : WrappedBraneSupersymmetryData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneDynamicsTypeIIWrappedBraneSupersymmetry
-      (WrappedBraneSupersymmetryPackage data)) :
-    WrappedBraneSupersymmetryPackage data :=
-  h_source.discharge
+/-- The disc gauge-coupling formula recovers the open coupling after rescaling. -/
+theorem typeIIDiscYangMillsCoupling_rescale
+    {alphaPrime openCoupling : ℝ} (h_alpha : 0 < alphaPrime) :
+    typeIIDiscYangMillsCoupling alphaPrime openCoupling
+        * Real.sqrt (8 * alphaPrime)
+      = openCoupling := by
+  have h_inside : 0 < 8 * alphaPrime := by positivity
+  have h_sqrt : Real.sqrt (8 * alphaPrime) ≠ 0 := by
+    exact ne_of_gt (Real.sqrt_pos_of_pos h_inside)
+  unfold typeIIDiscYangMillsCoupling
+  field_simp [h_sqrt]
 
-/-- D2-brane holomorphic-curve BPS configuration data. -/
-structure D2HolomorphicCurveBpsData where
-  holomorphicEmbeddingInComplexCoordinates : SourceClaim
-  projectorConstraintsOnConstantSpinorImplemented : SourceClaim
-  quarterBpsFractionInFlatSpace : SourceClaim
-  halfBpsFractionInCalabiYauCompactification : SourceClaim
-/-- Section 14.6.1 package:
-D2-branes wrapping holomorphic curves and corresponding preserved-supercharge
-fractions in flat and compactified settings. -/
-def D2HolomorphicCurveBpsPackage (data : D2HolomorphicCurveBpsData) : Prop :=
-  data.holomorphicEmbeddingInComplexCoordinates /\
-  data.projectorConstraintsOnConstantSpinorImplemented /\
-  data.quarterBpsFractionInFlatSpace /\
-  data.halfBpsFractionInCalabiYauCompactification
+/-- Coefficient of the first non-Yang-Mills four-field correction on the disc. -/
+def typeIIFourGaugeAlphaPrimeSquaredCoefficient
+    (alphaPrime yangMillsCoupling : ℝ) : ℝ :=
+  Real.pi ^ 2 * alphaPrime ^ 2 / (48 * yangMillsCoupling ^ 2)
 
-/-- Source-claim discharge for Section 14.6.1 D2 holomorphic-curve BPS package. -/
-def d2_holomorphic_curve_bps_package_via_source_claim
-    (data : D2HolomorphicCurveBpsData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneDynamicsTypeIID2HolomorphicCurveBps
-      (D2HolomorphicCurveBpsPackage data)) :
-    D2HolomorphicCurveBpsPackage data :=
-  h_source.discharge
+/--
+The four-gauge-field correction has the Section 14 denominator
+`48 g_YM^2`.
+-/
+theorem typeIIFourGaugeAlphaPrimeSquaredCoefficient_rescale
+    {alphaPrime yangMillsCoupling : ℝ}
+    (h_g : yangMillsCoupling ≠ 0) :
+    typeIIFourGaugeAlphaPrimeSquaredCoefficient
+        alphaPrime yangMillsCoupling
+        * (48 * yangMillsCoupling ^ 2)
+      = Real.pi ^ 2 * alphaPrime ^ 2 := by
+  have h_den : 48 * yangMillsCoupling ^ 2 ≠ 0 := by
+    nlinarith [sq_pos_of_ne_zero h_g]
+  unfold typeIIFourGaugeAlphaPrimeSquaredCoefficient
+  field_simp [h_den]
 
-/-- D3-brane special-Lagrangian BPS configuration data. -/
-structure D3SpecialLagrangianBpsData where
-  lagrangianConditionOnEmbedding : SourceClaim
-  specialLagrangianPhaseConstraintOnHolomorphicThreeForm : SourceClaim
-  constantSpinorProjectorConstraintsImplemented : SourceClaim
-  eighthBpsFractionInFlatSpace : SourceClaim
-  halfBpsFractionInCalabiYauCompactification : SourceClaim
-/-- Section 14.6.2 package:
-D3-branes wrapping special-Lagrangian cycles and supersymmetry projectors. -/
-def D3SpecialLagrangianBpsPackage
-    (data : D3SpecialLagrangianBpsData) : Prop :=
-  data.lagrangianConditionOnEmbedding /\
-  data.specialLagrangianPhaseConstraintOnHolomorphicThreeForm /\
-  data.constantSpinorProjectorConstraintsImplemented /\
-  data.eighthBpsFractionInFlatSpace /\
-  data.halfBpsFractionInCalabiYauCompactification
+/--
+Open-string representation of the BPS Dp-brane tension appearing before the
+closed-string coupling rewrite.
+-/
+def typeIIOpenStringDbraneTension
+    (alphaPrime openCoupling : ℝ) : ℝ :=
+  2 / (Real.pi ^ 2 * alphaPrime * openCoupling ^ 2)
 
-/-- Source-claim discharge for Section 14.6.2 D3 special-Lagrangian BPS package. -/
-def d3_special_lagrangian_bps_package_via_source_claim
-    (data : D3SpecialLagrangianBpsData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneDynamicsTypeIID3SpecialLagrangianBps
-      (D3SpecialLagrangianBpsPackage data)) :
-    D3SpecialLagrangianBpsPackage data :=
-  h_source.discharge
+/-- The open-string D-brane tension formula recovers its numerator after rescaling. -/
+theorem typeIIOpenStringDbraneTension_rescale
+    {alphaPrime openCoupling : ℝ}
+    (h_alpha : alphaPrime ≠ 0) (h_open : openCoupling ≠ 0) :
+    typeIIOpenStringDbraneTension alphaPrime openCoupling
+        * (Real.pi ^ 2 * alphaPrime * openCoupling ^ 2)
+      = 2 := by
+  have h_pi : Real.pi ≠ 0 := Real.pi_ne_zero
+  have h_den : Real.pi ^ 2 * alphaPrime * openCoupling ^ 2 ≠ 0 := by
+    exact mul_ne_zero (mul_ne_zero (pow_ne_zero 2 h_pi) h_alpha)
+      (pow_ne_zero 2 h_open)
+  unfold typeIIOpenStringDbraneTension
+  field_simp [h_den]
 
-/-- Worldvolume-flux BPS and BIon configuration data. -/
-structure WorldvolumeFluxBionData where
-  bpsConditionRelatingTransverseSlopeAndElectricField : SourceClaim
-  quarterBpsProjectorConditionForBion : SourceClaim
-  bionCoulombLikeProfileExists : SourceClaim
-  bionEnergyDensityMatchesFundamentalStringTensionTimesCharge : SourceClaim
-  d1WithConstantElectricFieldInterpretedAsF1D1BoundState : SourceClaim
-/-- Section 14.6.3 package:
-worldvolume flux preserving supersymmetry, including BIon solutions and
-fundamental-string charge interpretation. -/
-def WorldvolumeFluxBionPackage (data : WorldvolumeFluxBionData) : Prop :=
-  data.bpsConditionRelatingTransverseSlopeAndElectricField /\
-  data.quarterBpsProjectorConditionForBion /\
-  data.bionCoulombLikeProfileExists /\
-  data.bionEnergyDensityMatchesFundamentalStringTensionTimesCharge /\
-  data.d1WithConstantElectricFieldInterpretedAsF1D1BoundState
+end DiscAmplitudes
 
-/-- Source-claim discharge for Section 14.6.3 worldvolume-flux/BIon package. -/
-def worldvolume_flux_bion_package_via_source_claim
-    (data : WorldvolumeFluxBionData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneDynamicsTypeIIWorldvolumeFluxBion
-      (WorldvolumeFluxBionPackage data)) :
-    WorldvolumeFluxBionPackage data :=
-  h_source.discharge
+section CylinderAndCharges
 
-/-- Non-Abelian low-energy effective theory data for coincident D-branes. -/
-structure StackedDbraneNonAbelianData where
-  stackSize : Nat
-  maximallySupersymmetricYangMillsContentRealized : SourceClaim
-  scalarCommutatorPotentialPresent : SourceClaim
-  fermionYukawaCommutatorCouplingPresent : SourceClaim
-  adjointFieldContentFromChanPatonSector : SourceClaim
-  commutingScalarVacuaDiagonalizeToBranePositions : SourceClaim
-  stretchedStringMassFromEigenvalueSeparation : SourceClaim
-/-- Section 14.7 package:
-low-energy non-Abelian worldvolume gauge theory for stacked D-branes. -/
-def StackedDbraneNonAbelianPackage
-    (data : StackedDbraneNonAbelianData) : Prop :=
-  data.stackSize > 0 /\
-  data.maximallySupersymmetricYangMillsContentRealized /\
-  data.scalarCommutatorPotentialPresent /\
-  data.fermionYukawaCommutatorCouplingPresent /\
-  data.adjointFieldContentFromChanPatonSector /\
-  data.commutingScalarVacuaDiagonalizeToBranePositions /\
-  data.stretchedStringMassFromEigenvalueSeparation
+/-- Total long-distance cylinder amplitude after separating NSNS and RR exchange. -/
+def typeIICylinderExchangeTotal (nsns rr : ℝ) : ℝ :=
+  nsns + rr
 
-/-- Source-claim discharge for Section 14.7 stacked D-brane non-Abelian package. -/
-def stacked_dbrane_non_abelian_package_via_source_claim
-    (data : StackedDbraneNonAbelianData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneDynamicsTypeIINonAbelianStackedEffectiveTheory
-      (StackedDbraneNonAbelianPackage data)) :
-    StackedDbraneNonAbelianPackage data :=
-  h_source.discharge
+/-- BPS branes cancel the cylinder force when the RR exchange is minus NSNS. -/
+theorem typeIICylinderBpsCancellation
+    {nsns rr : ℝ} (h_rr : rr = -nsns) :
+    typeIICylinderExchangeTotal nsns rr = 0 := by
+  unfold typeIICylinderExchangeTotal
+  rw [h_rr]
+  ring
 
-/-- D0-brane scattering and BFSS matrix-quantum-mechanics data. -/
-structure D0ScatteringBfssData where
-  alphaPrime : StringSlope
-  typeIIAStringCoupling : DimensionlessCoupling
-  d0Mass : InvariantMass
-  movingD0CylinderAmplitudeComputed : SourceClaim
-  longDistancePotentialStartsAtV4OverR7 : SourceClaim
-  lowEnergyLimitGivesMatrixQuantumMechanics : SourceClaim
-  suNConstraintGeneratorConditionImplemented : SourceClaim
-  bfssHamiltonianAndSuperchargeAlgebra : SourceClaim
-  thresholdBoundStateAndWittenIndexOneStatement : SourceClaim
-/-- Section 14.8 package:
-D0-brane scattering from cylinder amplitudes and the BFSS matrix-QM effective
-description of short-distance multi-D0 dynamics. -/
-def D0ScatteringBfssPackage (data : D0ScatteringBfssData) : Prop :=
-  data.alphaPrime > 0 /\
-  data.typeIIAStringCoupling > 0 /\
-  data.d0Mass = 1 / (data.typeIIAStringCoupling * Real.sqrt data.alphaPrime) /\
-  data.movingD0CylinderAmplitudeComputed /\
-  data.longDistancePotentialStartsAtV4OverR7 /\
-  data.lowEnergyLimitGivesMatrixQuantumMechanics /\
-  data.suNConstraintGeneratorConditionImplemented /\
-  data.bfssHamiltonianAndSuperchargeAlgebra /\
-  data.thresholdBoundStateAndWittenIndexOneStatement
+/-- A brane-antibrane flips the RR sign and doubles the attractive exchange. -/
+theorem typeIICylinderBraneAntibraneDoubling
+    (nsns : ℝ) :
+    typeIICylinderExchangeTotal nsns nsns = 2 * nsns := by
+  unfold typeIICylinderExchangeTotal
+  ring
 
-/-- Source-claim discharge for Section 14.8 D0-scattering/BFSS package. -/
-def d0_scattering_bfss_package_via_source_claim
-    (data : D0ScatteringBfssData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringDbraneDynamicsTypeIID0ScatteringBfssMatrixQM
-      (D0ScatteringBfssPackage data)) :
-    D0ScatteringBfssPackage data :=
-  h_source.discharge
+/-- Product of electric and magnetic RR charge densities in Section 14 units. -/
+def typeIIRrChargeProduct (kappa : ℝ) : ℝ :=
+  Real.pi / kappa ^ 2
 
-end PhysicsLogic.StringTheory
+/-- Dirac pairing `2 kappa^2 mu_p mu_{6-p}` built from the charge product. -/
+def typeIIDiracPairingUnits (kappa : ℝ) : ℝ :=
+  2 * kappa ^ 2 * typeIIRrChargeProduct kappa
+
+/--
+The Section 14 charge product gives the minimal Dirac pairing `2 pi` whenever
+the gravitational coupling is nonzero.
+-/
+theorem typeIIDiracPairingUnits_minimal
+    {kappa : ℝ} (h_kappa : kappa ≠ 0) :
+    typeIIDiracPairingUnits kappa = 2 * Real.pi := by
+  have h_sq : kappa ^ 2 ≠ 0 := pow_ne_zero 2 h_kappa
+  unfold typeIIDiracPairingUnits typeIIRrChargeProduct
+  field_simp [h_sq]
+
+/-- Type-IIB string coupling obtained from the D1 tension. -/
+def typeIIBStringCouplingFromD1Tension
+    (alphaPrime d1Tension : ℝ) : ℝ :=
+  1 / (2 * Real.pi * alphaPrime * d1Tension)
+
+/-- Rescaling the D1-tension formula recovers the unit numerator. -/
+theorem typeIIBStringCouplingFromD1Tension_rescale
+    {alphaPrime d1Tension : ℝ}
+    (h_alpha : alphaPrime ≠ 0) (h_tension : d1Tension ≠ 0) :
+    typeIIBStringCouplingFromD1Tension alphaPrime d1Tension
+        * (2 * Real.pi * alphaPrime * d1Tension)
+      = 1 := by
+  have h_den : 2 * Real.pi * alphaPrime * d1Tension ≠ 0 := by
+    exact mul_ne_zero
+      (mul_ne_zero (mul_ne_zero (by norm_num) Real.pi_ne_zero) h_alpha)
+      h_tension
+  unfold typeIIBStringCouplingFromD1Tension
+  field_simp [h_den]
+
+/-- Type-IIA string coupling obtained from the D0 mass. -/
+def typeIIAStringCouplingFromD0Mass
+    (alphaPrime d0Mass : ℝ) : ℝ :=
+  1 / (Real.sqrt alphaPrime * d0Mass)
+
+/-- Rescaling the D0-mass formula recovers the unit numerator. -/
+theorem typeIIAStringCouplingFromD0Mass_rescale
+    {alphaPrime d0Mass : ℝ}
+    (h_alpha : 0 < alphaPrime) (h_mass : d0Mass ≠ 0) :
+    typeIIAStringCouplingFromD0Mass alphaPrime d0Mass
+        * (Real.sqrt alphaPrime * d0Mass)
+      = 1 := by
+  have h_sqrt : Real.sqrt alphaPrime ≠ 0 :=
+    ne_of_gt (Real.sqrt_pos_of_pos h_alpha)
+  have h_den : Real.sqrt alphaPrime * d0Mass ≠ 0 := by
+    exact mul_ne_zero h_sqrt h_mass
+  unfold typeIIAStringCouplingFromD0Mass
+  field_simp [h_den]
+
+/-- D0 mass in Type-IIA variables, `T_0 = 1 / (g_A sqrt alpha')`. -/
+def typeIIAD0MassFromStringCoupling
+    (alphaPrime stringCoupling : ℝ) : ℝ :=
+  1 / (stringCoupling * Real.sqrt alphaPrime)
+
+/-- Rescaling the Type-IIA D0 mass formula recovers the unit numerator. -/
+theorem typeIIAD0MassFromStringCoupling_rescale
+    {alphaPrime stringCoupling : ℝ}
+    (h_alpha : 0 < alphaPrime) (h_coupling : stringCoupling ≠ 0) :
+    typeIIAD0MassFromStringCoupling alphaPrime stringCoupling
+        * (stringCoupling * Real.sqrt alphaPrime)
+      = 1 := by
+  have h_sqrt : Real.sqrt alphaPrime ≠ 0 :=
+    ne_of_gt (Real.sqrt_pos_of_pos h_alpha)
+  have h_den : stringCoupling * Real.sqrt alphaPrime ≠ 0 :=
+    mul_ne_zero h_coupling h_sqrt
+  unfold typeIIAD0MassFromStringCoupling
+  field_simp [h_den]
+
+end CylinderAndCharges
+
+section WrappedBranesAndBions
+
+/--
+Worldvolume electric field forced by the flat BIon BPS equation
+`dX/dr = -2 pi alpha' F_{0r}`.
+-/
+def typeIIBionElectricFieldFromSlope
+    (alphaPrime transverseSlope : ℝ) : ℝ :=
+  -transverseSlope / (2 * Real.pi * alphaPrime)
+
+/-- The BIon electric field solves the first-order BPS relation. -/
+theorem typeIIBionElectricField_solves_bps_equation
+    {alphaPrime transverseSlope : ℝ} (h_alpha : alphaPrime ≠ 0) :
+    transverseSlope
+        + 2 * Real.pi * alphaPrime
+          * typeIIBionElectricFieldFromSlope alphaPrime transverseSlope
+      = 0 := by
+  have h_den : 2 * Real.pi * alphaPrime ≠ 0 := by
+    exact mul_ne_zero (mul_ne_zero (by norm_num) Real.pi_ne_zero) h_alpha
+  unfold typeIIBionElectricFieldFromSlope
+  field_simp [h_den]
+  ring
+
+/-- Energy density per distance for `q` fundamental strings ending on a BIon spike. -/
+def typeIIBionEnergyDensityPerDistance
+    (alphaPrime q : ℝ) : ℝ :=
+  q / (2 * Real.pi * alphaPrime)
+
+/-- The BIon spike energy density is `q` times the fundamental-string tension. -/
+theorem typeIIBionEnergyDensity_fundamentalStringTension
+    (alphaPrime q : ℝ) :
+    typeIIBionEnergyDensityPerDistance alphaPrime q
+      = q * fundamentalStringTension alphaPrime := by
+  unfold typeIIBionEnergyDensityPerDistance fundamentalStringTension
+  ring
+
+end WrappedBranesAndBions
+
+section StackedBranesAndD0
+
+/-- Number of adjoint matrix components for a stack of `N` coincident D-branes. -/
+def typeIIAdjointMatrixModeCount (rank : ℕ) : ℕ :=
+  rank * rank
+
+/-- Mass of a string stretched by a transverse separation in a brane stack. -/
+def typeIIStackedDbraneStretchedMass
+    (alphaPrime separation : ℝ) : ℝ :=
+  separation / (2 * Real.pi * alphaPrime)
+
+/-- Rescaling the stretched-string mass recovers the geometric separation. -/
+theorem typeIIStackedDbraneStretchedMass_rescale
+    {alphaPrime separation : ℝ} (h_alpha : alphaPrime ≠ 0) :
+    typeIIStackedDbraneStretchedMass alphaPrime separation
+        * (2 * Real.pi * alphaPrime)
+      = separation := by
+  have h_den : 2 * Real.pi * alphaPrime ≠ 0 := by
+    exact mul_ne_zero (mul_ne_zero (by norm_num) Real.pi_ne_zero) h_alpha
+  unfold typeIIStackedDbraneStretchedMass
+  field_simp [h_den]
+
+/-- Dimension of the fermionic Clifford module in the BFSS matrix model. -/
+def typeIIBfssFermionicCliffordModuleDimension
+    (rank : ℕ) : ℕ :=
+  2 ^ (8 * rank * rank)
+
+/-- Leading small-velocity long-distance potential between D0-branes. -/
+def typeIID0LongDistancePotentialLeading
+    (alphaPrime velocity separation : ℝ) : ℝ :=
+  -((2 * Real.pi * alphaPrime) ^ 3
+      * (15 / 16 : ℝ)
+      * velocity ^ 4
+      / separation ^ 7)
+
+/-- Rescaling by `r^7` recovers the Section 14 D0 scattering numerator. -/
+theorem typeIID0LongDistancePotentialLeading_rescale
+    {alphaPrime velocity separation : ℝ} (h_sep : separation ≠ 0) :
+    typeIID0LongDistancePotentialLeading alphaPrime velocity separation
+        * separation ^ 7
+      =
+    -((2 * Real.pi * alphaPrime) ^ 3
+      * (15 / 16 : ℝ)
+      * velocity ^ 4) := by
+  have h_sep7 : separation ^ (7 : ℕ) ≠ 0 :=
+    pow_ne_zero 7 h_sep
+  unfold typeIID0LongDistancePotentialLeading
+  field_simp [h_sep7]
+
+/-- Center-of-mass kinetic term in the BFSS Hamiltonian split. -/
+def typeIIBfssCenterOfMassKinetic
+    (massScale : ℝ) (rank : ℕ) (momentum : ℝ) : ℝ :=
+  massScale / (2 * (rank : ℝ)) * momentum ^ 2
+
+/-- Rescaling the BFSS center-of-mass term recovers `M p^2`. -/
+theorem typeIIBfssCenterOfMassKinetic_rescale
+    {massScale momentum : ℝ} {rank : ℕ}
+    (h_rank : (rank : ℝ) ≠ 0) :
+    typeIIBfssCenterOfMassKinetic massScale rank momentum
+        * (2 * (rank : ℝ))
+      = massScale * momentum ^ 2 := by
+  have h_den : 2 * (rank : ℝ) ≠ 0 := by
+    exact mul_ne_zero (by norm_num) h_rank
+  unfold typeIIBfssCenterOfMassKinetic
+  field_simp [h_den]
+
+end StackedBranesAndD0
+
+end
+
+end StringTheory
+end PhysicsLogic

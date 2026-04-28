@@ -1514,8 +1514,21 @@ check_has_matches "Bosonic D-brane dynamics derives long-string subtraction" \
   'theorem\s+longStringRenormalizedEnergy_recovery\b' PhysicsLogic/StringTheory/DBraneDynamicsBosonic.lean
 check_no_matches "Bosonic D-brane dynamics retired support ids are absent" \
   'stringDbraneDynamicsBosonic' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
-check_has_matches "Type-II D-brane dynamics packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
-check_no_matches "Type-II D-brane dynamics helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
+check_no_matches "Type-II D-brane dynamics has no retired source-claim packages" \
+  'StringSourceClaim|AssumptionId|stringDbraneDynamicsTypeII|_via_source_claim|_via_assumption|Assumption-discharge|Package' \
+  PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
+check_has_matches "Type-II D-brane dynamics derives boundary supermoduli shifts" \
+  'theorem\s+typeIIBoundarySupermoduli_boundary_shift\b' PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
+check_has_matches "Type-II D-brane dynamics derives disc Yang-Mills rescaling" \
+  'theorem\s+typeIIDiscYangMillsCoupling_rescale\b' PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
+check_has_matches "Type-II D-brane dynamics derives RR Dirac pairing" \
+  'theorem\s+typeIIDiracPairingUnits_minimal\b' PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
+check_has_matches "Type-II D-brane dynamics derives BIon BPS relation" \
+  'theorem\s+typeIIBionElectricField_solves_bps_equation\b' PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
+check_has_matches "Type-II D-brane dynamics derives D0 scattering numerator" \
+  'theorem\s+typeIID0LongDistancePotentialLeading_rescale\b' PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean
+check_no_matches "Type-II D-brane dynamics retired support ids are absent" \
+  'stringDbraneDynamicsTypeII' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_has_matches "D-brane packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/DBranes.lean
 check_no_matches "D-brane helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/DBranes.lean
 check_no_matches "Matrix theory has no retired source-claim packages" 'StringSourceClaim|BFSSUpliftParameterPackage|BFSSNearHorizonPackage|BFSSBlackHoleThermalPackage|BFSSMicrocanonicalEntropyPackage|BFSSMomentumMapPackage|BFSSSmatrixConjecturePackage|MatrixStringGaugeCouplingPackage|MatrixStringSymmetricOrbifoldPackage|DVVTwistDeformationPackage|DVVCoefficientNormalizationPackage|MatrixStringTreeAmplitudePackage|MatrixStringLargeNConjecturePackage|_via_source_claim|_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/MatrixTheory.lean
