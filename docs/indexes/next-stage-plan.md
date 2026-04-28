@@ -76,6 +76,7 @@ rather than more metadata.
 | 28 | GR singularity theorem-record cleanup | Partial | Cosmic-censorship, BKL, Kerr-ring, Schwarzschild-spacelike, compactification, RN singularity, and Kerr energy-extraction theorem records removed; inverse-radius blow-up and RN/Kerr extremal horizon-coincidence proofs landed; continue toward Schwarzschild/Kerr/RN curvature scalar derivations |
 | 29 | GR gravitational-wave theorem-record cleanup | Partial | `GWTheory`, `GWSources`, and `GWDetection` records removed; chirp-mass positivity and plus/cross detector-response contractions now derive concrete amplitudes; continue toward TT plane-wave and quadrupole-power derivations |
 | 30 | GR cosmology theorem-record cleanup | Partial | Cosmological parameter, solution, maximal-symmetry, and observation records removed; de Sitter positivity/Hubble, redshift-ratio, and CMB-scaling value theorems landed; continue toward concrete matter/radiation FLRW solutions |
+| 31 | GR energy-condition cleanup | Partial | `PerfectFluidEnergyConditionData` and its combined wrapper removed; generic stress-contraction/NEC/WEC predicates remain, and a concrete Minkowski rest-frame perfect fluid now derives its stress contraction, WEC, and NEC from `ρ ≥ 0`, `ρ+p ≥ 0`, and timelike/null metric equations |
 
 ## Stage 0: Coordination And Gates
 
@@ -102,7 +103,9 @@ Deliverables:
   RN/Kerr have no uninstantiated censorship/compactification/singularity theorem
   records, gravitational-wave source/detection records are replaced by concrete
   chirp/detector theorems, cosmology solution/observation records are replaced
-  by de Sitter/redshift/CMB formula theorems, Goldstone mode conclusions are
+  by de Sitter/redshift/CMB formula theorems, perfect-fluid energy-condition
+  bundles are replaced by concrete Minkowski rest-frame stress-contraction
+  theorems, Goldstone mode conclusions are
   imported conclusions, and definition-compatibility boundaries exercise
   Grassmann-even actions.
 - `docs/indexes/mission-readiness-audit.md` exists and records the

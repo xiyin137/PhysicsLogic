@@ -254,6 +254,12 @@ These recent improvements should not be undone:
   predicates and derives de Sitter scale-factor positivity, constant de Sitter
   Hubble rate, the redshift scale-factor ratio, and CMB temperature-scaling
   value from explicit formulas.
+- `GeneralRelativity.EnergyConditions` no longer packages perfect-fluid energy
+  conditions in `PerfectFluidEnergyConditionData` or a combined theorem wrapper.
+  It keeps the generic WEC/NEC predicates and stress-tensor contraction theorem,
+  and adds a concrete Minkowski rest-frame perfect fluid whose stress
+  contraction, WEC, and NEC are derived directly from `ρ ≥ 0`, `ρ+p ≥ 0`,
+  and the timelike/null metric equations.
 - `ClassicalFieldTheory.Electromagnetic` now has a concrete affine U(1)
   Maxwell substrate: affine potentials, field strength `F=dA`, gauge
   transformation by a quadratic phase, derived gauge invariance, Bianchi, and

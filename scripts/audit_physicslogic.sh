@@ -814,8 +814,17 @@ check_has_matches "GR derives perfect-fluid stress quadratic contraction" \
 check_has_matches "GR derives perfect-fluid NEC from rho-plus-pressure" \
   'theorem\s+perfectFluid_satisfies_nullEnergyCondition\b' \
   PhysicsLogic/GeneralRelativity/EnergyConditions.lean
-check_has_matches "GR derives perfect-fluid energy conditions from explicit data" \
-  'theorem\s+perfectFluid_satisfies_energyConditions\b' \
+check_no_matches "GR perfect-fluid energy conditions have no theorem-record data bundle" \
+  'structure\s+PerfectFluidEnergyConditionData\b|theorem\s+perfectFluid_satisfies_energyConditions\b' \
+  PhysicsLogic/GeneralRelativity/EnergyConditions.lean
+check_has_matches "GR computes Minkowski rest-fluid stress contraction" \
+  'theorem\s+minkowskiRestPerfectFluid_stressQuadratic\b' \
+  PhysicsLogic/GeneralRelativity/EnergyConditions.lean
+check_has_matches "GR derives Minkowski rest-fluid WEC" \
+  'theorem\s+minkowskiRestPerfectFluid_satisfies_weakEnergyCondition\b' \
+  PhysicsLogic/GeneralRelativity/EnergyConditions.lean
+check_has_matches "GR derives Minkowski rest-fluid NEC" \
+  'theorem\s+minkowskiRestPerfectFluid_satisfies_nullEnergyCondition\b' \
   PhysicsLogic/GeneralRelativity/EnergyConditions.lean
 check_no_matches "GR perfect-fluid energy conditions have no support-token wrapper" \
   'perfect_fluid_satisfies_energy_conditions_via_assumption|PhysicsAssumption|MathSupportAssumption|AssumptionId\.perfectFluidEnergyConditions|_via_assumption' \

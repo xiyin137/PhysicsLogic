@@ -1150,9 +1150,9 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
   else if entry.id = AssumptionId.perfectFluidEnergyConditions then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.GeneralRelativity.perfectFluid_satisfies_energyConditions
+      replacementTarget := some `PhysicsLogic.GeneralRelativity.minkowskiRestPerfectFluid_satisfies_weakEnergyCondition
       rationale :=
-        "Perfect-fluid WEC/NEC in this coordinate interface is an algebraic stress-tensor contraction statement plus an explicit Lorentz-frame positivity input; it should not be discharged by a global physics assumption token." }
+        "Perfect-fluid WEC/NEC must be proved by stress-tensor contraction. The concrete Minkowski rest-fluid WEC theorem is now derived directly; the fully Lorentz-covariant proof remains mathematical debt rather than an assumption token." }
   else if entry.id = AssumptionId.schwarzschildMetricWellFormed then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
@@ -1440,7 +1440,7 @@ def assumptionRegistry : List AssumptionEntry :=
   [ ⟨AssumptionId.bianchiImpliesConservation,
       "Historical support id: stress-energy conservation is now derived from contracted Bianchi plus differentiated EFE data in stress_energy_conservation_from_efe."⟩
   , ⟨AssumptionId.perfectFluidEnergyConditions,
-      "Historical support id: perfect-fluid WEC/NEC now uses PerfectFluidEnergyConditionData and is derived by stress-tensor contraction algebra."⟩
+      "Historical support id: perfect-fluid WEC/NEC now has concrete Minkowski rest-frame stress-tensor contraction theorems; the fully covariant frame inequality remains explicit mathematical debt."⟩
   , ⟨AssumptionId.holevoBound,
       "Retired support id: the Holevo identity-channel capacity bound is now an explicit HolevoBoundedIdentityChannel theorem-data boundary."⟩
   , ⟨AssumptionId.qiArakiLieb,

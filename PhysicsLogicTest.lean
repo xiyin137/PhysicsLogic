@@ -183,7 +183,7 @@ example : perfectFluidEntry.classification.kind = AssumptionKind.mathematicalDeb
 
 example :
     perfectFluidEntry.classification.replacementTarget =
-      some `PhysicsLogic.GeneralRelativity.perfectFluid_satisfies_energyConditions := by
+      some `PhysicsLogic.GeneralRelativity.minkowskiRestPerfectFluid_satisfies_weakEnergyCondition := by
   native_decide
 
 example : schwarzschildMetricEntry.classification.kind =
@@ -2175,6 +2175,21 @@ example (a : ℝ → ℝ) (T₀ : TemperatureScale) (t₀ t : ℝ) :
     (cmbTemperatureFromScaleFactor a T₀ t₀ t).value =
       T₀.value * a t₀ / a t :=
   cmbTemperatureFromScaleFactor_value a T₀ t₀ t
+
+example (ρ p : ℝ) (x : SpaceTime.SpaceTimePoint) (v : Fin 4 → ℝ) :
+    stressQuadratic (minkowskiRestPerfectFluidStressEnergy ρ p) x v =
+      ρ * (v 0)^2 + p * ((v 1)^2 + (v 2)^2 + (v 3)^2) :=
+  minkowskiRestPerfectFluid_stressQuadratic ρ p x v
+
+example (ρ p : ℝ) (hρ : 0 ≤ ρ) (hρp : 0 ≤ ρ + p) :
+    WeakEnergyCondition SpaceTime.minkowskiMetric
+      (minkowskiRestPerfectFluidStressEnergy ρ p) :=
+  minkowskiRestPerfectFluid_satisfies_weakEnergyCondition ρ p hρ hρp
+
+example (ρ p : ℝ) (hρp : 0 ≤ ρ + p) :
+    NullEnergyCondition SpaceTime.minkowskiMetric
+      (minkowskiRestPerfectFluidStressEnergy ρ p) :=
+  minkowskiRestPerfectFluid_satisfies_nullEnergyCondition ρ p hρp
 
 example (consts : GRConstants) :
     einsteinStressCoupling consts ≠ 0 :=

@@ -90,16 +90,6 @@ def PerfectFluidWeakEnergyFrameCondition
       0 ≤ (ρ x + p x) * (coordinateContraction (u x) t)^2 +
         p x * metricQuadratic metric x t
 
-/-- Explicit hypotheses under which the displayed perfect-fluid tensor satisfies
-the WEC and NEC in the current coordinate interface. -/
-structure PerfectFluidEnergyConditionData
-    (metric : SpacetimeMetric)
-    (ρ p : SpaceTimePoint → ℝ)
-    (u : SpaceTimePoint → Fin 4 → ℝ) where
-  density_nonnegative : ∀ x, 0 ≤ ρ x
-  density_pressure_nonnegative : ∀ x, 0 ≤ ρ x + p x
-  weak_frame_condition : PerfectFluidWeakEnergyFrameCondition metric ρ p u
-
 /-- The null energy condition follows algebraically from `ρ+p ≥ 0` because
 `g(k,k)=0` removes the pressure term and leaves a nonnegative square. -/
 theorem perfectFluid_satisfies_nullEnergyCondition
@@ -126,16 +116,94 @@ theorem perfectFluid_satisfies_weakEnergyCondition
   rw [perfectFluidStressEnergy_quadratic]
   exact hframe x t ht
 
-/-- Perfect-fluid WEC and NEC derived from explicit pointwise hypotheses, with
-no global assumption token. -/
-theorem perfectFluid_satisfies_energyConditions
-    (metric : SpacetimeMetric)
-    (ρ p : SpaceTimePoint → ℝ)
-    (u : SpaceTimePoint → Fin 4 → ℝ)
-    (data : PerfectFluidEnergyConditionData metric ρ p u) :
-    WeakEnergyCondition metric (perfectFluidStressEnergy metric ρ p u) ∧
-      NullEnergyCondition metric (perfectFluidStressEnergy metric ρ p u) :=
-  ⟨perfectFluid_satisfies_weakEnergyCondition metric ρ p u data.weak_frame_condition,
-    perfectFluid_satisfies_nullEnergyCondition metric ρ p u data.density_pressure_nonnegative⟩
+/-- Covariant rest-frame four-velocity for the standard Minkowski chart. -/
+def minkowskiRestCovariantVelocity (_x : SpaceTimePoint) (μ : Fin 4) : ℝ :=
+  if μ = 0 then -1 else 0
+
+/-- In the standard Minkowski chart, the metric quadratic form has signature
+`(-,+,+,+)`. -/
+theorem metricQuadratic_minkowski
+    (x : SpaceTimePoint) (v : Fin 4 → ℝ) :
+    metricQuadratic minkowskiMetric x v =
+      -(v 0)^2 + (v 1)^2 + (v 2)^2 + (v 3)^2 := by
+  simp [metricQuadratic, minkowskiMetric, Fin.sum_univ_four]
+  ring
+
+/-- The covariant rest velocity contracts with a vector as `-v⁰`. -/
+theorem coordinateContraction_minkowskiRestCovariantVelocity
+    (x : SpaceTimePoint) (v : Fin 4 → ℝ) :
+    coordinateContraction (minkowskiRestCovariantVelocity x) v = -(v 0) := by
+  simp [coordinateContraction, minkowskiRestCovariantVelocity]
+
+/-- Perfect-fluid stress tensor for a constant-density, constant-pressure fluid
+at rest in the standard Minkowski chart. -/
+noncomputable def minkowskiRestPerfectFluidStressEnergy
+    (ρ p : ℝ) : TensorField 4 4 :=
+  perfectFluidStressEnergy minkowskiMetric (fun _ => ρ) (fun _ => p)
+    minkowskiRestCovariantVelocity
+
+/-- In the Minkowski rest frame, `T(v,v)` reduces to
+`ρ(v⁰)^2 + p(|v⃗|^2)`. -/
+theorem minkowskiRestPerfectFluid_stressQuadratic
+    (ρ p : ℝ) (x : SpaceTimePoint) (v : Fin 4 → ℝ) :
+    stressQuadratic (minkowskiRestPerfectFluidStressEnergy ρ p) x v =
+      ρ * (v 0)^2 + p * ((v 1)^2 + (v 2)^2 + (v 3)^2) := by
+  rw [minkowskiRestPerfectFluidStressEnergy, perfectFluidStressEnergy_quadratic]
+  rw [coordinateContraction_minkowskiRestCovariantVelocity,
+    metricQuadratic_minkowski]
+  ring
+
+/-- A rest-frame perfect fluid in Minkowski space satisfies the weak energy
+condition from the standard pointwise hypotheses `ρ ≥ 0` and `ρ+p ≥ 0`.
+The timelike inequality supplies the missing factor
+`(v⁰)^2 - |v⃗|^2 ≥ 0`. -/
+theorem minkowskiRestPerfectFluid_satisfies_weakEnergyCondition
+    (ρ p : ℝ) (hρ : 0 ≤ ρ) (hρp : 0 ≤ ρ + p) :
+    WeakEnergyCondition minkowskiMetric
+      (minkowskiRestPerfectFluidStressEnergy ρ p) := by
+  intro x t ht
+  change 0 ≤ stressQuadratic (minkowskiRestPerfectFluidStressEnergy ρ p) x t
+  rw [minkowskiRestPerfectFluid_stressQuadratic]
+  have ht0 : 0 ≤ (t 0)^2 := sq_nonneg (t 0)
+  have ht1 : 0 ≤ (t 1)^2 := sq_nonneg (t 1)
+  have ht2 : 0 ≤ (t 2)^2 := sq_nonneg (t 2)
+  have ht3 : 0 ≤ (t 3)^2 := sq_nonneg (t 3)
+  let spatialNorm : ℝ := (t 1)^2 + (t 2)^2 + (t 3)^2
+  have hspace : 0 ≤ spatialNorm := by nlinarith
+  have htimelike :
+      -((t 0)^2) + (t 1)^2 + (t 2)^2 + (t 3)^2 < 0 := by
+    simpa [metricQuadratic_minkowski] using ht
+  have hgap : 0 ≤ (t 0)^2 - spatialNorm := by nlinarith
+  calc
+    ρ * (t 0)^2 + p * ((t 1)^2 + (t 2)^2 + (t 3)^2)
+        = ρ * ((t 0)^2 - spatialNorm) + (ρ + p) * spatialNorm := by
+          simp [spatialNorm]
+          ring
+    _ ≥ 0 := add_nonneg (mul_nonneg hρ hgap) (mul_nonneg hρp hspace)
+
+/-- The same concrete Minkowski rest fluid satisfies the null energy condition;
+the null equality collapses the contraction to `(ρ+p)|k⃗|²`. -/
+theorem minkowskiRestPerfectFluid_satisfies_nullEnergyCondition
+    (ρ p : ℝ) (hρp : 0 ≤ ρ + p) :
+    NullEnergyCondition minkowskiMetric
+      (minkowskiRestPerfectFluidStressEnergy ρ p) := by
+  intro x k hk
+  change 0 ≤ stressQuadratic (minkowskiRestPerfectFluidStressEnergy ρ p) x k
+  rw [minkowskiRestPerfectFluid_stressQuadratic]
+  have hk1 : 0 ≤ (k 1)^2 := sq_nonneg (k 1)
+  have hk2 : 0 ≤ (k 2)^2 := sq_nonneg (k 2)
+  have hk3 : 0 ≤ (k 3)^2 := sq_nonneg (k 3)
+  let spatialNorm : ℝ := (k 1)^2 + (k 2)^2 + (k 3)^2
+  have hspace : 0 ≤ spatialNorm := by nlinarith
+  have hnull :
+      -((k 0)^2) + (k 1)^2 + (k 2)^2 + (k 3)^2 = 0 := by
+    simpa [metricQuadratic_minkowski] using hk
+  have htime_eq : (k 0)^2 = spatialNorm := by nlinarith
+  calc
+    ρ * (k 0)^2 + p * ((k 1)^2 + (k 2)^2 + (k 3)^2)
+        = ρ * spatialNorm + p * spatialNorm := by
+          rw [htime_eq]
+    _ = (ρ + p) * spatialNorm := by ring
+    _ ≥ 0 := mul_nonneg hρp hspace
 
 end PhysicsLogic.GeneralRelativity
