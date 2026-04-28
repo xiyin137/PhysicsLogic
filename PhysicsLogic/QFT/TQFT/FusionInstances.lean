@@ -455,22 +455,4 @@ noncomputable def ising_modular
   total_dim_sq_pos := by norm_num
   total_dim_sq_eq := h_phys.proof.total_dim_sq_eq
 
-/- ============= CONVENIENCE DEFINITIONS AND THEOREMS ============= -/
-
-/-- Abelian fusion result for Z₃: a ⊗ b = (a + b) mod 3. -/
-def z3_fuse (a b : Fin 3) : Fin 3 :=
-  ⟨(a.val + b.val) % 3, Nat.mod_lt _ (by omega)⟩
-
--- SU(2)₄ quantum dimension positivity
-theorem su24_qdim_pos (j : Fin 5) : su24_qdim j > 0 := by
-  fin_cases j
-  · simp [su24_qdim]
-  · simp [su24_qdim, Real.sqrt_pos_of_pos (by norm_num : (0 : ℝ) < 3)]
-  · simp [su24_qdim]
-  · simp [su24_qdim, Real.sqrt_pos_of_pos (by norm_num : (0 : ℝ) < 3)]
-  · simp [su24_qdim]
-
-theorem su24_qdim_ne_zero_complex (j : Fin 5) : (↑(su24_qdim j) : ℂ) ≠ 0 := by
-  exact_mod_cast ne_of_gt (su24_qdim_pos j)
-
 end PhysicsLogic.QFT.TQFT
