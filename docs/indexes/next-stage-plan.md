@@ -73,7 +73,7 @@ rather than more metadata.
 | 25 | Definition-compatibility policy | Closed | Maintain |
 | 26 | Archive or summarize `agents_chat.md` | Closed | Archived full chat and created fresh active line |
 | 27 | FluidMechanics exact-solution load tests | Partial | Poiseuille pipe flow now derives reduced Navier-Stokes plus the Hagen-Poiseuille flow-rate primitive/value; Couette planar shear carries reduced Navier-Stokes derivations; planar stagnation flow derives divergence, convective acceleration, pressure gradient, Laplacians, and both steady residuals; planar potential flow derives generated velocity, zero scalar vorticity, and zero vorticity-advection residual; Rankine-Hugoniot shock derives downstream velocity/pressure and jump conditions; continue toward turbulence examples |
-| 28 | GR singularity theorem-record cleanup | Partial | Cosmic-censorship, BKL, Kerr-ring, Schwarzschild-spacelike, compactification, RN singularity, and Kerr energy-extraction theorem records removed; inverse-radius blow-up and RN/Kerr extremal horizon-coincidence proofs landed; continue toward Schwarzschild/Kerr/RN curvature scalar derivations |
+| 28 | GR singularity theorem-record cleanup | Partial | Cosmic-censorship, BKL, Kerr-ring, Schwarzschild-spacelike, compactification, RN singularity, Kerr energy-extraction, and uninstantiated `SchwarzschildTheory` records removed; inverse-radius blow-up and RN/Kerr extremal horizon-coincidence proofs landed; continue toward Schwarzschild/Kerr/RN curvature scalar derivations |
 | 29 | GR gravitational-wave theorem-record cleanup | Partial | `GWTheory`, `GWSources`, and `GWDetection` records removed; chirp-mass positivity and plus/cross detector-response contractions now derive concrete amplitudes; continue toward TT plane-wave and quadrupole-power derivations |
 | 30 | GR cosmology theorem-record cleanup | Partial | Cosmological parameter, solution, maximal-symmetry, and observation records removed; de Sitter positivity/Hubble, redshift-ratio, and CMB-scaling value theorems landed; continue toward concrete matter/radiation FLRW solutions |
 | 31 | GR energy-condition cleanup | Partial | `PerfectFluidEnergyConditionData` and its combined wrapper removed; generic stress-contraction/NEC/WEC predicates remain, and a concrete Minkowski rest-frame perfect fluid now derives its stress contraction, WEC, and NEC from `ρ ≥ 0`, `ρ+p ≥ 0`, and timelike/null metric equations |
@@ -183,13 +183,17 @@ Deliverables:
 - Construct the Levi-Civita connection by the existing connection interface.
 - Build curvature from the connection and tie Ricci/Einstein tensors to that
   curvature.
-- Assemble `SchwarzschildTheory.fromCoordinates`.
-- Build a `BlackHole` instance with explicit asymptotic and event-horizon data.
+- Do not resurrect `SchwarzschildTheory`; add named theorems for connection,
+  curvature, vacuum EFE, static Killing behavior, horizon identity, and
+  Kretschmann blow-up as those derivations become available.
+- Build a `BlackHole` instance only after explicit asymptotic and event-horizon
+  data are derived.
 
 Acceptance:
 
 - The canonical Schwarzschild example no longer relies on a raw
   `metric_well_formed : PhysicsAssumption`.
+- No core file exports an uninstantiated `SchwarzschildTheory` field bundle.
 - `PhysicsLogicTest.lean` checks the constructor and the resulting black-hole
   horizon fields.
 - If the vacuum-EFE coordinate calculation exceeds one focused week, isolate it

@@ -1,13 +1,15 @@
-import PhysicsLogic.GeneralRelativity.BlackHoles
+import PhysicsLogic.GeneralRelativity.Schwarzschild
 
 /-!
 # Schwarzschild Black-Hole Validation Example
 
-This module connects the abstract `BlackHole` structure to the existing
-Schwarzschild spacetime data.  It does not reprove the Schwarzschild solution:
-the imported `SchwarzschildTheory` supplies the vacuum Einstein-equation proof,
-and this file verifies that the black-hole interface consumes that proof in a
-physically faithful way.
+The repo no longer packages a global `SchwarzschildTheory` whose fields assert
+the vacuum Einstein equation, Killing symmetries, horizon identity, and
+curvature singularity.  This example therefore stays at the current honest
+frontier: the coordinate zero-locus theorem supplies a concrete point of the
+Schwarzschild lapse horizon, but it is not promoted to a full `BlackHole`
+instance until the connection, curvature, asymptotic structure, and event
+horizon are derived.
 -/
 
 set_option autoImplicit false
@@ -16,43 +18,13 @@ namespace PhysicsLogic.Examples.SchwarzschildBlackHole
 
 open PhysicsLogic.GeneralRelativity
 open PhysicsLogic.SpaceTime
-open PhysicsLogic.ClassicalFieldTheory
 
-/-- A Schwarzschild spacetime with positive mass gives a black-hole package.
-The stress tensor used in `satisfies_efe` is the zero tensor, justified by the
-vacuum Einstein-equation field of `SchwarzschildTheory`. -/
-noncomputable def SchwarzschildTheory.toBlackHole
+/-- Concrete subtype witness for the displayed positive-axis point on the
+Schwarzschild lapse-zero horizon. -/
+noncomputable def schwarzschildHorizonAxisWitness
     {consts : GRConstants} {M : MassScale} {hM : M > 0}
-    (st : SchwarzschildTheory consts M hM)
-    (asymp :
-      AsymptoticStructure
-        (schwarzschildMetric consts M hM st.metric_chart))
-    (h_horizon_nonempty : ∃ x, x ∈ CausalEventHorizon st.connection asymp) :
-    BlackHole consts where
-  metric := schwarzschildMetric consts M hM st.metric_chart
-  connection := st.connection
-  curvature := st.curvature
-  mass := M
-  mass_pos := hM
-  satisfies_efe := by
-    refine ⟨fun _ _ _ => 0, ?_⟩
-    intro x μ ν
-    dsimp [satisfiesEFE]
-    rw [st.solves_vacuum_efe x μ ν]
-    simp
-  asymptoticStructure := asymp
-  eventHorizon := CausalEventHorizon st.connection asymp
-  eventHorizon_eq_causal := rfl
-  eventHorizon_nonempty := h_horizon_nonempty
-
-theorem SchwarzschildTheory.toBlackHole_mass
-    {consts : GRConstants} {M : MassScale} {hM : M > 0}
-    (st : SchwarzschildTheory consts M hM)
-    (asymp :
-      AsymptoticStructure
-        (schwarzschildMetric consts M hM st.metric_chart))
-    (h_horizon_nonempty : ∃ x, x ∈ CausalEventHorizon st.connection asymp) :
-    (SchwarzschildTheory.toBlackHole st asymp h_horizon_nonempty).mass = M :=
-  rfl
+    : {x : SpaceTimePoint // x ∈ SchwarzschildHorizon consts M} :=
+  ⟨schwarzschildAxisPointAtTwiceGravLength consts M,
+    schwarzschildAxisPointAtTwiceGravLength_mem consts M hM⟩
 
 end PhysicsLogic.Examples.SchwarzschildBlackHole

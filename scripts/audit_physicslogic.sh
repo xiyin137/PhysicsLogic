@@ -718,6 +718,12 @@ check_has_matches "GR derives Schwarzschild metric symmetry from diagonal tensor
 check_has_matches "GR uses Schwarzschild chart data instead of global tensor promotion" \
   'structure\s+SchwarzschildMetricChartData\b' \
   PhysicsLogic/GeneralRelativity/Schwarzschild.lean
+check_no_matches "GR has no uninstantiated SchwarzschildTheory theorem record" \
+  'structure\s+SchwarzschildTheory\b' \
+  PhysicsLogic/GeneralRelativity/Schwarzschild.lean
+check_has_matches "Schwarzschild example exposes only concrete horizon-axis witness" \
+  'def\s+schwarzschildHorizonAxisWitness\b' \
+  PhysicsLogic/Examples/SchwarzschildBlackHole.lean
 check_no_matches "GR Schwarzschild chart has no global well-formedness support token" \
   'SchwarzschildMetricWellFormed|AssumptionId\.schwarzschildMetricWellFormed|_via_assumption' \
   PhysicsLogic/GeneralRelativity/Schwarzschild.lean PhysicsLogic/GeneralRelativity/Kerr.lean PhysicsLogic/GeneralRelativity/ReissnerNordstrom.lean

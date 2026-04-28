@@ -2031,16 +2031,12 @@ example {consts : GRConstants} {M : MassScale} {hM : M > 0} :
     schwarzschildAxisPointAtTwiceGravLength consts M ∈ SchwarzschildHorizon consts M :=
   schwarzschildAxisPointAtTwiceGravLength_mem consts M hM
 
-example {consts : GRConstants} {M : MassScale} {hM : M > 0}
-    (st : SchwarzschildTheory consts M hM)
-    (asymp :
-      PhysicsLogic.SpaceTime.AsymptoticStructure
-        (schwarzschildMetric consts M hM st.metric_chart))
-    (h_horizon_nonempty : ∃ x, x ∈ CausalEventHorizon st.connection asymp) :
-    (PhysicsLogic.Examples.SchwarzschildBlackHole.SchwarzschildTheory.toBlackHole
-      st asymp h_horizon_nonempty).mass = M :=
-  PhysicsLogic.Examples.SchwarzschildBlackHole.SchwarzschildTheory.toBlackHole_mass
-    st asymp h_horizon_nonempty
+example {consts : GRConstants} {M : MassScale} {hM : M > 0} :
+    (PhysicsLogic.Examples.SchwarzschildBlackHole.schwarzschildHorizonAxisWitness
+      (consts := consts) (M := M) (hM := hM)).1 ∈
+        SchwarzschildHorizon consts M :=
+  (PhysicsLogic.Examples.SchwarzschildBlackHole.schwarzschildHorizonAxisWitness
+    (consts := consts) (M := M) (hM := hM)).2
 
 example (R ΔP μ L : ℝ) :
     poiseuilleAxialVelocity R ΔP μ L R = 0 :=

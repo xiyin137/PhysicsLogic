@@ -225,9 +225,12 @@ These recent improvements should not be undone:
   horizon-area, photon-sphere, or ISCO values as literal result definitions.  It
   keeps the coordinate mass length, lapse factor, horizon zero-locus, explicit
   metric tensor, a derived diagonal-symmetry theorem, and an explicit axis point
-  proved to lie on the lapse-zero horizon set.  Future GR theorem work must
-  derive area, photon-sphere, and ISCO claims from the metric, connection,
-  curvature, or geodesic equations.
+  proved to lie on the lapse-zero horizon set.  The uninstantiated
+  `SchwarzschildTheory` record is removed; examples may expose concrete
+  coordinate witnesses, but full black-hole promotion must wait for derived
+  connection, curvature, vacuum-EFE, asymptotic, and event-horizon data.  Future
+  GR theorem work must derive area, photon-sphere, and ISCO claims from the
+  metric, connection, curvature, or geodesic equations.
 - `GeneralRelativity.BlackHoles` no longer stores black-hole thermodynamics or
   singularity theorems as uninstantiated theorem records.  It keeps the typed
   first-law variation data and derives a concrete zero residual when `δM` is
