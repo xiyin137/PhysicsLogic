@@ -24,7 +24,6 @@ import PhysicsLogic.QFT.Euclidean.MatrixQuantumMechanics
 import PhysicsLogic.QFT.RG.WilsonianEffectiveAction
 import PhysicsLogic.QuantumInformation
 import PhysicsLogic.Papers.AMPS
-import PhysicsLogic.Papers.BenchmarkStacks
 import PhysicsLogic.Papers.Bell
 import PhysicsLogic.Papers.Coleman2D
 import PhysicsLogic.Papers.cTheorem
@@ -572,10 +571,6 @@ example :
   left
   rfl
 
-example :
-    PhysicsLogic.PaperLogic.Catalog.Misconceptions.allCorrectedClaimsAudited :=
-  PhysicsLogic.PaperLogic.Catalog.Misconceptions.all_correctedClaims_audited
-
 example (record : MisconceptionRecord) :
     record.FormalAnchorNamed :=
   record.formalAnchor.nonanonymous
@@ -686,56 +681,6 @@ example :
     ((_root_.AMPS.Meta.firewallHeader).id).canonical =
       some PhysicsLogic.Philosophy.CanonicalClaimId.ampsFirewallEntropyContradiction :=
   rfl
-
-example :
-    PhysicsLogic.Papers.BenchmarkStacks.AMPSStack.stack.HasClaim
-      (PhysicsLogic.Philosophy.mkCanonicalClaimId
-        PhysicsLogic.Philosophy.CanonicalClaimId.ampsFirewallEntropyContradiction) :=
-  ⟨PhysicsLogic.Papers.BenchmarkStacks.AMPSStack.claim,
-    by
-      simp [PhysicsLogic.Papers.BenchmarkStacks.AMPSStack.stack,
-        PhysicsLogic.Papers.BenchmarkStacks.singletonFormalizationStack],
-    rfl⟩
-
-example :
-    PhysicsLogic.Papers.BenchmarkStacks.ColemanStack.stack.HasClaim
-      (PhysicsLogic.Philosophy.mkCanonicalClaimId
-        PhysicsLogic.Philosophy.CanonicalClaimId.colemanNoContinuousSSB2D) :=
-  ⟨PhysicsLogic.Papers.BenchmarkStacks.ColemanStack.claim,
-    by
-      simp [PhysicsLogic.Papers.BenchmarkStacks.ColemanStack.stack,
-        PhysicsLogic.Papers.BenchmarkStacks.singletonFormalizationStack],
-    rfl⟩
-
-example :
-    PhysicsLogic.Papers.BenchmarkStacks.CTheoremStack.stack.HasClaim
-      (PhysicsLogic.Philosophy.mkCanonicalClaimId
-        PhysicsLogic.Philosophy.CanonicalClaimId.zamolodchikovCFunctionMonotone) :=
-  ⟨PhysicsLogic.Papers.BenchmarkStacks.CTheoremStack.claim,
-    by
-      simp [PhysicsLogic.Papers.BenchmarkStacks.CTheoremStack.stack,
-        PhysicsLogic.Papers.BenchmarkStacks.singletonFormalizationStack],
-    rfl⟩
-
-example :
-    PhysicsLogic.Papers.BenchmarkStacks.WittenConstraintsStack.stack.HasClaim
-      (PhysicsLogic.Philosophy.mkCanonicalClaimId
-        PhysicsLogic.Philosophy.CanonicalClaimId.witten1982NonzeroIndexObstructsSUSYBreaking) :=
-  ⟨PhysicsLogic.Papers.BenchmarkStacks.WittenConstraintsStack.claim,
-    by
-      simp [PhysicsLogic.Papers.BenchmarkStacks.WittenConstraintsStack.stack,
-        PhysicsLogic.Papers.BenchmarkStacks.singletonFormalizationStack],
-    rfl⟩
-
-example :
-    PhysicsLogic.Papers.BenchmarkStacks.WeinbergWittenStack.stack.HasClaim
-      (PhysicsLogic.Philosophy.mkCanonicalClaimId
-        PhysicsLogic.Philosophy.CanonicalClaimId.weinbergWittenNoLocalStressTensorSpinGtOne) :=
-  ⟨PhysicsLogic.Papers.BenchmarkStacks.WeinbergWittenStack.claim,
-    by
-      simp [PhysicsLogic.Papers.BenchmarkStacks.WeinbergWittenStack.stack,
-        PhysicsLogic.Papers.BenchmarkStacks.singletonFormalizationStack],
-    rfl⟩
 
 def frontierSmokeSupport : SupportId :=
   mkSupportId "test.frontier.numerical_bound"

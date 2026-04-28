@@ -514,31 +514,4 @@ def all : List MisconceptionRecord :=
     weinberg_witten_stress_tensor_hypothesis_optional,
     duality_literal_identity ]
 
-def recordsAll (p : MisconceptionRecord -> Prop) :
-    List MisconceptionRecord -> Prop
-  | [] => True
-  | record :: records => p record ∧ recordsAll p records
-
-def allCorrectedClaimsAudited : Prop :=
-  recordsAll MisconceptionRecord.CorrectedClaimAudited all
-
-theorem all_correctedClaims_audited : allCorrectedClaimsAudited := by
-  simp [allCorrectedClaimsAudited, recordsAll,
-    MisconceptionRecord.CorrectedClaimAudited, all,
-    qft_counterterms_external_terms, gauge_symmetry_physical_action,
-    witten_index_zero_implies_breaking, string_critical_dimension_slogan,
-    quantum_state_vector_is_physical_state, measurement_equals_observable_only,
-    wick_rotation_is_substitution, euclidean_path_integral_positive,
-    finite_volume_spontaneous_breaking, finite_volume_regulator_is_theory,
-    naturalness_is_theorem, measurement_independence_optional,
-    rg_flow_scheme_independent, thermalization_chaos_eth_identified,
-    qg_locality_factorization, qft_entanglement_entropy_finite,
-    anomaly_is_mistake, smatrix_primary_observable_universal,
-    weinberg_witten_stress_tensor_hypothesis_optional,
-    duality_literal_identity, PhysicsLogic.Philosophy.ClaimId.IsAudited,
-    PhysicsLogic.Philosophy.TaxonomyIdProvenance.IsAudited,
-    PhysicsLogic.PaperLogic.mkCanonicalClaimId,
-    PhysicsLogic.Philosophy.mkCanonicalClaimId,
-    PhysicsLogic.Philosophy.TaxonomyIdProvenance.canonical]
-
 end PhysicsLogic.PaperLogic.Catalog.Misconceptions

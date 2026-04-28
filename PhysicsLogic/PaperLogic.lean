@@ -15,7 +15,6 @@ import PhysicsLogic.PaperLogic.Frontier
 import PhysicsLogic.PaperLogic.Catalog.Frameworks
 import PhysicsLogic.PaperLogic.Catalog.Paradigms
 import PhysicsLogic.PaperLogic.Catalog.Misconceptions
-import PhysicsLogic.PaperLogic.Catalog.DefinitionAccuracy
 
 /-!
 # Source/Benchmark Metadata Aggregator

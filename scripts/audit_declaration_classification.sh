@@ -360,7 +360,14 @@ Dir.glob("PhysicsLogic/**/*.lean").sort.each do |file|
           reason = "general definition; classify manually if physics-facing"
         end
       when "theorem", "lemma"
-        if substantive_theorem_override?(fq)
+        if text =~ /\bsorry\b/
+          layer = "typed-gap"
+          proof_or_def_kind = "sorry-stub"
+          classification = "SorryStub"
+          layer_violation = "review"
+          action = "prove-or-keep-as-documented-gap"
+          reason = "theorem is an explicit sorry-marked paper-parsing gap; docstring must state what would close it"
+        elsif substantive_theorem_override?(fq)
           layer = "L4-substantive"
           proof_or_def_kind = "calibrated-derivation-chain"
           classification = "SubstantiveTheorem"
