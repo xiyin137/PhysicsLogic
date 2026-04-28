@@ -244,6 +244,10 @@ These recent improvements should not be undone:
   Their horizon radii are factored through explicit discriminants, with Lean
   theorems deriving inner/outer horizon coincidence in the extremal
   zero-discriminant case.
+- `GeneralRelativity.GravitationalWaves` no longer stores wave speed, source,
+  and detector behavior as uninstantiated `GWTheory`/`GWSources`/`GWDetection`
+  records.  It keeps binary data and derives positive chirp mass plus explicit
+  plus/cross detector-response amplitudes from concrete tensor contractions.
 - `ClassicalFieldTheory.Electromagnetic` now has a concrete affine U(1)
   Maxwell substrate: affine potentials, field strength `F=dA`, gauge
   transformation by a quadratic phase, derived gauge invariance, Bianchi, and

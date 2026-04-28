@@ -2,6 +2,7 @@ import PhysicsLogic.GeneralRelativity.EinsteinEquations
 import PhysicsLogic.SpaceTime.Minkowski
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Tactic
 
 namespace PhysicsLogic.GeneralRelativity
 
@@ -92,25 +93,6 @@ noncomputable def planeWave (A : Fin 4 → Fin 4 → ℂ)
     (k : Fin 4 → DimensionlessMomentum) : TensorField 4 4 :=
   fun x μ ν => (A μ ν * Complex.exp (Complex.I * (∑ ρ : Fin 4, k ρ * x ρ))).re
 
-/-- Structure for gravitational wave theory -/
-structure GWTheory (consts : GRConstants) (scalarOps : ScalarFieldOperators) where
-  /-- Dispersion relation for GW: k_μk^μ = 0 (null wave vector) -/
-  satisfiesDispersionRelation : (Fin 4 → DimensionlessMomentum) → Prop
-  /-- GW travels at speed of light -/
-  gw_speed_of_light : ∀ (h : TensorField 4 4) (k : Fin 4 → DimensionlessMomentum)
-    (A : Fin 4 → Fin 4 → ℂ),
-    isGravitationalWave consts scalarOps h →
-    h = planeWave A k →
-    satisfiesDispersionRelation k →
-    Real.sqrt ((k 1)^2 + (k 2)^2 + (k 3)^2) / |k 0| = consts.c
-  /-- Gravitational wave strain: h ~ ΔL/L -/
-  gwStrain : TensorField 4 4 → SpaceTimePoint → ScalingDimension
-  /-- Energy flux in gravitational waves: dE/dt/dA = (c³/16πG)⟨ḣ²⟩ -/
-  gwEnergyFlux : TensorField 4 4 → SpaceTimePoint → DensityScale
-  /-- Memory effect: permanent displacement after GW passage -/
-  gwMemoryEffect :
-    TensorField 4 4 → SpaceTimePoint → Fin 4 → Fin 4 → ScalingDimension
-
 /-- Binary inspiral: two masses spiraling toward merger -/
 structure BinarySystem where
   m1 : InvariantMass
@@ -120,34 +102,80 @@ structure BinarySystem where
   separation : TimeScale → LengthScale
   orbital_frequency : TimeScale → FrequencyScale
 
-/-- Structure for gravitational wave sources -/
-structure GWSources (consts : GRConstants) where
-  /-- Quadrupole formula for GW emission:
-      P = (G/5c⁵) ⟨d³Q_ij/dt³⟩²
-      where Q_ij is mass quadrupole moment -/
-  quadrupoleFormula : (TimeScale → Fin 3 → Fin 3 → Dimful) → Dimful
-  /-- Chirp mass: M_chirp = (m₁m₂)^(3/5)/(m₁+m₂)^(1/5) -/
-  chirpMass : InvariantMass → InvariantMass → InvariantMass
-  /-- Chirp mass formula -/
-  chirp_mass_formula : ∀ (m1 m2 : InvariantMass),
-    m1 > 0 → m2 > 0 →
-    chirpMass m1 m2 =
-      ((Real.rpow (m1.value * m2.value) (3 / 5 : ℝ)) /
-        (Real.rpow (m1.value + m2.value) (1 / 5 : ℝ)) : InvariantMass)
-  /-- GW frequency from binary: f_GW = 2 f_orb -/
-  gw_frequency_from_binary : BinarySystem → TimeScale → FrequencyScale
-  /-- Inspiral waveform: frequency increases as system loses energy -/
-  inspiralWaveform : BinarySystem → TensorField 4 4
-  /-- Merger and ringdown phases -/
-  mergerRingdownWaveform : BinarySystem → TensorField 4 4
+/-- Chirp mass `M_c = (m₁m₂)^(3/5)/(m₁+m₂)^(1/5)` for a compact binary. -/
+noncomputable def binaryChirpMass (m1 m2 : InvariantMass) : InvariantMass :=
+  ((Real.rpow (m1.value * m2.value) (3 / 5 : ℝ)) /
+    (Real.rpow (m1.value + m2.value) (1 / 5 : ℝ)) : InvariantMass)
 
-/-- Structure for gravitational wave detection -/
-structure GWDetection (consts : GRConstants) where
-  /-- Detection via laser interferometry (LIGO/Virgo) -/
-  gwDetectorResponse : TensorField 4 4 →
-    (Fin 3 → Fin 3 → ScalingDimension) →  -- detector orientation
-    TimeScale → ScalingDimension  -- time-dependent strain response
-  /-- Stochastic gravitational wave background -/
-  gwBackground : FrequencyScale → ScalingDimension  -- function of frequency
+/-- Positive component masses give a positive chirp mass. -/
+theorem binaryChirpMass_pos (m1 m2 : InvariantMass)
+    (hm1 : m1 > 0) (hm2 : m2 > 0) :
+    binaryChirpMass m1 m2 > 0 := by
+  change (0 : Units.Dimful).value < (binaryChirpMass m1 m2).value
+  dsimp [binaryChirpMass]
+  simp only [Units.Dimful.value_zero]
+  have hm1v : 0 < m1.value := by
+    change (0 : Units.Dimful).value < m1.value at hm1
+    simpa [Units.Dimful.value_zero] using hm1
+  have hm2v : 0 < m2.value := by
+    change (0 : Units.Dimful).value < m2.value at hm2
+    simpa [Units.Dimful.value_zero] using hm2
+  positivity
+
+/-- Leading gravitational-wave frequency for a circular binary, `f_GW = 2 f_orb`. -/
+noncomputable def binaryGWFrequency (binary : BinarySystem) (t : TimeScale) :
+    FrequencyScale :=
+  2 * binary.orbital_frequency t
+
+/-- Plus-polarized spatial strain tensor with nonzero `xx` and `yy`
+components. -/
+def plusPolarizationTensor (amplitude : ℝ) : TensorField 4 4 :=
+  fun _ μ ν =>
+    if μ = 1 ∧ ν = 1 then amplitude
+    else if μ = 2 ∧ ν = 2 then -amplitude
+    else 0
+
+/-- Cross-polarized spatial strain tensor with nonzero `xy` and `yx`
+components. -/
+def crossPolarizationTensor (amplitude : ℝ) : TensorField 4 4 :=
+  fun _ μ ν =>
+    if (μ = 1 ∧ ν = 2) ∨ (μ = 2 ∧ ν = 1) then amplitude else 0
+
+/-- Ideal plus-arm detector tensor on the transverse spatial plane. -/
+noncomputable def plusDetectorOrientation : Fin 3 → Fin 3 → ℝ :=
+  fun i j =>
+    if i = 0 ∧ j = 0 then (1 / 2 : ℝ)
+    else if i = 1 ∧ j = 1 then -(1 / 2 : ℝ)
+    else 0
+
+/-- Ideal cross-arm detector tensor on the transverse spatial plane. -/
+noncomputable def crossDetectorOrientation : Fin 3 → Fin 3 → ℝ :=
+  fun i j =>
+    if (i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 0) then (1 / 2 : ℝ) else 0
+
+/-- Interferometer response obtained by contracting a spatial detector tensor
+with the spatial part of a strain perturbation. -/
+noncomputable def detectorTensorResponse
+    (h : TensorField 4 4) (orientation : Fin 3 → Fin 3 → ℝ)
+    (x : SpaceTimePoint) : ℝ :=
+  ∑ i : Fin 3, ∑ j : Fin 3, orientation i j * h x i.succ j.succ
+
+/-- The plus detector returns the plus-polarization amplitude. -/
+theorem detectorTensorResponse_plusPolarization
+    (amplitude : ℝ) (x : SpaceTimePoint) :
+    detectorTensorResponse (plusPolarizationTensor amplitude) plusDetectorOrientation x =
+      amplitude := by
+  simp [detectorTensorResponse, plusPolarizationTensor, plusDetectorOrientation,
+    Fin.sum_univ_three]
+  ring
+
+/-- The cross detector returns the cross-polarization amplitude. -/
+theorem detectorTensorResponse_crossPolarization
+    (amplitude : ℝ) (x : SpaceTimePoint) :
+    detectorTensorResponse (crossPolarizationTensor amplitude) crossDetectorOrientation x =
+      amplitude := by
+  simp [detectorTensorResponse, crossPolarizationTensor, crossDetectorOrientation,
+    Fin.sum_univ_three]
+  ring
 
 end PhysicsLogic.GeneralRelativity

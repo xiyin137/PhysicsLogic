@@ -74,6 +74,7 @@ rather than more metadata.
 | 26 | Archive or summarize `agents_chat.md` | Closed | Archived full chat and created fresh active line |
 | 27 | FluidMechanics exact-solution load tests | Partial | Poiseuille pipe flow now derives reduced Navier-Stokes plus the Hagen-Poiseuille flow-rate primitive/value; Couette planar shear carries reduced Navier-Stokes derivations; planar stagnation flow derives divergence, convective acceleration, pressure gradient, Laplacians, and both steady residuals; planar potential flow derives generated velocity, zero scalar vorticity, and zero vorticity-advection residual; Rankine-Hugoniot shock derives downstream velocity/pressure and jump conditions; continue toward turbulence examples |
 | 28 | GR singularity theorem-record cleanup | Partial | Cosmic-censorship, BKL, Kerr-ring, Schwarzschild-spacelike, compactification, RN singularity, and Kerr energy-extraction theorem records removed; inverse-radius blow-up and RN/Kerr extremal horizon-coincidence proofs landed; continue toward Schwarzschild/Kerr/RN curvature scalar derivations |
+| 29 | GR gravitational-wave theorem-record cleanup | Partial | `GWTheory`, `GWSources`, and `GWDetection` records removed; chirp-mass positivity and plus/cross detector-response contractions now derive concrete amplitudes; continue toward TT plane-wave and quadrupole-power derivations |
 
 ## Stage 0: Coordination And Gates
 
@@ -98,8 +99,9 @@ Deliverables:
   AQFT locality uses Mathlib multiplication, black-hole first law has a typed
   variational identity plus a solved-residual derivation, GR singularities and
   RN/Kerr have no uninstantiated censorship/compactification/singularity theorem
-  records, Goldstone mode conclusions are imported conclusions, and
-  definition-compatibility boundaries exercise Grassmann-even actions.
+  records, gravitational-wave source/detection records are replaced by concrete
+  chirp/detector theorems, Goldstone mode conclusions are imported conclusions,
+  and definition-compatibility boundaries exercise Grassmann-even actions.
 - `docs/indexes/mission-readiness-audit.md` exists and records the
   definition-accuracy dependencies for WittenConstraints and Weinberg-Witten.
 

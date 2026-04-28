@@ -1974,6 +1974,20 @@ example (consts : GRConstants) (M : MassScale) (a : LengthScale)
     (kerrInnerHorizon consts M a).value = (kerrOuterHorizon consts M a).value :=
   kerrHorizons_coincide_of_zero_discriminant consts M a hdisc
 
+example (m1 m2 : InvariantMass) (hm1 : m1 > 0) (hm2 : m2 > 0) :
+    binaryChirpMass m1 m2 > 0 :=
+  binaryChirpMass_pos m1 m2 hm1 hm2
+
+example (amplitude : ℝ) (x : PhysicsLogic.SpaceTime.SpaceTimePoint) :
+    detectorTensorResponse (plusPolarizationTensor amplitude) plusDetectorOrientation x =
+      amplitude :=
+  detectorTensorResponse_plusPolarization amplitude x
+
+example (amplitude : ℝ) (x : PhysicsLogic.SpaceTime.SpaceTimePoint) :
+    detectorTensorResponse (crossPolarizationTensor amplitude) crossDetectorOrientation x =
+      amplitude :=
+  detectorTensorResponse_crossPolarization amplitude x
+
 example {n : ℕ} (sys : PhysicsLogic.ClassicalMechanics.HamiltonianSystem n)
     (support : PhysicsLogic.ClassicalMechanics.LiouvilleTheoremSupport sys) :
     PhysicsLogic.ClassicalMechanics.LiouvilleVolumePreservationStatement sys :=

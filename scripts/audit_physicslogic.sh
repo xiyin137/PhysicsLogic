@@ -784,6 +784,18 @@ check_has_matches "GR derives linearized perturbation metric symmetry" \
 check_no_matches "GR gravitational waves have no perturbation support-token metric constructor" \
   'PhysicsAssumption|AssumptionId\.metricPerturbationWellFormed|_via_assumption' \
   PhysicsLogic/GeneralRelativity/GravitationalWaves.lean
+check_no_matches "GR gravitational waves have no uninstantiated theory/source/detection records" \
+  'structure\s+(GWTheory|GWSources|GWDetection)\b' \
+  PhysicsLogic/GeneralRelativity/GravitationalWaves.lean
+check_has_matches "GR gravitational waves derive chirp mass positivity" \
+  'theorem\s+binaryChirpMass_pos\b' \
+  PhysicsLogic/GeneralRelativity/GravitationalWaves.lean
+check_has_matches "GR gravitational waves derive plus detector response amplitude" \
+  'theorem\s+detectorTensorResponse_plusPolarization\b' \
+  PhysicsLogic/GeneralRelativity/GravitationalWaves.lean
+check_has_matches "GR gravitational waves derive cross detector response amplitude" \
+  'theorem\s+detectorTensorResponse_crossPolarization\b' \
+  PhysicsLogic/GeneralRelativity/GravitationalWaves.lean
 check_has_matches "GR derives perfect-fluid stress quadratic contraction" \
   'theorem\s+perfectFluidStressEnergy_quadratic\b' \
   PhysicsLogic/GeneralRelativity/EnergyConditions.lean
