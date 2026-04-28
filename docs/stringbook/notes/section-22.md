@@ -6,7 +6,7 @@
 - Draft Lean target: `PhysicsLogic/StringTheory/AdS3CFT2.lean`
 - QFT target: `PhysicsLogic/QFT/CFT/TwoDimensional/ConformalManifolds.lean`
 - QFT target: `PhysicsLogic/QFT/CFT/TwoDimensional/CurrentAlgebras.lean`
-- Cross-lane bridge target: `PhysicsLogic/StringTheory/AdS3CFTBridge.lean`
+- Retired import boundary: `PhysicsLogic/StringTheory/AdS3CFTBridge.lean`
 
 ## Reading Summary
 - Derives the low-energy D1-D5 gauge-theory description, emphasizing Coulomb vs
@@ -39,10 +39,9 @@
   `PhysicsLogic/StringTheory/AdS3CFT2.lean` (branch structure, near-horizon
   geometry/flux labels, conformal-manifold/orbifold labels, bosonic spectrum
   labels, NSNS worldsheet labels) with claim-typed physics predicates.
-- Kept cross-lane compatibility with `PhysicsLogic/StringTheory/AdS3CFTBridge.lean`
-  by migrating the symmetric-orbifold bridge condition from a string literal
-  equality to the corresponding claim field, while preserving existing
-  compositional package interfaces.
+- Retired the old `PhysicsLogic/StringTheory/AdS3CFTBridge.lean` wrapper layer.
+  Section-22 cross-lane work now has to happen in the string substrate or the
+  shared 2D-CFT substrate, not in paper-flavored package restatements.
 
 ## Candidate Formalization Units
 - `D1D5InstantonChargeMap`
@@ -81,9 +80,6 @@
 - `D1D5ConformalManifoldGeometryPackage` (QFT lane)
 - `D1D5AttractorTauGamma0Package` (QFT lane)
 - `D1D5SymmetricProductOrbifoldLocusPackage` (QFT lane)
-- `D1D5ConformalGeometryBridgePackage`
-- `D1D5AttractorBridgePackage`
-- `D1D5SymmetricOrbifoldBridgePackage`
 - `AdS3Sl2BosonicWzwLevelRadiusRelation` (QFT lane)
 - `AdS3Sl2SpectralFlowAutomorphism` (QFT lane)
 - `AdS3Sl2RepresentationSpectrumPackage` (QFT lane)
@@ -112,29 +108,6 @@
 - `AdS3MixedFluxRrSpectrumFromSecondOrderCftPackage` (QFT lane)
 - `AdS3MixedFluxSemiclassicalQuantumMatchCftPackage` (QFT lane)
 - `AdS3MixedFluxSemiclassicalQuantumMatchFromSecondOrderCftPackage` (QFT lane)
-- `AdS3BosonicWzwBridgePackage`
-- `AdS3SpectralMassShellBridgePackage`
-- `AdS3NsnsWorldsheetBridgePackage`
-- `AdS3NsnsGsoBridgePackage`
-- `AdS3NsnsMassShellBridgePackage`
-- `AdS3MixedFluxBridgePackage`
-- `AdS3MixedFluxMuKDefinitionBridgePackage`
-- `AdS3MixedFluxPulsatingTurningPointBridgePackage`
-- `AdS3MixedFluxPulsatingIntegralQuantizationBridgePackage`
-- `AdS3MixedFluxPulsatingBohrSommerfeldBridgePackage`
-- `AdS3MixedFluxPulsatingCompositionalBridgePackage`
-- `AdS3MixedFluxPulsatingThresholdBridgePackage`
-- `AdS3MixedFluxLongStringTransitionBridgePackage`
-- `AdS3MixedFluxSftMassShiftBridgePackage`
-- `AdS3MixedFluxPulsatingMassShiftConsistencyBridgePackage`
-- `AdS3MixedFluxFiniteKWzwReductionBridgePackage`
-- `AdS3MixedFluxWzwOpeConstantBridgePackage`
-- `AdS3MixedFluxRrTwoStringBracketBridgePackage`
-- `AdS3MixedFluxSftRrSecondOrderCompositionalBridgePackage`
-- `AdS3MixedFluxRrSpectrumCorrectionCompositionalBridgePackage`
-- `AdS3MixedFluxRrSpectrumFromSecondOrderBridgePackage`
-- `AdS3MixedFluxSemiclassicalQuantumMatchBridgePackage`
-- `AdS3MixedFluxSemiclassicalQuantumMatchFromSecondOrderBridgePackage`
 
 ## Assumption Candidates
 - Candidate new `AssumptionId`: `stringAdS3D1D5InstantonChargeMap`.

@@ -1441,7 +1441,7 @@ check_has_matches "AdS5 integrability packages require source claims" 'StringSou
 check_has_matches "AdS5 mirror/TBA/QSC packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/AdS5MirrorTBAQSC.lean
 check_has_matches "Geometric singularity packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/GeometricSingularities.lean
 check_has_matches "AdS3/CFT2 packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/AdS3CFT2.lean
-check_has_matches "AdS3/CFT2 bridge consumes established packages" '_from_packages' PhysicsLogic/StringTheory/AdS3CFTBridge.lean
+check_no_matches "AdS3/CFT2 bridge wrapper layer remains retired" '^(structure|def|theorem|lemma)\s+.*(Bridge(Data|Package)|_bridge_package|from_packages)' PhysicsLogic/StringTheory/AdS3CFTBridge.lean
 
 section "Notes field drift budget"
 max_default_notes=129

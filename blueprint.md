@@ -324,6 +324,13 @@ These recent improvements should not be undone:
   alternatives `k0 = k1` or `k0 = -k1`.  Full sigma-model beta-function
   formulae, dilaton curvature terms, and CFT deformation/OPE derivations remain
   future theorem-bearing substrate.
+- `StringTheory.AdS3CFTBridge` has been reduced to a compatibility import
+  boundary.  The old Section-22 cross-lane bridge declarations were deleted
+  because they packaged string-side and CFT-side assumptions under new names
+  rather than deriving AdS3/CFT2 facts.  Future Section-22 work must strengthen
+  `AdS3CFT2.lean` or the shared 2D-CFT lanes directly; bridge vocabulary may
+  return only as a functorial or theorem-bearing construction with concrete
+  consumers.
 - `StringTheory.MatrixTheory` no longer stores Section-26 BFSS/DVV and
   matrix-string claims as source-claim package records.  It now begins with the
   finite BFSS bosonic matrix substrate: finite coordinate matrices, matrix
