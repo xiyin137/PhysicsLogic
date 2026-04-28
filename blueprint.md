@@ -174,6 +174,9 @@ These recent improvements should not be undone:
   on the actual `Qubit` Hilbert carrier, proves their linearity, basis action,
   involution laws, and the `XZ = -ZX` anticommutation relation.  This begins
   replacing the non-Bell QI schema layer with computable finite-qubit content.
+- `QuantumInformation.Channels` also has a finite density-kernel Pauli-X
+  conjugation map, proves it swaps the computational projectors
+  `|0⟩⟨0|` and `|1⟩⟨1|`, and proves the kernel map is involutive.
 - `QuantumInformation.PartialTrace` and `Entropy` now include a finite
   two-qubit density-matrix substrate, compute both partial traces of the Bell
   `Φ+` density matrix to `I/2`, prove the reduced traces are one, and derive

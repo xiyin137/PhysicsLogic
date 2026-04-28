@@ -538,6 +538,14 @@ check_has_matches "QuantumInformation product projector reduces to left factor" 
 check_has_matches "QuantumInformation product projector reduces to right factor" \
   'theorem\s+partialTraceFirst_productProjectorKernel_eq_right\b' \
   PhysicsLogic/QuantumInformation/Entanglement.lean
+check_has_matches "QuantumInformation has finite Pauli-X kernel channel" \
+  'def\s+qubitKernelPauliXConjugation\b' PhysicsLogic/QuantumInformation/Channels.lean
+check_has_matches "QuantumInformation Pauli-X kernel channel swaps projector zero" \
+  'theorem\s+qubitKernelPauliXConjugation_projector_zero\b' \
+  PhysicsLogic/QuantumInformation/Channels.lean
+check_has_matches "QuantumInformation Pauli-X kernel channel is involutive" \
+  'theorem\s+qubitKernelPauliXConjugation_involutive\b' \
+  PhysicsLogic/QuantumInformation/Channels.lean
 check_has_matches "QuantumInformation derives qubit no-cloning cross terms" \
   'theorem\s+qubitTensor_standardBasis_superposition_cross_terms\b' \
   PhysicsLogic/QuantumInformation/InformationTheorems.lean

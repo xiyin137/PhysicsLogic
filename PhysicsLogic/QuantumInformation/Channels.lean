@@ -1,4 +1,5 @@
 import PhysicsLogic.Quantum
+import PhysicsLogic.QuantumInformation.Correlations
 import PhysicsLogic.QuantumInformation.PartialTrace
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
@@ -145,5 +146,41 @@ theorem pauliX_pauliZ_anticommute (ψ : Qubit) :
     pauliX (pauliZ ψ) = -pauliZ (pauliX ψ) := by
   ext i
   fin_cases i <;> simp [pauliX, pauliZ, qubitOfAmplitudes]
+
+/-- The computational-basis index flip induced by Pauli `X`. -/
+def qubitPauliXIndexFlip (i : Fin 2) : Fin 2 :=
+  if i = 0 then 1 else 0
+
+/-- Pauli `X` conjugation on finite qubit matrix kernels. -/
+noncomputable def qubitKernelPauliXConjugation
+    (ρ : QubitMatrixKernel) : QubitMatrixKernel :=
+  fun a a' => ρ (qubitPauliXIndexFlip a) (qubitPauliXIndexFlip a')
+
+/-- Pauli `X` conjugation sends the `|0⟩⟨0|` kernel to the `|1⟩⟨1|`
+kernel. -/
+theorem qubitKernelPauliXConjugation_projector_zero :
+    qubitKernelPauliXConjugation (computationalProjectorKernel 0) =
+      computationalProjectorKernel 1 := by
+  ext a a'
+  fin_cases a <;> fin_cases a' <;>
+    simp [qubitKernelPauliXConjugation, qubitPauliXIndexFlip,
+      computationalProjectorKernel]
+
+/-- Pauli `X` conjugation sends the `|1⟩⟨1|` kernel to the `|0⟩⟨0|`
+kernel. -/
+theorem qubitKernelPauliXConjugation_projector_one :
+    qubitKernelPauliXConjugation (computationalProjectorKernel 1) =
+      computationalProjectorKernel 0 := by
+  ext a a'
+  fin_cases a <;> fin_cases a' <;>
+    simp [qubitKernelPauliXConjugation, qubitPauliXIndexFlip,
+      computationalProjectorKernel]
+
+/-- Pauli `X` conjugation is involutive on finite qubit matrix kernels. -/
+theorem qubitKernelPauliXConjugation_involutive (ρ : QubitMatrixKernel) :
+    qubitKernelPauliXConjugation (qubitKernelPauliXConjugation ρ) = ρ := by
+  ext a a'
+  fin_cases a <;> fin_cases a' <;>
+    simp [qubitKernelPauliXConjugation, qubitPauliXIndexFlip]
 
 end PhysicsLogic.QuantumInformation

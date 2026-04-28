@@ -343,6 +343,15 @@ example (i j : Fin 2) :
       computationalProjectorKernel j :=
   partialTraceFirst_productProjectorKernel_eq_right i j
 
+example :
+    qubitKernelPauliXConjugation (computationalProjectorKernel 0) =
+      computationalProjectorKernel 1 :=
+  qubitKernelPauliXConjugation_projector_zero
+
+example (ρ : QubitMatrixKernel) :
+    qubitKernelPauliXConjugation (qubitKernelPauliXConjugation ρ) = ρ :=
+  qubitKernelPauliXConjugation_involutive ρ
+
 def mathSupportToken : MathSupportAssumption "test.math_support" ((1 : Nat) = 1) :=
   ⟨rfl⟩
 
