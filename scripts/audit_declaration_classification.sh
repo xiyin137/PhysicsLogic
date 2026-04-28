@@ -60,9 +60,16 @@ PHYSICS_DERIVATION_SIGNAL_RE = /
 
 SUBSTANTIVE_THEOREM_OVERRIDES = %w[
   PhysicsLogic.QuantumInformation.BellCHSH.chsh_inequality
+  PhysicsLogic.QuantumInformation.BellCHSH.quantum_chsh_equals
+  PhysicsLogic.QuantumInformation.BellCHSH.quantum_chsh_greater
   PhysicsLogic.QuantumInformation.BellCHSH.bell_theorem
+  PhysicsLogic.Examples.ComplexScalarAQFT.zeroMomentumSpectrumSet_closed
+  PhysicsLogic.Examples.CouetteFlow.couette_satisfies_steady_planar_shear_navier_stokes
+  PhysicsLogic.Examples.MasslessPlaneWaveScalar.leftMovingWave_solves_massless_wave_equation
   PhysicsLogic.Examples.PoiseuilleFlow.poiseuille_satisfies_steady_pipe_axial_navier_stokes
   PhysicsLogic.GeneralRelativity.schwarzschildLapseFactor_vanishes_at_twice_gravitationalLength
+  PhysicsLogic.ParticlePhysics.StandardModel.minimal_gravitationalU1Anomaly_cancel
+  PhysicsLogic.ParticlePhysics.StandardModel.minimal_u1CubedAnomaly_cancel
   PhysicsLogic.QFT.CFT.TwoDimensional.free_boson_plus_majorana_total_c
   PhysicsLogic.QFT.CFT.TwoDimensional.ising_critical_exponents_from_kac_weights
   PhysicsLogic.StringTheory.superPlumbingCylinderLength_pos
