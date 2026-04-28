@@ -21,6 +21,7 @@ open PhysicsLogic.Philosophy
 
 private abbrev timeIndex : Fin 4 := ⟨0, by decide⟩
 private abbrev xIndex : Fin 4 := ⟨1, by decide⟩
+private abbrev yIndex : Fin 4 := ⟨2, by decide⟩
 
 /-- Constant electric field in the `x` direction, represented by the affine
 potential `A_0 = -E x`, `A_i = 0`. -/
@@ -115,6 +116,54 @@ theorem constantElectricX_lagrangianQuantity_gaugeInvariant
         E ^ 2 / 2 := by
   rw [AffineEMPotential.AffineGaugeInvariantQuantity.value_gaugeTransform,
     constantElectricX_lagrangianQuantity_value]
+
+/-- Constant magnetic field in the `z` direction, represented by the affine
+potential `A_y = B x`, with all other components zero. -/
+def constantMagneticZPotential (B : ℝ) : AffineEMPotential where
+  constant := fun _ => 0
+  linear := fun μ ρ => if μ = yIndex ∧ ρ = xIndex then B else 0
+
+/-- The displayed potential produces `F_{xy}=B` and `F_{yx}=-B`. -/
+theorem constantMagneticZ_fieldStrength_xy_yx (B : ℝ) :
+    AffineEMPotential.fieldStrength (constantMagneticZPotential B)
+        xIndex yIndex = B ∧
+      AffineEMPotential.fieldStrength (constantMagneticZPotential B)
+        yIndex xIndex = -B := by
+  constructor <;>
+    simp [AffineEMPotential.fieldStrength, AffineEMPotential.partialDerivative,
+      constantMagneticZPotential, xIndex, yIndex]
+
+/-- The constant magnetic field has Lorentz contraction
+`F_{μν}F^{μν} = 2 B^2` in the `(-,+,+,+)` convention. -/
+theorem constantMagneticZ_fieldStrengthContraction (B : ℝ) :
+    AffineEMPotential.fieldStrengthContraction
+      (constantMagneticZPotential B) = 2 * B ^ 2 := by
+  simp [AffineEMPotential.fieldStrengthContraction,
+    AffineEMPotential.raisedFieldStrength,
+    AffineEMPotential.minkowskiMetricSign,
+    AffineEMPotential.fieldStrength, AffineEMPotential.partialDerivative,
+    constantMagneticZPotential, xIndex, yIndex, Fin.sum_univ_four]
+  ring
+
+/-- The affine Maxwell Lagrangian density for the displayed magnetic field is
+`-B^2 / 2`. -/
+theorem constantMagneticZ_maxwellLagrangianDensity (B : ℝ) :
+    AffineEMPotential.maxwellLagrangianDensity
+      (constantMagneticZPotential B) = -(B ^ 2) / 2 := by
+  rw [AffineEMPotential.maxwellLagrangianDensity,
+    constantMagneticZ_fieldStrengthContraction]
+  ring
+
+/-- Gauge-transforming the displayed magnetic potential leaves the
+Lagrangian-density observable unchanged. -/
+theorem constantMagneticZ_lagrangianQuantity_gaugeInvariant
+    (B : ℝ) (lambda : AffineEMPotential.QuadraticGaugeParameter) :
+    AffineEMPotential.maxwellLagrangianDensityQuantity.value
+      (AffineEMPotential.gaugeTransform (constantMagneticZPotential B) lambda) =
+        -(B ^ 2) / 2 := by
+  rw [AffineEMPotential.AffineGaugeInvariantQuantity.value_gaugeTransform,
+    AffineEMPotential.maxwellLagrangianDensityQuantity]
+  exact constantMagneticZ_maxwellLagrangianDensity B
 
 /-- The affine Maxwell theory object selected by the constant electric-field
 example. -/
