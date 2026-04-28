@@ -282,6 +282,15 @@ These recent improvements should not be undone:
   relations, Green-Schwarz fluxes, special/quaternionic Kahler geometry, and
   gauged-potential packages may return only with typed geometric substrate or
   theorem-bearing examples.
+- `StringTheory.Prologue` no longer exports Section-01 source-claim discharges
+  for Weinberg-Witten motivation or large-`N` flux strings, and its stale
+  support ids have been removed from the active assumption registry.  It keeps
+  Weinberg-Witten as a typed compatibility target while source-faithful no-go
+  derivations remain in the QFT/Papers Weinberg-Witten lanes.  Its large-`N`
+  content now starts from explicit real `1/(N+1)` amplitudes: Lean evaluates
+  their complex norm-square, proves they satisfy the suppression predicate,
+  proves the nonnegative-coefficient bound decreases with rank, and weakens
+  splitting/joining limits from larger to smaller rank.
 - `StringTheory.EffectiveString` no longer exports Section-02 source-claim
   wrappers for the Regge trajectory or bosonic critical dimension.  It keeps
   NG/Polyakov action interfaces as honest open structure, derives the folded

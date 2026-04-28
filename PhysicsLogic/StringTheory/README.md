@@ -5,6 +5,9 @@ program, organized by physics lanes rather than chapter order. The intent is
 architectural clarity, not full mathematical rigor.
 
 ## Files
+- `Prologue.lean`: theorem-bearing Section-01 prologue substrate: asymptotic
+  observable interfaces, a Weinberg-Witten compatibility target, and explicit
+  large-`N` flux-string `1/(N+1)` amplitude suppression derivations.
 - `QuantumGravityInterface.lean`: quantum-gravity motivation layer and large-N string viewpoint.
 - `Worldsheet.lean`: worldsheet and effective-string interfaces.
 - `EffectiveString.lean`: Section-02 effective-string substrate with NG/Polyakov

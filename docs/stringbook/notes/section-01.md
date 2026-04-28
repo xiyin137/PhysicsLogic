@@ -1,6 +1,6 @@
 # Section 01: Prologue
 
-- Status: initial extraction complete
+- Status: theorem-bearing substrate partial
 - Source page start: 18
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
 - Draft Lean target: `PhysicsLogic/StringTheory/Prologue.lean`
@@ -14,20 +14,32 @@
 ## Candidate Formalization Units
 - `WeinbergWittenCompatibility`: proposition-level interface for incompatibility between local stress tensor and emergent graviton in this abstraction layer.
 - `LargeNYangMillsStringLimit`: records suppressed string interaction amplitudes at large \(N\).
+- `largeNRealFluxAmplitude`: explicit `1/(N+1)` real amplitude model whose
+  norm-square realizes the large-\(N\) suppression bound.
 - `AsymptoticObservableFramework`: separates asymptotically flat S-matrix observables from AdS boundary-source observables.
 
 ## Formalization Progress
 - Implemented in `PhysicsLogic/StringTheory/Prologue.lean`:
   `WeinbergWittenCompatibility`,
+  `largeNFluxCoefficient`,
+  `largeNFluxBound`,
+  `largeNRealFluxAmplitude`,
+  `largeNRealFluxAmplitude_normSq`,
+  `largeNRealFluxAmplitude_suppressed`,
+  `largeNFluxBound_antitone`,
+  `largeNFluxStringSuppression_weaken_rank`,
+  `largeNYangMillsStringLimit_from_real_amplitudes`,
+  `largeNYangMillsStringLimit_weaken_rank`,
   `LargeNYangMillsStringLimit`,
   `AsymptoticObservableFramework`.
-- Existing assumption wiring already used:
+- Retired active prologue source-claim ids:
   `stringPrologueWeinbergWittenNoLocalStressTensor`,
   `stringPrologueLargeNYmWeaklyCoupledFluxStrings`.
 
 ## Assumption Candidates
-- `string.prologue.weinberg_witten_no_local_stress_tensor`
-- `string.prologue.large_n_ym_weakly_coupled_flux_strings`
+- Full Weinberg-Witten no-go input is not re-assumed here; the prologue keeps
+  only the typed compatibility target and leaves source-faithful no-go
+  derivations to the Weinberg-Witten benchmark/QFT S-matrix lane.
 
 ## Subsections
 - [x] 1.1 The case of quantum gravity (p.18)

@@ -477,10 +477,6 @@ def aqftBoseFermiAlternative : String := "qft.aqft.bose_fermi_alternative"
 def aqftAnyonsIn3d : String := "qft.aqft.anyons_in_3d"
 def aqftDoplicherRobertsReconstruction : String := "qft.aqft.doplicher_roberts_reconstruction"
 def aqftSpinStatistics : String := "qft.aqft.spin_statistics"
-def stringPrologueWeinbergWittenNoLocalStressTensor : String :=
-  "string.prologue.weinberg_witten_no_local_stress_tensor"
-def stringPrologueLargeNYmWeaklyCoupledFluxStrings : String :=
-  "string.prologue.large_n_ym_weakly_coupled_flux_strings"
 def stringBackgroundWeylBetaVanishing : String := "string.background.weyl_beta_vanishing"
 def stringBackgroundBetaToSpacetimeEom : String := "string.background.beta_to_spacetime_eom"
 def stringBackgroundCOneTachyonMassless : String := "string.background.c1_tachyon_massless"
@@ -934,8 +930,6 @@ def importedStringTheorySourceClaimIds : List String :=
   [ AssumptionId.stringBackgroundWeylBetaVanishing
   , AssumptionId.stringBackgroundBetaToSpacetimeEom
   , AssumptionId.stringBackgroundCOneTachyonMassless
-  , AssumptionId.stringPrologueWeinbergWittenNoLocalStressTensor
-  , AssumptionId.stringPrologueLargeNYmWeaklyCoupledFluxStrings
   , AssumptionId.stringSuperBackgroundNsrHilbertGsoDecomposition
   , AssumptionId.stringSuperBackgroundNsnsScftDeformation
   , AssumptionId.stringSuperBackgroundNsnsNlsmSuperspaceAction
@@ -1651,10 +1645,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "Existence of Doplicher-Roberts reconstruction data is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.aqftSpinStatistics,
       "Spin-statistics implication statements are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringPrologueWeinbergWittenNoLocalStressTensor,
-      "The prologue-level Weinberg-Witten incompatibility between local stress tensor and massless spin-2 states is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringPrologueLargeNYmWeaklyCoupledFluxStrings,
-      "Large-N Yang-Mills flux strings are treated as weakly interacting with splitting/joining amplitudes suppressed in 1/N."⟩
   , ⟨AssumptionId.stringBackgroundWeylBetaVanishing,
       "Vanishing of sigma-model beta functions at a Weyl-invariant string background is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringBackgroundBetaToSpacetimeEom,

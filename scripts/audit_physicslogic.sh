@@ -1365,9 +1365,19 @@ check_no_matches "BosonicQuantization retired assumption ids are absent" \
   'stringBosonic' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_has_matches "Background packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Backgrounds.lean
 check_no_matches "Background helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/Backgrounds.lean
-check_has_matches "Prologue packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/Prologue.lean
-check_no_matches "Prologue helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/Prologue.lean
-check_no_matches "Prologue has no source-claim theorem package wrapper" 'theorem\s+largeN_yang_mills_string_limit\b' PhysicsLogic/StringTheory/Prologue.lean
+check_no_matches "Prologue has no retired source-claim packages" \
+  'StringSourceClaim|AssumptionId|stringPrologue|_via_source_claim|_via_assumption|Assumption-discharge' \
+  PhysicsLogic/StringTheory/Prologue.lean
+check_has_matches "Prologue derives explicit large-N amplitude norm" \
+  'theorem\s+largeNRealFluxAmplitude_normSq\b' PhysicsLogic/StringTheory/Prologue.lean
+check_has_matches "Prologue derives explicit large-N suppression" \
+  'theorem\s+largeNRealFluxAmplitude_suppressed\b' PhysicsLogic/StringTheory/Prologue.lean
+check_has_matches "Prologue derives large-N bound monotonicity" \
+  'theorem\s+largeNFluxBound_antitone\b' PhysicsLogic/StringTheory/Prologue.lean
+check_has_matches "Prologue derives large-N rank weakening" \
+  'theorem\s+largeNYangMillsStringLimit_weaken_rank\b' PhysicsLogic/StringTheory/Prologue.lean
+check_no_matches "Prologue retired assumption ids are absent" \
+  'stringPrologue' PhysicsLogic/Assumptions.lean ASSUMPTIONS.md PhysicsLogicTest.lean
 check_has_matches "Closed string field-theory packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/ClosedStringFieldTheory.lean
 check_no_matches "Closed string field-theory helpers do not advertise assumption discharges" '_via_assumption|Assumption-discharge' PhysicsLogic/StringTheory/ClosedStringFieldTheory.lean
 check_has_matches "Superstring background packages require source claims" 'StringSourceClaim' PhysicsLogic/StringTheory/SuperstringGeneralBackgrounds.lean

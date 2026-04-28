@@ -31,6 +31,7 @@ import PhysicsLogic.Papers.cTheorem
 import PhysicsLogic.Papers.WeinbergWitten
 import PhysicsLogic.Papers.WittenConstraints
 import PhysicsLogic.StringTheory.SourceClaims
+import PhysicsLogic.StringTheory.Prologue
 import PhysicsLogic.StringTheory.BosonicQuantization
 import PhysicsLogic.StringTheory.HeteroticStringTheory
 import PhysicsLogic.StringTheory.MatrixTheory
@@ -123,9 +124,6 @@ def wittenContinuumLimitEntry : AssumptionEntry :=
 
 def stringBackgroundEntry : AssumptionEntry :=
   ⟨AssumptionId.stringBackgroundBetaToSpacetimeEom, "test entry"⟩
-
-def stringPrologueEntry : AssumptionEntry :=
-  ⟨AssumptionId.stringPrologueLargeNYmWeaklyCoupledFluxStrings, "test entry"⟩
 
 def stringSuperBackgroundEntry : AssumptionEntry :=
   ⟨AssumptionId.stringSuperBackgroundNsnsTreeEffectiveAction, "test entry"⟩
@@ -235,10 +233,6 @@ example : wittenContinuumLimitEntry.classification.priority =
 
 example : stringBackgroundEntry.classification.kind =
     AssumptionKind.importedPhysicsTheorem := by
-  native_decide
-
-example : stringPrologueEntry.classification.replacementTarget =
-    some `PhysicsLogic.StringTheory.StringSourceClaim := by
   native_decide
 
 example : stringSuperBackgroundEntry.classification.kind =
@@ -400,6 +394,26 @@ example :
     stringSourceSmokeToken.claim.id =
       mkSupportId AssumptionId.stringBackgroundBetaToSpacetimeEom :=
   stringSourceSmokeToken.claim_id_eq
+
+example (N : ℕ) (c : ProbabilityWeight) :
+    Complex.normSq
+        (PhysicsLogic.StringTheory.largeNRealFluxAmplitude N c) =
+      PhysicsLogic.StringTheory.largeNFluxBound N c :=
+  PhysicsLogic.StringTheory.largeNRealFluxAmplitude_normSq N c
+
+example (N : ℕ) {c : ProbabilityWeight} (h_c : 0 ≤ c) :
+    PhysicsLogic.StringTheory.LargeNFluxStringSuppression N
+      (PhysicsLogic.StringTheory.largeNRealFluxAmplitude N c) :=
+  PhysicsLogic.StringTheory.largeNRealFluxAmplitude_suppressed N h_c
+
+example {N M : ℕ} (hNM : N ≤ M)
+    {splittingAmplitude joiningAmplitude : ComplexAmplitude}
+    (h_limit :
+      PhysicsLogic.StringTheory.LargeNYangMillsStringLimit M
+        splittingAmplitude joiningAmplitude) :
+    PhysicsLogic.StringTheory.LargeNYangMillsStringLimit N
+      splittingAmplitude joiningAmplitude :=
+  PhysicsLogic.StringTheory.largeNYangMillsStringLimit_weaken_rank hNM h_limit
 
 example (C : PhysicsLogic.StringTheory.BRSTComplex) (psi : C.State)
     (h_exact : PhysicsLogic.StringTheory.BRSTExact C psi) :
