@@ -14,11 +14,11 @@
 - Provides explicit 10D Majorana-Weyl gravitational-anomaly coefficients and applies them to type-IIB and type-I/heterotic anomaly-cancellation structures.
 
 ## Candidate Formalization Units
-- `TwoDAxialCurrentAnomaly`, `FourDAxialCurrentAnomaly`: coefficient-level axial-current divergence relations.
-- `U1ChiralGaugeVariationAnomaly`: 4D chiral `U(1)` effective-action variation relation.
-- `MultiU1CubicAnomalyCoefficients`, `MultiU1CountertermShift`: cubic charge coefficients and local-counterterm shift interface.
-- `GaugeDescentRelations`, `ChiralFermionGaugeAnomalyPolynomial`: general gauge-descent and anomaly-polynomial interfaces.
-- `GravitationalDescentRelations`, `GravitationalAnomalyPolynomial`, `D10MajoranaWeylAnomalyPolynomial`: gravitational anomaly interfaces including explicit 10D MW coefficients.
+- `TwoDAxialAnomalyData`, `FourDAxialAnomalyData`: coefficient-level axial-current divergence data with anomaly laws.
+- `U1ChiralGaugeAnomalyData`: 4D chiral `U(1)` effective-action variation data with its anomaly law.
+- `MultiU1ChargeData`, `MultiU1LocalFunctionalShiftData`: cubic charge coefficients and local-counterterm shift laws.
+- `GaugeDescentData`, `ChiralFermionGaugeAnomalyPolynomialData`: general gauge-descent and anomaly-polynomial law data.
+- `GravitationalDescentData`, `GravitationalAnomalyPolynomialData`, `D10MajoranaWeylAnomalyData`: gravitational anomaly data including explicit 10D MW coefficients.
 - `Anomaly12Coefficients`, `typeIIBTotalAnomalyCoefficients`,
   `typeIHeteroticFactorizedPolynomial`, `greenSchwarzCounterVariation`:
   superstring anomaly-cancellation coefficient formulas.
@@ -26,24 +26,23 @@
 ## Assumption Candidates
 - Retired the QFT-lane anomaly candidate `AssumptionId` entries and
   assumption-discharge definitions. The coefficient, descent, and
-  anomaly-polynomial predicates remain as the active Appendix-O
-  paper-parsing surfaces.
+  anomaly-polynomial laws now live as fields on Appendix-O data structures.
 - Retired string package ids: `stringAnomalyTypeIibCancellation`,
   `stringAnomalyTypeIHeteroticFactorization`,
   `stringAnomalyGreenSchwarzCancellation`.
 
 ## Current Formalization Mapping
 - Implemented in `PhysicsLogic/QFT/PathIntegral/Anomalies.lean`:
-  `TwoDAxialCurrentAnomaly`,
-  `FourDAxialCurrentAnomaly`,
-  `U1ChiralGaugeVariationAnomaly`,
-  `MultiU1CubicAnomalyCoefficients`,
-  `MultiU1CountertermShift`,
-  `GaugeDescentRelations`,
-  `ChiralFermionGaugeAnomalyPolynomial`,
-  `GravitationalDescentRelations`,
-  `GravitationalAnomalyPolynomial`,
-  `D10MajoranaWeylAnomalyPolynomial`.
+  `TwoDAxialAnomalyData`,
+  `FourDAxialAnomalyData`,
+  `U1ChiralGaugeAnomalyData`,
+  `MultiU1ChargeData`,
+  `MultiU1LocalFunctionalShiftData`,
+  `GaugeDescentData`,
+  `ChiralFermionGaugeAnomalyPolynomialData`,
+  `GravitationalDescentData`,
+  `GravitationalAnomalyPolynomialData`,
+  `D10MajoranaWeylAnomalyData`.
 - Implemented in `PhysicsLogic/StringTheory/Anomalies.lean`:
   `Anomaly12Coefficients`,
   `d10MajoranaWeylHalfCoefficients`,

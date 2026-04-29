@@ -15,20 +15,18 @@ set_option autoImplicit false
 structure TwoDAxialAnomalyData where
   axialCurrentDivergence : DensityScale
   fieldStrengthDual : DensityScale
-
-/-- 2D axial anomaly relation `∂_μ j_A^μ = (1 / 2π) ε^{μν} F_{μν}` at coefficient level. -/
-def TwoDAxialCurrentAnomaly (data : TwoDAxialAnomalyData) : Prop :=
-  data.axialCurrentDivergence = (1 / (2 * Real.pi)) * data.fieldStrengthDual
+  /-- 2D axial anomaly relation `∂_μ j_A^μ = (1 / 2π) ε^{μν} F_{μν}`. -/
+  axialAnomalyLaw :
+    axialCurrentDivergence = (1 / (2 * Real.pi)) * fieldStrengthDual
 
 /-- 4D axial-anomaly data for a massless Dirac fermion in a background Abelian field. -/
 structure FourDAxialAnomalyData where
   axialCurrentDivergence : DensityScale
   pontryaginDensity : DensityScale
-
-/-- 4D axial anomaly relation `∂_μ j_A^μ = (1 / 16π²) ε^{μνρσ} F_{μν} F_{ρσ}`. -/
-def FourDAxialCurrentAnomaly (data : FourDAxialAnomalyData) : Prop :=
-  data.axialCurrentDivergence =
-    (1 / (16 * Real.pi ^ (2 : ℕ))) * data.pontryaginDensity
+  /-- 4D axial anomaly relation `∂_μ j_A^μ = (1 / 16π²) ε^{μνρσ} F_{μν} F_{ρσ}`. -/
+  axialAnomalyLaw :
+    axialCurrentDivergence =
+      (1 / (16 * Real.pi ^ (2 : ℕ))) * pontryaginDensity
 
 /-- 4D `U(1)` chiral-gauge anomaly data (`δ_ζ Γ` against `ζ F∧F`). -/
 structure U1ChiralGaugeAnomalyData where
@@ -36,26 +34,21 @@ structure U1ChiralGaugeAnomalyData where
   sourceConfiguration : VariationSource
   effectiveActionVariationFunctional : ActionFunctional VariationSource
   integratedZetaFF : ActionFunctional VariationSource
-
-/-- 4D chiral `U(1)` gauge-anomaly variation relation.
-`δ_ζ Γ = -(1 / 96π²) ∫ ζ ε^{μνρσ} F_{μν} F_{ρσ}`. -/
-def U1ChiralGaugeVariationAnomaly (data : U1ChiralGaugeAnomalyData) : Prop :=
-  data.effectiveActionVariationFunctional.eval data.sourceConfiguration =
-    -((1 / (96 * Real.pi ^ (2 : ℕ))) *
-      data.integratedZetaFF.eval data.sourceConfiguration)
+  /-- 4D chiral `U(1)` gauge-anomaly variation relation:
+  `δ_ζ Γ = -(1 / 96π²) ∫ ζ ε^{μνρσ} F_{μν} F_{ρσ}`. -/
+  variationAnomalyLaw :
+    effectiveActionVariationFunctional.eval sourceConfiguration =
+      -((1 / (96 * Real.pi ^ (2 : ℕ))) *
+        integratedZetaFF.eval sourceConfiguration)
 
 /-- Multi-`U(1)` chiral-fermion charge data and cubic-anomaly coefficients. -/
 structure MultiU1ChargeData (nFermions nU1 : ℕ) where
   charges : Fin nFermions → Fin nU1 → ScalingDimension
   dCoeff : Fin nU1 → Fin nU1 → Fin nU1 → ScalingDimension
-
-/-- Cubic anomaly coefficients:
-`d_{abc} = Σ_j q_j^{(a)} q_j^{(b)} q_j^{(c)}`. -/
-def MultiU1CubicAnomalyCoefficients {nFermions nU1 : ℕ}
-    (data : MultiU1ChargeData nFermions nU1) : Prop :=
-  ∀ a b c : Fin nU1,
-    data.dCoeff a b c =
-      ∑ j : Fin nFermions, data.charges j a * data.charges j b * data.charges j c
+  /-- Cubic anomaly coefficients:
+  `d_{abc} = Σ_j q_j^{(a)} q_j^{(b)} q_j^{(c)}`. -/
+  cubicAnomalyCoefficientLaw : ∀ a b c : Fin nU1,
+    dCoeff a b c = ∑ j : Fin nFermions, charges j a * charges j b * charges j c
 
 /-- Local-functional ambiguity data for multi-`U(1)` gauge-anomaly coefficients.
 The local functional is part of a chosen bare/effective presentation; it is not
@@ -64,16 +57,13 @@ structure MultiU1LocalFunctionalShiftData (nU1 : ℕ) where
   baseDCoeff : Fin nU1 → Fin nU1 → Fin nU1 → ScalingDimension
   shiftedDCoeff : Fin nU1 → Fin nU1 → Fin nU1 → ScalingDimension
   hCoeff : Fin nU1 → Fin nU1 → Fin nU1 → ScalingDimension
-
-/-- Local-functional ambiguity relation:
-`d'_{abc} = d_{abc} + 1/2 (h_{ab,c} + h_{ac,b})` with `h_{ab,c} = -h_{ba,c}`. -/
-def MultiU1LocalFunctionalShift {nU1 : ℕ}
-    (data : MultiU1LocalFunctionalShiftData nU1) : Prop :=
-  (∀ a b c : Fin nU1, data.hCoeff a b c = -data.hCoeff b a c) ∧
-  (∀ a b c : Fin nU1,
-    data.shiftedDCoeff a b c =
-      data.baseDCoeff a b c +
-        (1 / 2 : ℝ) * (data.hCoeff a b c + data.hCoeff a c b))
+  /-- Local counterterm coefficient antisymmetry `h_{ab,c} = -h_{ba,c}`. -/
+  hCoeffAntisymmetric : ∀ a b c : Fin nU1, hCoeff a b c = -hCoeff b a c
+  /-- Local-functional ambiguity relation
+  `d'_{abc} = d_{abc} + 1/2 (h_{ab,c} + h_{ac,b})`. -/
+  localFunctionalShiftLaw : ∀ a b c : Fin nU1,
+    shiftedDCoeff a b c =
+      baseDCoeff a b c + (1 / 2 : ℝ) * (hCoeff a b c + hCoeff a c b)
 
 /-- General gauge-anomaly descent data in even spacetime dimension `d`. -/
 structure GaugeDescentData where
@@ -84,31 +74,28 @@ structure GaugeDescentData where
   deltaIdPlus1 : ComplexAmplitude
   dIdPlus1 : ComplexAmplitude
   idPlus2 : ComplexAmplitude
-
-/-- Descent relations:
-`δ_ζ Γ = -∫ I_d`, `d I_d = δ_ζ I_{d+1}`, `d I_{d+1} = I_{d+2}`. -/
-def GaugeDescentRelations (data : GaugeDescentData) : Prop :=
-  Even data.d ∧
-  data.deltaGamma = -data.integralId ∧
-  data.dId = data.deltaIdPlus1 ∧
-  data.dIdPlus1 = data.idPlus2
+  evenDimension : Even d
+  /-- Gauge variation relation `δ_ζ Γ = -∫ I_d`. -/
+  gaugeVariationLaw : deltaGamma = -integralId
+  /-- First descent relation `d I_d = δ_ζ I_{d+1}`. -/
+  firstDescentLaw : dId = deltaIdPlus1
+  /-- Second descent relation `d I_{d+1} = I_{d+2}`. -/
+  secondDescentLaw : dIdPlus1 = idPlus2
 
 /-- Chiral-fermion gauge-anomaly-polynomial data in even spacetime dimension `d`. -/
 structure ChiralFermionGaugeAnomalyPolynomialData where
   d : ℕ
   anomalyPolynomial : ComplexAmplitude
   tracePower : ComplexAmplitude
-
-/-- Anomaly-polynomial relation for a Weyl fermion in representation `R`:
-`I_{d+2} = 1 / (((d+2)/2)! (2π)^{d/2}) * tr_R(F^{(d+2)/2})`. -/
-def ChiralFermionGaugeAnomalyPolynomial
-    (data : ChiralFermionGaugeAnomalyPolynomialData) : Prop :=
-  Even data.d ∧
-  data.anomalyPolynomial =
-    (1 /
-      ((Nat.factorial ((data.d + 2) / 2) : ℂ) *
-        ((2 * Real.pi : ℂ) ^ (data.d / 2)))) *
-      data.tracePower
+  evenDimension : Even d
+  /-- Anomaly-polynomial relation for a Weyl fermion in representation `R`:
+  `I_{d+2} = 1 / (((d+2)/2)! (2π)^{d/2}) * tr_R(F^{(d+2)/2})`. -/
+  anomalyPolynomialLaw :
+    anomalyPolynomial =
+      (1 /
+        ((Nat.factorial ((d + 2) / 2) : ℂ) *
+          ((2 * Real.pi : ℂ) ^ (d / 2)))) *
+        tracePower
 
 /-- Gravitational-anomaly descent data in `d = 4k+2` dimensions. -/
 structure GravitationalDescentData where
@@ -118,25 +105,22 @@ structure GravitationalDescentData where
   deltaI4k3 : ComplexAmplitude
   dI4k3 : ComplexAmplitude
   i4k4 : ComplexAmplitude
-
-/-- Gravitational descent relations in `d = 4k+2` dimensions. -/
-def GravitationalDescentRelations (data : GravitationalDescentData) : Prop :=
-  data.dimension = 4 * data.k + 2 ∧
-  data.dI4k2 = data.deltaI4k3 ∧
-  data.dI4k3 = data.i4k4
+  dimensionLaw : dimension = 4 * k + 2
+  /-- First gravitational descent relation `d I_{4k+2} = δ I_{4k+3}`. -/
+  firstDescentLaw : dI4k2 = deltaI4k3
+  /-- Second gravitational descent relation `d I_{4k+3} = I_{4k+4}`. -/
+  secondDescentLaw : dI4k3 = i4k4
 
 /-- Gravitational-anomaly-polynomial data for a complex Weyl fermion in `d = 4k+2`. -/
 structure GravitationalAnomalyPolynomialData where
   k : ℕ
   anomalyPolynomial : ComplexAmplitude
   ahatTopFormComponent : ComplexAmplitude
-
-/-- Gravitational anomaly-polynomial relation:
-`I_{4k+4} = -(2π)^{-(2k+1)} [det((R/2)/sinh(R/2))]^{1/2}|_{R^{2k+2}}`. -/
-def GravitationalAnomalyPolynomial
-    (data : GravitationalAnomalyPolynomialData) : Prop :=
-  data.anomalyPolynomial =
-    -((1 / ((2 * Real.pi : ℂ) ^ (2 * data.k + 1))) * data.ahatTopFormComponent)
+  /-- Gravitational anomaly-polynomial relation:
+  `I_{4k+4} = -(2π)^{-(2k+1)} [det((R/2)/sinh(R/2))]^{1/2}|_{R^{2k+2}}`. -/
+  anomalyPolynomialLaw :
+    anomalyPolynomial =
+      -((1 / ((2 * Real.pi : ℂ) ^ (2 * k + 1))) * ahatTopFormComponent)
 
 /-- Explicit 10D Majorana-Weyl gravitational anomaly-polynomial coefficient data. -/
 structure D10MajoranaWeylAnomalyData where
@@ -144,14 +128,12 @@ structure D10MajoranaWeylAnomalyData where
   trR6 : ComplexAmplitude
   trR4trR2 : ComplexAmplitude
   trR2cubed : ComplexAmplitude
-
-/-- 10D Majorana-Weyl anomaly-polynomial coefficient package from Appendix O. -/
-def D10MajoranaWeylAnomalyPolynomial
-    (data : D10MajoranaWeylAnomalyData) : Prop :=
-  data.anomalyPolynomial =
-    (1 / ((2 * Real.pi : ℂ) ^ (5 : ℕ))) *
-      ((1 / (725760 : ℂ)) * data.trR6 +
-        (1 / (552960 : ℂ)) * data.trR4trR2 +
-        (1 / (1327104 : ℂ)) * data.trR2cubed)
+  /-- 10D Majorana-Weyl anomaly-polynomial coefficient law from Appendix O. -/
+  anomalyPolynomialLaw :
+    anomalyPolynomial =
+      (1 / ((2 * Real.pi : ℂ) ^ (5 : ℕ))) *
+        ((1 / (725760 : ℂ)) * trR6 +
+          (1 / (552960 : ℂ)) * trR4trR2 +
+          (1 / (1327104 : ℂ)) * trR2cubed)
 
 end PhysicsLogic.QFT.PathIntegral
