@@ -684,9 +684,9 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
   else if entry.id = AssumptionId.bvDifferentialNilpotent then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.QFT.BV.CMEImpliesBVDifferentialSquareZero
+      replacementTarget := some `PhysicsLogic.QFT.BV.BVDifferentialSquareZero
       rationale :=
-        "CME-to-square-zero remains the BV algebra frontier; the antibracket interface must expose the missing congruence, zero, and linearity laws before this can be proved." }
+        "CME-to-square-zero remains the BV algebra frontier. The current Lean interface keeps square-zero as an explicit predicate; the theorem deriving it from CME should be added only after the antibracket interface exposes the missing congruence, zero, and linearity laws." }
   else if entry.id = AssumptionId.bvDifferentialNZero then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
@@ -824,7 +824,7 @@ def assumptionRegistry : List AssumptionEntry :=
   , ⟨AssumptionId.pathIntegralBerezinianMultiplicativity,
       "Multiplicativity of the proper even-Grassmann-valued Berezinian for block-invertible supermatrices is stated locally and imported as mathematical support."⟩
   , ⟨AssumptionId.bvDifferentialNilpotent,
-      "Open BV algebra obligation: derive square-zero of the BV differential from the classical master equation once the antibracket interface exposes the needed algebraic laws."⟩
+      "Open BV algebra obligation: square-zero of the BV differential is an explicit predicate until the classical-master-equation derivation is stated with the needed antibracket algebraic laws."⟩
   , ⟨AssumptionId.bvDifferentialNZero,
       "Historical support id: higher BV differential iterates now vanish by theorem from an explicit square-zero differential predicate."⟩
   , ⟨AssumptionId.bvGaugeIndependence,

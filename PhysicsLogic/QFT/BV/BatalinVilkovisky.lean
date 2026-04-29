@@ -381,12 +381,13 @@ def bvDifferential (ab : Antibracket) (S : BVAction) (F : BVFunctional) : BVFunc
 def BVDifferentialSquareZero (ab : Antibracket) (S : BVAction) : Prop :=
   ∀ F : BVFunctional, (bvDifferential ab S (bvDifferential ab S F)).functional = fun _ => 0
 
-/-- s² = 0 when `(S,S)=0` is the remaining BV algebra frontier.
+/-- BV-closed functional: s_BV F = 0 -/
+def BVClosed (ab : Antibracket) (S : BVAction) (F : BVFunctional) : Prop :=
+  (bvDifferential ab S F).functional = fun _ => 0
 
-    This follows from the graded Jacobi identity:
-    s²F = (S,(S,F)) = ½((S,S),F) = 0 by Jacobi and CME. -/
-def CMEImpliesBVDifferentialSquareZero (ab : Antibracket) (S : BVAction) : Prop :=
-  ClassicalMasterEquation ab S → BVDifferentialSquareZero ab S
+/-- BV-exact functional: F = s_BV G for some G -/
+def BVExact (ab : Antibracket) (S : BVAction) (F : BVFunctional) : Prop :=
+  ∃ G : BVFunctional, bvDifferential ab S G = F
 
 /-- Apply BV differential n times -/
 def bvDifferentialN (ab : Antibracket) (S : BVAction) (n : ℕ) (F : BVFunctional) :
@@ -510,11 +511,6 @@ noncomputable def GaugeFixedBVDifference (S : BVAction) (L₁ L₂ : LagrangianF
   ghost_number := ⟨0⟩
   parity := GrassmannParity.even
 
-/-- The precise BV-exactness claim needed for gauge-fixing independence. -/
-def GaugeFixedBVDifferenceExact
-    (S : BVAction) (ab : Antibracket) (L₁ L₂ : LagrangianFromGF) : Prop :=
-  ∃ F : BVFunctional, bvDifferential ab S F = GaugeFixedBVDifference S L₁ L₂
-
 /-- Explicit homotopy data witnessing that two BV gauge choices differ by a
 BV-exact term.  This replaces the old support-token export: a file may claim
 gauge independence only after providing the generator and the equality it
@@ -529,7 +525,7 @@ structure BVGaugeFixingHomotopy
 def BVGaugeFixingHomotopy.toExact
     {S : BVAction} {ab : Antibracket} {L₁ L₂ : LagrangianFromGF}
     (h : BVGaugeFixingHomotopy S ab L₁ L₂) :
-    GaugeFixedBVDifferenceExact S ab L₁ L₂ :=
+    BVExact ab S (GaugeFixedBVDifference S L₁ L₂) :=
   ⟨h.generator, h.difference_eq_differential⟩
 
 /-- Honest frontier for the BV Stokes argument: deriving the homotopy for all
@@ -537,7 +533,7 @@ Lagrangian gauge choices from the CME is still mathematical work, not a
 repository-level assumption discharge. -/
 def BVStokesGaugeIndependenceFrontier (S : BVAction) (ab : Antibracket) : Prop :=
   ClassicalMasterEquation ab S →
-    ∀ L₁ L₂ : LagrangianFromGF, GaugeFixedBVDifferenceExact S ab L₁ L₂
+    ∀ L₁ L₂ : LagrangianFromGF, BVExact ab S (GaugeFixedBVDifference S L₁ L₂)
 
 /- ============= APPENDIX-C QUANTIZATION INTERFACES ============= -/
 
@@ -751,14 +747,6 @@ def FirstOrderQME (ab : Antibracket) (Δ : BVLaplacian) (Q : QuantumBVAction) : 
             (Δ.laplacian Q.classical.action).functional s) = fun _ => 0
 
 /- ============= BV COHOMOLOGY ============= -/
-
-/-- BV-closed functional: s_BV F = 0 -/
-def BVClosed (ab : Antibracket) (S : BVAction) (F : BVFunctional) : Prop :=
-  (bvDifferential ab S F).functional = fun _ => 0
-
-/-- BV-exact functional: F = s_BV G for some G -/
-def BVExact (ab : Antibracket) (S : BVAction) (F : BVFunctional) : Prop :=
-  ∃ G : BVFunctional, bvDifferential ab S G = F
 
 /-- BV-exact functionals are BV-closed when the BV differential is square-zero. -/
 theorem bvExact_implies_bvClosed_of_nilpotent (ab : Antibracket) (S : BVAction)

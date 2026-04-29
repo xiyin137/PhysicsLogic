@@ -29,7 +29,8 @@
   assumption-discharge exports:
   - BV gauge-fixing independence is represented by
     `BVGaugeFixingHomotopy` plus the open
-    `BVStokesGaugeIndependenceFrontier`.
+    `BVStokesGaugeIndependenceFrontier`, with exact gauge-fixed
+    differences stated through the general `BVExact` predicate.
   - FP slice regularity is explicit in
     `RegularFaddeevPopovGaugeSliceData`, and constant nonzero Jacobian data
     proves regularity by `constantFaddeevPopovGaugeSlice_regular`.
