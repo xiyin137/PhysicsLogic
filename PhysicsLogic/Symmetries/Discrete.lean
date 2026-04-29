@@ -65,8 +65,9 @@ def CPTSymmetry.combined {H : Type*} [QuantumStateSpace H] (cpt : CPTSymmetry H)
 /-- CPT theorem data: a Lorentz-invariant local QFT admits a CPT symmetry
     such that the combined CPT operation Θ = CPT squares to a two-torsion phase.
 
-    The full PCT theorem for Wightman QFT (with proper Wightman function
-    transformation law) is stated in QFT/Wightman/Theorems.lean. -/
+    A full Wightman PCT theorem requires the analytic-continuation and
+    reflection machinery to be stated as a theorem, not as a standalone
+    Prop-valued target label. -/
 structure CPTTheorem (H : Type*) [QuantumStateSpace H] where
   /-- CPT symmetry instance -/
   cpt : CPTSymmetry H
