@@ -90,12 +90,15 @@ def opAntiComm {H : Type*} [AddCommGroup H] [Module ℂ H]
 def deltaFin {n : ℕ} (i j : Fin n) : ℂ :=
   if i = j then 1 else 0
 
-/-- Compatibility index-convention data for `so(1,d-1)` spinor constructions.
+/-- Law-bearing index-convention data for `so(1,d-1)` spinor constructions.
 New semantic work should prefer `CliffordModule`, using these finite-index
-packages only to record physics normalization and basis conventions. -/
+records only to record physics normalization and basis conventions. -/
 structure CliffordRepresentationData (d : ℕ) (H : Type*) [AddCommGroup H] [Module ℂ H] where
   eta : Fin d → Fin d → ℂ
   gamma : Fin d → Endomorphism H
+  clifford_relation : ∀ mu nu : Fin d,
+    opAntiComm (gamma mu) (gamma nu) =
+      (2 * eta mu nu) • (1 : Endomorphism H)
 
 /-- Coordinate gamma-matrix presentation refined by a Mathlib Clifford module.
 
@@ -131,27 +134,9 @@ def CliffordCoordinatePresentation.toLegacy {d : ℕ}
     CliffordRepresentationData d H where
   eta := data.eta
   gamma := fun i => data.moduleData.gamma (data.basisVector i)
-
-/-- Clifford relation `{Gamma^mu, Gamma^nu} = 2 eta^{mu nu}` in operator form. -/
-def CliffordAlgebraRelation {d : ℕ} {H : Type*} [AddCommGroup H] [Module ℂ H]
-    (data : CliffordRepresentationData d H) : Prop :=
-  ∀ mu nu : Fin d,
-    opAntiComm (data.gamma mu) (data.gamma nu) =
-      (2 * data.eta mu nu) • (1 : Endomorphism H)
-
-/-- A Mathlib-backed coordinate presentation satisfies the legacy Clifford
-anticommutation relation. -/
-theorem CliffordCoordinatePresentation.cliffordRelation {d : ℕ}
-    {V H : Type*} [AddCommGroup V] [Module ℂ V]
-    [AddCommGroup H] [Module ℂ H]
-    (data : CliffordCoordinatePresentation d V H) :
-    CliffordAlgebraRelation data.toLegacy := by
-  intro mu nu
-  change
-    opAntiComm (data.moduleData.gamma (data.basisVector mu))
-      (data.moduleData.gamma (data.basisVector nu)) =
-      (2 * data.eta mu nu) • (1 : Endomorphism H)
-  rw [opAntiComm, CliffordModule.gamma_anticomm, data.eta_eq_polar]
+  clifford_relation := by
+    intro mu nu
+    rw [opAntiComm, CliffordModule.gamma_anticomm, data.eta_eq_polar]
 
 /-- Fermionic-oscillator data for even-dimensional Clifford constructions. -/
 structure EvenCliffordFockData (n : ℕ) (H : Type*) [AddCommGroup H] [Module ℂ H] where
@@ -159,60 +144,59 @@ structure EvenCliffordFockData (n : ℕ) (H : Type*) [AddCommGroup H] [Module �
   gammaMinus : Fin n → Endomorphism H
   vacuum : H
   chirality : Endomorphism H
+  plus_minus_anticomm : ∀ a b : Fin n,
+    opAntiComm (gammaPlus a) (gammaMinus b) =
+      (deltaFin a b) • (1 : Endomorphism H)
+  plus_plus_anticomm : ∀ a b : Fin n,
+    opAntiComm (gammaPlus a) (gammaPlus b) = 0
+  minus_minus_anticomm : ∀ a b : Fin n,
+    opAntiComm (gammaMinus a) (gammaMinus b) = 0
+  vacuum_annihilated : ∀ a : Fin n, gammaMinus a vacuum = 0
+  chirality_square : chirality * chirality = 1
 
-/-- Even-dimensional Fock-style construction relations for spinor representations. -/
-def EvenCliffordFockRelation {n : ℕ} {H : Type*} [AddCommGroup H] [Module ℂ H]
-    (data : EvenCliffordFockData n H) : Prop :=
-  (∀ a b : Fin n,
-    opAntiComm (data.gammaPlus a) (data.gammaMinus b) =
-      (deltaFin a b) • (1 : Endomorphism H)) ∧
-  (∀ a b : Fin n, opAntiComm (data.gammaPlus a) (data.gammaPlus b) = 0) ∧
-  (∀ a b : Fin n, opAntiComm (data.gammaMinus a) (data.gammaMinus b) = 0) ∧
-  (∀ a : Fin n, data.gammaMinus a data.vacuum = 0) ∧
-  (data.chirality * data.chirality = 1)
+/-- Chiral/anti-chiral dimension split data in even dimensions (`d = 2n`). -/
+structure ChiralityEigenspaceData where
+  n : ℕ
+  leftDim : ℕ
+  rightDim : ℕ
+  dimension_split : n > 0 → leftDim = 2 ^ (n - 1) ∧ rightDim = 2 ^ (n - 1)
 
-/-- Chiral/anti-chiral dimension split in even dimensions (`d = 2n`). -/
-def ChiralityEigenspaceDimensions (n leftDim rightDim : ℕ) : Prop :=
-  n > 0 → leftDim = 2 ^ (n - 1) ∧ rightDim = 2 ^ (n - 1)
+/-- Mod-8 admissibility data for Majorana reality constraints in even dimensions. -/
+structure MajoranaAdmissibleEvenData where
+  d : ℕ
+  even_dimension : d % 2 = 0
+  not_six_mod_eight : d % 8 ≠ 6
 
-/-- Mod-8 admissibility condition for Majorana reality constraints in even dimensions. -/
-def MajoranaConditionAdmissibleEven (d : ℕ) : Prop :=
-  d % 2 = 0 ∧ d % 8 ≠ 6
+/-- Mod-8 admissibility data for simultaneous Majorana and Weyl constraints. -/
+structure MajoranaWeylAdmissibleData where
+  d : ℕ
+  mod_eight : d % 8 = 2
 
-/-- Mod-8 admissibility condition for simultaneous Majorana and Weyl constraints. -/
-def MajoranaWeylAdmissible (d : ℕ) : Prop :=
-  d % 8 = 2
-
-/-- Charge-conjugation package for gamma-matrix transpose relations. -/
+/-- Charge-conjugation data for gamma-matrix transpose relations. -/
 structure ChargeConjugationData (d : ℕ) (H : Type*) [AddCommGroup H] [Module ℂ H] where
   gamma : Fin d → Endomorphism H
   gammaTranspose : Fin d → Endomorphism H
   chargeConj : Endomorphism H
   chargeConjInv : Endomorphism H
-
-/-- Charge-conjugation relation `C Gamma C^{-1} = - Gamma^T`. -/
-def ChargeConjugationRelation {d : ℕ} {H : Type*} [AddCommGroup H] [Module ℂ H]
-    (data : ChargeConjugationData d H) : Prop :=
-  data.chargeConj * data.chargeConjInv = 1 ∧
-  data.chargeConjInv * data.chargeConj = 1 ∧
-  ∀ mu : Fin d,
-    data.chargeConj * data.gamma mu * data.chargeConjInv = -data.gammaTranspose mu
+  left_inverse : chargeConj * chargeConjInv = 1
+  right_inverse : chargeConjInv * chargeConj = 1
+  conjugates_gamma_transpose : ∀ mu : Fin d,
+    chargeConj * gamma mu * chargeConjInv = -gammaTranspose mu
 
 /-- `so(1,9)` spinor convention data (Majorana-Weyl index conventions). -/
 structure So19SpinorConventionData where
   chargeConj : Fin 16 → Fin 16 → ℂ
   gammaLower : Fin 10 → Fin 16 → Fin 16 → ℂ
   gammaUpper : Fin 10 → Fin 16 → Fin 16 → ℂ
-
-/-- Core `so(1,9)` convention identities, including the cyclic Fierz-type relation. -/
-def So19ConventionPackage (data : So19SpinorConventionData) : Prop :=
-  (∀ a b : Fin 16, data.chargeConj a b = -data.chargeConj b a) ∧
-  (∀ m : Fin 10, ∀ a b : Fin 16, data.gammaLower m a b = data.gammaLower m b a) ∧
-  (∀ m : Fin 10, ∀ a b : Fin 16, data.gammaUpper m a b = data.gammaUpper m b a) ∧
-  (∀ m : Fin 10, ∀ a b c d : Fin 16,
-    data.gammaLower m a b * data.gammaUpper m c d +
-      data.gammaLower m a c * data.gammaUpper m b d +
-      data.gammaLower m a d * data.gammaUpper m b c = 0)
+  charge_conj_antisymmetric : ∀ a b : Fin 16, chargeConj a b = -chargeConj b a
+  gamma_lower_symmetric : ∀ m : Fin 10, ∀ a b : Fin 16,
+    gammaLower m a b = gammaLower m b a
+  gamma_upper_symmetric : ∀ m : Fin 10, ∀ a b : Fin 16,
+    gammaUpper m a b = gammaUpper m b a
+  cyclic_gamma_identity : ∀ m : Fin 10, ∀ a b c d : Fin 16,
+    gammaLower m a b * gammaUpper m c d +
+      gammaLower m a c * gammaUpper m b d +
+      gammaLower m a d * gammaUpper m b c = 0
 
 /-- `so(1,3)` Weyl/Majorana spinor convention data. -/
 structure So13SpinorConventionData where
@@ -222,56 +206,45 @@ structure So13SpinorConventionData where
   fromWeyl : (Fin 2 → ℂ) → (Fin 4 → ℂ)
   bilinearMajorana : (Fin 4 → ℂ) → (Fin 4 → ℂ) → ℂ
   bilinearWeyl : (Fin 2 → ℂ) → (Fin 2 → ℂ) → ℂ
-
-/-- Core `so(1,3)` convention relations used in this abstraction layer. -/
-def So13ConventionPackage (data : So13SpinorConventionData) : Prop :=
-  (∀ mu nu : Fin 4,
+  gamma_contraction : ∀ mu nu : Fin 4,
     (∑ a : Fin 2, ∑ adot : Fin 2,
-      data.gammaChiral mu a adot * data.gammaAnti nu adot a) =
-      2 * data.metric mu nu) ∧
-  (∀ chi1 chi2 : Fin 2 → ℂ,
-    data.bilinearMajorana (data.fromWeyl chi1) (data.fromWeyl chi2) =
-      data.bilinearWeyl chi1 chi2 + data.bilinearWeyl chi2 chi1)
+      gammaChiral mu a adot * gammaAnti nu adot a) =
+      2 * metric mu nu
+  majorana_weyl_bilinear : ∀ chi1 chi2 : Fin 2 → ℂ,
+    bilinearMajorana (fromWeyl chi1) (fromWeyl chi2) =
+      bilinearWeyl chi1 chi2 + bilinearWeyl chi2 chi1
 
 /-- `so(1,2)` spinor convention data. -/
 structure So12SpinorConventionData where
   gamma : Fin 3 → Fin 2 → Fin 2 → ℂ
   gammaSym : Fin 3 → Fin 2 → Fin 2 → ℂ
-
-/-- Core `so(1,2)` convention relations used in this abstraction layer. -/
-def So12ConventionPackage (data : So12SpinorConventionData) : Prop :=
-  (∀ mu : Fin 3, ∀ a b : Fin 2,
-    star (data.gamma mu a b) = data.gamma mu a b) ∧
-  (∀ mu : Fin 3, ∀ a b : Fin 2, data.gammaSym mu a b = data.gammaSym mu b a)
+  gamma_real : ∀ mu : Fin 3, ∀ a b : Fin 2,
+    star (gamma mu a b) = gamma mu a b
+  gamma_sym_symmetric : ∀ mu : Fin 3, ∀ a b : Fin 2,
+    gammaSym mu a b = gammaSym mu b a
 
 /-- Euclidean `d=8` triality gamma-data interface. -/
 structure D8TrialityData where
   C : Fin 8 → Fin 8 → Fin 8 → ℂ
-
-/-- `d=8` triality/Clifford relations in index notation. -/
-def D8TrialityRelations (data : D8TrialityData) : Prop :=
-  (∀ i j : Fin 8, ∀ a b : Fin 8,
-    (∑ c : Fin 8, (data.C i a c * data.C j c b +
-      data.C j a c * data.C i c b)) =
-      2 * deltaFin i j * deltaFin a b) ∧
-  (∀ i j : Fin 8, ∀ adot bdot : Fin 8,
-    (∑ c : Fin 8, (data.C i adot c * data.C j c bdot +
-      data.C j adot c * data.C i c bdot)) =
-      2 * deltaFin i j * deltaFin adot bdot) ∧
-  (∀ a b c d : Fin 8,
-    (∑ i : Fin 8, (data.C i a c * data.C i d b +
-      data.C i b c * data.C i d a)) =
-      2 * deltaFin a b * deltaFin c d)
+  vector_spinor_clifford : ∀ i j : Fin 8, ∀ a b : Fin 8,
+    (∑ c : Fin 8, (C i a c * C j c b +
+      C j a c * C i c b)) =
+      2 * deltaFin i j * deltaFin a b
+  vector_cospinor_clifford : ∀ i j : Fin 8, ∀ adot bdot : Fin 8,
+    (∑ c : Fin 8, (C i adot c * C j c bdot +
+      C j adot c * C i c bdot)) =
+      2 * deltaFin i j * deltaFin adot bdot
+  triality_fierz : ∀ a b c d : Fin 8,
+    (∑ i : Fin 8, (C i a c * C i d b +
+      C i b c * C i d a)) =
+      2 * deltaFin a b * deltaFin c d
 
 /-- Euclidean `d=6` `su(4) ~= so(6)` gamma-data interface. -/
 structure D6Su4GammaData where
   gammaLower : Fin 6 → Fin 4 → Fin 4 → ℂ
   gammaUpper : Fin 6 → Fin 4 → Fin 4 → ℂ
-
-/-- Core `d=6` gamma-index contraction identity for the `su(4)` spinor conventions. -/
-def D6Su4GammaIdentity (data : D6Su4GammaData) : Prop :=
-  ∀ I J K L : Fin 4,
-    (∑ i : Fin 6, data.gammaLower i I J * data.gammaUpper i K L) =
+  contraction_identity : ∀ I J K L : Fin 4,
+    (∑ i : Fin 6, gammaLower i I J * gammaUpper i K L) =
       -2 * (deltaFin I K * deltaFin J L - deltaFin I L * deltaFin J K)
 
 end PhysicsLogic.Symmetries

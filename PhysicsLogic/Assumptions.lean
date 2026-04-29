@@ -648,19 +648,19 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
   else if entry.id = AssumptionId.symSpinorCliffordAlgebraRelation then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.Symmetries.CliffordCoordinatePresentation.cliffordRelation
+      replacementTarget := some `PhysicsLogic.Symmetries.CliffordRepresentationData
       rationale :=
         "These Clifford, Fock, and chirality identities are representation-theoretic mathematics and should be derived from the Mathlib CliffordAlgebra bridge or imported as mathematical support." }
   else if entry.id = AssumptionId.symSpinorEvenCliffordFockRelation then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.Symmetries.EvenCliffordFockRelation
+      replacementTarget := some `PhysicsLogic.Symmetries.EvenCliffordFockData
       rationale :=
         "These Clifford, Fock, and chirality identities are representation-theoretic mathematics and should be derived from the Mathlib CliffordAlgebra bridge or imported as mathematical support." }
   else if entry.id = AssumptionId.symSpinorChiralityEigenspaceDimensions then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.Symmetries.ChiralityEigenspaceDimensions
+      replacementTarget := some `PhysicsLogic.Symmetries.ChiralityEigenspaceData
       rationale :=
         "These Clifford, Fock, and chirality identities are representation-theoretic mathematics and should be derived from the Mathlib CliffordAlgebra bridge or imported as mathematical support." }
   else if entry.id = AssumptionId.quantumPureToDensityAxioms then
@@ -928,11 +928,11 @@ def assumptionRegistry : List AssumptionEntry :=
   , ⟨AssumptionId.symSpinorChargeConjugationRelation,
       "Charge-conjugation transformation relation for gamma matrices is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.symSpinorSo19ConventionPackage,
-      "The `so(1,9)` spinor index-raising/lowering and cyclic gamma-identity convention package is assumed in this abstraction layer."⟩
+      "The `so(1,9)` spinor index-raising/lowering and cyclic gamma-identity laws are assumed in this abstraction layer."⟩
   , ⟨AssumptionId.symSpinorSo13ConventionPackage,
-      "The `so(1,3)` Weyl/Majorana gamma-contraction and bilinear-decomposition convention package is assumed in this abstraction layer."⟩
+      "The `so(1,3)` Weyl/Majorana gamma-contraction and bilinear-decomposition laws are assumed in this abstraction layer."⟩
   , ⟨AssumptionId.symSpinorSo12ConventionPackage,
-      "The `so(1,2)` real-gamma and symmetric-index convention package is assumed in this abstraction layer."⟩
+      "The `so(1,2)` real-gamma and symmetric-index laws are assumed in this abstraction layer."⟩
   , ⟨AssumptionId.symSpinorEuclideanD8TrialityRelations,
       "Euclidean `d=8` triality/Clifford gamma-index relations are assumed in this abstraction layer."⟩
   , ⟨AssumptionId.symSpinorEuclideanD6Su4GammaIdentity,

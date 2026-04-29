@@ -14,15 +14,15 @@
 - Gives Euclidean spinor conventions including recursive gamma construction, 8D triality-index identities, and 6D `su(4) ~= so(6)` gamma-index relations.
 
 ## Candidate Formalization Units
-- `CliffordAlgebraRelation`: operator anticommutator interface for gamma matrices.
-- `EvenCliffordFockRelation`: even-dimensional oscillator-style spinor construction package.
-- `ChiralityEigenspaceDimensions`: chiral/anti-chiral dimension split interface.
-- `MajoranaConditionAdmissibleEven` and `MajoranaWeylAdmissible`: mod-8 admissibility interfaces.
-- `ChargeConjugationRelation`: `C Gamma C^{-1} = -Gamma^T` interface.
-- `So19ConventionPackage`: 10D index and cyclic gamma-identity package.
-- `So13ConventionPackage`: 4D gamma-contraction and Majorana/Weyl bilinear relation package.
-- `So12ConventionPackage`: 3D real-gamma/symmetric-index convention package.
-- `D8TrialityRelations` and `D6Su4GammaIdentity`: Euclidean 8D/6D convention packages.
+- `CliffordRepresentationData`: law-bearing operator anticommutator data for gamma matrices.
+- `EvenCliffordFockData`: even-dimensional oscillator-style spinor construction data.
+- `ChiralityEigenspaceData`: chiral/anti-chiral dimension split data.
+- `MajoranaAdmissibleEvenData` and `MajoranaWeylAdmissibleData`: mod-8 admissibility data.
+- `ChargeConjugationData`: `C Gamma C^{-1} = -Gamma^T` data.
+- `So19SpinorConventionData`: 10D index and cyclic gamma-identity data.
+- `So13SpinorConventionData`: 4D gamma-contraction and Majorana/Weyl bilinear relation data.
+- `So12SpinorConventionData`: 3D real-gamma/symmetric-index convention data.
+- `D8TrialityData` and `D6Su4GammaData`: Euclidean 8D/6D convention data.
 
 ## Assumption Candidates
 - Candidate new `AssumptionId`: `symSpinorCliffordAlgebraRelation`.
@@ -39,17 +39,18 @@
 
 ## Current Formalization Mapping
 - Implemented in `PhysicsLogic/Symmetries/Spinors.lean`:
-  `CliffordAlgebraRelation`,
-  `EvenCliffordFockRelation`,
-  `ChiralityEigenspaceDimensions`,
-  `MajoranaConditionAdmissibleEven`,
-  `MajoranaWeylAdmissible`,
-  `ChargeConjugationRelation`,
-  `So19ConventionPackage`,
-  `So13ConventionPackage`,
-  `So12ConventionPackage`,
-  `D8TrialityRelations`,
-  `D6Su4GammaIdentity`.
+  `CliffordRepresentationData`,
+  `CliffordCoordinatePresentation`,
+  `EvenCliffordFockData`,
+  `ChiralityEigenspaceData`,
+  `MajoranaAdmissibleEvenData`,
+  `MajoranaWeylAdmissibleData`,
+  `ChargeConjugationData`,
+  `So19SpinorConventionData`,
+  `So13SpinorConventionData`,
+  `So12SpinorConventionData`,
+  `D8TrialityData`,
+  `D6Su4GammaData`.
 
 ## Subsections
 - [x] L.1 Spinor representations from the Clifford algebra (p.763)
