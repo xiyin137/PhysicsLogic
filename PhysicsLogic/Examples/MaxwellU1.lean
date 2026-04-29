@@ -1,5 +1,4 @@
 import PhysicsLogic.ClassicalFieldTheory.Electromagnetic
-import PhysicsLogic.PaperLogic.Catalog.Frameworks
 import PhysicsLogic.Philosophy.Framework
 
 /-!
@@ -351,7 +350,7 @@ def constantElectricXTheory (E : ℝ) :
 /-- Philosophy-layer framework view for the affine U(1) Maxwell substrate. -/
 def affineMaxwellFrameworkView (E : ℝ) :
     TheoryView where
-  id := PhysicsLogic.PaperLogic.Catalog.Frameworks.classical_u1_maxwell_affine
+  id := mkCanonicalFrameworkId .classicalU1MaxwellAffine
   Theory := AffineEMPotential.AffineMaxwellTheory
   theory := constantElectricXTheory E
   validity := AffineEMPotential.AffineMaxwellTheory.Valid

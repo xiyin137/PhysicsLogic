@@ -33,9 +33,9 @@
   - FP slice regularity is explicit in
     `RegularFaddeevPopovGaugeSliceData`, and constant nonzero Jacobian data
     proves regularity by `constantFaddeevPopovGaugeSlice_regular`.
-  - Gauge-orbit quotient data carries a positive group volume and derives the
-    inverse normalization by
-    `GaugeOrbitQuotientPathIntegral.quotientNormalizationFactor_eq_inv`.
+  - Gauge-orbit quotient data carries a positive group volume and the
+    explicit `vol(G) * normalization = 1` relation needed by the
+    path-integral quotient.
   - BV master-equation hierarchy, BRST recovery, and Wilsonian BV preservation
     are explicit data/frontier predicates until concrete BV calculations derive
     them.

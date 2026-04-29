@@ -65,8 +65,8 @@ rather than more metadata.
 | 17 | Typed `IsLimitOf` relation | Partial | First concrete SUSY cutoff-trace client landed; extend next to KG/Wightman-AQFT/EFT limits |
 | 18 | Black-hole first law variational identity | Partial | Thermodynamics/singularity theorem records removed; first-law solved variation now proves zero residual; continue toward concrete horizon-area and surface-gravity derivations |
 | 19 | Liouville theorem should not be a structure field | Closed in Lean | Keep regression tests |
-| 20 | Generalize canonical-instance audit witnesses | Initial record landed | Apply `CanonicalInstanceAudit` to each new partial/canonical example |
-| 21 | Standardize `Catalog.Frameworks` namespace usage | Closed in docs and first client | Paper manifests may use catalog shorthand; core/domain files use philosophy/domain IDs directly |
+| 20 | Generalize canonical-instance audit witnesses | Superseded | Keep typed local scope audits on partial/canonical examples; do not add a generic wrapper layer |
+| 21 | Retire `Catalog.Frameworks`/`Catalog.Paradigms` shorthand | Closed | Paper manifests use canonical ID constructors directly; core/domain files use philosophy/domain IDs and load-bearing relations |
 | 22 | Goldstone conclusion as imported conclusion | Closed in Lean | Keep regression tests |
 | 23 | QuantumInformation finite kernels, entropy, correlations, separability, and channels | Partial | Bell `Φ+` partial traces, reduced entropy `log 2`, projector fidelity/trace-distance, product-projector partial traces, finite Pauli-X kernel channel, and finite dephasing channel landed; continue density-operator/channel computations |
 | 24 | Audit other wrapper-over-scalar structures | Partial | Include in downstream lambda-zero audit |
@@ -87,7 +87,7 @@ rather than more metadata.
 | 39 | String effective-string package cleanup | Partial | Section-02 Regge and bosonic-criticality source-claim wrappers removed from `EffectiveString.lean` and the active assumption registry; the lane now derives the folded rotating closed-string Regge relation from explicit `E`/`J` formulas and derives `D=26` from `c_total = D - 26`. NG/Polyakov classical equivalence remains an open theorem target until the metric EOM and gauge-fixing argument are represented |
 | 40 | Type-I orientifold package cleanup | Partial | Section-17 type-I/orientifold source-claim package records removed from `TypeIOrientifolds.lean` and stale package ids removed from the active assumption registry; the lane now derives one-loop `chi=0` topology facts, the type-I RR two-form projection criterion, O9/D9 tadpole cancellation `N=32`, the induced `SO(32)` Chan-Paton dimension `496`, O9/two-O8 charge conservation, and the non-BPS D0 D0-D9 flavor count from tadpole cancellation. Crosscap oscillator states, amplitude normalization, D1/D5 spectra, and effective-action matching remain future theorem-bearing substrate |
 | 41 | Bosonic quantization package cleanup | Partial | Section-03 BRST/cohomology, Siegel, and mass-spectrum source-claim wrappers removed from `BosonicQuantization.lean` and stale bosonic support ids removed from the active assumption registry. The lane now builds BRST closed/exact submodules and the closed-state quotient setoid, derives exact-implies-closed from square-zero nilpotency, derives integer level matching from left/right oscillator mismatch, keeps tachyon and first-massless mass values as formula-substrate checks, proves the positive-alpha massless level criterion, and proves strict positive mass spacing under simultaneous oscillator increments. Full BRST-current OPEs, DDF equivalence, and old-covariant classification remain future theorem-bearing substrate |
-| 42 | String prologue package cleanup | Partial | Section-01 prologue source-claim wrappers removed from `Prologue.lean` and stale prologue support ids removed from the active assumption registry. The lane now keeps Weinberg-Witten as a typed compatibility target rather than a local source-claim discharge, and derives explicit large-`N` flux-string suppression from real `1/(N+1)` amplitudes, including norm-square evaluation, rank-bound monotonicity, and weakening of splitting/joining limits from larger to smaller rank. Full source-faithful Weinberg-Witten no-go content remains in the QFT/Papers benchmark lanes |
+| 42 | String prologue package cleanup | Partial | Section-01 prologue source-claim wrappers removed from `Prologue.lean` and stale prologue support ids removed from the active assumption registry. The lane now keeps only theorem-bearing large-`N` flux-string suppression content: explicit real `1/(N+1)` amplitudes and the public theorem that paired splitting/joining amplitudes built from nonnegative coefficients satisfy the large-`N` string-limit predicate. Full source-faithful Weinberg-Witten no-go content remains in the QFT/Papers benchmark lanes |
 | 43 | String background package cleanup | Partial | Section-03 background source-claim wrappers removed from `Backgrounds.lean` and stale background support ids removed from the active assumption registry. The lane now derives beta-to-spacetime-EOM transport from componentwise `BetaEOMIdentification`, derives flat finite-coordinate zero-beta system consistency, and derives the `c=1` massless relation plus residual cancellation from lightlike momentum alternatives. Full sigma-model beta-function formulae, dilaton curvature terms, and CFT deformation/OPE derivations remain future theorem-bearing substrate |
 | 44 | AdS3/CFT2 bridge wrapper deletion | Partial | The old `AdS3CFTBridge.lean` bridge structure/package/theorem layer was deleted and the module is now only a compatibility import boundary. Section-22 content remains in `AdS3CFT2.lean` and the shared 2D-CFT lanes; future cross-lane work must be functorial or theorem-bearing, not package restatement. Audit now bans bridge declarations from returning in this file |
 | 45 | Singularity/CFT bridge wrapper deletion | Partial | The old `SingularityCFTBridge.lean` orbifold/DSLST/Liouville/conifold bridge package layer was deleted and the module is now only a compatibility import boundary. Section-19 content remains in `GeometricSingularities.lean` and the shared 2D-CFT lanes; audit now bans bridge declarations from returning in this file |
@@ -160,9 +160,10 @@ Deliverables:
   `PhysicsLogic/QFT/Euclidean/Lattice.lean`: the typed statement consumes the
   displayed ferromagnetic hypothesis and no longer routes through an assumption
   discharge.
-- Use the reusable `CanonicalInstanceAudit` record for partial and canonical
-  examples.  It is already applied to the integrated one-mode Wightman example
-  beyond SUSY-QM; each Stage 2-4 example should add a similar audit entry.
+- Use typed local scope-audit records for partial and canonical examples.  The
+  integrated one-mode Wightman and SUSY-QM examples expose their validated and
+  missing capabilities directly; each Stage 2-4 example should add similarly
+  concrete local audit data without a generic wrapper layer.
 - Start the misconception-catalog completeness pass: for each active benchmark,
   record whether its relevant misconceptions are covered by typed
   `MisconceptionFormalization` payloads.
@@ -179,8 +180,8 @@ Deliverables:
   `forwardTensorModeValue_energyEnergy_nonzero` lemmas where a stress-branch
   bridge selects the `T^{00}` tensor mode; prove analogous selected-mode
   nonzero lemmas as needed.
-- Choose and document the convention for `PaperLogic.Catalog.Frameworks`
-  shorthand usage.
+- Keep paper manifests on canonical ID constructors directly; do not recreate
+  `PaperLogic.Catalog.Frameworks` or `PaperLogic.Catalog.Paradigms` shorthand.
 
 Acceptance:
 

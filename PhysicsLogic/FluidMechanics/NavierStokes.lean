@@ -70,20 +70,6 @@ def SatisfiesSteadyPipeAxialNavierStokes
   ∀ r, innerRadius < r -> r < outerRadius ->
     steadyPipeAxialResidual pressureGradient μ axialForce u r = 0
 
-/-- If the cylindrical radial Laplacian has the value forced by pressure
-gradient and axial body force, the reduced steady axial Navier-Stokes residual
-vanishes. -/
-theorem steadyPipeAxialResidual_zero_of_laplacian_eq
-    {pressureGradient μ axialForce : ℝ} {u : ℝ → ℝ} {r : ℝ}
-    (h_lap :
-      cylindricalRadialLaplacian u r = (pressureGradient - axialForce) / μ)
-    (hμ : μ ≠ 0) :
-    steadyPipeAxialResidual pressureGradient μ axialForce u r = 0 := by
-  unfold steadyPipeAxialResidual
-  rw [h_lap]
-  field_simp [hμ]
-  ring
-
 /- ============= PLANAR SHEAR REDUCTION ============= -/
 
 /-- One-dimensional planar Laplacian for a streamwise velocity profile `u(y)`:
@@ -104,17 +90,6 @@ def SatisfiesSteadyPlanarShearNavierStokes
     (lowerWall upperWall : ℝ) : Prop :=
   ∀ y, lowerWall < y -> y < upperWall ->
     steadyPlanarShearResidual pressureGradient μ streamwiseForce u y = 0
-
-/-- If the viscous term balances pressure gradient and body force, the reduced
-steady planar shear residual vanishes. -/
-theorem steadyPlanarShearResidual_zero_of_viscous_balance
-    {pressureGradient μ streamwiseForce : ℝ} {u : ℝ → ℝ} {y : ℝ}
-    (h_balance :
-      μ * planarShearLaplacian u y = pressureGradient - streamwiseForce) :
-    steadyPlanarShearResidual pressureGradient μ streamwiseForce u y = 0 := by
-  unfold steadyPlanarShearResidual
-  rw [h_balance]
-  ring
 
 /- ============= PLANAR INCOMPRESSIBLE RESIDUALS ============= -/
 

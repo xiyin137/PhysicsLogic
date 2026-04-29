@@ -631,30 +631,6 @@ def GaugeOrbitQuotientPathIntegral.package {F : Type*}
     data.quotientNormalizationFactor_removes_volume,
     data.regularGaugeSliceData.regular⟩
 
-/-- The orbit-volume normalization factor is the inverse group volume. -/
-theorem GaugeOrbitQuotientPathIntegral.quotientNormalizationFactor_eq_inv {F : Type*}
-    (data : GaugeOrbitQuotientPathIntegral F) :
-    data.quotientNormalizationFactor = data.gaugeGroupVolume⁻¹ := by
-  have hvol_ne : data.gaugeGroupVolume ≠ 0 := ne_of_gt data.gaugeGroupVolume_pos
-  calc
-    data.quotientNormalizationFactor
-        = 1 * data.quotientNormalizationFactor := by simp
-    _ = (data.gaugeGroupVolume⁻¹ * data.gaugeGroupVolume) *
-          data.quotientNormalizationFactor := by
-          rw [inv_mul_cancel₀ hvol_ne]
-    _ = data.gaugeGroupVolume⁻¹ *
-          (data.gaugeGroupVolume * data.quotientNormalizationFactor) := by ring
-    _ = data.gaugeGroupVolume⁻¹ := by
-          rw [data.quotientNormalizationFactor_removes_volume]
-          ring
-
-/-- Positive gauge volume gives a positive quotient normalization. -/
-theorem GaugeOrbitQuotientPathIntegral.quotientNormalizationFactor_pos {F : Type*}
-    (data : GaugeOrbitQuotientPathIntegral F) :
-    0 < data.quotientNormalizationFactor := by
-  rw [GaugeOrbitQuotientPathIntegral.quotientNormalizationFactor_eq_inv data]
-  exact inv_pos.mpr data.gaugeGroupVolume_pos
-
 /-- Closure hierarchy interface from BV master-equation expansion. -/
 def MasterEquationClosureHierarchy
     (gaugeInvariance closureOnShell generalizedJacobiOnShell : Prop) : Prop :=

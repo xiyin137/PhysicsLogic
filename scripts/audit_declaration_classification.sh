@@ -85,6 +85,7 @@ SUBSTANTIVE_THEOREM_OVERRIDES = %w[
   PhysicsLogic.QuantumInformation.computationalProjectorKernel_zero_one_traceDistance
   PhysicsLogic.SpaceTime.innerProduct_eq_conformal_factor_mul
   PhysicsLogic.StringTheory.foldedClosedString_reggeTrajectory
+  PhysicsLogic.StringTheory.heterotic_worldsheet_package_implies_critical_counts
   PhysicsLogic.StringTheory.twoD0SigmaZ_sigmaX_commutator_normSq
   PhysicsLogic.StringTheory.twoD0NoncommutingConfiguration_bfssPotential_eq_sixteen
   PhysicsLogic.StringTheory.superPlumbingCylinderLength_pos
@@ -232,8 +233,8 @@ end
 
 def metadata_support?(file, name, text)
   file.include?("/PaperLogic/") ||
-    name =~ /(Ledger|Manifest|Coverage|Header|Record|Reconstruction|Status|Claim|Support)/ ||
-    text =~ /\b(FaithfulnessLedger|ReaderReconstructionTest|PaperRecord|SupportHeader|ClaimHeader|BridgeHeader|PaperCoverage)\b/
+    name =~ /(Ledger|Manifest|Header|Record|Reconstruction|Status|Claim|Support)/ ||
+    text =~ /\b(FaithfulnessLedger|ReaderReconstructionTest|PaperRecord|SupportHeader|ClaimHeader|BridgeHeader)\b/
 end
 
 def instance_def?(name, text)

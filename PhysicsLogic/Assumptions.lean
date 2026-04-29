@@ -924,16 +924,6 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
       rationale :=
         "Default classification pending audit; this should be refined before using the assumption in a hardened theorem." }
 
-def AssumptionEntry.isMathematicalDebt (entry : AssumptionEntry) : Prop :=
-  entry.classification.kind = AssumptionKind.mathematicalDebt
-
-def AssumptionEntry.isMathematicalSupport (entry : AssumptionEntry) : Prop :=
-  entry.classification.kind = AssumptionKind.mathematicalDebt ∨
-    entry.classification.kind = AssumptionKind.importedMathematics
-
-def AssumptionEntry.mustBeProved (entry : AssumptionEntry) : Prop :=
-  entry.classification.priority = ProofPriority.mustProve
-
 def mathematicalDebtAssumptions (registry : List AssumptionEntry) : List AssumptionEntry :=
   registry.filter fun entry =>
     entry.classification.kind == AssumptionKind.mathematicalDebt

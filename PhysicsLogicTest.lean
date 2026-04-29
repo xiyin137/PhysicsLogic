@@ -369,25 +369,10 @@ example {k0 k1 : ℝ}
     PhysicsLogic.StringTheory.COneTachyonMassless k0 k1 :=
   PhysicsLogic.StringTheory.cOneTachyonMassless_of_lightlike h_lightlike
 
-example (N : ℕ) (c : ProbabilityWeight) :
-    Complex.normSq
-        (PhysicsLogic.StringTheory.largeNRealFluxAmplitude N c) =
-      PhysicsLogic.StringTheory.largeNFluxBound N c :=
-  PhysicsLogic.StringTheory.largeNRealFluxAmplitude_normSq N c
-
 example (N : ℕ) {c : ProbabilityWeight} (h_c : 0 ≤ c) :
     PhysicsLogic.StringTheory.LargeNFluxStringSuppression N
       (PhysicsLogic.StringTheory.largeNRealFluxAmplitude N c) :=
   PhysicsLogic.StringTheory.largeNRealFluxAmplitude_suppressed N h_c
-
-example {N M : ℕ} (hNM : N ≤ M)
-    {splittingAmplitude joiningAmplitude : ComplexAmplitude}
-    (h_limit :
-      PhysicsLogic.StringTheory.LargeNYangMillsStringLimit M
-        splittingAmplitude joiningAmplitude) :
-    PhysicsLogic.StringTheory.LargeNYangMillsStringLimit N
-      splittingAmplitude joiningAmplitude :=
-  PhysicsLogic.StringTheory.largeNYangMillsStringLimit_weaken_rank hNM h_limit
 
 example (C : PhysicsLogic.StringTheory.BRSTComplex) (psi : C.State)
     (h_exact : PhysicsLogic.StringTheory.BRSTExact C psi) :
@@ -435,11 +420,6 @@ def mathSupportDischargeHandle :
 
 example : (1 : Nat) = 1 :=
   AssumptionDischargeHandle.discharge mathSupportDischargeHandle
-
-example {P : Prop} (claim : FormalClaim P)
-    (h : claim.justification = ClaimJustificationKind.assumptionDischarge) :
-    claim.IsAssumptionDischarge :=
-  h
 
 def commentaryNoteAudit : NotesAuditRecord :=
   NotesAuditRecord.commentary `PhysicsLogicTest.commentaryNoteAudit
@@ -494,42 +474,35 @@ example {Cutoff : Type u} {Observable : Type v}
 
 example :
     (PhysicsLogic.Philosophy.mkParadigmId
-      "test.legacy_paradigm").IsLegacyString :=
+      "test.legacy_paradigm").provenance.status =
+        PhysicsLogic.Philosophy.TaxonomyIdStatus.legacyString :=
   rfl
 
 example :
     (PhysicsLogic.Philosophy.mkCanonicalParadigmId
-      PhysicsLogic.Philosophy.CanonicalParadigmId.gaugeRedundancy).IsAudited := by
-  left
+      PhysicsLogic.Philosophy.CanonicalParadigmId.gaugeRedundancy).canonical =
+        some PhysicsLogic.Philosophy.CanonicalParadigmId.gaugeRedundancy :=
   rfl
 
 example :
     (PhysicsLogic.Philosophy.mkAdhocFrameworkId
       "framework.test.adhoc"
       "local smoke-test framework outside the canonical taxonomy"
-      "PhysicsLogicTest").IsAudited := by
-  exact PhysicsLogic.Philosophy.mkAdhocFrameworkId_isAudited
-    "framework.test.adhoc"
-    "local smoke-test framework outside the canonical taxonomy"
-    "PhysicsLogicTest"
-    (by decide)
-    (by decide)
+      "PhysicsLogicTest").provenance.status =
+        PhysicsLogic.Philosophy.TaxonomyIdStatus.adhocAudited :=
+  rfl
 
 example :
     (PhysicsLogic.PaperLogic.mkAdhocFrameworkId
       "framework.test.paperlogic_adhoc"
       "PaperLogic compatibility wrapper preserves audited taxonomy provenance"
-      "PhysicsLogicTest").IsAudited := by
-  exact PhysicsLogic.Philosophy.mkAdhocFrameworkId_isAudited
-    "framework.test.paperlogic_adhoc"
-    "PaperLogic compatibility wrapper preserves audited taxonomy provenance"
-    "PhysicsLogicTest"
-    (by decide)
-    (by decide)
+      "PhysicsLogicTest").provenance.sourceTag = "PhysicsLogicTest" :=
+  rfl
 
 example :
     (PhysicsLogic.Philosophy.mkClaimId
-      "claim.test.legacy").IsLegacyString :=
+      "claim.test.legacy").provenance.status =
+        PhysicsLogic.Philosophy.TaxonomyIdStatus.legacyString :=
   rfl
 
 example :
@@ -542,39 +515,39 @@ example :
 example :
     (PhysicsLogic.Philosophy.mkCanonicalClaimId
       PhysicsLogic.Philosophy.CanonicalClaimId.bellChshInequalityFiniteLHVT
-    ).IsAudited := by
-  left
+    ).provenance.status =
+      PhysicsLogic.Philosophy.TaxonomyIdStatus.canonical :=
   rfl
 
 example :
     (PhysicsLogic.PaperLogic.mkCanonicalClaimId
       PhysicsLogic.Philosophy.CanonicalClaimId.dualityIsStructuredEquivalence
-    ).IsAudited := by
-  left
+    ).canonical =
+      some PhysicsLogic.Philosophy.CanonicalClaimId.dualityIsStructuredEquivalence :=
   rfl
 
 example :
     (PhysicsLogic.Philosophy.mkCanonicalBridgeId
       PhysicsLogic.Philosophy.CanonicalBridgeId.witten1982RegulatorToSym
-    ).IsAudited := by
-  left
+    ).canonical =
+      some PhysicsLogic.Philosophy.CanonicalBridgeId.witten1982RegulatorToSym :=
   rfl
 
 example :
     (PhysicsLogic.Philosophy.mkCanonicalArgumentId
-      PhysicsLogic.Philosophy.CanonicalArgumentId.stackBellChsh).IsAudited := by
-  left
+      PhysicsLogic.Philosophy.CanonicalArgumentId.stackBellChsh).canonical =
+        some PhysicsLogic.Philosophy.CanonicalArgumentId.stackBellChsh :=
   rfl
 
 example :
     (PhysicsLogic.Philosophy.mkCanonicalPremiseId
       PhysicsLogic.Philosophy.CanonicalPremiseId.bellMeasurementIndependence
-    ).IsAudited := by
-  left
+    ).canonical =
+      some PhysicsLogic.Philosophy.CanonicalPremiseId.bellMeasurementIndependence :=
   rfl
 
 example (record : MisconceptionRecord) :
-    record.FormalAnchorNamed :=
+    record.formalAnchor.name ≠ Lean.Name.anonymous :=
   record.formalAnchor.nonanonymous
 
 example :
@@ -594,26 +567,25 @@ example :
   PhysicsLogic.QuantumInformation.BellCHSH.bell_theorem
 
 example :
-    Bell.Meta.finiteCHSHFaithfulnessLedger.HasMisconception
-      `PhysicsLogic.PaperLogic.Catalog.Misconceptions.measurement_independence_optional := by
-  simp [FaithfulnessLedger.HasMisconception,
-    Bell.Meta.finiteCHSHFaithfulnessLedger]
+    `PhysicsLogic.PaperLogic.Catalog.Misconceptions.measurement_independence_optional ∈
+      Bell.Meta.finiteCHSHFaithfulnessLedger.associatedMisconceptions := by
+  simp [Bell.Meta.finiteCHSHFaithfulnessLedger]
 
 example :
-    Bell.Meta.finiteCHSHFaithfulnessLedger.HasSibling
-      `PhysicsLogic.QuantumInformation.BellCHSH.chsh_inequality := by
-  simp [FaithfulnessLedger.HasSibling,
-    Bell.Meta.finiteCHSHFaithfulnessLedger]
+    ∃ sibling ∈ Bell.Meta.finiteCHSHFaithfulnessLedger.siblings,
+      sibling.theoremName =
+        `PhysicsLogic.QuantumInformation.BellCHSH.chsh_inequality := by
+  simp [Bell.Meta.finiteCHSHFaithfulnessLedger]
 
 example :
-    Bell.Meta.readerReconstruction.IsPassing :=
+    Bell.Meta.readerReconstruction.status =
+      ReaderReconstructionStatus.passes :=
   rfl
 
 example :
-    Bell.Meta.readerReconstruction.RequiresLedger
-      `Bell.Meta.finiteCHSHFaithfulnessLedger := by
-  simp [ReaderReconstructionTest.RequiresLedger,
-    Bell.Meta.readerReconstruction]
+    `Bell.Meta.finiteCHSHFaithfulnessLedger ∈
+      Bell.Meta.readerReconstruction.requiredLedgers := by
+  simp [Bell.Meta.readerReconstruction]
 
 example :
     PhysicsLogic.Papers.Coleman2D.Meta.absorbedTheorems =
@@ -627,27 +599,26 @@ example :
   rfl
 
 example :
-    PhysicsLogic.Papers.Coleman2D.Meta.noLongRangeOrderFaithfulnessLedger.HasGapCapture
-      (PaperGapCapture.theoremBoundary
-        `PhysicsLogic.Papers.Coleman2D.coleman_no_LRO_in_2d) := by
-  simp [FaithfulnessLedger.HasGapCapture,
-    PhysicsLogic.Papers.Coleman2D.Meta.noLongRangeOrderFaithfulnessLedger]
+    ∃ gap ∈ PhysicsLogic.Papers.Coleman2D.Meta.noLongRangeOrderFaithfulnessLedger.paperGaps,
+      gap.capturedAs =
+        PaperGapCapture.theoremBoundary
+          `PhysicsLogic.Papers.Coleman2D.coleman_no_LRO_in_2d := by
+  simp [PhysicsLogic.Papers.Coleman2D.Meta.noLongRangeOrderFaithfulnessLedger]
 
 example :
-    PhysicsLogic.Papers.Coleman2D.Meta.readerReconstruction.IsPartial :=
+    PhysicsLogic.Papers.Coleman2D.Meta.readerReconstruction.status =
+      ReaderReconstructionStatus.partiallyReconstructible :=
   rfl
 
 example :
-    PhysicsLogic.Papers.Coleman2D.Meta.readerReconstruction.HasBlockingGap
-      `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.ward_identity_goldstone := by
-  simp [ReaderReconstructionTest.HasBlockingGap,
-    PhysicsLogic.Papers.Coleman2D.Meta.readerReconstruction]
+    `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.ward_identity_goldstone ∈
+      PhysicsLogic.Papers.Coleman2D.Meta.readerReconstruction.blockingGaps := by
+  simp [PhysicsLogic.Papers.Coleman2D.Meta.readerReconstruction]
 
 example :
-    PhysicsLogic.Papers.Coleman2D.Meta.readerReconstruction.RequiresLedger
-      `PhysicsLogic.Papers.Coleman2D.Meta.noLongRangeOrderFaithfulnessLedger := by
-  simp [ReaderReconstructionTest.RequiresLedger,
-    PhysicsLogic.Papers.Coleman2D.Meta.readerReconstruction]
+    `PhysicsLogic.Papers.Coleman2D.Meta.noLongRangeOrderFaithfulnessLedger ∈
+      PhysicsLogic.Papers.Coleman2D.Meta.readerReconstruction.requiredLedgers := by
+  simp [PhysicsLogic.Papers.Coleman2D.Meta.readerReconstruction]
 
 example :
     PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest.maturity =
@@ -655,14 +626,14 @@ example :
   rfl
 
 example :
-    PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest.WithinUniverseBudget :=
+    PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest.declaredUniverseCount <=
+      PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest.maturity.maxExplicitUniverses :=
   PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest.declaredUniverseCount_within_maturity
 
 example :
-    PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest.HasTheorem
-      `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem := by
-  simp [PaperFileManifest.HasTheorem,
-    PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest]
+    `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem ∈
+      PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest.theorems := by
+  simp [PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest]
 
 example :
     ((PhysicsLogic.Papers.Zamolodchikov1986.Meta.monotonicityHeader).id).canonical =
@@ -670,10 +641,9 @@ example :
   rfl
 
 example :
-    PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest.HasTheorem
-      `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem := by
-  simp [PaperFileManifest.HasTheorem,
-    PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest]
+    `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem ∈
+      PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest.theorems := by
+  simp [PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest]
 
 example :
     ((PhysicsLogic.Papers.Zamolodchikov1986.Meta.irreversibilityHeader).id).canonical =
@@ -681,29 +651,41 @@ example :
   rfl
 
 example :
-    _root_.AMPS.Meta.absorbedTheorems = [`AMPS.amps_firewall_paradox] :=
+    _root_.AMPS.Meta.absorbedTheorems =
+      [ `AMPS.amps_firewall_paradox,
+        `AMPS.mutual_info_EL_zero_and_pos ] :=
   rfl
 
 example :
-    _root_.AMPS.Meta.readerReconstruction.IsFailing :=
+    _root_.AMPS.Meta.readerReconstruction.status =
+      ReaderReconstructionStatus.partiallyReconstructible :=
   rfl
 
 example :
-    _root_.AMPS.Meta.readerReconstruction.HasBlockingGap
-      `AMPS.AMPSSetup.page_theorem := by
-  simp [ReaderReconstructionTest.HasBlockingGap,
-    _root_.AMPS.Meta.readerReconstruction]
+    `AMPS.AMPSSetup.page_theorem ∈
+      _root_.AMPS.Meta.readerReconstruction.blockingGaps := by
+  simp [_root_.AMPS.Meta.readerReconstruction]
 
 example :
-    _root_.AMPS.Meta.readerReconstruction.HasBlockingGap
-      `AMPS.AMPSSetup.product_from_purity := by
-  simp [ReaderReconstructionTest.HasBlockingGap,
-    _root_.AMPS.Meta.readerReconstruction]
+    `AMPS.AMPSSetup.product_from_purity ∈
+      _root_.AMPS.Meta.readerReconstruction.blockingGaps := by
+  simp [_root_.AMPS.Meta.readerReconstruction]
+
+example :
+    `AMPS.Meta.firewallFaithfulnessLedger ∈
+      _root_.AMPS.Meta.readerReconstruction.requiredLedgers := by
+  simp [_root_.AMPS.Meta.readerReconstruction]
 
 example {bh : _root_.AMPS.BlackHole}
     (setup : _root_.AMPS.AMPSSetup bh) (h_old : bh.is_old) :
     False :=
   _root_.AMPS.amps_firewall_paradox setup h_old
+
+example {bh : _root_.AMPS.BlackHole}
+    (setup : _root_.AMPS.AMPSSetup bh) (h_old : bh.is_old) :
+    _root_.AMPS.mutual_info_EL setup = 0 ∧
+      _root_.AMPS.mutual_info_EL setup > 0 :=
+  _root_.AMPS.mutual_info_EL_zero_and_pos setup h_old
 
 def frontierSmokeSupport : SupportId :=
   mkSupportId "test.frontier.numerical_bound"
@@ -780,21 +762,6 @@ example :
 example :
     IntegratedOneModeMissingCanonicalCapability.kleinGordonEquation ∈
       integratedOneModeAudit.missingCanonical :=
-  integratedOneModeAudit.recordsMissingKleinGordon
-
-example :
-    integratedOneModeCanonicalAudit.maturity =
-      InstanceValidationMaturity.partialValidation :=
-  rfl
-
-example :
-    integratedOneModeCanonicalAudit.Validates
-      IntegratedOneModeValidatedCapability.nonzeroDistributionalTwoPoint :=
-  integratedOneModeAudit.validatesNonzeroTwoPoint
-
-example :
-    integratedOneModeCanonicalAudit.MissingCanonical
-      IntegratedOneModeMissingCanonicalCapability.kleinGordonEquation :=
   integratedOneModeAudit.recordsMissingKleinGordon
 
 example {Theory : Type u}
@@ -1191,44 +1158,39 @@ example :
   rfl
 
 example :
-    PhysicsLogic.Papers.WittenConstraints.manifest.WithinUniverseBudget :=
+    PhysicsLogic.Papers.WittenConstraints.manifest.declaredUniverseCount <=
+      PhysicsLogic.Papers.WittenConstraints.manifest.maturity.maxExplicitUniverses :=
   PhysicsLogic.Papers.WittenConstraints.manifest.declaredUniverseCount_within_maturity
 
 example :
-    PhysicsLogic.Papers.WittenConstraints.manifest.HasTheorem
-      `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffSupertrace_eq_one := by
-  simp [PaperFileManifest.HasTheorem,
-    PhysicsLogic.Papers.WittenConstraints.manifest]
+    `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffSupertrace_eq_one ∈
+      PhysicsLogic.Papers.WittenConstraints.manifest.theorems := by
+  simp [PhysicsLogic.Papers.WittenConstraints.manifest]
 
 example :
-    PhysicsLogic.Papers.WittenConstraints.manifest.HasTheorem
-      `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffSupertrace_tendsto_one := by
-  simp [PaperFileManifest.HasTheorem,
-    PhysicsLogic.Papers.WittenConstraints.manifest]
+    `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffSupertrace_tendsto_one ∈
+      PhysicsLogic.Papers.WittenConstraints.manifest.theorems := by
+  simp [PhysicsLogic.Papers.WittenConstraints.manifest]
 
 example :
-    PhysicsLogic.Papers.WittenConstraints.manifest.HasTheorem
-      `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffBlockSpectrum_nonzeroTrace_zeroEnergyState := by
-  simp [PaperFileManifest.HasTheorem,
-    PhysicsLogic.Papers.WittenConstraints.manifest]
+    `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffBlockSpectrum_nonzeroTrace_zeroEnergyState ∈
+      PhysicsLogic.Papers.WittenConstraints.manifest.theorems := by
+  simp [PhysicsLogic.Papers.WittenConstraints.manifest]
 
 example :
-    PhysicsLogic.Papers.WittenConstraints.manifest.HasTheorem
-      `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_card_eq_two := by
-  simp [PaperFileManifest.HasTheorem,
-    PhysicsLogic.Papers.WittenConstraints.manifest]
+    `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_card_eq_two ∈
+      PhysicsLogic.Papers.WittenConstraints.manifest.theorems := by
+  simp [PhysicsLogic.Papers.WittenConstraints.manifest]
 
 example :
-    PhysicsLogic.Papers.WittenConstraints.manifest.HasTheorem
-      `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_classical_projection_constant := by
-  simp [PaperFileManifest.HasTheorem,
-    PhysicsLogic.Papers.WittenConstraints.manifest]
+    `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_classical_projection_constant ∈
+      PhysicsLogic.Papers.WittenConstraints.manifest.theorems := by
+  simp [PhysicsLogic.Papers.WittenConstraints.manifest]
 
 example :
-    PhysicsLogic.Papers.WittenConstraints.manifest.HasTheorem
-      `PhysicsLogic.Papers.WittenConstraints.t3PreservedSupercharges_complete := by
-  simp [PaperFileManifest.HasTheorem,
-    PhysicsLogic.Papers.WittenConstraints.manifest]
+    `PhysicsLogic.Papers.WittenConstraints.t3PreservedSupercharges_complete ∈
+      PhysicsLogic.Papers.WittenConstraints.manifest.theorems := by
+  simp [PhysicsLogic.Papers.WittenConstraints.manifest]
 
 example :
     Filter.Tendsto (fun cutoff : ℕ => cutoffSupertrace oscillatorBetaOne cutoff)
@@ -1262,64 +1224,62 @@ example (sector : su2QuantizedVacuumSectorT3.Sector) :
   su2QuantizedVacuumSectorT3_classical_projection_constant sector
 
 example :
-    PhysicsLogic.Papers.WittenConstraints.finiteOscillatorFaithfulnessLedger.HasGapCapture
-      (PaperGapCapture.theoremBoundary
-        `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffBlockTraceLimitToIndexOne) := by
-  simp [FaithfulnessLedger.HasGapCapture,
-    PhysicsLogic.Papers.WittenConstraints.finiteOscillatorFaithfulnessLedger]
+    ∃ gap ∈ PhysicsLogic.Papers.WittenConstraints.finiteOscillatorFaithfulnessLedger.paperGaps,
+      gap.capturedAs =
+        PaperGapCapture.theoremBoundary
+          `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffBlockTraceLimitToIndexOne := by
+  simp [PhysicsLogic.Papers.WittenConstraints.finiteOscillatorFaithfulnessLedger]
 
 example :
-    PhysicsLogic.Papers.WittenConstraints.finiteOscillatorFaithfulnessLedger.HasSibling
-      `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffBlockPairedSpectrum_trace_eq_one := by
-  simp [FaithfulnessLedger.HasSibling,
-    PhysicsLogic.Papers.WittenConstraints.finiteOscillatorFaithfulnessLedger]
+    ∃ sibling ∈ PhysicsLogic.Papers.WittenConstraints.finiteOscillatorFaithfulnessLedger.siblings,
+      sibling.theoremName =
+        `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffBlockPairedSpectrum_trace_eq_one := by
+  simp [PhysicsLogic.Papers.WittenConstraints.finiteOscillatorFaithfulnessLedger]
 
 example :
-    PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger.HasGapCapture
-      (PaperGapCapture.assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN) := by
-  simp [FaithfulnessLedger.HasGapCapture,
-    PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger]
+    ∃ gap ∈ PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger.paperGaps,
+      gap.capturedAs =
+        PaperGapCapture.assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN := by
+  simp [PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger]
 
 example :
-    PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger.HasMisconception
-      `PhysicsLogic.PaperLogic.Catalog.Misconceptions.witten_index_zero_implies_breaking := by
-  simp [FaithfulnessLedger.HasMisconception,
-    PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
+    `PhysicsLogic.PaperLogic.Catalog.Misconceptions.witten_index_zero_implies_breaking ∈
+      PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger.associatedMisconceptions := by
+  simp [PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
 
 example :
-    PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger.HasGapCapture
-      (PaperGapCapture.assumption AssumptionId.wittenT3RegulatorPreservesSUSY) := by
-  simp [FaithfulnessLedger.HasGapCapture,
-    PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
+    ∃ gap ∈ PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger.paperGaps,
+      gap.capturedAs =
+        PaperGapCapture.assumption AssumptionId.wittenT3RegulatorPreservesSUSY := by
+  simp [PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
 
 example :
-    PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger.HasGapCapture
-      (PaperGapCapture.assumption AssumptionId.wittenT3SpectrumDiscrete) := by
-  simp [FaithfulnessLedger.HasGapCapture,
-    PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
+    ∃ gap ∈ PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger.paperGaps,
+      gap.capturedAs =
+        PaperGapCapture.assumption AssumptionId.wittenT3SpectrumDiscrete := by
+  simp [PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
 
 example :
-    PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger.HasGapCapture
-      (PaperGapCapture.assumption
-        AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent) := by
-  simp [FaithfulnessLedger.HasGapCapture,
-    PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
+    ∃ gap ∈ PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger.paperGaps,
+      gap.capturedAs =
+        PaperGapCapture.assumption
+          AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent := by
+  simp [PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
 
 example :
-    PhysicsLogic.Papers.WittenConstraints.readerReconstruction.IsFailing :=
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction.status =
+      ReaderReconstructionStatus.fails :=
   rfl
 
 example :
-    PhysicsLogic.Papers.WittenConstraints.readerReconstruction.RequiresLedger
-      `PhysicsLogic.Papers.WittenConstraints.finiteOscillatorFaithfulnessLedger := by
-  simp [ReaderReconstructionTest.RequiresLedger,
-    PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
+    `PhysicsLogic.Papers.WittenConstraints.finiteOscillatorFaithfulnessLedger ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.requiredLedgers := by
+  simp [PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
 
 example :
-    PhysicsLogic.Papers.WittenConstraints.readerReconstruction.RequiresLedger
-      `PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger := by
-  simp [ReaderReconstructionTest.RequiresLedger,
-    PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
+    `PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.requiredLedgers := by
+  simp [PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
 
 example : CompactSpace PhysicsLogic.SpaceTime.T3 := inferInstance
 
@@ -1442,7 +1402,8 @@ example (E : ℝ) :
 
 example (E : ℝ) :
     (affineMaxwellFrameworkView E).id =
-      PhysicsLogic.PaperLogic.Catalog.Frameworks.classical_u1_maxwell_affine :=
+      PhysicsLogic.Philosophy.mkCanonicalFrameworkId
+        PhysicsLogic.Philosophy.CanonicalFrameworkId.classicalU1MaxwellAffine :=
   rfl
 
 example (E : ℝ) :
@@ -1515,7 +1476,7 @@ example (ψ χ : ℂ) :
 example : WittenIndexDefined pairedSpectrumWittenIndexData :=
   pairedSpectrumWittenIndexData.traceFormula
 
-example : PhysicsLogic.Papers.WittenConstraints.notesAudit.length = 5 :=
+example : PhysicsLogic.Papers.WittenConstraints.notesAudit.length = 4 :=
   rfl
 
 example (entry : ClosedNotesAuditRecord)
@@ -1533,14 +1494,14 @@ example :
   rfl
 
 example :
-    PhysicsLogic.Paper.WeinbergWitten.manifest.WithinUniverseBudget :=
+    PhysicsLogic.Paper.WeinbergWitten.manifest.declaredUniverseCount <=
+      PhysicsLogic.Paper.WeinbergWitten.manifest.maturity.maxExplicitUniverses :=
   PhysicsLogic.Paper.WeinbergWitten.manifest.declaredUniverseCount_within_maturity
 
 example :
-    PhysicsLogic.Paper.WeinbergWitten.manifest.HasTheorem
-      `PhysicsLogic.Paper.WeinbergWitten.spin_two_no_local_stress_tensor := by
-  simp [PaperFileManifest.HasTheorem,
-    PhysicsLogic.Paper.WeinbergWitten.manifest]
+    `PhysicsLogic.Paper.WeinbergWitten.spin_two_no_local_stress_tensor ∈
+      PhysicsLogic.Paper.WeinbergWitten.manifest.theorems := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.manifest]
 
 example :
     PhysicsLogic.Paper.WeinbergWitten.manifest.reusableTypeDebt = [] := by
@@ -1548,44 +1509,43 @@ example :
     PhysicsLogic.Paper.WeinbergWitten.manifest]
 
 example :
-    PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger.HasGapCapture
-      (PaperGapCapture.sourceClaim
-        PhysicsLogic.Paper.WeinbergWitten.stressForwardLimitSupport.id) := by
-  simp [FaithfulnessLedger.HasGapCapture,
-    PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger]
+    ∃ gap ∈ PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger.paperGaps,
+      gap.capturedAs =
+        PaperGapCapture.sourceClaim
+          PhysicsLogic.Paper.WeinbergWitten.stressForwardLimitSupport.id := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger]
 
 example :
-    PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger.HasMisconception
-      `PhysicsLogic.PaperLogic.Catalog.Misconceptions.weinberg_witten_stress_tensor_hypothesis_optional := by
-  simp [FaithfulnessLedger.HasMisconception,
-    PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger]
+    `PhysicsLogic.PaperLogic.Catalog.Misconceptions.weinberg_witten_stress_tensor_hypothesis_optional ∈
+      PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger.associatedMisconceptions := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger]
 
 example :
-    PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger.HasSibling
-      `PhysicsLogic.Paper.WeinbergWitten.spin_two_no_local_stress_tensor := by
-  simp [FaithfulnessLedger.HasSibling,
-    PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger]
+    ∃ sibling ∈ PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger.siblings,
+      sibling.theoremName =
+        `PhysicsLogic.Paper.WeinbergWitten.spin_two_no_local_stress_tensor := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger]
 
 example :
-    PhysicsLogic.Paper.WeinbergWitten.currentBranchFaithfulnessLedger.HasGapCapture
-      (PaperGapCapture.assumption AssumptionId.wwCurrentBranchHelicityBound) := by
-  simp [FaithfulnessLedger.HasGapCapture,
-    PhysicsLogic.Paper.WeinbergWitten.currentBranchFaithfulnessLedger]
+    ∃ gap ∈ PhysicsLogic.Paper.WeinbergWitten.currentBranchFaithfulnessLedger.paperGaps,
+      gap.capturedAs =
+        PaperGapCapture.assumption AssumptionId.wwCurrentBranchHelicityBound := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.currentBranchFaithfulnessLedger]
 
 example :
-    PhysicsLogic.Paper.WeinbergWitten.currentBranchFaithfulnessLedger.HasSibling
-      `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge := by
-  simp [FaithfulnessLedger.HasSibling,
-    PhysicsLogic.Paper.WeinbergWitten.currentBranchFaithfulnessLedger]
+    ∃ sibling ∈ PhysicsLogic.Paper.WeinbergWitten.currentBranchFaithfulnessLedger.siblings,
+      sibling.theoremName =
+        `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.currentBranchFaithfulnessLedger]
 
 example :
-    PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.RequiresLedger
-      `PhysicsLogic.Paper.WeinbergWitten.currentBranchFaithfulnessLedger := by
-  simp [ReaderReconstructionTest.RequiresLedger,
-    PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
+    `PhysicsLogic.Paper.WeinbergWitten.currentBranchFaithfulnessLedger ∈
+      PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.requiredLedgers := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
 
 example :
-    PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.IsPartial :=
+    PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.status =
+      ReaderReconstructionStatus.partiallyReconstructible :=
   rfl
 
 example (p : PhysicsLogic.QFT.Smatrix.OnShellMomentum (0 : InvariantMass)) :
@@ -1886,27 +1846,6 @@ example :
           (twoModeFockGrading.bosonicSector state ∨
             twoModeFockGrading.fermionicSector state) :=
   pairedSpectrumSUSYQM_groundStateBridge_sound
-
-example :
-    pairedSpectrumSUSYQMCanonicalAudit.Validates
-      SUSYQMValidationCapability.nonzeroOddSupercharge :=
-  by
-    simp [CanonicalInstanceAudit.Validates, pairedSpectrumSUSYQMCanonicalAudit,
-      SUSYQMExampleAudit.toCanonicalInstanceAudit, pairedSpectrumSUSYQMExampleAudit]
-
-example :
-    pairedSpectrumSUSYQMCanonicalAudit.MissingCanonical
-      SUSYQMValidationCapability.infiniteDimensionalOscillator :=
-  by
-    simp [CanonicalInstanceAudit.MissingCanonical, pairedSpectrumSUSYQMCanonicalAudit,
-      SUSYQMExampleAudit.toCanonicalInstanceAudit, pairedSpectrumSUSYQMExampleAudit]
-
-example :
-    twoModeSUSYQMCanonicalAudit.MissingCanonical
-      SUSYQMValidationCapability.nonzeroOddSupercharge :=
-  by
-    simp [CanonicalInstanceAudit.MissingCanonical, twoModeSUSYQMCanonicalAudit,
-      SUSYQMExampleAudit.toCanonicalInstanceAudit, twoModeSUSYQMExampleAudit]
 
 example :
     SUSYQMValidationCapability.z2Grading ∈

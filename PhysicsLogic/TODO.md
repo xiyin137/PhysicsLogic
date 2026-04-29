@@ -51,10 +51,9 @@ Physics-first rewrite infrastructure is underway:
 - Added `PaperLogic` for paper/source/claim/support/dependency/bridge/conflict
   metadata. This is now understood as legacy-named source/benchmark tracing,
   not the conceptual spine of the library.
-- Added `Provenance` as a temporary compatibility facade for source/benchmark
-  metadata. Current policy is to import `Philosophy` for architecture IDs and
-  `PaperLogic` directly for source/benchmark metadata until PaperLogic-owned
-  identifiers are actually moved.
+- The temporary `Provenance` compatibility facade has been retired. Current
+  policy is to import `Philosophy` for architecture IDs and `PaperLogic`
+  directly for source/benchmark metadata.
 - Added `MathSupport` for imported or deferred spectral, trace, torus, and
   group-theoretic support.
 - Added classical gauge-theory interfaces for gauge groups, bundles, flat
@@ -188,8 +187,8 @@ Additional agents-chat concern pass:
 - Blanket unused-variable linter suppressions were removed; the remaining
   unused-variable findings are visible cleanup warnings.
 - The fresh Claude audit items are dispositioned: root build coverage is
-  unified, `Provenance` IDs point directly to `Philosophy`, local Lean smoke
-  tests exist, documentation precedence is explicit, the universe policy and
+  unified, the old `Provenance` alias hop is retired, local Lean smoke tests
+  exist, documentation precedence is explicit, the universe policy and
   concrete-instance validation program are in `docs/indexes/`, and known
   mathematics-facing assumptions are classified as mathematical support/debt.
 
@@ -315,8 +314,8 @@ The latest hardening pass addressed the highest-risk design criticisms:
 - Yang-Mills data now includes curvature, curvature-quadratic density,
   integration/evaluation, and an action formula tying the action to the
   curvature-squared presentation.
-- Positive rigor gates were added so hardened modules need positive proof or
-  instance standards, not only absence of forbidden patterns.
+- Audit classifiers and local Lean examples now require positive proof or
+  instance evidence, not only absence of forbidden patterns.
 - Tensor-product spaces now factor their elementary tensor through Mathlib's
   algebraic tensor product, require the elementary-tensor inner-product law,
   and the qubit tensor product proves both conditions.
@@ -351,8 +350,8 @@ The latest hardening pass addressed the highest-risk design criticisms:
 - `Units.Basic` now has a typed `PhysicalDimension`/`Quantity dimension`
   substrate for future dimensional soundness; legacy `Dimful` aliases remain
   compatibility debt.
-- `PositiveRigorGate` now uses Prop-valued requirements, not Boolean
-  checkboxes.
+- Standalone positive-rigor checklist records were retired; proof and instance
+  standards now live in Lean declarations, examples, and audits.
 - Chern-Simons computability and MTC SU(2)_k rank data now name the selected
   algorithm/category instead of using unconstrained existential witnesses.
 - Haag-Ruelle/LSZ agreement now compares explicit amplitude functions at the
@@ -372,9 +371,8 @@ Open follow-up:
   dense, self-adjoint unbounded-observable interface.
 - Instantiate the Witten benchmark with the actual `T^3` twisted-sector
   calculation after source review.
-- Avoid adding new `PhysicsLogic.Provenance` imports just to create another
-  alias hop. Use `Philosophy` for architecture IDs and `PaperLogic` for current
-  source/benchmark metadata.
+- The old `PhysicsLogic.Provenance` alias hop is gone. Use `Philosophy` for
+  architecture IDs and `PaperLogic` for current source/benchmark metadata.
 - Instantiate `HilbertTensorProductSpace` and
   `PointwiseBoundaryValueRepresentative` in canonical benchmark examples so
   the hardened tensor and Wightman interfaces are exercised concretely.

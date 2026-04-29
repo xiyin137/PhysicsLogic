@@ -1,4 +1,4 @@
-import PhysicsLogic.Examples.CanonicalInstanceAudit
+import PhysicsLogic.PaperLogic.Basic
 import PhysicsLogic.QFT.Wightman.WightmanFunctions
 import Mathlib.Tactic
 
@@ -201,27 +201,6 @@ def integratedOneModeAudit : IntegratedOneModeAudit where
       .clusterDecomposition ]
   validatesNonzeroTwoPoint := by simp
   recordsMissingKleinGordon := by simp
-
-/-- Generic canonical-instance audit for the integrated one-mode example.
-This is the reusable Stage-1 audit shape that later Schwarzschild,
-Klein-Gordon, and Maxwell examples should follow. -/
-def integratedOneModeCanonicalAudit :
-    CanonicalInstanceAudit
-      IntegratedOneModeValidatedCapability
-      IntegratedOneModeMissingCanonicalCapability where
-  exampleId := "examples.integrated_one_mode_wightman.scope_audit"
-  maturity := InstanceValidationMaturity.partialValidation
-  validatedCapabilities := integratedOneModeAudit.validated
-  missingCanonicalCapabilities := integratedOneModeAudit.missingCanonical
-  validated_nonempty := by
-    simp [integratedOneModeAudit]
-  noncanonical_has_missing := by
-    intro _h
-    simp [integratedOneModeAudit]
-  canonical_has_no_missing := by
-    intro h
-    cases h
-  support := mkSupportId "examples.integrated_one_mode_wightman.scope_audit"
 
 /-- Packaged integrated one-mode Wightman model from a nonzero integrated test.
 This is the reusable example object imported by smoke tests. -/

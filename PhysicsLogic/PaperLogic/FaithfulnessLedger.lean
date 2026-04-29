@@ -72,35 +72,6 @@ structure FaithfulnessLedger where
   siblings : List LibrarySibling
 deriving Repr
 
-namespace FaithfulnessLedger
-
-def HasHypothesis (ledger : FaithfulnessLedger) (parameter : Lean.Name) : Prop :=
-  parameter ∈ ledger.paperHypotheses.map PaperHypothesis.leanParameter
-
-def HasGapCapture (ledger : FaithfulnessLedger) (capture : PaperGapCapture) : Prop :=
-  capture ∈ ledger.paperGaps.map PaperGap.capturedAs
-
-def HasMisconception (ledger : FaithfulnessLedger) (misconception : Lean.Name) : Prop :=
-  misconception ∈ ledger.associatedMisconceptions
-
-def HasSibling (ledger : FaithfulnessLedger) (theoremName : Lean.Name) : Prop :=
-  theoremName ∈ ledger.siblings.map LibrarySibling.theoremName
-
-def SiblingClosesListedGap
-    (ledger : FaithfulnessLedger) (theoremName : Lean.Name) (capture : PaperGapCapture) :
-    Prop :=
-  ledger.HasGapCapture capture ∧
-    ∃ sibling ∈ ledger.siblings,
-      sibling.theoremName = theoremName ∧ sibling.closesGap = some capture
-
-theorem sibling_gap_is_listed
-    {ledger : FaithfulnessLedger} {theoremName : Lean.Name} {capture : PaperGapCapture}
-    (h : ledger.SiblingClosesListedGap theoremName capture) :
-    ledger.HasGapCapture capture :=
-  h.1
-
-end FaithfulnessLedger
-
 /-- Queryable status for whether a paper benchmark can be reconstructed from
 Lean objects without relying on external memory of the source paper. -/
 inductive ReaderReconstructionStatus where
@@ -117,24 +88,5 @@ structure ReaderReconstructionTest where
   blockingGaps : List Lean.Name
   requiredLedgers : List Lean.Name
 deriving Repr
-
-namespace ReaderReconstructionTest
-
-def RequiresLedger (test : ReaderReconstructionTest) (ledger : Lean.Name) : Prop :=
-  ledger ∈ test.requiredLedgers
-
-def HasBlockingGap (test : ReaderReconstructionTest) (gap : Lean.Name) : Prop :=
-  gap ∈ test.blockingGaps
-
-def IsPassing (test : ReaderReconstructionTest) : Prop :=
-  test.status = ReaderReconstructionStatus.passes
-
-def IsPartial (test : ReaderReconstructionTest) : Prop :=
-  test.status = ReaderReconstructionStatus.partiallyReconstructible
-
-def IsFailing (test : ReaderReconstructionTest) : Prop :=
-  test.status = ReaderReconstructionStatus.fails
-
-end ReaderReconstructionTest
 
 end PhysicsLogic.PaperLogic

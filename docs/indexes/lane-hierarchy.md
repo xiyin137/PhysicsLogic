@@ -18,9 +18,9 @@ Paper formalizations should import downward from the paradigm and technical
 framework layers before stating paper-specific claims. They should not define
 new foundational concepts merely because a paper uses them.
 
-The catalog under `PhysicsLogic.PaperLogic.Catalog.Frameworks` is the preferred
-paper-manifest shorthand for canonical framework IDs. It is not a separate
-framework ontology. Domain and example files that need a load-bearing framework
-client should use `PhysicsLogic.Philosophy.FrameworkRealization` or a richer
-domain-specific relation, with the catalog only supplying the identifier when a
-paper-facing shorthand is appropriate.
+Paper manifests should use the canonical ID constructors from
+`PhysicsLogic.PaperLogic.Basic`/`PhysicsLogic.Philosophy.Basic` directly, for
+example `mkCanonicalFrameworkId .qftWightman`. Identifier catalogs are not
+separate ontologies. Domain and example files that need a load-bearing
+framework client should use `PhysicsLogic.Philosophy.FrameworkRealization` or a
+richer domain-specific relation, not paper-facing shorthand.

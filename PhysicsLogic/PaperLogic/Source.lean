@@ -49,9 +49,6 @@ structure SourceLocator where
   description : String
 deriving Repr
 
-def SourceLocator.isDirect (loc : SourceLocator) : Prop :=
-  loc.relation = SourceRelation.directStatement
-
 def sourcePage
     (paper : PaperId) (relation : SourceRelation)
     (page description : String) : SourceLocator :=

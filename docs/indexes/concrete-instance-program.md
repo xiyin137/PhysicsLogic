@@ -28,16 +28,11 @@ construction check in `PhysicsLogicTest` so future refactors exercise it.
 
 For examples that are intentionally partial, their scope must be represented by
 typed Lean data, not only by a prose note.  The SUSY-QM examples use
-`SUSYQMExampleAudit` as the template: it lists validated capabilities and
+`SUSYQMExampleAudit` as a local template: it lists validated capabilities and
 missing canonical-benchmark capabilities separately, including the distinction
 between the finite paired-spectrum validation model and the still-missing
-infinite-dimensional oscillator.
-
-The reusable Stage-1 form of this pattern is
-`PhysicsLogic.Examples.CanonicalInstanceAudit`.  New partial or canonical
-examples should expose one of these audits in addition to any domain-specific
-audit record, so tests can ask uniformly what capabilities the example validates
-and what canonical physics remains missing.
+infinite-dimensional oscillator. New partial examples should expose similarly
+concrete local audit data rather than route through a generic metadata wrapper.
 
 ## Structural Smoke Targets
 

@@ -68,11 +68,11 @@ def analyticSupport : SupportHeader :=
     status := SupportStatus.active
     source := some theoremLocator
     frameworks :=
-      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_euclidean_os,
-        PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_symmetry_breaking ]
+      [ mkCanonicalFrameworkId .qftEuclideanOS,
+        mkCanonicalFrameworkId .qftSymmetryBreaking ]
     paradigms :=
-      [ PhysicsLogic.PaperLogic.Catalog.Paradigms.infinite_volume_ssb,
-        PhysicsLogic.PaperLogic.Catalog.Paradigms.locality_microcausality ]
+      [ mkCanonicalParadigmId .infiniteVolumeSSB,
+        mkCanonicalParadigmId .localityMicrocausality ]
     summary :=
       "Coleman's paper-specific source theorem defers the OS reconstruction, Ward-identity, spectral-positivity, and infrared-logarithm route to the normalized setup." }
 
@@ -87,11 +87,11 @@ def noGoldstoneHeader : ClaimHeader :=
     faithfulness := FaithfulnessStatus.normalized
     levels := [level_math, level_framework]
     frameworks :=
-      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_euclidean_os,
-        PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_symmetry_breaking ]
+      [ mkCanonicalFrameworkId .qftEuclideanOS,
+        mkCanonicalFrameworkId .qftSymmetryBreaking ]
     paradigms :=
-      [ PhysicsLogic.PaperLogic.Catalog.Paradigms.infinite_volume_ssb,
-        PhysicsLogic.PaperLogic.Catalog.Paradigms.locality_microcausality ]
+      [ mkCanonicalParadigmId .infiniteVolumeSSB,
+        mkCanonicalParadigmId .localityMicrocausality ]
     supports := [analyticSupport.id]
     summary :=
       "Continuous symmetry breaking with long-range order is obstructed in two-dimensional relativistic QFT." }

@@ -1,4 +1,3 @@
-import PhysicsLogic.Examples.CanonicalInstanceAudit
 import PhysicsLogic.Examples.ClassicalHarmonicOscillator
 import PhysicsLogic.Examples.ComplexScalarAQFT
 import PhysicsLogic.Examples.CouetteFlow

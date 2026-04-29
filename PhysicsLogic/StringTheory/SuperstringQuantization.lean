@@ -54,15 +54,6 @@ theorem superGhostC_components_eq_minus_fifteen :
     superGhostCFromComponents (-26) 11 = (-26 : ℝ) + 11 := by rfl
     _ = (-15 : ℝ) := by norm_num
 
-/-- The total RNS central charge is `(3/2)D - 15`. -/
-theorem rnsTotalC_eq_three_halves_minus_fifteen (D : ℕ) :
-    rnsTotalC D = (3 / 2 : ℝ) * (D : ℝ) - 15 := by
-  calc
-    rnsTotalC D = rnsMatterC D + superGhostCFromComponents (-26) 11 := by rfl
-    _ = (3 / 2 : ℝ) * (D : ℝ) + (-15 : ℝ) := by
-      rw [rnsMatterC_eq_three_halves, superGhostC_components_eq_minus_fifteen]
-    _ = (3 / 2 : ℝ) * (D : ℝ) - 15 := by ring
-
 /-- Vanishing total RNS central charge selects the ten-dimensional critical
 superstring. -/
 theorem rns_totalC_zero_iff_dimension_ten (D : ℕ) :
@@ -71,17 +62,21 @@ theorem rns_totalC_zero_iff_dimension_ten (D : ℕ) :
   · intro h_total
     have h_linear : (3 / 2 : ℝ) * (D : ℝ) - 15 = 0 := by
       calc
-        (3 / 2 : ℝ) * (D : ℝ) - 15 = rnsTotalC D := by
-          rw [rnsTotalC_eq_three_halves_minus_fifteen]
+        (3 / 2 : ℝ) * (D : ℝ) - 15 =
+            rnsMatterC D + superGhostCFromComponents (-26) 11 := by
+          rw [rnsMatterC_eq_three_halves, superGhostC_components_eq_minus_fifteen]
+          ring
+        _ = rnsTotalC D := by rfl
         _ = 0 := h_total
     have h_cast : (D : ℝ) = 10 := by nlinarith
     exact Nat.cast_injective h_cast
   · intro hD
     subst D
     calc
-      rnsTotalC 10 = (3 / 2 : ℝ) * (10 : ℝ) - 15 :=
-        rnsTotalC_eq_three_halves_minus_fifteen 10
-      _ = 0 := by norm_num
+      rnsTotalC 10 = rnsMatterC 10 + superGhostCFromComponents (-26) 11 := by rfl
+      _ = 0 := by
+        rw [rnsMatterC_eq_three_halves, superGhostC_components_eq_minus_fifteen]
+        norm_num
 
 /-- NS and R worldsheet fermion sectors. -/
 inductive WorldsheetFermionSector where

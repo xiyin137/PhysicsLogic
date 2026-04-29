@@ -2,8 +2,6 @@ import PhysicsLogic.PaperLogic.Basic
 import PhysicsLogic.PaperLogic.Levels
 import PhysicsLogic.PaperLogic.Source
 import PhysicsLogic.PaperLogic.Support
-import PhysicsLogic.PaperLogic.Framework
-import PhysicsLogic.PaperLogic.Paradigm
 import PhysicsLogic.Philosophy.Basic
 
 /-!
@@ -79,14 +77,6 @@ structure FormalClaim (P : Prop) where
   justification : ClaimJustificationKind := ClaimJustificationKind.argumentMapAnchor
 deriving Repr
 
-def FormalClaim.IsSubstantiveDerivation {P : Prop} (claim : FormalClaim P) :
-    Prop :=
-  claim.justification = ClaimJustificationKind.substantiveDerivation
-
-def FormalClaim.IsAssumptionDischarge {P : Prop} (claim : FormalClaim P) :
-    Prop :=
-  claim.justification = ClaimJustificationKind.assumptionDischarge
-
 inductive EvidenceKind where
   | sourceText
   | leanStatement
@@ -154,14 +144,6 @@ def MisconceptionRecord.formalAnchor (record : MisconceptionRecord) :
     LeanAnchor :=
   record.formalization.anchor
 
-def MisconceptionRecord.CorrectedClaimAudited
-    (record : MisconceptionRecord) : Prop :=
-  record.correctedClaim.IsAudited
-
-def MisconceptionRecord.FormalAnchorNamed
-    (record : MisconceptionRecord) : Prop :=
-  record.formalAnchor.name ≠ Lean.Name.anonymous
-
 def paperClaim
     (id : ClaimId) (source : SourceLocator) (role : ClaimRole)
     (status : ClaimStatus) (faithfulness : FaithfulnessStatus)
@@ -175,17 +157,5 @@ def paperClaim
         faithfulness := faithfulness
         summary := summary }
     statementAnchor := statementAnchor }
-
-def ClaimHeader.hasSupport (claim : ClaimHeader) (support : SupportId) : Prop :=
-  support ∈ claim.supports
-
-def ClaimHeader.usesFramework (claim : ClaimHeader) (framework : FrameworkId) : Prop :=
-  framework ∈ claim.frameworks
-
-def ClaimHeader.usesParadigm (claim : ClaimHeader) (paradigm : ParadigmId) : Prop :=
-  paradigm ∈ claim.paradigms
-
-def ClaimHeader.dependsOn (claim : ClaimHeader) (dependency : ClaimId) : Prop :=
-  dependency ∈ claim.dependencies
 
 end PhysicsLogic.PaperLogic

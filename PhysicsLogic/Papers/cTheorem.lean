@@ -501,11 +501,11 @@ def spectralSupport : SupportHeader :=
     status := SupportStatus.active
     source := some monotonicityLocator
     frameworks :=
-      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_wightman,
-        PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_wilsonian_rg ]
+      [ mkCanonicalFrameworkId .qftWightman,
+        mkCanonicalFrameworkId .qftWilsonianRG ]
     paradigms :=
-      [ PhysicsLogic.PaperLogic.Catalog.Paradigms.emergence_effective,
-        PhysicsLogic.PaperLogic.Catalog.Paradigms.effective_description ]
+      [ mkCanonicalParadigmId .emergenceEffective,
+        mkCanonicalParadigmId .effectiveDescription ]
     summary :=
       "The c-theorem setup exposes positivity, spectral representation, kernel, and chain-rule inputs as typed fields." }
 
@@ -520,11 +520,11 @@ def monotonicityHeader : ClaimHeader :=
     faithfulness := FaithfulnessStatus.normalized
     levels := [level_math, level_framework]
     frameworks :=
-      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_wightman,
-        PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_wilsonian_rg ]
+      [ mkCanonicalFrameworkId .qftWightman,
+        mkCanonicalFrameworkId .qftWilsonianRG ]
     paradigms :=
-      [ PhysicsLogic.PaperLogic.Catalog.Paradigms.emergence_effective,
-        PhysicsLogic.PaperLogic.Catalog.Paradigms.effective_description ]
+      [ mkCanonicalParadigmId .emergenceEffective,
+        mkCanonicalParadigmId .effectiveDescription ]
     supports := [spectralSupport.id]
     summary := "The c-function has non-positive derivative along the supplied RG flow." }
 
@@ -539,11 +539,11 @@ def irreversibilityHeader : ClaimHeader :=
     faithfulness := FaithfulnessStatus.normalized
     levels := [level_math, level_framework, level_paradigm]
     frameworks :=
-      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_wightman,
-        PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_wilsonian_rg ]
+      [ mkCanonicalFrameworkId .qftWightman,
+        mkCanonicalFrameworkId .qftWilsonianRG ]
     paradigms :=
-      [ PhysicsLogic.PaperLogic.Catalog.Paradigms.emergence_effective,
-        PhysicsLogic.PaperLogic.Catalog.Paradigms.effective_description ]
+      [ mkCanonicalParadigmId .emergenceEffective,
+        mkCanonicalParadigmId .effectiveDescription ]
     supports := [spectralSupport.id]
     dependencies := [monotonicityHeader.id]
     summary := "Along a valid two-dimensional RG flow, the UV central charge is at least the IR central charge." }
@@ -556,37 +556,10 @@ def monotonicityClaim :
   { header := monotonicityHeader
     statementAnchor := ⟨`PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem, by decide⟩ }
 
-def coverage : PaperCoverage :=
-  { paper := paperId
-    maturity := Maturity.representationTest
-    sections :=
-      [ { locator := monotonicityLocator
-          representedClaims := [monotonicityHeader.id]
-          representedSupports := [spectralSupport.id]
-          maturity := Maturity.representationTest },
-        { locator := irreversibilityLocator
-          representedClaims := [irreversibilityHeader.id]
-          representedSupports := [spectralSupport.id]
-          maturity := Maturity.representationTest } ]
-    claims := [monotonicityHeader.id, irreversibilityHeader.id]
-    supports := [spectralSupport.id]
-    frameworks :=
-      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_wightman,
-        PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_wilsonian_rg ]
-    paradigms :=
-      [ PhysicsLogic.PaperLogic.Catalog.Paradigms.emergence_effective,
-        PhysicsLogic.PaperLogic.Catalog.Paradigms.effective_description ]
-    omittedMaterial :=
-      [ "Full source-faithfulness segmentation.",
-        "Derivation of spectral positivity and Ward identities from a concrete QFT model." ]
-    notes :=
-      "cTheorem is a theorem-carrier benchmark for the normalized RG monotonicity/irreversibility chain." }
-
 def manifest : PaperFileManifest :=
   { paper := paper
     maturity := PaperMaturity.theoremCarrier
     declaredUniverseCount := 0
-    coverage := coverage
     claims :=
       [ { header := monotonicityHeader
           statementAnchor :=
@@ -594,12 +567,10 @@ def manifest : PaperFileManifest :=
         { header := irreversibilityHeader
           statementAnchor :=
             some `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem } ]
-    graph := DependencyGraph.empty
     reusableTypeDebt := []
     theorems :=
       [ `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem,
         `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem ]
-    claims_listed_in_coverage := by rfl
     declaredUniverseCount_within_maturity := by decide
     theoremCarrier_claim_anchors_listed := by intro _h; rfl
     theoremCarrier_no_reusableTypeDebt := by intro _h; rfl }

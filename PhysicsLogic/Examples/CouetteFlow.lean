@@ -48,9 +48,8 @@ theorem couette_satisfies_steady_planar_shear_navier_stokes
     SatisfiesSteadyPlanarShearNavierStokes
       0 μ 0 (couetteVelocity U h) 0 h := by
   intro y _h_lower _h_upper
-  exact steadyPlanarShearResidual_zero_of_viscous_balance
-    (by
-      rw [couetteVelocity_planarShearLaplacian_zero]
-      ring)
+  unfold steadyPlanarShearResidual
+  rw [couetteVelocity_planarShearLaplacian_zero]
+  ring
 
 end PhysicsLogic.Examples.CouetteFlow

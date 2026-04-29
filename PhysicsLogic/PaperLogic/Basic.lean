@@ -68,10 +68,6 @@ structure SupportId where
   value : String
 deriving DecidableEq, Repr, Inhabited
 
-structure ConflictId where
-  value : String
-deriving DecidableEq, Repr, Inhabited
-
 /-- A Lean declaration anchor used by paper/provenance metadata.
 
 The `nonanonymous` proof prevents silent placeholder anchors. For cases where
@@ -86,9 +82,6 @@ def mkLeanAnchor (name : Lean.Name) (nonanonymous : name ≠ Lean.Name.anonymous
     LeanAnchor where
   name := name
   nonanonymous := nonanonymous
-
-def LeanAnchor.ResolvesIn (anchor : LeanAnchor) (env : Lean.Environment) : Prop :=
-  env.contains anchor.name = true
 
 open Lean Elab Command in
 syntax (name := checkPhysicsAnchorCmd) "#check_physics_anchor " ident : command
@@ -115,7 +108,6 @@ def mkParadigmId (s : String) : ParadigmId := PhysicsLogic.Philosophy.mkParadigm
 /-- Legacy open-string bridge id constructor. Prefer `mkCanonicalBridgeId` or
 `mkAdhocBridgeId`. -/
 def mkBridgeId (s : String) : BridgeId := PhysicsLogic.Philosophy.mkBridgeId s
-def mkConflictId (s : String) : ConflictId := { value := s }
 
 def mkCanonicalFrameworkId (id : CanonicalFrameworkId) : FrameworkId :=
   PhysicsLogic.Philosophy.mkCanonicalFrameworkId id
@@ -159,69 +151,6 @@ def mkAdhocArgumentId (s rationale sourceTag : String) : ArgumentId :=
 def mkAdhocPremiseId (s rationale sourceTag : String) : PremiseId :=
   PhysicsLogic.Philosophy.mkAdhocPremiseId s rationale sourceTag
 
-def FrameworkId.isCanonical (id : FrameworkId) : Prop :=
-  id.canonical.isSome
-
-def ConceptId.isCanonical (id : ConceptId) : Prop :=
-  id.canonical.isSome
-
-def ParadigmId.isCanonical (id : ParadigmId) : Prop :=
-  id.canonical.isSome
-
-def BridgeId.isCanonical (id : BridgeId) : Prop :=
-  id.canonical.isSome
-
-def ClaimId.isCanonical (id : ClaimId) : Prop :=
-  id.canonical.isSome
-
-def ArgumentId.isCanonical (id : ArgumentId) : Prop :=
-  id.canonical.isSome
-
-def PremiseId.isCanonical (id : PremiseId) : Prop :=
-  id.canonical.isSome
-
-def FrameworkId.isAudited (id : FrameworkId) : Prop :=
-  id.IsAudited
-
-def ConceptId.isAudited (id : ConceptId) : Prop :=
-  id.IsAudited
-
-def ParadigmId.isAudited (id : ParadigmId) : Prop :=
-  id.IsAudited
-
-def BridgeId.isAudited (id : BridgeId) : Prop :=
-  id.IsAudited
-
-def ClaimId.isAudited (id : ClaimId) : Prop :=
-  id.IsAudited
-
-def ArgumentId.isAudited (id : ArgumentId) : Prop :=
-  id.IsAudited
-
-def PremiseId.isAudited (id : PremiseId) : Prop :=
-  id.IsAudited
-
-def FrameworkId.isLegacyString (id : FrameworkId) : Prop :=
-  id.IsLegacyString
-
-def ConceptId.isLegacyString (id : ConceptId) : Prop :=
-  id.IsLegacyString
-
-def ParadigmId.isLegacyString (id : ParadigmId) : Prop :=
-  id.IsLegacyString
-
-def BridgeId.isLegacyString (id : BridgeId) : Prop :=
-  id.IsLegacyString
-
-def ClaimId.isLegacyString (id : ClaimId) : Prop :=
-  id.IsLegacyString
-
-def ArgumentId.isLegacyString (id : ArgumentId) : Prop :=
-  id.IsLegacyString
-
-def PremiseId.isLegacyString (id : PremiseId) : Prop :=
-  id.IsLegacyString
-
 inductive Maturity where
   | scratch
   | exampleSketch
@@ -243,12 +172,6 @@ def Maturity.rank : Maturity -> Nat
   | .logicComplete => 6
   | .sourceReviewed => 7
 
-def Maturity.le (a b : Maturity) : Prop :=
-  a.rank <= b.rank
-
-def Maturity.requiresClaimDependencies (m : Maturity) : Prop :=
-  Maturity.le .partialFormalMap m
-
 inductive LibraryLane where
   | metadata
   | mathSupport
@@ -265,54 +188,6 @@ inductive ModuleMaturity where
   | paperTested
   | hardened
   | sourceAudited
-deriving DecidableEq, Repr
-
-inductive ProofContentLevel where
-  | metadataOnly
-  | assumptionWrapper
-  | structuralConstraint
-  | importedTheorem
-  | substantiveProof
-deriving DecidableEq, Repr
-
-def ProofContentLevel.rank : ProofContentLevel -> Nat
-  | .metadataOnly => 0
-  | .assumptionWrapper => 1
-  | .structuralConstraint => 2
-  | .importedTheorem => 3
-  | .substantiveProof => 4
-
-structure PositiveRigorGate where
-  moduleName : Lean.Name
-  minimumLevel : ProofContentLevel
-  requiresConcreteInstance : Prop
-  requiresMathDebtAudit : Prop
-  requiredSubstantiveTheorems : Nat
-  notes : String
-
-def PositiveRigorGate.SatisfiedBy
-    (gate : PositiveRigorGate)
-    (highestProofLevel : ProofContentLevel)
-    (concreteInstances substantiveTheorems : Nat)
-    (mathDebtAudited : Prop) : Prop :=
-  gate.minimumLevel.rank ≤ highestProofLevel.rank ∧
-  (gate.requiresConcreteInstance -> concreteInstances > 0) ∧
-  (gate.requiresMathDebtAudit -> mathDebtAudited) ∧
-  gate.requiredSubstantiveTheorems ≤ substantiveTheorems
-
-inductive FrameworkObjectRole where
-  | stateSpace
-  | operator
-  | observable
-  | fieldConfiguration
-  | actionFunctional
-  | measure
-  | symmetryGroup
-  | gaugeData
-  | boundaryCondition
-  | regulator
-  | parameter
-  | other
 deriving DecidableEq, Repr
 
 inductive EquivalenceRelationKind where
@@ -472,30 +347,5 @@ def withTypedReplacement
         target replacement classification reviewedBy reviewedOn }
 
 end ClosedNotesAuditRecord
-
-structure ModuleContract where
-  moduleName : Lean.Name
-  lane : LibraryLane
-  maturity : ModuleMaturity
-  allowedImports : List Lean.Name
-  exportedConcepts : List String
-  forbiddenPatterns : List String
-  requiredPaperTests : List PaperId
-  notes : String
-deriving Repr
-
-structure DefinitionAccuracyReview where
-  targetName : Lean.Name
-  lane : LibraryLane
-  objectSemantics : String
-  technicalFrameworks : List FrameworkId
-  paradigmCommitments : List ParadigmId
-  equivalenceRelations : List EquivalenceRelationKind
-  conventions : List SupportId
-  validityRegime : List ValidityRegimeKind
-  sourceOrLiteratureSupport : List SupportId
-  knownCaveats : List String
-  reviewerNotes : String := ""
-deriving Repr
 
 end PhysicsLogic.PaperLogic

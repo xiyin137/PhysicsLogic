@@ -66,7 +66,7 @@ def indexDefinitionSupport : SupportHeader :=
     origin := SupportOrigin.sourcePremise
     status := SupportStatus.provisional
     source := some indexDefinitionLocator
-    frameworks := [PhysicsLogic.PaperLogic.Catalog.Frameworks.susy_quantum_mechanics]
+    frameworks := [mkCanonicalFrameworkId .susyQuantumMechanics]
     summary := "The Witten index is represented by a supersymmetric trace with fermion parity."
     notes := "" }
 
@@ -75,7 +75,7 @@ def betaIndependenceSupport : SupportHeader :=
     origin := SupportOrigin.technicalFramework
     status := SupportStatus.provisional
     source := some indexDefinitionLocator
-    frameworks := [PhysicsLogic.PaperLogic.Catalog.Frameworks.susy_quantum_mechanics]
+    frameworks := [mkCanonicalFrameworkId .susyQuantumMechanics]
     summary := "The index is insensitive to the trace parameter under the spectral and pairing assumptions."
     notes := "The finite oscillator cutoff proves this exactly; the full SU(N) trace still needs analytic control." }
 
@@ -84,7 +84,7 @@ def positiveEnergyPairingSupport : SupportHeader :=
     origin := SupportOrigin.technicalFramework
     status := SupportStatus.provisional
     source := some indexDefinitionLocator
-    frameworks := [PhysicsLogic.PaperLogic.Catalog.Frameworks.susy_quantum_mechanics]
+    frameworks := [mkCanonicalFrameworkId .susyQuantumMechanics]
     summary := "Positive-energy bosonic and fermionic states are paired by the supercharges." }
 
 def boundaryConditionSupport : SupportHeader :=
@@ -92,7 +92,7 @@ def boundaryConditionSupport : SupportHeader :=
     origin := SupportOrigin.technicalFramework
     status := SupportStatus.provisional
     source := some compactificationLocator
-    frameworks := [PhysicsLogic.PaperLogic.Catalog.Frameworks.gauge_flat_torus_bundles]
+    frameworks := [mkCanonicalFrameworkId .gaugeFlatTorusBundles]
     summary := "The compact spatial regulator uses boundary/spin/twist data preserving the relevant supersymmetry." }
 
 def finiteVolumeRegulatorSupport : SupportHeader :=
@@ -101,8 +101,8 @@ def finiteVolumeRegulatorSupport : SupportHeader :=
     status := SupportStatus.provisional
     source := some compactificationLocator
     frameworks :=
-      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_four_d_n1_sym,
-        PhysicsLogic.PaperLogic.Catalog.Frameworks.gauge_flat_torus_bundles ]
+      [ mkCanonicalFrameworkId .qftFourDN1SYM,
+        mkCanonicalFrameworkId .gaugeFlatTorusBundles ]
     summary := "The four-dimensional theory is tested through a compact spatial finite-volume regulator." }
 
 def regulatorToSYMSupport : SupportHeader :=
@@ -111,12 +111,12 @@ def regulatorToSYMSupport : SupportHeader :=
     status := SupportStatus.provisional
     source := some compactificationLocator
     frameworks :=
-      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_four_d_n1_sym,
-        PhysicsLogic.PaperLogic.Catalog.Frameworks.susy_quantum_mechanics ]
+      [ mkCanonicalFrameworkId .qftFourDN1SYM,
+        mkCanonicalFrameworkId .susyQuantumMechanics ]
     paradigms :=
-      [ PhysicsLogic.PaperLogic.Catalog.Paradigms.effective_description,
-        PhysicsLogic.PaperLogic.Catalog.Paradigms.thermodynamic_limit,
-        PhysicsLogic.PaperLogic.Catalog.Paradigms.gauge_redundancy ]
+      [ mkCanonicalParadigmId .effectiveDescription,
+        mkCanonicalParadigmId .thermodynamicLimit,
+        mkCanonicalParadigmId .gaugeRedundancy ]
     summary := "The regulated supersymmetric quantum mechanics is treated as encoding the relevant index data of 4d N=1 SYM."
     notes := "This bridge remains a named gap until the compactified SYM construction is theorem-bearing." }
 
@@ -125,7 +125,7 @@ def nonzeroIndexSupport : SupportHeader :=
     origin := SupportOrigin.sourcePremise
     status := SupportStatus.provisional
     source := some obstructionLocator
-    frameworks := [PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_four_d_n1_sym]
+    frameworks := [mkCanonicalFrameworkId .qftFourDN1SYM]
     summary := "The relevant sector has a nonzero supersymmetric index in the paper's argument." }
 
 def obstructionSupport : SupportHeader :=
@@ -134,13 +134,13 @@ def obstructionSupport : SupportHeader :=
     status := SupportStatus.provisional
     source := some obstructionLocator
     frameworks :=
-      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_four_d_n1_sym,
-        PhysicsLogic.PaperLogic.Catalog.Frameworks.susy_quantum_mechanics ]
+      [ mkCanonicalFrameworkId .qftFourDN1SYM,
+        mkCanonicalFrameworkId .susyQuantumMechanics ]
     paradigms :=
-      [ PhysicsLogic.PaperLogic.Catalog.Paradigms.observables_operator,
-        PhysicsLogic.PaperLogic.Catalog.Paradigms.thermodynamic_limit,
-        PhysicsLogic.PaperLogic.Catalog.Paradigms.effective_description,
-        PhysicsLogic.PaperLogic.Catalog.Paradigms.gauge_redundancy ]
+      [ mkCanonicalParadigmId .observablesOperator,
+        mkCanonicalParadigmId .thermodynamicLimit,
+        mkCanonicalParadigmId .effectiveDescription,
+        mkCanonicalParadigmId .gaugeRedundancy ]
     summary := "A nonzero index obstructs spontaneous supersymmetry breaking under the stated vacuum and regulator assumptions." }
 
 /-- The actual spatial three-torus used by the compactification benchmark. -/
@@ -188,7 +188,7 @@ def indexDefinitionHeader : ClaimHeader :=
     status := ClaimStatus.normalized
     faithfulness := FaithfulnessStatus.needsSourceReview
     levels := [level_framework]
-    frameworks := [PhysicsLogic.PaperLogic.Catalog.Frameworks.susy_quantum_mechanics]
+    frameworks := [mkCanonicalFrameworkId .susyQuantumMechanics]
     supports := [indexDefinitionSupport.id]
     summary := "The paper defines a supersymmetric index through the regulated trace." }
 
@@ -200,15 +200,15 @@ def betaIndependenceHeader : ClaimHeader :=
     status := ClaimStatus.normalized
     faithfulness := FaithfulnessStatus.needsSourceReview
     levels := [level_framework]
-    frameworks := [PhysicsLogic.PaperLogic.Catalog.Frameworks.susy_quantum_mechanics]
+    frameworks := [mkCanonicalFrameworkId .susyQuantumMechanics]
     supports := [betaIndependenceSupport.id, positiveEnergyPairingSupport.id]
     dependencies := [indexDefinitionHeader.id]
     summary := "The index is independent of β once the paired-spectrum cancellation and analytic hypotheses are available." }
 
 def regulatorBridgeHeader : BridgeHeader :=
   { id := mkCanonicalBridgeId .witten1982RegulatorToSym
-    sourceFrameworks := [PhysicsLogic.PaperLogic.Catalog.Frameworks.susy_quantum_mechanics]
-    targetFrameworks := [PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_four_d_n1_sym]
+    sourceFrameworks := [mkCanonicalFrameworkId .susyQuantumMechanics]
+    targetFrameworks := [mkCanonicalFrameworkId .qftFourDN1SYM]
     source := some compactificationLocator
     supports :=
       [ finiteVolumeRegulatorSupport.id,
@@ -231,8 +231,8 @@ def obstructionHeader : ClaimHeader :=
     faithfulness := FaithfulnessStatus.needsSourceReview
     levels := [level_framework, level_paradigm]
     frameworks :=
-      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_four_d_n1_sym,
-        PhysicsLogic.PaperLogic.Catalog.Frameworks.susy_quantum_mechanics ]
+      [ mkCanonicalFrameworkId .qftFourDN1SYM,
+        mkCanonicalFrameworkId .susyQuantumMechanics ]
     supports :=
       [ nonzeroIndexSupport.id,
         obstructionSupport.id,
@@ -241,127 +241,12 @@ def obstructionHeader : ClaimHeader :=
         mkSupportId AssumptionId.wittenT3SpectrumDiscrete,
         mkSupportId AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent ]
     paradigms :=
-      [ PhysicsLogic.PaperLogic.Catalog.Paradigms.observables_operator,
-        PhysicsLogic.PaperLogic.Catalog.Paradigms.thermodynamic_limit,
-        PhysicsLogic.PaperLogic.Catalog.Paradigms.effective_description,
-        PhysicsLogic.PaperLogic.Catalog.Paradigms.gauge_redundancy ]
+      [ mkCanonicalParadigmId .observablesOperator,
+        mkCanonicalParadigmId .thermodynamicLimit,
+        mkCanonicalParadigmId .effectiveDescription,
+        mkCanonicalParadigmId .gaugeRedundancy ]
     dependencies := [indexDefinitionHeader.id, betaIndependenceHeader.id]
     summary := "A nonzero Witten index obstructs spontaneous supersymmetry breaking, conditional on the explicit regulator and vacuum supports." }
-
-def dependencyGraph : DependencyGraph :=
-  { nodes :=
-      [ DependencyEndpoint.claim indexDefinitionHeader.id,
-        DependencyEndpoint.claim betaIndependenceHeader.id,
-        DependencyEndpoint.claim obstructionHeader.id,
-        DependencyEndpoint.support indexDefinitionSupport.id,
-        DependencyEndpoint.support betaIndependenceSupport.id,
-        DependencyEndpoint.support positiveEnergyPairingSupport.id,
-        DependencyEndpoint.support finiteVolumeRegulatorSupport.id,
-        DependencyEndpoint.support boundaryConditionSupport.id,
-        DependencyEndpoint.support regulatorToSYMSupport.id,
-        DependencyEndpoint.support nonzeroIndexSupport.id,
-        DependencyEndpoint.support obstructionSupport.id,
-        DependencyEndpoint.support
-          (mkSupportId AssumptionId.wittenT3RegulatorPreservesSUSY),
-        DependencyEndpoint.support
-          (mkSupportId AssumptionId.wittenT3SpectrumDiscrete),
-        DependencyEndpoint.support
-          (mkSupportId
-            AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent),
-        DependencyEndpoint.bridge regulatorBridgeHeader.id ]
-    edges :=
-      [ { source := DependencyEndpoint.claim betaIndependenceHeader.id
-          target := DependencyEndpoint.claim indexDefinitionHeader.id
-          kind := DependencyKind.uses },
-        { source := DependencyEndpoint.claim betaIndependenceHeader.id
-          target := DependencyEndpoint.support positiveEnergyPairingSupport.id
-          kind := DependencyKind.assumes },
-        { source := DependencyEndpoint.claim obstructionHeader.id
-          target := DependencyEndpoint.claim betaIndependenceHeader.id
-          kind := DependencyKind.uses },
-        { source := DependencyEndpoint.claim obstructionHeader.id
-          target := DependencyEndpoint.bridge regulatorBridgeHeader.id
-          kind := DependencyKind.bridgesThrough },
-        { source := DependencyEndpoint.claim obstructionHeader.id
-          target := DependencyEndpoint.support
-            (mkSupportId AssumptionId.wittenT3RegulatorPreservesSUSY)
-          kind := DependencyKind.assumes },
-        { source := DependencyEndpoint.claim obstructionHeader.id
-          target := DependencyEndpoint.support
-            (mkSupportId AssumptionId.wittenT3SpectrumDiscrete)
-          kind := DependencyKind.assumes },
-        { source := DependencyEndpoint.claim obstructionHeader.id
-          target := DependencyEndpoint.support
-            (mkSupportId
-              AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent)
-          kind := DependencyKind.assumes },
-        { source := DependencyEndpoint.bridge regulatorBridgeHeader.id
-          target := DependencyEndpoint.support regulatorToSYMSupport.id
-          kind := DependencyKind.assumes } ]
-    notes := "" }
-
-def coverage : PaperCoverage :=
-  { paper := paperId
-    maturity := Maturity.representationTest
-    sections :=
-      [ { locator := sourceScanNote
-          omittedMaterial :=
-            [ "Page-level citation map for the image-based 1982 PDF scan." ]
-          maturity := Maturity.representationTest },
-        { locator := indexDefinitionLocator
-          representedClaims := [indexDefinitionHeader.id, betaIndependenceHeader.id]
-          representedSupports :=
-            [ indexDefinitionSupport.id,
-              betaIndependenceSupport.id,
-              positiveEnergyPairingSupport.id ]
-          maturity := Maturity.representationTest },
-        { locator := compactificationLocator
-          representedSupports :=
-            [ boundaryConditionSupport.id,
-              finiteVolumeRegulatorSupport.id,
-              regulatorToSYMSupport.id ]
-          maturity := Maturity.representationTest },
-        { locator := obstructionLocator
-          representedClaims := [obstructionHeader.id]
-          representedSupports :=
-            [ nonzeroIndexSupport.id,
-              obstructionSupport.id,
-              mkSupportId AssumptionId.wittenT3RegulatorPreservesSUSY,
-              mkSupportId AssumptionId.wittenT3SpectrumDiscrete,
-              mkSupportId
-                AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent ]
-          maturity := Maturity.representationTest } ]
-    claims := [indexDefinitionHeader.id, betaIndependenceHeader.id, obstructionHeader.id]
-    supports :=
-      [ indexDefinitionSupport.id,
-        betaIndependenceSupport.id,
-        positiveEnergyPairingSupport.id,
-        boundaryConditionSupport.id,
-        finiteVolumeRegulatorSupport.id,
-        regulatorToSYMSupport.id,
-        nonzeroIndexSupport.id,
-        obstructionSupport.id,
-        mkSupportId AssumptionId.wittenT3RegulatorPreservesSUSY,
-        mkSupportId AssumptionId.wittenT3SpectrumDiscrete,
-        mkSupportId
-          AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent ]
-    frameworks :=
-      [ PhysicsLogic.PaperLogic.Catalog.Frameworks.qft_four_d_n1_sym,
-        PhysicsLogic.PaperLogic.Catalog.Frameworks.susy_quantum_mechanics,
-        PhysicsLogic.PaperLogic.Catalog.Frameworks.gauge_flat_torus_bundles ]
-    paradigms :=
-      [ PhysicsLogic.PaperLogic.Catalog.Paradigms.observables_operator,
-        PhysicsLogic.PaperLogic.Catalog.Paradigms.thermodynamic_limit,
-        PhysicsLogic.PaperLogic.Catalog.Paradigms.effective_description,
-        PhysicsLogic.PaperLogic.Catalog.Paradigms.gauge_redundancy ]
-    bridges := [regulatorBridgeHeader.id]
-    omittedMaterial :=
-      [ "Manual page/section source review of the 1982 PDF.",
-        "Full T^3 twisted-boundary and flat-bundle sector classification.",
-        "Gauge-group global-form and flux-sector distinctions.",
-        "Finite-volume to physical-theory limit assumptions.",
-        "Companion comparison with Witten 2000 TeX source." ]
-    notes := "Benchmark paper test for hidden assumptions in physics-logic representation." }
 
 def notesAudit : List ClosedNotesAuditRecord :=
   [ ClosedNotesAuditRecord.withTypedReplacement
@@ -379,15 +264,12 @@ def notesAudit : List ClosedNotesAuditRecord :=
     ClosedNotesAuditRecord.withTypedReplacement
       `PhysicsLogic.Papers.WittenConstraints.obstructionSupport
       `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.obstructsSUSYBreaking
-      NoteSemanticClass.frameworkCommitment,
-    ClosedNotesAuditRecord.commentary
-      `PhysicsLogic.Papers.WittenConstraints.coverage ]
+      NoteSemanticClass.frameworkCommitment ]
 
 def manifest : PaperFileManifest :=
   { paper := paper
     maturity := PaperMaturity.partiallyProved
     declaredUniverseCount := 0
-    coverage := coverage
     claims :=
       [ { header := indexDefinitionHeader
           statementAnchor :=
@@ -399,7 +281,6 @@ def manifest : PaperFileManifest :=
           statementAnchor :=
             some `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.obstructsSUSYBreaking } ]
     bridges := [regulatorBridgeHeader]
-    graph := dependencyGraph
     reusableTypeDebt := []
     theorems :=
       [ `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffSupertrace_eq_one,
@@ -410,8 +291,6 @@ def manifest : PaperFileManifest :=
         `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_card_eq_two,
         `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_classical_projection_constant,
         `PhysicsLogic.Papers.WittenConstraints.t3PreservedSupercharges_complete ]
-    claims_listed_in_coverage := by
-      rfl
     declaredUniverseCount_within_maturity := by
       decide
     theoremCarrier_claim_anchors_listed := by

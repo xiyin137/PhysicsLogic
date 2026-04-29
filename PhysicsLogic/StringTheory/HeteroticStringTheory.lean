@@ -44,9 +44,14 @@ def HeteroticWorldsheetPackage (data : HeteroticWorldsheetData) : Prop :=
   data.totalCentralChargeCancels ∧
   data.gravitationalAndWeylAnomalyCanceled
 
-/-- Right-moving central-charge cancellation implies critical target dimension `D=10`. -/
-theorem HeteroticWorldsheetData.spacetime_dimension_eq_ten
-    (data : HeteroticWorldsheetData) : (data.spacetimeDimension : ℝ) = 10 := by
+/-- Worldsheet package consequences: the critical heterotic field-content counts
+follow from left/right central-charge cancellation bookkeeping. -/
+theorem heterotic_worldsheet_package_implies_critical_counts
+    (data : HeteroticWorldsheetData)
+    (_h_pkg : HeteroticWorldsheetPackage data) :
+    data.spacetimeDimension = 10 ∧
+      data.rightMovingTargetFermionCount = 10 ∧
+      data.leftMovingFermionCount = 32 := by
   have h_right_cancel :
       (data.spacetimeDimension : ℝ) + (data.rightMovingTargetFermionCount : ℝ) / 2 - 15 = 0 := by
     calc
@@ -58,11 +63,12 @@ theorem HeteroticWorldsheetData.spacetime_dimension_eq_ten
   have h_right_count :
       (data.rightMovingTargetFermionCount : ℝ) = (data.spacetimeDimension : ℝ) := by
     norm_num [data.rightTargetFermionCount_matches_dimension]
-  nlinarith [h_right_cancel, h_right_count]
-
-/-- Left-moving central-charge cancellation then fixes the gauge-fermion count to `32`. -/
-theorem HeteroticWorldsheetData.left_moving_fermion_count_eq_thirty_two
-    (data : HeteroticWorldsheetData) : (data.leftMovingFermionCount : ℝ) = 32 := by
+  have h_dim_real : (data.spacetimeDimension : ℝ) = 10 := by
+    nlinarith [h_right_cancel, h_right_count]
+  have h_dim : data.spacetimeDimension = 10 :=
+    Nat.cast_injective h_dim_real
+  have h_right : data.rightMovingTargetFermionCount = 10 := by
+    simpa [data.rightTargetFermionCount_matches_dimension] using h_dim
   have h_left_cancel :
       (data.spacetimeDimension : ℝ) + (data.leftMovingFermionCount : ℝ) / 2 - 26 = 0 := by
     calc
@@ -71,23 +77,10 @@ theorem HeteroticWorldsheetData.left_moving_fermion_count_eq_thirty_two
             rw [data.left_matter_formula, data.left_ghost_formula]
             ring
       _ = 0 := data.left_central_charge_cancels
-  have h_dim : (data.spacetimeDimension : ℝ) = 10 := data.spacetime_dimension_eq_ten
-  nlinarith [h_left_cancel, h_dim]
-
-/-- Worldsheet package consequences: the critical heterotic field-content counts
-follow from left/right central-charge cancellation bookkeeping. -/
-theorem heterotic_worldsheet_package_implies_critical_counts
-    (data : HeteroticWorldsheetData)
-    (_h_pkg : HeteroticWorldsheetPackage data) :
-    data.spacetimeDimension = 10 ∧
-      data.rightMovingTargetFermionCount = 10 ∧
-      data.leftMovingFermionCount = 32 := by
-  have h_dim : data.spacetimeDimension = 10 :=
-    Nat.cast_injective (by simpa using data.spacetime_dimension_eq_ten)
-  have h_right : data.rightMovingTargetFermionCount = 10 := by
-    simpa [data.rightTargetFermionCount_matches_dimension] using h_dim
+  have h_left_real : (data.leftMovingFermionCount : ℝ) = 32 := by
+    nlinarith [h_left_cancel, h_dim_real]
   have h_left : data.leftMovingFermionCount = 32 :=
-    Nat.cast_injective (by simpa using data.left_moving_fermion_count_eq_thirty_two)
+    Nat.cast_injective h_left_real
   exact ⟨h_dim, h_right, h_left⟩
 
 /-- GSO/chiral-CFT data for the left-moving fermion system in heterotic strings. -/

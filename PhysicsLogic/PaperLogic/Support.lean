@@ -4,9 +4,8 @@ import PhysicsLogic.PaperLogic.Source
 /-!
 # Support Records
 
-Supports are typed, source-auditable assumptions or premises. `SupportToken`
-keeps an assumption id visible in theorem signatures when a paper-level claim
-needs that traceability.
+Supports are source-auditable records for paper premises, imported literature,
+mathematical support, and bridge obligations.
 -/
 
 set_option autoImplicit false
@@ -42,22 +41,5 @@ structure SupportHeader where
   summary : String
   notes : String := ""
 deriving Repr
-
-structure SupportToken
-    (id : SupportId) (origin : SupportOrigin) (P : Prop) : Prop where
-  proof : P
-
-def SupportToken.use {id : SupportId} {origin : SupportOrigin} {P : Prop}
-    (h : SupportToken id origin P) : P :=
-  h.proof
-
-def SupportHeader.isLevelOne (support : SupportHeader) : Prop :=
-  support.origin = SupportOrigin.mathematicalSupport
-
-def SupportHeader.isFrameworkSupport (support : SupportHeader) : Prop :=
-  support.origin = SupportOrigin.technicalFramework
-
-def SupportHeader.isParadigmSupport (support : SupportHeader) : Prop :=
-  support.origin = SupportOrigin.philosophicalParadigm
 
 end PhysicsLogic.PaperLogic

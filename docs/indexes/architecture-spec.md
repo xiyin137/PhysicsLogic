@@ -22,9 +22,7 @@ point for contributors and agents.
    coupling/operator definitions.
 5. `PhysicsLogic.PaperLogic`: source and benchmark metadata over the
    Philosophy spine. The legacy name is retained for compatibility.
-6. `PhysicsLogic.Provenance`: compatibility facade only; do not add new imports
-   solely to create another alias hop.
-7. `PhysicsLogic.Papers`: benchmark formalizations only.
+6. `PhysicsLogic.Papers`: benchmark formalizations only.
 
 ## Rules
 
@@ -51,6 +49,8 @@ point for contributors and agents.
   preferred. Open-string `mk*Id` constructors are legacy compatibility paths
   and mark the result as `legacyString`; new non-canonical ids should use
   `mkAdhoc*Id` with a rationale and source tag.
+- `PhysicsLogic.Provenance` has been retired; import `Philosophy` or
+  `PaperLogic` directly instead of adding an alias hop.
 - The root target `PhysicsLogic` is the unified local build target.
 - Local validation uses `lake build PhysicsLogic` and `lake build
   PhysicsLogicTest`; there is no CI requirement.

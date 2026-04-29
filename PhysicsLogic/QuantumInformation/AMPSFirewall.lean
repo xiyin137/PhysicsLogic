@@ -88,7 +88,9 @@ example {bh : BlackHole} (setup : AMPSSetup bh)
   unfold mutual_info_EL
   linarith [setup.page_theorem h_old]
 
-example {bh : BlackHole} (setup : AMPSSetup bh)
+/-- Mutual-information form of the AMPS contradiction. -/
+theorem mutual_info_EL_zero_and_pos
+    {bh : BlackHole} (setup : AMPSSetup bh)
     (h_old : bh.is_old) :
     mutual_info_EL setup = 0 ∧ mutual_info_EL setup > 0 := by
   constructor

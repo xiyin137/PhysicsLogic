@@ -128,35 +128,39 @@ theorem poiseuille_satisfies_steady_pipe_axial_navier_stokes
       (poiseuillePressureGradient ΔP L) μ 0
       (poiseuilleAxialVelocity R ΔP μ L) 0 R := by
   intro r h_inner _h_outer
-  exact steadyPipeAxialResidual_zero_of_laplacian_eq
-    (by
-      calc
-        cylindricalRadialLaplacian (poiseuilleAxialVelocity R ΔP μ L) r =
-            -ΔP / (μ * L) :=
-          by
-            unfold cylindricalRadialLaplacian
-            have h_radial :
-                deriv
-                    (fun s =>
-                      s * deriv (poiseuilleAxialVelocity R ΔP μ L) s) r =
-                  -ΔP * r / (μ * L) := by
-              have h_deriv (s : ℝ) :
-                  deriv (poiseuilleAxialVelocity R ΔP μ L) s =
-                    -(ΔP * s) / (2 * μ * L) := by
-                unfold poiseuilleAxialVelocity
-                ring_nf
-                simp
-                ring
-              simp [h_deriv]
+  have h_lap :
+      cylindricalRadialLaplacian (poiseuilleAxialVelocity R ΔP μ L) r =
+        (poiseuillePressureGradient ΔP L - 0) / μ := by
+    calc
+      cylindricalRadialLaplacian (poiseuilleAxialVelocity R ΔP μ L) r =
+          -ΔP / (μ * L) :=
+        by
+          unfold cylindricalRadialLaplacian
+          have h_radial :
+              deriv
+                  (fun s =>
+                    s * deriv (poiseuilleAxialVelocity R ΔP μ L) s) r =
+                -ΔP * r / (μ * L) := by
+            have h_deriv (s : ℝ) :
+                deriv (poiseuilleAxialVelocity R ΔP μ L) s =
+                  -(ΔP * s) / (2 * μ * L) := by
+              unfold poiseuilleAxialVelocity
               ring_nf
               simp
-              ring_nf
-            rw [h_radial]
-            field_simp [ne_of_gt h_inner]
-        _ = (poiseuillePressureGradient ΔP L - 0) / μ := by
-          unfold poiseuillePressureGradient
-          field_simp [ne_of_gt hμ]
-          ring)
-    (ne_of_gt hμ)
+              ring
+            simp [h_deriv]
+            ring_nf
+            simp
+            ring_nf
+          rw [h_radial]
+          field_simp [ne_of_gt h_inner]
+      _ = (poiseuillePressureGradient ΔP L - 0) / μ := by
+        unfold poiseuillePressureGradient
+        field_simp [ne_of_gt hμ]
+        ring
+  unfold steadyPipeAxialResidual
+  rw [h_lap]
+  field_simp [ne_of_gt hμ]
+  ring
 
 end PhysicsLogic.Examples.PoiseuilleFlow

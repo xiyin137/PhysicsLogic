@@ -333,17 +333,6 @@ def adhocAudited (rationale sourceTag : String) : TaxonomyIdProvenance :=
     rationale := rationale
     sourceTag := sourceTag }
 
-def IsCanonical (p : TaxonomyIdProvenance) : Prop :=
-  p.status = TaxonomyIdStatus.canonical
-
-def IsAudited (p : TaxonomyIdProvenance) : Prop :=
-  p.status = TaxonomyIdStatus.canonical ∨
-    (p.status = TaxonomyIdStatus.adhocAudited ∧
-      p.rationale ≠ "" ∧ p.sourceTag ≠ "")
-
-def IsLegacyString (p : TaxonomyIdProvenance) : Prop :=
-  p.status = TaxonomyIdStatus.legacyString
-
 end TaxonomyIdProvenance
 
 structure ParadigmId where
@@ -497,90 +486,6 @@ def mkAdhocPremiseId (s rationale sourceTag : String) : PremiseId :=
   { value := s
     canonical := none
     provenance := TaxonomyIdProvenance.adhocAudited rationale sourceTag }
-
-def ParadigmId.IsAudited (id : ParadigmId) : Prop :=
-  id.provenance.IsAudited
-
-def ConceptId.IsAudited (id : ConceptId) : Prop :=
-  id.provenance.IsAudited
-
-def FrameworkId.IsAudited (id : FrameworkId) : Prop :=
-  id.provenance.IsAudited
-
-def BridgeId.IsAudited (id : BridgeId) : Prop :=
-  id.provenance.IsAudited
-
-def ClaimId.IsAudited (id : ClaimId) : Prop :=
-  id.provenance.IsAudited
-
-def ArgumentId.IsAudited (id : ArgumentId) : Prop :=
-  id.provenance.IsAudited
-
-def PremiseId.IsAudited (id : PremiseId) : Prop :=
-  id.provenance.IsAudited
-
-def ParadigmId.IsLegacyString (id : ParadigmId) : Prop :=
-  id.provenance.IsLegacyString
-
-def ConceptId.IsLegacyString (id : ConceptId) : Prop :=
-  id.provenance.IsLegacyString
-
-def FrameworkId.IsLegacyString (id : FrameworkId) : Prop :=
-  id.provenance.IsLegacyString
-
-def BridgeId.IsLegacyString (id : BridgeId) : Prop :=
-  id.provenance.IsLegacyString
-
-def ClaimId.IsLegacyString (id : ClaimId) : Prop :=
-  id.provenance.IsLegacyString
-
-def ArgumentId.IsLegacyString (id : ArgumentId) : Prop :=
-  id.provenance.IsLegacyString
-
-def PremiseId.IsLegacyString (id : PremiseId) : Prop :=
-  id.provenance.IsLegacyString
-
-theorem mkAdhocParadigmId_isAudited (s rationale sourceTag : String)
-    (hRationale : rationale ≠ "") (hSourceTag : sourceTag ≠ "") :
-    (mkAdhocParadigmId s rationale sourceTag).IsAudited := by
-  right
-  exact ⟨rfl, hRationale, hSourceTag⟩
-
-theorem mkAdhocConceptId_isAudited (s rationale sourceTag : String)
-    (hRationale : rationale ≠ "") (hSourceTag : sourceTag ≠ "") :
-    (mkAdhocConceptId s rationale sourceTag).IsAudited := by
-  right
-  exact ⟨rfl, hRationale, hSourceTag⟩
-
-theorem mkAdhocFrameworkId_isAudited (s rationale sourceTag : String)
-    (hRationale : rationale ≠ "") (hSourceTag : sourceTag ≠ "") :
-    (mkAdhocFrameworkId s rationale sourceTag).IsAudited := by
-  right
-  exact ⟨rfl, hRationale, hSourceTag⟩
-
-theorem mkAdhocBridgeId_isAudited (s rationale sourceTag : String)
-    (hRationale : rationale ≠ "") (hSourceTag : sourceTag ≠ "") :
-    (mkAdhocBridgeId s rationale sourceTag).IsAudited := by
-  right
-  exact ⟨rfl, hRationale, hSourceTag⟩
-
-theorem mkAdhocClaimId_isAudited (s rationale sourceTag : String)
-    (hRationale : rationale ≠ "") (hSourceTag : sourceTag ≠ "") :
-    (mkAdhocClaimId s rationale sourceTag).IsAudited := by
-  right
-  exact ⟨rfl, hRationale, hSourceTag⟩
-
-theorem mkAdhocArgumentId_isAudited (s rationale sourceTag : String)
-    (hRationale : rationale ≠ "") (hSourceTag : sourceTag ≠ "") :
-    (mkAdhocArgumentId s rationale sourceTag).IsAudited := by
-  right
-  exact ⟨rfl, hRationale, hSourceTag⟩
-
-theorem mkAdhocPremiseId_isAudited (s rationale sourceTag : String)
-    (hRationale : rationale ≠ "") (hSourceTag : sourceTag ≠ "") :
-    (mkAdhocPremiseId s rationale sourceTag).IsAudited := by
-  right
-  exact ⟨rfl, hRationale, hSourceTag⟩
 
 inductive FormalizationLayer where
   | philosophicalParadigm

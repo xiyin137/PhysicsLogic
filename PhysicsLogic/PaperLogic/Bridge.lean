@@ -1,6 +1,4 @@
-import PhysicsLogic.PaperLogic.Framework
-import PhysicsLogic.PaperLogic.Paradigm
-import PhysicsLogic.PaperLogic.Dependency
+import PhysicsLogic.PaperLogic.Claim
 
 /-!
 # Framework Bridges
@@ -34,20 +32,6 @@ structure BridgeHeader where
   validityConditions : List SupportId := []
   caveats : List String := []
   summary : String
-  notes : String := ""
-deriving Repr
-
-structure BridgeClaim (P : Prop) where
-  header : BridgeHeader
-  dependencies : DependencyGraph
-  statementAnchor : LeanAnchor
-deriving Repr
-
-structure BridgeCaveat where
-  bridge : BridgeId
-  source : Option SourceLocator := none
-  summary : String
-  affectedClaims : List ClaimId := []
   notes : String := ""
 deriving Repr
 

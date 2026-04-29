@@ -12,34 +12,26 @@
 - Sets roadmap: bosonic string (including instability structure), BRST formulation, superstring extension, non-perturbative objects (D-branes), and holographic dualities.
 
 ## Candidate Formalization Units
-- `WeinbergWittenCompatibility`: proposition-level interface for incompatibility between local stress tensor and emergent graviton in this abstraction layer.
 - `LargeNYangMillsStringLimit`: records suppressed string interaction amplitudes at large \(N\).
 - `largeNRealFluxAmplitude`: explicit `1/(N+1)` real amplitude model whose
   norm-square realizes the large-\(N\) suppression bound.
-- `AsymptoticObservableFramework`: separates asymptotically flat S-matrix observables from AdS boundary-source observables.
 
 ## Formalization Progress
 - Implemented in `PhysicsLogic/StringTheory/Prologue.lean`:
-  `WeinbergWittenCompatibility`,
   `largeNFluxCoefficient`,
   `largeNFluxBound`,
-  `largeNRealFluxAmplitude`,
-  `largeNRealFluxAmplitude_normSq`,
-  `largeNRealFluxAmplitude_suppressed`,
-  `largeNFluxBound_antitone`,
-  `largeNFluxStringSuppression_weaken_rank`,
-  `largeNYangMillsStringLimit_from_real_amplitudes`,
-  `largeNYangMillsStringLimit_weaken_rank`,
+  `LargeNFluxStringSuppression`,
   `LargeNYangMillsStringLimit`,
-  `AsymptoticObservableFramework`.
+  `largeNRealFluxAmplitude`,
+  `largeNRealFluxAmplitude_suppressed`,
+  `largeNYangMillsStringLimit_from_real_amplitudes`.
 - Retired active prologue source-claim ids:
   `stringPrologueWeinbergWittenNoLocalStressTensor`,
   `stringPrologueLargeNYmWeaklyCoupledFluxStrings`.
 
 ## Assumption Candidates
-- Full Weinberg-Witten no-go input is not re-assumed here; the prologue keeps
-  only the typed compatibility target and leaves source-faithful no-go
-  derivations to the Weinberg-Witten benchmark/QFT S-matrix lane.
+- Full Weinberg-Witten no-go input is not re-assumed here; source-faithful
+  no-go statements live in the Weinberg-Witten benchmark/QFT S-matrix lane.
 
 ## Subsections
 - [x] 1.1 The case of quantum gravity (p.18)

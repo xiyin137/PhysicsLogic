@@ -1,4 +1,4 @@
-import PhysicsLogic.Examples.CanonicalInstanceAudit
+import PhysicsLogic.PaperLogic.Basic
 import PhysicsLogic.QFT.Supersymmetry.Index
 import PhysicsLogic.QFT.Supersymmetry.PairedSpectrum
 import Mathlib.Tactic
@@ -899,27 +899,6 @@ structure SUSYQMExampleAudit where
       SUSYQMValidationCapability.computedWittenIndexTrace ∈ missingCapabilities
   support : SupportId
 
-namespace SUSYQMExampleAudit
-
-/-- View a SUSY-QM scope audit through the generic canonical-instance audit
-shape used by non-SUSY examples. -/
-def toCanonicalInstanceAudit (audit : SUSYQMExampleAudit) :
-    CanonicalInstanceAudit SUSYQMValidationCapability SUSYQMValidationCapability where
-  exampleId := audit.exampleId
-  maturity := InstanceValidationMaturity.partialValidation
-  validatedCapabilities := audit.validatedCapabilities
-  missingCanonicalCapabilities := audit.missingCapabilities
-  validated_nonempty := audit.validated_nonempty
-  noncanonical_has_missing := by
-    intro _h
-    exact audit.missing_nonempty
-  canonical_has_no_missing := by
-    intro h
-    cases h
-  support := audit.support
-
-end SUSYQMExampleAudit
-
 /-- The two-mode example validates the `Z₂` grading and the typed interfaces.
 It explicitly does not validate a nonzero supercharge, a Hamiltonian computed
 from supercharges, or a real Witten-index trace computation. -/
@@ -961,14 +940,6 @@ def pairedSpectrumSUSYQMExampleAudit : SUSYQMExampleAudit where
   nonzeroSuperchargeClassified := by left; simp
   computedIndexClassified := by left; simp
   support := mkSupportId "examples.susy_qm.paired_spectrum_scope_audit"
-
-def twoModeSUSYQMCanonicalAudit :
-    CanonicalInstanceAudit SUSYQMValidationCapability SUSYQMValidationCapability :=
-  twoModeSUSYQMExampleAudit.toCanonicalInstanceAudit
-
-def pairedSpectrumSUSYQMCanonicalAudit :
-    CanonicalInstanceAudit SUSYQMValidationCapability SUSYQMValidationCapability :=
-  pairedSpectrumSUSYQMExampleAudit.toCanonicalInstanceAudit
 
 /-- The audit entry for a nonzero odd supercharge is tied to the concrete
 supercharge proof, so the audit cannot remain valid if the supercharge is

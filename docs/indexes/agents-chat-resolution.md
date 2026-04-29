@@ -16,7 +16,7 @@ problem.
 | Core build failed on stale `ThetaVacua.olean` artifact | Resolved by local rebuild: `lake build PhysicsLogic.Core` succeeds. This was an incremental artifact, not a source-level dependency error. |
 | Four paper-file `sorry` lines in Coleman/c-theorem benchmarks | Resolved in Lean. `Coleman2D.lean` now makes the unbounded massless-fluctuation input explicit, and `cTheorem.lean` proves the monotonicity step from Mathlib's derivative monotonicity theorem with explicit continuity/differentiability hypotheses on the RG path. |
 | Build graph let `Papers`/`StringTheory` pass independently of `Core` | Resolved at the root target. `PhysicsLogic.lean` now imports `Philosophy`, `MathSupport`, `Core`, `Papers`, and `StringTheory`, so `lake build PhysicsLogic` is the unified local health check. |
-| Triple-indirection in Philosophy/PaperLogic/Provenance IDs | Resolved by policy. `Provenance` is now a compatibility facade only; new architecture code imports `PhysicsLogic.Philosophy`, and new source/benchmark metadata may import `PhysicsLogic.PaperLogic` directly until PaperLogic-owned IDs are moved. |
+| Triple-indirection in Philosophy/PaperLogic/Provenance IDs | Resolved in Lean. The `PhysicsLogic.Provenance` alias facade was retired; architecture code imports `PhysicsLogic.Philosophy`, and source/benchmark metadata imports `PhysicsLogic.PaperLogic` directly. |
 | Universe spaghetti | Addressed by policy and backlog. `docs/indexes/universe-policy.md` defines default universe expectations and flags files with more than four explicit universes for simplification when touched. |
 | Blueprint size/drift | Addressed by adding a concise stable spec. `blueprint.md` remains the comprehensive design log requested by the user; `docs/indexes/architecture-spec.md` is the short contributor entry point. |
 | QFT UV-complete versus EFT versus Wilsonian distinction was prose-only | Resolved in Lean. `PhysicsLogic.QFT.Frameworks` now exposes `UVCompletionStatus`, `QFTFramework`, nonperturbative/perturbative predicates, mode agreement, and validity-regime agreement. UV-complete local QFTs, derivative EFTs, Wilsonian effective actions, and QCD sectors now have `toQFTFramework` views and smoke tests in `PhysicsLogicTest`. |
@@ -105,9 +105,9 @@ non-paper-organized validation modules:
 | Lie algebras were only ad hoc structure constants | `Symmetries/LieAlgebras.lean` adds Mathlib-backed Lorentz/Poincare Lie-algebra models plus matrix coordinate presentations that map into the semantic Lie algebras. |
 | TQFT ignored Mathlib category theory | `QFT/TQFT/Axioms.lean` includes both `FunctorialTQFTCore` and the preferred `SymmetricMonoidalTQFTCore` over Mathlib symmetric monoidal categories with a strong monoidal functor. |
 | Wightman objects were treated pointwise | The primary Wightman object is now a continuous multilinear functional on Mathlib Schwartz profiles; cluster decomposition is stated for smeared distributions. `PointwiseBoundaryValueRepresentative` makes point notation depend on a regularity domain and a distributional boundary-limit law. |
-| PaperLogic could look like the architecture layer | `PaperLogic` now aliases Philosophy-owned claim/framework/paradigm/bridge IDs; `Provenance` is only a compatibility facade; `SourceLinkedFormalizationStack` targets the actual Philosophy stack. |
+| PaperLogic could look like the architecture layer | `PaperLogic` now aliases Philosophy-owned claim/framework/paradigm/bridge IDs; the `Provenance` facade was retired; `SourceLinkedFormalizationStack` targets the actual Philosophy stack. |
 | `Lean.Name` anchors were unchecked labels | Claim, bridge, conflict, and misconception anchors now use proof-carrying `LeanAnchor`s, and `#check_physics_anchor` provides environment-resolution checks where the declaration is imported. |
-| Positive rigor gates used Boolean checklist fields | `PositiveRigorGate` now uses Prop-valued requirements and evidence-style satisfaction instead of `Bool` flags. |
+| Positive rigor gates used Boolean checklist fields | The unused standalone gate metadata layer was retired. Positive standards now live in Lean declarations, example witnesses, and audit classifiers rather than a checklist record. |
 | Finite classical phase spaces hid coordinate instances | `ConfigurationSpace`, `PhaseSpace`, and `StateSpace` are transparent abbreviations over finite real coordinate spaces, so calculus/metric/vector-space instances are available where the interface claims to use them. |
 | Lagrangian action and partial derivatives were arbitrary functions | `LagrangianSystem` now requires `L = T - V`, action as the interval integral of `L(q,qdot,t)`, and coordinate/velocity partials as Frechet derivatives in coordinate basis directions. |
 | Hamiltonian partial derivatives were arbitrary functions | `HamiltonianSystem` now ties `partialH_q` and `partialH_p` to Frechet derivatives in coordinate and momentum basis directions. |
@@ -184,7 +184,7 @@ formalization remain as visible migration work.
 | 5.6 Christoffel user-supplied | Addressed with example debt | `ConnectionTheory` requires equality with metric-derived `leviCivitaChristoffel`; Schwarzschild concrete derivation is tracked as an example/benchmark obligation. |
 | 5.7 no CategoryTheory | Resolved in Lean | The TQFT core now imports and uses Mathlib category, symmetric monoidal category, and strong monoidal functor APIs. |
 | 5.8 no MeasureTheory | Resolved in Lean | Path-integral and action interfaces import/use Mathlib measure and integral APIs. |
-| 6.1 PaperLogic/Philosophy parallel namespaces | Resolved in Lean | IDs are Philosophy-owned, `PaperLogic` aliases them for existing code, and `PhysicsLogic.Provenance` is only a compatibility facade rather than a required new import hop. |
+| 6.1 PaperLogic/Philosophy parallel namespaces | Resolved in Lean | IDs are Philosophy-owned, `PaperLogic` aliases them for existing source/benchmark code, and the old `PhysicsLogic.Provenance` alias hop has been deleted. |
 | 6.2 blueprint too long/contradictory | Addressed by design policy | The user explicitly requested a comprehensive implementation blueprint. Contradiction risk is handled by precedence notes, this disposition ledger, and the index atlas rather than by truncating the working design record during the rewrite. |
 | 6.3 missing `docs/indexes` | Resolved | The promised atlas exists: `claims.md`, `papers.md`, `frameworks.md`, `paradigms.md`, `supports.md`, `bridges.md`, `conflicts.md`, `paper-coverage.md`, plus this ledger. |
 | 6.4 Mathlib pinned to `master` | Resolved | Lake files pin concrete revisions. |
@@ -223,7 +223,7 @@ hardened interfaces above.
 | Legacy `CliffordRepresentationData` | Kept as a forgetful finite-index view; new code should build `CliffordCoordinatePresentation` over a `CliffordModule`. |
 | Legacy `LorentzLieAlgebra` / `PoincareLieAlgebra` | Kept as forgetful coordinate records; new code should build `LorentzMatrixCoordinatePresentation` / `PoincareMatrixCoordinatePresentation`. |
 | Legacy `Dimful` aliases | Kept so the existing broad library keeps building; new code should prefer `Quantity dimension`, and old aliases should be migrated when touched. |
-| `PaperLogic` import path | Kept for existing files; new source/benchmark metadata may import `PhysicsLogic.PaperLogic` directly while architecture lives in `PhysicsLogic.Philosophy`. `PhysicsLogic.Provenance` remains only for compatibility. |
+| `PaperLogic` import path | Kept for existing files; new source/benchmark metadata may import `PhysicsLogic.PaperLogic` directly while architecture lives in `PhysicsLogic.Philosophy`. The former `PhysicsLogic.Provenance` compatibility facade has been retired. |
 
 ## Tracked Development Debt
 
@@ -330,11 +330,11 @@ forbidden-pattern scan for `sorry`, `axiom`, `Classical.choose`, `fun _ => True`
 The latest `agents_chat.md` concerns have been rechecked and given concrete
 dispositions:
 
-- **Provenance aliasing**: `PhysicsLogic.Provenance` is now a compatibility
-  facade only.  New architecture code imports `PhysicsLogic.Philosophy`; new
-  source/benchmark metadata may import `PhysicsLogic.PaperLogic` directly until
-  PaperLogic-owned IDs are actually moved.  The stale "new code should import
-  Provenance" guidance was removed from the stable docs.
+- **Provenance aliasing**: the `PhysicsLogic.Provenance` facade has been
+  retired.  Architecture code imports `PhysicsLogic.Philosophy`; source and
+  benchmark metadata imports `PhysicsLogic.PaperLogic` directly.  The stale
+  "new code should import Provenance" guidance was removed from the stable
+  docs.
 - **Claim/bridge/argument/premise ID provenance**: `ClaimId`, `BridgeId`,
   `ArgumentId`, and `PremiseId` now follow the same provenance discipline as
   paradigm/concept/framework ids.  They carry canonical lookup data plus
@@ -667,10 +667,10 @@ checks now have executable coverage:
   witness, a Grassmann-even two-point action witness, and
   `FermionicActionBoundaryAudit` for downstream fermionic consumers.
 
-Stage 1 also now has the explicitly named reusable audit shape requested by
-Claude: `PhysicsLogic.Examples.CanonicalInstanceAudit`. It is applied to the
-integrated one-mode Wightman example beyond SUSY-QM, and the existing SUSY-QM
-scope audits are viewable through the same generic record.
+Stage 1 originally introduced a generic reusable audit shape, but the later
+Sprint A cleanup removed it as wrapper metadata. The current pattern is local
+typed audit data: the integrated one-mode Wightman and SUSY-QM examples expose
+their validated and missing capabilities directly.
 
 ## Paper-Logic Derivation Follow-Up: 2026-04-26
 

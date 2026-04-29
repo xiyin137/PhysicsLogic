@@ -1,12 +1,11 @@
-import PhysicsLogic.PaperLogic.Coverage
-import PhysicsLogic.PaperLogic.Dependency
+import PhysicsLogic.PaperLogic.Bridge
 
 /-!
 # Paper File Manifests
 
 `PaperFileManifest` makes the maturity of a benchmark paper file queryable in
-Lean.  It also states which claim headers, bridges, dependency graph, and Lean
-theorem names the file exposes.
+Lean.  It also states which claim headers, bridges, and Lean theorem names the
+file exposes.
 -/
 
 set_option autoImplicit false
@@ -47,9 +46,6 @@ deriving Repr
 def ManifestClaim.id (claim : ManifestClaim) : ClaimId :=
   claim.header.id
 
-def DependencyGraph.empty : DependencyGraph :=
-  { nodes := [], edges := [], notes := "" }
-
 /-- Manifest for a paper file in `PhysicsLogic.Papers`.  The manifest is not a
 proof that the paper is true; it is typed metadata about which paper-logic layer
 the file currently occupies. -/
@@ -61,20 +57,14 @@ structure PaperFileManifest where
   it makes the budget review a Lean obligation at the same place where maturity
   is declared. -/
   declaredUniverseCount : Nat := 0
-  coverage : PaperCoverage
   claims : List ManifestClaim := []
   bridges : List BridgeHeader := []
-  graph : DependencyGraph := DependencyGraph.empty
   /-- Reusable physics types still defined by this paper file and awaiting
   migration to library modules.  A mature theorem-carrier file may carry this
   list temporarily, but the list makes the violation visible. -/
   reusableTypeDebt : List Lean.Name := []
   /-- Lean theorem declarations backing theorem-carrier claims. -/
   theorems : List Lean.Name := []
-  /-- Coverage records should list the same claim ids advertised by the
-  manifest, in paper-file order. -/
-  claims_listed_in_coverage :
-    claims.map ManifestClaim.id = coverage.claims
   /-- The declared universe surface must fit the maturity budget. -/
   declaredUniverseCount_within_maturity :
     declaredUniverseCount <= maturity.maxExplicitUniverses
@@ -88,25 +78,5 @@ structure PaperFileManifest where
   surface this debt while they are being migrated. -/
   theoremCarrier_no_reusableTypeDebt :
     maturity = PaperMaturity.theoremCarrier -> reusableTypeDebt = []
-
-def PaperFileManifest.HasClaim
-    (manifest : PaperFileManifest) (claim : ClaimId) : Prop :=
-  ∃ entry, entry ∈ manifest.claims ∧ entry.id = claim
-
-def PaperFileManifest.HasBridge
-    (manifest : PaperFileManifest) (bridge : BridgeId) : Prop :=
-  ∃ entry, entry ∈ manifest.bridges ∧ entry.id = bridge
-
-def PaperFileManifest.HasTheorem
-    (manifest : PaperFileManifest) (theoremName : Lean.Name) : Prop :=
-  theoremName ∈ manifest.theorems
-
-def PaperFileManifest.HasReusableTypeDebt
-    (manifest : PaperFileManifest) (declName : Lean.Name) : Prop :=
-  declName ∈ manifest.reusableTypeDebt
-
-def PaperFileManifest.WithinUniverseBudget
-    (manifest : PaperFileManifest) : Prop :=
-  manifest.declaredUniverseCount <= manifest.maturity.maxExplicitUniverses
 
 end PhysicsLogic.PaperLogic
