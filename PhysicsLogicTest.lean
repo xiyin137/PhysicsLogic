@@ -1873,11 +1873,6 @@ example : elevenDBosonicDof = elevenDFermionicDof :=
 example : elevenDTotalPhysicalDof = 256 :=
   elevenD_supergravity_total_physicalDof
 
-example {n : ℕ} (sys : PhysicsLogic.ClassicalMechanics.HamiltonianSystem n)
-    (support : PhysicsLogic.ClassicalMechanics.LiouvilleTheoremSupport sys) :
-    PhysicsLogic.ClassicalMechanics.LiouvilleVolumePreservationStatement sys :=
-  PhysicsLogic.ClassicalMechanics.liouville_theorem_via_support support
-
 example (m k q p : ℝ) (hm : m ≠ 0) :
     deriv (fun p' => oscillatorHamiltonian m k q p') p = p / m :=
   oscillatorHamiltonian_partial_p m k q p hm

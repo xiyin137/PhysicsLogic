@@ -112,18 +112,6 @@ def LiouvilleVolumePreservationStatement (sys : HamiltonianSystem n) : Prop :=
     HamiltonianFlowFor sys flow →
     volume U = volume {flow t x | x ∈ U}
 
-/-- Optional mathematical support for Liouville's theorem.  Future work can
-    replace this proof token by a derivation from symplectic volume. -/
-structure LiouvilleTheoremSupport (sys : HamiltonianSystem n) where
-  proof : LiouvilleVolumePreservationStatement sys
-
-/-- Discharge explicit Liouville support without making it part of the
-    definition of a Hamiltonian system. -/
-def liouville_theorem_via_support {sys : HamiltonianSystem n}
-    (support : LiouvilleTheoremSupport sys) :
-    LiouvilleVolumePreservationStatement sys :=
-  support.proof
-
 /-- Combined Lagrangian-Hamiltonian system with Legendre transform -/
 structure LagrangianHamiltonianSystem (n : ℕ) extends LagrangianSystem n, HamiltonianSystem n where
   /-- Legendre transform: H(q,p,t) = Σᵢ pᵢq̇ᵢ - L(q,q̇,t) -/
