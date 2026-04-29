@@ -273,30 +273,6 @@ def aqftBoseFermiAlternative : String := "qft.aqft.bose_fermi_alternative"
 def aqftAnyonsIn3d : String := "qft.aqft.anyons_in_3d"
 def aqftDoplicherRobertsReconstruction : String := "qft.aqft.doplicher_roberts_reconstruction"
 def aqftSpinStatistics : String := "qft.aqft.spin_statistics"
-def stringAdSCftD3DecouplingLimit : String := "string.adscft.d3_decoupling_limit"
-def stringAdSCftParameterMap : String := "string.adscft.parameter_map"
-def stringAdSCftN4SymConformalPackage : String :=
-  "string.adscft.n4sym_conformal_package"
-def stringAdSCftCoulombBranchVacuumPackage : String :=
-  "string.adscft.coulomb_branch_vacuum_package"
-def stringAdSCftProbeD3CoulombMatching : String :=
-  "string.adscft.probe_d3_coulomb_matching"
-def stringAdSCftPoincareGlobalCoordinateMap : String :=
-  "string.adscft.poincare_global_coordinate_map"
-def stringAdSCftStateOperatorMap : String := "string.adscft.state_operator_map"
-def stringAdSCftDictionary : String := "string.adscft.dictionary"
-def stringAdSCftSupergravitonChiralPrimaries : String :=
-  "string.adscft.supergraviton_chiral_primaries"
-def stringAdSCftMassiveStringScaling : String :=
-  "string.adscft.massive_string_scaling"
-def stringAdSCftSpinningStringTwist : String :=
-  "string.adscft.spinning_string_twist"
-def stringAdSCftGiantGravitonDuality : String :=
-  "string.adscft.giant_graviton_duality"
-def stringAdSCftHawkingPageTransition : String :=
-  "string.adscft.hawking_page_transition"
-def stringAdSCftThermalStrongCoupling : String :=
-  "string.adscft.thermal_strong_coupling"
 def stringAdS3D1D5InstantonChargeMap : String :=
   "string.ads3.d1d5_instanton_charge_map"
 def stringAdS3D1D5BranchStructure : String :=
@@ -987,34 +963,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "Existence of Doplicher-Roberts reconstruction data is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.aqftSpinStatistics,
       "Spin-statistics implication statements are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringAdSCftD3DecouplingLimit,
-      "The D3-brane low-energy decoupling-limit inequalities on string-scale and coupling-scale energies are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringAdSCftParameterMap,
-      "The AdS5/CFT4 parameter relations `g_B = g_YM^2/(2pi)`, `lambda = 2 g_YM^2 N`, and `R^4/alpha'^2 = lambda` are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringAdSCftN4SymConformalPackage,
-      "The `N=4` SYM conformal package with vanishing beta function/stress-tensor trace and superconformal algebra label `psu(2,2|4)` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringAdSCftCoulombBranchVacuumPackage,
-      "The Coulomb-branch vacuum moduli-space package `(R^6)^N/S_N` with W-boson mass relation `m_ab = |phi_a - phi_b|` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringAdSCftProbeD3CoulombMatching,
-      "Matching between the probe D3-brane effective action and Coulomb-branch `U(1)` effective action is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringAdSCftPoincareGlobalCoordinateMap,
-      "The Poincare-to-global Euclidean AdS coordinate relations `e^tau = sqrt(|x|^2+z^2)` and `tanh rho = |x|/sqrt(|x|^2+z^2)` are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringAdSCftStateOperatorMap,
-      "The global-AdS/CFT state-operator map relation equating global energy with conformal dimension is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringAdSCftDictionary,
-      "The generating-functional AdS/CFT dictionary relation equating bulk partition data with boundary correlator data is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringAdSCftSupergravitonChiralPrimaries,
-      "The supergraviton/chiral-primary package (`[0,n,0]`, `Delta=n`, half-BPS protection) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringAdSCftMassiveStringScaling,
-      "The large-coupling massive-string scaling relation `Delta ~ 2 sqrt(n) lambda^(1/4)` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringAdSCftSpinningStringTwist,
-      "The large-spin folded-string twist relation `(Delta-J) ~ (sqrt(lambda)/pi) log(J/sqrt(lambda))` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringAdSCftGiantGravitonDuality,
-      "The giant-graviton BPS relation `Delta=J=N sin^2(theta)` and determinant/sub-determinant operator dual labeling are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringAdSCftHawkingPageTransition,
-      "The AdS5 Hawking-Page transition package relating inverse temperature, horizon radius, and BH/AdS free-energy shift is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringAdSCftThermalStrongCoupling,
-      "The strong-coupling thermal free-energy coefficient relation `f(infinity)=pi^2/8` for `N=4` SYM is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringAdS3D1D5InstantonChargeMap,
       "The D1/D5 instanton-number map (`n=Q1` for `T^4`, `n=Q1+Q5` for K3) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringAdS3D1D5BranchStructure,

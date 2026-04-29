@@ -19,15 +19,11 @@ structure D3DecouplingLimitData where
   stringLength : StringLength
   energyScale : Energy
   couplingScale : DimensionlessCoupling
-
-/-- Decoupling-limit package:
-`ℓ_s E << 1` and `couplingScale * ℓ_s E << 1`. -/
-def D3DecouplingLimit (data : D3DecouplingLimitData) : Prop :=
-  data.stringLength > 0 ∧
-  data.energyScale > 0 ∧
-  data.couplingScale > 0 ∧
-  data.stringLength * data.energyScale < 1 ∧
-  data.couplingScale * data.stringLength * data.energyScale < 1
+  stringLength_pos : stringLength > 0
+  energyScale_pos : energyScale > 0
+  couplingScale_pos : couplingScale > 0
+  stringLength_energy_lt_one : stringLength * energyScale < 1
+  coupling_string_energy_lt_one : couplingScale * stringLength * energyScale < 1
 
 /-- AdS/CFT parameter map data for the D3-brane system. -/
 structure AdSCFTParameterMapData where
@@ -37,59 +33,46 @@ structure AdSCFTParameterMapData where
   tHooftCoupling : DimensionlessCoupling
   adsRadius : LengthScale
   alphaPrime : StringSlope
+  gaugeCoupling_pos : gaugeCoupling > 0
+  alphaPrime_pos : alphaPrime > 0
+  stringCoupling_eq_gauge :
+    stringCoupling = gaugeCoupling ^ (2 : ℕ) / (2 * Real.pi)
+  tHooftCoupling_eq :
+    tHooftCoupling = 2 * gaugeCoupling ^ (2 : ℕ) * (rankN : ℝ)
+  radius_alpha_relation :
+    adsRadius ^ (4 : ℕ) / alphaPrime ^ (2 : ℕ) = tHooftCoupling
 
-/-- Parameter relations:
-`g_B = g_YM^2/(2π)`, `λ = 2 g_YM^2 N`, and `R^4/α'^2 = λ`. -/
-def AdSCFTParameterMap (data : AdSCFTParameterMapData) : Prop :=
-  data.gaugeCoupling > 0 ∧
-  data.alphaPrime > 0 ∧
-  data.stringCoupling = data.gaugeCoupling ^ (2 : ℕ) / (2 * Real.pi) ∧
-  data.tHooftCoupling = 2 * data.gaugeCoupling ^ (2 : ℕ) * (data.rankN : ℝ) ∧
-  data.adsRadius ^ (4 : ℕ) / data.alphaPrime ^ (2 : ℕ) = data.tHooftCoupling
-
-/-- Minimal package for `N=4` SYM conformal/superconformal structure.
+/-- Minimal law data for `N=4` SYM conformal/superconformal structure.
 The trace of the stress tensor is represented operatorially (not as a scalar). -/
 structure NFourSYMConformalData (State : Type*) [Zero State] where
   betaFunctionValue : BetaFunctionValue
   traceStressTensorOperator : (Fin 4 → ℝ) → State → State
+  betaFunctionValue_eq_zero : betaFunctionValue = 0
+  traceStressTensorOperator_eq_zero :
+    ∀ (x : Fin 4 → ℝ) (ψ : State), traceStressTensorOperator x ψ = 0
   hasPsu224SuperconformalSymmetry : SourceClaim
-/-- `N=4` SYM conformal package:
-vanishing beta, operator-level tracelessness, and `psu(2,2|4)` label. -/
-def NFourSYMConformalPackage {State : Type*} [Zero State]
-    (data : NFourSYMConformalData State) : Prop :=
-  data.betaFunctionValue = 0 ∧
-  (∀ (x : Fin 4 → ℝ) (ψ : State), data.traceStressTensorOperator x ψ = 0) ∧
-  data.hasPsu224SuperconformalSymmetry
 
-/-- Coulomb-branch vacuum data for diagonalized scalar vevs. -/
+/-- Coulomb-branch vacuum law data for diagonalized scalar vevs. -/
 structure CoulombBranchVacuumData (N : ℕ) where
   scalarVEV : Fin N → Fin 6 → ℝ
   moduliSpaceMatchesR6PowerNQuotient : SourceClaim
   wBosonMass : Fin N → Fin N → MassScale
+  wBosonMass_eq_separation :
+    ∀ a b : Fin N, a ≠ b →
+      (wBosonMass a b).value =
+        Real.sqrt (∑ i : Fin 6, (scalarVEV a i - scalarVEV b i) ^ (2 : ℕ))
 
 /-- Squared Euclidean distance in the six scalar-vev directions. -/
 def CoulombBranchSeparationSq {N : ℕ}
     (data : CoulombBranchVacuumData N) (a b : Fin N) : ℝ :=
   ∑ i : Fin 6, (data.scalarVEV a i - data.scalarVEV b i) ^ (2 : ℕ)
 
-/-- Coulomb-branch package:
-moduli-space label `(R^6)^N/S_N` and `m_ab = |φ_a - φ_b|` at generic points. -/
-def CoulombBranchVacuumPackage {N : ℕ}
-    (data : CoulombBranchVacuumData N) : Prop :=
-  data.moduliSpaceMatchesR6PowerNQuotient ∧
-  ∀ a b : Fin N, a ≠ b →
-    (data.wBosonMass a b).value = Real.sqrt (CoulombBranchSeparationSq data a b)
-
 /-- Probe-D3 and Coulomb-branch EFT matching data. -/
 structure ProbeD3CoulombMatchingData (FieldConfig : Type*) where
   probeAction : QFT.PathIntegral.ComplexActionFunctional FieldConfig
   coulombAction : QFT.PathIntegral.ComplexActionFunctional FieldConfig
-
-/-- Interface relation:
-probe D3 effective action matches Coulomb-branch `U(1)` effective action. -/
-def ProbeD3CoulombMatching {FieldConfig : Type*}
-    (data : ProbeD3CoulombMatchingData FieldConfig) : Prop :=
-  ∀ cfg : FieldConfig, data.probeAction.eval cfg = data.coulombAction.eval cfg
+  probeAction_eq_coulombAction :
+    ∀ cfg : FieldConfig, probeAction.eval cfg = coulombAction.eval cfg
 
 /-- Coordinate data for the Poincare-to-global Euclidean AdS map. -/
 structure PoincareGlobalCoordinateData where
@@ -97,97 +80,76 @@ structure PoincareGlobalCoordinateData where
   radialNorm : ScalingDimension
   poincareZ : ScalingDimension
   rho : ScalingDimension
-
-/-- Coordinate-map package:
-`e^τ = sqrt(|x|^2 + z^2)` and `tanh ρ = |x|/sqrt(|x|^2+z^2)`. -/
-def PoincareGlobalCoordinateMap (data : PoincareGlobalCoordinateData) : Prop :=
-  data.poincareZ > 0 ∧
-  data.radialNorm ≥ 0 ∧
-  Real.exp data.euclideanTime =
-    Real.sqrt (data.radialNorm ^ (2 : ℕ) + data.poincareZ ^ (2 : ℕ)) ∧
-  Real.tanh data.rho =
-    data.radialNorm / Real.sqrt (data.radialNorm ^ (2 : ℕ) + data.poincareZ ^ (2 : ℕ))
+  poincareZ_pos : poincareZ > 0
+  radialNorm_nonneg : radialNorm ≥ 0
+  exp_euclideanTime_eq_radius :
+    Real.exp euclideanTime = Real.sqrt (radialNorm ^ (2 : ℕ) + poincareZ ^ (2 : ℕ))
+  tanh_rho_eq_ratio :
+    Real.tanh rho = radialNorm / Real.sqrt (radialNorm ^ (2 : ℕ) + poincareZ ^ (2 : ℕ))
 
 /-- State/operator map data for global AdS energy (in AdS units) and CFT dimension. -/
 structure StateOperatorMapData where
   operatorDimension : ScalingDimension
   globalAdSEnergyInAdSUnits : ScalingDimension
-
-/-- State/operator map relation: `E_global = Δ`. -/
-def StateOperatorMapRelation (data : StateOperatorMapData) : Prop :=
-  data.globalAdSEnergyInAdSUnits = data.operatorDimension
+  globalAdSEnergy_eq_operatorDimension :
+    globalAdSEnergyInAdSUnits = operatorDimension
 
 /-- Global holographic-dictionary data at generating-functional level. -/
 structure AdSCFTDictionaryData (Source : Type*) where
   qgPartitionFunctional : Source → ComplexAmplitude
   cftGeneratingFunctional : Source → ComplexAmplitude
+  partitionFunctional_eq_generatingFunctional :
+    ∀ source : Source, qgPartitionFunctional source = cftGeneratingFunctional source
 
-/-- AdS/CFT dictionary relation `Z_QG = <...>_CFT` at interface level. -/
-def AdSCFTDictionaryRelation {Source : Type*}
-    (data : AdSCFTDictionaryData Source) : Prop :=
-  ∀ source : Source, data.qgPartitionFunctional source = data.cftGeneratingFunctional source
-
-/-- Supergraviton chiral-primary package data in `N=4` SYM. -/
+/-- Supergraviton chiral-primary law data in `N=4` SYM. -/
 structure SupergravitonChiralPrimaryData where
   n : ℕ
   conformalWeight : ScalingDimension
   rSymmetryDynkin : ℕ × ℕ × ℕ
+  rSymmetryDynkin_eq : rSymmetryDynkin = (0, n, 0)
+  conformalWeight_eq : conformalWeight = (n : ℝ)
   halfBpsProtected : SourceClaim
-/-- Chiral-primary package:
-`[0,n,0]` with `Δ = n` and protected (`1/2-BPS`) label. -/
-def SupergravitonChiralPrimaryPackage (data : SupergravitonChiralPrimaryData) : Prop :=
-  data.rSymmetryDynkin = (0, data.n, 0) ∧
-  data.conformalWeight = (data.n : ℝ) ∧
-  data.halfBpsProtected
 
-/-- Massive-string scaling data at large 't Hooft coupling. -/
+/-- Massive-string scaling law data at large 't Hooft coupling. -/
 structure MassiveStringScalingData where
   excitationLevel : ℕ
   tHooftCoupling : DimensionlessCoupling
   conformalWeight : ScalingDimension
+  tHooftCoupling_pos : tHooftCoupling > 0
+  conformalWeight_eq_strong_coupling :
+    conformalWeight =
+      2 * Real.sqrt (excitationLevel : ℝ) * Real.sqrt (Real.sqrt tHooftCoupling)
 
-/-- Strong-coupling massive-string scaling:
-`Δ ≈ 2 sqrt(n) λ^(1/4)` at fixed level. -/
-def MassiveStringStrongCouplingScaling (data : MassiveStringScalingData) : Prop :=
-  data.tHooftCoupling > 0 ∧
-  data.conformalWeight =
-    2 * Real.sqrt (data.excitationLevel : ℝ) * Real.sqrt (Real.sqrt data.tHooftCoupling)
-
-/-- Large-spin folded-string twist data. -/
+/-- Large-spin folded-string twist law data. -/
 structure SpinningStringTwistData where
   tHooftCoupling : DimensionlessCoupling
   spin : ScalingDimension
   twist : ScalingDimension
+  tHooftCoupling_pos : tHooftCoupling > 0
+  spin_pos : spin > 0
+  spin_gt_sqrt_tHooftCoupling : spin > Real.sqrt tHooftCoupling
+  twist_eq_large_spin :
+    twist =
+      (Real.sqrt tHooftCoupling / Real.pi) *
+        Real.log (spin / Real.sqrt tHooftCoupling)
 
-/-- Folded-string large-spin twist relation:
-`Δ-J ≈ (sqrt(λ)/π) log(J/sqrt(λ))`. -/
-def SpinningStringLargeSpinTwist (data : SpinningStringTwistData) : Prop :=
-  data.tHooftCoupling > 0 ∧
-  data.spin > 0 ∧
-  data.spin > Real.sqrt data.tHooftCoupling ∧
-  data.twist =
-    (Real.sqrt data.tHooftCoupling / Real.pi) *
-      Real.log (data.spin / Real.sqrt data.tHooftCoupling)
-
-/-- Giant-graviton data for BPS relation and operator dual. -/
+/-- Giant-graviton law data for BPS relation and operator dual. -/
 structure GiantGravitonData where
   rankN : ℕ
   angularMomentum : ScalingDimension
   energy : ScalingDimension
   polarAngle : Angle
+  energy_eq_angularMomentum : energy = angularMomentum
+  angularMomentum_eq_bps :
+    angularMomentum = (rankN : ℝ) * (Real.sin polarAngle) ^ (2 : ℕ)
   maximalGiantMatchesDeterminantOperator : SourceClaim
   submaximalGiantMatchesSubdeterminantOperator : SourceClaim
-/-- Giant-graviton package:
-`Δ = J = N sin^2 θ` with determinant/sub-determinant operator dual label. -/
-def GiantGravitonDualityPackage (data : GiantGravitonData) : Prop :=
-  data.energy = data.angularMomentum ∧
-  data.angularMomentum = (data.rankN : ℝ) * (Real.sin data.polarAngle) ^ (2 : ℕ) ∧
-  (data.angularMomentum = (data.rankN : ℝ) →
-    data.maximalGiantMatchesDeterminantOperator) ∧
-  (data.angularMomentum < (data.rankN : ℝ) →
-    data.submaximalGiantMatchesSubdeterminantOperator)
+  maximalGiantMatchesDeterminantOperator_of_saturates :
+    angularMomentum = (rankN : ℝ) → maximalGiantMatchesDeterminantOperator
+  submaximalGiantMatchesSubdeterminantOperator_of_below_rank :
+    angularMomentum < (rankN : ℝ) → submaximalGiantMatchesSubdeterminantOperator
 
-/-- Hawking-Page thermodynamic saddle data in AdS5. -/
+/-- Hawking-Page thermodynamic saddle law data in AdS5. -/
 structure HawkingPageTransitionData where
   beta : InverseTemperatureScale
   horizonRadius : LengthScale
@@ -195,29 +157,27 @@ structure HawkingPageTransitionData where
   fiveDimGravityCoupling : GravitationalCouplingScale
   euclideanActionShift : ActionScale
   criticalBeta : InverseTemperatureScale
+  horizonRadius_pos : horizonRadius > 0
+  criticalHorizonRadius_pos : criticalHorizonRadius > 0
+  fiveDimGravityCoupling_pos : fiveDimGravityCoupling > 0
+  beta_eq_horizonRadius :
+    beta = (((2 * Real.pi * horizonRadius) /
+      (1 + 2 * horizonRadius ^ (2 : ℕ))) : InverseTemperatureScale)
+  criticalHorizonRadius_sq_eq_one :
+    criticalHorizonRadius ^ (2 : ℕ) = 1
+  criticalBeta_eq_criticalHorizonRadius :
+    criticalBeta = (((2 * Real.pi * criticalHorizonRadius) /
+      (1 + 2 * criticalHorizonRadius ^ (2 : ℕ))) : InverseTemperatureScale)
+  euclideanActionShift_eq :
+    euclideanActionShift =
+      (((Real.pi ^ (2 : ℕ) : ℝ) : Dimful) * beta /
+        fiveDimGravityCoupling ^ (2 : ℕ)) *
+        horizonRadius ^ (2 : ℕ) * (horizonRadius ^ (2 : ℕ) - 1)
 
-/-- Hawking-Page package:
-temperature-radius relation, critical inverse temperature, and BH/AdS Euclidean-action shift. -/
-def HawkingPageTransitionPackage (data : HawkingPageTransitionData) : Prop :=
-  data.horizonRadius > 0 ∧
-  data.criticalHorizonRadius > 0 ∧
-  data.fiveDimGravityCoupling > 0 ∧
-  data.beta = (((2 * Real.pi * data.horizonRadius) /
-      (1 + 2 * data.horizonRadius ^ (2 : ℕ))) : InverseTemperatureScale) ∧
-  data.criticalHorizonRadius ^ (2 : ℕ) = 1 ∧
-  data.criticalBeta = (((2 * Real.pi * data.criticalHorizonRadius) /
-      (1 + 2 * data.criticalHorizonRadius ^ (2 : ℕ))) : InverseTemperatureScale) ∧
-  data.euclideanActionShift =
-    (((Real.pi ^ (2 : ℕ) : ℝ) : Dimful) * data.beta /
-      data.fiveDimGravityCoupling ^ (2 : ℕ)) *
-      data.horizonRadius ^ (2 : ℕ) * (data.horizonRadius ^ (2 : ℕ) - 1)
-
-/-- Strong-coupling thermal free-energy coefficient data for `N=4` SYM. -/
+/-- Strong-coupling thermal free-energy coefficient law data for `N=4` SYM. -/
 structure NFourThermalStrongCouplingData where
   freeEnergyDensityCoefficient : ScalingDimension
-
-/-- Infinite-coupling thermal coefficient relation: `f(∞) = π^2/8`. -/
-def NFourThermalStrongCouplingLimit (data : NFourThermalStrongCouplingData) : Prop :=
-  data.freeEnergyDensityCoefficient = Real.pi ^ (2 : ℕ) / 8
+  freeEnergyDensityCoefficient_eq :
+    freeEnergyDensityCoefficient = Real.pi ^ (2 : ℕ) / 8
 
 end PhysicsLogic.StringTheory

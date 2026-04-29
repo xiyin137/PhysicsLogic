@@ -16,45 +16,34 @@
 - Develops Hawking-Page thermodynamic saddle analysis and strong-coupling thermal free-energy coefficient for `N=4` SYM.
 
 ## Candidate Formalization Units
-- `D3DecouplingLimit`
-- `AdSCFTParameterMap`
-- `NFourSYMConformalPackage`
-- `CoulombBranchVacuumPackage`
-- `ProbeD3CoulombMatching`
-- `PoincareGlobalCoordinateMap`
-- `StateOperatorMapRelation`
-- `AdSCFTDictionaryRelation`
-- `SupergravitonChiralPrimaryPackage`
-- `MassiveStringStrongCouplingScaling`
-- `SpinningStringLargeSpinTwist`
-- `GiantGravitonDualityPackage`
-- `HawkingPageTransitionPackage`
-- `NFourThermalStrongCouplingLimit`
+- `D3DecouplingLimitData`
+- `AdSCFTParameterMapData`
+- `NFourSYMConformalData`
+- `CoulombBranchVacuumData`
+- `ProbeD3CoulombMatchingData`
+- `PoincareGlobalCoordinateData`
+- `StateOperatorMapData`
+- `AdSCFTDictionaryData`
+- `SupergravitonChiralPrimaryData`
+- `MassiveStringScalingData`
+- `SpinningStringTwistData`
+- `GiantGravitonData`
+- `HawkingPageTransitionData`
+- `NFourThermalStrongCouplingData`
 
 ## Formalization Progress
 - Implemented in `PhysicsLogic/StringTheory/AdSCFT.lean` with all listed
-  package units assumption-wired.
-- Physics-interface hardening pass:
-  replaced string-tag placeholders in core packages with claim-typed fields
-  (`AdSCFTClaim := Prop`) for superconformal symmetry, Coulomb-branch moduli
-  identification, chiral-primary BPS protection, and giant-graviton/operator
-  matching.
+  units represented as law-bearing data structures.
+- Physics-interface hardening pass: the old package/relation proposition layer
+  and project-level assumption identifiers were retired. Equations and
+  positivity constraints now live directly as typed fields; source-facing
+  superconformal, moduli, BPS-protection, and operator-dual inputs remain
+  explicit `SourceClaim` fields.
 
 ## Assumption Candidates
-- Candidate new `AssumptionId`: `stringAdSCftD3DecouplingLimit`.
-- Candidate new `AssumptionId`: `stringAdSCftParameterMap`.
-- Candidate new `AssumptionId`: `stringAdSCftN4SymConformalPackage`.
-- Candidate new `AssumptionId`: `stringAdSCftCoulombBranchVacuumPackage`.
-- Candidate new `AssumptionId`: `stringAdSCftProbeD3CoulombMatching`.
-- Candidate new `AssumptionId`: `stringAdSCftPoincareGlobalCoordinateMap`.
-- Candidate new `AssumptionId`: `stringAdSCftStateOperatorMap`.
-- Candidate new `AssumptionId`: `stringAdSCftDictionary`.
-- Candidate new `AssumptionId`: `stringAdSCftSupergravitonChiralPrimaries`.
-- Candidate new `AssumptionId`: `stringAdSCftMassiveStringScaling`.
-- Candidate new `AssumptionId`: `stringAdSCftSpinningStringTwist`.
-- Candidate new `AssumptionId`: `stringAdSCftGiantGravitonDuality`.
-- Candidate new `AssumptionId`: `stringAdSCftHawkingPageTransition`.
-- Candidate new `AssumptionId`: `stringAdSCftThermalStrongCoupling`.
+- No project-level assumption identifiers are retained for these Section 20
+  interfaces; the remaining source-facing inputs are carried by explicit
+  `SourceClaim` fields on the law structures.
 
 ## Subsections
 - [x] 20.1 The decoupling limit of the black $p$-brane (p.458)
@@ -75,4 +64,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Old package assumption candidates retired from `PhysicsLogic/Assumptions.lean`

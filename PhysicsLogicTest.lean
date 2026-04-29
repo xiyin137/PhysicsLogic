@@ -315,16 +315,15 @@ example : SourceClaimAlignment sourceClaimToken sourceClaimToken :=
   ⟨rfl, Iff.rfl⟩
 
 def stringSourceSmokeClaim : SourceClaim :=
-  { id := mkSupportId AssumptionId.stringAdSCftD3DecouplingLimit
+  { id := mkSupportId "test.string_source_claim"
     statement := (4 : Nat) = 4
     evidence := rfl
     notes := "Smoke-test string-theory source claim; not semantic content." }
 
 def stringSourceSmokeToken :
-    StringSourceClaim AssumptionId.stringAdSCftD3DecouplingLimit
-      ((4 : Nat) = 4) :=
+    StringSourceClaim "test.string_source_claim" ((4 : Nat) = 4) :=
   StringSourceClaim.exact
-    AssumptionId.stringAdSCftD3DecouplingLimit
+    "test.string_source_claim"
     stringSourceSmokeClaim
     rfl
     rfl
@@ -334,7 +333,7 @@ example : (4 : Nat) = 4 :=
 
 example :
     stringSourceSmokeToken.claim.id =
-      mkSupportId AssumptionId.stringAdSCftD3DecouplingLimit :=
+      mkSupportId "test.string_source_claim" :=
   stringSourceSmokeToken.claim_id_eq
 
 example (Target : Type*) :
