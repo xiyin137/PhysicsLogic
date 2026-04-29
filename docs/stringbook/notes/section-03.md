@@ -16,7 +16,7 @@
 - `BRSTComplex`, closed/exact submodules, and the closed-state quotient setoid
   for BRST cohomology.
 - `SiegelConstraint` as vanishing integer left-minus-right level mismatch.
-- `ClosedBosonicLevel`, `BosonicMassShell`, and mass-level spacing formulas.
+- `ClosedBosonicLevel`, `closedBosonicMassSq`, and mass-level spacing formulas.
 - `BackgroundBetaSystem` interface linking worldsheet Weyl conditions to spacetime effective-field equations.
 
 ## Formalization Progress
@@ -31,10 +31,10 @@
   `BRSTExact`,
   `brst_exact_is_closed`,
   `ClosedBosonicLevel`,
+  `closedBosonicLevelMatched`,
   `SiegelConstraint`,
   `closedBosonicLevelMismatch_zero_iff_levelMatched`,
   `siegelConstraint_implies_levelMatched`,
-  `BosonicMassShell`,
   `closedBosonicMassSq`,
   `closedBosonicTachyonLevel`,
   `closedBosonicFirstMasslessLevel`,
@@ -42,7 +42,10 @@
   `closedBosonicMassSq_raiseLevel_gt`.
   The tachyon, first-massless, and raw level-shift mass equalities are kept as
   local Lean checks of the formula substrate rather than exported theorem
-  products.
+  products. Duplicate Section-03 compatibility predicates for physical BRST
+  representatives, level matching, Siegel aliases, and mass-shell formulas have
+  been retired in favor of the quotient, direct level-mismatch predicate, and
+  mass-squared function above.
 - Implemented in `PhysicsLogic/StringTheory/Backgrounds.lean`:
   `BackgroundBetaSystem`,
   `BetaEOMIdentification`,

@@ -10,8 +10,9 @@ set_option autoImplicit false
 
 This Section 3 lane keeps only Lean-visible bosonic-quantization substrate:
 square-zero BRST algebra, integer level matching, and the closed bosonic
-mass-shell formula.  The former source-claim packages for BRST cohomology,
-Siegel-implies-level-matching, and the mass spectrum are retired from active
+mass-squared formula.  The former source-claim packages and duplicate Prop
+facades for BRST physical representatives, compatibility level matching,
+Siegel-level aliases, and mass-shell predicates are retired from active
 content; full BRST-current OPEs, DDF equivalence, and old-covariant
 classification need separate theorem-bearing substrate before they return.
 -/
@@ -92,17 +93,6 @@ def BRSTCohomologyClass
     BRSTCohomology C :=
   Quotient.mk (BRSTCohomologySetoid C) ⟨psi, h_closed⟩
 
-/-- Physical representatives are closed states; exact differences are
-identified by `BRSTCohomology`. -/
-def BRSTPhysicalRepresentative (C : BRSTComplex) (psi : C.State) : Prop :=
-  BRSTClosed C psi
-
-/-- A chosen physical-state predicate selects exactly the closed
-representatives whose gauge-equivalence classes live in BRST cohomology. -/
-def PhysicalStatesAsBRSTCohomology
-    (C : BRSTComplex) (isPhysical : C.State → Prop) : Prop :=
-  ∀ psi : C.State, isPhysical psi ↔ BRSTClosed C psi
-
 /-- Exact states are closed because the BRST charge squares to zero. -/
 theorem brst_exact_is_closed (C : BRSTComplex) (psi : C.State)
     (h_exact : BRSTExact C psi) :
@@ -127,22 +117,14 @@ structure ClosedBosonicLevel where
 def closedBosonicLevelMatched (level : ClosedBosonicLevel) : Prop :=
   level.leftLevel = level.rightLevel
 
-/-- Section-03 compatibility predicate for level matching. -/
-def SatisfiesLevelMatching (leftLevel rightLevel : ℕ) : Prop :=
-  leftLevel = rightLevel
-
 /-- Integer left-minus-right level mismatch. -/
 def closedBosonicLevelMismatch (level : ClosedBosonicLevel) : ℤ :=
   (level.leftLevel : ℤ) - (level.rightLevel : ℤ)
 
 /-- The Siegel-level constraint represented by vanishing `L_0 - L~_0`
 mismatch after oscillator-level extraction. -/
-def SatisfiesSiegelConstraint (level : ClosedBosonicLevel) : Prop :=
-  closedBosonicLevelMismatch level = 0
-
-/-- Section-03 canonical interface name for the Siegel-level constraint. -/
 def SiegelConstraint (level : ClosedBosonicLevel) : Prop :=
-  SatisfiesSiegelConstraint level
+  closedBosonicLevelMismatch level = 0
 
 /-- Vanishing integer level mismatch is equivalent to level matching. -/
 theorem closedBosonicLevelMismatch_zero_iff_levelMatched
@@ -165,7 +147,7 @@ theorem siegelConstraint_implies_levelMatched
     (level : ClosedBosonicLevel) (h_siegel : SiegelConstraint level) :
     closedBosonicLevelMatched level := by
   have h_cast : (level.leftLevel : ℤ) = (level.rightLevel : ℤ) := by
-    unfold SiegelConstraint SatisfiesSiegelConstraint closedBosonicLevelMismatch at h_siegel
+    unfold SiegelConstraint closedBosonicLevelMismatch at h_siegel
     omega
   exact Int.ofNat.inj h_cast
 
@@ -174,17 +156,6 @@ theorem siegelConstraint_implies_levelMatched
 noncomputable def closedBosonicMassSq
     (alphaPrime : ℝ) (level : ClosedBosonicLevel) : ℝ :=
   (4 / alphaPrime) * ((level.leftLevel : ℝ) - 1)
-
-/-- Formula predicate for the Section-03 closed bosonic mass spectrum. -/
-def BosonicMassSpectrumFormula
-    (alphaPrime : ℝ) (massSq : ℝ) (N : ℕ) : Prop :=
-  massSq = (4 / alphaPrime) * ((N : ℝ) - 1)
-
-/-- Closed bosonic mass shell: level matching plus the mass formula. -/
-def BosonicMassShell
-    (alphaPrime : ℝ) (massSq : ℝ) (level : ClosedBosonicLevel) : Prop :=
-  closedBosonicLevelMatched level ∧
-    massSq = closedBosonicMassSq alphaPrime level
 
 /-- The closed bosonic tachyon level `N_L=N_R=0`. -/
 def closedBosonicTachyonLevel : ClosedBosonicLevel where
