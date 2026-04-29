@@ -29,7 +29,8 @@
   `GrassmannPathIntegralData`.
 - Hardened in `PhysicsLogic/QFT/PathIntegral/Supergeometry.lean`:
   fermionic boundary-condition/constraint checks now use named proposition
-  claims instead of Bool flags.
+  claims on `GrassmannPathIntegralData` instead of Bool flags or detached
+  package predicates.
 - Hardened in `PhysicsLogic/QFT/PathIntegral/Nonperturbative.lean`:
   discretized/instanton/Witten-index/Borel interfaces now use claim-typed
   fields and parameters instead of Bool flags, `= true` guard assumptions, or

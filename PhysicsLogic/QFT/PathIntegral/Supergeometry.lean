@@ -230,6 +230,8 @@ structure GrassmannPathIntegralData where
   grassmannAlgebra : GrassmannAlgebra
   berezinIntegral : BerezinIntegral grassmannAlgebra
   thermalPeriod : InverseTemperatureScale
+  /-- The Euclidean thermal circle has positive circumference. -/
+  thermalPeriodPositive : thermalPeriod > 0
   /-- Fermionic histories/sections on the thermal circle. -/
   FermionicHistory : Type
   /-- Translation by the Euclidean thermal period. -/
@@ -253,13 +255,6 @@ structure GrassmannPathIntegralData where
   secondClassConstraintsHandledByDiracBracket :
     ∀ c, secondClassConstraint c →
       ∃ c', secondClassConstraint c' ∧ diracBracket c c' ≠ 0
-
-/-- Consistency package for Grassmann path-integral data. -/
-def GrassmannPathIntegralPackage (data : GrassmannPathIntegralData) : Prop :=
-  data.thermalPeriod > 0 ∧
-  (∀ ψ, data.thermalTranslate ψ = data.fermionSignFlip ψ) ∧
-  (∀ c, data.secondClassConstraint c →
-    ∃ c', data.secondClassConstraint c' ∧ data.diracBracket c c' ≠ 0)
 
 /- ============= SUPER VECTOR SPACES AND SUPERMANIFOLDS ============= -/
 
