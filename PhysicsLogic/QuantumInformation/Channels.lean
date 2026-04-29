@@ -53,14 +53,11 @@ structure PartialTraceChannel {H1 H2 : Type _}
 
 variable {H : Type _} [QuantumStateSpace H]
 
-/-- Holevo bound for the identity channel in a finite-dimensional sector. -/
-def HolevoIdentityCapacityBound (sct : SingleSpaceChannelTheory H) : Prop :=
-  sct.theory.classicalCapacity sct.identityChannel ≤
-    Real.log sct.stateDimension
-
 /-- Explicit imported-mathematics boundary for the Holevo capacity bound. -/
 structure HolevoBoundedIdentityChannel (sct : SingleSpaceChannelTheory H) where
-  bound : HolevoIdentityCapacityBound sct
+  bound :
+    sct.theory.classicalCapacity sct.identityChannel ≤
+      Real.log sct.stateDimension
 
 /-- Build a qubit vector from its two computational-basis amplitudes. -/
 def qubitOfAmplitudes (f : Fin 2 → ℂ) : Qubit :=

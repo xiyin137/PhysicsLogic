@@ -114,15 +114,6 @@ structure StrongSubadditivityData {HA HB HC : Type _}
   /-- Entropy of the reduced state ρ_B. -/
   entropyB : DensityOperator T_A_BC.carrier → ℝ
 
-/-- Strong subadditivity inequality for a fixed tripartite entropy model. -/
-def StrongSubadditivityInequality {HA HB HC : Type _}
-    [QuantumStateSpace HA] [QuantumStateSpace HB] [QuantumStateSpace HC]
-    {T_BC : TensorProductSpace HB HC}
-    {T_A_BC : TensorProductSpace HA T_BC.carrier}
-    (ssa : StrongSubadditivityData T_BC T_A_BC)
-    (rho : DensityOperator T_A_BC.carrier) : Prop :=
-  ssa.entropyABC rho + ssa.entropyB rho ≤ ssa.entropyAB rho + ssa.entropyBC rho
-
 /-- Explicit imported-mathematics boundary for strong subadditivity. -/
 structure StrongSubadditivityTheoremData {HA HB HC : Type _}
     [QuantumStateSpace HA] [QuantumStateSpace HB] [QuantumStateSpace HC]
@@ -130,7 +121,7 @@ structure StrongSubadditivityTheoremData {HA HB HC : Type _}
     (T_A_BC : TensorProductSpace HA T_BC.carrier)
     (ssa : StrongSubadditivityData T_BC T_A_BC) where
   inequality : ∀ rho : DensityOperator T_A_BC.carrier,
-    StrongSubadditivityInequality ssa rho
+    ssa.entropyABC rho + ssa.entropyB rho ≤ ssa.entropyAB rho + ssa.entropyBC rho
 
 /-- No-cloning theorem (Wootters-Zurek 1982, Dieks 1982).
 
@@ -265,22 +256,15 @@ structure BroadcastingMap (H : Type _) [QuantumStateSpace H]
   /-- Candidate broadcasting map on density operators. -/
   map : DensityOperator H → DensityOperator T.carrier
 
-/-- No-broadcasting impossibility statement for the chosen tensor-product and
-partial-trace interfaces. -/
-def NoBroadcastingStatement
-    (T : TensorProductSpace H H)
-    (pt1 : PartialTrace1 T)
-    (pt2 : PartialTrace2 T) : Prop :=
-  ¬∃ (broadcast : BroadcastingMap H T),
-    ∀ (rho : DensityOperator H),
-      pt1.trace (broadcast.map rho) = rho ∧
-      pt2.trace (broadcast.map rho) = rho
-
 /-- Explicit imported-mathematics boundary for no-broadcasting. -/
 structure NoBroadcastingTheoremData
     (T : TensorProductSpace H H)
     (pt1 : PartialTrace1 T)
     (pt2 : PartialTrace2 T) where
-  no_broadcasting : NoBroadcastingStatement T pt1 pt2
+  no_broadcasting :
+    ¬∃ (broadcast : BroadcastingMap H T),
+      ∀ (rho : DensityOperator H),
+        pt1.trace (broadcast.map rho) = rho ∧
+        pt2.trace (broadcast.map rho) = rho
 
 end PhysicsLogic.QuantumInformation

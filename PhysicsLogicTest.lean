@@ -214,7 +214,7 @@ example : wittenContinuumLimitEntry.classification.priority =
 
 example :
     noBroadcastingEntry.classification.replacementTarget =
-      some `PhysicsLogic.QuantumInformation.NoBroadcastingStatement := by
+      some `PhysicsLogic.QuantumInformation.NoBroadcastingTheoremData := by
   native_decide
 
 example :

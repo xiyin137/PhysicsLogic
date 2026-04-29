@@ -88,15 +88,6 @@ structure LOCCTheory {H1 H2 : Type _}
     ∀ (op : LOCC) (rho : DensityOperator T.carrier),
       et.entanglementOfFormation (applyLOCC op rho) ≤ et.entanglementOfFormation rho
 
-/-- Existence statement for separable states with nonzero quantum discord.
-Werner-state and related examples should instantiate this with an explicit
-density operator, not by a global assumption discharge. -/
-def SeparableDiscordNonzero
-    (et : EntanglementTheory qubitTensorProduct)
-    (bc : BipartiteCorrelations qubitTensorProduct (cm : CorrelationMeasures QubitPair)) :
-    Prop :=
-  ∃ (rho : DensityOperator QubitPair), et.Separable rho ∧ bc.quantumDiscord rho > 0
-
 /-- Concrete witness package for a separable state with nonzero discord. -/
 structure SeparableDiscordWitness
     (et : EntanglementTheory qubitTensorProduct)
@@ -104,15 +95,6 @@ structure SeparableDiscordWitness
   rho : DensityOperator QubitPair
   separable : et.Separable rho
   discord_pos : bc.quantumDiscord rho > 0
-
-/-- A concrete witness gives the corresponding existence statement. -/
-def SeparableDiscordWitness.exists_nonzero
-    {et : EntanglementTheory qubitTensorProduct}
-    {bc : BipartiteCorrelations qubitTensorProduct (cm : CorrelationMeasures QubitPair)}
-    (w : SeparableDiscordWitness et bc) :
-    ∃ (rho : DensityOperator QubitPair),
-      et.Separable rho ∧ bc.quantumDiscord rho > 0 :=
-  ⟨w.rho, w.separable, w.discord_pos⟩
 
 -- Note: Bound entanglement does NOT exist for 2×2 systems (qubit pairs).
 -- The PPT criterion is necessary and sufficient for 2×2 and 2×3 systems

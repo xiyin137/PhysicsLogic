@@ -660,7 +660,7 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
   else if entry.id = AssumptionId.qiNoBroadcasting then
     { kind := AssumptionKind.importedMathematics
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.QuantumInformation.NoBroadcastingStatement
+      replacementTarget := some `PhysicsLogic.QuantumInformation.NoBroadcastingTheoremData
       rationale :=
         "These are mathematical theorems of quantum information theory; they may be imported temporarily but should not be classified as physics axioms." }
   else if entry.id = AssumptionId.brstExactImpliesClosed then
@@ -782,21 +782,21 @@ def assumptionRegistry : List AssumptionEntry :=
   , ⟨AssumptionId.perfectFluidEnergyConditions,
       "Historical support id: perfect-fluid WEC/NEC now has concrete Minkowski rest-frame stress-tensor contraction theorems; the fully covariant frame inequality remains explicit mathematical debt."⟩
   , ⟨AssumptionId.holevoBound,
-      "Retired support id: the Holevo identity-channel capacity bound is now an explicit HolevoBoundedIdentityChannel theorem-data boundary."⟩
+      "Retired support id: the Holevo identity-channel capacity bound is now the direct law field of HolevoBoundedIdentityChannel."⟩
   , ⟨AssumptionId.qiArakiLieb,
-      "Retired support id: Araki-Lieb is represented by ArakiLiebInequality and explicit ArakiLiebTheoremData, not by assumption discharge."⟩
+      "Retired support id: Araki-Lieb is represented by the direct inequality field of ArakiLiebTheoremData, not by assumption discharge."⟩
   , ⟨AssumptionId.qiKleinInequality,
-      "Retired support id: Klein's equality condition is represented by KleinEqualityCondition and KleinInequalityTheoremData."⟩
+      "Retired support id: Klein's equality condition is represented by the direct equality-condition field of KleinInequalityTheoremData."⟩
   , ⟨AssumptionId.qiSeparableDiscordNonzero,
       "Retired support id: separable nonzero-discord examples must provide a SeparableDiscordWitness."⟩
   , ⟨AssumptionId.qiStrongSubadditivity,
-      "Retired support id: strong subadditivity is represented by StrongSubadditivityInequality and explicit theorem-data."⟩
+      "Retired support id: strong subadditivity is represented by the direct inequality field of StrongSubadditivityTheoremData."⟩
   , ⟨AssumptionId.qiNoCloning,
       "Historical support id: the finite no-cloning obstruction is now derived from linearity and tensor-product cross terms."⟩
   , ⟨AssumptionId.qiNoDeleting,
       "Historical support id: the finite no-deleting obstruction is now derived from inner-product preservation."⟩
   , ⟨AssumptionId.qiNoBroadcasting,
-      "Retired support id: no-broadcasting is represented by NoBroadcastingStatement and NoBroadcastingTheoremData."⟩
+      "Retired support id: no-broadcasting is represented by the direct impossibility field of NoBroadcastingTheoremData."⟩
   , ⟨AssumptionId.quantumPureToDensityAxioms,
       "Historical support id for the former pure-state density operator obligation bundle; self-adjointness and positivity are now derived, and trace-one normalization is explicit trace data."⟩
   , ⟨AssumptionId.quantumExpectationReal,
