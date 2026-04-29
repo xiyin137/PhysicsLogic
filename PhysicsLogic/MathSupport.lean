@@ -1,4 +1,3 @@
-import PhysicsLogic.MathSupport.Basic
 import PhysicsLogic.MathSupport.Spectral
 import PhysicsLogic.MathSupport.Trace
 import PhysicsLogic.MathSupport.Torus

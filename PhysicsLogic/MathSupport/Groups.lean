@@ -1,4 +1,4 @@
-import PhysicsLogic.MathSupport.Basic
+import PhysicsLogic.PaperLogic
 import Mathlib.Algebra.Group.Basic
 import Mathlib.Algebra.Module.Basic
 import Mathlib.Data.Real.Basic

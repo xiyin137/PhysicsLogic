@@ -1,4 +1,4 @@
-import PhysicsLogic.MathSupport.Basic
+import PhysicsLogic.PaperLogic
 
 /-!
 # Spectral Support
