@@ -14,33 +14,30 @@
 - Works out free-boson Neumann/Dirichlet boundary states and normalizations, then free-fermion (Ising, diagonal GSO) Neumann/Dirichlet boundary states and sector content.
 
 ## Candidate Formalization Units
-- `BoundaryConformalInvariance`: stress-tensor gluing and central-charge matching.
-- `BoundaryCorrelatorKinematics`: boundary two-/three-point kinematic constraints and coefficient symmetries.
-- `BoundaryStateGluing`, `BulkBoundaryOnePointRelation`: Ishibashi/gluing and `R_{i0}=D_{ij}U_B^j` interfaces.
-- `BoundaryCylinderModularDuality`: closed/open channel cylinder duality.
-- `ChanPatonFactorization`: Chan-Paton enhancement and matrix-unit multiplication law.
-- `FreeBosonNDBoundaryConditions`, `FreeBosonBoundaryStateNormalization`: free-boson N/D boundary packages.
-- `FreeFermionNDBoundaryConditions`, `FreeFermionBoundaryStateCoefficients`, `FreeFermionBoundarySectorIdentification`: Ising free-fermion boundary packages.
+- `BoundaryConformalData`: stress-tensor gluing and central-charge matching.
+- `BoundaryCorrelatorData`: boundary two-/three-point kinematic constraints and coefficient symmetries.
+- `BoundaryStateData`: Ishibashi/gluing and `R_{i0}=D_{ij}U_B^j` interfaces.
+- `BoundaryCylinderDualityData`: closed/open channel cylinder duality.
+- `ChanPatonBoundaryData`: Chan-Paton enhancement and matrix-unit multiplication law.
+- `FreeBosonBoundaryData`: free-boson N/D boundary conditions and state normalizations.
+- `FreeFermionBoundaryData`: Ising free-fermion boundary equations, coefficients, and sector identifications.
 
 ## Retired Assumption Candidates
 - The Appendix-P `AssumptionId` entries and `*_via_assumption` pass-through
-  definitions have been removed. The Lean file now keeps typed claim predicates
-  only; future progress should add theorem statements or concrete examples
-  rather than reintroducing assumption-discharge wrappers.
+  definitions have been removed. The previous detached boundary-condition
+  predicates now live as typed fields on the corresponding law-bearing
+  structures; future progress should add theorem statements or concrete
+  examples rather than reintroducing package predicates.
 
 ## Current Formalization Mapping
 - Implemented in `PhysicsLogic/QFT/CFT/TwoDimensional/BoundaryCFT.lean`:
-  `BoundaryConformalInvariance`,
-  `BoundaryCorrelatorKinematics`,
-  `BoundaryStateGluing`,
-  `BulkBoundaryOnePointRelation`,
-  `BoundaryCylinderModularDuality`,
-  `ChanPatonFactorization`,
-  `FreeBosonNDBoundaryConditions`,
-  `FreeBosonBoundaryStateNormalization`,
-  `FreeFermionNDBoundaryConditions`,
-  `FreeFermionBoundaryStateCoefficients`,
-  `FreeFermionBoundarySectorIdentification`.
+  `BoundaryConformalData`,
+  `BoundaryCorrelatorData`,
+  `BoundaryStateData`,
+  `BoundaryCylinderDualityData`,
+  `ChanPatonBoundaryData`,
+  `FreeBosonBoundaryData`,
+  `FreeFermionBoundaryData`.
 
 ## Subsections
 - [x] P.1 Conformal boundary conditions (p.801)
