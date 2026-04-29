@@ -40,22 +40,6 @@ structure PositiveEnergyPairingData (space : Z2GradedStateSpace.{u}) where
   caveats : List String := []
   notes : String := ""
 
-def PositiveEnergyPairingData.CancelsInGradedTrace
-    {space : Z2GradedStateSpace.{u}}
-    (pairing : PositiveEnergyPairingData space) : Prop :=
-  (∀ state, pairing.positiveEnergy state ->
-    pairing.positiveEnergy (pairing.pairedState state)) ∧
-  (∀ state, pairing.positiveEnergy state ->
-    pairing.pairedState (pairing.pairedState state) = state) ∧
-  (∀ state,
-    pairing.positiveEnergy state ->
-    space.bosonicSector state ->
-      space.fermionicSector (pairing.pairedState state)) ∧
-  (∀ state,
-    pairing.positiveEnergy state ->
-    space.fermionicSector state ->
-      space.bosonicSector (pairing.pairedState state))
-
 structure WittenIndexPairingSupport
     (index : WittenIndexData.{u, v, w, x}) where
   pairingSupport : SupportId
