@@ -303,8 +303,9 @@ the CFT/RG follow-up:
 - `QFT.KontsevichSegal` now has lower-dimensional incoming/outgoing boundary
   data, certified gluing, state-level tensor vectors, and functorial laws tied
   to the assigned field-theory map.
-- `StringTheory.SingularityCFTBridge` no longer uses `...InputUsed : Prop`
-  bridge flags. It bridges actual string and QFT package data.
+- The former `StringTheory.SingularityCFTBridge` wrapper path was later deleted;
+  singularity/CFT links now belong in the string and shared 2D-CFT substrate
+  modules as formulas, typed dictionaries, or theorem-bearing structures.
 - `QFT.Supersymmetry.WittenIndex` removed the explicit 14-universe wrapper and
   added equality laws tying the framework theory, compactified regulator,
   effective quantum mechanics, and support index together.
@@ -547,16 +548,15 @@ agent report and the repo-wide placeholder scans:
   `QFT/CFT/TwoDimensional/CurrentAlgebras.lean` migrated assumption/source
   pass-through exports to `def *_via_assumption`.  Derived results in those
   files remain theorem-shaped.
-- `StringTheory/AdS3CFTBridge.lean` was updated to consume the QFT-side
-  `*_via_assumption` definitions, preserving the bridge while making the
-  assumed inputs explicit.
+- The former `StringTheory/AdS3CFTBridge.lean` wrapper path was later deleted;
+  AdS3/CFT2 links now belong in the string and shared 2D-CFT substrate modules
+  as formulas, typed dictionaries, or theorem-bearing structures.
 
 Representative local validation:
 
 ```text
 lake build PhysicsLogic.StringTheory.HeteroticStringTheory \
-  PhysicsLogic.QFT.CFT.TwoDimensional.CurrentAlgebras \
-  PhysicsLogic.StringTheory.AdS3CFTBridge
+  PhysicsLogic.QFT.CFT.TwoDimensional.CurrentAlgebras
 lake build PhysicsLogicTest
 ```
 

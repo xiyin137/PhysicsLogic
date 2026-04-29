@@ -4,7 +4,7 @@
 - Source page start: 409
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
 - Draft Lean target: `PhysicsLogic/StringTheory/GeometricSingularities.lean`
-- Retired import boundary: `PhysicsLogic/StringTheory/SingularityCFTBridge.lean`
+- Deleted wrapper module: `PhysicsLogic/StringTheory/SingularityCFTBridge.lean`
 - QFT target: `PhysicsLogic/QFT/CFT/TwoDimensional/ConformalManifolds.lean`
 
 ## Reading Summary
@@ -69,10 +69,10 @@
 ## Formalization Progress
 - Implemented in `PhysicsLogic/StringTheory/GeometricSingularities.lean`:
   all listed Section-19 string units are present and assumption-wired.
-- Retired from `PhysicsLogic/StringTheory/SingularityCFTBridge.lean`:
-  orbifold/DSLST/mirror/conifold cross-lane bridge packages.  Future
-  singularity/CFT work should strengthen the Section-19 string substrate or the
-  shared 2D-CFT modules directly.
+- Deleted the empty `PhysicsLogic/StringTheory/SingularityCFTBridge.lean`
+  compatibility boundary after its orbifold/DSLST/mirror/conifold bridge
+  packages were retired. Future singularity/CFT work should strengthen the
+  Section-19 string substrate or the shared 2D-CFT modules directly.
 - Physics-interface hardening pass:
   replaced boolean checklist fields in Section-19 string and bridge data
   structures with claim-typed fields

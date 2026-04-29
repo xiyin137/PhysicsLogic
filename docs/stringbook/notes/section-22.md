@@ -6,7 +6,7 @@
 - Draft Lean target: `PhysicsLogic/StringTheory/AdS3CFT2.lean`
 - QFT target: `PhysicsLogic/QFT/CFT/TwoDimensional/ConformalManifolds.lean`
 - QFT target: `PhysicsLogic/QFT/CFT/TwoDimensional/CurrentAlgebras.lean`
-- Retired import boundary: `PhysicsLogic/StringTheory/AdS3CFTBridge.lean`
+- Deleted wrapper module: `PhysicsLogic/StringTheory/AdS3CFTBridge.lean`
 
 ## Reading Summary
 - Derives the low-energy D1-D5 gauge-theory description, emphasizing Coulomb vs
@@ -39,7 +39,8 @@
   `PhysicsLogic/StringTheory/AdS3CFT2.lean` (branch structure, near-horizon
   geometry/flux labels, conformal-manifold/orbifold labels, bosonic spectrum
   labels, NSNS worldsheet labels) with claim-typed physics predicates.
-- Retired the old `PhysicsLogic/StringTheory/AdS3CFTBridge.lean` wrapper layer.
+- Deleted the empty `PhysicsLogic/StringTheory/AdS3CFTBridge.lean`
+  compatibility boundary after its cross-lane bridge wrappers were retired.
   Section-22 cross-lane work now has to happen in the string substrate or the
   shared 2D-CFT substrate, not in paper-flavored package restatements.
 - Retired the string-lane detached Section-22 package predicates. D1-D5,

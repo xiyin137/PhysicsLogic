@@ -21,14 +21,12 @@ import PhysicsLogic.StringTheory.DInstantons
 import PhysicsLogic.StringTheory.TypeIOrientifolds
 import PhysicsLogic.StringTheory.Dualities
 import PhysicsLogic.StringTheory.GeometricSingularities
-import PhysicsLogic.StringTheory.SingularityCFTBridge
 import PhysicsLogic.StringTheory.Conventions
 import PhysicsLogic.StringTheory.Anomalies
 import PhysicsLogic.StringTheory.Holography
 import PhysicsLogic.StringTheory.AdSCFT
 import PhysicsLogic.StringTheory.MTheoryHolography
 import PhysicsLogic.StringTheory.AdS3CFT2
-import PhysicsLogic.StringTheory.AdS3CFTBridge
 import PhysicsLogic.StringTheory.AdS5Integrability
 import PhysicsLogic.StringTheory.AdS5MirrorTBAQSC
 import PhysicsLogic.StringTheory.WilsonLinesConfinement

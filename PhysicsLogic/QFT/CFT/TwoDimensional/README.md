@@ -1,7 +1,8 @@
 # 2D CFT Lane (`PhysicsLogic/QFT/CFT/TwoDimensional`)
 
 This folder contains physics-first interface modules for two-dimensional CFT.
-Declarations encode reusable structural packages via `PhysicsAssumption` labels.
+Declarations encode reusable law-bearing CFT structures, formula substrate, and
+theorem targets; source/provenance data remains subordinate to those interfaces.
 
 ## Modules
 - `Virasoro.lean`: Virasoro algebra interfaces and basic highest-weight data.
@@ -18,9 +19,9 @@ Declarations encode reusable structural packages via `PhysicsAssumption` labels.
 
 ## Notes
 - Section-19 orbifold-conformal-manifold content is shared with
-  `PhysicsLogic/StringTheory/GeometricSingularities.lean`.  The old
-  `PhysicsLogic/StringTheory/SingularityCFTBridge.lean` wrapper layer is now
-  only an import boundary, so new cross-lane content should land as formulas or
-  theorems in the underlying string/CFT modules.
+  `PhysicsLogic/StringTheory/GeometricSingularities.lean`. The old
+  `PhysicsLogic/StringTheory/SingularityCFTBridge.lean` wrapper module has been
+  deleted, so new cross-lane content should land as formulas, typed
+  dictionaries, or theorems in the underlying string/CFT modules.
 - This lane avoids chapter-order mirroring; modules are grouped by reusable CFT
   physics structures.

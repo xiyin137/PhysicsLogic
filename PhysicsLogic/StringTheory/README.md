@@ -101,10 +101,9 @@ architectural clarity, not full mathematical rigor.
   coset/Liouville structures, conifold transitions and worldsheet instantons,
   and M-theory orbifold/`G_2` singularity moduli data. The old package
   predicate layer is retired.
-- `SingularityCFTBridge.lean`: retired Section-19 cross-lane wrapper layer.
-  The module remains as an import boundary for geometric-singularity and shared
-  2D-CFT substrates, but exports no bridge structures, package propositions, or
-  theorem-shaped delegations.
+- Section-19 singularity/CFT bridge wrappers were deleted. Cross-lane work now
+  belongs in `GeometricSingularities.lean` or the shared 2D-CFT substrates as
+  formulas, typed dictionaries, or theorem-bearing structures.
 - `Conventions.lean`: theorem-bearing Appendix-A convention formulas for string/gravity couplings, D-brane tensions, genus coupling shifts, and the M2/M5 tension dictionary.
 - `Anomalies.lean`: theorem-bearing Appendix-O anomaly substrate: type-IIB 12-form coefficient cancellation, type-I/heterotic dimension-496 factorization, and the Green-Schwarz counter-variation formula.
 - `Holography.lean`: Appendix-R holographic-correlator formula substrate for
@@ -115,10 +114,9 @@ architectural clarity, not full mathematical rigor.
 - `AdSCFT.lean`: Section-20 AdS/CFT law structures for D3 decoupling limits, the parameter map, Coulomb branch, operator/state map, spectra, giant gravitons, and thermodynamics. The old package predicate/source-assumption layer is retired.
 - `MTheoryHolography.lean`: Section-21 law structures for M2/M5 near-horizon duals, 3D `N=8` SYM/ABJM structure, and 6D `(0,2)` SCFT compactification. The old package predicate and source-assumption layer is retired.
 - `AdS3CFT2.lean`: Section-22 law structures for D1-D5/AdS3-CFT2 moduli and decoupling, AdS3 WZW/spectral-flow spectra, and mixed `(NS,NS)`/`(R,R)` flux deformation data including explicit `mu`/`k` definition (`mu=g_B Q5/K5`, `k=K5`), long-string threshold/discretization transition, pulsating turning-point relation (`r0` maximal, `dot r=0`, `Delta(r0)`), pulsating integral quantization, compositional Bohr-Sommerfeld data, small-`mu` pulsating spectrum reconstruction from `mu`/`k` + Bohr-Sommerfeld units, pulsating-threshold pole relation (`n=k/4`, `Delta=k/2` in NSNS), RR-deformation SFT recursion, explicit `W^(1)⊗W^(1)` two-string-bracket structure, second-order RR-SFT data tied to finite-`k` bracket vanishing, four-point mass-shift extraction, RR-spectrum-from-second-order data, pulsating/mass-shift consistency data, finite-`k` WZW reduction constraints, finite-`k` WZW OPE-constant normalization data, compositional RR-spectrum correction data assembling SFT/bracket/reduction/OPE units into the mass-shift law, and end-to-end semiclassical/quantum match data via both general RR-compositional and second-order-RR-SFT-derived routes. The induced RR mass-shift relation remains theorem-level Lean content.
-- `AdS3CFTBridge.lean`: retired Section-22 cross-lane wrapper layer. The module
-  remains as an import boundary for the string and shared 2D-CFT Section-22
-  substrates, but it no longer exports bridge structures, package propositions,
-  or theorem-shaped delegations.
+- Section-22 AdS3/CFT2 bridge wrappers were deleted. Cross-lane work now
+  belongs in `AdS3CFT2.lean` or the shared 2D-CFT substrates as formulas,
+  typed dictionaries, or theorem-bearing structures.
 - `AdS5Integrability.lean`: Section-23 interfaces for planar `N=4` spin-chain integrability, BMN/pp-wave mapping, centrally extended magnon kinematics, S-matrix crossing/dressing constraints, BES cusp relations, and Bethe-Yang/bound-state packages.
 - `AdS5MirrorTBAQSC.lean`: Section-24 interfaces for mirror double-Wick kinematics, finite-volume mirror TBA/Y-system, wrapping corrections (including Konishi), and the `Pmu` quantum spectral curve with weak-coupling and small-spin limits.
 - `WilsonLinesConfinement.lean`: Section-25 law structures for Maldacena-Wilson lines, cusp/bremsstrahlung observables, Witten and Sakai-Sugimoto holographic QCD, and Klebanov-Witten/Tseytlin/Strassler conifold-cascade confinement data. The old package predicate layer is retired.
@@ -146,14 +144,12 @@ Source modules currently backing those lanes:
 - `TypeIOrientifolds.lean`
 - `Dualities.lean`
 - `GeometricSingularities.lean`
-- `SingularityCFTBridge.lean`
 - `Conventions.lean`
 - `Anomalies.lean`
 - `Holography.lean`
 - `AdSCFT.lean`
 - `MTheoryHolography.lean`
 - `AdS3CFT2.lean`
-- `AdS3CFTBridge.lean`
 - `AdS5Integrability.lean`
 - `AdS5MirrorTBAQSC.lean`
 - `WilsonLinesConfinement.lean`
