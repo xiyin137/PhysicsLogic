@@ -22,20 +22,16 @@ structure MaldacenaWilsonLoopSaddleData where
   worldsheetActionFunctional :
     QFT.PathIntegral.ComplexActionFunctional WorldsheetConfiguration
   expectationValue : ComplexAmplitude
-
-/-- Regulated holographic Wilson-loop saddle package:
-`W(C) ~ exp(-(S - (R/(2π α' ε))|C|))`. -/
-def MaldacenaWilsonLoopSaddlePackage
-    (data : MaldacenaWilsonLoopSaddleData) : Prop :=
-  data.adsRadius > 0 ∧
-  data.alphaPrime > 0 ∧
-  data.cutoff > 0 ∧
-  data.contourLength ≥ 0 ∧
-  data.expectationValue =
-    Complex.exp
-      (-(data.worldsheetActionFunctional.eval data.saddleConfiguration -
-        (((data.adsRadius / (2 * Real.pi * data.alphaPrime * data.cutoff)) *
-            data.contourLength : LengthScale) : ℂ)))
+  ads_radius_pos : adsRadius > 0
+  alpha_prime_pos : alphaPrime > 0
+  cutoff_pos : cutoff > 0
+  contour_length_nonneg : contourLength ≥ 0
+  regulated_saddle_expectation :
+    expectationValue =
+      Complex.exp
+        (-(worldsheetActionFunctional.eval saddleConfiguration -
+          (((adsRadius / (2 * Real.pi * alphaPrime * cutoff)) *
+              contourLength : LengthScale) : ℂ)))
 
 /-- Rectangular-loop quark-antiquark potential data in AdS5/CFT4. -/
 structure RectangularWilsonPotentialData where
@@ -43,17 +39,13 @@ structure RectangularWilsonPotentialData where
   separation : LengthScale
   gammaQuarter : Dimless
   potential : Energy
-
-/-- Strong-coupling rectangular-loop potential package:
-`V(L) = -(4π sqrt(λ))/((Gamma(1/4))^4 L)` represented via `gammaQuarter`. -/
-def RectangularWilsonPotentialPackage
-    (data : RectangularWilsonPotentialData) : Prop :=
-  data.tHooftCoupling > 0 ∧
-  data.separation > 0 ∧
-  data.gammaQuarter > 0 ∧
-  data.potential =
-    -(4 * Real.pi * Real.sqrt data.tHooftCoupling) /
-      (data.gammaQuarter ^ (4 : ℕ) * data.separation)
+  t_hooft_coupling_pos : tHooftCoupling > 0
+  separation_pos : separation > 0
+  gamma_quarter_pos : gammaQuarter > 0
+  strong_coupling_potential :
+    potential =
+      -(4 * Real.pi * Real.sqrt tHooftCoupling) /
+        (gammaQuarter ^ (4 : ℕ) * separation)
 
 /-- Cuspy Wilson-line data in the large Lorentzian-angle regime. -/
 structure CuspLargeAngleData where
@@ -61,17 +53,12 @@ structure CuspLargeAngleData where
   lorentzianAngle : Angle
   cuspAnomalousDimension : ScalingDimension
   cuspyLineDimension : ScalingDimension
-
-/-- Large-angle cusp package:
-`Gamma_cusp = sqrt(λ)/(2π)` and
-`Delta_cusp(π-iC) = (1/2) Gamma_cusp C`. -/
-def CuspLargeAnglePackage (data : CuspLargeAngleData) : Prop :=
-  data.tHooftCoupling > 0 ∧
-  data.lorentzianAngle > 0 ∧
-  data.cuspAnomalousDimension =
-    Real.sqrt data.tHooftCoupling / (2 * Real.pi) ∧
-  data.cuspyLineDimension =
-    (1 / 2 : ℝ) * data.cuspAnomalousDimension * data.lorentzianAngle
+  t_hooft_coupling_pos : tHooftCoupling > 0
+  lorentzian_angle_pos : lorentzianAngle > 0
+  cusp_anomalous_dimension_eq :
+    cuspAnomalousDimension = Real.sqrt tHooftCoupling / (2 * Real.pi)
+  cuspy_line_dimension_large_angle :
+    cuspyLineDimension = (1 / 2 : ℝ) * cuspAnomalousDimension * lorentzianAngle
 
 /-- Bremsstrahlung-function data for small-angle cusps and radiation. -/
 structure BremsstrahlungFunctionData where
@@ -82,22 +69,20 @@ structure BremsstrahlungFunctionData where
   cuspAnomalousDimension : ScalingDimension
   radiationCoefficient : ScalingDimension
   modifiedBesselI : ℕ → ℝ → ℝ
-
-/-- Bremsstrahlung package:
-small-angle cusp law, `A = 2π B`, and planar localization formula for `B(λ,N)`. -/
-def BremsstrahlungFunctionPackage
-    (data : BremsstrahlungFunctionData) : Prop :=
-  data.tHooftCoupling > 0 ∧
-  data.rankN > 0 ∧
-  data.smallDeflectionAngle ≥ 0 ∧
-  data.modifiedBesselI 1 (Real.sqrt data.tHooftCoupling) ≠ 0 ∧
-  data.bremsstrahlungFunction =
-    (Real.sqrt data.tHooftCoupling / (4 * Real.pi ^ (2 : ℕ))) *
-      (data.modifiedBesselI 2 (Real.sqrt data.tHooftCoupling) /
-        data.modifiedBesselI 1 (Real.sqrt data.tHooftCoupling)) ∧
-  data.cuspAnomalousDimension =
-    -data.bremsstrahlungFunction * data.smallDeflectionAngle ^ (2 : ℕ) ∧
-  data.radiationCoefficient = 2 * Real.pi * data.bremsstrahlungFunction
+  t_hooft_coupling_pos : tHooftCoupling > 0
+  rank_pos : rankN > 0
+  small_deflection_angle_nonneg : smallDeflectionAngle ≥ 0
+  bessel_i_one_nonzero : modifiedBesselI 1 (Real.sqrt tHooftCoupling) ≠ 0
+  planar_localization_bremsstrahlung :
+    bremsstrahlungFunction =
+      (Real.sqrt tHooftCoupling / (4 * Real.pi ^ (2 : ℕ))) *
+        (modifiedBesselI 2 (Real.sqrt tHooftCoupling) /
+          modifiedBesselI 1 (Real.sqrt tHooftCoupling))
+  small_angle_cusp_law :
+    cuspAnomalousDimension =
+      -bremsstrahlungFunction * smallDeflectionAngle ^ (2 : ℕ)
+  radiation_coefficient_law :
+    radiationCoefficient = 2 * Real.pi * bremsstrahlungFunction
 
 /-- Witten D4-circle compactification data for holographic confinement. -/
 structure WittenCompactificationData where
@@ -108,19 +93,15 @@ structure WittenCompactificationData where
   gaugeCoupling4d : DimensionlessCoupling
   kkMass : InvariantMass
   fermionsAreAntiperiodicOnCircle : SourceClaim
-/-- Witten compactification package:
-`L=(4π/3) R^(3/2) r0^(-1/2)`, `g4=g5/sqrt(L)`, `M_KK=2π/L`,
-and anti-periodic fermions on the `y`-circle. -/
-def WittenCompactificationPackage
-    (data : WittenCompactificationData) : Prop :=
-  data.adsScale > 0 ∧
-  data.capRadius > 0 ∧
-  data.circleLength > 0 ∧
-  data.circleLength =
-    (4 * Real.pi / 3) * data.adsScale * Real.sqrt data.adsScale / Real.sqrt data.capRadius ∧
-  data.gaugeCoupling4d = data.gaugeCoupling5d / Real.sqrt data.circleLength ∧
-  data.kkMass = 2 * Real.pi / data.circleLength ∧
-  data.fermionsAreAntiperiodicOnCircle
+  ads_scale_pos : adsScale > 0
+  cap_radius_pos : capRadius > 0
+  circle_length_pos : circleLength > 0
+  circle_length_eq :
+    circleLength =
+      (4 * Real.pi / 3) * adsScale * Real.sqrt adsScale / Real.sqrt capRadius
+  four_dimensional_coupling_eq : gaugeCoupling4d = gaugeCoupling5d / Real.sqrt circleLength
+  kk_mass_eq : kkMass = 2 * Real.pi / circleLength
+  fermions_antiperiodic_on_circle : fermionsAreAntiperiodicOnCircle
 
 /-- Confining-string data in Witten's holographic model. -/
 structure WittenConfiningStringData where
@@ -133,38 +114,31 @@ structure WittenConfiningStringData where
   gaugeCoupling4d : DimensionlessCoupling
   rankN : ℕ
   kkMass : InvariantMass
-
-/-- Witten-model confining-string package:
-linear potential `V(l)=T l` and the tension relations from the background data. -/
-def WittenConfiningStringPackage
-    (data : WittenConfiningStringData) : Prop :=
-  data.alphaPrime > 0 ∧
-  data.capRadius > 0 ∧
-  data.adsScale > 0 ∧
-  data.separation ≥ 0 ∧
-  data.stringTension =
-    (1 / (2 * Real.pi * data.alphaPrime)) *
-      (data.capRadius / data.adsScale) *
-      Real.sqrt (data.capRadius / data.adsScale) ∧
-  data.quarkPotential = data.stringTension * data.separation ∧
-  data.stringTension =
-    (2 * data.gaugeCoupling4d ^ (2 : ℕ) * (data.rankN : ℝ) / (27 * Real.pi)) *
-      data.kkMass ^ (2 : ℕ)
+  alpha_prime_pos : alphaPrime > 0
+  cap_radius_pos : capRadius > 0
+  ads_scale_pos : adsScale > 0
+  separation_nonneg : separation ≥ 0
+  string_tension_from_background :
+    stringTension =
+      (1 / (2 * Real.pi * alphaPrime)) *
+        (capRadius / adsScale) *
+        Real.sqrt (capRadius / adsScale)
+  linear_quark_potential : quarkPotential = stringTension * separation
+  string_tension_from_gauge_data :
+    stringTension =
+      (2 * gaugeCoupling4d ^ (2 : ℕ) * (rankN : ℝ) / (27 * Real.pi)) *
+        kkMass ^ (2 : ℕ)
 
 /-- D8-holonomy data encoding chiral flavor action in Sakai-Sugimoto. -/
-structure D8HolonomyChiralData (G : Type*) where
+structure D8HolonomyChiralData (G : Type*) [Group G] where
   holonomy : G
   leftBoundaryElement : G
   rightBoundaryElement : G
   transformedHolonomy : G
   hasDiagonalUNfUnbrokenSubgroup : SourceClaim
-/-- Sakai-Sugimoto chiral package:
-`U -> g_+ U g_-^{-1}` and diagonal `U(N_f)` unbroken subgroup tag. -/
-def D8HolonomyChiralPackage {G : Type*} [Group G]
-    (data : D8HolonomyChiralData G) : Prop :=
-  data.transformedHolonomy =
-    data.leftBoundaryElement * data.holonomy * data.rightBoundaryElement⁻¹ ∧
-  data.hasDiagonalUNfUnbrokenSubgroup
+  chiral_holonomy_transformation :
+    transformedHolonomy = leftBoundaryElement * holonomy * rightBoundaryElement⁻¹
+  diagonal_unbroken_flavor_subgroup : hasDiagonalUNfUnbrokenSubgroup
 
 /-- Pion/Skyrme effective-action coefficient data in Sakai-Sugimoto. -/
 structure SakaiSugimotoPionActionData where
@@ -176,19 +150,15 @@ structure SakaiSugimotoPionActionData where
   skyrmeB : Dimless
   pionDecayConstant : InvariantMass
   kineticCoefficient : MassSquaredScale
-
-/-- Sakai-Sugimoto pion-action package:
-`A = 9 r0/(4π)`, `B = c_B R^3` with model-dependent positive `c_B`,
-and `kineticCoeff = (1/4) f_pi^2 = prefactor * A`. -/
-def SakaiSugimotoPionActionPackage
-    (data : SakaiSugimotoPionActionData) : Prop :=
-  data.capRadius > 0 ∧
-  data.adsScale > 0 ∧
-  data.skyrmeBCoefficient > 0 ∧
-  data.skyrmeA.value = 9 * data.capRadius.value / (4 * Real.pi) ∧
-  data.skyrmeB.value = data.skyrmeBCoefficient.value * data.adsScale.value ^ (3 : ℕ) ∧
-  data.kineticCoefficient.value = data.effectivePrefactor.value * data.skyrmeA.value ∧
-  data.kineticCoefficient = (1 / 4 : ℝ) * data.pionDecayConstant ^ (2 : ℕ)
+  cap_radius_pos : capRadius > 0
+  ads_scale_pos : adsScale > 0
+  skyrme_b_coefficient_pos : skyrmeBCoefficient > 0
+  skyrme_a_eq : skyrmeA.value = 9 * capRadius.value / (4 * Real.pi)
+  skyrme_b_eq : skyrmeB.value = skyrmeBCoefficient.value * adsScale.value ^ (3 : ℕ)
+  kinetic_coefficient_from_effective_prefactor :
+    kineticCoefficient.value = effectivePrefactor.value * skyrmeA.value
+  pion_decay_constant_relation :
+    kineticCoefficient = (1 / 4 : ℝ) * pionDecayConstant ^ (2 : ℕ)
 
 /-- Eta-prime mass data in Sakai-Sugimoto holographic QCD. -/
 structure SakaiSugimotoEtaPrimeMassData where
@@ -197,19 +167,15 @@ structure SakaiSugimotoEtaPrimeMassData where
   flavorCount : ℕ
   kkMass : InvariantMass
   etaPrimeMassSq : MassSquaredScale
-
-/-- Sakai-Sugimoto eta-prime package:
-`m_eta'^2 = (lambda(M_KK)^2/(216 π^2)) (N_f/N) M_KK^2`. -/
-def SakaiSugimotoEtaPrimeMassPackage
-    (data : SakaiSugimotoEtaPrimeMassData) : Prop :=
-  data.tHooftAtMkk > 0 ∧
-  data.rankN > 0 ∧
-  data.flavorCount > 0 ∧
-  data.kkMass > 0 ∧
-  data.etaPrimeMassSq =
-    (data.tHooftAtMkk ^ (2 : ℕ) / (216 * Real.pi ^ (2 : ℕ))) *
-      ((data.flavorCount : ℝ) / (data.rankN : ℝ)) *
-      data.kkMass ^ (2 : ℕ)
+  t_hooft_at_mkk_pos : tHooftAtMkk > 0
+  rank_pos : rankN > 0
+  flavor_count_pos : flavorCount > 0
+  kk_mass_pos : kkMass > 0
+  eta_prime_mass_sq_eq :
+    etaPrimeMassSq =
+      (tHooftAtMkk ^ (2 : ℕ) / (216 * Real.pi ^ (2 : ℕ))) *
+        ((flavorCount : ℝ) / (rankN : ℝ)) *
+        kkMass ^ (2 : ℕ)
 
 /-- Low-lying scalar/vector meson data from D8 fluctuation spectra. -/
 structure SakaiSugimotoMesonSpectrumData where
@@ -222,20 +188,15 @@ structure SakaiSugimotoMesonSpectrumData where
   scalarMass2 : InvariantMass
   vectorMass1 : InvariantMass
   vectorMass2 : InvariantMass
-
-/-- Sakai-Sugimoto meson-spectrum package:
-masses are tied to `M_KK` by dimensionless ratio inputs. -/
-def SakaiSugimotoMesonSpectrumPackage
-    (data : SakaiSugimotoMesonSpectrumData) : Prop :=
-  data.kkMass > 0 ∧
-  data.scalarMass1Ratio > 0 ∧
-  data.scalarMass2Ratio > 0 ∧
-  data.vectorMass1Ratio > 0 ∧
-  data.vectorMass2Ratio > 0 ∧
-  data.scalarMass1.value = data.scalarMass1Ratio.value * data.kkMass.value ∧
-  data.scalarMass2.value = data.scalarMass2Ratio.value * data.kkMass.value ∧
-  data.vectorMass1.value = data.vectorMass1Ratio.value * data.kkMass.value ∧
-  data.vectorMass2.value = data.vectorMass2Ratio.value * data.kkMass.value
+  kk_mass_pos : kkMass > 0
+  scalar_mass_1_ratio_pos : scalarMass1Ratio > 0
+  scalar_mass_2_ratio_pos : scalarMass2Ratio > 0
+  vector_mass_1_ratio_pos : vectorMass1Ratio > 0
+  vector_mass_2_ratio_pos : vectorMass2Ratio > 0
+  scalar_mass_1_eq : scalarMass1.value = scalarMass1Ratio.value * kkMass.value
+  scalar_mass_2_eq : scalarMass2.value = scalarMass2Ratio.value * kkMass.value
+  vector_mass_1_eq : vectorMass1.value = vectorMass1Ratio.value * kkMass.value
+  vector_mass_2_eq : vectorMass2.value = vectorMass2Ratio.value * kkMass.value
 
 /-- Klebanov-Witten SCFT fixed-point data on the conifold branch. -/
 structure KlebanovWittenConifoldData where
@@ -244,15 +205,11 @@ structure KlebanovWittenConifoldData where
   superpotentialRCharge : ScalingDimension
   superpotentialScalingDimension : ScalingDimension
   liesOnKlebanovWittenExactlyMarginalFamily : SourceClaim
-/-- Klebanov-Witten fixed-point package:
-`gamma_AB = -1/2`, quartic chiral operator dimension `3`, and exact marginality. -/
-def KlebanovWittenConifoldPackage
-    (data : KlebanovWittenConifoldData) : Prop :=
-  data.anomalousDimensionAB = -(1 / 2 : ℝ) ∧
-  data.operatorScalingDimension = 3 ∧
-  data.superpotentialRCharge = 2 ∧
-  data.superpotentialScalingDimension = 3 ∧
-  data.liesOnKlebanovWittenExactlyMarginalFamily
+  anomalous_dimension_ab_eq : anomalousDimensionAB = -(1 / 2 : ℝ)
+  operator_scaling_dimension_eq : operatorScalingDimension = 3
+  superpotential_r_charge_eq : superpotentialRCharge = 2
+  superpotential_scaling_dimension_eq : superpotentialScalingDimension = 3
+  exactly_marginal_family : liesOnKlebanovWittenExactlyMarginalFamily
 
 /-- AdS5 x T^{1,1} dual-geometry data for Klebanov-Witten theory. -/
 structure KlebanovWittenAdSDualData where
@@ -261,19 +218,14 @@ structure KlebanovWittenAdSDualData where
   rankN : ℕ
   alphaPrime : StringSlope
   adsRadius : LengthScale
-
-/-- Klebanov-Witten AdS dual package:
-`vol(T11)=16π^3/27` and
-`R^4 = 4π g_s N α'^2 π^3/vol(T11)`. -/
-def KlebanovWittenAdSDualPackage
-    (data : KlebanovWittenAdSDualData) : Prop :=
-  data.volumeT11.value = (16 / 27 : ℝ) * Real.pi ^ (3 : ℕ) ∧
-  data.stringCoupling > 0 ∧
-  data.alphaPrime > 0 ∧
-  data.adsRadius ^ (4 : ℕ) =
-    4 * Real.pi * data.stringCoupling * (data.rankN : ℝ) *
-      data.alphaPrime ^ (2 : ℕ) *
-      (Real.pi ^ (3 : ℕ) / data.volumeT11.value)
+  volume_t11_eq : volumeT11.value = (16 / 27 : ℝ) * Real.pi ^ (3 : ℕ)
+  string_coupling_pos : stringCoupling > 0
+  alpha_prime_pos : alphaPrime > 0
+  ads_radius_eq :
+    adsRadius ^ (4 : ℕ) =
+      4 * Real.pi * stringCoupling * (rankN : ℝ) *
+        alphaPrime ^ (2 : ℕ) *
+        (Real.pi ^ (3 : ℕ) / volumeT11.value)
 
 /-- Klebanov-Tseytlin logarithmic effective-rank running data. -/
 structure KlebanovTseytlinRunningData where
@@ -283,17 +235,13 @@ structure KlebanovTseytlinRunningData where
   radialScale : LengthScale
   referenceScale : LengthScale
   effectiveRank : ScalingDimension
-
-/-- KT running package:
-`N_eff = N + (3/(2π)) g_s M^2 log(r/r0)`. -/
-def KlebanovTseytlinRunningPackage
-    (data : KlebanovTseytlinRunningData) : Prop :=
-  data.referenceScale > 0 ∧
-  data.radialScale > 0 ∧
-  data.effectiveRank =
-    (data.rankN : ℝ) +
-      (3 / (2 * Real.pi)) * data.stringCoupling * data.fluxM ^ (2 : ℕ) *
-        Real.log (data.radialScale / data.referenceScale)
+  reference_scale_pos : referenceScale > 0
+  radial_scale_pos : radialScale > 0
+  effective_rank_running :
+    effectiveRank =
+      (rankN : ℝ) +
+        (3 / (2 * Real.pi)) * stringCoupling * fluxM ^ (2 : ℕ) *
+          Real.log (radialScale / referenceScale)
 
 /-- One cascade step of Seiberg-dual rank flow in conifold gauge theories. -/
 structure CascadeSeibergDualStepData where
@@ -302,15 +250,11 @@ structure CascadeSeibergDualStepData where
   rankShift : ℕ
   uvTheoryHasRankPairNplusMAndN : SourceClaim
   irTheoryHasRankPairNAndNminusM : SourceClaim
-/-- Cascade-step package:
-rank map `(N+M,N) -> (N,N-M)` with `N>M`, encoded at label/rank level. -/
-def CascadeSeibergDualStepPackage
-    (data : CascadeSeibergDualStepData) : Prop :=
-  data.rankShift > 0 ∧
-  data.initialSmallRank > data.rankShift ∧
-  data.initialLargeRank = data.initialSmallRank + data.rankShift ∧
-  data.uvTheoryHasRankPairNplusMAndN ∧
-  data.irTheoryHasRankPairNAndNminusM
+  rank_shift_pos : rankShift > 0
+  initial_small_rank_exceeds_shift : initialSmallRank > rankShift
+  initial_large_rank_eq : initialLargeRank = initialSmallRank + rankShift
+  uv_rank_pair : uvTheoryHasRankPairNplusMAndN
+  ir_rank_pair : irTheoryHasRankPairNAndNminusM
 
 /-- Warped-deformed-conifold confinement-scale data. -/
 structure KlebanovStrasslerConfinementData where
@@ -323,26 +267,23 @@ structure KlebanovStrasslerConfinementData where
   stringCoupling : DimensionlessCoupling
   fluxM : FluxQuantum
   kkMassToTensionFactor : Dimless
-
-/-- KS confinement package:
-`T = (1/(2π α')) H(0)^(-1/2)`,
-`M_KK = H(0)^(-1/4) R0^{-1}`,
-and the proportionality `M_KK^2 = c * T` with quoted coefficient `c`. -/
-def KlebanovStrasslerConfinementPackage
-    (data : KlebanovStrasslerConfinementData) : Prop :=
-  data.warpFactorAtTip > 0 ∧
-  data.alphaPrime > 0 ∧
-  data.tipRadius > 0 ∧
-  data.a0 > 0 ∧
-  data.stringCoupling > 0 ∧
-  data.fluxM > 0 ∧
-  data.tension =
-    (1 / (2 * Real.pi * data.alphaPrime)) * (1 / Real.sqrt data.warpFactorAtTip.value) ∧
-  data.kkMass =
-    (1 / Real.sqrt (Real.sqrt data.warpFactorAtTip.value)) / data.tipRadius ∧
-  data.kkMassToTensionFactor =
-    (Real.exp (Real.log 6 / 3) * Real.pi) /
-      (Real.sqrt data.a0.value * data.stringCoupling * data.fluxM) ∧
-  data.kkMass ^ (2 : ℕ) = data.kkMassToTensionFactor * data.tension
+  warp_factor_at_tip_pos : warpFactorAtTip > 0
+  alpha_prime_pos : alphaPrime > 0
+  tip_radius_pos : tipRadius > 0
+  a0_pos : a0 > 0
+  string_coupling_pos : stringCoupling > 0
+  flux_m_pos : fluxM > 0
+  tension_eq :
+    tension =
+      (1 / (2 * Real.pi * alphaPrime)) * (1 / Real.sqrt warpFactorAtTip.value)
+  kk_mass_eq :
+    kkMass =
+      (1 / Real.sqrt (Real.sqrt warpFactorAtTip.value)) / tipRadius
+  kk_mass_to_tension_factor_eq :
+    kkMassToTensionFactor =
+      (Real.exp (Real.log 6 / 3) * Real.pi) /
+        (Real.sqrt a0.value * stringCoupling * fluxM)
+  kk_mass_squared_tension_relation :
+    kkMass ^ (2 : ℕ) = kkMassToTensionFactor * tension
 
 end PhysicsLogic.StringTheory

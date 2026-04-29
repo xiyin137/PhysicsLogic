@@ -121,7 +121,7 @@ architectural clarity, not full mathematical rigor.
   or theorem-shaped delegations.
 - `AdS5Integrability.lean`: Section-23 interfaces for planar `N=4` spin-chain integrability, BMN/pp-wave mapping, centrally extended magnon kinematics, S-matrix crossing/dressing constraints, BES cusp relations, and Bethe-Yang/bound-state packages.
 - `AdS5MirrorTBAQSC.lean`: Section-24 interfaces for mirror double-Wick kinematics, finite-volume mirror TBA/Y-system, wrapping corrections (including Konishi), and the `Pmu` quantum spectral curve with weak-coupling and small-spin limits.
-- `WilsonLinesConfinement.lean`: Section-25 interfaces for Maldacena-Wilson lines, cusp/bremsstrahlung observables, Witten and Sakai-Sugimoto holographic QCD packages, and Klebanov-Witten/Tseytlin/Strassler conifold-cascade confinement data.
+- `WilsonLinesConfinement.lean`: Section-25 law structures for Maldacena-Wilson lines, cusp/bremsstrahlung observables, Witten and Sakai-Sugimoto holographic QCD, and Klebanov-Witten/Tseytlin/Strassler conifold-cascade confinement data. The old package predicate layer is retired.
 - `MatrixTheory.lean`: finite-matrix BFSS substrate with derived commutator-potential theorems for separated diagonal D0 backgrounds and a concrete noncommuting two-D0 test configuration.
 - `Core.lean`: lane-level aggregator.
 

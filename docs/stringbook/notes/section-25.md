@@ -28,31 +28,33 @@
   conifold resolution with confinement scale relations.
 
 ## Candidate Formalization Units
-- `MaldacenaWilsonLoopSaddlePackage`
-- `RectangularWilsonPotentialPackage`
-- `CuspLargeAnglePackage`
-- `BremsstrahlungFunctionPackage`
-- `WittenCompactificationPackage`
-- `WittenConfiningStringPackage`
-- `D8HolonomyChiralPackage`
-- `SakaiSugimotoPionActionPackage`
-- `SakaiSugimotoEtaPrimeMassPackage`
-- `SakaiSugimotoMesonSpectrumPackage`
-- `KlebanovWittenConifoldPackage`
-- `KlebanovWittenAdSDualPackage`
-- `KlebanovTseytlinRunningPackage`
-- `CascadeSeibergDualStepPackage`
-- `KlebanovStrasslerConfinementPackage`
+- `MaldacenaWilsonLoopSaddleData`
+- `RectangularWilsonPotentialData`
+- `CuspLargeAngleData`
+- `BremsstrahlungFunctionData`
+- `WittenCompactificationData`
+- `WittenConfiningStringData`
+- `D8HolonomyChiralData`
+- `SakaiSugimotoPionActionData`
+- `SakaiSugimotoEtaPrimeMassData`
+- `SakaiSugimotoMesonSpectrumData`
+- `KlebanovWittenConifoldData`
+- `KlebanovWittenAdSDualData`
+- `KlebanovTseytlinRunningData`
+- `CascadeSeibergDualStepData`
+- `KlebanovStrasslerConfinementData`
 
 ## Formalization Progress
 - Implemented in `PhysicsLogic/StringTheory/WilsonLinesConfinement.lean` with
-  all listed package units assumption-wired.
+  all listed Section-25 laws carried by the corresponding data structures.
 - Physics-interface hardening pass:
   replaced residual string-tag placeholders (Witten circle fermion boundary
   condition, Sakai-Sugimoto unbroken subgroup label, Klebanov-Witten marginal
   family label, and cascade UV/IR rank-pair labels) with claim-typed fields
-  (`WilsonConfinementClaim := Prop`) and removed literal tag equalities from
-  package predicates.
+  (`SourceClaim`) and removed literal tag equalities from exported predicates.
+- Detached `*Package` predicates have been retired. Positivity conditions,
+  saddle/potential/cusp/tension/mass/rank equations, and source-claim evidence
+  now live directly on the data structures that downstream modules consume.
 
 ## Assumption Candidates
 - Candidate new `AssumptionId`: `stringWilsonMaldacenaLoopSaddle`.
