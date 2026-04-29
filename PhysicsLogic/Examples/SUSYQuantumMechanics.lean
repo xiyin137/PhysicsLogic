@@ -599,7 +599,7 @@ noncomputable def pairedSpectrumVacuumCriterion :
   notes := "Bosonic zero mode unpaired by the positive-energy boson/fermion pair."
 
 theorem pairedSpectrumVacuumCriterion_hasVacuum :
-    pairedSpectrumVacuumCriterion.HasVacuum := by
+    ∃ state, pairedSpectrumVacuumCriterion.isVacuum state := by
   refine ⟨unpairedBosonicZeroMode, ?_⟩
   exact ⟨rfl, unpairedBosonicZeroMode_zeroEnergy,
     unpairedBosonicZeroMode_superchargeAnnihilated⟩

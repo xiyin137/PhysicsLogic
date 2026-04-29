@@ -74,9 +74,4 @@ structure SupersymmetricVacuumCriterion (space : Z2GradedStateSpace.{u}) where
   support : SupportId
   notes : String := ""
 
-def SupersymmetricVacuumCriterion.HasVacuum
-    {space : Z2GradedStateSpace.{u}}
-    (criterion : SupersymmetricVacuumCriterion space) : Prop :=
-  ∃ state, criterion.isVacuum state
-
 end PhysicsLogic.QFT.Supersymmetry
