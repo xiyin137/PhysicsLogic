@@ -1,5 +1,4 @@
 import Mathlib.Data.Real.Basic
-import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Complex.Basic
 
 namespace PhysicsLogic.Units
@@ -291,27 +290,6 @@ theorem naturalUnitSystem_speedOfLight_eq_one :
 theorem naturalUnitSystem_reducedPlanck_eq_one :
     naturalUnitSystem.reducedPlanckConstant.value = 1 :=
   (inferInstance : IsNaturalUnits naturalUnitSystem).reducedPlanck_eq_one
-
-/-- Invariant-mass shell relation in `c = 1` normalization:
-`E^2 = p^2 + m^2`, where `m` is invariant/rest mass. -/
-def InvariantMassShell
-    (energy : Energy) (momentumNorm : MomentumNorm) (mass : InvariantMass) : Prop :=
-  energy.value ^ (2 : ℕ) = momentumNorm.value ^ (2 : ℕ) + mass.value ^ (2 : ℕ)
-
-/-- Invariant-mass shell relation with explicit light speed `c`:
-`E^2 = p^2 c^2 + m^2 c^4`. -/
-def InvariantMassShellWithC
-    (energy : Energy) (momentumNorm : MomentumNorm)
-    (mass : InvariantMass) (c : SpeedScale) : Prop :=
-  energy.value ^ (2 : ℕ) =
-    momentumNorm.value ^ (2 : ℕ) * c.value ^ (2 : ℕ) +
-      mass.value ^ (2 : ℕ) * c.value ^ (4 : ℕ)
-
-/-- Positive-energy branch of the invariant-mass shell in natural units:
-`E = sqrt(p^2 + m^2)` with `m` interpreted as invariant mass. -/
-def PositiveBranchInvariantMassShell
-    (energy : Energy) (momentumNorm : MomentumNorm) (mass : InvariantMass) : Prop :=
-  energy.value = Real.sqrt (momentumNorm.value ^ (2 : ℕ) + mass.value ^ (2 : ℕ))
 
 end PhysicsLogic.Units
 

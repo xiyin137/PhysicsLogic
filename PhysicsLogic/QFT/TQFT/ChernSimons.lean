@@ -1,6 +1,7 @@
 import PhysicsLogic.QFT.TQFT.Axioms
 import PhysicsLogic.Units
 import Mathlib.Data.Complex.Basic
+import Mathlib.Data.Finset.Card
 import Mathlib.Data.Fintype.Basic
 
 namespace PhysicsLogic.QFT.TQFT
@@ -93,7 +94,7 @@ structure FiniteGroupData (G : Type) where
   /-- Group is finite -/
   card : ℕ
   /-- The declared cardinality is the actual finite cardinality. -/
-  card_eq : @Fintype.card G fintype = card
+  card_eq : (@Finset.univ G fintype).card = card
   /-- Cardinality is positive -/
   card_pos : card > 0
 
