@@ -15,15 +15,15 @@
 ## Candidate Formalization Units
 - `GaugeOrbitQuotientPathIntegral`: path-integral quotient by gauge-group volume.
 - `FaddeevPopovGaugeSliceData`: gauge condition, FP determinant, and Haar measure interfaces.
-- `BVMasterEquationExpansion`: hierarchy of closure/Jacobi constraints from BV master equation.
-- `BVGaugeFixingFromFermion`: derivation of gauge-fixed action from gauge-fixing fermion data.
-- `WilsonianBVMasterPreservation`: stability of BV master equation under integrating out high modes.
+- `BVMasterEquationExpansionData`: typed hierarchy of closure/Jacobi constraints from BV master equation.
+- `BVGaugeFixingFromFermionData`: derivation of gauge-fixed action from gauge-fixing fermion data.
+- `WilsonianBVCoarseGraining`: stability of BV master consistency under integrating out high modes.
 
 ## Formalization Progress
 - Implemented in `PhysicsLogic/QFT/BV/BatalinVilkovisky.lean`:
   `GaugeOrbitQuotientPathIntegral`, `FaddeevPopovGaugeSliceData`,
-  `BVMasterEquationExpansion`, `BVGaugeFixingFromFermion`,
-  `WilsonianBVMasterPreservation`.
+  `BVMasterEquationExpansionData`, `BVGaugeFixingFromFermionData`,
+  `WilsonianBVCoarseGraining`.
 - Physics-interface hardening in
   `PhysicsLogic/QFT/BV/BatalinVilkovisky.lean` now rejects Appendix-C
   assumption-discharge exports:
@@ -37,8 +37,8 @@
     explicit `vol(G) * normalization = 1` relation needed by the
     path-integral quotient.
   - BV master-equation hierarchy, BRST recovery, and Wilsonian BV preservation
-    are explicit data/frontier predicates until concrete BV calculations derive
-    them.
+    are fields on explicit data structures until concrete BV calculations
+    derive them.
 
 ## Assumption Candidates
 - Retired as assumption-discharge targets:

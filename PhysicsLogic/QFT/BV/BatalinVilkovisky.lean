@@ -280,15 +280,6 @@ def mulBVFunctional (F G : BVFunctional) : BVFunctional :=
 def constBVFunctional (c : ℝ) : BVFunctional :=
   ⟨fun _ => c, ⟨0⟩, .even⟩
 
-/-- Check if functional has definite ghost number n -/
-def hasGhostNumber (F : BVFunctional) (n : ℤ) : Prop := F.ghost_number.value = n
-
-/-- Check if functional is bosonic -/
-def isBosonic (F : BVFunctional) : Prop := F.parity = .even
-
-/-- Check if functional is fermionic -/
-def isFermionic (F : BVFunctional) : Prop := F.parity = .odd
-
 /-- Total ghost number of extended field space (should be 0) -/
 def ExtendedFieldSpace.totalGhostNumber (E : ExtendedFieldSpace) : ℤ :=
   E.fields.foldl (fun acc f => acc + f.ghost_number.value) 0 +
@@ -614,86 +605,32 @@ def GaugeOrbitQuotientPathIntegral.gaugeSliceData {F : Type*}
     (data : GaugeOrbitQuotientPathIntegral F) : FaddeevPopovGaugeSliceData F :=
   data.regularGaugeSliceData.toGaugeSliceData
 
-/-- Consistency package for gauge-orbit quotient path-integral data. -/
-def GaugeOrbitQuotientPathIntegralPackage {F : Type*}
-    (data : GaugeOrbitQuotientPathIntegral F) : Prop :=
-  0 < data.gaugeGroupVolume ∧
-  data.haarMeasureTotal = data.gaugeGroupVolume ∧
-  data.gaugeGroupVolume * data.quotientNormalizationFactor = 1 ∧
-  FaddeevPopovGaugeSliceRegular data.gaugeSliceData
-
-/-- The quotient package follows from the regular data carried by the
-interface itself; no external assumption token is accepted here. -/
-def GaugeOrbitQuotientPathIntegral.package {F : Type*}
-    (data : GaugeOrbitQuotientPathIntegral F) :
-    GaugeOrbitQuotientPathIntegralPackage data :=
-  ⟨data.gaugeGroupVolume_pos, data.haarMeasureTotal_eq_groupVolume,
-    data.quotientNormalizationFactor_removes_volume,
-    data.regularGaugeSliceData.regular⟩
-
-/-- Closure hierarchy interface from BV master-equation expansion. -/
-def MasterEquationClosureHierarchy
-    (gaugeInvariance closureOnShell generalizedJacobiOnShell : Prop) : Prop :=
-  gaugeInvariance ∧ closureOnShell ∧ generalizedJacobiOnShell
-
-/-- Appendix-C name for the BV master-equation closure/Jacobi hierarchy. -/
-abbrev BVMasterEquationExpansion
-    (gaugeInvariance closureOnShell generalizedJacobiOnShell : Prop) : Prop :=
-  MasterEquationClosureHierarchy gaugeInvariance closureOnShell generalizedJacobiOnShell
-
 /-- Explicit BV master-equation expansion data.  The three hierarchy pieces
 are parameters, not anonymous record fields, until a concrete BV action and an
 actual expansion calculation derive them. -/
 structure BVMasterEquationExpansionData
     (gaugeInvarianceClaim closureOnShellClaim generalizedJacobiOnShellClaim : Prop) where
-  hierarchy :
-    BVMasterEquationExpansion
-      gaugeInvarianceClaim closureOnShellClaim generalizedJacobiOnShellClaim
-
-/-- BRST recovery interface from BV gauge-fixing-fermion data. -/
-def BVGaugeFixingRecoversBRST
-    (fromBV fromBRST : ExtendedFieldConfiguration → ActionScale) : Prop :=
-  ∀ s : ExtendedFieldConfiguration, fromBRST s = fromBV s
-
-/-- Appendix-C name for BRST recovery from BV gauge-fixing fermion data. -/
-abbrev BVGaugeFixingFromFermion
-    (fromBV fromBRST : ExtendedFieldConfiguration → ActionScale) : Prop :=
-  BVGaugeFixingRecoversBRST fromBV fromBRST
+  /-- Gauge invariance of the base action is the degree-zero part of the expansion. -/
+  gauge_invariance : gaugeInvarianceClaim
+  /-- Closure may hold only on shell for open gauge algebras. -/
+  closure_on_shell : closureOnShellClaim
+  /-- The higher-order ghost terms encode the generalized Jacobi relation. -/
+  generalized_jacobi_on_shell : generalizedJacobiOnShellClaim
 
 /-- Explicit comparison between a BV-restricted action and a BRST
 gauge-fixed action. -/
 structure BVGaugeFixingFromFermionData where
   fromBV : ExtendedFieldConfiguration → ActionScale
   fromBRST : ExtendedFieldConfiguration → ActionScale
-  recovers : BVGaugeFixingFromFermion fromBV fromBRST
-
-/-- Pointwise equality of the two action scales gives the BRST-recovery
-predicate. -/
-def bvGaugeFixingFromFermion_of_pointwise_eq
-    (fromBV fromBRST : ExtendedFieldConfiguration → ActionScale)
-    (h : ∀ s : ExtendedFieldConfiguration, fromBRST s = fromBV s) :
-    BVGaugeFixingFromFermion fromBV fromBRST :=
-  h
-
-/-- Wilsonian coarse-graining preserves the chosen BV master-consistency predicate. -/
-def WilsonianMasterEquationPreserved
-    (masterConsistent : BVAction → Prop)
-    (Suv Sir : BVAction) : Prop :=
-  masterConsistent Suv → masterConsistent Sir
-
-/-- Appendix-C name for Wilsonian preservation of BV master consistency. -/
-abbrev WilsonianBVMasterPreservation
-    (masterConsistent : BVAction → Prop)
-    (Suv Sir : BVAction) : Prop :=
-  WilsonianMasterEquationPreserved masterConsistent Suv Sir
+  /-- The gauge-fixing fermion comparison is pointwise equality of action scales. -/
+  recovers : ∀ s : ExtendedFieldConfiguration, fromBRST s = fromBV s
 
 /-- Wilsonian BV flow data with preservation carried as an explicit map
 property rather than as a global assumption token. -/
 structure WilsonianBVCoarseGraining (masterConsistent : BVAction → Prop) where
   uvAction : BVAction
   irAction : BVAction
-  preserves_master :
-    WilsonianBVMasterPreservation masterConsistent uvAction irAction
+  preserves_master : masterConsistent uvAction → masterConsistent irAction
 
 /- ============= BV LAPLACIAN AND QUANTUM MASTER EQUATION ============= -/
 
@@ -879,15 +816,6 @@ structure BVAnomaly where
   wess_zumino_consistency :
     (fun s => (ab.bracket S.action anomaly).functional s +
               (Δ.laplacian anomaly).functional s) = fun _ => 0
-
-/-- Anomaly-free theory: QME can be satisfied -/
-def AnomalyFreeBV (ab : Antibracket) (Δ : BVLaplacian) (S : BVAction) (hbar : ActionScale) : Prop :=
-  QuantumMasterEquation ab Δ S hbar
-
-/-- Anomaly-free theory in the complex BV normalization `(S,S) = 2 i ℏ ΔS`. -/
-def ComplexAnomalyFreeBV (ab : Antibracket) (Δ : BVLaplacian)
-    (S : BVAction) (hbar : ActionScale) : Prop :=
-  ComplexQuantumMasterEquation ab Δ S hbar
 
 /- ============= ZINN-JUSTIN EQUATION ============= -/
 
