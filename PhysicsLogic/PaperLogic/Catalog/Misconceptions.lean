@@ -22,18 +22,10 @@ open PhysicsLogic.PaperLogic
 
 namespace PropositionSchemas
 
-def ZeroIndexImpliesBreakingWrong : Prop :=
-  ∀ (System IndexValue : Type) (zero : IndexValue)
-    (index : System -> IndexValue) (broken : System -> Prop) (system : System),
-    index system = zero -> broken system
-
-def ZeroIndexInconclusiveCorrection : Prop :=
-  ∃ (System IndexValue : Type) (zero : IndexValue)
-    (index : System -> IndexValue) (broken : System -> Prop) (system : System),
-    index system = zero ∧ ¬ broken system
-
 theorem zeroIndexImpliesBreakingWrong_counterexample :
-    ¬ ZeroIndexImpliesBreakingWrong := by
+    ¬ (∀ (System IndexValue : Type) (zero : IndexValue)
+      (index : System -> IndexValue) (broken : System -> Prop) (system : System),
+      index system = zero -> broken system) := by
   intro h_wrong
   have h_breaks :
       (fun _system : Unit => False) () :=
@@ -41,46 +33,32 @@ theorem zeroIndexImpliesBreakingWrong_counterexample :
   exact h_breaks
 
 theorem zeroIndexInconclusiveCorrection_witness :
-    ZeroIndexInconclusiveCorrection := by
+    ∃ (System IndexValue : Type) (zero : IndexValue)
+      (index : System -> IndexValue) (broken : System -> Prop) (system : System),
+      index system = zero ∧ ¬ broken system := by
   exact
     ⟨Unit, Unit, (), (fun _system => ()), (fun _system => False), (),
       ⟨rfl, id⟩⟩
 
-def FiniteVolumeSSBWrong : Prop :=
-  ∀ (System : Type) (finiteVolume ssb : System -> Prop) (system : System),
-    finiteVolume system -> ssb system
-
-def SSBRequiresLimitCorrection : Prop :=
-  ∃ (System : Type) (finiteVolume ssb : System -> Prop) (system : System),
-    finiteVolume system ∧ ¬ ssb system
-
 theorem finiteVolumeSSBWrong_counterexample :
-    ¬ FiniteVolumeSSBWrong := by
+    ¬ (∀ (System : Type) (finiteVolume ssb : System -> Prop) (system : System),
+      finiteVolume system -> ssb system) := by
   intro h_wrong
   have h_ssb : (fun _system : Unit => False) () :=
     h_wrong Unit (fun _system => True) (fun _system => False) () trivial
   exact h_ssb
 
 theorem ssbRequiresLimitCorrection_witness :
-    SSBRequiresLimitCorrection := by
+    ∃ (System : Type) (finiteVolume ssb : System -> Prop) (system : System),
+      finiteVolume system ∧ ¬ ssb system := by
   exact
     ⟨Unit, (fun _system => True), (fun _system => False), (),
       ⟨trivial, id⟩⟩
 
-def BellWithoutMeasurementIndependenceWrong : Prop :=
-  ∀ (Model : Type)
-    (locality definiteOutcomes bellBound : Model -> Prop) (model : Model),
-    locality model -> definiteOutcomes model -> bellBound model
-
-def BellMeasurementIndependenceCorrection : Prop :=
-  ∃ (Model : Type)
-    (locality definiteOutcomes measurementIndependence bellBound : Model -> Prop)
-    (model : Model),
-    locality model ∧ definiteOutcomes model ∧
-      ¬ measurementIndependence model ∧ ¬ bellBound model
-
 theorem bellWithoutMeasurementIndependenceWrong_counterexample :
-    ¬ BellWithoutMeasurementIndependenceWrong := by
+    ¬ (∀ (Model : Type)
+      (locality definiteOutcomes bellBound : Model -> Prop) (model : Model),
+      locality model -> definiteOutcomes model -> bellBound model) := by
   intro h_wrong
   have h_bound : (fun _model : Unit => False) () :=
     h_wrong Unit (fun _model => True) (fun _model => True)
@@ -88,7 +66,11 @@ theorem bellWithoutMeasurementIndependenceWrong_counterexample :
   exact h_bound
 
 theorem bellMeasurementIndependenceCorrection_witness :
-    BellMeasurementIndependenceCorrection := by
+    ∃ (Model : Type)
+      (locality definiteOutcomes measurementIndependence bellBound : Model -> Prop)
+      (model : Model),
+      locality model ∧ definiteOutcomes model ∧
+        ¬ measurementIndependence model ∧ ¬ bellBound model := by
   exact
     ⟨Unit, (fun _model => True), (fun _model => True),
       (fun _model => False), (fun _model => False), (),
@@ -126,9 +108,14 @@ def witten_index_zero_implies_breaking : MisconceptionRecord :=
       "A nonzero Witten index obstructs supersymmetry breaking under the stated framework supports. A zero index is inconclusive without additional analysis."
     formalization :=
       .falseProposition
-        PropositionSchemas.ZeroIndexImpliesBreakingWrong
-        PropositionSchemas.ZeroIndexInconclusiveCorrection
-        ⟨`PhysicsLogic.QFT.Supersymmetry.IndexObstructsSUSYBreaking, by decide⟩
+        (∀ (System IndexValue : Type) (zero : IndexValue)
+          (index : System -> IndexValue) (broken : System -> Prop) (system : System),
+          index system = zero -> broken system)
+        (∃ (System IndexValue : Type) (zero : IndexValue)
+          (index : System -> IndexValue) (broken : System -> Prop) (system : System),
+          index system = zero ∧ ¬ broken system)
+        ⟨`PhysicsLogic.PaperLogic.Catalog.Misconceptions.PropositionSchemas.zeroIndexImpliesBreakingWrong_counterexample,
+          by decide⟩
     mistakenOntologicalStatuses := [.frameworkRelative]
     correctedOntologicalStatuses := [.frameworkRelative]
     affectedFrameworks :=
@@ -144,9 +131,12 @@ def finite_volume_spontaneous_breaking : MisconceptionRecord :=
       "Spontaneous symmetry breaking requires careful treatment of limits, sectors, order parameters, boundary conditions, or algebraic representations. Finite-volume regulators usually preserve tunneling between would-be vacua."
     formalization :=
       .falseProposition
-        PropositionSchemas.FiniteVolumeSSBWrong
-        PropositionSchemas.SSBRequiresLimitCorrection
-        ⟨`PhysicsLogic.QFT.GaugeTheory.VectorLikeGaugeTheory, by decide⟩
+        (∀ (System : Type) (finiteVolume ssb : System -> Prop) (system : System),
+          finiteVolume system -> ssb system)
+        (∃ (System : Type) (finiteVolume ssb : System -> Prop) (system : System),
+          finiteVolume system ∧ ¬ ssb system)
+        ⟨`PhysicsLogic.PaperLogic.Catalog.Misconceptions.PropositionSchemas.finiteVolumeSSBWrong_counterexample,
+          by decide⟩
     mistakenOntologicalStatuses := [.physicalObject]
     correctedOntologicalStatuses := [.emergentObject, .frameworkRelative]
     affectedFrameworks :=
@@ -190,9 +180,16 @@ def measurement_independence_optional : MisconceptionRecord :=
       "A Bell/CHSH premise set also includes measurement independence: the hidden-variable distribution is not allowed to depend on the detector settings. Rejecting it is the superdeterministic escape route."
     formalization :=
       .falseProposition
-        PropositionSchemas.BellWithoutMeasurementIndependenceWrong
-        PropositionSchemas.BellMeasurementIndependenceCorrection
-        ⟨`PhysicsLogic.QuantumInformation.BellCHSH.LHVT, by decide⟩
+        (∀ (Model : Type)
+          (locality definiteOutcomes bellBound : Model -> Prop) (model : Model),
+          locality model -> definiteOutcomes model -> bellBound model)
+        (∃ (Model : Type)
+          (locality definiteOutcomes measurementIndependence bellBound : Model -> Prop)
+          (model : Model),
+          locality model ∧ definiteOutcomes model ∧
+            ¬ measurementIndependence model ∧ ¬ bellBound model)
+        ⟨`PhysicsLogic.PaperLogic.Catalog.Misconceptions.PropositionSchemas.bellWithoutMeasurementIndependenceWrong_counterexample,
+          by decide⟩
     mistakenOntologicalStatuses := [.frameworkRelative]
     correctedOntologicalStatuses := [.frameworkRelative]
     affectedFrameworks :=
