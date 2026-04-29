@@ -1,6 +1,6 @@
 # Appendix J: Superconformal symmetry in two dimensions
 
-- Status: initial extraction complete
+- Status: extraction consolidated into law-bearing Lean interfaces
 - Source page start: 744
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
 - Draft Lean target: `PhysicsLogic/QFT/CFT/TwoDimensional/Superconformal.lean`, `PhysicsLogic/StringTheory/Worldsheet.lean`
@@ -14,13 +14,16 @@
 - Summarizes small `${\cal N}=4` SCA structure (`c=6k'`, `SU(2)_R` currents, supercurrents), unitarity constraints, and inner spectral-flow action.
 
 ## Candidate Formalization Units
-- `Superspace11DerivativeAlgebra`: `(1,1)` superspace derivative/supercharge algebra interface.
+- `Superspace11Operators`: `(1,1)` superspace derivative/supercharge
+  operators with their algebra laws.
 - `N1SuperconformalData`: `${\cal N}=1` SCA mode relations plus Ramond zero-mode cylinder relation.
-- `Superspace22To11Reduction`: chiral `(2,2)` superspace constraint and `(1,1)` reduction map interface.
-- `N2SuperconformalModeAlgebra`: `${\cal N}=2` mode relations for `L_n,G_r^\pm,J_n`.
-- `N2SpectralFlowAutomorphism`: spectral-flow mode transformation interface.
-- `SmallN4ModeAlgebra`: selected small `${\cal N}=4` mode and level-central-charge relations.
-- `SmallN4SpectralFlow`: inner spectral-flow map interface for `${\cal N}=4`.
+- `Superspace22ReductionData`: chiral `(2,2)` superspace constraint and
+  `(1,1)` reduction map interface.
+- `N2SuperconformalData`: `${\cal N}=2` mode relations for `L_n,G_r^\pm,J_n`.
+- `N2SpectralFlowData`: spectral-flow mode transformation interface.
+- `SmallN4SuperconformalData`: selected small `${\cal N}=4` mode and
+  level-central-charge relations.
+- `SmallN4SpectralFlowData`: inner spectral-flow map interface for `${\cal N}=4`.
 
 ## Retired Assumption Candidates
 - The Appendix-J assumption-discharge exports and candidate
@@ -30,17 +33,19 @@
   interfaces remain as paper-parsing surfaces; their claims should become
   theorem statements or concrete construction data as the formalization is
   hardened. The former `${\cal N}=1` package predicates now live as fields on
-  `N1SuperconformalData`.
+  `N1SuperconformalData`; the former `(1,1)`, `(2,2)`, `${\cal N}=2`, and
+  small `${\cal N}=4` package predicates now live as fields on their
+  corresponding data structures.
 
 ## Current Formalization Mapping
 - Implemented in `PhysicsLogic/QFT/CFT/TwoDimensional/Superconformal.lean`:
-  `Superspace11DerivativeAlgebra`,
+  `Superspace11Operators`,
   `N1SuperconformalData`,
-  `Superspace22To11Reduction`,
-  `N2SuperconformalModeAlgebra`,
-  `N2SpectralFlowAutomorphism`,
-  `SmallN4ModeAlgebra`,
-  `SmallN4SpectralFlow`.
+  `Superspace22ReductionData`,
+  `N2SuperconformalData`,
+  `N2SpectralFlowData`,
+  `SmallN4SuperconformalData`,
+  `SmallN4SpectralFlowData`.
 
 ## Subsections
 - [x] J.1 $(1,1)$ superspace (p.744)

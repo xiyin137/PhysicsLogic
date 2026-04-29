@@ -52,26 +52,29 @@ def opAntiComm {H : Type*} [AddCommGroup H] [Module ℂ H]
 def superAntiCommute {S : Type*} [AddGroup S] (A B : S → S) : Prop :=
   ∀ Φ : S, A (B Φ) = - B (A Φ)
 
-/-- Basic `(1,1)` superspace derivative/supercharge package. -/
-structure Superspace11Operators (S : Type*) where
+/-- Basic `(1,1)` superspace derivative/supercharge package with the
+derivative algebra used in Appendix J. -/
+structure Superspace11Operators (S : Type*) [AddGroup S] where
   dZ : S → S
   dZBar : S → S
   Dθ : S → S
   DθBar : S → S
   Qθ : S → S
   QθBar : S → S
-
-/-- `(1,1)` superspace algebra:
-`D_θ² = ∂_z`, `D_{\bar θ}² = ∂_{\bar z}`, and supercharge anticommutation with derivatives. -/
-def Superspace11DerivativeAlgebra {S : Type*} [AddGroup S]
-    (ops : Superspace11Operators S) : Prop :=
-  (∀ Φ : S, ops.Dθ (ops.Dθ Φ) = ops.dZ Φ) ∧
-  (∀ Φ : S, ops.DθBar (ops.DθBar Φ) = ops.dZBar Φ) ∧
-  superAntiCommute ops.Dθ ops.DθBar ∧
-  superAntiCommute ops.Qθ ops.Dθ ∧
-  superAntiCommute ops.Qθ ops.DθBar ∧
-  superAntiCommute ops.QθBar ops.Dθ ∧
-  superAntiCommute ops.QθBar ops.DθBar
+  /-- `D_θ² = ∂_z`. -/
+  Dθ_square : ∀ Φ : S, Dθ (Dθ Φ) = dZ Φ
+  /-- `D_{\bar θ}² = ∂_{\bar z}`. -/
+  DθBar_square : ∀ Φ : S, DθBar (DθBar Φ) = dZBar Φ
+  /-- The two odd superderivatives anticommute. -/
+  Dθ_DθBar_anticommute : superAntiCommute Dθ DθBar
+  /-- `Q_θ` anticommutes with `D_θ`. -/
+  Qθ_Dθ_anticommute : superAntiCommute Qθ Dθ
+  /-- `Q_θ` anticommutes with `D_{\bar θ}`. -/
+  Qθ_DθBar_anticommute : superAntiCommute Qθ DθBar
+  /-- `Q_{\bar θ}` anticommutes with `D_θ`. -/
+  QθBar_Dθ_anticommute : superAntiCommute QθBar Dθ
+  /-- `Q_{\bar θ}` anticommutes with `D_{\bar θ}`. -/
+  QθBar_DθBar_anticommute : superAntiCommute QθBar DθBar
 
 /-- Holomorphic ${\cal N}=1$ superconformal mode data. -/
 structure N1SuperconformalData (H : Type*) [AddCommGroup H] [Module ℂ H] where
@@ -113,21 +116,19 @@ def ChiralSuperfield {S : Type*} [Zero S] (ops : Superspace22Operators S) (Z : S
 def AntiChiralSuperfield {S : Type*} [Zero S] (ops : Superspace22Operators S) (Z : S) : Prop :=
   ops.DPlus Z = 0 ∧ ops.DMinus Z = 0
 
-/-- Data describing reduction of `(2,2)` chiral superspace expressions to `(1,1)` form. -/
-structure Superspace22ReductionData (S22 S11 : Type*) where
+/-- Data describing reduction of `(2,2)` chiral superspace expressions to
+`(1,1)` form, including the derivative-identification law. -/
+structure Superspace22ReductionData (S22 S11 : Type*) [Zero S22] where
   ops22 : Superspace22Operators S22
   to11 : S22 → S11
   DTheta11 : S11 → S11
   DThetaBar11 : S11 → S11
   pullbackDMinus : S22 → S11
   pullbackDBarPlus : S22 → S11
-
-/-- Reduction interface: chiral `(2,2)` data maps to `(1,1)` superderivative data. -/
-def Superspace22To11Reduction {S22 S11 : Type*} [Zero S22]
-    (data : Superspace22ReductionData S22 S11) : Prop :=
-  ∀ Z : S22, ChiralSuperfield data.ops22 Z →
-    data.DThetaBar11 (data.to11 Z) = data.pullbackDMinus Z ∧
-      data.DTheta11 (data.to11 Z) = data.pullbackDBarPlus Z
+  /-- Chiral `(2,2)` data maps to the corresponding `(1,1)` superderivatives. -/
+  chiralTo11Reduction : ∀ Z : S22, ChiralSuperfield ops22 Z →
+    DThetaBar11 (to11 Z) = pullbackDMinus Z ∧
+      DTheta11 (to11 Z) = pullbackDBarPlus Z
 
 /-- Holomorphic ${\cal N}=2$ superconformal mode data. -/
 structure N2SuperconformalData (H : Type*) [AddCommGroup H] [Module ℂ H] where
@@ -137,37 +138,45 @@ structure N2SuperconformalData (H : Type*) [AddCommGroup H] [Module ℂ H] where
   J : ℚ → Endomorphism H
   centralCharge : CentralCharge
   sector : NSRSector
-
-/-- ${\cal N}=2$ SCA mode relations in operator form. -/
-def N2SuperconformalModeAlgebra {H : Type*} [AddCommGroup H] [Module ℂ H]
-    (data : N2SuperconformalData H) : Prop :=
-  (∀ n : ℤ, ∀ r : ℚ, sectorCompatible data.sector r →
-    opComm (data.L n) (data.Gplus r) =
-      (((n : ℂ) / 2) - (r : ℂ)) • data.Gplus (n + r)) ∧
-  (∀ n : ℤ, ∀ r : ℚ, sectorCompatible data.sector r →
-    opComm (data.L n) (data.Gminus r) =
-      (((n : ℂ) / 2) - (r : ℂ)) • data.Gminus (n + r)) ∧
-  (∀ m n : ℤ,
-    opComm (data.L m) (data.J n) = (-(n : ℂ)) • data.J (m + n)) ∧
-  (∀ r s : ℚ, sectorCompatible data.sector r → sectorCompatible data.sector s →
-    opAntiComm (data.Gplus r) (data.Gminus s) =
-      (2 : ℂ) • data.L (r + s) +
-        ((r : ℂ) - (s : ℂ)) • data.J (r + s) +
-        ((((data.centralCharge : ℂ) / 3) * ((r : ℂ) ^ (2 : ℕ) - (1 / 4 : ℂ))) *
+  /-- `[L_n,G^+_r] = (n/2-r)G^+_{n+r}`. -/
+  LGplusModeCommutator : ∀ n : ℤ, ∀ r : ℚ, sectorCompatible sector r →
+    opComm (L n) (Gplus r) =
+      (((n : ℂ) / 2) - (r : ℂ)) • Gplus (n + r)
+  /-- `[L_n,G^-_r] = (n/2-r)G^-_{n+r}`. -/
+  LGminusModeCommutator : ∀ n : ℤ, ∀ r : ℚ, sectorCompatible sector r →
+    opComm (L n) (Gminus r) =
+      (((n : ℂ) / 2) - (r : ℂ)) • Gminus (n + r)
+  /-- `[L_m,J_n] = -n J_{m+n}`. -/
+  LJModeCommutator : ∀ m n : ℤ,
+    opComm (L m) (J n) = (-(n : ℂ)) • J (m + n)
+  /-- Mixed supercurrent anticommutator. -/
+  GplusGminusAnticommutator : ∀ r s : ℚ,
+    sectorCompatible sector r → sectorCompatible sector s →
+    opAntiComm (Gplus r) (Gminus s) =
+      (2 : ℂ) • L (r + s) +
+        ((r : ℂ) - (s : ℂ)) • J (r + s) +
+        ((((centralCharge : ℂ) / 3) * ((r : ℂ) ^ (2 : ℕ) - (1 / 4 : ℂ))) *
           kroneckerDelta r (-s))
-          • (1 : Endomorphism H)) ∧
-  (∀ r s : ℚ, sectorCompatible data.sector r → sectorCompatible data.sector s →
-    opAntiComm (data.Gplus r) (data.Gplus s) = 0) ∧
-  (∀ r s : ℚ, sectorCompatible data.sector r → sectorCompatible data.sector s →
-    opAntiComm (data.Gminus r) (data.Gminus s) = 0) ∧
-  (∀ n : ℤ, ∀ r : ℚ, sectorCompatible data.sector r →
-    opComm (data.J n) (data.Gplus r) = data.Gplus (n + r)) ∧
-  (∀ n : ℤ, ∀ r : ℚ, sectorCompatible data.sector r →
-    opComm (data.J n) (data.Gminus r) = -data.Gminus (n + r)) ∧
-  (∀ m n : ℤ,
-    opComm (data.J m) (data.J n) =
-      (((data.centralCharge : ℂ) / 3) * (m : ℂ) * kroneckerDelta m (-n))
-        • (1 : Endomorphism H))
+          • (1 : Endomorphism H)
+  /-- Equal-charge `G^+` anticommutator vanishes. -/
+  GplusGplusAnticommutator : ∀ r s : ℚ,
+    sectorCompatible sector r → sectorCompatible sector s →
+    opAntiComm (Gplus r) (Gplus s) = 0
+  /-- Equal-charge `G^-` anticommutator vanishes. -/
+  GminusGminusAnticommutator : ∀ r s : ℚ,
+    sectorCompatible sector r → sectorCompatible sector s →
+    opAntiComm (Gminus r) (Gminus s) = 0
+  /-- `[J_n,G^+_r] = G^+_{n+r}`. -/
+  JGplusModeCommutator : ∀ n : ℤ, ∀ r : ℚ, sectorCompatible sector r →
+    opComm (J n) (Gplus r) = Gplus (n + r)
+  /-- `[J_n,G^-_r] = -G^-_{n+r}`. -/
+  JGminusModeCommutator : ∀ n : ℤ, ∀ r : ℚ, sectorCompatible sector r →
+    opComm (J n) (Gminus r) = -Gminus (n + r)
+  /-- `U(1)_R` current algebra central term. -/
+  JJModeCommutator : ∀ m n : ℤ,
+    opComm (J m) (J n) =
+      (((centralCharge : ℂ) / 3) * (m : ℂ) * kroneckerDelta m (-n))
+        • (1 : Endomorphism H)
 
 /-- Data for ${\cal N}=2$ spectral-flow automorphism. -/
 structure N2SpectralFlowData (H : Type*) [AddCommGroup H] [Module ℂ H] where
@@ -177,22 +186,23 @@ structure N2SpectralFlowData (H : Type*) [AddCommGroup H] [Module ℂ H] where
   GplusFlow : ℚ → Endomorphism H
   GminusFlow : ℚ → Endomorphism H
   Jflow : ℚ → Endomorphism H
-
-/-- ${\cal N}=2$ spectral-flow transformation rules. -/
-def N2SpectralFlowAutomorphism {H : Type*} [AddCommGroup H] [Module ℂ H]
-    (data : N2SpectralFlowData H) : Prop :=
-  (isIntegerMode data.eta ∨ isHalfIntegerMode data.eta) ∧
-  (∀ n : ℤ,
-    data.Lflow n = data.base.L n +
-      (data.eta : ℂ) • data.base.J n +
-        (((data.eta : ℂ) ^ (2 : ℕ)) * data.base.centralCharge / 6 * kroneckerDelta n 0)
-          • (1 : Endomorphism H)) ∧
-  (∀ r : ℚ, data.GplusFlow r = data.base.Gplus (r + data.eta)) ∧
-  (∀ r : ℚ, data.GminusFlow r = data.base.Gminus (r - data.eta)) ∧
-  (∀ n : ℤ,
-    data.Jflow n = data.base.J n +
-      (((data.eta : ℂ) * data.base.centralCharge / 3) * kroneckerDelta n 0)
-        • (1 : Endomorphism H))
+  /-- Integer and half-integer spectral flows preserve the NS/R lattice. -/
+  eta_integral_or_half : isIntegerMode eta ∨ isHalfIntegerMode eta
+  /-- Spectral-flow transformation of `L_n`. -/
+  Lflow_formula : ∀ n : ℤ,
+    Lflow n = base.L n +
+      (eta : ℂ) • base.J n +
+        (((eta : ℂ) ^ (2 : ℕ)) * base.centralCharge / 6 * kroneckerDelta n 0)
+          • (1 : Endomorphism H)
+  /-- Spectral-flow shift of `G^+_r`. -/
+  GplusFlow_formula : ∀ r : ℚ, GplusFlow r = base.Gplus (r + eta)
+  /-- Spectral-flow shift of `G^-_r`. -/
+  GminusFlow_formula : ∀ r : ℚ, GminusFlow r = base.Gminus (r - eta)
+  /-- Spectral-flow transformation of `J_n`. -/
+  Jflow_formula : ∀ n : ℤ,
+    Jflow n = base.J n +
+      (((eta : ℂ) * base.centralCharge / 3) * kroneckerDelta n 0)
+        • (1 : Endomorphism H)
 
 /-- Small ${\cal N}=4$ SCA mode package used in this abstraction layer. -/
 structure SmallN4SuperconformalData (H : Type*) [AddCommGroup H] [Module ℂ H] where
@@ -205,28 +215,31 @@ structure SmallN4SuperconformalData (H : Type*) [AddCommGroup H] [Module ℂ H] 
   Gminus : ℚ → Endomorphism H
   centralCharge : CentralCharge
   sector : NSRSector
-
-/-- Selected small ${\cal N}=4$ SCA mode relations and level/central-charge relation. -/
-def SmallN4ModeAlgebra {H : Type*} [AddCommGroup H] [Module ℂ H]
-    (data : SmallN4SuperconformalData H) : Prop :=
-  (data.centralCharge : ℂ) = (6 : ℂ) * data.level ∧
-  (∀ m n : ℤ,
-    opComm (data.J3 m) (data.J3 n) =
-      (((data.level : ℂ) / 2) * (m : ℂ) * kroneckerDelta m (-n))
-        • (1 : Endomorphism H)) ∧
-  (∀ m n : ℤ,
-    opComm (data.J3 m) (data.Jplus n) = data.Jplus (m + n)) ∧
-  (∀ m n : ℤ,
-    opComm (data.J3 m) (data.Jminus n) = -data.Jminus (m + n)) ∧
-  (∀ m n : ℤ,
-    opComm (data.Jplus m) (data.Jminus n) =
-      (2 : ℂ) • data.J3 (m + n) +
-        (((data.level : ℂ) * (m : ℂ)) * kroneckerDelta m (-n))
-          • (1 : Endomorphism H)) ∧
-  (∀ m : ℤ, ∀ r : ℚ, sectorCompatible data.sector r →
-    opComm (data.J3 m) (data.Gplus r) = (1 / 2 : ℂ) • data.Gplus (m + r)) ∧
-  (∀ m : ℤ, ∀ r : ℚ, sectorCompatible data.sector r →
-    opComm (data.J3 m) (data.Gminus r) = (-(1 / 2 : ℂ)) • data.Gminus (m + r))
+  /-- Small `${\cal N}=4` level/central-charge relation `c = 6k`. -/
+  centralCharge_eq_level : (centralCharge : ℂ) = (6 : ℂ) * level
+  /-- Cartan current algebra central term. -/
+  J3J3ModeCommutator : ∀ m n : ℤ,
+    opComm (J3 m) (J3 n) =
+      (((level : ℂ) / 2) * (m : ℂ) * kroneckerDelta m (-n))
+        • (1 : Endomorphism H)
+  /-- `[J^3_m,J^+_n] = J^+_{m+n}`. -/
+  J3JplusModeCommutator : ∀ m n : ℤ,
+    opComm (J3 m) (Jplus n) = Jplus (m + n)
+  /-- `[J^3_m,J^-_n] = -J^-_{m+n}`. -/
+  J3JminusModeCommutator : ∀ m n : ℤ,
+    opComm (J3 m) (Jminus n) = -Jminus (m + n)
+  /-- Raising/lowering current algebra relation. -/
+  JplusJminusModeCommutator : ∀ m n : ℤ,
+    opComm (Jplus m) (Jminus n) =
+      (2 : ℂ) • J3 (m + n) +
+        (((level : ℂ) * (m : ℂ)) * kroneckerDelta m (-n))
+          • (1 : Endomorphism H)
+  /-- `J^3` charge of `G^+`. -/
+  J3GplusModeCommutator : ∀ m : ℤ, ∀ r : ℚ, sectorCompatible sector r →
+    opComm (J3 m) (Gplus r) = (1 / 2 : ℂ) • Gplus (m + r)
+  /-- `J^3` charge of `G^-`. -/
+  J3GminusModeCommutator : ∀ m : ℤ, ∀ r : ℚ, sectorCompatible sector r →
+    opComm (J3 m) (Gminus r) = (-(1 / 2 : ℂ)) • Gminus (m + r)
 
 /-- Data for small ${\cal N}=4$ spectral-flow inner automorphism. -/
 structure SmallN4SpectralFlowData (H : Type*) [AddCommGroup H] [Module ℂ H] where
@@ -238,23 +251,26 @@ structure SmallN4SpectralFlowData (H : Type*) [AddCommGroup H] [Module ℂ H] wh
   Lflow : ℚ → Endomorphism H
   GplusFlow : ℚ → Endomorphism H
   GminusFlow : ℚ → Endomorphism H
-
-/-- Small ${\cal N}=4$ spectral-flow rules (`η ∈ 1/2 ℤ`). -/
-def SmallN4SpectralFlow {H : Type*} [AddCommGroup H] [Module ℂ H]
-    (data : SmallN4SpectralFlowData H) : Prop :=
-  isHalfIntegerLattice data.eta ∧
-  (∀ n : ℤ,
-    data.J3flow n = data.base.J3 n +
-      (((data.eta : ℂ) * (data.base.level : ℂ)) * kroneckerDelta n 0)
-        • (1 : Endomorphism H)) ∧
-  (∀ n : ℚ, data.JplusFlow n = data.base.Jplus (n + 2 * data.eta)) ∧
-  (∀ n : ℚ, data.JminusFlow n = data.base.Jminus (n - 2 * data.eta)) ∧
-  (∀ n : ℤ,
-    data.Lflow n = data.base.L n +
-      (2 * (data.eta : ℂ)) • data.base.J3 n +
-      (((data.eta : ℂ) ^ (2 : ℕ) * (data.base.level : ℂ)) * kroneckerDelta n 0)
-        • (1 : Endomorphism H)) ∧
-  (∀ r : ℚ, data.GplusFlow r = data.base.Gplus (r + data.eta)) ∧
-  (∀ r : ℚ, data.GminusFlow r = data.base.Gminus (r - data.eta))
+  /-- Small `${\cal N}=4` spectral flow is indexed by `η ∈ (1/2)ℤ`. -/
+  eta_half_integer : isHalfIntegerLattice eta
+  /-- Spectral-flow transformation of `J^3_n`. -/
+  J3flow_formula : ∀ n : ℤ,
+    J3flow n = base.J3 n +
+      (((eta : ℂ) * (base.level : ℂ)) * kroneckerDelta n 0)
+        • (1 : Endomorphism H)
+  /-- Spectral-flow shift of `J^+`. -/
+  JplusFlow_formula : ∀ n : ℚ, JplusFlow n = base.Jplus (n + 2 * eta)
+  /-- Spectral-flow shift of `J^-`. -/
+  JminusFlow_formula : ∀ n : ℚ, JminusFlow n = base.Jminus (n - 2 * eta)
+  /-- Spectral-flow transformation of `L_n`. -/
+  Lflow_formula : ∀ n : ℤ,
+    Lflow n = base.L n +
+      (2 * (eta : ℂ)) • base.J3 n +
+      (((eta : ℂ) ^ (2 : ℕ) * (base.level : ℂ)) * kroneckerDelta n 0)
+        • (1 : Endomorphism H)
+  /-- Spectral-flow shift of `G^+_r`. -/
+  GplusFlow_formula : ∀ r : ℚ, GplusFlow r = base.Gplus (r + eta)
+  /-- Spectral-flow shift of `G^-_r`. -/
+  GminusFlow_formula : ∀ r : ℚ, GminusFlow r = base.Gminus (r - eta)
 
 end PhysicsLogic.QFT.CFT.TwoDimensional
