@@ -21,28 +21,23 @@ structure TreeLevelSuperstringPcoData where
   normalizationPhase : ComplexAmplitude
   contourIntegral : ComplexAmplitude
   amplitude : ComplexAmplitude
-
-/-- Tree-level PCO package:
-`d_o = n_NS + n_R/2 - 2` in each chiral sector and
-`A_0 = i^(n-3) ∫_{S_{0,n}} \widetilde Ω`. -/
-def TreeLevelSuperstringPcoPackage (data : TreeLevelSuperstringPcoData) : Prop :=
-  data.holomorphicPcoCount =
-    (data.nsPuncturesHolomorphic : ℤ) + (data.ramondPairsHolomorphic : ℤ) - 2 ∧
-  data.antiholomorphicPcoCount =
-    (data.nsPuncturesAntiholomorphic : ℤ) + (data.ramondPairsAntiholomorphic : ℤ) - 2 ∧
-  data.normalizationPhase = Complex.I ^ (data.externalCount - 3) ∧
-  data.amplitude = data.normalizationPhase * data.contourIntegral
+  /-- `d_o = n_NS + n_R/2 - 2` in the holomorphic chiral sector. -/
+  holomorphicPcoCount_eq :
+    holomorphicPcoCount =
+      (nsPuncturesHolomorphic : ℤ) + (ramondPairsHolomorphic : ℤ) - 2
+  /-- `d_o = n_NS + n_R/2 - 2` in the antiholomorphic chiral sector. -/
+  antiholomorphicPcoCount_eq :
+    antiholomorphicPcoCount =
+      (nsPuncturesAntiholomorphic : ℤ) + (ramondPairsAntiholomorphic : ℤ) - 2
+  /-- Tree-level normalization phase `i^(n-3)`. -/
+  normalizationPhase_eq : normalizationPhase = Complex.I ^ (externalCount - 3)
+  /-- Genus-zero amplitude as the normalized contour integral over `S_{0,n}`. -/
+  amplitude_eq : amplitude = normalizationPhase * contourIntegral
 
 /-- Section-08 NSNS picture-raising data delegated to the 2D CFT state/operator
 layer (see `QFT/CFT/TwoDimensional/SuperstringVertices.lean`). -/
 abbrev NsnsPictureRaisingData (CftState : Type*) [Zero CftState] [SMul ℂ CftState] :=
   PhysicsLogic.QFT.CFT.TwoDimensional.NsnsPictureRaisingStateOperatorData CftState
-
-/-- NS picture-raising package in Section 8.1, expressed using the 2D CFT
-state/operator interface. -/
-def NsnsPictureRaisingPackage {CftState : Type*} [Zero CftState] [SMul ℂ CftState]
-    (data : NsnsPictureRaisingData CftState) : Prop :=
-  PhysicsLogic.QFT.CFT.TwoDimensional.NsnsPictureRaisingStateOperatorPackage data
 
 /-- Tree-level three-point NSNS/supergravity matching data. -/
 structure NsnsThreePointSupergravityData where
@@ -51,15 +46,12 @@ structure NsnsThreePointSupergravityData where
   worldsheetThreePointAmplitude : ComplexAmplitude
   einsteinHilbertKinematicValue : ComplexAmplitude
   excludesR2R3AtTree : SourceClaim
-/-- Three-point NSNS package:
-`κ = (π/2) g_s`, worldsheet three-point amplitude matches Einstein-Hilbert kinematics,
-and no independent tree-level `R^2`/`R^3` correction survives on shell. -/
-def NsnsThreePointSupergravityPackage
-    (data : NsnsThreePointSupergravityData) : Prop :=
-  data.stringCoupling > 0 ∧
-  data.gravitationalCoupling = (Real.pi / 2) * data.stringCoupling ∧
-  data.worldsheetThreePointAmplitude = data.einsteinHilbertKinematicValue ∧
-  data.excludesR2R3AtTree
+  stringCoupling_pos : stringCoupling > 0
+  /-- Type-II coupling relation `κ = (π/2) g_s`. -/
+  gravitationalCoupling_eq : gravitationalCoupling = (Real.pi / 2) * stringCoupling
+  /-- Worldsheet three-point amplitude matches Einstein-Hilbert kinematics. -/
+  worldsheetThreePointAmplitude_eq :
+    worldsheetThreePointAmplitude = einsteinHilbertKinematicValue
 
 /-- Tree-level four-point NSNS amplitude data. -/
 structure NsnsFourPointTreeData where
@@ -71,18 +63,16 @@ structure NsnsFourPointTreeData where
   nsKinematicTensor : ComplexAmplitude
   gammaKernel : ComplexAmplitude
   reducedAmplitude : ComplexAmplitude
-
-/-- Four-point NSNS tree package:
-`s+t+u=0` for massless external states and
-`A_0 ~ (-π^2 g_s^2 α'^3 / 16) K_NS * Γ-ratio`. -/
-def NsnsFourPointTreePackage (data : NsnsFourPointTreeData) : Prop :=
-  data.alphaPrime > 0 ∧
-  data.stringCoupling > 0 ∧
-  data.mandelstamS + data.mandelstamT + data.mandelstamU = 0 ∧
-  data.reducedAmplitude =
-    (((-(Real.pi ^ (2 : ℕ)) * data.stringCoupling ^ (2 : ℕ) *
-        data.alphaPrime ^ (3 : ℕ) / 16 : ℝ) : ℂ) *
-      data.nsKinematicTensor * data.gammaKernel)
+  alphaPrime_pos : alphaPrime > 0
+  stringCoupling_pos : stringCoupling > 0
+  /-- Massless four-point Mandelstam relation `s+t+u=0`. -/
+  mandelstam_sum_zero : mandelstamS + mandelstamT + mandelstamU = 0
+  /-- Tree-level reduced NSNS four-point amplitude. -/
+  reducedAmplitude_eq :
+    reducedAmplitude =
+      (((-(Real.pi ^ (2 : ℕ)) * stringCoupling ^ (2 : ℕ) *
+          alphaPrime ^ (3 : ℕ) / 16 : ℝ) : ℂ) *
+        nsKinematicTensor * gammaKernel)
 
 /-- Low-energy expansion data for the four-point gamma kernel. -/
 structure FourPointLowEnergyExpansionData where
@@ -94,18 +84,16 @@ structure FourPointLowEnergyExpansionData where
   gammaKernelLeadingPole : DimensionlessCoefficient
   gammaKernelConstantTerm : DimensionlessCoefficient
   oneLoopThresholdNonanalytic : SourceClaim
-/-- Low-energy expansion package:
-leading supergravity pole term and the tree-level `ζ(3) α'^3 R^4` constant piece. -/
-def FourPointLowEnergyExpansionPackage
-    (data : FourPointLowEnergyExpansionData) : Prop :=
-  data.alphaPrime > 0 ∧
-  data.mandelstamS + data.mandelstamT + data.mandelstamU = 0 ∧
-  data.gammaKernelLeadingPole =
-    -64 /
-      (data.alphaPrime ^ (3 : ℕ) *
-        data.mandelstamS * data.mandelstamT * data.mandelstamU) ∧
-  data.gammaKernelConstantTerm = -2 * data.zeta3Coefficient ∧
-  data.oneLoopThresholdNonanalytic
+  alphaPrime_pos : alphaPrime > 0
+  mandelstam_sum_zero : mandelstamS + mandelstamT + mandelstamU = 0
+  /-- Leading supergravity pole term in the gamma-kernel expansion. -/
+  gammaKernelLeadingPole_eq :
+    gammaKernelLeadingPole =
+      -64 /
+        (alphaPrime ^ (3 : ℕ) *
+          mandelstamS * mandelstamT * mandelstamU)
+  /-- Tree-level `ζ(3) α'^3 R^4` constant piece. -/
+  gammaKernelConstantTerm_eq : gammaKernelConstantTerm = -2 * zeta3Coefficient
 
 /-- Tree-level four-point RR amplitude data. -/
 structure RrFourPointTreeData where
@@ -118,17 +106,14 @@ structure RrFourPointTreeData where
   gammaKernel : ComplexAmplitude
   reducedAmplitude : ComplexAmplitude
   sphereFourRamondNeedsNoPco : SourceClaim
-/-- Four-point RR tree package:
-for four Ramond punctures on the sphere no PCO insertion is needed, and
-`A_0 ~ (-π^2 α' g_s^2) K_R * Γ-ratio`. -/
-def RrFourPointTreePackage (data : RrFourPointTreeData) : Prop :=
-  data.alphaPrime > 0 ∧
-  data.stringCoupling > 0 ∧
-  data.mandelstamS + data.mandelstamT + data.mandelstamU = 0 ∧
-  data.sphereFourRamondNeedsNoPco ∧
-  data.reducedAmplitude =
-    (((-(Real.pi ^ (2 : ℕ)) * data.alphaPrime * data.stringCoupling ^ (2 : ℕ) : ℝ) : ℂ) *
-      data.rrKinematicTensor * data.gammaKernel)
+  alphaPrime_pos : alphaPrime > 0
+  stringCoupling_pos : stringCoupling > 0
+  mandelstam_sum_zero : mandelstamS + mandelstamT + mandelstamU = 0
+  /-- Tree-level reduced RR four-point amplitude. -/
+  reducedAmplitude_eq :
+    reducedAmplitude =
+      (((-(Real.pi ^ (2 : ℕ)) * alphaPrime * stringCoupling ^ (2 : ℕ) : ℝ) : ℂ) *
+        rrKinematicTensor * gammaKernel)
 
 /-- Genus-one NSNS spin-structure and contour data. -/
 structure OneLoopNsnsSpinStructureData where
@@ -139,16 +124,11 @@ structure OneLoopNsnsSpinStructureData where
   oneLoopAmplitude : ComplexAmplitude
   handlesZTwoRedundancy : SourceClaim
   oddOddUsesSeparatedPco : SourceClaim
-/-- Genus-one NSNS contour package:
-`dim S_{1,n,ε} = 2n`, amplitude prefactor `(i^n)/4`, plus the torus `Z_2` puncture
-redundancy and odd-spin PCO-separation prescription. -/
-def OneLoopNsnsSpinStructurePackage
-    (data : OneLoopNsnsSpinStructureData) : Prop :=
-  data.contourDimension = 2 * (data.externalCount : ℤ) ∧
-  data.spinStructurePrefactor = (Complex.I ^ data.externalCount) / 4 ∧
-  data.oneLoopAmplitude = data.spinStructurePrefactor * data.contourIntegral ∧
-  data.handlesZTwoRedundancy ∧
-  data.oddOddUsesSeparatedPco
+  /-- Genus-one supermoduli contour dimension `dim S_{1,n,epsilon} = 2n`. -/
+  contourDimension_eq : contourDimension = 2 * (externalCount : ℤ)
+  /-- Genus-one NSNS spin-structure prefactor `(i^n)/4`. -/
+  spinStructurePrefactor_eq : spinStructurePrefactor = (Complex.I ^ externalCount) / 4
+  oneLoopAmplitude_eq : oneLoopAmplitude = spinStructurePrefactor * contourIntegral
 
 /-- Vanishing data for low-multiplicity genus-one NSNS amplitudes. -/
 structure OneLoopNsnsLowMultiplicityVanishingData where
@@ -156,15 +136,9 @@ structure OneLoopNsnsLowMultiplicityVanishingData where
   jacobiIdentities : SourceClaim
   transversality : SourceClaim
   oneLoopAmplitude : ComplexAmplitude
-
-/-- Low-multiplicity one-loop NSNS package:
-for `n ≤ 3`, Jacobi-theta identities and transversality imply vanishing amplitude. -/
-def OneLoopNsnsLowMultiplicityVanishingPackage
-    (data : OneLoopNsnsLowMultiplicityVanishingData) : Prop :=
-  data.externalCount ≤ 3 →
-    data.jacobiIdentities ∧
-    data.transversality ∧
-    data.oneLoopAmplitude = 0
+  /-- For `n ≤ 3`, Jacobi-theta identities and transversality force vanishing. -/
+  oneLoopAmplitude_eq_zero_of_low_multiplicity :
+    externalCount ≤ 3 → oneLoopAmplitude = 0
 
 /-- One-loop four-point NSNS data near the leading low-energy term. -/
 structure OneLoopNsnsFourPointData where
@@ -173,18 +147,15 @@ structure OneLoopNsnsFourPointData where
   nsKinematicTensor : ComplexAmplitude
   leadingModularIntegral : ℝ
   reducedAmplitude : ComplexAmplitude
-
-/-- One-loop NSNS four-point package:
-leading modular integral gives `π/6`, and the prefactor scales as
-`g_s^4 /(2^10 π^2 α')`. -/
-def OneLoopNsnsFourPointPackage (data : OneLoopNsnsFourPointData) : Prop :=
-  data.stringCoupling > 0 ∧
-  data.alphaPrime > 0 ∧
-  data.leadingModularIntegral = Real.pi / 6 ∧
-  data.reducedAmplitude =
-    ((((data.stringCoupling ^ (4 : ℕ)) /
-        ((2 : ℝ) ^ (10 : ℕ) * Real.pi ^ (2 : ℕ) * data.alphaPrime) *
-        data.leadingModularIntegral : ℝ) : ℂ) * data.nsKinematicTensor)
+  stringCoupling_pos : stringCoupling > 0
+  alphaPrime_pos : alphaPrime > 0
+  leadingModularIntegral_eq : leadingModularIntegral = Real.pi / 6
+  /-- Leading one-loop NSNS four-point amplitude. -/
+  reducedAmplitude_eq :
+    reducedAmplitude =
+      ((((stringCoupling ^ (4 : ℕ)) /
+          ((2 : ℝ) ^ (10 : ℕ) * Real.pi ^ (2 : ℕ) * alphaPrime) *
+          leadingModularIntegral : ℝ) : ℂ) * nsKinematicTensor)
 
 /-- One-loop four-point RR data. -/
 structure OneLoopRrFourPointData where
@@ -194,18 +165,14 @@ structure OneLoopRrFourPointData where
   bosonicIntegral : ComplexAmplitude
   reducedAmplitude : ComplexAmplitude
   ramondThetaIdentity : SourceClaim
-
-/-- One-loop RR four-point package:
-spin-structure sums simplify by Ramond theta identities and produce
-the expected RR tensor structure times the bosonic torus integral. -/
-def OneLoopRrFourPointPackage (data : OneLoopRrFourPointData) : Prop :=
-  data.stringCoupling > 0 ∧
-  data.alphaPrime > 0 ∧
-  data.ramondThetaIdentity ∧
-  data.reducedAmplitude =
-    (((data.stringCoupling ^ (4 : ℕ) * data.alphaPrime ^ (2 : ℕ) /
-        (2 : ℝ) ^ (8 : ℕ) : ℝ) : ℂ) *
-      data.rrKinematicTensor * data.bosonicIntegral)
+  stringCoupling_pos : stringCoupling > 0
+  alphaPrime_pos : alphaPrime > 0
+  /-- Leading one-loop RR four-point amplitude after spin-structure simplification. -/
+  reducedAmplitude_eq :
+    reducedAmplitude =
+      (((stringCoupling ^ (4 : ℕ) * alphaPrime ^ (2 : ℕ) /
+          (2 : ℝ) ^ (8 : ℕ) : ℝ) : ℂ) *
+        rrKinematicTensor * bosonicIntegral)
 
 /-- Higher-genus ghost-correlator data for `(b_λ,c_{1-λ})` and `βγ` systems. -/
 structure HigherGenusGhostCorrelatorData where
@@ -218,18 +185,15 @@ structure HigherGenusGhostCorrelatorData where
   partitionThetaPrimeFormFactor : ComplexAmplitude
   betaGammaDeltaCorrelator : ComplexAmplitude
   thetaDenominator : ComplexAmplitude
-
-/-- Higher-genus ghost package:
-ghost-number anomaly `n-m=(2λ-1)(h-1)`, factorized `bc` correlator structure,
-and inverse theta-denominator structure for `⟨δ(β)δ(γ)⟩` with spurious loci. -/
-def HigherGenusGhostCorrelatorPackage
-    (data : HigherGenusGhostCorrelatorData) : Prop :=
-  data.anomalyDifference = data.bInsertions - data.cInsertions ∧
-  data.anomalyDifference =
-    data.twiceLambdaMinusOne * ((data.genus : ℤ) - 1) ∧
-  data.bcCorrelator = data.partitionThetaPrimeFormFactor ∧
-  data.thetaDenominator ≠ 0 ∧
-  data.betaGammaDeltaCorrelator = 1 / data.thetaDenominator
+  anomalyDifference_eq_insertions : anomalyDifference = bInsertions - cInsertions
+  /-- Ghost-number anomaly `n-m=(2λ-1)(h-1)`. -/
+  anomalyDifference_eq :
+    anomalyDifference = twiceLambdaMinusOne * ((genus : ℤ) - 1)
+  /-- Factorized `bc` correlator structure. -/
+  bcCorrelator_eq : bcCorrelator = partitionThetaPrimeFormFactor
+  thetaDenominator_ne_zero : thetaDenominator ≠ 0
+  /-- Inverse theta-denominator structure for the `delta(beta) delta(gamma)` correlator. -/
+  betaGammaDeltaCorrelator_eq : betaGammaDeltaCorrelator = 1 / thetaDenominator
 
 /-- Higher-loop vacuum-amplitude data in the PCO contour formalism. -/
 structure HigherLoopVacuumVanishingData where
@@ -242,21 +206,13 @@ structure HigherLoopVacuumVanishingData where
   boundaryIsVerticalSlitsOnly : SourceClaim
   xiPeriodIntegralZero : SourceClaim
   supersymmetryWardIdentity : SourceClaim
-
-/-- Higher-loop vacuum package:
-for genus `h≥2`, `2h-2` PCOs per chirality, contour reduction to vertical slits,
-and supersymmetry/BRST argument leading to vanishing vacuum amplitude. -/
-def HigherLoopVacuumVanishingPackage
-    (data : HigherLoopVacuumVanishingData) : Prop :=
-  data.genus ≥ 2 ∧
-  data.holomorphicPcos = 2 * (data.genus : ℤ) - 2 ∧
-  data.antiholomorphicPcos = 2 * (data.genus : ℤ) - 2 ∧
-  data.boundaryIntegral = data.correctedIntegrandBoundaryContribution ∧
-  data.vacuumAmplitude = data.boundaryIntegral ∧
-  data.boundaryIsVerticalSlitsOnly ∧
-  data.xiPeriodIntegralZero ∧
-  data.supersymmetryWardIdentity ∧
-  data.vacuumAmplitude = 0
+  genus_ge_two : genus ≥ 2
+  holomorphicPcos_eq : holomorphicPcos = 2 * (genus : ℤ) - 2
+  antiholomorphicPcos_eq : antiholomorphicPcos = 2 * (genus : ℤ) - 2
+  boundaryIntegral_eq : boundaryIntegral = correctedIntegrandBoundaryContribution
+  vacuumAmplitude_eq_boundaryIntegral : vacuumAmplitude = boundaryIntegral
+  /-- Supersymmetry/BRST argument leading to vanishing vacuum amplitude. -/
+  vacuumAmplitude_eq_zero : vacuumAmplitude = 0
 
 /-- Full four-supergraviton coupling-function data across perturbative orders. -/
 structure FourGravitonCouplingFunctionData where
@@ -270,21 +226,19 @@ structure FourGravitonCouplingFunctionData where
   fullAmplitude : ComplexAmplitude
   oneLoopAZeroShift : ℝ
   higherLoopAZeroCorrectionAbsent : SourceClaim
-/-- Full four-supergraviton package:
-`A_4 = const * K_NS * f(s,t;g_s)`, with the perturbative `α'^0` one-loop shift and
-absence of further perturbative `α'^0` corrections. -/
-def FourGravitonCouplingFunctionPackage
-    (data : FourGravitonCouplingFunctionData) : Prop :=
-  data.alphaPrime > 0 ∧
-  data.stringCoupling > 0 ∧
-  data.mandelstamS + data.mandelstamT + data.mandelstamU = 0 ∧
-  data.fullAmplitude =
-    (((Real.pi ^ (2 : ℕ) * data.stringCoupling ^ (2 : ℕ) *
-        data.alphaPrime ^ (3 : ℕ) / 16 * data.couplingFunction.value : ℝ) : ℂ) *
-      data.nsKinematicTensor) ∧
-  data.oneLoopAZeroShift =
-    data.stringCoupling ^ (2 : ℕ) /
-      (3 * (2 : ℝ) ^ (7 : ℕ) * Real.pi ^ (3 : ℕ) * data.alphaPrime ^ (4 : ℕ)) ∧
-  data.higherLoopAZeroCorrectionAbsent
+  alphaPrime_pos : alphaPrime > 0
+  stringCoupling_pos : stringCoupling > 0
+  mandelstam_sum_zero : mandelstamS + mandelstamT + mandelstamU = 0
+  /-- Full four-supergraviton amplitude `A_4 = const * K_NS * f(s,t;g_s)`. -/
+  fullAmplitude_eq :
+    fullAmplitude =
+      (((Real.pi ^ (2 : ℕ) * stringCoupling ^ (2 : ℕ) *
+          alphaPrime ^ (3 : ℕ) / 16 * couplingFunction.value : ℝ) : ℂ) *
+        nsKinematicTensor)
+  /-- Perturbative `alpha'^0` one-loop shift. -/
+  oneLoopAZeroShift_eq :
+    oneLoopAZeroShift =
+      stringCoupling ^ (2 : ℕ) /
+        (3 * (2 : ℝ) ^ (7 : ℕ) * Real.pi ^ (3 : ℕ) * alphaPrime ^ (4 : ℕ))
 
 end PhysicsLogic.StringTheory

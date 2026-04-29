@@ -43,7 +43,7 @@ architectural clarity, not full mathematical rigor.
   endpoint data. Arithmetic checks over these definitions are local examples;
   exported theorem content is limited to reusable parity, picture-balance,
   cylinder-positivity, denominator, and PCO-contour coherence facts.
-- `SuperstringExplicitComputations.lean`: Section-08 interfaces for explicit tree/loop superstring amplitudes (NSNS and RR), spin-structure/PCO prescriptions, higher-genus ghost correlator formulas, and higher-loop vacuum/coupling-function constraints.
+- `SuperstringExplicitComputations.lean`: Section-08 law structures for explicit tree/loop superstring amplitudes (NSNS and RR), spin-structure/PCO prescriptions, higher-genus ghost correlator formulas, and higher-loop vacuum/coupling-function constraints. The old package predicate layer is retired.
 - `ClosedStringFieldTheory.lean`: theorem-bearing Section-05 substrate for
   closed-string kinematic kernels, off-shell cycle dimensions, scalar
   BRST/exterior cancellation, Siegel propagator composition, 1PI action

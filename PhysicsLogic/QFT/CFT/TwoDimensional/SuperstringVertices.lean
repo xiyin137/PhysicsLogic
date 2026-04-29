@@ -27,28 +27,16 @@ structure NsnsPictureRaisingStateOperatorData (H : Type*) [Zero H] [SMul ℂ H] 
   etaXiContribution : H
   /-- Eta-xi terms vanish after insertion into the sphere correlator. -/
   etaXiTermsDropOutInSphereCorrelator : sphereCorrelator etaXiContribution = 0
-
-/-- Picture-raised NSNS vertex relation:
-`V^(0,0) = lim X X̃ V^(-1,-1)` at the insertion. -/
-def NsnsPictureRaisedVertexEquation {H : Type*} [Zero H] [SMul ℂ H]
-    (data : NsnsPictureRaisingStateOperatorData H) : Prop :=
-  data.pcoCollisionSingularPart = 0 ∧
-    data.vertexZeroZero = data.pcoBar (data.pco data.vertexMinusOneMinusOne)
-
-/-- Integrated-vertex conversion relation from `b_{-1}\tilde b_{-1}` insertion:
-`\tilde b_{-1} b_{-1} V^(0,0) = (1/4) G^m_{-1/2}\tilde G^m_{-1/2} V^m`. -/
-def NsnsIntegratedVertexConversionEquation {H : Type*} [Zero H] [SMul ℂ H]
-    (data : NsnsPictureRaisingStateOperatorData H) : Prop :=
-  data.bBarMinusOne (data.bMinusOne data.vertexZeroZero) =
+  /-- Picture-raised NSNS vertex relation:
+  `V^(0,0) = lim X X̃ V^(-1,-1)` at the insertion. -/
+  pictureRaisedVertex :
+    vertexZeroZero = pcoBar (pco vertexMinusOneMinusOne)
+  /-- Integrated-vertex conversion relation from `b_{-1}\tilde b_{-1}` insertion:
+  `\tilde b_{-1} b_{-1} V^(0,0) = (1/4) G^m_{-1/2}\tilde G^m_{-1/2} V^m`. -/
+  integratedVertexConversion :
+    bBarMinusOne (bMinusOne vertexZeroZero) =
     (1 / 4 : ℂ) •
-      data.matterSupercurrentMinusHalf
-        (data.matterSupercurrentBarMinusHalf data.matterPrimaryState)
-
-/-- Combined CFT package for NSNS picture raising and integrated-vertex conversion. -/
-def NsnsPictureRaisingStateOperatorPackage {H : Type*} [Zero H] [SMul ℂ H]
-    (data : NsnsPictureRaisingStateOperatorData H) : Prop :=
-  NsnsPictureRaisedVertexEquation data ∧
-    NsnsIntegratedVertexConversionEquation data ∧
-    data.sphereCorrelator data.etaXiContribution = 0
+      matterSupercurrentMinusHalf
+        (matterSupercurrentBarMinusHalf matterPrimaryState)
 
 end PhysicsLogic.QFT.CFT.TwoDimensional

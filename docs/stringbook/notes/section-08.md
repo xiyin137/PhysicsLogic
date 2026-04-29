@@ -36,24 +36,24 @@
   `nsnsfgen`, `fstalpha`).
 
 ## Candidate Formalization Units
-- `TreeLevelSuperstringPcoPackage`
-- `NsnsPictureRaisingPackage`
-- `NsnsThreePointSupergravityPackage`
-- `NsnsFourPointTreePackage`
-- `FourPointLowEnergyExpansionPackage`
-- `RrFourPointTreePackage`
-- `OneLoopNsnsSpinStructurePackage`
-- `OneLoopNsnsLowMultiplicityVanishingPackage`
-- `OneLoopNsnsFourPointPackage`
-- `OneLoopRrFourPointPackage`
-- `HigherGenusGhostCorrelatorPackage`
-- `HigherLoopVacuumVanishingPackage`
-- `FourGravitonCouplingFunctionPackage`
+- `TreeLevelSuperstringPcoData`
+- `NsnsPictureRaisingData`
+- `NsnsThreePointSupergravityData`
+- `NsnsFourPointTreeData`
+- `FourPointLowEnergyExpansionData`
+- `RrFourPointTreeData`
+- `OneLoopNsnsSpinStructureData`
+- `OneLoopNsnsLowMultiplicityVanishingData`
+- `OneLoopNsnsFourPointData`
+- `OneLoopRrFourPointData`
+- `HigherGenusGhostCorrelatorData`
+- `HigherLoopVacuumVanishingData`
+- `FourGravitonCouplingFunctionData`
 
 ## Assumption Candidates
 - Candidate new `AssumptionId`: `stringSuperExplicitTreeLevelPcoAmplitude`.
 - The NSNS picture-raising candidate is retired from the assumption registry;
-  the QFT lane keeps the state/operator package as typed CFT data.
+  the QFT lane keeps the state/operator law structure as typed CFT data.
 - Candidate new `AssumptionId`: `stringSuperExplicitNsnsThreePointSupergravity`.
 - Candidate new `AssumptionId`: `stringSuperExplicitNsnsFourPointTreeKernel`.
 - Candidate new `AssumptionId`: `stringSuperExplicitFourPointLowEnergyExpansion`.
@@ -68,18 +68,13 @@
 
 ## Current Formalization Mapping
 - `PhysicsLogic/QFT/CFT/TwoDimensional/SuperstringVertices.lean`:
-  `NsnsPictureRaisingStateOperatorPackage` (state/operator encoding of
-  the picture-raised fixed-vertex and integrated-vertex conversion equations).
-- `PhysicsLogic/QFT/CFT/TwoDimensional/SuperstringVertices.lean`:
-  physics-interface hardening replaced checklist booleans with claim-typed
-  fields (`SuperstringVertexClaim := Prop`) and removed `= true` placeholders
-  from NSNS picture-raising package predicates.
+  `NsnsPictureRaisingStateOperatorData` carries the PCO collision regularity,
+  picture-raised fixed-vertex equation, integrated-vertex conversion equation,
+  and eta-xi sphere-correlator vanishing as typed fields.
 - `PhysicsLogic/StringTheory/SuperstringExplicitComputations.lean`:
-  `NsnsPictureRaisingPackage` now delegates to the CFT state/operator package.
-- `PhysicsLogic/StringTheory/SuperstringExplicitComputations.lean`:
-  checklist booleans in explicit-amplitude data packages were hardened to
-  claim-typed fields (`SuperstringExplicitClaim := Prop`), removing `= true`
-  placeholders from package predicates.
+  detached `*Package` predicates have been retired. The tree/loop amplitude,
+  spin-structure, low-energy, higher-genus ghost, and vacuum/coupling-function
+  equations now live directly as fields on the corresponding data structures.
 
 ## Subsections
 - [x] 8.1 Tree-level superstring amplitudes (p.164)
@@ -96,5 +91,5 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumption candidates triaged; typed package interfaces retained where
-  they parse the source equations.
+- [x] Assumption candidates triaged; detached package predicates retired in
+  favor of typed law fields on data structures.
