@@ -61,7 +61,7 @@ rather than more metadata.
 | 13 | AQFT old projection cleanup | Closed | Keep scan gate |
 | 14 | Semantic audit of `notes : String` | Open | Stage 5 migration sprint |
 | 15 | `Dimful` to `Quantity dimension` | Open | Stage 5 units sprint |
-| 16 | Typed `IsFrameworkInstance` relation | Closed in Lean for first client | Keep applying `FrameworkRealization` to canonical instances; first client is affine U(1) Maxwell |
+| 16 | Typed `FrameworkRealization` witness | Closed in Lean for first client | Keep applying `FrameworkRealization` to canonical instances; first client is affine U(1) Maxwell |
 | 17 | Typed `IsLimitOf` relation | Partial | First concrete SUSY cutoff-trace client landed; extend next to KG/Wightman-AQFT/EFT limits |
 | 18 | Black-hole first law variational identity | Partial | Thermodynamics/singularity theorem records removed; first-law solved variation now proves zero residual; continue toward concrete horizon-area and surface-gravity derivations |
 | 19 | Liouville theorem should not be a structure field | Closed in Lean | Keep regression tests |
@@ -284,9 +284,9 @@ Deliverables:
   partial canonical validation.  The current affine example already supplies
   classical gauge-invariant quantities for field-strength components,
   `F_{μν}F^{μν}`, and the Maxwell Lagrangian density.
-- Apply `IsFrameworkInstance` to additional canonical instances only when the
-  concrete object supplies an interpretation map and non-vacuous admissibility
-  predicate.
+- Add `FrameworkRealization` witnesses for additional canonical instances only
+  when the concrete object supplies an interpretation map and non-vacuous
+  admissibility predicate.
 
 Acceptance:
 

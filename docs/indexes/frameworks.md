@@ -16,9 +16,8 @@ Important framework entry points:
 
 `PaperLogic/` is source/provenance metadata for these frameworks.
 
-The generic load-bearing relation is
-`PhysicsLogic.Philosophy.FrameworkRealization`, with predicate shorthand
-`IsFrameworkInstance`.  A framework instance must supply a concrete object, an
-interpretation map into a framework view, and a non-vacuous admissibility
-predicate whose proof implies framework validity.  The current first client is
-the affine U(1) Maxwell example.
+The generic load-bearing witness is
+`PhysicsLogic.Philosophy.FrameworkRealization`.  A framework instance must
+supply a concrete object, an interpretation map into a framework view, and a
+non-vacuous admissibility predicate whose proof implies framework validity.  The
+current first client is the affine U(1) Maxwell example.

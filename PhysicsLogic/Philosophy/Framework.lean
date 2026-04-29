@@ -91,11 +91,6 @@ structure FrameworkRealization
   validity_of_admissible :
     ∀ object, admissible object -> view.validity (toTheory object)
 
-/-- Predicate form of a load-bearing framework instance. -/
-def IsFrameworkInstance
-    (view : TheoryView.{u}) (Concrete : Type v) : Prop :=
-  Nonempty (FrameworkRealization view Concrete)
-
 namespace FrameworkRealization
 
 theorem selected_validity
@@ -107,17 +102,6 @@ theorem selected_validity
     realization.concrete_admissible
 
 end FrameworkRealization
-
-namespace IsFrameworkInstance
-
-theorem validity_holds
-    {view : TheoryView.{u}} {Concrete : Type v}
-    (hinstance : IsFrameworkInstance view Concrete) :
-    view.validity view.theory := by
-  rcases hinstance with ⟨realization⟩
-  exact realization.selected_validity
-
-end IsFrameworkInstance
 
 /-- Typeclass for framework objects that carry a canonical theory-level view.
 

@@ -1351,9 +1351,9 @@ example (E : ℝ) :
   AffineEMPotential.sourceFreeMaxwell_of_affine _
 
 example (E : ℝ) :
-    PhysicsLogic.Philosophy.IsFrameworkInstance
+    PhysicsLogic.Philosophy.FrameworkRealization
       (affineMaxwellFrameworkView E) AffineEMPotential :=
-  constantElectricXIsFrameworkInstance E
+  constantElectricXFrameworkRealization E
 
 example (E : ℝ) :
     (affineMaxwellFrameworkView E).id =
@@ -1363,8 +1363,8 @@ example (E : ℝ) :
 
 example (E : ℝ) :
     (affineMaxwellFrameworkView E).validity (constantElectricXTheory E) :=
-  PhysicsLogic.Philosophy.IsFrameworkInstance.validity_holds
-    (constantElectricXIsFrameworkInstance E)
+  PhysicsLogic.Philosophy.FrameworkRealization.selected_validity
+    (constantElectricXFrameworkRealization E)
 
 example :
     AffineScalarField.toScalarField timeLinearScalar (fun _ => 0) = 1 := by

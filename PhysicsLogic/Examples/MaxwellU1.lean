@@ -377,9 +377,4 @@ def constantElectricXFrameworkRealization (E : ℝ) :
     intro lambda μ ν
     exact AffineEMPotential.fieldStrength_gaugeTransform A lambda μ ν
 
-/-- Predicate-level instance evidence for the affine U(1) Maxwell framework. -/
-def constantElectricXIsFrameworkInstance (E : ℝ) :
-    IsFrameworkInstance (affineMaxwellFrameworkView E) AffineEMPotential :=
-  ⟨constantElectricXFrameworkRealization E⟩
-
 end PhysicsLogic.Examples.MaxwellU1
