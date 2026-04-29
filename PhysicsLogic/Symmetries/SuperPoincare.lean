@@ -28,33 +28,36 @@ def opAntiComm {H : Type*} [AddCommGroup H] [Module ℂ H]
 def deltaFin {n : ℕ} (i j : Fin n) : ComplexDimensionless :=
   if i = j then 1 else 0
 
-/-- Data package for `d`-dimensional `${\cal N}`-extended super-Poincare algebra. -/
+/-- Law-bearing data for `d`-dimensional `${\cal N}`-extended super-Poincare algebra. -/
 structure SuperPoincareAlgebraData (d N K : ℕ) (H : Type*) [AddCommGroup H] [Module ℂ H] where
   gamma : Fin d → Fin K → Fin K → ComplexDimensionless
   Q : Fin N → Fin K → Endomorphism H
   Qbar : Fin N → Fin K → Endomorphism H
   P : Fin d → Endomorphism H
   centralCharge : Fin N → Fin N → ComplexDimensionless
-
-/-- Supercharge anticommutator relation with momentum and central-charge terms. -/
-def NExtendedSuperPoincareRelation {d N K : ℕ} {H : Type*} [AddCommGroup H] [Module ℂ H]
-    (data : SuperPoincareAlgebraData d N K H) : Prop :=
-  (∀ A : Fin N, ∀ alpha : Fin K, ∀ mu : Fin d,
-    opComm (data.Q A alpha) (data.P mu) = 0) ∧
-  (∀ A B : Fin N, ∀ alpha beta : Fin K,
-    opAntiComm (data.Q A alpha) (data.Qbar B beta) =
+  momentum_commutes : ∀ A : Fin N, ∀ alpha : Fin K, ∀ mu : Fin d,
+    opComm (Q A alpha) (P mu) = 0
+  supercharge_anticomm : ∀ A B : Fin N, ∀ alpha beta : Fin K,
+    opAntiComm (Q A alpha) (Qbar B beta) =
       (∑ mu : Fin d,
-        (-2 * deltaFin A B * data.gamma mu alpha beta) • data.P mu) +
-      (-2 * Complex.I * data.centralCharge A B * deltaFin alpha beta) •
-        (1 : Endomorphism H))
+        (-2 * deltaFin A B * gamma mu alpha beta) • P mu) +
+      (-2 * Complex.I * centralCharge A B * deltaFin alpha beta) •
+        (1 : Endomorphism H)
 
-/-- Massless supermultiplet state-count relation in terms of `N` and minimal spinor dimension `K`. -/
-def MasslessSupermultipletDimension (N K multipletDim : ℕ) : Prop :=
-  multipletDim = 2 ^ ((N * K) / 4)
+/-- Massless supermultiplet state-count data in terms of `N` and minimal spinor dimension `K`. -/
+structure MasslessSupermultipletData where
+  N : ℕ
+  K : ℕ
+  multipletDim : ℕ
+  dimension_law : multipletDim = 2 ^ ((N * K) / 4)
 
-/-- BPS bound/saturation package for central-charge-extended supersymmetry. -/
-def BpsBoundSaturation (mass centralAbs : MassScale) (preservedSupercharges : ℕ) : Prop :=
-  mass ≥ centralAbs ∧ (mass = centralAbs → preservedSupercharges > 0)
+/-- BPS state data for central-charge-extended supersymmetry. -/
+structure BpsStateData where
+  mass : MassScale
+  centralAbs : MassScale
+  preservedSupercharges : ℕ
+  bps_bound : mass ≥ centralAbs
+  saturation_preserves_supercharge : mass = centralAbs → preservedSupercharges > 0
 
 /-- 4D `${\cal N}=1` superspace differential-operator data (`Q`, `D`, and translations). -/
 structure N1SuperspaceData (H : Type*) [AddCommGroup H] [Module ℂ H] where
@@ -64,39 +67,31 @@ structure N1SuperspaceData (H : Type*) [AddCommGroup H] [Module ℂ H] where
   D : Fin 2 → Endomorphism H
   Dbar : Fin 2 → Endomorphism H
   P : Fin 4 → Endomorphism H
+  Q_Q_zero : ∀ a b : Fin 2, opAntiComm (Q a) (Q b) = 0
+  Qbar_Qbar_zero : ∀ ad bd : Fin 2, opAntiComm (Qbar ad) (Qbar bd) = 0
+  Q_Qbar_translation : ∀ a bd : Fin 2,
+    opAntiComm (Q a) (Qbar bd) =
+      ∑ mu : Fin 4, (2 * sigma mu a bd) • P mu
+  D_D_zero : ∀ a b : Fin 2, opAntiComm (D a) (D b) = 0
+  Dbar_Dbar_zero : ∀ ad bd : Fin 2, opAntiComm (Dbar ad) (Dbar bd) = 0
+  D_Dbar_translation : ∀ a bd : Fin 2,
+    opAntiComm (D a) (Dbar bd) =
+      ∑ mu : Fin 4, (-2 * sigma mu a bd) • P mu
+  D_Q_zero : ∀ a b : Fin 2, opAntiComm (D a) (Q b) = 0
+  Dbar_Qbar_zero : ∀ ad bd : Fin 2, opAntiComm (Dbar ad) (Qbar bd) = 0
+  Q_Dbar_zero : ∀ a bd : Fin 2, opAntiComm (Q a) (Dbar bd) = 0
+  D_Qbar_zero : ∀ a bd : Fin 2, opAntiComm (D a) (Qbar bd) = 0
 
-/-- 4D `${\cal N}=1` superspace anticommutator relations for supercharges and superderivatives. -/
-def N1SuperspaceAlgebra {H : Type*} [AddCommGroup H] [Module ℂ H]
-    (data : N1SuperspaceData H) : Prop :=
-  (∀ a b : Fin 2, opAntiComm (data.Q a) (data.Q b) = 0) ∧
-  (∀ ad bd : Fin 2, opAntiComm (data.Qbar ad) (data.Qbar bd) = 0) ∧
-  (∀ a bd : Fin 2,
-    opAntiComm (data.Q a) (data.Qbar bd) =
-      ∑ mu : Fin 4, (2 * data.sigma mu a bd) • data.P mu) ∧
-  (∀ a b : Fin 2, opAntiComm (data.D a) (data.D b) = 0) ∧
-  (∀ ad bd : Fin 2, opAntiComm (data.Dbar ad) (data.Dbar bd) = 0) ∧
-  (∀ a bd : Fin 2,
-    opAntiComm (data.D a) (data.Dbar bd) =
-      ∑ mu : Fin 4, (-2 * data.sigma mu a bd) • data.P mu) ∧
-  (∀ a b : Fin 2, opAntiComm (data.D a) (data.Q b) = 0) ∧
-  (∀ ad bd : Fin 2, opAntiComm (data.Dbar ad) (data.Qbar bd) = 0) ∧
-  (∀ a bd : Fin 2, opAntiComm (data.Q a) (data.Dbar bd) = 0) ∧
-  (∀ a bd : Fin 2, opAntiComm (data.D a) (data.Qbar bd) = 0)
-
-/-- Chiral/anti-chiral superfield constraint package in 4D `${\cal N}=1` superspace. -/
+/-- Chiral/anti-chiral superfield constraint data in 4D `${\cal N}=1` superspace. -/
 structure N1ChiralConstraintData (H : Type*) [AddCommGroup H] [Module ℂ H] where
   D : Fin 2 → Endomorphism H
   Dbar : Fin 2 → Endomorphism H
   chiralField : H
   antichiralField : H
+  chiral_constraint : ∀ ad : Fin 2, Dbar ad chiralField = 0
+  antichiral_constraint : ∀ a : Fin 2, D a antichiralField = 0
 
-/-- Chiral (`Dbar Phi = 0`) and anti-chiral (`D PhiBar = 0`) constraints. -/
-def N1ChiralConstraints {H : Type*} [AddCommGroup H] [Module ℂ H]
-    (data : N1ChiralConstraintData H) : Prop :=
-  (∀ ad : Fin 2, data.Dbar ad data.chiralField = 0) ∧
-  (∀ a : Fin 2, data.D a data.antichiralField = 0)
-
-/-- Abelian 4D `${\cal N}=1` vector-superfield gauge package. -/
+/-- Abelian 4D `${\cal N}=1` vector-superfield gauge data. -/
 structure N1VectorGaugeData (H : Type*) [AddCommGroup H] [Module ℂ H] where
   V : H
   Vprime : H
@@ -105,32 +100,31 @@ structure N1VectorGaugeData (H : Type*) [AddCommGroup H] [Module ℂ H] where
   DbarSqD : Fin 2 → Endomorphism H
   W : Fin 2 → H
   Wprime : Fin 2 → H
+  gauge_transform : Vprime = V + Complex.I • lambda - Complex.I • lambdaBar
+  field_strength_law : ∀ a : Fin 2,
+    W a = DbarSqD a V ∧
+      Wprime a = DbarSqD a Vprime ∧
+      Wprime a = W a
 
-/-- Vector-superfield gauge transformation and field-strength invariance/chirality interface. -/
-def N1VectorGaugeFieldStrengthPackage {H : Type*} [AddCommGroup H] [Module ℂ H]
-    (data : N1VectorGaugeData H) : Prop :=
-  data.Vprime = data.V + Complex.I • data.lambda - Complex.I • data.lambdaBar ∧
-  (∀ a : Fin 2,
-    data.W a = data.DbarSqD a data.V ∧
-      data.Wprime a = data.DbarSqD a data.Vprime ∧
-      data.Wprime a = data.W a)
+/-- Holomorphic one-loop exact beta-function data for 4D `${\cal N}=1` Wilsonian coupling. -/
+structure N1HolomorphicBetaData where
+  beta : ComplexCoupling → ComplexCoupling
+  one_loop_exact : ∃ a0 : ComplexCoupling, ∀ tau : ComplexCoupling, beta tau = a0
 
-/-- Holomorphic one-loop exact beta-function interface for 4D `${\cal N}=1` Wilsonian coupling. -/
-def N1HolomorphicOneLoopBeta
-    (beta : ComplexCoupling → ComplexCoupling) : Prop :=
-  ∃ a0 : ComplexCoupling, ∀ tau : ComplexCoupling, beta tau = a0
-
-/-- NSVZ beta-function relation interface for canonically normalized coupling. -/
-def NsvzBetaRelation
-    (N : ℕ) (sumCasimir anomalousWeight gCanonical : ScalingDimension)
-    (lhs : BetaFunctionValue) : Prop :=
-  lhs =
+/-- NSVZ beta-function relation data for canonically normalized coupling. -/
+structure NsvzBetaData where
+  N : ℕ
+  sumCasimir : ScalingDimension
+  anomalousWeight : ScalingDimension
+  gCanonical : ScalingDimension
+  lhs : BetaFunctionValue
+  nsvz_relation : lhs =
     (1 / (2 * Real.pi)) *
       ((3 * (N : ℝ) - sumCasimir * (1 - 2 * anomalousWeight)) /
         (1 - (N : ℝ) * gCanonical ^ (2 : ℕ) / (4 * Real.pi ^ (2 : ℕ)))
       )
 
-/-- 4D `${\cal N}=2` prepotential package (`K` and `tau_{ij}` from one holomorphic `F`). -/
+/-- 4D `${\cal N}=2` prepotential data (`K` and `tau_{ij}` from one holomorphic `F`). -/
 structure N2PrepotentialData (r : ℕ) where
   prepotential :
     (Fin r → ComplexDimensionless) → ComplexDimensionless
@@ -140,23 +134,27 @@ structure N2PrepotentialData (r : ℕ) where
   kahler : (Fin r → ComplexDimensionless) → ScalingDimension
   tau :
     Fin r → Fin r → (Fin r → ComplexDimensionless) → ComplexDimensionless
-
-/-- `${\cal N}=2` prepotential constraints for Abelian vector multiplet effective actions. -/
-def N2PrepotentialConstraints {r : ℕ} (data : N2PrepotentialData r) : Prop :=
-  (∀ phi : Fin r → ComplexDimensionless,
-    data.kahler phi =
+  kahler_from_prepotential : ∀ phi : Fin r → ComplexDimensionless,
+    kahler phi =
       (1 / (2 * Real.pi)) *
-        Complex.im (∑ i : Fin r, star (phi i) * data.dF i phi)) ∧
-  (∀ i j : Fin r, ∀ phi : Fin r → ComplexDimensionless,
-    data.tau i j phi = data.d2F i j phi)
+        Complex.im (∑ i : Fin r, star (phi i) * dF i phi)
+  tau_from_second_derivative : ∀ i j : Fin r, ∀ phi : Fin r → ComplexDimensionless,
+    tau i j phi = d2F i j phi
 
-/-- 3D `${\cal N}=2` Chern-Simons-matter `D`-term elimination interface. -/
-def ThreeDN2SigmaDtermRelation (k sigma source : ScalingDimension) : Prop :=
-  k ≠ 0 ∧ sigma = -(2 * Real.pi / k) * source
+/-- 3D `${\cal N}=2` Chern-Simons-matter `D`-term elimination data. -/
+structure ThreeDN2SigmaDtermData where
+  k : ScalingDimension
+  sigma : ScalingDimension
+  source : ScalingDimension
+  nonzero_level : k ≠ 0
+  sigma_relation : sigma = -(2 * Real.pi / k) * source
 
-/-- 3D `${\cal N}=3` quartic superpotential relation after integrating out auxiliary adjoint chiral field. -/
-def ThreeDN3QuarticSuperpotential
-    (k bilinear W : ComplexCoupling) : Prop :=
-  k ≠ 0 ∧ W = ((2 * Real.pi) / k) * bilinear ^ (2 : ℕ)
+/-- 3D `${\cal N}=3` quartic superpotential data after integrating out an auxiliary adjoint chiral field. -/
+structure ThreeDN3QuarticSuperpotentialData where
+  k : ComplexCoupling
+  bilinear : ComplexCoupling
+  W : ComplexCoupling
+  nonzero_level : k ≠ 0
+  superpotential_relation : W = ((2 * Real.pi) / k) * bilinear ^ (2 : ℕ)
 
 end PhysicsLogic.Symmetries.SuperPoincare

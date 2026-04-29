@@ -14,15 +14,15 @@
 - Summarizes 4D `${\cal N}=2` gauge-theory organization via `${\cal N}=1` superfields, prepotential constraints, and 3D supersymmetric Chern-Simons-matter constructions including `${\cal N}=3` quartic superpotential relation.
 
 ## Candidate Formalization Units
-- `NExtendedSuperPoincareRelation`: anticommutator relation for supercharges, momentum, and central charge.
-- `MasslessSupermultipletDimension`: massless multiplet state-count relation.
-- `BpsBoundSaturation`: BPS bound and saturation-preserved supercharge interface.
-- `N1SuperspaceAlgebra`: 4D `${\cal N}=1` superspace `Q/D` anticommutator package.
-- `N1ChiralConstraints`: chiral/anti-chiral superfield constraint package.
-- `N1VectorGaugeFieldStrengthPackage`: vector-superfield gauge transformation and field-strength invariance interface.
-- `N1HolomorphicOneLoopBeta`, `NsvzBetaRelation`: 4D `${\cal N}=1` RG relation interfaces.
-- `N2PrepotentialConstraints`: `${\cal N}=2` prepotential-determined `K`/`tau` interface.
-- `ThreeDN2SigmaDtermRelation`, `ThreeDN3QuarticSuperpotential`: 3D supersymmetric Chern-Simons-matter reduction interfaces.
+- `SuperPoincareAlgebraData`: anticommutator relation for supercharges, momentum, and central charge, carried as structure laws.
+- `MasslessSupermultipletData`: massless multiplet state-count relation.
+- `BpsStateData`: BPS bound and saturation-preserved-supercharge data.
+- `N1SuperspaceData`: 4D `${\cal N}=1` superspace `Q/D` anticommutator laws.
+- `N1ChiralConstraintData`: chiral/anti-chiral superfield constraint data.
+- `N1VectorGaugeData`: vector-superfield gauge transformation and field-strength invariance data.
+- `N1HolomorphicBetaData`, `NsvzBetaData`: 4D `${\cal N}=1` RG relation data.
+- `N2PrepotentialData`: `${\cal N}=2` prepotential-determined `K`/`tau` data.
+- `ThreeDN2SigmaDtermData`, `ThreeDN3QuarticSuperpotentialData`: 3D supersymmetric Chern-Simons-matter reduction data.
 
 ## Assumption Candidates
 - Candidate new `AssumptionId`: `symSuperPoincareAlgebra`.
@@ -39,17 +39,17 @@
 
 ## Current Formalization Mapping
 - Implemented in `PhysicsLogic/Symmetries/SuperPoincare.lean`:
-  `NExtendedSuperPoincareRelation`,
-  `MasslessSupermultipletDimension`,
-  `BpsBoundSaturation`,
-  `N1SuperspaceAlgebra`,
-  `N1ChiralConstraints`,
-  `N1VectorGaugeFieldStrengthPackage`,
-  `N1HolomorphicOneLoopBeta`,
-  `NsvzBetaRelation`,
-  `N2PrepotentialConstraints`,
-  `ThreeDN2SigmaDtermRelation`,
-  `ThreeDN3QuarticSuperpotential`.
+  `SuperPoincareAlgebraData`,
+  `MasslessSupermultipletData`,
+  `BpsStateData`,
+  `N1SuperspaceData`,
+  `N1ChiralConstraintData`,
+  `N1VectorGaugeData`,
+  `N1HolomorphicBetaData`,
+  `NsvzBetaData`,
+  `N2PrepotentialData`,
+  `ThreeDN2SigmaDtermData`,
+  `ThreeDN3QuarticSuperpotentialData`.
 
 ## Subsections
 - [x] M.1 1-particle representations of supersymmetry (p.769)
