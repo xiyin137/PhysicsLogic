@@ -22,43 +22,34 @@
   interpretation, and center-of-mass-quotiented vacuum moduli.
 
 ## Candidate Formalization Units
-- `M2NearHorizonPackage`
-- `M5NearHorizonPackage`
-- `D2GaugeCouplingRelation`
-- `N8SymIrFixedPointPackage`
-- `N8SymCoulombBranchSU2Package`
-- `N8SymCoulombBranchUNPackage`
-- `ABJMLevelQuantizationPackage`
-- `ABJMHolographicMapPackage`
-- `ABJMVacuumModuliPackage`
-- `ABJMKOneTwoEnhancementPackage`
-- `SixDZeroTwoSuperconformalPackage`
-- `SixDZeroTwoToFiveDPackage`
-- `SixDZeroTwoVacuumModuliPackage`
+- `M2NearHorizonData`
+- `M5NearHorizonData`
+- `D2GaugeCouplingData`
+- `N8SymIrFixedPointData`
+- `N8SymCoulombBranchSU2Data`
+- `N8SymCoulombBranchUNData`
+- `ABJMLevelQuantizationData`
+- `ABJMHolographicMapData`
+- `ABJMVacuumModuliData`
+- `ABJMKOneTwoEnhancementData`
+- `SixDZeroTwoSuperconformalData`
+- `SixDZeroTwoToFiveDData`
+- `SixDZeroTwoVacuumModuliData`
 
 ## Formalization Progress
-- Implemented in `PhysicsLogic/StringTheory/MTheoryHolography.lean` with all
-  listed package units assumption-wired.
-- Physics-interface hardening pass:
-  replaced string-tag placeholders in the `N=8` SYM, ABJM, and 6D `(0,2)`
-  packages with claim-typed fields (`MTheoryHolographyClaim := Prop`) so
-  superconformal-algebra/moduli-space identifications are encoded as physics
-  claims rather than literal string equalities.
+- Implemented in `PhysicsLogic/StringTheory/MTheoryHolography.lean` as
+  law-bearing data structures. Radius, coupling, compactification, moduli, and
+  enhancement relations now live as typed fields on the structures rather than
+  detached package predicates.
+- Physics-interface hardening pass: `N=8` SYM, ABJM, and 6D `(0,2)`
+  superconformal-algebra/moduli-space identifications are claim-typed
+  `SourceClaim` fields, while numerical and functional relations are explicit
+  Lean propositions on the law structures.
 
 ## Assumption Candidates
-- Candidate new `AssumptionId`: `stringMTheoryM2NearHorizonPackage`.
-- Candidate new `AssumptionId`: `stringMTheoryM5NearHorizonPackage`.
-- Candidate new `AssumptionId`: `stringMTheoryD2GaugeCouplingRelation`.
-- Candidate new `AssumptionId`: `stringMTheoryN8SymIrFixedPointPackage`.
-- Candidate new `AssumptionId`: `stringMTheoryN8SymCoulombBranchSU2`.
-- Candidate new `AssumptionId`: `stringMTheoryN8SymCoulombBranchUN`.
-- Candidate new `AssumptionId`: `stringMTheoryAbjmLevelQuantization`.
-- Candidate new `AssumptionId`: `stringMTheoryAbjmAdS4OrbifoldDuality`.
-- Candidate new `AssumptionId`: `stringMTheoryAbjmVacuumModuliSpace`.
-- Candidate new `AssumptionId`: `stringMTheoryAbjmKOneTwoEnhancement`.
-- Candidate new `AssumptionId`: `stringMTheorySixD02SuperconformalMultiplets`.
-- Candidate new `AssumptionId`: `stringMTheorySixD02ToFiveDCompactification`.
-- Candidate new `AssumptionId`: `stringMTheorySixD02VacuumModuli`.
+- No project-level assumption identifiers are retained for this section's old
+  package layer. Future hardening should attach source support to individual
+  claim fields or replace them with imported/derived theorem content.
 
 ## Subsections
 - [x] 21.1 The decoupling limit of M2 and M5-branes (p.484)
@@ -83,4 +74,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Old package assumption candidates retired from `PhysicsLogic/Assumptions.lean`

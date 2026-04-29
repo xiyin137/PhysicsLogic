@@ -297,32 +297,6 @@ def stringAdSCftHawkingPageTransition : String :=
   "string.adscft.hawking_page_transition"
 def stringAdSCftThermalStrongCoupling : String :=
   "string.adscft.thermal_strong_coupling"
-def stringMTheoryM2NearHorizonPackage : String :=
-  "string.mtheory.m2_near_horizon_package"
-def stringMTheoryM5NearHorizonPackage : String :=
-  "string.mtheory.m5_near_horizon_package"
-def stringMTheoryD2GaugeCouplingRelation : String :=
-  "string.mtheory.d2_gauge_coupling_relation"
-def stringMTheoryN8SymIrFixedPointPackage : String :=
-  "string.mtheory.n8sym_ir_fixed_point_package"
-def stringMTheoryN8SymCoulombBranchSU2 : String :=
-  "string.mtheory.n8sym_coulomb_branch_su2"
-def stringMTheoryN8SymCoulombBranchUN : String :=
-  "string.mtheory.n8sym_coulomb_branch_un"
-def stringMTheoryAbjmLevelQuantization : String :=
-  "string.mtheory.abjm_level_quantization"
-def stringMTheoryAbjmAdS4OrbifoldDuality : String :=
-  "string.mtheory.abjm_ads4_orbifold_duality"
-def stringMTheoryAbjmVacuumModuliSpace : String :=
-  "string.mtheory.abjm_vacuum_moduli_space"
-def stringMTheoryAbjmKOneTwoEnhancement : String :=
-  "string.mtheory.abjm_k1_k2_enhancement"
-def stringMTheorySixD02SuperconformalMultiplets : String :=
-  "string.mtheory.6d_02_superconformal_multiplets"
-def stringMTheorySixD02ToFiveDCompactification : String :=
-  "string.mtheory.6d_02_to_5d_compactification"
-def stringMTheorySixD02VacuumModuli : String :=
-  "string.mtheory.6d_02_vacuum_moduli"
 def stringAdS3D1D5InstantonChargeMap : String :=
   "string.ads3.d1d5_instanton_charge_map"
 def stringAdS3D1D5BranchStructure : String :=
@@ -1041,32 +1015,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "The AdS5 Hawking-Page transition package relating inverse temperature, horizon radius, and BH/AdS free-energy shift is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringAdSCftThermalStrongCoupling,
       "The strong-coupling thermal free-energy coefficient relation `f(infinity)=pi^2/8` for `N=4` SYM is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringMTheoryM2NearHorizonPackage,
-      "The M2-brane near-horizon relation `R^6 M11^6 = 32 pi^2 N2` with `R_AdS = R/2` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringMTheoryM5NearHorizonPackage,
-      "The M5-brane near-horizon relation `R^3 M11^3 = pi N5` with `R_AdS = 2R` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringMTheoryD2GaugeCouplingRelation,
-      "The D2/M-theory coupling map `gYM^2 = g_A/ell_A = M11^(3/2) R10` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringMTheoryN8SymIrFixedPointPackage,
-      "The 3D `N=8` SYM IR package with `so(7)->so(8)` enhancement and superconformal algebra `osp(8|4)` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringMTheoryN8SymCoulombBranchSU2,
-      "The rank-2 Coulomb-branch package `(S^1 x R^7)/Z_2` with dual-photon periodicity `sigma~sigma+gYM^2` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringMTheoryN8SymCoulombBranchUN,
-      "The general-rank 3D `N=8` SYM Coulomb-branch quotient package `(S^1 x R^7)^N/S_N` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringMTheoryAbjmLevelQuantization,
-      "ABJM Chern-Simons gauge-variation shift `Delta S_CS = 2 pi k n` with integer level quantization is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringMTheoryAbjmAdS4OrbifoldDuality,
-      "The ABJM/M-theory map on `AdS4 x S7/Z_k` with `R^6 M11^6 = 32 pi^2 kN`, `lambda=N/k`, and circle-reduction coupling relations is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringMTheoryAbjmVacuumModuliSpace,
-      "The ABJM vacuum moduli-space relation `M = (C^4/Z_k)^N/S_N` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringMTheoryAbjmKOneTwoEnhancement,
-      "For ABJM levels `k=1,2`, enhancement from `osp(6|4)` to `osp(8|4)` with topological `U(1)_T` structure is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringMTheorySixD02SuperconformalMultiplets,
-      "The 6D `(0,2)` superconformal package `osp(2,6|4)` with stress-tensor multiplet `D[0,2]` and KK family `D[0,k]` (weight `Delta=2k`) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringMTheorySixD02ToFiveDCompactification,
-      "The 6D `(0,2)` circle-compactification relation `gYM^2=(2pi)^2 R_M` and instanton mass relation `M_n=4pi^2 n/gYM^2=n/R_M` are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringMTheorySixD02VacuumModuli,
-      "The interacting `A_(N-1)` vacuum-moduli package with center-of-mass quotient and `N-1` tensor multiplets at generic vacua is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringAdS3D1D5InstantonChargeMap,
       "The D1/D5 instanton-number map (`n=Q1` for `T^4`, `n=Q1+Q5` for K3) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringAdS3D1D5BranchStructure,
