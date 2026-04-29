@@ -24,42 +24,33 @@
   `su(2|2) x su(2|2)`, and bound-state (`Q`-particle) dispersion.
 
 ## Candidate Formalization Units
-- `OneLoopSpinChainPackage`
-- `SingleMagnonDispersionPackage`
-- `HeisenbergBetheRootsPackage`
-- `BmnPpWaveMapPackage`
-- `PpWaveSpectrumPackage`
-- `CentrallyExtendedMagnonDispersion`
-- `WeakCouplingInterpolatingMapPackage`
-- `ZhukovskyVariablesPackage`
-- `MagnonSMatrixConsistencyPackage`
-- `CuspAnomalousDimensionPackage`
-- `CuspStrongCouplingPackage`
-- `BetheYangSystemPackage`
-- `BoundStateDispersionPackage`
+- `OneLoopSpinChainData`
+- `SingleMagnonDispersionData`
+- `HeisenbergBetheRootsData`
+- `BmnPpWaveMapData`
+- `PpWaveSpectrumData`
+- `CentrallyExtendedMagnonData`
+- `WeakCouplingInterpolatingMapData`
+- `ZhukovskyVariablesData`
+- `MagnonSMatrixConsistencyData`
+- `CuspAnomalousDimensionData`
+- `CuspStrongCouplingData`
+- `BetheYangSystemData`
+- `BoundStateDispersionData`
 
 ## Formalization Progress
 - Implemented in `PhysicsLogic/StringTheory/AdS5Integrability.lean` with all
-  listed package units assumption-wired.
+  listed equations carried as fields on law-bearing data structures.
 - Physics-interface hardening pass:
-  verified the section-23 interfaces are already predicate-first (no checklist
-  boolean placeholders and no string-tag equality placeholders in package
-  predicates).
+  retired the detached `*Package` Prop exports while preserving the spin-chain,
+  Bethe-root, BMN, pp-wave, magnon-dispersion, S-matrix, cusp, Bethe-Yang, and
+  bound-state equations in the corresponding typed structures.
 
 ## Assumption Candidates
-- Candidate new `AssumptionId`: `stringAdS5IntegrabilityOneLoopSpinChain`.
-- Candidate new `AssumptionId`: `stringAdS5IntegrabilitySingleMagnonDispersion`.
-- Candidate new `AssumptionId`: `stringAdS5IntegrabilityHeisenbergBetheRoots`.
-- Candidate new `AssumptionId`: `stringAdS5IntegrabilityBmnPpWaveMap`.
-- Candidate new `AssumptionId`: `stringAdS5IntegrabilityPpWaveSpectrum`.
-- Candidate new `AssumptionId`: `stringAdS5IntegrabilityMagnonDispersion`.
-- Candidate new `AssumptionId`: `stringAdS5IntegrabilityWeakCouplingMap`.
-- Candidate new `AssumptionId`: `stringAdS5IntegrabilityZhukovskyVariables`.
-- Candidate new `AssumptionId`: `stringAdS5IntegrabilitySMatrixConsistency`.
-- Candidate new `AssumptionId`: `stringAdS5IntegrabilityCuspBesEquation`.
-- Candidate new `AssumptionId`: `stringAdS5IntegrabilityCuspStrongCoupling`.
-- Candidate new `AssumptionId`: `stringAdS5IntegrabilityBetheYangSystem`.
-- Candidate new `AssumptionId`: `stringAdS5IntegrabilityBoundStateDispersion`.
+- No active `AssumptionId` declarations. The section remains a formula
+  substrate: the source equations are represented as structure laws, and
+  later paper-facing uses should introduce documented theorems or explicit
+  shared assumptions only when a paper benchmark actually consumes them.
 
 ## Subsections
 - [x] 23.1 Single-trace operators as spin chains (p.539)
