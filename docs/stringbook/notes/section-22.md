@@ -47,6 +47,10 @@
   semiclassical/quantum matching equations now live as fields on their
   corresponding law structures; the induced RR mass-shift formula remains a
   Lean theorem.
+- Retired the QFT-lane AdS3 current-algebra and mixed-flux package predicates.
+  Their equations and source claims now live as fields on typed CFT law
+  structures; the induced RR mass-shift formula and end-to-end consequences
+  remain Lean theorems.
 
 ## Candidate Formalization Units
 - `D1D5InstantonChargeData`
@@ -89,34 +93,39 @@
 - `D1D5ConformalManifoldGeometryPackage` (QFT lane)
 - `D1D5AttractorTauGamma0Package` (QFT lane)
 - `D1D5SymmetricProductOrbifoldLocusPackage` (QFT lane)
-- `AdS3Sl2BosonicWzwLevelRadiusRelation` (QFT lane)
-- `AdS3Sl2SpectralFlowAutomorphism` (QFT lane)
-- `AdS3Sl2RepresentationSpectrumPackage` (QFT lane)
-- `AdS3Sl2MassShellEnergyRelation` (QFT lane)
-- `AdS3NsnsWorldsheetMatterScftPackage` (QFT lane)
-- `AdS3NsnsAffineLevelShiftPackage` (QFT lane)
-- `AdS3NsnsSpinFieldGsoConstraintPackage` (QFT lane)
-- `AdS3NsnsSl2SpectralFlowAutomorphism` (QFT lane)
-- `AdS3NsnsSuperstringMassShellBpsPackage` (QFT lane)
-- `AdS3MixedFluxWorldsheetDeformationPackage` (QFT lane)
-- `AdS3MixedFluxMuKDefinitionCftPackage` (QFT lane)
-- `AdS3MixedFluxPulsatingTurningPointCftPackage` (QFT lane)
-- `AdS3MixedFluxPulsatingIntegralQuantizationCftPackage` (QFT lane)
-- `AdS3MixedFluxPulsatingBohrSommerfeldCftPackage` (QFT lane)
-- `AdS3MixedFluxPulsatingSpectrumCompositionalPackage` (QFT lane)
-- `AdS3MixedFluxPulsatingSpectrumPackage` (QFT lane)
-- `AdS3MixedFluxPulsatingThresholdCftPackage` (QFT lane)
-- `AdS3MixedFluxSftRrDeformationCftPackage` (QFT lane)
-- `AdS3MixedFluxMassShiftFromFourPointCftPackage` (QFT lane)
-- `AdS3MixedFluxPulsatingMassShiftConsistencyCftPackage` (QFT lane)
-- `AdS3MixedFluxFiniteKWzwFourPointReductionCftPackage` (QFT lane)
-- `AdS3MixedFluxWzwOpeStructureConstantCftPackage` (QFT lane)
-- `AdS3MixedFluxRrTwoStringBracketCftPackage` (QFT lane)
-- `AdS3MixedFluxSftRrSecondOrderCompositionalCftPackage` (QFT lane)
-- `AdS3MixedFluxRrSpectrumCorrectionCompositionalCftPackage` (QFT lane)
-- `AdS3MixedFluxRrSpectrumFromSecondOrderCftPackage` (QFT lane)
-- `AdS3MixedFluxSemiclassicalQuantumMatchCftPackage` (QFT lane)
-- `AdS3MixedFluxSemiclassicalQuantumMatchFromSecondOrderCftPackage` (QFT lane)
+- `AdS3Sl2BosonicWzwData` (QFT lane)
+- `AdS3Sl2SpectralFlowData` (QFT lane)
+- `AdS3Sl2SpectralFlowOperatorData` (QFT lane)
+- `AdS3Sl2RepresentationSpectrumData` (QFT lane)
+- `AdS3Sl2MassShellData` (QFT lane)
+- `AdS3NsnsWorldsheetMatterData` (QFT lane)
+- `AdS3NsnsAffineLevelShiftData` (QFT lane)
+- `AdS3NsnsSpinFieldGsoData` (QFT lane)
+- `AdS3NsnsSl2SpectralFlowData` (QFT lane)
+- `AdS3NsnsSl2SpectralFlowOperatorData` (QFT lane)
+- `AdS3NsnsSuperstringMassShellData` (QFT lane)
+- `AdS3MixedFluxWorldsheetData` (QFT lane)
+- `AdS3MixedFluxMuKDefinitionCftData` (QFT lane)
+- `AdS3MixedFluxPulsatingTurningPointCftData` (QFT lane)
+- `AdS3MixedFluxPulsatingIntegralQuantizationCftData` (QFT lane)
+- `AdS3MixedFluxPulsatingBohrSommerfeldCftData` (QFT lane)
+- `AdS3MixedFluxPulsatingSpectrumCompositionalData` (QFT lane)
+- `AdS3MixedFluxPulsatingSpectrumData` (QFT lane)
+- `AdS3MixedFluxPulsatingThresholdCftData` (QFT lane)
+- `AdS3MixedFluxSftRrDeformationCftData` (QFT lane)
+- `AdS3MixedFluxMassShiftFromFourPointCftData` (QFT lane)
+- `AdS3MixedFluxPulsatingMassShiftConsistencyCftData` (QFT lane)
+- `ads3_mixed_flux_pulsating_mass_shift_formula_cft` (QFT lane)
+- `AdS3MixedFluxFiniteKWzwFourPointReductionCftData` (QFT lane)
+- `AdS3MixedFluxWzwOpeStructureConstantCftData` (QFT lane)
+- `AdS3MixedFluxRrTwoStringBracketCftData` (QFT lane)
+- `AdS3MixedFluxSftRrSecondOrderCompositionalCftData` (QFT lane)
+- `AdS3MixedFluxRrSpectrumCorrectionCompositionalCftData` (QFT lane)
+- `AdS3MixedFluxRrSpectrumFromSecondOrderCftData` (QFT lane)
+- `AdS3MixedFluxSemiclassicalQuantumMatchCftData` (QFT lane)
+- `ads3_mixed_flux_semiclassical_quantum_match_consistency_from_compositional_cft` (QFT lane)
+- `AdS3MixedFluxSemiclassicalQuantumMatchFromSecondOrderCftData` (QFT lane)
+- `ads3_mixed_flux_semiclassical_quantum_match_consistency_from_second_order_cft` (QFT lane)
 
 ## Assumption Candidates
 - Candidate new `AssumptionId`: `stringAdS3D1D5InstantonChargeMap`.
@@ -148,8 +157,8 @@
 - Retired the QFT-lane D1-D5 conformal-manifold candidate `AssumptionId`
   entries; their typed package predicates remain as paper parsing surfaces.
 - Retired the QFT-lane AdS3 current-algebra and mixed-flux candidate
-  assumption entries and pass-through definitions. The typed package
-  predicates and compositional Lean theorems remain as the active paper-parsing
+  assumption entries and pass-through definitions. The typed law structures
+  and the induced mass-shift Lean theorems remain as the active paper-parsing
   substrate.
 
 ## Subsections
