@@ -108,11 +108,6 @@ structure PositivityContext
   caveats : List String
   notes : String := ""
 
-def PositivityContext.HasPositiveMeasure
-    {theory : VectorLikeGaugeTheory.{u, v, w, x}}
-    (context : PositivityContext theory) : Prop :=
-  context.positiveMeasureWeight context.selectedMeasureWeight
-
 /-! ## Concrete vector-like positivity substrate
 
 The following small objects are not a substitute for QCD, but they keep the
