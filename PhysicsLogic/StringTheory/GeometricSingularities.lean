@@ -19,17 +19,15 @@ structure Ns5TaubNutDualityData where
   taubNutMetricWithMonopoleConnection : SourceClaim
   decompactificationLimitGivesC2Quotient : SourceClaim
   normalizableMarginalDeformationsMatchBranePositions : SourceClaim
-/-- Section 19.1 package:
-NS5 transverse-circle background, Buscher duality to Taub-NUT, and orbifold limit. -/
-def Ns5TaubNutDualityPackage (data : Ns5TaubNutDualityData) : Prop :=
-  data.ns5Count > 0 /\
-  data.transverseCircleRadius > 0 /\
-  data.stringLengthSquared > 0 /\
-  data.smearedHarmonicProfile /\
-  data.buscherDualityAlongTransverseCircle /\
-  data.taubNutMetricWithMonopoleConnection /\
-  data.decompactificationLimitGivesC2Quotient /\
-  data.normalizableMarginalDeformationsMatchBranePositions
+  ns5Count_pos : ns5Count > 0
+  transverseCircleRadius_pos : transverseCircleRadius > 0
+  stringLengthSquared_pos : stringLengthSquared > 0
+  smeared_harmonic_profile : smearedHarmonicProfile
+  buscher_duality_along_transverse_circle : buscherDualityAlongTransverseCircle
+  taub_nut_metric_with_monopole_connection : taubNutMetricWithMonopoleConnection
+  decompactification_limit_gives_c2_quotient : decompactificationLimitGivesC2Quotient
+  normalizable_marginal_deformations_match_brane_positions :
+    normalizableMarginalDeformationsMatchBranePositions
 
 /-- `C^2/Z_k` orbifold twisted-sector and exactly marginal deformation data. -/
 structure OrbifoldTwistMarginalData where
@@ -40,17 +38,14 @@ structure OrbifoldTwistMarginalData where
   twistedChiralPrimariesConstructed : SourceClaim
   marginalDescendantsFromNFourSupercharges : SourceClaim
   exactMarginalityFromBpsSelectionRules : SourceClaim
-
-/-- Section 19.2.1 package:
-twisted-sector chiral primaries and exactly marginal `(4,4)` preserving deformations. -/
-def OrbifoldTwistMarginalPackage (data : OrbifoldTwistMarginalData) : Prop :=
-  data.orbifoldOrder > 1 /\
-  data.freeFieldOrbifoldConstruction /\
-  data.nFourSuperconformalCurrentsSurviveProjection /\
-  data.twistedSectorGroundWeightFormula /\
-  data.twistedChiralPrimariesConstructed /\
-  data.marginalDescendantsFromNFourSupercharges /\
-  data.exactMarginalityFromBpsSelectionRules
+  orbifoldOrder_gt_one : orbifoldOrder > 1
+  free_field_orbifold_construction : freeFieldOrbifoldConstruction
+  n_four_superconformal_currents_survive_projection :
+    nFourSuperconformalCurrentsSurviveProjection
+  twisted_sector_ground_weight_formula : twistedSectorGroundWeightFormula
+  twisted_chiral_primaries_constructed : twistedChiralPrimariesConstructed
+  marginal_descendants_from_n_four_supercharges : marginalDescendantsFromNFourSupercharges
+  exact_marginality_from_bps_selection_rules : exactMarginalityFromBpsSelectionRules
 
 /-- `C^2/Z_k` conformal-manifold geometry data. -/
 structure OrbifoldConformalManifoldData where
@@ -60,17 +55,12 @@ structure OrbifoldConformalManifoldData where
   kTwoAleMetricAndBFieldPeriodDictionary : SourceClaim
   singularAndRegularFixedPointsDistinguished : SourceClaim
   ns5RelativeModuliQuotientByPermutation : SourceClaim
-
-/-- Section 19.2.2 package:
-orbifold conformal manifold geometry and `k=2` ALE/B-field parameterization. -/
-def OrbifoldConformalManifoldPackage
-    (data : OrbifoldConformalManifoldData) : Prop :=
-  data.orbifoldOrder > 1 /\
-  data.exactlyMarginalDimensionFormula /\
-  data.zamolodchikovMetricDefinition /\
-  data.kTwoAleMetricAndBFieldPeriodDictionary /\
-  data.singularAndRegularFixedPointsDistinguished /\
-  data.ns5RelativeModuliQuotientByPermutation
+  orbifoldOrder_gt_one : orbifoldOrder > 1
+  exactly_marginal_dimension_formula : exactlyMarginalDimensionFormula
+  zamolodchikov_metric_definition : zamolodchikovMetricDefinition
+  k_two_ale_metric_and_b_field_period_dictionary : kTwoAleMetricAndBFieldPeriodDictionary
+  singular_and_regular_fixed_points_distinguished : singularAndRegularFixedPointsDistinguished
+  ns5_relative_moduli_quotient_by_permutation : ns5RelativeModuliQuotientByPermutation
 
 /-- Massless wrapped-brane and gauge-enhancement data near orbifold singular points. -/
 structure OrbifoldWrappedBraneGaugeEnhancementData where
@@ -79,15 +69,11 @@ structure OrbifoldWrappedBraneGaugeEnhancementData where
   wrappedD2MassVanishesAtSingularPoint : SourceClaim
   sixDimensionalAbelianToSUkEnhancement : SourceClaim
   wrappedD2IdentifiedWithWBoson : SourceClaim
-/-- Section 19.2.3 package:
-wrapped D2 BPS states and non-abelian gauge enhancement at singular CFT points. -/
-def OrbifoldWrappedBraneGaugeEnhancementPackage
-    (data : OrbifoldWrappedBraneGaugeEnhancementData) : Prop :=
-  data.typeIIAStringCoupling > 0 /\
-  data.wrappedD2BpsMassFormula /\
-  data.wrappedD2MassVanishesAtSingularPoint /\
-  data.sixDimensionalAbelianToSUkEnhancement /\
-  data.wrappedD2IdentifiedWithWBoson
+  typeIIAStringCoupling_pos : typeIIAStringCoupling > 0
+  wrapped_d2_bps_mass_formula : wrappedD2BpsMassFormula
+  wrapped_d2_mass_vanishes_at_singular_point : wrappedD2MassVanishesAtSingularPoint
+  six_dimensional_abelian_to_suk_enhancement : sixDimensionalAbelianToSUkEnhancement
+  wrapped_d2_identified_with_w_boson : wrappedD2IdentifiedWithWBoson
 
 /-- D-branes in orbifold boundary-state/fractional-brane data. -/
 structure OrbifoldFractionalBraneData where
@@ -98,16 +84,14 @@ structure OrbifoldFractionalBraneData where
   fractionalDzeroBranesLocalizedAtFixedPoint : SourceClaim
   fractionalMassOneOverKOfBulkDzero : SourceClaim
   aleDeformationMapsFractionalDzeroToWrappedDtwo : SourceClaim
-/-- Section 19.3 package:
-orbifold boundary-state construction and fractional-brane interpretation. -/
-def OrbifoldFractionalBranePackage (data : OrbifoldFractionalBraneData) : Prop :=
-  data.orbifoldOrder > 1 /\
-  data.defectLineEndpointConstruction /\
-  data.orbifoldBoundaryStatePhaseSumConstruction /\
-  data.openSpectrumFromOrbifoldEigenvalueSectors /\
-  data.fractionalDzeroBranesLocalizedAtFixedPoint /\
-  data.fractionalMassOneOverKOfBulkDzero /\
-  data.aleDeformationMapsFractionalDzeroToWrappedDtwo
+  orbifoldOrder_gt_one : orbifoldOrder > 1
+  defect_line_endpoint_construction : defectLineEndpointConstruction
+  orbifold_boundary_state_phase_sum_construction : orbifoldBoundaryStatePhaseSumConstruction
+  open_spectrum_from_orbifold_eigenvalue_sectors : openSpectrumFromOrbifoldEigenvalueSectors
+  fractional_dzero_branes_localized_at_fixed_point : fractionalDzeroBranesLocalizedAtFixedPoint
+  fractional_mass_one_over_k_of_bulk_dzero : fractionalMassOneOverKOfBulkDzero
+  ale_deformation_maps_fractional_dzero_to_wrapped_dtwo :
+    aleDeformationMapsFractionalDzeroToWrappedDtwo
 
 /-- DSLST double-scaling background and exact coset realization data. -/
 structure DslstDoubleScalingData where
@@ -117,16 +101,13 @@ structure DslstDoubleScalingData where
   doubleScalingLimitRhoZeroWithFixedRescaledCoupling : SourceClaim
   tDualCigarTimesBellWithZkQuotient : SourceClaim
   exactSl2TimesSu2CosetQuotientDescription : SourceClaim
-
-/-- Section 19.4 package:
-double-scaling NS5 limit and exact `((SL(2,R)/U(1)) x (SU(2)/U(1)))/Z_k` background. -/
-def DslstDoubleScalingPackage (data : DslstDoubleScalingData) : Prop :=
-  data.ns5Count > 0 /\
-  data.asymptoticStringCoupling > 0 /\
-  data.ringRadiusScale > 0 /\
-  data.doubleScalingLimitRhoZeroWithFixedRescaledCoupling /\
-  data.tDualCigarTimesBellWithZkQuotient /\
-  data.exactSl2TimesSu2CosetQuotientDescription
+  ns5Count_pos : ns5Count > 0
+  asymptoticStringCoupling_pos : asymptoticStringCoupling > 0
+  ringRadiusScale_pos : ringRadiusScale > 0
+  double_scaling_limit_rho_zero_with_fixed_rescaled_coupling :
+    doubleScalingLimitRhoZeroWithFixedRescaledCoupling
+  t_dual_cigar_times_bell_with_zk_quotient : tDualCigarTimesBellWithZkQuotient
+  exact_sl2_times_su2_coset_quotient_description : exactSl2TimesSu2CosetQuotientDescription
 
 /-- `N=2` supersymmetric `SU(2)_k/U(1)` coset data in DSLST. -/
 structure DslstSu2CosetData where
@@ -137,17 +118,13 @@ structure DslstSu2CosetData where
   spectralFlowAndFieldIdentificationRules : SourceClaim
   modularInvariantSelectionRules : SourceClaim
   emergentZkSymmetryFromStrongCoupling : SourceClaim
-
-/-- Section 19.4.1 package:
-`N=2` `SU(2)_k/U(1)` coset structure, spectrum constraints, and `Z_k` action. -/
-def DslstSu2CosetPackage (data : DslstSu2CosetData) : Prop :=
-  data.levelK > 1 /\
-  data.su2CosetCentralChargeFormula /\
-  data.nTwoSupercurrentAndRCurrentConstruction /\
-  data.bosonizedParafermionIdentification /\
-  data.spectralFlowAndFieldIdentificationRules /\
-  data.modularInvariantSelectionRules /\
-  data.emergentZkSymmetryFromStrongCoupling
+  levelK_gt_one : levelK > 1
+  su2_coset_central_charge_formula : su2CosetCentralChargeFormula
+  n_two_supercurrent_and_r_current_construction : nTwoSupercurrentAndRCurrentConstruction
+  bosonized_parafermion_identification : bosonizedParafermionIdentification
+  spectral_flow_and_field_identification_rules : spectralFlowAndFieldIdentificationRules
+  modular_invariant_selection_rules : modularInvariantSelectionRules
+  emergent_zk_symmetry_from_strong_coupling : emergentZkSymmetryFromStrongCoupling
 
 /-- `N=2` supersymmetric `SL(2,R)_k/U(1)` coset data in DSLST. -/
 structure DslstSl2CosetData where
@@ -158,17 +135,13 @@ structure DslstSl2CosetData where
   asymptoticCigarReflectionRelation : SourceClaim
   spectralFlowConstraintsForCigarSpectrum : SourceClaim
   exactCigarSigmaModelDictionary : SourceClaim
-
-/-- Section 19.4.2 package:
-`N=2` `SL(2,R)_k/U(1)` cigar spectrum and winding/spectral-flow constraints. -/
-def DslstSl2CosetPackage (data : DslstSl2CosetData) : Prop :=
-  data.levelK > 0 /\
-  data.sl2CosetCentralChargeFormula /\
-  data.continuousAndDiscreteSeriesSpectrum /\
-  data.windingIntegralityConstraint /\
-  data.asymptoticCigarReflectionRelation /\
-  data.spectralFlowConstraintsForCigarSpectrum /\
-  data.exactCigarSigmaModelDictionary
+  levelK_pos : levelK > 0
+  sl2_coset_central_charge_formula : sl2CosetCentralChargeFormula
+  continuous_and_discrete_series_spectrum : continuousAndDiscreteSeriesSpectrum
+  winding_integrality_constraint : windingIntegralityConstraint
+  asymptotic_cigar_reflection_relation : asymptoticCigarReflectionRelation
+  spectral_flow_constraints_for_cigar_spectrum : spectralFlowConstraintsForCigarSpectrum
+  exact_cigar_sigma_model_dictionary : exactCigarSigmaModelDictionary
 
 /-- Mirror relation between cigar coset and `N=2` Liouville data. -/
 structure DslstLiouvilleMirrorData where
@@ -178,16 +151,13 @@ structure DslstLiouvilleMirrorData where
   liouvilleInteractionFromChiralPrimaryDeformation : SourceClaim
   superspaceLiouvilleAction : SourceClaim
   cigarLiouvilleMirrorEquivalence : SourceClaim
-
-/-- Section 19.4.3 package:
-mirror relation between cigar coset and `N=2` Liouville theory. -/
-def DslstLiouvilleMirrorPackage (data : DslstLiouvilleMirrorData) : Prop :=
-  data.levelK > 0 /\
-  data.asymptoticLinearDilatonPlusCircleSystem /\
-  data.nTwoScaWithBackgroundCharge /\
-  data.liouvilleInteractionFromChiralPrimaryDeformation /\
-  data.superspaceLiouvilleAction /\
-  data.cigarLiouvilleMirrorEquivalence
+  levelK_pos : levelK > 0
+  asymptotic_linear_dilaton_plus_circle_system : asymptoticLinearDilatonPlusCircleSystem
+  n_two_sca_with_background_charge : nTwoScaWithBackgroundCharge
+  liouville_interaction_from_chiral_primary_deformation :
+    liouvilleInteractionFromChiralPrimaryDeformation
+  superspace_liouville_action : superspaceLiouvilleAction
+  cigar_liouville_mirror_equivalence : cigarLiouvilleMirrorEquivalence
 
 /-- DSLST physical-state spectrum and six-dimensional interpretation data. -/
 structure DslstMasslessSpectrumData where
@@ -198,17 +168,14 @@ structure DslstMasslessSpectrumData where
   masslessRrQuantumNumbers : SourceClaim
   sixDimensionalRelativeNs5ModuliInterpretation : SourceClaim
   littleStringLimitAtVanishingSeparation : SourceClaim
-
-/-- Section 19.4.4 package:
-DSLST massless states and six-dimensional NS5-brane effective interpretation. -/
-def DslstMasslessSpectrumPackage (data : DslstMasslessSpectrumData) : Prop :=
-  data.levelK > 1 /\
-  data.zkOrbifoldProjectionConstraints /\
-  data.gsoConstraintsFromIntegralRCharges /\
-  data.masslessNsNsScalarQuantumNumbers /\
-  data.masslessRrQuantumNumbers /\
-  data.sixDimensionalRelativeNs5ModuliInterpretation /\
-  data.littleStringLimitAtVanishingSeparation
+  levelK_gt_one : levelK > 1
+  zk_orbifold_projection_constraints : zkOrbifoldProjectionConstraints
+  gso_constraints_from_integral_r_charges : gsoConstraintsFromIntegralRCharges
+  massless_ns_ns_scalar_quantum_numbers : masslessNsNsScalarQuantumNumbers
+  massless_rr_quantum_numbers : masslessRrQuantumNumbers
+  six_dimensional_relative_ns5_moduli_interpretation :
+    sixDimensionalRelativeNs5ModuliInterpretation
+  little_string_limit_at_vanishing_separation : littleStringLimitAtVanishingSeparation
 
 /-- Conifold geometry data for singular, deformed, and resolved phases. -/
 structure ConifoldGeometryData where
@@ -220,18 +187,14 @@ structure ConifoldGeometryData where
   minimalThreeSphereAtTip : SourceClaim
   resolvedConifoldRicciFlatMetric : SourceClaim
   flopTransitionExchangingTwoSpheres : SourceClaim
-
-/-- Section 19.5.1 package:
-conifold geometry and its deformed/resolved Ricci-flat branches. -/
-def ConifoldGeometryPackage (data : ConifoldGeometryData) : Prop :=
-  data.deformationParameterAbs > 0 /\
-  data.resolutionParameter > 0 /\
-  data.conifoldEquationAndTOneOneMetric /\
-  data.holomorphicDeterminantConstraintDescription /\
-  data.deformedConifoldRicciFlatMetric /\
-  data.minimalThreeSphereAtTip /\
-  data.resolvedConifoldRicciFlatMetric /\
-  data.flopTransitionExchangingTwoSpheres
+  deformationParameterAbs_pos : deformationParameterAbs > 0
+  resolutionParameter_pos : resolutionParameter > 0
+  conifold_equation_and_t_one_one_metric : conifoldEquationAndTOneOneMetric
+  holomorphic_determinant_constraint_description : holomorphicDeterminantConstraintDescription
+  deformed_conifold_ricci_flat_metric : deformedConifoldRicciFlatMetric
+  minimal_three_sphere_at_tip : minimalThreeSphereAtTip
+  resolved_conifold_ricci_flat_metric : resolvedConifoldRicciFlatMetric
+  flop_transition_exchanging_two_spheres : flopTransitionExchangingTwoSpheres
 
 /-- Type-IIB conifold transition data with wrapped D3-hypermultiplet resolution. -/
 structure ConifoldTypeIibTransitionData where
@@ -244,18 +207,17 @@ structure ConifoldTypeIibTransitionData where
   wilsonianVectorPlusChargedHyperDescription : SourceClaim
   oneLoopHyperContributionReproducesLogPrepotentialTerm : SourceClaim
   coulombAndHiggsBranchesMapToDeformedAndResolvedPhases : SourceClaim
-/-- Section 19.5.2 package:
-type-IIB conifold EFT with vector/hypermultiplet transition description. -/
-def ConifoldTypeIibTransitionPackage
-    (data : ConifoldTypeIibTransitionData) : Prop :=
-  data.wrappedD3Mass ≥ 0 /\
-  data.holomorphicThreeFormPeriods /\
-  data.specialKahlerMetricFromPeriods /\
-  data.logarithmicMetricBehaviorNearConifoldPoint /\
-  data.wrappedD3HypermultipletBecomesMasslessAtVanishingPeriod /\
-  data.wilsonianVectorPlusChargedHyperDescription /\
-  data.oneLoopHyperContributionReproducesLogPrepotentialTerm /\
-  data.coulombAndHiggsBranchesMapToDeformedAndResolvedPhases
+  wrappedD3Mass_nonneg : wrappedD3Mass ≥ 0
+  holomorphic_three_form_periods : holomorphicThreeFormPeriods
+  special_kahler_metric_from_periods : specialKahlerMetricFromPeriods
+  logarithmic_metric_behavior_near_conifold_point : logarithmicMetricBehaviorNearConifoldPoint
+  wrapped_d3_hypermultiplet_becomes_massless_at_vanishing_period :
+    wrappedD3HypermultipletBecomesMasslessAtVanishingPeriod
+  wilsonian_vector_plus_charged_hyper_description : wilsonianVectorPlusChargedHyperDescription
+  one_loop_hyper_contribution_reproduces_log_prepotential_term :
+    oneLoopHyperContributionReproducesLogPrepotentialTerm
+  coulomb_and_higgs_branches_map_to_deformed_and_resolved_phases :
+    coulombAndHiggsBranchesMapToDeformedAndResolvedPhases
 
 /-- Type-IIA conifold transition data with complexified Kahler modulus and wrapped D2 states. -/
 structure ConifoldTypeIiaTransitionData where
@@ -267,17 +229,16 @@ structure ConifoldTypeIiaTransitionData where
   worldsheetInstantonsBreakContinuousShiftToIntegerLattice : SourceClaim
   wrappedD2D0TowerRealization : SourceClaim
   oneLoopHypermultipletShiftMatchesLogSingularity : SourceClaim
-/-- Section 19.5.3 package:
-type-IIA conifold EFT and wrapped D2/D0 non-perturbative structure. -/
-def ConifoldTypeIiaTransitionPackage
-    (data : ConifoldTypeIiaTransitionData) : Prop :=
-  data.wrappedD2Mass ≥ 0 /\
-  data.harmonicOneOneModeForKahlerVariation /\
-  data.complexifiedKahlerPeriodDefinition /\
-  data.perturbativeCubicPrepotentialFromPecceiQuinnSymmetry /\
-  data.worldsheetInstantonsBreakContinuousShiftToIntegerLattice /\
-  data.wrappedD2D0TowerRealization /\
-  data.oneLoopHypermultipletShiftMatchesLogSingularity
+  wrappedD2Mass_nonneg : wrappedD2Mass ≥ 0
+  harmonic_one_one_mode_for_kahler_variation : harmonicOneOneModeForKahlerVariation
+  complexified_kahler_period_definition : complexifiedKahlerPeriodDefinition
+  perturbative_cubic_prepotential_from_peccei_quinn_symmetry :
+    perturbativeCubicPrepotentialFromPecceiQuinnSymmetry
+  worldsheet_instantons_break_continuous_shift_to_integer_lattice :
+    worldsheetInstantonsBreakContinuousShiftToIntegerLattice
+  wrapped_d2_d0_tower_realization : wrappedD2D0TowerRealization
+  one_loop_hypermultiplet_shift_matches_log_singularity :
+    oneLoopHypermultipletShiftMatchesLogSingularity
 
 /-- Worldsheet-instanton data for the resolved-conifold prepotential. -/
 structure ConifoldWorldsheetInstantonData where
@@ -293,21 +254,18 @@ structure ConifoldWorldsheetInstantonData where
   fermionZeroModeCountingAndCurvatureInsertion : SourceClaim
   degreeKContributionWeightExpTwoPiIKt : SourceClaim
   instantonCoefficientAkEqualsInverseKCube : SourceClaim
-/-- Section 19.5.4 package:
-worldsheet-instanton expansion of conifold Yukawa coupling/prepotential. -/
-def ConifoldWorldsheetInstantonPackage
-    (data : ConifoldWorldsheetInstantonData) : Prop :=
-  data.windingNumber > 0 /\
-  data.windingNumberOf data.selectedConfiguration = data.windingNumber /\
-  data.instantonActionFunctional.eval data.selectedConfiguration =
-    -2 * Real.pi * Complex.I * (data.windingNumber : Complex) *
-      data.complexifiedKahlerModulus /\
-  data.holomorphicMapsToExceptionalSphere /\
-  data.rationalMapModuliSpaceWithNonzeroResultant /\
-  data.topologicalTwistLocalization /\
-  data.fermionZeroModeCountingAndCurvatureInsertion /\
-  data.degreeKContributionWeightExpTwoPiIKt /\
-  data.instantonCoefficientAkEqualsInverseKCube
+  windingNumber_pos : windingNumber > 0
+  windingNumberOf_selected_eq : windingNumberOf selectedConfiguration = windingNumber
+  instantonActionFunctional_eval_eq :
+    instantonActionFunctional.eval selectedConfiguration =
+      -2 * Real.pi * Complex.I * (windingNumber : Complex) * complexifiedKahlerModulus
+  holomorphic_maps_to_exceptional_sphere : holomorphicMapsToExceptionalSphere
+  rational_map_moduli_space_with_nonzero_resultant : rationalMapModuliSpaceWithNonzeroResultant
+  topological_twist_localization : topologicalTwistLocalization
+  fermion_zero_mode_counting_and_curvature_insertion :
+    fermionZeroModeCountingAndCurvatureInsertion
+  degree_k_contribution_weight_exp_two_pi_i_kt : degreeKContributionWeightExpTwoPiIKt
+  instanton_coefficient_ak_equals_inverse_k_cube : instantonCoefficientAkEqualsInverseKCube
 
 /-- Singular-conifold CFT data from GLSM and effective Liouville limit. -/
 structure ConifoldSingularCftData where
@@ -317,15 +275,12 @@ structure ConifoldSingularCftData where
   dualTwistedSuperpotentialDescription : SourceClaim
   conifoldPointRunawayDirectionAndExtraLightModes : SourceClaim
   nTwoLiouvilleInfraredDescriptionAtKOne : SourceClaim
-
-/-- Section 19.5.5 package:
-singular conifold CFT from GLSM and its Liouville effective limit. -/
-def ConifoldSingularCftPackage (data : ConifoldSingularCftData) : Prop :=
-  data.glsmChargeAssignmentTwoPositiveTwoNegative /\
-  data.twoSmallResolutionsByFiSign /\
-  data.dualTwistedSuperpotentialDescription /\
-  data.conifoldPointRunawayDirectionAndExtraLightModes /\
-  data.nTwoLiouvilleInfraredDescriptionAtKOne
+  glsm_charge_assignment_two_positive_two_negative : glsmChargeAssignmentTwoPositiveTwoNegative
+  two_small_resolutions_by_fi_sign : twoSmallResolutionsByFiSign
+  dual_twisted_superpotential_description : dualTwistedSuperpotentialDescription
+  conifold_point_runaway_direction_and_extra_light_modes :
+    conifoldPointRunawayDirectionAndExtraLightModes
+  n_two_liouville_infrared_description_at_k_one : nTwoLiouvilleInfraredDescriptionAtKOne
 
 /-- M-theory orbifold-singularity data from the `C^2/Z_k` locus. -/
 structure MTheoryOrbifoldSingularityData where
@@ -337,19 +292,15 @@ structure MTheoryOrbifoldSingularityData where
   gaugeCouplingIndependentOfMTheoryCircleRadius : SourceClaim
   instantonStringToM2Identification : SourceClaim
   m2TensionMatchesInstantonAction : SourceClaim
-
-/-- Section 19.6.1 package:
-M-theory `C^2/Z_k` singularity and localized 7D gauge-sector dictionary. -/
-def MTheoryOrbifoldSingularityPackage
-    (data : MTheoryOrbifoldSingularityData) : Prop :=
-  data.orbifoldOrder > 1 /\
-  data.elevenDimensionalPlanckMass > 0 /\
-  data.sevenDimensionalGaugeCoupling > 0 /\
-  data.mTheoryLimitOfCoincidentD6Branes /\
-  data.localizedSevenDimensionalSUkGaugeSector /\
-  data.gaugeCouplingIndependentOfMTheoryCircleRadius /\
-  data.instantonStringToM2Identification /\
-  data.m2TensionMatchesInstantonAction
+  orbifoldOrder_gt_one : orbifoldOrder > 1
+  elevenDimensionalPlanckMass_pos : elevenDimensionalPlanckMass > 0
+  sevenDimensionalGaugeCoupling_pos : sevenDimensionalGaugeCoupling > 0
+  m_theory_limit_of_coincident_d6_branes : mTheoryLimitOfCoincidentD6Branes
+  localized_seven_dimensional_suk_gauge_sector : localizedSevenDimensionalSUkGaugeSector
+  gauge_coupling_independent_of_m_theory_circle_radius :
+    gaugeCouplingIndependentOfMTheoryCircleRadius
+  instanton_string_to_m2_identification : instantonStringToM2Identification
+  m2_tension_matches_instanton_action : m2TensionMatchesInstantonAction
 
 /-- `G_2` cone smoothing data and three-branch geometric transition structure. -/
 structure MTheoryGTwoConeData where
@@ -362,18 +313,14 @@ structure MTheoryGTwoConeData where
   threeSmoothBranchesByFillingDistinctCycles : SourceClaim
   complexModulusCombinesVolumeAndCThreePeriod : SourceClaim
   m2InstantonActionAsMinusTwoPiIT : SourceClaim
-
-/-- Section 19.6.2 package:
-`G_2` cone geometry, triality-related smooth branches, and complex modulus data. -/
-def MTheoryGTwoConePackage (data : MTheoryGTwoConeData) : Prop :=
-  data.coneScale > 0 /\
-  data.gTwoHolonomyFromCovariantlyConstantSpinor /\
-  data.associativeAndCoassociativeClosedForms /\
-  data.coneOverS3TimesS3QuotientGeometry /\
-  data.trialityPermutationSymmetryOnThreeCycles /\
-  data.threeSmoothBranchesByFillingDistinctCycles /\
-  data.complexModulusCombinesVolumeAndCThreePeriod /\
-  data.m2InstantonActionAsMinusTwoPiIT
+  coneScale_pos : coneScale > 0
+  g_two_holonomy_from_covariantly_constant_spinor : gTwoHolonomyFromCovariantlyConstantSpinor
+  associative_and_coassociative_closed_forms : associativeAndCoassociativeClosedForms
+  cone_over_s3_times_s3_quotient_geometry : coneOverS3TimesS3QuotientGeometry
+  triality_permutation_symmetry_on_three_cycles : trialityPermutationSymmetryOnThreeCycles
+  three_smooth_branches_by_filling_distinct_cycles : threeSmoothBranchesByFillingDistinctCycles
+  complex_modulus_combines_volume_and_c_three_period : complexModulusCombinesVolumeAndCThreePeriod
+  m2_instanton_action_as_minus_two_pi_i_t : m2InstantonActionAsMinusTwoPiIT
 
 /-- Quantum moduli-space data for asymptotically conical M-theory vacua. -/
 structure MTheoryQuantumModuliData where
@@ -385,16 +332,13 @@ structure MTheoryQuantumModuliData where
   trialityInvarianceConstraints : SourceClaim
   quantumCurveEquation : SourceClaim
   smoothConnectionOfThreeSemiclassicalBranches : SourceClaim
-
-/-- Section 19.6.3 package:
-triality-compatible quantum moduli curve for asymptotically conical vacua. -/
-def MTheoryQuantumModuliPackage (data : MTheoryQuantumModuliData) : Prop :=
-  data.eta1 * data.eta2 * data.eta3 = (-1 : Complex) /\
-  data.eta2 * (1 - data.eta3) = (1 : Complex) /\
-  data.asymptoticMetricAndCThreePeriodsDefineEta /\
-  data.anomalyShiftedPhaseConstraint /\
-  data.trialityInvarianceConstraints /\
-  data.quantumCurveEquation /\
-  data.smoothConnectionOfThreeSemiclassicalBranches
+  eta_product_eq : eta1 * eta2 * eta3 = (-1 : Complex)
+  eta_curve_eq : eta2 * (1 - eta3) = (1 : Complex)
+  asymptotic_metric_and_c_three_periods_define_eta : asymptoticMetricAndCThreePeriodsDefineEta
+  anomaly_shifted_phase_constraint : anomalyShiftedPhaseConstraint
+  triality_invariance_constraints : trialityInvarianceConstraints
+  quantum_curve_equation : quantumCurveEquation
+  smooth_connection_of_three_semiclassical_branches :
+    smoothConnectionOfThreeSemiclassicalBranches
 
 end PhysicsLogic.StringTheory

@@ -44,24 +44,24 @@
   `smoothycone`, `tcomplmthe`, `etathreeprod`, `etatwothr`).
 
 ## Candidate Formalization Units
-- `Ns5TaubNutDualityPackage`
-- `OrbifoldTwistMarginalPackage`
-- `OrbifoldConformalManifoldPackage`
-- `OrbifoldWrappedBraneGaugeEnhancementPackage`
-- `OrbifoldFractionalBranePackage`
-- `DslstDoubleScalingPackage`
-- `DslstSu2CosetPackage`
-- `DslstSl2CosetPackage`
-- `DslstLiouvilleMirrorPackage`
-- `DslstMasslessSpectrumPackage`
-- `ConifoldGeometryPackage`
-- `ConifoldTypeIibTransitionPackage`
-- `ConifoldTypeIiaTransitionPackage`
-- `ConifoldWorldsheetInstantonPackage`
-- `ConifoldSingularCftPackage`
-- `MTheoryOrbifoldSingularityPackage`
-- `MTheoryGTwoConePackage`
-- `MTheoryQuantumModuliPackage`
+- `Ns5TaubNutDualityData`
+- `OrbifoldTwistMarginalData`
+- `OrbifoldConformalManifoldData`
+- `OrbifoldWrappedBraneGaugeEnhancementData`
+- `OrbifoldFractionalBraneData`
+- `DslstDoubleScalingData`
+- `DslstSu2CosetData`
+- `DslstSl2CosetData`
+- `DslstLiouvilleMirrorData`
+- `DslstMasslessSpectrumData`
+- `ConifoldGeometryData`
+- `ConifoldTypeIibTransitionData`
+- `ConifoldTypeIiaTransitionData`
+- `ConifoldWorldsheetInstantonData`
+- `ConifoldSingularCftData`
+- `MTheoryOrbifoldSingularityData`
+- `MTheoryGTwoConeData`
+- `MTheoryQuantumModuliData`
 - `OrbifoldConformalManifoldDimensionFormula`
 - `ZamolodchikovMetricTwoPointNormalization`
 - `OrbifoldKTwoModuliFixedPointDistinction`
@@ -78,6 +78,9 @@
   structures with claim-typed fields
   (`GeometricSingularityClaim := Prop`, `SingularityBridgeClaim := Prop`) and
   removed `= true` placeholders from package predicates and bridge assumptions.
+- Retired the detached Section-19 string package predicates. NS5/Taub-NUT,
+  orbifold, DSLST, conifold, and M-theory singularity equations now live as
+  fields on the corresponding law-bearing data structures.
 - Retained the QFT conformal-manifold interfaces in
   `PhysicsLogic/QFT/CFT/TwoDimensional/ConformalManifolds.lean`; removed the
   corresponding QFT-lane assumption-discharge exports and registry entries.
