@@ -151,12 +151,6 @@ structure LowEnergyEffectiveDescription
     ∀ scale obs, validBelow scale obs ->
       lowPrediction obs = highPrediction (liftObservable obs)
 
-def IsLowEnergyEffectiveTheoryOf
-    {LowObservable : Type u} {HighObservable : Type v} {Prediction : Type w}
-    (data : LowEnergyEffectiveDescription LowObservable HighObservable Prediction)
-    (scale : ℝ) : Prop :=
-  ∀ obs, data.validBelow scale obs
-
 theorem lowEnergy_prediction_eq_high
     {LowObservable : Type u} {HighObservable : Type v} {Prediction : Type w}
     (data : LowEnergyEffectiveDescription LowObservable HighObservable Prediction)
@@ -181,18 +175,12 @@ structure OperationalLocality
       spacelikeSeparated region₁ region₂ ->
       commute obs₁ obs₂
 
-def IsLocallyOperationallyAccessible
-    {Observable : Type u} {Region : Type v} {Point : Type w}
-    (locality : OperationalLocality Observable Region Point)
-    (obs : Observable) (region : Region) : Prop :=
-  locality.support obs ⊆ locality.causalClosure region
-
 theorem accessible_spacelike_commute
     {Observable : Type u} {Region : Type v} {Point : Type w}
     (locality : OperationalLocality Observable Region Point)
     {obs₁ obs₂ : Observable} {region₁ region₂ : Region}
-    (h₁ : IsLocallyOperationallyAccessible locality obs₁ region₁)
-    (h₂ : IsLocallyOperationallyAccessible locality obs₂ region₂)
+    (h₁ : locality.support obs₁ ⊆ locality.causalClosure region₁)
+    (h₂ : locality.support obs₂ ⊆ locality.causalClosure region₂)
     (hsp : locality.spacelikeSeparated region₁ region₂) :
     locality.commute obs₁ obs₂ :=
   locality.local_commutativity obs₁ obs₂ region₁ region₂ h₁ h₂ hsp
@@ -211,11 +199,6 @@ structure RGFlow (Theory : Type u) where
   cFunction : Scale -> ℝ
   c_monotone :
     ∀ s t, scaleLe s t -> cFunction t ≤ cFunction s
-
-def IsRGFlowFromTo {Theory : Type u} (_Scale : Type v)
-    (startTheory endTheory : Theory) : Prop :=
-  ∃ flow : RGFlow.{u, v} Theory,
-    flow.startTheory = startTheory ∧ flow.endTheory = endTheory
 
 theorem rgFlow_c_ir_le_uv {Theory : Type u}
     (flow : RGFlow.{u, v} Theory) :
