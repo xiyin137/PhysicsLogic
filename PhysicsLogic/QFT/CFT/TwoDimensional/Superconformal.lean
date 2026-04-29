@@ -79,33 +79,24 @@ structure N1SuperconformalData (H : Type*) [AddCommGroup H] [Module ℂ H] where
   G : ℚ → Endomorphism H
   centralCharge : CentralCharge
   sector : NSRSector
-
-/-- ${\cal N}=1$ SCA mode relations:
-`[L_n,G_r] = (n/2-r) G_{n+r}` and
-`{G_r,G_s} = 2L_{r+s} + (c/12)(4r^2-1)δ_{r,-s}`. -/
-def N1SuperconformalModeAlgebra {H : Type*} [AddCommGroup H] [Module ℂ H]
-    (data : N1SuperconformalData H) : Prop :=
-  (∀ n : ℤ, ∀ r : ℚ, sectorCompatible data.sector r →
-    opComm (data.L n) (data.G r) =
-      (((n : ℂ) / 2) - (r : ℂ)) • data.G (n + r)) ∧
-  (∀ r s : ℚ, sectorCompatible data.sector r → sectorCompatible data.sector s →
-    opAntiComm (data.G r) (data.G s) =
-      (2 : ℂ) • data.L (r + s) +
-        ((((data.centralCharge : ℂ) / 12) * (4 * (r : ℂ) ^ (2 : ℕ) - 1)) *
+  /-- Mixed Virasoro-supercurrent mode relation:
+  `[L_n,G_r] = (n/2-r) G_{n+r}`. -/
+  LGModeCommutator : ∀ n : ℤ, ∀ r : ℚ, sectorCompatible sector r →
+    opComm (L n) (G r) =
+      (((n : ℂ) / 2) - (r : ℂ)) • G (n + r)
+  /-- Supercurrent anticommutator:
+  `{G_r,G_s} = 2L_{r+s} + (c/12)(4r^2-1)δ_{r,-s}`. -/
+  GGModeAnticommutator : ∀ r s : ℚ, sectorCompatible sector r → sectorCompatible sector s →
+    opAntiComm (G r) (G s) =
+      (2 : ℂ) • L (r + s) +
+        ((((centralCharge : ℂ) / 12) * (4 * (r : ℂ) ^ (2 : ℕ) - 1)) *
           kroneckerDelta r (-s))
-          • (1 : Endomorphism H))
-
-/-- Ramond zero-mode cylinder relation `L_0 - c/24 = G_0^2` in anticommutator form. -/
-def N1RamondCylinderRelation {H : Type*} [AddCommGroup H] [Module ℂ H]
-    (data : N1SuperconformalData H) : Prop :=
-  data.sector = NSRSector.R →
-    opAntiComm (data.G 0) (data.G 0) =
-      (2 : ℂ) • (data.L 0 - (((data.centralCharge : ℂ) / 24) • (1 : Endomorphism H)))
-
-/-- Combined ${\cal N}=1$ superconformal package used in this abstraction layer. -/
-def N1SuperconformalAlgebraPackage {H : Type*} [AddCommGroup H] [Module ℂ H]
-    (data : N1SuperconformalData H) : Prop :=
-  N1SuperconformalModeAlgebra data ∧ N1RamondCylinderRelation data
+          • (1 : Endomorphism H)
+  /-- Ramond zero-mode cylinder relation `L_0 - c/24 = G_0^2`
+  in anticommutator form. -/
+  ramondCylinderRelation : sector = NSRSector.R →
+    opAntiComm (G 0) (G 0) =
+      (2 : ℂ) • (L 0 - (((centralCharge : ℂ) / 24) • (1 : Endomorphism H)))
 
 /-- `(2,2)` superspace derivative package. -/
 structure Superspace22Operators (S : Type*) where

@@ -15,7 +15,7 @@
 
 ## Candidate Formalization Units
 - `Superspace11DerivativeAlgebra`: `(1,1)` superspace derivative/supercharge algebra interface.
-- `N1SuperconformalAlgebraPackage`: `${\cal N}=1` SCA mode relations plus Ramond zero-mode cylinder relation.
+- `N1SuperconformalData`: `${\cal N}=1` SCA mode relations plus Ramond zero-mode cylinder relation.
 - `Superspace22To11Reduction`: chiral `(2,2)` superspace constraint and `(1,1)` reduction map interface.
 - `N2SuperconformalModeAlgebra`: `${\cal N}=2` mode relations for `L_n,G_r^\pm,J_n`.
 - `N2SpectralFlowAutomorphism`: spectral-flow mode transformation interface.
@@ -29,12 +29,13 @@
   Neveu-Schwarz/Ramond, superconformal mode-algebra, and spectral-flow
   interfaces remain as paper-parsing surfaces; their claims should become
   theorem statements or concrete construction data as the formalization is
-  hardened.
+  hardened. The former `${\cal N}=1` package predicates now live as fields on
+  `N1SuperconformalData`.
 
 ## Current Formalization Mapping
 - Implemented in `PhysicsLogic/QFT/CFT/TwoDimensional/Superconformal.lean`:
   `Superspace11DerivativeAlgebra`,
-  `N1SuperconformalAlgebraPackage`,
+  `N1SuperconformalData`,
   `Superspace22To11Reduction`,
   `N2SuperconformalModeAlgebra`,
   `N2SpectralFlowAutomorphism`,
