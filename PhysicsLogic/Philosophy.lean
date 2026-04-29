@@ -4,7 +4,6 @@ import PhysicsLogic.Philosophy.Framework
 import PhysicsLogic.Philosophy.Claim
 import PhysicsLogic.Philosophy.Argument
 import PhysicsLogic.Philosophy.Protocol
-import PhysicsLogic.Philosophy.SourceLink
 import PhysicsLogic.Philosophy.Relations
 
 /-!

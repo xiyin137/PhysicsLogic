@@ -105,7 +105,7 @@ non-paper-organized validation modules:
 | Lie algebras were only ad hoc structure constants | `Symmetries/LieAlgebras.lean` adds Mathlib-backed Lorentz/Poincare Lie-algebra models plus matrix coordinate presentations that map into the semantic Lie algebras. |
 | TQFT ignored Mathlib category theory | `QFT/TQFT/Axioms.lean` includes both `FunctorialTQFTCore` and the preferred `SymmetricMonoidalTQFTCore` over Mathlib symmetric monoidal categories with a strong monoidal functor. |
 | Wightman objects were treated pointwise | The primary Wightman object is now a continuous multilinear functional on Mathlib Schwartz profiles; cluster decomposition is stated for smeared distributions. `PointwiseBoundaryValueRepresentative` makes point notation depend on a regularity domain and a distributional boundary-limit law. |
-| PaperLogic could look like the architecture layer | `PaperLogic` now aliases Philosophy-owned claim/framework/paradigm/bridge IDs; the `Provenance` facade was retired; `SourceLinkedFormalizationStack` targets the actual Philosophy stack. |
+| PaperLogic could look like the architecture layer | `PaperLogic` now aliases Philosophy-owned claim/framework/paradigm/bridge IDs; the `Provenance` facade and separate source-link stack were retired, so paper metadata targets the Philosophy spine directly. |
 | `Lean.Name` anchors were unchecked labels | Claim, bridge, conflict, and misconception anchors now use proof-carrying `LeanAnchor`s, and `#check_physics_anchor` provides environment-resolution checks where the declaration is imported. |
 | Positive rigor gates used Boolean checklist fields | The unused standalone gate metadata layer was retired. Positive standards now live in Lean declarations, example witnesses, and audit classifiers rather than a checklist record. |
 | Finite classical phase spaces hid coordinate instances | `ConfigurationSpace`, `PhaseSpace`, and `StateSpace` are transparent abbreviations over finite real coordinate spaces, so calculus/metric/vector-space instances are available where the interface claims to use them. |
@@ -394,9 +394,8 @@ follows:
   `ClaimId`, `BridgeId`, `ArgumentId`, and `PremiseId` now carry
   `TaxonomyIdProvenance`. Canonical constructors mark ids as canonical,
   open-string constructors mark ids as `legacyString`, and new `mkAdhoc*Id`
-  constructors require a rationale/source tag to count as audited. `SourceLink`
-  conversions preserve this provenance instead of rebuilding ids by string
-  value.
+  constructors require a rationale/source tag to count as audited. PaperLogic
+  aliases preserve this provenance instead of rebuilding ids by string value.
 - **Replacement-target registry**: `AssumptionEntry.classification` now exposes
   explicit `replacementTarget := some ...` entries for the named
   math-facing debts and imported mathematics, rather than hiding them inside
@@ -583,12 +582,12 @@ level:
   "Assumption-discharge definition" docstrings.
 - The targeted scan for `theorem .*via_assumption` and `exact h_phys.proof`
   under `PhysicsLogic/StringTheory` now has zero matches.
-- `Papers/BenchmarkStacks.lean` adds paradigm-first
-  `FormalizationStack` / `SourceLinkedFormalizationStack` records for AMPS,
-  Coleman2D, and the c-theorem.  Paper metadata is used as provenance; the
-  stacks themselves start from paradigm premises and technical frameworks.
-- `PhysicsLogicTest.lean` checks that those stacks contain their canonical
-  theorem-carrier claims.
+- The later Sprint A cleanup retired the generic benchmark-stack module.
+  Paper examples now keep provenance in paper records, claim headers,
+  faithfulness ledgers, and reader-reconstruction gaps rather than a reusable
+  stack wrapper.
+- `PhysicsLogicTest.lean` checks the surviving theorem-carrier claims and
+  reader-reconstruction records directly.
 
 Local validation:
 

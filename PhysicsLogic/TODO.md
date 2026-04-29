@@ -83,7 +83,7 @@ Physics-first rewrite infrastructure is underway:
   using `Unit` stand-ins for field configurations, spacetime, action values,
   vacua, or gauge-group data.
 - Added the first Philosophy consumer in `Papers/Bell.lean` and linked it to
-  PaperLogic provenance through `SourceLinkedFormalizationStack`.
+  PaperLogic provenance through direct canonical IDs and paper metadata.
 - Strengthened misconception records from prose-only notes into categorized
   formal audit records with Lean declaration anchors and ontological-status
   shifts.
@@ -328,8 +328,8 @@ The latest hardening pass addressed the highest-risk design criticisms:
 - `ConnectionTheory` now requires Christoffel symbols to be the
   metric-derived Levi-Civita formula and ties scalar covariant derivatives to
   coordinate partial derivatives.
-- `SourceLinkedFormalizationStack` now forces PaperLogic provenance links to
-  target the actual Philosophy paradigm/framework/claim stack.
+- Paper benchmark metadata now targets Philosophy-owned
+  paradigm/framework/claim IDs directly instead of a separate source-link stack.
 - Classical mechanics interfaces now tie actions and derivatives to actual
   interval integrals/Frechet derivatives; integrability, KAM nondegeneracy,
   recurrence, perturbation theory, and Hamilton-Jacobi action variables no
