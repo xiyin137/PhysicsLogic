@@ -13,12 +13,12 @@
 - Presents Narain lattice conditions (integral/even/self-dual) for modular-invariant torus partition functions and cocycle constraints for vertex-operator OPE associativity.
 
 ## Candidate Formalization Units
-- `IsingSigmaFourPointCrossing`: crossing-constrained Ising spin-field 4-point decomposition.
+- `IsingSigmaFourPointData`: crossing-constrained Ising spin-field 4-point decomposition.
 - `TopologicalDefectFusionData`: simple-line fusion multiplicities and junction consistency interfaces.
-- `DefectFusionPentagonConsistency`: H-junction crossing-kernel pentagon relation abstraction.
+- `DefectFusionPentagonData`: H-junction crossing-kernel pentagon relation abstraction.
 - `OrbifoldSectorData`: symmetry-line sector decomposition and conjugation action on twisted sectors.
 - `NarainLatticeData`: even/self-dual modular invariance interface for Narain-lattice CFT.
-- `NarainCocycleAssociative`: associativity condition for lattice cocycle phases in vertex-operator OPE.
+- `NarainCocycleData`: associativity condition for lattice cocycle phases in vertex-operator OPE.
 
 ## Retired Assumption Candidates
 - The Appendix-H assumption-discharge exports and candidate assumption-registry
@@ -30,19 +30,18 @@
 
 ## Current Formalization Mapping
 - Implemented in `PhysicsLogic/QFT/CFT/TwoDimensional/DefectsOrbifolds.lean`:
-  `IsingSigmaFourPointCrossing`,
+  `IsingSigmaFourPointData`,
   `TopologicalDefectFusionData`,
   `DefectFusionPentagonData`,
-  `DefectFusionPentagonConsistency`,
   `OrbifoldSectorData`,
-  `OrbifoldConstructionModularInvariant`,
-  `OrbifoldThreeCocycle`,
-  `OrbifoldAnomalyFree`,
-  `OrbifoldDiscreteTorsion`,
-  `OrbifoldDiscreteTorsionEquivalent`,
+  `OrbifoldPartitionData`,
+  `OrbifoldThreeCocycleData`,
+  `OrbifoldAnomalyFreeData`,
+  `OrbifoldDiscreteTorsionData`,
+  `OrbifoldDiscreteTorsionEquivalenceData`,
   `NarainLatticeData`,
-  `NarainEvenSelfDualModularInvariant`,
-  `NarainCocycleAssociative`.
+  `NarainEvenSelfDualModularInvariantData`,
+  `NarainCocycleData`.
 
 ## Subsections
 - [x] H.1 The Ising CFT (p.723)
