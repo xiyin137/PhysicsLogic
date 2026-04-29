@@ -51,6 +51,9 @@
   Their equations and source claims now live as fields on typed CFT law
   structures; the induced RR mass-shift formula and end-to-end consequences
   remain Lean theorems.
+- Retired the QFT-lane D1-D5 conformal-manifold package predicates. Charge
+  positivity, gcd/U-duality arithmetic, attractor, and symmetric-orbifold locus
+  equations now live as fields on the D1-D5 CFT data structures.
 
 ## Candidate Formalization Units
 - `D1D5InstantonChargeData`
@@ -90,9 +93,9 @@
 - `ads3_mixed_flux_semiclassical_quantum_match_consistency_from_compositional`
 - `AdS3MixedFluxSemiclassicalQuantumMatchFromSecondOrderData`
 - `ads3_mixed_flux_semiclassical_quantum_match_consistency_from_second_order`
-- `D1D5ConformalManifoldGeometryPackage` (QFT lane)
-- `D1D5AttractorTauGamma0Package` (QFT lane)
-- `D1D5SymmetricProductOrbifoldLocusPackage` (QFT lane)
+- `D1D5ConformalManifoldGeometryData` (QFT lane)
+- `D1D5AttractorTauData` (QFT lane)
+- `D1D5SymmetricProductOrbifoldData` (QFT lane)
 - `AdS3Sl2BosonicWzwData` (QFT lane)
 - `AdS3Sl2SpectralFlowData` (QFT lane)
 - `AdS3Sl2SpectralFlowOperatorData` (QFT lane)
@@ -155,7 +158,7 @@
 - Candidate new `AssumptionId`: `stringAdS3MixedFluxWzwOpeStructureConstants`.
 - Candidate new `AssumptionId`: `stringAdS3MixedFluxRrTwoStringBracketStructure`.
 - Retired the QFT-lane D1-D5 conformal-manifold candidate `AssumptionId`
-  entries; their typed package predicates remain as paper parsing surfaces.
+  entries; their laws now live on typed D1-D5 data structures.
 - Retired the QFT-lane AdS3 current-algebra and mixed-flux candidate
   assumption entries and pass-through definitions. The typed law structures
   and the induced mass-shift Lean theorems remain as the active paper-parsing
