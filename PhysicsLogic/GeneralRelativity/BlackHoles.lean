@@ -84,24 +84,6 @@ structure BlackHoleVariation where
   /-- Electric potential multiplying `δQ`. -/
   electricPotential : PotentialScale
 
-/-- Full variational first law:
-    `δM = κ δA/(8πG) + Ω δJ + Φ δQ`.
-
-    The equality is stated on numeric representatives because the current units
-    layer is still migrating from legacy `Dimful` aliases to typed
-    `Quantity dimension` values. -/
-def FirstLawIdentity {consts : GRConstants} {bh : BlackHole consts}
-    (surfaceGravity : (ξ : SpaceTimePoint → Fin 4 → ScalingDimension) →
-      TimelikeKilling bh.connection ξ → SurfaceGravityScale) : Prop :=
-  ∀ (ξ : SpaceTimePoint → Fin 4 → ScalingDimension)
-      (h : TimelikeKilling bh.connection ξ)
-      (δ : BlackHoleVariation),
-    δ.massVariation.value =
-      (surfaceGravity ξ h).value * δ.areaVariation.value /
-        (8 * Real.pi * consts.G.value) +
-      δ.angularVelocity.value * δ.angularMomentumVariation.value +
-      δ.electricPotential.value * δ.chargeVariation.value
-
 /-- Numeric right-hand side of the black-hole first law for a displayed
 variation: `κ δA/(8πG) + Ω δJ + Φ δQ`. -/
 noncomputable def firstLawVariationRHS

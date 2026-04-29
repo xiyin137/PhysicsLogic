@@ -658,8 +658,11 @@ checks now have executable coverage:
 
 - AQFT locality axioms are guarded by an audit-script scan against old
   `net.mul` projection sites in `QFT/AQFT/Axioms.lean`.
-- Black-hole thermodynamics exposes `FirstLawIdentity` through
-  `BlackHoleThermodynamics.first_law_full`.
+- Black-hole thermodynamics currently exposes the numeric first-law
+  RHS/residual/solved-variation substrate in
+  `GeneralRelativity.BlackHoles`. A full variational first-law theorem should
+  return only with modeled stationary-black-hole hypotheses, not as a detached
+  Prop label.
 - Goldstone-mode conclusions remain imported/supported conclusions rather than
   consequences of the broken-symmetry record alone.
 - Definition-compatibility boundaries now include a nonconstant bosonic action
