@@ -96,8 +96,4 @@ structure IntegrableSystemTheory (n : ℕ) where
       ∃ periodic_orbits : Set (PhaseSpace n),
         periodicOrbitSet twistMap periodic_orbits ∧ periodic_orbits.Nonempty
 
-/-- Non-degeneracy condition: det(∂²H/∂I²) ≠ 0 -/
-def nonDegenerate (theory : IntegrableSystemTheory n) (H : PhaseSpace n → ℝ) : Prop :=
-  FrequencyMapNondegenerate theory.frequencyMap H
-
 end PhysicsLogic.ClassicalMechanics
