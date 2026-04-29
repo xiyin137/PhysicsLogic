@@ -556,24 +556,12 @@ def monotonicityClaim :
   { header := monotonicityHeader
     statementAnchor := ⟨`PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem, by decide⟩ }
 
-def manifest : PaperFileManifest :=
-  { paper := paper
-    maturity := PaperMaturity.theoremCarrier
-    declaredUniverseCount := 0
-    claims :=
-      [ { header := monotonicityHeader
-          statementAnchor :=
-            some `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem },
-        { header := irreversibilityHeader
-          statementAnchor :=
-            some `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem } ]
-    reusableTypeDebt := []
-    theorems :=
-      [ `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem,
-        `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem ]
-    declaredUniverseCount_within_maturity := by decide
-    theoremCarrier_claim_anchors_listed := by intro _h; rfl
-    theoremCarrier_no_reusableTypeDebt := by intro _h; rfl }
+def claimHeaders : List ClaimHeader :=
+  [monotonicityHeader, irreversibilityHeader]
+
+def theoremNames : List Lean.Name :=
+  [ `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem,
+    `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem ]
 
 /-- Reader-reconstruction status for the Zamolodchikov c-theorem benchmark.
 

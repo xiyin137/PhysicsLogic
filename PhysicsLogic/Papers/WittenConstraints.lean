@@ -266,39 +266,21 @@ def notesAudit : List ClosedNotesAuditRecord :=
       `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.obstructsSUSYBreaking
       NoteSemanticClass.frameworkCommitment ]
 
-def manifest : PaperFileManifest :=
-  { paper := paper
-    maturity := PaperMaturity.partiallyProved
-    declaredUniverseCount := 0
-    claims :=
-      [ { header := indexDefinitionHeader
-          statementAnchor :=
-            some `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffSupertrace_eq_one },
-        { header := betaIndependenceHeader
-          statementAnchor :=
-            some `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffSupertrace_tendsto_one },
-        { header := obstructionHeader
-          statementAnchor :=
-            some `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.obstructsSUSYBreaking } ]
-    bridges := [regulatorBridgeHeader]
-    reusableTypeDebt := []
-    theorems :=
-      [ `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffSupertrace_eq_one,
-        `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffSupertrace_tendsto_one,
-        `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffZeroEnergy_unique,
-        `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffBlockPairedSpectrum_trace_eq_one,
-        `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffBlockSpectrum_nonzeroTrace_zeroEnergyState,
-        `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_card_eq_two,
-        `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_classical_projection_constant,
-        `PhysicsLogic.Papers.WittenConstraints.t3PreservedSupercharges_complete ]
-    declaredUniverseCount_within_maturity := by
-      decide
-    theoremCarrier_claim_anchors_listed := by
-      intro h
-      cases h
-    theoremCarrier_no_reusableTypeDebt := by
-      intro h
-      cases h }
+def claimHeaders : List ClaimHeader :=
+  [indexDefinitionHeader, betaIndependenceHeader, obstructionHeader]
+
+def bridgeHeaders : List BridgeHeader :=
+  [regulatorBridgeHeader]
+
+def theoremNames : List Lean.Name :=
+  [ `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffSupertrace_eq_one,
+    `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffSupertrace_tendsto_one,
+    `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffZeroEnergy_unique,
+    `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffBlockPairedSpectrum_trace_eq_one,
+    `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffBlockSpectrum_nonzeroTrace_zeroEnergyState,
+    `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_card_eq_two,
+    `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_classical_projection_constant,
+    `PhysicsLogic.Papers.WittenConstraints.t3PreservedSupercharges_complete ]
 
 def finiteOscillatorFaithfulnessLedger : FaithfulnessLedger :=
   { libraryTheorem :=

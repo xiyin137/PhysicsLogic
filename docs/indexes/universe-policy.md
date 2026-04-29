@@ -40,9 +40,9 @@ legacy high-universe surface.
   mechanical universe splits, not physics distinctions.
 - `PhysicsLogic/Papers/WittenConstraints.lean` no longer carries the
   high-universe benchmark input surface. The paper-local source-theory and
-  regulated-system records were deleted; its `PaperFileManifest` now declares
-  `declaredUniverseCount := 0` and treats the file as a theorem-index benchmark
-  over imported SUSY oscillator and SU(2) `T^3` theorem carriers.
+  regulated-system records were deleted; it now exposes direct claim headers,
+  bridge headers, and theorem names over imported SUSY oscillator and SU(2)
+  `T^3` theorem carriers, with reader-reconstruction debt recorded in ledgers.
 - The former reusable outliers now declare four explicit universes or fewer:
   `ClassicalFieldTheory/YangMills.lean`,
   `ClassicalFieldTheory/GaugeTheory/Bundles.lean`,

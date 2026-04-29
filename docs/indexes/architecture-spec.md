@@ -67,10 +67,11 @@ point for contributors and agents.
 - Reusable library files should stay at four explicit universes or fewer.
   `Papers/WittenConstraints.lean` no longer needs an explicit universe command
   after deleting the paper-local source-theory and regulated-system schemas.
-  Paper manifests expose `declaredUniverseCount` and prove that the count fits
-  the maturity-derived budget. Bell and Weinberg-Witten are theorem-carrier
-  examples; WittenConstraints is a partially proved theorem-index benchmark
-  with failing full reader reconstruction.
+  Paper examples expose direct claim headers, theorem-name lists, support
+  ledgers, and reader-reconstruction tests rather than a generic maturity
+  wrapper. Bell and Weinberg-Witten are theorem-carrier examples;
+  WittenConstraints is a partially proved theorem-index benchmark with failing
+  full reader reconstruction.
 - Misconception records may contain prose for review, but their load-bearing
   correction is a `MisconceptionFormalization` with a nonanonymous Lean anchor.
   The catalog also proves that listed corrected claims use audited claim ids.

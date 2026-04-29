@@ -66,7 +66,7 @@ rather than more metadata.
 | 18 | Black-hole first law variational identity | Partial | Thermodynamics/singularity theorem records removed; first-law solved variation now proves zero residual; continue toward concrete horizon-area and surface-gravity derivations |
 | 19 | Liouville theorem should not be a structure field | Closed in Lean | Keep regression tests |
 | 20 | Generalize canonical-instance audit witnesses | Superseded | Keep typed local scope audits on partial/canonical examples; do not add a generic wrapper layer |
-| 21 | Retire `Catalog.Frameworks`/`Catalog.Paradigms` shorthand | Closed | Paper manifests use canonical ID constructors directly; core/domain files use philosophy/domain IDs and load-bearing relations |
+| 21 | Retire `Catalog.Frameworks`/`Catalog.Paradigms` shorthand | Closed | Paper claim headers, supports, bridges, and ledgers use canonical ID constructors directly; core/domain files use philosophy/domain IDs and load-bearing relations |
 | 22 | Goldstone conclusion as imported conclusion | Closed in Lean | Keep regression tests |
 | 23 | QuantumInformation finite kernels, entropy, correlations, separability, and channels | Partial | Bell `Φ+` partial traces, reduced entropy `log 2`, projector fidelity/trace-distance, product-projector partial traces, finite Pauli-X kernel channel, and finite dephasing channel landed; continue density-operator/channel computations |
 | 24 | Audit other wrapper-over-scalar structures | Partial | Include in downstream lambda-zero audit |
@@ -180,8 +180,9 @@ Deliverables:
   `forwardTensorModeValue_energyEnergy_nonzero` lemmas where a stress-branch
   bridge selects the `T^{00}` tensor mode; prove analogous selected-mode
   nonzero lemmas as needed.
-- Keep paper manifests on canonical ID constructors directly; do not recreate
-  `PaperLogic.Catalog.Frameworks` or `PaperLogic.Catalog.Paradigms` shorthand.
+- Keep paper claim headers, supports, bridges, and ledgers on canonical ID
+  constructors directly; do not recreate `PaperLogic.Catalog.Frameworks` or
+  `PaperLogic.Catalog.Paradigms` shorthand.
 
 Acceptance:
 
@@ -329,9 +330,9 @@ Deliverables:
   WittenConstraints beyond its current partially-proved theorem-index role by
   replacing the generic `nonzero_index_input` support with computed-index and
   continuum/vacuum bridge theorems.
-- Keep paper maturity manifests honest: theorem-carrier files carry theorem
-  obligations; partially proved benchmark files advertise imported theorem
-  carriers and disclose support/source debt.
+- Keep paper theorem surfaces honest: theorem-carrier files expose direct theorem
+  names and claim headers; partially proved benchmark files advertise imported
+  theorem carriers and disclose support/source debt through ledgers.
 - Extend Standard Model technical content: representations, covariant
   derivatives, Yukawa/Higgs data, anomaly derivations, and BRST/BV
   renormalization hooks.

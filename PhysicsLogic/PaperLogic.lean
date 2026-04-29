@@ -5,7 +5,6 @@ import PhysicsLogic.PaperLogic.Support
 import PhysicsLogic.PaperLogic.FaithfulnessLedger
 import PhysicsLogic.PaperLogic.Claim
 import PhysicsLogic.PaperLogic.Bridge
-import PhysicsLogic.PaperLogic.PaperFile
 import PhysicsLogic.PaperLogic.Frontier
 import PhysicsLogic.PaperLogic.Catalog.Misconceptions
 

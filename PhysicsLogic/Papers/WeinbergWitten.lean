@@ -656,34 +656,17 @@ def spinTwoNoLocalStressTensorHeader : ClaimHeader :=
     summary :=
       "Massless spin-two particles cannot realize the local stress-tensor forward-limit data." }
 
-def manifest : PaperFileManifest :=
-  { paper := paper
-    maturity := PaperMaturity.theoremCarrier
-    declaredUniverseCount := 0
-    claims :=
-      [ { header := noCurrentChargeHeader
-          statementAnchor := some `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half },
-        { header := spinOneNoCurrentChargeHeader
-          statementAnchor := some `PhysicsLogic.Paper.WeinbergWitten.spin_one_no_current_charge },
-        { header := noLocalStressTensorHeader
-          statementAnchor := some `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one },
-        { header := spinTwoNoLocalStressTensorHeader
-          statementAnchor := some `PhysicsLogic.Paper.WeinbergWitten.spin_two_no_local_stress_tensor } ]
-    bridges := []
-    reusableTypeDebt := []
-    theorems :=
-      [ `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half,
-        `PhysicsLogic.Paper.WeinbergWitten.spin_one_no_current_charge,
-        `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one,
-        `PhysicsLogic.Paper.WeinbergWitten.spin_two_no_local_stress_tensor ]
-    declaredUniverseCount_within_maturity := by
-      decide
-    theoremCarrier_claim_anchors_listed := by
-      intro _
-      rfl
-    theoremCarrier_no_reusableTypeDebt := by
-      intro _
-      rfl }
+def claimHeaders : List ClaimHeader :=
+  [ noCurrentChargeHeader,
+    spinOneNoCurrentChargeHeader,
+    noLocalStressTensorHeader,
+    spinTwoNoLocalStressTensorHeader ]
+
+def theoremNames : List Lean.Name :=
+  [ `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half,
+    `PhysicsLogic.Paper.WeinbergWitten.spin_one_no_current_charge,
+    `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one,
+    `PhysicsLogic.Paper.WeinbergWitten.spin_two_no_local_stress_tensor ]
 
 /-- Faithfulness ledger for the current branch.
 

@@ -371,15 +371,14 @@ dispositions:
   paper organization.  The finite paired-spectrum SUSY-QM example now validates
   the nonzero-supercharge/computed-index interface, but it is not a substitute
   for the canonical oscillator.
-- **Paper maturity ladder**: `PaperLogic.PaperFile` now defines
-  `PaperMaturity`, `ManifestClaim`, and `PaperFileManifest`.  WittenConstraints
-  declares an argument-map manifest; Bell and WeinbergWitten declare
-  theorem-carrier manifests with paper/source/support/coverage metadata.  The reusable
-  massless-particle, tensor-rotation, branch-setup, and forward-limit bridge
-  interfaces formerly owned by `Papers.WeinbergWitten` now live in
-  `QFT/Smatrix/WeinbergWitten.lean`; theorem-carrier manifests now carry a
-  Lean obligation that `reusableTypeDebt = []`.  `PhysicsLogicTest.lean`
-  exercises these manifests.
+- **Paper theorem surfaces**: the generic paper-file manifest layer was retired.
+  WittenConstraints, cTheorem, and WeinbergWitten expose direct
+  claim headers, bridge headers where needed, theorem-name lists, support
+  ledgers, and reader-reconstruction tests.  The reusable massless-particle,
+  tensor-rotation, branch-setup, and forward-limit bridge interfaces formerly
+  owned by `Papers.WeinbergWitten` now live in
+  `QFT/Smatrix/WeinbergWitten.lean`.  `PhysicsLogicTest.lean` exercises the
+  direct theorem surfaces and reconstruction ledgers.
 - **Blueprint length**: the blueprint remains the comprehensive design log the
   user requested.  The stable entry point is `architecture-spec.md`; duplicate
   blueprint text should be trimmed after implementation stabilizes rather than
@@ -409,12 +408,11 @@ follows:
   have been collapsed to the four-universe reusable-library budget:
   renormalization, classical gauge bundles/flat connections/Yang-Mills,
   QFT Yang-Mills/global forms/instantons/theta vacua/vector-like data, and
-  four-dimensional `N = 1` SYM. `Papers/WittenConstraints.lean` is now seven
-  explicit universes, within the argument-map budget; it remains a benchmark
-  parsing file, not a pattern for reusable interfaces. `PaperFileManifest` now
-  carries `declaredUniverseCount` and a Lean proof that the count fits the
-  maturity-derived budget; `PhysicsLogicTest.lean` checks both WittenConstraints
-  and Weinberg-Witten.
+  four-dimensional `N = 1` SYM. `Papers/WittenConstraints.lean` no longer needs
+  an explicit universe command after deleting its paper-local source-theory and
+  regulated-system schemas; it remains a benchmark parsing file, not a pattern
+  for reusable interfaces. `PhysicsLogicTest.lean` checks WittenConstraints and
+  Weinberg-Witten through direct theorem-name surfaces and ledgers.
 - **Misconception catalog formal payload**: misconception records still keep
   human-readable slogans for review, but every record has a
   `MisconceptionFormalization` carrying either a wrong/corrected proposition
@@ -449,9 +447,10 @@ additional dispositions:
   typed SU(3)/SU(2)/U(1) gauge-group data, one-generation left-Weyl
   hypercharges, anomaly coefficients, and checked anomaly-cancellation
   theorems. Full SM Lagrangian/gauge/BRST content remains open.
-- **Manifest coverage**: Coleman2D, cTheorem, and AMPS now declare
-  theorem-carrier manifests with coverage and theorem anchors; local tests
-  assert their maturity, universe-budget proof, and theorem registration.
+- **Paper coverage surfaces**: Coleman2D, cTheorem, and AMPS expose theorem
+  carriers, claim headers, coverage ledgers, and theorem anchors directly; local
+  tests assert theorem registration and reader-reconstruction status without a
+  generic maturity wrapper.
 - **Bare-Prop examples**: the cited examples `technicalHypotheses : Prop`,
   `su2Realization : Prop`, and generic group/gauge-property `property : Prop`
   were replaced by support ids, group laws, and proof-carrying support records.
@@ -593,7 +592,7 @@ Local validation:
 
 ```text
 lake build PhysicsLogic.StringTheory
-lake build PhysicsLogic.Papers.BenchmarkStacks
+lake build PhysicsLogic.Papers.Bell PhysicsLogic.Papers.WittenConstraints
 lake build PhysicsLogicTest
 ```
 
@@ -635,8 +634,8 @@ Remaining tracked concerns:
 
 - finish the per-site audit of `notes : String` fields that may still carry
   physics semantics in prose;
-- deepen WittenConstraints and Weinberg-Witten into full paradigm-first
-  FormalizationStacks;
+- deepen WittenConstraints and Weinberg-Witten with paradigm-first claim
+  headers, support ledgers, bridge data, and reader-reconstruction checks;
 - continue promoting benchmark-specific scaffolds into reusable canonical
   framework instances.
 
@@ -683,9 +682,10 @@ two reusable derivation hooks:
   the trace equals the zero-mode index and is beta-independent.
 - `Examples.SUSYQuantumMechanics` now derives a Witten-index data object from
   that paired-spectrum theorem for the finite paired-spectrum validation model.
-- `Papers.WittenConstraints.WittenRegulatedSystemInput.ofFinitePairedSpectrum`
-  specializes the paper input from paired spectral data, so finite trace
-  formulas need not be opaque support fields.
+- `Papers.WittenConstraints` advertises those finite paired-spectrum theorem
+  carriers directly through theorem names and faithfulness ledgers, so finite
+  trace formulas need not be opaque support fields or paper-local input
+  wrappers.
 - `QFT.Smatrix.WeinbergWitten` now proves the nonzero `T^{00}`
   momentum-normalized forward-limit entry and the corresponding selected tensor
   mode nonzero lemma.

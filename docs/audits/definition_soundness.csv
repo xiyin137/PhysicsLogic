@@ -162,9 +162,6 @@ PhysicsLogic/PaperLogic/Frontier.lean,120,PhysicsLogic.PaperLogic.ProposedStruct
 PhysicsLogic/PaperLogic/Frontier.lean,135,PhysicsLogic.PaperLogic.NewConceptRegistration,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/PaperLogic/Levels.lean,14,PhysicsLogic.PaperLogic.FormalizationLevel,inductive,needs-review,yes,needs-review,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/PaperLogic/Levels.lean,20,PhysicsLogic.PaperLogic.LevelProfile,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
-PhysicsLogic/PaperLogic/PaperFile.lean,17,PhysicsLogic.PaperLogic.PaperMaturity,inductive,needs-review,yes,needs-review,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
-PhysicsLogic/PaperLogic/PaperFile.lean,41,PhysicsLogic.PaperLogic.ManifestClaim,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
-PhysicsLogic/PaperLogic/PaperFile.lean,52,PhysicsLogic.PaperLogic.PaperFileManifest,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/PaperLogic/Source.lean,14,PhysicsLogic.PaperLogic.CitationKey,structure,needs-review,yes,yes,yes,yes,fix,typed identifier wrapper; separates metadata namespaces
 PhysicsLogic/PaperLogic/Source.lean,18,PhysicsLogic.PaperLogic.SourceRelation,inductive,needs-review,yes,needs-review,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/PaperLogic/Source.lean,27,PhysicsLogic.PaperLogic.PaperRecord,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete

@@ -600,19 +600,9 @@ example :
   simp [PhysicsLogic.Papers.Coleman2D.Meta.readerReconstruction]
 
 example :
-    PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest.maturity =
-      PaperMaturity.theoremCarrier :=
-  rfl
-
-example :
-    PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest.declaredUniverseCount <=
-      PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest.maturity.maxExplicitUniverses :=
-  PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest.declaredUniverseCount_within_maturity
-
-example :
     `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem ∈
-      PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest.theorems := by
-  simp [PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest]
+      PhysicsLogic.Papers.Zamolodchikov1986.Meta.theoremNames := by
+  simp [PhysicsLogic.Papers.Zamolodchikov1986.Meta.theoremNames]
 
 example :
     ((PhysicsLogic.Papers.Zamolodchikov1986.Meta.monotonicityHeader).id).canonical =
@@ -621,8 +611,8 @@ example :
 
 example :
     `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem ∈
-      PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest.theorems := by
-  simp [PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest]
+      PhysicsLogic.Papers.Zamolodchikov1986.Meta.theoremNames := by
+  simp [PhysicsLogic.Papers.Zamolodchikov1986.Meta.theoremNames]
 
 example :
     ((PhysicsLogic.Papers.Zamolodchikov1986.Meta.irreversibilityHeader).id).canonical =
@@ -1128,48 +1118,34 @@ example {d : Nat} (net : AlgebraNet d)
   simpa using map_star ρ.endo A
 
 example :
-    PhysicsLogic.Papers.WittenConstraints.manifest.maturity =
-      PaperMaturity.partiallyProved :=
-  rfl
-
-example :
-    PhysicsLogic.Papers.WittenConstraints.manifest.declaredUniverseCount = 0 :=
-  rfl
-
-example :
-    PhysicsLogic.Papers.WittenConstraints.manifest.declaredUniverseCount <=
-      PhysicsLogic.Papers.WittenConstraints.manifest.maturity.maxExplicitUniverses :=
-  PhysicsLogic.Papers.WittenConstraints.manifest.declaredUniverseCount_within_maturity
-
-example :
     `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffSupertrace_eq_one ∈
-      PhysicsLogic.Papers.WittenConstraints.manifest.theorems := by
-  simp [PhysicsLogic.Papers.WittenConstraints.manifest]
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
 example :
     `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffSupertrace_tendsto_one ∈
-      PhysicsLogic.Papers.WittenConstraints.manifest.theorems := by
-  simp [PhysicsLogic.Papers.WittenConstraints.manifest]
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
 example :
     `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffBlockSpectrum_nonzeroTrace_zeroEnergyState ∈
-      PhysicsLogic.Papers.WittenConstraints.manifest.theorems := by
-  simp [PhysicsLogic.Papers.WittenConstraints.manifest]
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
 example :
     `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_card_eq_two ∈
-      PhysicsLogic.Papers.WittenConstraints.manifest.theorems := by
-  simp [PhysicsLogic.Papers.WittenConstraints.manifest]
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
 example :
     `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_classical_projection_constant ∈
-      PhysicsLogic.Papers.WittenConstraints.manifest.theorems := by
-  simp [PhysicsLogic.Papers.WittenConstraints.manifest]
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
 example :
     `PhysicsLogic.Papers.WittenConstraints.t3PreservedSupercharges_complete ∈
-      PhysicsLogic.Papers.WittenConstraints.manifest.theorems := by
-  simp [PhysicsLogic.Papers.WittenConstraints.manifest]
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
 example :
     Filter.Tendsto (fun cutoff : ℕ => cutoffSupertrace oscillatorBetaOne cutoff)
@@ -1464,28 +1440,9 @@ example (entry : ClosedNotesAuditRecord)
   entry.semanticallyClosed
 
 example :
-    PhysicsLogic.Paper.WeinbergWitten.manifest.maturity =
-      PaperMaturity.theoremCarrier :=
-  rfl
-
-example :
-    PhysicsLogic.Paper.WeinbergWitten.manifest.declaredUniverseCount = 0 :=
-  rfl
-
-example :
-    PhysicsLogic.Paper.WeinbergWitten.manifest.declaredUniverseCount <=
-      PhysicsLogic.Paper.WeinbergWitten.manifest.maturity.maxExplicitUniverses :=
-  PhysicsLogic.Paper.WeinbergWitten.manifest.declaredUniverseCount_within_maturity
-
-example :
     `PhysicsLogic.Paper.WeinbergWitten.spin_two_no_local_stress_tensor ∈
-      PhysicsLogic.Paper.WeinbergWitten.manifest.theorems := by
-  simp [PhysicsLogic.Paper.WeinbergWitten.manifest]
-
-example :
-    PhysicsLogic.Paper.WeinbergWitten.manifest.reusableTypeDebt = [] := by
-  simp [
-    PhysicsLogic.Paper.WeinbergWitten.manifest]
+      PhysicsLogic.Paper.WeinbergWitten.theoremNames := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.theoremNames]
 
 example :
     ∃ gap ∈ PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger.paperGaps,
