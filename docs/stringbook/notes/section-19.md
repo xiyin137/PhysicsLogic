@@ -78,6 +78,9 @@
   structures with claim-typed fields
   (`GeometricSingularityClaim := Prop`, `SingularityBridgeClaim := Prop`) and
   removed `= true` placeholders from package predicates and bridge assumptions.
+- Retained the QFT conformal-manifold interfaces in
+  `PhysicsLogic/QFT/CFT/TwoDimensional/ConformalManifolds.lean`; removed the
+  corresponding QFT-lane assumption-discharge exports and registry entries.
 
 ## Assumption Candidates
 - Mapped `AssumptionId`: `stringSingularityNs5TaubNutTDuality`.
@@ -129,4 +132,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] String assumptions mapped; QFT conformal-manifold pass-throughs retired

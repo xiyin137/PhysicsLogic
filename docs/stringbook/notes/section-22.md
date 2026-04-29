@@ -136,9 +136,8 @@
 - Candidate new `AssumptionId`: `stringAdS3MixedFluxFiniteKWzwFourPointReduction`.
 - Candidate new `AssumptionId`: `stringAdS3MixedFluxWzwOpeStructureConstants`.
 - Candidate new `AssumptionId`: `stringAdS3MixedFluxRrTwoStringBracketStructure`.
-- Candidate new `AssumptionId`: `cft2dD1D5ConformalManifoldQuaternionicQuotient`.
-- Candidate new `AssumptionId`: `cft2dD1D5AttractorTauGamma0Level`.
-- Candidate new `AssumptionId`: `cft2dD1D5SymmetricProductOrbifoldLocus`.
+- Retired the QFT-lane D1-D5 conformal-manifold candidate `AssumptionId`
+  entries; their typed package predicates remain as paper parsing surfaces.
 - Candidate new `AssumptionId`: `cft2dAds3BosonicWzwLevelRadius`.
 - Candidate new `AssumptionId`: `cft2dAds3Sl2SpectralFlowAutomorphism`.
 - Candidate new `AssumptionId`: `cft2dAds3Sl2RepresentationSpectrum`.
@@ -186,4 +185,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Assumptions mapped; QFT conformal-manifold pass-throughs retired
