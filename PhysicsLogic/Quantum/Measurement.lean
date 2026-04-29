@@ -298,17 +298,6 @@ noncomputable def MeasurementScheme.probability
     PureState H -> scheme.Outcome -> ℝ :=
   scheme.probabilityRule.probability
 
-def MeasurementScheme.HasNormalizedProbabilities
-    {H : Type*} [QuantumStateSpace H] (scheme : MeasurementScheme H) : Prop :=
-  ∀ state, scheme.probabilityTotal (scheme.probability state) = 1
-
-theorem MeasurementScheme.normalizationCondition_holds
-    {H : Type*} [QuantumStateSpace H] (scheme : MeasurementScheme H) :
-    ∀ state, scheme.normalizationCondition state := by
-  intro state
-  exact (scheme.normalizationCondition_iff_probabilityTotal state).2
-    (scheme.probability_normalized state)
-
 noncomputable def MeasurementScheme.postMeasurementState
     {H : Type*} [QuantumStateSpace H] (scheme : MeasurementScheme H) :
     PureState H -> scheme.Outcome -> Option (PureState H) :=
