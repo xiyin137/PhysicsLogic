@@ -13,11 +13,11 @@
 - Develops Liouville CFT as a marginal deformation (`Q=b+1/b`), with degenerate-field bootstrap recursion and DOZZ-type structure-constant solution constraints.
 
 ## Candidate Formalization Units
-- `NlsmWeylAnomalyVanishing`: hatted beta-coefficient vanishing interface at conformal points.
-- `BuscherRules`: metric/B-field/dilaton transformation interface for circle isometry dualization.
-- `GaugedWzwCosetFlow`: IR flow relation from gauged WZW to coset CFT interfaces.
+- `NlsmWeylInvariantData`: hatted beta-coefficient vanishing interface at conformal points.
+- `BuscherCircleData`: metric/B-field/dilaton transformation interface for circle isometry dualization.
+- `GaugedWzwCosetData`: IR flow relation from gauged WZW to coset CFT interfaces.
 - `LiouvilleMarginalityData`: relation between `Q,b` and central charge.
-- `LiouvilleDozzRecursion`: degenerate-insertion recursion constraints for Liouville structure constants.
+- `LiouvilleDozzRecursionData`: degenerate-insertion recursion constraints for Liouville structure constants.
 
 ## Retired Assumption Candidates
 - The Appendix-I assumption-discharge exports and candidate
@@ -29,11 +29,11 @@
 
 ## Current Formalization Mapping
 - Implemented in `PhysicsLogic/QFT/CFT/TwoDimensional/SigmaModels.lean`:
-  `NlsmWeylAnomalyVanishing`,
-  `BuscherRules`,
-  `GaugedWzwCosetFlow`,
+  `NlsmWeylInvariantData`,
+  `BuscherCircleData`,
+  `GaugedWzwCosetData`,
   `LiouvilleMarginalityData`,
-  `LiouvilleDozzRecursion`.
+  `LiouvilleDozzRecursionData`.
 
 ## Subsections
 - [x] I.1 Weyl anomaly in the nonlinear sigma model (p.733)
