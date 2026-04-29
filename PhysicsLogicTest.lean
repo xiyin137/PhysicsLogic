@@ -578,20 +578,13 @@ example (record : MisconceptionRecord) :
   record.formalAnchor.nonanonymous
 
 example :
-    Bell.Meta.manifest.maturity = PaperMaturity.theoremCarrier :=
+    Bell.Meta.absorbedTheorems =
+      [ `PhysicsLogic.QuantumInformation.BellCHSH.chsh_inequality,
+        `PhysicsLogic.QuantumInformation.BellCHSH.quantum_chsh_equals,
+        `PhysicsLogic.QuantumInformation.BellCHSH.quantum_chsh_greater,
+        `PhysicsLogic.QuantumInformation.BellCHSH.bell_theorem,
+        `PhysicsLogic.QuantumInformation.BellCHSH.quantum_mechanics_violates_local_realism ] :=
   rfl
-
-example :
-    Bell.Meta.manifest.declaredUniverseCount = 0 :=
-  rfl
-
-example :
-    Bell.Meta.manifest.WithinUniverseBudget :=
-  Bell.Meta.manifest.declaredUniverseCount_within_maturity
-
-example :
-    Bell.Meta.manifest.HasTheorem `Bell.bell_theorem := by
-  simp [PaperFileManifest.HasTheorem, Bell.Meta.manifest]
 
 example :
     ¬∃ (theory : PhysicsLogic.QuantumInformation.BellCHSH.LHVT),
@@ -615,6 +608,12 @@ example :
 example :
     Bell.Meta.readerReconstruction.IsPassing :=
   rfl
+
+example :
+    Bell.Meta.readerReconstruction.RequiresLedger
+      `Bell.Meta.finiteCHSHFaithfulnessLedger := by
+  simp [ReaderReconstructionTest.RequiresLedger,
+    Bell.Meta.readerReconstruction]
 
 example :
     PhysicsLogic.Papers.Coleman2D.Meta.manifest.maturity =

@@ -338,7 +338,7 @@ def measurement_independence_optional : MisconceptionRecord :=
       .falseProposition
         PropositionSchemas.BellWithoutMeasurementIndependenceWrong
         PropositionSchemas.BellMeasurementIndependenceCorrection
-        ⟨`Bell.LHVT, by decide⟩
+        ⟨`PhysicsLogic.QuantumInformation.BellCHSH.LHVT, by decide⟩
     mistakenOntologicalStatuses := [.frameworkRelative]
     correctedOntologicalStatuses := [.frameworkRelative]
     affectedFrameworks :=

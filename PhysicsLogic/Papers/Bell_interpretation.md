@@ -1,6 +1,8 @@
 # Bell's Theorem in Lean 4
 
-This document is a mathematical exposition of the content formalized in `Bell.lean`.
+This document is a mathematical exposition of the content formalized in
+`PhysicsLogic/QuantumInformation/BellCHSH.lean`; `PhysicsLogic/Papers/Bell.lean`
+is now the compact paper benchmark and faithfulness ledger.
 
 ## Setup
 
@@ -34,13 +36,17 @@ Proof: if such a theory existed, the CHSH inequality would give |S| ≤ 2 for it
 
 ## Connection to quantum mechanics (axiomatized)
 
-The file also defines the singlet density operator from the quantum library and states two further results that depend on the unproven lemma `singlet_pauli_correlation`:
+The library also defines the singlet density operator from the quantum library
+and states two further results that depend on the source-claim boundary
+`singlet_pauli_correlation_from_source_claim`:
 
 1. The function −cos(a − b) equals the expectation value ⟨ψ⁻|(n̂(a) ⊗ n̂(b))|ψ⁻⟩ where n̂(φ) = cos φ σₓ + sin φ σᵧ is the spin observable at angle φ in the xy-plane and |ψ⁻⟩ is the singlet state.
 
 2. Combining this identification with Bell's theorem: no LHVT reproduces the quantum mechanical expectation values for spin measurements on the singlet state.
 
-The proofs of both statements are structurally complete — (2) reduces to Bell's theorem via (1), and (1) reduces to `singlet_pauli_correlation` — but the chain passes through an unproven sorry, so these are axiomatized rather than fully verified.
+The proofs of both statements are structurally complete: (2) reduces to Bell's
+theorem via (1), and (1) reduces to the explicit source-claim token for the
+singlet Pauli correlation.
 
 ## What is and isn't proven
 

@@ -19,6 +19,7 @@ set_option autoImplicit false
 namespace PhysicsLogic.QuantumInformation.BellCHSH
 
 open BigOperators
+open PhysicsLogic.Quantum
 
 /-- Measurement setting, represented here by a detector angle. -/
 abbrev Setting : Type := ℝ
@@ -251,5 +252,54 @@ theorem bell_theorem :
   linarith [quantum_chsh_greater,
     le_abs_self (chsh_parameter quantum_correlation_singlet
       (0 : ℝ) (-Real.pi / 2) (3 * Real.pi / 4) (-3 * Real.pi / 4))]
+
+/-- The singlet state as a density operator. -/
+noncomputable def singlet_density (basis : QubitBasis)
+    (bell : BellState basis qubitTensorProduct)
+    (trace : PureDensityTrace (singlet basis bell)) :
+    DensityOperator QubitPair :=
+  pureToDensity (singlet basis bell) trace
+
+/-- The coplanar singlet correlation `-cos(a-b)` is the quantum expectation
+value for the corresponding tensor-product spin observable, once the quantum
+measurement source claim is supplied. -/
+def quantum_correlation_is_physical (basis : QubitBasis)
+    (bell : BellState basis qubitTensorProduct)
+    (paulis : PauliOperators) (a b : ℝ)
+    (tensorObs : TensorObservable qubitTensorProduct
+      (pauli_direction paulis (Real.pi / 2) a)
+      (pauli_direction paulis (Real.pi / 2) b))
+    (h_phys : PhysicsLogic.SourceClaimFor
+      PhysicsLogic.AssumptionId.quantumSingletPauliCorrelation
+      (expectation_value (singlet basis bell) tensorObs.obs = -Real.cos (a - b))) :
+    quantum_correlation_singlet a b =
+      expectation_value (singlet basis bell) tensorObs.obs := by
+  unfold quantum_correlation_singlet
+  symm
+  exact singlet_pauli_correlation_from_source_claim
+    basis bell paulis a b tensorObs h_phys
+
+/-- Bell/CHSH no-go lifted from the abstract singlet correlation function to
+the quantum expectation values of spin measurements on a singlet state. -/
+theorem quantum_mechanics_violates_local_realism (basis : QubitBasis)
+    (bell : BellState basis qubitTensorProduct)
+    (paulis : PauliOperators)
+    (mkTensorObs : ∀ (a b : ℝ), TensorObservable qubitTensorProduct
+      (pauli_direction paulis (Real.pi / 2) a)
+      (pauli_direction paulis (Real.pi / 2) b))
+    (h_corr : ∀ (a b : ℝ),
+      PhysicsLogic.SourceClaimFor PhysicsLogic.AssumptionId.quantumSingletPauliCorrelation
+      (expectation_value (singlet basis bell) (mkTensorObs a b).obs = -Real.cos (a - b))) :
+    ¬∃ theory : LHVT,
+      ∀ (a b : Setting),
+        lhvt_correlation theory a b =
+          expectation_value (singlet basis bell) (mkTensorObs a b).obs := by
+  intro ⟨theory, h_match⟩
+  apply bell_theorem
+  use theory
+  intro a b
+  rw [quantum_correlation_is_physical basis bell paulis a b
+        (mkTensorObs a b) (h_corr a b)]
+  exact h_match a b
 
 end PhysicsLogic.QuantumInformation.BellCHSH
