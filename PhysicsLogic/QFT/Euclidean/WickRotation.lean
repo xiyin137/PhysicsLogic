@@ -24,13 +24,6 @@ def inForwardTube {d : ℕ} [NeZero d] (n : ℕ) (z : Fin n → (Fin d → ℂ))
     let η : Fin d → ℝ := fun μ => (z k μ - prev μ).im
     inForwardCone η
 
-/-- Appendix-D analytic-continuation domain interface:
-the continuation domain for `n`-point functions is identified with the forward tube. -/
-def WightmanEuclideanAnalyticContinuationDomain {d : ℕ} [NeZero d]
-    (n : ℕ)
-    (domain : (Fin n → (Fin d → ℂ)) → Prop) : Prop :=
-  domain = inForwardTube n
-
 /-- A Wightman function with analytic continuation to the forward tube.
 
     The Wightman n-point function W_n, initially defined as a tempered distribution
@@ -77,23 +70,5 @@ def WightmanToEuclideanContinuation {d : ℕ} [NeZero d]
   ∀ points : Fin n → EuclideanPoint d,
     EuclideanTimeOrdered n points →
     euclideanCorrelator points = wick.wickRotation n W points
-
-/-- Osterwalder-Schrader reconstruction conclusion (corrected version):
-    A Euclidean QFT with E1 covariance (already in `QFT`) and OS axioms E2-E5
-    can be analytically continued to a relativistic Wightman QFT.
-
-    CRITICAL: This version includes the growth bound axiom E5 that was missing in
-    the original 1973 paper and added in the 1975 follow-up. Without E5, the
-    reconstruction fails due to non-convergence of the GNS construction.
-
-    The reconstruction guarantees existence of analytic Wightman functions that,
-    when Wick rotated, reproduce the Schwinger functions. -/
-def OSReconstructionConclusion {d : ℕ} [NeZero d]
-    (theory : QFT d)
-    (_os : OSAxioms theory)
-    (wick : WickRotationData d) : Prop :=
-  ∀ (n : ℕ), ∃ (W : AnalyticWightmanFunction d n),
-    ∀ euclidean_points : Fin n → EuclideanPoint d,
-      (theory.schwinger n euclidean_points : ℂ) = wick.wickRotation n W euclidean_points
 
 end PhysicsLogic.QFT.Euclidean

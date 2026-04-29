@@ -407,8 +407,4 @@ abbrev IsNaturalUnits := Units.IsNaturalUnits
 noncomputable abbrev siUnitSystem := Units.siUnitSystem
 abbrev naturalUnitSystem := Units.naturalUnitSystem
 
-abbrev InvariantMassShell := Units.InvariantMassShell
-abbrev InvariantMassShellWithC := Units.InvariantMassShellWithC
-abbrev PositiveBranchInvariantMassShell := Units.PositiveBranchInvariantMassShell
-
 end PhysicsLogic

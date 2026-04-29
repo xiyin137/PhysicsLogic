@@ -26,10 +26,8 @@
   `WightmanToEuclideanContinuation`.
 - Implemented in `PhysicsLogic/QFT/CFT/Basic.lean`:
   `StressTensorConformalCurrents`, `RadialQuantizationOPEDecomposition`.
-- Added assumption-wired interfaces:
-  `WightmanEuclideanAnalyticContinuationDomain`
-  in `PhysicsLogic/QFT/Euclidean/WickRotation.lean`,
-  and `RadialQuantizationOPEConvergence`
+- Added assumption-wired interface:
+  `RadialQuantizationOPEConvergence`
   in `PhysicsLogic/QFT/CFT/Basic.lean`.
 - Hardened `PhysicsLogic/QFT/Wightman/Operators.lean` placeholder interfaces:
   `SchwartzFunction` now carries an evaluation map,
@@ -43,8 +41,9 @@
 ## Assumption Candidates
 - Reuse existing: `wightmanTemperedness`, `wightmanSpinStatistics`, `wightmanPctTheorem`.
 - Reuse existing: `aqftGnsExistence`, `aqftReehSchlieder`.
-- The Wightman/Euclidean analytic-continuation domain is retained as a typed
-  predicate in `WickRotation.lean`, not as a registry-backed discharge.
+- The Wightman/Euclidean analytic-continuation grammar is retained through
+  the forward-tube and time-ordering predicates in `WickRotation.lean`, not
+  as a registry-backed discharge or standalone reconstruction target label.
 - Candidate new `AssumptionId`: `cftRadialQuantizationOpeConvergence`.
 
 ## Subsections
