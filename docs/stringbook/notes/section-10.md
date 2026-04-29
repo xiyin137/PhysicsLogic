@@ -48,7 +48,7 @@
 - `superSftPpWaveMasslessSolution_of_backreaction_cancels_flux`
 
 ## Formalization Progress
-- The former `SuperSft*Package` and `*_via_source_claim` layer has been removed
+- The former `SuperSft*Package` discharge layer has been removed
   from `PhysicsLogic/StringTheory/SuperstringFieldTheory.lean`.
 - The file now contains theorem-bearing finite substrate for the pieces that can
   honestly be computed before the full supermoduli/SCFT development exists:

@@ -153,15 +153,6 @@ theorem CliffordCoordinatePresentation.cliffordRelation {d : ℕ}
       (2 * data.eta mu nu) • (1 : Endomorphism H)
   rw [opAntiComm, CliffordModule.gamma_anticomm, data.eta_eq_polar]
 
-/-- Source-claim discharge definition for Clifford-algebra representation relation from Appendix L. -/
-def clifford_algebra_relation_via_source_claim {d : ℕ} {H : Type*} [AddCommGroup H] [Module ℂ H]
-    (data : CliffordRepresentationData d H)
-    (h_source : SourceClaimFor
-      AssumptionId.symSpinorCliffordAlgebraRelation
-      (CliffordAlgebraRelation data)) :
-    CliffordAlgebraRelation data := by
-  exact h_source.discharge
-
 /-- Fermionic-oscillator data for even-dimensional Clifford constructions. -/
 structure EvenCliffordFockData (n : ℕ) (H : Type*) [AddCommGroup H] [Module ℂ H] where
   gammaPlus : Fin n → Endomorphism H
@@ -180,53 +171,17 @@ def EvenCliffordFockRelation {n : ℕ} {H : Type*} [AddCommGroup H] [Module ℂ 
   (∀ a : Fin n, data.gammaMinus a data.vacuum = 0) ∧
   (data.chirality * data.chirality = 1)
 
-/-- Source-claim discharge definition for even-dimensional Clifford/Fock construction package. -/
-def even_clifford_fock_relation_via_source_claim {n : ℕ} {H : Type*} [AddCommGroup H] [Module ℂ H]
-    (data : EvenCliffordFockData n H)
-    (h_source : SourceClaimFor
-      AssumptionId.symSpinorEvenCliffordFockRelation
-      (EvenCliffordFockRelation data)) :
-    EvenCliffordFockRelation data := by
-  exact h_source.discharge
-
 /-- Chiral/anti-chiral dimension split in even dimensions (`d = 2n`). -/
 def ChiralityEigenspaceDimensions (n leftDim rightDim : ℕ) : Prop :=
   n > 0 → leftDim = 2 ^ (n - 1) ∧ rightDim = 2 ^ (n - 1)
-
-/-- Source-claim discharge definition for chiral/anti-chiral dimension split for even-dimensional spinors. -/
-def chirality_eigenspace_dimensions_via_source_claim
-    (n leftDim rightDim : ℕ)
-    (h_source : SourceClaimFor
-      AssumptionId.symSpinorChiralityEigenspaceDimensions
-      (ChiralityEigenspaceDimensions n leftDim rightDim)) :
-    ChiralityEigenspaceDimensions n leftDim rightDim := by
-  exact h_source.discharge
 
 /-- Mod-8 admissibility condition for Majorana reality constraints in even dimensions. -/
 def MajoranaConditionAdmissibleEven (d : ℕ) : Prop :=
   d % 2 = 0 ∧ d % 8 ≠ 6
 
-/-- Source-claim discharge definition for mod-8 Majorana admissibility condition in even dimensions. -/
-def majorana_condition_admissible_even_via_source_claim
-    (d : ℕ)
-    (h_source : SourceClaimFor
-      AssumptionId.symSpinorMajoranaAdmissibleEven
-      (MajoranaConditionAdmissibleEven d)) :
-    MajoranaConditionAdmissibleEven d := by
-  exact h_source.discharge
-
 /-- Mod-8 admissibility condition for simultaneous Majorana and Weyl constraints. -/
 def MajoranaWeylAdmissible (d : ℕ) : Prop :=
   d % 8 = 2
-
-/-- Source-claim discharge definition for mod-8 Majorana-Weyl admissibility condition. -/
-def majorana_weyl_admissible_via_source_claim
-    (d : ℕ)
-    (h_source : SourceClaimFor
-      AssumptionId.symSpinorMajoranaWeylAdmissible
-      (MajoranaWeylAdmissible d)) :
-    MajoranaWeylAdmissible d := by
-  exact h_source.discharge
 
 /-- Charge-conjugation package for gamma-matrix transpose relations. -/
 structure ChargeConjugationData (d : ℕ) (H : Type*) [AddCommGroup H] [Module ℂ H] where
@@ -243,15 +198,6 @@ def ChargeConjugationRelation {d : ℕ} {H : Type*} [AddCommGroup H] [Module ℂ
   ∀ mu : Fin d,
     data.chargeConj * data.gamma mu * data.chargeConjInv = -data.gammaTranspose mu
 
-/-- Source-claim discharge definition for charge-conjugation relation package for spinor conventions. -/
-def charge_conjugation_relation_via_source_claim {d : ℕ} {H : Type*} [AddCommGroup H] [Module ℂ H]
-    (data : ChargeConjugationData d H)
-    (h_source : SourceClaimFor
-      AssumptionId.symSpinorChargeConjugationRelation
-      (ChargeConjugationRelation data)) :
-    ChargeConjugationRelation data := by
-  exact h_source.discharge
-
 /-- `so(1,9)` spinor convention data (Majorana-Weyl index conventions). -/
 structure So19SpinorConventionData where
   chargeConj : Fin 16 → Fin 16 → ℂ
@@ -267,15 +213,6 @@ def So19ConventionPackage (data : So19SpinorConventionData) : Prop :=
     data.gammaLower m a b * data.gammaUpper m c d +
       data.gammaLower m a c * data.gammaUpper m b d +
       data.gammaLower m a d * data.gammaUpper m b c = 0)
-
-/-- Source-claim discharge definition for `so(1,9)` spinor convention package from Appendix L. -/
-def so19_convention_package_via_source_claim
-    (data : So19SpinorConventionData)
-    (h_source : SourceClaimFor
-      AssumptionId.symSpinorSo19ConventionPackage
-      (So19ConventionPackage data)) :
-    So19ConventionPackage data := by
-  exact h_source.discharge
 
 /-- `so(1,3)` Weyl/Majorana spinor convention data. -/
 structure So13SpinorConventionData where
@@ -296,15 +233,6 @@ def So13ConventionPackage (data : So13SpinorConventionData) : Prop :=
     data.bilinearMajorana (data.fromWeyl chi1) (data.fromWeyl chi2) =
       data.bilinearWeyl chi1 chi2 + data.bilinearWeyl chi2 chi1)
 
-/-- Source-claim discharge definition for `so(1,3)` spinor convention package from Appendix L. -/
-def so13_convention_package_via_source_claim
-    (data : So13SpinorConventionData)
-    (h_source : SourceClaimFor
-      AssumptionId.symSpinorSo13ConventionPackage
-      (So13ConventionPackage data)) :
-    So13ConventionPackage data := by
-  exact h_source.discharge
-
 /-- `so(1,2)` spinor convention data. -/
 structure So12SpinorConventionData where
   gamma : Fin 3 → Fin 2 → Fin 2 → ℂ
@@ -315,15 +243,6 @@ def So12ConventionPackage (data : So12SpinorConventionData) : Prop :=
   (∀ mu : Fin 3, ∀ a b : Fin 2,
     star (data.gamma mu a b) = data.gamma mu a b) ∧
   (∀ mu : Fin 3, ∀ a b : Fin 2, data.gammaSym mu a b = data.gammaSym mu b a)
-
-/-- Source-claim discharge definition for `so(1,2)` spinor convention package from Appendix L. -/
-def so12_convention_package_via_source_claim
-    (data : So12SpinorConventionData)
-    (h_source : SourceClaimFor
-      AssumptionId.symSpinorSo12ConventionPackage
-      (So12ConventionPackage data)) :
-    So12ConventionPackage data := by
-  exact h_source.discharge
 
 /-- Euclidean `d=8` triality gamma-data interface. -/
 structure D8TrialityData where
@@ -344,15 +263,6 @@ def D8TrialityRelations (data : D8TrialityData) : Prop :=
       data.C i b c * data.C i d a)) =
       2 * deltaFin a b * deltaFin c d)
 
-/-- Source-claim discharge definition for Euclidean `d=8` triality gamma relations from Appendix L. -/
-def d8_triality_relations_via_source_claim
-    (data : D8TrialityData)
-    (h_source : SourceClaimFor
-      AssumptionId.symSpinorEuclideanD8TrialityRelations
-      (D8TrialityRelations data)) :
-    D8TrialityRelations data := by
-  exact h_source.discharge
-
 /-- Euclidean `d=6` `su(4) ~= so(6)` gamma-data interface. -/
 structure D6Su4GammaData where
   gammaLower : Fin 6 → Fin 4 → Fin 4 → ℂ
@@ -363,14 +273,5 @@ def D6Su4GammaIdentity (data : D6Su4GammaData) : Prop :=
   ∀ I J K L : Fin 4,
     (∑ i : Fin 6, data.gammaLower i I J * data.gammaUpper i K L) =
       -2 * (deltaFin I K * deltaFin J L - deltaFin I L * deltaFin J K)
-
-/-- Source-claim discharge definition for Euclidean `d=6` gamma-index identity from Appendix L. -/
-def d6_su4_gamma_identity_via_source_claim
-    (data : D6Su4GammaData)
-    (h_source : SourceClaimFor
-      AssumptionId.symSpinorEuclideanD6Su4GammaIdentity
-      (D6Su4GammaIdentity data)) :
-    D6Su4GammaIdentity data := by
-  exact h_source.discharge
 
 end PhysicsLogic.Symmetries

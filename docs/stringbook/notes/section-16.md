@@ -60,7 +60,7 @@
 
 ## Formalization Progress
 - Implemented in `PhysicsLogic/StringTheory/DInstantons.lean` with the former
-  `*Package` / `*_via_source_claim` layer removed.
+  package-discharge layer removed.
 - The file now keeps finite formula substrate for the three-sector
   transseries, semiclassical instanton weights, `c=1` ZZ action, type-IIB
   D(-1)/anti-D(-1) action formulas, zero-mode gauge-volume repair,

@@ -43,7 +43,7 @@
 
 ## Formalization Progress
 - Implemented in `PhysicsLogic/StringTheory/PerturbativeScattering.lean` with
-  the former `*Package` / `*_via_source_claim` layer removed.
+  the former package-discharge layer removed.
 - The file now exports reusable finite facts for the holomorphic ghost-number
   selection rule from unintegrated `c` insertions and holomorphic `b`
   insertions, equality from vanishing Beltrami/contour mismatch, BRST variation

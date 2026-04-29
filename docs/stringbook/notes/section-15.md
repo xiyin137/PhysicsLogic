@@ -76,7 +76,7 @@
 
 ## Formalization Progress
 - Implemented in `PhysicsLogic/StringTheory/OpenStringFieldTheory.lean` with
-  the former `*Package` / `*_via_source_claim` layer removed.
+  the former package-discharge layer removed.
 - The file now proves finite algebraic facts: the four-puncture disk has one
   modulus, cubic OSFT residuals vanish under explicit star/BRST cancellation,
   the level-zero tachyon equation residual factors into its algebraic branches,

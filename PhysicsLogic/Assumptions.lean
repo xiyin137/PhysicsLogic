@@ -887,13 +887,13 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
   else if entry.id = AssumptionId.symSpinorEvenCliffordFockRelation then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.Symmetries.even_clifford_fock_relation_via_source_claim
+      replacementTarget := some `PhysicsLogic.Symmetries.EvenCliffordFockRelation
       rationale :=
         "These Clifford, Fock, and chirality identities are representation-theoretic mathematics and should be derived from the Mathlib CliffordAlgebra bridge or imported as mathematical support." }
   else if entry.id = AssumptionId.symSpinorChiralityEigenspaceDimensions then
     { kind := AssumptionKind.mathematicalDebt
       priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.Symmetries.chirality_eigenspace_dimensions_via_source_claim
+      replacementTarget := some `PhysicsLogic.Symmetries.ChiralityEigenspaceDimensions
       rationale :=
         "These Clifford, Fock, and chirality identities are representation-theoretic mathematics and should be derived from the Mathlib CliffordAlgebra bridge or imported as mathematical support." }
   else if entry.id = AssumptionId.quantumPureToDensityAxioms then
