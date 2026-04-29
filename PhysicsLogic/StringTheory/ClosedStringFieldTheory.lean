@@ -35,12 +35,6 @@ structure ClosedStringFieldKinematicData (StringField : Type*) [Zero StringField
   field : StringField
   operators : ClosedStringKinematicOperators StringField
 
-/-- Kinematic predicate attached to a named closed string field. -/
-def SatisfiesClosedStringKinematics
-    {StringField : Type*} [Zero StringField]
-    (data : ClosedStringFieldKinematicData StringField) : Prop :=
-  ClosedStringFieldSpace data.operators data.field
-
 /-- Concrete zero-operator kinematic model.  It is useful as a minimal sanity
 check for `H_0`: the constraint is a kernel intersection, not a scalar flag. -/
 def zeroClosedStringKinematicOperators

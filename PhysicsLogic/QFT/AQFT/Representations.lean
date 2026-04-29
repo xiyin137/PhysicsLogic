@@ -4,8 +4,8 @@
 -- This file defines the representation-theoretic aspects of AQFT:
 -- - States as positive linear functionals on local algebras
 -- - GNS construction: states → Hilbert space representations
--- - Major theorems: Reeh-Schlieder, Haag duality, Tomita-Takesaki
--- - Modular theory and Bisognano-Wichmann theorem
+-- - Haag duality, split-property, modular-data, and wedge-boost interfaces
+-- - Representation laws usable by future theorem-level formalizations
 --
 -- All structures take a HaagKastlerQFT as parameter, making assumptions explicit.
 import PhysicsLogic.QFT.AQFT.Axioms
@@ -110,13 +110,6 @@ structure GNSRepresentation {d : ℕ} {net : AlgebraNet d}
   cyclicity : ∀ (ψ : HilbertSpace) (ε : ℝ), ε > 0 →
     ∃ (A : net.Algebra O), ‖ψ - representation A cyclic_vector‖ < ε
 
-/-- GNS existence target for a local algebra state.
-The witness is law-bearing: `GNSRepresentation` includes reconstruction,
-linearity, unit, multiplicativity, adjoint compatibility, and cyclicity laws. -/
-def GNSRepresentationExists.{u, v} {d : ℕ} {net : AlgebraNet.{v} d}
-    {O : Set (SpaceTimePointD d)} (state : StateOnAlgebra net O) : Prop :=
-  Nonempty (GNSRepresentation.{u, v} state)
-
 /- ============= CAUSAL STRUCTURE ============= -/
 
 /-- Causal complement O' of a region O:
@@ -180,21 +173,6 @@ structure HasHaagDuality {d : ℕ} [NeZero d] (qft : HaagKastlerQFT d) where
     RelativeCommutantInRegion qft O O_full hO =
       EmbeddedAlgebraInRegion qft (causalComplement O) O_full hOc
 
-/- ============= REEH-SCHLIEDER THEOREM ============= -/
-
-/-- Reeh-Schlieder cyclicity target in the GNS representation of a local
-vacuum state.  This records the conclusion that a real proof must derive from
-AQFT hypotheses and spectral/analytic inputs. -/
-def ReehSchliederGNSCyclicity {d : ℕ} [NeZero d]
-    (qft : HaagKastlerQFT d)
-    (vac : VacuumStateData qft)
-    (O : Set (SpaceTimePointD d))
-    (gns : GNSRepresentation (vac.vacuumState O)) : Prop :=
-  letI := gns.quantumStructure
-  ∀ (ψ : gns.HilbertSpace) (ε : ℝ), ε > 0 →
-    ∃ (A : qft.net.Algebra O),
-      ‖ψ - gns.representation A gns.cyclic_vector‖ < ε
-
 /- ============= SPLIT PROPERTY ============= -/
 
 /-- Split property: for nested regions O₁ ⊂⊂ O₂ (O₁ relatively compact in O₂,
@@ -244,18 +222,6 @@ structure LocalGNSUnitaryIntertwiner {d : ℕ} [NeZero d]
   intertwines : ∀ (A₁ : qft₁.net.Algebra O) (A₂ : qft₂.net.Algebra O)
     (ψ : gns₁.HilbertSpace),
     map (gns₁.representation A₁ ψ) = gns₂.representation A₂ (map ψ)
-
-/-- Haag-style expectation agreement target attached to explicit local GNS
-intertwiner data. -/
-def HaagGNSExpectationAgreement {d : ℕ} [NeZero d]
-    (qft₁ qft₂ : HaagKastlerQFT d)
-    (vac₁ : VacuumStateData qft₁) (vac₂ : VacuumStateData qft₂)
-    (O : Set (SpaceTimePointD d))
-    (gns₁ : GNSRepresentation (vac₁.vacuumState O))
-    (gns₂ : GNSRepresentation (vac₂.vacuumState O))
-    (_intertwiner : LocalGNSUnitaryIntertwiner qft₁ qft₂ vac₁ vac₂ O gns₁ gns₂) : Prop :=
-  ∀ (A₁ : qft₁.net.Algebra O) (A₂ : qft₂.net.Algebra O),
-    (vac₁.vacuumState O).omega A₁ = (vac₂.vacuumState O).omega A₂
 
 /- ============= MODULAR THEORY (TOMITA-TAKESAKI) ============= -/
 
@@ -314,21 +280,6 @@ structure ModularData {d : ℕ} [NeZero d] {qft : HaagKastlerQFT d}
   /-- Each `σ_t` is bijective (automorphism). -/
   flow_bijective : ∀ t : ℝ, Function.Bijective (modular_flow t)
 
-/-- Explicit modular-data existence proposition, exposing the modular-flow
-witness rather than hiding it behind `Nonempty`. -/
-def ModularDataExists {d : ℕ} [NeZero d] {qft : HaagKastlerQFT d}
-    {vac : VacuumStateData qft} {O : Set (SpaceTimePointD d)}
-    (gns : GNSRepresentation (vac.vacuumState O)) : Prop :=
-  ∃ modular : @ModularData d _ qft vac O gns,
-    ∀ A : qft.net.Algebra O, modular.modular_flow 0 A = A
-
-/-- Tomita-Takesaki theorem target for the current modular interface. -/
-def TomitaTakesakiModularConclusion {d : ℕ} [NeZero d]
-    (qft : HaagKastlerQFT d) (vac : VacuumStateData qft)
-    {O : Set (SpaceTimePointD d)}
-    (gns : GNSRepresentation (vac.vacuumState O)) : Prop :=
-  ModularDataExists gns
-
 /- ============= WEDGE REGIONS ============= -/
 
 /-- Standard right wedge region W_R = {x | x¹ > |x⁰|} in d ≥ 2 dimensions.
@@ -352,8 +303,6 @@ noncomputable def covarianceOnInvariantRegion {d : ℕ} [NeZero d]
   intro A
   exact cast (by rw [h_inv]) ((qft.covariance O g).alpha A)
 
-/- ============= BISOGNANO-WICHMANN THEOREM ============= -/
-
 /-- Candidate geometric boost action on wedge-local observables. -/
 structure WedgeBoostActionData {d : ℕ} [NeZero d]
     (qft : HaagKastlerQFT d) (h_dim : d ≥ 2) where
@@ -372,16 +321,6 @@ structure WedgeBoostActionData {d : ℕ} [NeZero d]
   /-- One-parameter group law on the induced wedge action. -/
   one_parameter_group : ∀ (s t : ℝ) (A : qft.net.Algebra (standardWedge d h_dim)),
     boost_action (s + t) A = boost_action s (boost_action t A)
-
-/-- Bisognano-Wichmann modular-flow target for the standard right wedge. -/
-def BisognanoWichmannModularFlowConclusion {d : ℕ} [NeZero d]
-    (qft : HaagKastlerQFT d) (vac : VacuumStateData qft)
-    (h_dim : d ≥ 2)
-    (gns : GNSRepresentation (vac.vacuumState (standardWedge d h_dim)))
-    (modular : @ModularData d _ qft vac _ gns) : Prop :=
-  ∃ bw : WedgeBoostActionData qft h_dim,
-    ∀ (t : ℝ) (A : qft.net.Algebra (standardWedge d h_dim)),
-      modular.modular_flow t A = bw.boost_action t A
 
 /- ============= COMPLETE AQFT STRUCTURE ============= -/
 
