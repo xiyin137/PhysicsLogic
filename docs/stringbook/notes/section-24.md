@@ -22,44 +22,37 @@
   reduction, and small-spin expansion logic.
 
 ## Candidate Formalization Units
-- `MirrorDoubleWickMapPackage`
-- `MirrorMagnonDispersionPackage`
-- `OneSpeciesMirrorTBAPackage`
-- `MirrorExcitedStateQuantizationPackage`
-- `MirrorBetheYangFactorizationPackage`
-- `MirrorBetheStringPackage`
-- `MirrorMultiSpeciesTBAPackage`
-- `MirrorYSystemPackage`
-- `FiniteVolumeMirrorEnergyPackage`
-- `KonishiWrappingCorrectionPackage`
-- `QuantumSpectralCurvePMuPackage`
-- `PMuAsymptoticPackage`
-- `WeakCouplingBaxterPackage`
-- `SmallSpinExpansionPackage`
+- `MirrorDoubleWickData`
+- `MirrorMagnonDispersionData`
+- `OneSpeciesMirrorTBAData`
+- `MirrorExcitedStateTBAData`
+- `MirrorBetheYangFactorizationData`
+- `MirrorBetheStringData`
+- `MirrorMultiSpeciesTBAData`
+- `MirrorYSystemData`
+- `FiniteVolumeMirrorEnergyData`
+- `KonishiWrappingData`
+- `QuantumSpectralCurvePMuData`
+- `PMuAsymptoticData`
+- `WeakCouplingBaxterData`
+- `SmallSpinExpansionData`
 
 ## Formalization Progress
 - Implemented in `PhysicsLogic/StringTheory/AdS5MirrorTBAQSC.lean` with all
-  listed package units assumption-wired.
+  listed equations and source claims carried as fields on law-bearing data
+  structures.
 - Physics-interface hardening pass:
-  replaced mirror Bethe-string family string labels with claim-typed fields
-  (`AdS5MirrorClaim := Prop`) and removed literal tag equalities from
-  `MirrorBetheStringPackage`.
+  retired the detached `*Package` Prop exports while preserving the
+  double-Wick, mirror dispersion, one- and multi-species TBA, excited-state
+  quantization, Bethe-Yang, Bethe-string, Y-system/Hirota, finite-volume,
+  Konishi, `Pmu`, weak-coupling Baxter, and small-spin equations in the
+  corresponding typed structures.
 
 ## Assumption Candidates
-- Candidate new `AssumptionId`: `stringAdS5MirrorDoubleWickMap`.
-- Candidate new `AssumptionId`: `stringAdS5MirrorMagnonDispersion`.
-- Candidate new `AssumptionId`: `stringAdS5MirrorSingleSpeciesTba`.
-- Candidate new `AssumptionId`: `stringAdS5MirrorExcitedStateQuantization`.
-- Candidate new `AssumptionId`: `stringAdS5MirrorBetheYangSystem`.
-- Candidate new `AssumptionId`: `stringAdS5MirrorBetheStrings`.
-- Candidate new `AssumptionId`: `stringAdS5MirrorTbaEquationSystem`.
-- Candidate new `AssumptionId`: `stringAdS5MirrorYSystemHirota`.
-- Candidate new `AssumptionId`: `stringAdS5MirrorFiniteVolumeEnergy`.
-- Candidate new `AssumptionId`: `stringAdS5MirrorKonishiWrapping`.
-- Candidate new `AssumptionId`: `stringAdS5MirrorQuantumSpectralCurvePMu`.
-- Candidate new `AssumptionId`: `stringAdS5MirrorPMuAsymptotics`.
-- Candidate new `AssumptionId`: `stringAdS5MirrorWeakCouplingBaxter`.
-- Candidate new `AssumptionId`: `stringAdS5MirrorSmallSpinExpansion`.
+- No active `AssumptionId` declarations. The section remains a formula
+  substrate: source equations are represented as structure laws, and later
+  paper-facing uses should introduce documented theorems or explicit shared
+  assumptions only when a paper benchmark actually consumes them.
 
 ## Subsections
 - [x] 24.1 Mirror model and thermodynamic Bethe ansatz (p.573)
