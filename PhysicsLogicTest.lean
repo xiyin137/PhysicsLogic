@@ -344,18 +344,28 @@ example (Target : Type*) :
 example {Target : Type*} {β : PhysicsLogic.StringTheory.SigmaModelBetaData Target}
     {eom : PhysicsLogic.StringTheory.SpacetimeEffectiveEOMData Target}
     (identification : PhysicsLogic.StringTheory.BetaEOMIdentification β eom) :
-    PhysicsLogic.StringTheory.WeylToSpacetimeEOM β eom :=
-  PhysicsLogic.StringTheory.betaEOMIdentification_weylToSpacetimeEOM identification
+    PhysicsLogic.StringTheory.WeylInvariantBackground β →
+      (∀ x y : Target, eom.einsteinLike x y = 0) ∧
+      (∀ x y : Target, eom.bFieldLike x y = 0) ∧
+      (∀ x : Target, eom.dilatonLike x = 0) :=
+  PhysicsLogic.StringTheory.betaEOMIdentification_weyl_implies_spacetimeEOM
+    identification
 
 example (n : ℕ) :
-    PhysicsLogic.StringTheory.BackgroundBetaSystemConsistency
-      (PhysicsLogic.StringTheory.flatCoordinateBackgroundBetaSystem n) :=
-  PhysicsLogic.StringTheory.flatCoordinateBackgroundBetaSystem_consistency n
+    PhysicsLogic.StringTheory.WeylInvariantBackground
+        (PhysicsLogic.StringTheory.flatCoordinateBackgroundBetaSystem n).beta →
+      (∀ x y : (Fin n → ℝ),
+        (PhysicsLogic.StringTheory.flatCoordinateBackgroundBetaSystem n).effectiveEom.einsteinLike x y = 0) ∧
+      (∀ x y : (Fin n → ℝ),
+        (PhysicsLogic.StringTheory.flatCoordinateBackgroundBetaSystem n).effectiveEom.bFieldLike x y = 0) ∧
+      (∀ x : (Fin n → ℝ),
+        (PhysicsLogic.StringTheory.flatCoordinateBackgroundBetaSystem n).effectiveEom.dilatonLike x = 0) :=
+  PhysicsLogic.StringTheory.flatCoordinateBackgroundBetaSystem_weyl_implies_spacetimeEOM n
 
 example {k0 k1 : ℝ}
     (h_lightlike : PhysicsLogic.StringTheory.COneLightlikeMomentum k0 k1) :
-    PhysicsLogic.StringTheory.COneTachyonMassless k0 k1 :=
-  PhysicsLogic.StringTheory.cOneTachyonMassless_of_lightlike h_lightlike
+    k0 * k0 = k1 * k1 :=
+  PhysicsLogic.StringTheory.cOneLightlikeMomentum_massless_relation h_lightlike
 
 example (N : ℕ) {c : ProbabilityWeight} (h_c : 0 ≤ c) :
     PhysicsLogic.StringTheory.LargeNFluxStringSuppression N

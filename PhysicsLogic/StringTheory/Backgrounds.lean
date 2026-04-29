@@ -32,14 +32,6 @@ structure SpacetimeEffectiveEOMData (Target : Type*) where
   bFieldLike : Target → Target → ℝ
   dilatonLike : Target → ℝ
 
-/-- Interface relation between worldsheet Weyl conditions and spacetime EOM constraints. -/
-def WeylToSpacetimeEOM {Target : Type*}
-    (β : SigmaModelBetaData Target) (eom : SpacetimeEffectiveEOMData Target) : Prop :=
-  WeylInvariantBackground β →
-    (∀ x y : Target, eom.einsteinLike x y = 0) ∧
-    (∀ x y : Target, eom.bFieldLike x y = 0) ∧
-    (∀ x : Target, eom.dilatonLike x = 0)
-
 /-- Componentwise identification of worldsheet beta functions with spacetime
 effective-equation residuals.  This is the reusable theorem boundary replacing
 the old source-claim discharge: once the displayed equations are identified,
@@ -52,10 +44,13 @@ structure BetaEOMIdentification {Target : Type*}
 
 /-- If the spacetime residuals are identified componentwise with the worldsheet
 beta functions, vanishing beta functions derive the spacetime equations. -/
-theorem betaEOMIdentification_weylToSpacetimeEOM {Target : Type*}
+theorem betaEOMIdentification_weyl_implies_spacetimeEOM {Target : Type*}
     {β : SigmaModelBetaData Target} {eom : SpacetimeEffectiveEOMData Target}
     (identification : BetaEOMIdentification β eom) :
-    WeylToSpacetimeEOM β eom := by
+    WeylInvariantBackground β →
+      (∀ x y : Target, eom.einsteinLike x y = 0) ∧
+      (∀ x y : Target, eom.bFieldLike x y = 0) ∧
+      (∀ x : Target, eom.dilatonLike x = 0) := by
   intro h_weyl
   refine ⟨?_, ?_, ?_⟩
   · intro x y
@@ -64,10 +59,6 @@ theorem betaEOMIdentification_weylToSpacetimeEOM {Target : Type*}
     rw [identification.bField_eq_betaBField x y, h_weyl.2.1 x y]
   · intro x
     rw [identification.dilaton_eq_betaDilaton x, h_weyl.2.2 x]
-
-/-- c=1 background interface: the would-be tachyon mode satisfies a massless relation. -/
-def COneTachyonMassless (k0 k1 : ℝ) : Prop :=
-  k0 * k0 = k1 * k1
 
 /-- Lightlike momentum condition for the `c=1` asymptotic scalar mode in the
 two-dimensional conventions used by this interface. -/
@@ -80,14 +71,13 @@ def cOneMassShellResidual (k0 k1 : ℝ) : ℝ :=
 
 /-- A lightlike `c=1` momentum derives the massless relation rather than
 importing it as a source claim. -/
-theorem cOneTachyonMassless_of_lightlike
+theorem cOneLightlikeMomentum_massless_relation
     {k0 k1 : ℝ} (h_lightlike : COneLightlikeMomentum k0 k1) :
-    COneTachyonMassless k0 k1 := by
+    k0 * k0 = k1 * k1 := by
   cases h_lightlike with
   | inl h_eq =>
-      simp [COneTachyonMassless, h_eq]
+      simp [h_eq]
   | inr h_neg =>
-    change k0 * k0 = k1 * k1
     rw [h_neg]
     ring
 
@@ -95,7 +85,7 @@ theorem cOneTachyonMassless_of_lightlike
 theorem cOneMassShellResidual_eq_zero_of_lightlike
     {k0 k1 : ℝ} (h_lightlike : COneLightlikeMomentum k0 k1) :
     cOneMassShellResidual k0 k1 = 0 := by
-  have h_massless := cOneTachyonMassless_of_lightlike h_lightlike
+  have h_massless := cOneLightlikeMomentum_massless_relation h_lightlike
   change k0 * k0 - k1 * k1 = 0
   exact sub_eq_zero.mpr h_massless
 
@@ -106,20 +96,17 @@ structure BackgroundBetaSystem (Target : Type*) where
   beta : SigmaModelBetaData Target
   effectiveEom : SpacetimeEffectiveEOMData Target
 
-/-- Section-03 canonical consistency relation:
-vanishing worldsheet betas imply spacetime effective equations. -/
-def BackgroundBetaSystemConsistency {Target : Type*}
-    (system : BackgroundBetaSystem Target) : Prop :=
-  WeylToSpacetimeEOM system.beta system.effectiveEom
-
 /-- Background-system consistency derived from a componentwise beta/EOM
 identification. -/
-theorem backgroundBetaSystemConsistency_from_identification {Target : Type*}
+theorem backgroundBetaSystem_weyl_implies_spacetimeEOM_from_identification {Target : Type*}
     (system : BackgroundBetaSystem Target)
     (identification :
       BetaEOMIdentification system.beta system.effectiveEom) :
-    BackgroundBetaSystemConsistency system :=
-  betaEOMIdentification_weylToSpacetimeEOM identification
+    WeylInvariantBackground system.beta →
+      (∀ x y : Target, system.effectiveEom.einsteinLike x y = 0) ∧
+      (∀ x y : Target, system.effectiveEom.bFieldLike x y = 0) ∧
+      (∀ x : Target, system.effectiveEom.dilatonLike x = 0) :=
+  betaEOMIdentification_weyl_implies_spacetimeEOM identification
 
 /-- Zero beta-functions for a displayed background. -/
 def zeroSigmaModelBetaData (Target : Type*) : SigmaModelBetaData Target :=
@@ -185,9 +172,15 @@ noncomputable def flatCoordinateBackgroundBetaSystem (n : ℕ) :
 
 /-- The flat finite-coordinate zero-beta system satisfies the beta-to-EOM
 consistency relation by componentwise identification, not by source discharge. -/
-theorem flatCoordinateBackgroundBetaSystem_consistency (n : ℕ) :
-    BackgroundBetaSystemConsistency (flatCoordinateBackgroundBetaSystem n) :=
-  backgroundBetaSystemConsistency_from_identification
+theorem flatCoordinateBackgroundBetaSystem_weyl_implies_spacetimeEOM (n : ℕ) :
+    WeylInvariantBackground (flatCoordinateBackgroundBetaSystem n).beta →
+      (∀ x y : (Fin n → ℝ),
+        (flatCoordinateBackgroundBetaSystem n).effectiveEom.einsteinLike x y = 0) ∧
+      (∀ x y : (Fin n → ℝ),
+        (flatCoordinateBackgroundBetaSystem n).effectiveEom.bFieldLike x y = 0) ∧
+      (∀ x : (Fin n → ℝ),
+        (flatCoordinateBackgroundBetaSystem n).effectiveEom.dilatonLike x = 0) :=
+  backgroundBetaSystem_weyl_implies_spacetimeEOM_from_identification
     (flatCoordinateBackgroundBetaSystem n)
     (zeroBetaEOMIdentification (Fin n → ℝ))
 

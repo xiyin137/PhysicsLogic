@@ -49,11 +49,11 @@
 - Implemented in `PhysicsLogic/StringTheory/Backgrounds.lean`:
   `BackgroundBetaSystem`,
   `BetaEOMIdentification`,
-  `betaEOMIdentification_weylToSpacetimeEOM`,
+  `betaEOMIdentification_weyl_implies_spacetimeEOM`,
   `zeroSigmaModelBetaData_weylInvariant`,
-  `flatCoordinateBackgroundBetaSystem_consistency`,
+  `flatCoordinateBackgroundBetaSystem_weyl_implies_spacetimeEOM`,
   `COneLightlikeMomentum`,
-  `cOneTachyonMassless_of_lightlike`,
+  `cOneLightlikeMomentum_massless_relation`,
   `cOneMassShellResidual_eq_zero_of_lightlike`.
 - Retired active Section-03 source-claim ids:
   `stringBosonicBrstPhysicalStatesCohomology`,
@@ -66,7 +66,8 @@
 ## Assumption Candidates
 - None active for the current Section-03 substrate.  The background layer now
   derives beta-to-EOM transport from componentwise identification and derives the
-  displayed `c=1` massless relation from the lightlike momentum condition.
+  displayed `c=1` massless relation directly from the lightlike momentum
+  condition, without a standalone theorem-target Prop alias.
 
 ## Subsections
 - [x] 3.1 BRST quantization (p.39)
