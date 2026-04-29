@@ -28,14 +28,10 @@
   `FreeFermionSectorData2D`,
   `SzegoKernelSpinStructureData`,
   `FreeFieldCentralChargeAssignments`,
-  `FreeFieldCentralChargeAssignmentsPackage`,
   `free_boson_plus_majorana_total_c`.
 - Retained typed Appendix-G interfaces in `PhysicsLogic/QFT/CFT/TwoDimensional/Examples.lean`:
   `FreeBosonVertexOperatorStateMap`,
-  `FreeBosonHigherGenusCorrelatorFormula`,
-  `FreeFermionNsRSectorConsistency`,
-  `SzegoKernelSpinStructurePropagator`,
-  `FreeFieldCentralCharges`.
+  `FreeBosonHigherGenusCorrelatorFormula`.
 - Removed the corresponding `*_via_assumption` discharge definitions and
   Appendix-G `AssumptionId` entries; future hardening should add theorem
   statements or concrete examples against these interfaces rather than
@@ -43,7 +39,10 @@
 - Tightened data semantics:
   higher-genus free-boson correlator consistency uses explicit total-momentum
   conservation, and Szego-kernel zero-mode data is tracked by zero-mode
-  dimension instead of Bool flags.
+  dimension instead of Bool flags. Free-fermion NS/R and Szego-kernel
+  consistency laws now live as fields on their data structures, and free-field
+  central-charge assignments carry their canonical `c=1` and `c=1/2` laws
+  directly instead of through package predicates.
 
 ## Retired Assumption Candidates
 - The Appendix-G candidate `AssumptionId` entries were removed from active

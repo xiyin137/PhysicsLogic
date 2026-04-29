@@ -185,12 +185,6 @@ structure FreeFermionSectorData2D where
   ramondSpinFieldWeightFormula :
     sector = NSRSector.R → ramondSpinFieldWeight = 1 / 16
 
-/-- Appendix-G NS/R free-fermion consistency package. -/
-def FreeFermionNsRSectorConsistency
-    (data : FreeFermionSectorData2D) : Prop :=
-  (∀ r : ℚ, data.modeIndexPredicate r ↔ sectorCompatible data.sector r) ∧
-    data.fermionCentralCharge = 1 / 2
-
 /-- Szego-kernel spin-structure interface for genus-dependent fermion propagators. -/
 structure SzegoKernelSpinStructureData (Point : Type*) where
   genus : ℕ
@@ -201,38 +195,24 @@ structure SzegoKernelSpinStructureData (Point : Type*) where
   zeroModeParityRule : (parity = SpinStructureParity.odd → fermionZeroModeDimension > 0) ∧
     (parity = SpinStructureParity.even → fermionZeroModeDimension = 0)
 
-/-- Appendix-G Szego-kernel spin-structure propagator consistency package. -/
-def SzegoKernelSpinStructurePropagator {Point : Type*}
-    (data : SzegoKernelSpinStructureData Point) : Prop :=
-  (∀ x y : Point, data.szegoKernel x y = -data.szegoKernel y x) ∧
-    ((data.parity = SpinStructureParity.odd → data.fermionZeroModeDimension > 0) ∧
-      (data.parity = SpinStructureParity.even → data.fermionZeroModeDimension = 0))
-
 /-- Canonical free-field central-charge assignments from Appendix G:
 one free boson has `c=1`, one Majorana free fermion has `c=1/2`. -/
 structure FreeFieldCentralChargeAssignments where
   bosonCentralCharge : CentralCharge
   majoranaFermionCentralCharge : CentralCharge
-
-/-- Package for the canonical Appendix-G free-field central charges. -/
-def FreeFieldCentralChargeAssignmentsPackage
-    (data : FreeFieldCentralChargeAssignments) : Prop :=
-  data.bosonCentralCharge = 1 ∧
-  data.majoranaFermionCentralCharge = 1 / 2
-
-/-- Appendix-G canonical free-field central-charge interface. -/
-def FreeFieldCentralCharges (data : FreeFieldCentralChargeAssignments) : Prop :=
-  FreeFieldCentralChargeAssignmentsPackage data
+  bosonCentralCharge_eq_freeBoson : bosonCentralCharge = 1
+  majoranaFermionCentralCharge_eq_majorana :
+    majoranaFermionCentralCharge = 1 / 2
 
 /-- One free boson + one Majorana fermion has total central charge `3/2`. -/
 theorem free_boson_plus_majorana_total_c
-    (data : FreeFieldCentralChargeAssignments)
-    (h_data : FreeFieldCentralChargeAssignmentsPackage data) :
+    (data : FreeFieldCentralChargeAssignments) :
     data.bosonCentralCharge + data.majoranaFermionCentralCharge = 3 / 2 := by
-  rcases h_data with ⟨h_b, h_f⟩
   calc
     data.bosonCentralCharge + data.majoranaFermionCentralCharge
-        = 1 + (1 / 2 : CentralCharge) := by rw [h_b, h_f]
+        = 1 + (1 / 2 : CentralCharge) := by
+      rw [data.bosonCentralCharge_eq_freeBoson,
+        data.majoranaFermionCentralCharge_eq_majorana]
     _ = 3 / 2 := by ring
 
 /- ============= MINIMAL MODELS ============= -/
