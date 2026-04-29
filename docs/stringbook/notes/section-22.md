@@ -1,6 +1,6 @@
 # Section 22: D1-D5 system and AdS$_3$/CFT$_2$
 
-- Status: extraction complete; claim-typing hardening in progress
+- Status: extraction complete; law-structure hardening in progress
 - Source page start: 507
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
 - Draft Lean target: `PhysicsLogic/StringTheory/AdS3CFT2.lean`
@@ -42,41 +42,50 @@
 - Retired the old `PhysicsLogic/StringTheory/AdS3CFTBridge.lean` wrapper layer.
   Section-22 cross-lane work now has to happen in the string substrate or the
   shared 2D-CFT substrate, not in paper-flavored package restatements.
+- Retired the string-lane detached Section-22 package predicates. D1-D5,
+  AdS3 WZW, NSNS, mixed-flux, RR-SFT, WZW-reduction, and end-to-end
+  semiclassical/quantum matching equations now live as fields on their
+  corresponding law structures; the induced RR mass-shift formula remains a
+  Lean theorem.
 
 ## Candidate Formalization Units
-- `D1D5InstantonChargeMap`
-- `D1D5BranchStructurePackage`
-- `D1D5InstantonModuliDimensionPackage`
-- `D1D5NearHorizonPackage`
-- `D1D5CentralChargePackage`
-- `D1D5ConformalManifoldPackage`
-- `D1D5SymmetricOrbifoldPackage`
-- `AdS3BosonicWZWLevelRadiusRelation`
-- `AdS3BosonicSpectralFlowPackage`
-- `AdS3BosonicPhysicalSpectrumPackage`
-- `AdS3BosonicMassShellPackage`
-- `AdS3NSNSSuperstringBackgroundPackage`
-- `AdS3NSNSSuperstringMassShellPackage`
-- `AdS3MixedFluxPackage`
-- `AdS3MixedFluxMuKDefinitionPackage`
-- `AdS3MixedFluxLongStringTransitionPackage`
-- `AdS3MixedFluxPulsatingTurningPointPackage`
-- `AdS3MixedFluxPulsatingIntegralQuantizationPackage`
-- `AdS3MixedFluxPulsatingBohrSommerfeldPackage`
-- `AdS3MixedFluxPulsatingCompositionalPackage`
-- `AdS3MixedFluxPulsatingPackage`
-- `AdS3MixedFluxPulsatingThresholdPackage`
-- `AdS3MixedFluxSftRrDeformationPackage`
-- `AdS3MixedFluxMassShiftFromFourPointPackage`
-- `AdS3MixedFluxPulsatingMassShiftConsistencyPackage`
-- `AdS3MixedFluxFiniteKWzwFourPointReductionPackage`
-- `AdS3MixedFluxWzwOpeStructureConstantPackage`
-- `AdS3MixedFluxRrTwoStringBracketPackage`
-- `AdS3MixedFluxSftRrSecondOrderCompositionalPackage`
-- `AdS3MixedFluxRrSpectrumCorrectionCompositionalPackage`
-- `AdS3MixedFluxRrSpectrumFromSecondOrderPackage`
-- `AdS3MixedFluxSemiclassicalQuantumMatchPackage`
-- `AdS3MixedFluxSemiclassicalQuantumMatchFromSecondOrderPackage`
+- `D1D5InstantonChargeData`
+- `D1D5BranchStructureData`
+- `D1D5InstantonModuliDimensionData`
+- `D1D5NearHorizonData`
+- `D1D5CentralChargeData`
+- `D1D5ConformalManifoldData`
+- `D1D5SymmetricOrbifoldData`
+- `AdS3BosonicWZWData`
+- `AdS3BosonicSpectralFlowData`
+- `AdS3BosonicSpectralFlowOperatorData`
+- `AdS3BosonicPhysicalSpectrumData`
+- `AdS3BosonicMassShellData`
+- `AdS3NSNSSuperstringBackgroundData`
+- `AdS3NSNSSuperstringMassShellData`
+- `AdS3MixedFluxData`
+- `AdS3MixedFluxMuKDefinitionData`
+- `AdS3MixedFluxLongStringTransitionData`
+- `AdS3MixedFluxPulsatingTurningPointData`
+- `AdS3MixedFluxPulsatingIntegralQuantizationData`
+- `AdS3MixedFluxPulsatingBohrSommerfeldData`
+- `AdS3MixedFluxPulsatingCompositionalData`
+- `AdS3MixedFluxPulsatingData`
+- `AdS3MixedFluxPulsatingThresholdData`
+- `AdS3MixedFluxSftRrDeformationData`
+- `AdS3MixedFluxMassShiftFromFourPointData`
+- `AdS3MixedFluxPulsatingMassShiftConsistencyData`
+- `ads3_mixed_flux_pulsating_mass_shift_formula`
+- `AdS3MixedFluxFiniteKWzwFourPointReductionData`
+- `AdS3MixedFluxWzwOpeStructureConstantData`
+- `AdS3MixedFluxRrTwoStringBracketData`
+- `AdS3MixedFluxSftRrSecondOrderCompositionalData`
+- `AdS3MixedFluxRrSpectrumCorrectionCompositionalData`
+- `AdS3MixedFluxRrSpectrumFromSecondOrderData`
+- `AdS3MixedFluxSemiclassicalQuantumMatchData`
+- `ads3_mixed_flux_semiclassical_quantum_match_consistency_from_compositional`
+- `AdS3MixedFluxSemiclassicalQuantumMatchFromSecondOrderData`
+- `ads3_mixed_flux_semiclassical_quantum_match_consistency_from_second_order`
 - `D1D5ConformalManifoldGeometryPackage` (QFT lane)
 - `D1D5AttractorTauGamma0Package` (QFT lane)
 - `D1D5SymmetricProductOrbifoldLocusPackage` (QFT lane)

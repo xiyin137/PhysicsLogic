@@ -24,15 +24,12 @@ structure D1D5InstantonChargeData where
   q5 : ℕ
   instantonNumber : ℕ
   internalSpace : D1D5InternalSpace
-
-/-- Instanton-number/charge map:
-`n = Q1` for `T^4`, `n = Q1 + Q5` for K3. -/
-def D1D5InstantonChargeMap (data : D1D5InstantonChargeData) : Prop :=
-  data.q1 > 0 ∧
-  data.q5 > 0 ∧
-  match data.internalSpace with
-  | .t4 => data.instantonNumber = data.q1
-  | .k3 => data.instantonNumber = data.q1 + data.q5
+  q1_pos : q1 > 0
+  q5_pos : q5 > 0
+  instantonNumber_eq :
+    match internalSpace with
+    | .t4 => instantonNumber = q1
+    | .k3 => instantonNumber = q1 + q5
 
 /-- Low-energy branch-structure data for the 2D `(4,4)` D1-D5 gauge theory. -/
 structure D1D5BranchStructureData where
@@ -40,12 +37,10 @@ structure D1D5BranchStructureData where
   coulombBranchLifted : SourceClaim
   higgsBranchFromDTermQuotient : SourceClaim
   higgsBranchMatchesAdhmInstantonModuli : SourceClaim
-/-- Branch-structure package:
-FI deformation lifts the Coulomb branch and Higgs branch matches ADHM data. -/
-def D1D5BranchStructurePackage (data : D1D5BranchStructureData) : Prop :=
-  data.higgsBranchFromDTermQuotient ∧
-  data.higgsBranchMatchesAdhmInstantonModuli ∧
-  (data.fiDeformationScale > 0 → data.coulombBranchLifted)
+  higgs_branch_from_dterm : higgsBranchFromDTermQuotient
+  higgs_branch_matches_adhm : higgsBranchMatchesAdhmInstantonModuli
+  coulomb_branch_lifted_if_fi :
+    fiDeformationScale > 0 → coulombBranchLifted
 
 /-- Dimension data for the D1-D5 Higgs-branch instanton moduli space. -/
 structure D1D5InstantonModuliDimensionData where
@@ -53,16 +48,12 @@ structure D1D5InstantonModuliDimensionData where
   q5 : ℕ
   internalSpace : D1D5InternalSpace
   moduliDimension : ℕ
-
-/-- Instanton-moduli dimension package:
-`dim = 4 Q1 Q5` for `T^4`, `dim = 4 (Q1 Q5 + 1)` for K3. -/
-def D1D5InstantonModuliDimensionPackage
-    (data : D1D5InstantonModuliDimensionData) : Prop :=
-  data.q1 > 0 ∧
-  data.q5 > 0 ∧
-  match data.internalSpace with
-  | .t4 => data.moduliDimension = 4 * data.q1 * data.q5
-  | .k3 => data.moduliDimension = 4 * (data.q1 * data.q5 + 1)
+  q1_pos : q1 > 0
+  q5_pos : q5 > 0
+  moduliDimension_eq :
+    match internalSpace with
+    | .t4 => moduliDimension = 4 * q1 * q5
+    | .k3 => moduliDimension = 4 * (q1 * q5 + 1)
 
 /-- Near-horizon geometric parameter data for the D1-D5 black-brane system. -/
 structure D1D5NearHorizonData where
@@ -75,34 +66,27 @@ structure D1D5NearHorizonData where
   r5Sq : AreaScale
   geometryIsAdS3TimesS3TimesM4 : SourceClaim
   fluxQuantizationMatchesQ5Q1Charges : SourceClaim
-/-- D1-D5 near-horizon package:
-`R1^2 = g Q1 α' (2π sqrt(α'))^4 / V4`, `R5^2 = g Q5 α'`, and
-near-horizon geometry `AdS3 x S3 x M4`. -/
-def D1D5NearHorizonPackage (data : D1D5NearHorizonData) : Prop :=
-  data.stringCoupling > 0 ∧
-  data.alphaPrime > 0 ∧
-  data.m4Volume > 0 ∧
-  data.q1 > 0 ∧
-  data.q5 > 0 ∧
-  data.r1Sq =
-    data.stringCoupling * (data.q1 : ℝ) * data.alphaPrime *
-      ((2 * Real.pi * Real.sqrt data.alphaPrime) ^ (4 : ℕ) / data.m4Volume) ∧
-  data.r5Sq = data.stringCoupling * (data.q5 : ℝ) * data.alphaPrime ∧
-  data.geometryIsAdS3TimesS3TimesM4 ∧
-  data.fluxQuantizationMatchesQ5Q1Charges
+  stringCoupling_pos : stringCoupling > 0
+  alphaPrime_pos : alphaPrime > 0
+  m4Volume_pos : m4Volume > 0
+  q1_pos : q1 > 0
+  q5_pos : q5 > 0
+  r1Sq_eq :
+    r1Sq =
+      stringCoupling * (q1 : ℝ) * alphaPrime *
+        ((2 * Real.pi * Real.sqrt alphaPrime) ^ (4 : ℕ) / m4Volume)
+  r5Sq_eq : r5Sq = stringCoupling * (q5 : ℝ) * alphaPrime
+  near_horizon_geometry : geometryIsAdS3TimesS3TimesM4
+  flux_quantization_matches_charges : fluxQuantizationMatchesQ5Q1Charges
 
 /-- Brown-Henneaux central-charge data for the D1-D5 AdS3 dual pair. -/
 structure D1D5CentralChargeData where
   q1 : ℕ
   q5 : ℕ
   centralCharge : CentralCharge
-
-/-- Central-charge package:
-`c = 6 Q1 Q5`. -/
-def D1D5CentralChargePackage (data : D1D5CentralChargeData) : Prop :=
-  data.q1 > 0 ∧
-  data.q5 > 0 ∧
-  data.centralCharge = 6 * (data.q1 : ℝ) * (data.q5 : ℝ)
+  q1_pos : q1 > 0
+  q5_pos : q5 > 0
+  centralCharge_eq : centralCharge = 6 * (q1 : ℝ) * (q5 : ℝ)
 
 /-- Conformal-manifold/U-duality data for D1-D5 CFT moduli. -/
 structure D1D5ConformalManifoldData where
@@ -114,17 +98,13 @@ structure D1D5ConformalManifoldData where
   tauTilde : ℂ
   moduliSpaceMatchesQuaternionicCoset : SourceClaim
   gamma0SubgroupActsOnTau : SourceClaim
-/-- Conformal-manifold/U-duality package:
-`Q1 Q5 = k (gcd(Q1,Q5))^2`, attractor `τ~ = (Q1/Q5) τ`,
-and moduli-space/coset tags. -/
-def D1D5ConformalManifoldPackage (data : D1D5ConformalManifoldData) : Prop :=
-  data.q1 > 0 ∧
-  data.q5 > 0 ∧
-  data.gcdCharge = Nat.gcd data.q1 data.q5 ∧
-  data.invariantK * data.gcdCharge ^ (2 : ℕ) = data.q1 * data.q5 ∧
-  data.tauTilde = ((data.q1 : ℂ) / (data.q5 : ℂ)) * data.tau ∧
-  data.moduliSpaceMatchesQuaternionicCoset ∧
-  data.gamma0SubgroupActsOnTau
+  q1_pos : q1 > 0
+  q5_pos : q5 > 0
+  gcdCharge_eq : gcdCharge = Nat.gcd q1 q5
+  invariantK_relation : invariantK * gcdCharge ^ (2 : ℕ) = q1 * q5
+  tauTilde_eq : tauTilde = ((q1 : ℂ) / (q5 : ℂ)) * tau
+  moduli_space_matches_coset : moduliSpaceMatchesQuaternionicCoset
+  gamma0_acts_on_tau : gamma0SubgroupActsOnTau
 
 /-- Symmetric-product orbifold locus data in the D1-D5 conformal manifold. -/
 structure D1D5SymmetricOrbifoldData where
@@ -134,27 +114,20 @@ structure D1D5SymmetricOrbifoldData where
   orbifoldIsSymmetricProductT4 : SourceClaim
   orbifoldSymmetricLocusAtReTauHalf : SourceClaim
   coulombBranchLifted : SourceClaim
-/-- Symmetric-orbifold package:
-`Sym^(Q1 Q5)(T^4)` locus and FI deformation lifting of the Coulomb branch. -/
-def D1D5SymmetricOrbifoldPackage (data : D1D5SymmetricOrbifoldData) : Prop :=
-  data.q1 > 0 ∧
-  data.q5 > 0 ∧
-  data.orbifoldIsSymmetricProductT4 ∧
-  data.orbifoldSymmetricLocusAtReTauHalf ∧
-  (data.fiDeformationScale > 0 → data.coulombBranchLifted)
+  q1_pos : q1 > 0
+  q5_pos : q5 > 0
+  symmetric_product_locus : orbifoldIsSymmetricProductT4
+  symmetric_locus_at_re_tau_half : orbifoldSymmetricLocusAtReTauHalf
+  coulomb_branch_lifted_if_fi : fiDeformationScale > 0 → coulombBranchLifted
 
 /-- Bosonic AdS3 WZW parameter data. -/
 structure AdS3BosonicWZWData where
   radius : LengthScale
   alphaPrime : StringSlope
   levelK : ScalingDimension
-
-/-- Bosonic AdS3 WZW level/radius relation:
-`k = R^2/α'`. -/
-def AdS3BosonicWZWLevelRadiusRelation (data : AdS3BosonicWZWData) : Prop :=
-  data.radius > 0 ∧
-  data.alphaPrime > 0 ∧
-  data.levelK = data.radius ^ (2 : ℕ) / data.alphaPrime
+  radius_pos : radius > 0
+  alphaPrime_pos : alphaPrime > 0
+  levelK_eq : levelK = radius ^ (2 : ℕ) / alphaPrime
 
 /-- Bosonic `SL(2,R)` spectral-flow mode-eigenvalue data. -/
 structure AdS3BosonicSpectralFlowData where
@@ -164,20 +137,17 @@ structure AdS3BosonicSpectralFlowData where
   virasoroModeEigenvalue : ℤ → ℝ
   flowedJ3ModeEigenvalue : ℤ → ℝ
   flowedVirasoroModeEigenvalue : ℤ → ℝ
-
-/-- Spectral-flow automorphism package:
-`J_n^3 -> J_n^3 - (k/2) w δ_{n,0}`,
-`L_n -> L_n + w J_n^3 - (k/4) w^2 δ_{n,0}`. -/
-def AdS3BosonicSpectralFlowPackage (data : AdS3BosonicSpectralFlowData) : Prop :=
-  data.levelK > 2 ∧
-  (∀ n : ℤ,
-    data.flowedJ3ModeEigenvalue n =
-      data.j3ModeEigenvalue n -
-        (data.levelK / 2) * (data.flowW : ℝ) * (if n = 0 then 1 else 0)) ∧
-  (∀ n : ℤ,
-    data.flowedVirasoroModeEigenvalue n =
-      data.virasoroModeEigenvalue n + (data.flowW : ℝ) * data.j3ModeEigenvalue n -
-        (data.levelK / 4) * (data.flowW : ℝ) ^ (2 : ℕ) * (if n = 0 then 1 else 0))
+  levelK_gt_two : levelK > 2
+  flowedJ3ModeEigenvalue_eq :
+    ∀ n : ℤ,
+      flowedJ3ModeEigenvalue n =
+        j3ModeEigenvalue n -
+          (levelK / 2) * (flowW : ℝ) * (if n = 0 then 1 else 0)
+  flowedVirasoroModeEigenvalue_eq :
+    ∀ n : ℤ,
+      flowedVirasoroModeEigenvalue n =
+        virasoroModeEigenvalue n + (flowW : ℝ) * j3ModeEigenvalue n -
+          (levelK / 4) * (flowW : ℝ) ^ (2 : ℕ) * (if n = 0 then 1 else 0)
 
 /-- Bosonic `SL(2,R)` spectral-flow data in operator form on a CFT state space. -/
 structure AdS3BosonicSpectralFlowOperatorData
@@ -188,24 +158,19 @@ structure AdS3BosonicSpectralFlowOperatorData
   virasoroMode : ℤ → ModeEndomorphism H
   flowedJ3Mode : ℤ → ModeEndomorphism H
   flowedVirasoroMode : ℤ → ModeEndomorphism H
-
-/-- Operator-valued bosonic spectral-flow package:
-`J_n^3 -> J_n^3 - (k/2) w δ_{n,0} 1`,
-`L_n -> L_n + w J_n^3 - (k/4) w^2 δ_{n,0} 1`. -/
-def AdS3BosonicSpectralFlowOperatorPackage
-    {H : Type*} [AddCommGroup H] [Module ℂ H]
-    (data : AdS3BosonicSpectralFlowOperatorData H) : Prop :=
-  data.levelK > 2 ∧
-  (∀ n : ℤ,
-    data.flowedJ3Mode n =
-      data.j3Mode n -
-        ((((data.levelK / 2) * (data.flowW : ℝ) * (if n = 0 then 1 else 0) : ℝ) : ℂ) •
-          (1 : ModeEndomorphism H))) ∧
-  (∀ n : ℤ,
-    data.flowedVirasoroMode n =
-      data.virasoroMode n + ((data.flowW : ℂ) • data.j3Mode n) -
-        ((((data.levelK / 4) * (data.flowW : ℝ) ^ (2 : ℕ) * (if n = 0 then 1 else 0) : ℝ) : ℂ) •
-          (1 : ModeEndomorphism H)))
+  levelK_gt_two : levelK > 2
+  flowedJ3Mode_eq :
+    ∀ n : ℤ,
+      flowedJ3Mode n =
+        j3Mode n -
+          ((((levelK / 2) * (flowW : ℝ) * (if n = 0 then 1 else 0) : ℝ) : ℂ) •
+            (1 : ModeEndomorphism H))
+  flowedVirasoroMode_eq :
+    ∀ n : ℤ,
+      flowedVirasoroMode n =
+        virasoroMode n + ((flowW : ℂ) • j3Mode n) -
+          ((((levelK / 4) * (flowW : ℝ) ^ (2 : ℕ) * (if n = 0 then 1 else 0) : ℝ) : ℂ) •
+            (1 : ModeEndomorphism H))
 
 /-- AdS3 bosonic-string representation-space data. -/
 structure AdS3BosonicPhysicalSpectrumData where
@@ -215,18 +180,13 @@ structure AdS3BosonicPhysicalSpectrumData where
   continuousParameter : ScalingDimension
   includesDiscreteSpectralFlowedRepresentations : SourceClaim
   includesContinuousSpectralFlowedRepresentations : SourceClaim
-/-- Allowed representation package:
-discrete `1/2 < j < (k-1)/2`, continuous `j = 1/2 + i s`,
-with spectral-flowed sectors included. -/
-def AdS3BosonicPhysicalSpectrumPackage
-    (data : AdS3BosonicPhysicalSpectrumData) : Prop :=
-  data.levelK > 2 ∧
-  (1 : ℝ) / 2 < data.jDiscrete ∧
-  data.jDiscrete < (data.levelK - 1) / 2 ∧
-  data.jContinuousRealPart = (1 : ℝ) / 2 ∧
-  data.continuousParameter ≥ 0 ∧
-  data.includesDiscreteSpectralFlowedRepresentations ∧
-  data.includesContinuousSpectralFlowedRepresentations
+  levelK_gt_two : levelK > 2
+  discrete_lower_bound : (1 : ℝ) / 2 < jDiscrete
+  discrete_upper_bound : jDiscrete < (levelK - 1) / 2
+  continuous_real_part_eq : jContinuousRealPart = (1 : ℝ) / 2
+  continuous_parameter_nonneg : continuousParameter ≥ 0
+  includes_discrete_spectral_flowed : includesDiscreteSpectralFlowedRepresentations
+  includes_continuous_spectral_flowed : includesContinuousSpectralFlowedRepresentations
 
 /-- Bosonic AdS3 string mass-shell/spacetime-energy data. -/
 structure AdS3BosonicMassShellData where
@@ -238,19 +198,15 @@ structure AdS3BosonicMassShellData where
   virasoroDescendantLevel : ScalingDimension
   internalWeight : ScalingDimension
   j0Three : ScalingDimension
-
-/-- Bosonic AdS3 mass-shell package:
-`-j(j-1)/(k-2) - w m - k w^2/4 + N + l + h - 1 = 0`,
-`J_0^3 = m + k w/2`. -/
-def AdS3BosonicMassShellPackage (data : AdS3BosonicMassShellData) : Prop :=
-  data.levelK > 2 ∧
-  data.currentDescendantLevel ≥ 0 ∧
-  data.virasoroDescendantLevel ≥ 0 ∧
-  data.j0Three = data.mQuantum + (data.levelK / 2) * (data.flowW : ℝ) ∧
-  -(data.spinJ * (data.spinJ - 1)) / (data.levelK - 2) -
-      (data.flowW : ℝ) * data.mQuantum -
-      (data.levelK / 4) * (data.flowW : ℝ) ^ (2 : ℕ) +
-      data.currentDescendantLevel + data.virasoroDescendantLevel + data.internalWeight - 1 = 0
+  levelK_gt_two : levelK > 2
+  currentDescendantLevel_nonneg : currentDescendantLevel ≥ 0
+  virasoroDescendantLevel_nonneg : virasoroDescendantLevel ≥ 0
+  j0Three_eq : j0Three = mQuantum + (levelK / 2) * (flowW : ℝ)
+  mass_shell_eq :
+    -(spinJ * (spinJ - 1)) / (levelK - 2) -
+        (flowW : ℝ) * mQuantum -
+        (levelK / 4) * (flowW : ℝ) ^ (2 : ℕ) +
+        currentDescendantLevel + virasoroDescendantLevel + internalWeight - 1 = 0
 
 /-- Purely `(NS,NS)` AdS3xS3xM4 superstring background data. -/
 structure AdS3NSNSSuperstringBackgroundData where
@@ -259,17 +215,12 @@ structure AdS3NSNSSuperstringBackgroundData where
   alphaPrime : StringSlope
   matterCentralCharge : CentralCharge
   worldsheetMatterFactorizationClaim : SourceClaim
-/-- NSNS superstring worldsheet package:
-`R^2 = k α'`, worldsheet SCFT
-`hatSL(2)_k x hatSU(2)_k x M4`, and `c=15`. -/
-def AdS3NSNSSuperstringBackgroundPackage
-    (data : AdS3NSNSSuperstringBackgroundData) : Prop :=
-  data.levelK > 0 ∧
-  data.radius > 0 ∧
-  data.alphaPrime > 0 ∧
-  data.radius ^ (2 : ℕ) = data.levelK * data.alphaPrime ∧
-  data.worldsheetMatterFactorizationClaim ∧
-  data.matterCentralCharge = 15
+  levelK_pos : levelK > 0
+  radius_pos : radius > 0
+  alphaPrime_pos : alphaPrime > 0
+  radius_sq_eq : radius ^ (2 : ℕ) = levelK * alphaPrime
+  worldsheet_matter_factorization : worldsheetMatterFactorizationClaim
+  matterCentralCharge_eq : matterCentralCharge = 15
 
 /-- `(NS,NS)` AdS3 superstring mass-shell/BPS data. -/
 structure AdS3NSNSSuperstringMassShellData where
@@ -282,22 +233,17 @@ structure AdS3NSNSSuperstringMassShellData where
   internalWeight : ScalingDimension
   suSpin : ScalingDimension
   j0Three : ScalingDimension
-
-/-- NSNS mass-shell package in the AdS3 sector:
-`-j(j-1)/k - w m - k w^2/4 + N + N' + h_int = 1/2`,
-`J_0^3 = m + k w/2`, and BPS lower bound `J_0^3 >= j' + h_int`. -/
-def AdS3NSNSSuperstringMassShellPackage
-    (data : AdS3NSNSSuperstringMassShellData) : Prop :=
-  data.levelK > 0 ∧
-  data.adsDescendantLevel ≥ 0 ∧
-  data.suDescendantLevel ≥ 0 ∧
-  data.internalWeight ≥ 0 ∧
-  data.j0Three = data.mQuantum + (data.levelK / 2) * (data.flowW : ℝ) ∧
-  -(data.spinJ * (data.spinJ - 1)) / data.levelK -
-      (data.flowW : ℝ) * data.mQuantum -
-      (data.levelK / 4) * (data.flowW : ℝ) ^ (2 : ℕ) +
-      data.adsDescendantLevel + data.suDescendantLevel + data.internalWeight = (1 : ℝ) / 2 ∧
-  data.j0Three ≥ data.suSpin + data.internalWeight
+  levelK_pos : levelK > 0
+  adsDescendantLevel_nonneg : adsDescendantLevel ≥ 0
+  suDescendantLevel_nonneg : suDescendantLevel ≥ 0
+  internalWeight_nonneg : internalWeight ≥ 0
+  j0Three_eq : j0Three = mQuantum + (levelK / 2) * (flowW : ℝ)
+  mass_shell_eq :
+    -(spinJ * (spinJ - 1)) / levelK -
+        (flowW : ℝ) * mQuantum -
+        (levelK / 4) * (flowW : ℝ) ^ (2 : ℕ) +
+        adsDescendantLevel + suDescendantLevel + internalWeight = (1 : ℝ) / 2
+  bps_lower_bound : j0Three ≥ suSpin + internalWeight
 
 /-- Mixed `(NS,NS)`/`(R,R)` flux parameterization data in AdS3xS3xM4. -/
 structure AdS3MixedFluxData where
@@ -307,21 +253,17 @@ structure AdS3MixedFluxData where
   rrFluxQ5 : ℕ
   radius : LengthScale
   mu : ScalingDimension
-
-/-- Mixed-flux package:
-`R^2 = α' sqrt(K5^2 + g_B^2 Q5^2)`,
-`mu = g_B Q5 / K5`. -/
-def AdS3MixedFluxPackage (data : AdS3MixedFluxData) : Prop :=
-  data.stringCoupling > 0 ∧
-  data.alphaPrime > 0 ∧
-  data.nsFluxK5 > 0 ∧
-  data.radius > 0 ∧
-  data.radius ^ (2 : ℕ) =
-    data.alphaPrime *
-      Real.sqrt
-        ((data.nsFluxK5 : ℝ) ^ (2 : ℕ) +
-          (data.stringCoupling * (data.rrFluxQ5 : ℝ)) ^ (2 : ℕ)) ∧
-  data.mu = data.stringCoupling * (data.rrFluxQ5 : ℝ) / (data.nsFluxK5 : ℝ)
+  stringCoupling_pos : stringCoupling > 0
+  alphaPrime_pos : alphaPrime > 0
+  nsFluxK5_pos : nsFluxK5 > 0
+  radius_pos : radius > 0
+  radius_sq_eq :
+    radius ^ (2 : ℕ) =
+      alphaPrime *
+        Real.sqrt
+          ((nsFluxK5 : ℝ) ^ (2 : ℕ) +
+            (stringCoupling * (rrFluxQ5 : ℝ)) ^ (2 : ℕ))
+  mu_eq : mu = stringCoupling * (rrFluxQ5 : ℝ) / (nsFluxK5 : ℝ)
 
 /-- Long-string transition data across `(NS,NS)` and mixed `(NS,NS)/(R,R)` AdS3 fluxes. -/
 structure AdS3MixedFluxLongStringTransitionData where
@@ -332,25 +274,18 @@ structure AdS3MixedFluxLongStringTransitionData where
   shortLongDistinctionSharp : SourceClaim
   longStringsReachBoundaryAtFiniteEnergy : SourceClaim
   nsnsLongStringThresholdDimension : ScalingDimension
-
-/-- Long-string transition package in mixed-flux AdS3:
-at `mu = 0` the continuum is present with threshold `Delta = K5/2`,
-while at nonzero `mu` long strings are discretized, cannot reach the AdS
-boundary at finite energy, and the short/long distinction is no longer sharp. -/
-def AdS3MixedFluxLongStringTransitionPackage
-    (data : AdS3MixedFluxLongStringTransitionData) : Prop :=
-  data.nsFluxK5 > 0 ∧
-  data.mu ≥ 0 ∧
-  (data.mu = 0 → data.longStringContinuumPresent) ∧
-  (data.mu = 0 → ¬ data.longStringSpectrumDiscrete) ∧
-  (data.mu = 0 → data.shortLongDistinctionSharp) ∧
-  (data.mu = 0 → data.longStringsReachBoundaryAtFiniteEnergy) ∧
-  (data.mu = 0 →
-    data.nsnsLongStringThresholdDimension = (data.nsFluxK5 : ℝ) / 2) ∧
-  (data.mu ≠ 0 → ¬ data.longStringContinuumPresent) ∧
-  (data.mu ≠ 0 → data.longStringSpectrumDiscrete) ∧
-  (data.mu ≠ 0 → ¬ data.shortLongDistinctionSharp) ∧
-  (data.mu ≠ 0 → ¬ data.longStringsReachBoundaryAtFiniteEnergy)
+  nsFluxK5_pos : nsFluxK5 > 0
+  mu_nonneg : mu ≥ 0
+  continuum_at_nsns : mu = 0 → longStringContinuumPresent
+  not_discrete_at_nsns : mu = 0 → ¬ longStringSpectrumDiscrete
+  sharp_distinction_at_nsns : mu = 0 → shortLongDistinctionSharp
+  reaches_boundary_at_nsns : mu = 0 → longStringsReachBoundaryAtFiniteEnergy
+  nsns_threshold_eq :
+    mu = 0 → nsnsLongStringThresholdDimension = (nsFluxK5 : ℝ) / 2
+  no_continuum_at_mixed_flux : mu ≠ 0 → ¬ longStringContinuumPresent
+  discrete_at_mixed_flux : mu ≠ 0 → longStringSpectrumDiscrete
+  no_sharp_distinction_at_mixed_flux : mu ≠ 0 → ¬ shortLongDistinctionSharp
+  no_boundary_reach_at_mixed_flux : mu ≠ 0 → ¬ longStringsReachBoundaryAtFiniteEnergy
 
 /-- Data for the mixed-flux parameter-definition block `mu = g_B Q5 / K5`, `k = K5`. -/
 structure AdS3MixedFluxMuKDefinitionData where
@@ -359,17 +294,12 @@ structure AdS3MixedFluxMuKDefinitionData where
   nsFluxK5 : ℕ
   mu : ScalingDimension
   levelK : ScalingDimension
-
-/-- Mixed-flux `mu`/`k` definition package:
-`mu = g_B Q5 / K5` and `k = K5`, with positive coupling and flux data. -/
-def AdS3MixedFluxMuKDefinitionPackage
-    (data : AdS3MixedFluxMuKDefinitionData) : Prop :=
-  data.stringCoupling > 0 ∧
-  data.rrFluxQ5 > 0 ∧
-  data.nsFluxK5 > 0 ∧
-  data.levelK > 0 ∧
-  data.levelK = (data.nsFluxK5 : ℝ) ∧
-  data.mu = data.stringCoupling * (data.rrFluxQ5 : ℝ) / (data.nsFluxK5 : ℝ)
+  stringCoupling_pos : stringCoupling > 0
+  rrFluxQ5_pos : rrFluxQ5 > 0
+  nsFluxK5_pos : nsFluxK5 > 0
+  levelK_pos : levelK > 0
+  levelK_eq : levelK = (nsFluxK5 : ℝ)
+  mu_eq : mu = stringCoupling * (rrFluxQ5 : ℝ) / (nsFluxK5 : ℝ)
 
 /-- Data for the mixed-flux pulsating turning-point relation in AdS3. -/
 structure AdS3MixedFluxPulsatingTurningPointData where
@@ -380,22 +310,17 @@ structure AdS3MixedFluxPulsatingTurningPointData where
   turningPointScalingDimension : ScalingDimension
   radialVelocityAtTurningPoint : VelocitySquared
   maximalRadiusIsTurningPoint : SourceClaim
-/-- Mixed-flux pulsating turning-point package:
-`r0` is the maximal radius of oscillatory motion, with turning-point
-condition `dot r = 0`, and
-`Delta = (R^2/alpha') r0 sqrt(1+r0^2) - K5 r0^2`. -/
-def AdS3MixedFluxPulsatingTurningPointPackage
-    (data : AdS3MixedFluxPulsatingTurningPointData) : Prop :=
-  data.alphaPrime > 0 ∧
-  data.radiusSquared > 0 ∧
-  data.k5Flux > 0 ∧
-  data.maximalRadius ≥ 0 ∧
-  data.maximalRadiusIsTurningPoint ∧
-  data.radialVelocityAtTurningPoint = 0 ∧
-  data.turningPointScalingDimension =
-    (data.radiusSquared / data.alphaPrime).value * data.maximalRadius.value *
-      Real.sqrt (1 + data.maximalRadius.value ^ (2 : ℕ)) -
-      data.k5Flux * data.maximalRadius.value ^ (2 : ℕ)
+  alphaPrime_pos : alphaPrime > 0
+  radiusSquared_pos : radiusSquared > 0
+  k5Flux_pos : k5Flux > 0
+  maximalRadius_nonneg : maximalRadius ≥ 0
+  maximal_radius_is_turning_point : maximalRadiusIsTurningPoint
+  radialVelocityAtTurningPoint_eq : radialVelocityAtTurningPoint = 0
+  turningPointScalingDimension_eq :
+    turningPointScalingDimension =
+      (radiusSquared / alphaPrime).value * maximalRadius.value *
+        Real.sqrt (1 + maximalRadius.value ^ (2 : ℕ)) -
+        k5Flux * maximalRadius.value ^ (2 : ℕ)
 
 /-- Data for mixed-flux pulsating integral quantization in AdS3. -/
 structure AdS3MixedFluxPulsatingIntegralQuantizationData where
@@ -406,36 +331,23 @@ structure AdS3MixedFluxPulsatingIntegralQuantizationData where
   bohrSommerfeldPeriod : Angle
   bohrSommerfeldPeriodRepresentsTwoPi : SourceClaim
   bohrSommerfeldIntegral : Angle
-
-/-- Mixed-flux pulsating integral-quantization package:
-`2 ∮_0^{r0} dr (R^2/alpha') (dot r/(1+r^2)) = period * n`,
-with `period` marked as `2pi`. -/
-def AdS3MixedFluxPulsatingIntegralQuantizationPackage
-    (data : AdS3MixedFluxPulsatingIntegralQuantizationData) : Prop :=
-  data.alphaPrime > 0 ∧
-  data.radiusSquared > 0 ∧
-  data.maximalRadius ≥ 0 ∧
-  (data.excitationNumber : ScalingDimension) ≥ 0 ∧
-  data.bohrSommerfeldPeriod > 0 ∧
-  data.bohrSommerfeldPeriodRepresentsTwoPi ∧
-  data.bohrSommerfeldIntegral =
-    data.bohrSommerfeldPeriod * (data.excitationNumber : ScalingDimension)
+  alphaPrime_pos : alphaPrime > 0
+  radiusSquared_pos : radiusSquared > 0
+  maximalRadius_nonneg : maximalRadius ≥ 0
+  excitationNumber_nonneg : (excitationNumber : ScalingDimension) ≥ 0
+  bohrSommerfeldPeriod_pos : bohrSommerfeldPeriod > 0
+  period_represents_two_pi : bohrSommerfeldPeriodRepresentsTwoPi
+  bohrSommerfeldIntegral_eq :
+    bohrSommerfeldIntegral =
+      bohrSommerfeldPeriod * (excitationNumber : ScalingDimension)
 
 /-- Data for the mixed-flux pulsating Bohr-Sommerfeld quantization package in AdS3. -/
 structure AdS3MixedFluxPulsatingBohrSommerfeldData where
   turningPoint : AdS3MixedFluxPulsatingTurningPointData
   integral : AdS3MixedFluxPulsatingIntegralQuantizationData
-
-/-- Mixed-flux pulsating Bohr-Sommerfeld package:
-compositional package combining the turning-point relation and integral
-quantization unit, with shared `alpha'`, `R^2`, and `r0` data. -/
-def AdS3MixedFluxPulsatingBohrSommerfeldPackage
-    (data : AdS3MixedFluxPulsatingBohrSommerfeldData) : Prop :=
-  AdS3MixedFluxPulsatingTurningPointPackage data.turningPoint ∧
-  AdS3MixedFluxPulsatingIntegralQuantizationPackage data.integral ∧
-  data.turningPoint.alphaPrime = data.integral.alphaPrime ∧
-  data.turningPoint.radiusSquared = data.integral.radiusSquared ∧
-  data.turningPoint.maximalRadius = data.integral.maximalRadius
+  alphaPrime_eq : turningPoint.alphaPrime = integral.alphaPrime
+  radiusSquared_eq : turningPoint.radiusSquared = integral.radiusSquared
+  maximalRadius_eq : turningPoint.maximalRadius = integral.maximalRadius
 
 /-- Circular pulsating-string energy-shift data at small mixed-flux parameter `mu`. -/
 structure AdS3MixedFluxPulsatingData where
@@ -443,19 +355,16 @@ structure AdS3MixedFluxPulsatingData where
   k : ScalingDimension
   mu : ScalingDimension
   delta : ScalingDimension
-
-/-- Semi-classical pulsating-string small-`mu` expansion package:
-`Delta = -2n + 2sqrt(nk) + mu^2 * (...)` up to order `mu^2`. -/
-def AdS3MixedFluxPulsatingPackage (data : AdS3MixedFluxPulsatingData) : Prop :=
-  data.n > 0 ∧
-  data.k > 0 ∧
-  data.mu ≥ 0 ∧
-  data.delta =
-    -2 * data.n + 2 * Real.sqrt (data.n * data.k) +
-      data.mu ^ (2 : ℕ) *
-        (Real.sqrt (data.n * data.k) / 2 +
-          (2 * data.n * data.k - 3 * data.n * Real.sqrt (data.n * data.k)) /
-            (2 * (2 * Real.sqrt data.n - Real.sqrt data.k) ^ (2 : ℕ)))
+  n_pos : n > 0
+  k_pos : k > 0
+  mu_nonneg : mu ≥ 0
+  delta_eq :
+    delta =
+      -2 * n + 2 * Real.sqrt (n * k) +
+        mu ^ (2 : ℕ) *
+          (Real.sqrt (n * k) / 2 +
+            (2 * n * k - 3 * n * Real.sqrt (n * k)) /
+              (2 * (2 * Real.sqrt n - Real.sqrt k) ^ (2 : ℕ)))
 
 /-- Data for compositional reconstruction of the mixed-flux small-`mu`
 pulsating spectrum from the `mu`/`k` definition and Bohr-Sommerfeld units. -/
@@ -463,47 +372,10 @@ structure AdS3MixedFluxPulsatingCompositionalData where
   muK : AdS3MixedFluxMuKDefinitionData
   bohr : AdS3MixedFluxPulsatingBohrSommerfeldData
   pulsating : AdS3MixedFluxPulsatingData
-
-/-- Compositional package for the mixed-flux small-`mu` pulsating spectrum:
-combines the `mu`/`k` block, Bohr-Sommerfeld units, and the identifications
-needed to recover the semiclassical spectrum law. -/
-def AdS3MixedFluxPulsatingCompositionalPackage
-    (data : AdS3MixedFluxPulsatingCompositionalData) : Prop :=
-  AdS3MixedFluxMuKDefinitionPackage data.muK ∧
-  AdS3MixedFluxPulsatingBohrSommerfeldPackage data.bohr ∧
-  data.pulsating.k = data.muK.levelK ∧
-  data.pulsating.mu = data.muK.mu ∧
-  data.pulsating.n = (data.bohr.integral.excitationNumber : ScalingDimension) ∧
-  (data.bohr.integral.excitationNumber : ScalingDimension) > 0 ∧
-  data.pulsating.delta =
-    -2 * data.pulsating.n + 2 * Real.sqrt (data.pulsating.n * data.pulsating.k) +
-      data.pulsating.mu ^ (2 : ℕ) *
-        (Real.sqrt (data.pulsating.n * data.pulsating.k) / 2 +
-          (2 * data.pulsating.n * data.pulsating.k -
-              3 * data.pulsating.n * Real.sqrt (data.pulsating.n * data.pulsating.k)) /
-            (2 * (2 * Real.sqrt data.pulsating.n - Real.sqrt data.pulsating.k) ^ (2 : ℕ)))
-
-/-- Reconstruct the mixed-flux small-`mu` pulsating spectrum package from the
-compositional `mu`/`k` and Bohr-Sommerfeld units. -/
-theorem ads3_mixed_flux_pulsating_package_from_compositional
-    (data : AdS3MixedFluxPulsatingCompositionalData)
-    (h_comp : AdS3MixedFluxPulsatingCompositionalPackage data) :
-    AdS3MixedFluxPulsatingPackage data.pulsating := by
-  rcases h_comp with ⟨h_mu_k, _, h_k, h_mu, h_n, h_n_pos, h_delta⟩
-  rcases h_mu_k with ⟨h_g_pos, h_q5_pos, h_k5_pos, h_level_pos, _, h_mu_def⟩
-  have h_mu_nonneg_muK : data.muK.mu ≥ 0 := by
-    rw [h_mu_def]
-    have h_num_pos : 0 < data.muK.stringCoupling * (data.muK.rrFluxQ5 : ℝ) := by
-      exact mul_pos h_g_pos (Nat.cast_pos.mpr h_q5_pos)
-    have h_den_pos : 0 < (data.muK.nsFluxK5 : ℝ) := Nat.cast_pos.mpr h_k5_pos
-    exact le_of_lt (div_pos h_num_pos h_den_pos)
-  have h_n_pos_pulsating : data.pulsating.n > 0 := by
-    simpa [h_n] using h_n_pos
-  have h_k_pos_pulsating : data.pulsating.k > 0 := by
-    simpa [h_k] using h_level_pos
-  have h_mu_nonneg_pulsating : data.pulsating.mu ≥ 0 := by
-    simpa [h_mu] using h_mu_nonneg_muK
-  exact ⟨h_n_pos_pulsating, h_k_pos_pulsating, h_mu_nonneg_pulsating, h_delta⟩
+  pulsating_k_eq : pulsating.k = muK.levelK
+  pulsating_mu_eq : pulsating.mu = muK.mu
+  pulsating_n_eq : pulsating.n = (bohr.integral.excitationNumber : ScalingDimension)
+  excitationNumber_pos : (bohr.integral.excitationNumber : ScalingDimension) > 0
 
 /-- Data for the mixed-flux pulsating-threshold relation in AdS3. -/
 structure AdS3MixedFluxPulsatingThresholdData where
@@ -513,25 +385,20 @@ structure AdS3MixedFluxPulsatingThresholdData where
   muOrderTwoCorrectionDenominator : ScalingDimension
   shortStringScalingDimensionAtPole : ScalingDimension
   nsnsLongStringThresholdDimension : ScalingDimension
-
-/-- Mixed-flux pulsating-threshold package:
-the order-`mu^2` pulsating correction denominator vanishes at `n = k/4`,
-and the `mu=0` short-string scaling dimension at that point matches the NSNS long-string
-continuum threshold `Delta = k/2`. -/
-def AdS3MixedFluxPulsatingThresholdPackage
-    (data : AdS3MixedFluxPulsatingThresholdData) : Prop :=
-  data.excitationNumber > 0 ∧
-  data.levelK > 0 ∧
-  data.poleExcitationNumber = data.levelK / 4 ∧
-  data.muOrderTwoCorrectionDenominator =
-    2 * Real.sqrt data.excitationNumber - Real.sqrt data.levelK ∧
-  (data.excitationNumber = data.poleExcitationNumber →
-    data.muOrderTwoCorrectionDenominator = 0) ∧
-  data.shortStringScalingDimensionAtPole =
-    -2 * data.poleExcitationNumber +
-      2 * Real.sqrt (data.poleExcitationNumber * data.levelK) ∧
-  data.nsnsLongStringThresholdDimension = data.levelK / 2 ∧
-  data.shortStringScalingDimensionAtPole = data.nsnsLongStringThresholdDimension
+  excitationNumber_pos : excitationNumber > 0
+  levelK_pos : levelK > 0
+  poleExcitationNumber_eq : poleExcitationNumber = levelK / 4
+  muOrderTwoCorrectionDenominator_eq :
+    muOrderTwoCorrectionDenominator =
+      2 * Real.sqrt excitationNumber - Real.sqrt levelK
+  denominator_vanishes_at_pole :
+    excitationNumber = poleExcitationNumber → muOrderTwoCorrectionDenominator = 0
+  shortStringScalingDimensionAtPole_eq :
+    shortStringScalingDimensionAtPole =
+      -2 * poleExcitationNumber + 2 * Real.sqrt (poleExcitationNumber * levelK)
+  nsnsLongStringThresholdDimension_eq : nsnsLongStringThresholdDimension = levelK / 2
+  shortString_matches_threshold :
+    shortStringScalingDimensionAtPole = nsnsLongStringThresholdDimension
 
 /-- RR-deformation SFT recursion data in mixed-flux AdS3xS3xM4 backgrounds. -/
 structure AdS3MixedFluxSftRrDeformationData where
@@ -543,20 +410,15 @@ structure AdS3MixedFluxSftRrDeformationData where
   secondOrderCorrectionUsesSiegelResolvent : SourceClaim
   secondOrderEquationCoefficient : ScalingDimension
   largeKNormalizationMatching : SourceClaim
-
-/-- Mixed-flux RR-deformation SFT package:
-`Q_B W^(2) = -(1/2) P^+[W^(1)⊗W^(1)]`, finite-`k` vanishing of projected
-two-string bracket, and resulting order-`mu^2` Siegel-resolvent correction. -/
-def AdS3MixedFluxSftRrDeformationPackage
-    (data : AdS3MixedFluxSftRrDeformationData) : Prop :=
-  data.mu >= 0 ∧
-  data.levelK > 0 ∧
-  data.firstOrderRrVertex ∧
-  data.projectedTwoStringBracketVanishesAtFiniteK ∧
-  data.secondOrderFieldSetToZero ∧
-  data.secondOrderCorrectionUsesSiegelResolvent ∧
-  data.secondOrderEquationCoefficient = (-(1 / 2 : ℝ)) ∧
-  data.largeKNormalizationMatching
+  mu_nonneg : mu >= 0
+  levelK_pos : levelK > 0
+  first_order_rr_vertex : firstOrderRrVertex
+  projected_two_string_bracket_vanishes :
+    projectedTwoStringBracketVanishesAtFiniteK
+  second_order_field_zero : secondOrderFieldSetToZero
+  second_order_uses_siegel_resolvent : secondOrderCorrectionUsesSiegelResolvent
+  secondOrderEquationCoefficient_eq : secondOrderEquationCoefficient = (-(1 / 2 : ℝ))
+  large_k_normalization_matching : largeKNormalizationMatching
 
 /-- RR-deformation mass-shift data from four-string amplitudes in mixed-flux AdS3. -/
 structure AdS3MixedFluxMassShiftFromFourPointData where
@@ -568,63 +430,41 @@ structure AdS3MixedFluxMassShiftFromFourPointData where
   fourPointAmplitude : ScalingDimension
   noZeroWeightInWOneBracket : SourceClaim
   noZeroWeightInNestedBracket : SourceClaim
-/-- RR-deformation mass-shift package:
-`Delta(mu) = Delta(0) - (alpha'/2) delta m^2` and
-`delta m^2|_{mu^2} = mu^2 A_(0,4) / alpha'`, with no-zero-weight intermediate
-states in the relevant nested brackets. -/
-def AdS3MixedFluxMassShiftFromFourPointPackage
-    (data : AdS3MixedFluxMassShiftFromFourPointData) : Prop :=
-  data.mu >= 0 ∧
-  data.alphaPrime > 0 ∧
-  data.noZeroWeightInWOneBracket ∧
-  data.noZeroWeightInNestedBracket ∧
-  data.scalingDimensionMu =
-    data.scalingDimensionZero - ((data.alphaPrime * data.massSquaredShift).value / 2) ∧
-  data.massSquaredShift.value =
-    data.mu ^ (2 : Nat) * data.fourPointAmplitude / data.alphaPrime.value
+  mu_nonneg : mu >= 0
+  alphaPrime_pos : alphaPrime > 0
+  no_zero_weight_in_w_one_bracket : noZeroWeightInWOneBracket
+  no_zero_weight_in_nested_bracket : noZeroWeightInNestedBracket
+  scalingDimensionMu_eq :
+    scalingDimensionMu =
+      scalingDimensionZero - ((alphaPrime * massSquaredShift).value / 2)
+  massSquaredShift_eq :
+    massSquaredShift.value = mu ^ (2 : Nat) * fourPointAmplitude / alphaPrime.value
 
 /-- Data for consistency between semiclassical pulsating shifts and RR
 four-point mass-shift relations in mixed-flux AdS3. -/
 structure AdS3MixedFluxPulsatingMassShiftConsistencyData where
   pulsating : AdS3MixedFluxPulsatingData
   massShift : AdS3MixedFluxMassShiftFromFourPointData
+  mu_eq : pulsating.mu = massShift.mu
+  delta_eq : pulsating.delta = massShift.scalingDimensionMu
+  scalingDimensionZero_eq :
+    massShift.scalingDimensionZero =
+      -2 * pulsating.n + 2 * Real.sqrt (pulsating.n * pulsating.k)
 
-/-- Consistency package linking semiclassical pulsating and RR mass-shift
-descriptions:
-`Delta(mu)` is identified across both lanes, the `mu=0` baseline is matched to
-the semiclassical NSNS term, and the induced `delta m^2` is written in terms of
-`Delta(mu)-Delta(0)`. -/
-def AdS3MixedFluxPulsatingMassShiftConsistencyPackage
-    (data : AdS3MixedFluxPulsatingMassShiftConsistencyData) : Prop :=
-  AdS3MixedFluxPulsatingPackage data.pulsating ∧
-  AdS3MixedFluxMassShiftFromFourPointPackage data.massShift ∧
-  data.pulsating.mu = data.massShift.mu ∧
-  data.pulsating.delta = data.massShift.scalingDimensionMu ∧
-  data.massShift.scalingDimensionZero =
-    -2 * data.pulsating.n + 2 * Real.sqrt (data.pulsating.n * data.pulsating.k) ∧
-  data.massShift.massSquaredShift.value =
-    -(2 / data.massShift.alphaPrime.value) *
-      (data.pulsating.delta - data.massShift.scalingDimensionZero)
-
-/-- Construct pulsating/mass-shift consistency from the two base packages plus
-identification hypotheses. -/
-theorem ads3_mixed_flux_pulsating_mass_shift_consistency_from_packages
-    (data : AdS3MixedFluxPulsatingMassShiftConsistencyData)
-    (h_pulsating : AdS3MixedFluxPulsatingPackage data.pulsating)
-    (h_massShift : AdS3MixedFluxMassShiftFromFourPointPackage data.massShift)
-    (h_mu : data.pulsating.mu = data.massShift.mu)
-    (h_delta : data.pulsating.delta = data.massShift.scalingDimensionMu)
-    (h_delta_zero :
-      data.massShift.scalingDimensionZero =
-        -2 * data.pulsating.n + 2 * Real.sqrt (data.pulsating.n * data.pulsating.k)) :
-    AdS3MixedFluxPulsatingMassShiftConsistencyPackage data := by
-  have h_mass_pkg : AdS3MixedFluxMassShiftFromFourPointPackage data.massShift := h_massShift
-  rcases h_massShift with ⟨_, h_alpha_pos, _, _, h_dim_relation, _⟩
+/-- Derive the induced RR mass shift from the four-point scaling-dimension
+relation and the semiclassical/quantum identification data. -/
+theorem ads3_mixed_flux_pulsating_mass_shift_formula
+    (data : AdS3MixedFluxPulsatingMassShiftConsistencyData) :
+    data.massShift.massSquaredShift.value =
+      -(2 / data.massShift.alphaPrime.value) *
+        (data.pulsating.delta - data.massShift.scalingDimensionZero) := by
+  have h_alpha_pos := data.massShift.alphaPrime_pos
+  have h_dim_relation := data.massShift.scalingDimensionMu_eq
   have h_dim_delta :
       data.pulsating.delta =
         data.massShift.scalingDimensionZero -
           ((data.massShift.alphaPrime * data.massShift.massSquaredShift).value / 2) := by
-    simpa [h_delta] using h_dim_relation
+    simpa [data.delta_eq] using h_dim_relation
   have h_mul :
       ((data.massShift.alphaPrime * data.massShift.massSquaredShift).value / 2) =
         data.massShift.scalingDimensionZero - data.pulsating.delta := by
@@ -657,11 +497,7 @@ theorem ads3_mixed_flux_pulsating_mass_shift_consistency_from_packages
             (data.massShift.scalingDimensionZero - data.pulsating.delta) := h_mass_formula_pos
       _ = -(2 / data.massShift.alphaPrime.value) *
             (data.pulsating.delta - data.massShift.scalingDimensionZero) := by ring
-  have h_mass_formula_pack :
-      data.massShift.massSquaredShift.value =
-        -(2 / data.massShift.alphaPrime.value) *
-          (data.pulsating.delta - data.massShift.scalingDimensionZero) := h_mass_formula
-  exact ⟨h_pulsating, h_mass_pkg, h_mu, h_delta, h_delta_zero, h_mass_formula_pack⟩
+  exact h_mass_formula
 
 /-- Finite-`k` WZW four-point-reduction data for mixed-flux AdS3 RR-deformation shifts. -/
 structure AdS3MixedFluxFiniteKWzwFourPointReductionData where
@@ -676,24 +512,17 @@ structure AdS3MixedFluxFiniteKWzwFourPointReductionData where
   reductionToSlFourPointFunctions : SourceClaim
   reductionToSuFourPointFunctions : SourceClaim
   largeKFiniteNOverKAgreementWithSemiclassical : SourceClaim
-/-- Finite-`k` mixed-flux WZW reduction package:
-the RR-deformation mass-shift equation reduces to bosonic
-`SL(2)_{k+2}`/`SU(2)_{k-2}` four-point functions involving a pair of
-fundamental primaries and a pair of generic primaries, with large-`k`
-(`n/k` fixed) agreement with semiclassical pulsating-string shifts. -/
-def AdS3MixedFluxFiniteKWzwFourPointReductionPackage
-    (data : AdS3MixedFluxFiniteKWzwFourPointReductionData) : Prop :=
-  data.levelK > 2 ∧
-  data.mu >= 0 ∧
-  data.slBosonicLevel = data.levelK + 2 ∧
-  data.suBosonicLevel = data.levelK - 2 ∧
-  data.usesSlFundamentalPair ∧
-  data.usesSuFundamentalPair ∧
-  data.usesSlGenericPair ∧
-  data.usesSuGenericPair ∧
-  data.reductionToSlFourPointFunctions ∧
-  data.reductionToSuFourPointFunctions ∧
-  data.largeKFiniteNOverKAgreementWithSemiclassical
+  levelK_gt_two : levelK > 2
+  mu_nonneg : mu >= 0
+  slBosonicLevel_eq : slBosonicLevel = levelK + 2
+  suBosonicLevel_eq : suBosonicLevel = levelK - 2
+  uses_sl_fundamental_pair : usesSlFundamentalPair
+  uses_su_fundamental_pair : usesSuFundamentalPair
+  uses_sl_generic_pair : usesSlGenericPair
+  uses_su_generic_pair : usesSuGenericPair
+  reduction_to_sl_four_point_functions : reductionToSlFourPointFunctions
+  reduction_to_su_four_point_functions : reductionToSuFourPointFunctions
+  large_k_agrees_with_semiclassical : largeKFiniteNOverKAgreementWithSemiclassical
 
 /-- Finite-`k` WZW OPE-constant normalization data for mixed-flux AdS3 RR deformation. -/
 structure AdS3MixedFluxWzwOpeStructureConstantData where
@@ -704,21 +533,15 @@ structure AdS3MixedFluxWzwOpeStructureConstantData where
   slIdentityOpeCoefficient : OPECoefficient
   cSuLargeKAsymptoticValue : OPECoefficient
   cSlLargeKAsymptoticValue : OPECoefficient
-
-/-- Finite-`k` WZW OPE-constant package:
-identity coefficients normalized to `1`,
-`C^sl_{-1/2,-1/2,-1} = (4/3)/C^su_{1/2,1/2,1}`,
-and shared large-`k` asymptotic value `2/sqrt(3)`. -/
-def AdS3MixedFluxWzwOpeStructureConstantPackage
-    (data : AdS3MixedFluxWzwOpeStructureConstantData) : Prop :=
-  data.levelK > 3 ∧
-  data.suIdentityOpeCoefficient = 1 ∧
-  data.slIdentityOpeCoefficient = 1 ∧
-  data.cSuHalfHalfOne > 0 ∧
-  data.cSlMinusHalfMinusHalfMinusOne > 0 ∧
-  data.cSlMinusHalfMinusHalfMinusOne = (4 / 3 : ℝ) / data.cSuHalfHalfOne ∧
-  data.cSuLargeKAsymptoticValue = 2 / Real.sqrt 3 ∧
-  data.cSlLargeKAsymptoticValue = 2 / Real.sqrt 3
+  levelK_gt_three : levelK > 3
+  suIdentityOpeCoefficient_eq : suIdentityOpeCoefficient = 1
+  slIdentityOpeCoefficient_eq : slIdentityOpeCoefficient = 1
+  cSuHalfHalfOne_pos : cSuHalfHalfOne > 0
+  cSlMinusHalfMinusHalfMinusOne_pos : cSlMinusHalfMinusHalfMinusOne > 0
+  cSlMinusHalfMinusHalfMinusOne_eq :
+    cSlMinusHalfMinusHalfMinusOne = (4 / 3 : ℝ) / cSuHalfHalfOne
+  cSuLargeKAsymptoticValue_eq : cSuLargeKAsymptoticValue = 2 / Real.sqrt 3
+  cSlLargeKAsymptoticValue_eq : cSlLargeKAsymptoticValue = 2 / Real.sqrt 3
 
 /-- Data for the explicit mixed-flux RR-deformation two-string bracket `[W^(1) ⊗ W^(1)]`. -/
 structure AdS3MixedFluxRrTwoStringBracketData where
@@ -734,65 +557,30 @@ structure AdS3MixedFluxRrTwoStringBracketData where
   slRelativeSign : ℤ
   suRelativeSign : ℤ
   projectedZeroWeightVanishesAtFiniteK : SourceClaim
-/-- Mixed-flux RR-deformation two-string-bracket package:
-`[W^(1) ⊗ W^(1)]` splits into `SL(2)` and `SU(2)` adjoint channels with
-opposite `|2 z0|^{±4/k}` scaling powers and vanishing projected zero-weight
-component at finite `k`. -/
-def AdS3MixedFluxRrTwoStringBracketPackage
-    (data : AdS3MixedFluxRrTwoStringBracketData) : Prop :=
-  data.levelK > 0 ∧
-  data.mu >= 0 ∧
-  data.z0Abs > 0 ∧
-  data.normalizationN1 > 0 ∧
-  data.cSlMinusHalfMinusHalfMinusOne > 0 ∧
-  data.cSuHalfHalfOne > 0 ∧
-  data.overallCoefficient = -16 * data.normalizationN1 ^ (2 : Nat) ∧
-  data.slPower = -(4 / data.levelK) ∧
-  data.suPower = 4 / data.levelK ∧
-  data.suPower = -data.slPower ∧
-  data.slRelativeSign = -1 ∧
-  data.suRelativeSign = 1 ∧
-  data.projectedZeroWeightVanishesAtFiniteK
+  levelK_pos : levelK > 0
+  mu_nonneg : mu >= 0
+  z0Abs_pos : z0Abs > 0
+  normalizationN1_pos : normalizationN1 > 0
+  cSlMinusHalfMinusHalfMinusOne_pos : cSlMinusHalfMinusHalfMinusOne > 0
+  cSuHalfHalfOne_pos : cSuHalfHalfOne > 0
+  overallCoefficient_eq : overallCoefficient = -16 * normalizationN1 ^ (2 : Nat)
+  slPower_eq : slPower = -(4 / levelK)
+  suPower_eq : suPower = 4 / levelK
+  opposite_scaling_powers : suPower = -slPower
+  slRelativeSign_eq : slRelativeSign = -1
+  suRelativeSign_eq : suRelativeSign = 1
+  projected_zero_weight_vanishes : projectedZeroWeightVanishesAtFiniteK
 
 /-- Data for compositional reconstruction of the mixed-flux RR-deformation SFT
 second-order block from explicit two-string-bracket data. -/
 structure AdS3MixedFluxSftRrSecondOrderCompositionalData where
   bracket : AdS3MixedFluxRrTwoStringBracketData
   sft : AdS3MixedFluxSftRrDeformationData
-
-/-- Compositional package for mixed-flux RR-deformation SFT second-order data:
-the finite-`k` vanishing projected two-string bracket is tied to the SFT
-second-order block (`W^(2)=0` / Siegel-resolvent correction) with aligned
-`mu` and `k`. -/
-def AdS3MixedFluxSftRrSecondOrderCompositionalPackage
-    (data : AdS3MixedFluxSftRrSecondOrderCompositionalData) : Prop :=
-  AdS3MixedFluxRrTwoStringBracketPackage data.bracket ∧
-  data.sft.levelK = data.bracket.levelK ∧
-  data.sft.mu = data.bracket.mu ∧
-  data.sft.projectedTwoStringBracketVanishesAtFiniteK =
-    data.bracket.projectedZeroWeightVanishesAtFiniteK ∧
-  data.sft.firstOrderRrVertex ∧
-  data.sft.secondOrderFieldSetToZero ∧
-  data.sft.secondOrderCorrectionUsesSiegelResolvent ∧
-  data.sft.secondOrderEquationCoefficient = (-(1 / 2 : ℝ)) ∧
-  data.sft.largeKNormalizationMatching
-
-/-- Reconstruct the mixed-flux RR-deformation SFT package from the compositional
-second-order bracket block. -/
-theorem ads3_mixed_flux_sft_rr_deformation_from_second_order_compositional
-    (data : AdS3MixedFluxSftRrSecondOrderCompositionalData)
-    (h_comp : AdS3MixedFluxSftRrSecondOrderCompositionalPackage data) :
-    AdS3MixedFluxSftRrDeformationPackage data.sft := by
-  rcases h_comp with ⟨h_bracket, h_k, h_mu, h_proj_id, h_first, h_second_zero,
-    h_siegel, h_coeff, h_largek⟩
-  rcases h_bracket with ⟨h_k_pos_br, h_mu_nonneg_br, _, _, _, _, _, _, _, _, _, _, h_proj_br⟩
-  have h_k_pos : data.sft.levelK > 0 := by
-    simpa [h_k] using h_k_pos_br
-  have h_mu_nonneg : data.sft.mu >= 0 := by
-    simpa [h_mu] using h_mu_nonneg_br
-  have h_proj : data.sft.projectedTwoStringBracketVanishesAtFiniteK := by
-    simpa [h_proj_id] using h_proj_br
-  exact ⟨h_mu_nonneg, h_k_pos, h_first, h_proj, h_second_zero, h_siegel, h_coeff, h_largek⟩
+  levelK_eq : sft.levelK = bracket.levelK
+  mu_eq : sft.mu = bracket.mu
+  projectedBracket_eq :
+    sft.projectedTwoStringBracketVanishesAtFiniteK =
+      bracket.projectedZeroWeightVanishesAtFiniteK
 
 /-- Data for compositional reconstruction of the mixed-flux RR-spectrum
 correction from SFT recursion, RR two-string bracket, finite-`k` WZW reduction,
@@ -803,53 +591,19 @@ structure AdS3MixedFluxRrSpectrumCorrectionCompositionalData where
   reduction : AdS3MixedFluxFiniteKWzwFourPointReductionData
   ope : AdS3MixedFluxWzwOpeStructureConstantData
   massShift : AdS3MixedFluxMassShiftFromFourPointData
-
-/-- Compositional package for mixed-flux RR-spectrum correction:
-combines SFT recursion, explicit two-string bracket structure, finite-`k`
-WZW reduction, and OPE constants with the identifications needed to recover
-the four-point mass-shift relation. -/
-def AdS3MixedFluxRrSpectrumCorrectionCompositionalPackage
-    (data : AdS3MixedFluxRrSpectrumCorrectionCompositionalData) : Prop :=
-  AdS3MixedFluxSftRrDeformationPackage data.sft ∧
-  AdS3MixedFluxRrTwoStringBracketPackage data.bracket ∧
-  AdS3MixedFluxFiniteKWzwFourPointReductionPackage data.reduction ∧
-  AdS3MixedFluxWzwOpeStructureConstantPackage data.ope ∧
-  data.massShift.mu = data.sft.mu ∧
-  data.sft.mu = data.bracket.mu ∧
-  data.sft.mu = data.reduction.mu ∧
-  data.sft.levelK = data.bracket.levelK ∧
-  data.sft.levelK = data.reduction.levelK ∧
-  data.sft.levelK = data.ope.levelK ∧
-  data.bracket.cSlMinusHalfMinusHalfMinusOne = data.ope.cSlMinusHalfMinusHalfMinusOne ∧
-  data.bracket.cSuHalfHalfOne = data.ope.cSuHalfHalfOne ∧
-  data.massShift.noZeroWeightInWOneBracket =
-    data.bracket.projectedZeroWeightVanishesAtFiniteK ∧
-  data.massShift.noZeroWeightInNestedBracket =
-    data.sft.projectedTwoStringBracketVanishesAtFiniteK ∧
-  data.massShift.alphaPrime > 0 ∧
-  data.massShift.scalingDimensionMu =
-    data.massShift.scalingDimensionZero -
-      ((data.massShift.alphaPrime * data.massShift.massSquaredShift).value / 2) ∧
-  data.massShift.massSquaredShift.value =
-    data.massShift.mu ^ (2 : Nat) * data.massShift.fourPointAmplitude / data.massShift.alphaPrime.value
-
-/-- Reconstruct the mixed-flux RR-deformation four-point mass-shift package
-from the compositional SFT/bracket/reduction/OPE units. -/
-theorem ads3_mixed_flux_mass_shift_from_compositional
-    (data : AdS3MixedFluxRrSpectrumCorrectionCompositionalData)
-    (h_comp : AdS3MixedFluxRrSpectrumCorrectionCompositionalPackage data) :
-    AdS3MixedFluxMassShiftFromFourPointPackage data.massShift := by
-  rcases h_comp with ⟨h_sft, h_bracket, _, _, h_mu_mass, _, _, _, _, _, _, _,
-    h_nozero_one, h_nozero_nested, h_alpha, h_delta, h_dm2⟩
-  rcases h_sft with ⟨h_mu_nonneg_sft, _, _, h_proj_sft, _, _, _, _⟩
-  rcases h_bracket with ⟨_, _, _, _, _, _, _, _, _, _, _, _, h_proj_bracket⟩
-  have h_mu_nonneg_mass : data.massShift.mu >= 0 := by
-    simpa [h_mu_mass] using h_mu_nonneg_sft
-  have h_nozero_one_true : data.massShift.noZeroWeightInWOneBracket := by
-    simpa [h_nozero_one] using h_proj_bracket
-  have h_nozero_nested_true : data.massShift.noZeroWeightInNestedBracket := by
-    simpa [h_nozero_nested] using h_proj_sft
-  exact ⟨h_mu_nonneg_mass, h_alpha, h_nozero_one_true, h_nozero_nested_true, h_delta, h_dm2⟩
+  massShift_mu_eq : massShift.mu = sft.mu
+  sft_bracket_mu_eq : sft.mu = bracket.mu
+  sft_reduction_mu_eq : sft.mu = reduction.mu
+  sft_bracket_level_eq : sft.levelK = bracket.levelK
+  sft_reduction_level_eq : sft.levelK = reduction.levelK
+  sft_ope_level_eq : sft.levelK = ope.levelK
+  bracket_sl_ope_eq :
+    bracket.cSlMinusHalfMinusHalfMinusOne = ope.cSlMinusHalfMinusHalfMinusOne
+  bracket_su_ope_eq : bracket.cSuHalfHalfOne = ope.cSuHalfHalfOne
+  noZeroWeightInWOneBracket_eq :
+    massShift.noZeroWeightInWOneBracket = bracket.projectedZeroWeightVanishesAtFiniteK
+  noZeroWeightInNestedBracket_eq :
+    massShift.noZeroWeightInNestedBracket = sft.projectedTwoStringBracketVanishesAtFiniteK
 
 /-- Data for reconstructing mixed-flux RR-spectrum correction from the
 second-order RR-SFT compositional block plus finite-`k` WZW and OPE units. -/
@@ -858,73 +612,19 @@ structure AdS3MixedFluxRrSpectrumFromSecondOrderData where
   reduction : AdS3MixedFluxFiniteKWzwFourPointReductionData
   ope : AdS3MixedFluxWzwOpeStructureConstantData
   massShift : AdS3MixedFluxMassShiftFromFourPointData
-
-/-- Package for mixed-flux RR-spectrum correction sourced from second-order
-RR-SFT compositional data. -/
-def AdS3MixedFluxRrSpectrumFromSecondOrderPackage
-    (data : AdS3MixedFluxRrSpectrumFromSecondOrderData) : Prop :=
-  AdS3MixedFluxSftRrSecondOrderCompositionalPackage data.secondOrder ∧
-  AdS3MixedFluxFiniteKWzwFourPointReductionPackage data.reduction ∧
-  AdS3MixedFluxWzwOpeStructureConstantPackage data.ope ∧
-  data.massShift.mu = data.secondOrder.sft.mu ∧
-  data.secondOrder.sft.mu = data.reduction.mu ∧
-  data.secondOrder.sft.levelK = data.reduction.levelK ∧
-  data.secondOrder.sft.levelK = data.ope.levelK ∧
-  data.secondOrder.bracket.cSlMinusHalfMinusHalfMinusOne = data.ope.cSlMinusHalfMinusHalfMinusOne ∧
-  data.secondOrder.bracket.cSuHalfHalfOne = data.ope.cSuHalfHalfOne ∧
-  data.massShift.noZeroWeightInWOneBracket =
-    data.secondOrder.bracket.projectedZeroWeightVanishesAtFiniteK ∧
-  data.massShift.noZeroWeightInNestedBracket =
-    data.secondOrder.sft.projectedTwoStringBracketVanishesAtFiniteK ∧
-  data.massShift.alphaPrime > 0 ∧
-  data.massShift.scalingDimensionMu =
-    data.massShift.scalingDimensionZero -
-      ((data.massShift.alphaPrime * data.massShift.massSquaredShift).value / 2) ∧
-  data.massShift.massSquaredShift.value =
-    data.massShift.mu ^ (2 : Nat) * data.massShift.fourPointAmplitude / data.massShift.alphaPrime.value
-
-/-- Reconstruct mixed-flux RR-deformation four-point mass-shift data from the
-second-order RR-SFT compositional block. -/
-theorem ads3_mixed_flux_mass_shift_from_second_order_compositional
-    (data : AdS3MixedFluxRrSpectrumFromSecondOrderData)
-    (h_pkg : AdS3MixedFluxRrSpectrumFromSecondOrderPackage data) :
-    AdS3MixedFluxMassShiftFromFourPointPackage data.massShift := by
-  rcases h_pkg with
-    ⟨h_second, _, _, h_mu_mass, _, _, _, _, _, h_nozero_one, h_nozero_nested, h_alpha, h_delta, h_dm2⟩
-  have h_sft :
-      AdS3MixedFluxSftRrDeformationPackage data.secondOrder.sft :=
-    ads3_mixed_flux_sft_rr_deformation_from_second_order_compositional data.secondOrder h_second
-  rcases h_second with ⟨h_bracket, _, _, _, _, _, _, _, _⟩
-  rcases h_sft with ⟨h_mu_nonneg_sft, _, _, h_proj_sft, _, _, _, _⟩
-  rcases h_bracket with ⟨_, _, _, _, _, _, _, _, _, _, _, _, h_proj_bracket⟩
-  have h_mu_nonneg_mass : data.massShift.mu >= 0 := by
-    simpa [h_mu_mass] using h_mu_nonneg_sft
-  have h_nozero_one_true : data.massShift.noZeroWeightInWOneBracket := by
-    simpa [h_nozero_one] using h_proj_bracket
-  have h_nozero_nested_true : data.massShift.noZeroWeightInNestedBracket := by
-    simpa [h_nozero_nested] using h_proj_sft
-  exact ⟨h_mu_nonneg_mass, h_alpha, h_nozero_one_true, h_nozero_nested_true, h_delta, h_dm2⟩
-
-/-- Convert the second-order-sourced RR-spectrum package into the generic
-RR-spectrum compositional package. -/
-theorem ads3_mixed_flux_rr_spectrum_compositional_from_second_order
-    (data : AdS3MixedFluxRrSpectrumFromSecondOrderData)
-    (h_pkg : AdS3MixedFluxRrSpectrumFromSecondOrderPackage data) :
-    AdS3MixedFluxRrSpectrumCorrectionCompositionalPackage
-      { sft := data.secondOrder.sft
-        bracket := data.secondOrder.bracket
-        reduction := data.reduction
-        ope := data.ope
-        massShift := data.massShift } := by
-  rcases h_pkg with
-    ⟨h_second, h_reduction, h_ope, h_mu_mass, h_mu_reduction, h_k_reduction, h_k_ope,
-      h_c_sl, h_c_su, h_nozero_one, h_nozero_nested, h_alpha, h_delta, h_dm2⟩
-  have h_sft : AdS3MixedFluxSftRrDeformationPackage data.secondOrder.sft :=
-    ads3_mixed_flux_sft_rr_deformation_from_second_order_compositional data.secondOrder h_second
-  rcases h_second with ⟨h_bracket, h_k_bracket, h_mu_bracket, _, _, _, _, _, _⟩
-  exact ⟨h_sft, h_bracket, h_reduction, h_ope, h_mu_mass, h_mu_bracket, h_mu_reduction,
-    h_k_bracket, h_k_reduction, h_k_ope, h_c_sl, h_c_su, h_nozero_one, h_nozero_nested,
-    h_alpha, h_delta, h_dm2⟩
+  massShift_mu_eq : massShift.mu = secondOrder.sft.mu
+  sft_reduction_mu_eq : secondOrder.sft.mu = reduction.mu
+  sft_reduction_level_eq : secondOrder.sft.levelK = reduction.levelK
+  sft_ope_level_eq : secondOrder.sft.levelK = ope.levelK
+  bracket_sl_ope_eq :
+    secondOrder.bracket.cSlMinusHalfMinusHalfMinusOne = ope.cSlMinusHalfMinusHalfMinusOne
+  bracket_su_ope_eq : secondOrder.bracket.cSuHalfHalfOne = ope.cSuHalfHalfOne
+  noZeroWeightInWOneBracket_eq :
+    massShift.noZeroWeightInWOneBracket =
+      secondOrder.bracket.projectedZeroWeightVanishesAtFiniteK
+  noZeroWeightInNestedBracket_eq :
+    massShift.noZeroWeightInNestedBracket =
+      secondOrder.sft.projectedTwoStringBracketVanishesAtFiniteK
 
 /-- Data for end-to-end matching of semiclassical pulsating shifts with quantum
 RR four-point mass-shift corrections in mixed-flux AdS3. -/
@@ -932,44 +632,19 @@ structure AdS3MixedFluxSemiclassicalQuantumMatchData where
   pulsatingCompositional : AdS3MixedFluxPulsatingCompositionalData
   rrCompositional : AdS3MixedFluxRrSpectrumCorrectionCompositionalData
   consistency : AdS3MixedFluxPulsatingMassShiftConsistencyData
+  consistency_pulsating_eq :
+    consistency.pulsating = pulsatingCompositional.pulsating
+  consistency_massShift_eq : consistency.massShift = rrCompositional.massShift
 
-/-- End-to-end match package:
-semiclassical pulsating compositional data and quantum RR-spectrum
-compositional data are assembled and identified on shared `mu` and `Delta`
-observables, with NSNS baseline relation specified. -/
-def AdS3MixedFluxSemiclassicalQuantumMatchPackage
-    (data : AdS3MixedFluxSemiclassicalQuantumMatchData) : Prop :=
-  AdS3MixedFluxPulsatingCompositionalPackage data.pulsatingCompositional ∧
-  AdS3MixedFluxRrSpectrumCorrectionCompositionalPackage data.rrCompositional ∧
-  data.consistency.pulsating = data.pulsatingCompositional.pulsating ∧
-  data.consistency.massShift = data.rrCompositional.massShift ∧
-  data.consistency.pulsating.mu = data.consistency.massShift.mu ∧
-  data.consistency.pulsating.delta = data.consistency.massShift.scalingDimensionMu ∧
-  data.consistency.massShift.scalingDimensionZero =
-    -2 * data.consistency.pulsating.n +
-      2 * Real.sqrt (data.consistency.pulsating.n * data.consistency.pulsating.k)
-
-/-- Build the pulsating/mass-shift consistency package from end-to-end
-semiclassical+quantum compositional match data. -/
+/-- Derive the induced RR mass shift from end-to-end semiclassical/quantum
+compositional match data. -/
 theorem ads3_mixed_flux_semiclassical_quantum_match_consistency_from_compositional
-    (data : AdS3MixedFluxSemiclassicalQuantumMatchData)
-    (h_match : AdS3MixedFluxSemiclassicalQuantumMatchPackage data) :
-    AdS3MixedFluxPulsatingMassShiftConsistencyPackage data.consistency := by
-  rcases h_match with ⟨h_puls_comp, h_rr_comp, h_puls_eq, h_mass_eq, h_mu, h_delta, h_delta_zero⟩
-  have h_puls_base :
-      AdS3MixedFluxPulsatingPackage data.pulsatingCompositional.pulsating :=
-    ads3_mixed_flux_pulsating_package_from_compositional data.pulsatingCompositional h_puls_comp
-  have h_mass_base :
-      AdS3MixedFluxMassShiftFromFourPointPackage data.rrCompositional.massShift :=
-    ads3_mixed_flux_mass_shift_from_compositional data.rrCompositional h_rr_comp
-  have h_puls :
-      AdS3MixedFluxPulsatingPackage data.consistency.pulsating := by
-    simpa [h_puls_eq] using h_puls_base
-  have h_mass :
-      AdS3MixedFluxMassShiftFromFourPointPackage data.consistency.massShift := by
-    simpa [h_mass_eq] using h_mass_base
-  exact ads3_mixed_flux_pulsating_mass_shift_consistency_from_packages
-    data.consistency h_puls h_mass h_mu h_delta h_delta_zero
+    (data : AdS3MixedFluxSemiclassicalQuantumMatchData) :
+    data.consistency.massShift.massSquaredShift.value =
+      -(2 / data.consistency.massShift.alphaPrime.value) *
+        (data.consistency.pulsating.delta -
+          data.consistency.massShift.scalingDimensionZero) :=
+  ads3_mixed_flux_pulsating_mass_shift_formula data.consistency
 
 /-- Data for end-to-end matching of semiclassical pulsating shifts with quantum
 RR four-point mass-shift corrections, using the second-order RR-SFT-derived
@@ -978,71 +653,18 @@ structure AdS3MixedFluxSemiclassicalQuantumMatchFromSecondOrderData where
   pulsatingCompositional : AdS3MixedFluxPulsatingCompositionalData
   rrFromSecondOrder : AdS3MixedFluxRrSpectrumFromSecondOrderData
   consistency : AdS3MixedFluxPulsatingMassShiftConsistencyData
+  consistency_pulsating_eq :
+    consistency.pulsating = pulsatingCompositional.pulsating
+  consistency_massShift_eq : consistency.massShift = rrFromSecondOrder.massShift
 
-/-- End-to-end match package sourced from second-order RR-SFT data:
-semiclassical pulsating compositional data and RR-spectrum-from-second-order
-data are assembled and identified on shared `mu` and `Delta` observables, with
-NSNS baseline relation specified. -/
-def AdS3MixedFluxSemiclassicalQuantumMatchFromSecondOrderPackage
-    (data : AdS3MixedFluxSemiclassicalQuantumMatchFromSecondOrderData) : Prop :=
-  AdS3MixedFluxPulsatingCompositionalPackage data.pulsatingCompositional ∧
-  AdS3MixedFluxRrSpectrumFromSecondOrderPackage data.rrFromSecondOrder ∧
-  data.consistency.pulsating = data.pulsatingCompositional.pulsating ∧
-  data.consistency.massShift = data.rrFromSecondOrder.massShift ∧
-  data.consistency.pulsating.mu = data.consistency.massShift.mu ∧
-  data.consistency.pulsating.delta = data.consistency.massShift.scalingDimensionMu ∧
-  data.consistency.massShift.scalingDimensionZero =
-    -2 * data.consistency.pulsating.n +
-      2 * Real.sqrt (data.consistency.pulsating.n * data.consistency.pulsating.k)
-
-/-- Convert end-to-end mixed-flux semiclassical/quantum match data sourced
-from second-order RR-SFT blocks into the generic compositional match package. -/
-theorem ads3_mixed_flux_semiclassical_quantum_match_compositional_from_second_order
-    (data : AdS3MixedFluxSemiclassicalQuantumMatchFromSecondOrderData)
-    (h_match : AdS3MixedFluxSemiclassicalQuantumMatchFromSecondOrderPackage data) :
-    AdS3MixedFluxSemiclassicalQuantumMatchPackage
-      { pulsatingCompositional := data.pulsatingCompositional
-        rrCompositional :=
-          { sft := data.rrFromSecondOrder.secondOrder.sft
-            bracket := data.rrFromSecondOrder.secondOrder.bracket
-            reduction := data.rrFromSecondOrder.reduction
-            ope := data.rrFromSecondOrder.ope
-            massShift := data.rrFromSecondOrder.massShift }
-        consistency := data.consistency } := by
-  rcases h_match with
-    ⟨h_puls_comp, h_rr_second, h_puls_eq, h_mass_eq, h_mu, h_delta, h_delta_zero⟩
-  have h_rr_comp :
-      AdS3MixedFluxRrSpectrumCorrectionCompositionalPackage
-        { sft := data.rrFromSecondOrder.secondOrder.sft
-          bracket := data.rrFromSecondOrder.secondOrder.bracket
-          reduction := data.rrFromSecondOrder.reduction
-          ope := data.rrFromSecondOrder.ope
-          massShift := data.rrFromSecondOrder.massShift } :=
-    ads3_mixed_flux_rr_spectrum_compositional_from_second_order
-      data.rrFromSecondOrder h_rr_second
-  exact ⟨h_puls_comp, h_rr_comp, h_puls_eq, h_mass_eq, h_mu, h_delta, h_delta_zero⟩
-
-/-- Build the pulsating/mass-shift consistency package from end-to-end
-semiclassical+quantum match data sourced from second-order RR-SFT units. -/
+/-- Derive the induced RR mass shift from end-to-end semiclassical/quantum
+match data sourced from second-order RR-SFT units. -/
 theorem ads3_mixed_flux_semiclassical_quantum_match_consistency_from_second_order
-    (data : AdS3MixedFluxSemiclassicalQuantumMatchFromSecondOrderData)
-    (h_match : AdS3MixedFluxSemiclassicalQuantumMatchFromSecondOrderPackage data) :
-    AdS3MixedFluxPulsatingMassShiftConsistencyPackage data.consistency := by
-  rcases h_match with
-    ⟨h_puls_comp, h_rr_second, h_puls_eq, h_mass_eq, h_mu, h_delta, h_delta_zero⟩
-  have h_puls_base :
-      AdS3MixedFluxPulsatingPackage data.pulsatingCompositional.pulsating :=
-    ads3_mixed_flux_pulsating_package_from_compositional data.pulsatingCompositional h_puls_comp
-  have h_mass_base :
-      AdS3MixedFluxMassShiftFromFourPointPackage data.rrFromSecondOrder.massShift :=
-    ads3_mixed_flux_mass_shift_from_second_order_compositional data.rrFromSecondOrder h_rr_second
-  have h_puls :
-      AdS3MixedFluxPulsatingPackage data.consistency.pulsating := by
-    simpa [h_puls_eq] using h_puls_base
-  have h_mass :
-      AdS3MixedFluxMassShiftFromFourPointPackage data.consistency.massShift := by
-    simpa [h_mass_eq] using h_mass_base
-  exact ads3_mixed_flux_pulsating_mass_shift_consistency_from_packages
-    data.consistency h_puls h_mass h_mu h_delta h_delta_zero
+    (data : AdS3MixedFluxSemiclassicalQuantumMatchFromSecondOrderData) :
+    data.consistency.massShift.massSquaredShift.value =
+      -(2 / data.consistency.massShift.alphaPrime.value) *
+        (data.consistency.pulsating.delta -
+          data.consistency.massShift.scalingDimensionZero) :=
+  ads3_mixed_flux_pulsating_mass_shift_formula data.consistency
 
 end PhysicsLogic.StringTheory

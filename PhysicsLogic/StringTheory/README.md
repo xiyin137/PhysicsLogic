@@ -110,7 +110,7 @@ architectural clarity, not full mathematical rigor.
   retired; arithmetic checks are not exported as physics theorems.
 - `AdSCFT.lean`: Section-20 AdS/CFT interfaces for decoupling limits, parameter map, Coulomb branch, operator/state map, spectra, giant gravitons, and thermodynamics.
 - `MTheoryHolography.lean`: Section-21 interfaces for M2/M5 near-horizon duals, 3D `N=8` SYM/ABJM structure, and 6D `(0,2)` SCFT compactification packages.
-- `AdS3CFT2.lean`: Section-22 interfaces for D1-D5/AdS3-CFT2 moduli and decoupling, AdS3 WZW/spectral-flow spectra, and mixed `(NS,NS)`/`(R,R)` flux deformation packages including explicit `mu`/`k` definition (`mu=g_B Q5/K5`, `k=K5`), long-string threshold/discretization transition, pulsating turning-point relation (`r0` maximal, `dot r=0`, `Delta(r0)`), pulsating integral-quantization unit, compositional Bohr-Sommerfeld package, compositional reconstruction package for the small-`mu` pulsating spectrum from `mu`/`k` + Bohr-Sommerfeld units, pulsating-threshold pole relation (`n=k/4`, `Delta=k/2` in NSNS), RR-deformation SFT recursion, explicit `W^(1)⊗W^(1)` two-string-bracket structure, second-order RR-SFT compositional package tied to finite-`k` bracket vanishing, four-point mass-shift extraction, RR-spectrum-from-second-order package, pulsating/mass-shift consistency package (matching semiclassical `Delta(mu)` with RR `delta m^2` relation), finite-`k` WZW reduction constraints, finite-`k` WZW OPE-constant normalization data, compositional RR-spectrum correction package assembling SFT/bracket/reduction/OPE units into the mass-shift law, and end-to-end semiclassical/quantum match packages via both general RR-compositional and second-order-RR-SFT-derived routes.
+- `AdS3CFT2.lean`: Section-22 law structures for D1-D5/AdS3-CFT2 moduli and decoupling, AdS3 WZW/spectral-flow spectra, and mixed `(NS,NS)`/`(R,R)` flux deformation data including explicit `mu`/`k` definition (`mu=g_B Q5/K5`, `k=K5`), long-string threshold/discretization transition, pulsating turning-point relation (`r0` maximal, `dot r=0`, `Delta(r0)`), pulsating integral quantization, compositional Bohr-Sommerfeld data, small-`mu` pulsating spectrum reconstruction from `mu`/`k` + Bohr-Sommerfeld units, pulsating-threshold pole relation (`n=k/4`, `Delta=k/2` in NSNS), RR-deformation SFT recursion, explicit `W^(1)⊗W^(1)` two-string-bracket structure, second-order RR-SFT data tied to finite-`k` bracket vanishing, four-point mass-shift extraction, RR-spectrum-from-second-order data, pulsating/mass-shift consistency data, finite-`k` WZW reduction constraints, finite-`k` WZW OPE-constant normalization data, compositional RR-spectrum correction data assembling SFT/bracket/reduction/OPE units into the mass-shift law, and end-to-end semiclassical/quantum match data via both general RR-compositional and second-order-RR-SFT-derived routes. The induced RR mass-shift relation remains theorem-level Lean content.
 - `AdS3CFTBridge.lean`: retired Section-22 cross-lane wrapper layer. The module
   remains as an import boundary for the string and shared 2D-CFT Section-22
   substrates, but it no longer exports bridge structures, package propositions,
@@ -156,13 +156,13 @@ Source modules currently backing those lanes:
 - `MatrixTheory.lean`
 
 ## Conventions
-- Source-facing string packages are temporary gap boundaries only; lanes such as
-  `EffectiveString.lean`, `Conventions.lean`, and `Anomalies.lean` retire them
-  once explicit formulas and theorems exist.
-- Remaining source-facing string packages are discharged through
+- Source-facing string claim boundaries are temporary gap boundaries only; lanes
+  such as `EffectiveString.lean`, `Conventions.lean`, and `Anomalies.lean`
+  retire them once explicit formulas and theorems exist.
+- Remaining source-facing string claim boundaries are discharged through
   `StringSourceClaim` evidence with aligned support ids and statements.
-- Cross-lane bridge builders consume established package propositions directly;
-  they must not introduce raw `PhysicsAssumption` parameters.
+- Cross-lane bridge builders consume established law structures and theorems
+  directly; they must not introduce raw `PhysicsAssumption` parameters.
 - Avoid hidden assumptions and raw-string assumption labels.
 - Keep declarations composable so they can later be linked to deeper QFT/GR/CFT modules.
 - Encode worldsheet diffeomorphism/reparameterization invariance explicitly in
