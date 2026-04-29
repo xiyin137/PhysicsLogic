@@ -1,4 +1,3 @@
-import PhysicsLogic.Assumptions
 import Mathlib.Data.Complex.Basic
 
 namespace PhysicsLogic.QFT.CFT.TwoDimensional
@@ -51,15 +50,5 @@ def NsnsPictureRaisingStateOperatorPackage {H : Type*} [Zero H] [SMul ℂ H]
   NsnsPictureRaisedVertexEquation data ∧
     NsnsIntegratedVertexConversionEquation data ∧
     data.sphereCorrelator data.etaXiContribution = 0
-
-/-- Assumption-discharge definition for Section-08 NSNS picture-raising package in state/operator form. -/
-def nsns_picture_raising_state_operator_package_via_assumption
-    {H : Type*} [Zero H] [SMul ℂ H]
-    (data : NsnsPictureRaisingStateOperatorData H)
-    (h_phys : PhysicsAssumption
-      AssumptionId.stringSuperExplicitNsnsPictureRaising
-      (NsnsPictureRaisingStateOperatorPackage data)) :
-    NsnsPictureRaisingStateOperatorPackage data := by
-  exact h_phys.proof
 
 end PhysicsLogic.QFT.CFT.TwoDimensional

@@ -286,10 +286,7 @@ def tqftZ3ModularAxioms : String := "qft.tqft.z3_modular_axioms"
 def tqftSu24FusionAxioms : String := "qft.tqft.su24_fusion_axioms"
 def tqftSu24RibbonAxioms : String := "qft.tqft.su24_ribbon_axioms"
 def tqftIsingModularAxioms : String := "qft.tqft.ising_modular_axioms"
-def osReconstruction : String := "euclidean.os_reconstruction"
-def ghsInequality : String := "euclidean.ghs_inequality"
 def wilsonianIrrelevantSuppression : String := "rg.wilsonian.irrelevant_suppression"
-def qcdAsymptoticFreedom : String := "rg.gellmannlow.qcd_asymptotic_freedom"
 def lorentzBoostPreservesMetric : String := "spacetime.lorentz_boost_preserves_metric"
 def spatialRotationPreservesMetric : String := "spacetime.spatial_rotation_preserves_metric"
 def reissnerNordstromMetricWellFormed : String := "gr.reissner_nordstrom_metric_well_formed"
@@ -338,28 +335,11 @@ def cft2dZamolodchikovRecurrenceValidity : String := "qft.cft.2d.zamolodchikov_r
 def riemannSurfaceModuliPlumbingCoordinates : String := "qft.cft.riemann_surface.moduli_plumbing_coordinates"
 def cftTorusOnePointModularCovariance : String := "qft.cft.torus_one_point_modular_covariance"
 def cftHigherGenusPantsDecompositionConsistency : String := "qft.cft.higher_genus.pants_decomposition_consistency"
-def cft2dLandauGinzburgMinimalModelFlow : String :=
-  "qft.cft.2d.landau_ginzburg_minimal_model_flow"
-def cft2dN2LandauGinzburgNonRenormalization : String :=
-  "qft.cft.2d.n2_landau_ginzburg_nonrenormalization"
-def cft2dGlsmAxialAnomalyThetaShift : String :=
-  "qft.cft.2d.glsm_axial_anomaly_theta_shift"
-def cft2dGlsmTwistedSuperpotentialOneLoop : String :=
-  "qft.cft.2d.glsm_twisted_superpotential_one_loop"
-def cft2dCalabiYauLandauGinzburgPhaseFlow : String :=
-  "qft.cft.2d.calabi_yau_landau_ginzburg_phase_flow"
-def cft2dAbelianDualityTwistedSuperpotentialMatch : String :=
-  "qft.cft.2d.abelian_duality_twisted_superpotential_match"
-def cft2dCigarLiouvilleMirrorDuality : String :=
-  "qft.cft.2d.cigar_liouville_mirror_duality"
-def lszReductionFormula : String := "qft.smatrix.lsz.reduction_formula"
-def haagRuelleEqualsLsz : String := "qft.smatrix.haag_ruelle_equals_lsz"
 def wightmanPctTheorem : String := "qft.wightman.pct_theorem"
 def wightmanSpinStatistics : String := "qft.wightman.spin_statistics"
 def wightmanHaagTheorem : String := "qft.wightman.haag_theorem"
 def wightmanReehSchlieder : String := "qft.wightman.reeh_schlieder"
 def wightmanTemperedness : String := "qft.wightman.temperedness"
-def wightmanEuclideanAnalyticContinuationDomain : String := "qft.wightman.euclidean_analytic_continuation_domain"
 def cftRadialQuantizationOpeConvergence : String := "qft.cft.radial_quantization_ope_convergence"
 def aqftGnsExistence : String := "qft.aqft.gns_existence"
 def aqftReehSchlieder : String := "qft.aqft.reeh_schlieder"
@@ -545,8 +525,6 @@ def stringKlebanovStrasslerConfinement : String :=
   "string.conifold.klebanov_strassler_confinement"
 def stringSuperExplicitTreeLevelPcoAmplitude : String :=
   "string.super_explicit.tree_level_pco_amplitude"
-def stringSuperExplicitNsnsPictureRaising : String :=
-  "string.super_explicit.nsns_picture_raising"
 def stringSuperExplicitNsnsThreePointSupergravity : String :=
   "string.super_explicit.nsns_three_point_supergravity"
 def stringSuperExplicitNsnsFourPointTreeKernel : String :=
@@ -915,21 +893,11 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
         some `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge
       rationale :=
         "The passage from a nonzero regulated integer beta-independent index to a supersymmetric vacuum of the target four-dimensional theory is Witten's continuum/vacuum bridge and remains a named support obligation." }
-  else if entry.id = AssumptionId.ghsInequality then
-    { kind := AssumptionKind.importedMathematics
-      priority := ProofPriority.high
-      replacementTarget := some `PhysicsLogic.QFT.Euclidean.ghs_inequality
-      rationale :=
-        "The GHS inequality is mathematical support for ferromagnetic Euclidean theories. Its imported theorem boundary must depend on the displayed ferromagnetic structure rather than acting as an unconditional physics premise." }
-  else if entry.id = AssumptionId.lszReductionFormula ∨
-          entry.id = AssumptionId.haagRuelleEqualsLsz ∨
-          entry.id = AssumptionId.osReconstruction ∨
-          entry.id = AssumptionId.wightmanPctTheorem ∨
+  else if entry.id = AssumptionId.wightmanPctTheorem ∨
           entry.id = AssumptionId.wightmanSpinStatistics ∨
           entry.id = AssumptionId.wightmanHaagTheorem ∨
           entry.id = AssumptionId.wightmanReehSchlieder ∨
           entry.id = AssumptionId.wightmanTemperedness ∨
-          entry.id = AssumptionId.wightmanEuclideanAnalyticContinuationDomain ∨
           entry.id = AssumptionId.aqftReehSchlieder ∨
           entry.id = AssumptionId.aqftHaagTheorem ∨
           entry.id = AssumptionId.aqftBisognanoWichmann ∨
@@ -1045,14 +1013,8 @@ def assumptionRegistry : List AssumptionEntry :=
       "Braiding/twist coherence proof obligations for the explicit SU(2)_4 ribbon-category instance are assumed in this abstraction layer."⟩
   , ⟨AssumptionId.tqftIsingModularAxioms,
       "Coherence and modularity proof obligations for the explicit Ising modular-category instance are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.osReconstruction,
-      "OS axioms provide analytic continuation to Wightman data in this abstract reconstruction interface."⟩
-  , ⟨AssumptionId.ghsInequality,
-      "Ferromagnetic Euclidean theories satisfy the stated GHS-type correlation inequality."⟩
   , ⟨AssumptionId.wilsonianIrrelevantSuppression,
       "Retired support id: Wilsonian irrelevant-operator suppression is now represented by explicit PowerLawModeIntegration data and the irrelevant_suppression theorem."⟩
-  , ⟨AssumptionId.qcdAsymptoticFreedom,
-      "One-loop QCD coefficient has the asymptotic-freedom sign in the Nf < 17 regime under the chosen convention."⟩
   , ⟨AssumptionId.lorentzBoostPreservesMetric,
       "The explicit x-direction boost matrix preserves the Minkowski inner product."⟩
   , ⟨AssumptionId.spatialRotationPreservesMetric,
@@ -1135,24 +1097,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "Modular covariance of torus one-point functions under `tau -> tau+1` and `tau -> -1/tau` is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.cftHigherGenusPantsDecompositionConsistency,
       "Higher-genus CFT consistency from pair-of-pants decomposition moves (sphere crossing plus torus modular covariance generating full consistency) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dLandauGinzburgMinimalModelFlow,
-      "Flow of even polynomial 2D Landau-Ginzburg deformations to Virasoro minimal-model IR fixed points (with the stated central-charge relation) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dN2LandauGinzburgNonRenormalization,
-      "In a supersymmetric Wilsonian scheme, non-renormalization of the N=2 LG superpotential and associated minimal-model IR central-charge relation are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dGlsmAxialAnomalyThetaShift,
-      "The GLSM axial-anomaly induced theta-angle shift relation is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dGlsmTwistedSuperpotentialOneLoop,
-      "One-loop coefficient constraints for the GLSM twisted effective superpotential are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dCalabiYauLandauGinzburgPhaseFlow,
-      "The Calabi-Yau/Landau-Ginzburg phase-flow package (including FI-sign phase assignment and central-charge matching) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dAbelianDualityTwistedSuperpotentialMatch,
-      "Matching of abelian-dual twisted superpotentials up to linear/constant redefinition is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dCigarLiouvilleMirrorDuality,
-      "Mirror-duality equivalence constraints between the N=2 cigar and Liouville SCFT descriptions are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.lszReductionFormula,
-      "The LSZ reduction identity for amplitudes is assumed in the current abstraction layer."⟩
-  , ⟨AssumptionId.haagRuelleEqualsLsz,
-      "Haag-Ruelle and LSZ constructions give identical scattering amplitudes in the current abstraction layer."⟩
   , ⟨AssumptionId.wightmanPctTheorem,
       "PCT symmetry relation for Wightman functions holds in the current abstraction layer."⟩
   , ⟨AssumptionId.wightmanSpinStatistics,
@@ -1163,8 +1107,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "Reeh-Schlieder cyclicity/separating conclusion is assumed at this abstraction layer."⟩
   , ⟨AssumptionId.wightmanTemperedness,
       "Temperedness growth bound for Wightman distributions is assumed in the current abstraction layer."⟩
-  , ⟨AssumptionId.wightmanEuclideanAnalyticContinuationDomain,
-      "The forward-tube domain characterization for Lorentzian-to-Euclidean analytic continuation of Wightman data is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.cftRadialQuantizationOpeConvergence,
       "Convergence of radial-quantization-induced OPE expansions in the specified separation domain is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.aqftGnsExistence,
@@ -1377,8 +1319,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "Klebanov-Strassler confining-string tension and glueball-scale relations at the warped-conifold tip are assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringSuperExplicitTreeLevelPcoAmplitude,
       "The tree-level superstring explicit-computation package for PCO counting (`d_o = n_NS + n_R/2 - 2` by chirality) and normalization `A_0 = i^(n-3) ∫_{S_{0,n}} Ω~` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.stringSuperExplicitNsnsPictureRaising,
-      "The NSNS picture-raising package for PCO-collision limits and integrated-vertex conversion (`b_{-1}\\tilde b_{-1} V^(0,0) = (1/4) G_{-1/2}\\tilde G_{-1/2} V^m`) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringSuperExplicitNsnsThreePointSupergravity,
       "The tree-level three-point NSNS match to Einstein-Hilbert kinematics with `kappa=(pi/2) g_s` and absence of independent on-shell `R^2`/`R^3` terms is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.stringSuperExplicitNsnsFourPointTreeKernel,

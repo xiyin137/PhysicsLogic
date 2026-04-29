@@ -22,13 +22,9 @@
 - `CigarLiouvilleMirrorDuality`: mirror-equivalence interface between cigar and Liouville SCFT descriptions.
 
 ## Assumption Candidates
-- Candidate new `AssumptionId`: `cft2dLandauGinzburgMinimalModelFlow`.
-- Candidate new `AssumptionId`: `cft2dN2LandauGinzburgNonRenormalization`.
-- Candidate new `AssumptionId`: `cft2dGlsmAxialAnomalyThetaShift`.
-- Candidate new `AssumptionId`: `cft2dGlsmTwistedSuperpotentialOneLoop`.
-- Candidate new `AssumptionId`: `cft2dCalabiYauLandauGinzburgPhaseFlow`.
-- Candidate new `AssumptionId`: `cft2dAbelianDualityTwistedSuperpotentialMatch`.
-- Candidate new `AssumptionId`: `cft2dCigarLiouvilleMirrorDuality`.
+- Appendix-K QFT-lane assumption candidates are retired. The Lean target keeps
+  the LG, GLSM, duality, phase-flow, and mirror-map interfaces as typed
+  predicates rather than registry-backed discharge exports.
 
 ## Current Formalization Mapping
 - Implemented in `PhysicsLogic/QFT/RG/TwoDimensionalFlows.lean`:
@@ -60,4 +56,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Assumption candidates triaged; typed RG-flow interfaces retained.

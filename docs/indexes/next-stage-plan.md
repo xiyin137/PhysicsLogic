@@ -156,9 +156,10 @@ Deliverables:
   - QFT framework UV status distinctions;
   - AQFT Mathlib multiplication usage;
   - Standard Model composite UV-status separation.
-- Keep the repaired GHS assumption boundary in
-  `PhysicsLogic/QFT/Euclidean/Lattice.lean`: the imported theorem uses
-  `MathSupportAssumption` and consumes the displayed ferromagnetic hypothesis.
+- Keep the repaired GHS interface in
+  `PhysicsLogic/QFT/Euclidean/Lattice.lean`: the typed statement consumes the
+  displayed ferromagnetic hypothesis and no longer routes through an assumption
+  discharge.
 - Use the reusable `CanonicalInstanceAudit` record for partial and canonical
   examples.  It is already applied to the integrated one-mode Wightman example
   beyond SUSY-QM; each Stage 2-4 example should add a similar audit entry.
@@ -186,7 +187,7 @@ Acceptance:
 - Every partial example has typed scope/audit data, not only prose.
 - Active benchmark dependencies have a definition-accuracy row or an explicit
   follow-up in `mission-readiness-audit.md`.
-- The GHS theorem boundary continues to use its ferromagnetic hypothesis.
+- The GHS typed statement continues to expose its ferromagnetic hypothesis.
 - Downstream fermionic or mixed path-integral consumers can demand
   `FermionicActionBoundaryAudit` when a complex action is projected from a
   Grassmann-even action.

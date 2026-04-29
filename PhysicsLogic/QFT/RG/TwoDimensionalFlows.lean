@@ -1,4 +1,4 @@
-import PhysicsLogic.Assumptions
+import PhysicsLogic.Units
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Int.Basic
 import Mathlib.Data.List.Basic
@@ -34,15 +34,6 @@ def LandauGinzburgMinimalModelFlow
   Z2EvenPotential V ∧
   cIR = 1 - 6 / (m * (m + 1 : ℝ))
 
-/-- Assumption-discharge definition for LG-to-minimal-model IR flow relation from Appendix K. -/
-def landau_ginzburg_minimal_model_flow_via_assumption
-    (V : PolynomialPotentialData) (m : ℕ) (cIR : CentralCharge)
-    (h_phys : PhysicsAssumption
-      AssumptionId.cft2dLandauGinzburgMinimalModelFlow
-      (LandauGinzburgMinimalModelFlow V m cIR)) :
-    LandauGinzburgMinimalModelFlow V m cIR := by
-  exact h_phys.proof
-
 /-- Basic `${\cal N}=2` LG superpotential package `W(X)=g X^k`. -/
 structure N2LandauGinzburgData where
   k : ℕ
@@ -69,15 +60,6 @@ def N2LandauGinzburgIRPackage
   N2SuperpotentialNonRenormalized data W_eff ∧
     N2MinimalModelCentralCharge data c
 
-/-- Assumption-discharge definition for `${\cal N}=2` LG non-renormalization and minimal-model IR package. -/
-def n2_landau_ginzburg_ir_package_via_assumption
-    (data : N2LandauGinzburgData) (W_eff : ℂ → ℂ) (c : CentralCharge)
-    (h_phys : PhysicsAssumption
-      AssumptionId.cft2dN2LandauGinzburgNonRenormalization
-      (N2LandauGinzburgIRPackage data W_eff c)) :
-    N2LandauGinzburgIRPackage data W_eff c := by
-  exact h_phys.proof
-
 /-- Charge/FI-theta data for abelian `(2,2)` GLSM analyses. -/
 structure GlsmChargeData where
   charges : List ℤ
@@ -92,29 +74,11 @@ def AxialAnomalyThetaShift
     (data : GlsmChargeData) (theta theta' varphi : ThetaAngle) : Prop :=
   theta' = theta + (2 : ℝ) * (totalCharge data : ℝ) * varphi
 
-/-- Assumption-discharge definition for axial-anomaly theta-angle shift in the Appendix-K GLSM setting. -/
-def axial_anomaly_theta_shift_via_assumption
-    (data : GlsmChargeData) (theta theta' varphi : ThetaAngle)
-    (h_phys : PhysicsAssumption
-      AssumptionId.cft2dGlsmAxialAnomalyThetaShift
-      (AxialAnomalyThetaShift data theta theta' varphi)) :
-    AxialAnomalyThetaShift data theta theta' varphi := by
-  exact h_phys.proof
-
 /-- One-loop twisted-superpotential coefficient constraints for abelian GLSM. -/
 def GlsmTwistedSuperpotentialOneLoop
     (data : GlsmChargeData) (linearCoeff logCoeff : ℂ) : Prop :=
   linearCoeff = Complex.I * data.t / 2 ∧
     logCoeff = -((totalCharge data : ℂ) / (4 * Real.pi))
-
-/-- Assumption-discharge definition for one-loop GLSM twisted-superpotential coefficient constraints. -/
-def glsm_twisted_superpotential_one_loop_via_assumption
-    (data : GlsmChargeData) (linearCoeff logCoeff : ℂ)
-    (h_phys : PhysicsAssumption
-      AssumptionId.cft2dGlsmTwistedSuperpotentialOneLoop
-      (GlsmTwistedSuperpotentialOneLoop data linearCoeff logCoeff)) :
-    GlsmTwistedSuperpotentialOneLoop data linearCoeff logCoeff := by
-  exact h_phys.proof
 
 /-- IR phase labels for the GLSM FI-parameter regimes. -/
 inductive GlsmIRPhase where
@@ -156,28 +120,10 @@ def CalabiYauLandauGinzburgPhasePackage
   CalabiYauLandauGinzburgPhaseFlow data ∧
     CalabiYauLandauGinzburgCentralCharge data cTotal
 
-/-- Assumption-discharge definition for Appendix-K CY/LG phase-flow package in abelian GLSM. -/
-def calabi_yau_landau_ginzburg_phase_package_via_assumption
-    (data : CalabiYauLgPhaseData) (cTotal : CentralCharge)
-    (h_phys : PhysicsAssumption
-      AssumptionId.cft2dCalabiYauLandauGinzburgPhaseFlow
-      (CalabiYauLandauGinzburgPhasePackage data cTotal)) :
-    CalabiYauLandauGinzburgPhasePackage data cTotal := by
-  exact h_phys.proof
-
 /-- Abelian-duality constraint: twisted superpotentials match up to linear/constant redefinition. -/
 def AbelianDualityTwistedSuperpotentialMatch
     (W_dual W_vector : ℂ → ℂ) (a b : ℂ) : Prop :=
   ∀ sigma : ℂ, W_vector sigma = W_dual sigma + a * sigma + b
-
-/-- Assumption-discharge definition for Appendix-K abelian-duality twisted-superpotential matching relation. -/
-def abelian_duality_twisted_superpotential_match_via_assumption
-    (W_dual W_vector : ℂ → ℂ) (a b : ℂ)
-    (h_phys : PhysicsAssumption
-      AssumptionId.cft2dAbelianDualityTwistedSuperpotentialMatch
-      (AbelianDualityTwistedSuperpotentialMatch W_dual W_vector a b)) :
-    AbelianDualityTwistedSuperpotentialMatch W_dual W_vector a b := by
-  exact h_phys.proof
 
 /-- Minimal data for the `${\cal N}=2` cigar/Liouville mirror pair. -/
 structure CigarLiouvilleMirrorData where
@@ -191,15 +137,6 @@ def CigarLiouvilleMirrorDuality (data : CigarLiouvilleMirrorData) : Prop :=
   data.k > 0 ∧
   data.asymptoticKahlerCoeff = 1 / (8 * Real.pi * data.k) ∧
   data.cigarCentralCharge = data.liouvilleCentralCharge
-
-/-- Assumption-discharge definition for Appendix-K mirror-duality relation between cigar and Liouville SCFT descriptions. -/
-def cigar_liouville_mirror_duality_via_assumption
-    (data : CigarLiouvilleMirrorData)
-    (h_phys : PhysicsAssumption
-      AssumptionId.cft2dCigarLiouvilleMirrorDuality
-      (CigarLiouvilleMirrorDuality data)) :
-    CigarLiouvilleMirrorDuality data := by
-  exact h_phys.proof
 
 /-- Label for a unitary Virasoro minimal model `M(m,m+1)`.
 

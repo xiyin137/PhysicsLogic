@@ -1,6 +1,5 @@
 import PhysicsLogic.QFT.Euclidean.SchwingerFunctions
 import PhysicsLogic.QFT.PathIntegral.ActionAndMeasure
-import PhysicsLogic.Assumptions
 import Mathlib.Analysis.SpecialFunctions.Exp
 
 namespace PhysicsLogic.QFT.Euclidean
@@ -153,23 +152,13 @@ structure IsFerromagnetic {d : ℕ} (theory : QFT d) where
     This is NOT a general property — it requires ferromagnetic structure.
     Examples: φ⁴ with positive coupling in certain regimes, Ising model.
 
-    This is a THEOREM (provable under ferromagnetic conditions), not an axiom. -/
-def ghs_inequality_via_assumption {d : ℕ} (theory : QFT d)
-  (h_ferromagnetic : IsFerromagnetic theory)
-  (h_phys :
-    PhysicsLogic.MathSupportAssumption
-      PhysicsLogic.AssumptionId.ghsInequality
-      (IsFerromagnetic theory →
-        ∀ (x y z w : EuclideanPoint d),
-          theory.schwinger 2 (fun i => if i = 0 then x else y) *
-          theory.schwinger 2 (fun i => if i = 0 then z else w) ≤
-          theory.schwinger 2 (fun i => if i = 0 then x else w) *
-          theory.schwinger 2 (fun i => if i = 0 then y else z))) :
+    This is a mathematical support boundary, not a physics axiom. -/
+def GHSInequality {d : ℕ} (theory : QFT d) : Prop :=
+  IsFerromagnetic theory →
   ∀ (x y z w : EuclideanPoint d),
     theory.schwinger 2 (fun i => if i = 0 then x else y) *
     theory.schwinger 2 (fun i => if i = 0 then z else w) ≤
     theory.schwinger 2 (fun i => if i = 0 then x else w) *
-    theory.schwinger 2 (fun i => if i = 0 then y else z) := by
-  exact h_phys.proof h_ferromagnetic
+    theory.schwinger 2 (fun i => if i = 0 then y else z)
 
 end PhysicsLogic.QFT.Euclidean

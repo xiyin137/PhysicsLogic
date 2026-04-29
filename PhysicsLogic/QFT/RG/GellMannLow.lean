@@ -1,5 +1,6 @@
 import PhysicsLogic.QFT.RG.Basic
-import PhysicsLogic.Assumptions
+import PhysicsLogic.PaperLogic.Support
+import Mathlib.Tactic
 
 namespace PhysicsLogic.QFT.RG.GellMannLow
 
@@ -400,15 +401,24 @@ noncomputable def qcdBeta0 (N_f : ℕ) : BetaFunctionValue :=
 noncomputable def qcdBeta1 (N_f : ℕ) : BetaFunctionValue :=
   qcdTwoLoopFormula.evaluateTwoLoop su3FundamentalCasimirs N_f
 
-/-- QCD one-loop coefficient is negative for `N_f < 33/2`
+/-- QCD one-loop coefficient is negative for `N_f < 17`
     in the `β(g) = β₀ g³ + O(g⁵)` convention. -/
-def qcd_asymptotic_freedom_via_assumption (N_f : ℕ) (_h_nf : N_f < 17)
-    (h_phys :
-      PhysicsLogic.PhysicsAssumption
-        PhysicsLogic.AssumptionId.qcdAsymptoticFreedom
-        (qcdBeta0 N_f < 0)) :
+theorem qcdBeta0_negative_of_lt_17 (N_f : ℕ) (h_nf : N_f < 17) :
     qcdBeta0 N_f < 0 := by
-  exact h_phys.proof
+  have hnf_le : (N_f : ℝ) ≤ 16 := by
+    exact_mod_cast Nat.le_of_lt_succ h_nf
+  have hnum : 0 < 33 - 2 * (N_f : ℝ) := by
+    nlinarith
+  have hden : 0 < 16 * Real.pi ^ 2 := by
+    positivity
+  have hnum' : 0 < 11 * 3 - 4 * (1 / 2 : ℝ) * (N_f : ℝ) := by
+    norm_num
+    exact hnum
+  have hfrac' : 0 < (11 * 3 - 4 * (1 / 2 : ℝ) * (N_f : ℝ)) /
+      (16 * Real.pi ^ 2) := by
+    exact div_pos hnum' hden
+  simpa [qcdBeta0, qcdOneLoopFormula, GaugeLoopCasimirFormula.evaluateOneLoop,
+    su3FundamentalCasimirs] using hfrac'
 
 /-- Running strong coupling α_s(μ) = g²/(4π)
 

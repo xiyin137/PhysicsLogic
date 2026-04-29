@@ -1,6 +1,5 @@
 import PhysicsLogic.QFT.Euclidean.OsterwalderSchrader
 import PhysicsLogic.QFT.Wightman.WightmanFunctions
-import PhysicsLogic.Assumptions
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Data.Complex.Basic
 
@@ -31,17 +30,6 @@ def WightmanEuclideanAnalyticContinuationDomain {d : ℕ} [NeZero d]
     (n : ℕ)
     (domain : (Fin n → (Fin d → ℂ)) → Prop) : Prop :=
   domain = inForwardTube n
-
-/-- Assumption-discharge definition for Appendix-D forward-tube domain identification for Wightman-to-Euclidean
-analytic continuation. -/
-def wightman_euclidean_analytic_continuation_domain_via_assumption {d : ℕ} [NeZero d]
-    (n : ℕ)
-    (domain : (Fin n → (Fin d → ℂ)) → Prop)
-    (h_phys : PhysicsLogic.MathSupportAssumption
-      PhysicsLogic.AssumptionId.wightmanEuclideanAnalyticContinuationDomain
-      (WightmanEuclideanAnalyticContinuationDomain n domain)) :
-    WightmanEuclideanAnalyticContinuationDomain n domain := by
-  exact h_phys.proof
 
 /-- A Wightman function with analytic continuation to the forward tube.
 
@@ -90,7 +78,7 @@ def WightmanToEuclideanContinuation {d : ℕ} [NeZero d]
     EuclideanTimeOrdered n points →
     euclideanCorrelator points = wick.wickRotation n W points
 
-/-- Osterwalder-Schrader reconstruction theorem (corrected version):
+/-- Osterwalder-Schrader reconstruction conclusion (corrected version):
     A Euclidean QFT with E1 covariance (already in `QFT`) and OS axioms E2-E5
     can be analytically continued to a relativistic Wightman QFT.
 
@@ -98,22 +86,14 @@ def WightmanToEuclideanContinuation {d : ℕ} [NeZero d]
     the original 1973 paper and added in the 1975 follow-up. Without E5, the
     reconstruction fails due to non-convergence of the GNS construction.
 
-    The theorem guarantees existence of analytic Wightman functions that,
+    The reconstruction guarantees existence of analytic Wightman functions that,
     when Wick rotated, reproduce the Schwinger functions. -/
-def os_reconstruction_theorem_via_assumption {d : ℕ} [NeZero d]
-  (theory : QFT d)
-  (_os : OSAxioms theory)
-  (wick : WickRotationData d)
-  (h_phys :
-    PhysicsLogic.MathSupportAssumption
-      PhysicsLogic.AssumptionId.osReconstruction
-      (∀ (n : ℕ), ∃ (W : AnalyticWightmanFunction d n),
-        ∀ euclidean_points : Fin n → EuclideanPoint d,
-          (theory.schwinger n euclidean_points : ℂ) = wick.wickRotation n W euclidean_points)) :
-  -- Conclusion: All n-point Schwinger functions are analytic continuations
+def OSReconstructionConclusion {d : ℕ} [NeZero d]
+    (theory : QFT d)
+    (_os : OSAxioms theory)
+    (wick : WickRotationData d) : Prop :=
   ∀ (n : ℕ), ∃ (W : AnalyticWightmanFunction d n),
     ∀ euclidean_points : Fin n → EuclideanPoint d,
-      (theory.schwinger n euclidean_points : ℂ) = wick.wickRotation n W euclidean_points := by
-  exact h_phys.proof
+      (theory.schwinger n euclidean_points : ℂ) = wick.wickRotation n W euclidean_points
 
 end PhysicsLogic.QFT.Euclidean

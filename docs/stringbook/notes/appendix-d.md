@@ -43,7 +43,8 @@
 ## Assumption Candidates
 - Reuse existing: `wightmanTemperedness`, `wightmanSpinStatistics`, `wightmanPctTheorem`.
 - Reuse existing: `aqftGnsExistence`, `aqftReehSchlieder`.
-- Candidate new `AssumptionId`: `wightmanEuclideanAnalyticContinuationDomain`.
+- The Wightman/Euclidean analytic-continuation domain is retained as a typed
+  predicate in `WickRotation.lean`, not as a registry-backed discharge.
 - Candidate new `AssumptionId`: `cftRadialQuantizationOpeConvergence`.
 
 ## Subsections
@@ -60,4 +61,5 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Assumption candidates triaged; analytic-continuation interfaces retained
+  as typed predicates.

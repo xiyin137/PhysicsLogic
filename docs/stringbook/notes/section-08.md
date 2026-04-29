@@ -52,7 +52,8 @@
 
 ## Assumption Candidates
 - Candidate new `AssumptionId`: `stringSuperExplicitTreeLevelPcoAmplitude`.
-- Candidate new `AssumptionId`: `stringSuperExplicitNsnsPictureRaising`.
+- The NSNS picture-raising candidate is retired from the assumption registry;
+  the QFT lane keeps the state/operator package as typed CFT data.
 - Candidate new `AssumptionId`: `stringSuperExplicitNsnsThreePointSupergravity`.
 - Candidate new `AssumptionId`: `stringSuperExplicitNsnsFourPointTreeKernel`.
 - Candidate new `AssumptionId`: `stringSuperExplicitFourPointLowEnergyExpansion`.
@@ -95,4 +96,5 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Assumption candidates triaged; typed package interfaces retained where
+  they parse the source equations.

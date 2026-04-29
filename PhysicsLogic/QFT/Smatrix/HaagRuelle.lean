@@ -2,7 +2,6 @@
 -- Haag-Ruelle Scattering Theory: Rigorous Construction of Asymptotic States
 import PhysicsLogic.QFT.Smatrix.AsymptoticStates
 import PhysicsLogic.QFT.Wightman
-import PhysicsLogic.Assumptions
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Complex.Basic
 
@@ -244,19 +243,15 @@ structure HaagRuelleData (H : Type*) [NormedAddCommGroup H] [Module ℂ H] where
 
     This is the consistency check: both methods give the same S-matrix,
     but Haag-Ruelle is more rigorous (no perturbation theory assumptions). -/
-def haag_ruelle_equals_lsz_via_assumption {H : Type*} [NormedAddCommGroup H] [Module ℂ H]
+def HaagRuelleEqualsLSZAtExternalMomenta
+    {H : Type*} [NormedAddCommGroup H] [Module ℂ H]
     (hr : HaagRuelleData H)
     (n k : ℕ)
     (p_in : Fin n → OnShellMomentum hr.mass)
     (p_out : Fin k → OnShellMomentum hr.mass)
     (haagRuelleAmplitude lszAmplitude :
       (Fin n → OnShellMomentum hr.mass) →
-        (Fin k → OnShellMomentum hr.mass) → ℂ)
-    (h_phys :
-      PhysicsLogic.MathSupportAssumption
-        PhysicsLogic.AssumptionId.haagRuelleEqualsLsz
-        (haagRuelleAmplitude p_in p_out = lszAmplitude p_in p_out)) :
-  haagRuelleAmplitude p_in p_out = lszAmplitude p_in p_out := by
-  exact h_phys.proof
+        (Fin k → OnShellMomentum hr.mass) → ℂ) : Prop :=
+  haagRuelleAmplitude p_in p_out = lszAmplitude p_in p_out
 
 end PhysicsLogic.QFT.Smatrix

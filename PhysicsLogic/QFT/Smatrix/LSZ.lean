@@ -3,7 +3,6 @@
 import PhysicsLogic.QFT.Smatrix.AsymptoticStates
 import PhysicsLogic.QFT.Wightman
 import PhysicsLogic.QFT.Euclidean
-import PhysicsLogic.Assumptions
 import PhysicsLogic.PaperLogic.Support
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Complex.Basic
@@ -277,7 +276,7 @@ structure LSZData (d : ℕ) [NeZero d] where
   smatrixElement : (n m : ℕ) → (mass : InvariantMass) →
     (Fin n → OnShellMomentum mass) → (Fin m → OnShellMomentum mass) → ℂ
 
-/- ============= LSZ REDUCTION THEOREM ============= -/
+/- ============= LSZ REDUCTION FORMULA ============= -/
 
 /-- LSZ Reduction Theorem (Lehmann-Symanzik-Zimmermann 1955)
 
@@ -289,22 +288,15 @@ structure LSZData (d : ℕ) [NeZero d] where
     2. Relates physical S-matrix to time-ordered Green's functions
     3. Each external leg contributes √Z, Klein-Gordon operator, Fourier phase
     4. Valid for theories with mass gap, asymptotic completeness, cluster decomposition -/
-def lsz_reduction_via_assumption {d : ℕ} [NeZero d]
+def LSZReductionFormula {d : ℕ} [NeZero d]
     (lsz : LSZData d)
     (n m : ℕ)
     (mass : InvariantMass)
     (p_in : Fin n → OnShellMomentum mass)
-    (p_out : Fin m → OnShellMomentum mass)
-    (h_phys :
-      PhysicsLogic.MathSupportAssumption
-        PhysicsLogic.AssumptionId.lszReductionFormula
-        (lsz.smatrixElement n m mass p_in p_out =
-          (lsz.field_strength_Z ^ ((n + m) / 2 : ℕ)) *
-          (lsz.integral_of_green_function n m mass p_in p_out))) :
+    (p_out : Fin m → OnShellMomentum mass) : Prop :=
   lsz.smatrixElement n m mass p_in p_out =
       (lsz.field_strength_Z ^ ((n + m) / 2 : ℕ)) *
-      (lsz.integral_of_green_function n m mass p_in p_out) := by
-  exact h_phys.proof
+      (lsz.integral_of_green_function n m mass p_in p_out)
 
 /- ============= VALIDITY CONDITIONS ============= -/
 
@@ -334,5 +326,11 @@ structure LSZValidityData {d : ℕ} [NeZero d] (lsz : LSZData d) (st : Scatterin
     ∀ (ψ : st.H) (ε : ℝ), ε > 0 →
       ∃ (φ_in : st.InH),
         st.stateDistance ψ (st.moller_in φ_in) < ε
+  /-- The actual LSZ reduction identity for the selected scattering data. -/
+  reduction_formula :
+    ∀ (n m : ℕ) (mass : InvariantMass)
+      (p_in : Fin n → OnShellMomentum mass)
+      (p_out : Fin m → OnShellMomentum mass),
+      LSZReductionFormula lsz n m mass p_in p_out
 
 end PhysicsLogic.QFT.Smatrix
