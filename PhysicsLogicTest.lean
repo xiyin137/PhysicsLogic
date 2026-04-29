@@ -1862,14 +1862,8 @@ example (m A B ω t : ℝ) (hm : m ≠ 0) :
 
 example {F Mode : Type*} {S : ActionFunctional F}
     (data : GoldstoneModeConclusion F Mode S) :
-    data.importedConclusion.statement =
-      (∃ mode : Mode, data.generatedByBrokenCurrent mode ∧ data.energyGap mode = 0) :=
-  data.importedConclusion_statement
-
-example {F Mode : Type*} {S : ActionFunctional F}
-    (data : GoldstoneModeConclusion F Mode S) :
     ∃ mode : Mode, data.generatedByBrokenCurrent mode ∧ data.energyGap mode = 0 :=
-  goldstone_mode_conclusion data
+  data.gapless_mode_exists
 
 example (r : LengthScale) (hr : 0 ≤ r.value) :
     spatialRadius (schwarzschildAxisPoint r) = r :=
