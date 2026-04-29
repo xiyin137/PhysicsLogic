@@ -28,6 +28,8 @@
   `CylinderCasimirShift`,
   `WeylAnomalyFunctional`,
   `VirasoroBlockRecurrence`.
+- Weyl-anomaly and Virasoro-block recurrence laws live directly on those
+  structures rather than in detached package predicates.
 - Added assumption IDs and registry wiring:
   `cft2dStressTensorOPEDefinesVirasoro`,
   `cft2dWeylAnomalyPolyakovFunctional`,

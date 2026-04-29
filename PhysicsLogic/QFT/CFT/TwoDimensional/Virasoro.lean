@@ -120,18 +120,6 @@ structure WeylAnomalyFunctional where
     partitionFunctionRatio selectedConfiguration =
       Complex.exp (-(anomalyActionFunctional.eval selectedConfiguration))
 
-/-- Propositional package form of the Weyl-anomaly data equations. -/
-def WeylAnomalyFunctionalPackage (data : WeylAnomalyFunctional) : Prop :=
-  data.traceStressTensor data.selectedConfiguration =
-    -(data.centralCharge / 12) * data.scalarCurvature data.selectedConfiguration ∧
-  data.anomalyActionFunctional.eval data.selectedConfiguration =
-    (-(data.centralCharge / (24 * Real.pi)) *
-      (data.kineticDensity data.selectedConfiguration +
-        data.weylField data.selectedConfiguration *
-          data.scalarCurvature data.selectedConfiguration) : ℂ) ∧
-  data.partitionFunctionRatio data.selectedConfiguration =
-    Complex.exp (-(data.anomalyActionFunctional.eval data.selectedConfiguration))
-
 /-- Truncated Zamolodchikov-style recurrence interface for Virasoro blocks:
 global block plus residue contributions from shifted internal channels. -/
 structure VirasoroBlockRecurrence where
@@ -145,14 +133,6 @@ structure VirasoroBlockRecurrence where
       ∑ r : Fin recurrenceCutoff, ∑ s : Fin recurrenceCutoff,
         recurrenceCoefficient (r.1 + 2) (s.1 + 1) *
           shiftedBlock (r.1 + 2) (s.1 + 1) z
-
-/-- Propositional package form of the truncated Virasoro-block recurrence. -/
-def VirasoroBlockRecurrencePackage (data : VirasoroBlockRecurrence) : Prop :=
-  ∀ z : ℂ,
-    data.block z = data.globalLimitBlock z +
-      ∑ r : Fin data.recurrenceCutoff, ∑ s : Fin data.recurrenceCutoff,
-        data.recurrenceCoefficient (r.1 + 2) (s.1 + 1) *
-          data.shiftedBlock (r.1 + 2) (s.1 + 1) z
 
 /-- Crossing/associativity interface for sphere four-point conformal-block
 decompositions (equality of distinct OPE-channel reconstructions). -/
