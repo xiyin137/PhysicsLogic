@@ -1,4 +1,3 @@
-import PhysicsLogic.Assumptions
 import PhysicsLogic.QFT.PathIntegral.ActionAndMeasure
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
@@ -21,15 +20,6 @@ structure TwoDAxialAnomalyData where
 def TwoDAxialCurrentAnomaly (data : TwoDAxialAnomalyData) : Prop :=
   data.axialCurrentDivergence = (1 / (2 * Real.pi)) * data.fieldStrengthDual
 
-/-- Assumption-discharge definition for 2D axial-current anomaly relation from Appendix O. -/
-def two_d_axial_current_anomaly_via_assumption
-    (data : TwoDAxialAnomalyData)
-    (h_phys : PhysicsAssumption
-      AssumptionId.qftAnomalyAxial2dCurrentDivergence
-      (TwoDAxialCurrentAnomaly data)) :
-    TwoDAxialCurrentAnomaly data := by
-  exact h_phys.proof
-
 /-- 4D axial-anomaly data for a massless Dirac fermion in a background Abelian field. -/
 structure FourDAxialAnomalyData where
   axialCurrentDivergence : DensityScale
@@ -39,15 +29,6 @@ structure FourDAxialAnomalyData where
 def FourDAxialCurrentAnomaly (data : FourDAxialAnomalyData) : Prop :=
   data.axialCurrentDivergence =
     (1 / (16 * Real.pi ^ (2 : ℕ))) * data.pontryaginDensity
-
-/-- Assumption-discharge definition for 4D axial-current anomaly relation from Appendix O. -/
-def four_d_axial_current_anomaly_via_assumption
-    (data : FourDAxialAnomalyData)
-    (h_phys : PhysicsAssumption
-      AssumptionId.qftAnomalyAxial4dCurrentDivergence
-      (FourDAxialCurrentAnomaly data)) :
-    FourDAxialCurrentAnomaly data := by
-  exact h_phys.proof
 
 /-- 4D `U(1)` chiral-gauge anomaly data (`δ_ζ Γ` against `ζ F∧F`). -/
 structure U1ChiralGaugeAnomalyData where
@@ -63,15 +44,6 @@ def U1ChiralGaugeVariationAnomaly (data : U1ChiralGaugeAnomalyData) : Prop :=
     -((1 / (96 * Real.pi ^ (2 : ℕ))) *
       data.integratedZetaFF.eval data.sourceConfiguration)
 
-/-- Assumption-discharge definition for 4D chiral `U(1)` gauge-anomaly variation relation from Appendix O. -/
-def u1_chiral_gauge_variation_anomaly_via_assumption
-    (data : U1ChiralGaugeAnomalyData)
-    (h_phys : PhysicsAssumption
-      AssumptionId.qftAnomalyGaugeU1ChiralVariation
-      (U1ChiralGaugeVariationAnomaly data)) :
-    U1ChiralGaugeVariationAnomaly data := by
-  exact h_phys.proof
-
 /-- Multi-`U(1)` chiral-fermion charge data and cubic-anomaly coefficients. -/
 structure MultiU1ChargeData (nFermions nU1 : ℕ) where
   charges : Fin nFermions → Fin nU1 → ScalingDimension
@@ -84,16 +56,6 @@ def MultiU1CubicAnomalyCoefficients {nFermions nU1 : ℕ}
   ∀ a b c : Fin nU1,
     data.dCoeff a b c =
       ∑ j : Fin nFermions, data.charges j a * data.charges j b * data.charges j c
-
-/-- Assumption-discharge definition for multi-`U(1)` cubic-anomaly coefficient relation from Appendix O. -/
-def multi_u1_cubic_anomaly_coefficients_via_assumption
-    {nFermions nU1 : ℕ}
-    (data : MultiU1ChargeData nFermions nU1)
-    (h_phys : PhysicsAssumption
-      AssumptionId.qftAnomalyGaugeU1CubicCoefficient
-      (MultiU1CubicAnomalyCoefficients data)) :
-    MultiU1CubicAnomalyCoefficients data := by
-  exact h_phys.proof
 
 /-- Local-functional ambiguity data for multi-`U(1)` gauge-anomaly coefficients.
 The local functional is part of a chosen bare/effective presentation; it is not
@@ -113,16 +75,6 @@ def MultiU1LocalFunctionalShift {nU1 : ℕ}
       data.baseDCoeff a b c +
         (1 / 2 : ℝ) * (data.hCoeff a b c + data.hCoeff a c b))
 
-/-- Assumption-discharge definition for multi-`U(1)` local-functional shift relation from Appendix O. -/
-def multi_u1_local_functional_shift_via_assumption
-    {nU1 : ℕ}
-    (data : MultiU1LocalFunctionalShiftData nU1)
-    (h_phys : PhysicsAssumption
-      AssumptionId.qftAnomalyGaugeU1CountertermShift
-      (MultiU1LocalFunctionalShift data)) :
-    MultiU1LocalFunctionalShift data := by
-  exact h_phys.proof
-
 /-- General gauge-anomaly descent data in even spacetime dimension `d`. -/
 structure GaugeDescentData where
   d : ℕ
@@ -141,15 +93,6 @@ def GaugeDescentRelations (data : GaugeDescentData) : Prop :=
   data.dId = data.deltaIdPlus1 ∧
   data.dIdPlus1 = data.idPlus2
 
-/-- Assumption-discharge definition for gauge-anomaly descent relations from Appendix O. -/
-def gauge_descent_relations_via_assumption
-    (data : GaugeDescentData)
-    (h_phys : PhysicsAssumption
-      AssumptionId.qftAnomalyGaugeDescentRelations
-      (GaugeDescentRelations data)) :
-    GaugeDescentRelations data := by
-  exact h_phys.proof
-
 /-- Chiral-fermion gauge-anomaly-polynomial data in even spacetime dimension `d`. -/
 structure ChiralFermionGaugeAnomalyPolynomialData where
   d : ℕ
@@ -167,15 +110,6 @@ def ChiralFermionGaugeAnomalyPolynomial
         ((2 * Real.pi : ℂ) ^ (data.d / 2)))) *
       data.tracePower
 
-/-- Assumption-discharge definition for chiral-fermion gauge-anomaly-polynomial relation from Appendix O. -/
-def chiral_fermion_gauge_anomaly_polynomial_via_assumption
-    (data : ChiralFermionGaugeAnomalyPolynomialData)
-    (h_phys : PhysicsAssumption
-      AssumptionId.qftAnomalyGaugeChiralFermionPolynomial
-      (ChiralFermionGaugeAnomalyPolynomial data)) :
-    ChiralFermionGaugeAnomalyPolynomial data := by
-  exact h_phys.proof
-
 /-- Gravitational-anomaly descent data in `d = 4k+2` dimensions. -/
 structure GravitationalDescentData where
   k : ℕ
@@ -191,15 +125,6 @@ def GravitationalDescentRelations (data : GravitationalDescentData) : Prop :=
   data.dI4k2 = data.deltaI4k3 ∧
   data.dI4k3 = data.i4k4
 
-/-- Assumption-discharge definition for gravitational-anomaly descent relations from Appendix O. -/
-def gravitational_descent_relations_via_assumption
-    (data : GravitationalDescentData)
-    (h_phys : PhysicsAssumption
-      AssumptionId.qftAnomalyGravitationalDescent4kPlus2
-      (GravitationalDescentRelations data)) :
-    GravitationalDescentRelations data := by
-  exact h_phys.proof
-
 /-- Gravitational-anomaly-polynomial data for a complex Weyl fermion in `d = 4k+2`. -/
 structure GravitationalAnomalyPolynomialData where
   k : ℕ
@@ -212,15 +137,6 @@ def GravitationalAnomalyPolynomial
     (data : GravitationalAnomalyPolynomialData) : Prop :=
   data.anomalyPolynomial =
     -((1 / ((2 * Real.pi : ℂ) ^ (2 * data.k + 1))) * data.ahatTopFormComponent)
-
-/-- Assumption-discharge definition for gravitational anomaly-polynomial relation from Appendix O. -/
-def gravitational_anomaly_polynomial_via_assumption
-    (data : GravitationalAnomalyPolynomialData)
-    (h_phys : PhysicsAssumption
-      AssumptionId.qftAnomalyGravitationalAhatPolynomial
-      (GravitationalAnomalyPolynomial data)) :
-    GravitationalAnomalyPolynomial data := by
-  exact h_phys.proof
 
 /-- Explicit 10D Majorana-Weyl gravitational anomaly-polynomial coefficient data. -/
 structure D10MajoranaWeylAnomalyData where
@@ -237,14 +153,5 @@ def D10MajoranaWeylAnomalyPolynomial
       ((1 / (725760 : ℂ)) * data.trR6 +
         (1 / (552960 : ℂ)) * data.trR4trR2 +
         (1 / (1327104 : ℂ)) * data.trR2cubed)
-
-/-- Assumption-discharge definition for explicit 10D Majorana-Weyl gravitational anomaly-polynomial coefficients. -/
-def d10_majorana_weyl_anomaly_polynomial_via_assumption
-    (data : D10MajoranaWeylAnomalyData)
-    (h_phys : PhysicsAssumption
-      AssumptionId.qftAnomalyGravitationalD10MwPolynomial
-      (D10MajoranaWeylAnomalyPolynomial data)) :
-    D10MajoranaWeylAnomalyPolynomial data := by
-  exact h_phys.proof
 
 end PhysicsLogic.QFT.PathIntegral

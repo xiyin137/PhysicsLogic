@@ -271,26 +271,6 @@ def pathIntegralLefschetzThimbleExpansion : String :=
   "qft.path_integral.lefschetz_thimble_expansion"
 def pathIntegralBerezinianMultiplicativity : String :=
   "qft.path_integral.berezinian_multiplicativity"
-def qftAnomalyAxial2dCurrentDivergence : String :=
-  "qft.anomaly.axial_2d_current_divergence"
-def qftAnomalyAxial4dCurrentDivergence : String :=
-  "qft.anomaly.axial_4d_current_divergence"
-def qftAnomalyGaugeU1ChiralVariation : String :=
-  "qft.anomaly.gauge_u1_chiral_variation"
-def qftAnomalyGaugeU1CubicCoefficient : String :=
-  "qft.anomaly.gauge_u1_cubic_coefficient"
-def qftAnomalyGaugeU1CountertermShift : String :=
-  "qft.anomaly.gauge_u1_counterterm_shift"
-def qftAnomalyGaugeDescentRelations : String :=
-  "qft.anomaly.gauge_descent_relations"
-def qftAnomalyGaugeChiralFermionPolynomial : String :=
-  "qft.anomaly.gauge_chiral_fermion_polynomial"
-def qftAnomalyGravitationalDescent4kPlus2 : String :=
-  "qft.anomaly.gravitational_descent_4k_plus_2"
-def qftAnomalyGravitationalAhatPolynomial : String :=
-  "qft.anomaly.gravitational_ahat_polynomial"
-def qftAnomalyGravitationalD10MwPolynomial : String :=
-  "qft.anomaly.gravitational_d10_mw_polynomial"
 def bvDifferentialNilpotent : String := "qft.bv.differential_nilpotent"
 def bvDifferentialNZero : String := "qft.bv.differential_n_zero"
 def bvGaugeIndependence : String := "qft.bv.gauge_independence"
@@ -1043,26 +1023,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "Decomposition of path integrals into Lefschetz-thimble sectors is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.pathIntegralBerezinianMultiplicativity,
       "Multiplicativity of the proper even-Grassmann-valued Berezinian for block-invertible supermatrices is stated locally and imported as mathematical support."⟩
-  , ⟨AssumptionId.qftAnomalyAxial2dCurrentDivergence,
-      "The 2D axial-current divergence relation ∂_μ j_A^μ = (1/2π) ε^{μν} F_{μν} is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.qftAnomalyAxial4dCurrentDivergence,
-      "The 4D axial-current divergence relation ∂_μ j_A^μ = (1/16π^2) ε^{μνρσ} F_{μν}F_{ρσ} is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.qftAnomalyGaugeU1ChiralVariation,
-      "The chiral 4D U(1) gauge-anomaly variation coefficient relation for δ_ζ Γ is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.qftAnomalyGaugeU1CubicCoefficient,
-      "The multi-U(1) cubic anomaly coefficients d_{abc} = Σ_j q_j^(a) q_j^(b) q_j^(c) are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.qftAnomalyGaugeU1CountertermShift,
-      "The local-counterterm shift relation d'_{abc} = d_{abc} + 1/2(h_{ab,c} + h_{ac,b}) with h_{ab,c} antisymmetric in a,b is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.qftAnomalyGaugeDescentRelations,
-      "Gauge-anomaly descent relations δ_ζ Γ = -∫I_d, dI_d = δ_ζ I_{d+1}, and dI_{d+1} = I_{d+2} are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.qftAnomalyGaugeChiralFermionPolynomial,
-      "The chiral-fermion gauge-anomaly-polynomial normalization I_{d+2} ~ tr_R(F^{(d+2)/2}) with the standard factorial/(2π) prefactor is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.qftAnomalyGravitationalDescent4kPlus2,
-      "Gravitational-anomaly descent relations in dimensions d = 4k+2 are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.qftAnomalyGravitationalAhatPolynomial,
-      "The complex-Weyl gravitational anomaly-polynomial relation to the A-hat genus top-form component is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.qftAnomalyGravitationalD10MwPolynomial,
-      "The explicit 10D Majorana-Weyl gravitational-anomaly polynomial coefficients are assumed in this abstraction layer."⟩
   , ⟨AssumptionId.bvDifferentialNilpotent,
       "Open BV algebra obligation: derive square-zero of the BV differential from the classical master equation once the antibracket interface exposes the needed algebraic laws."⟩
   , ⟨AssumptionId.bvDifferentialNZero,

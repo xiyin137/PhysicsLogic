@@ -24,16 +24,10 @@
   superstring anomaly-cancellation coefficient formulas.
 
 ## Assumption Candidates
-- Candidate new `AssumptionId`: `qftAnomalyAxial2dCurrentDivergence`.
-- Candidate new `AssumptionId`: `qftAnomalyAxial4dCurrentDivergence`.
-- Candidate new `AssumptionId`: `qftAnomalyGaugeU1ChiralVariation`.
-- Candidate new `AssumptionId`: `qftAnomalyGaugeU1CubicCoefficient`.
-- Candidate new `AssumptionId`: `qftAnomalyGaugeU1CountertermShift`.
-- Candidate new `AssumptionId`: `qftAnomalyGaugeDescentRelations`.
-- Candidate new `AssumptionId`: `qftAnomalyGaugeChiralFermionPolynomial`.
-- Candidate new `AssumptionId`: `qftAnomalyGravitationalDescent4kPlus2`.
-- Candidate new `AssumptionId`: `qftAnomalyGravitationalAhatPolynomial`.
-- Candidate new `AssumptionId`: `qftAnomalyGravitationalD10MwPolynomial`.
+- Retired the QFT-lane anomaly candidate `AssumptionId` entries and
+  assumption-discharge definitions. The coefficient, descent, and
+  anomaly-polynomial predicates remain as the active Appendix-O
+  paper-parsing surfaces.
 - Retired string package ids: `stringAnomalyTypeIibCancellation`,
   `stringAnomalyTypeIHeteroticFactorization`,
   `stringAnomalyGreenSchwarzCancellation`.
@@ -74,4 +68,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] String anomaly package assumptions retired from `PhysicsLogic/Assumptions.lean`
+- [x] String and QFT anomaly package assumptions retired from `PhysicsLogic/Assumptions.lean`
