@@ -234,24 +234,4 @@ structure HaagRuelleData (H : Type*) [NormedAddCommGroup H] [Module ℂ H] where
       ‖inner_H ψ ψ‖ - ‖inner_H ψ (moller_wave_in φ_in)‖ < ε) ∨
     (∀ (φ_in : InFock), inner_H ψ (moller_wave_in φ_in) = 0)
 
-/- ============= CONNECTION TO LSZ ============= -/
-
-/-- Haag-Ruelle theory reproduces LSZ reduction formula
-
-    The S-matrix elements computed via Haag-Ruelle construction
-    agree with those from LSZ reduction formula.
-
-    This is the consistency check: both methods give the same S-matrix,
-    but Haag-Ruelle is more rigorous (no perturbation theory assumptions). -/
-def HaagRuelleEqualsLSZAtExternalMomenta
-    {H : Type*} [NormedAddCommGroup H] [Module ℂ H]
-    (hr : HaagRuelleData H)
-    (n k : ℕ)
-    (p_in : Fin n → OnShellMomentum hr.mass)
-    (p_out : Fin k → OnShellMomentum hr.mass)
-    (haagRuelleAmplitude lszAmplitude :
-      (Fin n → OnShellMomentum hr.mass) →
-        (Fin k → OnShellMomentum hr.mass) → ℂ) : Prop :=
-  haagRuelleAmplitude p_in p_out = lszAmplitude p_in p_out
-
 end PhysicsLogic.QFT.Smatrix
