@@ -13,20 +13,21 @@
 - First quantization attempt via gauge-fixed Polyakov path integral identifies Weyl anomaly cancellation at \(D=26\) as criticality condition.
 
 ## Candidate Formalization Units
-- `NambuGotoModel`: embedding and tension data.
-- `ReggeTrajectoryLaw`: interface for rotating-string energy-spin relation.
-- `PolyakovModel`: worldsheet metric + embedding with Virasoro-constraint channel.
-- `CriticalBosonicCondition`: Weyl anomaly cancellation criterion.
+- `NambuGotoData`: Nambu-Goto action data with reparameterization invariance.
+- `PolyakovData`: Polyakov action data with reparameterization invariance.
+- `ReggeTrajectory`: rotating-string energy-spin relation.
+- `BosonicWeylCriticalityData`: matter/ghost central charges plus anomaly
+  cancellation laws.
 
 ## Formalization Progress
 - Implemented in `PhysicsLogic/StringTheory/EffectiveString.lean`:
-  `NambuGotoModel`,
-  `ReggeTrajectoryLaw`,
-  `PolyakovModel`,
-  `CriticalBosonicCondition`.
+  `NambuGotoData`,
+  `ReggeTrajectory`,
+  `PolyakovData`,
+  `BosonicWeylCriticalityData`.
 - Formula-level Lean content now derives the folded rotating closed-string Regge
   relation from `E = 2πT/ω` and `J = πT/ω²`, and derives
-  `CriticalBosonicCondition D ↔ D = 26` from the total central charge
+  `BosonicWeylAnomalyCancellation D ↔ D = 26` from the total central charge
   `c_total = D - 26`.
 - The former assumption IDs `stringEffectiveReggeTrajectory` and
   `stringBosonicCriticalDimension` are retired.  The NG/Polyakov equivalence
