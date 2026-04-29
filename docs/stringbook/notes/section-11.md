@@ -44,28 +44,33 @@
   `sec:twolooptadpole`, `calatwoff`).
 
 ## Candidate Formalization Units
-- `HeteroticWorldsheetPackage`
-- `HeteroticLambdaGsoPackage`
-- `HeteroticSpectrumPackage`
-- `HeteroticAmplitudePrescriptionPackage`
-- `HeteroticTreeEffectiveCouplingPackage`
-- `HeteroticGreenSchwarzPackage`
-- `HeteroticNonBpsSpinorMassRenormalizationPackage`
-- `HeteroticBackgroundNlsmPackage`
-- `HeteroticCalabiYauGaugeBundlePackage`
-- `HeteroticStromingerSystemPackage`
-- `HeteroticFourDEffectiveTheoryPackage`
-- `HeteroticOneLoopFiMassTermPackage`
-- `HeteroticTwoLoopVacuumEnergyPackage`
-- `HeteroticShiftedVacuumPackage`
+- `HeteroticWorldsheetData`
+- `HeteroticLambdaGsoData`
+- `HeteroticSpectrumData`
+- `HeteroticAmplitudePrescriptionData`
+- `HeteroticTreeEffectiveCouplingData`
+- `HeteroticGreenSchwarzData`
+- `HeteroticNonBpsSpinorMassRenormalizationData`
+- `HeteroticBackgroundNlsmData`
+- `HeteroticCalabiYauGaugeBundleData`
+- `HeteroticStromingerSystemData`
+- `HeteroticFourDEffectiveTheoryData`
+- `HeteroticOneLoopFiMassTermData`
+- `HeteroticTwoLoopVacuumEnergyData`
+- `HeteroticShiftedVacuumData`
 
 ## Formalization Progress
 - Implemented in `PhysicsLogic/StringTheory/HeteroticStringTheory.lean` with
-  all listed package units wired to `AssumptionId`.
+  all listed Section-11 laws carried by the corresponding data structures.
 - Physics-interface hardening pass:
   replaced boolean checklist fields in `Heterotic*Data` structures with
   claim-typed fields (`HeteroticClaim := Prop`) and removed `= true`
   placeholders from package predicates.
+- Detached `*Package` predicates have been retired. The central-charge count
+  derivation remains theorem-level Lean content as
+  `heterotic_worldsheet_data_implies_critical_counts`; the remaining source
+  claims, positivity/range conditions, and formula laws now live directly on
+  the relevant data structures.
 
 ## Assumption Candidates
 - Mapped `AssumptionId`: `stringHeteroticWorldsheetChiralSupersymmetry`.

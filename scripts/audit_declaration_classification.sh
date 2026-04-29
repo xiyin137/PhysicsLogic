@@ -85,7 +85,7 @@ SUBSTANTIVE_THEOREM_OVERRIDES = %w[
   PhysicsLogic.QuantumInformation.computationalProjectorKernel_zero_one_traceDistance
   PhysicsLogic.SpaceTime.innerProduct_eq_conformal_factor_mul
   PhysicsLogic.StringTheory.foldedClosedString_reggeTrajectory
-  PhysicsLogic.StringTheory.heterotic_worldsheet_package_implies_critical_counts
+  PhysicsLogic.StringTheory.heterotic_worldsheet_data_implies_critical_counts
   PhysicsLogic.StringTheory.twoD0SigmaZ_sigmaX_commutator_normSq
   PhysicsLogic.StringTheory.twoD0NoncommutingConfiguration_bfssPotential_eq_sixteen
   PhysicsLogic.StringTheory.superPlumbingCylinderLength_pos

@@ -56,7 +56,7 @@ architectural clarity, not full mathematical rigor.
   Ramond-tower cutoff bounds, BV residual cancellation, RR kinetic positivity,
   flat-bracket homotopy cancellation, and pp-wave residual cancellation. The old
   source-claim package layer is retired.
-- `HeteroticStringTheory.lean`: Section-11 interfaces for heterotic worldsheet/GSO/spectrum structure, perturbative/effective couplings, non-BPS mass renormalization, background `(0,1)` sigma-model anomalies, Calabi-Yau gauge-bundle/Strominger conditions, and quantum-corrected FI/vacuum packages.
+- `HeteroticStringTheory.lean`: Section-11 law structures for heterotic worldsheet/GSO/spectrum structure, perturbative/effective couplings, non-BPS mass renormalization, background `(0,1)` sigma-model anomalies, Calabi-Yau gauge-bundle/Strominger conditions, and quantum-corrected FI/vacuum data. The old package predicate layer is retired.
 - `DBranes.lean`: Section-12 substrate for bosonic/type-II/non-BPS D-brane
   boundary splits, boundary-state reflection signs, open-string mass-shell
   formulas, Chan-Paton diagonal/off-diagonal mode counting, stretched-string
