@@ -142,10 +142,4 @@ theorem BosonicWeylCriticalityData.dimension_eq_26
     (bosonicTotalCentralCharge_zero_iff_dimension_eq_26 D).mp h_total
   exact_mod_cast h_dim
 
-/-- Weyl-anomaly cancellation condition for bosonic string quantization.
-The anomaly coefficient is the explicit total central charge `D - 26`, so the
-consistency condition is formula-level rather than a source-claim token. -/
-def BosonicWeylAnomalyCancellation (D : ℕ) : Prop :=
-  bosonicTotalC D = 0
-
 end PhysicsLogic.StringTheory

@@ -406,9 +406,8 @@ example (tension : TensionScale) (ω : ℝ) (hω : ω ≠ 0) :
   PhysicsLogic.StringTheory.foldedClosedString_reggeTrajectory tension ω hω
 
 example (D : ℕ) :
-    PhysicsLogic.StringTheory.BosonicWeylAnomalyCancellation D ↔ D = 26 := by
-  rw [PhysicsLogic.StringTheory.BosonicWeylAnomalyCancellation]
-  exact PhysicsLogic.StringTheory.bosonicTotalCentralCharge_zero_iff_dimension_eq_26 D
+    PhysicsLogic.StringTheory.bosonicTotalC D = 0 ↔ D = 26 :=
+  PhysicsLogic.StringTheory.bosonicTotalCentralCharge_zero_iff_dimension_eq_26 D
 
 def commentaryNoteAudit : NotesAuditRecord :=
   NotesAuditRecord.commentary `PhysicsLogicTest.commentaryNoteAudit

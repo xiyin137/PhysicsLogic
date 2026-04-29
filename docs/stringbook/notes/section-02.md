@@ -27,8 +27,9 @@
   `BosonicWeylCriticalityData`.
 - Formula-level Lean content now derives the folded rotating closed-string Regge
   relation from `E = 2πT/ω` and `J = πT/ω²`, and derives
-  `BosonicWeylAnomalyCancellation D ↔ D = 26` from the total central charge
-  `c_total = D - 26`.
+  `bosonicTotalC D = 0 ↔ D = 26` from the total central charge
+  `c_total = D - 26`.  Criticality is now expressed by the explicit
+  central-charge formula or by `BosonicWeylCriticalityData`.
 - The former assumption IDs `stringEffectiveReggeTrajectory` and
   `stringBosonicCriticalDimension` are retired.  The NG/Polyakov equivalence
   remains a typed relation, not an active theorem, until the metric
