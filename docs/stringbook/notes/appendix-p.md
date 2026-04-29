@@ -22,18 +22,11 @@
 - `FreeBosonNDBoundaryConditions`, `FreeBosonBoundaryStateNormalization`: free-boson N/D boundary packages.
 - `FreeFermionNDBoundaryConditions`, `FreeFermionBoundaryStateCoefficients`, `FreeFermionBoundarySectorIdentification`: Ising free-fermion boundary packages.
 
-## Assumption Candidates
-- Candidate new `AssumptionId`: `cft2dBoundaryConformalInvariance`.
-- Candidate new `AssumptionId`: `cft2dBoundaryCorrelatorKinematics`.
-- Candidate new `AssumptionId`: `cft2dBoundaryStateIshibashiGluing`.
-- Candidate new `AssumptionId`: `cft2dBoundaryBulkBoundaryOnePoint`.
-- Candidate new `AssumptionId`: `cft2dBoundaryCylinderModularDuality`.
-- Candidate new `AssumptionId`: `cft2dBoundaryChanPatonFactorization`.
-- Candidate new `AssumptionId`: `cft2dBoundaryFreeBosonNdConditions`.
-- Candidate new `AssumptionId`: `cft2dBoundaryFreeBosonNormalization`.
-- Candidate new `AssumptionId`: `cft2dBoundaryFreeFermionNdConditions`.
-- Candidate new `AssumptionId`: `cft2dBoundaryFreeFermionCoefficients`.
-- Candidate new `AssumptionId`: `cft2dBoundaryFreeFermionSectorIdentification`.
+## Retired Assumption Candidates
+- The Appendix-P `AssumptionId` entries and `*_via_assumption` pass-through
+  definitions have been removed. The Lean file now keeps typed claim predicates
+  only; future progress should add theorem statements or concrete examples
+  rather than reintroducing assumption-discharge wrappers.
 
 ## Current Formalization Mapping
 - Implemented in `PhysicsLogic/QFT/CFT/TwoDimensional/BoundaryCFT.lean`:
@@ -63,4 +56,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Assumption-discharge wrappers retired from active Lean code

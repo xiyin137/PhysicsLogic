@@ -437,28 +437,6 @@ def cft2dAbelianDualityTwistedSuperpotentialMatch : String :=
   "qft.cft.2d.abelian_duality_twisted_superpotential_match"
 def cft2dCigarLiouvilleMirrorDuality : String :=
   "qft.cft.2d.cigar_liouville_mirror_duality"
-def cft2dBoundaryConformalInvariance : String :=
-  "qft.cft.2d.boundary_conformal_invariance"
-def cft2dBoundaryCorrelatorKinematics : String :=
-  "qft.cft.2d.boundary_correlator_kinematics"
-def cft2dBoundaryStateIshibashiGluing : String :=
-  "qft.cft.2d.boundary_state_ishibashi_gluing"
-def cft2dBoundaryBulkBoundaryOnePoint : String :=
-  "qft.cft.2d.boundary_bulk_boundary_one_point"
-def cft2dBoundaryCylinderModularDuality : String :=
-  "qft.cft.2d.boundary_cylinder_modular_duality"
-def cft2dBoundaryChanPatonFactorization : String :=
-  "qft.cft.2d.boundary_chan_paton_factorization"
-def cft2dBoundaryFreeBosonNdConditions : String :=
-  "qft.cft.2d.boundary_free_boson_nd_conditions"
-def cft2dBoundaryFreeBosonNormalization : String :=
-  "qft.cft.2d.boundary_free_boson_normalization"
-def cft2dBoundaryFreeFermionNdConditions : String :=
-  "qft.cft.2d.boundary_free_fermion_nd_conditions"
-def cft2dBoundaryFreeFermionCoefficients : String :=
-  "qft.cft.2d.boundary_free_fermion_coefficients"
-def cft2dBoundaryFreeFermionSectorIdentification : String :=
-  "qft.cft.2d.boundary_free_fermion_sector_identification"
 def lszReductionFormula : String := "qft.smatrix.lsz.reduction_formula"
 def haagRuelleEqualsLsz : String := "qft.smatrix.haag_ruelle_equals_lsz"
 def wightmanPctTheorem : String := "qft.wightman.pct_theorem"
@@ -1374,28 +1352,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "Matching of abelian-dual twisted superpotentials up to linear/constant redefinition is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.cft2dCigarLiouvilleMirrorDuality,
       "Mirror-duality equivalence constraints between the N=2 cigar and Liouville SCFT descriptions are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dBoundaryConformalInvariance,
-      "Boundary conformal invariance constraints (including boundary stress-tensor gluing and central-charge matching) are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dBoundaryCorrelatorKinematics,
-      "Kinematic constraints on boundary two-/three-point correlators from global conformal invariance on the disc/UHP are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dBoundaryStateIshibashiGluing,
-      "Boundary-state gluing/Ishibashi decomposition constraints `(L_n - L̃_{-n})|B⟩ = 0` are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dBoundaryBulkBoundaryOnePoint,
-      "The bulk-boundary one-point coefficient relation `R_{i0} = D_{ij} U_B^j` is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dBoundaryCylinderModularDuality,
-      "Closed/open channel modular duality for the cylinder partition function with boundary conditions is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dBoundaryChanPatonFactorization,
-      "Chan-Paton factorization and matrix-unit multiplication structure for boundary-condition sums are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dBoundaryFreeBosonNdConditions,
-      "Free-boson Neumann/Dirichlet conformal boundary-condition relations are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dBoundaryFreeBosonNormalization,
-      "Free-boson Neumann/Dirichlet boundary-state normalization relations from cylinder modular consistency are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dBoundaryFreeFermionNdConditions,
-      "Free-fermion Neumann/Dirichlet boundary-condition equations with boundary spin-structure choice are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dBoundaryFreeFermionCoefficients,
-      "Free-fermion Ising boundary-state coefficient relations (including `N_1`, `N_2`, `N_3`) are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dBoundaryFreeFermionSectorIdentification,
-      "Identification of `NN`/`DD` boundary operator sectors with projected/unprojected NS-sector content in Ising BCFT is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.lszReductionFormula,
       "The LSZ reduction identity for amplitudes is assumed in the current abstraction layer."⟩
   , ⟨AssumptionId.haagRuelleEqualsLsz,
