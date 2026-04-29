@@ -367,12 +367,6 @@ def cft2dNarainEvenSelfDualModularInvariant : String :=
   "qft.cft.2d.narain_even_self_dual_modular_invariant"
 def cft2dNarainCocycleAssociative : String :=
   "qft.cft.2d.narain_cocycle_associative"
-def cft2dNlsmWeylAnomalyVanishing : String :=
-  "qft.cft.2d.nlsm_weyl_anomaly_vanishing"
-def cft2dBuscherRules : String := "qft.cft.2d.buscher_rules"
-def cft2dGaugedWzwCosetFlow : String := "qft.cft.2d.gauged_wzw_coset_flow"
-def cft2dLiouvilleMarginality : String := "qft.cft.2d.liouville_marginality"
-def cft2dLiouvilleDozzRecursion : String := "qft.cft.2d.liouville_dozz_recursion"
 def cft2dOrbifoldConformalManifoldDimensionFormula : String := "qft.cft.2d.orbifold_conformal_manifold_dimension_formula"
 def cft2dZamolodchikovMetricTwoPointNormalization : String := "qft.cft.2d.zamolodchikov_metric_two_point_normalization"
 def cft2dOrbifoldKTwoModuliFixedPointDistinction : String := "qft.cft.2d.orbifold_k2_moduli_fixed_point_distinction"
@@ -1245,16 +1239,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "Even/self-dual Narain-lattice conditions are assumed sufficient for modular-invariant torus partition data in this abstraction layer."⟩
   , ⟨AssumptionId.cft2dNarainCocycleAssociative,
       "Associative 2-cocycle structure for Narain vertex-operator phases is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dNlsmWeylAnomalyVanishing,
-      "Vanishing of hatted nonlinear-sigma-model Weyl-anomaly coefficients at conformal points is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dBuscherRules,
-      "Buscher T-duality transformation rules (including dilaton shift) are assumed valid in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dGaugedWzwCosetFlow,
-      "The gauged-WZW to coset/nonlinear-sigma-model correspondence in the IR is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dLiouvilleMarginality,
-      "Marginality condition Q = b + 1/b for Liouville interaction and associated conformal fixed-point interpretation are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dLiouvilleDozzRecursion,
-      "Degenerate-field bootstrap recursion constraints leading to DOZZ-type Liouville structure constants are assumed in this abstraction layer."⟩
   , ⟨AssumptionId.cft2dOrbifoldConformalManifoldDimensionFormula,
       "The `C^2/Z_k` twisted-sector exactly-marginal counting relation (`k-1` twisted sectors and `4(k-1)` `(4,4)`-preserving marginal descendants) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.cft2dZamolodchikovMetricTwoPointNormalization,

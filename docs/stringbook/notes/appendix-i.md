@@ -19,12 +19,13 @@
 - `LiouvilleMarginalityData`: relation between `Q,b` and central charge.
 - `LiouvilleDozzRecursion`: degenerate-insertion recursion constraints for Liouville structure constants.
 
-## Assumption Candidates
-- Candidate new `AssumptionId`: `cft2dNlsmWeylAnomalyVanishing`.
-- Candidate new `AssumptionId`: `cft2dBuscherRules`.
-- Candidate new `AssumptionId`: `cft2dGaugedWzwCosetFlow`.
-- Candidate new `AssumptionId`: `cft2dLiouvilleMarginality`.
-- Candidate new `AssumptionId`: `cft2dLiouvilleDozzRecursion`.
+## Retired Assumption Candidates
+- The Appendix-I assumption-discharge exports and candidate
+  `AssumptionId` entries were removed from active Lean code during
+  Sprint A cleanup. The typed sigma-model, Buscher-duality,
+  gauged-WZW/coset, and Liouville interfaces remain as paper parsing
+  surfaces; their claims should be represented by theorem statements
+  or concrete data when the formalization is hardened.
 
 ## Current Formalization Mapping
 - Implemented in `PhysicsLogic/QFT/CFT/TwoDimensional/SigmaModels.lean`:
@@ -49,4 +50,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Assumption pass-through candidates retired; typed physics interfaces retained
