@@ -21,15 +21,12 @@ structure DiscretizedPhaseSpacePathIntegral where
   approximant : ℕ → ComplexAmplitude
   lagrangianApproximant : ℕ → ComplexAmplitude
   continuumAmplitude : ComplexAmplitude
+  /-- The finite-step amplitudes converge to the continuum amplitude as the
+      regulator is removed. -/
+  continuumLimit : DiscretizedPathIntegralConverges approximant continuumAmplitude
   /-- Gaussian momentum integration relates each phase-space approximant to its
       Lagrangian-form approximant. -/
   gaussianMomentumIntegration : ∀ N, approximant N = lagrangianApproximant N
-
-/-- Package for discretized phase-space path integral with continuum limit. -/
-def DiscretizedPhaseSpacePathIntegralPackage
-    (data : DiscretizedPhaseSpacePathIntegral) : Prop :=
-  DiscretizedPathIntegralConverges data.approximant data.continuumAmplitude ∧
-  ∀ N, data.approximant N = data.lagrangianApproximant N
 
 /-- Leading instanton-sector amplitude: one-loop prefactor times semiclassical exponential. -/
 def InstantonSemiclassicalWeight
@@ -48,6 +45,12 @@ structure InstantonSaddleData where
   oneLoopPrefactor : ComplexAmplitude
   amplitude : ComplexAmplitude
   zeroModeCount : ℕ
+  /-- Instanton saddle has positive Euclidean action, giving exponential suppression. -/
+  euclideanActionPositive : euclideanActionFunctional.eval saddleConfiguration > 0
+  /-- The saddle amplitude is the one-loop prefactor times the semiclassical weight. -/
+  semiclassicalWeight :
+    InstantonSemiclassicalWeight
+      (euclideanActionFunctional.eval saddleConfiguration) hbar oneLoopPrefactor amplitude
   /-- Weight assigned to each normalized zero-mode collective coordinate. -/
   collectiveCoordinateWeight : Fin zeroModeCount → ComplexAmplitude
   /-- Total collective-coordinate measure contribution. -/
@@ -55,15 +58,6 @@ structure InstantonSaddleData where
   /-- The collective-coordinate contribution is the explicit zero-mode sum. -/
   collectiveCoordinateMeasureIncluded :
     collectiveCoordinateMeasure = ∑ i : Fin zeroModeCount, collectiveCoordinateWeight i
-
-/-- Instanton-saddle consistency package. -/
-def InstantonSaddlePackage (data : InstantonSaddleData) : Prop :=
-  data.euclideanActionFunctional.eval data.saddleConfiguration > 0 ∧
-  data.collectiveCoordinateMeasure =
-    ∑ i : Fin data.zeroModeCount, data.collectiveCoordinateWeight i ∧
-  InstantonSemiclassicalWeight
-    (data.euclideanActionFunctional.eval data.saddleConfiguration)
-    data.hbar data.oneLoopPrefactor data.amplitude
 
 /-- Sign contribution associated with a Morse index. -/
 def MorseParityContribution (morseIndex : ℕ) : ℤ :=
@@ -130,7 +124,7 @@ def BorelSokalWatsonCriterion
   SokalWatsonRemainderBound f coeff A σ ∧
   ∀ g : DimensionlessCoupling, 0 < g → f g = borelResummed g
 
-/-- Borel-resummation data with explicit saddle bookkeeping. -/
+/-- Borel-resummation data with explicit saddle bookkeeping and reconstruction laws. -/
 structure BorelResummationData where
   asymptoticSeries : DimensionlessCoupling → ComplexAmplitude
   borelResummed : DimensionlessCoupling → ComplexAmplitude
@@ -139,14 +133,16 @@ structure BorelResummationData where
   remainderScaleSigma : ScalingDimension
   additionalSaddlesAmplitude : ComplexAmplitude
   thimbleSectors : List LefschetzSector
-
-/-- Package for Borel reconstruction plus remainder control. -/
-def BorelResummationPackage (data : BorelResummationData) : Prop :=
-  data.remainderBoundA > 0 ∧
-  data.remainderScaleSigma > 0 ∧
-  LefschetzThimbleExpansion data.additionalSaddlesAmplitude data.thimbleSectors ∧
-  BorelSokalWatsonCriterion
-    data.asymptoticSeries data.borelResummed
-    data.coefficients data.remainderBoundA data.remainderScaleSigma
+  /-- Positive factorial-bound constant in the Sokal-Watson estimate. -/
+  remainderBoundA_pos : remainderBoundA > 0
+  /-- Positive scale controlling the factorial growth estimate. -/
+  remainderScaleSigma_pos : remainderScaleSigma > 0
+  /-- Additional non-perturbative saddles are represented by the thimble expansion. -/
+  additionalSaddlesExpansion :
+    LefschetzThimbleExpansion additionalSaddlesAmplitude thimbleSectors
+  /-- The perturbative series is Borel reconstructed under the Sokal-Watson bound. -/
+  sokalWatsonCriterion :
+    BorelSokalWatsonCriterion
+      asymptoticSeries borelResummed coefficients remainderBoundA remainderScaleSigma
 
 end PhysicsLogic.QFT.PathIntegral

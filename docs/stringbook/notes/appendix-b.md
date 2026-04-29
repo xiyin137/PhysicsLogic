@@ -32,8 +32,8 @@
   claims instead of Bool flags.
 - Hardened in `PhysicsLogic/QFT/PathIntegral/Nonperturbative.lean`:
   discretized/instanton/Witten-index/Borel interfaces now use claim-typed
-  fields and parameters (`NonperturbativeClaim := Prop`) instead of Bool flags
-  and `= true` guard assumptions.
+  fields and parameters instead of Bool flags, `= true` guard assumptions, or
+  detached package predicates.
 
 ## Assumption Candidates
 - Candidate new `AssumptionId`: `pathIntegralDiscretizedContinuumLimit`.
