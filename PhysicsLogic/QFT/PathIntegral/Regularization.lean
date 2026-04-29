@@ -161,10 +161,6 @@ structure BareActionPresentation (F : Type*) where
     ∀ term, term ∈ countertermTerms -> term ∈ terms
   support : SupportId
 
-def BareActionPresentation.CountertermTermsAreTerms
-    {F : Type*} (presentation : BareActionPresentation F) : Prop :=
-  ∀ term, term ∈ presentation.countertermTerms -> term ∈ presentation.terms
-
 theorem BareActionPresentation.counterterm_is_term
     {F : Type*} (presentation : BareActionPresentation F)
     {term : BareActionTermData F}

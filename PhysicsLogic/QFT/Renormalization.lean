@@ -164,11 +164,6 @@ def BareLagrangianPresentation.hasTermId
     (termId : String) : Prop :=
   ∃ term, term ∈ lagrangian.terms ∧ term.id = termId
 
-def BareLagrangianPresentation.CountertermTermsAreTerms
-    {FieldConfiguration : Type u} {Regulator : Type w}
-    (lagrangian : BareLagrangianPresentation.{u, v, w, x} FieldConfiguration Regulator) : Prop :=
-  ∀ term, term ∈ lagrangian.countertermTerms -> term ∈ lagrangian.terms
-
 /-- Counterterm status never creates a second Lagrangian outside the bare one. -/
 theorem BareLagrangianPresentation.counterterm_is_term
     {FieldConfiguration : Type u} {Regulator : Type w}
@@ -177,14 +172,6 @@ theorem BareLagrangianPresentation.counterterm_is_term
     (hterm : term ∈ lagrangian.countertermTerms) :
     term ∈ lagrangian.terms :=
   lagrangian.countertermTermsAreTerms term hterm
-
-/-- The bare Lagrangian presentation satisfies its own no-separate-counterterm
-ontology predicate. -/
-theorem BareLagrangianPresentation.counterterms_have_no_separate_ontology
-    {FieldConfiguration : Type u} {Regulator : Type w}
-    (lagrangian : BareLagrangianPresentation.{u, v, w, x} FieldConfiguration Regulator) :
-    lagrangian.CountertermTermsAreTerms :=
-  lagrangian.countertermTermsAreTerms
 
 /-- A regularized path integral consists of a typed field space, a regularized
 measure, the bare Lagrangian/action used with that measure, and typed operator
