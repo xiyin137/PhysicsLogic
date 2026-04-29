@@ -207,8 +207,6 @@ PhysicsLogic/PaperLogic/Support.lean,16,PhysicsLogic.PaperLogic.SupportOrigin,in
 PhysicsLogic/PaperLogic/Support.lean,27,PhysicsLogic.PaperLogic.SupportStatus,inductive,needs-review,yes,needs-review,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/PaperLogic/Support.lean,35,PhysicsLogic.PaperLogic.SupportHeader,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/PaperLogic/Support.lean,46,PhysicsLogic.PaperLogic.SupportToken,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
-PhysicsLogic/Papers/AMPS.lean,60,AMPS.BlackHole,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
-PhysicsLogic/Papers/AMPS.lean,103,AMPS.AMPSSetup,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/Papers/Coleman2D.lean,24,PhysicsLogic.Papers.Coleman2D.ContinuousSymmetry,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/Papers/Coleman2D.lean,37,PhysicsLogic.Papers.Coleman2D.HasMasslessMode,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/Papers/Coleman2D.lean,80,PhysicsLogic.Papers.Coleman2D.Coleman2DSetup,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
@@ -952,6 +950,8 @@ PhysicsLogic/Quantum/Operators.lean,85,PhysicsLogic.Quantum.UnitaryOp,structure,
 PhysicsLogic/Quantum/Operators.lean,103,PhysicsLogic.Quantum.AntiUnitaryOp,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/Quantum/Operators.lean,148,PhysicsLogic.Quantum.TimeEvolution,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/Quantum/Operators.lean,166,PhysicsLogic.Quantum.UnitaryEvolution,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
+PhysicsLogic/QuantumInformation/AMPSFirewall.lean,18,AMPS.BlackHole,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
+PhysicsLogic/QuantumInformation/AMPSFirewall.lean,50,AMPS.AMPSSetup,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/QuantumInformation/BellCHSH.lean,27,PhysicsLogic.QuantumInformation.BellCHSH.Outcome,inductive,needs-review,yes,needs-review,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/QuantumInformation/BellCHSH.lean,40,PhysicsLogic.QuantumInformation.BellCHSH.HiddenVariableDistribution,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/QuantumInformation/BellCHSH.lean,53,PhysicsLogic.QuantumInformation.BellCHSH.LocalOutcomeFunctions,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete

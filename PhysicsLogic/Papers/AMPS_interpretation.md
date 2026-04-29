@@ -1,6 +1,8 @@
 # The AMPS Firewall Paradox in Lean 4
 
-This document is a faithful interpretation of the content formalized in `AMPS.lean`.
+This document is a faithful interpretation of the content formalized in
+`PhysicsLogic/QuantumInformation/AMPSFirewall.lean` and benchmarked by
+`PhysicsLogic/Papers/AMPS.lean`.
 
 ## Setup
 

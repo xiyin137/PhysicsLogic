@@ -1,6 +1,6 @@
 # Bell's Theorem in Lean 4
 
-This document is a mathematical exposition of the content formalized in `Bell_clean.lean`.
+This document is a mathematical exposition of the content formalized in `Bell.lean`.
 
 ## Setup
 

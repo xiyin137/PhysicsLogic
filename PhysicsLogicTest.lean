@@ -668,21 +668,29 @@ example :
   rfl
 
 example :
-    _root_.AMPS.Meta.manifest.maturity = PaperMaturity.theoremCarrier :=
+    _root_.AMPS.Meta.absorbedTheorems = [`AMPS.amps_firewall_paradox] :=
   rfl
 
 example :
-    _root_.AMPS.Meta.manifest.WithinUniverseBudget :=
-  _root_.AMPS.Meta.manifest.declaredUniverseCount_within_maturity
-
-example :
-    _root_.AMPS.Meta.manifest.HasTheorem `AMPS.amps_firewall_paradox := by
-  simp [PaperFileManifest.HasTheorem, _root_.AMPS.Meta.manifest]
-
-example :
-    ((_root_.AMPS.Meta.firewallHeader).id).canonical =
-      some PhysicsLogic.Philosophy.CanonicalClaimId.ampsFirewallEntropyContradiction :=
+    _root_.AMPS.Meta.readerReconstruction.IsFailing :=
   rfl
+
+example :
+    _root_.AMPS.Meta.readerReconstruction.HasBlockingGap
+      `AMPS.AMPSSetup.page_theorem := by
+  simp [ReaderReconstructionTest.HasBlockingGap,
+    _root_.AMPS.Meta.readerReconstruction]
+
+example :
+    _root_.AMPS.Meta.readerReconstruction.HasBlockingGap
+      `AMPS.AMPSSetup.product_from_purity := by
+  simp [ReaderReconstructionTest.HasBlockingGap,
+    _root_.AMPS.Meta.readerReconstruction]
+
+example {bh : _root_.AMPS.BlackHole}
+    (setup : _root_.AMPS.AMPSSetup bh) (h_old : bh.is_old) :
+    False :=
+  _root_.AMPS.amps_firewall_paradox setup h_old
 
 def frontierSmokeSupport : SupportId :=
   mkSupportId "test.frontier.numerical_bound"

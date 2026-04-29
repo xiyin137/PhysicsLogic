@@ -8,3 +8,4 @@ import PhysicsLogic.QuantumInformation.Channels
 import PhysicsLogic.QuantumInformation.Correlations
 import PhysicsLogic.QuantumInformation.Entanglement
 import PhysicsLogic.QuantumInformation.InformationTheorems
+import PhysicsLogic.QuantumInformation.AMPSFirewall
