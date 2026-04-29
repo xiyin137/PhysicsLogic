@@ -39,26 +39,22 @@ structure N2LandauGinzburgData where
   k : ℕ
   coupling : ComplexCoupling
 
-/-- Superpotential non-renormalization interface in a supersymmetric Wilsonian scheme. -/
-def N2SuperpotentialNonRenormalized
-    (data : N2LandauGinzburgData) (W_eff : ℂ → ℂ) : Prop :=
-  ∀ X : ℂ, W_eff X = data.coupling * X ^ data.k
-
-/-- `${\cal N}=2` minimal-model central-charge relation reached in the IR. -/
-def N2MinimalModelCentralCharge
-    (data : N2LandauGinzburgData) (c : CentralCharge) : Prop :=
-  data.k ≥ 2 ∧ c = (3 : ℝ) * (data.k - 2) / data.k
-
 /-- Chiral-primary weight relation `h = n/(2k)` in the LG minimal-model flow. -/
 def N2LandauGinzburgChiralWeight
     (data : N2LandauGinzburgData) (n : ℕ) (h : ScalingDimension) : Prop :=
   n ≤ data.k - 2 ∧ h = n / (2 * data.k : ℝ)
 
-/-- Combined `${\cal N}=2` LG IR package used in this abstraction layer. -/
-def N2LandauGinzburgIRPackage
-    (data : N2LandauGinzburgData) (W_eff : ℂ → ℂ) (c : CentralCharge) : Prop :=
-  N2SuperpotentialNonRenormalized data W_eff ∧
-    N2MinimalModelCentralCharge data c
+/-- `${\cal N}=2` LG flow data whose laws encode the Wilsonian
+non-renormalization of `W` and the minimal-model IR central charge. -/
+structure N2LandauGinzburgIRFlow where
+  data : N2LandauGinzburgData
+  effectiveSuperpotential : ℂ → ℂ
+  irCentralCharge : CentralCharge
+  exponentRange : data.k ≥ 2
+  superpotentialLaw :
+    ∀ X : ℂ, effectiveSuperpotential X = data.coupling * X ^ data.k
+  centralChargeLaw :
+    irCentralCharge = (3 : ℝ) * (data.k - 2) / data.k
 
 /-- Charge/FI-theta data for abelian `(2,2)` GLSM analyses. -/
 structure GlsmChargeData where
@@ -102,23 +98,18 @@ structure CalabiYauLgPhaseData where
   coulombBranchLiftedAtNonzeroTheta :
     ∀ θ, θ ≠ 0 → coulombBranchLiftedAtTheta θ
 
-/-- Phase-flow interface between CY and LG orbifold regimes (including `θ`-lifting at `r=0`). -/
-def CalabiYauLandauGinzburgPhaseFlow (data : CalabiYauLgPhaseData) : Prop :=
-  data.totalCharge = 0 ∧
-  (0 < data.r → data.irPhase = GlsmIRPhase.calabiYau) ∧
-  (data.r < 0 → data.irPhase = GlsmIRPhase.landauGinzburgOrbifold) ∧
-  (data.r = 0 ∧ data.theta ≠ 0 → data.coulombBranchLiftedAtTheta data.theta)
-
-/-- Central-charge agreement interface for the CY/LG phase pair (`c = 3(k-2)`). -/
-def CalabiYauLandauGinzburgCentralCharge
-    (data : CalabiYauLgPhaseData) (cTotal : CentralCharge) : Prop :=
-  cTotal = (3 : ℝ) * (data.k - 2)
-
-/-- Combined CY/LG phase-flow package. -/
-def CalabiYauLandauGinzburgPhasePackage
-    (data : CalabiYauLgPhaseData) (cTotal : CentralCharge) : Prop :=
-  CalabiYauLandauGinzburgPhaseFlow data ∧
-    CalabiYauLandauGinzburgCentralCharge data cTotal
+/-- Phase-flow data between CY and LG orbifold regimes, including anomaly
+cancellation, FI-sign phases, theta lifting at `r=0`, and central-charge
+agreement. -/
+structure CalabiYauLandauGinzburgPhaseFlow where
+  data : CalabiYauLgPhaseData
+  totalCentralCharge : CentralCharge
+  vanishingGaugeAnomaly : data.totalCharge = 0
+  positiveFIPhase : 0 < data.r → data.irPhase = GlsmIRPhase.calabiYau
+  negativeFIPhase : data.r < 0 → data.irPhase = GlsmIRPhase.landauGinzburgOrbifold
+  nonzeroThetaLiftsCoulomb :
+    data.r = 0 ∧ data.theta ≠ 0 → data.coulombBranchLiftedAtTheta data.theta
+  centralChargeAgreement : totalCentralCharge = (3 : ℝ) * (data.k - 2)
 
 /-- Abelian-duality constraint: twisted superpotentials match up to linear/constant redefinition. -/
 def AbelianDualityTwistedSuperpotentialMatch

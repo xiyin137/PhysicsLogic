@@ -14,32 +14,33 @@
 
 ## Candidate Formalization Units
 - `LandauGinzburgMinimalModelFlow`: polynomial-even-potential LG flow interface to minimal-model central charge.
-- `N2LandauGinzburgIRPackage`: non-renormalized superpotential plus `${\cal N}=2` minimal-model central-charge relation.
+- `N2LandauGinzburgIRFlow`: law-bearing flow data for non-renormalized superpotential plus `${\cal N}=2` minimal-model central-charge relation.
 - `AxialAnomalyThetaShift`: GLSM `U(1)_A` anomaly theta-angle shift relation.
 - `GlsmTwistedSuperpotentialOneLoop`: one-loop twisted-superpotential coefficient constraints.
-- `CalabiYauLandauGinzburgPhasePackage`: FI-sign phase map (`CY` vs `LG orbifold`) plus central-charge agreement.
+- `CalabiYauLandauGinzburgPhaseFlow`: law-bearing GLSM phase data for FI-sign phase map (`CY` vs `LG orbifold`), theta-lifted Coulomb branch, and central-charge agreement.
 - `AbelianDualityTwistedSuperpotentialMatch`: dual twisted-superpotential matching up to linear/constant redefinitions.
 - `CigarLiouvilleMirrorDuality`: mirror-equivalence interface between cigar and Liouville SCFT descriptions.
 
 ## Assumption Candidates
 - Appendix-K QFT-lane assumption candidates are retired. The Lean target keeps
-  the LG, GLSM, duality, phase-flow, and mirror-map interfaces as typed
-  predicates rather than registry-backed discharge exports.
+  the LG, GLSM, duality, phase-flow, and mirror-map interfaces as typed Lean
+  interfaces rather than registry-backed discharge exports.
 
 ## Current Formalization Mapping
 - Implemented in `PhysicsLogic/QFT/RG/TwoDimensionalFlows.lean`:
   `LandauGinzburgMinimalModelFlow`,
-  `N2LandauGinzburgIRPackage`,
+  `N2LandauGinzburgIRFlow`,
   `AxialAnomalyThetaShift`,
   `GlsmTwistedSuperpotentialOneLoop`,
-  `CalabiYauLandauGinzburgPhasePackage`,
+  `CalabiYauLandauGinzburgPhaseFlow`,
   `AbelianDualityTwistedSuperpotentialMatch`,
   `CigarLiouvilleMirrorDuality`.
-- Physics-interface hardening pass in
+- Physics-interface hardening passes in
   `PhysicsLogic/QFT/RG/TwoDimensionalFlows.lean`:
-  replaced the CY/LG phase-lifting checklist flag with a claim-typed field
-  (`TwoDimensionalFlowClaim := Prop`) and removed the `= true` placeholder in
-  `CalabiYauLandauGinzburgPhaseFlow`.
+  replaced the CY/LG phase-lifting checklist flag with typed laws, then retired
+  the detached Appendix-K `*Package` predicates by moving the superpotential,
+  central-charge, FI-phase, and theta-lifting claims onto law-bearing flow
+  structures.
 
 ## Subsections
 - [x] K.1 Landau-Ginzburg models (p.753)
