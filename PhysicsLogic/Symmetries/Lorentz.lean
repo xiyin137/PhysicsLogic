@@ -28,17 +28,13 @@ lemma minkowskiInnerProduct_single (μ ν : Fin 4) :
       if μ = ν then minkowskiSign μ else 0 := by
   fin_cases μ <;> fin_cases ν <;> simp [minkowskiInnerProduct, minkowskiSign]
 
-/-- Target proposition for composition preserving the Minkowski metric. -/
-def LorentzComposePreservesMetric (Λ₁ Λ₂ : LorentzTransform) : Prop :=
-  ∀ x y : SpaceTimePoint,
-    minkowskiInnerProduct x y = minkowskiInnerProduct
-      (fun μ => ∑ ν, (∑ κ, Λ₁.matrix μ κ * Λ₂.matrix κ ν) * x ν)
-      (fun μ => ∑ ν, (∑ κ, Λ₁.matrix μ κ * Λ₂.matrix κ ν) * y ν)
-
 /-- Composition of metric-preserving Lorentz transforms is metric-preserving. -/
 theorem lorentz_compose_preserves_metric
     (Λ₁ Λ₂ : LorentzTransform) :
-    LorentzComposePreservesMetric Λ₁ Λ₂ := by
+    ∀ x y : SpaceTimePoint,
+      minkowskiInnerProduct x y = minkowskiInnerProduct
+        (fun μ => ∑ ν, (∑ κ, Λ₁.matrix μ κ * Λ₂.matrix κ ν) * x ν)
+        (fun μ => ∑ ν, (∑ κ, Λ₁.matrix μ κ * Λ₂.matrix κ ν) * y ν) := by
   intro x y
   let x' : SpaceTimePoint := fun κ => ∑ ν, Λ₂.matrix κ ν * x ν
   let y' : SpaceTimePoint := fun κ => ∑ ν, Λ₂.matrix κ ν * y ν
@@ -81,21 +77,6 @@ theorem lorentz_compose_preserves_metric
       _ = ∑ ν, (∑ κ, Λ₁.matrix μ κ * Λ₂.matrix κ ν) * y ν := by
             simp [mul_comm, Finset.mul_sum]
   exact h₂.trans (h₁.trans (by simp [hx, hy]))
-
-/-- Target proposition for inverse preserving the Minkowski metric. -/
-def LorentzInversePreservesMetric (Λ : LorentzTransform) : Prop :=
-  ∀ x y : SpaceTimePoint,
-    minkowskiInnerProduct x y = minkowskiInnerProduct
-      (fun μ =>
-        ∑ ν,
-          (let s_μ : ℝ := if μ = (0 : Fin 4) then -1 else 1
-           let s_ν : ℝ := if ν = (0 : Fin 4) then -1 else 1
-           s_μ * Λ.matrix ν μ * s_ν) * x ν)
-      (fun μ =>
-        ∑ ν,
-          (let s_μ : ℝ := if μ = (0 : Fin 4) then -1 else 1
-           let s_ν : ℝ := if ν = (0 : Fin 4) then -1 else 1
-           s_μ * Λ.matrix ν μ * s_ν) * y ν)
 
 /-- Metric preservation on basis vectors gives the column orthogonality relation
 `ΛᵀηΛ = η`. -/
@@ -152,7 +133,10 @@ lemma matrix_one_apply_vector (x : Fin 4 → ℝ) (μ : Fin 4) :
 /-- The η-adjoint of a Lorentz transformation preserves the Minkowski metric,
 so it is the genuine inverse Lorentz transform. -/
 theorem lorentzInverse_preserves_metric (Λ : LorentzTransform) :
-    LorentzInversePreservesMetric Λ := by
+    ∀ x y : SpaceTimePoint,
+      minkowskiInnerProduct x y = minkowskiInnerProduct
+        (fun μ => ∑ ν, lorentzAdjointMatrix (lorentzMatrix Λ) μ ν * x ν)
+        (fun μ => ∑ ν, lorentzAdjointMatrix (lorentzMatrix Λ) μ ν * y ν) := by
   intro x y
   let invM := lorentzAdjointMatrix (lorentzMatrix Λ)
   have h_right : lorentzMatrix Λ * invM = 1 := by
@@ -179,8 +163,7 @@ theorem lorentzInverse_preserves_metric (Λ : LorentzTransform) :
         (fun μ => ∑ ν : Fin 4, invM μ ν * x ν)
         (fun μ => ∑ ν : Fin 4, invM μ ν * y ν) = minkowskiInnerProduct x y := by
     simpa [hx, hy] using hΛ
-  simpa [LorentzInversePreservesMetric, invM, lorentzAdjointMatrix, minkowskiSign]
-    using htarget.symm
+  simpa [invM] using htarget.symm
 
 /-- Lorentz composition -/
 noncomputable def lorentzCompose (Λ₁ Λ₂ : LorentzTransform) :
