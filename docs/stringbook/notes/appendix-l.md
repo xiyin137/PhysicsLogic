@@ -31,9 +31,6 @@
 - Candidate new `AssumptionId`: `symSpinorMajoranaAdmissibleEven`.
 - Candidate new `AssumptionId`: `symSpinorMajoranaWeylAdmissible`.
 - Candidate new `AssumptionId`: `symSpinorChargeConjugationRelation`.
-- Candidate new `AssumptionId`: `symSpinorSo19ConventionPackage`.
-- Candidate new `AssumptionId`: `symSpinorSo13ConventionPackage`.
-- Candidate new `AssumptionId`: `symSpinorSo12ConventionPackage`.
 - Candidate new `AssumptionId`: `symSpinorEuclideanD8TrialityRelations`.
 - Candidate new `AssumptionId`: `symSpinorEuclideanD6Su4GammaIdentity`.
 
@@ -68,4 +65,5 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Assumptions triaged; convention-package IDs retired after their laws moved
+      onto spinor convention data structures.

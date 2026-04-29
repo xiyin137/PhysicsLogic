@@ -143,7 +143,6 @@ inductive AssumptionKind where
   | importedPhysicsTheorem
   | importedMathematics
   | mathematicalDebt
-  | conventionPackage
   | benchmarkDebt
 deriving DecidableEq, Repr
 
@@ -225,9 +224,6 @@ def symSpinorMajoranaAdmissibleEven : String := "sym.spinor.majorana_admissible_
 def symSpinorMajoranaWeylAdmissible : String := "sym.spinor.majorana_weyl_admissible"
 def symSpinorChargeConjugationRelation : String :=
   "sym.spinor.charge_conjugation_relation"
-def symSpinorSo19ConventionPackage : String := "sym.spinor.so19_convention_package"
-def symSpinorSo13ConventionPackage : String := "sym.spinor.so13_convention_package"
-def symSpinorSo12ConventionPackage : String := "sym.spinor.so12_convention_package"
 def symSpinorEuclideanD8TrialityRelations : String :=
   "sym.spinor.euclidean_d8_triality_relations"
 def symSpinorEuclideanD6Su4GammaIdentity : String :=
@@ -877,12 +873,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "Mod-8 admissibility condition for simultaneous Majorana-Weyl constraints is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.symSpinorChargeConjugationRelation,
       "Charge-conjugation transformation relation for gamma matrices is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.symSpinorSo19ConventionPackage,
-      "The `so(1,9)` spinor index-raising/lowering and cyclic gamma-identity laws are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.symSpinorSo13ConventionPackage,
-      "The `so(1,3)` Weyl/Majorana gamma-contraction and bilinear-decomposition laws are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.symSpinorSo12ConventionPackage,
-      "The `so(1,2)` real-gamma and symmetric-index laws are assumed in this abstraction layer."⟩
   , ⟨AssumptionId.symSpinorEuclideanD8TrialityRelations,
       "Euclidean `d=8` triality/Clifford gamma-index relations are assumed in this abstraction layer."⟩
   , ⟨AssumptionId.symSpinorEuclideanD6Su4GammaIdentity,
