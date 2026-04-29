@@ -38,8 +38,8 @@ structure ModularTransform where
 noncomputable def applyModular (m : ModularTransform) (τ : ModularParameter) : ℂ :=
   (m.a * τ.τ + m.b) / (m.c * τ.τ + m.d)
 
-/-- A target modular parameter together with its transformation law from a
-source parameter. -/
+/-- A target torus modulus together with its `PSL(2,Z)` transformation law
+from a source upper-half-plane parameter. -/
 structure ModularTransformEvaluation where
   source : ModularParameter
   transform : ModularTransform
@@ -77,22 +77,8 @@ structure SphereConformalKillingGroup where
 noncomputable def sphereMobiusAction (g : SphereConformalKillingGroup) (z : ℂ) : ℂ :=
   (g.A * z + g.B) / (g.C * z + g.D)
 
-/-- Torus modulus parameterization by upper-half-plane points modulo `PSL(2,ℤ)`. -/
-def TorusModularParameterization
-    (τ τ' : ModularParameter) (m : ModularTransform) : Prop :=
-  τ'.τ = applyModular m τ
-
-/-- Torus one-point modular covariance package:
-`τ→τ+1` periodicity and `τ→-1/τ` covariance with a weight factor. -/
-def TorusOnePointModularCovariance
-    (onePoint : ModularParameter → ℂ)
-    (weightFactor : ModularParameter → ℂ) : Prop :=
-  (∀ τ τT : ModularParameter, τT.τ = τ.τ + 1 → onePoint τT = onePoint τ) ∧
-  (∀ τ τS : ModularParameter, τS.τ = -1 / τ.τ →
-    onePoint τS = weightFactor τ * onePoint τ)
-
 /-- Higher-genus plumbing-fixture package:
-`w=q/z` gluing data and real-moduli counting `6h-6` for `h ≥ 2`. -/
+`w=q/z` gluing data together with the real-moduli count `6h-6` for `h ≥ 2`. -/
 structure HigherGenusPlumbingData where
   genusLeft : ℕ
   genusRight : ℕ
@@ -104,10 +90,6 @@ structure HigherGenusPlumbingData where
   realModuliDimension : ℕ
   moduliDimensionFormula :
     2 ≤ gluedGenus → realModuliDimension = 6 * gluedGenus - 6
-
-/-- Coordinate-level plumbing/moduli relation expected from Appendix F. -/
-def HigherGenusPlumbingCoordinates (data : HigherGenusPlumbingData) : Prop :=
-  2 ≤ data.gluedGenus → data.realModuliDimension = 6 * data.gluedGenus - 6
 
 /-- Period-matrix transformation package under a symplectic cycle-basis change. -/
 structure PeriodMatrixSymplecticTransform where
@@ -137,13 +119,6 @@ structure PeriodMatrixSymplecticTransform where
         (C.map (fun z => (z : ℂ)))
         (D.map (fun z => (z : ℂ)))
         periodMatrix
-
-/-- Higher-genus modular consistency from sphere crossing plus torus modular covariance. -/
-def ModularCrossingConsistency
-    (sphereCrossing : Prop)
-    (torusOnePointCovariance : Prop)
-    (higherGenusConsistency : Prop) : Prop :=
-  sphereCrossing ∧ torusOnePointCovariance → higherGenusConsistency
 
 inductive ModularGenerator where
   | s
@@ -187,12 +162,31 @@ structure TorusOnePointInsertion (H : Type _) where
 structure TorusOnePointTheory where
   /-- Transformation law assigned to a concrete torus one-point insertion. -/
   torusOnePointTransformLaw : ∀ {H : Type _}, TorusOnePointInsertion H → ℂ → ℂ
+  /-- One-point amplitude for a concrete primary insertion on a torus. -/
+  torusOnePointAmplitude : ∀ {H : Type _}, TorusOnePointInsertion H → ℂ
   /-- Modular weight factor assigned to a concrete torus one-point insertion. -/
   torusOnePointWeightFactor : ∀ {H : Type _}, TorusOnePointInsertion H → ℂ
   /-- The modular weight factor is nonzero for the selected insertion. -/
   torus_one_point_covariant : ∀ {H : Type _}
     (insertion : TorusOnePointInsertion H),
     torusOnePointWeightFactor insertion ≠ 0
+  /-- `T : τ ↦ τ+1` periodicity of the one-point amplitude for the same insertion. -/
+  torus_one_point_t_periodic : ∀ {H : Type _}
+    (insertion transformed : TorusOnePointInsertion H),
+    transformed.primary = insertion.primary →
+    transformed.centralCharge = insertion.centralCharge →
+    transformed.transform = tTransform →
+    transformed.parameter.τ = insertion.parameter.τ + 1 →
+    torusOnePointAmplitude transformed = torusOnePointAmplitude insertion
+  /-- `S : τ ↦ -1/τ` covariance of the one-point amplitude with modular weight. -/
+  torus_one_point_s_covariant : ∀ {H : Type _}
+    (insertion transformed : TorusOnePointInsertion H),
+    transformed.primary = insertion.primary →
+    transformed.centralCharge = insertion.centralCharge →
+    transformed.transform = sTransform →
+    transformed.parameter.τ = -1 / insertion.parameter.τ →
+    torusOnePointAmplitude transformed =
+      torusOnePointWeightFactor insertion * torusOnePointAmplitude insertion
 
 /- ============= HIGHER GENUS ============= -/
 
@@ -223,9 +217,8 @@ structure HigherGenusTheory where
   /-- Partition function on genus g surface computed via a pants decomposition -/
   genusGPartition : (c : VirasoroCentralCharge) → (g n : ℕ) →
     RiemannSurface g n → PantsDecomposition g n → ℂ
-  /-- Lego-Teichmüller consistency: if the CFT is consistent on the torus
-      (modular covariance) and on the sphere (crossing symmetry), then the
-      partition function is independent of the choice of pants decomposition. -/
+  /-- Lego-Teichmüller consistency: torus modular covariance plus sphere crossing
+      symmetry imply independence of the chosen pants decomposition. -/
   lego_teichmuller_consistency : ∀ (c : VirasoroCentralCharge) (g n : ℕ),
     TorusOnePointTheory →
     CrossingSymmetry2DTheory →

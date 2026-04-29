@@ -1,6 +1,6 @@
 # Appendix F: Riemann surfaces and modular invariance
 
-- Status: initial extraction complete
+- Status: extraction consolidated into law-bearing Lean interfaces
 - Source page start: 704
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
 - Draft Lean target: `PhysicsLogic/QFT/CFT/TwoDimensional/ModularInvariance.lean`, `PhysicsLogic/QFT/TQFT/*`
@@ -14,21 +14,26 @@
 
 ## Candidate Formalization Units
 - `SphereConformalKillingGroup`: `PSL(2,C)` action on genus-0 worldsheet.
-- `TorusModularParameterization`: torus modulus with `PSL(2,Z)` equivalence.
-- `HigherGenusPlumbingData`: sewing/plumbing interface for genus increase.
+- `ModularTransformEvaluation`: torus modulus with `PSL(2,Z)` transformation law.
+- `TorusOnePointTheory`: torus one-point amplitude with `T` periodicity and
+  `S` covariance fields.
+- `HigherGenusPlumbingData`: sewing/plumbing interface for genus increase and
+  the `6h-6` real-moduli count.
 - `PeriodMatrixSymplecticTransform`: period-matrix action under `Sp(2h,Z)`.
-- `ModularCrossingConsistency`: higher-genus consistency from sphere crossing + torus modular covariance.
+- `HigherGenusTheory`: pair-of-pants, elementary-move, and mapping-class
+  consistency laws for higher-genus CFT.
 
 ## Formalization Progress
 - Implemented in `PhysicsLogic/QFT/CFT/TwoDimensional/ModularInvariance.lean`:
   `SphereConformalKillingGroup`,
-  `TorusModularParameterization`,
+  `ModularTransformEvaluation`,
+  `TorusOnePointTheory`,
   `HigherGenusPlumbingData`,
   `PeriodMatrixSymplecticTransform`,
-  `ModularCrossingConsistency`.
-- Added supporting modular-covariance/plumbing interfaces:
-  `TorusOnePointModularCovariance`,
-  `HigherGenusPlumbingCoordinates`.
+  `HigherGenusTheory`.
+- Retired detached Prop aliases for torus parameterization, torus one-point
+  covariance, plumbing coordinates, and modular crossing consistency; the same
+  content now lives in typed structure fields.
 - Tightened SU(2)₄ categorical fallback data in
   `PhysicsLogic/QFT/TQFT/FusionInstances.lean`:
   `su24_F` is now channel-sensitive through `su24_F_phase` instead of a flat
@@ -38,10 +43,10 @@
   `cftTorusOnePointModularCovariance`,
   `cftHigherGenusPantsDecompositionConsistency`.
 
-## Assumption Candidates
-- Candidate new `AssumptionId`: `riemannSurfaceModuliPlumbingCoordinates`.
-- Candidate new `AssumptionId`: `cftTorusOnePointModularCovariance`.
-- Candidate new `AssumptionId`: `cftHigherGenusPantsDecompositionConsistency`.
+## Tracked Assumption IDs
+- `riemannSurfaceModuliPlumbingCoordinates`
+- `cftTorusOnePointModularCovariance`
+- `cftHigherGenusPantsDecompositionConsistency`
 
 ## Subsections
 - [x] F.1 The sphere (p.704)
