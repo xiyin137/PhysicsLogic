@@ -43,7 +43,8 @@ noncomputable def su2QuantizedVacuumSectorT3 :
 
 /-- The concrete SU(2) quantized vacuum carrier has two sectors. -/
 theorem su2QuantizedVacuumSectorT3_card_eq_two :
-    QuantizedVacuumSector.CardinalityEquals su2QuantizedVacuumSectorT3 2 := by
+    ∃ inst : Fintype su2QuantizedVacuumSectorT3.Sector,
+      @Fintype.card su2QuantizedVacuumSectorT3.Sector inst = 2 := by
   refine ⟨inferInstanceAs (Fintype (Fin 2)), ?_⟩
   change Fintype.card (Fin 2) = 2
   simp

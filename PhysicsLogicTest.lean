@@ -1178,8 +1178,8 @@ example (cutoff : ℕ) :
   cutoffBlockSpectrum_nonzeroTrace_zeroEnergyState ⟨1, by norm_num⟩ cutoff
 
 example :
-    PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.CardinalityEquals
-      su2QuantizedVacuumSectorT3 2 :=
+    ∃ inst : Fintype su2QuantizedVacuumSectorT3.Sector,
+      @Fintype.card su2QuantizedVacuumSectorT3.Sector inst = 2 :=
   su2QuantizedVacuumSectorT3_card_eq_two
 
 example (sector : su2QuantizedVacuumSectorT3.Sector) :
@@ -1265,8 +1265,8 @@ example {G : Type} [Group G] :
   rfl
 
 example :
-    PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.CardinalityEquals
-      su2QuantizedVacuumSectorT3 2 :=
+    ∃ inst : Fintype su2QuantizedVacuumSectorT3.Sector,
+      @Fintype.card su2QuantizedVacuumSectorT3.Sector inst = 2 :=
   su2QuantizedVacuumSectorT3_card_eq_two
 
 example (sector : su2QuantizedVacuumSectorT3.Sector) :

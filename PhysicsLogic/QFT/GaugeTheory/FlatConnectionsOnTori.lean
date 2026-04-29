@@ -111,11 +111,6 @@ structure QuantizedVacuumSector (G : Type u) [Group G] (n : ℕ) where
 
 namespace QuantizedVacuumSector
 
-/-- Cardinality statement for a quantized flat-sector carrier. -/
-def CardinalityEquals {G : Type u} [Group G] {n : ℕ}
-    (sector : QuantizedVacuumSector.{u, v} G n) (N : ℕ) : Prop :=
-  ∃ inst : Fintype sector.Sector, @Fintype.card sector.Sector inst = N
-
 /-- Deferred support boundary for Witten's SU(N) T3 vacuum-sector count.
 
 This packages the count as imported mathematical-physics support until the
@@ -126,8 +121,8 @@ def SUN_card_eq_N_claim {G : Type u} [Group G]
     (support :
       MathSupportAssumption
         AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN
-        (CardinalityEquals sector N)) :
-    CardinalityEquals sector N :=
+        (∃ inst : Fintype sector.Sector, @Fintype.card sector.Sector inst = N)) :
+    ∃ inst : Fintype sector.Sector, @Fintype.card sector.Sector inst = N :=
   support.proof
 
 end QuantizedVacuumSector
