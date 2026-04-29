@@ -2,7 +2,6 @@
 import PhysicsLogic.QFT.CFT.TwoDimensional.ModularInvariance
 import PhysicsLogic.QFT.CFT.TwoDimensional.Superconformal
 import PhysicsLogic.Assumptions
-import PhysicsLogic.PaperLogic.Support
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Complex.Basic
@@ -11,7 +10,6 @@ import Mathlib.Tactic
 namespace PhysicsLogic.QFT.CFT.TwoDimensional
 
 open CFT
-open PhysicsLogic.PaperLogic
 open scoped BigOperators
 
 
@@ -51,18 +49,6 @@ def FreeBosonVertexOperatorStateMap
   (∀ s : State, vertexToState (stateToVertex s) = s) ∧
     (∀ α : ScalingDimension, ∃ s : State, stateToVertex s = data.vertex α)
 
-/-- Assumption-discharge definition for free-boson state/operator map for normal-ordered vertex operators. -/
-def free_boson_vertex_operator_state_map_via_assumption
-    {VertexOp State : Type*}
-    (data : NormalOrderedVertexOperators2D VertexOp)
-    (stateToVertex : State → VertexOp)
-    (vertexToState : VertexOp → State)
-    (h_phys : PhysicsLogic.PhysicsAssumption
-      PhysicsLogic.AssumptionId.cft2dFreeBosonVertexOperatorStateMap
-      (FreeBosonVertexOperatorStateMap data stateToVertex vertexToState)) :
-    FreeBosonVertexOperatorStateMap data stateToVertex vertexToState := by
-  exact h_phys.proof
-
 /-- Free-boson correlator data on a genus-`h` Riemann surface:
 Green-function/prime-form/period-matrix ingredients plus momentum conservation. -/
 structure FreeBosonGenusHCorrelatorData (Point : Type*) where
@@ -77,16 +63,6 @@ structure FreeBosonGenusHCorrelatorData (Point : Type*) where
 def FreeBosonHigherGenusCorrelatorFormula {Point : Type*}
     (data : FreeBosonGenusHCorrelatorData Point) : Prop :=
   (∑ i : Fin data.insertionCount, data.momenta i) = 0
-
-/-- Assumption-discharge definition for higher-genus free-boson correlator package. -/
-def free_boson_higher_genus_correlator_formula_via_assumption
-    {Point : Type*}
-    (data : FreeBosonGenusHCorrelatorData Point)
-    (h_phys : PhysicsLogic.PhysicsAssumption
-      PhysicsLogic.AssumptionId.cft2dFreeBosonHigherGenusCorrelatorFormula
-      (FreeBosonHigherGenusCorrelatorFormula data)) :
-    FreeBosonHigherGenusCorrelatorFormula data := by
-  exact h_phys.proof
 
 /-- Numeric normalization data for the Wick double-contraction in the
 free-boson `T(z)T(w)` OPE. -/
@@ -215,15 +191,6 @@ def FreeFermionNsRSectorConsistency
   (∀ r : ℚ, data.modeIndexPredicate r ↔ sectorCompatible data.sector r) ∧
     data.fermionCentralCharge = 1 / 2
 
-/-- Assumption-discharge definition for NS/R sector consistency for the free-fermion package. -/
-def free_fermion_ns_r_sector_consistency_via_assumption
-    (data : FreeFermionSectorData2D)
-    (h_phys : PhysicsLogic.PhysicsAssumption
-      PhysicsLogic.AssumptionId.cft2dFreeFermionNsRSectorConsistency
-      (FreeFermionNsRSectorConsistency data)) :
-    FreeFermionNsRSectorConsistency data := by
-  exact h_phys.proof
-
 /-- Szego-kernel spin-structure interface for genus-dependent fermion propagators. -/
 structure SzegoKernelSpinStructureData (Point : Type*) where
   genus : ℕ
@@ -241,16 +208,6 @@ def SzegoKernelSpinStructurePropagator {Point : Type*}
     ((data.parity = SpinStructureParity.odd → data.fermionZeroModeDimension > 0) ∧
       (data.parity = SpinStructureParity.even → data.fermionZeroModeDimension = 0))
 
-/-- Assumption-discharge definition for Szego-kernel spin-structure propagator package. -/
-def szego_kernel_spin_structure_propagator_via_assumption
-    {Point : Type*}
-    (data : SzegoKernelSpinStructureData Point)
-    (h_phys : PhysicsLogic.PhysicsAssumption
-      PhysicsLogic.AssumptionId.cft2dSzegoKernelSpinStructurePropagator
-      (SzegoKernelSpinStructurePropagator data)) :
-    SzegoKernelSpinStructurePropagator data := by
-  exact h_phys.proof
-
 /-- Canonical free-field central-charge assignments from Appendix G:
 one free boson has `c=1`, one Majorana free fermion has `c=1/2`. -/
 structure FreeFieldCentralChargeAssignments where
@@ -266,15 +223,6 @@ def FreeFieldCentralChargeAssignmentsPackage
 /-- Appendix-G canonical free-field central-charge interface. -/
 def FreeFieldCentralCharges (data : FreeFieldCentralChargeAssignments) : Prop :=
   FreeFieldCentralChargeAssignmentsPackage data
-
-/-- Assumption-discharge definition for canonical free-field central-charge package. -/
-def free_field_central_charges_via_assumption
-    (data : FreeFieldCentralChargeAssignments)
-    (h_phys : PhysicsLogic.PhysicsAssumption
-      PhysicsLogic.AssumptionId.cft2dFreeFieldCentralCharges
-      (FreeFieldCentralCharges data)) :
-    FreeFieldCentralCharges data := by
-  exact h_phys.proof
 
 /-- One free boson + one Majorana fermion has total central charge `3/2`. -/
 theorem free_boson_plus_majorana_total_c

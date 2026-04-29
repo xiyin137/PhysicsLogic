@@ -30,23 +30,26 @@
   `FreeFieldCentralChargeAssignments`,
   `FreeFieldCentralChargeAssignmentsPackage`,
   `free_boson_plus_majorana_total_c`.
-- Added assumption-wired interfaces in `PhysicsLogic/QFT/CFT/TwoDimensional/Examples.lean`:
+- Retained typed Appendix-G interfaces in `PhysicsLogic/QFT/CFT/TwoDimensional/Examples.lean`:
   `FreeBosonVertexOperatorStateMap`,
   `FreeBosonHigherGenusCorrelatorFormula`,
   `FreeFermionNsRSectorConsistency`,
   `SzegoKernelSpinStructurePropagator`,
   `FreeFieldCentralCharges`.
+- Removed the corresponding `*_via_assumption` discharge definitions and
+  Appendix-G `AssumptionId` entries; future hardening should add theorem
+  statements or concrete examples against these interfaces rather than
+  assumption pass-throughs.
 - Tightened data semantics:
   higher-genus free-boson correlator consistency uses explicit total-momentum
   conservation, and Szego-kernel zero-mode data is tracked by zero-mode
   dimension instead of Bool flags.
 
-## Assumption Candidates
-- Candidate new `AssumptionId`: `cft2dFreeBosonVertexOperatorStateMap`.
-- Candidate new `AssumptionId`: `cft2dFreeBosonHigherGenusCorrelatorFormula`.
-- Candidate new `AssumptionId`: `cft2dFreeFermionNsRSectorConsistency`.
-- Candidate new `AssumptionId`: `cft2dSzegoKernelSpinStructurePropagator`.
-- Candidate new `AssumptionId`: `cft2dFreeFieldCentralCharges`.
+## Retired Assumption Candidates
+- The Appendix-G candidate `AssumptionId` entries were removed from active
+  Lean code during Sprint A cleanup. The named interfaces remain as paper
+  parsing surfaces; their claims should be represented by theorem statements or
+  concrete data when the formalization is hardened.
 
 ## Subsections
 - [x] G.1 Free bosons (p.712)
@@ -62,4 +65,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Assumption pass-through candidates retired from active Lean code

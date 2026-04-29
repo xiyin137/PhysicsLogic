@@ -358,11 +358,6 @@ def cft2dZamolodchikovRecurrenceValidity : String := "qft.cft.2d.zamolodchikov_r
 def riemannSurfaceModuliPlumbingCoordinates : String := "qft.cft.riemann_surface.moduli_plumbing_coordinates"
 def cftTorusOnePointModularCovariance : String := "qft.cft.torus_one_point_modular_covariance"
 def cftHigherGenusPantsDecompositionConsistency : String := "qft.cft.higher_genus.pants_decomposition_consistency"
-def cft2dFreeBosonVertexOperatorStateMap : String := "qft.cft.2d.free_boson_vertex_operator_state_map"
-def cft2dFreeBosonHigherGenusCorrelatorFormula : String := "qft.cft.2d.free_boson_higher_genus_correlator_formula"
-def cft2dFreeFermionNsRSectorConsistency : String := "qft.cft.2d.free_fermion_ns_r_sector_consistency"
-def cft2dSzegoKernelSpinStructurePropagator : String := "qft.cft.2d.szego_kernel_spin_structure_propagator"
-def cft2dFreeFieldCentralCharges : String := "qft.cft.2d.free_field_central_charges"
 def cft2dIsingSigmaFourPointCrossing : String :=
   "qft.cft.2d.ising_sigma_four_point_crossing"
 def cft2dDefectFusionPentagon : String := "qft.cft.2d.defect_fusion_pentagon"
@@ -1240,16 +1235,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "Modular covariance of torus one-point functions under `tau -> tau+1` and `tau -> -1/tau` is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.cftHigherGenusPantsDecompositionConsistency,
       "Higher-genus CFT consistency from pair-of-pants decomposition moves (sphere crossing plus torus modular covariance generating full consistency) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dFreeBosonVertexOperatorStateMap,
-      "The free-boson state/operator map for normal-ordered vertex operators is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dFreeBosonHigherGenusCorrelatorFormula,
-      "Higher-genus free-boson correlator formulas (with momentum-conservation constraints and period/prime-form data) are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dFreeFermionNsRSectorConsistency,
-      "Consistency of free-fermion NS/R sector mode assignments and canonical central-charge normalization is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dSzegoKernelSpinStructurePropagator,
-      "Spin-structure-dependent Szego-kernel propagator relations (including parity/zero-mode behavior) are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dFreeFieldCentralCharges,
-      "Canonical free-field central-charge assignments (`c=1` boson and `c=1/2` Majorana fermion) are assumed in this abstraction layer."⟩
   , ⟨AssumptionId.cft2dIsingSigmaFourPointCrossing,
       "Crossing consistency of the Ising spin-field four-point decomposition (including the sigma-sigma-epsilon structure-constant value in this abstraction layer) is assumed."⟩
   , ⟨AssumptionId.cft2dDefectFusionPentagon,
