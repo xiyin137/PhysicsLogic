@@ -358,15 +358,6 @@ def cft2dZamolodchikovRecurrenceValidity : String := "qft.cft.2d.zamolodchikov_r
 def riemannSurfaceModuliPlumbingCoordinates : String := "qft.cft.riemann_surface.moduli_plumbing_coordinates"
 def cftTorusOnePointModularCovariance : String := "qft.cft.torus_one_point_modular_covariance"
 def cftHigherGenusPantsDecompositionConsistency : String := "qft.cft.higher_genus.pants_decomposition_consistency"
-def cft2dIsingSigmaFourPointCrossing : String :=
-  "qft.cft.2d.ising_sigma_four_point_crossing"
-def cft2dDefectFusionPentagon : String := "qft.cft.2d.defect_fusion_pentagon"
-def cft2dOrbifoldConstructionModularInvariant : String :=
-  "qft.cft.2d.orbifold_construction_modular_invariant"
-def cft2dNarainEvenSelfDualModularInvariant : String :=
-  "qft.cft.2d.narain_even_self_dual_modular_invariant"
-def cft2dNarainCocycleAssociative : String :=
-  "qft.cft.2d.narain_cocycle_associative"
 def cft2dAds3BosonicWzwLevelRadius : String := "qft.cft.2d.ads3_bosonic_wzw_level_radius"
 def cft2dAds3Sl2SpectralFlowAutomorphism : String := "qft.cft.2d.ads3_sl2_spectral_flow_automorphism"
 def cft2dAds3Sl2RepresentationSpectrum : String := "qft.cft.2d.ads3_sl2_representation_spectrum"
@@ -1223,16 +1214,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "Modular covariance of torus one-point functions under `tau -> tau+1` and `tau -> -1/tau` is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.cftHigherGenusPantsDecompositionConsistency,
       "Higher-genus CFT consistency from pair-of-pants decomposition moves (sphere crossing plus torus modular covariance generating full consistency) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dIsingSigmaFourPointCrossing,
-      "Crossing consistency of the Ising spin-field four-point decomposition (including the sigma-sigma-epsilon structure-constant value in this abstraction layer) is assumed."⟩
-  , ⟨AssumptionId.cft2dDefectFusionPentagon,
-      "Topological-defect fusion/junction data is assumed to satisfy pentagon-type consistency in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dOrbifoldConstructionModularInvariant,
-      "The orbifold Hilbert-space construction from symmetry-line sectors is assumed to produce modular-invariant partition data in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dNarainEvenSelfDualModularInvariant,
-      "Even/self-dual Narain-lattice conditions are assumed sufficient for modular-invariant torus partition data in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dNarainCocycleAssociative,
-      "Associative 2-cocycle structure for Narain vertex-operator phases is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.cft2dAds3BosonicWzwLevelRadius,
       "The bosonic AdS3 `SL(2,R)` WZW level/radius package (`k = R^2/alpha'`, with positive radius and slope) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.cft2dAds3Sl2SpectralFlowAutomorphism,

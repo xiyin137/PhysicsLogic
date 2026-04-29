@@ -1,4 +1,3 @@
-import PhysicsLogic.Assumptions
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Int.Basic
 
@@ -13,15 +12,6 @@ def IsingPrimaryWeights : Set (ℝ × ℝ) :=
 /-- Ising spin-field four-point decomposition/crossing interface. -/
 def IsingSigmaFourPointCrossing (sigmaSigmaEpsilon : ℝ) : Prop :=
   sigmaSigmaEpsilon = 1 / 2
-
-/-- Assumption-discharge definition for crossing-consistent Ising spin-field structure constant. -/
-def ising_sigma_four_point_crossing_via_assumption
-    (sigmaSigmaEpsilon : ℝ)
-    (h_phys : PhysicsAssumption
-      AssumptionId.cft2dIsingSigmaFourPointCrossing
-      (IsingSigmaFourPointCrossing sigmaSigmaEpsilon)) :
-    IsingSigmaFourPointCrossing sigmaSigmaEpsilon := by
-  exact h_phys.proof
 
 /-- Fusion multiplicities for topological defect lines. -/
 abbrev DefectFusionMultiplicity (L : Type*) := L → L → L → ℕ
@@ -41,15 +31,6 @@ structure DefectFusionPentagonData (L : Type*) extends TopologicalDefectFusionDa
 the two reassociation-channel kernels agree for every label choice. -/
 def DefectFusionPentagonConsistency {L : Type*} (data : DefectFusionPentagonData L) : Prop :=
   ∀ a b c d e : L, data.leftPentagonKernel a b c d e = data.rightPentagonKernel a b c d e
-
-/-- Assumption-discharge definition for pentagon-type consistency for topological defect lines. -/
-def defect_fusion_pentagon_consistency_via_assumption {L : Type*}
-    (data : DefectFusionPentagonData L)
-    (h_phys : PhysicsAssumption
-      AssumptionId.cft2dDefectFusionPentagon
-      (DefectFusionPentagonConsistency data)) :
-    DefectFusionPentagonConsistency data := by
-  exact h_phys.proof
 
 /-- Group-like structure used to organize orbifold twisted sectors. -/
 structure OrbifoldGroupData (G : Type*) where
@@ -81,16 +62,6 @@ def OrbifoldConstructionModularInvariant {G : Type*}
     Z g h = Z h (groupData.inv g)) ∧
   (∀ g h : G, OrbifoldTwistedSectorAdmissible groupData g h →
     Z g h = Z g (groupData.mul g h))
-
-/-- Assumption-discharge definition for modular consistency for orbifold construction from symmetry-line sectors. -/
-def orbifold_construction_modular_invariant_via_assumption {G : Type*}
-    (groupData : OrbifoldGroupData G)
-    (Z : G → G → ℂ)
-    (h_phys : PhysicsAssumption
-      AssumptionId.cft2dOrbifoldConstructionModularInvariant
-      (OrbifoldConstructionModularInvariant groupData Z)) :
-    OrbifoldConstructionModularInvariant groupData Z := by
-  exact h_phys.proof
 
 /-- Crossing-phase package for symmetry lines:
 `θ(g₁,g₂,g₃)` in the defect-junction reassociation relation. -/
@@ -163,19 +134,10 @@ def NarainModularInvariantPartition (Γ : NarainLatticeData) (Z : ℂ → ℂ) :
   (∀ τ : ℂ, τ ≠ 0 → Z τ = Z (-1 / τ)) ∧
   (∀ τ : ℂ, Z (τ + 1) = Z τ)
 
-/-- Assumption-discharge definition for implication: even/self-dual Narain data yields modular invariance. -/
+/-- Even/self-dual Narain data imply modular-invariant torus partition data. -/
 def NarainEvenSelfDualModularInvariant
     (Γ : NarainLatticeData) (isDual : Γ.Point → Prop) (Z : ℂ → ℂ) : Prop :=
   NarainEven Γ ∧ NarainSelfDual Γ isDual → NarainModularInvariantPartition Γ Z
-
-/-- Assumption-discharge definition for modular-invariance implication for even/self-dual Narain lattices. -/
-def narain_even_self_dual_modular_invariant_via_assumption
-    (Γ : NarainLatticeData) (isDual : Γ.Point → Prop) (Z : ℂ → ℂ)
-    (h_phys : PhysicsAssumption
-      AssumptionId.cft2dNarainEvenSelfDualModularInvariant
-      (NarainEvenSelfDualModularInvariant Γ isDual Z)) :
-    NarainEvenSelfDualModularInvariant Γ isDual Z := by
-  exact h_phys.proof
 
 /-- Associative 2-cocycle condition used for Narain-vertex operator phases. -/
 def NarainCocycleAssociative
@@ -183,14 +145,5 @@ def NarainCocycleAssociative
   ∀ k₁ k₂ k₃ : Γ.Point,
     ε k₁ (Γ.add k₂ k₃) * ε k₂ k₃ =
       ε k₁ k₂ * ε (Γ.add k₁ k₂) k₃
-
-/-- Assumption-discharge definition for associativity of Narain 2-cocycle phase data. -/
-def narain_cocycle_associative_via_assumption
-    (Γ : NarainLatticeData) (ε : Γ.Point → Γ.Point → ℂ)
-    (h_phys : PhysicsAssumption
-      AssumptionId.cft2dNarainCocycleAssociative
-      (NarainCocycleAssociative Γ ε)) :
-    NarainCocycleAssociative Γ ε := by
-  exact h_phys.proof
 
 end PhysicsLogic.QFT.CFT.TwoDimensional

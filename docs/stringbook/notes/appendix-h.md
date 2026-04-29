@@ -20,12 +20,13 @@
 - `NarainLatticeData`: even/self-dual modular invariance interface for Narain-lattice CFT.
 - `NarainCocycleAssociative`: associativity condition for lattice cocycle phases in vertex-operator OPE.
 
-## Assumption Candidates
-- Candidate new `AssumptionId`: `cft2dIsingSigmaFourPointCrossing`.
-- Candidate new `AssumptionId`: `cft2dDefectFusionPentagon`.
-- Candidate new `AssumptionId`: `cft2dOrbifoldConstructionModularInvariant`.
-- Candidate new `AssumptionId`: `cft2dNarainEvenSelfDualModularInvariant`.
-- Candidate new `AssumptionId`: `cft2dNarainCocycleAssociative`.
+## Retired Assumption Candidates
+- The Appendix-H assumption-discharge exports and candidate assumption-registry
+  entries were removed from active Lean code during Sprint A cleanup. The typed
+  Ising crossing, defect-fusion, orbifold, anomaly/discrete-torsion, and
+  Narain-lattice interfaces remain as paper-parsing surfaces; their claims
+  should become theorem statements or concrete construction data as the
+  formalization is hardened.
 
 ## Current Formalization Mapping
 - Implemented in `PhysicsLogic/QFT/CFT/TwoDimensional/DefectsOrbifolds.lean`:
@@ -57,4 +58,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Assumption pass-through candidates retired; typed Appendix-H interfaces retained
