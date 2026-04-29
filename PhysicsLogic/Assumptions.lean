@@ -383,20 +383,6 @@ def cft2dAds3MixedFluxMassShiftFromFourPoint : String := "qft.cft.2d.ads3_mixed_
 def cft2dAds3MixedFluxFiniteKWzwFourPointReduction : String := "qft.cft.2d.ads3_mixed_flux_finite_k_wzw_four_point_reduction"
 def cft2dAds3MixedFluxWzwOpeStructureConstants : String := "qft.cft.2d.ads3_mixed_flux_wzw_ope_structure_constants"
 def cft2dAds3MixedFluxRrTwoStringBracketStructure : String := "qft.cft.2d.ads3_mixed_flux_rr_two_string_bracket_structure"
-def cft2dSuperspace11DerivativeAlgebra : String :=
-  "qft.cft.2d.superspace_11_derivative_algebra"
-def cft2dN1SuperconformalAlgebra : String :=
-  "qft.cft.2d.n1_superconformal_algebra"
-def cft2dSuperspace22ChiralReduction : String :=
-  "qft.cft.2d.superspace_22_chiral_reduction"
-def cft2dN2SuperconformalAlgebra : String :=
-  "qft.cft.2d.n2_superconformal_algebra"
-def cft2dN2SpectralFlowAutomorphism : String :=
-  "qft.cft.2d.n2_spectral_flow_automorphism"
-def cft2dN4SmallSuperconformalAlgebra : String :=
-  "qft.cft.2d.n4_small_superconformal_algebra"
-def cft2dN4SpectralFlowInnerAutomorphism : String :=
-  "qft.cft.2d.n4_spectral_flow_inner_automorphism"
 def cft2dLandauGinzburgMinimalModelFlow : String :=
   "qft.cft.2d.landau_ginzburg_minimal_model_flow"
 def cft2dN2LandauGinzburgNonRenormalization : String :=
@@ -1256,20 +1242,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "The mixed-flux AdS3 finite-`k` WZW OPE-constant package (identity-OPE normalization, `C^sl_{-1/2,-1/2,-1} = (4/3)/(C^su_{1/2,1/2,1})`, and common large-`k` limit `2/sqrt(3)`) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.cft2dAds3MixedFluxRrTwoStringBracketStructure,
       "The mixed-flux AdS3 RR-deformation two-string-bracket package (`[W^(1)⊗W^(1)]` split into `SL(2)` and `SU(2)` adjoint channels with opposite `|2 z0|^{±4/k}` powers and vanishing projected zero-weight component at finite `k`) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dSuperspace11DerivativeAlgebra,
-      "The (1,1) superspace derivative/supercharge algebra (including anticommutation relations and D^2 identities) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dN1SuperconformalAlgebra,
-      "The Appendix-J N=1 superconformal mode algebra package (including Ramond zero-mode relation on the cylinder) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dSuperspace22ChiralReduction,
-      "The (2,2) chiral-superspace constraint and its reduction interface to (1,1) superspace variables are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dN2SuperconformalAlgebra,
-      "The Appendix-J N=2 superconformal mode algebra relations among T, G^±, and U(1)_R current modes are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dN2SpectralFlowAutomorphism,
-      "The N=2 spectral-flow transformation rules for modes and charges are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dN4SmallSuperconformalAlgebra,
-      "Selected small N=4 superconformal mode relations (including c = 6k' and SU(2)_R current algebra pieces) are assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dN4SpectralFlowInnerAutomorphism,
-      "Small N=4 spectral-flow inner-automorphism transformation rules are assumed in this abstraction layer."⟩
   , ⟨AssumptionId.cft2dLandauGinzburgMinimalModelFlow,
       "Flow of even polynomial 2D Landau-Ginzburg deformations to Virasoro minimal-model IR fixed points (with the stated central-charge relation) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.cft2dN2LandauGinzburgNonRenormalization,

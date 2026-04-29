@@ -22,14 +22,14 @@
 - `SmallN4ModeAlgebra`: selected small `${\cal N}=4` mode and level-central-charge relations.
 - `SmallN4SpectralFlow`: inner spectral-flow map interface for `${\cal N}=4`.
 
-## Assumption Candidates
-- Candidate new `AssumptionId`: `cft2dSuperspace11DerivativeAlgebra`.
-- Candidate new `AssumptionId`: `cft2dN1SuperconformalAlgebra`.
-- Candidate new `AssumptionId`: `cft2dSuperspace22ChiralReduction`.
-- Candidate new `AssumptionId`: `cft2dN2SuperconformalAlgebra`.
-- Candidate new `AssumptionId`: `cft2dN2SpectralFlowAutomorphism`.
-- Candidate new `AssumptionId`: `cft2dN4SmallSuperconformalAlgebra`.
-- Candidate new `AssumptionId`: `cft2dN4SpectralFlowInnerAutomorphism`.
+## Retired Assumption Candidates
+- The Appendix-J assumption-discharge exports and candidate
+  assumption-registry entries were removed from active Lean code during
+  Sprint A cleanup. The typed `(1,1)` and `(2,2)` superspace,
+  Neveu-Schwarz/Ramond, superconformal mode-algebra, and spectral-flow
+  interfaces remain as paper-parsing surfaces; their claims should become
+  theorem statements or concrete construction data as the formalization is
+  hardened.
 
 ## Current Formalization Mapping
 - Implemented in `PhysicsLogic/QFT/CFT/TwoDimensional/Superconformal.lean`:
@@ -56,4 +56,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Assumption pass-through candidates retired; typed Appendix-J interfaces retained
