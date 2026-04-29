@@ -95,7 +95,7 @@ architectural clarity, not full mathematical rigor.
   finite IKKT nonnegativity. The old
   source-claim package layer is retired.
 - `TypeIOrientifolds.lean`: theorem-bearing Section-17 substrate for unoriented/type-I one-loop topology bookkeeping, the type-I RR projection, O9/D9 tadpole cancellation, the `SO(32)` Chan-Paton dimension consequence, O9/two-O8 charge conservation, and the non-BPS D0 D0-D9 flavor count induced by tadpole cancellation.
-- `Dualities.lean`: Section-18 interfaces for non-perturbative dualities across heterotic/type-I, NS5 sectors, type-IIB S-duality and `(p,q)` states, black-brane dictionaries, D7/F-theory, M-theory and heterotic-M-theory maps, and massive-IIA/D8 structures.
+- `Dualities.lean`: Section-18 law structures for non-perturbative dualities across heterotic/type-I, NS5 sectors, type-IIB S-duality and `(p,q)` states, black-brane dictionaries, D7/F-theory, M-theory and heterotic-M-theory maps, and massive-IIA/D8 structures. The old package predicate layer is retired.
 - `GeometricSingularities.lean`: Section-19 law structures for NS5/Taub-NUT
   orbifold duality, orbifold conformal manifolds and fractional branes, DSLST
   coset/Liouville structures, conifold transitions and worldsheet instantons,

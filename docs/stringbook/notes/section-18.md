@@ -63,30 +63,34 @@
   (`axionmonorom`, `fzeroquant`, `iiasugraactmassive`, `sdadeights`).
 
 ## Candidate Formalization Units
-- `HeteroticTypeIDualityPackage`
-- `TypeIINs5BpsPackage`
-- `Ns5ThroatScftPackage`
-- `HeteroticNs5InstantonPackage`
-- `TypeIibSdualityPackage`
-- `PqStringsFiveBranesPackage`
-- `BlackPBranePackage`
-- `D7FTheoryPackage`
-- `MTheoryTypeIIACirclePackage`
-- `M2M5DictionaryPackage`
-- `D6KkMonopolePackage`
-- `MTheoryHigherDerivativePackage`
-- `HeteroticCircleTdualityPackage`
-- `HeteroticStrongCouplingIntervalPackage`
-- `HoravaWittenBoundaryPackage`
-- `MassiveIiaRomansD8Package`
+- `HeteroticTypeIDualityData`
+- `TypeIINs5BpsData`
+- `Ns5ThroatScftData`
+- `HeteroticNs5InstantonData`
+- `TypeIibSdualityData`
+- `PqStringsFiveBranesData`
+- `BlackPBraneData`
+- `D7FTheoryData`
+- `MTheoryTypeIIACircleData`
+- `M2M5DictionaryData`
+- `D6KkMonopoleData`
+- `MTheoryHigherDerivativeData`
+- `HeteroticCircleTdualityData`
+- `HeteroticStrongCouplingIntervalData`
+- `HoravaWittenBoundaryData`
+- `MassiveIiaRomansD8Data`
 
 ## Formalization Progress
 - Implemented in `PhysicsLogic/StringTheory/Dualities.lean` with all listed
-  package units assumption-wired.
+  law-bearing data structures.
 - Physics-interface hardening pass:
   replaced checklist booleans in `*Data` structures with claim-typed fields
   (`DualityClaim := Prop`) and removed `= true` placeholders from package
   predicates.
+- Later Sprint-A hardening retired the detached Section-18 package predicates.
+  Heterotic/type-I, NS5, type-IIB S-duality, `(p,q)`, black-brane, D7/F-theory,
+  M-theory, Horava-Witten, and massive-IIA/D8 laws now live as fields on the
+  corresponding data structures.
 
 ## Assumption Candidates
 - Mapped `AssumptionId`: `stringDualityHeteroticTypeIStrongWeak`.
