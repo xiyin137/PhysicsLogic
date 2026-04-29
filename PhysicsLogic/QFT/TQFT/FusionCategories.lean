@@ -274,36 +274,4 @@ noncomputable def BraidedFusionCategoryData.monodromy
     (bc : BraidedFusionCategoryData n hn) (a b c : Fin n) : ℂ :=
   bc.R a b c * bc.R b a c
 
-/-- An object is transparent if it braids trivially with everything:
-    M^{a,i}_c = 1 for all compatible channels -/
-def BraidedFusionCategoryData.isTransparent
-    (bc : BraidedFusionCategoryData n hn) (i : Fin n) : Prop :=
-  ∀ (j c : Fin n), bc.N i j c ≥ 1 → bc.monodromy i j c = 1
-
-/-- An anyon is abelian if it has quantum dimension 1 -/
-def FusionCategoryData.isAbelian
-    (fc : FusionCategoryData n hn) (i : Fin n) : Prop :=
-  fc.qdim i = 1
-
-/-- A fusion category is abelian if all anyons have dimension 1 -/
-def FusionCategoryData.allAbelian
-    (fc : FusionCategoryData n hn) : Prop :=
-  ∀ (i : Fin n), fc.qdim i = 1
-
-/-- An object is a boson: θ_i = 1, d_i = 1, and self-dual -/
-def RibbonCategoryData.isBoson
-    (rc : RibbonCategoryData n hn) (i : Fin n) : Prop :=
-  rc.theta i = 1 ∧ rc.qdim i = 1 ∧ rc.dual i = i
-
-/-- An object is a fermion: θ_i = -1, d_i = 1, and self-dual -/
-def RibbonCategoryData.isFermion
-    (rc : RibbonCategoryData n hn) (i : Fin n) : Prop :=
-  rc.theta i = -1 ∧ rc.qdim i = 1 ∧ rc.dual i = i
-
-/-- The vacuum is always a boson -/
-theorem RibbonCategoryData.vacuum_is_boson
-    (rc : RibbonCategoryData n hn) :
-    rc.isBoson ⟨0, by omega⟩ :=
-  ⟨rc.theta_unit, rc.qdim_unit, rc.dual_unit⟩
-
 end PhysicsLogic.QFT.TQFT

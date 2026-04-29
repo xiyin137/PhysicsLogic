@@ -149,8 +149,12 @@ structure CondensableAlgebraData
   /-- The condensing anyon (index in parent theory) -/
   condensing : Fin n_parent
 
-  /-- The condensing anyon is a boson -/
-  condensing_is_boson : parent.isBoson condensing
+  /-- The condensing anyon has bosonic statistics: trivial twist, unit
+      quantum dimension, and self-duality. -/
+  condensing_bosonic_statistics :
+    parent.theta condensing = 1 ∧
+    parent.qdim condensing = 1 ∧
+    parent.dual condensing = condensing
 
   /-- Condensing anyon fuses with itself to contain the vacuum -/
   condensing_self_fuse :
@@ -228,30 +232,5 @@ structure GaugingData
   /-- Total dimension of gauged theory: D²_gauged = |G| · D²₀ -/
   gauged_dim :
     gauged_theory.total_dim_sq = (G_order : ℝ) * gcrossed.D_sq_0
-
-/- ============= CONVENIENCE DEFINITIONS ============= -/
-
-variable {n : ℕ} {hn : n ≥ 1}
-variable {G_order : ℕ} {hG : G_order ≥ 1}
-variable {base : FusionCategoryData n hn}
-
-/-- An anyon is a fixed point of the G-action if ρ(g, a) = a for all g -/
-def GActionOnCategory.isFixedPoint
-    (act : GActionOnCategory n hn G_order hG base) (a : Fin n) : Prop :=
-  ∀ (g : Fin G_order), act.rho g a = a
-
-/-- A G-action is faithful if it has no non-vacuum fixed points
-    (other than the vacuum, which is always fixed) -/
-def GActionOnCategory.isFaithful
-    (act : GActionOnCategory n hn G_order hG base) : Prop :=
-  ∀ (g : Fin G_order), g ≠ ⟨0, by omega⟩ →
-    ∃ (a : Fin n), act.rho g a ≠ a
-
-/-- The non-abelian character of a G-crossed extension is extrinsic if
-    all base anyons are abelian but some defect has d > 1 -/
-def GCrossedBraidedData.isExtrinsicNonAbelian
-    {action : GActionOnCategory n hn G_order hG base}
-    (gc : GCrossedBraidedData n hn G_order hG base action) : Prop :=
-  base.allAbelian ∧ ∃ (σ : Fin gc.defect_count), gc.defect_qdim σ > 1
 
 end PhysicsLogic.QFT.TQFT

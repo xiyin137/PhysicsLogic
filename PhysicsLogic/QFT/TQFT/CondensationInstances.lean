@@ -221,11 +221,9 @@ noncomputable def su24_to_z3_condensation
     CondensableAlgebraData 5 (by omega) (su24_ribbon h_fusion h_ribbon) 3 (by omega)
       (z3_modular h_z3).toFusionCategoryData where
   condensing := ⟨4, by omega⟩
-  condensing_is_boson := ⟨rfl, rfl, rfl⟩
+  condensing_bosonic_statistics := ⟨rfl, rfl, rfl⟩
   condensing_self_fuse := by
-    -- N^0_{44} ≥ 1: unfold through su24_ribbon to su24_N
-    change su24_N ⟨4, by omega⟩ ⟨4, by omega⟩ ⟨0, by omega⟩ ≥ 1
-    native_decide
+    simp [su24_ribbon, su24_fusion, su24_N]
   monodromy_sign := su24_condensation_monodromy
   mono_vacuum := rfl
   mono_self := rfl
@@ -259,17 +257,5 @@ noncomputable def su24_to_z3_condensation
       change ∑ _i : Fin 3, (1 : ℝ) ^ 2 = 3
       norm_num
     rw [h_parent, h_child]; norm_num
-
-/- ============= CONVENIENCE LEMMAS ============= -/
-
--- Z₂ action on Z₃: nontrivial element (g = 1) convenience lemmas
-@[simp] lemma z2_rho_0 : z2_rho_on_z3 ⟨1, by omega⟩ ⟨0, by omega⟩ = ⟨0, by omega⟩ := by
-  simp [z2_rho_on_z3, z3_dual]
-
-@[simp] lemma z2_rho_swap : z2_rho_on_z3 ⟨1, by omega⟩ ⟨1, by omega⟩ = ⟨2, by omega⟩ := by
-  simp [z2_rho_on_z3, z3_dual]
-
-@[simp] lemma z2_rho_swap' : z2_rho_on_z3 ⟨1, by omega⟩ ⟨2, by omega⟩ = ⟨1, by omega⟩ := by
-  simp [z2_rho_on_z3, z3_dual]
 
 end PhysicsLogic.QFT.TQFT
