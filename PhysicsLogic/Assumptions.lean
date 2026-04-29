@@ -358,31 +358,6 @@ def cft2dZamolodchikovRecurrenceValidity : String := "qft.cft.2d.zamolodchikov_r
 def riemannSurfaceModuliPlumbingCoordinates : String := "qft.cft.riemann_surface.moduli_plumbing_coordinates"
 def cftTorusOnePointModularCovariance : String := "qft.cft.torus_one_point_modular_covariance"
 def cftHigherGenusPantsDecompositionConsistency : String := "qft.cft.higher_genus.pants_decomposition_consistency"
-def cft2dAds3BosonicWzwLevelRadius : String := "qft.cft.2d.ads3_bosonic_wzw_level_radius"
-def cft2dAds3Sl2SpectralFlowAutomorphism : String := "qft.cft.2d.ads3_sl2_spectral_flow_automorphism"
-def cft2dAds3Sl2RepresentationSpectrum : String := "qft.cft.2d.ads3_sl2_representation_spectrum"
-def cft2dAds3Sl2MassShellEnergyRelation : String := "qft.cft.2d.ads3_sl2_mass_shell_energy_relation"
-def cft2dAds3NsnsWorldsheetMatterScft : String := "qft.cft.2d.ads3_nsns_worldsheet_matter_scft"
-def cft2dAds3NsnsAffineLevelShift : String := "qft.cft.2d.ads3_nsns_affine_level_shift"
-def cft2dAds3NsnsSpinFieldGsoConstraints : String := "qft.cft.2d.ads3_nsns_spin_field_gso_constraints"
-def cft2dAds3NsnsSl2SpectralFlowAutomorphism : String :=
-  "qft.cft.2d.ads3_nsns_sl2_spectral_flow_automorphism"
-def cft2dAds3NsnsSuperstringMassShellBps : String :=
-  "qft.cft.2d.ads3_nsns_superstring_mass_shell_bps"
-def cft2dAds3MixedFluxWorldsheetDeformation : String :=
-  "qft.cft.2d.ads3_mixed_flux_worldsheet_deformation"
-def cft2dAds3MixedFluxMuKDefinition : String := "qft.cft.2d.ads3_mixed_flux_mu_k_definition"
-def cft2dAds3MixedFluxPulsatingTurningPoint : String := "qft.cft.2d.ads3_mixed_flux_pulsating_turning_point"
-def cft2dAds3MixedFluxPulsatingIntegralQuantization : String := "qft.cft.2d.ads3_mixed_flux_pulsating_integral_quantization"
-def cft2dAds3MixedFluxPulsatingBohrSommerfeld : String := "qft.cft.2d.ads3_mixed_flux_pulsating_bohr_sommerfeld"
-def cft2dAds3MixedFluxPulsatingSpectrumShift : String :=
-  "qft.cft.2d.ads3_mixed_flux_pulsating_spectrum_shift"
-def cft2dAds3MixedFluxPulsatingThresholdPole : String := "qft.cft.2d.ads3_mixed_flux_pulsating_threshold_pole"
-def cft2dAds3MixedFluxSftRrDeformation : String := "qft.cft.2d.ads3_mixed_flux_sft_rr_deformation"
-def cft2dAds3MixedFluxMassShiftFromFourPoint : String := "qft.cft.2d.ads3_mixed_flux_mass_shift_from_four_point"
-def cft2dAds3MixedFluxFiniteKWzwFourPointReduction : String := "qft.cft.2d.ads3_mixed_flux_finite_k_wzw_four_point_reduction"
-def cft2dAds3MixedFluxWzwOpeStructureConstants : String := "qft.cft.2d.ads3_mixed_flux_wzw_ope_structure_constants"
-def cft2dAds3MixedFluxRrTwoStringBracketStructure : String := "qft.cft.2d.ads3_mixed_flux_rr_two_string_bracket_structure"
 def cft2dLandauGinzburgMinimalModelFlow : String :=
   "qft.cft.2d.landau_ginzburg_minimal_model_flow"
 def cft2dN2LandauGinzburgNonRenormalization : String :=
@@ -1200,48 +1175,6 @@ def assumptionRegistry : List AssumptionEntry :=
       "Modular covariance of torus one-point functions under `tau -> tau+1` and `tau -> -1/tau` is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.cftHigherGenusPantsDecompositionConsistency,
       "Higher-genus CFT consistency from pair-of-pants decomposition moves (sphere crossing plus torus modular covariance generating full consistency) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dAds3BosonicWzwLevelRadius,
-      "The bosonic AdS3 `SL(2,R)` WZW level/radius package (`k = R^2/alpha'`, with positive radius and slope) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dAds3Sl2SpectralFlowAutomorphism,
-      "The AdS3 affine-`SL(2,R)` spectral-flow automorphism package (`J'^±_n = J^±_{n±w}`, `J'^3_n` and `L'_n` shifts) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dAds3Sl2RepresentationSpectrum,
-      "The AdS3 `SL(2,R)` representation-window package (discrete `1/2<j<(k-1)/2` with reflected window, continuous `j=1/2+is`, and `alpha in [0,1)`) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dAds3Sl2MassShellEnergyRelation,
-      "The AdS3 bosonic mass-shell and spacetime-kinematics package (`-j(j-1)/(k-2)-wm-k w^2/4+N+ell+h-1=0`, `J_0^3=m+k w/2`, `(E+J)/2=J_0^3`) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dAds3NsnsWorldsheetMatterScft,
-      "The purely `(NS,NS)` AdS3xS3xM4 worldsheet matter-SCFT package (`R^2=k alpha'`, `c_sl=3(k+2)/k+3/2`, `c_su=3(k-2)/k+3/2`, `c_int=6`, total `c=15`) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dAds3NsnsAffineLevelShift,
-      "The `(NS,NS)` AdS3/S3 affine-level-shift package (`sl` bosonic level `k+2`, `su` bosonic level `k-2`, and fermion-bilinear current shifts to superconformal descendants) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dAds3NsnsSpinFieldGsoConstraints,
-      "The AdS3 `(NS,NS)` Ramond spin-field/GSO package (`epsilon_1 epsilon_2 epsilon_3 = 1`, `epsilon_4 epsilon_5 = 1`, sign quantization `epsilon_I in {+1,-1}`, and 16 BRST-invariant supersymmetry currents) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dAds3NsnsSl2SpectralFlowAutomorphism,
-      "The supersymmetric `(NS,NS)` `hatSL(2)_k` spectral-flow package for fermion/current/Virasoro/supercurrent modes (`psi'^±_r = psi^±_{r±w}`, `J'^±_n = J^±_{n±w}`, `J'^3_n` and `L'_n` shifts, and `G'_r = G_r + w psi^3_r`) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dAds3NsnsSuperstringMassShellBps,
-      "The `(NS,NS)` AdS3 superstring mass-shell/BPS package (`L0^flow = -j(j-1)/k - wm - kw^2/4 + N`, `L0^flow + N' + h_int = 1/2`, `J_0^3 = m + kw/2`, and `J_0^3 >= j' + h_int`) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dAds3MixedFluxWorldsheetDeformation,
-      "The mixed `(NS,NS)`/`(R,R)` AdS3 worldsheet-deformation package (`R^2 = alpha' sqrt(K5^2 + g_B^2 Q5^2)`, `mu = g_B Q5 / K5`, NSNS long-string threshold `Delta = K5/2`, and nonzero-`mu` long-string discretization/non-boundary-reaching constraints) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dAds3MixedFluxMuKDefinition,
-      "The mixed-flux AdS3 parameter-definition package (`mu = g_B Q5 / K5`, `k = K5`, positivity of couplings/flux data) used in the pulsating-string formulas is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dAds3MixedFluxPulsatingTurningPoint,
-      "The mixed-flux AdS3 pulsating turning-point package (`r0` maximal radius of oscillatory motion, turning-point radial velocity `dot r = 0`, and `Delta = (R^2/alpha') r0 sqrt(1+r0^2) - K5 r0^2`) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dAds3MixedFluxPulsatingIntegralQuantization,
-      "The mixed-flux AdS3 pulsating integral-quantization package (`2 ∮_0^{r0} dr (R^2/alpha') (dot r/(1+r^2)) = 2 pi n`, integer level `n`, and positive period normalization interpreted as `2pi`) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dAds3MixedFluxPulsatingBohrSommerfeld,
-      "The mixed-flux AdS3 pulsating Bohr-Sommerfeld package (`2 ∮_0^{r0} dr (R^2/alpha') (dot r/(1+r^2)) = 2 pi n`, integer level `n`, and turning-point energy relation `Delta = (R^2/alpha') r0 sqrt(1+r0^2) - K5 r0^2`) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dAds3MixedFluxPulsatingSpectrumShift,
-      "The mixed-flux AdS3 circular-pulsating spectrum shift package (`Delta = -2n + 2sqrt(nk) + mu^2 (...)` at leading nontrivial order) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dAds3MixedFluxPulsatingThresholdPole,
-      "The mixed-flux AdS3 pulsating-threshold package (order-`mu^2` denominator pole at `n = k/4` and equality of the `mu=0` short-string energy with the NSNS long-string threshold `Delta = k/2`) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dAds3MixedFluxSftRrDeformation,
-      "The mixed-flux AdS3 RR-deformation worldsheet-SFT package (`Q_B W^(2)=-(1/2)P^+[W^(1)⊗W^(1)]`, finite-`k` projected-bracket vanishing, and order-`mu^2` Siegel-resolvent correction) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dAds3MixedFluxMassShiftFromFourPoint,
-      "The mixed-flux AdS3 RR-deformation mass-shift package (`Delta(mu)=Delta(0)-(alpha'/2)delta m^2`, `delta m^2|_{mu^2}=mu^2 A_(0,4)/alpha'`, and no-zero-weight intermediate bracket conditions) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dAds3MixedFluxFiniteKWzwFourPointReduction,
-      "The mixed-flux AdS3 finite-`k` WZW reduction package (RHS of the RR-deformation mass-shift equation reduced to bosonic `SL(2)_{k+2}` and `SU(2)_{k-2}` four-point functions with a pair of fundamental and a pair of generic primaries, and large-`k` agreement with semiclassical pulsating-string shifts) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dAds3MixedFluxWzwOpeStructureConstants,
-      "The mixed-flux AdS3 finite-`k` WZW OPE-constant package (identity-OPE normalization, `C^sl_{-1/2,-1/2,-1} = (4/3)/(C^su_{1/2,1/2,1})`, and common large-`k` limit `2/sqrt(3)`) is assumed in this abstraction layer."⟩
-  , ⟨AssumptionId.cft2dAds3MixedFluxRrTwoStringBracketStructure,
-      "The mixed-flux AdS3 RR-deformation two-string-bracket package (`[W^(1)⊗W^(1)]` split into `SL(2)` and `SU(2)` adjoint channels with opposite `|2 z0|^{±4/k}` powers and vanishing projected zero-weight component at finite `k`) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.cft2dLandauGinzburgMinimalModelFlow,
       "Flow of even polynomial 2D Landau-Ginzburg deformations to Virasoro minimal-model IR fixed points (with the stated central-charge relation) is assumed in this abstraction layer."⟩
   , ⟨AssumptionId.cft2dN2LandauGinzburgNonRenormalization,

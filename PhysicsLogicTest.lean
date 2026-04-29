@@ -1132,14 +1132,6 @@ example (cutoffL bareEnergy : ℝ) :
     unfold longStringRenormalizedEnergy
     ring
 
-example (data : PhysicsLogic.QFT.CFT.TwoDimensional.AdS3Sl2BosonicWzwData)
-    (h_phys : PhysicsAssumption
-      AssumptionId.cft2dAds3BosonicWzwLevelRadius
-      (PhysicsLogic.QFT.CFT.TwoDimensional.AdS3Sl2BosonicWzwLevelRadiusRelation data)) :
-    PhysicsLogic.QFT.CFT.TwoDimensional.AdS3Sl2BosonicWzwLevelRadiusRelation data :=
-  PhysicsLogic.QFT.CFT.TwoDimensional.ads3_sl2_bosonic_wzw_level_radius_relation_via_assumption
-    data h_phys
-
 example {d : Nat} (net : AlgebraNet d) (O : Set (SpaceTimePointD d)) :
     CStarAlgebra (net.Algebra O) :=
   inferInstance

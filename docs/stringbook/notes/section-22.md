@@ -138,27 +138,10 @@
 - Candidate new `AssumptionId`: `stringAdS3MixedFluxRrTwoStringBracketStructure`.
 - Retired the QFT-lane D1-D5 conformal-manifold candidate `AssumptionId`
   entries; their typed package predicates remain as paper parsing surfaces.
-- Candidate new `AssumptionId`: `cft2dAds3BosonicWzwLevelRadius`.
-- Candidate new `AssumptionId`: `cft2dAds3Sl2SpectralFlowAutomorphism`.
-- Candidate new `AssumptionId`: `cft2dAds3Sl2RepresentationSpectrum`.
-- Candidate new `AssumptionId`: `cft2dAds3Sl2MassShellEnergyRelation`.
-- Candidate new `AssumptionId`: `cft2dAds3NsnsWorldsheetMatterScft`.
-- Candidate new `AssumptionId`: `cft2dAds3NsnsAffineLevelShift`.
-- Candidate new `AssumptionId`: `cft2dAds3NsnsSpinFieldGsoConstraints`.
-- Candidate new `AssumptionId`: `cft2dAds3NsnsSl2SpectralFlowAutomorphism`.
-- Candidate new `AssumptionId`: `cft2dAds3NsnsSuperstringMassShellBps`.
-- Candidate new `AssumptionId`: `cft2dAds3MixedFluxWorldsheetDeformation`.
-- Candidate new `AssumptionId`: `cft2dAds3MixedFluxMuKDefinition`.
-- Candidate new `AssumptionId`: `cft2dAds3MixedFluxPulsatingTurningPoint`.
-- Candidate new `AssumptionId`: `cft2dAds3MixedFluxPulsatingIntegralQuantization`.
-- Candidate new `AssumptionId`: `cft2dAds3MixedFluxPulsatingBohrSommerfeld`.
-- Candidate new `AssumptionId`: `cft2dAds3MixedFluxPulsatingSpectrumShift`.
-- Candidate new `AssumptionId`: `cft2dAds3MixedFluxPulsatingThresholdPole`.
-- Candidate new `AssumptionId`: `cft2dAds3MixedFluxSftRrDeformation`.
-- Candidate new `AssumptionId`: `cft2dAds3MixedFluxMassShiftFromFourPoint`.
-- Candidate new `AssumptionId`: `cft2dAds3MixedFluxFiniteKWzwFourPointReduction`.
-- Candidate new `AssumptionId`: `cft2dAds3MixedFluxWzwOpeStructureConstants`.
-- Candidate new `AssumptionId`: `cft2dAds3MixedFluxRrTwoStringBracketStructure`.
+- Retired the QFT-lane AdS3 current-algebra and mixed-flux candidate
+  assumption entries and pass-through definitions. The typed package
+  predicates and compositional Lean theorems remain as the active paper-parsing
+  substrate.
 
 ## Subsections
 - [x] 22.1 The D1-D5 system and its low energy effective theory (p.507)
@@ -185,4 +168,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped; QFT conformal-manifold pass-throughs retired
+- [x] Assumptions mapped; QFT conformal-manifold and current-algebra pass-throughs retired
