@@ -41,14 +41,6 @@ structure DiscreteSpectrumSupport (State : Type u) where
   source : Option SourceLocator := none
   notes : String := ""
 
-def DiscreteSpectrumSupport.HasFiniteMultiplicity
-    {State : Type u} (spectrum : DiscreteSpectrumSupport.{u, v} State) : Prop :=
-  ∀ energy, spectrum.finiteMultiplicity energy
-
-def DiscreteSpectrumSupport.HasFiniteLowEnergySubspace
-    {State : Type u} (spectrum : DiscreteSpectrumSupport.{u, v} State) : Prop :=
-  spectrum.lowEnergySubspaceFinite
-
 structure SpectralGapSupport (State : Type u) where
   id : SupportId
   Energy : Type v
@@ -66,9 +58,5 @@ structure ZeroEnergySectorData (State : Type u) where
   finiteDimensional : Prop
   finiteDimensionalSupport : SupportId
   notes : String := ""
-
-def ZeroEnergySectorData.HasZeroEnergyState
-    {State : Type u} (sector : ZeroEnergySectorData State) : Prop :=
-  ∃ state, sector.zeroEnergyState state ∧ sector.normalizable state
 
 end PhysicsLogic.MathSupport
