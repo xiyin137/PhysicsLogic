@@ -616,24 +616,38 @@ example :
     Bell.Meta.readerReconstruction]
 
 example :
-    PhysicsLogic.Papers.Coleman2D.Meta.manifest.maturity =
-      PaperMaturity.theoremCarrier :=
+    PhysicsLogic.Papers.Coleman2D.Meta.absorbedTheorems =
+      [ `PhysicsLogic.QFT.Euclidean.Coleman2D.coleman_no_goldstone_2d,
+        `PhysicsLogic.Papers.Coleman2D.coleman_no_LRO_in_2d ] :=
   rfl
-
-example :
-    PhysicsLogic.Papers.Coleman2D.Meta.manifest.WithinUniverseBudget :=
-  PhysicsLogic.Papers.Coleman2D.Meta.manifest.declaredUniverseCount_within_maturity
-
-example :
-    PhysicsLogic.Papers.Coleman2D.Meta.manifest.HasTheorem
-      `PhysicsLogic.Papers.Coleman2D.coleman_no_goldstone_2d := by
-  simp [PaperFileManifest.HasTheorem,
-    PhysicsLogic.Papers.Coleman2D.Meta.manifest]
 
 example :
     ((PhysicsLogic.Papers.Coleman2D.Meta.noGoldstoneHeader).id).canonical =
       some PhysicsLogic.Philosophy.CanonicalClaimId.colemanNoContinuousSSB2D :=
   rfl
+
+example :
+    PhysicsLogic.Papers.Coleman2D.Meta.noLongRangeOrderFaithfulnessLedger.HasGapCapture
+      (PaperGapCapture.theoremBoundary
+        `PhysicsLogic.Papers.Coleman2D.coleman_no_LRO_in_2d) := by
+  simp [FaithfulnessLedger.HasGapCapture,
+    PhysicsLogic.Papers.Coleman2D.Meta.noLongRangeOrderFaithfulnessLedger]
+
+example :
+    PhysicsLogic.Papers.Coleman2D.Meta.readerReconstruction.IsPartial :=
+  rfl
+
+example :
+    PhysicsLogic.Papers.Coleman2D.Meta.readerReconstruction.HasBlockingGap
+      `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.ward_identity_goldstone := by
+  simp [ReaderReconstructionTest.HasBlockingGap,
+    PhysicsLogic.Papers.Coleman2D.Meta.readerReconstruction]
+
+example :
+    PhysicsLogic.Papers.Coleman2D.Meta.readerReconstruction.RequiresLedger
+      `PhysicsLogic.Papers.Coleman2D.Meta.noLongRangeOrderFaithfulnessLedger := by
+  simp [ReaderReconstructionTest.RequiresLedger,
+    PhysicsLogic.Papers.Coleman2D.Meta.readerReconstruction]
 
 example :
     PhysicsLogic.Papers.Zamolodchikov1986.Meta.manifest.maturity =
@@ -2120,7 +2134,8 @@ example (h : TensorField 4 4)
     linearizedMetricTensor h x μ ν = linearizedMetricTensor h x ν μ :=
   linearizedMetricTensor_symmetric h h_symm x μ ν
 
-#check PhysicsLogic.Papers.Coleman2D.coleman_no_goldstone_2d
+#check PhysicsLogic.QFT.Euclidean.Coleman2D.coleman_no_goldstone_2d
+#check PhysicsLogic.Papers.Coleman2D.coleman_no_LRO_in_2d
 #check PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem
 
 end PhysicsLogicTest
