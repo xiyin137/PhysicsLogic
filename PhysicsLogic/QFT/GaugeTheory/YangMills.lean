@@ -43,18 +43,6 @@ structure YangMillsTheoryData where
   supportsNonempty : supports ≠ []
   notes : String := ""
 
-def YangMillsTheoryData.GaugeInvariantAction
-    (theory : YangMillsTheoryData.{u, v, w, x}) : Prop :=
-  ∀ cfg cfg' : theory.FieldConfiguration,
-    theory.gaugeEquivalence cfg cfg' -> theory.actionFunctional cfg = theory.actionFunctional cfg'
-
-def YangMillsTheoryData.ActionHasCurvatureSquaredForm
-    (theory : YangMillsTheoryData.{u, v, w, x}) : Prop :=
-  ∀ cfg : theory.FieldConfiguration,
-    theory.actionFunctional cfg =
-      theory.integrateActionDensity
-        (theory.curvatureQuadraticDensity (theory.curvatureOf cfg))
-
 structure PureYangMillsData where
   theory : YangMillsTheoryData.{u, v, w, x}
   MatterField : Type u
