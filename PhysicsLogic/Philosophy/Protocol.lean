@@ -25,8 +25,4 @@ structure FormalizationStack where
     ∀ packaged, packaged ∈ arguments -> packaged.1 ∈ claims
   notes : String := ""
 
-def FormalizationStack.HasClaim
-    (stack : FormalizationStack) (claimId : ClaimId) : Prop :=
-  ∃ claim, claim ∈ stack.claims ∧ claim.id = claimId
-
 end PhysicsLogic.Philosophy

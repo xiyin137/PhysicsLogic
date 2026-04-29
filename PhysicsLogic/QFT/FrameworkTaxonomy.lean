@@ -106,9 +106,4 @@ structure QFTFrameworkBridge where
   regime_holds : regimeOfValidity source target
   support : SupportId
 
-def QFTFrameworkBridge.isBetween
-    (bridge : QFTFrameworkBridge.{u, v})
-    (source target : QFTDefinitionMode) : Prop :=
-  bridge.sourceMode = source ∧ bridge.targetMode = target
-
 end PhysicsLogic.QFT

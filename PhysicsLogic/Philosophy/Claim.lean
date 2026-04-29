@@ -33,12 +33,13 @@ structure DetailedClaim where
   usesConcepts : List ConceptId
   nonemptyConceptUse : usesConcepts ≠ []
   conceptsInFramework :
-    ∀ concept, concept ∈ usesConcepts -> framework.HasConcept concept
+    ∀ concept, concept ∈ usesConcepts ->
+      ∃ c, c ∈ framework.concepts ∧ c.id = concept
   usesParadigmPremises : List PremiseId
   nonemptyPremiseUse : usesParadigmPremises ≠ []
   premisesInParadigm :
     ∀ premise, premise ∈ usesParadigmPremises ->
-      framework.paradigm.UsesPremise premise
+      ∃ p, p ∈ framework.paradigm.commitments ∧ p.id = premise
   statement : Prop
   summary : String
   summary_nonempty : summary ≠ ""

@@ -26,7 +26,8 @@ structure ArgumentStep (claim : DetailedClaim) where
   usesConcepts : List ConceptId
   usesConcepts_nonempty : usesConcepts ≠ []
   conceptsInClaimFramework :
-    ∀ concept, concept ∈ usesConcepts -> claim.framework.HasConcept concept
+    ∀ concept, concept ∈ usesConcepts ->
+      ∃ c, c ∈ claim.framework.concepts ∧ c.id = concept
   premise : Prop
   conclusion : Prop
   conclusionMatchesClaim : conclusion -> claim.statement

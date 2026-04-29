@@ -44,7 +44,7 @@ structure TechnicalConcept where
     ∀ context premise,
       compatibleWithParadigm context ->
       premise ∈ paradigmPremisesUsed ->
-      context.UsesPremise premise
+      ∃ p, p ∈ context.commitments ∧ p.id = premise
   summary : String
   summary_nonempty : summary ≠ ""
   notes : String := ""
@@ -58,13 +58,7 @@ structure TechnicalFramework where
   conceptsCompatible :
     ∀ concept, concept ∈ concepts -> concept.compatibleWithParadigm paradigm
   assumptions : List ParadigmPremise
-  assumptionsSubstantive :
-    ∀ premise, premise ∈ assumptions -> premise.Substantive
   notes : String := ""
-
-def TechnicalFramework.HasConcept
-    (framework : TechnicalFramework.{u}) (concept : ConceptId) : Prop :=
-  ∃ c, c ∈ framework.concepts ∧ c.id = concept
 
 /-- A uniform theory-level view of a technical framework.
 
