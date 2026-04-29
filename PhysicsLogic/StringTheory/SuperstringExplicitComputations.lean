@@ -33,15 +33,6 @@ def TreeLevelSuperstringPcoPackage (data : TreeLevelSuperstringPcoData) : Prop :
   data.normalizationPhase = Complex.I ^ (data.externalCount - 3) ∧
   data.amplitude = data.normalizationPhase * data.contourIntegral
 
-/-- Source-claim discharge for tree-level PCO-counting/amplitude package from Section 8.1. -/
-def tree_level_superstring_pco_package_via_source_claim
-    (data : TreeLevelSuperstringPcoData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSuperExplicitTreeLevelPcoAmplitude
-      (TreeLevelSuperstringPcoPackage data)) :
-    TreeLevelSuperstringPcoPackage data :=
-  h_source.discharge
-
 /-- Section-08 NSNS picture-raising data delegated to the 2D CFT state/operator
 layer (see `QFT/CFT/TwoDimensional/SuperstringVertices.lean`). -/
 abbrev NsnsPictureRaisingData (CftState : Type*) [Zero CftState] [SMul ℂ CftState] :=
@@ -52,16 +43,6 @@ state/operator interface. -/
 def NsnsPictureRaisingPackage {CftState : Type*} [Zero CftState] [SMul ℂ CftState]
     (data : NsnsPictureRaisingData CftState) : Prop :=
   PhysicsLogic.QFT.CFT.TwoDimensional.NsnsPictureRaisingStateOperatorPackage data
-
-/-- Source-claim discharge for NS picture-raising package from Section 8.1. -/
-def nsns_picture_raising_package_via_source_claim
-    {CftState : Type*} [Zero CftState] [SMul ℂ CftState]
-    (data : NsnsPictureRaisingData CftState)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSuperExplicitNsnsPictureRaising
-      (NsnsPictureRaisingPackage data)) :
-    NsnsPictureRaisingPackage data :=
-  h_source.discharge
 
 /-- Tree-level three-point NSNS/supergravity matching data. -/
 structure NsnsThreePointSupergravityData where
@@ -79,15 +60,6 @@ def NsnsThreePointSupergravityPackage
   data.gravitationalCoupling = (Real.pi / 2) * data.stringCoupling ∧
   data.worldsheetThreePointAmplitude = data.einsteinHilbertKinematicValue ∧
   data.excludesR2R3AtTree
-
-/-- Source-claim discharge for NSNS three-point supergravity-matching package from Section 8.1. -/
-def nsns_three_point_supergravity_package_via_source_claim
-    (data : NsnsThreePointSupergravityData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSuperExplicitNsnsThreePointSupergravity
-      (NsnsThreePointSupergravityPackage data)) :
-    NsnsThreePointSupergravityPackage data :=
-  h_source.discharge
 
 /-- Tree-level four-point NSNS amplitude data. -/
 structure NsnsFourPointTreeData where
@@ -112,15 +84,6 @@ def NsnsFourPointTreePackage (data : NsnsFourPointTreeData) : Prop :=
         data.alphaPrime ^ (3 : ℕ) / 16 : ℝ) : ℂ) *
       data.nsKinematicTensor * data.gammaKernel)
 
-/-- Source-claim discharge for NSNS four-point tree kernel package from Section 8.1. -/
-def nsns_four_point_tree_package_via_source_claim
-    (data : NsnsFourPointTreeData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSuperExplicitNsnsFourPointTreeKernel
-      (NsnsFourPointTreePackage data)) :
-    NsnsFourPointTreePackage data :=
-  h_source.discharge
-
 /-- Low-energy expansion data for the four-point gamma kernel. -/
 structure FourPointLowEnergyExpansionData where
   alphaPrime : StringSlope
@@ -143,15 +106,6 @@ def FourPointLowEnergyExpansionPackage
         data.mandelstamS * data.mandelstamT * data.mandelstamU) ∧
   data.gammaKernelConstantTerm = -2 * data.zeta3Coefficient ∧
   data.oneLoopThresholdNonanalytic
-
-/-- Source-claim discharge for low-energy gamma-kernel expansion package from Section 8.1/8.5. -/
-def four_point_low_energy_expansion_package_via_source_claim
-    (data : FourPointLowEnergyExpansionData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSuperExplicitFourPointLowEnergyExpansion
-      (FourPointLowEnergyExpansionPackage data)) :
-    FourPointLowEnergyExpansionPackage data :=
-  h_source.discharge
 
 /-- Tree-level four-point RR amplitude data. -/
 structure RrFourPointTreeData where
@@ -176,15 +130,6 @@ def RrFourPointTreePackage (data : RrFourPointTreeData) : Prop :=
     (((-(Real.pi ^ (2 : ℕ)) * data.alphaPrime * data.stringCoupling ^ (2 : ℕ) : ℝ) : ℂ) *
       data.rrKinematicTensor * data.gammaKernel)
 
-/-- Source-claim discharge for RR four-point tree kernel package from Section 8.1. -/
-def rr_four_point_tree_package_via_source_claim
-    (data : RrFourPointTreeData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSuperExplicitRrFourPointTreeKernel
-      (RrFourPointTreePackage data)) :
-    RrFourPointTreePackage data :=
-  h_source.discharge
-
 /-- Genus-one NSNS spin-structure and contour data. -/
 structure OneLoopNsnsSpinStructureData where
   externalCount : ℕ
@@ -205,15 +150,6 @@ def OneLoopNsnsSpinStructurePackage
   data.handlesZTwoRedundancy ∧
   data.oddOddUsesSeparatedPco
 
-/-- Source-claim discharge for one-loop NSNS spin-structure contour package from Section 8.2. -/
-def one_loop_nsns_spin_structure_package_via_source_claim
-    (data : OneLoopNsnsSpinStructureData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSuperExplicitOneLoopNsnsSpinStructure
-      (OneLoopNsnsSpinStructurePackage data)) :
-    OneLoopNsnsSpinStructurePackage data :=
-  h_source.discharge
-
 /-- Vanishing data for low-multiplicity genus-one NSNS amplitudes. -/
 structure OneLoopNsnsLowMultiplicityVanishingData where
   externalCount : ℕ
@@ -229,15 +165,6 @@ def OneLoopNsnsLowMultiplicityVanishingPackage
     data.jacobiIdentities ∧
     data.transversality ∧
     data.oneLoopAmplitude = 0
-
-/-- Source-claim discharge for low-multiplicity one-loop NSNS vanishing package from Section 8.2. -/
-def one_loop_nsns_low_multiplicity_vanishing_package_via_source_claim
-    (data : OneLoopNsnsLowMultiplicityVanishingData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSuperExplicitOneLoopNsnsVanishingLowMultiplicity
-      (OneLoopNsnsLowMultiplicityVanishingPackage data)) :
-    OneLoopNsnsLowMultiplicityVanishingPackage data :=
-  h_source.discharge
 
 /-- One-loop four-point NSNS data near the leading low-energy term. -/
 structure OneLoopNsnsFourPointData where
@@ -259,15 +186,6 @@ def OneLoopNsnsFourPointPackage (data : OneLoopNsnsFourPointData) : Prop :=
         ((2 : ℝ) ^ (10 : ℕ) * Real.pi ^ (2 : ℕ) * data.alphaPrime) *
         data.leadingModularIntegral : ℝ) : ℂ) * data.nsKinematicTensor)
 
-/-- Source-claim discharge for one-loop NSNS four-point leading package from Section 8.2. -/
-def one_loop_nsns_four_point_package_via_source_claim
-    (data : OneLoopNsnsFourPointData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSuperExplicitOneLoopNsnsFourPointLeading
-      (OneLoopNsnsFourPointPackage data)) :
-    OneLoopNsnsFourPointPackage data :=
-  h_source.discharge
-
 /-- One-loop four-point RR data. -/
 structure OneLoopRrFourPointData where
   stringCoupling : DimensionlessCoupling
@@ -288,15 +206,6 @@ def OneLoopRrFourPointPackage (data : OneLoopRrFourPointData) : Prop :=
     (((data.stringCoupling ^ (4 : ℕ) * data.alphaPrime ^ (2 : ℕ) /
         (2 : ℝ) ^ (8 : ℕ) : ℝ) : ℂ) *
       data.rrKinematicTensor * data.bosonicIntegral)
-
-/-- Source-claim discharge for one-loop RR four-point package from Section 8.3. -/
-def one_loop_rr_four_point_package_via_source_claim
-    (data : OneLoopRrFourPointData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSuperExplicitOneLoopRrFourPoint
-      (OneLoopRrFourPointPackage data)) :
-    OneLoopRrFourPointPackage data :=
-  h_source.discharge
 
 /-- Higher-genus ghost-correlator data for `(b_λ,c_{1-λ})` and `βγ` systems. -/
 structure HigherGenusGhostCorrelatorData where
@@ -321,15 +230,6 @@ def HigherGenusGhostCorrelatorPackage
   data.bcCorrelator = data.partitionThetaPrimeFormFactor ∧
   data.thetaDenominator ≠ 0 ∧
   data.betaGammaDeltaCorrelator = 1 / data.thetaDenominator
-
-/-- Source-claim discharge for higher-genus ghost-correlator package from Section 8.4. -/
-def higher_genus_ghost_correlator_package_via_source_claim
-    (data : HigherGenusGhostCorrelatorData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSuperExplicitHigherGenusGhostCorrelators
-      (HigherGenusGhostCorrelatorPackage data)) :
-    HigherGenusGhostCorrelatorPackage data :=
-  h_source.discharge
 
 /-- Higher-loop vacuum-amplitude data in the PCO contour formalism. -/
 structure HigherLoopVacuumVanishingData where
@@ -357,15 +257,6 @@ def HigherLoopVacuumVanishingPackage
   data.xiPeriodIntegralZero ∧
   data.supersymmetryWardIdentity ∧
   data.vacuumAmplitude = 0
-
-/-- Source-claim discharge for higher-loop vacuum-vanishing package from Section 8.5. -/
-def higher_loop_vacuum_vanishing_package_via_source_claim
-    (data : HigherLoopVacuumVanishingData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSuperExplicitHigherLoopVacuumVanishing
-      (HigherLoopVacuumVanishingPackage data)) :
-    HigherLoopVacuumVanishingPackage data :=
-  h_source.discharge
 
 /-- Full four-supergraviton coupling-function data across perturbative orders. -/
 structure FourGravitonCouplingFunctionData where
@@ -395,14 +286,5 @@ def FourGravitonCouplingFunctionPackage
     data.stringCoupling ^ (2 : ℕ) /
       (3 * (2 : ℝ) ^ (7 : ℕ) * Real.pi ^ (3 : ℕ) * data.alphaPrime ^ (4 : ℕ)) ∧
   data.higherLoopAZeroCorrectionAbsent
-
-/-- Source-claim discharge for full four-supergraviton coupling-function package from Section 8.5. -/
-def four_graviton_coupling_function_package_via_source_claim
-    (data : FourGravitonCouplingFunctionData)
-    (h_source : StringSourceClaim
-      AssumptionId.stringSuperExplicitFourGravitonCouplingFunction
-      (FourGravitonCouplingFunctionPackage data)) :
-    FourGravitonCouplingFunctionPackage data :=
-  h_source.discharge
 
 end PhysicsLogic.StringTheory
