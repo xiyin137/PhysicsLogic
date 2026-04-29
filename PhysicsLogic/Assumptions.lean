@@ -29,35 +29,6 @@ def discharge {id : String} {P : Prop} (h : PhysicsAssumption id P) : P :=
 
 end PhysicsAssumption
 
-/-- Explicit, labeled irreducible physics axiom.
-
-This is narrower than `PhysicsAssumption`: it is meant for premises that encode
-physical input or modeling commitments, not missing mathematical lemmas. -/
-structure PhysicsAxiomatization (_id : String) (P : Prop) : Prop where
-  /-- The proposition supplied by the declared physics axiom. -/
-  proof : P
-
-namespace PhysicsAxiomatization
-
-instance {id : String} {P : Prop} : CoeOut (PhysicsAxiomatization id P) P where
-  coe h := h.proof
-
-@[simp] theorem proof_coe {id : String} {P : Prop}
-    (h : PhysicsAxiomatization id P) : (h : P) = h.proof :=
-  rfl
-
-/-- Discharge a physics axiom into the proposition it supports. -/
-def discharge {id : String} {P : Prop} (h : PhysicsAxiomatization id P) : P :=
-  h.proof
-
-/-- Legacy compatibility: a narrowed physics axiom can still feed older APIs
-that currently expect a generic `PhysicsAssumption`. -/
-def toPhysicsAssumption {id : String} {P : Prop}
-    (h : PhysicsAxiomatization id P) : PhysicsAssumption id P :=
-  ⟨h.proof⟩
-
-end PhysicsAxiomatization
-
 /-- Explicit, labeled imported mathematical support or mathematical debt.
 
 Use this wrapper for theorem-like facts that should eventually be proved or
@@ -81,38 +52,7 @@ instance {id : String} {P : Prop} : CoeOut (MathSupportAssumption id P) P where
 def discharge {id : String} {P : Prop} (h : MathSupportAssumption id P) : P :=
   h.proof
 
-/-- Legacy compatibility: mathematical support can feed older APIs still using
-the generic assumption wrapper while the library is migrated. -/
-def toPhysicsAssumption {id : String} {P : Prop}
-    (h : MathSupportAssumption id P) : PhysicsAssumption id P :=
-  ⟨h.proof⟩
-
 end MathSupportAssumption
-
-/-- Queryable handle for facts that are intentionally only discharged from an
-assumption/source token.  This gives paper and string-theory lanes a non-theorem
-shape for pass-through content, so derivations can be counted separately from
-assumption re-exports. -/
-structure AssumptionDischargeHandle (_id : PaperLogic.SupportId) (P : Prop) : Prop where
-  proof : P
-
-namespace AssumptionDischargeHandle
-
-def discharge {id : PaperLogic.SupportId} {P : Prop}
-    (h : AssumptionDischargeHandle id P) : P :=
-  h.proof
-
-def fromPhysicsAssumption {id : String} {P : Prop}
-    (support : PaperLogic.SupportId) (h : PhysicsAssumption id P) :
-    AssumptionDischargeHandle support P :=
-  ⟨h.proof⟩
-
-def fromMathSupport {id : String} {P : Prop}
-    (support : PaperLogic.SupportId) (h : MathSupportAssumption id P) :
-    AssumptionDischargeHandle support P :=
-  ⟨h.proof⟩
-
-end AssumptionDischargeHandle
 
 /-- Proof-carrying source or literature claim.
 
@@ -151,20 +91,8 @@ namespace SourceClaim
 instance : CoeSort SourceClaim Prop where
   coe claim := claim.statement
 
-/-- Discharge a proof-carrying source claim into its proposition. -/
 def discharge (claim : SourceClaim) : claim :=
   claim.evidence
-
-def toSupportHeader (claim : SourceClaim) (summary : String) :
-    PaperLogic.SupportHeader :=
-  { id := claim.id
-    origin := claim.origin
-    status := PaperLogic.SupportStatus.active
-    source := claim.source
-    frameworks := claim.frameworks
-    paradigms := claim.paradigms
-    summary := summary
-    notes := claim.notes }
 
 end SourceClaim
 
@@ -199,11 +127,6 @@ def exact (id : String) (claim : SourceClaim)
     statement_iff := by
       subst h_statement
       exact Iff.rfl }
-
-/-- Turn an aligned source claim into a support header for paper/lane ledgers. -/
-def toSupportHeader {id : String} {P : Prop}
-    (h : SourceClaimFor id P) (summary : String) : PaperLogic.SupportHeader :=
-  h.claim.toSupportHeader summary
 
 end SourceClaimFor
 
@@ -647,33 +570,6 @@ def importedStringTheorySourceClaimIds : List String :=
 structure AssumptionEntry where
   id : String
   description : String
-
-def AssumptionEntry.supportId (entry : AssumptionEntry) : PaperLogic.SupportId :=
-  PaperLogic.mkSupportId entry.id
-
-structure AssumptionRegistryEntry where
-  entry : AssumptionEntry
-  origin : PaperLogic.SupportOrigin := PaperLogic.SupportOrigin.technicalFramework
-  status : PaperLogic.SupportStatus := PaperLogic.SupportStatus.active
-  source : Option PaperLogic.SourceLocator := none
-  frameworks : List PaperLogic.FrameworkId := []
-  paradigms : List PaperLogic.ParadigmId := []
-  notes : String := ""
-
-def AssumptionRegistryEntry.toSupportHeader
-    (entry : AssumptionRegistryEntry) : PaperLogic.SupportHeader :=
-  { id := entry.entry.supportId
-    origin := entry.origin
-    status := entry.status
-    source := entry.source
-    frameworks := entry.frameworks
-    paradigms := entry.paradigms
-    summary := entry.entry.description
-    notes := entry.notes }
-
-def AssumptionEntry.toRegistryEntry
-    (entry : AssumptionEntry) : AssumptionRegistryEntry :=
-  { entry := entry }
 
 def AssumptionEntry.classification (entry : AssumptionEntry) :
     AssumptionClassification :=

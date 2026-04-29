@@ -299,12 +299,9 @@ example (ρ : QubitMatrixKernel) :
 def mathSupportToken : MathSupportAssumption "test.math_support" ((1 : Nat) = 1) :=
   ⟨rfl⟩
 
-def physicsAxiomToken : PhysicsAxiomatization "test.physics_axiom" ((2 : Nat) = 2) :=
-  ⟨rfl⟩
-
 def sourceClaimToken : SourceClaim :=
   { id := PhysicsLogic.PaperLogic.mkSupportId "test.source_claim"
-    statement := (3 : Nat) = 3
+    statement := (2 : Nat) = 2
     evidence := rfl
     notes := "Smoke-test source claim; not semantic content." }
 
@@ -312,15 +309,7 @@ example : (1 : Nat) = 1 :=
   MathSupportAssumption.discharge mathSupportToken
 
 example : (2 : Nat) = 2 :=
-  PhysicsAxiomatization.discharge physicsAxiomToken
-
-example : (3 : Nat) = 3 :=
   SourceClaim.discharge sourceClaimToken
-
-example :
-    (sourceClaimToken.toSupportHeader "test source claim").id =
-      PhysicsLogic.PaperLogic.mkSupportId "test.source_claim" :=
-  rfl
 
 example : SourceClaimAlignment sourceClaimToken sourceClaimToken :=
   ⟨rfl, Iff.rfl⟩
@@ -410,16 +399,6 @@ example (tension : TensionScale) (ω : ℝ) (hω : ω ≠ 0) :
 example (D : ℕ) :
     PhysicsLogic.StringTheory.CriticalBosonicCondition D ↔ D = 26 :=
   PhysicsLogic.StringTheory.criticalBosonicCondition_iff_dimension_eq_26 D
-
-def dischargeSmokeSupport : SupportId :=
-  mkSupportId "test.assumption_discharge_handle"
-
-def mathSupportDischargeHandle :
-    AssumptionDischargeHandle dischargeSmokeSupport ((1 : Nat) = 1) :=
-  AssumptionDischargeHandle.fromMathSupport dischargeSmokeSupport mathSupportToken
-
-example : (1 : Nat) = 1 :=
-  AssumptionDischargeHandle.discharge mathSupportDischargeHandle
 
 def commentaryNoteAudit : NotesAuditRecord :=
   NotesAuditRecord.commentary `PhysicsLogicTest.commentaryNoteAudit
@@ -1562,12 +1541,6 @@ example (p : PhysicsLogic.QFT.Smatrix.OnShellMomentum (0 : InvariantMass)) :
     PhysicsLogic.QFT.Smatrix.forwardTensorModeValue
         PhysicsLogic.QFT.Smatrix.energyEnergyTensorModeCoeff p ≠ 0 :=
   PhysicsLogic.QFT.Smatrix.forwardTensorModeValue_energyEnergy_nonzero p
-
-example : PhysicsAssumption "test.math_support" ((1 : Nat) = 1) :=
-  MathSupportAssumption.toPhysicsAssumption mathSupportToken
-
-example : PhysicsAssumption "test.physics_axiom" ((2 : Nat) = 2) :=
-  PhysicsAxiomatization.toPhysicsAssumption physicsAxiomToken
 
 example : (PhysicsLogic.Examples.WightmanZero.zeroSchwartzFunction 4).profile = 0 :=
   rfl

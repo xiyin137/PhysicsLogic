@@ -49,12 +49,6 @@ def exact (id : String) (claim : SourceClaim)
       subst h_statement
       exact Iff.rfl }
 
-/-- Turn a string-source claim into a support header for paper/lane ledgers. -/
-def toSupportHeader {id : String} {P : Prop}
-    (h : StringSourceClaim id P) (summary : String) :
-    PaperLogic.SupportHeader :=
-  h.claim.toSupportHeader summary
-
 end StringSourceClaim
 
 end PhysicsLogic.StringTheory

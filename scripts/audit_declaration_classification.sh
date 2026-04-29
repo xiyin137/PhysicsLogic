@@ -92,7 +92,7 @@ SUBSTANTIVE_THEOREM_OVERRIDES = %w[
 ].freeze
 
 SIMPLE_THEATRE_RE = /\b(rfl|decide|norm_num|native_decide)\b/
-GAP_RE = /\b(MathSupportAssumption|PhysicsAssumption|PhysicsAxiomatization|SourceClaim|AssumptionDischargeHandle|AssumptionId|replacementTarget)\b/
+GAP_RE = /\b(MathSupportAssumption|PhysicsAssumption|SourceClaim|AssumptionId|replacementTarget)\b/
 
 def active_code_lines(path)
   lines = File.readlines(path, chomp: true)
