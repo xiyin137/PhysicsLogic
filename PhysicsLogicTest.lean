@@ -403,9 +403,11 @@ example (D : ℕ) :
 def commentaryNoteAudit : NotesAuditRecord :=
   NotesAuditRecord.commentary `PhysicsLogicTest.commentaryNoteAudit
 
-example : commentaryNoteAudit.SemanticallyClosed :=
-  NotesAuditRecord.commentary_semanticallyClosed
-    `PhysicsLogicTest.commentaryNoteAudit
+example :
+    ¬ commentaryNoteAudit.classification.RequiresTypedReplacement ∨
+      commentaryNoteAudit.typedReplacement ≠ none := by
+  simp [commentaryNoteAudit, NotesAuditRecord.commentary,
+    NoteSemanticClass.RequiresTypedReplacement]
 
 def typedNoteAudit : NotesAuditRecord :=
   NotesAuditRecord.withTypedReplacement
@@ -413,15 +415,13 @@ def typedNoteAudit : NotesAuditRecord :=
     `PhysicsLogicTest.sourceClaimToken
     NoteSemanticClass.hiddenAssumption
 
-example : typedNoteAudit.SemanticallyClosed :=
-  NotesAuditRecord.withTypedReplacement_semanticallyClosed
-    `PhysicsLogicTest.typedNoteAudit
-    `PhysicsLogicTest.sourceClaimToken
-    NoteSemanticClass.hiddenAssumption
+example :
+    ¬ typedNoteAudit.classification.RequiresTypedReplacement ∨
+      typedNoteAudit.typedReplacement ≠ none := by
+  simp [typedNoteAudit, NotesAuditRecord.withTypedReplacement]
 
-example : typedNoteAudit.HasTypedReplacement := by
-  simp [typedNoteAudit, NotesAuditRecord.HasTypedReplacement,
-    NotesAuditRecord.withTypedReplacement]
+example : typedNoteAudit.typedReplacement ≠ none := by
+  simp [typedNoteAudit, NotesAuditRecord.withTypedReplacement]
 
 example {Experiment : Type u} {Outcome : Type v}
     (theory : PhysicsLogic.Philosophy.OperationalTheory Experiment Outcome) :
@@ -1436,7 +1436,8 @@ example : PhysicsLogic.Papers.WittenConstraints.notesAudit.length = 4 :=
 
 example (entry : ClosedNotesAuditRecord)
     (_h : entry ∈ PhysicsLogic.Papers.WittenConstraints.notesAudit) :
-    entry.record.SemanticallyClosed :=
+    ¬ entry.record.classification.RequiresTypedReplacement ∨
+      entry.record.typedReplacement ≠ none :=
   entry.semanticallyClosed
 
 example :

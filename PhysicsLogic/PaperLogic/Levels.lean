@@ -23,10 +23,6 @@ structure LevelProfile where
   explanation : String
 deriving Repr
 
-def LevelProfile.uses (profile : LevelProfile)
-    (level : FormalizationLevel) : Prop :=
-  level ∈ profile.levels
-
 def level_math : FormalizationLevel := .mathematicalRigor
 def level_framework : FormalizationLevel := .technicalFramework
 def level_paradigm : FormalizationLevel := .philosophicalParadigm
