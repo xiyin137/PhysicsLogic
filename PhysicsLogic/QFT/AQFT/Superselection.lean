@@ -98,21 +98,6 @@ def selfStatistics {d : ℕ} {Sector : Type*}
     (stats : StatisticsData d Sector) (ρ : Sector) : ℂ :=
   stats.statisticsParameter ρ ρ
 
-/-- Bose-Fermi alternative conclusion for a selected sector in spacetime
-dimension at least four.  A proof must use the configuration-space topology and
-superselection hypotheses; this is only the typed target. -/
-def BoseFermiAlternativeConclusion {d : ℕ} {Sector : Type*}
-    (stats : StatisticsData d Sector)
-    (_sectors : SuperselectionSectorData d Sector)
-    (_h_dim : d ≥ 4) (ρ : Sector) : Prop :=
-  selfStatistics stats ρ = 1 ∨ selfStatistics stats ρ = -1
-
-/-- Anyonic self-statistics target in three spacetime dimensions. -/
-def AnyonicSelfStatisticsRealization {Sector : Type*}
-    (stats : StatisticsData 3 Sector) (ρ : Sector) : Prop :=
-  ∃ (θ : ℝ), 0 ≤ θ ∧ θ < 2 * Real.pi ∧
-    selfStatistics stats ρ = Complex.exp (Complex.I * θ)
-
 /- ============= DOPLICHER-ROBERTS RECONSTRUCTION ============= -/
 
 /-- Doplicher-Roberts reconstruction data.
@@ -176,16 +161,6 @@ structure DoplicherRobertsData {d : ℕ} [NeZero d] (Sector : Type*)
   peter_weyl_reconstruction : ∀ f : FieldAlgebra,
     assembleFromSectors (fun ρ => sectorProjector ρ f) = f
 
-/-- Doplicher-Roberts reconstruction existence target.
-The existential witness is law-bearing through `DoplicherRobertsData`; no
-support-token constructor is supplied in the AQFT library surface. -/
-def DoplicherRobertsReconstructionExists.{uSector, uField, uGauge, uRep, uNet, uAlg}
-    {d : ℕ} [NeZero d]
-    (Sector : Type uSector) (qft : HaagKastlerQFT.{uNet, uAlg} d)
-    (_sectors : SuperselectionSectorData d Sector)
-    (_stats : StatisticsData d Sector) : Prop :=
-  Nonempty (DoplicherRobertsData.{uSector, uField, uGauge, uRep, uNet, uAlg} Sector qft)
-
 /- ============= SPIN-STATISTICS THEOREM ============= -/
 
 /-- Spin data for superselection sectors.
@@ -200,15 +175,6 @@ def DoplicherRobertsReconstructionExists.{uSector, uField, uGauge, uRep, uNet, u
 structure SpinData (d : ℕ) (Sector : Type*) where
   /-- Spin of each sector (in units of ℏ) -/
   spin : Sector → ScalingDimension
-
-/-- Spin-statistics conclusion for a superselection sector. -/
-def SuperselectionSpinStatisticsConclusion {d : ℕ} {Sector : Type*}
-    (stats : StatisticsData d Sector)
-    (spinData : SpinData d Sector)
-    (_h_dim : d ≥ 4) (ρ : Sector) : Prop :=
-  ((∃ n : ℤ, spinData.spin ρ = (n : ScalingDimension)) → selfStatistics stats ρ = 1) ∧
-  ((∃ n : ℤ, spinData.spin ρ = (n : ScalingDimension) + (1 / 2 : ScalingDimension)) →
-    selfStatistics stats ρ = -1)
 
 /- ============= COMPLETE DHR SUPERSELECTION STRUCTURE ============= -/
 
