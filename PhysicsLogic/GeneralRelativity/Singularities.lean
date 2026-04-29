@@ -41,12 +41,6 @@ def GenericityCondition (ct : ConnectionTheory metric) : Prop :=
   (∀ (γ : Curve), TimelikeGeodesic ct γ →
     ∃ t, ∃ μ ν, tangentVector γ t μ * tangentVector γ t ν ≠ 0)
 
-/-- A radial scalar curvature invariant blows up at the origin when every
-positive radial neighborhood contains a radius where the invariant exceeds any
-prescribed finite bound. -/
-def RadialInvariantBlowsUpAtOrigin (K : ℝ → ℝ) : Prop :=
-  ∀ C : ℝ, ∀ ε > 0, ∃ r : ℝ, 0 < r ∧ r < ε ∧ K r > C
-
 /-- The simplest displayed curvature blow-up profile, proportional to `1/r`. -/
 noncomputable def inverseRadiusInvariant (strength : ℝ) (r : ℝ) : ℝ :=
   strength / r
@@ -55,7 +49,8 @@ noncomputable def inverseRadiusInvariant (strength : ℝ) (r : ℝ) : ℝ :=
 neighborhood of the origin. -/
 theorem inverseRadiusInvariant_blowsUpAtOrigin
     (strength : ℝ) (hstrength : 0 < strength) :
-    RadialInvariantBlowsUpAtOrigin (inverseRadiusInvariant strength) := by
+    ∀ C : ℝ, ∀ ε > 0, ∃ r : ℝ,
+      0 < r ∧ r < ε ∧ inverseRadiusInvariant strength r > C := by
   intro C ε hε
   let B : ℝ := |C| + 1
   have hB_pos : 0 < B := by

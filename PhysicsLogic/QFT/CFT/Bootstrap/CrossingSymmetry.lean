@@ -20,20 +20,16 @@ structure CrossRatios where
   v : ScalingDimension
   positive : u > 0 ∧ v > 0
 
-/-- Compute cross-ratios from four points (in Euclidean signature) -/
-def CrossRatiosPositiveFrom4Points {d : ℕ}
-    (x₁ x₂ x₃ x₄ : Fin d → ℝ) : Prop :=
-  let x₁₂ := euclideanDistance x₁ x₂
-  let x₁₃ := euclideanDistance x₁ x₃
-  let x₁₄ := euclideanDistance x₁ x₄
-  let x₂₃ := euclideanDistance x₂ x₃
-  let x₂₄ := euclideanDistance x₂ x₄
-  let x₃₄ := euclideanDistance x₃ x₄
-  ((x₁₂ * x₃₄) / (x₁₃ * x₂₄) > 0) ∧ ((x₁₄ * x₂₃) / (x₁₃ * x₂₄) > 0)
-
 noncomputable def crossRatiosFrom4Points {d : ℕ}
   (x₁ x₂ x₃ x₄ : Fin d → ℝ)
-  (h_pos : CrossRatiosPositiveFrom4Points x₁ x₂ x₃ x₄) :
+  (h_pos :
+    let x₁₂ := euclideanDistance x₁ x₂
+    let x₁₃ := euclideanDistance x₁ x₃
+    let x₁₄ := euclideanDistance x₁ x₄
+    let x₂₃ := euclideanDistance x₂ x₃
+    let x₂₄ := euclideanDistance x₂ x₄
+    let x₃₄ := euclideanDistance x₃ x₄
+    ((x₁₂ * x₃₄) / (x₁₃ * x₂₄) > 0) ∧ ((x₁₄ * x₂₃) / (x₁₃ * x₂₄) > 0)) :
   CrossRatios :=
   let x₁₂ := euclideanDistance x₁ x₂
   let x₁₃ := euclideanDistance x₁ x₃

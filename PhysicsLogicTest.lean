@@ -1811,7 +1811,8 @@ example {consts : GRConstants} (bh : BlackHole consts) :
   bh.eventHorizon_eq_EventHorizon
 
 example (strength : ℝ) (hstrength : 0 < strength) :
-    RadialInvariantBlowsUpAtOrigin (inverseRadiusInvariant strength) :=
+    ∀ C : ℝ, ∀ ε > 0, ∃ r : ℝ,
+      0 < r ∧ r < ε ∧ inverseRadiusInvariant strength r > C :=
   inverseRadiusInvariant_blowsUpAtOrigin strength hstrength
 
 example (m1 m2 : InvariantMass) (hm1 : m1 > 0) (hm2 : m2 > 0) :
