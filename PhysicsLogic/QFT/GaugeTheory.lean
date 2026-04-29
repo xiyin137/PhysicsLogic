@@ -5,6 +5,7 @@ import PhysicsLogic.QFT.GaugeTheory.ThetaVacua
 import PhysicsLogic.QFT.GaugeTheory.GlobalForms
 import PhysicsLogic.QFT.GaugeTheory.FlatConnectionsOnTori
 import PhysicsLogic.QFT.GaugeTheory.QCD
+import PhysicsLogic.QFT.GaugeTheory.VafaWitten
 
 /-!
 # Quantum Gauge Theory

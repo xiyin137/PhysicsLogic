@@ -77,6 +77,7 @@ SUBSTANTIVE_THEOREM_OVERRIDES = %w[
   PhysicsLogic.ParticlePhysics.StandardModel.minimal_u1CubedAnomaly_cancel
   PhysicsLogic.QFT.CFT.TwoDimensional.free_boson_plus_majorana_total_c
   PhysicsLogic.QFT.CFT.TwoDimensional.ising_critical_exponents_from_kac_weights
+  PhysicsLogic.QFT.GaugeTheory.VafaWitten.vafaWitten_no_vector_SSB_nonsinglet_chiral_limit
   PhysicsLogic.Quantum.pureToDensityOp_self_adjoint
   PhysicsLogic.Quantum.pureToDensityOp_positive
   PhysicsLogic.Quantum.expectation_im_zero
