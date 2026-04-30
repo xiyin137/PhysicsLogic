@@ -288,18 +288,4 @@ structure RenormalizedTheoryPresentation where
   physicalRegime : List ValidityRegimeKind
   physicalRegimeNonempty : physicalRegime ≠ []
 
-theorem RenormalizedTheoryPresentation.couplingDefinition_uses_scheme
-    (presentation : RenormalizedTheoryPresentation.{u, v, w, x})
-    {definition : CouplingRenormalization}
-    (hdefinition : definition ∈ presentation.couplingDefinitions) :
-    definition.scheme.id = presentation.scheme.id :=
-  presentation.couplingDefinitionsUseScheme definition hdefinition
-
-theorem RenormalizedTheoryPresentation.operatorDefinition_uses_scheme
-    (presentation : RenormalizedTheoryPresentation.{u, v, w, x})
-    {definition : OperatorRenormalization}
-    (hdefinition : definition ∈ presentation.operatorDefinitions) :
-    definition.scheme.id = presentation.scheme.id :=
-  presentation.operatorDefinitionsUseScheme definition hdefinition
-
 end PhysicsLogic.QFT.Renormalization
