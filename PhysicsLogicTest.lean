@@ -974,7 +974,7 @@ example {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
     definition.relation regulator
       (definition.bareCouplingAtRegulator regulator)
       definition.physicalCoupling :=
-  definition.defined_by_relation regulator
+  definition.relation_holds regulator
 
 example {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
     {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}

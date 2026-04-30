@@ -614,17 +614,6 @@ structure StandardModelPhysicalCouplingDefinition
       relation regulator (bareCouplingAtRegulator regulator) physicalCoupling
   prescriptionSupport : SupportId
 
-theorem StandardModelPhysicalCouplingDefinition.defined_by_relation
-    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
-    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
-    {pathIntegral : StandardModelRegularizedPathIntegral lagrangian}
-    (definition : StandardModelPhysicalCouplingDefinition pathIntegral)
-    (regulator : pathIntegral.Regulator) :
-    definition.relation regulator
-      (definition.bareCouplingAtRegulator regulator)
-      definition.physicalCoupling :=
-  definition.relation_holds regulator
-
 structure StandardModelPhysicalOperatorDefinition
     {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
     {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
@@ -637,15 +626,6 @@ structure StandardModelPhysicalOperatorDefinition
   relation_holds :
     relationToBareInsertion selectedBareOperator physicalOperator
   normalizationSupport : SupportId
-
-theorem StandardModelPhysicalOperatorDefinition.defined_by_bare_insertion
-    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
-    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
-    {pathIntegral : StandardModelRegularizedPathIntegral lagrangian}
-    (definition : StandardModelPhysicalOperatorDefinition pathIntegral) :
-    definition.relationToBareInsertion
-      definition.selectedBareOperator definition.physicalOperator :=
-  definition.relation_holds
 
 /-- Renormalized Standard Model presentation: physical couplings and physical
 operators are definitions relative to bare couplings, bare insertions,
