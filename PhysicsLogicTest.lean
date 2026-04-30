@@ -1002,7 +1002,7 @@ example {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
     (classification : StandardModelEFTClassification lagrangian) :
     classification.compositeFramework.qcdSubsector.toQFTFramework.uvStatus =
       UVCompletionStatus.asymptoticallyFreeUVCompleteSector :=
-  classification.qcd_uvStatus
+  rfl
 
 example (data : HeteroticWorldsheetData) :
     SourceClaim :=

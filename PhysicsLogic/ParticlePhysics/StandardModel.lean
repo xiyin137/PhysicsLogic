@@ -682,20 +682,6 @@ def StandardModelQCDSubsector.toQFTFramework
     PhysicsLogic.QFT.QFTFramework :=
   sector.qcdSector.toQFTFramework sector.frameworkId
 
-theorem StandardModelElectroweakSubsector.toQFTFramework_uvStatus
-    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
-    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
-    (sector : StandardModelElectroweakSubsector lagrangian) :
-    sector.toQFTFramework.uvStatus =
-      PhysicsLogic.QFT.UVCompletionStatus.perturbativeDerivativeExpansionOnly :=
-  rfl
-
-theorem StandardModelQCDSubsector.toQFTFramework_uvStatus
-    (sector : StandardModelQCDSubsector) :
-    sector.toQFTFramework.uvStatus =
-      PhysicsLogic.QFT.UVCompletionStatus.asymptoticallyFreeUVCompleteSector :=
-  rfl
-
 theorem StandardModelQCDSubsector.not_derivativeEFT
     (sector : StandardModelQCDSubsector) :
     sector.qcdSector.definitionMode ≠
@@ -770,21 +756,5 @@ theorem StandardModelEFTClassification.qcdSector_not_derivativeEFT
     classification.qcdSector.definitionMode ≠
       PhysicsLogic.QFT.QFTDefinitionMode.perturbativeDerivativeEFT :=
   classification.qcdSector.not_perturbativeDerivativeEFT
-
-theorem StandardModelEFTClassification.electroweak_uvStatus
-    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
-    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
-    (classification : StandardModelEFTClassification lagrangian) :
-    classification.compositeFramework.electroweakSubsector.toQFTFramework.uvStatus =
-      PhysicsLogic.QFT.UVCompletionStatus.perturbativeDerivativeExpansionOnly :=
-  rfl
-
-theorem StandardModelEFTClassification.qcd_uvStatus
-    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
-    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
-    (classification : StandardModelEFTClassification lagrangian) :
-    classification.compositeFramework.qcdSubsector.toQFTFramework.uvStatus =
-      PhysicsLogic.QFT.UVCompletionStatus.asymptoticallyFreeUVCompleteSector :=
-  rfl
 
 end PhysicsLogic.ParticlePhysics.StandardModel
