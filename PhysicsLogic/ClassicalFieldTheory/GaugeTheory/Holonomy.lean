@@ -46,11 +46,26 @@ structure TwistedHolonomyTuple (G Z : Type u) [Group G] [Group Z] (n : Nat) wher
 abbrev TwistedThreeTorusHolonomy (G Z : Type u) [Group G] [Group Z] :=
   TwistedHolonomyTuple G Z 3
 
-structure HolonomySectorData (G : Type u) [Group G] where
+/-- A labeled `T^3` holonomy sector is either an ordinary commuting triple or
+an almost-commuting triple with a central twist. -/
+inductive ThreeTorusHolonomySector (G Z : Type u) [Group G] [Group Z] where
+  | ordinary : FlatThreeTorusHolonomy G -> ThreeTorusHolonomySector G Z
+  | twisted : TwistedThreeTorusHolonomy G Z -> ThreeTorusHolonomySector G Z
+
+namespace ThreeTorusHolonomySector
+
+/-- Underlying holonomy triple for either ordinary or twisted sectors. -/
+def holonomyAt {G Z : Type u} [Group G] [Group Z]
+    (sector : ThreeTorusHolonomySector G Z) : Fin 3 -> G :=
+  match sector with
+  | .ordinary tuple => tuple.holonomy
+  | .twisted tuple => tuple.holonomy
+
+end ThreeTorusHolonomySector
+
+structure HolonomySectorData (G Z : Type u) [Group G] [Group Z] where
   SectorLabel : Type v
-  holonomyAt : SectorLabel -> Fin 3 -> G
-  ordinarySectors : SectorLabel -> Prop
-  twistedSectors : SectorLabel -> Prop
+  sector : SectorLabel -> ThreeTorusHolonomySector G Z
   classificationSupport : SupportId
   notes : String := ""
 
