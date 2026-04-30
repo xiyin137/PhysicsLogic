@@ -181,10 +181,6 @@ noncomputable def cutoffBlockPairedSpectrum
   bosonicZeroModeFintype := inferInstance
   fermionicZeroModeFintype := inferInstance
   betaValue := fun beta => beta.value
-  positiveBeta := fun beta => 0 < beta.value
-  positiveBeta_value_pos := by
-    intro beta h
-    exact h
   block := fun level => cutoffPairingBlock level.val
   block_energy_nonnegative := by
     intro level
@@ -201,18 +197,11 @@ noncomputable def cutoffGroundStateSpectrum
     FiniteBlockGroundStateSpectrum.{0, 0, 0, 0} PositiveOscillatorBeta where
   toFiniteBlockPairedSpectrum := cutoffBlockPairedSpectrum cutoff
   State := CutoffOscillatorState cutoff
-  bosonicSector := fun state => CutoffBosonicSector state
-  fermionicSector := fun state => CutoffFermionicSector state
-  zeroEnergyState := fun state => cutoffStateEnergy state = 0
+  zeroEnergyCondition := fun state => cutoffStateEnergy state = 0
+  stateEnergy := cutoffStateEnergy
+  zeroEnergy_iff_stateEnergy_zero := fun _ => Iff.rfl
   bosonicZeroModeState := fun _ => CutoffOscillatorState.zeroBoson
   fermionicZeroModeState := fun mode => Fin.elim0 mode
-  bosonicZeroMode_isBosonic := by
-    intro mode
-    cases mode
-    exact CutoffBosonicSector.zero
-  fermionicZeroMode_isFermionic := by
-    intro mode
-    exact Fin.elim0 mode
   bosonicZeroMode_zeroEnergy := by
     intro mode
     cases mode
@@ -283,9 +272,20 @@ theorem cutoffBlockSpectrum_nonzeroIndex_zeroEnergyState
       (spectrum.toFinitePairedSpectrum).zeroModeIndex ≠ 0 := by
     change (1 : Int) ≠ 0
     norm_num
-  exact
+  rcases
     FiniteBlockGroundStateSpectrum.zeroModeIndex_nonzero_implies_zeroEnergyState
-      ground h_nonzero
+      ground h_nonzero with
+    ⟨state, hzero, hmode⟩
+  refine ⟨state, hzero, ?_⟩
+  cases hmode with
+  | inl h_boson =>
+      rcases h_boson with ⟨mode, hstate⟩
+      cases mode
+      rw [hstate]
+      exact Or.inl CutoffBosonicSector.zero
+  | inr h_fermion =>
+      rcases h_fermion with ⟨mode, _hstate⟩
+      exact Fin.elim0 mode
 
 /-- The computed nonzero finite graded trace itself produces a zero-energy
 oscillator state; the proof factors through the reusable finite trace-to-ground
@@ -295,15 +295,29 @@ theorem cutoffBlockSpectrum_nonzeroTrace_zeroEnergyState
     ∃ state : CutoffOscillatorState cutoff,
       cutoffStateEnergy state = 0 ∧
         (CutoffBosonicSector state ∨ CutoffFermionicSector state) := by
-  refine
-    FiniteBlockGroundStateSpectrum.zeroEnergyState_of_gradedTraceReal_ne_zero
-      (cutoffGroundStateSpectrum cutoff) beta ?_
-  intro h_trace_zero
-  have h_trace_one :
+  have h_trace_ne :
       ((cutoffGroundStateSpectrum cutoff).toFiniteBlockPairedSpectrum.toFinitePairedSpectrum).gradedTraceReal
-          beta = (1 : ℝ) :=
-    cutoffBlockPairedSpectrum_trace_eq_one beta cutoff
-  rw [h_trace_one] at h_trace_zero
-  norm_num at h_trace_zero
+          beta ≠ 0 := by
+    intro h_trace_zero
+    have h_trace_one :
+        ((cutoffGroundStateSpectrum cutoff).toFiniteBlockPairedSpectrum.toFinitePairedSpectrum).gradedTraceReal
+            beta = (1 : ℝ) :=
+      cutoffBlockPairedSpectrum_trace_eq_one beta cutoff
+    rw [h_trace_one] at h_trace_zero
+    norm_num at h_trace_zero
+  rcases
+    FiniteBlockGroundStateSpectrum.zeroEnergyState_of_gradedTraceReal_ne_zero
+      (cutoffGroundStateSpectrum cutoff) beta h_trace_ne with
+    ⟨state, hzero, hmode⟩
+  refine ⟨state, hzero, ?_⟩
+  cases hmode with
+  | inl h_boson =>
+      rcases h_boson with ⟨mode, hstate⟩
+      cases mode
+      rw [hstate]
+      exact Or.inl CutoffBosonicSector.zero
+  | inr h_fermion =>
+      rcases h_fermion with ⟨mode, _hstate⟩
+      exact Fin.elim0 mode
 
 end PhysicsLogic.Examples.SUSYHarmonicOscillator

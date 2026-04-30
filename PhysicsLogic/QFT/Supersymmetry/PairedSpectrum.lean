@@ -27,17 +27,16 @@ universe u v w
 /-- Finite spectral data for a Witten-index computation.
 
 The fields carry the physical structure used by the cancellation proof:
-positive regulator values, real nonnegative energies, a zero-energy predicate
-identified with `E = 0`, and boson/fermion multiplicities paired away from
-zero energy. -/
+real nonnegative energies, a zero-energy predicate identified with `E = 0`,
+and boson/fermion multiplicities paired away from zero energy. Positive trace
+parameters are the canonical inequality `0 < betaValue beta`, not a supplied
+predicate. -/
 structure FinitePairedSpectrum (Beta : Type v) where
   EnergyLevel : Type u
   fintypeEnergy : Fintype EnergyLevel
   zeroEnergy : EnergyLevel -> Prop
   decidableZeroEnergy : DecidablePred zeroEnergy
   betaValue : Beta -> ℝ
-  positiveBeta : Beta -> Prop
-  positiveBeta_value_pos : ∀ beta, positiveBeta beta -> 0 < betaValue beta
   energy : EnergyLevel -> ℝ
   energy_nonnegative : ∀ level, 0 ≤ energy level
   zeroEnergy_iff_energy_zero :
@@ -73,8 +72,6 @@ structure FiniteBlockPairedSpectrum (Beta : Type v) where
   bosonicZeroModeFintype : Fintype BosonicZeroMode
   fermionicZeroModeFintype : Fintype FermionicZeroMode
   betaValue : Beta -> ℝ
-  positiveBeta : Beta -> Prop
-  positiveBeta_value_pos : ∀ beta, positiveBeta beta -> 0 < betaValue beta
   block : PositiveLevel -> NonzeroEnergySUSYPairingBlock
   block_energy_nonnegative : ∀ level, 0 ≤ (block level).energy
   support : SupportId
@@ -86,21 +83,34 @@ positive cardinality. -/
 structure FiniteBlockGroundStateSpectrum (Beta : Type v)
     extends FiniteBlockPairedSpectrum.{u, v} Beta where
   State : Type u
-  bosonicSector : State -> Prop
-  fermionicSector : State -> Prop
-  zeroEnergyState : State -> Prop
+  zeroEnergyCondition : State -> Prop
+  stateEnergy : State -> ℝ
+  zeroEnergy_iff_stateEnergy_zero :
+    ∀ state, zeroEnergyCondition state ↔ stateEnergy state = 0
   bosonicZeroModeState : BosonicZeroMode -> State
   fermionicZeroModeState : FermionicZeroMode -> State
-  bosonicZeroMode_isBosonic :
-    ∀ mode, bosonicSector (bosonicZeroModeState mode)
-  fermionicZeroMode_isFermionic :
-    ∀ mode, fermionicSector (fermionicZeroModeState mode)
   bosonicZeroMode_zeroEnergy :
-    ∀ mode, zeroEnergyState (bosonicZeroModeState mode)
+    ∀ mode, zeroEnergyCondition (bosonicZeroModeState mode)
   fermionicZeroMode_zeroEnergy :
-    ∀ mode, zeroEnergyState (fermionicZeroModeState mode)
+    ∀ mode, zeroEnergyCondition (fermionicZeroModeState mode)
+
+namespace FinitePairedSpectrum
+
+/-- Positive trace parameters for finite paired spectra are exactly positive
+real values of the supplied regulator map. -/
+def positiveBeta {Beta : Type v}
+    (spectrum : FinitePairedSpectrum.{u, v} Beta) (beta : Beta) : Prop :=
+  0 < spectrum.betaValue beta
+
+end FinitePairedSpectrum
 
 namespace FiniteBlockPairedSpectrum
+
+/-- Positive trace parameters for block-paired spectra are exactly positive
+real values of the supplied regulator map. -/
+def positiveBeta {Beta : Type v}
+    (spectrum : FiniteBlockPairedSpectrum.{u, v} Beta) (beta : Beta) : Prop :=
+  0 < spectrum.betaValue beta
 
 /-- The number of bosonic zero modes is the cardinality of the typed finite
 zero-mode sector, not an independent numeric field. -/
@@ -133,8 +143,6 @@ noncomputable def toFinitePairedSpectrum {Beta : Type v}
     intro level
     cases level <;> infer_instance
   betaValue := spectrum.betaValue
-  positiveBeta := spectrum.positiveBeta
-  positiveBeta_value_pos := spectrum.positiveBeta_value_pos
   energy := fun
     | none => 0
     | some level => (spectrum.block level).energy
@@ -445,6 +453,27 @@ end FiniteBlockPairedSpectrum
 
 namespace FiniteBlockGroundStateSpectrum
 
+/-- A state lies in the typed bosonic zero-mode image when it is one of the
+selected bosonic zero-mode representatives. -/
+def IsBosonicZeroModeState {Beta : Type v}
+    (spectrum : FiniteBlockGroundStateSpectrum.{u, v} Beta)
+    (state : spectrum.State) : Prop :=
+  ∃ mode, state = spectrum.bosonicZeroModeState mode
+
+/-- A state lies in the typed fermionic zero-mode image when it is one of the
+selected fermionic zero-mode representatives. -/
+def IsFermionicZeroModeState {Beta : Type v}
+    (spectrum : FiniteBlockGroundStateSpectrum.{u, v} Beta)
+    (state : spectrum.State) : Prop :=
+  ∃ mode, state = spectrum.fermionicZeroModeState mode
+
+/-- A finite ground state is not accepted via a free predicate: it must be one
+of the selected bosonic or fermionic zero-mode representatives. -/
+def IsZeroModeState {Beta : Type v}
+    (spectrum : FiniteBlockGroundStateSpectrum.{u, v} Beta)
+    (state : spectrum.State) : Prop :=
+  spectrum.IsBosonicZeroModeState state ∨ spectrum.IsFermionicZeroModeState state
+
 /-- A nonzero finite block-derived index gives an actual zero-energy state in
 one of the graded sectors.  Analytic continuum and regulator bridges are still
 separate hypotheses; this theorem only performs the finite ground-state step. -/
@@ -453,8 +482,7 @@ theorem zeroModeIndex_nonzero_implies_zeroEnergyState {Beta : Type v}
     (h_nonzero :
       (spectrum.toFiniteBlockPairedSpectrum.toFinitePairedSpectrum).zeroModeIndex ≠ 0) :
     ∃ state : spectrum.State,
-      spectrum.zeroEnergyState state ∧
-        (spectrum.bosonicSector state ∨ spectrum.fermionicSector state) := by
+      spectrum.zeroEnergyCondition state ∧ spectrum.IsZeroModeState state := by
   have h_sector :
       Nonempty spectrum.BosonicZeroMode ∨ Nonempty spectrum.FermionicZeroMode :=
     FiniteBlockPairedSpectrum.zeroModeIndex_nonzero_implies_zeroMode_nonempty
@@ -465,13 +493,13 @@ theorem zeroModeIndex_nonzero_implies_zeroEnergyState {Beta : Type v}
       exact
         ⟨spectrum.bosonicZeroModeState mode,
           spectrum.bosonicZeroMode_zeroEnergy mode,
-          Or.inl (spectrum.bosonicZeroMode_isBosonic mode)⟩
+          Or.inl ⟨mode, rfl⟩⟩
   | inr h_fermion =>
       rcases h_fermion with ⟨mode⟩
       exact
         ⟨spectrum.fermionicZeroModeState mode,
           spectrum.fermionicZeroMode_zeroEnergy mode,
-          Or.inr (spectrum.fermionicZeroMode_isFermionic mode)⟩
+          Or.inr ⟨mode, rfl⟩⟩
 
 /-- A nonzero finite graded trace produces an actual zero-energy state in one
 of the graded sectors.  This composes the finite trace-cancellation theorem
@@ -483,8 +511,7 @@ theorem zeroEnergyState_of_gradedTraceReal_ne_zero {Beta : Type v}
     (h_trace :
       (spectrum.toFiniteBlockPairedSpectrum.toFinitePairedSpectrum).gradedTraceReal beta ≠ 0) :
     ∃ state : spectrum.State,
-      spectrum.zeroEnergyState state ∧
-        (spectrum.bosonicSector state ∨ spectrum.fermionicSector state) := by
+      spectrum.zeroEnergyCondition state ∧ spectrum.IsZeroModeState state := by
   have h_nonzero :
       (spectrum.toFiniteBlockPairedSpectrum.toFinitePairedSpectrum).zeroModeIndex ≠ 0 := by
     intro h_index_zero

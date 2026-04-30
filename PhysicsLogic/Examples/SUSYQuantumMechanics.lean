@@ -735,10 +735,6 @@ noncomputable def pairedSpectrumFiniteBlockPairedSpectrum :
   bosonicZeroModeFintype := inferInstance
   fermionicZeroModeFintype := inferInstance
   betaValue := fun beta => beta.value
-  positiveBeta := fun beta => beta.value > 0
-  positiveBeta_value_pos := by
-    intro beta h
-    exact h
   block := fun _ => pairedPositiveEnergyBlock
   block_energy_nonnegative := by
     intro level
@@ -755,18 +751,17 @@ noncomputable def pairedSpectrumFiniteGroundStateSpectrum :
     FiniteBlockGroundStateSpectrum.{0, 0} ValidationBeta where
   toFiniteBlockPairedSpectrum := pairedSpectrumFiniteBlockPairedSpectrum
   State := TwoModeFockState
-  bosonicSector := twoModeFockGrading.bosonicSector
-  fermionicSector := twoModeFockGrading.fermionicSector
-  zeroEnergyState := fun state => pairedSpectrumSUSYAlgebra.hamiltonian state = 0
+  zeroEnergyCondition := fun state => pairedSpectrumSUSYAlgebra.hamiltonian state = 0
+  stateEnergy := fun state => ‖pairedSpectrumSUSYAlgebra.hamiltonian state‖
+  zeroEnergy_iff_stateEnergy_zero := by
+    intro state
+    constructor
+    · intro h
+      simp [h]
+    · intro h
+      exact norm_eq_zero.mp h
   bosonicZeroModeState := fun _ => unpairedBosonicZeroMode
   fermionicZeroModeState := fun mode => Fin.elim0 mode
-  bosonicZeroMode_isBosonic := by
-    intro mode
-    cases mode
-    exact unpairedBosonicZeroMode_isBosonic
-  fermionicZeroMode_isFermionic := by
-    intro mode
-    exact Fin.elim0 mode
   bosonicZeroMode_zeroEnergy := by
     intro mode
     cases mode
@@ -864,9 +859,20 @@ theorem pairedSpectrum_nonzeroIndex_zeroEnergyState :
         pairedSpectrumFiniteGroundStateSpectrum.toFiniteBlockPairedSpectrum).zeroModeIndex ≠ 0 := by
     change (1 : Int) ≠ 0
     norm_num
-  exact
+  rcases
     FiniteBlockGroundStateSpectrum.zeroModeIndex_nonzero_implies_zeroEnergyState
-      pairedSpectrumFiniteGroundStateSpectrum h_nonzero
+      pairedSpectrumFiniteGroundStateSpectrum h_nonzero with
+    ⟨state, hzero, hmode⟩
+  refine ⟨state, hzero, ?_⟩
+  cases hmode with
+  | inl h_boson =>
+      rcases h_boson with ⟨mode, hstate⟩
+      cases mode
+      rw [hstate]
+      exact Or.inl unpairedBosonicZeroMode_isBosonic
+  | inr h_fermion =>
+      rcases h_fermion with ⟨mode, hstate⟩
+      exact Fin.elim0 mode
 
 /-- Capabilities that a SUSY-QM validation example may exercise.  This keeps
 the scope of concrete examples queryable in Lean instead of burying it in a
