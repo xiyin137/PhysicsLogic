@@ -334,7 +334,7 @@ example : (4 : Nat) = 4 :=
 example :
     stringSourceSmokeToken.claim.id =
       mkSupportId "test.string_source_claim" :=
-  stringSourceSmokeToken.claim_id_eq
+  stringSourceSmokeToken.support_eq
 
 example (Target : Type*) :
     PhysicsLogic.StringTheory.WeylInvariantBackground

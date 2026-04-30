@@ -112,11 +112,6 @@ namespace SourceClaimFor
 def discharge {id : String} {P : Prop} (h : SourceClaimFor id P) : P :=
   h.statement_iff.mp h.claim.evidence
 
-/-- The wrapped source claim carries the support id named by the stable key. -/
-theorem claim_id_eq {id : String} {P : Prop}
-    (h : SourceClaimFor id P) : h.claim.id = PaperLogic.mkSupportId id :=
-  h.support_eq
-
 /-- Build an aligned source claim when the source statement is definitionally the
 target proposition. -/
 def exact (id : String) (claim : SourceClaim)

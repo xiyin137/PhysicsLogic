@@ -3,11 +3,11 @@ PhysicsLogic/Assumptions.lean,13,PhysicsLogic.PhysicsAssumption,structure,needs-
 PhysicsLogic/Assumptions.lean,38,PhysicsLogic.MathSupportAssumption,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/Assumptions.lean,64,PhysicsLogic.SourceClaim,structure,needs-review,needs-review,needs-review,yes,needs-review,fix,Prop/law fields require coherence review
 PhysicsLogic/Assumptions.lean,104,PhysicsLogic.SourceClaimFor,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
-PhysicsLogic/Assumptions.lean,137,PhysicsLogic.SourceClaimAlignment,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
-PhysicsLogic/Assumptions.lean,141,PhysicsLogic.AssumptionKind,inductive,needs-review,yes,needs-review,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
-PhysicsLogic/Assumptions.lean,149,PhysicsLogic.ProofPriority,inductive,needs-review,yes,needs-review,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
-PhysicsLogic/Assumptions.lean,156,PhysicsLogic.AssumptionClassification,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
-PhysicsLogic/Assumptions.lean,516,PhysicsLogic.AssumptionEntry,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
+PhysicsLogic/Assumptions.lean,132,PhysicsLogic.SourceClaimAlignment,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
+PhysicsLogic/Assumptions.lean,136,PhysicsLogic.AssumptionKind,inductive,needs-review,yes,needs-review,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
+PhysicsLogic/Assumptions.lean,144,PhysicsLogic.ProofPriority,inductive,needs-review,yes,needs-review,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
+PhysicsLogic/Assumptions.lean,151,PhysicsLogic.AssumptionClassification,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
+PhysicsLogic/Assumptions.lean,511,PhysicsLogic.AssumptionEntry,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/ClassicalFieldTheory/Action.lean,12,PhysicsLogic.ClassicalFieldTheory.ActionTheory,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/ClassicalFieldTheory/Action.lean,37,PhysicsLogic.ClassicalFieldTheory.PoissonStructure,structure,needs-review,needs-review,yes,yes,needs-review,fix,contains Type carrier needing laws or intended-instance documentation
 PhysicsLogic/ClassicalFieldTheory/Electromagnetic.lean,16,PhysicsLogic.ClassicalFieldTheory.AffineEMPotential,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete

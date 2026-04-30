@@ -30,13 +30,6 @@ theorem discharge {id : String} {P : Prop}
     (h : StringSourceClaim id P) : P :=
   h.statement_iff.mp h.claim.evidence
 
-/-- The wrapped source claim has the support id named by the string-theory
-assumption key. -/
-theorem claim_id_eq {id : String} {P : Prop}
-    (h : StringSourceClaim id P) :
-    h.claim.id = PaperLogic.mkSupportId id :=
-  h.support_eq
-
 /-- Build a string-source claim when the source statement is definitionally the
 target proposition. -/
 def exact (id : String) (claim : SourceClaim)
