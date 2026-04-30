@@ -64,9 +64,6 @@ structure BlackHoleInformation where
   radiationEntropy_zero_after_evaporation :
     ∀ t, evaporationComplete t → radiationEntropy t = 0
 
-/-- Teleportation classical cost (2 classical bits for qubits) -/
-def teleportation_classical_cost : EntropyMeasure := 2
-
 variable {H : Type _} [QuantumStateSpace H]
 
 /-- Entropy functionals entering strong subadditivity for a fixed tripartite state space. -/
