@@ -94,7 +94,7 @@ non-paper-organized validation modules:
 | Inner-product convention was undocumented | `Quantum/Basic.lean` documents Mathlib's conjugate-linear-first convention. |
 | Schwartz functions were placeholder predicates | Wightman test functions use Mathlib `SchwartzMap` through `MathSupport.FoundationalImports`. |
 | Actions and Lagrangian densities were independent | `ActionTheory`/path-integral data now carry integral/evaluation equalities. |
-| Field derivatives could be arbitrary functions | `FieldDerivatives` now carries a differentiable-field domain, Mathlib `DifferentiableAt` evidence, and agreement with `fderiv` on that domain. |
+| Field derivatives could be arbitrary functions | `FieldDerivatives` now uses the canonical `AnalyticallyDifferentiableField` Mathlib condition and requires agreement with `fderiv` on that condition. |
 | Poisson brackets lacked Poisson-algebra laws | `PoissonStructure` now includes commutative algebra operations, evaluation laws, bilinearity, antisymmetry, Jacobi, and Leibniz. |
 | Path integrals lacked measure-theoretic content | Regularized path-integral data now includes Mathlib measurable spaces/measures and integral equalities. |
 | `EFETheory` quantified over arbitrary stress tensors | `EFETheory` now has a selected stress tensor tied to the variational setup. |
@@ -160,7 +160,7 @@ formalization remain as visible migration work.
 | 3.4 Klein-Gordon operator arbitrary | Resolved in Lean | LSZ KG data exposes the d'Alembertian formula and mass-term equation. |
 | 3.5 Yang-Mills action arbitrary | Resolved in Lean | Yang-Mills action is tied to curvature-quadratic density and gauge-equivalence invariance. |
 | 3.6 Action/Lagrangian unrelated | Resolved in Lean | Classical field action carries the spacetime integral law; path-integral action presentations also expose local-action laws. |
-| 3.7 `FieldDerivatives.partialDerivative` arbitrary | Resolved in Lean | Partial derivatives agree with Mathlib `fderiv` on an explicit differentiable-field domain. |
+| 3.7 `FieldDerivatives.partialDerivative` arbitrary | Resolved in Lean | Partial derivatives agree with Mathlib `fderiv` for fields satisfying the canonical `AnalyticallyDifferentiableField` condition. |
 | 3.8 `PoissonStructure` no axioms | Resolved in Lean | The interface now states commutative algebra laws plus Poisson bilinearity, antisymmetry, Jacobi, and Leibniz. |
 | 3.9 `Z2GradedStateSpace` set-level | Resolved in Lean | SUSY grading is over a `QuantumStateSpace` with a self-adjoint involutive parity operator and sector eigenspace laws. |
 | 3.10 `SuperchargeData.odd` free proposition | Resolved in Lean | Oddness is anticommutation with parity plus sector exchange, not a user-filled flag. |

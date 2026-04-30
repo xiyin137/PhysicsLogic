@@ -29,6 +29,13 @@ structure SpinorTypes where
   /-- Dirac spinor type -/
   DiracSpinor : Type*
 
+/-- Analytic differentiability condition for a classical field.  This is a
+Mathlib calculus condition, not model-supplied physics data. -/
+def AnalyticallyDifferentiableField
+    (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (phi : ClassicalField F) : Prop :=
+  ∀ x : SpaceTimePoint, DifferentiableAt ℝ phi x
+
 /-- Structure for derivative operations on fields.
 
 The partial derivative is not an arbitrary operation: it is required to agree
@@ -37,22 +44,12 @@ and Lie derivatives remain framework data because their exact form depends on
 the connection/representation carried by the model, but the flat partial
 derivative is fixed by calculus rather than by user choice. -/
 structure FieldDerivatives (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F] where
-  /-- Fields on which this derivative package is meant to operate
-      analytically.  Outside this domain the total `partialDerivative` function
-      is only a convenience value; physics claims should carry membership in
-      this domain. -/
-  differentiableField : ClassicalField F -> Prop
-  /-- Domain membership supplies the Mathlib differentiability fact needed to
-      interpret the Frechet derivative. -/
-  differentiableAt :
-    ∀ (phi : ClassicalField F), differentiableField phi -> ∀ x : SpaceTimePoint,
-      DifferentiableAt ℝ phi x
   /-- Partial derivative ∂_μ φ -/
   partialDerivative : ClassicalField F → Fin 4 → ClassicalField F
   /-- Partial derivatives are directional Frechet derivatives in the μ-th
-      coordinate basis direction on the differentiable-field domain. -/
+      coordinate basis direction for analytically differentiable fields. -/
   partialDerivative_eq_fderiv :
-    ∀ (phi : ClassicalField F) (_hphi : differentiableField phi)
+    ∀ (phi : ClassicalField F) (_hphi : AnalyticallyDifferentiableField F phi)
       (mu : Fin 4) (x : SpaceTimePoint),
       partialDerivative phi mu x =
         fderiv ℝ phi x (fun nu : Fin 4 => if nu = mu then (1 : ℝ) else 0)

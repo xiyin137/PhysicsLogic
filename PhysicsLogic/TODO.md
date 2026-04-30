@@ -151,7 +151,8 @@ Latest semantic hardening pass:
 
 Additional agents-chat concern pass:
 - `FieldDerivatives.partialDerivative` is constrained by Mathlib `fderiv` in a
-  coordinate basis direction on an explicit differentiable-field domain.
+  coordinate basis direction for fields satisfying the canonical
+  `AnalyticallyDifferentiableField` condition.
 - Measurement probabilities are derived from effect expectations rather than
   stored as an independent table; generic measurement schemes also carry a
   total-probability functional and normalization law.
