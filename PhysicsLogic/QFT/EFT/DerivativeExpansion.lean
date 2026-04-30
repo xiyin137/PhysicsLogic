@@ -71,12 +71,6 @@ def PerturbativeDerivativeEFT.definitionMode
     QFTDefinitionMode :=
   QFTDefinitionMode.perturbativeDerivativeEFT
 
-theorem PerturbativeDerivativeEFT.mode_eq_perturbativeDerivativeEFT
-    {FieldConfiguration : Type u}
-    (eft : PerturbativeDerivativeEFT.{u, v, w, x} FieldConfiguration) :
-    eft.definitionMode = QFTDefinitionMode.perturbativeDerivativeEFT :=
-  rfl
-
 theorem PerturbativeDerivativeEFT.included_operator_symmetryAllowed
     {FieldConfiguration : Type u}
     (eft : PerturbativeDerivativeEFT.{u, v, w, x} FieldConfiguration)

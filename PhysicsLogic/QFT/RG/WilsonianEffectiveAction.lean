@@ -51,15 +51,6 @@ def WilsonianEffectiveActionFromNonperturbativeTheory.definitionMode
     QFTDefinitionMode :=
   QFTDefinitionMode.nonperturbativeWilsonianEffectiveAction
 
-theorem WilsonianEffectiveActionFromNonperturbativeTheory.mode_eq_nonperturbative
-    {MicroscopicTheory : Type u} {EffectiveField : Type v} {Scale : Type w}
-    (action :
-      WilsonianEffectiveActionFromNonperturbativeTheory
-        MicroscopicTheory EffectiveField Scale) :
-    action.definitionMode =
-      QFTDefinitionMode.nonperturbativeWilsonianEffectiveAction :=
-  rfl
-
 theorem WilsonianEffectiveActionFromNonperturbativeTheory.not_derivative_eft
     {MicroscopicTheory : Type u} {EffectiveField : Type v} {Scale : Type w}
     (action :

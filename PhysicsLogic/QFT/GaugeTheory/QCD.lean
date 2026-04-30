@@ -59,12 +59,6 @@ def QCDSector.definitionMode (_sector : QCDSector.{u, v, w, x}) :
     QFTDefinitionMode :=
   QFTDefinitionMode.sectorUVCompleteInsideLargerEFT
 
-theorem QCDSector.definitionMode_eq_sectorUVCompleteInsideLargerEFT
-    (sector : QCDSector.{u, v, w, x}) :
-    sector.definitionMode =
-      QFTDefinitionMode.sectorUVCompleteInsideLargerEFT :=
-  rfl
-
 theorem QCDSector.not_perturbativeDerivativeEFT
     (sector : QCDSector.{u, v, w, x}) :
     sector.definitionMode ≠ QFTDefinitionMode.perturbativeDerivativeEFT := by

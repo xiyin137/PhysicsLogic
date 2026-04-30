@@ -761,7 +761,7 @@ theorem StandardModelEFTClassification.derivativeExpansion_mode
     (classification : StandardModelEFTClassification lagrangian) :
     classification.derivativeExpansionEFT.definitionMode =
       PhysicsLogic.QFT.QFTDefinitionMode.perturbativeDerivativeEFT :=
-  classification.derivativeExpansionEFT.mode_eq_perturbativeDerivativeEFT
+  rfl
 
 theorem StandardModelEFTClassification.qcdSector_not_derivativeEFT
     {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
