@@ -494,13 +494,6 @@ theorem StandardModelBareLagrangianDensity.counterterms_are_terms
       lagrangian.countertermContribution Φ x :=
   lagrangian.density_eq_sum Φ x
 
-theorem StandardModelBareLagrangianDensity.counterterm_is_termFunctional
-    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
-    (lagrangian : StandardModelBareLagrangianDensity G SpaceTime d) :
-    lagrangian.termFunctional .counterterm =
-      lagrangian.countertermContribution :=
-  rfl
-
 /-- Gauge action of `SU(3) × SU(2) × U(1)` on the selected Standard Model field
 configuration space.  The gauge-fixed terms need not be gauge invariant; the
 unfixed density, including symmetry-compatible counterterm contribution, is. -/
