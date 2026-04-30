@@ -578,7 +578,7 @@ example :
 example :
     PhysicsLogic.Papers.Coleman2D.Meta.absorbedTheorems =
       [ `PhysicsLogic.QFT.Euclidean.Coleman2D.coleman_no_goldstone_2d,
-        `PhysicsLogic.Papers.Coleman2D.coleman_no_LRO_in_2d ] :=
+        `PhysicsLogic.Papers.Coleman2D.coleman_no_continuous_ssb_in_2d ] :=
   rfl
 
 example :
@@ -587,11 +587,11 @@ example :
   rfl
 
 example :
-    ∃ gap ∈ PhysicsLogic.Papers.Coleman2D.Meta.noLongRangeOrderFaithfulnessLedger.paperGaps,
+    ∃ gap ∈ PhysicsLogic.Papers.Coleman2D.Meta.noContinuousSSBFaithfulnessLedger.paperGaps,
       gap.capturedAs =
         PaperGapCapture.theoremBoundary
-          `PhysicsLogic.Papers.Coleman2D.coleman_no_LRO_in_2d := by
-  simp [PhysicsLogic.Papers.Coleman2D.Meta.noLongRangeOrderFaithfulnessLedger]
+          `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.ward_identity_goldstone := by
+  simp [PhysicsLogic.Papers.Coleman2D.Meta.noContinuousSSBFaithfulnessLedger]
 
 example :
     PhysicsLogic.Papers.Coleman2D.Meta.readerReconstruction.status =
@@ -604,7 +604,7 @@ example :
   simp [PhysicsLogic.Papers.Coleman2D.Meta.readerReconstruction]
 
 example :
-    `PhysicsLogic.Papers.Coleman2D.Meta.noLongRangeOrderFaithfulnessLedger ∈
+    `PhysicsLogic.Papers.Coleman2D.Meta.noContinuousSSBFaithfulnessLedger ∈
       PhysicsLogic.Papers.Coleman2D.Meta.readerReconstruction.requiredLedgers := by
   simp [PhysicsLogic.Papers.Coleman2D.Meta.readerReconstruction]
 
@@ -2014,7 +2014,7 @@ example (h : TensorField 4 4)
   linearizedMetricTensor_symmetric h h_symm x μ ν
 
 #check PhysicsLogic.QFT.Euclidean.Coleman2D.coleman_no_goldstone_2d
-#check PhysicsLogic.Papers.Coleman2D.coleman_no_LRO_in_2d
+#check PhysicsLogic.Papers.Coleman2D.coleman_no_continuous_ssb_in_2d
 #check PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem
 
 end PhysicsLogicTest

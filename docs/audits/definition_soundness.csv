@@ -169,7 +169,7 @@ PhysicsLogic/PaperLogic/Source.lean,39,PhysicsLogic.PaperLogic.SourceLocator,str
 PhysicsLogic/PaperLogic/Support.lean,15,PhysicsLogic.PaperLogic.SupportOrigin,inductive,needs-review,yes,needs-review,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/PaperLogic/Support.lean,26,PhysicsLogic.PaperLogic.SupportStatus,inductive,needs-review,yes,needs-review,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/PaperLogic/Support.lean,34,PhysicsLogic.PaperLogic.SupportHeader,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
-PhysicsLogic/Papers/Coleman2D.lean,22,PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses,structure,needs-review,needs-review,needs-review,needs-review,needs-review,fix,Prop/law fields require coherence review
+PhysicsLogic/Papers/Coleman2D.lean,22,PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/Papers/Kolmogorov.lean,37,PhysicsLogic.Turbulence.ReynoldsDecomposition,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/Papers/Kolmogorov.lean,151,PhysicsLogic.Turbulence.TurbulenceSetup,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/Papers/Kolmogorov.lean,246,PhysicsLogic.Turbulence.K41FirstHypothesis,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete

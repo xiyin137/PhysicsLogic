@@ -15,31 +15,37 @@ namespace PhysicsLogic.Papers.Coleman2D
 open PhysicsLogic.QFT.Euclidean
 open PhysicsLogic.QFT.Euclidean.Coleman2D
 
-/-- Coleman source hypotheses before the normalized analytic setup has been
-reconstructed.  These fields name the Ward-identity/Goldstone and
-two-dimensional infrared facts that should eventually produce the proved
-`Coleman2DSetup` inputs. -/
+/-- Coleman source hypotheses before the full OS/Ward/spectral reconstruction
+has been formalized.  The analytic paper steps are carried as typed bridges
+into the normalized `Coleman2DSetup`, rather than as free-floating
+propositions. -/
 structure ColemanSourceHypotheses (theory : QFT2D) where
   /-- Osterwalder-Schrader axioms for the Euclidean theory. -/
   os_axioms : OSAxioms theory
   /-- Continuous internal symmetry under consideration. -/
   symmetry : ContinuousSymmetry theory
-  /-- Ward-identity and current-algebra input used in Coleman's Goldstone
-      reduction. -/
-  ward_identity_goldstone : Prop
-  /-- Infrared logarithmic divergence of the massless two-dimensional scalar
-      contribution. -/
-  infrared_massless_fluctuation_divergence : Prop
-  /-- Infinite-volume vacuum/cluster-selection hypotheses needed to interpret
-      long-range order. -/
-  vacuum_cluster_selection : Prop
+  /-- Ward-identity and current-algebra bridge from continuous SSB to a
+      massless spectral pole. -/
+  ward_identity_goldstone : HasSSB theory → HasMasslessMode theory
+  /-- Infrared logarithmic divergence of every massless two-dimensional mode,
+      stated as unbounded mean-square fluctuations. -/
+  infrared_massless_fluctuation_divergence :
+    ∀ (_massless : HasMasslessMode theory),
+      ∀ M : ℝ, ∃ x : EuclideanPoint 2, meanSquareFluctuation theory x > M
 
-/-- Coleman 1973 source theorem: no long-range order survives for a continuous symmetry in two dimensions; deferred work is the derivation from OS reconstruction, Ward identities, spectral positivity, and the massless infrared logarithm. -/
-theorem coleman_no_LRO_in_2d
+/-- Coleman 1973 source theorem: continuous spontaneous symmetry breaking is
+excluded in two dimensions once the paper's OS/Ward/spectral inputs have been
+converted into the normalized Goldstone and infrared-fluctuation bridges. -/
+theorem coleman_no_continuous_ssb_in_2d
     (theory : QFT2D)
-    (_hypotheses : ColemanSourceHypotheses theory) :
-    ¬ hasLongRangeOrder theory := by
-  sorry
+    (hypotheses : ColemanSourceHypotheses theory) :
+    ¬ HasSSB theory :=
+  coleman_no_goldstone_2d
+    { theory := theory
+      symmetry := hypotheses.symmetry
+      massless_fluctuations_unbounded :=
+        hypotheses.infrared_massless_fluctuation_divergence
+      goldstone := hypotheses.ward_identity_goldstone }
 
 namespace Meta
 
@@ -96,21 +102,22 @@ def noGoldstoneHeader : ClaimHeader :=
     summary :=
       "Continuous symmetry breaking with long-range order is obstructed in two-dimensional relativistic QFT." }
 
-def noLongRangeOrderClaim :
+def noContinuousSSBClaim :
     FormalClaim
-      (∀ theory : QFT2D, ColemanSourceHypotheses theory → ¬ hasLongRangeOrder theory) :=
+      (∀ theory : QFT2D, ColemanSourceHypotheses theory → ¬ HasSSB theory) :=
   { header := noGoldstoneHeader
-    statementAnchor := ⟨`PhysicsLogic.Papers.Coleman2D.coleman_no_LRO_in_2d, by decide⟩ }
+    statementAnchor :=
+      ⟨`PhysicsLogic.Papers.Coleman2D.coleman_no_continuous_ssb_in_2d, by decide⟩ }
 
 def absorbedTheorems : List Lean.Name :=
   [ `PhysicsLogic.QFT.Euclidean.Coleman2D.coleman_no_goldstone_2d,
-    `PhysicsLogic.Papers.Coleman2D.coleman_no_LRO_in_2d ]
+    `PhysicsLogic.Papers.Coleman2D.coleman_no_continuous_ssb_in_2d ]
 
 /-- Faithfulness ledger for the Coleman example: the proved library theorem is
 the normalized contradiction, while the paper-specific source theorem records
 the analytic inputs still awaiting reconstruction. -/
-def noLongRangeOrderFaithfulnessLedger : FaithfulnessLedger :=
-  { libraryTheorem := `PhysicsLogic.Papers.Coleman2D.coleman_no_LRO_in_2d
+def noContinuousSSBFaithfulnessLedger : FaithfulnessLedger :=
+  { libraryTheorem := `PhysicsLogic.Papers.Coleman2D.coleman_no_continuous_ssb_in_2d
     source := paperId
     paperLocation := "There are no Goldstone bosons in two dimensions"
     paperHypotheses :=
@@ -130,11 +137,16 @@ def noLongRangeOrderFaithfulnessLedger : FaithfulnessLedger :=
             `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.infrared_massless_fluctuation_divergence
           paperLocation := "Infrared fluctuation argument" } ]
     paperGaps :=
-      [ { description := "The source theorem is stated with an explicit gap until OS reconstruction, Ward identities, and spectral positivity produce the normalized setup."
+      [ { description := "The Ward-identity/current-algebra derivation of the Goldstone bridge is not yet reconstructed from the source."
           capturedAs :=
             PaperGapCapture.theoremBoundary
-              `PhysicsLogic.Papers.Coleman2D.coleman_no_LRO_in_2d
-          paperLocation := "Full Coleman source theorem" } ]
+              `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.ward_identity_goldstone
+          paperLocation := "Goldstone-mode reduction" },
+        { description := "The spectral-kernel derivation of the two-dimensional infrared fluctuation divergence is not yet reconstructed from the source."
+          capturedAs :=
+            PaperGapCapture.theoremBoundary
+              `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.infrared_massless_fluctuation_divergence
+          paperLocation := "Infrared fluctuation argument" } ]
     associatedMisconceptions :=
       [ `PhysicsLogic.PaperLogic.Catalog.Misconceptions.finite_volume_spontaneous_breaking ]
     siblings :=
@@ -148,16 +160,13 @@ Ward identities to the normalized setup fields. -/
 def readerReconstruction : ReaderReconstructionTest :=
   { paper := paperId
     benchmark :=
-      `PhysicsLogic.Papers.Coleman2D.coleman_no_LRO_in_2d
+      `PhysicsLogic.Papers.Coleman2D.coleman_no_continuous_ssb_in_2d
     status := ReaderReconstructionStatus.partiallyReconstructible
     blockingGaps :=
       [ `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.ward_identity_goldstone,
-        `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.infrared_massless_fluctuation_divergence,
-        `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.vacuum_cluster_selection,
-        `PhysicsLogic.QFT.Euclidean.Coleman2D.Coleman2DSetup.goldstone,
-        `PhysicsLogic.QFT.Euclidean.Coleman2D.Coleman2DSetup.massless_fluctuations_unbounded ]
+        `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.infrared_massless_fluctuation_divergence ]
     requiredLedgers :=
-      [ `PhysicsLogic.Papers.Coleman2D.Meta.noLongRangeOrderFaithfulnessLedger ] }
+      [ `PhysicsLogic.Papers.Coleman2D.Meta.noContinuousSSBFaithfulnessLedger ] }
 
 end Meta
 
