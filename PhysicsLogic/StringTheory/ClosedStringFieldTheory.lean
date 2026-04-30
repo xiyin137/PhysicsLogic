@@ -169,14 +169,6 @@ def zeroComplexActionFunctional
     (StringField : Type*) : QFT.PathIntegral.ComplexActionFunctional StringField where
   eval _ := 0
 
-theorem siegelOnePIEffectiveAction_zero_interaction_eval
-    {StringField : Type*}
-    (kinetic : QFT.PathIntegral.ComplexActionFunctional StringField)
-    (ψ : StringField) :
-    (siegelOnePIEffectiveAction kinetic
-      (zeroComplexActionFunctional StringField)).eval ψ = kinetic.eval ψ := by
-  simp [siegelOnePIEffectiveAction, zeroComplexActionFunctional]
-
 /-- Classical closed-SFT equation constituents `Q_B Ψ` and the bracket sum. -/
 structure ClassicalStringFieldEquationData
     (StringField : Type*) [AddGroup StringField] where
@@ -292,13 +284,6 @@ noncomputable def masslessFieldDictionaryFromFlatBracket
   metricComponent := covariantMetricComponent fields
   bFieldComponent := covariantBFieldComponent fields
   dilatonComponent := covariantDilaton fields
-
-theorem masslessFieldDictionaryFromFlatBracket_matches
-    {Point : Type*} (fields : FlatBracketMasslessFields Point) :
-    MasslessFieldDictionaryMatches
-      (masslessFieldDictionaryFromFlatBracket fields) := by
-  intro x
-  simp [masslessFieldDictionaryFromFlatBracket]
 
 def zeroFlatBracketMasslessFields
     (Point : Type*) : FlatBracketMasslessFields Point where
