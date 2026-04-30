@@ -34,13 +34,15 @@
 - `OffShellAmplitudeCycleData.cycleDimension`
 - `sphereThreeOffShellAmplitude_cycleDimension`
 - `brstVariation_add_exteriorDerivative_eq_zero`
-- `unitDiskPlumbingCycle_compatible`
+- `unitDiskPlumbingCycle`
+- `plumbingBoundaryDifference_eq_zero`
 - `siegelGaugePropagator_preserves_zero`
-- `siegelOnePIEffectiveAction_zero_interaction_eval`
+- `siegelOnePIEffectiveAction`
 - `classicalStringFieldSolution_of_bracket_cancels_brst`
 - `lInfinityHomotopyIdentity_of_nested_cancels_linearized`
+- `masslessFieldDictionaryFromFlatBracket`
 - `zeroMasslessFieldDictionary_values`
-- `identityBackgroundIndependenceMap_preserves`
+- `identityBackgroundIndependenceMap`
 
 ## Retired Assumption Candidates
 - The former `stringSft*` assumption ids for closed-SFT package discharge have

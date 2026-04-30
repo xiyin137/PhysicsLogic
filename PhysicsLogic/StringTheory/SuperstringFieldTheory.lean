@@ -167,13 +167,6 @@ def activeModeCount {Mode : Type u} [Fintype Mode] [DecidableEq Mode]
 
 end RamondPictureTowerCutoff
 
-/-- A finite cutoff has no more active Ramond modes than the full finite carrier. -/
-theorem ramondPictureTower_activeModeCount_le_total
-    {Mode : Type u} [Fintype Mode] [DecidableEq Mode]
-    (data : RamondPictureTowerCutoff Mode) :
-    data.activeModeCount ≤ Fintype.card Mode := by
-  exact Finset.card_le_univ data.activeModes
-
 /-- Quantum BV master-equation residual reduced to a classical residual plus the
 quantum correction term. -/
 structure SuperSftQuantumMasterData where

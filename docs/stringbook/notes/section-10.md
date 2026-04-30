@@ -37,12 +37,11 @@
 - `SuperSftPhysicalState`
 - `fourPointNsTreeChain_chainDimension`
 - `fourPointNsTreeChain_holomorphicPcoCount`
-- `fourPointNsTreeChain_amplitude_eq_integral`
-- `separatingNsPlumbing_holomorphicPcoCount_additive`
-- `pictureAdjustedPropagator_preserves_zero`
-- `ramondPictureTower_activeModeCount_le_total`
+- `SuperSftOffShellAmplitudeData.amplitude`
+- `PictureAdjustedSiegelPropagator.apply`
+- `RamondPictureTowerCutoff.activeModeCount`
 - `superSftQuantumMasterResidual_zero_of_correction_cancels`
-- `rrKineticCoefficient_pos`
+- `rrKineticCoefficient`
 - `superSftFieldEquation_solution_of_bracket_cancels_brst`
 - `superSftFlatBracketHomotopy_of_vertical_cancels`
 - `superSftPpWaveMasslessSolution_of_backreaction_cancels_flux`
@@ -52,10 +51,10 @@
   from `PhysicsLogic/StringTheory/SuperstringFieldTheory.lean`.
 - The file now contains theorem-bearing finite substrate for the pieces that can
   honestly be computed before the full supermoduli/SCFT development exists:
-  four-NS chain dimension/PCO counts, NS plumbing PCO additivity,
-  picture-adjusted zero preservation, finite Ramond cutoff bounds, BV residual
-  cancellation, RR kinetic positivity, field-equation cancellation, flat-bracket
-  vertical-correction cancellation, and pp-wave residual cancellation.
+  four-NS chain dimension/PCO counts, picture-adjusted propagator application
+  data, finite Ramond cutoff data, BV residual cancellation, the RR kinetic
+  coefficient, field-equation cancellation, flat-bracket vertical-correction
+  cancellation, and pp-wave residual cancellation.
 
 ## Retired Assumption Candidates
 - The former `stringSuperSft*` assumption ids for Section-10 package discharge
