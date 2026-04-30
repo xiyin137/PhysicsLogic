@@ -981,7 +981,7 @@ example {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
     (classification : StandardModelEFTClassification lagrangian) :
     classification.derivativeExpansionEFT.definitionMode =
       QFTDefinitionMode.perturbativeDerivativeEFT :=
-  classification.derivativeExpansion_mode
+  rfl
 
 example {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
     {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}

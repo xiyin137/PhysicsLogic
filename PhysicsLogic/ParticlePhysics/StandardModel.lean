@@ -741,14 +741,6 @@ def StandardModelEFTClassification.qcdSector
     PhysicsLogic.QFT.GaugeTheory.QCD.QCDSector :=
   classification.compositeFramework.qcdSubsector.qcdSector
 
-theorem StandardModelEFTClassification.derivativeExpansion_mode
-    {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
-    {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
-    (classification : StandardModelEFTClassification lagrangian) :
-    classification.derivativeExpansionEFT.definitionMode =
-      PhysicsLogic.QFT.QFTDefinitionMode.perturbativeDerivativeEFT :=
-  rfl
-
 theorem StandardModelEFTClassification.qcdSector_not_derivativeEFT
     {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
     {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
