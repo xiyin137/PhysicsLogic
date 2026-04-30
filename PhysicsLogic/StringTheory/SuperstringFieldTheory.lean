@@ -141,12 +141,6 @@ theorem fourPointNsTreeChain_holomorphicPcoCount
   norm_num [fourPointNsTreeChain, SuperSftOffShellAmplitudeData.holomorphicPcoCount,
     superSftPcoCount]
 
-/-- Unit normalization leaves the four-point contour integral as the amplitude. -/
-theorem fourPointNsTreeChain_amplitude_eq_integral
-    (integral : ComplexAmplitude) :
-    (fourPointNsTreeChain integral).amplitude = integral := by
-  simp [fourPointNsTreeChain, SuperSftOffShellAmplitudeData.amplitude]
-
 /-- Picture-adjusted Siegel propagator data. -/
 structure PictureAdjustedSiegelPropagator (State : Type u) where
   siegelPropagator : State → State
@@ -159,15 +153,6 @@ def apply {State : Type u}
   data.pictureAdjuster (data.siegelPropagator ψ)
 
 end PictureAdjustedSiegelPropagator
-
-/-- If both pieces preserve zero, the picture-adjusted propagator preserves the
-zero state. -/
-theorem pictureAdjustedPropagator_preserves_zero
-    {State : Type u} [Zero State] (data : PictureAdjustedSiegelPropagator State)
-    (h_siegel : data.siegelPropagator 0 = 0)
-    (h_picture : data.pictureAdjuster 0 = 0) :
-    data.apply 0 = 0 := by
-  simp [PictureAdjustedSiegelPropagator.apply, h_siegel, h_picture]
 
 /-- Finite Ramond-tower cutoff data for picture-raising regularization. -/
 structure RamondPictureTowerCutoff (Mode : Type u) [Fintype Mode]

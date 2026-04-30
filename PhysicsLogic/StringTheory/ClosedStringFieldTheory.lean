@@ -81,13 +81,6 @@ theorem sphereThreeOffShellAmplitude_cycleDimension
   norm_num [sphereThreeOffShellAmplitude, OffShellAmplitudeCycleData.cycleDimension,
     offShellCycleDimension]
 
-/-- With unit normalization, the three-point off-shell amplitude is the cycle
-integral itself. -/
-theorem sphereThreeOffShellAmplitude_unit_prefactor
-    (cycleIntegral : ComplexAmplitude) :
-    (sphereThreeOffShellAmplitude 1 cycleIntegral).amplitude = cycleIntegral := by
-  simp [sphereThreeOffShellAmplitude, OffShellAmplitudeCycleData.amplitude]
-
 /-- Scalar form of the BRST/exterior-derivative identity
 `Ω[Q_B Ψ] = - dΩ[Ψ]`. -/
 structure BrstExteriorDerivativeData where
@@ -103,12 +96,6 @@ def scalarBrstExteriorDerivative
     (exteriorDerivative : ComplexAmplitude) : BrstExteriorDerivativeData where
   brstVariation := -exteriorDerivative
   exteriorDerivative := exteriorDerivative
-
-theorem scalarBrstExteriorDerivative_satisfies
-    (exteriorDerivative : ComplexAmplitude) :
-    SatisfiesBrstExteriorDerivativeIdentity
-      (scalarBrstExteriorDerivative exteriorDerivative) := by
-  simp [SatisfiesBrstExteriorDerivativeIdentity, scalarBrstExteriorDerivative]
 
 /-- The BRST/exterior-derivative identity gives cancellation in the scalar
 model. -/
@@ -139,14 +126,6 @@ def unitDiskPlumbingCycle
   sewingParameterNorm := sewingParameterNorm
   fullCycleBoundaryLimit := boundary
   plumbingReconstructionBoundary := boundary
-
-theorem unitDiskPlumbingCycle_compatible
-    {sewingParameterNorm : ℝ} {boundary : ComplexAmplitude}
-    (h_positive : 0 < sewingParameterNorm)
-    (h_small : sewingParameterNorm < 1) :
-    SatisfiesPlumbingCycleCompatibility
-      (unitDiskPlumbingCycle sewingParameterNorm boundary) := by
-  exact ⟨h_positive, h_small, rfl⟩
 
 theorem plumbingBoundaryDifference_eq_zero
     (data : PlumbingCycleCompatibilityData)
@@ -240,13 +219,6 @@ def diagonalStringBracketDuality
     StringBracketDualityData StringField where
   dualPairing := pairing
   vertexFunctional := pairing
-
-theorem diagonalStringBracketDuality_holds
-    {StringField : Type*}
-    (pairing : StringFieldPairing StringField) :
-    StringBracketDualityHolds (diagonalStringBracketDuality pairing) := by
-  intro bra ket
-  rfl
 
 /-- Homotopy-Lie identity balance at a field configuration. -/
 structure LInfinityHomotopyIdentityData
@@ -363,12 +335,5 @@ def identityBackgroundIndependenceMap
   FieldConfiguration := FieldConfiguration
   pulledBackSymplecticDifference := fun _ => 0
   pulledBackMeasureActionDifference := zeroComplexActionFunctional FieldConfiguration
-
-theorem identityBackgroundIndependenceMap_preserves
-    (FieldConfiguration : Type u) :
-    PreservesBackgroundData
-      (identityBackgroundIndependenceMap FieldConfiguration) := by
-  simp [PreservesBackgroundData, identityBackgroundIndependenceMap,
-    zeroComplexActionFunctional]
 
 end PhysicsLogic.StringTheory
