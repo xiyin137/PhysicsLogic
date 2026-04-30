@@ -43,26 +43,29 @@ structure ParityAtThetaZeroHypotheses where
   selectedTheta : theta.Angle
   /-- The selected angle is the zero-theta sector, modulo periodicity. -/
   selectedTheta_eq_zero : theta.periodicity selectedTheta theta.zeroAngle
-  /-- Positive vector-like Euclidean measure after integrating fermions. -/
-  vectorLikePositiveMeasure : Prop
-  /-- Regulator and reflection conventions preserve the parity operation. -/
-  parityCompatibleRegulator : Prop
-  /-- The parity-odd source contributes as a pure Euclidean phase. -/
-  parityOddSourcePurePhase : Prop
-  /-- The thermodynamic free energy is minimized at zero parity-odd source. -/
-  freeEnergyMinimumAtZeroParitySource : Prop
-  /-- Source derivatives control the parity-odd one-point functions in the limit. -/
-  sourceDerivativeControlsOnePoint : Prop
-  /-- Predicate selecting parity-odd observables covered by the paper argument. -/
-  admissibleParityOddObservable : ParityOddOrderParameter setup -> Prop
+  /-- Positive Euclidean vector-like weight after the fermion determinant has
+      been folded into the gauge-field measure. -/
+  positiveEuclideanWeight : PositiveEuclideanWeight
+  /-- Source-level bridge: the zero-theta positive-measure/free-energy argument
+      forces every parity-odd order-parameter one-point function to vanish. -/
+  parityOddOnePointVanishesAtThetaZero :
+    0 < positiveEuclideanWeight.totalWeight ->
+      theta.periodicity selectedTheta theta.zeroAngle ->
+        ∀ P : ParityOddOrderParameter setup,
+          setup.expect P.orderParameter.observable = 0
 
-/-- Vafa-Witten source theorem: vector-like positivity at theta = 0 forbids admissible parity-odd order parameters; deferred work is the path-integral/free-energy reconstruction. -/
+/-- Vafa-Witten source theorem: vector-like positivity at theta = 0 forbids
+parity-odd order parameters once the source-level positive-measure/free-energy
+bridge supplies vanishing one-point functions. -/
 theorem vafaWitten_parity_unbroken_at_theta_zero
     (hyp : ParityAtThetaZeroHypotheses) :
     ∀ P : ParityOddOrderParameter hyp.setup,
-      hyp.admissibleParityOddObservable P ->
-        ¬ hasParityBreaking hyp.setup P := by
-  sorry
+      ¬ hasParityBreaking hyp.setup P := by
+  intro P h_breaking
+  exact h_breaking
+    (hyp.parityOddOnePointVanishesAtThetaZero
+      hyp.positiveEuclideanWeight.totalWeight_pos
+      hyp.selectedTheta_eq_zero P)
 
 namespace Meta
 
@@ -171,8 +174,7 @@ def parityUnbrokenClaim :
     FormalClaim
       (∀ hyp : ParityAtThetaZeroHypotheses,
         ∀ P : ParityOddOrderParameter hyp.setup,
-          hyp.admissibleParityOddObservable P ->
-            ¬ hasParityBreaking hyp.setup P) :=
+          ¬ hasParityBreaking hyp.setup P) :=
   { header := parityHeader
     statementAnchor :=
       ⟨`PhysicsLogic.Paper.VafaWitten.vafaWitten_parity_unbroken_at_theta_zero,
@@ -210,38 +212,19 @@ def parityFaithfulnessLedger : FaithfulnessLedger :=
           support := some positivitySupport.id },
         { description := "The vector-like fermion determinant gives a positive Euclidean measure."
           leanParameter :=
-            `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.vectorLikePositiveMeasure
+            `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.positiveEuclideanWeight
           paperLocation := "positive-measure step"
           support := some positivitySupport.id },
-        { description := "The regulator and reflection convention preserve the parity operation."
+        { description := "The zero-theta positive-measure/free-energy bridge makes every parity-odd one-point function vanish."
           leanParameter :=
-            `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.parityCompatibleRegulator
-          paperLocation := "parity/reflection setup"
-          support := some positivitySupport.id },
-        { description := "The parity-odd source enters as a pure Euclidean phase."
-          leanParameter :=
-            `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.parityOddSourcePurePhase
-          paperLocation := "source-deformation argument"
-          support := some positivitySupport.id },
-        { description := "The free energy has its minimum at zero parity-odd source."
-          leanParameter :=
-            `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.freeEnergyMinimumAtZeroParitySource
-          paperLocation := "free-energy inequality"
-          support := some positivitySupport.id },
-        { description := "Source derivatives recover the parity-odd one-point functions in the thermodynamic limit."
-          leanParameter :=
-            `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.sourceDerivativeControlsOnePoint
-          paperLocation := "one-point reconstruction"
-          support := some positivitySupport.id },
-        { description := "The considered parity-odd observable is among the probes covered by the source argument."
-          leanParameter :=
-            `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.admissibleParityOddObservable
-          paperLocation := "observable class" } ]
+            `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.parityOddOnePointVanishesAtThetaZero
+          paperLocation := "source-deformation/free-energy argument"
+          support := some positivitySupport.id } ]
     paperGaps :=
-      [ { description := "The paper theorem is the boundary until the path-integral positivity and free-energy argument are formalized from source data."
+      [ { description := "The regulator/reflection convention, pure-phase source deformation, free-energy minimum, and source-derivative limit are not yet reconstructed from source data; they are packaged in the zero-theta one-point bridge."
           capturedAs :=
             PaperGapCapture.theoremBoundary
-              `PhysicsLogic.Paper.VafaWitten.vafaWitten_parity_unbroken_at_theta_zero
+              `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.parityOddOnePointVanishesAtThetaZero
           paperLocation := "Full parity-at-theta-zero source theorem" } ]
     associatedMisconceptions := []
     siblings := [] }
@@ -298,9 +281,8 @@ def readerReconstruction : ReaderReconstructionTest :=
       [ `PhysicsLogic.QFT.GaugeTheory.VafaWitten.VafaWittenSetup.measure_reflection_inv,
         `PhysicsLogic.QFT.GaugeTheory.VafaWitten.VafaWittenSetup.expect_linear,
         `PhysicsLogic.QFT.GaugeTheory.VafaWitten.VafaWittenSetup.massless_limit,
-        `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.vectorLikePositiveMeasure,
-        `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.freeEnergyMinimumAtZeroParitySource,
-        `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.sourceDerivativeControlsOnePoint,
+        `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.positiveEuclideanWeight,
+        `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.parityOddOnePointVanishesAtThetaZero,
         `PhysicsLogic.QFT.PathIntegral ]
     requiredLedgers :=
       [ `PhysicsLogic.Paper.VafaWitten.Meta.parityFaithfulnessLedger,
