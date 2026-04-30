@@ -13,15 +13,16 @@ open PhysicsLogic.PaperLogic
 universe u v w x
 
 /-- Witten-index data with typed regulator parameter and integer-valued index.
-The trace formula is a proposition indexed by positive regulator values. -/
+Positive inverse-temperature/regulator values are not an arbitrary predicate:
+they are the canonical inequality `0 < betaValue beta`. -/
 structure WittenIndexData where
   id : String
   system : SUSYQuantumMechanics.{u}
   Beta : Type v
   TraceExpression : Type w
   RegulatorParameter : Type x
-  positiveBeta : Beta -> Prop
-  positiveBeta_nonempty : ∃ beta, positiveBeta beta
+  betaValue : Beta -> ℝ
+  positiveBeta_nonempty : ∃ beta, 0 < betaValue beta
   indexValue : Beta -> Int
   /-- The regulated graded trace expression, such as
       `Tr((-1)^F exp(-β H))`, at the selected positive trace parameter. -/
@@ -32,7 +33,7 @@ structure WittenIndexData where
       not an unconstrained proposition, so the trace expression cannot float
       independently of `indexValue`. -/
   traceFormula :
-    (b : Beta) -> (h : positiveBeta b) ->
+    (b : Beta) -> (h : 0 < betaValue b) ->
       traceValue (traceExpressionAt b) = indexValue b
   regulatorParameter : RegulatorParameter
   definitionSupport : SupportId
@@ -40,6 +41,16 @@ structure WittenIndexData where
   betaIndependenceSupport : SupportId
   positiveEnergyPairingSupport : SupportId
   notes : String := ""
+
+namespace WittenIndexData
+
+/-- Positive regulator values are exactly positive real values of the selected
+beta map. -/
+def positiveBeta (index : WittenIndexData.{u, v, w, x})
+    (beta : index.Beta) : Prop :=
+  0 < index.betaValue beta
+
+end WittenIndexData
 
 structure WittenIndexSupport where
   index : WittenIndexData.{u, v, w, x}

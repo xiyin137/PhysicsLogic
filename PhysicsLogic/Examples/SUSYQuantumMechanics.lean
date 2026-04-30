@@ -232,7 +232,7 @@ noncomputable def trivialWittenIndexData : WittenIndexData.{0, 0, 0, 0} where
   Beta := ValidationBeta
   TraceExpression := PUnit
   RegulatorParameter := PUnit
-  positiveBeta := fun beta => beta.value > 0
+  betaValue := fun beta => beta.value
   positiveBeta_nonempty := ⟨validationBetaOne, validationBetaOne.positive⟩
   indexValue := fun _ => 1
   traceExpressionAt := fun _ => PUnit.unit
@@ -667,7 +667,7 @@ noncomputable def pairedSpectrumWittenIndexData :
   Beta := ValidationBeta
   TraceExpression := FiniteWittenTraceExpression
   RegulatorParameter := PUnit
-  positiveBeta := fun beta => beta.value > 0
+  betaValue := fun beta => beta.value
   positiveBeta_nonempty := ⟨validationBetaOne, validationBetaOne.positive⟩
   indexValue := fun beta => (pairedSpectrumTraceExpressionAt beta).indexContribution
   traceExpressionAt := pairedSpectrumTraceExpressionAt

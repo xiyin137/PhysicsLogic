@@ -326,7 +326,7 @@ noncomputable def toWittenIndexData {Beta : Type v} {RegulatorParameter : Type w
   Beta := Beta
   TraceExpression := DerivedFiniteWittenTrace Beta
   RegulatorParameter := RegulatorParameter
-  positiveBeta := spectrum.positiveBeta
+  betaValue := spectrum.betaValue
   positiveBeta_nonempty := positiveBeta_nonempty
   indexValue := fun _ => spectrum.zeroModeIndex
   traceExpressionAt := spectrum.derivedTraceExpression

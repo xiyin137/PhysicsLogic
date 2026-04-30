@@ -68,15 +68,26 @@ structure GradedTraceData (State Beta IndexValue : Type u) where
   parityWeight : State -> Int
   traceClassSupport : TraceClassSupport State
   TraceExpression : Type v
-  positiveBeta : Beta -> Prop
+  betaValue : Beta -> ℝ
+  positiveBeta_nonempty : ∃ beta, 0 < betaValue beta
   indexValue : Beta -> IndexValue
   traceExpressionAt : Beta -> TraceExpression
   traceValue : TraceExpression -> IndexValue
   traceFormula :
-    (b : Beta) -> (hb : positiveBeta b) ->
+    (b : Beta) -> (hb : 0 < betaValue b) ->
       traceValue (traceExpressionAt b) = indexValue b
   gradingSupport : SupportId
   notes : String := ""
+
+namespace GradedTraceData
+
+/-- Positive trace parameters are the positive real values of the selected
+beta map. -/
+def positiveBeta {State Beta IndexValue : Type u}
+    (data : GradedTraceData.{u, v} State Beta IndexValue) (beta : Beta) : Prop :=
+  0 < data.betaValue beta
+
+end GradedTraceData
 
 def GradedTraceData.IsDefined
     {State Beta IndexValue : Type u}
@@ -86,10 +97,21 @@ def GradedTraceData.IsDefined
 
 structure HeatKernelTraceSupport (State Beta : Type u) where
   id : SupportId
-  positiveBeta : Beta -> Prop
-  heatKernelTraceExists : (b : Beta) -> positiveBeta b -> Prop
+  betaValue : Beta -> ℝ
+  positiveBeta_nonempty : ∃ beta, 0 < betaValue beta
+  heatKernelTraceExists : (b : Beta) -> 0 < betaValue b -> Prop
   support : SupportId
   source : Option SourceLocator := none
   notes : String := ""
+
+namespace HeatKernelTraceSupport
+
+/-- Positive heat-kernel trace parameters are the positive real values of the
+selected beta map. -/
+def positiveBeta {State Beta : Type u}
+    (support : HeatKernelTraceSupport State Beta) (beta : Beta) : Prop :=
+  0 < support.betaValue beta
+
+end HeatKernelTraceSupport
 
 end PhysicsLogic.MathSupport
