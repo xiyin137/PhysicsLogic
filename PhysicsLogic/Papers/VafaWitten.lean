@@ -42,7 +42,7 @@ structure ParityAtThetaZeroHypotheses where
   /-- The selected theta angle in the source argument. -/
   selectedTheta : theta.Angle
   /-- The selected angle is the zero-theta sector, modulo periodicity. -/
-  selectedTheta_eq_zero : theta.periodicity selectedTheta theta.zeroAngle
+  selectedTheta_eq_zero : theta.PeriodicallyEquivalent selectedTheta theta.zeroAngle
   /-- Positive Euclidean vector-like weight after the fermion determinant has
       been folded into the gauge-field measure. -/
   positiveEuclideanWeight : PositiveEuclideanWeight
@@ -50,7 +50,7 @@ structure ParityAtThetaZeroHypotheses where
       forces every parity-odd order-parameter one-point function to vanish. -/
   parityOddOnePointVanishesAtThetaZero :
     0 < positiveEuclideanWeight.totalWeight ->
-      theta.periodicity selectedTheta theta.zeroAngle ->
+      theta.PeriodicallyEquivalent selectedTheta theta.zeroAngle ->
         ∀ P : ParityOddOrderParameter setup,
           setup.expect P.orderParameter.observable = 0
 
