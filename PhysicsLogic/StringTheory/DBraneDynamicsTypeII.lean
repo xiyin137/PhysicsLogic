@@ -49,10 +49,10 @@ def typeIIBoundarySupermoduliEvenRealDimension
     genus boundaries nsPunctures rPunctures
 
 /--
-Adding a boundary component shifts the source dimension formula by the expected
-`3` even complex moduli and `4` doubled odd moduli.
+Local arithmetic check: adding a boundary component shifts the displayed
+dimension formula by `3` even complex moduli and `4` doubled odd moduli.
 -/
-theorem typeIIBoundarySupermoduli_boundary_shift
+example
     (genus boundaries nsPunctures rPunctures : ℤ) :
     typeIIBoundarySupermoduliEvenCore
         genus (boundaries + 1) nsPunctures rPunctures
@@ -69,10 +69,10 @@ theorem typeIIBoundarySupermoduli_boundary_shift
     ring
 
 /--
-Adding one Neveu-Schwarz puncture shifts the source dimension formula by one
-even complex modulus and two doubled odd moduli.
+Local arithmetic check: adding one Neveu-Schwarz puncture shifts the displayed
+dimension formula by one even complex modulus and two doubled odd moduli.
 -/
-theorem typeIIBoundarySupermoduli_ns_puncture_shift
+example
     (genus boundaries nsPunctures rPunctures : ℤ) :
     typeIIBoundarySupermoduliEvenCore
         genus boundaries (nsPunctures + 1) rPunctures

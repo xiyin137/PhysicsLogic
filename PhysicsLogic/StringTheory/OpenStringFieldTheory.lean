@@ -148,8 +148,9 @@ example (α β γ : ℝ) :
   simp [wedgeWidthProduct]
   ring
 
-/-- The zero-width identity leaves a wedge width unchanged on both sides. -/
-theorem wedgeWidthProduct_zero_identity (α : ℝ) :
+/-- Local check: the zero-width identity leaves a wedge width unchanged on
+both sides. -/
+example (α : ℝ) :
     wedgeWidthProduct 0 α = α ∧ wedgeWidthProduct α 0 = α := by
   constructor <;> simp [wedgeWidthProduct]
 

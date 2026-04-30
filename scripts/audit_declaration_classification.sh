@@ -271,6 +271,7 @@ end
 def arithmetic_on_definition_theorem?(text)
   body = compact_body(body_after_assignment(text))
   return false if body.empty?
+  return true if body =~ /\A(?:by\s+)?constructor\s*<;>\s*simp\s*\[[^\]]+\]\s*\z/
   return false unless body =~ ARITHMETIC_ON_DEFINITION_RE
   return false if body =~ PHYSICS_DERIVATION_SIGNAL_RE
 
