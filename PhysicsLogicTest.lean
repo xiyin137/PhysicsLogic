@@ -711,7 +711,7 @@ example : minimalFermionContent.generations = 3 :=
 
 example :
     StandardModelBareTermKind.counterterm ∈ allStandardModelBareTermKinds :=
-  counterterm_mem_allStandardModelBareTermKinds
+  by simp [allStandardModelBareTermKinds]
 
 example (d : ℕ) (f g : SchwartzMap (Fin d → ℝ) ℂ) :
     rankOneTwoPointDistribution d (fun i : Fin 2 => if i = 0 then f else g) =

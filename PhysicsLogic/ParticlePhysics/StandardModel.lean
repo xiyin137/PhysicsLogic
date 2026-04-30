@@ -410,7 +410,9 @@ def allStandardModelBareTermKinds : List StandardModelBareTermKind :=
     .ghost,
     .counterterm ]
 
-theorem counterterm_mem_allStandardModelBareTermKinds :
+/-- Local check: the displayed bare-term list includes counterterms as one
+ordinary bare Lagrangian term kind. -/
+example :
     StandardModelBareTermKind.counterterm ∈ allStandardModelBareTermKinds := by
   simp [allStandardModelBareTermKinds]
 
