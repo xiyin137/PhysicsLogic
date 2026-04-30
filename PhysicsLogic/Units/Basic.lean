@@ -283,14 +283,6 @@ instance : IsNaturalUnits naturalUnitSystem where
   reducedPlanck_eq_one := by
     simp [naturalUnitSystem, OfNat.ofNat]
 
-theorem naturalUnitSystem_speedOfLight_eq_one :
-    naturalUnitSystem.speedOfLight.value = 1 :=
-  (inferInstance : IsNaturalUnits naturalUnitSystem).speedOfLight_eq_one
-
-theorem naturalUnitSystem_reducedPlanck_eq_one :
-    naturalUnitSystem.reducedPlanckConstant.value = 1 :=
-  (inferInstance : IsNaturalUnits naturalUnitSystem).reducedPlanck_eq_one
-
 end PhysicsLogic.Units
 
 namespace PhysicsLogic
