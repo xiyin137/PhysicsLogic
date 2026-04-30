@@ -100,15 +100,10 @@ structure RGFramework (d : ℕ) where
   /-- IR limit of an RG trajectory (as μ → 0) -/
   irLimit : (Scale → (Operator → DimensionlessCoupling)) →
     (Operator → DimensionlessCoupling)
-  /-- Predicate that the coupling configuration defines a scale-invariant
-      theory in this framework. Vanishing beta functions imply this predicate,
-      but this is deliberately not identified with full conformal invariance. -/
-  scaleInvariantAt : (Operator → DimensionlessCoupling) → Prop
-  /-- Predicate that the coupling configuration defines a conformally invariant
-      theory. In many relativistic unitary settings scale invariance can imply
-      conformal invariance, but this requires extra hypotheses and is not built
-      into the definition of `FixedPoint`. -/
-  conformalInvariantAt : (Operator → DimensionlessCoupling) → Prop
+  /-- Support for the framework claim that vanishing beta functions produce
+      dilation/scale Ward identities for the selected coupling configuration.
+      This records a source or theorem boundary rather than a free predicate. -/
+  fixedPointScaleInvarianceSupport : SupportId
   /-- Stability matrix for linearized RG near a fixed point -/
   stabilityMatrix : (Operator → DimensionlessCoupling) →
     Operator → Operator → ScalingDimension
@@ -118,18 +113,6 @@ structure RGFramework (d : ℕ) where
   /-- At the Gaussian fixed point, anomalous dimensions vanish -/
   gaussian_no_anomalous : ∀ (O : Operator),
     anomalousDimension O (fun _ => 0) = 0
-  /-- Vanishing beta functions imply scale invariance of the coupling
-      configuration. -/
-  fixed_point_scale_invariant : ∀ (fp : Operator → DimensionlessCoupling),
-    (∀ O : Operator, betaFunction O fp = 0) → scaleInvariantAt fp
-  /-- Conformal invariance implies scale invariance. The converse is deliberately
-      not a field here; when needed it should be represented by a supported
-      theorem or assumption with the correct technical hypotheses. -/
-  conformal_implies_scale : ∀ (fp : Operator → DimensionlessCoupling),
-    conformalInvariantAt fp → scaleInvariantAt fp
-  /-- Support for any scale-to-conformal upgrade criterion used by this
-      framework. This may cite a theorem, paper argument, or explicit assumption. -/
-  scaleToConformalUpgradeSupport : SupportId
   /-- Eigenvalue of stability matrix = scaling dimension - d -/
   stability_eigenvalue_relation : ∀ (fp : Operator → DimensionlessCoupling)
     (_h : ∀ O : Operator, betaFunction O fp = 0) (O : Operator),
@@ -185,16 +168,34 @@ noncomputable def dimensionlessCoupling {d : ℕ} (rg : RGFramework d)
 def FixedPoint {d : ℕ} (rg : RGFramework d) (g : CouplingConfig rg) : Prop :=
   ∀ O : rg.Operator, rg.betaFunction O g = 0
 
-/-- A fixed point together with the scale-invariance predicate selected by the
-framework. This separates the RG condition `β = 0` from the physics statement
-that the theory has scale symmetry. -/
-def ScaleInvariantFixedPoint {d : ℕ} (rg : RGFramework d) (g : CouplingConfig rg) : Prop :=
-  FixedPoint rg g ∧ rg.scaleInvariantAt g
+/-- Certificate that a coupling configuration carries scale invariance in the
+RG framework. It is anchored to vanishing beta functions and to explicit
+support for the dilation Ward-identity step, rather than to an arbitrary
+framework-supplied predicate. -/
+structure ScaleInvarianceCertificate {d : ℕ} (rg : RGFramework d)
+    (g : CouplingConfig rg) where
+  fixedPoint : FixedPoint rg g
+  dilationWardIdentitySupport : SupportId
 
-/-- A fixed point that is known to be conformally invariant. This should be used
-for CFT conclusions; `FixedPoint` alone is intentionally weaker. -/
+/-- Certificate that a coupling configuration is conformal. It contains the
+scale certificate plus support for the trace and special-conformal Ward-identity
+steps; this deliberately does not identify every RG fixed point with a CFT. -/
+structure ConformalInvarianceCertificate {d : ℕ} (rg : RGFramework d)
+    (g : CouplingConfig rg) where
+  scale : ScaleInvarianceCertificate rg g
+  stressTensorTraceWardIdentitySupport : SupportId
+  specialConformalWardIdentitySupport : SupportId
+
+/-- A fixed point together with a scale-invariance certificate. This separates
+the RG condition `β = 0` from the paper/source step that interprets it as scale
+symmetry. -/
+def ScaleInvariantFixedPoint {d : ℕ} (rg : RGFramework d) (g : CouplingConfig rg) : Prop :=
+  Nonempty (ScaleInvarianceCertificate rg g)
+
+/-- A fixed point that is known to be conformally invariant. This should be
+used for CFT conclusions; `FixedPoint` alone is intentionally weaker. -/
 def ConformalFixedPoint {d : ℕ} (rg : RGFramework d) (g : CouplingConfig rg) : Prop :=
-  FixedPoint rg g ∧ rg.conformalInvariantAt g
+  Nonempty (ConformalInvarianceCertificate rg g)
 
 /-- Gaussian (free) fixed point: all couplings vanish -/
 def GaussianFixedPoint {d : ℕ} (rg : RGFramework d) : CouplingConfig rg := fun _ => 0
@@ -207,14 +208,15 @@ theorem gaussian_is_fixed_point {d : ℕ} (rg : RGFramework d) :
 /-- Every RG fixed point is scale-invariant in the selected framework sense. -/
 theorem fixed_point_scale_invariant {d : ℕ} (rg : RGFramework d)
     (g : CouplingConfig rg) (h : FixedPoint rg g) :
-    rg.scaleInvariantAt g :=
-  rg.fixed_point_scale_invariant g h
+    ScaleInvariantFixedPoint rg g :=
+  ⟨{ fixedPoint := h
+     dilationWardIdentitySupport := rg.fixedPointScaleInvarianceSupport }⟩
 
 /-- Conformal fixed points are scale-invariant fixed points. -/
 theorem conformal_fixed_point_scale_invariant {d : ℕ} (rg : RGFramework d)
     (g : CouplingConfig rg) (h : ConformalFixedPoint rg g) :
     ScaleInvariantFixedPoint rg g :=
-  ⟨h.1, rg.conformal_implies_scale g h.2⟩
+  h.elim (fun cert => ⟨cert.scale⟩)
 
 /-- Interacting (non-Gaussian) fixed point -/
 def InteractingFixedPoint {d : ℕ} (rg : RGFramework d) (g : CouplingConfig rg) : Prop :=

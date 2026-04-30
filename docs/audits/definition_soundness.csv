@@ -702,9 +702,11 @@ PhysicsLogic/QFT/PathIntegral/Symmetries.lean,263,PhysicsLogic.QFT.PathIntegral.
 PhysicsLogic/QFT/RG/Basic.lean,31,PhysicsLogic.QFT.RG.Cutoff,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/QFT/RG/Basic.lean,42,PhysicsLogic.QFT.RG.CutoffFunction,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/QFT/RG/Basic.lean,58,PhysicsLogic.QFT.RG.RGFramework,structure,needs-review,needs-review,yes,yes,needs-review,fix,contains Type carrier needing laws or intended-instance documentation
-PhysicsLogic/QFT/RG/Basic.lean,167,PhysicsLogic.QFT.RG.Coupling,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
-PhysicsLogic/QFT/RG/Basic.lean,255,PhysicsLogic.QFT.RG.RGTrajectory,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
-PhysicsLogic/QFT/RG/Basic.lean,276,PhysicsLogic.QFT.RG.CriticalSurface,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
+PhysicsLogic/QFT/RG/Basic.lean,150,PhysicsLogic.QFT.RG.Coupling,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
+PhysicsLogic/QFT/RG/Basic.lean,175,PhysicsLogic.QFT.RG.ScaleInvarianceCertificate,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
+PhysicsLogic/QFT/RG/Basic.lean,183,PhysicsLogic.QFT.RG.ConformalInvarianceCertificate,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
+PhysicsLogic/QFT/RG/Basic.lean,257,PhysicsLogic.QFT.RG.RGTrajectory,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
+PhysicsLogic/QFT/RG/Basic.lean,278,PhysicsLogic.QFT.RG.CriticalSurface,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/QFT/RG/EffectiveAction.lean,75,PhysicsLogic.QFT.RG.EffectiveAction.FieldConfigurationSpace,structure,needs-review,needs-review,yes,yes,needs-review,fix,contains Type carrier needing laws or intended-instance documentation
 PhysicsLogic/QFT/RG/EffectiveAction.lean,86,PhysicsLogic.QFT.RG.EffectiveAction.SourceSpace,structure,needs-review,needs-review,yes,yes,needs-review,fix,contains Type carrier needing laws or intended-instance documentation
 PhysicsLogic/QFT/RG/EffectiveAction.lean,97,PhysicsLogic.QFT.RG.EffectiveAction.SourceFieldPairing,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
