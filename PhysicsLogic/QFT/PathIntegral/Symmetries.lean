@@ -11,6 +11,7 @@
 import PhysicsLogic.QFT.PathIntegral.PathIntegrals
 import PhysicsLogic.PaperLogic.Support
 import Mathlib.Algebra.Group.Basic
+import Mathlib.Analysis.Calculus.Deriv.Basic
 
 namespace PhysicsLogic.QFT.PathIntegral
 
@@ -112,6 +113,15 @@ def observable_transform {F : Type*} (O : F → ℂ) (σ : SymmetryTransform F) 
 
 /- ============= NOETHER'S THEOREM ============= -/
 
+/-- Canonical path-integral on-shell predicate: the first variation of the
+    selected action vanishes at `φ` for every one-parameter variation through
+    `φ`.  Model-specific differential equations should be derived from this
+    predicate rather than stored as an arbitrary `F → Prop`. -/
+def StationaryPathAction {F : Type*} (S : ActionFunctional F) (φ : F) : Prop :=
+  ∀ variation : ℝ → F,
+    variation 0 = φ →
+      deriv (fun ε => (S.eval (variation ε)).value) 0 = 0
+
 /-- Continuous symmetry: a one-parameter family of transformations σ(t).
     The parameter t ∈ ℝ parameterizes the symmetry group element.
     Examples: rotation by angle θ, translation by distance a, phase rotation by α. -/
@@ -140,11 +150,9 @@ structure NoetherCurrentData (F : Type*) (M : Type*) (d : ℕ)
   current : F → M → (Fin d → ℝ)
   /-- Divergence operator `∂_μ J^μ`. -/
   divergence : (M → (Fin d → ℝ)) → (M → ℝ)
-  /-- On-shell predicate (equations of motion hold). -/
-  onShell : F → Prop
-  /-- Current conservation on shell. -/
-  conservation_on_shell : ∀ (φ : F) (x : M),
-    onShell φ → divergence (current φ) x = 0
+  /-- Current conservation at stationary points of the selected action. -/
+  conservation_at_stationary_action : ∀ (φ : F) (x : M),
+    StationaryPathAction S φ → divergence (current φ) x = 0
 
 /- ============= GAUGE SYMMETRY ============= -/
 
