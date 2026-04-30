@@ -78,20 +78,6 @@ def satisfiesHamiltonEquations
   (∀ i t, trajectoryDerivative (fun s => (γ s).1) t i = sys.partialH_p (γ t).1 (γ t).2 t i) ∧
   (∀ i t, deriv (fun s => (γ s).2 i) t = -sys.partialH_q (γ t).1 (γ t).2 t i)
 
-theorem satisfiesHamiltonEquations_position
-    (sys : HamiltonianSystem n) (γ : PhaseSpaceTrajectory n)
-    (h : satisfiesHamiltonEquations sys γ) (i : Fin n) (t : ℝ) :
-    trajectoryDerivative (fun s => (γ s).1) t i =
-      sys.partialH_p (γ t).1 (γ t).2 t i :=
-  h.1 i t
-
-theorem satisfiesHamiltonEquations_momentum
-    (sys : HamiltonianSystem n) (γ : PhaseSpaceTrajectory n)
-    (h : satisfiesHamiltonEquations sys γ) (i : Fin n) (t : ℝ) :
-    deriv (fun s => (γ s).2 i) t =
-      -sys.partialH_q (γ t).1 (γ t).2 t i :=
-  h.2 i t
-
 /-- A flow solves Hamilton's equations for every initial phase-space point. -/
 def HamiltonianFlowFor (sys : HamiltonianSystem n)
     (flow : ℝ → PhaseSpace n → PhaseSpace n) : Prop :=
