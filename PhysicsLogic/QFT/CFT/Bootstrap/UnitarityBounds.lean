@@ -9,21 +9,6 @@ open CFT
 
 /- ============= UNITARITY BOUNDS ============= -/
 
-/-- Free scalar dimension -/
-noncomputable def free_scalar_dimension (d : ℕ) : ℝ :=
-  (d - 2 : ℝ) / 2
-
-/-- Free fermion dimension -/
-noncomputable def free_fermion_dimension (d : ℕ) : ℝ :=
-  (d - 1 : ℝ) / 2
-
-/-- Conserved current dimension -/
-noncomputable def conserved_current_dimension (d : ℕ) : ℝ :=
-  d - 1
-
-/-- Stress tensor dimension -/
-def stress_tensor_dimension (d : ℕ) : ℝ := d
-
 /-- Structure for unitarity bounds theory.
 
     Unitarity of the CFT implies lower bounds on operator dimensions.
