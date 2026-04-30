@@ -187,19 +187,6 @@ noncomputable def probability
     PureState H -> Outcome -> ℝ :=
   fun state outcome => expectation_value state (rule.effect outcome)
 
-theorem probability_nonnegative
-    {H : Type*} [QuantumStateSpace H] {Outcome : Type*}
-    (rule : MeasurementProbabilityRule H Outcome) :
-    ∀ state outcome, 0 ≤ rule.probability state outcome :=
-  rule.effectExpectation_nonnegative
-
-theorem probability_eq_effectExpectation
-    {H : Type*} [QuantumStateSpace H] {Outcome : Type*}
-    (rule : MeasurementProbabilityRule H Outcome) :
-    ∀ state outcome, rule.probability state outcome = expectation_value state (rule.effect outcome) := by
-  intro state outcome
-  rfl
-
 end MeasurementProbabilityRule
 
 /-- State-update/instrument rule for a measurement.
@@ -351,19 +338,6 @@ noncomputable def probability
     (scheme : FiniteMeasurementScheme H n) :
     PureState H -> Fin n -> ℝ :=
   fun state outcome => expectation_value state (scheme.effect outcome)
-
-theorem probability_nonnegative
-    {H : Type*} [QuantumStateSpace H] {n : ℕ}
-    (scheme : FiniteMeasurementScheme H n) :
-    ∀ state outcome, 0 ≤ scheme.probability state outcome :=
-  scheme.effectExpectation_nonnegative
-
-theorem probability_eq_effectExpectation
-    {H : Type*} [QuantumStateSpace H] {n : ℕ}
-    (scheme : FiniteMeasurementScheme H n) :
-    ∀ state outcome, scheme.probability state outcome = expectation_value state (scheme.effect outcome) := by
-  intro state outcome
-  rfl
 
 noncomputable def postMeasurementState
     {H : Type*} [QuantumStateSpace H] {n : ℕ}
