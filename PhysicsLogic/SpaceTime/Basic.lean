@@ -2,9 +2,6 @@ import Mathlib.Data.Real.Basic
 
 namespace PhysicsLogic.SpaceTime
 
-/-- Spacetime dimension (always 4) -/
-def spacetimeDim : ℕ := 4
-
 /-- A point (event) in spacetime -/
 abbrev SpaceTimePoint := Fin 4 → ℝ
 
