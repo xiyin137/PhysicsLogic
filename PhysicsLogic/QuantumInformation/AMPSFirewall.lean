@@ -1,6 +1,5 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
-import PhysicsLogic.QuantumInformation.InformationTheorems
 
 /-!
 # AMPS Firewall Entropy Model
@@ -25,15 +24,6 @@ structure BlackHole where
 /-- A black hole is old after at least half its initial entropy has radiated. -/
 def BlackHole.is_old (bh : BlackHole) : Prop :=
   2 * bh.radiatedEntropy ≥ bh.initialEntropy
-
-/-- AMPS black-hole entropy data as a reusable Page-time snapshot. -/
-def BlackHole.toPageEntropySnapshot (bh : BlackHole) :
-    PhysicsLogic.QuantumInformation.PageEntropySnapshot where
-  initialEntropy := bh.initialEntropy
-  radiatedEntropy := bh.radiatedEntropy
-  initialEntropy_nonneg := bh.initialEntropy_nonneg
-  radiatedEntropy_nonneg := bh.radiatedEntropy_nonneg
-  radiatedEntropy_le_initial := bh.radiatedEntropy_le_initial
 
 example (bh : BlackHole)
     (h_half : bh.radiatedEntropy ≥ bh.initialEntropy / 2) :

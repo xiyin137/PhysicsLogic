@@ -64,37 +64,6 @@ structure BlackHoleInformation where
   radiationEntropy_zero_after_evaporation :
     ∀ t, evaporationComplete t → radiationEntropy t = 0
 
-/-- Entropy snapshot for a black hole at a fixed retarded time.  It records
-only the Page-time entropy comparison data, not a full spacetime model. -/
-structure PageEntropySnapshot where
-  initialEntropy : EntropyMeasure
-  radiatedEntropy : EntropyMeasure
-  initialEntropy_nonneg : 0 ≤ initialEntropy
-  radiatedEntropy_nonneg : 0 ≤ radiatedEntropy
-  radiatedEntropy_le_initial : radiatedEntropy ≤ initialEntropy
-
-/-- The Page-time criterion: at least half the initial entropy has been
-radiated. -/
-def PageEntropySnapshot.pastPageTime (snapshot : PageEntropySnapshot) : Prop :=
-  2 * snapshot.radiatedEntropy ≥ snapshot.initialEntropy
-
-def PageEntropySnapshot.remainingEntropy (snapshot : PageEntropySnapshot) :
-    EntropyMeasure :=
-  snapshot.initialEntropy - snapshot.radiatedEntropy
-
-theorem PageEntropySnapshot.pastPageTime_of_radiated_ge_half
-    (snapshot : PageEntropySnapshot)
-    (h_half : snapshot.radiatedEntropy ≥ snapshot.initialEntropy / 2) :
-    snapshot.pastPageTime := by
-  change 2 * snapshot.radiatedEntropy ≥ snapshot.initialEntropy
-  linarith
-
-theorem PageEntropySnapshot.remainingEntropy_nonneg
-    (snapshot : PageEntropySnapshot) :
-    0 ≤ snapshot.remainingEntropy := by
-  change 0 ≤ snapshot.initialEntropy - snapshot.radiatedEntropy
-  exact sub_nonneg.mpr snapshot.radiatedEntropy_le_initial
-
 /-- Teleportation classical cost (2 classical bits for qubits) -/
 def teleportation_classical_cost : EntropyMeasure := 2
 
