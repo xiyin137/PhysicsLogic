@@ -45,13 +45,6 @@ def EventHorizon (consts : GRConstants) (bh : BlackHole consts)
     (asymp : AsymptoticStructure bh.metric) : Set SpaceTimePoint :=
   CausalEventHorizon bh.connection asymp
 
-/-- The horizon stored by a `BlackHole` is its causal event horizon for the
-    stored asymptotic structure. -/
-theorem BlackHole.eventHorizon_eq_EventHorizon
-    {consts : GRConstants} (bh : BlackHole consts) :
-    bh.eventHorizon = EventHorizon consts bh bh.asymptoticStructure :=
-  bh.eventHorizon_eq_causal
-
 /-- Trapped surface: closed 2-surface where both null expansions are negative.
     Both outgoing and ingoing families of null geodesics orthogonal to S converge. -/
 def TrappedSurface (_metric : SpacetimeMetric) (S : Set SpaceTimePoint) : Prop :=

@@ -222,12 +222,4 @@ noncomputable def cmbTemperatureFromScaleFactor
     (a : ℝ → ℝ) (T₀ : TemperatureScale) (t₀ t : ℝ) : TemperatureScale :=
   (T₀.value * a t₀ / a t : ℝ)
 
-/-- The concrete CMB temperature-scaling definition has the displayed FLRW
-value. -/
-theorem cmbTemperatureFromScaleFactor_value
-    (a : ℝ → ℝ) (T₀ : TemperatureScale) (t₀ t : ℝ) :
-    (cmbTemperatureFromScaleFactor a T₀ t₀ t).value =
-      T₀.value * a t₀ / a t := by
-  rfl
-
 end PhysicsLogic.GeneralRelativity

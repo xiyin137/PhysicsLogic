@@ -1808,7 +1808,7 @@ example {consts : GRConstants} (bh : BlackHole consts) :
 
 example {consts : GRConstants} (bh : BlackHole consts) :
     bh.eventHorizon = EventHorizon consts bh bh.asymptoticStructure :=
-  bh.eventHorizon_eq_EventHorizon
+  bh.eventHorizon_eq_causal
 
 example (strength : ℝ) (hstrength : 0 < strength) :
     ∀ C : ℝ, ∀ ε > 0, ∃ r : ℝ,
@@ -1968,7 +1968,7 @@ example (a : ℝ → ℝ) (t₀ t : ℝ) :
 example (a : ℝ → ℝ) (T₀ : TemperatureScale) (t₀ t : ℝ) :
     (cmbTemperatureFromScaleFactor a T₀ t₀ t).value =
       T₀.value * a t₀ / a t :=
-  cmbTemperatureFromScaleFactor_value a T₀ t₀ t
+  rfl
 
 example (ρ p : ℝ) (x : SpaceTime.SpaceTimePoint) (v : Fin 4 → ℝ) :
     stressQuadratic (minkowskiRestPerfectFluidStressEnergy ρ p) x v =
