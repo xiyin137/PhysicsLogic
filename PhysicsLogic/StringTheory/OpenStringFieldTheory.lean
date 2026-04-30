@@ -50,8 +50,8 @@ punctures after quotienting by `PSL(2,R)`. -/
 def openDiskTreeDimension (boundaryPunctures : ℕ) : ℤ :=
   (boundaryPunctures : ℤ) - 3
 
-/-- Four boundary punctures leave one real modulus on the disk. -/
-theorem diskFourOpenTreeDimension_eq_one :
+/-- Local check: four boundary punctures leave one real modulus on the disk. -/
+example :
     openDiskTreeDimension 4 = 1 := by
   norm_num [openDiskTreeDimension]
 

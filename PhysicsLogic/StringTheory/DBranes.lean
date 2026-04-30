@@ -205,9 +205,9 @@ def typeIIBpsDbranePreservedSupercharges : ℕ :=
 def typeIITotalSupercharges : ℕ :=
   32
 
-/-- The preserved supercharges of a flat BPS Type-II D-brane are exactly one
-half of the ambient Type-II supercharges. -/
-theorem typeIIBpsDbrane_half_supersymmetry :
+/-- Local check: the preserved supercharge count is half of the ambient
+Type-II supercharge count in this coarse BPS bookkeeping model. -/
+example :
     2 * typeIIBpsDbranePreservedSupercharges = typeIITotalSupercharges := by
   norm_num [typeIIBpsDbranePreservedSupercharges, typeIITotalSupercharges]
 
@@ -226,9 +226,9 @@ example
   unfold openSuperstringDbraneMassSq
   field_simp [h_alpha]
 
-/-- The GSO-projected NS and R ground multiplet at oscillator weight zero is
-massless. -/
-theorem openSuperstringDbrane_weight_zero_massless (alphaPrime : ℝ) :
+/-- Local check: the GSO-projected NS and R ground multiplet at oscillator
+weight zero is massless in the displayed formula. -/
+example (alphaPrime : ℝ) :
     openSuperstringDbraneMassSq alphaPrime 0 = 0 := by
   simp [openSuperstringDbraneMassSq]
 
