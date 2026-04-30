@@ -15,23 +15,28 @@ open PhysicsLogic.PaperLogic
 
 universe u v w x
 
+/-- A Yang-Mills field configuration used as an instanton representative.
+
+Finite action is represented by a named action value for the configuration,
+while self-duality is tied to the curvature through a selected Hodge star.
+The analytic argument that this representative belongs to a semiclassical
+instanton sector is carried by the surrounding support fields. -/
+structure InstantonRepresentativeData
+    (theory : YangMillsTheoryData.{u, v, w, x}) where
+  configuration : theory.FieldConfiguration
+  hodgeStarCurvature : theory.Curvature -> theory.Curvature
+  finiteActionValue : theory.ActionValue
+  action_eq_finiteActionValue :
+    theory.actionFunctional configuration = finiteActionValue
+  selfDualCurvature :
+    hodgeStarCurvature (theory.curvatureOf configuration) =
+      theory.curvatureOf configuration
+
 structure InstantonSectorData
     (theory : YangMillsTheoryData.{u, v, w, x}) where
   Sector : Type x
   instantonNumber : Sector -> Int
-  representativeConfiguration : Sector -> theory.FieldConfiguration
-  finiteActionConfiguration : theory.FieldConfiguration -> Prop
-  selfDualConfiguration : theory.FieldConfiguration -> Prop
-  finiteAction : Sector -> Prop
-  finiteAction_iff_representative :
-    ∀ sector,
-      finiteAction sector ↔
-        finiteActionConfiguration (representativeConfiguration sector)
-  selfDualityEquation : Sector -> Prop
-  selfDuality_iff_representative :
-    ∀ sector,
-      selfDualityEquation sector ↔
-        selfDualConfiguration (representativeConfiguration sector)
+  representative : Sector -> InstantonRepresentativeData theory
   classificationSupport : SupportId
   semiclassicalSupport : SupportId
   notes : String := ""
