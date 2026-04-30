@@ -40,7 +40,10 @@
   replaced the CY/LG phase-lifting checklist flag with typed laws, then retired
   the detached Appendix-K `*Package` predicates by moving the superpotential,
   central-charge, FI-phase, and theta-lifting claims onto law-bearing flow
-  structures.
+  structures. The Coulomb-branch lifting condition is now computed from
+  `CoulombBranchLiftData`, i.e. absence of critical points of the effective
+  twisted-superpotential gradient, instead of an arbitrary theta-indexed
+  predicate.
 
 ## Subsections
 - [x] K.1 Landau-Ginzburg models (p.753)

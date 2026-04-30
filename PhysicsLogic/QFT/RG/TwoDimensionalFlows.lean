@@ -12,6 +12,8 @@ namespace PhysicsLogic.QFT.RG
 
 set_option autoImplicit false
 
+universe u
+
 /-- Polynomial scalar potential data for 2D Landau-Ginzburg deformations. -/
 structure PolynomialPotentialData where
   maxDegree : ℕ
@@ -83,6 +85,31 @@ inductive GlsmIRPhase where
   | singularPoint
 deriving DecidableEq, Repr
 
+/-- Effective Coulomb-branch lift data for a `(2,2)` GLSM.
+
+The branch is represented by its would-be Coulomb coordinate and by the
+gradient of the effective twisted superpotential.  Saying that the branch is
+lifted then means there is no critical point of this gradient, rather than an
+arbitrary theta-indexed predicate. -/
+structure CoulombBranchLiftData where
+  CoulombCoordinate : Type u
+  coordinate_nonempty : Nonempty CoulombCoordinate
+  effectiveTwistedSuperpotentialGradient : ThetaAngle → CoulombCoordinate → ℂ
+
+namespace CoulombBranchLiftData
+
+/-- Critical-point equation for the effective twisted superpotential. -/
+def CriticalAtTheta (data : CoulombBranchLiftData.{u})
+    (theta : ThetaAngle) (sigma : data.CoulombCoordinate) : Prop :=
+  data.effectiveTwistedSuperpotentialGradient theta sigma = 0
+
+/-- The Coulomb branch is lifted when the effective twisted superpotential has
+no Coulomb-branch critical point at the selected theta angle. -/
+def LiftedAtTheta (data : CoulombBranchLiftData.{u}) (theta : ThetaAngle) : Prop :=
+  ¬ ∃ sigma : data.CoulombCoordinate, data.CriticalAtTheta theta sigma
+
+end CoulombBranchLiftData
+
 /-- Data controlling the Calabi-Yau/LG phase structure in abelian GLSM. -/
 structure CalabiYauLgPhaseData where
   k : ℕ
@@ -90,13 +117,11 @@ structure CalabiYauLgPhaseData where
   theta : ThetaAngle
   totalCharge : ℤ
   irPhase : GlsmIRPhase
-  /-- Coulomb-branch vacua/critical points in the GLSM effective description. -/
-  CoulombBranchVacuum : Type
-  /-- Predicate saying that the Coulomb branch is lifted at a theta angle. -/
-  coulombBranchLiftedAtTheta : ThetaAngle → Prop
+  /-- Effective twisted-superpotential data controlling Coulomb-branch lifting. -/
+  coulombBranch : CoulombBranchLiftData.{u}
   /-- Nonzero theta lifts the Coulomb branch in the phase-flow regime. -/
   coulombBranchLiftedAtNonzeroTheta :
-    ∀ θ, θ ≠ 0 → coulombBranchLiftedAtTheta θ
+    ∀ θ, θ ≠ 0 → coulombBranch.LiftedAtTheta θ
 
 /-- Phase-flow data between CY and LG orbifold regimes, including anomaly
 cancellation, FI-sign phases, theta lifting at `r=0`, and central-charge
@@ -108,7 +133,7 @@ structure CalabiYauLandauGinzburgPhaseFlow where
   positiveFIPhase : 0 < data.r → data.irPhase = GlsmIRPhase.calabiYau
   negativeFIPhase : data.r < 0 → data.irPhase = GlsmIRPhase.landauGinzburgOrbifold
   nonzeroThetaLiftsCoulomb :
-    data.r = 0 ∧ data.theta ≠ 0 → data.coulombBranchLiftedAtTheta data.theta
+    data.r = 0 ∧ data.theta ≠ 0 → data.coulombBranch.LiftedAtTheta data.theta
   centralChargeAgreement : totalCentralCharge = (3 : ℝ) * (data.k - 2)
 
 /-- Abelian-duality constraint: twisted superpotentials match up to linear/constant redefinition. -/
