@@ -875,14 +875,14 @@ example {FieldConfiguration Regulator : Type*}
         FieldConfiguration lagrangian.ActionValue Regulator)
     (hterm : term ∈ lagrangian.countertermTerms) :
     term ∈ lagrangian.terms :=
-  lagrangian.counterterm_is_term term hterm
+  lagrangian.countertermTermsAreTerms term hterm
 
 example {F : Type*}
     (presentation : PhysicsLogic.QFT.PathIntegral.BareActionPresentation F)
     {term : PhysicsLogic.QFT.PathIntegral.BareActionTermData F}
     (hterm : term ∈ presentation.countertermTerms) :
     term ∈ presentation.terms :=
-  presentation.counterterm_is_term hterm
+  presentation.countertermTermsAreTerms term hterm
 
 noncomputable example {G : GrassmannAlgebra} {ops : BerezinianFormulaOps G}
     {m n : ℕ} (M : Supermatrix G m n)

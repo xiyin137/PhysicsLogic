@@ -158,15 +158,6 @@ structure BareLagrangianPresentation
 
 attribute [instance] BareLagrangianPresentation.actionAddCommMonoid
 
-/-- Counterterm status never creates a second Lagrangian outside the bare one. -/
-theorem BareLagrangianPresentation.counterterm_is_term
-    {FieldConfiguration : Type u} {Regulator : Type w}
-    (lagrangian : BareLagrangianPresentation.{u, v, w, x} FieldConfiguration Regulator)
-    (term : LagrangianTerm.{u, v, w, x} FieldConfiguration lagrangian.ActionValue Regulator)
-    (hterm : term ∈ lagrangian.countertermTerms) :
-    term ∈ lagrangian.terms :=
-  lagrangian.countertermTermsAreTerms term hterm
-
 /-- A regularized path integral consists of a typed field space, a regularized
 measure, the bare Lagrangian/action used with that measure, and typed operator
 insertions. -/

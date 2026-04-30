@@ -161,13 +161,6 @@ structure BareActionPresentation (F : Type*) where
     ∀ term, term ∈ countertermTerms -> term ∈ terms
   support : SupportId
 
-theorem BareActionPresentation.counterterm_is_term
-    {F : Type*} (presentation : BareActionPresentation F)
-    {term : BareActionTermData F}
-    (hterm : term ∈ presentation.countertermTerms) :
-    term ∈ presentation.terms :=
-  presentation.countertermTermsAreTerms term hterm
-
 structure PhysicalParameterDefinition (BareParameter PhysicalParameter : Type*) where
   bareParameterAtCutoff : UVCutoff -> BareParameter
   physicalParameter : PhysicalParameter
