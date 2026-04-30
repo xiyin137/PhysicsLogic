@@ -5,9 +5,8 @@ namespace PhysicsLogic.ClassicalFieldTheory
 
 /-- Structure for soliton solutions in field theory -/
 structure SolitonTheory (F : Type*) (actionTheory : ActionTheory F)
-    (eom : EquationsOfMotion F actionTheory)
     (scalarOps : ScalarFieldOperators)
-    (emt : EnergyMomentumTheory F actionTheory eom scalarOps) where
+    (emt : EnergyMomentumTheory F actionTheory scalarOps) where
   /-- Topological charge for solitons -/
   solitonCharge : ClassicalField F → ℤ
   /-- Soliton stability from topology -/

@@ -7,7 +7,6 @@ open SpaceTime
 
 /-- Structure for energy-momentum tensor and conservation -/
 structure EnergyMomentumTheory (F : Type*) (actionTheory : ActionTheory F)
-    (eom : EquationsOfMotion F actionTheory)
     (scalarOps : ScalarFieldOperators) where
   /-- Canonical energy-momentum tensor T^μν -/
   energyMomentumTensor :
@@ -23,15 +22,14 @@ structure EnergyMomentumTheory (F : Type*) (actionTheory : ActionTheory F)
   totalAngularMomentum : ClassicalField F → Fin 3 → ℝ
   /-- Energy-momentum conservation: ∂_μ T^μν = 0 (flat spacetime) -/
   energy_momentum_conservation : ∀ (phi : ClassicalField F)
-      (_h : eom.eulerLagrange phi)
+      (_h : StationaryAction actionTheory phi)
       (x : SpaceTimePoint) (nu : Fin 4),
     ∑ mu, scalarOps.derivatives.partialDerivative (fun y => energyMomentumTensor phi y mu nu) mu x = 0
 
 /-- Structure for covariant energy-momentum conservation in curved spacetime -/
 structure CurvedEnergyMomentumTheory (F : Type*) (actionTheory : ActionTheory F)
-    (eom : EquationsOfMotion F actionTheory)
     (scalarOps : ScalarFieldOperators)
-    (emt : EnergyMomentumTheory F actionTheory eom scalarOps) where
+    (emt : EnergyMomentumTheory F actionTheory scalarOps) where
   /-- Covariant conservation in curved spacetime: ∇_μ T^μν = 0 -/
   covariant_energy_momentum_conservation :
     ∀ (metric : SpacetimeMetric) (phi : ClassicalField F)

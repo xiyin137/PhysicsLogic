@@ -6,7 +6,6 @@ open SpaceTime
 
 /-- Structure for Noether's theorem and conserved currents -/
 structure NoetherTheory (F : Type*) (actionTheory : ActionTheory F)
-    (eom : EquationsOfMotion F actionTheory)
     (scalarOps : ScalarFieldOperators) where
   /-- Noether current j^μ associated with continuous symmetry -/
   noetherCurrent :
@@ -32,7 +31,7 @@ structure NoetherTheory (F : Type*) (actionTheory : ActionTheory F)
   noether_theorem : ∀ (phi : ClassicalField F)
     (symmetry : ClassicalField F → ClassicalField F)
     (_h_symmetry : isVariationalSymmetry phi symmetry)
-    (_h : eom.eulerLagrange phi)
+    (_h : StationaryAction actionTheory phi)
     (x : SpaceTimePoint),
     ∑ mu, scalarOps.derivatives.partialDerivative (fun y => noetherCurrent phi symmetry y mu) mu x = 0
   /-- Time translation → energy conservation -/
