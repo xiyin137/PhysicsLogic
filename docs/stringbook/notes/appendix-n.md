@@ -14,9 +14,10 @@
 - Summarizes 4D `${\cal N}=1` supergravity couplings: Kahler target geometry, holomorphic Killing vectors/moment maps, gauge-kinetic constraints, and scalar potential decomposition.
 
 ## Candidate Formalization Units
-- `elevenDGravitonDof`, `elevenDThreeFormDof`, and
-  `elevenDGravitinoDof`: physical degree-of-freedom counts for the massless
-  eleven-dimensional supergravity multiplet.
+- `MasslessSupergravityMultipletDof` and
+  `elevenDMasslessSupergravityDof`: field-content data for the massless
+  eleven-dimensional supergravity multiplet, including the SO(9) transverse
+  little group and the real spinor size used in the gravitino count.
 - Curved-spinor geometry, type-II form relations, type-I Green-Schwarz flux,
   special-Kahler geometry, quaternionic-Kahler geometry, and gauged-potential
   packages remain reading targets.  They should not return as source-claim
@@ -30,6 +31,7 @@
 
 ## Current Formalization Mapping
 - Implemented in `PhysicsLogic/GeneralRelativity/Supergravity.lean`:
+  `elevenDMasslessSupergravityDof`,
   `elevenD_graviton_physicalDof`,
   `elevenD_threeForm_physicalDof`,
   `elevenD_gravitino_physicalDof`,

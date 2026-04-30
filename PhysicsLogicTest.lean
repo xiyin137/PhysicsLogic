@@ -1829,16 +1829,26 @@ example (amplitude : ℝ) (x : PhysicsLogic.SpaceTime.SpaceTimePoint) (μ ν : F
       crossPolarizationTensor amplitude x ν μ :=
   crossPolarizationTensor_symmetric amplitude x μ ν
 
-example : elevenDGravitonDof = 44 :=
+example :
+    PhysicsLogic.GeneralRelativity.MasslessSupergravityMultipletDof.gravitonDof
+      elevenDMasslessSupergravityDof = 44 :=
   elevenD_graviton_physicalDof
 
-example : elevenDThreeFormDof = 84 :=
+example :
+    PhysicsLogic.GeneralRelativity.MasslessSupergravityMultipletDof.threeFormDof
+      elevenDMasslessSupergravityDof = 84 :=
   elevenD_threeForm_physicalDof
 
-example : elevenDBosonicDof = elevenDFermionicDof :=
+example :
+    PhysicsLogic.GeneralRelativity.MasslessSupergravityMultipletDof.bosonicDof
+      elevenDMasslessSupergravityDof =
+      PhysicsLogic.GeneralRelativity.MasslessSupergravityMultipletDof.fermionicDof
+        elevenDMasslessSupergravityDof :=
   elevenD_supergravity_bose_fermi_balance
 
-example : elevenDTotalPhysicalDof = 256 :=
+example :
+    PhysicsLogic.GeneralRelativity.MasslessSupergravityMultipletDof.totalPhysicalDof
+      elevenDMasslessSupergravityDof = 256 :=
   elevenD_supergravity_total_physicalDof
 
 example (m k q p : ℝ) (hm : m ≠ 0) :

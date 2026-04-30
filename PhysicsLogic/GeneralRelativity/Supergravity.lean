@@ -34,75 +34,96 @@ a minimal little-group spinor. -/
 def gammaTracelessVectorSpinorDof (transverse spinor : ℕ) : ℕ :=
   (transverse - 1) * spinor
 
-/-- The massless little group of eleven-dimensional supergravity has nine
-transverse spatial directions. -/
-def elevenDTransverseDimension : ℕ :=
-  9
+/-- Field-content data needed for the physical degree-of-freedom count of a
+massless supergravity multiplet.  The transverse directions are the spatial
+directions of the massless little group (`D - 2` in `D` spacetime dimensions),
+and the spinor count is the real little-group spinor size used by the
+gamma-traceless gravitino. -/
+structure MasslessSupergravityMultipletDof where
+  spacetimeDimension : ℕ
+  transverseDirections : ℕ
+  minimalLittleGroupSpinorDof : ℕ
+  transverseDirections_eq_spacetime_minus_two :
+    transverseDirections + 2 = spacetimeDimension
+  spinorDof_positive : 0 < minimalLittleGroupSpinorDof
 
-/-- Real components of the minimal spinor representation used by the SO(9)
-little group in the 11D gravitino count. -/
-def elevenDMinimalLittleGroupSpinorDof : ℕ :=
-  16
+namespace MasslessSupergravityMultipletDof
 
-/-- Physical 11D graviton polarizations. -/
-def elevenDGravitonDof : ℕ :=
-  tracelessSymmetricRankTwoDof elevenDTransverseDimension
+/-- Physical graviton polarizations in the multiplet's massless little group. -/
+def gravitonDof (multiplet : MasslessSupergravityMultipletDof) : ℕ :=
+  tracelessSymmetricRankTwoDof multiplet.transverseDirections
 
-/-- Physical 11D three-form polarizations. -/
-def elevenDThreeFormDof : ℕ :=
-  pFormGaugeDof elevenDTransverseDimension 3
+/-- Physical three-form polarizations in the multiplet's massless little group. -/
+def threeFormDof (multiplet : MasslessSupergravityMultipletDof) : ℕ :=
+  pFormGaugeDof multiplet.transverseDirections 3
 
-/-- Physical 11D gravitino polarizations after gamma-trace removal. -/
-def elevenDGravitinoDof : ℕ :=
+/-- Physical gravitino polarizations after gamma-trace removal. -/
+def gravitinoDof (multiplet : MasslessSupergravityMultipletDof) : ℕ :=
   gammaTracelessVectorSpinorDof
-    elevenDTransverseDimension elevenDMinimalLittleGroupSpinorDof
+    multiplet.transverseDirections multiplet.minimalLittleGroupSpinorDof
 
-/-- Bosonic physical states in the 11D supergravity multiplet. -/
-def elevenDBosonicDof : ℕ :=
-  elevenDGravitonDof + elevenDThreeFormDof
+/-- Bosonic physical polarizations from the graviton and three-form sectors. -/
+def bosonicDof (multiplet : MasslessSupergravityMultipletDof) : ℕ :=
+  multiplet.gravitonDof + multiplet.threeFormDof
 
-/-- Fermionic physical states in the 11D supergravity multiplet. -/
-def elevenDFermionicDof : ℕ :=
-  elevenDGravitinoDof
+/-- Fermionic physical polarizations from the gravitino sector. -/
+def fermionicDof (multiplet : MasslessSupergravityMultipletDof) : ℕ :=
+  multiplet.gravitinoDof
 
-/-- Total physical states in the 11D supergravity multiplet. -/
-def elevenDTotalPhysicalDof : ℕ :=
-  elevenDBosonicDof + elevenDFermionicDof
+/-- Total physical polarizations in the supergravity multiplet. -/
+def totalPhysicalDof (multiplet : MasslessSupergravityMultipletDof) : ℕ :=
+  multiplet.bosonicDof + multiplet.fermionicDof
+
+end MasslessSupergravityMultipletDof
+
+/-- The 11D supergravity massless multiplet count: little group SO(9), with a
+16-real-component minimal spinor for the gravitino polarization count. -/
+def elevenDMasslessSupergravityDof : MasslessSupergravityMultipletDof :=
+  { spacetimeDimension := 11
+    transverseDirections := 9
+    minimalLittleGroupSpinorDof := 16
+    transverseDirections_eq_spacetime_minus_two := by norm_num
+    spinorDof_positive := by norm_num }
 
 theorem elevenD_graviton_physicalDof :
-    elevenDGravitonDof = 44 := by
+    elevenDMasslessSupergravityDof.gravitonDof = 44 := by
   change tracelessSymmetricRankTwoDof 9 = 44
   change symmetricRankTwoDof 9 - 1 = 44
   change 9 * (9 + 1) / 2 - 1 = 44
   norm_num
 
 theorem elevenD_threeForm_physicalDof :
-    elevenDThreeFormDof = 84 := by
+    elevenDMasslessSupergravityDof.threeFormDof = 84 := by
   change pFormGaugeDof 9 3 = 84
   change Nat.choose 9 3 = 84
   show Nat.choose 9 3 = 84
   native_decide
 
 theorem elevenD_gravitino_physicalDof :
-    elevenDGravitinoDof = 128 := by
+    elevenDMasslessSupergravityDof.gravitinoDof = 128 := by
   change gammaTracelessVectorSpinorDof 9 16 = 128
   change (9 - 1) * 16 = 128
   show (9 - 1) * 16 = 128
   norm_num
 
 theorem elevenD_bosonic_physicalDof :
-    elevenDBosonicDof = 128 := by
-  rw [elevenDBosonicDof, elevenD_graviton_physicalDof,
-    elevenD_threeForm_physicalDof]
+    elevenDMasslessSupergravityDof.bosonicDof = 128 := by
+  rw [MasslessSupergravityMultipletDof.bosonicDof,
+    elevenD_graviton_physicalDof, elevenD_threeForm_physicalDof]
 
 theorem elevenD_supergravity_bose_fermi_balance :
-    elevenDBosonicDof = elevenDFermionicDof := by
-  rw [elevenDBosonicDof, elevenDFermionicDof, elevenD_graviton_physicalDof,
-    elevenD_threeForm_physicalDof, elevenD_gravitino_physicalDof]
+    elevenDMasslessSupergravityDof.bosonicDof =
+      elevenDMasslessSupergravityDof.fermionicDof := by
+  rw [MasslessSupergravityMultipletDof.bosonicDof,
+    MasslessSupergravityMultipletDof.fermionicDof,
+    elevenD_graviton_physicalDof, elevenD_threeForm_physicalDof,
+    elevenD_gravitino_physicalDof]
 
 theorem elevenD_supergravity_total_physicalDof :
-    elevenDTotalPhysicalDof = 256 := by
-  rw [elevenDTotalPhysicalDof, elevenDBosonicDof, elevenDFermionicDof,
+    elevenDMasslessSupergravityDof.totalPhysicalDof = 256 := by
+  rw [MasslessSupergravityMultipletDof.totalPhysicalDof,
+    MasslessSupergravityMultipletDof.bosonicDof,
+    MasslessSupergravityMultipletDof.fermionicDof,
     elevenD_graviton_physicalDof, elevenD_threeForm_physicalDof,
     elevenD_gravitino_physicalDof]
 
