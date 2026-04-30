@@ -74,13 +74,6 @@ def trivialSuperSftKinematicOperators
   gsoProjector := 1
   ramondAuxiliaryProjector := 1
 
-/-- Every state satisfies the kinematic constraints for the zero-constraint
-test model. -/
-theorem trivialSuperSftKinematicOperators_all_fields
-    {State : Type u} [AddCommGroup State] [Module ℂ State] (ψ : State) :
-    SuperSftPhysicalState (trivialSuperSftKinematicOperators State) ψ := by
-  simp [SuperSftPhysicalState, trivialSuperSftKinematicOperators]
-
 /-- Real dimension of the superstring off-shell integration chain
 `S_{g,n}`. -/
 def superSftChainDimension (genus punctures : ℕ) : ℤ :=

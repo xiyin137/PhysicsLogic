@@ -43,12 +43,6 @@ def zeroClosedStringKinematicOperators
   b0Minus := fun _ => 0
   l0Minus := fun _ => 0
 
-/-- Every field lies in `H_0` for the zero-operator kinematic model. -/
-theorem zeroClosedStringKinematicOperators_all_fields
-    {StringField : Type*} [Zero StringField] (ψ : StringField) :
-    ClosedStringFieldSpace (zeroClosedStringKinematicOperators StringField) ψ := by
-  simp [ClosedStringFieldSpace, zeroClosedStringKinematicOperators]
-
 /-- Real dimension of the off-shell integration cycle `S_{h,n}`. -/
 def offShellCycleDimension (genus punctures : ℕ) : ℤ :=
   6 * (genus : ℤ) - 6 + 2 * (punctures : ℤ)
