@@ -158,12 +158,6 @@ structure BareLagrangianPresentation
 
 attribute [instance] BareLagrangianPresentation.actionAddCommMonoid
 
-def BareLagrangianPresentation.hasTermId
-    {FieldConfiguration : Type u} {Regulator : Type w}
-    (lagrangian : BareLagrangianPresentation.{u, v, w, x} FieldConfiguration Regulator)
-    (termId : String) : Prop :=
-  ∃ term, term ∈ lagrangian.terms ∧ term.id = termId
-
 /-- Counterterm status never creates a second Lagrangian outside the bare one. -/
 theorem BareLagrangianPresentation.counterterm_is_term
     {FieldConfiguration : Type u} {Regulator : Type w}

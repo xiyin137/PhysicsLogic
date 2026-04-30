@@ -36,11 +36,6 @@ structure InstantonSectorData
   semiclassicalSupport : SupportId
   notes : String := ""
 
-def InstantonSectorData.HasSectorWithNumber
-    {theory : YangMillsTheoryData.{u, v, w, x}}
-    (data : InstantonSectorData theory) (k : Int) : Prop :=
-  ∃ sector, data.instantonNumber sector = k
-
 structure InstantonMeasureSupport
     {theory : YangMillsTheoryData.{u, v, w, x}}
     (sectors : InstantonSectorData theory) where

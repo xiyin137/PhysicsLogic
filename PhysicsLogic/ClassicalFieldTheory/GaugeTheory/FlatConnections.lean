@@ -42,11 +42,4 @@ structure FlatConnectionData
   quotientByGaugeSupport : SupportId
   notes : String := ""
 
-def FlatConnectionData.HasFlatConnection
-    {Base : Type u} {G : GaugeGroupData.{v, w, x, v}}
-    {bundle : PrincipalBundleData.{u, v, w, x} Base G}
-    {connectionData : ConnectionData.{u, v, w, x} bundle}
-    (data : FlatConnectionData connectionData) : Prop :=
-  connectionData.curvature data.connection = data.flatCurvature
-
 end PhysicsLogic.ClassicalFieldTheory.GaugeTheory

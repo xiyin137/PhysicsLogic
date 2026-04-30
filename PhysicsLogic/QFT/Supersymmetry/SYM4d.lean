@@ -56,11 +56,6 @@ structure CompactifiedSYMRegulator where
   caveats : List String := []
   notes : String := ""
 
-def CompactifiedSYMRegulator.HasBridge
-    (regulator : CompactifiedSYMRegulator.{u, v, w, x}) : Prop :=
-  regulator.effectiveQuantumMechanics.stateSpace = regulator.theory.algebraStateSpace ∧
-    regulator.compactification.boundaryCondition.preservedSupercharges ≠ []
-
 def HasSupersymmetricVacuum
     (theory : FourDimensionalN1SYMData.{u, v, w, x}) : Prop :=
   ∃ vacuum, theory.isSupersymmetricVacuum vacuum

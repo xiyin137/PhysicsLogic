@@ -28,15 +28,13 @@ structure WittenIndexFramework where
   support_index_matches : support.index = indexData
   notes : String := ""
 
-def WittenIndexFramework.hasRegulatorBridge
-    (framework : WittenIndexFramework) : Prop :=
-  framework.regulator.HasBridge
-
 /-- The compact spatial regulator used for the Witten-index computation
 preserves the supersymmetry needed by the target four-dimensional theory. -/
 def T3RegulatorPreservesSupersymmetry
     (framework : WittenIndexFramework) : Prop :=
-  framework.hasRegulatorBridge
+  framework.regulator.effectiveQuantumMechanics.stateSpace =
+      framework.regulator.theory.algebraStateSpace ∧
+    framework.regulator.compactification.boundaryCondition.preservedSupercharges ≠ []
 
 /-- The selected compactified regulator preserves the relevant supersymmetry
 whenever its bridge data identifies the effective state space and supplies a
@@ -44,8 +42,7 @@ nonempty preserved-supercharge family. -/
 theorem WittenIndexFramework.t3RegulatorPreservesSupersymmetry
     (framework : WittenIndexFramework) :
     T3RegulatorPreservesSupersymmetry framework := by
-  dsimp [T3RegulatorPreservesSupersymmetry, WittenIndexFramework.hasRegulatorBridge,
-    CompactifiedSYMRegulator.HasBridge]
+  dsimp [T3RegulatorPreservesSupersymmetry]
   exact
     ⟨framework.regulator.regulatorBridge.effectiveStateSpaceMatches,
       framework.regulator.regulatorBridge.preservedSuperchargesNonempty⟩
