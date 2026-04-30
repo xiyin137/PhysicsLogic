@@ -8,6 +8,21 @@ namespace PhysicsLogic.ClassicalFieldTheory
 open MeasureTheory
 open SpaceTime
 
+/-- Typed data needed to state the Legendre-transform relation in a general
+field-theory presentation.
+
+For arbitrary field value type `F`, the library cannot assume a built-in
+multiplication between canonical momentum and field velocity.  This record
+therefore exposes both the selected time derivative and the density pairing
+used in the Legendre term `π φdot`.  `ActionTheory` below then requires that
+this data reproduce the Hamiltonian density. -/
+structure LegendreTransformPresentation (F : Type*) where
+  /-- Time derivative of the field configuration in the chosen presentation. -/
+  fieldVelocity : ClassicalField F → ClassicalField F
+  /-- Density pairing for canonical momentum and field velocity. -/
+  momentumVelocityDensity :
+    ClassicalField F → ClassicalField F → SpaceTimePoint → DensityScale
+
 /-- Structure for action principle and Hamiltonian formulation -/
 structure ActionTheory (F : Type*) where
   /-- Measure on spacetime used to integrate the Lagrangian density. -/
@@ -24,8 +39,14 @@ structure ActionTheory (F : Type*) where
   hamiltonianDensity : ClassicalField F → SpaceTimePoint → DensityScale
   /-- Canonical momentum π = ∂L/∂(∂_t φ) -/
   canonicalMomentum : ClassicalField F → ClassicalField F
-  /-- Legendre transform: H = πφ̇ - L -/
-  legendreTransform : ClassicalField F → Prop
+  /-- Typed Legendre-transform presentation for the selected field variables. -/
+  legendreTransform : LegendreTransformPresentation F
+  /-- Legendre-transform law: `H = π φdot - L` density by density. -/
+  legendre_transform_density : ∀ (phi : ClassicalField F) (x : SpaceTimePoint),
+    hamiltonianDensity phi x =
+      legendreTransform.momentumVelocityDensity
+        (canonicalMomentum phi) (legendreTransform.fieldVelocity phi) x -
+      lagrangianDensity phi x
 
 /-- Poisson bracket structure on a space of observables over field configurations. -/
 structure PoissonStructure (F : Type*) where
