@@ -29,7 +29,11 @@ point for contributors and agents.
 - Papers do not own reusable physics definitions.
 - Frontier-paper content that is not a theorem should use the typed forms in
   `PaperLogic.Frontier` (`Conjecture`, `ComputedExample`, `NumericalBound`,
-  `SelectionRule`, `NewConceptRegistration`) rather than prose-only notes.
+  `SelectionRule`, `ProposedStructure`, `NewConceptRegistration`) rather than
+  prose-only notes. Conjecture evidence is proof-carrying and anchored;
+  computed examples are evaluator-backed; selection rules derive allowed and
+  forbidden cases from a single verdict; and proposed structures register an
+  actual Lean carrier plus definition anchor rather than a free predicate.
 - Paradigm-level relations should be imported from `Philosophy.Relations`:
   operational equivalence, gauge quotient states, low-energy effectiveness,
   locality, RG flow, and continuum limits belong above technical frameworks.

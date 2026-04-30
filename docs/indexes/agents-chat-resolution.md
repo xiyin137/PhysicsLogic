@@ -439,7 +439,12 @@ additional dispositions:
   `Conjecture`, `ConjecturePromotion`, `ComputedExample`, `NumericalBound`,
   `Inequality`, `SelectionRule`, `ProposedStructure`, and
   `NewConceptRegistration`. This closes the "paper content collapses into
-  theorem metadata or prose" complaint at the schema level.
+  theorem metadata or prose" complaint at the schema level. The current
+  hardened form keeps conjecture evidence proof-carrying and anchored, splits
+  refutation from promotion, ties computed examples to an evaluator, derives
+  selection-rule allowed/forbidden cases from one verdict, and requires
+  proposed structures and new concepts to point at actual Lean definition
+  anchors.
 - **Wightman-AQFT bridge**: `QFT.Bridges.WightmanAQFT` now supplies a bridge
   target relating smeared Wightman fields to AQFT local C*-algebras, including
   isotony compatibility, vacuum two-point agreement, smeared spacelike
@@ -500,8 +505,9 @@ The §29.5 and §30 residual concerns are now reflected in code and tests:
 - `Philosophy.Framework` provides `TheoryView` and `FrameworkToTheory`;
   QFT framework records, derivative EFTs, Wilsonian effective actions, and QCD
   sectors expose canonical theory views.
-- `ConjecturePromotion` records the replaced conjecture and proof method, so
-  conjecture promotion is auditable.
+- `ConjecturePromotion` records the proof method and preserves the original
+  conjecture's claim id directly; refutations use the separate
+  `ConjectureRefutation` path carrying a proof of `¬ P`.
 - `ParticlePhysics.StandardModel` is no longer only a monolithic EFT
   classification: it now has typed electroweak and QCD subsectors with distinct
   UV-completion statuses and a composite-framework theorem.

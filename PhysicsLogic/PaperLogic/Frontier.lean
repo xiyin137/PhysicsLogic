@@ -28,15 +28,29 @@ inductive FrontierEvidenceKind where
   | benchmarkFormalization
 deriving DecidableEq, Repr
 
-/-- A proof-carrying evidence item.  The proposition is evidence for a claim,
-not necessarily the claim itself. -/
-structure EvidenceRecord where
+/-- A proof-carrying evidence item. The indexed proposition is evidence for a
+claim, not necessarily the claim itself. The anchor prevents evidence payloads
+from living only as anonymous local propositions. -/
+structure EvidenceRecord (statement : Prop) where
   kind : FrontierEvidenceKind
   support : SupportId
   source : Option SourceLocator := none
-  statement : Prop
+  statementAnchor : LeanAnchor
   evidence : statement
   notes : String := ""
+
+/-- Heterogeneous package for evidence items with different proved statements. -/
+abbrev EvidencePackage := Σ statement : Prop, EvidenceRecord statement
+
+namespace EvidencePackage
+
+def statement (record : EvidencePackage) : Prop :=
+  record.1
+
+def anchor (record : EvidencePackage) : LeanAnchor :=
+  record.2.statementAnchor
+
+end EvidencePackage
 
 /-- Status of a conjectural frontier claim. -/
 inductive ConjectureStatus where
@@ -52,36 +66,59 @@ inductive ConjectureProofMethod where
   | importedMathematicalTheorem
   | sourceProofAcceptedAsPhysicsArgument
   | numericalCertificate
-  | refutation
 deriving DecidableEq, Repr
 
 /-- A conjecture is a typed proposition with evidence, not a theorem. -/
 structure Conjecture (P : Prop) where
   header : ClaimHeader
   status : ConjectureStatus
-  supportingEvidence : List EvidenceRecord
+  statementAnchor : LeanAnchor
+  supportingEvidence : List EvidencePackage
   evidence_nonempty : supportingEvidence ≠ []
-  statementAnchor : Option Lean.Name := none
   notes : String := ""
 
 /-- Promotion path from a conjecture to a theorem/proof-carrying claim. -/
 structure ConjecturePromotion {P : Prop} (conjecture : Conjecture P) where
-  replacedConjecture : Conjecture P
-  replacedConjecture_eq : replacedConjecture = conjecture
   proofMethod : ConjectureProofMethod
   proofAnchor : LeanAnchor
   proof : P
   promotedClaim : FormalClaim P
-  sameClaimId : promotedClaim.header.id = replacedConjecture.header.id
+  sameClaimId : promotedClaim.header.id = conjecture.header.id
 
-/-- A computed example with a machine-checkable validity predicate. -/
-structure ComputedExample (InputT : Type u) (OutputT : Type v) where
-  input : InputT
-  output : OutputT
-  validOutput : InputT → OutputT → Prop
-  output_valid : validOutput input output
+/-- How a conjecture is retired after a proof of its negation. -/
+inductive ConjectureRefutationMethod where
+  | rigorousLeanCounterexample
+  | importedCounterexample
+  | sourceRefutationAcceptedAsPhysicsArgument
+  | numericalCounterexample
+deriving DecidableEq, Repr
+
+/-- Refutation path for a conjecture. This is separate from promotion because
+a refuted conjecture carries a proof of `¬ P`, not a proof of `P`. -/
+structure ConjectureRefutation {P : Prop} (conjecture : Conjecture P) where
+  refutationMethod : ConjectureRefutationMethod
+  refutationAnchor : LeanAnchor
+  refutation : ¬ P
+  retiredClaim : FormalClaim (¬ P)
+  sameClaimId : retiredClaim.header.id = conjecture.header.id
+
+/-- An evaluator-backed computation procedure. The evaluator is the typed
+computation surface; method support records the source or implementation
+justification for using it. -/
+structure ComputationProcedure (InputT : Type u) (OutputT : Type v) where
+  evaluator : InputT -> OutputT
   methodSupport : SupportId
   source : Option SourceLocator := none
+  notes : String := ""
+
+/-- A computed example whose output is tied to an evaluator rather than to an
+unconstrained validity relation supplied by the record. -/
+structure ComputedExample (InputT : Type u) (OutputT : Type v) where
+  procedure : ComputationProcedure InputT OutputT
+  input : InputT
+  output : OutputT
+  output_eq_evaluator : output = procedure.evaluator input
+  crossChecks : List EvidencePackage := []
   notes : String := ""
 
 /-- A real-valued numerical bound together with proved bracketing inequalities. -/
@@ -106,23 +143,46 @@ structure Inequality (α : Type u) [LE α] where
   source : Option SourceLocator := none
   notes : String := ""
 
-/-- Selection rule: a class of processes is excluded by a typed obstruction. -/
+/-- Verdict assigned by a selection rule to a process. -/
+inductive SelectionVerdict where
+  | allowed
+  | forbidden
+  | undecided
+deriving DecidableEq, Repr
+
+/-- Selection rule: processes are classified into allowed, forbidden, or
+undecided cases. Contradictory allowed/forbidden predicates are impossible
+because both notions are derived from one verdict. -/
 structure SelectionRule (ProcessT : Type u) where
-  allowed : ProcessT → Prop
-  forbidden : ProcessT → Prop
-  exclusion : ∀ process, forbidden process → ¬ allowed process
+  verdict : ProcessT -> SelectionVerdict
   support : SupportId
   source : Option SourceLocator := none
   notes : String := ""
 
-/-- A proposed new physical structure together with enough typed data to
-distinguish it from a name-only catalog entry. -/
-structure ProposedStructure where
+namespace SelectionRule
+
+def allowed {ProcessT : Type u} (rule : SelectionRule ProcessT) (process : ProcessT) : Prop :=
+  rule.verdict process = SelectionVerdict.allowed
+
+def forbidden {ProcessT : Type u} (rule : SelectionRule ProcessT) (process : ProcessT) : Prop :=
+  rule.verdict process = SelectionVerdict.forbidden
+
+theorem forbidden_not_allowed
+    {ProcessT : Type u} (rule : SelectionRule ProcessT) (process : ProcessT) :
+    rule.forbidden process -> ¬ rule.allowed process := by
+  intro h_forbidden h_allowed
+  cases h_verdict : rule.verdict process <;>
+    simp [forbidden, allowed, h_verdict] at h_forbidden h_allowed
+
+end SelectionRule
+
+/-- A proposed new physical structure backed by an actual Lean carrier and
+definition anchor. The carrier, not a free predicate field, is where the
+formal laws of the proposal live. -/
+structure ProposedStructure (Carrier : Type u) where
   id : String
-  Carrier : Type u
-  definingProperty : Carrier → Prop
+  definitionAnchor : LeanAnchor
   witness : Carrier
-  witness_satisfies : definingProperty witness
   frameworks : List FrameworkId
   paradigms : List ParadigmId
   supports : List SupportId
@@ -135,11 +195,11 @@ claim that uses it. -/
 structure NewConceptRegistration where
   concept : ConceptId
   definitionSupport : SupportId
+  definitionAnchor : LeanAnchor
   frameworks : List FrameworkId
   paradigms : List ParadigmId
   firstClaims : List ClaimId
   firstClaims_nonempty : firstClaims ≠ []
-  replacementTarget : Option Lean.Name := none
   notes : String := ""
 
 end PhysicsLogic.PaperLogic

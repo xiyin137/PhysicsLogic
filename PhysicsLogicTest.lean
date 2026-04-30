@@ -682,13 +682,13 @@ example : frontierUnitBound.lower ≤ frontierUnitBound.upper :=
 
 example {P : Prop} {conjecture : Conjecture P}
     (promotion : ConjecturePromotion conjecture) :
-    promotion.replacedConjecture = conjecture :=
-  promotion.replacedConjecture_eq
+    ConjectureProofMethod :=
+  promotion.proofMethod
 
 example {P : Prop} {conjecture : Conjecture P}
     (promotion : ConjecturePromotion conjecture) :
-    ConjectureProofMethod :=
-  promotion.proofMethod
+    promotion.promotedClaim.header.id = conjecture.header.id :=
+  promotion.sameClaimId
 
 example :
     su3SquaredU1Anomaly oneGenerationMultiplets = 0 :=
