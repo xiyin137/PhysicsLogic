@@ -285,13 +285,6 @@ theorem QFTFramework.not_IsPerturbative_of_nonperturbativeStatus
     (framework.not_perturbativeByDefinition_of_nonperturbativeStatus hstatus)
       hpert.1
 
-theorem QFTFramework.mode_eq_perturbativeDerivativeEFT_of_perturbativeStatus
-    (framework : QFTFramework.{u, v, w, x})
-    (hstatus :
-      UVCompletionStatus.PerturbativeByDefinition framework.uvStatus) :
-    framework.definitionMode = QFTDefinitionMode.perturbativeDerivativeEFT := by
-  exact framework.modeAgreement.eq_perturbativeDerivativeEFT hstatus
-
 /-- Forget a fully specified UV-complete local QFT to its public framework
 classification. -/
 def UVCompleteLocalQFT.toQFTFramework
