@@ -89,14 +89,16 @@ def QCDSector.toQFTFramework
   PredictionValue := ℂ
   prediction := sector.uvComplete.prediction
   validityRegime := ValidityRegimeKind.continuumLimit
-  nonperturbativeDefinition := sector.uvComplete.nonperturbativeDefinition
-  nonperturbativeDefinition_holds := by
-    intro _hstatus
-    exact sector.uvComplete.nonperturbativeDefinition_holds
-  perturbativeDefinition := fun _theory => False
-  perturbativeDefinition_holds := by
-    intro hstatus
-    cases hstatus
+  definitionCertificate :=
+    { definedTheory := sector.uvComplete.theory
+      definedTheory_eq := rfl
+      kind :=
+        QFTDefinitionEvidenceKind.asymptoticallyFreeSector
+          sector.uvComplete.nonperturbativeDefinition.approach
+      support := sector.continuumLimitSupport }
+  definitionCertificate_agrees :=
+    QFTDefinitionCertificateStatusAgreement.asymptoticallyFreeSector
+      sector.uvComplete.nonperturbativeDefinition.approach
   modeAgreement := QFTFrameworkModeAgreement.asymptoticallyFreeSector
   validityAgreement := QFTFrameworkValidityAgreement.asymptoticallyFreeContinuumLimit
   support := sector.continuumLimitSupport

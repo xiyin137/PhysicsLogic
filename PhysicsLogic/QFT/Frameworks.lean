@@ -68,6 +68,31 @@ inductive UVCompletionStatus.HasPerturbativeRegime :
       UVCompletionStatus.HasPerturbativeRegime
         UVCompletionStatus.perturbativeDerivativeExpansionOnly
 
+/-- Coherence between the typed definition certificate and public
+UV/completion status. -/
+inductive QFTDefinitionCertificateStatusAgreement :
+    QFTDefinitionEvidenceKind -> UVCompletionStatus -> Prop where
+  | rigorousLocal (approach : RigorousLocalQFTApproach) :
+      QFTDefinitionCertificateStatusAgreement
+        (QFTDefinitionEvidenceKind.rigorousLocal approach)
+        UVCompletionStatus.rigorousUVComplete
+  | asymptoticallyFreeSector (approach : RigorousLocalQFTApproach) :
+      QFTDefinitionCertificateStatusAgreement
+        (QFTDefinitionEvidenceKind.asymptoticallyFreeSector approach)
+        UVCompletionStatus.asymptoticallyFreeUVCompleteSector
+  | perturbativeDerivativeExpansion (regime : ValidityRegimeKind) :
+      QFTDefinitionCertificateStatusAgreement
+        (QFTDefinitionEvidenceKind.perturbativeDerivativeExpansion regime)
+        UVCompletionStatus.perturbativeDerivativeExpansionOnly
+  | wilsonianDescendant {realization : RGFlowRealizationKind}
+      (hrealization :
+        realization = RGFlowRealizationKind.nonperturbativeCoarseGraining ∨
+          realization = RGFlowRealizationKind.exactRenormalizationGroup ∨
+            realization = RGFlowRealizationKind.latticeContinuumTuning) :
+      QFTDefinitionCertificateStatusAgreement
+        (QFTDefinitionEvidenceKind.wilsonianDescendant realization)
+        UVCompletionStatus.nonperturbativeWilsonianDescendant
+
 /-- A nonperturbatively defined status is not perturbative by definition.
 Asymptotic freedom may give a perturbative regime, but it does not make the
 sector perturbatively defined. -/
@@ -199,14 +224,10 @@ structure QFTFramework where
   PredictionValue : Type x
   prediction : Observable -> State -> PredictionValue
   validityRegime : ValidityRegimeKind
-  nonperturbativeDefinition : Theory -> Prop
-  nonperturbativeDefinition_holds :
-    UVCompletionStatus.NonperturbativelyDefined uvStatus ->
-      nonperturbativeDefinition theory
-  perturbativeDefinition : Theory -> Prop
-  perturbativeDefinition_holds :
-    UVCompletionStatus.PerturbativeByDefinition uvStatus ->
-      perturbativeDefinition theory
+  definitionCertificate : QFTDefinitionCertificate Theory theory
+  definitionCertificate_agrees :
+    QFTDefinitionCertificateStatusAgreement
+      definitionCertificate.kind uvStatus
   modeAgreement : QFTFrameworkModeAgreement uvStatus definitionMode
   validityAgreement : QFTFrameworkValidityAgreement uvStatus validityRegime
   support : SupportId
@@ -234,28 +255,26 @@ instance : PhysicsLogic.Philosophy.FrameworkToTheory
 by its status. -/
 def QFTFramework.IsNonPerturbativelyDefined
     (framework : QFTFramework.{u, v, w, x}) : Prop :=
-  UVCompletionStatus.NonperturbativelyDefined framework.uvStatus ∧
-    framework.nonperturbativeDefinition framework.theory
+  UVCompletionStatus.NonperturbativelyDefined framework.uvStatus
 
 /-- The framework's defining presentation is perturbative.  This is stronger
 than merely having a perturbative regime. -/
 def QFTFramework.IsPerturbative
     (framework : QFTFramework.{u, v, w, x}) : Prop :=
-  UVCompletionStatus.PerturbativeByDefinition framework.uvStatus ∧
-    framework.perturbativeDefinition framework.theory
+  UVCompletionStatus.PerturbativeByDefinition framework.uvStatus
 
 theorem QFTFramework.nonperturbative_of_status
     (framework : QFTFramework.{u, v, w, x})
     (hstatus :
       UVCompletionStatus.NonperturbativelyDefined framework.uvStatus) :
     framework.IsNonPerturbativelyDefined :=
-  ⟨hstatus, framework.nonperturbativeDefinition_holds hstatus⟩
+  hstatus
 
 theorem QFTFramework.perturbative_of_status
     (framework : QFTFramework.{u, v, w, x})
     (hstatus : UVCompletionStatus.PerturbativeByDefinition framework.uvStatus) :
     framework.IsPerturbative :=
-  ⟨hstatus, framework.perturbativeDefinition_holds hstatus⟩
+  hstatus
 
 theorem QFTFramework.mode_ne_perturbativeDerivativeEFT_of_nonperturbativeStatus
     (framework : QFTFramework.{u, v, w, x})
@@ -283,7 +302,7 @@ theorem QFTFramework.not_IsPerturbative_of_nonperturbativeStatus
   intro hpert
   exact
     (framework.not_perturbativeByDefinition_of_nonperturbativeStatus hstatus)
-      hpert.1
+      hpert
 
 /-- Forget a fully specified UV-complete local QFT to its public framework
 classification. -/
@@ -301,14 +320,16 @@ def UVCompleteLocalQFT.toQFTFramework
   PredictionValue := ℂ
   prediction := qft.prediction
   validityRegime := ValidityRegimeKind.exact
-  nonperturbativeDefinition := qft.nonperturbativeDefinition
-  nonperturbativeDefinition_holds := by
-    intro _hstatus
-    exact qft.nonperturbativeDefinition_holds
-  perturbativeDefinition := fun _theory => False
-  perturbativeDefinition_holds := by
-    intro hstatus
-    cases hstatus
+  definitionCertificate :=
+    { definedTheory := qft.theory
+      definedTheory_eq := rfl
+      kind :=
+        QFTDefinitionEvidenceKind.rigorousLocal
+          qft.nonperturbativeDefinition.approach
+      support := qft.nonperturbativeDefinition.support }
+  definitionCertificate_agrees :=
+    QFTDefinitionCertificateStatusAgreement.rigorousLocal
+      qft.nonperturbativeDefinition.approach
   modeAgreement := QFTFrameworkModeAgreement.rigorousUVComplete
   validityAgreement := QFTFrameworkValidityAgreement.rigorousExact
   support := qft.support

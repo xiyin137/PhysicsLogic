@@ -30,9 +30,8 @@ structure WilsonianEffectiveActionFromNonperturbativeTheory
   uv_le_ir : scaleLe uvScale irScale
   coarseGrainingMap : Scale -> MicroscopicTheory -> EffectiveField
   wilsonianAction : Scale -> EffectiveField -> ActionScale
-  microscopicNonperturbativeDefinition : MicroscopicTheory -> Prop
-  microscopicNonperturbativeDefinition_holds :
-    microscopicNonperturbativeDefinition microscopicTheory
+  microscopicNonperturbativeDefinition :
+    NonperturbativeDefinitionCertificate MicroscopicTheory microscopicTheory
   exactCoarseGrainingOrControlledApproximation : Scale -> Prop
   coarseGraining_controlled :
     ∀ scale, exactCoarseGrainingOrControlledApproximation scale
@@ -83,16 +82,14 @@ def WilsonianEffectiveActionFromNonperturbativeTheory.toQFTFramework
   PredictionValue := ActionScale
   prediction := fun field scale => action.wilsonianAction scale field
   validityRegime := ValidityRegimeKind.effective
-  nonperturbativeDefinition := fun wilsonianAction =>
-    wilsonianAction.microscopicNonperturbativeDefinition
-      wilsonianAction.microscopicTheory
-  nonperturbativeDefinition_holds := by
-    intro _hstatus
-    exact action.microscopicNonperturbativeDefinition_holds
-  perturbativeDefinition := fun _wilsonianAction => False
-  perturbativeDefinition_holds := by
-    intro hstatus
-    cases hstatus
+  definitionCertificate :=
+    { definedTheory := action
+      definedTheory_eq := rfl
+      kind := QFTDefinitionEvidenceKind.wilsonianDescendant action.rgRealization
+      support := action.support }
+  definitionCertificate_agrees :=
+    QFTDefinitionCertificateStatusAgreement.wilsonianDescendant
+      action.rgRealization_nonperturbative
   modeAgreement := QFTFrameworkModeAgreement.wilsonianDescendant
   validityAgreement := QFTFrameworkValidityAgreement.wilsonianEffective
   support := action.support

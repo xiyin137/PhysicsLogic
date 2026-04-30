@@ -105,15 +105,16 @@ def PerturbativeDerivativeEFT.toQFTFramework
   PredictionValue := ℂ
   prediction := fun op configuration => (eft.operator op).functional configuration
   validityRegime := eft.validityRegime
-  nonperturbativeDefinition := fun _theory => False
-  nonperturbativeDefinition_holds := by
-    intro hstatus
-    cases hstatus
-  perturbativeDefinition := fun theory =>
-    theory.definitionMode = QFTDefinitionMode.perturbativeDerivativeEFT
-  perturbativeDefinition_holds := by
-    intro _hstatus
-    rfl
+  definitionCertificate :=
+    { definedTheory := eft
+      definedTheory_eq := rfl
+      kind :=
+        QFTDefinitionEvidenceKind.perturbativeDerivativeExpansion
+          eft.validityRegime
+      support := eft.expansionSupport }
+  definitionCertificate_agrees :=
+    QFTDefinitionCertificateStatusAgreement.perturbativeDerivativeExpansion
+      eft.validityRegime
   modeAgreement := QFTFrameworkModeAgreement.perturbativeDerivativeExpansion
   validityAgreement :=
     QFTFrameworkValidityAgreement.of_derivativeEFT_validity
