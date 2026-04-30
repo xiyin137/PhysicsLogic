@@ -164,10 +164,18 @@ Important:
 
 ## Contributor Guidelines
 
-When adding new results:
-- prefer structure fields and explicit hypotheses over hidden assumptions,
-- use `PhysicsAssumption AssumptionId.*` when a claim is physically motivated but not derived here,
-- keep signatures informative and non-vacuous.
+Start with `CONTRIBUTING.md`, `AGENTS.md`, and `agents_chat.md`; those files
+carry the current rewrite contract.
+
+When adding or changing Lean content:
+- keep only declarations that serve paper-parsing vocabulary, grammar,
+  sentences, argument structure, or gap honesty,
+- prefer typed fields and explicit hypotheses over hidden assumptions,
+- use `PhysicsAssumption AssumptionId.*` only for explicit physical premises
+  that are not derived here,
+- keep signatures informative and non-vacuous,
+- avoid wrappers, source-claim ceremony, numerical-literal physics constants,
+  and public theorems that merely compute arithmetic on definitions.
 
 When adding a new physical assumption:
 1. Add a new stable ID in `AssumptionId` (`PhysicsLogic/Assumptions.lean`).
@@ -175,10 +183,11 @@ When adding a new physical assumption:
 3. Use that ID at theorem/definition call sites.
 4. Build the affected targets locally before pushing.
 
-When touching non-Papers code:
+When touching any Lean code:
 - do not introduce `axiom`,
 - do not introduce raw string literal assumption IDs,
-- do not introduce new `sorry`.
+- use `sorry` only for an explicit typed gap, with a theorem docstring naming
+  what mathematics or paper argument would close the proof.
 
 ## Notes On Papers
 

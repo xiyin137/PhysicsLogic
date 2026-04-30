@@ -132,8 +132,7 @@ theorem constantElectricX_lagrangianQuantity_gaugeInvariant
       (AffineEMPotential.gaugeTransform (constantElectricXPotential E) lambda) =
       AffineEMPotential.maxwellLagrangianDensityQuantity.value
         (constantElectricXPotential E) :=
-  AffineEMPotential.AffineGaugeInvariantQuantity.value_gaugeTransform
-    AffineEMPotential.maxwellLagrangianDensityQuantity
+  AffineEMPotential.maxwellLagrangianDensityQuantity.gaugeInvariant
     (constantElectricXPotential E) lambda
 
 /-- Constant magnetic field in the `z` direction, represented by the affine
@@ -185,8 +184,7 @@ theorem constantMagneticZ_lagrangianQuantity_gaugeInvariant
       (AffineEMPotential.gaugeTransform (constantMagneticZPotential B) lambda) =
       AffineEMPotential.maxwellLagrangianDensityQuantity.value
         (constantMagneticZPotential B) :=
-  AffineEMPotential.AffineGaugeInvariantQuantity.value_gaugeTransform
-    AffineEMPotential.maxwellLagrangianDensityQuantity
+  AffineEMPotential.maxwellLagrangianDensityQuantity.gaugeInvariant
     (constantMagneticZPotential B) lambda
 
 /-- Constant electric field in the `x` direction and magnetic field in the `z`
@@ -255,8 +253,7 @@ theorem constantElectricXMagneticZ_lagrangianQuantity_gaugeInvariant
         (constantElectricXMagneticZPotential E B) lambda) =
       AffineEMPotential.maxwellLagrangianDensityQuantity.value
         (constantElectricXMagneticZPotential E B) :=
-  AffineEMPotential.AffineGaugeInvariantQuantity.value_gaugeTransform
-    AffineEMPotential.maxwellLagrangianDensityQuantity
+  AffineEMPotential.maxwellLagrangianDensityQuantity.gaugeInvariant
     (constantElectricXMagneticZPotential E B) lambda
 
 /-- The lower-index stress-energy component `T_{00}` of the combined constant
@@ -286,8 +283,7 @@ theorem constantElectricXMagneticZ_energyDensity_gaugeInvariant
         (constantElectricXMagneticZPotential E B) lambda) =
       AffineEMPotential.energyDensityQuantity.value
         (constantElectricXMagneticZPotential E B) :=
-  AffineEMPotential.AffineGaugeInvariantQuantity.value_gaugeTransform
-    AffineEMPotential.energyDensityQuantity
+  AffineEMPotential.energyDensityQuantity.gaugeInvariant
     (constantElectricXMagneticZPotential E B) lambda
 
 /-- Local finite-coordinate check: the combined constant field has nonnegative

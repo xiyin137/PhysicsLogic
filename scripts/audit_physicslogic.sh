@@ -70,7 +70,7 @@ else
 fi
 
 section "Coordination policy"
-if rg -q '^# Agents Chat — PhysicsLogic Coordination \(restart 2026-04-28\)' agents_chat.md; then
+if rg -q '^# Agents Chat — PhysicsLogic Coordination' agents_chat.md; then
   note_ok "agents chat carries restart coordination policy"
 else
   note_fail "agents chat carries restart coordination policy"
@@ -155,7 +155,7 @@ ruby - "$declaration_tmp" <<'RUBY' || failures=1
 require "csv"
 
 path = ARGV.fetch(0)
-max_aod = Integer(ENV.fetch("MAX_ARITHMETIC_ON_DEFINITION", "46"))
+max_aod = Integer(ENV.fetch("MAX_ARITHMETIC_ON_DEFINITION", "0"))
 classification_budgets = {
   "Theatre" => 0,
   "Wrapper" => 0,

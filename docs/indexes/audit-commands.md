@@ -23,6 +23,31 @@ This runs:
   201 total notes declarations/assignments under `PhysicsLogic/`
 - theorem pass-through scans for proofs that only re-export an assumption
 - bare-`Prop` field scans, allowing only audited structural claim slots
+- generated CSV freshness checks for `docs/audits/definition_soundness.csv`
+  and `docs/audits/declaration_classification.csv`
+
+## Current Budgets
+
+The default local audit budgets are intentionally non-increase gates:
+
+- audit script length: at most 200 lines
+- `sorry` occurrences under `PhysicsLogic/` and `PhysicsLogicTest.lean`: at most
+  `MAX_SORRY_COUNT`, default `2`
+- declaration classifications `Theatre`, `Wrapper`, `LiteralPhysicsResult`,
+  and `GapDischarge`: `0`
+- declaration classification `ArithmeticOnDefinition`: at most
+  `MAX_ARITHMETIC_ON_DEFINITION`, default `0`
+- declaration `layer_violation=yes`: `0`
+- notes-field drift budgets: 129 default `notes : String := ""` fields and
+  201 total notes declarations/assignments under `PhysicsLogic/`
+
+After changing Lean declarations, regenerate the CSV inventories before the
+checkpoint audit:
+
+```bash
+scripts/audit_definition_soundness.sh > docs/audits/definition_soundness.csv
+scripts/audit_declaration_classification.sh > docs/audits/declaration_classification.csv
+```
 
 ## Fast Audit After a Successful Build
 

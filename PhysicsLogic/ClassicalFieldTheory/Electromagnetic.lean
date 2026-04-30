@@ -231,16 +231,6 @@ structure AffineGaugeInvariantQuantity where
   gaugeInvariant :
     ∀ A lambda, value (gaugeTransform A lambda) = value A
 
-namespace AffineGaugeInvariantQuantity
-
-theorem value_gaugeTransform
-    (quantity : AffineGaugeInvariantQuantity)
-    (A : AffineEMPotential) (lambda : QuadraticGaugeParameter) :
-    quantity.value (gaugeTransform A lambda) = quantity.value A :=
-  quantity.gaugeInvariant A lambda
-
-end AffineGaugeInvariantQuantity
-
 /-- Field-strength component observable `F_{μν}` as an affine gauge-invariant
 quantity. -/
 def fieldStrengthComponentQuantity (μ ν : Fin 4) :
