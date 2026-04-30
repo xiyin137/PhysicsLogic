@@ -151,14 +151,6 @@ structure LowEnergyEffectiveDescription
     ∀ scale obs, validBelow scale obs ->
       lowPrediction obs = highPrediction (liftObservable obs)
 
-theorem lowEnergy_prediction_eq_high
-    {LowObservable : Type u} {HighObservable : Type v} {Prediction : Type w}
-    (data : LowEnergyEffectiveDescription LowObservable HighObservable Prediction)
-    (obs : LowObservable) :
-    data.lowPrediction obs = data.highPrediction (data.liftObservable obs) :=
-  data.prediction_matches data.validityScale obs
-    (data.validBelow_selectedScale obs)
-
 /-- Local operational accessibility data for observables.  The locality theorem
 is a field of this structure because different frameworks implement support,
 causal closure, and commutation differently. -/
