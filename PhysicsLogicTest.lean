@@ -805,6 +805,23 @@ example {MicroscopicTheory : Type u} {EffectiveField : Type v}
     (action :
       PhysicsLogic.QFT.RG.WilsonianEffectiveActionFromNonperturbativeTheory
         MicroscopicTheory EffectiveField Scale) :
+    action.scaleOrder.le action.uvScale action.irScale :=
+  action.uv_le_ir_in_scaleOrder
+
+example {MicroscopicTheory : Type u} {EffectiveField : Type v}
+    {Scale : Type w}
+    (action :
+      PhysicsLogic.QFT.RG.WilsonianEffectiveActionFromNonperturbativeTheory
+        MicroscopicTheory EffectiveField Scale)
+    (scale : Scale) :
+    0 ≤ (action.coarseGrainingCertificate scale).errorBound :=
+  action.coarseGraining_controlled scale
+
+example {MicroscopicTheory : Type u} {EffectiveField : Type v}
+    {Scale : Type w}
+    (action :
+      PhysicsLogic.QFT.RG.WilsonianEffectiveActionFromNonperturbativeTheory
+        MicroscopicTheory EffectiveField Scale) :
     QFTFramework.IsNonPerturbativelyDefined
       (action.toQFTFramework (mkCanonicalFrameworkId .qftWilsonianRG)) :=
   QFTFramework.nonperturbative_of_status
