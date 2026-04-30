@@ -30,6 +30,10 @@
   `bosonicTotalC D = 0 ↔ D = 26` from the total central charge
   `c_total = D - 26`.  Criticality is now expressed by the explicit
   central-charge formula or by `BosonicWeylCriticalityData`.
+- The NG/Polyakov equivalence boundary now requires
+  `NambuGotoPolyakovEquivalenceData`: a selected worldsheet metric for each
+  embedding, stationarity of the Polyakov action under metric variations, and
+  equality of the two action values at that metric.
 - The former assumption IDs `stringEffectiveReggeTrajectory` and
   `stringBosonicCriticalDimension` are retired.  The NG/Polyakov equivalence
   remains a typed relation, not an active theorem, until the metric
@@ -38,8 +42,8 @@
 ## Assumption Candidates
 - No active assumption candidate remains for the Regge trajectory or bosonic
   critical dimension in this file.
-- `NambuGotoPolyakovEquivalent` is an open derivation target rather than an
-  assumption row.
+- `NambuGotoPolyakovEquivalent` is an open derivation target over the
+  metric-stationarity data above rather than an assumption row.
 
 ## Subsections
 - [x] 2.1 Nambu-Goto theory (p.25)

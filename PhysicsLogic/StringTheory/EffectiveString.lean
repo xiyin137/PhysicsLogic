@@ -1,4 +1,5 @@
 import PhysicsLogic.QFT.PathIntegral.ActionAndMeasure
+import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic
 
@@ -50,15 +51,31 @@ structure PolyakovData (D : ℕ) where
         action.eval (h, X)
 
 /-- On-shell equivalence relation between NG and Polyakov actions.
-    For each embedding `X`, there exists a worldsheet metric `h` (an on-shell
-    representative for that embedding) such that the two actions agree. -/
+    The metric is on shell when the Polyakov action is stationary under
+    arbitrary one-parameter metric variations with the embedding fixed. -/
+def PolyakovMetricStationary {D : ℕ}
+    (poly : PolyakovData D) (h : WorldsheetMetric) (X : Embedding D) : Prop :=
+  ∀ metricVariation : ℝ → WorldsheetMetric,
+    metricVariation 0 = h →
+      deriv (fun ε => poly.action.eval (metricVariation ε, X)) 0 = 0
+
+/-- Classical equivalence data between the Nambu-Goto and Polyakov
+    presentations.  For each embedding it chooses a metric solving the
+    Polyakov metric equation of motion and records action agreement there. -/
+structure NambuGotoPolyakovEquivalenceData {D : ℕ}
+    (ng : NambuGotoData D) (poly : PolyakovData D) where
+  onShellMetric : Embedding D → WorldsheetMetric
+  metric_stationary :
+    ∀ X : Embedding D, PolyakovMetricStationary poly (onShellMetric X) X
+  action_agreement :
+    ∀ X : Embedding D, ng.action.eval X = poly.action.eval (onShellMetric X, X)
+
+/-- On-shell equivalence relation between NG and Polyakov actions.
+    This remains a derivation target, but the witness must now provide the
+    metric equation-of-motion condition rather than an arbitrary predicate. -/
 def NambuGotoPolyakovEquivalent {D : ℕ}
     (ng : NambuGotoData D) (poly : PolyakovData D) : Prop :=
-  ∃ onShellMetric : WorldsheetMetric → Embedding D → Prop,
-    ∀ (embedding : Embedding D),
-      ∃ metric : WorldsheetMetric,
-        onShellMetric metric embedding ∧
-          ng.action.eval embedding = poly.action.eval (metric, embedding)
+  Nonempty (NambuGotoPolyakovEquivalenceData ng poly)
 
 /-- Regge trajectory relation for rotating closed strings. -/
 def ReggeTrajectory (tension : TensionScale) (energy : Energy) (spin : ScalingDimension) : Prop :=
