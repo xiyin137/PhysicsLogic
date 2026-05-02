@@ -305,16 +305,18 @@ theorem cutoffBlockSpectrum_nonzeroIndex_zeroEnergyState
     FiniteBlockGroundStateSpectrum.zeroModeIndex_nonzero_implies_zeroEnergyState
       ground h_nonzero with
     ⟨state, hzero, hmode⟩
-  refine ⟨state, hzero, ?_⟩
+  refine ⟨state, hzero.state_energy_zero, ?_⟩
   cases hmode with
-  | inl h_boson =>
-      rcases h_boson with ⟨mode, hstate⟩
-      cases mode
-      rw [hstate]
-      exact Or.inl CutoffBosonicSector.zero
-  | inr h_fermion =>
-      rcases h_fermion with ⟨mode, _hstate⟩
-      exact Fin.elim0 mode
+  | bosonic h_boson =>
+      cases h_boson with
+      | of_mode mode hstate =>
+          cases mode
+          rw [hstate]
+          exact Or.inl CutoffBosonicSector.zero
+  | fermionic h_fermion =>
+      cases h_fermion with
+      | of_mode mode _hstate =>
+          exact Fin.elim0 mode
 
 /-- The computed nonzero finite graded trace itself produces a zero-energy
 oscillator state; the proof factors through the reusable finite trace-to-ground
@@ -338,15 +340,17 @@ theorem cutoffBlockSpectrum_nonzeroTrace_zeroEnergyState
     FiniteBlockGroundStateSpectrum.zeroEnergyState_of_gradedTraceReal_ne_zero
       (cutoffGroundStateSpectrum cutoff) beta h_trace_ne with
     ⟨state, hzero, hmode⟩
-  refine ⟨state, hzero, ?_⟩
+  refine ⟨state, hzero.state_energy_zero, ?_⟩
   cases hmode with
-  | inl h_boson =>
-      rcases h_boson with ⟨mode, hstate⟩
-      cases mode
-      rw [hstate]
-      exact Or.inl CutoffBosonicSector.zero
-  | inr h_fermion =>
-      rcases h_fermion with ⟨mode, _hstate⟩
-      exact Fin.elim0 mode
+  | bosonic h_boson =>
+      cases h_boson with
+      | of_mode mode hstate =>
+          cases mode
+          rw [hstate]
+          exact Or.inl CutoffBosonicSector.zero
+  | fermionic h_fermion =>
+      cases h_fermion with
+      | of_mode mode _hstate =>
+          exact Fin.elim0 mode
 
 end PhysicsLogic.Examples.SUSYHarmonicOscillator

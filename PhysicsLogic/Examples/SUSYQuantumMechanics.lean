@@ -894,16 +894,18 @@ theorem pairedSpectrum_nonzeroIndex_zeroEnergyState :
     FiniteBlockGroundStateSpectrum.zeroModeIndex_nonzero_implies_zeroEnergyState
       pairedSpectrumFiniteGroundStateSpectrum h_nonzero with
     ⟨state, hzero, hmode⟩
-  refine ⟨state, norm_eq_zero.mp hzero, ?_⟩
+  refine ⟨state, norm_eq_zero.mp hzero.state_energy_zero, ?_⟩
   cases hmode with
-  | inl h_boson =>
-      rcases h_boson with ⟨mode, hstate⟩
-      cases mode
-      rw [hstate]
-      exact Or.inl unpairedBosonicZeroMode_isBosonic
-  | inr h_fermion =>
-      rcases h_fermion with ⟨mode, hstate⟩
-      exact Fin.elim0 mode
+  | bosonic h_boson =>
+      cases h_boson with
+      | of_mode mode hstate =>
+          cases mode
+          rw [hstate]
+          exact Or.inl unpairedBosonicZeroMode_isBosonic
+  | fermionic h_fermion =>
+      cases h_fermion with
+      | of_mode mode hstate =>
+          exact Fin.elim0 mode
 
 /-- Capabilities that a SUSY-QM validation example may exercise.  This keeps
 the scope of concrete examples queryable in Lean instead of burying it in a
