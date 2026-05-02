@@ -127,6 +127,7 @@ theorem poiseuille_satisfies_steady_pipe_axial_navier_stokes
     SatisfiesSteadyPipeAxialNavierStokes
       (poiseuillePressureGradient ΔP L) μ 0
       (poiseuilleAxialVelocity R ΔP μ L) 0 R := by
+  constructor
   intro r h_inner _h_outer
   have h_lap :
       cylindricalRadialLaplacian (poiseuilleAxialVelocity R ΔP μ L) r =

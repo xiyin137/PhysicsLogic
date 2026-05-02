@@ -27,14 +27,19 @@ structure SUSYBoundaryConditionData where
   /-- Boundary action on candidate supercharges. A supercharge is preserved
       only when this action fixes it. -/
   boundaryActionOnSupercharge : BoundaryCondition -> SuperchargeLabel -> SuperchargeLabel
-  preservedSupercharge : SuperchargeLabel -> Prop :=
-    fun q => boundaryActionOnSupercharge condition q = q
-  preservedSupercharges : List SuperchargeLabel
-  preservesSomeSupercharge : preservedSupercharges ≠ []
-  preservedSupercharges_sound :
-    ∀ q, q ∈ preservedSupercharges -> preservedSupercharge q
+  /-- Typed witnesses for the supercharges fixed by the selected boundary
+      condition. -/
+  preservedSuperchargeWitness : Type w
+  preservedSuperchargeLabel : preservedSuperchargeWitness -> SuperchargeLabel
+  preservedSupercharge_fixed :
+    ∀ q : preservedSuperchargeWitness,
+      boundaryActionOnSupercharge condition (preservedSuperchargeLabel q) =
+        preservedSuperchargeLabel q
+  preservesSomeSupercharge : Nonempty preservedSuperchargeWitness
   preservedSupercharges_complete :
-    ∀ q, preservedSupercharge q -> q ∈ preservedSupercharges
+    ∀ q,
+      boundaryActionOnSupercharge condition q = q ->
+        ∃ witness, preservedSuperchargeLabel witness = q
   preservationSupport : SupportId
   caveats : List String := []
   notes : String := ""

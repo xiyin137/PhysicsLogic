@@ -47,6 +47,7 @@ theorem couette_satisfies_steady_planar_shear_navier_stokes
     (U h μ : ℝ) (_hh : 0 < h) :
     SatisfiesSteadyPlanarShearNavierStokes
       0 μ 0 (couetteVelocity U h) 0 h := by
+  constructor
   intro y _h_lower _h_upper
   unfold steadyPlanarShearResidual
   rw [couetteVelocity_planarShearLaplacian_zero]

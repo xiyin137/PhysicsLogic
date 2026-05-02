@@ -616,10 +616,13 @@ structure CurrentBranchSetup (H : Type _) [QuantumStateSpace H] where
   chargeFromCurrent :
     ChargeFromCurrentField H currentField chargeFunctional
 
-/-- The state carries nonzero current charge. -/
-def CarriesNonzeroCurrentCharge
-    {H : Type _} [QuantumStateSpace H] (setup : CurrentBranchSetup H) : Prop :=
-  setup.chargeFunctional setup.state.ket ≠ 0
+/-- Witness that the selected one-particle state carries nonzero current
+charge.  This keeps the charge premise tied to the displayed charge functional
+rather than exposing a theorem-shaped predicate alias. -/
+structure CarriesNonzeroCurrentCharge
+    {H : Type _} [QuantumStateSpace H] (setup : CurrentBranchSetup H) : Prop where
+  /-- The charge functional is nonzero on the selected state. -/
+  chargeNonzero : setup.chargeFunctional setup.state.ket ≠ 0
 
 /-- Hard current-branch Weinberg-Witten step, kept as a traceable assumption. -/
 def CurrentWeinbergWittenNoGo

@@ -30,13 +30,14 @@ def innerProduct (metric : SpacetimeMetric) (x : SpaceTimePoint)
     (v w : Fin 4 → ℝ) : ℝ :=
   ∑ μ, ∑ ν, metric.g x μ ν * v μ * w ν
 
-/-- Lorentzian signature: one timelike, three spacelike -/
-def isLorentzian (metric : SpacetimeMetric) : Prop :=
-  ∀ x, (metric.signature x 0 = -1 ∧ ∀ i : Fin 3, metric.signature x i.succ = 1) ∨
-       (metric.signature x 0 = 1 ∧ ∀ i : Fin 3, metric.signature x i.succ = -1)
+/-- Lorentzian signature: one timelike and three spacelike directions. -/
+structure isLorentzian (metric : SpacetimeMetric) : Prop where
+  signature_law :
+    ∀ x, (metric.signature x 0 = -1 ∧ ∀ i : Fin 3, metric.signature x i.succ = 1) ∨
+      (metric.signature x 0 = 1 ∧ ∀ i : Fin 3, metric.signature x i.succ = -1)
 
-/-- Riemannian signature: all positive -/
-def isRiemannian (metric : SpacetimeMetric) : Prop :=
-  ∀ x μ, metric.signature x μ = 1
+/-- Riemannian signature: all metric directions have positive signature. -/
+structure isRiemannian (metric : SpacetimeMetric) : Prop where
+  signature_law : ∀ x μ, metric.signature x μ = 1
 
 end PhysicsLogic.SpaceTime

@@ -13,6 +13,7 @@ import PhysicsLogic.QFT.PathIntegral.PathIntegrals
 import PhysicsLogic.PaperLogic.Support
 import PhysicsLogic.Units
 import Mathlib.Data.Complex.Basic
+import Mathlib.Data.Real.Basic
 
 namespace PhysicsLogic.QFT.PathIntegral
 
@@ -164,13 +165,22 @@ structure BareActionPresentation (F : Type*) where
 structure PhysicalParameterDefinition (BareParameter PhysicalParameter : Type*) where
   bareParameterAtCutoff : UVCutoff -> BareParameter
   physicalParameter : PhysicalParameter
-  relation : UVCutoff -> BareParameter -> PhysicalParameter -> Prop
+  /-- Residual of the parameter-renormalization equation at a cutoff. -/
+  renormalizationResidual : UVCutoff -> BareParameter -> PhysicalParameter -> ℝ
+  renormalizationResidual_vanishes_at_cutoff :
+    ∀ cutoff,
+      renormalizationResidual cutoff (bareParameterAtCutoff cutoff)
+        physicalParameter = 0
   prescriptionSupport : SupportId
 
 structure PhysicalOperatorDefinition (F BareOperator PhysicalOperator : Type*) where
+  selectedBareOperator : BareOperator
   bareInsertion : BareOperator -> F -> ComplexAmplitude
   physicalOperator : PhysicalOperator
-  relationToBareInsertion : BareOperator -> PhysicalOperator -> Prop
+  /-- Residual of the operator-renormalization condition. -/
+  renormalizationResidual : BareOperator -> PhysicalOperator -> ℝ
+  renormalizationResidual_vanishes_at_selected :
+    renormalizationResidual selectedBareOperator physicalOperator = 0
   normalizationSupport : SupportId
 
 /-- Regularized path-integral presentation plus the prescriptions that define

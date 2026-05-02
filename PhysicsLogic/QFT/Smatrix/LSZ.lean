@@ -83,21 +83,6 @@ structure KleinGordonOperatorData (m : InvariantMass) (d : ℕ) where
   support : SupportId
   notes : String := ""
 
-/-- Validity predicate for a specified Klein-Gordon operator data object.
-    The data object remains explicit, so LSZ clients do not hide the
-    differential operator behind a bare existential. -/
-def KleinGordonOperatorData.Valid {m : InvariantMass} {d : ℕ}
-    (kg : KleinGordonOperatorData m d) : Prop :=
-  (∀ testField x,
-    kg.boxOperator testField x =
-      ∑ mu : Fin d,
-        ((kg.metricSignature mu : ℝ) : ℂ) *
-          kg.secondPartialDerivative testField mu mu x) ∧
-  (∀ testField x,
-    kg.op testField x =
-      kg.boxOperator testField x + ((m.value ^ (2 : ℕ) : ℝ) : ℂ) * testField x) ∧
-  ∃ testField : ScalarTestField d, kg.op testField ≠ 0
-
 /-- Projection of the explicitly supplied Klein-Gordon operator action. -/
 def kleinGordonOp {m : InvariantMass} {d : ℕ}
     (kg : KleinGordonOperatorData m d) : ScalarDifferentialOperator d :=
@@ -288,13 +273,14 @@ structure LSZData (d : ℕ) [NeZero d] where
     2. Relates physical S-matrix to time-ordered Green's functions
     3. Each external leg contributes √Z, Klein-Gordon operator, Fourier phase
     4. Valid for theories with mass gap, asymptotic completeness, cluster decomposition -/
-def LSZReductionFormula {d : ℕ} [NeZero d]
+structure LSZReductionFormula {d : ℕ} [NeZero d]
     (lsz : LSZData d)
     (n m : ℕ)
     (mass : InvariantMass)
     (p_in : Fin n → OnShellMomentum mass)
-    (p_out : Fin m → OnShellMomentum mass) : Prop :=
-  lsz.smatrixElement n m mass p_in p_out =
+    (p_out : Fin m → OnShellMomentum mass) : Prop where
+  reduction_law :
+    lsz.smatrixElement n m mass p_in p_out =
       (lsz.field_strength_Z ^ ((n + m) / 2 : ℕ)) *
       (lsz.integral_of_green_function n m mass p_in p_out)
 

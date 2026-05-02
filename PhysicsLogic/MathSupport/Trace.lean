@@ -36,27 +36,48 @@ inductive SpectrumInputStatus (State : Type u) where
   | supplied (spectrum : DiscreteSpectrumSupport State)
   | sourceSupplied (support : SupportId)
 
-/-- Trace-class support for a concrete operator family. This is not a support
-token: `traceClass` and `heatKernelTraceExists` are propositions over the
-operators supplied to the trace framework. -/
+/-- Trace-class support for a concrete operator family. Trace-class and
+heat-kernel trace existence are represented by typed witness carriers mapped
+into the ambient operator families, not by arbitrary predicates over all
+operators. -/
 structure TraceClassSupport (State : Type u) where
   id : SupportId
   Operator : Type v
   actsOn : Operator -> State -> State
-  traceClass : Operator -> Prop
+  TraceClassOperator : Type v
+  traceClassOperator : TraceClassOperator -> Operator
+  traceClassOperator_nonempty : Nonempty TraceClassOperator
   traceClassSupport : SupportId
   heatKernelOperator : Type w
   heatKernelActsOn : heatKernelOperator -> State -> State
-  heatKernelTraceExists : heatKernelOperator -> Prop
+  HeatKernelTraceOperator : Type w
+  heatKernelTraceOperator : HeatKernelTraceOperator -> heatKernelOperator
+  heatKernelTraceOperator_nonempty : Nonempty HeatKernelTraceOperator
   heatKernelTraceSupport : SupportId
   cyclicityWhenNeeded : TraceCyclicitySupport
   spectrum : SpectrumInputStatus State
   source : Option SourceLocator := none
   notes : String := ""
 
-def TraceClassSupport.AllTraceClass
-    {State : Type u} (support : TraceClassSupport.{u, v, w} State) : Prop :=
-  ∀ operator, support.traceClass operator
+namespace TraceClassSupport
+
+/-- Predicate view of trace-class operators derived from the typed witness
+carrier. -/
+def traceClass
+    {State : Type u} (support : TraceClassSupport.{u, v, w} State)
+    (operator : support.Operator) : Prop :=
+  ∃ witness : support.TraceClassOperator,
+    support.traceClassOperator witness = operator
+
+/-- Predicate view of heat-kernel operators whose trace existence has a typed
+witness. -/
+def heatKernelTraceExists
+    {State : Type u} (support : TraceClassSupport.{u, v, w} State)
+    (operator : support.heatKernelOperator) : Prop :=
+  ∃ witness : support.HeatKernelTraceOperator,
+    support.heatKernelTraceOperator witness = operator
+
+end TraceClassSupport
 
 structure TraceFunctionalData (State : Type u) where
   traceSupport : TraceClassSupport State
@@ -79,38 +100,23 @@ structure GradedTraceData (State Beta IndexValue : Type u) where
   gradingSupport : SupportId
   notes : String := ""
 
-namespace GradedTraceData
-
-/-- Positive trace parameters are the positive real values of the selected
-beta map. -/
-def positiveBeta {State Beta IndexValue : Type u}
-    (data : GradedTraceData.{u, v} State Beta IndexValue) (beta : Beta) : Prop :=
-  0 < data.betaValue beta
-
-end GradedTraceData
-
-def GradedTraceData.IsDefined
-    {State Beta IndexValue : Type u}
-    (data : GradedTraceData.{u, v} State Beta IndexValue) : Prop :=
-  ∀ b, data.positiveBeta b ->
-    data.traceValue (data.traceExpressionAt b) = data.indexValue b
-
 structure HeatKernelTraceSupport (State Beta : Type u) where
   id : SupportId
   betaValue : Beta -> ℝ
-  positiveBeta_nonempty : ∃ beta, 0 < betaValue beta
-  heatKernelTraceExists : (b : Beta) -> 0 < betaValue b -> Prop
+  TraceParameter : Type u
+  traceBeta : TraceParameter -> Beta
+  traceBeta_positive : ∀ parameter, 0 < betaValue (traceBeta parameter)
+  traceParameter_nonempty : Nonempty TraceParameter
   support : SupportId
   source : Option SourceLocator := none
   notes : String := ""
 
 namespace HeatKernelTraceSupport
 
-/-- Positive heat-kernel trace parameters are the positive real values of the
-selected beta map. -/
-def positiveBeta {State Beta : Type u}
-    (support : HeatKernelTraceSupport State Beta) (beta : Beta) : Prop :=
-  0 < support.betaValue beta
+def heatKernelTraceExists {State Beta : Type u}
+    (support : HeatKernelTraceSupport State Beta) (beta : Beta)
+    (_hbeta : 0 < support.betaValue beta) : Prop :=
+  ∃ parameter : support.TraceParameter, support.traceBeta parameter = beta
 
 end HeatKernelTraceSupport
 

@@ -17,10 +17,11 @@ noncomputable def reissnerNordstromLapseFactor
     (consts.G : ℝ) * Q.value^2 / (r^2 * (consts.c : ℝ)^4)
 
 /-- Regular part of the displayed Reissner-Nordstrom coordinate chart. -/
-def ReissnerNordstromRegularCoordinate
+structure ReissnerNordstromRegularCoordinate
     (consts : GRConstants) (M : MassScale) (Q : ChargeScale)
-    (x : SpaceTimePoint) : Prop :=
-  0 < rnSpatialRadius x ∧
+    (x : SpaceTimePoint) : Prop where
+  radial_positive : 0 < rnSpatialRadius x
+  lapse_ne_zero :
     reissnerNordstromLapseFactor consts M Q (rnSpatialRadius x) ≠ 0
 
 /-- Reissner-Nordström metric (charged, non-rotating):

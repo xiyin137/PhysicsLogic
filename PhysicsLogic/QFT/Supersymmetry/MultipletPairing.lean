@@ -17,23 +17,24 @@ open PhysicsLogic.PaperLogic
 universe u v w x
 
 structure PositiveEnergyPairingData (space : Z2GradedStateSpace.{u}) where
-  positiveEnergy : space.State -> Prop
+  energyValue : space.State -> ℝ
+  energy_nonnegative : ∀ state, 0 ≤ energyValue state
   pairedState : space.State -> space.State
   pairingSupercharge : SuperchargeData space
   pairingUsesSupercharge :
-    ∀ state, positiveEnergy state -> pairedState state = pairingSupercharge.action state
+    ∀ state, 0 < energyValue state -> pairedState state = pairingSupercharge.action state
   pairedStatePositive :
-    ∀ state, positiveEnergy state -> positiveEnergy (pairedState state)
+    ∀ state, 0 < energyValue state -> 0 < energyValue (pairedState state)
   pairedStateInvolutiveOnPositiveEnergy :
-    ∀ state, positiveEnergy state -> pairedState (pairedState state) = state
+    ∀ state, 0 < energyValue state -> pairedState (pairedState state) = state
   mapsPositiveBosonsToFermions :
     ∀ state,
-      positiveEnergy state ->
+      0 < energyValue state ->
       space.bosonicSector state ->
         space.fermionicSector (pairedState state)
   mapsPositiveFermionsToBosons :
     ∀ state,
-      positiveEnergy state ->
+      0 < energyValue state ->
       space.fermionicSector state ->
         space.bosonicSector (pairedState state)
   support : SupportId

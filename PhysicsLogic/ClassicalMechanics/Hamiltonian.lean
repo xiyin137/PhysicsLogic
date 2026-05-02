@@ -72,31 +72,29 @@ variable {n : ℕ}
     q̇ᵢ = ∂H/∂pᵢ
     ṗᵢ = -∂H/∂qᵢ
 -/
-def satisfiesHamiltonEquations
+structure satisfiesHamiltonEquations
   (sys : HamiltonianSystem n)
-  (γ : PhaseSpaceTrajectory n) : Prop :=
-  (∀ i t, trajectoryDerivative (fun s => (γ s).1) t i = sys.partialH_p (γ t).1 (γ t).2 t i) ∧
-  (∀ i t, deriv (fun s => (γ s).2 i) t = -sys.partialH_q (γ t).1 (γ t).2 t i)
+  (γ : PhaseSpaceTrajectory n) : Prop where
+  coordinate_law :
+    ∀ i t, trajectoryDerivative (fun s => (γ s).1) t i =
+      sys.partialH_p (γ t).1 (γ t).2 t i
+  momentum_law :
+    ∀ i t, deriv (fun s => (γ s).2 i) t = -sys.partialH_q (γ t).1 (γ t).2 t i
 
 /-- A flow solves Hamilton's equations for every initial phase-space point. -/
-def HamiltonianFlowFor (sys : HamiltonianSystem n)
-    (flow : ℝ → PhaseSpace n → PhaseSpace n) : Prop :=
-  ∀ x,
-    (∀ i t',
-      trajectoryDerivative (fun s => (flow s x).1) t' i =
-        sys.partialH_p (flow t' x).1 (flow t' x).2 t' i) ∧
-    (∀ i t',
-      deriv (fun s => (flow s x).2 i) t' =
-        -sys.partialH_q (flow t' x).1 (flow t' x).2 t' i)
+structure HamiltonianFlowFor (sys : HamiltonianSystem n)
+    (flow : ℝ → PhaseSpace n → PhaseSpace n) : Prop where
+  solves : ∀ x, satisfiesHamiltonEquations sys (fun t => flow t x)
 
 /-- The Liouville volume-preservation statement for a Hamiltonian system.
     This is deliberately theorem-level support, not a field of
     `HamiltonianSystem`. -/
-def LiouvilleVolumePreservationStatement (sys : HamiltonianSystem n) : Prop :=
-  ∀ (flow : ℝ → PhaseSpace n → PhaseSpace n)
-    (volume : Set (PhaseSpace n) → ℝ) (U : Set (PhaseSpace n)) t,
-    HamiltonianFlowFor sys flow →
-    volume U = volume {flow t x | x ∈ U}
+structure LiouvilleVolumePreservationStatement (sys : HamiltonianSystem n) : Prop where
+  volume_preserved :
+    ∀ (flow : ℝ → PhaseSpace n → PhaseSpace n)
+      (volume : Set (PhaseSpace n) → ℝ) (U : Set (PhaseSpace n)) t,
+      HamiltonianFlowFor sys flow →
+      volume U = volume {flow t x | x ∈ U}
 
 /-- Combined Lagrangian-Hamiltonian system with Legendre transform -/
 structure LagrangianHamiltonianSystem (n : ℕ) extends LagrangianSystem n, HamiltonianSystem n where

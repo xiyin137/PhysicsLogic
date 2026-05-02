@@ -9,22 +9,31 @@ namespace PhysicsLogic.QFT.Wightman
 open SpaceTime Quantum
 
 /-- Momentum lies in forward lightcone: p⁰ ≥ 0 and p² = (p⁰)² - |p⃗|² ≥ 0 -/
-def inForwardLightcone {d : ℕ} [NeZero d] (p : Fin d → ℝ) : Prop :=
-  p 0 ≥ 0 ∧ (p 0)^2 ≥ ∑ i : Fin d, if i = 0 then 0 else (p i)^2
+structure inForwardLightcone {d : ℕ} [NeZero d] (p : Fin d → ℝ) : Prop where
+  energy_nonnegative : p 0 ≥ 0
+  minkowski_norm_nonnegative :
+    (p 0)^2 ≥ ∑ i : Fin d, if i = 0 then 0 else (p i)^2
 
 /-- Momentum is on mass shell: (p⁰)² - |p⃗|² = m² -/
-def onMassShell {d : ℕ} [NeZero d] (p : Fin d → ℝ) (m : InvariantMass) : Prop :=
-  (p 0)^2 - (∑ i : Fin d, if i = 0 then 0 else (p i)^2) = m.value ^ (2 : ℕ)
+structure onMassShell {d : ℕ} [NeZero d] (p : Fin d → ℝ)
+    (m : InvariantMass) : Prop where
+  mass_shell_eq :
+    (p 0)^2 - (∑ i : Fin d, if i = 0 then 0 else (p i)^2) =
+      m.value ^ (2 : ℕ)
 
 /-- On-shell condition: a momentum p is on shell for mass m if E² - |p⃗|² = m².
     This is a DEFINITION of what "on-shell" means, not a claim about all momenta. -/
-def isOnShell {d : ℕ} [NeZero d] (p : Fin d → ℝ) (m : InvariantMass) : Prop :=
-  onMassShell p m ∧ p 0 ≥ 0
+structure isOnShell {d : ℕ} [NeZero d] (p : Fin d → ℝ)
+    (m : InvariantMass) : Prop where
+  mass_shell : onMassShell p m
+  energy_nonnegative : p 0 ≥ 0
 
 /-- Two regions are spacelike separated: for all x in R₁, y in R₂, (x-y)² < 0 (spacelike) -/
-def spacelikeSeparated {d : ℕ} [NeZero d] (R₁ R₂ : Set (Fin d → ℝ)) : Prop :=
-  ∀ x ∈ R₁, ∀ y ∈ R₂,
-    (x 0 - y 0)^2 < ∑ i : Fin d, if i = 0 then 0 else (x i - y i)^2
+structure spacelikeSeparated {d : ℕ} [NeZero d] (R₁ R₂ : Set (Fin d → ℝ)) :
+    Prop where
+  separation_sq_negative :
+    ∀ x ∈ R₁, ∀ y ∈ R₂,
+      (x 0 - y 0)^2 < ∑ i : Fin d, if i = 0 then 0 else (x i - y i)^2
 
 /-- Structure for test function support operations -/
 structure TestFunctionSupportOps (d : ℕ) where
@@ -364,26 +373,35 @@ structure WightmanQFT (H : Type _) [QuantumStateSpace H] (d : ℕ) [NeZero d] wh
 The theorem still has to be proved from covariance, spectrum, locality,
 positivity, and the vacuum domain data of a concrete or sufficiently developed
 Wightman model; this definition only fixes the exact Lean target. -/
-def ReehSchliederRegionCyclicity {H : Type _} [QuantumStateSpace H]
+structure ReehSchliederRegionCyclicity {H : Type _} [QuantumStateSpace H]
     {d : ℕ} [NeZero d]
     (qft : WightmanQFT H d)
     (phi : FieldDistribution H d)
-    (O : Set (Fin d → ℝ)) : Prop :=
-  ∀ (state : H) (ε : ℝ), ε > 0 →
-    ∃ (n : ℕ) (test_funcs : Fin n → SchwartzFunction d),
-      (∀ i, qft.supportOps.testFunctionSupport (test_funcs i) ⊆ O) ∧
-      ‖state - qft.vacuumFieldOps.applyFieldsToVacuum phi n test_funcs‖ < ε
+    (O : Set (Fin d → ℝ)) : Prop where
+  region_cyclicity :
+    ∀ (state : H) (ε : ℝ), ε > 0 →
+      ∃ (n : ℕ) (test_funcs : Fin n → SchwartzFunction d),
+        (∀ i, qft.supportOps.testFunctionSupport (test_funcs i) ⊆ O) ∧
+        ‖state - qft.vacuumFieldOps.applyFieldsToVacuum phi n test_funcs‖ < ε
 
-/-- Polynomial growth target for Wightman boundary values.
-This is the typed temperedness conclusion expected from the spectrum condition,
-not a support-token discharge. -/
-def WightmanTemperedGrowthBound {H : Type _} [QuantumStateSpace H]
+/-- Polynomial growth certificate for Wightman boundary values.
+The certificate names the bound constant and polynomial degree explicitly, so
+temperedness is represented by displayed growth data rather than by an
+existential theorem-shaped predicate. -/
+structure WightmanTemperedGrowthBound {H : Type _} [QuantumStateSpace H]
     {d : ℕ} [NeZero d]
     (qft : WightmanQFT H d)
     (phi : FieldDistribution H d)
-    (n : ℕ) : Prop :=
-  ∃ (C N : ℝ), ∀ (points : Fin n → (Fin d → ℝ)),
+    (n : ℕ) where
+  /-- Nonnegative polynomial bound constant. -/
+  boundConstant : ℝ
+  /-- The bound constant is nonnegative. -/
+  boundConstant_nonneg : 0 ≤ boundConstant
+  /-- Natural polynomial degree controlling growth at infinity. -/
+  polynomialDegree : ℕ
+  /-- Displayed polynomial growth law for the selected Wightman boundary value. -/
+  polynomial_growth : ∀ (points : Fin n → (Fin d → ℝ)),
     ‖qft.wft.pointwiseBoundaryValue phi n points‖ ≤
-      C * (1 + ∑ i, ‖points i‖) ^ N
+      boundConstant * (1 + ∑ i, ‖points i‖) ^ polynomialDegree
 
 end PhysicsLogic.QFT.Wightman

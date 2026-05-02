@@ -64,7 +64,7 @@
 - `MTheoryQuantumModuliData`
 - `OrbifoldConformalManifoldDimensionFormula`
 - `ZamolodchikovMetricTwoPointNormalization`
-- `OrbifoldKTwoModuliFixedPointDistinction`
+- `OrbifoldKTwoConformalManifoldData`
 
 ## Formalization Progress
 - Implemented in `PhysicsLogic/StringTheory/GeometricSingularities.lean`:
@@ -84,6 +84,10 @@
 - Retained the QFT conformal-manifold interfaces in
   `PhysicsLogic/QFT/CFT/TwoDimensional/ConformalManifolds.lean`; removed the
   corresponding QFT-lane assumption-discharge exports and registry entries.
+- Hardened the `k=2` orbifold conformal-manifold surface so the fixed-point,
+  ALE triplet, and flat `B`-period counts live as laws on
+  `OrbifoldKTwoConformalManifoldData`, rather than as a detached theorem-shaped
+  predicate.
 
 ## Assumption Candidates
 - Mapped `AssumptionId`: `stringSingularityNs5TaubNutTDuality`.

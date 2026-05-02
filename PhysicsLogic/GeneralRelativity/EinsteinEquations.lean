@@ -45,16 +45,18 @@ theorem einsteinStressCoupling_ne_zero (consts : GRConstants) :
     This is the DYNAMICS of General Relativity.
     Given matter distribution T_μν, determines spacetime geometry g_μν.
 -/
-def satisfiesEFE (consts : GRConstants) (curv : CurvatureTheory metric)
-    (T : TensorField 4 4) : Prop :=
-  ∀ (x : SpaceTimePoint) (μ ν : Fin 4),
-    einsteinTensor curv x μ ν + consts.Λ * metric.g x μ ν =
-    einsteinStressCoupling consts * T x μ ν
+structure satisfiesEFE (consts : GRConstants) (curv : CurvatureTheory metric)
+    (T : TensorField 4 4) : Prop where
+  einstein_equation :
+    ∀ (x : SpaceTimePoint) (μ ν : Fin 4),
+      einsteinTensor curv x μ ν + consts.Λ * metric.g x μ ν =
+      einsteinStressCoupling consts * T x μ ν
 
 /-- Vacuum Einstein equations: G_μν + Λg_μν = 0 -/
-def VacuumEFE (consts : GRConstants) (curv : CurvatureTheory metric) : Prop :=
-  ∀ (x : SpaceTimePoint) (μ ν : Fin 4),
-    einsteinTensor curv x μ ν + consts.Λ * metric.g x μ ν = 0
+structure VacuumEFE (consts : GRConstants) (curv : CurvatureTheory metric) : Prop where
+  vacuum_equation :
+    ∀ (x : SpaceTimePoint) (μ ν : Fin 4),
+      einsteinTensor curv x μ ν + consts.Λ * metric.g x μ ν = 0
 
 /-- The zero stress-energy tensor used in vacuum Einstein equations. -/
 def zeroStressEnergyTensor : TensorField 4 4 :=
@@ -66,8 +68,9 @@ theorem vacuumEFE_satisfiesEFE_zeroStress
     (consts : GRConstants) (curv : CurvatureTheory metric)
     (hVac : VacuumEFE consts curv) :
     satisfiesEFE consts curv zeroStressEnergyTensor := by
+  constructor
   intro x μ ν
-  rw [hVac x μ ν]
+  rw [hVac.vacuum_equation x μ ν]
   simp [zeroStressEnergyTensor]
 
 /-- Coordinate expression for the covariant divergence of a stress-energy
@@ -78,9 +81,9 @@ noncomputable def stressEnergyDivergence
   ∑ mu, conn.covariantDerivativeScalar (fun y => T y mu nu) mu x
 
 /-- Stress-energy conservation in divergence form, `∇_μ T^μν = 0`. -/
-def StressEnergyConserved
-    (conn : ConnectionTheory metric) (T : TensorField 4 4) : Prop :=
-  ∀ x nu, stressEnergyDivergence conn T x nu = 0
+structure StressEnergyConserved
+    (conn : ConnectionTheory metric) (T : TensorField 4 4) : Prop where
+  divergence_zero : ∀ x nu, stressEnergyDivergence conn T x nu = 0
 
 /-- Contracted Bianchi identity plus the differentiated Einstein equation imply
 stress-energy conservation:
@@ -98,6 +101,7 @@ theorem stress_energy_conservation_from_efe (consts : GRConstants)
       curv.covariantDivergenceEinstein x nu =
         einsteinStressCoupling consts * stressEnergyDivergence conn T x nu) :
     StressEnergyConserved conn T := by
+  constructor
   intro x nu
   have hBianchi := curv.contracted_bianchi x nu
   have hRelation := hdiv x nu

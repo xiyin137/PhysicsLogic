@@ -9,8 +9,9 @@ open SpaceTime Wightman PhysicsLogic.QFT.Euclidean Real
 
 /-- A vector η ∈ ℝᵈ lies in the open forward light cone if η₀ > 0 and
     η² < 0 (in mostly-plus signature: -η₀² + |η⃗|² < 0, i.e., η₀ > |η⃗|). -/
-def inForwardCone {d : ℕ} [NeZero d] (η : Fin d → ℝ) : Prop :=
-  η 0 > 0 ∧ (η 0)^2 > ∑ i : Fin d, if i = 0 then 0 else (η i)^2
+structure inForwardCone {d : ℕ} [NeZero d] (η : Fin d → ℝ) : Prop where
+  time_positive : η 0 > 0
+  timelike_law : (η 0)^2 > ∑ i : Fin d, if i = 0 then 0 else (η i)^2
 
 /-- The forward tube T_n in complexified spacetime.
 
@@ -18,11 +19,12 @@ def inForwardCone {d : ℕ} [NeZero d] (η : Fin d → ℝ) : Prop :=
 
     where ζₖ = zₖ - zₖ₋₁ are successive differences and V₊ is the open forward
     light cone. This is the domain to which Wightman functions analytically continue. -/
-def inForwardTube {d : ℕ} [NeZero d] (n : ℕ) (z : Fin n → (Fin d → ℂ)) : Prop :=
-  ∀ k : Fin n,
-    let prev : Fin d → ℂ := if k.val = 0 then 0 else z ⟨k.val - 1, by omega⟩
-    let η : Fin d → ℝ := fun μ => (z k μ - prev μ).im
-    inForwardCone η
+structure inForwardTube {d : ℕ} [NeZero d] (n : ℕ) (z : Fin n → (Fin d → ℂ)) : Prop where
+  forward_difference_law :
+    ∀ k : Fin n,
+      let prev : Fin d → ℂ := if k.val = 0 then 0 else z ⟨k.val - 1, by omega⟩
+      let η : Fin d → ℝ := fun μ => (z k μ - prev μ).im
+      inForwardCone η
 
 /-- A Wightman function with analytic continuation to the forward tube.
 
@@ -55,20 +57,21 @@ structure WickRotationData (d : ℕ) [NeZero d] where
 
 /-- Ordering-compatible Euclidean insertion data:
 the Euclidean time coordinates are weakly increasing with insertion label. -/
-def EuclideanTimeOrdered {d : ℕ} [NeZero d]
-    (n : ℕ) (points : Fin n → EuclideanPoint d) : Prop :=
-  ∀ i j : Fin n, i.val ≤ j.val → points i 0 ≤ points j 0
+structure EuclideanTimeOrdered {d : ℕ} [NeZero d]
+    (n : ℕ) (points : Fin n → EuclideanPoint d) : Prop where
+  time_order_law : ∀ i j : Fin n, i.val ≤ j.val → points i 0 ≤ points j 0
 
 /-- Appendix-D interface for analytic continuation from Lorentzian Wightman
 data to Euclidean correlators, with ordering/analytic-domain dependence
 implicit in the chosen `AnalyticWightmanFunction`. -/
-def WightmanToEuclideanContinuation {d : ℕ} [NeZero d]
+structure WightmanToEuclideanContinuation {d : ℕ} [NeZero d]
     (n : ℕ)
     (W : AnalyticWightmanFunction d n)
     (wick : WickRotationData d)
-    (euclideanCorrelator : (Fin n → EuclideanPoint d) → ℂ) : Prop :=
-  ∀ points : Fin n → EuclideanPoint d,
-    EuclideanTimeOrdered n points →
-    euclideanCorrelator points = wick.wickRotation n W points
+    (euclideanCorrelator : (Fin n → EuclideanPoint d) → ℂ) : Prop where
+  continuation_law :
+    ∀ points : Fin n → EuclideanPoint d,
+      EuclideanTimeOrdered n points →
+      euclideanCorrelator points = wick.wickRotation n W points
 
 end PhysicsLogic.QFT.Euclidean

@@ -27,42 +27,51 @@ noncomputable def stressQuadratic
 
     Physical meaning: energy density non-negative in any frame
 -/
-def WeakEnergyCondition (metric : SpacetimeMetric) (T : TensorField 4 4) : Prop :=
-  ∀ (x : SpaceTimePoint) (t : Fin 4 → ℝ),
-    metricQuadratic metric x t < 0 →
-    stressQuadratic T x t ≥ 0
+structure WeakEnergyCondition (metric : SpacetimeMetric) (T : TensorField 4 4) :
+    Prop where
+  timelike_stress_nonnegative :
+    ∀ (x : SpaceTimePoint) (t : Fin 4 → ℝ),
+      metricQuadratic metric x t < 0 →
+      stressQuadratic T x t ≥ 0
 
 /-- Null energy condition: T_μν k^μ k^ν ≥ 0 for all null k^μ
 
     Weaker than WEC, needed for singularity theorems
 -/
-def NullEnergyCondition (metric : SpacetimeMetric) (T : TensorField 4 4) : Prop :=
-  ∀ (x : SpaceTimePoint) (k : Fin 4 → ℝ),
-    metricQuadratic metric x k = 0 →
-    stressQuadratic T x k ≥ 0
+structure NullEnergyCondition (metric : SpacetimeMetric) (T : TensorField 4 4) :
+    Prop where
+  null_stress_nonnegative :
+    ∀ (x : SpaceTimePoint) (k : Fin 4 → ℝ),
+      metricQuadratic metric x k = 0 →
+      stressQuadratic T x k ≥ 0
 
 /-- Strong energy condition: (T_μν - ½T g_μν) t^μ t^ν ≥ 0 for all timelike t^μ
 
     Implies gravity is always attractive (violated by dark energy)
 -/
-def StrongEnergyCondition (metric : SpacetimeMetric) (T : TensorField 4 4) : Prop :=
-  ∀ (x : SpaceTimePoint) (t : Fin 4 → ℝ),
-    metricQuadratic metric x t < 0 →
-    let traceT := ∑ μ : Fin 4, ∑ ν : Fin 4, metric.inverseMetric x μ ν * T x μ ν
-    (∑ μ : Fin 4, ∑ ν : Fin 4, (T x μ ν - (1/2) * traceT * metric.g x μ ν) * t μ * t ν) ≥ 0
+structure StrongEnergyCondition (metric : SpacetimeMetric) (T : TensorField 4 4) :
+    Prop where
+  timelike_trace_adjusted_nonnegative :
+    ∀ (x : SpaceTimePoint) (t : Fin 4 → ℝ),
+      metricQuadratic metric x t < 0 →
+      let traceT := ∑ μ : Fin 4, ∑ ν : Fin 4, metric.inverseMetric x μ ν * T x μ ν
+      (∑ μ : Fin 4, ∑ ν : Fin 4,
+        (T x μ ν - (1/2) * traceT * metric.g x μ ν) * t μ * t ν) ≥ 0
 
 /-- Dominant energy condition: energy doesn't flow faster than light
 
     WEC + for any future-directed timelike t^μ, the energy-momentum flux
     j^μ = g^{μρ} T_{ρν} t^ν is causal (timelike or null): g_μν j^μ j^ν ≤ 0
 -/
-def DominantEnergyCondition (metric : SpacetimeMetric) (T : TensorField 4 4) : Prop :=
-  WeakEnergyCondition metric T ∧
-  ∀ (x : SpaceTimePoint) (t : Fin 4 → ℝ),
-    metricQuadratic metric x t < 0 →
-    let j : Fin 4 → ℝ := fun μ => ∑ ρ : Fin 4, ∑ ν : Fin 4,
-      metric.inverseMetric x μ ρ * T x ρ ν * t ν
-    metricQuadratic metric x j ≤ 0
+structure DominantEnergyCondition (metric : SpacetimeMetric) (T : TensorField 4 4) :
+    Prop where
+  weak_energy : WeakEnergyCondition metric T
+  causal_energy_flux :
+    ∀ (x : SpaceTimePoint) (t : Fin 4 → ℝ),
+      metricQuadratic metric x t < 0 →
+      let j : Fin 4 → ℝ := fun μ => ∑ ρ : Fin 4, ∑ ν : Fin 4,
+        metric.inverseMetric x μ ρ * T x ρ ν * t ν
+      metricQuadratic metric x j ≤ 0
 
 /-- Algebraic contraction formula for a perfect-fluid stress tensor. -/
 theorem perfectFluidStressEnergy_quadratic
@@ -90,14 +99,15 @@ theorem perfectFluidStressEnergy_quadratic
 interface.  In a future orthonormal-frame development this should be derived
 from `g(u,u) = -1`, future-directedness, and the reverse Cauchy-Schwarz
 inequality rather than supplied as data. -/
-def PerfectFluidWeakEnergyFrameCondition
+structure PerfectFluidWeakEnergyFrameCondition
     (metric : SpacetimeMetric)
     (ρ p : SpaceTimePoint → ℝ)
-    (u : SpaceTimePoint → Fin 4 → ℝ) : Prop :=
-  ∀ (x : SpaceTimePoint) (t : Fin 4 → ℝ),
-    metricQuadratic metric x t < 0 →
-      0 ≤ (ρ x + p x) * (coordinateContraction (u x) t)^2 +
-        p x * metricQuadratic metric x t
+    (u : SpaceTimePoint → Fin 4 → ℝ) : Prop where
+  frame_quadratic_nonnegative :
+    ∀ (x : SpaceTimePoint) (t : Fin 4 → ℝ),
+      metricQuadratic metric x t < 0 →
+        0 ≤ (ρ x + p x) * (coordinateContraction (u x) t)^2 +
+          p x * metricQuadratic metric x t
 
 /-- The null energy condition follows algebraically from `ρ+p ≥ 0` because
 `g(k,k)=0` removes the pressure term and leaves a nonnegative square. -/
@@ -107,6 +117,7 @@ theorem perfectFluid_satisfies_nullEnergyCondition
     (u : SpaceTimePoint → Fin 4 → ℝ)
     (hρp : ∀ x, 0 ≤ ρ x + p x) :
     NullEnergyCondition metric (perfectFluidStressEnergy metric ρ p u) := by
+  constructor
   intro x k hk
   change 0 ≤ stressQuadratic (perfectFluidStressEnergy metric ρ p u) x k
   rw [perfectFluidStressEnergy_quadratic, hk]
@@ -120,10 +131,11 @@ theorem perfectFluid_satisfies_weakEnergyCondition
     (u : SpaceTimePoint → Fin 4 → ℝ)
     (hframe : PerfectFluidWeakEnergyFrameCondition metric ρ p u) :
     WeakEnergyCondition metric (perfectFluidStressEnergy metric ρ p u) := by
+  constructor
   intro x t ht
   change 0 ≤ stressQuadratic (perfectFluidStressEnergy metric ρ p u) x t
   rw [perfectFluidStressEnergy_quadratic]
-  exact hframe x t ht
+  exact hframe.frame_quadratic_nonnegative x t ht
 
 /-- Covariant rest-frame four-velocity for the standard Minkowski chart. -/
 def minkowskiRestCovariantVelocity (_x : SpaceTimePoint) (μ : Fin 4) : ℝ :=
@@ -186,6 +198,7 @@ theorem minkowskiRestPerfectFluid_satisfies_weakEnergyCondition
     (ρ p : ℝ) (hρ : 0 ≤ ρ) (hρp : 0 ≤ ρ + p) :
     WeakEnergyCondition minkowskiMetric
       (minkowskiRestPerfectFluidStressEnergy ρ p) := by
+  constructor
   intro x t ht
   have hmetric_sum :
       metricQuadratic minkowskiMetric x t =
@@ -220,6 +233,7 @@ theorem minkowskiRestPerfectFluid_satisfies_nullEnergyCondition
     (ρ p : ℝ) (hρp : 0 ≤ ρ + p) :
     NullEnergyCondition minkowskiMetric
       (minkowskiRestPerfectFluidStressEnergy ρ p) := by
+  constructor
   intro x k hk
   have hmetric_sum :
       metricQuadratic minkowskiMetric x k =

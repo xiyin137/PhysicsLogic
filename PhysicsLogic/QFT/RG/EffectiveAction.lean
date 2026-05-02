@@ -183,8 +183,10 @@ structure QuantumEOM (S : SourceSpace) (F : FieldConfigurationSpace)
 /-- Convexity of the 1PI effective action
 
     As a Legendre transform of a convex functional, Γ is convex. -/
-def OnePIConvexity (F : FieldConfigurationSpace) (Γ : F.carrier → ActionScale) : Prop :=
-  ∀ φ₁ φ₂ : F.carrier, ∀ t : ℝ, 0 ≤ t → t ≤ 1 →
+structure OnePIConvexity (F : FieldConfigurationSpace) (Γ : F.carrier → ActionScale) : Prop where
+  /-- The displayed convex-combination inequality for the selected 1PI action. -/
+  convex_combination_le :
+    ∀ φ₁ φ₂ : F.carrier, ∀ t : ℝ, 0 ≤ t → t ≤ 1 →
     (Γ (F.add (F.smul t φ₁) (F.smul (1 - t) φ₂))).value ≤
       t * (Γ φ₁).value + (1 - t) * (Γ φ₂).value
 
@@ -511,14 +513,6 @@ noncomputable def runCoupling {d : ℕ} {rg : RGFramework d}
     DimensionlessCoupling :=
   L.coupling O Λ₁ + L.beta O Λ₁ * Real.log (Λ₂.Λ / Λ₁.Λ)
 
-/-- Check if operator is relevant (Δ < d) -/
-def isRelevantOp {d : ℕ} (rg : RGFramework d) (O : rg.Operator) : Prop :=
-  Relevant rg O
-
-/-- Check if operator is marginal (Δ = d) -/
-def isMarginalOp {d : ℕ} (rg : RGFramework d) (O : rg.Operator) : Prop :=
-  Marginal rg O
-
 /- ============================================================================
    PART V-B: COMPATIBILITY WITH PATHINTEGRAL MODULE
    ============================================================================ -/
@@ -664,6 +658,13 @@ structure OnePIEffectiveActionBV where
   /-- Bosonic -/
   parity_constraint : Gamma.parity = BRST.GrassmannParity.even
 
+/-- The 1PI BV effective action as the canonical `BVAction` package. -/
+def OnePIEffectiveActionBV.toBVAction (GammaBV : OnePIEffectiveActionBV) : BVAction where
+  space := GammaBV.space
+  action := GammaBV.Gamma
+  ghost_constraint := GammaBV.ghost_constraint
+  parity_constraint := GammaBV.parity_constraint
+
 /-- Classical master equation for 1PI effective action
 
     The 1PI effective action Γ[φ, φ*] of a gauge theory satisfies:
@@ -674,8 +675,9 @@ structure OnePIEffectiveActionBV where
     Equivalently, it follows from the Zinn-Justin equation for W[J, K].
 
     Uses the ClassicalMasterEquation from BatalinVilkovisky.lean. -/
-def OnePISatisfiesCME (ab : Antibracket) (Γ_BV : OnePIEffectiveActionBV) : Prop :=
-  (ab.bracket Γ_BV.Gamma Γ_BV.Gamma).functional = fun _ => 0
+structure OnePISatisfiesCME (ab : Antibracket) (GammaBV : OnePIEffectiveActionBV) : Prop where
+  /-- The 1PI BV action satisfies the classical master equation. -/
+  classicalMasterEquation : ClassicalMasterEquation ab GammaBV.toBVAction
 
 /-- The Wilsonian effective action of a gauge theory in BV formalism
 
@@ -710,6 +712,14 @@ structure WilsonianEffectiveActionBV where
   /-- Bosonic at each scale -/
   parity_constraint : ∀ Λ, (S_Lambda Λ).parity = BRST.GrassmannParity.even
 
+/-- The Wilsonian BV effective action at a selected cutoff as a `BVAction`. -/
+def WilsonianEffectiveActionBV.bvActionAtScale (S_BV : WilsonianEffectiveActionBV)
+    (Λ : Cutoff) : BVAction where
+  space := S_BV.space
+  action := S_BV.S_Lambda Λ
+  ghost_constraint := S_BV.ghost_constraint Λ
+  parity_constraint := S_BV.parity_constraint Λ
+
 /-- Lagrangian submanifold for high-momentum modes
 
     L_{V_>} = { (Φ_>, Φ*_>) | Φ*_{I>} = δV_>/δΦ^I_> }
@@ -721,10 +731,20 @@ structure HighMomentumLagrangian where
   omega : OddSymplecticForm
   /-- The gauge-fixing fermion V_> defining the Lagrangian submanifold -/
   V : BVGaugeFixing
-  /-- The constraint Φ*_{I>} = δV_>/δΦ^I_> -/
-  constraint : ExtendedFieldConfiguration → Prop
+  /-- Residual equation `Φ*_{I>} - δV_>/δΦ^I_> = 0`. -/
+  antifieldResidual : BVSliceResidual
   /-- L_{V_>} is isotropic (ω|_{L_{V_>}} = 0) -/
-  isotropic : ∀ s₁ s₂, constraint s₁ → constraint s₂ → omega.pairing s₁ s₂ = 0
+  isotropic : ∀ s₁ s₂,
+    antifieldResidual.zeroSet s₁ → antifieldResidual.zeroSet s₂ →
+      omega.pairing s₁ s₂ = 0
+
+/-- The high-momentum BV slice as a generic gauge-fixing Lagrangian. -/
+def HighMomentumLagrangian.toLagrangianFromGF (L : HighMomentumLagrangian) :
+    LagrangianFromGF where
+  omega := L.omega
+  gf := L.V
+  antifieldResidual := L.antifieldResidual
+  isotropic := L.isotropic
 
 /-- Quantum master equation for Wilsonian effective action
 
@@ -736,11 +756,11 @@ structure HighMomentumLagrangian where
     the low-momentum field-antifield space at scale Λ.
 
     Uses the QuantumMasterEquation from BatalinVilkovisky.lean. -/
-def WilsonianSatisfiesQME (ab : Antibracket) (Δ : BVLaplacian)
-    (S_BV : WilsonianEffectiveActionBV) (Λ : Cutoff) (hbar : ActionScale) : Prop :=
-  ∀ s : ExtendedFieldConfiguration,
-    (ab.bracket (S_BV.S_Lambda Λ) (S_BV.S_Lambda Λ)).functional s =
-    2 * hbar * (Δ.laplacian (S_BV.S_Lambda Λ)).functional s
+structure WilsonianSatisfiesQME (ab : Antibracket) (Δ : BVLaplacian)
+    (S_BV : WilsonianEffectiveActionBV) (Λ : Cutoff) (hbar : ActionScale) : Prop where
+  /-- The selected cutoff action satisfies the real-valued BV QME. -/
+  quantumMasterEquation :
+    QuantumMasterEquation ab Δ (S_BV.bvActionAtScale Λ) hbar
 
 /-- QME is preserved under Wilsonian RG flow
 
@@ -761,10 +781,13 @@ def WilsonianSatisfiesQME (ab : Antibracket) (Δ : BVLaplacian)
        = 0   (since δ²V_>/δΦ^I_>δΦ^J_> is symmetric and ω is antisymmetric)
 
     The vanishing follows from the Lagrangian property of L_{V_>}. -/
-def QMEPreservedUnderRG (ab : Antibracket) (Δ : BVLaplacian)
-    (S_BV : WilsonianEffectiveActionBV) (hbar : ActionScale) : Prop :=
-  WilsonianSatisfiesQME ab Δ S_BV S_BV.bare_cutoff hbar →
-    ∀ Λ : Cutoff, Λ.Λ ≤ S_BV.bare_cutoff.Λ → WilsonianSatisfiesQME ab Δ S_BV Λ hbar
+structure QMEPreservedUnderRG (ab : Antibracket) (Δ : BVLaplacian)
+    (S_BV : WilsonianEffectiveActionBV) (hbar : ActionScale) : Prop where
+  /-- A bare-scale QME certificate transports to every lower cutoff. -/
+  preserves :
+    WilsonianSatisfiesQME ab Δ S_BV S_BV.bare_cutoff hbar →
+      ∀ Λ : Cutoff, Λ.Λ ≤ S_BV.bare_cutoff.Λ →
+        WilsonianSatisfiesQME ab Δ S_BV Λ hbar
 
 /-- The RG flow equation in BV formalism
 
@@ -814,12 +837,17 @@ structure GaugeTheoryEffectiveActionsBV where
 
 /-- Connection to Zinn-Justin equation
 
-    The 1PI effective action Γ satisfying the CME is equivalent to
-    the Zinn-Justin equation for the generating functional W. -/
-def OnePICMEEquivalentToZJ (ab : Antibracket) (Δ : BVLaplacian)
-    (Γ_BV : OnePIEffectiveActionBV) : Prop :=
-  OnePISatisfiesCME ab Γ_BV ↔
-    ∃ (zj : ZinnJustinEquation),
-      zj.ab = ab ∧ zj.Δ = Δ ∧ zj.effective_action.action = Γ_BV.Gamma
+    The 1PI effective action Γ is related to a Zinn-Justin identity by an
+    explicit bridge selecting the corresponding generating-functional equation. -/
+structure OnePIZinnJustinBridge (ab : Antibracket) (Δ : BVLaplacian)
+    (GammaBV : OnePIEffectiveActionBV) where
+  /-- The selected Zinn-Justin equation for the same 1PI BV action. -/
+  zinnJustin : ZinnJustinEquation
+  /-- The Zinn-Justin antibracket is the one used for the 1PI action. -/
+  antibracket_eq : zinnJustin.ab = ab
+  /-- The Zinn-Justin BV Laplacian is the one used for the 1PI action. -/
+  laplacian_eq : zinnJustin.Δ = Δ
+  /-- The Zinn-Justin effective action is the packaged 1PI BV action. -/
+  effectiveAction_eq : zinnJustin.effective_action = GammaBV.toBVAction
 
 end PhysicsLogic.QFT.RG.EffectiveAction

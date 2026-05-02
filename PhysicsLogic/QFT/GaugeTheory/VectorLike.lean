@@ -98,12 +98,12 @@ structure PositivityContext
   id : String
   MeasureWeight : Type u
   DiracDeterminant : Type v
+  measureWeightValue : MeasureWeight -> ℝ
+  determinantValue : DiracDeterminant -> ℝ
   selectedMeasureWeight : MeasureWeight
   selectedDeterminant : DiracDeterminant
-  positiveMeasureWeight : MeasureWeight -> Prop
-  positiveDeterminant : DiracDeterminant -> Prop
-  euclideanMeasurePositive : positiveMeasureWeight selectedMeasureWeight
-  determinantPositive : positiveDeterminant selectedDeterminant
+  selectedMeasureWeight_pos : 0 < measureWeightValue selectedMeasureWeight
+  selectedDeterminant_pos : 0 < determinantValue selectedDeterminant
   positivitySupport : SupportId
   caveats : List String
   notes : String := ""
@@ -132,6 +132,20 @@ theorem PositiveEuclideanWeight.totalWeight_pos (weight : PositiveEuclideanWeigh
   have h_measure : 0 < weight.measureWeight := weight.measureWeight_pos
   have h_determinant : 0 < weight.determinantWeight := weight.determinantWeight_pos
   exact mul_pos h_measure h_determinant
+
+def PositivityContext.selectedPositiveEuclideanWeight
+    {theory : VectorLikeGaugeTheory.{u, v, w, x}}
+    (context : PositivityContext theory) : PositiveEuclideanWeight where
+  measureWeight := context.measureWeightValue context.selectedMeasureWeight
+  determinantWeight := context.determinantValue context.selectedDeterminant
+  measureWeight_pos := context.selectedMeasureWeight_pos
+  determinantWeight_pos := context.selectedDeterminant_pos
+
+theorem PositivityContext.selectedTotalWeight_pos
+    {theory : VectorLikeGaugeTheory.{u, v, w, x}}
+    (context : PositivityContext theory) :
+    0 < context.selectedPositiveEuclideanWeight.totalWeight :=
+  PositiveEuclideanWeight.totalWeight_pos context.selectedPositiveEuclideanWeight
 
 def unitPositiveEuclideanWeight : PositiveEuclideanWeight where
   measureWeight := 1

@@ -209,9 +209,11 @@ example
   unfold virasoroShapiroReducedAmplitude
   field_simp [h_kernel]
 
-/-- One-loop torus fundamental-domain predicate. -/
-def InClosedStringTorusFundamentalDomain (tauRe tauIm : ℝ) : Prop :=
-  |tauRe| ≤ 1 / 2 ∧ 0 < tauIm ∧ 1 ≤ tauRe ^ (2 : ℕ) + tauIm ^ (2 : ℕ)
+/-- One-loop torus fundamental-domain evidence. -/
+structure InClosedStringTorusFundamentalDomain (tauRe tauIm : ℝ) : Prop where
+  real_bound : |tauRe| ≤ 1 / 2
+  imaginary_positive : 0 < tauIm
+  modular_radius_ge_one : 1 ≤ tauRe ^ (2 : ℕ) + tauIm ^ (2 : ℕ)
 
 /-- Bosonic ghost-measure weight `|eta(tau)|^4/(2 tau_2)`. -/
 noncomputable def torusGhostMeasureWeight

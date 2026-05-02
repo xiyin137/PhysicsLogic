@@ -24,11 +24,12 @@ structure ClosedStringKinematicOperators (StringField : Type*) where
   b0Minus : StringFieldOperator StringField
   l0Minus : StringFieldOperator StringField
 
-/-- Predicate for membership in the closed-string off-shell field space. -/
-def ClosedStringFieldSpace
+/-- Membership witness for the closed-string off-shell field space. -/
+structure ClosedStringFieldSpace
     {StringField : Type*} [Zero StringField]
-    (ops : ClosedStringKinematicOperators StringField) (ψ : StringField) : Prop :=
-  ops.b0Minus ψ = 0 ∧ ops.l0Minus ψ = 0
+    (ops : ClosedStringKinematicOperators StringField) (ψ : StringField) : Prop where
+  b0Minus_zero : ops.b0Minus ψ = 0
+  l0Minus_zero : ops.l0Minus ψ = 0
 
 /-- A named field together with the operators defining the kinematic subspace. -/
 structure ClosedStringFieldKinematicData (StringField : Type*) [Zero StringField] where
@@ -87,9 +88,10 @@ structure BrstExteriorDerivativeData where
   brstVariation : ComplexAmplitude
   exteriorDerivative : ComplexAmplitude
 
-def SatisfiesBrstExteriorDerivativeIdentity
-    (data : BrstExteriorDerivativeData) : Prop :=
-  data.brstVariation = -data.exteriorDerivative
+structure SatisfiesBrstExteriorDerivativeIdentity
+    (data : BrstExteriorDerivativeData) : Prop where
+  brstVariation_eq_neg_exteriorDerivative :
+    data.brstVariation = -data.exteriorDerivative
 
 /-- Concrete scalar identity data generated from an exterior derivative value. -/
 def scalarBrstExteriorDerivative
@@ -103,8 +105,7 @@ theorem brstVariation_add_exteriorDerivative_eq_zero
     (data : BrstExteriorDerivativeData)
     (h_identity : SatisfiesBrstExteriorDerivativeIdentity data) :
     data.brstVariation + data.exteriorDerivative = 0 := by
-  rw [SatisfiesBrstExteriorDerivativeIdentity] at h_identity
-  rw [h_identity]
+  rw [h_identity.brstVariation_eq_neg_exteriorDerivative]
   simp
 
 /-- Boundary comparison data near a plumbing-fixture degeneration. -/
@@ -113,11 +114,12 @@ structure PlumbingCycleCompatibilityData where
   fullCycleBoundaryLimit : ComplexAmplitude
   plumbingReconstructionBoundary : ComplexAmplitude
 
-def SatisfiesPlumbingCycleCompatibility
-    (data : PlumbingCycleCompatibilityData) : Prop :=
-  data.sewingParameterNorm > 0 ∧
-  data.sewingParameterNorm < 1 ∧
-  data.fullCycleBoundaryLimit = data.plumbingReconstructionBoundary
+structure SatisfiesPlumbingCycleCompatibility
+    (data : PlumbingCycleCompatibilityData) : Prop where
+  sewingParameterNorm_pos : data.sewingParameterNorm > 0
+  sewingParameterNorm_lt_one : data.sewingParameterNorm < 1
+  boundary_limits_match :
+    data.fullCycleBoundaryLimit = data.plumbingReconstructionBoundary
 
 /-- Plumbing comparison with a shared boundary value. -/
 def unitDiskPlumbingCycle
@@ -131,8 +133,7 @@ theorem plumbingBoundaryDifference_eq_zero
     (data : PlumbingCycleCompatibilityData)
     (h_compatible : SatisfiesPlumbingCycleCompatibility data) :
     data.fullCycleBoundaryLimit - data.plumbingReconstructionBoundary = 0 := by
-  rw [SatisfiesPlumbingCycleCompatibility] at h_compatible
-  rw [h_compatible.2.2]
+  rw [h_compatible.boundary_limits_match]
   simp
 
 /-- Siegel-gauge propagator constituents for internal closed-string lines. -/
@@ -181,10 +182,10 @@ def classicalStringFieldEquationResidual
     StringFieldOperator StringField :=
   fun ψ => data.brstComponent ψ + data.higherBracketComponent ψ
 
-def IsClassicalStringFieldSolution
+structure IsClassicalStringFieldSolution
     {StringField : Type*} [AddGroup StringField]
-    (data : ClassicalStringFieldEquationData StringField) (ψ : StringField) : Prop :=
-  classicalStringFieldEquationResidual data ψ = 0
+    (data : ClassicalStringFieldEquationData StringField) (ψ : StringField) : Prop where
+  residual_zero : classicalStringFieldEquationResidual data ψ = 0
 
 theorem classicalStringFieldSolution_of_bracket_cancels_brst
     {StringField : Type*} [AddGroup StringField]
@@ -192,18 +193,19 @@ theorem classicalStringFieldSolution_of_bracket_cancels_brst
     (h_cancel :
       data.higherBracketComponent ψ = -data.brstComponent ψ) :
     IsClassicalStringFieldSolution data ψ := by
-  simp [IsClassicalStringFieldSolution, classicalStringFieldEquationResidual,
-    h_cancel]
+  constructor
+  simp [classicalStringFieldEquationResidual, h_cancel]
 
 /-- Pairing data relating a string bracket to an `(n+1)`-string vertex. -/
 structure StringBracketDualityData (StringField : Type*) where
   dualPairing : StringFieldPairing StringField
   vertexFunctional : StringFieldPairing StringField
 
-def StringBracketDualityHolds
-    {StringField : Type*} (data : StringBracketDualityData StringField) : Prop :=
-  ∀ bra ket : StringField,
-    data.dualPairing bra ket = data.vertexFunctional bra ket
+structure StringBracketDualityHolds
+    {StringField : Type*} (data : StringBracketDualityData StringField) : Prop where
+  dualPairing_eq_vertex :
+    ∀ bra ket : StringField,
+      data.dualPairing bra ket = data.vertexFunctional bra ket
 
 def diagonalStringBracketDuality
     {StringField : Type*}
@@ -224,10 +226,10 @@ def lInfinityHomotopyResidual
     StringFieldOperator StringField :=
   fun ψ => data.linearizedContribution ψ + data.nestedBracketContribution ψ
 
-def SatisfiesLInfinityHomotopyIdentity
+structure SatisfiesLInfinityHomotopyIdentity
     {StringField : Type*} [AddGroup StringField]
-    (data : LInfinityHomotopyIdentityData StringField) (ψ : StringField) : Prop :=
-  lInfinityHomotopyResidual data ψ = 0
+    (data : LInfinityHomotopyIdentityData StringField) (ψ : StringField) : Prop where
+  residual_zero : lInfinityHomotopyResidual data ψ = 0
 
 theorem lInfinityHomotopyIdentity_of_nested_cancels_linearized
     {StringField : Type*} [AddGroup StringField]
@@ -235,8 +237,8 @@ theorem lInfinityHomotopyIdentity_of_nested_cancels_linearized
     (h_cancel :
       data.nestedBracketContribution ψ = -data.linearizedContribution ψ) :
     SatisfiesLInfinityHomotopyIdentity data ψ := by
-  simp [SatisfiesLInfinityHomotopyIdentity, lInfinityHomotopyResidual,
-    h_cancel]
+  constructor
+  simp [lInfinityHomotopyResidual, h_cancel]
 
 /-- Flat-bracket massless closed-string fields before converting to covariant
 spacetime variables. -/
@@ -270,12 +272,14 @@ structure MasslessFieldDictionaryData (Point : Type*) where
   bFieldComponent : Point → ℝ
   dilatonComponent : Point → ℝ
 
-def MasslessFieldDictionaryMatches
-    {Point : Type*} (data : MasslessFieldDictionaryData Point) : Prop :=
-  ∀ x : Point,
-    data.metricComponent x = covariantMetricComponent data.flatFields x ∧
-    data.bFieldComponent x = covariantBFieldComponent data.flatFields x ∧
-    data.dilatonComponent x = covariantDilaton data.flatFields x
+structure MasslessFieldDictionaryMatches
+    {Point : Type*} (data : MasslessFieldDictionaryData Point) : Prop where
+  metricComponent_eq :
+    ∀ x : Point, data.metricComponent x = covariantMetricComponent data.flatFields x
+  bFieldComponent_eq :
+    ∀ x : Point, data.bFieldComponent x = covariantBFieldComponent data.flatFields x
+  dilatonComponent_eq :
+    ∀ x : Point, data.dilatonComponent x = covariantDilaton data.flatFields x
 
 noncomputable def masslessFieldDictionaryFromFlatBracket
     {Point : Type*} (fields : FlatBracketMasslessFields Point) :
@@ -309,11 +313,13 @@ structure BackgroundIndependenceMapData where
   pulledBackMeasureActionDifference :
     QFT.PathIntegral.ComplexActionFunctional FieldConfiguration
 
-def PreservesBackgroundData
-    (data : BackgroundIndependenceMapData) : Prop :=
-  (∀ ψ : data.FieldConfiguration, data.pulledBackSymplecticDifference ψ = 0) ∧
-  (∀ ψ : data.FieldConfiguration,
-    data.pulledBackMeasureActionDifference.eval ψ = 0)
+structure PreservesBackgroundData
+    (data : BackgroundIndependenceMapData) : Prop where
+  symplecticDifference_zero :
+    ∀ ψ : data.FieldConfiguration, data.pulledBackSymplecticDifference ψ = 0
+  measureActionDifference_zero :
+    ∀ ψ : data.FieldConfiguration,
+      data.pulledBackMeasureActionDifference.eval ψ = 0
 
 def identityBackgroundIndependenceMap
     (FieldConfiguration : Type u) : BackgroundIndependenceMapData where

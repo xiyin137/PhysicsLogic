@@ -6,6 +6,11 @@ namespace PhysicsLogic.SpaceTime
 
 variable {metric : SpacetimeMetric}
 
+/-- Metric norm of a spacetime vector field at a point. -/
+noncomputable def vectorFieldNormSq (metric : SpacetimeMetric)
+    (ξ : SpaceTimePoint → Fin 4 → ℝ) (x : SpaceTimePoint) : ℝ :=
+  ∑ μ, ∑ ν, metric.g x μ ν * ξ x μ * ξ x ν
+
 /-- Killing vector field (generates isometry of metric)
 
     A vector field ξ is Killing if Lie derivative of metric vanishes:
@@ -14,33 +19,34 @@ variable {metric : SpacetimeMetric}
     Equivalently (Killing equation):
     ∇_μ ξ_ν + ∇_ν ξ_μ = 0
 -/
-def KillingVector (ct : ConnectionTheory metric)
-    (ξ : SpaceTimePoint → Fin 4 → ℝ) : Prop :=
-  ∀ x μ ν,
+structure KillingVector (ct : ConnectionTheory metric)
+    (ξ : SpaceTimePoint → Fin 4 → ℝ) : Prop where
+  killing_equation : ∀ x μ ν,
     ct.covariantDerivativeCovector ξ μ x ν +
     ct.covariantDerivativeCovector ξ ν x μ = 0
 
 /-- Timelike Killing vector (time translation symmetry) -/
-def TimelikeKilling (ct : ConnectionTheory metric)
-    (ξ : SpaceTimePoint → Fin 4 → ℝ) : Prop :=
-  KillingVector ct ξ ∧
-  ∀ x, (∑ μ, ∑ ν, metric.g x μ ν * ξ x μ * ξ x ν) < 0
+structure TimelikeKilling (ct : ConnectionTheory metric)
+    (ξ : SpaceTimePoint → Fin 4 → ℝ) : Prop where
+  killing : KillingVector ct ξ
+  norm_timelike : ∀ x, vectorFieldNormSq metric ξ x < 0
 
 /-- Spacelike Killing vector -/
-def SpacelikeKilling (ct : ConnectionTheory metric)
-    (ξ : SpaceTimePoint → Fin 4 → ℝ) : Prop :=
-  KillingVector ct ξ ∧
-  ∀ x, (∑ μ, ∑ ν, metric.g x μ ν * ξ x μ * ξ x ν) > 0
+structure SpacelikeKilling (ct : ConnectionTheory metric)
+    (ξ : SpaceTimePoint → Fin 4 → ℝ) : Prop where
+  killing : KillingVector ct ξ
+  norm_spacelike : ∀ x, vectorFieldNormSq metric ξ x > 0
 
 /-- Null Killing vector -/
-def NullKilling (ct : ConnectionTheory metric)
-    (ξ : SpaceTimePoint → Fin 4 → ℝ) : Prop :=
-  KillingVector ct ξ ∧
-  ∀ x, (∑ μ, ∑ ν, metric.g x μ ν * ξ x μ * ξ x ν) = 0
+structure NullKilling (ct : ConnectionTheory metric)
+    (ξ : SpaceTimePoint → Fin 4 → ℝ) : Prop where
+  killing : KillingVector ct ξ
+  norm_null : ∀ x, vectorFieldNormSq metric ξ x = 0
 
-/-- Stationary spacetime (has timelike Killing vector) -/
-def Stationary (ct : ConnectionTheory metric) : Prop :=
-  ∃ ξ, TimelikeKilling ct ξ
+/-- Stationary spacetime, witnessed by a selected timelike Killing vector. -/
+structure Stationary (ct : ConnectionTheory metric) where
+  timeKilling : SpaceTimePoint → Fin 4 → ℝ
+  timeKilling_timelike : TimelikeKilling ct timeKilling
 
 /-- Static spacetime (stationary + hypersurface orthogonal)
 
@@ -52,17 +58,17 @@ def Stationary (ct : ConnectionTheory metric) : Prop :=
 
     This means ξ = f dτ for some scalar functions f and τ, so the
     integral curves of ξ are orthogonal to the τ = const hypersurfaces. -/
-def Static (ct : ConnectionTheory metric) : Prop :=
-  Stationary ct ∧
-  ∃ ξ, TimelikeKilling ct ξ ∧
-    ∀ x μ ν ρ,
-      let ξ_low : Fin 4 → ℝ := fun α => ∑ β, metric.g x α β * ξ x β
-      ξ_low μ * ct.covariantDerivativeCovector ξ ν x ρ -
-      ξ_low μ * ct.covariantDerivativeCovector ξ ρ x ν +
-      ξ_low ν * ct.covariantDerivativeCovector ξ ρ x μ -
-      ξ_low ν * ct.covariantDerivativeCovector ξ μ x ρ +
-      ξ_low ρ * ct.covariantDerivativeCovector ξ μ x ν -
-      ξ_low ρ * ct.covariantDerivativeCovector ξ ν x μ = 0
+structure Static (ct : ConnectionTheory metric) where
+  stationary : Stationary ct
+  frobenius_integrability : ∀ x μ ν ρ,
+    let ξ := stationary.timeKilling
+    let ξ_low : Fin 4 → ℝ := fun α => ∑ β, metric.g x α β * ξ x β
+    ξ_low μ * ct.covariantDerivativeCovector ξ ν x ρ -
+    ξ_low μ * ct.covariantDerivativeCovector ξ ρ x ν +
+    ξ_low ν * ct.covariantDerivativeCovector ξ ρ x μ -
+    ξ_low ν * ct.covariantDerivativeCovector ξ μ x ρ +
+    ξ_low ρ * ct.covariantDerivativeCovector ξ μ x ν -
+    ξ_low ρ * ct.covariantDerivativeCovector ξ ν x μ = 0
 
 /-- Isometry: diffeomorphism preserving metric -/
 structure Isometry (metric : SpacetimeMetric) where
@@ -82,7 +88,7 @@ structure Isometry (metric : SpacetimeMetric) where
 def KillingHorizon (ct : ConnectionTheory metric)
     (ξ : SpaceTimePoint → Fin 4 → ℝ) : Set SpaceTimePoint :=
   {x | KillingVector ct ξ ∧
-       (∑ μ, ∑ ν, metric.g x μ ν * ξ x μ * ξ x ν) = 0}
+       vectorFieldNormSq metric ξ x = 0}
 
 /-- Structure for spacetime symmetry theory -/
 structure SymmetryTheory (metric : SpacetimeMetric) where
@@ -123,9 +129,9 @@ structure SchwarzschildSpacetime (M : ℝ) (h : M > 0) where
   /-- Norm of the Schwarzschild time Killing vector can be timelike, null, or spacelike
       depending on region (outside horizon / on horizon / inside horizon). -/
   time_killing_norm_classification : ∀ x,
-    (∑ μ, ∑ ν, metric.g x μ ν * timeKilling x μ * timeKilling x ν) < 0 ∨
-    (∑ μ, ∑ ν, metric.g x μ ν * timeKilling x μ * timeKilling x ν) = 0 ∨
-    (∑ μ, ∑ ν, metric.g x μ ν * timeKilling x μ * timeKilling x ν) > 0
+    vectorFieldNormSq metric timeKilling x < 0 ∨
+    vectorFieldNormSq metric timeKilling x = 0 ∨
+    vectorFieldNormSq metric timeKilling x > 0
   /-- Rotations are spacelike Killing -/
   rot_is_spacelike_killing : ∀ i, SpacelikeKilling connection (rotKilling i)
 

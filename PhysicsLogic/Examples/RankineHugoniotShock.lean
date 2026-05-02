@@ -83,11 +83,11 @@ theorem normalShock_rankineHugoniotConditions
       (downstreamPressureFromMomentum ρUp ρDown pUp uUp
         (downstreamVelocityFromMassFlux ρUp ρDown uUp))
       xNormal := by
-  unfold rankineHugoniotConditions
-  rw [xVelocity_dot_xNormal, xVelocity_dot_xNormal]
   constructor
-  · exact downstream_mass_flux_eq ρUp ρDown uUp hρDown
-  · exact downstream_pressure_momentum_eq ρUp ρDown pUp uUp
+  · rw [xVelocity_dot_xNormal, xVelocity_dot_xNormal]
+    exact downstream_mass_flux_eq ρUp ρDown uUp hρDown
+  · rw [xVelocity_dot_xNormal, xVelocity_dot_xNormal]
+    exact downstream_pressure_momentum_eq ρUp ρDown pUp uUp
       (downstreamVelocityFromMassFlux ρUp ρDown uUp)
 
 end PhysicsLogic.Examples.RankineHugoniotShock

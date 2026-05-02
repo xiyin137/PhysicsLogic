@@ -67,10 +67,10 @@ theorem oscillatorHamiltonian_partial_q (m k q p : ℝ) :
   exact h_deriv.deriv
 
 /-- Scalar Hamilton equations for the one-dimensional oscillator. -/
-def SatisfiesOscillatorHamiltonEquations
-    (m k : ℝ) (q p : ℝ → ℝ) : Prop :=
-  (∀ t, HasDerivAt q (p t / m) t) ∧
-  (∀ t, HasDerivAt p (-k * q t) t)
+structure SatisfiesOscillatorHamiltonEquations
+    (m k : ℝ) (q p : ℝ → ℝ) : Prop where
+  position_law : ∀ t, HasDerivAt q (p t / m) t
+  momentum_law : ∀ t, HasDerivAt p (-k * q t) t
 
 /-- Hamiltonian energy is locally conserved along any differentiable scalar
 trajectory satisfying the oscillator Hamilton equations. -/
@@ -202,8 +202,8 @@ theorem sinusoidalSolution_energy_hasDerivAt_zero
   exact oscillatorHamiltonian_energy_hasDerivAt_zero
     m (m * ω ^ 2) hm
     (sinusoidalPosition A B ω) (sinusoidalMomentum m A B ω) t
-    ((sinusoidalSolution_satisfiesHamiltonEquations m A B ω hm).1 t)
-    ((sinusoidalSolution_satisfiesHamiltonEquations m A B ω hm).2 t)
+    ((sinusoidalSolution_satisfiesHamiltonEquations m A B ω hm).position_law t)
+    ((sinusoidalSolution_satisfiesHamiltonEquations m A B ω hm).momentum_law t)
 
 end
 

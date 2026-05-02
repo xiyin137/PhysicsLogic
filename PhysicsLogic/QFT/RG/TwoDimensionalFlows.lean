@@ -20,21 +20,23 @@ structure PolynomialPotentialData where
   coupling : ℕ → DimensionlessCoupling
 
 /-- Truncation condition: couplings vanish above the maximal degree. -/
-def PolynomialTruncation (V : PolynomialPotentialData) : Prop :=
-  ∀ n : ℕ, n > V.maxDegree → V.coupling n = 0
+structure PolynomialTruncation (V : PolynomialPotentialData) : Prop where
+  coupling_zero_above_maxDegree :
+    ∀ n : ℕ, n > V.maxDegree → V.coupling n = 0
 
 /-- Even-potential condition implementing the `φ ↦ -φ` symmetry. -/
-def Z2EvenPotential (V : PolynomialPotentialData) : Prop :=
-  ∀ n : ℕ, n % 2 = 1 → V.coupling n = 0
+structure Z2EvenPotential (V : PolynomialPotentialData) : Prop where
+  odd_coupling_zero :
+    ∀ n : ℕ, n % 2 = 1 → V.coupling n = 0
 
 /-- Flow interface from even polynomial LG model to the `m`-th minimal model. -/
-def LandauGinzburgMinimalModelFlow
-    (V : PolynomialPotentialData) (m : ℕ) (cIR : CentralCharge) : Prop :=
-  m ≥ 2 ∧
-  V.maxDegree = 2 * m - 2 ∧
-  PolynomialTruncation V ∧
-  Z2EvenPotential V ∧
-  cIR = 1 - 6 / (m * (m + 1 : ℝ))
+structure LandauGinzburgMinimalModelFlow
+    (V : PolynomialPotentialData) (m : ℕ) (cIR : CentralCharge) : Prop where
+  minimalModelRange : m ≥ 2
+  maxDegree_eq : V.maxDegree = 2 * m - 2
+  polynomialTruncation : PolynomialTruncation V
+  z2EvenPotential : Z2EvenPotential V
+  centralCharge_eq : cIR = 1 - 6 / (m * (m + 1 : ℝ))
 
 /-- Basic `${\cal N}=2` LG superpotential package `W(X)=g X^k`. -/
 structure N2LandauGinzburgData where
@@ -42,9 +44,10 @@ structure N2LandauGinzburgData where
   coupling : ComplexCoupling
 
 /-- Chiral-primary weight relation `h = n/(2k)` in the LG minimal-model flow. -/
-def N2LandauGinzburgChiralWeight
-    (data : N2LandauGinzburgData) (n : ℕ) (h : ScalingDimension) : Prop :=
-  n ≤ data.k - 2 ∧ h = n / (2 * data.k : ℝ)
+structure N2LandauGinzburgChiralWeight
+    (data : N2LandauGinzburgData) (n : ℕ) (h : ScalingDimension) : Prop where
+  exponent_in_chiral_range : n ≤ data.k - 2
+  weight_eq : h = n / (2 * data.k : ℝ)
 
 /-- `${\cal N}=2` LG flow data whose laws encode the Wilsonian
 non-renormalization of `W` and the minimal-model IR central charge. -/
@@ -68,15 +71,16 @@ def totalCharge (data : GlsmChargeData) : ℤ :=
   data.charges.foldl (fun acc q => acc + q) 0
 
 /-- Axial-anomaly theta-angle shift relation `θ -> θ + 2(Σ q_a) φ`. -/
-def AxialAnomalyThetaShift
-    (data : GlsmChargeData) (theta theta' varphi : ThetaAngle) : Prop :=
-  theta' = theta + (2 : ℝ) * (totalCharge data : ℝ) * varphi
+structure AxialAnomalyThetaShift
+    (data : GlsmChargeData) (theta theta' varphi : ThetaAngle) : Prop where
+  theta_shift_eq :
+    theta' = theta + (2 : ℝ) * (totalCharge data : ℝ) * varphi
 
 /-- One-loop twisted-superpotential coefficient constraints for abelian GLSM. -/
-def GlsmTwistedSuperpotentialOneLoop
-    (data : GlsmChargeData) (linearCoeff logCoeff : ℂ) : Prop :=
-  linearCoeff = Complex.I * data.t / 2 ∧
-    logCoeff = -((totalCharge data : ℂ) / (4 * Real.pi))
+structure GlsmTwistedSuperpotentialOneLoop
+    (data : GlsmChargeData) (linearCoeff logCoeff : ℂ) : Prop where
+  linearCoeff_eq : linearCoeff = Complex.I * data.t / 2
+  logCoeff_eq : logCoeff = -((totalCharge data : ℂ) / (4 * Real.pi))
 
 /-- IR phase labels for the GLSM FI-parameter regimes. -/
 inductive GlsmIRPhase where
@@ -99,14 +103,15 @@ structure CoulombBranchLiftData where
 namespace CoulombBranchLiftData
 
 /-- Critical-point equation for the effective twisted superpotential. -/
-def CriticalAtTheta (data : CoulombBranchLiftData.{u})
-    (theta : ThetaAngle) (sigma : data.CoulombCoordinate) : Prop :=
-  data.effectiveTwistedSuperpotentialGradient theta sigma = 0
+structure CriticalAtTheta (data : CoulombBranchLiftData.{u})
+    (theta : ThetaAngle) (sigma : data.CoulombCoordinate) : Prop where
+  gradient_zero : data.effectiveTwistedSuperpotentialGradient theta sigma = 0
 
 /-- The Coulomb branch is lifted when the effective twisted superpotential has
 no Coulomb-branch critical point at the selected theta angle. -/
-def LiftedAtTheta (data : CoulombBranchLiftData.{u}) (theta : ThetaAngle) : Prop :=
-  ¬ ∃ sigma : data.CoulombCoordinate, data.CriticalAtTheta theta sigma
+structure LiftedAtTheta (data : CoulombBranchLiftData.{u}) (theta : ThetaAngle) : Prop where
+  no_critical_point :
+    ¬ ∃ sigma : data.CoulombCoordinate, data.CriticalAtTheta theta sigma
 
 end CoulombBranchLiftData
 
@@ -137,9 +142,10 @@ structure CalabiYauLandauGinzburgPhaseFlow where
   centralChargeAgreement : totalCentralCharge = (3 : ℝ) * (data.k - 2)
 
 /-- Abelian-duality constraint: twisted superpotentials match up to linear/constant redefinition. -/
-def AbelianDualityTwistedSuperpotentialMatch
-    (W_dual W_vector : ℂ → ℂ) (a b : ℂ) : Prop :=
-  ∀ sigma : ℂ, W_vector sigma = W_dual sigma + a * sigma + b
+structure AbelianDualityTwistedSuperpotentialMatch
+    (W_dual W_vector : ℂ → ℂ) (a b : ℂ) : Prop where
+  twistedSuperpotential_match :
+    ∀ sigma : ℂ, W_vector sigma = W_dual sigma + a * sigma + b
 
 /-- Minimal data for the `${\cal N}=2` cigar/Liouville mirror pair. -/
 structure CigarLiouvilleMirrorData where
@@ -149,10 +155,11 @@ structure CigarLiouvilleMirrorData where
   liouvilleCentralCharge : CentralCharge
 
 /-- Mirror-duality interface for `${\cal N}=2` cigar and Liouville SCFTs. -/
-def CigarLiouvilleMirrorDuality (data : CigarLiouvilleMirrorData) : Prop :=
-  data.k > 0 ∧
-  data.asymptoticKahlerCoeff = 1 / (8 * Real.pi * data.k) ∧
-  data.cigarCentralCharge = data.liouvilleCentralCharge
+structure CigarLiouvilleMirrorDuality (data : CigarLiouvilleMirrorData) : Prop where
+  level_pos : data.k > 0
+  asymptoticKahlerCoeff_eq :
+    data.asymptoticKahlerCoeff = 1 / (8 * Real.pi * data.k)
+  centralCharge_match : data.cigarCentralCharge = data.liouvilleCentralCharge
 
 /-- Label for a unitary Virasoro minimal model `M(m,m+1)`.
 

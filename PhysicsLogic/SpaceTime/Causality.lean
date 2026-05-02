@@ -25,42 +25,48 @@ noncomputable def tangentCausalCharacter (metric : SpacetimeMetric) (x : SpaceTi
 noncomputable def causalCharacter (metric : SpacetimeMetric) (x y : SpaceTimePoint) : CausalCharacter :=
   tangentCausalCharacter metric x (fun μ => x μ - y μ)
 
-/-- Timelike tangent vector at point `x`. -/
-def TangentTimelike (metric : SpacetimeMetric) (x : SpaceTimePoint) (v : Fin 4 → ℝ) : Prop :=
-  innerProduct metric x v v < 0
+/-- Timelike tangent vector at point `x`, witnessed by its negative metric norm. -/
+structure TangentTimelike (metric : SpacetimeMetric) (x : SpaceTimePoint)
+    (v : Fin 4 → ℝ) : Prop where
+  norm_neg : innerProduct metric x v v < 0
 
-/-- Spacelike tangent vector at point `x`. -/
-def TangentSpacelike (metric : SpacetimeMetric) (x : SpaceTimePoint) (v : Fin 4 → ℝ) : Prop :=
-  innerProduct metric x v v > 0
+/-- Spacelike tangent vector at point `x`, witnessed by its positive metric norm. -/
+structure TangentSpacelike (metric : SpacetimeMetric) (x : SpaceTimePoint)
+    (v : Fin 4 → ℝ) : Prop where
+  norm_pos : innerProduct metric x v v > 0
 
-/-- Null tangent vector at point `x`. -/
-def TangentLightlike (metric : SpacetimeMetric) (x : SpaceTimePoint) (v : Fin 4 → ℝ) : Prop :=
-  innerProduct metric x v v = 0
+/-- Null tangent vector at point `x`, witnessed by vanishing metric norm. -/
+structure TangentLightlike (metric : SpacetimeMetric) (x : SpaceTimePoint)
+    (v : Fin 4 → ℝ) : Prop where
+  norm_zero : innerProduct metric x v v = 0
 
 /-- Timelike coordinate separation surrogate `v = x - y` in a chosen chart. -/
-def Timelike (metric : SpacetimeMetric) (x y : SpaceTimePoint) : Prop :=
-  TangentTimelike metric x (fun μ => x μ - y μ)
+structure Timelike (metric : SpacetimeMetric) (x y : SpaceTimePoint) : Prop where
+  separation_norm_neg :
+    innerProduct metric x (fun μ => x μ - y μ) (fun μ => x μ - y μ) < 0
 
 /-- Spacelike coordinate separation surrogate `v = x - y` in a chosen chart. -/
-def Spacelike (metric : SpacetimeMetric) (x y : SpaceTimePoint) : Prop :=
-  TangentSpacelike metric x (fun μ => x μ - y μ)
+structure Spacelike (metric : SpacetimeMetric) (x y : SpaceTimePoint) : Prop where
+  separation_norm_pos :
+    innerProduct metric x (fun μ => x μ - y μ) (fun μ => x μ - y μ) > 0
 
 /-- Null coordinate separation surrogate `v = x - y` in a chosen chart. -/
-def Lightlike (metric : SpacetimeMetric) (x y : SpaceTimePoint) : Prop :=
-  TangentLightlike metric x (fun μ => x μ - y μ)
+structure Lightlike (metric : SpacetimeMetric) (x y : SpaceTimePoint) : Prop where
+  separation_norm_zero :
+    innerProduct metric x (fun μ => x μ - y μ) (fun μ => x μ - y μ) = 0
 
 /-- Causal classification is exhaustive -/
 theorem causal_trichotomy (metric : SpacetimeMetric) (x y : SpaceTimePoint) :
   Timelike metric x y ∨ Spacelike metric x y ∨ Lightlike metric x y := by
-  simp only [Timelike, Spacelike, Lightlike]
   rcases lt_trichotomy (innerProduct metric x (fun μ => x μ - y μ) (fun μ => x μ - y μ)) 0 with h | h | h
-  · left; exact h
-  · right; right; exact h
-  · right; left; exact h
+  · left; exact ⟨h⟩
+  · right; right; exact ⟨h⟩
+  · right; left; exact ⟨h⟩
 
-/-- Causal relation: x can causally influence y -/
-def Causal (metric : SpacetimeMetric) (x y : SpaceTimePoint) : Prop :=
-  (time y ≥ time x) ∧ (Timelike metric x y ∨ Lightlike metric x y)
+/-- Causal relation: `x` can influence `y` in the displayed coordinate chart. -/
+structure Causal (metric : SpacetimeMetric) (x y : SpaceTimePoint) : Prop where
+  future_time : time y ≥ time x
+  causal_character : Timelike metric x y ∨ Lightlike metric x y
 
 /-- Future light cone (general metric) -/
 def FutureLightCone (metric : SpacetimeMetric) (p : SpaceTimePoint) : Set SpaceTimePoint :=
@@ -78,9 +84,9 @@ def CausalFuture (metric : SpacetimeMetric) (p : SpaceTimePoint) : Set SpaceTime
 def CausalPast (metric : SpacetimeMetric) (p : SpaceTimePoint) : Set SpaceTimePoint :=
   {q | Causal metric q p}
 
-/-- Spacelike separated sets -/
-def SpacelikeSeparated (metric : SpacetimeMetric) (A B : Set SpaceTimePoint) : Prop :=
-  ∀ a ∈ A, ∀ b ∈ B, Spacelike metric a b
+/-- Spacelike separated sets, witnessed pointwise by spacelike separations. -/
+structure SpacelikeSeparated (metric : SpacetimeMetric) (A B : Set SpaceTimePoint) : Prop where
+  separated : ∀ a ∈ A, ∀ b ∈ B, Spacelike metric a b
 
 /-- Chronological future (strict timelike) -/
 def ChronologicalFuture (metric : SpacetimeMetric) (p : SpaceTimePoint) : Set SpaceTimePoint :=
@@ -114,7 +120,7 @@ theorem lorentz_preserves_timelike (Λ : LorentzTransform) (x y : SpaceTimePoint
   intro h_timelike
   have h_inner_neg :
       innerProduct minkowskiMetric x (fun μ => x μ - y μ) (fun μ => x μ - y μ) < 0 := by
-    simpa [Timelike, TangentTimelike] using h_timelike
+    exact h_timelike.separation_norm_neg
   have h_interval_neg : minkowskiInterval x y < 0 := by
     simpa [minkowski_innerProduct_separation_eq_interval x y] using h_inner_neg
   have h_image_interval_neg : minkowskiInterval (Λ.apply x) (Λ.apply y) < 0 := by
@@ -124,14 +130,14 @@ theorem lorentz_preserves_timelike (Λ : LorentzTransform) (x y : SpaceTimePoint
           (fun μ => Λ.apply x μ - Λ.apply y μ) (fun μ => Λ.apply x μ - Λ.apply y μ) < 0 := by
     simpa [minkowski_innerProduct_separation_eq_interval (Λ.apply x) (Λ.apply y)]
       using h_image_interval_neg
-  simpa [Timelike, TangentTimelike] using h_image_inner_neg
+  exact ⟨h_image_inner_neg⟩
 
 theorem lorentz_preserves_spacelike (Λ : LorentzTransform) (x y : SpaceTimePoint) :
     Spacelike minkowskiMetric x y → Spacelike minkowskiMetric (Λ.apply x) (Λ.apply y) := by
   intro h_spacelike
   have h_inner_pos :
       innerProduct minkowskiMetric x (fun μ => x μ - y μ) (fun μ => x μ - y μ) > 0 := by
-    simpa [Spacelike, TangentSpacelike] using h_spacelike
+    exact h_spacelike.separation_norm_pos
   have h_interval_pos : minkowskiInterval x y > 0 := by
     simpa [minkowski_innerProduct_separation_eq_interval x y] using h_inner_pos
   have h_image_interval_pos : minkowskiInterval (Λ.apply x) (Λ.apply y) > 0 := by
@@ -141,14 +147,14 @@ theorem lorentz_preserves_spacelike (Λ : LorentzTransform) (x y : SpaceTimePoin
           (fun μ => Λ.apply x μ - Λ.apply y μ) (fun μ => Λ.apply x μ - Λ.apply y μ) > 0 := by
     simpa [minkowski_innerProduct_separation_eq_interval (Λ.apply x) (Λ.apply y)]
       using h_image_interval_pos
-  simpa [Spacelike, TangentSpacelike] using h_image_inner_pos
+  exact ⟨h_image_inner_pos⟩
 
 theorem lorentz_preserves_lightlike (Λ : LorentzTransform) (x y : SpaceTimePoint) :
     Lightlike minkowskiMetric x y → Lightlike minkowskiMetric (Λ.apply x) (Λ.apply y) := by
   intro h_lightlike
   have h_inner_zero :
       innerProduct minkowskiMetric x (fun μ => x μ - y μ) (fun μ => x μ - y μ) = 0 := by
-    simpa [Lightlike, TangentLightlike] using h_lightlike
+    exact h_lightlike.separation_norm_zero
   have h_interval_zero : minkowskiInterval x y = 0 := by
     simpa [minkowski_innerProduct_separation_eq_interval x y] using h_inner_zero
   have h_image_interval_zero : minkowskiInterval (Λ.apply x) (Λ.apply y) = 0 := by
@@ -158,6 +164,6 @@ theorem lorentz_preserves_lightlike (Λ : LorentzTransform) (x y : SpaceTimePoin
           (fun μ => Λ.apply x μ - Λ.apply y μ) (fun μ => Λ.apply x μ - Λ.apply y μ) = 0 := by
     simpa [minkowski_innerProduct_separation_eq_interval (Λ.apply x) (Λ.apply y)]
       using h_image_interval_zero
-  simpa [Lightlike, TangentLightlike] using h_image_inner_zero
+  exact ⟨h_image_inner_zero⟩
 
 end PhysicsLogic.SpaceTime

@@ -28,10 +28,22 @@ def threeTorus : TorusData :=
 
 structure SpinStructureSupport (M : Type u) where
   id : SupportId
-  spinStructure : M -> Prop
+  SpinStructure : Type u
+  baseOf : SpinStructure -> M
   classificationSupport : SupportId
   source : Option SourceLocator := none
   notes : String := ""
+
+namespace SpinStructureSupport
+
+variable {M : Type u}
+
+/-- Derived view: a base object is represented by one of the supported spin
+structure witnesses. -/
+def supportsBase (support : SpinStructureSupport M) (base : M) : Prop :=
+  ∃ spin : support.SpinStructure, support.baseOf spin = base
+
+end SpinStructureSupport
 
 structure CohomologyLabelData (M Label : Type u) where
   labelOf : M -> Label

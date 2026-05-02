@@ -9,21 +9,37 @@ open CFT
 
 /- ============= UNITARITY BOUNDS ============= -/
 
+/-- Typed witness that a quasi-primary belongs to a symmetric traceless
+spin-`ℓ` representation. -/
+structure SymmetricTracelessRole (d : ℕ) (H : Type _) where
+  operator : QuasiPrimary d H
+  spinRank : ℕ
+  spin_eq_rank : operator.spin = spinRank
+
+/-- Typed witness for a conserved spin-one current.  The residual field is a
+boundary interface for the analytic divergence operation rather than an
+unconstrained predicate. -/
+structure ConservedCurrentRole (d : ℕ) (H : Type _) [Zero H] where
+  operator : QuasiPrimary d H
+  spin_one : operator.spin = 1
+  conservationResidual : (Fin d → ℝ) → H → H
+  conservation_law : ∀ x state, conservationResidual x state = 0
+
+/-- Typed witness that a quasi-primary is being used as the stress tensor in
+bootstrap unitarity and OPE constraints. -/
+structure StressTensorRole (d : ℕ) (H : Type _) [Zero H] where
+  operator : QuasiPrimary d H
+  scaling_dimension_eq_spacetime_dimension : operator.scaling_dim = d
+  spin_two : operator.spin = 2
+  divergenceResidual : (Fin d → ℝ) → Fin d → H → H
+  conservation_law : ∀ x μ state, divergenceResidual x μ state = 0
+
 /-- Structure for unitarity bounds theory.
 
     Unitarity of the CFT implies lower bounds on operator dimensions.
     Operators that saturate these bounds correspond to conserved currents
     or free fields. -/
 structure UnitarityBoundsTheory where
-  /-- Predicate: operator is in the symmetric traceless tensor representation of SO(d).
-      In d=3, all integer-spin operators are symmetric traceless.
-      In d>3, this is a specific representation type. -/
-  IsSymmetricTraceless : ∀ {d : ℕ} {H : Type _}, QuasiPrimary d H → ℕ → Prop
-  /-- Predicate: operator is a conserved current (∂^μ J_μ... = 0).
-      Conservation implies the dimension saturates the unitarity bound. -/
-  IsConserved : ∀ {d : ℕ} {H : Type _}, QuasiPrimary d H → Prop
-  /-- Predicate: operator is a stress-energy tensor (conserved, symmetric, traceless, spin 2). -/
-  IsStressTensor : ∀ {d : ℕ} {H : Type _}, QuasiPrimary d H → Prop
   /-- Unitarity bound for scalar operators: Δ ≥ (d-2)/2
       This is saturated by free scalar fields -/
   unitarity_bound_scalar : ∀ (d : ℕ) {H : Type _} (φ : QuasiPrimary d H)
@@ -32,22 +48,16 @@ structure UnitarityBoundsTheory where
   /-- Unitarity bound for symmetric traceless tensors: Δ ≥ ℓ + (d-2)/2
       This applies to operators in symmetric traceless tensor representations -/
   unitarity_bound_symmetric_traceless : ∀ (d : ℕ) {H : Type _}
-    (O : QuasiPrimary d H) (ℓ : ℕ)
-    (_h_st : IsSymmetricTraceless O ℓ)
-    (_h_spin : O.spin = ℓ),
-    O.scaling_dim ≥ ℓ + (d - 2 : ℝ) / 2
+    (rep : SymmetricTracelessRole d H),
+    rep.operator.scaling_dim ≥ rep.spinRank + (d - 2 : ℝ) / 2
   /-- Conserved currents saturate bound: Δ = d - 1 for spin 1 -/
-  conserved_current_saturation : ∀ (d : ℕ) {H : Type _}
-    (J : QuasiPrimary d H)
-    (_h_spin_1 : J.spin = 1)
-    (_h_conserved : IsConserved J),
-    J.scaling_dim = d - 1
+  conserved_current_saturation : ∀ (d : ℕ) {H : Type _} [Zero H]
+    (current : ConservedCurrentRole d H),
+    current.operator.scaling_dim = d - 1
   /-- Stress tensor: Δ = d for spin 2 -/
-  stress_tensor_saturation : ∀ (d : ℕ) {H : Type _}
-    (T : QuasiPrimary d H)
-    (_h_spin_2 : T.spin = 2)
-    (_h_stress : IsStressTensor T),
-    T.scaling_dim = d
+  stress_tensor_saturation : ∀ (d : ℕ) {H : Type _} [Zero H]
+    (stress : StressTensorRole d H),
+    stress.operator.scaling_dim = d
 
 /- ============= SHORTENING CONDITIONS ============= -/
 

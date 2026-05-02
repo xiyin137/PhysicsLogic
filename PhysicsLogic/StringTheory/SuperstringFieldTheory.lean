@@ -33,12 +33,13 @@ structure SuperSftKinematicOperators
   gsoProjector : SftEndomorphism State
   ramondAuxiliaryProjector : SftEndomorphism State
 
-/-- Membership in the kinematic super-SFT field space
+/-- Membership witness for the kinematic super-SFT field space
 `ker b_0^- ∩ ker L_0^-`. -/
-def SuperSftPhysicalState
+structure SuperSftPhysicalState
     {State : Type u} [AddCommGroup State] [Module ℂ State]
-    (ops : SuperSftKinematicOperators State) (ψ : State) : Prop :=
-  ops.b0Minus ψ = 0 ∧ ops.l0Minus ψ = 0
+    (ops : SuperSftKinematicOperators State) (ψ : State) : Prop where
+  b0Minus_zero : ops.b0Minus ψ = 0
+  l0Minus_zero : ops.l0Minus ψ = 0
 
 /-- Field-space data whose laws are still explicit, but no longer hidden behind
 a source-claim package. -/
@@ -200,10 +201,10 @@ def superSftFieldEquationResidual
     (data : SuperSftFieldEquationData FieldResidual) : FieldResidual :=
   data.brstTerm + data.higherBracketTerm
 
-def IsSuperSftFieldEquationSolution
+structure IsSuperSftFieldEquationSolution
     {FieldResidual : Type u} [AddGroup FieldResidual]
-    (data : SuperSftFieldEquationData FieldResidual) : Prop :=
-  superSftFieldEquationResidual data = 0
+    (data : SuperSftFieldEquationData FieldResidual) : Prop where
+  residual_zero : superSftFieldEquationResidual data = 0
 
 /-- If the higher bracket cancels the BRST term, the displayed field equation is
 solved. -/
@@ -212,7 +213,8 @@ theorem superSftFieldEquation_solution_of_bracket_cancels_brst
     (data : SuperSftFieldEquationData FieldResidual)
     (h_cancel : data.higherBracketTerm = -data.brstTerm) :
     IsSuperSftFieldEquationSolution data := by
-  simp [IsSuperSftFieldEquationSolution, superSftFieldEquationResidual, h_cancel]
+  constructor
+  simp [superSftFieldEquationResidual, h_cancel]
 
 /-- Flat-frame bracket data: linearized term, nested bracket term, and vertical
 correction. -/
@@ -226,10 +228,10 @@ def superSftFlatBracketHomotopyResidual
     (data : SuperSftFlatBracketData FieldResidual) : FieldResidual :=
   data.linearizedTerm + data.nestedBracketTerm + data.verticalCorrectionTerm
 
-def SatisfiesSuperSftFlatBracketHomotopy
+structure SatisfiesSuperSftFlatBracketHomotopy
     {FieldResidual : Type u} [AddGroup FieldResidual]
-    (data : SuperSftFlatBracketData FieldResidual) : Prop :=
-  superSftFlatBracketHomotopyResidual data = 0
+    (data : SuperSftFlatBracketData FieldResidual) : Prop where
+  residual_zero : superSftFlatBracketHomotopyResidual data = 0
 
 /-- A vertical correction that cancels the linearized and nested terms gives the
 flat-bracket homotopy identity. -/
@@ -239,8 +241,8 @@ theorem superSftFlatBracketHomotopy_of_vertical_cancels
     (h_cancel :
       data.verticalCorrectionTerm = -(data.linearizedTerm + data.nestedBracketTerm)) :
     SatisfiesSuperSftFlatBracketHomotopy data := by
-  simp [SatisfiesSuperSftFlatBracketHomotopy, superSftFlatBracketHomotopyResidual,
-    h_cancel, add_assoc]
+  constructor
+  simp [superSftFlatBracketHomotopyResidual, h_cancel, add_assoc]
 
 /-- Massless pp-wave residual split into RR flux, NSNS backreaction, and remaining
 higher-bracket contribution. -/
@@ -254,10 +256,10 @@ def superSftPpWaveMasslessResidual
     (data : SuperSftPpWaveMasslessData FieldResidual) : FieldResidual :=
   data.rrFluxTerm + (data.nsnsBackreactionTerm + data.higherBracketTerm)
 
-def IsSuperSftPpWaveMasslessSolution
+structure IsSuperSftPpWaveMasslessSolution
     {FieldResidual : Type u} [AddGroup FieldResidual]
-    (data : SuperSftPpWaveMasslessData FieldResidual) : Prop :=
-  superSftPpWaveMasslessResidual data = 0
+    (data : SuperSftPpWaveMasslessData FieldResidual) : Prop where
+  residual_zero : superSftPpWaveMasslessResidual data = 0
 
 /-- The pp-wave residual vanishes when backreaction plus higher brackets cancel
 the RR-flux contribution. -/
@@ -267,6 +269,7 @@ theorem superSftPpWaveMasslessSolution_of_backreaction_cancels_flux
     (h_cancel :
       data.nsnsBackreactionTerm + data.higherBracketTerm = -data.rrFluxTerm) :
     IsSuperSftPpWaveMasslessSolution data := by
-  simp [IsSuperSftPpWaveMasslessSolution, superSftPpWaveMasslessResidual, h_cancel]
+  constructor
+  simp [superSftPpWaveMasslessResidual, h_cancel]
 
 end PhysicsLogic.StringTheory

@@ -15,11 +15,11 @@ open PhysicsLogic.PaperLogic
 
 universe u v
 
-def PairwiseCommute {G : Type u} [Group G] {n : Nat} (U : Fin n -> G) : Prop :=
-  ∀ i j, U i * U j = U j * U i
+structure PairwiseCommute {G : Type u} [Group G] {n : Nat} (U : Fin n -> G) : Prop where
+  commute_law : ∀ i j, U i * U j = U j * U i
 
-def CentralEmbedding {G Z : Type u} [Group G] [Group Z] (ι : Z -> G) : Prop :=
-  ∀ z g, ι z * g = g * ι z
+structure CentralEmbedding {G Z : Type u} [Group G] [Group Z] (ι : Z -> G) : Prop where
+  central_law : ∀ z g, ι z * g = g * ι z
 
 structure CommutingHolonomyTuple (G : Type u) [Group G] (n : Nat) where
   holonomy : Fin n -> G

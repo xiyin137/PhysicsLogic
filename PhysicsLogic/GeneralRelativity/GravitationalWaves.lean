@@ -36,27 +36,31 @@ theorem linearizedMetricTensor_symmetric
 
     where h̄_μν = h_μν - ½η_μν h is trace-reversed perturbation
 -/
-def satisfiesLinearizedEFE (consts : GRConstants) (scalarOps : ScalarFieldOperators)
-    (h : TensorField 4 4) (T : TensorField 4 4) : Prop :=
-  ∀ x μ ν,
+structure satisfiesLinearizedEFE (consts : GRConstants) (scalarOps : ScalarFieldOperators)
+    (h : TensorField 4 4) (T : TensorField 4 4) : Prop where
+  linearized_equation :
+    ∀ x μ ν,
     let h_trace := ∑ ρ : Fin 4, ∑ σ : Fin 4, minkowskiMetric.inverseMetric x ρ σ * h x ρ σ
     let h_bar := fun x' μ' ν' => h x' μ' ν' - (1/2) * minkowskiMetric.g x' μ' ν' * h_trace
     scalarOps.dalembertian (h_bar · μ ν) x = -(16 * Real.pi * consts.G / consts.c^4) * T x μ ν
 
 /-- Gravitational wave: vacuum perturbation satisfying □h̄_μν = 0 -/
-def isGravitationalWave (consts : GRConstants) (scalarOps : ScalarFieldOperators)
-    (h : TensorField 4 4) : Prop :=
-  satisfiesLinearizedEFE consts scalarOps h (fun _ _ _ => 0)
+structure isGravitationalWave (consts : GRConstants) (scalarOps : ScalarFieldOperators)
+    (h : TensorField 4 4) : Prop where
+  vacuum_linearized_efe : satisfiesLinearizedEFE consts scalarOps h (fun _ _ _ => 0)
 
 /-- Transverse-traceless (TT) gauge:
     - h^μ_μ = 0 (traceless)
     - ∂^μ h_μν = 0 (transverse)
     - h_0μ = 0 (no time components)
 -/
-def satisfiesTTGauge (scalarOps : ScalarFieldOperators) (h : TensorField 4 4) : Prop :=
-  (∀ x, ∑ μ : Fin 4, minkowskiMetric.inverseMetric x μ μ * h x μ μ = 0) ∧
-  (∀ x ν, ∑ μ : Fin 4, scalarOps.derivatives.partialDerivative (fun y => h y μ ν) μ x = 0) ∧
-  (∀ x μ, h x 0 μ = 0)
+structure satisfiesTTGauge (scalarOps : ScalarFieldOperators) (h : TensorField 4 4) : Prop where
+  traceless :
+    ∀ x, ∑ μ : Fin 4, minkowskiMetric.inverseMetric x μ μ * h x μ μ = 0
+  transverse :
+    ∀ x ν, ∑ μ : Fin 4, scalarOps.derivatives.partialDerivative (fun y => h y μ ν) μ x = 0
+  no_time_components :
+    ∀ x μ, h x 0 μ = 0
 
 /-- Gravitational wave polarizations -/
 inductive GWPolarization

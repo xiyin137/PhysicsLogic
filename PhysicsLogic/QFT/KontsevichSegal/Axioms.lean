@@ -44,7 +44,7 @@ structure KS_FieldTheory (d : ℕ)
   /-- Field-theory data induced by gluing two bordisms. -/
   gluedFieldTheoryData :
     ∀ (M₁ M₂ : bt.Bordism) (Sig_M : bt_lower.Bordism)
-      (h_gluable : gluing.gluable M₁ M₂ Sig_M),
+      (h_gluable : gluing.gluingCertificate M₁ M₂ Sig_M),
       FieldTheoryData M₁ -> FieldTheoryData M₂ ->
         FieldTheoryData (gluing.glueBordisms M₁ M₂ Sig_M h_gluable)
   /-- Field-theory data induced by disjoint union. -/
@@ -62,7 +62,7 @@ structure KS_FieldTheory (d : ℕ)
     (V_L : KS_StateSpace d bt_lower Sig_L)
     (V_M : KS_StateSpace d bt_lower Sig_M)
     (V_R : KS_StateSpace d bt_lower Sig_R)
-    (h_gluable : gluing.gluable M₁ M₂ Sig_M)
+    (h_gluable : gluing.gluingCertificate M₁ M₂ Sig_M)
     (data₁ : FieldTheoryData M₁) (data₂ : FieldTheoryData M₂)
     (ψ : V_L.carrier),
     (fieldTheoryMap

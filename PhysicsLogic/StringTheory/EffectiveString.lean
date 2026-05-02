@@ -78,8 +78,9 @@ def NambuGotoPolyakovEquivalent {D : ℕ}
   Nonempty (NambuGotoPolyakovEquivalenceData ng poly)
 
 /-- Regge trajectory relation for rotating closed strings. -/
-def ReggeTrajectory (tension : TensionScale) (energy : Energy) (spin : ScalingDimension) : Prop :=
-  energy.value ^ (2 : ℕ) = 4 * Real.pi * tension.value * spin
+structure ReggeTrajectory (tension : TensionScale) (energy : Energy)
+    (spin : ScalingDimension) : Prop where
+  regge_law : energy.value ^ (2 : ℕ) = 4 * Real.pi * tension.value * spin
 
 /-- Energy of the folded rotating closed string with angular speed `ω`.
 
@@ -102,7 +103,8 @@ theorem foldedClosedString_reggeTrajectory
     ReggeTrajectory tension
       (foldedClosedStringEnergy tension ω)
       (foldedClosedStringSpin tension ω) := by
-  rw [ReggeTrajectory, foldedClosedStringEnergy, foldedClosedStringSpin]
+  refine { regge_law := ?_ }
+  rw [foldedClosedStringEnergy, foldedClosedStringSpin]
   field_simp [hω]
   ring_nf
 

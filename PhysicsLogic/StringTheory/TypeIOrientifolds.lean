@@ -99,20 +99,22 @@ def omegaEigenvalue : TypeIIBRRPotential → Int
 end TypeIIBRRPotential
 
 /-- A type-I parent RR field survives precisely when it is `Omega` even. -/
-def typeIRRProjectionSurvives (field : TypeIIBRRPotential) : Prop :=
-  field.omegaEigenvalue = 1
+structure typeIRRProjectionSurvives (field : TypeIIBRRPotential) : Prop where
+  omega_even : field.omegaEigenvalue = 1
 
 theorem typeI_rr_projection_survives_iff_twoForm (field : TypeIIBRRPotential) :
     typeIRRProjectionSurvives field ↔ field = .twoFormC2 := by
   constructor
   · intro h
     cases field
-    · norm_num [typeIRRProjectionSurvives, TypeIIBRRPotential.omegaEigenvalue] at h
+    · have h_even := h.omega_even
+      norm_num [TypeIIBRRPotential.omegaEigenvalue] at h_even
     · rfl
-    · norm_num [typeIRRProjectionSurvives, TypeIIBRRPotential.omegaEigenvalue] at h
+    · have h_even := h.omega_even
+      norm_num [TypeIIBRRPotential.omegaEigenvalue] at h_even
   · intro h
     rw [h]
-    norm_num [typeIRRProjectionSurvives, TypeIIBRRPotential.omegaEigenvalue]
+    exact { omega_even := by norm_num [TypeIIBRRPotential.omegaEigenvalue] }
 
 /-- The dimension of the antisymmetric Chan-Paton algebra for an `SO(n)` stack. -/
 def typeIChanPatonGaugeDimension (n : Nat) : Nat :=

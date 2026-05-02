@@ -47,6 +47,9 @@
   quantization, Bethe-Yang, Bethe-string, Y-system/Hirota, finite-volume,
   Konishi, `Pmu`, weak-coupling Baxter, and small-spin equations in the
   corresponding typed structures.
+- The Y-system/Hirota interface now uses the source T-hook and Hirota index
+  regions directly (`MirrorYSystemTHookIndex` and `MirrorHirotaTHookIndex`)
+  instead of a supplied `tHookIndex : ℤ → ℤ → Prop` field.
 
 ## Assumption Candidates
 - No active `AssumptionId` declarations. The section remains a formula

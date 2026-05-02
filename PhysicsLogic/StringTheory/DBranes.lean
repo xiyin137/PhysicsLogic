@@ -186,10 +186,11 @@ inductive TypeIITheory where
 deriving DecidableEq, Repr
 
 /-- GSO-compatible D-brane parity: IIA has even `p`, IIB has odd `p`. -/
-def typeIIDbraneParityCompatible (theory : TypeIITheory) (p : ℕ) : Prop :=
-  match theory with
-  | TypeIITheory.IIA => p % 2 = 0
-  | TypeIITheory.IIB => p % 2 = 1
+structure typeIIDbraneParityCompatible (theory : TypeIITheory) (p : ℕ) : Prop where
+  parity_law :
+    match theory with
+    | TypeIITheory.IIA => p % 2 = 0
+    | TypeIITheory.IIB => p % 2 = 1
 
 /-- Type-II target-space split for a Dp-brane accounts for all 10 coordinates. -/
 theorem typeIIDbraneCriticalSplit_total {p : ℕ} (hp : p < 10) :

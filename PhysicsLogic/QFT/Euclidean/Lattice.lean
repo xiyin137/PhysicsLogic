@@ -146,16 +146,19 @@ structure IsFerromagnetic {d : ℕ} (theory : QFT d) where
     theory.schwinger 2 (fun i => if i = 0 then x else y) ≥
     theory.schwinger 1 (fun _ => x) * theory.schwinger 1 (fun _ => y)
 
-/-- Gaussian (GHS) inequality: for theories with ferromagnetic-type interactions
-    (where the interaction favors field alignment), two-point functions dominate products.
+/-- Gaussian (GHS) correlation-inequality support data for theories with
+    ferromagnetic-type interactions, where the interaction favors field alignment.
 
-    This is NOT a general property — it requires ferromagnetic structure.
+    This is NOT a general property. A witness carries the ferromagnetic regime and
+    the displayed four-point correlation bound together.
     Examples: φ⁴ with positive coupling in certain regimes, Ising model.
 
     This is a mathematical support boundary, not a physics axiom. -/
-def GHSInequality {d : ℕ} (theory : QFT d) : Prop :=
-  IsFerromagnetic theory →
-  ∀ (x y z w : EuclideanPoint d),
+structure GHSInequalitySupport {d : ℕ} (theory : QFT d) where
+  /-- The selected ferromagnetic regime for which the bound is claimed. -/
+  ferromagnetic : IsFerromagnetic theory
+  /-- GHS/FKG-style four-point correlation bound in the selected regime. -/
+  correlation_bound : ∀ (x y z w : EuclideanPoint d),
     theory.schwinger 2 (fun i => if i = 0 then x else y) *
     theory.schwinger 2 (fun i => if i = 0 then z else w) ≤
     theory.schwinger 2 (fun i => if i = 0 then x else w) *

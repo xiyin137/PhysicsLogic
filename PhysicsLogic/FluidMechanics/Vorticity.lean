@@ -10,15 +10,16 @@ set_option autoImplicit false
 variable (ops : DifferentialOperators)
 variable (md : MaterialDerivative ops)
 
-/-- Vorticity transport for incompressible flow: Dω/Dt = ω·∇v + ν∇²ω -/
-def vorticityTransportEquation
+/-- Vorticity transport for incompressible flow: Dω/Dt = ω·∇v + ν∇²ω. -/
+structure VorticityTransportEquation
   (v : VelocityField)
-  (ν : ℝ) : Prop :=
-  isIncompressible ops v ∧
-  let ω := vorticity ops v
-  ∀ x t i, md.materialDerivativeVector v ω x t i =
-           (∑ j : Fin 3, ω x t j * ops.gradient (fun y s => v y s i) x t j) +
-           ν * ops.vectorLaplacian ω x t i
+  (ν : ℝ) : Prop where
+  incompressible : isIncompressible ops v
+  transport_law :
+    let ω := vorticity ops v
+    ∀ x t i, md.materialDerivativeVector v ω x t i =
+             (∑ j : Fin 3, ω x t j * ops.gradient (fun y s => v y s i) x t j) +
+             ν * ops.vectorLaplacian ω x t i
 
 /-- Scalar vorticity of a two-dimensional planar velocity field:
 `ω = ∂ₓv - ∂ᵧu`. -/

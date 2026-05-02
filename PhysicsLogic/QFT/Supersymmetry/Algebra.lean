@@ -87,6 +87,88 @@ structure SupersymmetryAlgebraData (space : Z2GradedStateSpace.{u}) where
   centralChargeSupport : SupportId
   notes : String := ""
 
+/-- Vacuum data for a typed supersymmetry algebra.
+
+Vacua are represented by a witness carrier mapped into the ambient state space.
+Their defining physics is tied to the selected Hamiltonian and supercharges,
+rather than supplied as independent state predicates. -/
+structure SupersymmetricVacuumCriterion
+    (space : Z2GradedStateSpace.{u})
+    (algebra : SupersymmetryAlgebraData.{u, v} space) where
+  id : String
+  VacuumLabel : Type u
+  vacuumState : VacuumLabel -> space.State
+  vacuaNonempty : Nonempty VacuumLabel
+  vacuumZeroEnergy :
+    letI := space.quantumStateSpace
+    ∀ label, algebra.hamiltonian (vacuumState label) = 0
+  vacuumAnnihilatedBySupercharges :
+    letI := space.quantumStateSpace
+    ∀ label, ∀ Q, Q ∈ algebra.supercharges -> Q.action (vacuumState label) = 0
+  support : SupportId
+  notes : String := ""
+
+namespace SupersymmetricVacuumCriterion
+
+/-- A state is a selected supersymmetric vacuum when it is the image of a typed
+vacuum witness. -/
+def isVacuum
+    {space : Z2GradedStateSpace.{u}}
+    {algebra : SupersymmetryAlgebraData.{u, v} space}
+    (criterion : SupersymmetricVacuumCriterion.{u, v} space algebra)
+    (state : space.State) : Prop :=
+  ∃ label, criterion.vacuumState label = state
+
+/-- The zero-energy condition is the displayed Hamiltonian equation. -/
+def zeroEnergyCondition
+    {space : Z2GradedStateSpace.{u}}
+    {algebra : SupersymmetryAlgebraData.{u, v} space}
+    (_criterion : SupersymmetricVacuumCriterion.{u, v} space algebra)
+    (state : space.State) : Prop :=
+  letI := space.quantumStateSpace
+  algebra.hamiltonian state = 0
+
+/-- Supercharge annihilation is the displayed vanishing of every listed
+supercharge on the state. -/
+def annihilatedBySupercharges
+    {space : Z2GradedStateSpace.{u}}
+    {algebra : SupersymmetryAlgebraData.{u, v} space}
+    (_criterion : SupersymmetricVacuumCriterion.{u, v} space algebra)
+    (state : space.State) : Prop :=
+  letI := space.quantumStateSpace
+  ∀ Q, Q ∈ algebra.supercharges -> Q.action state = 0
+
+theorem exists_vacuum
+    {space : Z2GradedStateSpace.{u}}
+    {algebra : SupersymmetryAlgebraData.{u, v} space}
+    (criterion : SupersymmetricVacuumCriterion.{u, v} space algebra) :
+    ∃ state, criterion.isVacuum state := by
+  rcases criterion.vacuaNonempty with ⟨label⟩
+  exact ⟨criterion.vacuumState label, label, rfl⟩
+
+theorem isVacuum_zeroEnergy
+    {space : Z2GradedStateSpace.{u}}
+    {algebra : SupersymmetryAlgebraData.{u, v} space}
+    (criterion : SupersymmetricVacuumCriterion.{u, v} space algebra)
+    {state : space.State}
+    (h_vacuum : criterion.isVacuum state) :
+    criterion.zeroEnergyCondition state := by
+  rcases h_vacuum with ⟨label, rfl⟩
+  exact criterion.vacuumZeroEnergy label
+
+theorem isVacuum_annihilatedBySupercharges
+    {space : Z2GradedStateSpace.{u}}
+    {algebra : SupersymmetryAlgebraData.{u, v} space}
+    (criterion : SupersymmetricVacuumCriterion.{u, v} space algebra)
+    {state : space.State}
+    (h_vacuum : criterion.isVacuum state) :
+    criterion.annihilatedBySupercharges state := by
+  rcases h_vacuum with ⟨label, rfl⟩
+  intro Q hQ
+  exact criterion.vacuumAnnihilatedBySupercharges label Q hQ
+
+end SupersymmetricVacuumCriterion
+
 /-- A finite nonzero-energy SUSY pairing block.
 
 The maps should ultimately be derived from the relations `Q² = 0` and

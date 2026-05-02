@@ -191,6 +191,21 @@ structure OddSymplecticForm where
 
 /- ============= LAGRANGIAN SUBMANIFOLDS ============= -/
 
+/-- A BV slice equation as a list of real residuals on field-antifield
+configurations.  The zero set of these residuals is the actual slice; this
+keeps gauge choices as equations rather than anonymous predicates. -/
+structure BVSliceResidual where
+  /-- Residuals such as `φ*_A - ∂Ψ/∂φ^A`, one per antifield component. -/
+  residual : ExtendedFieldConfiguration → List ℝ
+  /-- Residual list tracks the antifield component count. -/
+  residual_length :
+    ∀ s : ExtendedFieldConfiguration, (residual s).length = s.antifieldValues.length
+
+/-- The slice cut out by a residual equation. -/
+def BVSliceResidual.zeroSet (data : BVSliceResidual)
+    (s : ExtendedFieldConfiguration) : Prop :=
+  data.residual s = List.replicate s.antifieldValues.length 0
+
 /-- Lagrangian submanifold with respect to odd symplectic form
 
     A submanifold L of the field-antifield space is Lagrangian if:
@@ -204,17 +219,26 @@ structure OddSymplecticForm where
 structure LagrangianSubmanifoldBV where
   /-- The odd symplectic form -/
   omega : OddSymplecticForm
-  /-- Constraint defining the submanifold (as a condition on field-antifield configs) -/
-  constraint : ExtendedFieldConfiguration → Prop
+  /-- Residual equation defining the submanifold in field-antifield space. -/
+  sliceResidual : BVSliceResidual
   /-- ω vanishes on L: ω(v,w) = 0 for tangent vectors v, w to L -/
-  isotropic : ∀ s₁ s₂, constraint s₁ → constraint s₂ → omega.pairing s₁ s₂ = 0
+  isotropic : ∀ s₁ s₂,
+    sliceResidual.zeroSet s₁ → sliceResidual.zeroSet s₂ → omega.pairing s₁ s₂ = 0
   /-- Maximality: L is non-empty and not properly contained in any isotropic subspace.
       Full statement (dim L = ½ dim M) requires dimension theory. -/
-  nonempty : ∃ s, constraint s
-  maximal_isotropic : ∀ (constraint' : ExtendedFieldConfiguration → Prop),
-    (∀ s, constraint s → constraint' s) →
-    (∀ s₁ s₂, constraint' s₁ → constraint' s₂ → omega.pairing s₁ s₂ = 0) →
-    (∀ s, constraint' s → constraint s)
+  nonempty : ∃ s, sliceResidual.zeroSet s
+  maximal_isotropic : ∀ (candidateResidual : BVSliceResidual),
+    (∀ s, sliceResidual.zeroSet s → candidateResidual.zeroSet s) →
+    (∀ s₁ s₂,
+      candidateResidual.zeroSet s₁ → candidateResidual.zeroSet s₂ →
+        omega.pairing s₁ s₂ = 0) →
+    (∀ s, candidateResidual.zeroSet s → sliceResidual.zeroSet s)
+
+/-- The predicate view of a Lagrangian submanifold is derived from its
+residual equation. -/
+def LagrangianSubmanifoldBV.constraint (L : LagrangianSubmanifoldBV)
+    (s : ExtendedFieldConfiguration) : Prop :=
+  L.sliceResidual.zeroSet s
 
 /- ============= ANTIBRACKET ============= -/
 
@@ -350,9 +374,10 @@ def BVAction.toComplex (S : BVAction) : ComplexBVAction where
   ghost_constraint := S.ghost_constraint
   parity_constraint := S.parity_constraint
 
-/-- Classical master equation: (S, S) = 0 -/
-def ClassicalMasterEquation (ab : Antibracket) (S : BVAction) : Prop :=
-  (ab.bracket S.action S.action).functional = fun _ => 0
+/-- Classical master equation certificate: `(S, S) = 0`. -/
+structure ClassicalMasterEquation (ab : Antibracket) (S : BVAction) : Prop where
+  master_residual_zero :
+    (ab.bracket S.action S.action).functional = fun _ => 0
 
 /-- Proper solution: CME holds and S|_{φ*=0} = S_classical -/
 structure ProperSolution where
@@ -378,16 +403,18 @@ def bvDifferential (ab : Antibracket) (S : BVAction) (F : BVFunctional) : BVFunc
     the antibracket Jacobi identity, the classical master equation, and
     bracket congruence/linearity laws. It is kept as a transparent predicate
     until those laws are present in the antibracket interface. -/
-def BVDifferentialSquareZero (ab : Antibracket) (S : BVAction) : Prop :=
-  ∀ F : BVFunctional, (bvDifferential ab S (bvDifferential ab S F)).functional = fun _ => 0
+structure BVDifferentialSquareZero (ab : Antibracket) (S : BVAction) : Prop where
+  square_zero :
+    ∀ F : BVFunctional,
+      (bvDifferential ab S (bvDifferential ab S F)).functional = fun _ => 0
 
-/-- BV-closed functional: s_BV F = 0 -/
-def BVClosed (ab : Antibracket) (S : BVAction) (F : BVFunctional) : Prop :=
-  (bvDifferential ab S F).functional = fun _ => 0
+/-- BV-closed functional: `s_BV F = 0`. -/
+structure BVClosed (ab : Antibracket) (S : BVAction) (F : BVFunctional) : Prop where
+  closed : (bvDifferential ab S F).functional = fun _ => 0
 
-/-- BV-exact functional: F = s_BV G for some G -/
-def BVExact (ab : Antibracket) (S : BVAction) (F : BVFunctional) : Prop :=
-  ∃ G : BVFunctional, bvDifferential ab S G = F
+/-- BV-exact functional: `F = s_BV G` for a displayed primitive `G`. -/
+structure BVExact (ab : Antibracket) (S : BVAction) (F : BVFunctional) : Prop where
+  exact : ∃ G : BVFunctional, bvDifferential ab S G = F
 
 /-- Apply BV differential n times -/
 def bvDifferentialN (ab : Antibracket) (S : BVAction) (n : ℕ) (F : BVFunctional) :
@@ -418,7 +445,7 @@ theorem bvDifferentialN_zero_of_nilpotent (ab : Antibracket) (S : BVAction)
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hn
   rw [Nat.add_comm 2 m]
   rw [bvDifferentialN_add_two]
-  exact h_square_zero (bvDifferentialN ab S m F)
+  exact h_square_zero.square_zero (bvDifferentialN ab S m F)
 
 /-- BV differential raises ghost number by 1 -/
 theorem bvDifferential_ghost (ab : Antibracket) (S : BVAction) (F : BVFunctional) :
@@ -465,10 +492,18 @@ structure LagrangianFromGF where
   omega : OddSymplecticForm
   /-- The gauge-fixing fermion -/
   gf : BVGaugeFixing
-  /-- The constraint φ*_A = ∂Ψ/∂φ^A defines L_Ψ -/
-  constraint : ExtendedFieldConfiguration → Prop
+  /-- Residual equation `φ*_A - ∂Ψ/∂φ^A = 0` defining `L_Ψ`. -/
+  antifieldResidual : BVSliceResidual
   /-- L_Ψ is isotropic with respect to ω -/
-  isotropic : ∀ s₁ s₂, constraint s₁ → constraint s₂ → omega.pairing s₁ s₂ = 0
+  isotropic : ∀ s₁ s₂,
+    antifieldResidual.zeroSet s₁ → antifieldResidual.zeroSet s₂ →
+      omega.pairing s₁ s₂ = 0
+
+/-- The predicate view of a gauge-fixing Lagrangian is the zero set of its
+antifield residual equation. -/
+def LagrangianFromGF.constraint (L : LagrangianFromGF)
+    (s : ExtendedFieldConfiguration) : Prop :=
+  L.antifieldResidual.zeroSet s
 
 /-- Legacy alias for backward compatibility -/
 abbrev LagrangianSubmanifold := LagrangianFromGF
@@ -526,25 +561,34 @@ def BVGaugeFixingHomotopy.toExact
     {S : BVAction} {ab : Antibracket} {L₁ L₂ : LagrangianFromGF}
     (h : BVGaugeFixingHomotopy S ab L₁ L₂) :
     BVExact ab S (GaugeFixedBVDifference S L₁ L₂) :=
-  ⟨h.generator, h.difference_eq_differential⟩
+  ⟨⟨h.generator, h.difference_eq_differential⟩⟩
 
 /-- Honest frontier for the BV Stokes argument: deriving the homotopy for all
 Lagrangian gauge choices from the CME is still mathematical work, not a
 repository-level assumption discharge. -/
-def BVStokesGaugeIndependenceFrontier (S : BVAction) (ab : Antibracket) : Prop :=
-  ClassicalMasterEquation ab S →
-    ∀ L₁ L₂ : LagrangianFromGF, BVExact ab S (GaugeFixedBVDifference S L₁ L₂)
+structure BVStokesGaugeIndependenceFrontier (S : BVAction) (ab : Antibracket) : Prop where
+  exact_difference_from_cme :
+    ClassicalMasterEquation ab S →
+      ∀ L₁ L₂ : LagrangianFromGF, BVExact ab S (GaugeFixedBVDifference S L₁ L₂)
 
 /- ============= APPENDIX-C QUANTIZATION INTERFACES ============= -/
 
 /-- Minimal Faddeev-Popov gauge-slice package. -/
 structure FaddeevPopovGaugeSliceData (F : Type*) where
-  gaugeSlice : F → Prop
+  /-- Gauge-fixing condition residual, for example `G(A)`. -/
+  gaugeSliceResidual : F → ℝ
   fpJacobian : F → ℝ
 
+/-- The Faddeev-Popov slice is the zero set of its gauge-condition residual. -/
+def FaddeevPopovGaugeSliceData.gaugeSlice {F : Type*}
+    (data : FaddeevPopovGaugeSliceData F) (φ : F) : Prop :=
+  data.gaugeSliceResidual φ = 0
+
 /-- Regular gauge-slice condition: no FP-Jacobian degeneracy along the slice. -/
-def FaddeevPopovGaugeSliceRegular {F : Type*} (data : FaddeevPopovGaugeSliceData F) : Prop :=
-  ∀ φ : F, data.gaugeSlice φ → data.fpJacobian φ ≠ 0
+structure FaddeevPopovGaugeSliceRegular {F : Type*}
+    (data : FaddeevPopovGaugeSliceData F) : Prop where
+  fpJacobian_ne_zero_on_slice :
+    ∀ φ : F, data.gaugeSlice φ → data.fpJacobian φ ≠ 0
 
 /-- Faddeev-Popov data whose non-degeneracy has already been proved. -/
 structure RegularFaddeevPopovGaugeSliceData (F : Type*) where
@@ -563,6 +607,7 @@ structure ConstantFaddeevPopovGaugeSliceData (F : Type*) where
 theorem constantFaddeevPopovGaugeSlice_regular {F : Type*}
     (data : ConstantFaddeevPopovGaugeSliceData F) :
     FaddeevPopovGaugeSliceRegular data.toGaugeSliceData := by
+  constructor
   intro φ _h_slice
   rw [data.fpJacobian_eq φ]
   exact data.constantJacobian_ne_zero
@@ -601,17 +646,40 @@ def GaugeOrbitQuotientPathIntegral.gaugeSliceData {F : Type*}
     (data : GaugeOrbitQuotientPathIntegral F) : FaddeevPopovGaugeSliceData F :=
   data.regularGaugeSliceData.toGaugeSliceData
 
-/-- Explicit BV master-equation expansion data.  The three hierarchy pieces
-are parameters, not anonymous record fields, until a concrete BV action and an
-actual expansion calculation derive them. -/
-structure BVMasterEquationExpansionData
-    (gaugeInvarianceClaim closureOnShellClaim generalizedJacobiOnShellClaim : Prop) where
-  /-- Gauge invariance of the base action is the degree-zero part of the expansion. -/
-  gauge_invariance : gaugeInvarianceClaim
-  /-- Closure may hold only on shell for open gauge algebras. -/
-  closure_on_shell : closureOnShellClaim
-  /-- The higher-order ghost terms encode the generalized Jacobi relation. -/
-  generalized_jacobi_on_shell : generalizedJacobiOnShellClaim
+/-- Explicit BV master-equation expansion data for a concrete BV action.
+The hierarchy pieces are numerical residuals whose vanishing reconstructs
+the classical master equation, rather than free-standing proposition tokens. -/
+structure BVMasterEquationExpansionData (ab : Antibracket) (S : BVAction) where
+  /-- Degree-zero residual: gauge variation of the base action. -/
+  gaugeInvarianceResidual : ExtendedFieldConfiguration → ℝ
+  /-- Open-algebra closure residual, including equations-of-motion terms. -/
+  closureResidual : ExtendedFieldConfiguration → ℝ
+  /-- Higher-ghost generalized-Jacobi residual. -/
+  generalizedJacobiResidual : ExtendedFieldConfiguration → ℝ
+  /-- The antibracket master residual decomposes into the displayed hierarchy. -/
+  masterResidual_decomposition : ∀ s : ExtendedFieldConfiguration,
+    (ab.bracket S.action S.action).functional s =
+      gaugeInvarianceResidual s + closureResidual s + generalizedJacobiResidual s
+  /-- The gauge-invariance residual vanishes for the selected action. -/
+  gauge_invariance_vanishes : ∀ s : ExtendedFieldConfiguration,
+    gaugeInvarianceResidual s = 0
+  /-- The closure residual vanishes on the selected BV data. -/
+  closure_vanishes : ∀ s : ExtendedFieldConfiguration, closureResidual s = 0
+  /-- The generalized-Jacobi residual vanishes on the selected BV data. -/
+  generalized_jacobi_vanishes : ∀ s : ExtendedFieldConfiguration,
+    generalizedJacobiResidual s = 0
+
+/-- Vanishing of the explicit expansion residuals implies the classical
+master equation. -/
+theorem BVMasterEquationExpansionData.classicalMasterEquation
+    {ab : Antibracket} {S : BVAction}
+    (data : BVMasterEquationExpansionData ab S) :
+    ClassicalMasterEquation ab S := by
+  constructor
+  ext s
+  rw [data.masterResidual_decomposition s]
+  simp [data.gauge_invariance_vanishes s, data.closure_vanishes s,
+    data.generalized_jacobi_vanishes s]
 
 /-- Explicit comparison between a BV-restricted action and a BRST
 gauge-fixed action. -/
@@ -621,12 +689,16 @@ structure BVGaugeFixingFromFermionData where
   /-- The gauge-fixing fermion comparison is pointwise equality of action scales. -/
   recovers : ∀ s : ExtendedFieldConfiguration, fromBRST s = fromBV s
 
-/-- Wilsonian BV flow data with preservation carried as an explicit map
-property rather than as a global assumption token. -/
-structure WilsonianBVCoarseGraining (masterConsistent : BVAction → Prop) where
+/-- Wilsonian BV flow data with preservation tied to the concrete classical
+master equation for the selected antibracket. -/
+structure WilsonianBVCoarseGraining where
+  /-- Antibracket used to state the BV consistency condition. -/
+  ab : Antibracket
   uvAction : BVAction
   irAction : BVAction
-  preserves_master : masterConsistent uvAction → masterConsistent irAction
+  /-- Coarse graining maps a UV CME proof to an IR CME proof. -/
+  preserves_master :
+    ClassicalMasterEquation ab uvAction → ClassicalMasterEquation ab irAction
 
 /- ============= BV LAPLACIAN AND QUANTUM MASTER EQUATION ============= -/
 
@@ -680,47 +752,55 @@ structure BVLaplacian where
     This `QuantumMasterEquation` is the real-valued compatibility condition used
     in existing modules; the fully complex form is
     `ComplexQuantumMasterEquation` below. -/
-def QuantumMasterEquation (ab : Antibracket) (Δ : BVLaplacian)
-    (S : BVAction) (hbar : ActionScale) : Prop :=
-  ∀ s : ExtendedFieldConfiguration,
-    (ab.bracket S.action S.action).functional s =
-    2 * hbar.value * (Δ.laplacian S.action).functional s
+structure QuantumMasterEquation (ab : Antibracket) (Δ : BVLaplacian)
+    (S : BVAction) (hbar : ActionScale) : Prop where
+  master_eq_laplacian :
+    ∀ s : ExtendedFieldConfiguration,
+      (ab.bracket S.action S.action).functional s =
+      2 * hbar.value * (Δ.laplacian S.action).functional s
 
 /-- Complex-valued quantum master equation in the standard BV normalization:
     `(S,S) = 2 i ℏ ΔS`. -/
-def ComplexQuantumMasterEquation (ab : Antibracket) (Δ : BVLaplacian)
-    (S : BVAction) (hbar : ActionScale) : Prop :=
-  ∀ s : ExtendedFieldConfiguration,
-    ((ab.bracket S.action S.action).functional s : ℂ) =
-      2 * Complex.I * (hbar.value : ℂ) * ((Δ.laplacian S.action).functional s : ℂ)
+structure ComplexQuantumMasterEquation (ab : Antibracket) (Δ : BVLaplacian)
+    (S : BVAction) (hbar : ActionScale) : Prop where
+  complex_master_eq_laplacian :
+    ∀ s : ExtendedFieldConfiguration,
+      ((ab.bracket S.action S.action).functional s : ℂ) =
+        2 * Complex.I * (hbar.value : ℂ) * ((Δ.laplacian S.action).functional s : ℂ)
 
 /-- At ℏ = 0, QME reduces to CME -/
 theorem qme_classical_limit (ab : Antibracket) (Δ : BVLaplacian) (S : BVAction) :
     QuantumMasterEquation ab Δ S 0 ↔ ClassicalMasterEquation ab S := by
-  unfold QuantumMasterEquation ClassicalMasterEquation
   constructor
   · intro h
+    constructor
     ext s
-    have hs := h s
+    have hs := h.master_eq_laplacian s
     have hzero : (0 : ActionScale).value = 0 := by simp
     simpa [hzero, mul_zero, zero_mul] using hs
-  · intro h s
-    have hs : (ab.bracket S.action S.action).functional s = 0 := congrFun h s
+  · intro h
+    constructor
+    intro s
+    have hs : (ab.bracket S.action S.action).functional s = 0 :=
+      congrFun h.master_residual_zero s
     have hzero : (0 : ActionScale).value = 0 := by simp
     simpa [hzero, mul_zero, zero_mul] using hs
 
 /-- At ℏ = 0, the complex QME also reduces to CME. -/
 theorem complex_qme_classical_limit (ab : Antibracket) (Δ : BVLaplacian) (S : BVAction) :
     ComplexQuantumMasterEquation ab Δ S 0 ↔ ClassicalMasterEquation ab S := by
-  unfold ComplexQuantumMasterEquation ClassicalMasterEquation
   constructor
   · intro h
+    constructor
     ext s
     have hs : ((ab.bracket S.action S.action).functional s : ℂ) = 0 := by
-      simpa using h s
+      simpa using h.complex_master_eq_laplacian s
     exact Complex.ofReal_inj.mp hs
-  · intro h s
-    have hs : (ab.bracket S.action S.action).functional s = 0 := congrFun h s
+  · intro h
+    constructor
+    intro s
+    have hs : (ab.bracket S.action S.action).functional s = 0 :=
+      congrFun h.master_residual_zero s
     simp [hs]
 
 /-- Quantum BV action as expansion in ℏ
@@ -742,9 +822,11 @@ structure QuantumBVAction where
 /-- First quantum correction equation: (S_0, S_1) + ΔS_0 = 0
 
     This is the condition at order ℏ¹ in the QME expansion. -/
-def FirstOrderQME (ab : Antibracket) (Δ : BVLaplacian) (Q : QuantumBVAction) : Prop :=
-  (fun s => (ab.bracket Q.classical.action (Q.corrections 1)).functional s +
-            (Δ.laplacian Q.classical.action).functional s) = fun _ => 0
+structure FirstOrderQME (ab : Antibracket) (Δ : BVLaplacian)
+    (Q : QuantumBVAction) : Prop where
+  first_order_residual_zero :
+    (fun s => (ab.bracket Q.classical.action (Q.corrections 1)).functional s +
+              (Δ.laplacian Q.classical.action).functional s) = fun _ => 0
 
 /- ============= BV COHOMOLOGY ============= -/
 
@@ -753,9 +835,10 @@ theorem bvExact_implies_bvClosed_of_nilpotent (ab : Antibracket) (S : BVAction)
     (h_square_zero : BVDifferentialSquareZero ab S)
     (F : BVFunctional) (h_exact : BVExact ab S F) :
     BVClosed ab S F := by
-  rcases h_exact with ⟨G, hF⟩
+  rcases h_exact.exact with ⟨G, hF⟩
+  constructor
   rw [← hF]
-  exact h_square_zero G
+  exact h_square_zero.square_zero G
 
 /-- BV cohomology H(s_BV) = ker(s_BV)/im(s_BV)
 
@@ -830,9 +913,7 @@ structure ZinnJustinEquation where
 /-- The ZJ equation at tree level is equivalent to CME -/
 theorem zj_tree_level (zj : ZinnJustinEquation) :
     ClassicalMasterEquation zj.ab zj.effective_action := by
-  have h := zj.equation 0
-  rw [← qme_classical_limit]
-  exact h
+  exact (qme_classical_limit zj.ab zj.Δ zj.effective_action).1 (zj.equation 0)
 
 /- ============= BRST AS A SPECIAL CASE OF BV ============= -/
 
@@ -888,7 +969,12 @@ def BRSTFromBV.brst_operator (bv : BRSTFromBV) : BVFunctional → BVFunctional :
 theorem brst_nilpotent_from_bv (bv : BRSTFromBV) (F : BVFunctional) :
     BVDifferentialSquareZero bv.ab bv.bv_action →
     (bv.brst_operator (bv.brst_operator F)).functional = fun _ => 0 :=
-  fun h_square_zero => h_square_zero F
+  fun h_square_zero => h_square_zero.square_zero F
+
+/-- Residual equation whose zero set is the special slice `φ* = 0`. -/
+def zeroAntifieldResidual : BVSliceResidual where
+  residual := fun s => s.antifieldValues
+  residual_length := fun _ => rfl
 
 /-- The special Lagrangian submanifold φ* = 0
 
@@ -899,10 +985,16 @@ theorem brst_nilpotent_from_bv (bv : BRSTFromBV) (F : BVFunctional) :
 structure TrivialLagrangian where
   /-- The odd symplectic form -/
   omega : OddSymplecticForm
-  /-- The constraint φ* = 0 -/
-  constraint : ExtendedFieldConfiguration → Prop
   /-- This is Lagrangian (isotropic) -/
-  isotropic : ∀ s₁ s₂, constraint s₁ → constraint s₂ → omega.pairing s₁ s₂ = 0
+  isotropic : ∀ s₁ s₂,
+    zeroAntifieldResidual.zeroSet s₁ → zeroAntifieldResidual.zeroSet s₂ →
+      omega.pairing s₁ s₂ = 0
+
+/-- The predicate view of the trivial Lagrangian is the zero-antifield
+residual equation. -/
+def TrivialLagrangian.constraint (_L : TrivialLagrangian)
+    (s : ExtendedFieldConfiguration) : Prop :=
+  zeroAntifieldResidual.zeroSet s
 
 /-- BRST gauge-fixed action equals BV action restricted to φ* = 0
 
@@ -910,6 +1002,6 @@ structure TrivialLagrangian where
 noncomputable def brst_action_from_bv (bv : BRSTFromBV) (L₀ : TrivialLagrangian) :
     ExtendedFieldConfiguration → ℝ :=
   gaugeFixedBVAction bv.bv_action ⟨L₀.omega, ⟨⟨fun _ => 0, ⟨-1⟩, .odd⟩, rfl, rfl,
-    fun _ _ _ => rfl⟩, L₀.constraint, L₀.isotropic⟩
+    fun _ _ _ => rfl⟩, zeroAntifieldResidual, L₀.isotropic⟩
 
 end PhysicsLogic.QFT.BV

@@ -34,11 +34,26 @@ structure FreeBosonModeAlgebra2D (ModeOp : Type*) where
 /-- Normal-ordered vertex-operator interface for the free boson. -/
 structure NormalOrderedVertexOperators2D (VertexOp : Type*) where
   vertex : ScalingDimension → VertexOp
-  normalOrdered : VertexOp → Prop
+  /-- Typed normal-ordered representatives, such as `:e^{iαX}:`. -/
+  NormalOrderedVertex : Type*
+  normalOrderedVertex : NormalOrderedVertex → VertexOp
+  vertexNormalOrderedWitness : ScalingDimension → NormalOrderedVertex
+  vertex_eq_normalOrderedWitness : ∀ α : ScalingDimension,
+    normalOrderedVertex (vertexNormalOrderedWitness α) = vertex α
   opeSingularExponent : ScalingDimension → ScalingDimension → ScalingDimension
-  all_vertex_normal_ordered : ∀ α : ScalingDimension, normalOrdered (vertex α)
   ope_singular_exponent_formula : ∀ α β : ScalingDimension,
     opeSingularExponent α β = α * β
+
+namespace NormalOrderedVertexOperators2D
+
+/-- Derived predicate view: an operator is normal ordered when it is denoted by
+a typed normal-ordered representative. -/
+def normalOrdered {VertexOp : Type*}
+    (data : NormalOrderedVertexOperators2D VertexOp)
+    (operator : VertexOp) : Prop :=
+  ∃ witness, data.normalOrderedVertex witness = operator
+
+end NormalOrderedVertexOperators2D
 
 /-- Appendix-G state/operator map interface for free-boson vertex operators. -/
 def FreeBosonVertexOperatorStateMap
@@ -176,14 +191,20 @@ deriving DecidableEq, Repr
 and canonical Majorana central charge. -/
 structure FreeFermionSectorData2D where
   sector : NSRSector
-  modeIndexPredicate : ℚ → Prop
-  modeIndexCompatibility : ∀ r : ℚ,
-    modeIndexPredicate r ↔ sectorCompatible sector r
   fermionCentralCharge : CentralCharge
   canonicalCentralCharge : fermionCentralCharge = 1 / 2
   ramondSpinFieldWeight : ScalingDimension
   ramondSpinFieldWeightFormula :
     sector = NSRSector.R → ramondSpinFieldWeight = 1 / 16
+
+namespace FreeFermionSectorData2D
+
+/-- Derived mode-index predicate: NS sectors use half-integral modes and R
+sectors use integral modes, as defined by `sectorCompatible`. -/
+def modeIndexPredicate (data : FreeFermionSectorData2D) (r : ℚ) : Prop :=
+  sectorCompatible data.sector r
+
+end FreeFermionSectorData2D
 
 /-- Szego-kernel spin-structure interface for genus-dependent fermion propagators. -/
 structure SzegoKernelSpinStructureData (Point : Type*) where

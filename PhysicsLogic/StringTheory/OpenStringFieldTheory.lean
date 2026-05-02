@@ -90,11 +90,11 @@ def wittenCubicOsftResidual
     (data : WittenCubicOsftData State) (ψ : State) : State :=
   data.brstComponent ψ + data.starProduct ψ ψ
 
-/-- Predicate that a field solves the finite cubic OSFT equation. -/
-def IsWittenCubicOsftSolution
+/-- Evidence that a field solves the finite cubic OSFT equation. -/
+structure IsWittenCubicOsftSolution
     {State : Type u} [AddGroup State]
-    (data : WittenCubicOsftData State) (ψ : State) : Prop :=
-  wittenCubicOsftResidual data ψ = 0
+    (data : WittenCubicOsftData State) (ψ : State) : Prop where
+  residual_zero : wittenCubicOsftResidual data ψ = 0
 
 /-- A displayed cancellation between the star-square term and the BRST term
 derives the cubic OSFT equation of motion. -/
@@ -103,7 +103,8 @@ theorem wittenCubicOsft_solution_of_star_cancels_brst
     (data : WittenCubicOsftData State) (ψ : State)
     (h_cancel : data.starProduct ψ ψ = -data.brstComponent ψ) :
     IsWittenCubicOsftSolution data ψ := by
-  simp [IsWittenCubicOsftSolution, wittenCubicOsftResidual, h_cancel]
+  refine { residual_zero := ?_ }
+  simp [wittenCubicOsftResidual, h_cancel]
 
 /-- Cubic gauge-variation residual `QΛ + Ψ * Λ - Λ * Ψ`. -/
 def wittenCubicGaugeVariation
@@ -164,25 +165,25 @@ structure KbcHomotopyData (State : Type u) [AddCommGroup State] where
     ∀ ψ : State, qOperator (homotopy ψ) + homotopy (qOperator ψ) = ψ
 
 /-- Closedness under a deformed BRST operator. -/
-def IsQClosed {State : Type u} [Zero State]
-    (qOperator : State → State) (ψ : State) : Prop :=
-  qOperator ψ = 0
+structure IsQClosed {State : Type u} [Zero State]
+    (qOperator : State → State) (ψ : State) : Prop where
+  closed_law : qOperator ψ = 0
 
-/-- Exactness under a deformed BRST operator. -/
-def IsQExact {State : Type u} (qOperator : State → State) (ψ : State) : Prop :=
-  ∃ χ : State, qOperator χ = ψ
+/-- Exactness witness under a deformed BRST operator. -/
+structure IsQExact {State : Type u} (qOperator : State → State) (ψ : State) where
+  primitive : State
+  exact_law : qOperator primitive = ψ
 
 /-- A homotopy identity proves that every closed state is exact, the finite
 algebraic shadow of trivial tachyon-vacuum cohomology. -/
-theorem kbcHomotopy_closed_is_exact
+def kbcHomotopy_closed_is_exact
     {State : Type u} [AddCommGroup State]
     (data : KbcHomotopyData State) {ψ : State}
     (h_closed : IsQClosed data.qOperator ψ) :
     IsQExact data.qOperator ψ := by
-  refine ⟨data.homotopy ψ, ?_⟩
+  refine { primitive := data.homotopy ψ, exact_law := ?_ }
   have h_identity := data.homotopy_identity ψ
-  rw [IsQClosed] at h_closed
-  rw [h_closed, data.homotopy_zero] at h_identity
+  rw [h_closed.closed_law, data.homotopy_zero] at h_identity
   simpa using h_identity
 
 /-- Second-order marginal-deformation residual in the finite perturbative

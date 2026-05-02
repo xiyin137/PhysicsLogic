@@ -45,25 +45,29 @@ structure PerturbativeDerivativeEFT (FieldConfiguration : Type u) where
     validityRegime = ValidityRegimeKind.lowEnergy ∨
     validityRegime = ValidityRegimeKind.effective
   truncationOrder : Nat
-  includedAtTruncation : OperatorBasis -> Nat -> Prop
-  included_implies_powerCounting_le :
-    ∀ op,
-      includedAtTruncation op truncationOrder ->
-        (operator op).powerCountingOrder ≤ truncationOrder
-  included_implies_symmetryAllowed :
-    ∀ op,
-      includedAtTruncation op truncationOrder ->
-        (operator op).symmetryAllowed
   MatchingDatum : Type x
   selectedMatchingDatum : MatchingDatum
-  matchingCondition : MatchingDatum -> OperatorBasis -> Prop
-  matchingCondition_holds_for_included :
+  /-- Residual of the matching condition for an operator at a datum. -/
+  matchingResidual : MatchingDatum -> OperatorBasis -> ℝ
+  matchingResidual_vanishes_for_included :
     ∀ op,
-      includedAtTruncation op truncationOrder ->
-        matchingCondition selectedMatchingDatum op
-  perturbativeExpansionParameter : Type x
-  perturbativeExpansion : perturbativeExpansionParameter -> Prop
+      (operator op).powerCountingOrder ≤ truncationOrder ->
+        (operator op).symmetryAllowed ->
+          matchingResidual selectedMatchingDatum op = 0
+  ExpansionParameter : Type x
+  expansionValue : ExpansionParameter -> ℝ
+  selectedExpansionParameter : ExpansionParameter
+  expansionParameter_in_perturbative_domain :
+    0 ≤ expansionValue selectedExpansionParameter ∧
+      expansionValue selectedExpansionParameter < 1
   expansionSupport : SupportId
+
+def PerturbativeDerivativeEFT.includedAtTruncation
+    {FieldConfiguration : Type u}
+    (eft : PerturbativeDerivativeEFT.{u, v, w, x} FieldConfiguration)
+    (op : eft.OperatorBasis) (order : Nat) : Prop :=
+  (eft.operator op).powerCountingOrder ≤ order ∧
+    (eft.operator op).symmetryAllowed
 
 def PerturbativeDerivativeEFT.definitionMode
     {FieldConfiguration : Type u}
@@ -77,7 +81,7 @@ theorem PerturbativeDerivativeEFT.included_operator_symmetryAllowed
     {op : eft.OperatorBasis}
     (h : eft.includedAtTruncation op eft.truncationOrder) :
     (eft.operator op).symmetryAllowed :=
-  eft.included_implies_symmetryAllowed op h
+  h.2
 
 theorem PerturbativeDerivativeEFT.included_operator_within_truncation
     {FieldConfiguration : Type u}
@@ -85,7 +89,15 @@ theorem PerturbativeDerivativeEFT.included_operator_within_truncation
     {op : eft.OperatorBasis}
     (h : eft.includedAtTruncation op eft.truncationOrder) :
     (eft.operator op).powerCountingOrder ≤ eft.truncationOrder :=
-  eft.included_implies_powerCounting_le op h
+  h.1
+
+theorem PerturbativeDerivativeEFT.matchingResidual_vanishes
+    {FieldConfiguration : Type u}
+    (eft : PerturbativeDerivativeEFT.{u, v, w, x} FieldConfiguration)
+    {op : eft.OperatorBasis}
+    (h : eft.includedAtTruncation op eft.truncationOrder) :
+    eft.matchingResidual eft.selectedMatchingDatum op = 0 :=
+  eft.matchingResidual_vanishes_for_included op h.1 h.2
 
 /-- Forget a derivative-expansion EFT to the public QFT-framework
 classification.  The EFT's operators serve as observables and field
@@ -131,11 +143,15 @@ def PerturbativeDerivativeEFT.toTheoryView
   id := mkCanonicalFrameworkId .qftRenormalized
   Theory := PerturbativeDerivativeEFT.{u, v, w, x} FieldConfiguration
   theory := eft
-  validity := fun candidate =>
+  ValidTheory :=
+    { candidate :
+        PerturbativeDerivativeEFT.{u, v, w, x} FieldConfiguration //
       candidate.definitionMode = QFTDefinitionMode.perturbativeDerivativeEFT ∧
       candidate.validityRegime = eft.validityRegime ∧
-      candidate.truncationOrder = eft.truncationOrder
-  validity_holds := ⟨rfl, rfl, rfl⟩
+      candidate.truncationOrder = eft.truncationOrder }
+  validTheory := fun candidate => candidate.1
+  selectedValidTheory := ⟨eft, ⟨rfl, rfl, rfl⟩⟩
+  selected_eq := rfl
   notes := ""
 
 instance {FieldConfiguration : Type u} :
@@ -150,19 +166,15 @@ structure UVToDerivativeEFTMatching
     (UVTheory : Type u) (FieldConfiguration : Type v) where
   uvTheory : UVCompleteLocalQFT.{u, v, w, x} UVTheory
   eft : PerturbativeDerivativeEFT.{v, w, x, u} FieldConfiguration
-  matchedObservable : uvTheory.LocalObservable -> eft.OperatorBasis -> Prop
-  matchingScaleBelowCutoff : Energy -> Prop
+  matchedOperator : uvTheory.LocalObservable -> eft.OperatorBasis
+  matchedOperator_included :
+    ∀ obs, eft.includedAtTruncation (matchedOperator obs) eft.truncationOrder
   selectedScale : Energy
-  selectedScale_valid : matchingScaleBelowCutoff selectedScale
-  predictionAgreement :
-    ∀ obs op,
-      matchedObservable obs op ->
-        eft.includedAtTruncation op eft.truncationOrder ->
-          Prop
-  predictionAgreement_holds :
-    ∀ obs op (hmatch : matchedObservable obs op)
-      (hincluded : eft.includedAtTruncation op eft.truncationOrder),
-        predictionAgreement obs op hmatch hincluded
+  selectedScale_below_cutoff : selectedScale < eft.cutoffScale
+  /-- Residual of the matched UV/EFT prediction comparison for a configuration. -/
+  predictionResidual : uvTheory.LocalObservable -> FieldConfiguration -> ℝ
+  predictionResidual_vanishes :
+    ∀ obs cfg, predictionResidual obs cfg = 0
   support : SupportId
 
 end PhysicsLogic.QFT.EFT

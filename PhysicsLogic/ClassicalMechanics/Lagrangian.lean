@@ -51,7 +51,8 @@ structure LagrangianSystem (n : ℕ) where
       partialL_v q v t i =
         fderiv ℝ (fun v' => L q v' t) v
           (fun j : Fin n => if j = i then (1 : ℝ) else 0)
-  /-- Generalized force Qᵢ (non-conservative) -/
+  /-- Displayed generalized force Qᵢ(q,t) for non-conservative forcing in the
+      forced Euler-Lagrange residual equation. -/
   generalizedForce : GeneralizedCoordinates n → ℝ → Fin n → ℝ
   /-- Principle of stationary action (Hamilton's principle) -/
   principle_of_stationary_action :
@@ -79,37 +80,44 @@ def standardLagrangian {n : ℕ}
 
 variable {n : ℕ}
 
-/-- Euler-Lagrange equation for coordinate i:
-    d/dt(∂L/∂q̇ᵢ) - ∂L/∂qᵢ = 0
--/
-def satisfiesEulerLagrange
+/-- Euler-Lagrange residual for coordinate `i`:
+    d/dt(∂L/∂q̇ᵢ) - ∂L/∂qᵢ. -/
+noncomputable def eulerLagrangeResidual
   (sys : LagrangianSystem n)
   (q : Trajectory n)
-  (i : Fin n) : Prop :=
-  ∀ t, deriv (fun s => sys.partialL_v (q s) (fun j => trajectoryDerivative q s j) s i) t =
-       sys.partialL_q (q t) (fun j => trajectoryDerivative q t j) t i
+  (i : Fin n)
+  (t : ℝ) : ℝ :=
+  deriv (fun s => sys.partialL_v (q s) (fun j => trajectoryDerivative q s j) s i) t -
+    sys.partialL_q (q t) (fun j => trajectoryDerivative q t j) t i
+
+/-- Euler-Lagrange equation for coordinate `i`, expressed as vanishing of the
+    displayed residual. -/
+structure satisfiesEulerLagrange
+  (sys : LagrangianSystem n)
+  (q : Trajectory n)
+  (i : Fin n) : Prop where
+  residual_zero : ∀ t, eulerLagrangeResidual sys q i t = 0
 
 /-- System satisfies all Euler-Lagrange equations -/
-def satisfiesAllEulerLagrange
+structure satisfiesAllEulerLagrange
   (sys : LagrangianSystem n)
-  (q : Trajectory n) : Prop :=
-  ∀ i, satisfiesEulerLagrange sys q i
+  (q : Trajectory n) : Prop where
+  coordinate_residual_zero : ∀ i, satisfiesEulerLagrange sys q i
 
-/-- Euler-Lagrange with external forces:
-    d/dt(∂L/∂q̇ᵢ) - ∂L/∂qᵢ = Qᵢ
--/
-def satisfiesEulerLagrangeWithForces
+/-- Forced Euler-Lagrange residual using the system's displayed generalized
+    force. Its vanishing is the forced equation
+    d/dt(∂L/∂q̇ᵢ) - ∂L/∂qᵢ = Qᵢ(q,t). -/
+noncomputable def forcedEulerLagrangeResidual
   (sys : LagrangianSystem n)
-  (Q : GeneralizedCoordinates n → ℝ → Fin n → ℝ)
   (q : Trajectory n)
-  (i : Fin n) : Prop :=
-  ∀ t, deriv (fun s => sys.partialL_v (q s) (fun j => trajectoryDerivative q s j) s i) t =
-       sys.partialL_q (q t) (fun j => trajectoryDerivative q t j) t i + Q (q t) t i
+  (i : Fin n)
+  (t : ℝ) : ℝ :=
+  eulerLagrangeResidual sys q i t - sys.generalizedForce (q t) t i
 
 /-- Cyclic (ignorable) coordinate: ∂L/∂qᵢ = 0 -/
-def isCyclicCoordinate
+structure isCyclicCoordinate
   (sys : LagrangianSystem n)
-  (i : Fin n) : Prop :=
-  ∀ q v t, sys.partialL_q q v t i = 0
+  (i : Fin n) : Prop where
+  partialL_q_zero : ∀ q v t, sys.partialL_q q v t i = 0
 
 end PhysicsLogic.ClassicalMechanics

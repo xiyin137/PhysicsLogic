@@ -34,7 +34,8 @@ def T3RegulatorPreservesSupersymmetry
     (framework : WittenIndexFramework) : Prop :=
   framework.regulator.effectiveQuantumMechanics.stateSpace =
       framework.regulator.theory.algebraStateSpace ∧
-    framework.regulator.compactification.boundaryCondition.preservedSupercharges ≠ []
+    Nonempty
+      framework.regulator.compactification.boundaryCondition.preservedSuperchargeWitness
 
 /-- The selected compactified regulator preserves the relevant supersymmetry
 whenever its bridge data identifies the effective state space and supplies a
@@ -45,7 +46,7 @@ theorem WittenIndexFramework.t3RegulatorPreservesSupersymmetry
   dsimp [T3RegulatorPreservesSupersymmetry]
   exact
     ⟨framework.regulator.regulatorBridge.effectiveStateSpaceMatches,
-      framework.regulator.regulatorBridge.preservedSuperchargesNonempty⟩
+      framework.regulator.regulatorBridge.preservedSuperchargeWitnessNonempty⟩
 
 /-- Witten 1982 gap 2: the regulated theory has the discrete/trace-class
 analytic control needed for a well-defined, beta-independent integer index.
@@ -77,7 +78,7 @@ def ContinuumIndexVacuumBridge
     (framework : WittenIndexFramework) : Prop :=
   T3RegulatorPreservesSupersymmetry framework ->
     RegulatedWittenIndexAnalyticControl framework ->
-      WittenIndexNonzero framework.indexData ->
+      NonzeroWittenIndexWitness framework.indexData ->
         HasSupersymmetricVacuum framework.theory
 
 structure IndexObstructionData where
@@ -109,7 +110,7 @@ def IndexObstructionData.supportDependencies
 
 def IndexObstructsSUSYBreaking
     (data : IndexObstructionData) : Prop :=
-  WittenIndexNonzero data.framework.indexData ->
+  NonzeroWittenIndexWitness data.framework.indexData ->
     ¬ SupersymmetrySpontaneouslyBroken data.framework.theory
 
 theorem IndexObstructionData.obstructsSUSYBreaking

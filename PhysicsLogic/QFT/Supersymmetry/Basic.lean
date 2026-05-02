@@ -46,32 +46,34 @@ structure Z2GradedStateSpace where
     ∀ ψ φ : State,
       @inner ℂ State _ ψ (parityOperator φ) =
         @inner ℂ State _ (parityOperator ψ) φ
-  bosonicSector : State -> Prop
-  fermionicSector : State -> Prop
-  bosonicSector_iff_fixed :
-    ∀ state, bosonicSector state ↔ parityOperator state = state
-  fermionicSector_iff_neg :
+  bosonicSector_substantive : ∃ state, parityOperator state = state
+  fermionicSector_substantive :
     letI := quantumStateSpace
-    ∀ state, fermionicSector state ↔ parityOperator state = -state
-  bosonicSector_substantive : ∃ state, bosonicSector state
-  fermionicSector_substantive : ∃ state, fermionicSector state
+    ∃ state, parityOperator state = -state
   sectorIntersection_zero :
     letI := quantumStateSpace
-    ∀ state, bosonicSector state -> fermionicSector state -> state = 0
+    ∀ state, parityOperator state = state -> parityOperator state = -state -> state = 0
   sectorDecomposition :
     letI := quantumStateSpace
     ∀ state, ∃ boson fermion,
-      bosonicSector boson ∧ fermionicSector fermion ∧ state = boson + fermion
+      parityOperator boson = boson ∧ parityOperator fermion = -fermion ∧
+        state = boson + fermion
   gradingSupport : SupportId
   notes : String := ""
 
-/-- Vacuum data for a typed supersymmetric state space. -/
-structure SupersymmetricVacuumCriterion (space : Z2GradedStateSpace.{u}) where
-  id : String
-  isVacuum : space.State -> Prop
-  zeroEnergyCondition : space.State -> Prop
-  annihilatedBySupercharges : space.State -> Prop
-  support : SupportId
-  notes : String := ""
+namespace Z2GradedStateSpace
+
+/-- The bosonic sector is the `+1` eigenspace of fermion parity. -/
+def bosonicSector (space : Z2GradedStateSpace.{u})
+    (state : space.State) : Prop :=
+  space.parityOperator state = state
+
+/-- The fermionic sector is the `-1` eigenspace of fermion parity. -/
+def fermionicSector (space : Z2GradedStateSpace.{u})
+    (state : space.State) : Prop :=
+  letI := space.quantumStateSpace
+  space.parityOperator state = -state
+
+end Z2GradedStateSpace
 
 end PhysicsLogic.QFT.Supersymmetry

@@ -319,7 +319,7 @@ theorem current_branch_helicity_bound_from_rotation_bridge
     |setup.state.helicity| ≤ (1 / 2 : ℝ) := by
   by_contra h_not_bound
   have h_high : (1 / 2 : ℝ) < |setup.state.helicity| := lt_of_not_ge h_not_bound
-  exact h_charge
+  exact h_charge.chargeNonzero
     ((current_weinberg_witten_no_go_from_rotation_bridge setup bridge) h_high)
 
 /-- Under the current-branch no-go claim, helicity is bounded by `1/2`. -/
@@ -333,7 +333,7 @@ theorem current_branch_helicity_bound
     |setup.state.helicity| ≤ (1 / 2 : ℝ) := by
   by_contra h_not_bound
   have h_high : (1 / 2 : ℝ) < |setup.state.helicity| := lt_of_not_ge h_not_bound
-  exact h_charge (h_no_go.proof h_high)
+  exact h_charge.chargeNonzero (h_no_go.proof h_high)
 
 /-- Under the current-branch no-go claim, spin is bounded by `1/2`. -/
 theorem current_branch_spin_bound

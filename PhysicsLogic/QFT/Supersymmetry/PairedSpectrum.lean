@@ -26,37 +26,23 @@ universe u v w
 
 /-- Finite spectral data for a Witten-index computation.
 
-The fields carry the physical structure used by the cancellation proof:
-real nonnegative energies, a zero-energy predicate identified with `E = 0`,
-and boson/fermion multiplicities paired away from zero energy. Positive trace
+The fields carry the physical structure used by the cancellation proof: real
+nonnegative energies and boson/fermion multiplicities paired away from zero
+energy. Zero-energy levels are not supplied as a separate predicate; they are
+the levels whose displayed real energy is exactly zero. Positive trace
 parameters are the canonical inequality `0 < betaValue beta`, not a supplied
 predicate. -/
 structure FinitePairedSpectrum (Beta : Type v) where
   EnergyLevel : Type u
   fintypeEnergy : Fintype EnergyLevel
-  zeroEnergy : EnergyLevel -> Prop
-  decidableZeroEnergy : DecidablePred zeroEnergy
   betaValue : Beta -> ℝ
   energy : EnergyLevel -> ℝ
   energy_nonnegative : ∀ level, 0 ≤ energy level
-  zeroEnergy_iff_energy_zero :
-    ∀ level, zeroEnergy level ↔ energy level = 0
   bosonicMultiplicity : EnergyLevel -> Nat
   fermionicMultiplicity : EnergyLevel -> Nat
   positiveEnergy_pairing :
-    ∀ level, ¬ zeroEnergy level ->
+    ∀ level, energy level ≠ 0 ->
       bosonicMultiplicity level = fermionicMultiplicity level
-  zeroModeIndexValue : Int
-  zeroModeIndex_eq :
-    zeroModeIndexValue =
-      letI : Fintype EnergyLevel := fintypeEnergy
-      letI : DecidablePred zeroEnergy := decidableZeroEnergy
-      ∑ level,
-        if zeroEnergy level then
-          Int.ofNat (bosonicMultiplicity level) -
-            Int.ofNat (fermionicMultiplicity level)
-        else
-          0
   support : SupportId
 
 /-- Finite Witten-index spectral data whose positive-energy levels are not
@@ -83,34 +69,26 @@ positive cardinality. -/
 structure FiniteBlockGroundStateSpectrum (Beta : Type v)
     extends FiniteBlockPairedSpectrum.{u, v} Beta where
   State : Type u
-  zeroEnergyCondition : State -> Prop
   stateEnergy : State -> ℝ
-  zeroEnergy_iff_stateEnergy_zero :
-    ∀ state, zeroEnergyCondition state ↔ stateEnergy state = 0
+  stateEnergy_nonnegative : ∀ state, 0 ≤ stateEnergy state
   bosonicZeroModeState : BosonicZeroMode -> State
   fermionicZeroModeState : FermionicZeroMode -> State
   bosonicZeroMode_zeroEnergy :
-    ∀ mode, zeroEnergyCondition (bosonicZeroModeState mode)
+    ∀ mode, stateEnergy (bosonicZeroModeState mode) = 0
   fermionicZeroMode_zeroEnergy :
-    ∀ mode, zeroEnergyCondition (fermionicZeroModeState mode)
+    ∀ mode, stateEnergy (fermionicZeroModeState mode) = 0
 
 namespace FinitePairedSpectrum
 
-/-- Positive trace parameters for finite paired spectra are exactly positive
-real values of the supplied regulator map. -/
-def positiveBeta {Beta : Type v}
-    (spectrum : FinitePairedSpectrum.{u, v} Beta) (beta : Beta) : Prop :=
-  0 < spectrum.betaValue beta
+/-- A zero-energy level is one whose displayed energy value vanishes. -/
+def zeroEnergy {Beta : Type v}
+    (spectrum : FinitePairedSpectrum.{u, v} Beta)
+    (level : spectrum.EnergyLevel) : Prop :=
+  spectrum.energy level = 0
 
 end FinitePairedSpectrum
 
 namespace FiniteBlockPairedSpectrum
-
-/-- Positive trace parameters for block-paired spectra are exactly positive
-real values of the supplied regulator map. -/
-def positiveBeta {Beta : Type v}
-    (spectrum : FiniteBlockPairedSpectrum.{u, v} Beta) (beta : Beta) : Prop :=
-  0 < spectrum.betaValue beta
 
 /-- The number of bosonic zero modes is the cardinality of the typed finite
 zero-mode sector, not an independent numeric field. -/
@@ -136,12 +114,6 @@ noncomputable def toFinitePairedSpectrum {Beta : Type v}
   fintypeEnergy := by
     letI : Fintype spectrum.PositiveLevel := spectrum.fintypePositiveLevel
     infer_instance
-  zeroEnergy := fun
-    | none => True
-    | some _ => False
-  decidableZeroEnergy := by
-    intro level
-    cases level <;> infer_instance
   betaValue := spectrum.betaValue
   energy := fun
     | none => 0
@@ -151,13 +123,6 @@ noncomputable def toFinitePairedSpectrum {Beta : Type v}
     cases level with
     | none => simp
     | some level => exact spectrum.block_energy_nonnegative level
-  zeroEnergy_iff_energy_zero := by
-    intro level
-    cases level with
-    | none => simp
-    | some level =>
-        simp
-        exact (spectrum.block level).energy_ne_zero
   bosonicMultiplicity := fun
     | none => spectrum.bosonicZeroModes
     | some level =>
@@ -173,16 +138,9 @@ noncomputable def toFinitePairedSpectrum {Beta : Type v}
   positiveEnergy_pairing := by
     intro level h_positive
     cases level with
-    | none => exact False.elim (h_positive trivial)
+    | none => exact False.elim (h_positive rfl)
     | some level =>
         exact (spectrum.block level).bosonic_card_eq_fermionic
-  zeroModeIndexValue := Int.ofNat spectrum.bosonicZeroModes -
-    Int.ofNat spectrum.fermionicZeroModes
-  zeroModeIndex_eq := by
-    classical
-    letI : Fintype spectrum.PositiveLevel := spectrum.fintypePositiveLevel
-    rw [univ_option]
-    simp [Finset.insertNone]
   support := spectrum.support
 
 /-- At a positive level supplied by a SUSY pairing block, the bosonic and
@@ -226,9 +184,16 @@ noncomputable def gradedTraceReal {Beta : Type v}
   ∑ level, spectrum.levelImbalanceReal level * spectrum.boltzmannWeight beta level
 
 /-- Zero-mode contribution to the finite Witten index. -/
-def zeroModeIndex {Beta : Type v}
+noncomputable def zeroModeIndex {Beta : Type v}
     (spectrum : FinitePairedSpectrum.{u, v} Beta) : Int :=
-  spectrum.zeroModeIndexValue
+  letI : Fintype spectrum.EnergyLevel := spectrum.fintypeEnergy
+  letI : DecidableEq ℝ := Classical.decEq ℝ
+  ∑ level,
+    if spectrum.energy level = 0 then
+      Int.ofNat (spectrum.bosonicMultiplicity level) -
+        Int.ofNat (spectrum.fermionicMultiplicity level)
+    else
+      0
 
 theorem positive_level_imbalance_zero {Beta : Type v}
     (spectrum : FinitePairedSpectrum.{u, v} Beta)
@@ -247,8 +212,8 @@ theorem zero_level_boltzmannWeight {Beta : Type v}
     (beta : Beta) (level : spectrum.EnergyLevel)
     (h_zero : spectrum.zeroEnergy level) :
     spectrum.boltzmannWeight beta level = 1 := by
-  have h_energy : spectrum.energy level = 0 :=
-    (spectrum.zeroEnergy_iff_energy_zero level).mp h_zero
+  have h_energy : spectrum.energy level = 0 := by
+    simpa [zeroEnergy] using h_zero
   simp [boltzmannWeight, h_energy]
 
 /-- Positive-energy paired levels do not contribute to the graded trace. -/
@@ -263,16 +228,17 @@ theorem positive_level_contribution_zero {Beta : Type v}
 theorem gradedTraceReal_eq_zeroModeIndex {Beta : Type v}
     (spectrum : FinitePairedSpectrum.{u, v} Beta) (beta : Beta) :
     spectrum.gradedTraceReal beta = (spectrum.zeroModeIndex : ℝ) := by
-  rw [zeroModeIndex, spectrum.zeroModeIndex_eq, gradedTraceReal]
+  rw [zeroModeIndex, gradedTraceReal]
   letI : Fintype spectrum.EnergyLevel := spectrum.fintypeEnergy
-  letI : DecidablePred spectrum.zeroEnergy := spectrum.decidableZeroEnergy
+  letI : DecidableEq ℝ := Classical.decEq ℝ
   rw [Int.cast_sum]
   apply Finset.sum_congr rfl
   intro level _h_mem
-  by_cases h_zero : spectrum.zeroEnergy level
-  · simp [levelImbalanceReal, levelImbalanceInt, h_zero,
-      zero_level_boltzmannWeight spectrum beta level h_zero]
-  · simp [h_zero, positive_level_contribution_zero spectrum beta level h_zero]
+  by_cases h_zero : spectrum.energy level = 0
+  · simp [levelImbalanceReal, levelImbalanceInt, boltzmannWeight, h_zero]
+  · have h_positive : ¬ spectrum.zeroEnergy level := by
+      simpa [zeroEnergy] using h_zero
+    simp [h_zero, positive_level_contribution_zero spectrum beta level h_positive]
 
 /-- Finite paired-spectrum proof that the real regulated Witten trace is
 integer-valued.  The integer is not introduced as a free metadata slot: it is
@@ -315,12 +281,12 @@ noncomputable def derivedTraceExpression {Beta : Type v}
 /-- Build `WittenIndexData` from a finite paired-spectrum derivation. -/
 noncomputable def toWittenIndexData {Beta : Type v} {RegulatorParameter : Type w}
     (spectrum : FinitePairedSpectrum.{u, v} Beta)
-    (id : String) (system : SUSYQuantumMechanics)
-    (positiveBeta_nonempty : ∃ beta, spectrum.positiveBeta beta)
+    (id : String) (system : SUSYQuantumMechanics.{u, v})
+    (positiveBeta_nonempty : ∃ beta, 0 < spectrum.betaValue beta)
     (regulatorParameter : RegulatorParameter)
     (definitionSupport traceSupport betaIndependenceSupport
       positiveEnergyPairingSupport : SupportId) :
-    WittenIndexData where
+    WittenIndexData.{u, v, v, w} where
   id := id
   system := system
   Beta := Beta
@@ -343,8 +309,8 @@ noncomputable def toWittenIndexData {Beta : Type v} {RegulatorParameter : Type w
 theorem toWittenIndexData_betaIndependent {Beta : Type v}
     {RegulatorParameter : Type w}
     (spectrum : FinitePairedSpectrum.{u, v} Beta)
-    (id : String) (system : SUSYQuantumMechanics)
-    (positiveBeta_nonempty : ∃ beta, spectrum.positiveBeta beta)
+    (id : String) (system : SUSYQuantumMechanics.{u, v})
+    (positiveBeta_nonempty : ∃ beta, 0 < spectrum.betaValue beta)
     (regulatorParameter : RegulatorParameter)
     (definitionSupport traceSupport betaIndependenceSupport
       positiveEnergyPairingSupport : SupportId) :
@@ -355,35 +321,35 @@ theorem toWittenIndexData_betaIndependent {Beta : Type v}
   intro beta₁ beta₂ _h₁ _h₂
   rfl
 
-theorem toWittenIndexData_nonzero {Beta : Type v}
+def toWittenIndexData_nonzero {Beta : Type v}
     {RegulatorParameter : Type w}
     (spectrum : FinitePairedSpectrum.{u, v} Beta)
-    (id : String) (system : SUSYQuantumMechanics)
-    (positiveBeta_nonempty : ∃ beta, spectrum.positiveBeta beta)
+    (id : String) (system : SUSYQuantumMechanics.{u, v})
+    (positiveBeta_nonempty : ∃ beta, 0 < spectrum.betaValue beta)
     (regulatorParameter : RegulatorParameter)
     (definitionSupport traceSupport betaIndependenceSupport
       positiveEnergyPairingSupport : SupportId)
+    (beta : Beta) (h_beta : 0 < spectrum.betaValue beta)
     (h_nonzero : spectrum.zeroModeIndex ≠ 0) :
-    WittenIndexNonzero
+    NonzeroWittenIndexWitness
       (spectrum.toWittenIndexData id system positiveBeta_nonempty
         regulatorParameter definitionSupport traceSupport betaIndependenceSupport
         positiveEnergyPairingSupport) := by
-  obtain ⟨beta, h_beta⟩ := positiveBeta_nonempty
   exact ⟨beta, h_beta, h_nonzero⟩
 
 /-- If a concrete finite paired-spectrum trace evaluates to a nonzero real
 number, then the associated `WittenIndexData` has nonzero integer index. -/
-theorem toWittenIndexData_nonzero_of_gradedTraceReal_ne_zero {Beta : Type v}
+def toWittenIndexData_nonzero_of_gradedTraceReal_ne_zero {Beta : Type v}
     {RegulatorParameter : Type w}
     (spectrum : FinitePairedSpectrum.{u, v} Beta)
-    (id : String) (system : SUSYQuantumMechanics)
-    (positiveBeta_nonempty : ∃ beta, spectrum.positiveBeta beta)
+    (id : String) (system : SUSYQuantumMechanics.{u, v})
+    (positiveBeta_nonempty : ∃ beta, 0 < spectrum.betaValue beta)
     (regulatorParameter : RegulatorParameter)
     (definitionSupport traceSupport betaIndependenceSupport
       positiveEnergyPairingSupport : SupportId)
-    (beta : Beta) (h_beta : spectrum.positiveBeta beta)
+    (beta : Beta) (h_beta : 0 < spectrum.betaValue beta)
     (h_trace : spectrum.gradedTraceReal beta ≠ 0) :
-    WittenIndexNonzero
+    NonzeroWittenIndexWitness
       (spectrum.toWittenIndexData id system positiveBeta_nonempty
         regulatorParameter definitionSupport traceSupport betaIndependenceSupport
         positiveEnergyPairingSupport) := by
@@ -400,6 +366,24 @@ theorem toWittenIndexData_nonzero_of_gradedTraceReal_ne_zero {Beta : Type v}
 end FinitePairedSpectrum
 
 namespace FiniteBlockPairedSpectrum
+
+/-- The finite paired spectrum obtained from positive-energy SUSY blocks has
+zero-mode index equal to bosonic zero modes minus fermionic zero modes. The
+positive block contribution vanishes because every positive block has nonzero
+energy. -/
+theorem toFinitePairedSpectrum_zeroModeIndex_eq {Beta : Type v}
+    (spectrum : FiniteBlockPairedSpectrum.{u, v} Beta) :
+    (spectrum.toFinitePairedSpectrum).zeroModeIndex =
+      Int.ofNat spectrum.bosonicZeroModes -
+        Int.ofNat spectrum.fermionicZeroModes := by
+  classical
+  rw [FinitePairedSpectrum.zeroModeIndex, toFinitePairedSpectrum]
+  letI : Fintype spectrum.PositiveLevel := spectrum.fintypePositiveLevel
+  rw [univ_option]
+  simp [Finset.insertNone]
+  apply Finset.sum_eq_zero
+  intro level _h_mem
+  simp [(spectrum.block level).energy_ne_zero]
 
 /-- Finite block-paired spectra inherit the real Witten-trace cancellation
 theorem after conversion to `FinitePairedSpectrum`. -/
@@ -432,7 +416,7 @@ theorem zeroModeIndex_nonzero_implies_zeroMode_present {Beta : Type v}
   have hb : spectrum.bosonicZeroModes = 0 := Nat.eq_zero_of_le_zero hnone.1
   have hf : spectrum.fermionicZeroModes = 0 := Nat.eq_zero_of_le_zero hnone.2
   apply h_nonzero
-  simp [FinitePairedSpectrum.zeroModeIndex, toFinitePairedSpectrum, hb, hf]
+  simp [toFinitePairedSpectrum_zeroModeIndex_eq, hb, hf]
 
 /-- A nonzero finite block-derived index gives an actual inhabited typed
 zero-mode sector.  This is stronger than merely reporting a positive numeric
@@ -452,6 +436,13 @@ theorem zeroModeIndex_nonzero_implies_zeroMode_nonempty {Beta : Type v}
 end FiniteBlockPairedSpectrum
 
 namespace FiniteBlockGroundStateSpectrum
+
+/-- Zero-energy states are exactly states whose displayed real energy value
+vanishes. -/
+def zeroEnergyCondition {Beta : Type v}
+    (spectrum : FiniteBlockGroundStateSpectrum.{u, v} Beta)
+    (state : spectrum.State) : Prop :=
+  spectrum.stateEnergy state = 0
 
 /-- A state lies in the typed bosonic zero-mode image when it is one of the
 selected bosonic zero-mode representatives. -/

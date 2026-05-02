@@ -69,13 +69,6 @@ structure OPE2DTheory where
   /-- Convergence radius is strictly positive. -/
   convergenceRadius_pos : ∀ {H : Type _}
     (pair : PrimaryPair2D H), convergenceRadius pair > 0
-  /-- Convergence predicate for the displayed local OPE channel. -/
-  opeConvergesInChannel : ∀ {H : Type _}, PrimaryPairInsertion2D H → Prop
-  /-- OPE expansion converges inside the selected radius. -/
-  ope_convergence_in_disc : ∀ {H : Type _}
-    (insertion : PrimaryPairInsertion2D H),
-    ‖insertion.z - insertion.w‖ < convergenceRadius insertion.pair →
-      opeConvergesInChannel insertion
   /-- Left-nested OPE channel `(φ_i φ_j) φ_k`. -/
   leftNestedOPE2D : ∀ {H : Type _},
     PrimaryTripleInsertion2D H → List (ℂ × Primary2D H)
@@ -88,6 +81,16 @@ structure OPE2DTheory where
     (domain : PrimaryTripleOverlap2D H),
     leftNestedOPE2D domain.insertion =
       rightNestedOPE2D domain.insertion
+
+namespace OPE2DTheory
+
+/-- Derived convergence predicate for the displayed local OPE channel:
+insertions converge inside their selected OPE radius. -/
+def opeConvergesInChannel (theory : OPE2DTheory)
+    {H : Type _} (insertion : PrimaryPairInsertion2D H) : Prop :=
+  ‖insertion.z - insertion.w‖ < theory.convergenceRadius insertion.pair
+
+end OPE2DTheory
 
 /- ============= STRUCTURE CONSTANTS ============= -/
 

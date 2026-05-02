@@ -30,16 +30,6 @@ structure SpectrumData (State : Type u) where
   energy_nonnegative : ∀ state, 0 ≤ energyValue (energyOf state)
   notes : String := ""
 
-namespace SpectrumData
-
-/-- State-level nonnegative energy is derived from the selected real energy
-map. -/
-def nonnegativeEnergy {State : Type u}
-    (spectrum : SpectrumData.{u, v} State) (state : State) : Prop :=
-  0 ≤ spectrum.energyValue (spectrum.energyOf state)
-
-end SpectrumData
-
 /-- Discrete spectral data for a chosen operator/Hamiltonian presentation.
 This is deliberately mathematical data, not a bundle of source labels:
 eigenspaces are finite typed carriers, and low-energy finiteness is represented
@@ -47,14 +37,16 @@ by a finite carrier of low-energy modes rather than a bare proposition. -/
 structure DiscreteSpectrumSupport (State : Type u) where
   id : SupportId
   Energy : Type v
+  energyOf : State -> Energy
   energyValue : Energy -> ℝ
   Eigenspace : Energy -> Type u
   eigenspaceFintype : ∀ energy, Fintype (Eigenspace energy)
-  eigenstate : Energy -> State -> Prop
   modeState : ∀ energy, Eigenspace energy -> State
-  modeState_is_eigenstate :
-    ∀ energy mode, eigenstate energy (modeState energy mode)
-  spectralCoverage : ∀ state, ∃ energy, eigenstate energy state
+  modeState_energy :
+    ∀ energy mode, energyOf (modeState energy mode) = energy
+  spectralCoverage :
+    ∀ state, ∃ energy : Energy, ∃ mode : Eigenspace energy,
+      modeState energy mode = state
   finiteMultiplicitySupport : SupportId
   lowEnergyCutoff : ℝ
   LowEnergyMode : Type u
@@ -158,14 +150,6 @@ noncomputable def dimension {State : Type u}
     (sector : ZeroEnergySectorData State) : Nat :=
   letI : Fintype sector.ZeroMode := sector.zeroModeFintype
   Fintype.card sector.ZeroMode
-
-/-- Every selected zero mode is both normalizable and zero-energy. -/
-theorem zeroMode_normalizable_zeroEnergy {State : Type u}
-    (sector : ZeroEnergySectorData State) (mode : sector.ZeroMode) :
-    sector.normalizable (sector.normalizableState (sector.zeroModeState mode)) ∧
-      sector.zeroEnergyState
-        (sector.normalizableState (sector.zeroModeState mode)) := by
-  exact ⟨⟨sector.zeroModeState mode, rfl⟩, sector.zeroMode_energy_zero mode⟩
 
 end ZeroEnergySectorData
 

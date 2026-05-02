@@ -65,23 +65,27 @@ def fieldStrengthDerivative (_A : AffineEMPotential)
 
 /-- Inhomogeneous source-free Maxwell equation `∂_μ F_{μν}=0` for affine
 potentials with constant field strength. -/
-def sourceFreeMaxwell (A : AffineEMPotential) : Prop :=
-  ∀ ν : Fin 4, ∑ μ : Fin 4, fieldStrengthDerivative A μ μ ν = 0
+structure sourceFreeMaxwell (A : AffineEMPotential) : Prop where
+  maxwell_law :
+    ∀ ν : Fin 4, ∑ μ : Fin 4, fieldStrengthDerivative A μ μ ν = 0
 
 theorem sourceFreeMaxwell_of_affine (A : AffineEMPotential) :
     sourceFreeMaxwell A := by
+  constructor
   intro ν
   simp [fieldStrengthDerivative]
 
 /-- Homogeneous Maxwell/Bianchi identity for constant affine field strength. -/
-def bianchiIdentity (A : AffineEMPotential) : Prop :=
-  ∀ μ ν ρ : Fin 4,
-    fieldStrengthDerivative A μ ν ρ +
-      fieldStrengthDerivative A ν ρ μ +
-        fieldStrengthDerivative A ρ μ ν = 0
+structure bianchiIdentity (A : AffineEMPotential) : Prop where
+  bianchi_law :
+    ∀ μ ν ρ : Fin 4,
+      fieldStrengthDerivative A μ ν ρ +
+        fieldStrengthDerivative A ν ρ μ +
+          fieldStrengthDerivative A ρ μ ν = 0
 
 theorem bianchiIdentity_of_affine (A : AffineEMPotential) :
     bianchiIdentity A := by
+  constructor
   intro μ ν ρ
   simp [fieldStrengthDerivative]
 
@@ -266,20 +270,22 @@ structure AffineMaxwellTheory where
 namespace AffineMaxwellTheory
 
 /-- Validity predicate for the affine Maxwell framework view. -/
-def Valid (model : AffineMaxwellTheory) : Prop :=
-  sourceFreeMaxwell model.potential ∧
-    bianchiIdentity model.potential ∧
-      ∀ lambda μ ν,
-        fieldStrength (gaugeTransform model.potential lambda) μ ν =
-          fieldStrength model.potential μ ν
+structure Valid (model : AffineMaxwellTheory) : Prop where
+  source_free : sourceFreeMaxwell model.potential
+  bianchi : bianchiIdentity model.potential
+  gauge_invariant_fieldStrength :
+    ∀ lambda μ ν,
+      fieldStrength (gaugeTransform model.potential lambda) μ ν =
+        fieldStrength model.potential μ ν
 
 /-- Every affine Maxwell model satisfies the finite source-free Maxwell
 equation, the homogeneous Bianchi identity, and U(1) gauge invariance. -/
 theorem valid (model : AffineMaxwellTheory) : Valid model := by
-  refine ⟨sourceFreeMaxwell_of_affine model.potential,
-    bianchiIdentity_of_affine model.potential, ?_⟩
-  intro lambda μ ν
-  exact fieldStrength_gaugeTransform model.potential lambda μ ν
+  constructor
+  · exact sourceFreeMaxwell_of_affine model.potential
+  · exact bianchiIdentity_of_affine model.potential
+  · intro lambda μ ν
+    exact fieldStrength_gaugeTransform model.potential lambda μ ν
 
 end AffineMaxwellTheory
 

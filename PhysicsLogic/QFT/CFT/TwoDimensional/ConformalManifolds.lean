@@ -39,16 +39,18 @@ structure OrbifoldKTwoConformalManifoldData where
   singularFixedPointCount : Nat
   aleResolutionTripletDimension : Nat
   bFieldPeriodSingletDimension : Nat
-
-/-- `k=2` data: `M̃₂=(R³×S¹)/Z₂`, with triplet ALE and singlet `B`-period directions. -/
-def OrbifoldKTwoModuliFixedPointDistinction
-    (data : OrbifoldKTwoConformalManifoldData) : Prop :=
-  data.relativeModuliDimension = 4 /\
-  data.z2FixedPointCount = 2 /\
-  data.regularFixedPointCount = 1 /\
-  data.singularFixedPointCount = 1 /\
-  data.aleResolutionTripletDimension = 3 /\
-  data.bFieldPeriodSingletDimension = 1
+  /-- `M̃₂=(R³×S¹)/Z₂` has four relative deformation directions. -/
+  relativeModuliDimensionFormula : relativeModuliDimension = 4
+  /-- The quotient has two `Z₂` fixed points. -/
+  z2FixedPointCountFormula : z2FixedPointCount = 2
+  /-- One fixed point is the regular undeformed `C²/Z₂` orbifold CFT. -/
+  regularFixedPointCountFormula : regularFixedPointCount = 1
+  /-- The other fixed point is the singular CFT associated to the NS5 throat. -/
+  singularFixedPointCountFormula : singularFixedPointCount = 1
+  /-- ALE resolution deformations form the triplet direction. -/
+  aleResolutionTripletDimensionFormula : aleResolutionTripletDimension = 3
+  /-- The flat `B`-period deformation is the singlet direction. -/
+  bFieldPeriodSingletDimensionFormula : bFieldPeriodSingletDimension = 1
 
 /-- D1-D5 conformal-manifold/U-duality arithmetic data for the 2D `(4,4)` CFT. -/
 structure D1D5ConformalManifoldGeometryData where

@@ -9,10 +9,13 @@ set_option autoImplicit false
 
 open scoped BigOperators
 
-/-- Regulator-removal statement: discretized approximants converge to a continuum amplitude. -/
-def DiscretizedPathIntegralConverges
-    (approx : ℕ → ComplexAmplitude) (continuum : ComplexAmplitude) : Prop :=
-  ∀ ε : ℝ, ε > 0 → ∃ N0 : ℕ, ∀ N : ℕ, N ≥ N0 → ‖approx N - continuum‖ < ε
+/-- Law-bearing regulator-removal witness: discretized approximants converge
+to a continuum amplitude. -/
+structure DiscretizedPathIntegralConverges
+    (approx : ℕ → ComplexAmplitude) (continuum : ComplexAmplitude) : Prop where
+  convergence :
+    ∀ ε : ℝ, ε > 0 → ∃ N0 : ℕ, ∀ N : ℕ, N ≥ N0 →
+      ‖approx N - continuum‖ < ε
 
 /-- Canonical discretized phase-space path-integral interface for Appendix B:
 finite-step approximants, continuum amplitude, and Gaussian momentum
@@ -28,12 +31,14 @@ structure DiscretizedPhaseSpacePathIntegral where
       Lagrangian-form approximant. -/
   gaussianMomentumIntegration : ∀ N, approximant N = lagrangianApproximant N
 
-/-- Leading instanton-sector amplitude: one-loop prefactor times semiclassical exponential. -/
-def InstantonSemiclassicalWeight
+/-- Law-bearing leading instanton-sector amplitude: one-loop prefactor times
+the semiclassical exponential. -/
+structure InstantonSemiclassicalWeight
     (euclideanActionValue hbar : ActionScale)
-    (oneLoopPrefactor amplitude : ComplexAmplitude) : Prop :=
-  hbar ≠ 0 ∧
-  amplitude = oneLoopPrefactor * Complex.exp (-(euclideanActionValue / hbar : ℂ))
+    (oneLoopPrefactor amplitude : ComplexAmplitude) : Prop where
+  hbar_nonzero : hbar ≠ 0
+  amplitude_eq_semiclassical_weight :
+    amplitude = oneLoopPrefactor * Complex.exp (-(euclideanActionValue / hbar : ℂ))
 
 /-- Euclidean instanton-saddle data with one-loop weight and zero-mode
 collective-coordinate bookkeeping. -/
@@ -63,19 +68,24 @@ structure InstantonSaddleData where
 def MorseParityContribution (morseIndex : ℕ) : ℤ :=
   if morseIndex % 2 = 0 then 1 else -1
 
-/-- Witten-index identification with alternating Morse-index data (finite critical set model). -/
-def WittenIndexMorseComplex (wittenIndex : ℤ) (morseIndices : List ℕ) : Prop :=
-  wittenIndex =
-    morseIndices.foldl (fun acc m => acc + MorseParityContribution m) 0
+/-- Witten-index identification with alternating Morse-index data in a finite
+critical-set model. -/
+structure WittenIndexMorseComplex (wittenIndex : ℤ) (morseIndices : List ℕ) :
+    Prop where
+  index_eq_alternating_morse_sum :
+    wittenIndex =
+      morseIndices.foldl (fun acc m => acc + MorseParityContribution m) 0
 
 /-- Q-exact deformation invariance interface for the Witten index, linked to
 Morse-complex data. -/
-def WittenIndexTopologicalInvariance
+structure WittenIndexTopologicalInvariance
     (wittenIndex : ℤ) (morseIndices : List ℕ)
-    (indexAlongQExactDeformation : DimensionlessCoupling → ℤ) : Prop :=
-  indexAlongQExactDeformation 0 = wittenIndex ∧
-  (∀ t, indexAlongQExactDeformation t = wittenIndex) ∧
-  WittenIndexMorseComplex wittenIndex morseIndices
+    (indexAlongQExactDeformation : DimensionlessCoupling → ℤ) : Prop where
+  value_at_zero : indexAlongQExactDeformation 0 = wittenIndex
+  q_exact_deformation_invariant :
+    ∀ t, indexAlongQExactDeformation t = wittenIndex
+  morse_complex :
+    WittenIndexMorseComplex wittenIndex morseIndices
 
 /-- One Lefschetz-thimble sector contribution label. -/
 structure LefschetzSector where
@@ -97,32 +107,33 @@ noncomputable def LefschetzThimbleSum
     (sectors : List LefschetzSector) : ComplexAmplitude :=
   (sectors.map LefschetzSector.contribution).foldl (· + ·) 0
 
-/-- Thimble decomposition statement for a given path-integral amplitude. -/
-def LefschetzThimbleExpansion
-    (amplitude : ComplexAmplitude) (sectors : List LefschetzSector) : Prop :=
-  amplitude = LefschetzThimbleSum sectors
+/-- Law-bearing thimble expansion for a given path-integral amplitude. -/
+structure LefschetzThimbleExpansion
+    (amplitude : ComplexAmplitude) (sectors : List LefschetzSector) : Prop where
+  amplitude_eq_thimble_sum : amplitude = LefschetzThimbleSum sectors
 
 /-- Lefschetz-thimble decomposition interface with explicit integer
 intersection-number bookkeeping. -/
-def LefschetzThimbleDecomposition
-    (amplitude : ComplexAmplitude) (sectors : List LefschetzSector) : Prop :=
-  LefschetzThimbleExpansion amplitude sectors ∧
-  ∀ sector ∈ sectors, sector.coefficient ≠ 0
+structure LefschetzThimbleDecomposition
+    (amplitude : ComplexAmplitude) (sectors : List LefschetzSector) : Prop where
+  expansion : LefschetzThimbleExpansion amplitude sectors
+  nonzero_intersection_coefficients :
+    ∀ sector ∈ sectors, sector.coefficient ≠ 0
 
-/-- Sokal-Watson-style factorial remainder bound for a perturbative expansion. -/
-def SokalWatsonRemainderBound
+/-- Law-bearing Sokal-Watson-style factorial remainder control for a perturbative expansion. -/
+structure SokalWatsonRemainderControl
     (f : DimensionlessCoupling → ComplexAmplitude)
-    (coeff : ℕ → ComplexAmplitude) (A σ : ScalingDimension) : Prop :=
-  ∀ (N : ℕ) (g : DimensionlessCoupling), 0 < g →
+    (coeff : ℕ → ComplexAmplitude) (A σ : ScalingDimension) where
+  remainderBound : ∀ (N : ℕ) (g : DimensionlessCoupling), 0 < g →
     ‖f g - (∑ n ∈ Finset.range (N + 1), coeff n * (g : ℂ) ^ n)‖ ≤
       A * (Nat.factorial N : ℝ) * (σ * g) ^ N
 
-/-- Borel-summability interface: factorial remainder control + equality with Borel reconstruction. -/
-def BorelSokalWatsonCriterion
+/-- Borel-summability interface: factorial remainder control plus Borel reconstruction. -/
+structure BorelSokalWatsonCriterion
     (f borelResummed : DimensionlessCoupling → ComplexAmplitude)
-    (coeff : ℕ → ComplexAmplitude) (A σ : ScalingDimension) : Prop :=
-  SokalWatsonRemainderBound f coeff A σ ∧
-  ∀ g : DimensionlessCoupling, 0 < g → f g = borelResummed g
+    (coeff : ℕ → ComplexAmplitude) (A σ : ScalingDimension) where
+  remainderControl : SokalWatsonRemainderControl f coeff A σ
+  borelReconstruction : ∀ g : DimensionlessCoupling, 0 < g → f g = borelResummed g
 
 /-- Borel-resummation data with explicit saddle bookkeeping and reconstruction laws. -/
 structure BorelResummationData where

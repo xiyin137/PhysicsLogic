@@ -181,20 +181,21 @@ variable {GFS : Type*}
 def zeroFunctional (gh : GhostNumber) (p : GrassmannParity) : FieldFunctional GFS :=
   ⟨fun _ => 0, gh, p⟩
 
-/-- BRST-closed: s·F = 0
+/-- BRST-closed: `s·F = 0`.
 
     A functional is BRST-closed if it's annihilated by s.
     Necessary condition for being physical. -/
-def BRSTClosed (s : BRSTOperator GFS) (F : FieldFunctional GFS) : Prop :=
-  (s.action F).functional = fun _ => 0
+structure BRSTClosed (s : BRSTOperator GFS) (F : FieldFunctional GFS) : Prop where
+  closed : (s.action F).functional = fun _ => 0
 
-/-- BRST-exact: F = s·G for some G
+/-- BRST-exact: `F = s·G` for some ghost-number-compatible primitive `G`.
 
     BRST-exact functionals are trivial in cohomology.
     They decouple from physical observables. -/
-def BRSTExact (s : BRSTOperator GFS) (F : FieldFunctional GFS) : Prop :=
-  ∃ G : FieldFunctional GFS, G.ghost_number.value = F.ghost_number.value - 1 ∧
-    s.action G = F
+structure BRSTExact (s : BRSTOperator GFS) (F : FieldFunctional GFS) : Prop where
+  exact :
+    ∃ G : FieldFunctional GFS, G.ghost_number.value = F.ghost_number.value - 1 ∧
+      s.action G = F
 
 /-- Exact functionals are closed (follows from nilpotency)
 
@@ -202,7 +203,8 @@ def BRSTExact (s : BRSTOperator GFS) (F : FieldFunctional GFS) : Prop :=
 theorem exact_implies_closed (s : BRSTOperator GFS) (F : FieldFunctional GFS)
     (h : BRSTExact s F) :
     BRSTClosed s F := by
-  rcases h with ⟨G, _h_ghost, hF⟩
+  rcases h.exact with ⟨G, _h_ghost, hF⟩
+  constructor
   rw [← hF]
   exact s.nilpotent G
 
@@ -298,10 +300,11 @@ def GaugeFixedAction.action (gf : GaugeFixedAction GFS) : FieldFunctional GFS :=
     s·S_gf = s·S_inv + s²·Ψ = 0 + 0 = 0 -/
 theorem gauge_fixed_brst_invariant (gf : GaugeFixedAction GFS) :
     BRSTClosed gf.s gf.action := by
-  unfold BRSTClosed GaugeFixedAction.action
+  constructor
+  unfold GaugeFixedAction.action
   rw [gf.s.map_add]
   funext φ
-  have h_inv := congrFun gf.inv_closed φ
+  have h_inv := congrFun gf.inv_closed.closed φ
   have h_nil := congrFun (gf.s.nilpotent gf.gf_fermion.functional) φ
   rw [h_inv, h_nil]
   simp
@@ -350,6 +353,22 @@ structure BRSTCharge (H : Type) where
   /-- Ghost number of Q is 1 -/
   ghost_number : GhostNumber := ⟨1⟩
 
+/-- A BRST-charge closed state satisfies `Q ψ = 0`. -/
+structure BRSTCharge.ClosedState {H : Type} (Q : BRSTCharge H) (ψ : H) : Prop where
+  closed : Q.action ψ = Q.zero
+
+/-- A BRST-charge exact state is in the image of `Q`. -/
+structure BRSTCharge.ExactState {H : Type} (Q : BRSTCharge H) (ψ : H) : Prop where
+  exact : ∃ χ : H, Q.action χ = ψ
+
+/-- Exact states are closed by nilpotency of the BRST charge. -/
+theorem BRSTCharge.exactState_closed {H : Type} (Q : BRSTCharge H) {ψ : H}
+    (h_exact : Q.ExactState ψ) : Q.ClosedState ψ := by
+  rcases h_exact.exact with ⟨χ, hχ⟩
+  constructor
+  rw [← hχ]
+  exact Q.nilpotent χ
+
 /-- Physical Hilbert space
 
     H_phys = ker(Q)/im(Q)
@@ -362,16 +381,20 @@ structure PhysicalHilbert where
   full_space : Type
   /-- BRST charge -/
   Q : BRSTCharge full_space
-  /-- Q-closed states -/
-  closed_states : Set full_space
-  /-- Closed means Q|ψ⟩ = 0 -/
-  closed_def : ∀ ψ ∈ closed_states, Q.action ψ = Q.zero
-  /-- Q-exact states -/
-  exact_states : Set full_space
-  /-- Exact means ψ = Q|χ⟩ for some χ -/
-  exact_def : ∀ ψ ∈ exact_states, ∃ χ : full_space, Q.action χ = ψ
-  /-- Exact states are closed -/
-  exact_are_closed : exact_states ⊆ closed_states
+
+/-- Q-closed states, derived from the selected BRST charge. -/
+def PhysicalHilbert.closed_states (H : PhysicalHilbert) : Set H.full_space :=
+  { ψ | H.Q.ClosedState ψ }
+
+/-- Q-exact states, derived from the selected BRST charge. -/
+def PhysicalHilbert.exact_states (H : PhysicalHilbert) : Set H.full_space :=
+  { ψ | H.Q.ExactState ψ }
+
+/-- Exact states are closed in the physical Hilbert complex. -/
+theorem PhysicalHilbert.exact_are_closed (H : PhysicalHilbert) :
+    H.exact_states ⊆ H.closed_states := by
+  intro ψ h_exact
+  exact H.Q.exactState_closed h_exact
 
 /-- Physical states are closed modulo exact -/
 def PhysicalHilbert.physical_states (H : PhysicalHilbert) : Set H.full_space :=
@@ -392,8 +415,22 @@ structure SlavnovTaylorIdentity (GFS : Type*) where
   s : BRSTOperator GFS
   /-- The functional O -/
   O : FieldFunctional GFS
-  /-- The identity: ⟨sO⟩ = 0 as a functional equation -/
-  identity : BRSTClosed s O → (s.action O).functional = fun _ => 0
+  /-- Expectation value functional used for the Ward identity. -/
+  expectationValue : FieldFunctional GFS → ℝ
+  /-- Displayed residual for the Ward identity `⟨sO⟩ = 0`. -/
+  wardResidual : ℝ
+  /-- The residual is the expectation value of the BRST variation. -/
+  wardResidual_eq_expectation : wardResidual = expectationValue (s.action O)
+  /-- Slavnov-Taylor identity: the displayed Ward residual vanishes. -/
+  wardResidual_vanishes : wardResidual = 0
+
+/-- The expectation value of a BRST variation vanishes when the
+Slavnov-Taylor residual vanishes. -/
+theorem SlavnovTaylorIdentity.expectation_brst_variation_zero
+    (st : SlavnovTaylorIdentity GFS) :
+    st.expectationValue (st.s.action st.O) = 0 := by
+  rw [← st.wardResidual_eq_expectation]
+  exact st.wardResidual_vanishes
 
 /- ============= ANOMALIES ============= -/
 
@@ -414,20 +451,20 @@ structure BRSTAnomaly (GFS : Type*) where
   /-- Wess-Zumino consistency: s·A = 0 -/
   consistency : BRSTClosed s anomaly
 
-/-- Anomaly-free condition
+/-- Anomaly-free condition.
 
     A gauge theory is anomaly-free if the potential anomaly is BRST-exact:
     A = s·Ψ for some local functional Ψ.
 
     This is equivalent to the anomaly being cohomologically trivial. -/
-def AnomalyFree (anom : BRSTAnomaly GFS) : Prop :=
-  BRSTExact anom.s anom.anomaly
+structure AnomalyFree (anom : BRSTAnomaly GFS) : Prop where
+  trivialization : BRSTExact anom.s anom.anomaly
 
-/-- Non-trivial anomaly: closed but not exact
+/-- Non-trivial anomaly: closed but not exact.
 
     An anomaly that cannot be removed by adding local counterterms.
     Represents an obstruction in H¹(s). -/
-def NonTrivialAnomaly (anom : BRSTAnomaly GFS) : Prop :=
-  ¬ AnomalyFree anom
+structure NonTrivialAnomaly (anom : BRSTAnomaly GFS) : Prop where
+  not_anomaly_free : ¬ AnomalyFree anom
 
 end PhysicsLogic.QFT.BV.BRST

@@ -90,14 +90,13 @@ noncomputable def LorentzTransformGen.id (d : ℕ) [NeZero d] : LorentzTransform
     intro x y
     simp [minkowskiInnerProductGen]
 
-/-- Properness predicate for Lorentz transformations:
-determinant one (`det Λ = 1`). -/
-def IsProperLorentzGen {d : ℕ} [NeZero d] (Λ : LorentzTransformGen d) : Prop :=
-  Matrix.det Λ.matrix = 1
+/-- Proper Lorentz transformations have determinant one (`det Λ = 1`). -/
+structure IsProperLorentzGen {d : ℕ} [NeZero d] (Λ : LorentzTransformGen d) : Prop where
+  det_eq_one : Matrix.det Λ.matrix = 1
 
-/-- Orthochronous marker predicate: forward time orientation is preserved. -/
-def IsOrthochronousLorentzGen {d : ℕ} [NeZero d] (Λ : LorentzTransformGen d) : Prop :=
-  Λ.matrix 0 0 ≥ 1
+/-- Orthochronous Lorentz transformations preserve forward time orientation. -/
+structure IsOrthochronousLorentzGen {d : ℕ} [NeZero d] (Λ : LorentzTransformGen d) : Prop where
+  time_orientation_law : Λ.matrix 0 0 ≥ 1
 
 /-- Proper-orthochronous Lorentz transformation marker in general dimension.
 `proper` and `orthochronous` are interface predicates at this abstraction layer. -/
@@ -269,8 +268,9 @@ theorem lorentz_preserves_interval (Λ : LorentzTransform) (x y : SpaceTimePoint
   rw [h]
   exact (Λ.preserves_metric (fun ν => x ν - y ν) (fun ν => x ν - y ν)).symm
 
-/-- Boost velocity must be subluminal -/
-def ValidBoostVelocity (v : ℝ) : Prop := v^2 < 1
+/-- Boost velocity must be subluminal. -/
+structure ValidBoostVelocity (v : ℝ) : Prop where
+  speed_sq_lt_one : v^2 < 1
 
 /-- Matrix entries for an x-direction Lorentz boost. -/
 noncomputable def lorentzBoostMatrix (v : ℝ) : Fin 4 → Fin 4 → ℝ :=
@@ -295,8 +295,7 @@ theorem lorentzBoostMatrix_preserves_minkowski (v : ℝ)
   intro x y
   let γ := 1 / Real.sqrt (1 - v ^ 2)
   have hpos : 0 < 1 - v ^ 2 := by
-    change v ^ 2 < 1 at h
-    nlinarith [h]
+    nlinarith [h.speed_sq_lt_one]
   have hnonneg : 0 ≤ 1 - v ^ 2 := le_of_lt hpos
   have hsqrt_sq : Real.sqrt (1 - v ^ 2) ^ 2 = 1 - v ^ 2 :=
     Real.sq_sqrt hnonneg

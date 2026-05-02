@@ -16,19 +16,19 @@ open PhysicsLogic.QFT.GaugeTheory
 universe u v w x
 
 /-- Typed framework data for four-dimensional `N = 1` SYM. Field
-configurations, actions, vacua, global form, and the supersymmetric-vacuum
-predicate are real typed fields. -/
+configurations, actions, global form, and supersymmetric-vacuum witnesses are
+real typed fields. -/
 structure FourDimensionalN1SYMData where
   id : String
   yangMills : YangMillsTheoryData.{u, v, w, x}
   Spacetime : Type u
   spacetimeDimension : Nat
   isFourDimensional : spacetimeDimension = 4
-  Vacuum : Type x
-  isSupersymmetricVacuum : Vacuum -> Prop
   globalForm : GaugeGlobalFormData.{u, v, w, x}
   algebraStateSpace : Z2GradedStateSpace.{u}
   supersymmetryAlgebra : SupersymmetryAlgebraData.{u, v} algebraStateSpace
+  vacuumCriterion :
+    SupersymmetricVacuumCriterion.{u, v} algebraStateSpace supersymmetryAlgebra
   supports : List SupportId
   supportsNonempty : supports ≠ []
   notes : String := ""
@@ -36,11 +36,11 @@ structure FourDimensionalN1SYMData where
 structure RegulatorBridgeData
     (theory : FourDimensionalN1SYMData.{u, v, w, x})
     (compactification : SupersymmetricCompactification)
-    (effectiveQuantumMechanics : SUSYQuantumMechanics.{u}) where
+    (effectiveQuantumMechanics : SUSYQuantumMechanics.{u, v}) where
   effectiveStateSpaceMatches :
     effectiveQuantumMechanics.stateSpace = theory.algebraStateSpace
-  preservedSuperchargesNonempty :
-    compactification.boundaryCondition.preservedSupercharges ≠ []
+  preservedSuperchargeWitnessNonempty :
+    Nonempty compactification.boundaryCondition.preservedSuperchargeWitness
   finiteVolumeSupport : SupportId
   boundaryConditionSupport : SupportId
   bridgeSupport : SupportId
@@ -50,7 +50,7 @@ structure CompactifiedSYMRegulator where
   id : String
   theory : FourDimensionalN1SYMData.{u, v, w, x}
   compactification : SupersymmetricCompactification
-  effectiveQuantumMechanics : SUSYQuantumMechanics.{u}
+  effectiveQuantumMechanics : SUSYQuantumMechanics.{u, v}
   regulatorBridge : RegulatorBridgeData theory compactification effectiveQuantumMechanics
   bridgeSupport : SupportId
   caveats : List String := []
@@ -58,7 +58,7 @@ structure CompactifiedSYMRegulator where
 
 def HasSupersymmetricVacuum
     (theory : FourDimensionalN1SYMData.{u, v, w, x}) : Prop :=
-  ∃ vacuum, theory.isSupersymmetricVacuum vacuum
+  ∃ state, theory.vacuumCriterion.isVacuum state
 
 def SupersymmetrySpontaneouslyBroken
     (theory : FourDimensionalN1SYMData.{u, v, w, x}) : Prop :=

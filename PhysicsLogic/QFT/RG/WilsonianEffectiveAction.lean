@@ -24,9 +24,26 @@ descriptions.  The relation is still supplied by the model because cutoffs may
 be represented by energies, lattice spacings, block-spin steps, or other
 parameters, but it must at least be a transitive reflexive order. -/
 structure WilsonianScaleOrder (Scale : Type w) where
-  le : Scale -> Scale -> Prop
-  le_refl : ∀ scale, le scale scale
-  le_trans : ∀ {s t u}, le s t -> le t u -> le s u
+  order : Preorder Scale
+
+/-- Relation view of the selected Wilsonian scale preorder. -/
+def WilsonianScaleOrder.le {Scale : Type w}
+    (scaleOrder : WilsonianScaleOrder Scale) (s t : Scale) : Prop :=
+  letI : Preorder Scale := scaleOrder.order
+  s ≤ t
+
+theorem WilsonianScaleOrder.le_refl {Scale : Type w}
+    (scaleOrder : WilsonianScaleOrder Scale) (scale : Scale) :
+    scaleOrder.le scale scale := by
+  letI : Preorder Scale := scaleOrder.order
+  exact le_rfl
+
+theorem WilsonianScaleOrder.le_trans {Scale : Type w}
+    (scaleOrder : WilsonianScaleOrder Scale) {s t u : Scale}
+    (hst : scaleOrder.le s t) (htu : scaleOrder.le t u) :
+    scaleOrder.le s u := by
+  letI : Preorder Scale := scaleOrder.order
+  exact @Preorder.le_trans Scale scaleOrder.order s t u hst htu
 
 /-- The sense in which a Wilsonian coarse-graining step is controlled. -/
 inductive WilsonianCoarseGrainingControlKind where
@@ -165,13 +182,18 @@ def WilsonianEffectiveActionFromNonperturbativeTheory.toTheoryView
     WilsonianEffectiveActionFromNonperturbativeTheory
       MicroscopicTheory EffectiveField Scale
   theory := action
-  validity := fun candidate =>
-    candidate.definitionMode =
-      QFTDefinitionMode.nonperturbativeWilsonianEffectiveAction ∧
+  ValidTheory :=
+    { candidate :
+        WilsonianEffectiveActionFromNonperturbativeTheory
+          MicroscopicTheory EffectiveField Scale //
+      candidate.definitionMode =
+        QFTDefinitionMode.nonperturbativeWilsonianEffectiveAction ∧
       candidate.rgRealization = action.rgRealization ∧
       candidate.uvScale = action.uvScale ∧
-      candidate.irScale = action.irScale
-  validity_holds := ⟨rfl, rfl, rfl, rfl⟩
+      candidate.irScale = action.irScale }
+  validTheory := fun candidate => candidate.1
+  selectedValidTheory := ⟨action, ⟨rfl, rfl, rfl, rfl⟩⟩
+  selected_eq := rfl
   notes := ""
 
 instance {MicroscopicTheory : Type u} {EffectiveField : Type v} {Scale : Type w} :
@@ -194,7 +216,8 @@ def WilsonianEffectiveActionFromNonperturbativeTheory.toPhilosophyRGFlow
   startTheory := action.microscopicTheory
   endTheory := action.microscopicTheory
   Scale := Scale
-  scaleLe := action.scaleOrder.le
+  scaleOrder :=
+    { order := action.scaleOrder.order }
   uvScale := action.uvScale
   irScale := action.irScale
   uv_le_ir := action.uv_le_ir

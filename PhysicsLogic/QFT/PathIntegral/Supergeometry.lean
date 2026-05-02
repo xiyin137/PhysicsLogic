@@ -244,17 +244,22 @@ structure GrassmannPathIntegralData where
   antiPeriodicBoundaryConditions : ∀ ψ, thermalTranslate ψ = fermionSignFlip ψ
   /-- Constraint labels for Hamiltonian/symplectic reduction. -/
   Constraint : Type
-  /-- Predicate selecting the second-class constraints. -/
-  secondClassConstraint : Constraint → Prop
+  /-- Second-class constraints as typed data, not an arbitrary predicate. -/
+  SecondClassConstraint : Type
+  /-- Inclusion of second-class constraints into the ambient constraint labels. -/
+  secondClassLabel : SecondClassConstraint → Constraint
+  /-- The inclusion remembers which ambient constraint each second-class datum is. -/
+  secondClassLabel_injective : Function.Injective secondClassLabel
   /-- Dirac bracket restricted to the constraint sector. -/
   diracBracket : Constraint → Constraint → ℂ
   /-- Dirac brackets are antisymmetric on constraints. -/
   diracBracket_antisymmetric : ∀ c₁ c₂, diracBracket c₁ c₂ = -diracBracket c₂ c₁
+  /-- Selected Dirac partner witnessing the nondegenerate constraint pairing. -/
+  diracPartner : SecondClassConstraint → SecondClassConstraint
   /-- Nondegeneracy condition expressing that the second-class constraint matrix
       can be used to eliminate second-class constraints. -/
-  secondClassConstraintsHandledByDiracBracket :
-    ∀ c, secondClassConstraint c →
-      ∃ c', secondClassConstraint c' ∧ diracBracket c c' ≠ 0
+  diracBracket_pairing_nonzero :
+    ∀ c, diracBracket (secondClassLabel c) (secondClassLabel (diracPartner c)) ≠ 0
 
 /- ============= SUPER VECTOR SPACES AND SUPERMANIFOLDS ============= -/
 
@@ -344,7 +349,7 @@ structure BlockDInverse {G : GrassmannAlgebra} {m n : ℕ}
 state existence.  Computations use the bundled `BlockDInverse` witness. -/
 def Supermatrix.isBlockDInvertible {G : GrassmannAlgebra} {m n : ℕ}
     (ops : BerezinianFormulaOps G) (M : Supermatrix G m n) : Prop :=
-  ∃ _hD : BlockDInverse ops M, True
+  Nonempty (BlockDInverse ops M)
 
 /-- The proper Berezinian value of a block-`D`-invertible supermatrix:
 `Ber(M) = det(A - B D⁻¹ C) * det(D)⁻¹`.

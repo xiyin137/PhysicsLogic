@@ -207,18 +207,12 @@ structure OPETheory (d : ℕ) where
   /-- Operator Product Expansion -/
   operatorProductExpansion : ∀ {H : Type _},
     OPEPairConfiguration d H → List (OPECoefficient d × QuasiPrimary d H)
-  /-- Predicate that the selected OPE channel converges for this insertion
-      configuration. The following convergence law proves this predicate from
-      the usual separated-insertions domain instead of merely producing an
-      unrelated positive radius. -/
-  opeConvergesInConfiguration : ∀ {H : Type _},
-    OPEPairConfiguration d H → List (Fin d → ℝ) → Prop
-  /-- OPE convergence: the expansion converges when |x-y| < |y-z| for any other operator at z -/
+  /-- OPE convergence supplies a positive local radius in the standard
+      separated-insertions domain `|x-y| < |y-z|`. -/
   ope_convergence : ∀ {H : Type _}
     (domain : OPESeparatedConfiguration d H),
-    opeConvergesInConfiguration domain.channel domain.otherInsertions ∧
-      ∃ (radius : LengthScale), radius > 0 ∧
-        euclideanDistance domain.channel.leftPoint domain.channel.rightPoint < radius
+    ∃ (radius : LengthScale), radius > 0 ∧
+      euclideanDistance domain.channel.leftPoint domain.channel.rightPoint < radius
   /-- Left-nested OPE channel `(φ_i φ_j) φ_k` in the overlap region. -/
   leftNestedOPE : ∀ {H : Type _},
     OPETripleConfiguration d H → List (OPECoefficient d × QuasiPrimary d H)
@@ -233,6 +227,19 @@ structure OPETheory (d : ℕ) where
   identityOperator : ∀ (H : Type _), QuasiPrimary d H
   /-- Identity dimension is 0 -/
   identity_dimension : ∀ (H : Type _), (identityOperator H).scaling_dim = 0
+
+namespace OPETheory
+
+/-- Derived OPE convergence predicate for a displayed channel and its other
+insertions: the two OPE insertions are separated from every other insertion. -/
+def opeConvergesInConfiguration {d : ℕ} (_theory : OPETheory d)
+    {H : Type _} (channel : OPEPairConfiguration d H)
+    (otherInsertions : List (Fin d → ℝ)) : Prop :=
+  ∀ z ∈ otherInsertions,
+    euclideanDistance channel.leftPoint channel.rightPoint <
+      euclideanDistance channel.rightPoint z
+
+end OPETheory
 
 /- ============= CORRELATION FUNCTIONS ============= -/
 
@@ -334,15 +341,16 @@ structure UnitarityTheory (d : ℕ) where
   /-- Unitarity bound: Δ ≥ (d-2)/2 + ℓ for spin ℓ -/
   unitarity_bound : ∀ {H : Type _} (φ : QuasiPrimary d H),
     φ.scaling_dim ≥ φ.spin + (d - 2 : ℝ) / 2
-  /-- Predicate saying that a displayed quasi-primary is a free scalar in this
-      CFT package. A generic CFT need not contain such a field. -/
-  IsFreeScalar : ∀ {H : Type _}, QuasiPrimary d H → Prop
-  /-- Free scalar fields saturate the scalar unitarity bound when they are
-      present; the structure does not assert that every CFT has one. -/
+  /-- Typed free-scalar witnesses present in this CFT package. A generic CFT
+      may have an empty witness family. -/
+  freeScalarWitness : (H : Type _) → Type _
+  freeScalarPrimary : ∀ {H : Type _},
+    freeScalarWitness H → QuasiPrimary d H
+  /-- Free scalar witnesses saturate the scalar unitarity bound. -/
   free_scalar_saturates : ∀ {H : Type _}
-    (φ : QuasiPrimary d H),
-    IsFreeScalar φ →
-      φ.scaling_dim = (d - 2 : ℝ) / 2 ∧ φ.spin = 0
+    (witness : freeScalarWitness H),
+    (freeScalarPrimary witness).scaling_dim = (d - 2 : ℝ) / 2 ∧
+      (freeScalarPrimary witness).spin = 0
   /-- Radial-reflection pairing used for Euclidean reflection positivity. -/
   reflectionPairing : ∀ {H : Type _},
     QuasiPrimary d H → QuasiPrimary d H → ComplexAmplitude
@@ -361,6 +369,16 @@ structure UnitarityTheory (d : ℕ) where
   reflection_positivity : ∀ {H : Type _}
     (φ : QuasiPrimary d H),
     0 ≤ reflectionNormSq φ
+
+namespace UnitarityTheory
+
+/-- Derived predicate view: a quasi-primary is a free scalar when it is the
+image of a typed free-scalar witness. -/
+def IsFreeScalar {d : ℕ} (theory : UnitarityTheory d)
+    {H : Type _} (φ : QuasiPrimary d H) : Prop :=
+  ∃ witness, theory.freeScalarPrimary witness = φ
+
+end UnitarityTheory
 
 /- ============= STRESS-ENERGY TENSOR ============= -/
 

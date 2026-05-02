@@ -111,13 +111,16 @@ def QCDSector.toTheoryView
   id := mkCanonicalFrameworkId .gaugeYangMills
   Theory := QCDSector.{u, v, w, x}
   theory := sector
-  validity := fun candidate =>
-    candidate.definitionMode =
-      QFTDefinitionMode.sectorUVCompleteInsideLargerEFT ∧
+  ValidTheory :=
+    { candidate : QCDSector.{u, v, w, x} //
+      candidate.definitionMode =
+        QFTDefinitionMode.sectorUVCompleteInsideLargerEFT ∧
       candidate.weakCouplingRadius = sector.weakCouplingRadius ∧
       candidate.latticeDefinitionSupport = sector.latticeDefinitionSupport ∧
-      candidate.continuumLimitSupport = sector.continuumLimitSupport
-  validity_holds := ⟨rfl, rfl, rfl, rfl⟩
+      candidate.continuumLimitSupport = sector.continuumLimitSupport }
+  validTheory := fun candidate => candidate.1
+  selectedValidTheory := ⟨sector, ⟨rfl, rfl, rfl, rfl⟩⟩
+  selected_eq := rfl
   notes := ""
 
 instance : PhysicsLogic.Philosophy.FrameworkToTheory

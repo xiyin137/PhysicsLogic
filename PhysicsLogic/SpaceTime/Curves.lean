@@ -12,37 +12,44 @@ noncomputable def tangentVector (γ : Curve) (t : ℝ) : Fin 4 → ℝ :=
   fun μ => deriv (fun s => γ s μ) t
 
 /-- Timelike curve (valid particle worldline) -/
-def TimelikeCurve (metric : SpacetimeMetric) (γ : Curve) : Prop :=
-  ∀ t, innerProduct metric (γ t) (tangentVector γ t) (tangentVector γ t) < 0
+structure TimelikeCurve (metric : SpacetimeMetric) (γ : Curve) : Prop where
+  /-- The tangent vector has negative norm at every parameter value. -/
+  timelike_tangent : ∀ t, innerProduct metric (γ t) (tangentVector γ t) (tangentVector γ t) < 0
 
 /-- Null curve (light ray) -/
-def NullCurve (metric : SpacetimeMetric) (γ : Curve) : Prop :=
-  ∀ t, innerProduct metric (γ t) (tangentVector γ t) (tangentVector γ t) = 0
+structure NullCurve (metric : SpacetimeMetric) (γ : Curve) : Prop where
+  /-- The tangent vector has zero norm at every parameter value. -/
+  null_tangent : ∀ t, innerProduct metric (γ t) (tangentVector γ t) (tangentVector γ t) = 0
 
 /-- Spacelike curve (unphysical) -/
-def SpacelikeCurve (metric : SpacetimeMetric) (γ : Curve) : Prop :=
-  ∀ t, innerProduct metric (γ t) (tangentVector γ t) (tangentVector γ t) > 0
+structure SpacelikeCurve (metric : SpacetimeMetric) (γ : Curve) : Prop where
+  /-- The tangent vector has positive norm at every parameter value. -/
+  spacelike_tangent : ∀ t, innerProduct metric (γ t) (tangentVector γ t) (tangentVector γ t) > 0
 
 /-- Inextendible curve: has no future or past endpoint.
     For a curve γ : ℝ → M, inextendibility means γ does not converge
     to a limit as the parameter approaches +∞ or -∞. -/
-def Inextendible (γ : Curve) : Prop :=
-  (∀ p : SpaceTimePoint, ∃ ε > 0, ∀ T : ℝ, ∃ t, t > T ∧ ‖γ t - p‖ ≥ ε) ∧
-  (∀ p : SpaceTimePoint, ∃ ε > 0, ∀ T : ℝ, ∃ t, t < T ∧ ‖γ t - p‖ ≥ ε)
+structure Inextendible (γ : Curve) : Prop where
+  /-- No spacetime point is a future endpoint approached by the curve. -/
+  future_no_endpoint :
+    ∀ p : SpaceTimePoint, ∃ ε > 0, ∀ T : ℝ, ∃ t, t > T ∧ ‖γ t - p‖ ≥ ε
+  /-- No spacetime point is a past endpoint approached by the curve. -/
+  past_no_endpoint :
+    ∀ p : SpaceTimePoint, ∃ ε > 0, ∀ T : ℝ, ∃ t, t < T ∧ ‖γ t - p‖ ≥ ε
 
 /-- Worldline (synonym for curve, emphasizing physical interpretation) -/
 abbrev Worldline := Curve
 
 /-- Timelike worldline (from old SpaceTime.lean for backward compatibility) -/
-def TimelikeWorldline (γ : Worldline) : Prop :=
+abbrev TimelikeWorldline (γ : Worldline) : Prop :=
   TimelikeCurve minkowskiMetric γ
 
 /-- Spacelike worldline -/
-def SpacelikeWorldline (γ : Worldline) : Prop :=
+abbrev SpacelikeWorldline (γ : Worldline) : Prop :=
   SpacelikeCurve minkowskiMetric γ
 
 /-- Null worldline -/
-def NullWorldline (γ : Worldline) : Prop :=
+abbrev NullWorldline (γ : Worldline) : Prop :=
   NullCurve minkowskiMetric γ
 
 /-- Four-velocity (tangent to worldline) -/
@@ -54,9 +61,11 @@ noncomputable def FourAcceleration (γ : Worldline) (t : ℝ) : SpaceTimePoint :
   fun μ => deriv (fun s => FourVelocity γ s μ) t
 
 /-- Inertial observer (unaccelerated in Minkowski space) -/
-def InertialObserver (γ : Worldline) : Prop :=
-  TimelikeWorldline γ ∧
-  ∀ t, deriv (FourVelocity γ) t = fun _ => 0
+structure InertialObserver (γ : Worldline) : Prop where
+  /-- Inertial observers follow timelike worldlines. -/
+  timelike_worldline : TimelikeWorldline γ
+  /-- Four-acceleration vanishes in inertial coordinates. -/
+  fourVelocity_deriv_zero : ∀ t, deriv (FourVelocity γ) t = fun _ => 0
 
 /-- Structure for worldline theory bundling normalization properties -/
 structure WorldlineTheory (metric : SpacetimeMetric) where

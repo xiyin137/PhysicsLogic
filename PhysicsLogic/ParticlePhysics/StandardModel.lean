@@ -609,11 +609,13 @@ structure StandardModelPhysicalCouplingDefinition
   scale : ScaleParameter
   bareCouplingAtRegulator : pathIntegral.Regulator -> BareCoupling
   physicalCoupling : PhysicalCoupling
-  relation :
-    pathIntegral.Regulator -> BareCoupling -> PhysicalCoupling -> Prop
-  relation_holds :
+  /-- Residual of the physical-coupling definition at each regulator. -/
+  couplingResidual :
+    pathIntegral.Regulator -> BareCoupling -> PhysicalCoupling -> ℝ
+  couplingResidual_vanishes :
     ∀ regulator,
-      relation regulator (bareCouplingAtRegulator regulator) physicalCoupling
+      couplingResidual regulator (bareCouplingAtRegulator regulator)
+        physicalCoupling = 0
   prescriptionSupport : SupportId
 
 structure StandardModelPhysicalOperatorDefinition
@@ -623,10 +625,10 @@ structure StandardModelPhysicalOperatorDefinition
   PhysicalOperator : Type*
   selectedBareOperator : pathIntegral.BareOperator
   physicalOperator : PhysicalOperator
-  relationToBareInsertion :
-    pathIntegral.BareOperator -> PhysicalOperator -> Prop
-  relation_holds :
-    relationToBareInsertion selectedBareOperator physicalOperator
+  /-- Residual of the physical-operator normalization condition. -/
+  operatorResidual : pathIntegral.BareOperator -> PhysicalOperator -> ℝ
+  operatorResidual_vanishes :
+    operatorResidual selectedBareOperator physicalOperator = 0
   normalizationSupport : SupportId
 
 /-- Renormalized Standard Model presentation: physical couplings and physical

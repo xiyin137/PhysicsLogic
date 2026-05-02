@@ -21,10 +21,13 @@ def trivialRep {G V : Type _} [Group G] [AddCommGroup V] [Module ℝ V] :
   preserves_one := rfl
   preserves_mul := by intros; rfl
 
-/-- Irreducible representation -/
-def isIrreducible {G V : Type _} [Group G] [AddCommGroup V] [Module ℝ V]
-    (ρ : Representation G V) : Prop :=
-  ∀ (W : Submodule ℝ V), (∀ g : G, W.map (ρ.toFun g) ≤ W) → W = ⊥ ∨ W = ⊤
+/-- An irreducible representation has no invariant submodules other than
+zero and the whole representation space. -/
+structure IrreducibleRepresentation
+    {G V : Type _} [Group G] [AddCommGroup V] [Module ℝ V]
+    (ρ : Representation G V) : Prop where
+  invariant_submodule_trivial :
+    ∀ (W : Submodule ℝ V), (∀ g : G, W.map (ρ.toFun g) ≤ W) → W = ⊥ ∨ W = ⊤
 
 /-- Intertwiner (equivariant map between representations) -/
 structure Intertwiner {G V W : Type _} [Group G] [AddCommGroup V] [Module ℝ V]
@@ -50,7 +53,7 @@ structure RepresentationOps (G : Type _) [Group G] where
   schur_lemma : ∀ {V W : Type _} [AddCommGroup V] [Module ℝ V]
     [AddCommGroup W] [Module ℝ W]
     (ρ : Representation G V) (σ : Representation G W)
-    (_hρ : isIrreducible ρ) (_hσ : isIrreducible σ)
+    (_hρ : IrreducibleRepresentation ρ) (_hσ : IrreducibleRepresentation σ)
     (f : Intertwiner ρ σ),
     Function.Bijective f.toLinearMap ∨ f.toLinearMap = 0
 

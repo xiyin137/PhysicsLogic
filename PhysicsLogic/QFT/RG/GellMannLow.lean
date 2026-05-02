@@ -64,10 +64,10 @@ structure SchemeDefiningCondition where
   renormalizationPoint : KinematicDatum
   bareQuantity : BareQuantity
   renormalizedQuantity : RenormalizedQuantity
-  /-- Scheme-defining relation at the chosen renormalization point. -/
-  condition : KinematicDatum -> BareQuantity -> RenormalizedQuantity -> Prop
-  condition_holds :
-    condition renormalizationPoint bareQuantity renormalizedQuantity
+  /-- Residual of the scheme-defining equation at the chosen point. -/
+  conditionResidual : KinematicDatum -> BareQuantity -> RenormalizedQuantity -> ℝ
+  residual_vanishes_at_selected :
+    conditionResidual renormalizationPoint bareQuantity renormalizedQuantity = 0
   support : PhysicsLogic.PaperLogic.SupportId
   notes : String := ""
 
@@ -83,10 +83,11 @@ structure FinitePartConvention where
   selectedExpressions : List RegulatedExpression
   selectedExpressionsNonempty : selectedExpressions ≠ []
   finitePart : RegulatedExpression -> FinitePart
-  finitePartRelation : RegulatedExpression -> FinitePart -> Prop
-  finitePart_satisfies_relation :
+  /-- Residual of the finite-part subtraction convention. -/
+  finitePartResidual : RegulatedExpression -> FinitePart -> ℝ
+  finitePart_residual_vanishes :
     ∀ expression, expression ∈ selectedExpressions ->
-      finitePartRelation expression (finitePart expression)
+      finitePartResidual expression (finitePart expression) = 0
   support : PhysicsLogic.PaperLogic.SupportId
   notes : String := ""
 

@@ -108,10 +108,6 @@ noncomputable def twoModeFockGrading : Z2GradedStateSpace where
   parityOperatorLinear := twoModeParity_linear
   parityInvolution := twoModeParity_involution
   paritySelfAdjoint := twoModeParity_selfAdjoint
-  bosonicSector := fun state => twoModeParityOperator state = state
-  fermionicSector := fun state => twoModeParityOperator state = -state
-  bosonicSector_iff_fixed := fun _ => Iff.rfl
-  fermionicSector_iff_neg := fun _ => Iff.rfl
   bosonicSector_substantive := ⟨0, twoModeParity_zero⟩
   fermionicSector_substantive := ⟨0, by simpa using twoModeParity_zero⟩
   sectorIntersection_zero := twoMode_sectorIntersection_zero
@@ -193,14 +189,21 @@ noncomputable def twoModeSUSYAlgebra :
   centralChargeSupport := mkSupportId "examples.susy_qm.no_central_charge"
   notes := "Trivial algebra used to validate the typed SUSY algebra interface."
 
-/-- Vacuum predicate for the trivial Hamiltonian example. -/
+/-- Vacuum witness for the trivial Hamiltonian example. -/
 noncomputable def trivialVacuumCriterion :
-    SupersymmetricVacuumCriterion twoModeFockGrading where
+    SupersymmetricVacuumCriterion twoModeFockGrading twoModeSUSYAlgebra where
   id := "examples.susy_qm.trivial_vacuum_criterion"
-  isVacuum := fun state => state = 0
-  zeroEnergyCondition := fun state => twoModeSUSYAlgebra.hamiltonian state = 0
-  annihilatedBySupercharges := fun state =>
-    ∀ Q ∈ twoModeSUSYAlgebra.supercharges, Q.action state = 0
+  VacuumLabel := PUnit
+  vacuumState := fun _ => 0
+  vacuaNonempty := ⟨PUnit.unit⟩
+  vacuumZeroEnergy := by
+    intro label
+    rfl
+  vacuumAnnihilatedBySupercharges := by
+    intro label Q hQ
+    simp [twoModeSUSYAlgebra] at hQ
+    subst Q
+    simp [zeroOddSupercharge]
   support := mkSupportId "examples.susy_qm.trivial_vacuum_criterion"
   notes := "Ground-state criterion for the finite-dimensional validation model."
 
@@ -216,7 +219,7 @@ noncomputable def trivialSUSYQuantumMechanics : SUSYQuantumMechanics where
 
 /-- Positive regulator values for the finite-dimensional Witten-index example.
 The positivity predicate is carried by a real scale, so the example does not
-validate the index interface with a vacuous `True` condition. -/
+validate the index interface with a vacuous always-satisfied condition. -/
 structure ValidationBeta where
   value : ℝ
   positive : value > 0
@@ -247,8 +250,8 @@ noncomputable def trivialWittenIndexData : WittenIndexData.{0, 0, 0, 0} where
   positiveEnergyPairingSupport := mkSupportId "examples.susy_qm.trivial_pairing"
   notes := "Validation instance for typed Witten-index data."
 
-theorem trivialWittenIndex_nonzero :
-    WittenIndexNonzero trivialWittenIndexData := by
+noncomputable def trivialWittenIndex_nonzero :
+    NonzeroWittenIndexWitness trivialWittenIndexData := by
   refine ⟨validationBetaOne, validationBetaOne.positive, ?_⟩
   change (1 : Int) ≠ 0
   norm_num
@@ -304,7 +307,8 @@ private theorem pairedSupercharge_mapsBosonsToFermions :
   intro state hstate
   change twoModeParityOperator (pairedSuperchargeAction state) =
     -pairedSuperchargeAction state
-  rw [pairedSupercharge_odd, hstate]
+  have hparity : twoModeParityOperator state = state := hstate
+  rw [pairedSupercharge_odd, hparity]
 
 private theorem pairedSupercharge_mapsFermionsToBosons :
     ∀ state,
@@ -313,8 +317,12 @@ private theorem pairedSupercharge_mapsFermionsToBosons :
   intro state hstate
   change twoModeParityOperator (pairedSuperchargeAction state) =
     pairedSuperchargeAction state
-  rw [pairedSupercharge_odd, hstate]
-  rw [pairedSupercharge_neg]
+  have hparity : twoModeParityOperator state = -state := hstate
+  rw [pairedSupercharge_odd, hparity]
+  have hneg :
+      pairedSuperchargeAction (-state) = -pairedSuperchargeAction state :=
+    pairedSupercharge_neg state
+  rw [hneg]
   simp
 
 /-- Nonzero odd supercharge for the finite paired-spectrum validation model. -/
@@ -397,7 +405,8 @@ private theorem pairedHamiltonian_preservesBosons :
         twoModeFockGrading.bosonicSector (pairedHamiltonian state) := by
   intro state hstate
   change twoModeParityOperator (pairedHamiltonian state) = pairedHamiltonian state
-  rw [pairedHamiltonian_even, hstate]
+  have hparity : twoModeParityOperator state = state := hstate
+  rw [pairedHamiltonian_even, hparity]
 
 private theorem pairedHamiltonian_preservesFermions :
     ∀ state,
@@ -405,7 +414,9 @@ private theorem pairedHamiltonian_preservesFermions :
         twoModeFockGrading.fermionicSector (pairedHamiltonian state) := by
   intro state hstate
   change twoModeParityOperator (pairedHamiltonian state) = -pairedHamiltonian state
-  rw [pairedHamiltonian_even, hstate, pairedHamiltonian_neg]
+  have hparity : twoModeParityOperator state = -state := hstate
+  rw [pairedHamiltonian_even, hparity]
+  exact pairedHamiltonian_neg state
 
 /-- Nontrivial finite-dimensional SUSY algebra. The closure relation computes
 the Hamiltonian from the displayed nonzero odd supercharge. -/
@@ -584,25 +595,23 @@ theorem unpairedBosonicZeroMode_superchargeAnnihilated :
     simp [pairedSuperchargeAction, unpairedBosonicZeroMode, basisState,
       EuclideanSpace.single_apply, idx0, idx1, idx3]
 
-/-- Vacuum predicate for the nontrivial finite-spectrum model. -/
+/-- Vacuum witness for the nontrivial finite-spectrum model. -/
 noncomputable def pairedSpectrumVacuumCriterion :
-    SupersymmetricVacuumCriterion twoModeFockGrading where
+    SupersymmetricVacuumCriterion twoModeFockGrading pairedSpectrumSUSYAlgebra where
   id := "examples.susy_qm.paired_spectrum_vacuum_criterion"
-  isVacuum := fun state =>
-    state = unpairedBosonicZeroMode ∧
-      pairedSpectrumSUSYAlgebra.hamiltonian state = 0 ∧
-      pairedOddSupercharge.action state = 0
-  zeroEnergyCondition := fun state => pairedSpectrumSUSYAlgebra.hamiltonian state = 0
-  annihilatedBySupercharges := fun state =>
-    ∀ Q ∈ pairedSpectrumSUSYAlgebra.supercharges, Q.action state = 0
+  VacuumLabel := PUnit
+  vacuumState := fun _ => unpairedBosonicZeroMode
+  vacuaNonempty := ⟨PUnit.unit⟩
+  vacuumZeroEnergy := by
+    intro label
+    exact unpairedBosonicZeroMode_zeroEnergy
+  vacuumAnnihilatedBySupercharges := by
+    intro label Q hQ
+    simp [pairedSpectrumSUSYAlgebra] at hQ
+    subst Q
+    exact unpairedBosonicZeroMode_superchargeAnnihilated
   support := mkSupportId "examples.susy_qm.paired_spectrum_vacuum_criterion"
   notes := "Bosonic zero mode unpaired by the positive-energy boson/fermion pair."
-
-theorem pairedSpectrumVacuumCriterion_hasVacuum :
-    ∃ state, pairedSpectrumVacuumCriterion.isVacuum state := by
-  refine ⟨unpairedBosonicZeroMode, ?_⟩
-  exact ⟨rfl, unpairedBosonicZeroMode_zeroEnergy,
-    unpairedBosonicZeroMode_superchargeAnnihilated⟩
 
 /-- Nontrivial finite-dimensional SUSY-QM package. -/
 noncomputable def pairedSpectrumSUSYQuantumMechanics : SUSYQuantumMechanics where
@@ -694,16 +703,16 @@ theorem pairedSpectrumWittenIndex_betaIndependent :
       simp [pairedSpectrumTraceExpressionAt,
         FiniteWittenTraceExpression.indexContribution]
 
-theorem pairedSpectrumWittenIndex_nonzero :
-    WittenIndexNonzero pairedSpectrumWittenIndexData := by
+noncomputable def pairedSpectrumWittenIndex_nonzero :
+    NonzeroWittenIndexWitness pairedSpectrumWittenIndexData := by
   refine ⟨validationBetaOne, validationBetaOne.positive, ?_⟩
   simp [pairedSpectrumWittenIndexData, pairedSpectrumTraceExpressionAt,
     FiniteWittenTraceExpression.indexContribution]
 
 /-- The concrete finite trace value `1` proves nonzero Witten index through
 the generic trace-to-index theorem. -/
-theorem pairedSpectrumWittenIndex_nonzero_from_traceValue :
-    WittenIndexNonzero pairedSpectrumWittenIndexData := by
+noncomputable def pairedSpectrumWittenIndex_nonzero_from_traceValue :
+    NonzeroWittenIndexWitness pairedSpectrumWittenIndexData := by
   apply WittenIndexDefined.nonzero_of_traceValue_ne_zero
     pairedSpectrumWittenIndexData pairedSpectrumWittenIndexData.traceFormula
     validationBetaOne validationBetaOne.positive
@@ -751,21 +760,16 @@ noncomputable def pairedSpectrumFiniteGroundStateSpectrum :
     FiniteBlockGroundStateSpectrum.{0, 0} ValidationBeta where
   toFiniteBlockPairedSpectrum := pairedSpectrumFiniteBlockPairedSpectrum
   State := TwoModeFockState
-  zeroEnergyCondition := fun state => pairedSpectrumSUSYAlgebra.hamiltonian state = 0
   stateEnergy := fun state => ‖pairedSpectrumSUSYAlgebra.hamiltonian state‖
-  zeroEnergy_iff_stateEnergy_zero := by
+  stateEnergy_nonnegative := by
     intro state
-    constructor
-    · intro h
-      simp [h]
-    · intro h
-      exact norm_eq_zero.mp h
+    exact norm_nonneg _
   bosonicZeroModeState := fun _ => unpairedBosonicZeroMode
   fermionicZeroModeState := fun mode => Fin.elim0 mode
   bosonicZeroMode_zeroEnergy := by
     intro mode
     cases mode
-    exact unpairedBosonicZeroMode_zeroEnergy
+    simp [unpairedBosonicZeroMode_zeroEnergy]
   fermionicZeroMode_zeroEnergy := by
     intro mode
     exact Fin.elim0 mode
@@ -795,6 +799,17 @@ theorem pairedSpectrumFinitePairedSpectrum_betaIndependent
       pairedSpectrumFinitePairedSpectrum.gradedTraceReal beta₂ :=
   pairedSpectrumFinitePairedSpectrum.gradedTraceReal_betaIndependent beta₁ beta₂
 
+theorem pairedSpectrumFinitePairedSpectrum_zeroModeIndex_eq_one :
+    pairedSpectrumFinitePairedSpectrum.zeroModeIndex = 1 := by
+  change
+    (pairedSpectrumFiniteBlockPairedSpectrum.toFinitePairedSpectrum).zeroModeIndex =
+      (1 : Int)
+  rw [FiniteBlockPairedSpectrum.toFinitePairedSpectrum_zeroModeIndex_eq
+    pairedSpectrumFiniteBlockPairedSpectrum]
+  simp [pairedSpectrumFiniteBlockPairedSpectrum,
+    FiniteBlockPairedSpectrum.bosonicZeroModes,
+    FiniteBlockPairedSpectrum.fermionicZeroModes]
+
 /-- Witten-index data derived from the finite paired-spectrum cancellation
 library, rather than from a hand-written constant trace formula. -/
 noncomputable def pairedSpectrumDerivedWittenIndexData :
@@ -816,36 +831,25 @@ theorem pairedSpectrumDerivedWittenTrace_real_eq_index
         (pairedSpectrumDerivedWittenIndexData.traceExpressionAt beta)) : ℝ) :=
   (pairedSpectrumDerivedWittenIndexData.traceExpressionAt beta).realTrace_eq_index
 
-theorem pairedSpectrumDerivedWittenIndex_nonzero :
-    WittenIndexNonzero pairedSpectrumDerivedWittenIndexData := by
-  refine ⟨validationBetaOne, validationBetaOne.positive, ?_⟩
-  change (pairedSpectrumFinitePairedSpectrum.zeroModeIndex) ≠ 0
-  change (1 : Int) ≠ 0
-  norm_num
-
-/-- The concrete nonzero finite index has an actual zero-mode sector in the
-block-derived finite spectrum. -/
-theorem pairedSpectrum_nonzeroIndex_zeroMode_present :
-    0 < pairedSpectrumFiniteBlockPairedSpectrum.bosonicZeroModes ∨
-      0 < pairedSpectrumFiniteBlockPairedSpectrum.fermionicZeroModes := by
-  have h_nonzero : pairedSpectrumFinitePairedSpectrum.zeroModeIndex ≠ 0 := by
-    change (1 : Int) ≠ 0
+noncomputable def pairedSpectrumDerivedWittenIndex_nonzero :
+    NonzeroWittenIndexWitness pairedSpectrumDerivedWittenIndexData := by
+  let spectrum := pairedSpectrumFinitePairedSpectrum
+  have h_index : spectrum.zeroModeIndex ≠ 0 := by
+    change pairedSpectrumFinitePairedSpectrum.zeroModeIndex ≠ 0
+    rw [pairedSpectrumFinitePairedSpectrum_zeroModeIndex_eq_one]
     norm_num
-  exact
-    FiniteBlockPairedSpectrum.zeroModeIndex_nonzero_implies_zeroMode_present
-      pairedSpectrumFiniteBlockPairedSpectrum h_nonzero
-
-/-- The concrete nonzero finite index identifies an inhabited typed zero-mode
-sector, not just a positive numeric count. -/
-theorem pairedSpectrum_nonzeroIndex_zeroMode_nonempty :
-    Nonempty pairedSpectrumFiniteBlockPairedSpectrum.BosonicZeroMode ∨
-      Nonempty pairedSpectrumFiniteBlockPairedSpectrum.FermionicZeroMode := by
-  have h_nonzero : pairedSpectrumFinitePairedSpectrum.zeroModeIndex ≠ 0 := by
-    change (1 : Int) ≠ 0
-    norm_num
-  exact
-    FiniteBlockPairedSpectrum.zeroModeIndex_nonzero_implies_zeroMode_nonempty
-      pairedSpectrumFiniteBlockPairedSpectrum h_nonzero
+  exact spectrum.toWittenIndexData_nonzero
+    "examples.susy_qm.paired_spectrum_derived_witten_index"
+    pairedSpectrumSUSYQuantumMechanics
+    ⟨validationBetaOne, validationBetaOne.positive⟩
+    PUnit.unit
+    (mkSupportId "examples.susy_qm.paired_spectrum.index_definition")
+    (mkSupportId "examples.susy_qm.paired_spectrum.derived_trace")
+    (mkSupportId "examples.susy_qm.paired_spectrum.beta_independence")
+    (mkSupportId "examples.susy_qm.paired_spectrum.positive_pairing")
+    validationBetaOne
+    validationBetaOne.positive
+    h_index
 
 /-- The concrete nonzero finite index produces an actual zero-energy state in a
 graded sector of the finite SUSY-QM model. -/
@@ -857,13 +861,17 @@ theorem pairedSpectrum_nonzeroIndex_zeroEnergyState :
   have h_nonzero :
       (FiniteBlockPairedSpectrum.toFinitePairedSpectrum
         pairedSpectrumFiniteGroundStateSpectrum.toFiniteBlockPairedSpectrum).zeroModeIndex ≠ 0 := by
-    change (1 : Int) ≠ 0
-    norm_num
+    rw [FiniteBlockPairedSpectrum.toFinitePairedSpectrum_zeroModeIndex_eq
+      pairedSpectrumFiniteGroundStateSpectrum.toFiniteBlockPairedSpectrum]
+    simp [pairedSpectrumFiniteGroundStateSpectrum,
+      pairedSpectrumFiniteBlockPairedSpectrum,
+      FiniteBlockPairedSpectrum.bosonicZeroModes,
+      FiniteBlockPairedSpectrum.fermionicZeroModes]
   rcases
     FiniteBlockGroundStateSpectrum.zeroModeIndex_nonzero_implies_zeroEnergyState
       pairedSpectrumFiniteGroundStateSpectrum h_nonzero with
     ⟨state, hzero, hmode⟩
-  refine ⟨state, hzero, ?_⟩
+  refine ⟨state, norm_eq_zero.mp hzero, ?_⟩
   cases hmode with
   | inl h_boson =>
       rcases h_boson with ⟨mode, hstate⟩
@@ -976,11 +984,11 @@ theorem pairedSpectrumSUSYQM_computedIndex_sound :
         pairedSpectrumSUSYQMExampleAudit.validatedCapabilities ∧
       WittenIndexDefined pairedSpectrumWittenIndexData ∧
       WittenIndexBetaIndependent pairedSpectrumWittenIndexData ∧
-      WittenIndexNonzero pairedSpectrumWittenIndexData := by
+      Nonempty (NonzeroWittenIndexWitness pairedSpectrumWittenIndexData) := by
   exact ⟨by simp [pairedSpectrumSUSYQMExampleAudit],
     pairedSpectrumWittenIndexData.traceFormula,
     pairedSpectrumWittenIndex_betaIndependent,
-    pairedSpectrumWittenIndex_nonzero⟩
+    ⟨pairedSpectrumWittenIndex_nonzero⟩⟩
 
 /-- The audit entry for the nonzero-index ground-state bridge is tied to the
 general finite-spectrum theorem and the concrete zero-energy state law. -/

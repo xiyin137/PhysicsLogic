@@ -202,86 +202,93 @@ example
 
 /-- The explicit stagnation field and pressure solve steady planar
 incompressible Navier-Stokes with zero body force. -/
-theorem stagnation_satisfies_steady_planar_incompressible_navier_stokes
+example
     (ρ ν a : ℝ) (hρ : 0 < ρ) :
     SatisfiesSteadyPlanarIncompressibleNavierStokes ρ ν
       (fun _ _ => 0) (fun _ _ => 0)
       (stagnationU a) (stagnationV a) (stagnationPressure ρ a) := by
-  intro x y
-  have hρ_ne : ρ ≠ 0 := ne_of_gt hρ
-  have h_div :
-      planarDivergence (stagnationU a) (stagnationV a) x y = 0 := by
-    unfold planarDivergence
-    rw [stagnationU_dx, stagnationV_dy]
-    ring
-  have h_conv_x :
-      steadyPlanarConvectiveX (stagnationU a) (stagnationV a) x y =
-        a ^ 2 * x := by
-    unfold steadyPlanarConvectiveX
-    rw [stagnationU_dx, stagnationU_dy]
-    unfold stagnationU stagnationV
-    ring
-  have h_conv_y :
-      steadyPlanarConvectiveY (stagnationU a) (stagnationV a) x y =
-        a ^ 2 * y := by
-    unfold steadyPlanarConvectiveY
-    rw [stagnationV_dx, stagnationV_dy]
-    unfold stagnationU stagnationV
-    ring
-  have h_pressure_x :
-      deriv (fun s => stagnationPressure ρ a s y) x =
-        -ρ * a ^ 2 * x := by
-    unfold stagnationPressure
-    ring_nf
-    simp
-    ring
-  have h_pressure_y :
-      deriv (fun s => stagnationPressure ρ a x s) y =
-        -ρ * a ^ 2 * y := by
-    unfold stagnationPressure
-    ring_nf
-    simp
-    ring
-  have h_lap_u :
-      planarScalarLaplacian (stagnationU a) x y = 0 := by
-    unfold planarScalarLaplacian
-    have hx : (fun s => deriv (fun r => stagnationU a r y) s) = fun _ => a := by
-      funext s
-      exact stagnationU_dx a s y
-    have hy : (fun s => deriv (fun r => stagnationU a x r) s) = fun _ => 0 := by
-      funext s
-      exact stagnationU_dy a x s
-    rw [hx, hy]
-    simp
-  have h_lap_v :
-      planarScalarLaplacian (stagnationV a) x y = 0 := by
-    unfold planarScalarLaplacian
-    have hx : (fun s => deriv (fun r => stagnationV a r y) s) = fun _ => 0 := by
-      funext s
-      exact stagnationV_dx a s y
-    have hy : (fun s => deriv (fun r => stagnationV a x r) s) = fun _ => -a := by
-      funext s
-      exact stagnationV_dy a x s
-    rw [hx, hy]
-    simp
-  have h_ns_x :
-      steadyPlanarNSXResidual ρ ν (fun _ _ => 0)
-        (stagnationU a) (stagnationV a) (stagnationPressure ρ a) x y = 0 := by
-    unfold steadyPlanarNSXResidual
-    rw [h_conv_x, h_pressure_x, h_lap_u]
-    field_simp [hρ_ne]
-    ring
-  have h_ns_y :
-      steadyPlanarNSYResidual ρ ν (fun _ _ => 0)
-        (stagnationU a) (stagnationV a) (stagnationPressure ρ a) x y = 0 := by
-    unfold steadyPlanarNSYResidual
-    rw [h_conv_y, h_pressure_y, h_lap_v]
-    field_simp [hρ_ne]
-    ring
-  constructor
-  · exact h_div
-  constructor
-  · exact h_ns_x
-  · exact h_ns_y
+  have h_all :
+      ∀ x y,
+        planarDivergence (stagnationU a) (stagnationV a) x y = 0 ∧
+          steadyPlanarNSXResidual ρ ν (fun _ _ => 0)
+            (stagnationU a) (stagnationV a) (stagnationPressure ρ a) x y = 0 ∧
+          steadyPlanarNSYResidual ρ ν (fun _ _ => 0)
+            (stagnationU a) (stagnationV a) (stagnationPressure ρ a) x y = 0 := by
+    intro x y
+    have hρ_ne : ρ ≠ 0 := ne_of_gt hρ
+    have h_div :
+        planarDivergence (stagnationU a) (stagnationV a) x y = 0 := by
+      unfold planarDivergence
+      rw [stagnationU_dx, stagnationV_dy]
+      ring
+    have h_conv_x :
+        steadyPlanarConvectiveX (stagnationU a) (stagnationV a) x y =
+          a ^ 2 * x := by
+      unfold steadyPlanarConvectiveX
+      rw [stagnationU_dx, stagnationU_dy]
+      unfold stagnationU stagnationV
+      ring
+    have h_conv_y :
+        steadyPlanarConvectiveY (stagnationU a) (stagnationV a) x y =
+          a ^ 2 * y := by
+      unfold steadyPlanarConvectiveY
+      rw [stagnationV_dx, stagnationV_dy]
+      unfold stagnationU stagnationV
+      ring
+    have h_pressure_x :
+        deriv (fun s => stagnationPressure ρ a s y) x =
+          -ρ * a ^ 2 * x := by
+      unfold stagnationPressure
+      ring_nf
+      simp
+      ring
+    have h_pressure_y :
+        deriv (fun s => stagnationPressure ρ a x s) y =
+          -ρ * a ^ 2 * y := by
+      unfold stagnationPressure
+      ring_nf
+      simp
+      ring
+    have h_lap_u :
+        planarScalarLaplacian (stagnationU a) x y = 0 := by
+      unfold planarScalarLaplacian
+      have hx : (fun s => deriv (fun r => stagnationU a r y) s) = fun _ => a := by
+        funext s
+        exact stagnationU_dx a s y
+      have hy : (fun s => deriv (fun r => stagnationU a x r) s) = fun _ => 0 := by
+        funext s
+        exact stagnationU_dy a x s
+      rw [hx, hy]
+      simp
+    have h_lap_v :
+        planarScalarLaplacian (stagnationV a) x y = 0 := by
+      unfold planarScalarLaplacian
+      have hx : (fun s => deriv (fun r => stagnationV a r y) s) = fun _ => 0 := by
+        funext s
+        exact stagnationV_dx a s y
+      have hy : (fun s => deriv (fun r => stagnationV a x r) s) = fun _ => -a := by
+        funext s
+        exact stagnationV_dy a x s
+      rw [hx, hy]
+      simp
+    have h_ns_x :
+        steadyPlanarNSXResidual ρ ν (fun _ _ => 0)
+          (stagnationU a) (stagnationV a) (stagnationPressure ρ a) x y = 0 := by
+      unfold steadyPlanarNSXResidual
+      rw [h_conv_x, h_pressure_x, h_lap_u]
+      field_simp [hρ_ne]
+      ring
+    have h_ns_y :
+        steadyPlanarNSYResidual ρ ν (fun _ _ => 0)
+          (stagnationU a) (stagnationV a) (stagnationPressure ρ a) x y = 0 := by
+      unfold steadyPlanarNSYResidual
+      rw [h_conv_y, h_pressure_y, h_lap_v]
+      field_simp [hρ_ne]
+      ring
+    exact ⟨h_div, h_ns_x, h_ns_y⟩
+  exact ⟨
+    fun x y => (h_all x y).1,
+    fun x y => (h_all x y).2.1,
+    fun x y => (h_all x y).2.2⟩
 
 end PhysicsLogic.Examples.PlanarStagnationFlow

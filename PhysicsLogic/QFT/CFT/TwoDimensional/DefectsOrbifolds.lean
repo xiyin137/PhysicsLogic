@@ -123,14 +123,20 @@ structure NarainLatticeData where
   leftDim : ℕ
   rightDim : ℕ
 
-/-- Even/self-dual Narain lattice data with the dual-membership predicate made
-explicit. -/
+/-- Even/self-dual Narain lattice data. Dual membership is the displayed
+integrality condition for the bilinear pairing, not a supplied predicate. -/
 structure NarainEvenSelfDualData where
   lattice : NarainLatticeData
-  isDual : lattice.Point → Prop
   evenCondition : ∀ k : lattice.Point, ∃ m : ℤ, lattice.bilinear k k = (2 : ℝ) * m
-  selfDualCondition :
-    ∀ p : lattice.Point, isDual p ↔ ∀ k : lattice.Point, ∃ n : ℤ, lattice.bilinear p k = n
+
+namespace NarainEvenSelfDualData
+
+/-- Canonical dual-lattice membership: integral pairing with every lattice
+point. -/
+def isDual (data : NarainEvenSelfDualData) (p : data.lattice.Point) : Prop :=
+  ∀ k : data.lattice.Point, ∃ n : ℤ, data.lattice.bilinear p k = n
+
+end NarainEvenSelfDualData
 
 /-- Torus-partition modular-invariance data for Narain lattice CFT. -/
 structure NarainModularInvariantPartitionData (Γ : NarainLatticeData) where

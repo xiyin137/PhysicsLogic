@@ -46,18 +46,19 @@ def BRSTExactSubmodule (C : BRSTComplex) : Submodule ℂ C.State :=
   LinearMap.range C.Q
 
 /-- BRST-closed state. -/
-def BRSTClosed (C : BRSTComplex) (psi : C.State) : Prop :=
-  psi ∈ BRSTClosedSubmodule C
+structure BRSTClosed (C : BRSTComplex) (psi : C.State) : Prop where
+  closed_mem : psi ∈ BRSTClosedSubmodule C
 
 /-- BRST-exact state. -/
-def BRSTExact (C : BRSTComplex) (psi : C.State) : Prop :=
-  psi ∈ BRSTExactSubmodule C
+structure BRSTExact (C : BRSTComplex) (psi : C.State) : Prop where
+  exact_mem : psi ∈ BRSTExactSubmodule C
 
 /-- Closed representatives differ by an exact state when they determine the
 same BRST cohomology class. -/
-def BRSTCohomologyRel (C : BRSTComplex)
-    (psi phi : BRSTClosedSubmodule C) : Prop :=
-  ((psi : C.State) - (phi : C.State)) ∈ BRSTExactSubmodule C
+structure BRSTCohomologyRel (C : BRSTComplex)
+    (psi phi : BRSTClosedSubmodule C) : Prop where
+  exact_difference :
+    ((psi : C.State) - (phi : C.State)) ∈ BRSTExactSubmodule C
 
 /-- The cohomology equivalence relation on closed representatives. -/
 def BRSTCohomologySetoid (C : BRSTComplex) :
@@ -66,22 +67,21 @@ def BRSTCohomologySetoid (C : BRSTComplex) :
   iseqv := by
     refine ⟨?refl, ?symm, ?trans⟩
     · intro psi
-      unfold BRSTCohomologyRel
-      simp
+      exact ⟨by simp⟩
     · intro psi phi h_diff
-      unfold BRSTCohomologyRel at h_diff ⊢
       have h_neg :
           -((psi : C.State) - (phi : C.State)) ∈ BRSTExactSubmodule C :=
-        (BRSTExactSubmodule C).neg_mem h_diff
-      simpa [sub_eq_add_neg, add_comm] using h_neg
+        (BRSTExactSubmodule C).neg_mem h_diff.exact_difference
+      exact ⟨by simpa [sub_eq_add_neg, add_comm] using h_neg⟩
     · intro psi phi chi h_psi_phi h_phi_chi
-      unfold BRSTCohomologyRel at h_psi_phi h_phi_chi ⊢
       have h_sum :
           ((psi : C.State) - (phi : C.State)) +
               ((phi : C.State) - (chi : C.State)) ∈ BRSTExactSubmodule C :=
-        (BRSTExactSubmodule C).add_mem h_psi_phi h_phi_chi
-      convert h_sum using 1
-      abel
+        (BRSTExactSubmodule C).add_mem
+          h_psi_phi.exact_difference h_phi_chi.exact_difference
+      exact ⟨by
+        convert h_sum using 1
+        abel⟩
 
 /-- BRST cohomology: closed states modulo exact differences. -/
 noncomputable abbrev BRSTCohomology (C : BRSTComplex) : Type :=
@@ -91,15 +91,16 @@ noncomputable abbrev BRSTCohomology (C : BRSTComplex) : Type :=
 def BRSTCohomologyClass
     (C : BRSTComplex) (psi : C.State) (h_closed : BRSTClosed C psi) :
     BRSTCohomology C :=
-  Quotient.mk (BRSTCohomologySetoid C) ⟨psi, h_closed⟩
+  Quotient.mk (BRSTCohomologySetoid C) ⟨psi, h_closed.closed_mem⟩
 
 /-- Exact states are closed because the BRST charge squares to zero. -/
 theorem brst_exact_is_closed (C : BRSTComplex) (psi : C.State)
     (h_exact : BRSTExact C psi) :
     BRSTClosed C psi := by
-  rcases h_exact with ⟨chi, h_chi⟩
+  rcases h_exact.exact_mem with ⟨chi, h_chi⟩
   have h_apply : (C.Q * C.Q) chi = (0 : Module.End ℂ C.State) chi := by
     rw [C.nilpotent]
+  constructor
   change C.Q psi = 0
   calc
     C.Q psi = C.Q (C.Q chi) := by rw [← h_chi]
@@ -114,8 +115,8 @@ structure ClosedBosonicLevel where
   deriving DecidableEq, Repr
 
 /-- Closed-string level matching. -/
-def closedBosonicLevelMatched (level : ClosedBosonicLevel) : Prop :=
-  level.leftLevel = level.rightLevel
+structure closedBosonicLevelMatched (level : ClosedBosonicLevel) : Prop where
+  level_eq : level.leftLevel = level.rightLevel
 
 /-- Integer left-minus-right level mismatch. -/
 def closedBosonicLevelMismatch (level : ClosedBosonicLevel) : ℤ :=
@@ -123,8 +124,8 @@ def closedBosonicLevelMismatch (level : ClosedBosonicLevel) : ℤ :=
 
 /-- The Siegel-level constraint represented by vanishing `L_0 - L~_0`
 mismatch after oscillator-level extraction. -/
-def SiegelConstraint (level : ClosedBosonicLevel) : Prop :=
-  closedBosonicLevelMismatch level = 0
+structure SiegelConstraint (level : ClosedBosonicLevel) : Prop where
+  mismatch_zero : closedBosonicLevelMismatch level = 0
 
 /-- Vanishing integer level mismatch is equivalent to level matching. -/
 theorem closedBosonicLevelMismatch_zero_iff_levelMatched
@@ -135,10 +136,10 @@ theorem closedBosonicLevelMismatch_zero_iff_levelMatched
     have h_cast : (level.leftLevel : ℤ) = (level.rightLevel : ℤ) := by
       unfold closedBosonicLevelMismatch at h_zero
       omega
-    exact Int.ofNat.inj h_cast
+    exact ⟨Int.ofNat.inj h_cast⟩
   · intro h_match
-    unfold closedBosonicLevelMatched at h_match
     unfold closedBosonicLevelMismatch
+    rw [h_match.level_eq]
     omega
 
 /-- The Siegel-level constraint gives level matching by integer arithmetic on
@@ -146,10 +147,8 @@ the extracted left/right oscillator levels. -/
 theorem siegelConstraint_implies_levelMatched
     (level : ClosedBosonicLevel) (h_siegel : SiegelConstraint level) :
     closedBosonicLevelMatched level := by
-  have h_cast : (level.leftLevel : ℤ) = (level.rightLevel : ℤ) := by
-    unfold SiegelConstraint closedBosonicLevelMismatch at h_siegel
-    omega
-  exact Int.ofNat.inj h_cast
+  exact (closedBosonicLevelMismatch_zero_iff_levelMatched level).mp
+    h_siegel.mismatch_zero
 
 /-- Closed bosonic string mass-squared formula
 `m^2 = (4 / alpha') * (N - 1)` after level matching. -/
@@ -224,7 +223,7 @@ theorem closedBosonicMassSq_zero_iff_massless_level
     have h_left : level.leftLevel = 1 :=
       (closedBosonicMassSq_zero_iff_level_one h_alpha level).mp h_mass
     have h_right : level.rightLevel = 1 := by
-      rw [← h_match, h_left]
+      rw [← h_match.level_eq, h_left]
     exact ⟨h_left, h_right⟩
   · intro h_levels
     exact (closedBosonicMassSq_zero_iff_level_one h_alpha level).mpr
@@ -243,8 +242,8 @@ theorem closedBosonicRaiseLevel_preserves_levelMatched
     {level : ClosedBosonicLevel}
     (h_match : closedBosonicLevelMatched level) (k : ℕ) :
     closedBosonicLevelMatched (closedBosonicRaiseLevel level k) := by
-  unfold closedBosonicLevelMatched closedBosonicRaiseLevel at *
-  simp [h_match]
+  constructor
+  simp [closedBosonicRaiseLevel, h_match.level_eq]
 
 /-- Local formula check: raising both oscillator levels by `k` shifts the closed bosonic
 mass-squared by `(4 / alpha') * k`. -/

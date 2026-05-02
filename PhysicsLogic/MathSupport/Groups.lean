@@ -18,23 +18,6 @@ open PhysicsLogic.PaperLogic
 
 universe u v
 
-structure GroupPropertySupport (G : Type u) where
-  propertyName : String
-  statement : Prop
-  evidence : statement
-  support : SupportId
-  notes : String := ""
-
-structure GroupSupport (G : Type u) where
-  id : SupportId
-  [group : Group G]
-  groupStructure : SupportId
-  propertySupports : List (GroupPropertySupport G)
-  source : Option SourceLocator := none
-  notes : String := ""
-
-attribute [instance] GroupSupport.group
-
 structure CenterSupport (G Z : Type u) where
   [groupG : Group G]
   [groupZ : Group Z]

@@ -65,17 +65,19 @@ structure HamiltonJacobiTheory (n : ℕ) where
     intTheory.actionVariable i γ = actionIntegralFromCharacteristic W E i γ
 
 /-- Hamilton-Jacobi equation: ∂S/∂t + H(q, ∂S/∂q, t) = 0 -/
-def satisfiesHamiltonJacobi
+structure satisfiesHamiltonJacobi
   (theory : HamiltonJacobiTheory n)
-  (S : HamiltonPrincipalFunction n) : Prop :=
-  ∀ q t, deriv (S q) t + theory.lhSystem.H q (fun i => theory.partialS_q S q t i) t = 0
+  (S : HamiltonPrincipalFunction n) : Prop where
+  hamilton_jacobi_law :
+    ∀ q t, deriv (S q) t + theory.lhSystem.H q (fun i => theory.partialS_q S q t i) t = 0
 
 /-- Time-independent Hamilton-Jacobi: H(q, ∂W/∂q) = E -/
-def satisfiesTimeIndependentHJ
+structure satisfiesTimeIndependentHJ
   (theory : HamiltonJacobiTheory n)
   (W : HamiltonCharacteristicFunction n)
-  (E : ℝ) : Prop :=
-  ∀ (q : GeneralizedCoordinates n) (alpha : Fin n → ℝ),
-    theory.lhSystem.H q (fun i => theory.partialS_q (fun q' _ => W q' alpha) q 0 i) 0 = E
+  (E : ℝ) : Prop where
+  time_independent_law :
+    ∀ (q : GeneralizedCoordinates n) (alpha : Fin n → ℝ),
+      theory.lhSystem.H q (fun i => theory.partialS_q (fun q' _ => W q' alpha) q 0 i) 0 = E
 
 end PhysicsLogic.ClassicalMechanics

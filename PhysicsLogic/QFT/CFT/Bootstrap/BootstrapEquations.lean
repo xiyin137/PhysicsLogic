@@ -53,6 +53,13 @@ structure ConformalBlockFamilyData (d : ℕ) (H : Type _) where
   exchangedSpin : SpinLabel
   multiplet : ConformalMultiplet d H
 
+/-- Typed witness that a quasi-primary is being used as the identity operator,
+not merely as an operator with convenient quantum numbers. -/
+structure IdentityOperatorRole (d : ℕ) (H : Type _) where
+  operator : QuasiPrimary d H
+  scaling_dimension_zero : operator.scaling_dim = 0
+  spin_zero : operator.spin = 0
+
 /- ============= OPERATOR PRODUCT EXPANSION IN d DIMENSIONS ============= -/
 
 /-- Structure for OPE theory in d dimensions.
@@ -265,46 +272,40 @@ structure FourPointFunctionTheory where
 structure BootstrapPhilosophyTheory where
   /-- Selected residual constraints extracted from crossing, unitarity, and positivity for a candidate CFT data package. -/
   bootstrapResiduals : BootstrapData → List ℂ
-  /-- Predicate: a proposed OPE-data package satisfies bootstrap consistency
-      (crossing, unitarity, positivity, and selected spectrum assumptions). -/
-  isBootstrapConsistent : BootstrapData → Prop
-  /-- Consistency is equivalent to vanishing of all selected bootstrap residuals. -/
-  bootstrap_consistency_iff_residuals_zero : ∀ (data : BootstrapData),
-    isBootstrapConsistent data ↔ ∀ r ∈ bootstrapResiduals data, r = 0
-  /-- Bootstrap constrains OPE data: the consistency conditions
-      (crossing + unitarity + positivity) determine a restricted set
-      of allowed OPE data. In favorable cases, this uniquely determines the CFT. -/
-  bootstrap_constrains_ope : ∀ (data : BootstrapData),
-    isBootstrapConsistent data →
-      ∀ r ∈ bootstrapResiduals data, r = 0
   /-- Explicit witness that bootstrap consistency is nontrivial. -/
   inconsistentCandidate : BootstrapData
-  /-- The witness candidate fails bootstrap consistency. -/
-  inconsistent_candidate_excluded : ¬ isBootstrapConsistent inconsistentCandidate
+  /-- The witness candidate carries a displayed nonzero bootstrap residual. -/
+  inconsistent_candidate_nonzero_residual :
+    ∃ r ∈ bootstrapResiduals inconsistentCandidate, r ≠ 0
   /-- OPE coefficient for identical-external operators and exchanged family. -/
   selfOPECoefficient : ∀ {d : ℕ} {H : Type _},
     QuasiPrimary d H → QuasiPrimary d H → ℂ
-  /-- Predicate identifying the actual identity operator in a theory. Dimension
-      zero and spin zero are necessary checks, not by themselves the identity
-      structure. -/
-  IsIdentityOperator : ∀ {d : ℕ} {H : Type _}, QuasiPrimary d H → Prop
-  /-- Predicate identifying the actual stress tensor. Dimension `d` and spin
-      two are necessary checks, but the Ward-identity role is extra structure. -/
-  IsStressTensor : ∀ {d : ℕ} {H : Type _}, QuasiPrimary d H → Prop
   /-- Identity always appears in the OPE: C_{φφ𝟙} ≠ 0 by normalization.
       This is the leading term in the identity channel. -/
   identity_in_ope : ∀ {d : ℕ} {H : Type _}
-    (φ oneOp : QuasiPrimary d H)
-    (_h_identity_quantum_numbers : oneOp.scaling_dim = 0 ∧ oneOp.spin = 0)
-    (_h_identity_role : IsIdentityOperator oneOp),
-    selfOPECoefficient φ oneOp ≠ 0
+    (φ : QuasiPrimary d H)
+    (identity : IdentityOperatorRole d H),
+    selfOPECoefficient φ identity.operator ≠ 0
   /-- Stress tensor appears in OPE of any operator with itself:
       C_{φφT} ≠ 0 (from conformal Ward identity). -/
-  stress_tensor_in_ope : ∀ {d : ℕ} {H : Type _}
-    (φ T : QuasiPrimary d H)
-    (_h_phi_scalar : φ.spin = 0)
-    (_h_stress_quantum_numbers : T.scaling_dim = d ∧ T.spin = 2)
-    (_h_stress_role : IsStressTensor T),
-    selfOPECoefficient φ T ≠ 0
+  stress_tensor_in_ope : ∀ {d : ℕ} {H : Type _} [Zero H]
+    (φ : QuasiPrimary d H)
+    (stress : StressTensorRole d H)
+    (_h_phi_scalar : φ.spin = 0),
+    selfOPECoefficient φ stress.operator ≠ 0
+
+/-- A candidate CFT data package satisfies the selected bootstrap constraints
+exactly when every residual selected by the theory vanishes. -/
+def BootstrapPhilosophyTheory.IsBootstrapConsistent
+    (theory : BootstrapPhilosophyTheory) (data : BootstrapData) : Prop :=
+  ∀ r ∈ theory.bootstrapResiduals data, r = 0
+
+/-- The displayed inconsistent candidate is excluded by its nonzero residual. -/
+theorem BootstrapPhilosophyTheory.inconsistent_candidate_excluded
+    (theory : BootstrapPhilosophyTheory) :
+    ¬ theory.IsBootstrapConsistent theory.inconsistentCandidate := by
+  intro hconsistent
+  rcases theory.inconsistent_candidate_nonzero_residual with ⟨r, hr, hne⟩
+  exact hne (hconsistent r hr)
 
 end PhysicsLogic.QFT.CFT.Bootstrap

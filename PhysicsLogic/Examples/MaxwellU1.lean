@@ -349,28 +349,35 @@ def affineMaxwellFrameworkView (E : ℝ) :
   id := mkCanonicalFrameworkId .classicalU1MaxwellAffine
   Theory := AffineEMPotential.AffineMaxwellTheory
   theory := constantElectricXTheory E
-  validity := AffineEMPotential.AffineMaxwellTheory.Valid
-  validity_holds := AffineEMPotential.AffineMaxwellTheory.valid _
+  ValidTheory :=
+    { theory : AffineEMPotential.AffineMaxwellTheory //
+      AffineEMPotential.AffineMaxwellTheory.Valid theory }
+  validTheory := fun theory => theory.1
+  selectedValidTheory :=
+    ⟨constantElectricXTheory E, AffineEMPotential.AffineMaxwellTheory.valid _⟩
+  selected_eq := rfl
 
 /-- The constant electric-field potential is a concrete instance of the affine
-U(1) Maxwell framework view.  The admissibility predicate is not vacuous: it
-requires the source-free Maxwell and Bianchi equations for the concrete
-potential, and framework validity adds the derived gauge-invariance law. -/
+U(1) Maxwell framework view.  The admissible concrete witness is not vacuous:
+it carries the full affine Maxwell validity package for the concrete
+potential, including the source-free equation, Bianchi identity, and derived
+gauge-invariance law. -/
 def constantElectricXFrameworkRealization (E : ℝ) :
     FrameworkRealization (affineMaxwellFrameworkView E) AffineEMPotential where
   concrete := constantElectricXPotential E
   toTheory := fun A => { potential := A }
-  admissible := fun A =>
-    AffineEMPotential.sourceFreeMaxwell A ∧
-      AffineEMPotential.bianchiIdentity A
-  concrete_admissible :=
-    ⟨AffineEMPotential.sourceFreeMaxwell_of_affine _,
-      AffineEMPotential.bianchiIdentity_of_affine _⟩
+  AdmissibleConcrete :=
+    { A : AffineEMPotential //
+      AffineEMPotential.AffineMaxwellTheory.Valid { potential := A } }
+  admissibleObject := fun A => A.1
+  selectedAdmissible :=
+    ⟨constantElectricXPotential E, AffineEMPotential.AffineMaxwellTheory.valid _⟩
+  concrete_eq := rfl
   selected_eq := rfl
+  validTheoryOf := fun A =>
+    ⟨{ potential := A.1 }, A.2⟩
   validity_of_admissible := by
-    intro A hA
-    refine ⟨hA.1, hA.2, ?_⟩
-    intro lambda μ ν
-    exact AffineEMPotential.fieldStrength_gaugeTransform A lambda μ ν
+    intro A
+    rfl
 
 end PhysicsLogic.Examples.MaxwellU1

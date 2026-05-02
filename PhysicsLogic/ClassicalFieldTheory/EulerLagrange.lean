@@ -16,13 +16,39 @@ def StationaryAction (actionTheory : ActionTheory F)
     variation 0 = phi →
       deriv (fun ε => (actionTheory.Action (variation ε)).value) 0 = 0
 
-/-- Structure for Hamilton's equations and their equivalence with the
-stationary-action Euler-Lagrange condition. -/
-structure EquationsOfMotion (F : Type*) (actionTheory : ActionTheory F) where
-  /-- Hamilton's equations: φ̇ = δH/δπ, π̇ = -δH/δφ -/
-  hamiltonEquations : ClassicalField F → Prop
-  /-- Equivalence of Lagrangian and Hamiltonian formulations. -/
-  lagrangian_hamiltonian_equivalence : ∀ (phi : ClassicalField F),
-    StationaryAction actionTheory phi ↔ hamiltonEquations phi
+/-- Hamiltonian equations presented by a model-specific residual.
+
+The residual target is explicit because a generic field type `F` does not
+determine the canonical phase-space coordinates, variational derivative, or
+boundary conventions.  The physical equation is the vanishing of this residual,
+and the record requires that this displayed Hamiltonian equation coincide with
+the stationary-action Euler-Lagrange condition. -/
+structure EquationsOfMotion (F Residual : Type*) [Zero Residual]
+    (actionTheory : ActionTheory F) where
+  /-- Residual for the chosen Hamiltonian presentation of the field equation. -/
+  hamiltonianResidual : ClassicalField F → Residual
+  /-- The Hamiltonian residual vanishes exactly at stationary-action fields. -/
+  stationaryAction_iff_hamiltonianResidual_zero : ∀ (phi : ClassicalField F),
+    StationaryAction actionTheory phi ↔ hamiltonianResidual phi = 0
+
+namespace EquationsOfMotion
+
+/-- Derived Hamilton-equation predicate: the displayed residual vanishes. -/
+def hamiltonEquations {F Residual : Type*} [Zero Residual]
+    {actionTheory : ActionTheory F}
+    (eom : EquationsOfMotion F Residual actionTheory)
+    (phi : ClassicalField F) : Prop :=
+  eom.hamiltonianResidual phi = 0
+
+/-- Equivalence of stationary-action and Hamiltonian-residual formulations. -/
+theorem lagrangian_hamiltonian_equivalence {F Residual : Type*} [Zero Residual]
+    {actionTheory : ActionTheory F}
+    (eom : EquationsOfMotion F Residual actionTheory)
+    (phi : ClassicalField F) :
+    StationaryAction actionTheory phi ↔ eom.hamiltonEquations phi := by
+  simpa [hamiltonEquations] using
+    eom.stationaryAction_iff_hamiltonianResidual_zero phi
+
+end EquationsOfMotion
 
 end PhysicsLogic.ClassicalFieldTheory

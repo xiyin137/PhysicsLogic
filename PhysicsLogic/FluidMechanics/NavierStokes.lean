@@ -64,11 +64,12 @@ noncomputable def steadyPipeAxialResidual
 axisymmetric, fully developed, incompressible pipe flow.  The domain is an
 annulus `innerRadius < r < outerRadius`; the ordinary pipe case uses
 `innerRadius = 0`, with the theorem applied only away from the axis. -/
-def SatisfiesSteadyPipeAxialNavierStokes
+structure SatisfiesSteadyPipeAxialNavierStokes
     (pressureGradient μ axialForce : ℝ) (u : ℝ → ℝ)
-    (innerRadius outerRadius : ℝ) : Prop :=
-  ∀ r, innerRadius < r -> r < outerRadius ->
-    steadyPipeAxialResidual pressureGradient μ axialForce u r = 0
+    (innerRadius outerRadius : ℝ) : Prop where
+  axial_residual_zero :
+    ∀ r, innerRadius < r -> r < outerRadius ->
+      steadyPipeAxialResidual pressureGradient μ axialForce u r = 0
 
 /- ============= PLANAR SHEAR REDUCTION ============= -/
 
@@ -85,11 +86,12 @@ noncomputable def steadyPlanarShearResidual
 
 /-- The one-dimensional planar shear balance obtained from steady, fully
 developed, incompressible flow between parallel plates. -/
-def SatisfiesSteadyPlanarShearNavierStokes
+structure SatisfiesSteadyPlanarShearNavierStokes
     (pressureGradient μ streamwiseForce : ℝ) (u : ℝ → ℝ)
-    (lowerWall upperWall : ℝ) : Prop :=
-  ∀ y, lowerWall < y -> y < upperWall ->
-    steadyPlanarShearResidual pressureGradient μ streamwiseForce u y = 0
+    (lowerWall upperWall : ℝ) : Prop where
+  shear_residual_zero :
+    ∀ y, lowerWall < y -> y < upperWall ->
+      steadyPlanarShearResidual pressureGradient μ streamwiseForce u y = 0
 
 /- ============= PLANAR INCOMPRESSIBLE RESIDUALS ============= -/
 
@@ -141,12 +143,13 @@ noncomputable def steadyPlanarNSYResidual
 /-- Steady two-dimensional incompressible Navier-Stokes equations in residual
 form for a planar velocity `(u,v)`, pressure `p`, viscosity `ν`, density `ρ`,
 and body force `(fx,fy)`. -/
-def SatisfiesSteadyPlanarIncompressibleNavierStokes
+structure SatisfiesSteadyPlanarIncompressibleNavierStokes
     (ρ ν : ℝ) (fx fy : ℝ → ℝ → ℝ)
-    (u v : ℝ → ℝ → ℝ) (p : ℝ → ℝ → ℝ) : Prop :=
-  ∀ x y,
-    planarDivergence u v x y = 0 ∧
-      steadyPlanarNSXResidual ρ ν fx u v p x y = 0 ∧
-      steadyPlanarNSYResidual ρ ν fy u v p x y = 0
+    (u v : ℝ → ℝ → ℝ) (p : ℝ → ℝ → ℝ) : Prop where
+  divergence_zero : ∀ x y, planarDivergence u v x y = 0
+  x_momentum_residual_zero :
+    ∀ x y, steadyPlanarNSXResidual ρ ν fx u v p x y = 0
+  y_momentum_residual_zero :
+    ∀ x y, steadyPlanarNSYResidual ρ ν fy u v p x y = 0
 
 end PhysicsLogic.FluidMechanics

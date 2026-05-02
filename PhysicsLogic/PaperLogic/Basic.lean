@@ -256,9 +256,8 @@ deriving DecidableEq, Repr
 namespace NoteSemanticClass
 
 /-- Non-commentary notes carry formal content and therefore require a typed replacement. -/
-def RequiresTypedReplacement : NoteSemanticClass → Prop
-  | .commentaryOnly => False
-  | _ => True
+def RequiresTypedReplacement (classification : NoteSemanticClass) : Prop :=
+  classification ≠ .commentaryOnly
 
 end NoteSemanticClass
 

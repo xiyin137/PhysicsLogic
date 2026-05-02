@@ -29,10 +29,17 @@ structure BordismTheory (d : ℕ) where
   reverseOrientation_involutive : ∀ (M : Bordism),
     reverseOrientation (reverseOrientation M) = M
   /-- Diffeomorphism/equivalence relation on bordisms. This is not definitional
-      equality: field-theory assignments should be invariant under this
-      relation. -/
-  diffeomorphic : Bordism → Bordism → Prop
-  diffeomorphic_refl : ∀ (M : Bordism), diffeomorphic M M
+      equality: field-theory assignments should be invariant under this setoid. -/
+  diffeomorphismSetoid : Setoid Bordism
+
+namespace BordismTheory
+
+/-- Predicate view of bordism diffeomorphism from the selected setoid. -/
+def diffeomorphic {d : ℕ} (bt : BordismTheory d)
+    (M M' : bt.Bordism) : Prop :=
+  bt.diffeomorphismSetoid.r M M'
+
+end BordismTheory
 
 /-- Boundary data for d-dimensional bordisms. The boundary components are
     (d-1)-dimensional bordisms/manifolds, not objects of the same dimension as
@@ -81,29 +88,29 @@ structure BordismGluing (d : ℕ)
     boundary.incomingBoundary (cylinder SigmaBoundary) = [SigmaBoundary]
   cylinder_outgoing : ∀ SigmaBoundary : bt_lower.Bordism,
     boundary.outgoingBoundary (cylinder SigmaBoundary) = [SigmaBoundary]
-  /-- Predicate that two bordisms can be glued along the indicated common
-      boundary component. -/
-  gluable : bt.Bordism → bt.Bordism → bt_lower.Bordism → Prop
-  gluable_implies_left_outgoing :
+  /-- Typed certificate that two bordisms can be glued along the indicated
+      common boundary component. -/
+  gluingCertificate : bt.Bordism → bt.Bordism → bt_lower.Bordism → Type _
+  certificate_left_outgoing :
     ∀ {M₁ M₂ : bt.Bordism} {SigmaBoundary : bt_lower.Bordism},
-      gluable M₁ M₂ SigmaBoundary ->
+      gluingCertificate M₁ M₂ SigmaBoundary ->
         SigmaBoundary ∈ boundary.outgoingBoundary M₁
-  gluable_implies_right_incoming :
+  certificate_right_incoming :
     ∀ {M₁ M₂ : bt.Bordism} {SigmaBoundary : bt_lower.Bordism},
-      gluable M₁ M₂ SigmaBoundary ->
+      gluingCertificate M₁ M₂ SigmaBoundary ->
         SigmaBoundary ∈ boundary.incomingBoundary M₂
   /-- Gluing of bordisms along a certified common boundary. -/
   glueBordisms :
     (M₁ M₂ : bt.Bordism) -> (SigmaBoundary : bt_lower.Bordism) ->
-      gluable M₁ M₂ SigmaBoundary -> bt.Bordism
+      gluingCertificate M₁ M₂ SigmaBoundary -> bt.Bordism
   glued_incoming_boundary :
     ∀ (M₁ M₂ : bt.Bordism) (SigmaBoundary : bt_lower.Bordism)
-      (h : gluable M₁ M₂ SigmaBoundary),
+      (h : gluingCertificate M₁ M₂ SigmaBoundary),
       boundary.incomingBoundary (glueBordisms M₁ M₂ SigmaBoundary h) =
         boundary.incomingBoundary M₁
   glued_outgoing_boundary :
     ∀ (M₁ M₂ : bt.Bordism) (SigmaBoundary : bt_lower.Bordism)
-      (h : gluable M₁ M₂ SigmaBoundary),
+      (h : gluingCertificate M₁ M₂ SigmaBoundary),
       boundary.outgoingBoundary (glueBordisms M₁ M₂ SigmaBoundary h) =
         boundary.outgoingBoundary M₂
 

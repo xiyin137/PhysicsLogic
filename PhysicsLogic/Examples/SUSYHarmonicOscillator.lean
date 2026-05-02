@@ -190,6 +190,18 @@ noncomputable def cutoffBlockPairedSpectrum
   support :=
     mkSupportId "examples.susy_harmonic_oscillator.cutoff_block_spectrum"
 
+/-- The finite block spectrum computes the zero-mode index as the single bosonic
+vacuum contribution. -/
+theorem cutoffBlockPairedSpectrum_zeroModeIndex_eq_one
+    (cutoff : ℕ) :
+    ((cutoffBlockPairedSpectrum cutoff).toFinitePairedSpectrum).zeroModeIndex =
+      (1 : Int) := by
+  rw [FiniteBlockPairedSpectrum.toFinitePairedSpectrum_zeroModeIndex_eq
+    (cutoffBlockPairedSpectrum cutoff)]
+  simp [cutoffBlockPairedSpectrum,
+    FiniteBlockPairedSpectrum.bosonicZeroModes,
+    FiniteBlockPairedSpectrum.fermionicZeroModes]
+
 /-- Ground-state interpretation of the finite cutoff spectrum.  The unique
 zero-mode sector is mapped to the explicit bosonic vacuum state. -/
 noncomputable def cutoffGroundStateSpectrum
@@ -197,9 +209,20 @@ noncomputable def cutoffGroundStateSpectrum
     FiniteBlockGroundStateSpectrum.{0, 0, 0, 0} PositiveOscillatorBeta where
   toFiniteBlockPairedSpectrum := cutoffBlockPairedSpectrum cutoff
   State := CutoffOscillatorState cutoff
-  zeroEnergyCondition := fun state => cutoffStateEnergy state = 0
   stateEnergy := cutoffStateEnergy
-  zeroEnergy_iff_stateEnergy_zero := fun _ => Iff.rfl
+  stateEnergy_nonnegative := by
+    intro state
+    cases state with
+    | zeroBoson =>
+        simp [cutoffStateEnergy]
+    | positiveBoson level =>
+        have hpos : 0 < ((level.val + 1 : ℕ) : ℝ) := by
+          exact_mod_cast Nat.succ_pos level.val
+        simpa [cutoffStateEnergy] using le_of_lt hpos
+    | positiveFermion level =>
+        have hpos : 0 < ((level.val + 1 : ℕ) : ℝ) := by
+          exact_mod_cast Nat.succ_pos level.val
+        simpa [cutoffStateEnergy] using le_of_lt hpos
   bosonicZeroModeState := fun _ => CutoffOscillatorState.zeroBoson
   fermionicZeroModeState := fun mode => Fin.elim0 mode
   bosonicZeroMode_zeroEnergy := by
@@ -216,15 +239,20 @@ theorem cutoffBlockPairedSpectrum_trace_eq_one
     (beta : PositiveOscillatorBeta) (cutoff : ℕ) :
     ((cutoffBlockPairedSpectrum cutoff).toFinitePairedSpectrum).gradedTraceReal beta =
       (1 : ℝ) := by
+  have h_spectrum_trace :
+      ((cutoffBlockPairedSpectrum cutoff).toFinitePairedSpectrum).gradedTraceReal beta =
+        (((cutoffBlockPairedSpectrum cutoff).toFinitePairedSpectrum).zeroModeIndex : ℝ) :=
+    (cutoffBlockPairedSpectrum cutoff).gradedTraceReal_eq_zeroModeIndex_from_blocks beta
+  have h_spectrum_index :
+      ((cutoffBlockPairedSpectrum cutoff).toFinitePairedSpectrum).zeroModeIndex =
+        (1 : Int) :=
+    cutoffBlockPairedSpectrum_zeroModeIndex_eq_one cutoff
   calc
     ((cutoffBlockPairedSpectrum cutoff).toFinitePairedSpectrum).gradedTraceReal beta =
         (((cutoffBlockPairedSpectrum cutoff).toFinitePairedSpectrum).zeroModeIndex : ℝ) :=
-      (cutoffBlockPairedSpectrum cutoff).gradedTraceReal_eq_zeroModeIndex_from_blocks beta
+      h_spectrum_trace
     _ = (1 : ℝ) := by
-      simp [cutoffBlockPairedSpectrum, FinitePairedSpectrum.zeroModeIndex,
-        FiniteBlockPairedSpectrum.toFinitePairedSpectrum,
-        FiniteBlockPairedSpectrum.bosonicZeroModes,
-        FiniteBlockPairedSpectrum.fermionicZeroModes]
+      exact_mod_cast h_spectrum_index
 
 /-- The block-paired finite-spectrum traces converge to `1` along cutoffs.
 
@@ -270,7 +298,7 @@ theorem cutoffBlockSpectrum_nonzeroIndex_zeroEnergyState
     cutoffGroundStateSpectrum cutoff
   have h_nonzero :
       (spectrum.toFinitePairedSpectrum).zeroModeIndex ≠ 0 := by
-    change (1 : Int) ≠ 0
+    rw [cutoffBlockPairedSpectrum_zeroModeIndex_eq_one cutoff]
     norm_num
   rcases
     FiniteBlockGroundStateSpectrum.zeroModeIndex_nonzero_implies_zeroEnergyState

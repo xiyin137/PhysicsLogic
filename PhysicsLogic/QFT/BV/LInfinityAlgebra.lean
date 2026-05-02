@@ -52,9 +52,10 @@ structure GradedVectorSpace where
   /-- smul 0 = zero -/
   smul_zero : ∀ v, smul 0 v = zero
 
-/-- Homogeneous element of degree n -/
-def GradedVectorSpace.Homogeneous (V : GradedVectorSpace) (v : V.carrier) (n : ℤ) : Prop :=
-  V.degree v = n
+/-- Homogeneous element of degree n, represented by its displayed degree law. -/
+structure GradedVectorSpace.Homogeneous (V : GradedVectorSpace) (v : V.carrier) (n : ℤ) :
+    Prop where
+  degree_eq : V.degree v = n
 
 /- ============= KOSZUL SIGNS ============= -/
 
@@ -104,12 +105,14 @@ structure LInfinityAlgebra where
 /-- l₁ is a differential: l₁ ∘ l₁ = 0
 
     This is the n=1 generalized Jacobi identity. -/
-def l1_squared_zero (L : LInfinityAlgebra) : Prop :=
-  ∀ v, L.l1 (L.l1 v) = L.V.zero
+structure l1_squared_zero (L : LInfinityAlgebra) : Prop where
+  square_zero : ∀ v, L.l1 (L.l1 v) = L.V.zero
 
 /-- l₂ graded antisymmetry: l₂(v,w) = -(-1)^{|v||w|} l₂(w,v) -/
-def l2_graded_antisymmetric (L : LInfinityAlgebra) : Prop :=
-  ∀ v w, L.l2 v w = L.V.smul (koszulSign (L.V.degree v) (L.V.degree w) * (-1)) (L.l2 w v)
+structure l2_graded_antisymmetric (L : LInfinityAlgebra) : Prop where
+  antisymmetry :
+    ∀ v w, L.l2 v w =
+      L.V.smul (koszulSign (L.V.degree v) (L.V.degree w) * (-1)) (L.l2 w v)
 
 /-- l₁ is a derivation of l₂ (up to l₃ correction)
 
@@ -117,9 +120,10 @@ def l2_graded_antisymmetric (L : LInfinityAlgebra) : Prop :=
 
     This is part of the n=2 generalized Jacobi identity for a DGLA.
     For a general L∞, there's an l₃ correction term. -/
-def l1_derivation (L : LInfinityAlgebra) : Prop :=
-  ∀ v w, L.l1 (L.l2 v w) = L.V.add (L.l2 (L.l1 v) w)
-    (L.V.smul (if L.V.degree v % 2 = 0 then 1 else -1) (L.l2 v (L.l1 w)))
+structure l1_derivation (L : LInfinityAlgebra) : Prop where
+  derivation_law :
+    ∀ v w, L.l1 (L.l2 v w) = L.V.add (L.l2 (L.l1 v) w)
+      (L.V.smul (if L.V.degree v % 2 = 0 then 1 else -1) (L.l2 v (L.l1 w)))
 
 /-- Jacobi identity for l₂ up to homotopy
 
@@ -127,8 +131,9 @@ def l1_derivation (L : LInfinityAlgebra) : Prop :=
     For an L∞ algebra: l₂(l₂(u,v),w) + cyclic = l₁(l₃(u,v,w)) + boundary terms
 
     The l₃ bracket measures the failure of strict Jacobi. -/
-def jacobi_up_to_homotopy (L : LInfinityAlgebra) : Prop :=
-  ∀ u v w,
+structure jacobi_up_to_homotopy (L : LInfinityAlgebra) : Prop where
+  jacobiator_law :
+    ∀ u v w,
     L.V.add (L.V.add (L.l2 (L.l2 u v) w) (L.l2 (L.l2 v w) u)) (L.l2 (L.l2 w u) v) =
     L.l1 (L.l3 u v w)  -- Plus other terms involving l₃
 
@@ -180,9 +185,9 @@ structure MaurerCartanElement (L : LInfinityAlgebra) where
     (L.V.smul (1/2) (L.l2 element element)))
     (L.V.smul (1/6) (L.l3 element element element)) = L.V.zero
 
-/-- Maurer-Cartan equation for DGLA (simpler form) -/
-def MaurerCartanDGLA (D : DGLA) (a : D.V.carrier) : Prop :=
-  D.V.add (D.l1 a) (D.V.smul (1/2) (D.l2 a a)) = D.V.zero
+/-- Maurer-Cartan equation for DGLA, carried as a named residual-zero law. -/
+structure MaurerCartanDGLA (D : DGLA) (a : D.V.carrier) : Prop where
+  equation : D.V.add (D.l1 a) (D.V.smul (1/2) (D.l2 a a)) = D.V.zero
 
 /- ============= CLASSICAL BV AS L∞ ============= -/
 
@@ -208,8 +213,8 @@ structure ClassicalBVAsLInfinity extends LInfinityAlgebra where
 
     When l₁ = 0, the MC equation reduces to l₂(S,S) = 0,
     which is exactly (S,S) = 0 since l₂ = antibracket. -/
-def classicalMasterIsMC (bv : ClassicalBVAsLInfinity) (S : bv.V.carrier) : Prop :=
-  bv.l2 S S = bv.V.zero
+structure classicalMasterIsMC (bv : ClassicalBVAsLInfinity) (S : bv.V.carrier) : Prop where
+  master_equation : bv.l2 S S = bv.V.zero
 
 /- ============= HOMOTOPY TRANSFER ============= -/
 

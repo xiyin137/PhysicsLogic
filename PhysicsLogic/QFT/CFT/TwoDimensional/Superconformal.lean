@@ -21,22 +21,23 @@ def kroneckerDelta (a b : ℚ) : ℂ :=
   if a = b then 1 else 0
 
 /-- Integer mode predicate (`r ∈ ℤ`). -/
-def isIntegerMode (r : ℚ) : Prop :=
-  ∃ n : ℤ, r = n
+structure isIntegerMode (r : ℚ) : Prop where
+  integer_witness : ∃ n : ℤ, r = n
 
 /-- Half-integer mode predicate (`r ∈ ℤ + 1/2`). -/
-def isHalfIntegerMode (r : ℚ) : Prop :=
-  ∃ n : ℤ, r = n + (1 / 2 : ℚ)
+structure isHalfIntegerMode (r : ℚ) : Prop where
+  half_integer_witness : ∃ n : ℤ, r = n + (1 / 2 : ℚ)
 
 /-- Half-integer lattice predicate (`r ∈ (1/2)ℤ`). -/
-def isHalfIntegerLattice (r : ℚ) : Prop :=
-  ∃ n : ℤ, r = (n : ℚ) / 2
+structure isHalfIntegerLattice (r : ℚ) : Prop where
+  half_integer_lattice_witness : ∃ n : ℤ, r = (n : ℚ) / 2
 
 /-- Sector-compatible mode condition for ${\cal N}=1,2$ generators. -/
-def sectorCompatible (sector : NSRSector) (r : ℚ) : Prop :=
-  match sector with
-  | NSRSector.NS => isHalfIntegerMode r
-  | NSRSector.R => isIntegerMode r
+structure sectorCompatible (sector : NSRSector) (r : ℚ) : Prop where
+  compatible :
+    match sector with
+    | NSRSector.NS => isHalfIntegerMode r
+    | NSRSector.R => isIntegerMode r
 
 /-- Operator commutator. -/
 def opComm {H : Type*} [AddCommGroup H] [Module ℂ H]
@@ -49,8 +50,8 @@ def opAntiComm {H : Type*} [AddCommGroup H] [Module ℂ H]
   A * B + B * A
 
 /-- Graded anticommutator-zero condition on superspace endomorphisms. -/
-def superAntiCommute {S : Type*} [AddGroup S] (A B : S → S) : Prop :=
-  ∀ Φ : S, A (B Φ) = - B (A Φ)
+structure superAntiCommute {S : Type*} [AddGroup S] (A B : S → S) : Prop where
+  anticommute : ∀ Φ : S, A (B Φ) = - B (A Φ)
 
 /-- Basic `(1,1)` superspace derivative/supercharge package with the
 derivative algebra used in Appendix J. -/
@@ -109,12 +110,14 @@ structure Superspace22Operators (S : Type*) where
   DBarMinus : S → S
 
 /-- Chiral-superfield constraint in `(2,2)` superspace. -/
-def ChiralSuperfield {S : Type*} [Zero S] (ops : Superspace22Operators S) (Z : S) : Prop :=
-  ops.DBarPlus Z = 0 ∧ ops.DBarMinus Z = 0
+structure ChiralSuperfield {S : Type*} [Zero S] (ops : Superspace22Operators S) (Z : S) : Prop where
+  dbarPlus_zero : ops.DBarPlus Z = 0
+  dbarMinus_zero : ops.DBarMinus Z = 0
 
 /-- Anti-chiral-superfield constraint in `(2,2)` superspace. -/
-def AntiChiralSuperfield {S : Type*} [Zero S] (ops : Superspace22Operators S) (Z : S) : Prop :=
-  ops.DPlus Z = 0 ∧ ops.DMinus Z = 0
+structure AntiChiralSuperfield {S : Type*} [Zero S] (ops : Superspace22Operators S) (Z : S) : Prop where
+  dPlus_zero : ops.DPlus Z = 0
+  dMinus_zero : ops.DMinus Z = 0
 
 /-- Data describing reduction of `(2,2)` chiral superspace expressions to
 `(1,1)` form, including the derivative-identification law. -/

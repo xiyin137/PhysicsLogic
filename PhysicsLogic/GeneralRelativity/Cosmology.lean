@@ -13,13 +13,13 @@ noncomputable def flrwRadialDenominator (k : ℤ) (x : SpaceTimePoint) : ℝ :=
 
 /-- Coordinate points where the displayed FLRW spherical chart has no coordinate
 singularity in the inverse metric or determinant. -/
-def FLRWRegularCoordinate (consts : GRConstants) (a : ℝ → ℝ) (k : ℤ)
-    (x : SpaceTimePoint) : Prop :=
-  consts.c ≠ 0 ∧
-    a (x 0) ≠ 0 ∧
-    x 1 ≠ 0 ∧
-    Real.sin (x 2) ≠ 0 ∧
-    flrwRadialDenominator k x ≠ 0
+structure FLRWRegularCoordinate (consts : GRConstants) (a : ℝ → ℝ) (k : ℤ)
+    (x : SpaceTimePoint) : Prop where
+  speed_nonzero : consts.c ≠ 0
+  scale_factor_nonzero : a (x 0) ≠ 0
+  radial_coordinate_nonzero : x 1 ≠ 0
+  polar_sine_nonzero : Real.sin (x 2) ≠ 0
+  radial_denominator_nonzero : flrwRadialDenominator k x ≠ 0
 
 /-- Friedmann-Lemaître-Robertson-Walker (FLRW) metric:
 
@@ -116,10 +116,12 @@ noncomputable def equationOfState (p ρ : ℝ) : ℝ :=
   p / ρ
 
 /-- First Friedmann equation: H² = (8πG/3)ρ - kc²/a² + Λc²/3 -/
-def satisfiesFriedmann1 (consts : GRConstants) (a : ℝ → ℝ) (ρ : ℝ → DensityScale) (k : ℤ) : Prop :=
-  ∀ t, (hubbleParameter a t).value^2 =
-       (8 * Real.pi * consts.G / 3) * (ρ t).value -
-         (k : ℝ) * consts.c^2 / (a t)^2 + consts.Λ.value * consts.c^2 / 3
+structure satisfiesFriedmann1 (consts : GRConstants) (a : ℝ → ℝ)
+    (ρ : ℝ → DensityScale) (k : ℤ) : Prop where
+  friedmann1_law :
+    ∀ t, (hubbleParameter a t).value^2 =
+      (8 * Real.pi * consts.G / 3) * (ρ t).value -
+        (k : ℝ) * consts.c^2 / (a t)^2 + consts.Λ.value * consts.c^2 / 3
 
 /-- In a flat, zero-cosmological-constant FLRW model, the critical-density
 formula is exactly the density that makes the first Friedmann equation read
@@ -129,8 +131,9 @@ theorem criticalDensity_satisfies_flat_friedmann1_noLambda
     (hΛ : consts.Λ.value = 0) :
     satisfiesFriedmann1 consts a
       (fun t => criticalDensity consts (hubbleParameter a t)) 0 := by
+  constructor
   intro t
-  dsimp [satisfiesFriedmann1, criticalDensity, hubbleParameter]
+  dsimp [criticalDensity, hubbleParameter]
   have hG : consts.G.value ≠ 0 := by
     have h : (0 : Units.Dimful).value < consts.G.value := consts.G_pos
     simpa [Units.Dimful.value_zero] using ne_of_gt h
@@ -141,18 +144,20 @@ theorem criticalDensity_satisfies_flat_friedmann1_noLambda
 /-- Second Friedmann equation (acceleration equation):
     ä/a = -(4πG/3)(ρ + 3p/c²) + Λc²/3
 -/
-def satisfiesFriedmann2 (consts : GRConstants) (a : ℝ → ℝ)
-    (ρ p : ℝ → DensityScale) : Prop :=
-  ∀ t, deriv (deriv a) t / a t =
-       -(4 * Real.pi * consts.G / 3) *
-          ((ρ t).value + 3 * (p t).value / consts.c^2) +
-        consts.Λ.value * consts.c^2 / 3
+structure satisfiesFriedmann2 (consts : GRConstants) (a : ℝ → ℝ)
+    (ρ p : ℝ → DensityScale) : Prop where
+  acceleration_law :
+    ∀ t, deriv (deriv a) t / a t =
+      -(4 * Real.pi * consts.G / 3) *
+        ((ρ t).value + 3 * (p t).value / consts.c^2) +
+      consts.Λ.value * consts.c^2 / 3
 
 /-- Fluid equation (continuity): ρ̇ + 3H(ρ + p/c²) = 0 -/
-def satisfiesFluidEquation (consts : GRConstants) (a : ℝ → ℝ)
-    (ρ p : ℝ → DensityScale) : Prop :=
-  ∀ t, deriv (fun s => (ρ s).value) t +
-    3 * (hubbleParameter a t).value * ((ρ t).value + (p t).value / consts.c^2) = 0
+structure satisfiesFluidEquation (consts : GRConstants) (a : ℝ → ℝ)
+    (ρ p : ℝ → DensityScale) : Prop where
+  continuity_law :
+    ∀ t, deriv (fun s => (ρ s).value) t +
+      3 * (hubbleParameter a t).value * ((ρ t).value + (p t).value / consts.c^2) = 0
 
 /-- de Sitter scale factor in flat slicing. -/
 noncomputable def deSitterScaleFactor (consts : GRConstants) (Λ_val : CurvatureScale) :

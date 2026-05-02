@@ -27,20 +27,20 @@ noncomputable def schwarzschildLapseFactor
 
 /-- Coordinate points where the Schwarzschild chart is regular away from the
 origin and the Killing horizon. -/
-def SchwarzschildRegularCoordinate
-    (consts : GRConstants) (M : MassScale) (x : SpaceTimePoint) : Prop :=
-  0 < (spatialRadius x).value ∧
-    schwarzschildLapseFactor consts M (spatialRadius x) ≠ 0
+structure SchwarzschildRegularCoordinate
+    (consts : GRConstants) (M : MassScale) (x : SpaceTimePoint) : Prop where
+  radial_positive : 0 < (spatialRadius x).value
+  lapse_ne_zero : schwarzschildLapseFactor consts M (spatialRadius x) ≠ 0
 
 /-- Exterior coordinate region, characterized by positive lapse. -/
-def SchwarzschildExterior
-    (consts : GRConstants) (M : MassScale) (x : SpaceTimePoint) : Prop :=
-  0 < schwarzschildLapseFactor consts M (spatialRadius x)
+structure SchwarzschildExterior
+    (consts : GRConstants) (M : MassScale) (x : SpaceTimePoint) : Prop where
+  lapse_positive : 0 < schwarzschildLapseFactor consts M (spatialRadius x)
 
 /-- Interior coordinate region, characterized by negative lapse. -/
-def SchwarzschildInterior
-    (consts : GRConstants) (M : MassScale) (x : SpaceTimePoint) : Prop :=
-  schwarzschildLapseFactor consts M (spatialRadius x) < 0
+structure SchwarzschildInterior
+    (consts : GRConstants) (M : MassScale) (x : SpaceTimePoint) : Prop where
+  lapse_negative : schwarzschildLapseFactor consts M (spatialRadius x) < 0
 
 /-- Killing-horizon candidate for the Schwarzschild chart: the zero locus of the
 static lapse factor. -/

@@ -17,7 +17,7 @@ Positive inverse-temperature/regulator values are not an arbitrary predicate:
 they are the canonical inequality `0 < betaValue beta`. -/
 structure WittenIndexData where
   id : String
-  system : SUSYQuantumMechanics.{u}
+  system : SUSYQuantumMechanics.{u, v}
   Beta : Type v
   TraceExpression : Type w
   RegulatorParameter : Type x
@@ -42,16 +42,6 @@ structure WittenIndexData where
   positiveEnergyPairingSupport : SupportId
   notes : String := ""
 
-namespace WittenIndexData
-
-/-- Positive regulator values are exactly positive real values of the selected
-beta map. -/
-def positiveBeta (index : WittenIndexData.{u, v, w, x})
-    (beta : index.Beta) : Prop :=
-  0 < index.betaValue beta
-
-end WittenIndexData
-
 structure WittenIndexSupport where
   index : WittenIndexData.{u, v, w, x}
   definitionSupport : SupportId
@@ -61,46 +51,53 @@ structure WittenIndexSupport where
   notes : String := ""
 
 def WittenIndexDefined (index : WittenIndexData.{u, v, w, x}) : Prop :=
-  ∀ b, index.positiveBeta b ->
+  ∀ b, 0 < index.betaValue b ->
     index.traceValue (index.traceExpressionAt b) = index.indexValue b
 
 def WittenIndexBetaIndependent (index : WittenIndexData.{u, v, w, x}) : Prop :=
   ∀ b₁ b₂,
-    index.positiveBeta b₁ ->
-    index.positiveBeta b₂ ->
+    0 < index.betaValue b₁ ->
+    0 < index.betaValue b₂ ->
     index.indexValue b₁ = index.indexValue b₂
 
-def WittenIndexNonzero (index : WittenIndexData.{u, v, w, x}) : Prop :=
-  ∃ b, index.positiveBeta b ∧ index.indexValue b ≠ 0
+/-- Typed evidence that the Witten index is nonzero at a positive regulator
+value.  The witness records the regulator point instead of hiding it inside a
+standalone existential predicate. -/
+structure NonzeroWittenIndexWitness
+    (index : WittenIndexData.{u, v, w, x}) where
+  beta : index.Beta
+  beta_positive : 0 < index.betaValue beta
+  index_ne_zero : index.indexValue beta ≠ 0
 
 /-- A nonzero evaluated trace at a positive regulator proves that the Witten
 index is nonzero.  This is the small logical step needed after a concrete
 finite trace computation has been performed. -/
-theorem WittenIndexDefined.nonzero_of_traceValue_ne_zero
+def WittenIndexDefined.nonzero_of_traceValue_ne_zero
     (index : WittenIndexData.{u, v, w, x})
     (h_defined : WittenIndexDefined index)
-    (beta : index.Beta) (h_beta : index.positiveBeta beta)
+    (beta : index.Beta) (h_beta : 0 < index.betaValue beta)
     (h_trace :
       index.traceValue (index.traceExpressionAt beta) ≠ 0) :
-    WittenIndexNonzero index := by
-  refine ⟨beta, h_beta, ?_⟩
-  intro h_index_zero
-  exact h_trace ((h_defined beta h_beta).trans h_index_zero)
+    NonzeroWittenIndexWitness index where
+  beta := beta
+  beta_positive := h_beta
+  index_ne_zero := by
+    intro h_index_zero
+    exact h_trace ((h_defined beta h_beta).trans h_index_zero)
 
 /-- If the Witten index is beta-independent and nonzero at one positive
 regulator, then it is nonzero at every positive regulator. -/
 theorem WittenIndexBetaIndependent.nonzero_at_positive
     (index : WittenIndexData.{u, v, w, x})
     (h_beta_independent : WittenIndexBetaIndependent index)
-    (h_nonzero : WittenIndexNonzero index)
-    (beta : index.Beta) (h_beta : index.positiveBeta beta) :
+    (h_nonzero : NonzeroWittenIndexWitness index)
+    (beta : index.Beta) (h_beta : 0 < index.betaValue beta) :
     index.indexValue beta ≠ 0 := by
-  rcases h_nonzero with ⟨beta₀, h_beta₀, h_index₀⟩
   intro h_index
-  apply h_index₀
+  apply h_nonzero.index_ne_zero
   calc
-    index.indexValue beta₀ = index.indexValue beta :=
-      h_beta_independent beta₀ beta h_beta₀ h_beta
+    index.indexValue h_nonzero.beta = index.indexValue beta :=
+      h_beta_independent h_nonzero.beta beta h_nonzero.beta_positive h_beta
     _ = 0 := h_index
 
 end PhysicsLogic.QFT.Supersymmetry

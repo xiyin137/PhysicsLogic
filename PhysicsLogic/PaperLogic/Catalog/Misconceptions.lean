@@ -45,15 +45,15 @@ theorem finiteVolumeSSBWrong_counterexample :
       finiteVolume system -> ssb system) := by
   intro h_wrong
   have h_ssb : (fun _system : Unit => False) () :=
-    h_wrong Unit (fun _system => True) (fun _system => False) () trivial
+    h_wrong Unit (fun system => system = ()) (fun _system => False) () rfl
   exact h_ssb
 
 theorem ssbRequiresLimitCorrection_witness :
     ∃ (System : Type) (finiteVolume ssb : System -> Prop) (system : System),
       finiteVolume system ∧ ¬ ssb system := by
   exact
-    ⟨Unit, (fun _system => True), (fun _system => False), (),
-      ⟨trivial, id⟩⟩
+    ⟨Unit, (fun system => system = ()), (fun _system => False), (),
+      ⟨rfl, id⟩⟩
 
 theorem bellWithoutMeasurementIndependenceWrong_counterexample :
     ¬ (∀ (Model : Type)
@@ -61,8 +61,8 @@ theorem bellWithoutMeasurementIndependenceWrong_counterexample :
       locality model -> definiteOutcomes model -> bellBound model) := by
   intro h_wrong
   have h_bound : (fun _model : Unit => False) () :=
-    h_wrong Unit (fun _model => True) (fun _model => True)
-      (fun _model => False) () trivial trivial
+    h_wrong Unit (fun model => model = ()) (fun model => model = ())
+      (fun _model => False) () rfl rfl
   exact h_bound
 
 theorem bellMeasurementIndependenceCorrection_witness :
@@ -72,9 +72,9 @@ theorem bellMeasurementIndependenceCorrection_witness :
       locality model ∧ definiteOutcomes model ∧
         ¬ measurementIndependence model ∧ ¬ bellBound model := by
   exact
-    ⟨Unit, (fun _model => True), (fun _model => True),
+    ⟨Unit, (fun model => model = ()), (fun model => model = ()),
       (fun _model => False), (fun _model => False), (),
-      ⟨trivial, trivial, id, id⟩⟩
+      ⟨rfl, rfl, id, id⟩⟩
 
 end PropositionSchemas
 

@@ -28,7 +28,7 @@ structure SupersymmetricCompactification where
     boundaryManifoldToCompactManifold boundaryCondition.spacetimeOrManifold =
       compactManifold
   boundaryConditionPreservesSupersymmetry :
-    boundaryCondition.preservedSupercharges ≠ []
+    Nonempty boundaryCondition.preservedSuperchargeWitness
   finiteVolumeRegulator : Regulator
   regulatorSupport : SupportId
   notes : String := ""

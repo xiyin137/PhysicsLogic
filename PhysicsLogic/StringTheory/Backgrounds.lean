@@ -20,11 +20,14 @@ structure SigmaModelBetaData (Target : Type*) where
   betaBField : Target → Target → ℝ
   betaDilaton : Target → ℝ
 
-/-- Weyl invariance condition: all beta-function components vanish. -/
-def WeylInvariantBackground {Target : Type*} (β : SigmaModelBetaData Target) : Prop :=
-  (∀ x y : Target, β.betaMetric x y = 0) ∧
-  (∀ x y : Target, β.betaBField x y = 0) ∧
-  (∀ x : Target, β.betaDilaton x = 0)
+/-- Weyl invariance certificate: all beta-function components vanish. -/
+structure WeylInvariantBackground {Target : Type*} (β : SigmaModelBetaData Target) : Prop where
+  /-- Metric beta-function vanishing. -/
+  betaMetric_zero : ∀ x y : Target, β.betaMetric x y = 0
+  /-- B-field beta-function vanishing. -/
+  betaBField_zero : ∀ x y : Target, β.betaBField x y = 0
+  /-- Dilaton beta-function vanishing. -/
+  betaDilaton_zero : ∀ x : Target, β.betaDilaton x = 0
 
 /-- Spacetime effective-equation data for massless background fields. -/
 structure SpacetimeEffectiveEOMData (Target : Type*) where
@@ -54,16 +57,16 @@ theorem betaEOMIdentification_weyl_implies_spacetimeEOM {Target : Type*}
   intro h_weyl
   refine ⟨?_, ?_, ?_⟩
   · intro x y
-    rw [identification.einstein_eq_betaMetric x y, h_weyl.1 x y]
+    rw [identification.einstein_eq_betaMetric x y, h_weyl.betaMetric_zero x y]
   · intro x y
-    rw [identification.bField_eq_betaBField x y, h_weyl.2.1 x y]
+    rw [identification.bField_eq_betaBField x y, h_weyl.betaBField_zero x y]
   · intro x
-    rw [identification.dilaton_eq_betaDilaton x, h_weyl.2.2 x]
+    rw [identification.dilaton_eq_betaDilaton x, h_weyl.betaDilaton_zero x]
 
 /-- Lightlike momentum condition for the `c=1` asymptotic scalar mode in the
 two-dimensional conventions used by this interface. -/
-def COneLightlikeMomentum (k0 k1 : ℝ) : Prop :=
-  k0 = k1 ∨ k0 = -k1
+structure COneLightlikeMomentum (k0 k1 : ℝ) : Prop where
+  lightlike_law : k0 = k1 ∨ k0 = -k1
 
 /-- The mass-shell residual for the `c=1` asymptotic scalar mode. -/
 def cOneMassShellResidual (k0 k1 : ℝ) : ℝ :=
@@ -74,7 +77,7 @@ importing it as a source claim. -/
 theorem cOneLightlikeMomentum_massless_relation
     {k0 k1 : ℝ} (h_lightlike : COneLightlikeMomentum k0 k1) :
     k0 * k0 = k1 * k1 := by
-  cases h_lightlike with
+  cases h_lightlike.lightlike_law with
   | inl h_eq =>
       simp [h_eq]
   | inr h_neg =>
@@ -123,7 +126,10 @@ def zeroSpacetimeEffectiveEOMData (Target : Type*) : SpacetimeEffectiveEOMData T
 /-- The zero beta-data background is Weyl-invariant componentwise. -/
 theorem zeroSigmaModelBetaData_weylInvariant (Target : Type*) :
     WeylInvariantBackground (zeroSigmaModelBetaData Target) := by
-  refine ⟨?_, ?_, ?_⟩
+  refine
+    { betaMetric_zero := ?_
+      betaBField_zero := ?_
+      betaDilaton_zero := ?_ }
   · intro _ _
     rfl
   · intro _ _

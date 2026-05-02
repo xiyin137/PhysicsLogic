@@ -46,12 +46,13 @@ Schwinger distributions on positive-time test functions. -/
 structure FunctionalOSAxioms {d : ℕ} [NeZero d] (theory : SchwingerFunctionalTheory d) where
   /-- Time-reflection plus conjugation operation on Euclidean test functions. -/
   osReflectTest : EuclideanSchwartzFunction d → EuclideanSchwartzFunction d
-  /-- Predicate selecting test functions supported in positive Euclidean time. -/
-  positiveTimeSupported : EuclideanSchwartzFunction d → Prop
+  /-- Pointwise representative of time reflection plus complex conjugation. -/
+  osReflectTest_eval : ∀ (f : EuclideanSchwartzFunction d) (x : EuclideanPoint d),
+    osReflectTest f x = starRingEnd ℂ (f (timeReflection x))
   /-- OS reflection positivity for finite sums of smeared field monomials. -/
   reflection_positivity : ∀ (N : ℕ)
     (configs : Fin N → (Σ n : ℕ, Fin n → EuclideanSchwartzFunction d))
-    (_h_support : ∀ i j, positiveTimeSupported ((configs i).2 j))
+    (_h_support : ∀ i j x, (configs i).2 j x ≠ 0 → 0 ≤ x 0)
     (coeffs : Fin N → ℂ),
     0 ≤ (∑ i : Fin N, ∑ j : Fin N,
       (starRingEnd ℂ (coeffs i)) * coeffs j *

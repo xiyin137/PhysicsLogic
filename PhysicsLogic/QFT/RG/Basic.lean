@@ -159,14 +159,15 @@ noncomputable def dimensionlessCoupling {d : ℕ} (rg : RGFramework d)
 
 /- ============= FIXED POINTS ============= -/
 
-/-- Fixed point: all beta functions vanish.
+/-- Fixed point certificate: all beta functions vanish.
 
     This is an RG statement. It implies scale invariance through
     `fixed_point_scale_invariant`; full conformal invariance is represented
     separately by `ConformalFixedPoint` because the scale-to-conformal upgrade
     has nontrivial technical hypotheses. -/
-def FixedPoint {d : ℕ} (rg : RGFramework d) (g : CouplingConfig rg) : Prop :=
-  ∀ O : rg.Operator, rg.betaFunction O g = 0
+structure FixedPoint {d : ℕ} (rg : RGFramework d) (g : CouplingConfig rg) where
+  /-- Every beta function vanishes at this coupling configuration. -/
+  betaVanishes : ∀ O : rg.Operator, rg.betaFunction O g = 0
 
 /-- Certificate that a coupling configuration carries scale invariance in the
 RG framework. It is anchored to vanishing beta functions and to explicit
@@ -189,38 +190,49 @@ structure ConformalInvarianceCertificate {d : ℕ} (rg : RGFramework d)
 /-- A fixed point together with a scale-invariance certificate. This separates
 the RG condition `β = 0` from the paper/source step that interprets it as scale
 symmetry. -/
-def ScaleInvariantFixedPoint {d : ℕ} (rg : RGFramework d) (g : CouplingConfig rg) : Prop :=
-  Nonempty (ScaleInvarianceCertificate rg g)
+structure ScaleInvariantFixedPoint {d : ℕ} (rg : RGFramework d)
+    (g : CouplingConfig rg) where
+  /-- Law-bearing certificate for the scale-invariant interpretation. -/
+  certificate : ScaleInvarianceCertificate rg g
 
 /-- A fixed point that is known to be conformally invariant. This should be
 used for CFT conclusions; `FixedPoint` alone is intentionally weaker. -/
-def ConformalFixedPoint {d : ℕ} (rg : RGFramework d) (g : CouplingConfig rg) : Prop :=
-  Nonempty (ConformalInvarianceCertificate rg g)
+structure ConformalFixedPoint {d : ℕ} (rg : RGFramework d)
+    (g : CouplingConfig rg) where
+  /-- Law-bearing certificate for conformal invariance. -/
+  certificate : ConformalInvarianceCertificate rg g
 
 /-- Gaussian (free) fixed point: all couplings vanish -/
 def GaussianFixedPoint {d : ℕ} (rg : RGFramework d) : CouplingConfig rg := fun _ => 0
 
-/-- The free theory is always a fixed point -/
-theorem gaussian_is_fixed_point {d : ℕ} (rg : RGFramework d) :
-    FixedPoint rg (GaussianFixedPoint rg) :=
-  fun O => rg.gaussian_is_fixed_point O
+/-- The free theory is always a fixed point. -/
+def gaussian_is_fixed_point {d : ℕ} (rg : RGFramework d) :
+    FixedPoint rg (GaussianFixedPoint rg) where
+  betaVanishes := fun O => rg.gaussian_is_fixed_point O
 
-/-- Every RG fixed point is scale-invariant in the selected framework sense. -/
-theorem fixed_point_scale_invariant {d : ℕ} (rg : RGFramework d)
+/-- Promote a beta-vanishing fixed-point witness to scale-invariance evidence
+using the framework's selected Ward-identity support anchor. -/
+def fixed_point_scale_invariant {d : ℕ} (rg : RGFramework d)
     (g : CouplingConfig rg) (h : FixedPoint rg g) :
-    ScaleInvariantFixedPoint rg g :=
-  ⟨{ fixedPoint := h
-     dilationWardIdentitySupport := rg.fixedPointScaleInvarianceSupport }⟩
+    ScaleInvariantFixedPoint rg g where
+  certificate :=
+    { fixedPoint := h
+      dilationWardIdentitySupport := rg.fixedPointScaleInvarianceSupport }
 
-/-- Conformal fixed points are scale-invariant fixed points. -/
-theorem conformal_fixed_point_scale_invariant {d : ℕ} (rg : RGFramework d)
+/-- Forget the extra conformal Ward-identity evidence and keep the scale
+certificate carried by a conformal fixed point. -/
+def conformal_fixed_point_scale_invariant {d : ℕ} (rg : RGFramework d)
     (g : CouplingConfig rg) (h : ConformalFixedPoint rg g) :
-    ScaleInvariantFixedPoint rg g :=
-  h.elim (fun cert => ⟨cert.scale⟩)
+    ScaleInvariantFixedPoint rg g where
+  certificate := h.certificate.scale
 
 /-- Interacting (non-Gaussian) fixed point -/
-def InteractingFixedPoint {d : ℕ} (rg : RGFramework d) (g : CouplingConfig rg) : Prop :=
-  FixedPoint rg g ∧ g ≠ GaussianFixedPoint rg
+structure InteractingFixedPoint {d : ℕ} (rg : RGFramework d)
+    (g : CouplingConfig rg) where
+  /-- The beta functions vanish at the selected coupling configuration. -/
+  fixedPoint : FixedPoint rg g
+  /-- The fixed point is not the Gaussian/free coupling configuration. -/
+  nonGaussian : g ≠ GaussianFixedPoint rg
 
 /- ============= SCALING DIMENSIONS ============= -/
 
@@ -232,19 +244,28 @@ noncomputable def scalingDimension {d : ℕ} (rg : RGFramework d)
 /-- Relevance at a specified fixed point, using the full scaling dimension
 `Δ = Δ_classical + γ`. This is the technically correct classification for
 universality near interacting fixed points. -/
-noncomputable def RelevantAtFixedPoint {d : ℕ} (rg : RGFramework d)
-    (fp : CouplingConfig rg) (O : rg.Operator) : Prop :=
-  scalingDimension rg O fp < d
+structure RelevantAtFixedPoint {d : ℕ} (rg : RGFramework d)
+    (fp : CouplingConfig rg) (O : rg.Operator) where
+  /-- The background coupling configuration is genuinely a fixed point. -/
+  fixedPoint : FixedPoint rg fp
+  /-- The full scaling dimension lies below spacetime dimension. -/
+  fullScalingDimension_lt : scalingDimension rg O fp < d
 
 /-- Marginality at a specified fixed point, using the full scaling dimension. -/
-noncomputable def MarginalAtFixedPoint {d : ℕ} (rg : RGFramework d)
-    (fp : CouplingConfig rg) (O : rg.Operator) : Prop :=
-  scalingDimension rg O fp = d
+structure MarginalAtFixedPoint {d : ℕ} (rg : RGFramework d)
+    (fp : CouplingConfig rg) (O : rg.Operator) where
+  /-- The background coupling configuration is genuinely a fixed point. -/
+  fixedPoint : FixedPoint rg fp
+  /-- The full scaling dimension equals spacetime dimension. -/
+  fullScalingDimension_eq : scalingDimension rg O fp = d
 
 /-- Irrelevance at a specified fixed point, using the full scaling dimension. -/
-noncomputable def IrrelevantAtFixedPoint {d : ℕ} (rg : RGFramework d)
-    (fp : CouplingConfig rg) (O : rg.Operator) : Prop :=
-  scalingDimension rg O fp > d
+structure IrrelevantAtFixedPoint {d : ℕ} (rg : RGFramework d)
+    (fp : CouplingConfig rg) (O : rg.Operator) where
+  /-- The background coupling configuration is genuinely a fixed point. -/
+  fixedPoint : FixedPoint rg fp
+  /-- The full scaling dimension lies above spacetime dimension. -/
+  fullScalingDimension_gt : scalingDimension rg O fp > d
 
 /-- At the Gaussian fixed point, anomalous dimensions vanish -/
 theorem gaussian_no_anomalous {d : ℕ} (rg : RGFramework d) (O : rg.Operator) :
@@ -258,13 +279,17 @@ structure RGTrajectory {d : ℕ} (rg : RGFramework d) where
   /-- Coupling configuration at each scale -/
   path : Scale → CouplingConfig rg
 
-/-- A theory flows to a fixed point in the IR -/
-def FlowsToIRFixedPoint {d : ℕ} (rg : RGFramework d) (traj : RGTrajectory rg) : Prop :=
-  FixedPoint rg (rg.irLimit traj.path)
+/-- A trajectory whose IR limit is equipped with a fixed-point witness. -/
+structure FlowsToIRFixedPoint {d : ℕ} (rg : RGFramework d)
+    (traj : RGTrajectory rg) where
+  /-- The IR limiting coupling configuration is a fixed point. -/
+  irFixedPoint : FixedPoint rg (rg.irLimit traj.path)
 
-/-- A theory flows from a fixed point in the UV -/
-def FlowsFromUVFixedPoint {d : ℕ} (rg : RGFramework d) (traj : RGTrajectory rg) : Prop :=
-  FixedPoint rg (rg.uvLimit traj.path)
+/-- A trajectory whose UV limit is equipped with a fixed-point witness. -/
+structure FlowsFromUVFixedPoint {d : ℕ} (rg : RGFramework d)
+    (traj : RGTrajectory rg) where
+  /-- The UV limiting coupling configuration is a fixed point. -/
+  uvFixedPoint : FixedPoint rg (rg.uvLimit traj.path)
 
 /- ============= STABILITY AND CRITICAL SURFACE ============= -/
 
@@ -272,7 +297,7 @@ def FlowsFromUVFixedPoint {d : ℕ} (rg : RGFramework d) (traj : RGTrajectory rg
 theorem stability_eigenvalue_relation {d : ℕ} (rg : RGFramework d)
     (fp : CouplingConfig rg) (h : FixedPoint rg fp) (O : rg.Operator) :
   rg.stabilityMatrix fp O O = scalingDimension rg O fp - d :=
-  rg.stability_eigenvalue_relation fp h O
+  rg.stability_eigenvalue_relation fp h.betaVanishes O
 
 /-- Critical surface: the set of theories that flow to a given IR fixed point -/
 structure CriticalSurface {d : ℕ} (rg : RGFramework d) where

@@ -1,5 +1,6 @@
 import PhysicsLogic.PaperLogic.Support
 import Mathlib.Data.Complex.Basic
+import Mathlib.Data.Real.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
@@ -69,26 +70,26 @@ theorem exhaustive_without_intrinsic_counterterm (role : LagrangianTermRole) :
 
 end LagrangianTermRole
 
+/-- Evidence that a particular regulator has a supplied measure construction.
+
+The certificate records the construction and compatibility anchors together
+with the invariance bookkeeping for that regulator, rather than exposing a
+separate arbitrary predicate on regulators. -/
+structure RegulatorConstructionCertificate (Regulator : Type u) where
+  regulator : Regulator
+  preservedInvariances : List InvarianceKind
+  brokenInvariances : List InvarianceKind
+  constructionSupport : SupportId
+  compatibilitySupport : SupportId
+
 /-- A regularized measure over typed field configurations. The measure is still
 abstract, but the field-configuration space is not a string placeholder. -/
 structure MeasureConstructionData
     (FieldConfiguration : Type u) (Regulator : Type v) where
   id : String
-  /-- Predicate that a regulator participates in the selected construction of
-      the regularized field-configuration measure. This is regulator-indexed
-      data, not a free-floating prose proposition. -/
-  constructionPredicate : Regulator -> Prop
   /-- Regulators for which the construction has actually been supplied. -/
-  constructedRegulators : List Regulator
+  constructedRegulators : List (RegulatorConstructionCertificate Regulator)
   constructedRegulatorsNonempty : constructedRegulators ≠ []
-  constructedRegulators_satisfy_construction :
-    ∀ regulator, regulator ∈ constructedRegulators ->
-      constructionPredicate regulator
-  constructionSupport : SupportId
-  regulatorCompatibility : Regulator -> Prop
-  compatibilitySupport : SupportId
-  construction_implies_regulatorCompatibility :
-    ∀ regulator, constructionPredicate regulator -> regulatorCompatibility regulator
 
 structure RegularizedMeasureData
     (FieldConfiguration : Type u) (Regulator : Type v) (ScaleParameter : Type w) where
@@ -124,8 +125,9 @@ structure LagrangianTerm
   id : String
   termFunctional : Regulator -> FieldConfiguration -> ActionValue
   role : LagrangianTermRole
+  /-- Regulator-dependent parameter value entering this term. -/
   parameterValue : Regulator -> Parameter
-  regulatorDependence : Regulator -> Prop
+  parameterValueSupport : SupportId
   supports : List SupportId
   supportsNonempty : supports ≠ []
 
@@ -188,11 +190,11 @@ structure RenormalizationCondition where
   selectedKinematicDatum : KinematicDatum
   bareQuantity : BareQuantity
   physicalQuantity : PhysicalQuantity
-  /-- The condition relating bare and physical quantities at the selected
-      kinematic datum. -/
-  condition : KinematicDatum -> BareQuantity -> PhysicalQuantity -> Prop
-  condition_holds :
-    condition selectedKinematicDatum bareQuantity physicalQuantity
+  /-- Residual of the renormalization condition. The selected physical
+      quantity satisfies the condition exactly when this residual vanishes. -/
+  conditionResidual : KinematicDatum -> BareQuantity -> PhysicalQuantity -> ℝ
+  residual_vanishes_at_selected :
+    conditionResidual selectedKinematicDatum bareQuantity physicalQuantity = 0
   support : SupportId
 
 structure SubtractionConvention where
@@ -206,12 +208,11 @@ structure SubtractionConvention where
   selectedExpressionsNonempty : selectedExpressions ≠ []
   /-- Map selecting the finite part after the chosen subtraction. -/
   finitePart : RegulatedExpression -> FinitePart
-  /-- Predicate recording that the selected finite part satisfies the convention
-      for the regulated expression. -/
-  finitePartRelation : RegulatedExpression -> FinitePart -> Prop
-  finitePart_satisfies_relation :
+  /-- Residual for the finite-part convention. -/
+  finitePartResidual : RegulatedExpression -> FinitePart -> ℝ
+  finitePart_residual_vanishes :
     ∀ expression, expression ∈ selectedExpressions ->
-      finitePartRelation expression (finitePart expression)
+      finitePartResidual expression (finitePart expression) = 0
   support : SupportId
 
 structure RenormalizationScheme (ScaleParameter : Type u) where
@@ -233,10 +234,12 @@ structure CouplingRenormalization where
   scheme : RenormalizationScheme ScaleParameter
   regulator : RegulatorData Regulator ScaleParameter
   definingPrescription : SupportId
-  relation : Regulator -> BareParameter -> PhysicalCoupling -> Prop
-  relation_holds_at_selected_bare_parameter :
+  /-- Residual of the coupling-renormalization equation at a regulator. -/
+  couplingResidual : Regulator -> BareParameter -> PhysicalCoupling -> ℝ
+  couplingResidual_vanishes_at_selected_bare_parameter :
     ∀ regulator,
-      relation regulator (bareParameterAtRegulator regulator) physicalCoupling
+      couplingResidual regulator (bareParameterAtRegulator regulator)
+        physicalCoupling = 0
 
 structure OperatorInsertion where
   id : String
@@ -259,7 +262,11 @@ structure OperatorRenormalization where
   renormalizationMapSupport : SupportId
   physicalOperator_eq_renormalizationMap :
     physicalOperator = renormalizationMap bareInsertion mixingWith
-  scaleDependence : ScaleParameter -> Prop
+  /-- Scale-dependent representative of the renormalized operator. -/
+  physicalOperatorAtScale : ScaleParameter -> PhysicalOperator
+  physicalOperator_eq_at_scheme_scale :
+    physicalOperator = physicalOperatorAtScale scheme.scaleParameter
+  scaleDependenceSupport : SupportId
 
 structure RenormalizedTheoryPresentation where
   id : String

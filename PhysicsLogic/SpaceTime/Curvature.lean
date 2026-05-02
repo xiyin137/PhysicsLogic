@@ -86,13 +86,14 @@ noncomputable def einsteinTensor (ct : CurvatureTheory metric) (x : SpaceTimePoi
     (μ ν : Fin 4) : ℝ :=
   ricciTensor ct x μ ν - (1/2) * ricciScalar ct x * metric.g x μ ν
 
-/-- Flat spacetime: Riemann tensor vanishes -/
-def isFlat (ct : CurvatureTheory metric) : Prop :=
-  ∀ x μ ν ρ σ, ct.riemannTensor x μ ν ρ σ = 0
+/-- Flat spacetime: the Riemann tensor vanishes. -/
+structure isFlat (ct : CurvatureTheory metric) : Prop where
+  riemann_zero : ∀ x μ ν ρ σ, ct.riemannTensor x μ ν ρ σ = 0
 
 /-- Canonical flat curvature model is flat by construction. -/
 theorem flat_curvature_is_flat (metric : SpacetimeMetric) :
     isFlat (flatCurvatureTheory metric) := by
+  refine { riemann_zero := ?_ }
   intro x μ ν ρ σ
   simp [flatCurvatureTheory]
 

@@ -44,8 +44,9 @@ structure LengthTimeDimension where
   timePower : ℝ
 
 /-- Two dimension computations match when their length and time exponents agree. -/
-def dimensionMatches (candidate target : LengthTimeDimension) : Prop :=
-  candidate.lengthPower = target.lengthPower ∧ candidate.timePower = target.timePower
+structure dimensionMatches (candidate target : LengthTimeDimension) : Prop where
+  lengthPower_eq : candidate.lengthPower = target.lengthPower
+  timePower_eq : candidate.timePower = target.timePower
 
 /-- Dimension of a monomial `ε^a r^b`, where dissipation has units
 `L^2 T^-3` and separation has units `L`. -/
@@ -215,8 +216,10 @@ noncomputable def newtonianStressTensor
     2 * μ * cr.strainRateTensor v x t i j +
     (if i = j then lam * ops.divergence v x t else 0)
 
-/-- Stokes hypothesis: λ = -2μ/3 -/
-def stokesHypothesis (μ lam : ℝ) : Prop := lam = -(2/3) * μ
+/-- Stokes hypothesis: the bulk viscosity satisfies `λ = -2μ/3`. -/
+structure StokesHypothesis (mu lam : ℝ) : Prop where
+  /-- Displayed Stokes bulk-viscosity relation. -/
+  bulkViscosity_eq : lam = -(2/3) * mu
 
 /-- Kinematic viscosity: ν = μ/ρ -/
 noncomputable def kinematicViscosity
@@ -240,50 +243,74 @@ noncomputable def fourierHeatFlux (ops : DifferentialOperators) (k : ℝ) (T : T
 
 /- ============= FLOW CLASSIFICATION ============= -/
 
-/-- Steady flow: ∂/∂t = 0 -/
-def isSteady (v : VelocityField) : Prop :=
-  ∀ x t₁ t₂, v x t₁ = v x t₂
+/-- Steady flow: the velocity field is independent of time. -/
+structure SteadyFlow (v : VelocityField) : Prop where
+  /-- Any two times give the same velocity at each spatial point. -/
+  time_independent : ∀ x : SpatialPoint, ∀ t₁ t₂ : ℝ, v x t₁ = v x t₂
 
-/-- Unsteady flow -/
-def isUnsteady (v : VelocityField) : Prop := ¬isSteady v
+/-- Unsteady flow witnessed by a component whose value changes between times. -/
+structure UnsteadyFlow (v : VelocityField) where
+  /-- Spatial point where a velocity component changes. -/
+  point : SpatialPoint
+  /-- First comparison time. -/
+  time₁ : ℝ
+  /-- Second comparison time. -/
+  time₂ : ℝ
+  /-- Velocity component that changes. -/
+  component : Fin 3
+  /-- Displayed non-stationarity witness. -/
+  velocity_ne : v point time₁ component ≠ v point time₂ component
 
 /- ============= BOUNDARY CONDITIONS ============= -/
 
-/-- No-slip boundary condition: v = v_wall -/
-def noSlipBC
+/-- No-slip boundary condition: `v = v_wall` along the boundary. -/
+structure NoSlipBoundaryCondition
   (v : VelocityField)
   (boundary : Set SpatialPoint)
-  (v_wall : VectorField3D) : Prop :=
-  ∀ x ∈ boundary, ∀ t, v x t = v_wall x t
+  (v_wall : VectorField3D) : Prop where
+  /-- The fluid velocity equals the wall velocity at every boundary point. -/
+  velocity_eq_wall :
+    ∀ x : SpatialPoint, x ∈ boundary → ∀ t : ℝ, v x t = v_wall x t
 
-/-- No-penetration: v·n = 0 -/
-def noPenetrationBC
+/-- No-penetration boundary condition: `v · n = 0`. -/
+structure NoPenetrationBoundaryCondition
   (v : VelocityField)
   (boundary : Set SpatialPoint)
-  (normal : SpatialPoint → Fin 3 → ℝ) : Prop :=
-  ∀ x ∈ boundary, ∀ t, (∑ i : Fin 3, v x t i * normal x i) = 0
+  (normal : SpatialPoint → Fin 3 → ℝ) : Prop where
+  /-- The normal flux vanishes at every boundary point. -/
+  normal_flux_zero :
+    ∀ x : SpatialPoint, x ∈ boundary → ∀ t : ℝ,
+      (∑ i : Fin 3, v x t i * normal x i) = 0
 
-/-- Periodic boundary conditions -/
-def periodicBC
+/-- Periodic velocity boundary condition for a selected spatial period. -/
+structure PeriodicBoundaryCondition
   (v : VelocityField)
-  (period : Fin 3 → ℝ) : Prop :=
-  ∀ x t i j, v (fun k => if k = j then x k + period j else x k) t i = v x t i
+  (period : Fin 3 → ℝ) : Prop where
+  /-- Translating by the period in any coordinate leaves velocity unchanged. -/
+  velocity_periodic :
+    ∀ x : SpatialPoint, ∀ t : ℝ, ∀ i j : Fin 3,
+      v (fun k => if k = j then x k + period j else x k) t i = v x t i
 
-/-- Dirichlet BC: specified value -/
-def dirichletBC
+/-- Dirichlet scalar boundary condition: specified boundary value. -/
+structure DirichletBoundaryCondition
   (f : ScalarField)
   (boundary : Set SpatialPoint)
-  (g : SpatialPoint → ℝ → ℝ) : Prop :=
-  ∀ x ∈ boundary, ∀ t, f x t = g x t
+  (g : SpatialPoint → ℝ → ℝ) : Prop where
+  /-- The scalar field equals the prescribed boundary value. -/
+  boundary_value_eq :
+    ∀ x : SpatialPoint, x ∈ boundary → ∀ t : ℝ, f x t = g x t
 
-/-- Neumann BC: specified normal derivative -/
-def neumannBC
+/-- Neumann scalar boundary condition: specified normal derivative. -/
+structure NeumannBoundaryCondition
   (ops : DifferentialOperators)
   (f : ScalarField)
   (boundary : Set SpatialPoint)
   (normal : SpatialPoint → Fin 3 → ℝ)
-  (g : SpatialPoint → ℝ → ℝ) : Prop :=
-  ∀ x ∈ boundary, ∀ t, (∑ i : Fin 3, ops.gradient f x t i * normal x i) = g x t
+  (g : SpatialPoint → ℝ → ℝ) : Prop where
+  /-- The normal derivative equals the prescribed boundary value. -/
+  normal_derivative_eq :
+    ∀ x : SpatialPoint, x ∈ boundary → ∀ t : ℝ,
+      (∑ i : Fin 3, ops.gradient f x t i * normal x i) = g x t
 
 /- ============= DIMENSIONLESS NUMBERS ============= -/
 

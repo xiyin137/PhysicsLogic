@@ -47,14 +47,32 @@ structure GaugeFieldData (G : Type) where
   /-- Action of gauge group on connections -/
   gaugeAction : GaugeGroup → ConnectionSpace → ConnectionSpace
   /-- Gauge transformations in the component of the identity. -/
-  gaugeConnectedToIdentity : GaugeGroup → Prop
-  /-- The identity gauge transformation is connected to the identity. -/
-  gaugeConnectedToIdentity_one : gaugeConnectedToIdentity gaugeGroupData.one
+  SmallGaugeTransformation : Type
+  /-- Inclusion of the identity-component gauge transformations into the full
+      gauge-transformation group. -/
+  smallGaugeElement : SmallGaugeTransformation → GaugeGroup
+  /-- The identity gauge transformation as a small gauge transformation. -/
+  identitySmallGauge : SmallGaugeTransformation
+  /-- The selected small-gauge identity maps to the group identity. -/
+  identitySmallGauge_element : smallGaugeElement identitySmallGauge = gaugeGroupData.one
   /-- The identity gauge transformation acts trivially. -/
   gaugeAction_one : ∀ A, gaugeAction gaugeGroupData.one A = A
   /-- Gauge transformations act by the group law. -/
   gaugeAction_mul : ∀ g h A,
     gaugeAction (gaugeGroupData.mul g h) A = gaugeAction g (gaugeAction h A)
+
+namespace GaugeFieldData
+
+/-- Predicate view of the identity component of the gauge-transformation group. -/
+def gaugeConnectedToIdentity {G : Type} (gf : GaugeFieldData G) (g : gf.GaugeGroup) : Prop :=
+  ∃ small : gf.SmallGaugeTransformation, gf.smallGaugeElement small = g
+
+/-- The group identity is in the identity component. -/
+theorem gaugeConnectedToIdentity_one {G : Type} (gf : GaugeFieldData G) :
+    gf.gaugeConnectedToIdentity gf.gaugeGroupData.one :=
+  ⟨gf.identitySmallGauge, gf.identitySmallGauge_element⟩
+
+end GaugeFieldData
 
 /-- Link: a collection of disjointly embedded circles in S³.
 
@@ -102,24 +120,41 @@ structure FiniteGroupData (G : Type) where
 structure GroupCohomologyClass (G : Type) (n : ℕ) where
   /-- Cochains of degree `n`. -/
   Cochain : Type
-  /-- Cocycle condition for degree-`n` cochains. -/
-  isCocycle : Cochain → Prop
-  /-- Coboundary equivalence relation on cocycles. -/
-  cohomologous : Cochain → Cochain → Prop
-  /-- Coboundary equivalence is reflexive. -/
-  cohomologous_refl : ∀ c, cohomologous c c
-  /-- Coboundary equivalence is symmetric. -/
-  cohomologous_symm : ∀ c d, cohomologous c d → cohomologous d c
-  /-- Coboundary equivalence is transitive. -/
-  cohomologous_trans : ∀ c d e, cohomologous c d → cohomologous d e → cohomologous c e
-  /-- The representative cocycle for this class. -/
-  representative : Cochain
-  /-- The representative satisfies the cocycle condition. -/
-  representative_cocycle : isCocycle representative
-  /-- Normalization condition appropriate to the chosen cochain model. -/
-  normalized : Cochain → Prop
-  /-- Dijkgraaf-Witten theories use normalized cocycle representatives. -/
-  representative_normalized : normalized representative
+  /-- Degree-`n` cocycles as typed witnesses, not arbitrary cochain predicates. -/
+  Cocycle : Type
+  /-- Underlying cochain of a cocycle witness. -/
+  cocycleCochain : Cocycle → Cochain
+  /-- Coboundary equivalence relation on cocycle witnesses. -/
+  cohomologySetoid : Setoid Cocycle
+  /-- Normalized cocycle representatives in the chosen cochain model. -/
+  NormalizedCocycle : Type
+  /-- Every normalized representative is a cocycle. -/
+  normalizedCocycle : NormalizedCocycle → Cocycle
+  /-- The representative normalized cocycle for this class. -/
+  representative : NormalizedCocycle
+
+namespace GroupCohomologyClass
+
+/-- Underlying cochain of the selected normalized representative. -/
+def representativeCochain {G : Type} {n : ℕ} (H : GroupCohomologyClass G n) : H.Cochain :=
+  H.cocycleCochain (H.normalizedCocycle H.representative)
+
+/-- Predicate view: a cochain is a cocycle when it has a cocycle witness. -/
+def isCocycle {G : Type} {n : ℕ} (H : GroupCohomologyClass G n) (c : H.Cochain) : Prop :=
+  ∃ z : H.Cocycle, H.cocycleCochain z = c
+
+/-- Predicate view: two cochains represent cohomologous cocycles. -/
+def cohomologous {G : Type} {n : ℕ} (H : GroupCohomologyClass G n)
+    (c d : H.Cochain) : Prop :=
+  ∃ z w : H.Cocycle,
+    H.cocycleCochain z = c ∧ H.cocycleCochain w = d ∧ H.cohomologySetoid.r z w
+
+/-- Predicate view: a cochain has a normalized cocycle representative. -/
+def normalized {G : Type} {n : ℕ} (H : GroupCohomologyClass G n) (c : H.Cochain) : Prop :=
+  ∃ z : H.NormalizedCocycle, H.cocycleCochain (H.normalizedCocycle z) = c
+
+end GroupCohomologyClass
+
 
 /-- HyperKähler manifold data (for Rozansky-Witten theory). -/
 structure HyperKahlerData where
@@ -162,8 +197,8 @@ structure ChernSimonsData (md : StandaloneManifoldData) where
 
   /-- Surgery on 3-manifold along framed link -/
   surgery : md.ManifoldOf 3 → Link → (Link → ℤ) → md.ManifoldWithBoundaryOf 3
-  /-- Kirby equivalence (handle slides and blow-ups preserve manifold) -/
-  kirbyEquivalent : Link → Link → Prop
+  /-- Kirby equivalence generated by handle slides and blow-ups. -/
+  kirbyMoveSetoid : Setoid Link
   /-- Surgery on S³ gives closed manifold -/
   surgery_closed : ∀ (L : Link) (framing : Link → ℤ),
     md.boundaryOf (surgery (md.sphereOf 3) L framing) = md.emptyManifoldBoundaryOf 3
@@ -209,7 +244,7 @@ structure ChernSimonsData (md : StandaloneManifoldData) where
   /-- TQFT invariants respect Kirby equivalence -/
   tqft_kirby_invariance : ∀ (Z : md.TQFTTypeOf 3) (L L' : Link)
     (framing : Link → ℤ) (framing' : Link → ℤ)
-    (_h : kirbyEquivalent L L'),
+    (_h : kirbyMoveSetoid.r L L'),
     Z ⟨surgery (md.sphereOf 3) L framing, surgery_closed L framing⟩ =
     Z ⟨surgery (md.sphereOf 3) L' framing', surgery_closed L' framing'⟩
 
@@ -248,5 +283,14 @@ structure ChernSimonsData (md : StandaloneManifoldData) where
   wrt_computable : ∀ (k : ℤ) (M : md.ClosedManifoldOf 3)
     (tri : md.TriangulationOf (md.toManifoldOf 3 M.val)),
     WRTinvariant k M = runAlgorithm (wrtAlgorithm k M tri)
+
+namespace ChernSimonsData
+
+/-- Predicate view of Kirby equivalence from the selected Kirby-move setoid. -/
+def kirbyEquivalent {md : StandaloneManifoldData} (cs : ChernSimonsData md)
+    (L L' : cs.Link) : Prop :=
+  cs.kirbyMoveSetoid.r L L'
+
+end ChernSimonsData
 
 end PhysicsLogic.QFT.TQFT

@@ -276,8 +276,9 @@ interfaces pointed to genuine semantic overreach:
 - The bootstrap conformal-block Casimir equation now applies to the selected
   universal block instead of every arbitrary function.
 - RG fixed points are separated from conformal fixed points: `FixedPoint`
-  is beta-function vanishing, `ScaleInvariantFixedPoint` records induced scale
-  invariance, and `ConformalFixedPoint` requires an explicit conformal predicate.
+  is beta-function-vanishing witness data, `ScaleInvariantFixedPoint` records
+  induced scale-invariance evidence, and `ConformalFixedPoint` requires an
+  explicit conformal-invariance certificate.
 
 Focused local builds passed for `PhysicsLogic.QFT.CFT.Basic`,
 `PhysicsLogic.QFT.CFT`, `PhysicsLogic.QFT.CFT.Bootstrap.BootstrapEquations`,

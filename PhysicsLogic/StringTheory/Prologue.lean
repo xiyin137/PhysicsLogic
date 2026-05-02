@@ -18,17 +18,19 @@ noncomputable def largeNFluxBound (N : ℕ) (c : ProbabilityWeight) : ℝ :=
   (largeNFluxCoefficient N c) ^ (2 : ℕ)
 
 /-- Large-N weak-coupling proxy for flux-string splitting/joining amplitudes. -/
-def LargeNFluxStringSuppression
-    (N : ℕ) (splittingAmplitude : ComplexAmplitude) : Prop :=
-  ∃ c : ProbabilityWeight, 0 ≤ c ∧
-    Complex.normSq splittingAmplitude ≤ largeNFluxBound N c
+structure LargeNFluxStringSuppression
+    (N : ℕ) (splittingAmplitude : ComplexAmplitude) where
+  boundCoefficient : ProbabilityWeight
+  coefficient_nonnegative : 0 ≤ boundCoefficient
+  norm_sq_le_bound :
+    Complex.normSq splittingAmplitude ≤ largeNFluxBound N boundCoefficient
 
 /-- Section-01 canonical large-`N` flux-string interaction interface:
 both splitting and joining channels are `O(1/N)`-suppressed. -/
-def LargeNYangMillsStringLimit
-    (N : ℕ) (splittingAmplitude joiningAmplitude : ComplexAmplitude) : Prop :=
-  LargeNFluxStringSuppression N splittingAmplitude ∧
-    LargeNFluxStringSuppression N joiningAmplitude
+structure LargeNYangMillsStringLimit
+    (N : ℕ) (splittingAmplitude joiningAmplitude : ComplexAmplitude) where
+  splitting_suppressed : LargeNFluxStringSuppression N splittingAmplitude
+  joining_suppressed : LargeNFluxStringSuppression N joiningAmplitude
 
 /-- Explicit real large-`N` flux-string amplitude with coefficient `c`. -/
 noncomputable def largeNRealFluxAmplitude
@@ -36,17 +38,17 @@ noncomputable def largeNRealFluxAmplitude
   (largeNFluxCoefficient N c : ℂ)
 
 /-- The explicit real amplitude satisfies the `O(1/N)` flux-string
-suppression predicate. -/
-theorem largeNRealFluxAmplitude_suppressed
+suppression witness. -/
+def largeNRealFluxAmplitude_suppressed
     (N : ℕ) {c : ProbabilityWeight} (h_c : 0 ≤ c) :
     LargeNFluxStringSuppression N (largeNRealFluxAmplitude N c) := by
-  refine ⟨c, h_c, ?_⟩
-  simp [largeNRealFluxAmplitude, largeNFluxBound, Complex.normSq_ofReal,
-    pow_two]
+  exact ⟨c, h_c, by
+    simp [largeNRealFluxAmplitude, largeNFluxBound, Complex.normSq_ofReal,
+      pow_two]⟩
 
 /-- A pair of explicit real `1/(N+1)` amplitudes gives a large-`N` string
 limit for splitting and joining channels. -/
-theorem largeNYangMillsStringLimit_from_real_amplitudes
+def largeNYangMillsStringLimit_from_real_amplitudes
     (N : ℕ) {splitCoeff joinCoeff : ProbabilityWeight}
     (h_split : 0 ≤ splitCoeff) (h_join : 0 ≤ joinCoeff) :
     LargeNYangMillsStringLimit N

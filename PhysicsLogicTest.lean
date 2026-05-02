@@ -988,10 +988,10 @@ example {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
     {pathIntegral : StandardModelRegularizedPathIntegral lagrangian}
     (definition : StandardModelPhysicalCouplingDefinition pathIntegral)
     (regulator : pathIntegral.Regulator) :
-    definition.relation regulator
+    definition.couplingResidual regulator
       (definition.bareCouplingAtRegulator regulator)
-      definition.physicalCoupling :=
-  definition.relation_holds regulator
+      definition.physicalCoupling = 0 :=
+  definition.couplingResidual_vanishes regulator
 
 example {G : StandardModelGaugeGroup} {SpaceTime : Type*} {d : ℕ}
     {lagrangian : StandardModelBareLagrangianDensity G SpaceTime d}
@@ -1611,7 +1611,7 @@ example : ∃ state, twoModeFockGrading.fermionicSector state :=
 example (state : twoModeFockGrading.State) :
     twoModeFockGrading.bosonicSector state ↔
       twoModeFockGrading.parityOperator state = state :=
-  twoModeFockGrading.bosonicSector_iff_fixed state
+  Iff.rfl
 
 example : pairedOddSupercharge.action
     (PhysicsLogic.Examples.SUSYQuantumMechanics.unpairedBosonicZeroMode) = 0 :=
@@ -1633,12 +1633,12 @@ example :
   pairedSpectrumWittenIndex_betaIndependent
 
 example :
-    WittenIndexNonzero pairedSpectrumWittenIndexData :=
-  pairedSpectrumWittenIndex_nonzero
+    Nonempty (NonzeroWittenIndexWitness pairedSpectrumWittenIndexData) :=
+  ⟨pairedSpectrumWittenIndex_nonzero⟩
 
 example :
-    WittenIndexNonzero pairedSpectrumWittenIndexData :=
-  pairedSpectrumWittenIndex_nonzero_from_traceValue
+    Nonempty (NonzeroWittenIndexWitness pairedSpectrumWittenIndexData) :=
+  ⟨pairedSpectrumWittenIndex_nonzero_from_traceValue⟩
 
 example (beta : ValidationBeta) (h_beta : beta.value > 0) :
     pairedSpectrumWittenIndexData.indexValue beta ≠ 0 :=
@@ -1676,18 +1676,24 @@ example :
     rfl
 
 example :
-    WittenIndexNonzero pairedSpectrumDerivedWittenIndexData :=
-  pairedSpectrumDerivedWittenIndex_nonzero
+    Nonempty (NonzeroWittenIndexWitness pairedSpectrumDerivedWittenIndexData) :=
+  ⟨pairedSpectrumDerivedWittenIndex_nonzero⟩
 
 example :
     0 < pairedSpectrumFiniteBlockPairedSpectrum.bosonicZeroModes ∨
-      0 < pairedSpectrumFiniteBlockPairedSpectrum.fermionicZeroModes :=
-  pairedSpectrum_nonzeroIndex_zeroMode_present
+      0 < pairedSpectrumFiniteBlockPairedSpectrum.fermionicZeroModes := by
+  apply FiniteBlockPairedSpectrum.zeroModeIndex_nonzero_implies_zeroMode_present
+  change pairedSpectrumFinitePairedSpectrum.zeroModeIndex ≠ 0
+  rw [pairedSpectrumFinitePairedSpectrum_zeroModeIndex_eq_one]
+  norm_num
 
 example :
     Nonempty pairedSpectrumFiniteBlockPairedSpectrum.BosonicZeroMode ∨
-      Nonempty pairedSpectrumFiniteBlockPairedSpectrum.FermionicZeroMode :=
-  pairedSpectrum_nonzeroIndex_zeroMode_nonempty
+      Nonempty pairedSpectrumFiniteBlockPairedSpectrum.FermionicZeroMode := by
+  apply FiniteBlockPairedSpectrum.zeroModeIndex_nonzero_implies_zeroMode_nonempty
+  change pairedSpectrumFinitePairedSpectrum.zeroModeIndex ≠ 0
+  rw [pairedSpectrumFinitePairedSpectrum_zeroModeIndex_eq_one]
+  norm_num
 
 example :
     ∃ state : TwoModeFockState,
@@ -1792,7 +1798,7 @@ example :
         pairedSpectrumSUSYQMExampleAudit.validatedCapabilities ∧
       WittenIndexDefined pairedSpectrumWittenIndexData ∧
       WittenIndexBetaIndependent pairedSpectrumWittenIndexData ∧
-      WittenIndexNonzero pairedSpectrumWittenIndexData :=
+      Nonempty (NonzeroWittenIndexWitness pairedSpectrumWittenIndexData) :=
   pairedSpectrumSUSYQM_computedIndex_sound
 
 example :
@@ -1910,11 +1916,12 @@ example (U h μ : ℝ) (hh : 0 < h) :
       0 μ 0 (couetteVelocity U h) 0 h :=
   couette_satisfies_steady_planar_shear_navier_stokes U h μ hh
 
-example (ρ ν a : ℝ) (hρ : 0 < ρ) :
-    PhysicsLogic.FluidMechanics.SatisfiesSteadyPlanarIncompressibleNavierStokes
-      ρ ν (fun _ _ => 0) (fun _ _ => 0)
-      (stagnationU a) (stagnationV a) (stagnationPressure ρ a) :=
-  stagnation_satisfies_steady_planar_incompressible_navier_stokes ρ ν a hρ
+example {ρ ν : ℝ} {fx fy u v p : ℝ → ℝ → ℝ}
+    (solution :
+      PhysicsLogic.FluidMechanics.SatisfiesSteadyPlanarIncompressibleNavierStokes
+        ρ ν fx fy u v p) :
+    ∀ x y, PhysicsLogic.FluidMechanics.planarDivergence u v x y = 0 :=
+  solution.divergence_zero
 
 example (a x y : ℝ) :
     PhysicsLogic.FluidMechanics.planarPotentialVelocityX

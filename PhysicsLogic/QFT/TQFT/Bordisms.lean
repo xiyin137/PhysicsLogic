@@ -42,15 +42,18 @@ def ClosedManifold' {n : ℕ} (mtb : ManifoldTheoryWithBoundary n) :=
 
 /-- Structure for homeomorphism relation -/
 structure HomeomorphismTheory (n : ℕ) (mt : ManifoldTheory n) where
-  /-- Homeomorphic relation between manifolds -/
-  Homeomorphic : mt.ManifoldWithBoundary → mt.ManifoldWithBoundary → Prop
-  /-- Homeomorphic is reflexive -/
-  homeomorphic_refl : ∀ (M : mt.ManifoldWithBoundary), Homeomorphic M M
-  /-- Homeomorphic is symmetric -/
-  homeomorphic_symm : ∀ (M N : mt.ManifoldWithBoundary), Homeomorphic M N → Homeomorphic N M
-  /-- Homeomorphic is transitive -/
-  homeomorphic_trans : ∀ (L M N : mt.ManifoldWithBoundary),
-    Homeomorphic L M → Homeomorphic M N → Homeomorphic L N
+  /-- Homeomorphism equivalence relation between manifolds with boundary. -/
+  homeomorphismSetoid : Setoid mt.ManifoldWithBoundary
+
+namespace HomeomorphismTheory
+
+/-- Predicate view of the selected homeomorphism setoid. -/
+def homeomorphic {n : ℕ} {mt : ManifoldTheory n}
+    (homeo : HomeomorphismTheory n mt)
+    (M N : mt.ManifoldWithBoundary) : Prop :=
+  homeo.homeomorphismSetoid.r M N
+
+end HomeomorphismTheory
 
 /-- Structure for standard manifolds (sphere, torus) -/
 structure StandardManifolds (n : ℕ) (mt : ManifoldTheory n) where

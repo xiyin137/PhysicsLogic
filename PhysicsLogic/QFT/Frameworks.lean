@@ -239,12 +239,15 @@ def QFTFramework.toTheoryView
   id := framework.id
   Theory := QFTFramework.{u, v, w, x}
   theory := framework
-  validity := fun candidate =>
-    candidate.id = framework.id ∧
-      candidate.definitionMode = framework.definitionMode ∧
-      candidate.uvStatus = framework.uvStatus ∧
-      candidate.validityRegime = framework.validityRegime
-  validity_holds := ⟨rfl, rfl, rfl, rfl⟩
+  ValidTheory :=
+    { candidate : QFTFramework.{u, v, w, x} //
+      candidate.id = framework.id ∧
+        candidate.definitionMode = framework.definitionMode ∧
+        candidate.uvStatus = framework.uvStatus ∧
+        candidate.validityRegime = framework.validityRegime }
+  validTheory := fun candidate => candidate.1
+  selectedValidTheory := ⟨framework, ⟨rfl, rfl, rfl, rfl⟩⟩
+  selected_eq := rfl
   notes := ""
 
 instance : PhysicsLogic.Philosophy.FrameworkToTheory

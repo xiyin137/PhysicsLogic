@@ -23,12 +23,28 @@ structure QubitInformationProtocols
   dense_coding_capacity :
     ∃ (rho : DensityOperator QubitPair), ip.denseCoding rho = 2
 
+/-- Number of correctable errors for a code of distance `d`. -/
+def correctableErrorRadius (d : ℕ) : ℕ :=
+  (d - 1) / 2
+
+/-- Volume of the quantum Hamming ball for an `[[n,k,d]]` qubit code:
+`∑_{j ≤ t} 3^j * choose n j`, with `t = ⌊(d-1)/2⌋`. -/
+def quantumHammingBallVolume (n d : ℕ) : ℕ :=
+  (Finset.range (correctableErrorRadius d + 1)).sum
+    (fun j => 3 ^ j * Nat.choose n j)
+
+/-- Number of syndrome labels available to an `[[n,k,d]]` qubit code. -/
+def quantumSyndromeCapacity (n k : ℕ) : ℕ :=
+  2 ^ (n - k)
+
 /-- Structure for quantum error correction -/
 structure QECCTheory (H : Type _) [QuantumStateSpace H] where
   /-- Type of quantum error correction codes [[n,k,d]] -/
   QECC : ℕ → ℕ → ℕ → Type _
-  /-- Quantum Hamming bound -/
-  quantum_hamming_bound : ∀ (n k d : ℕ), QECC n k d → Prop
+  /-- Quantum Hamming bound as the displayed packing inequality. -/
+  quantum_hamming_bound :
+    ∀ (n k d : ℕ), QECC n k d →
+      quantumHammingBallVolume n d ≤ quantumSyndromeCapacity n k
 
 /-- Structure for black hole information theory -/
 structure BlackHoleInformation where
@@ -38,23 +54,17 @@ structure BlackHoleInformation where
   radiationEntropy : TimeScale → EntropyMeasure
   /-- Page time where the black-hole and radiation entropies cross. -/
   pageTime : TimeScale
-  /-- Early-time regime of the evaporation process. -/
-  earlyTime : TimeScale → Prop
-  /-- Late-time regime after the Page transition. -/
-  lateTime : TimeScale → Prop
-  /-- Completion regime in which the black hole has evaporated in the model. -/
-  evaporationComplete : TimeScale → Prop
-  /-- Early times are not after the Page time. -/
-  earlyTime_le_pageTime : ∀ t, earlyTime t → t ≤ pageTime
-  /-- Late times are not before the Page time. -/
-  pageTime_le_lateTime : ∀ t, lateTime t → pageTime ≤ t
+  /-- Evaporation endpoint of the model, after the Page transition. -/
+  evaporationTime : TimeScale
+  /-- Page time occurs no later than the evaporation endpoint. -/
+  pageTime_le_evaporationTime : pageTime ≤ evaporationTime
   /-- The radiation entropy grows along the early branch of the Page curve. -/
   radiationEntropy_monotone_early :
-    ∀ t₁ t₂, earlyTime t₁ → earlyTime t₂ → t₁ ≤ t₂ →
+    ∀ t₁ t₂, t₁ ≤ pageTime → t₂ ≤ pageTime → t₁ ≤ t₂ →
       radiationEntropy t₁ ≤ radiationEntropy t₂
   /-- The radiation entropy decreases along the late branch of the Page curve. -/
   radiationEntropy_antitone_late :
-    ∀ t₁ t₂, lateTime t₁ → lateTime t₂ → t₁ ≤ t₂ →
+    ∀ t₁ t₂, pageTime ≤ t₁ → pageTime ≤ t₂ → t₁ ≤ t₂ →
       radiationEntropy t₂ ≤ radiationEntropy t₁
   /-- Entropy balance at the Page time. -/
   radiationEntropy_eq_blackHoleEntropy_at_pageTime :
@@ -62,7 +72,20 @@ structure BlackHoleInformation where
   /-- Unitary evaporation is represented by purified late radiation after
       completion, not merely by a crossing point. -/
   radiationEntropy_zero_after_evaporation :
-    ∀ t, evaporationComplete t → radiationEntropy t = 0
+    ∀ t, evaporationTime ≤ t → radiationEntropy t = 0
+
+/-- Early branch of a Page curve, derived from the displayed Page time. -/
+def BlackHoleInformation.earlyTime (info : BlackHoleInformation) (t : TimeScale) : Prop :=
+  t ≤ info.pageTime
+
+/-- Late branch of a Page curve, derived from the displayed Page time. -/
+def BlackHoleInformation.lateTime (info : BlackHoleInformation) (t : TimeScale) : Prop :=
+  info.pageTime ≤ t
+
+/-- Completion regime derived from the displayed evaporation endpoint. -/
+def BlackHoleInformation.evaporationComplete
+    (info : BlackHoleInformation) (t : TimeScale) : Prop :=
+  info.evaporationTime ≤ t
 
 variable {H : Type _} [QuantumStateSpace H]
 

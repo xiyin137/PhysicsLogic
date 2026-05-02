@@ -54,7 +54,7 @@ deriving DecidableEq, Repr
 /-- Typed evidence that a selected theory is supplied by a nonperturbative
 definition.  The certificate records the construction approach and support id
 for this exact theory, rather than exposing an arbitrary `Theory -> Prop`
-predicate that could be inhabited by `True`. -/
+predicate that could be inhabited vacuously. -/
 structure NonperturbativeDefinitionCertificate
     (Theory : Type u) (theory : Theory) where
   definedTheory : Theory
@@ -88,6 +88,27 @@ structure CovarianceOrFunctorialityCertificate
   certifiedTheory_eq : certifiedTheory = theory
   support : SupportId
 
+/-- Local observable net data for a UV-complete local QFT.
+
+Localized observables and spacelike-separated region pairs are represented as
+typed witnesses.  Local commutativity is stated as vanishing of the selected
+commutator expectation on every state, rather than as an arbitrary
+`LocalObservable -> LocalObservable -> Prop` relation. -/
+structure LocalObservableNetData
+    (LocalObservable : Type v) (State : Type w) (Region : Type x) where
+  LocalizedObservable : Type
+  observable : LocalizedObservable -> LocalObservable
+  region : LocalizedObservable -> Region
+  SpacelikeRegionPair : Type
+  leftRegion : SpacelikeRegionPair -> Region
+  rightRegion : SpacelikeRegionPair -> Region
+  commutatorExpectation : LocalObservable -> LocalObservable -> State -> ℂ
+  localCommutativity :
+    ∀ obs₁ obs₂ pair,
+      region obs₁ = leftRegion pair ->
+      region obs₂ = rightRegion pair ->
+        ∀ state, commutatorExpectation (observable obs₁) (observable obs₂) state = 0
+
 /-- UV-complete/local QFT data.  The core point is that the theory has a
 nonperturbative definition and local observables/states before any perturbative
 or low-energy expansion is chosen. -/
@@ -97,35 +118,18 @@ structure UVCompleteLocalQFT (Theory : Type u) where
   LocalObservable : Type v
   State : Type w
   Region : Type x
-  observableInRegion : LocalObservable -> Region -> Prop
   prediction : LocalObservable -> State -> ℂ
+  locality : LocalObservableNetData LocalObservable State Region
   nonperturbativeDefinition :
     NonperturbativeDefinitionCertificate Theory theory
-  spacelikeSeparated : Region -> Region -> Prop
-  commute : LocalObservable -> LocalObservable -> Prop
-  localCommutativity :
-    ∀ obs₁ obs₂ region₁ region₂,
-      observableInRegion obs₁ region₁ ->
-      observableInRegion obs₂ region₂ ->
-      spacelikeSeparated region₁ region₂ ->
-      commute obs₁ obs₂
   covarianceOrFunctoriality :
     CovarianceOrFunctorialityCertificate Theory theory
   support : SupportId
 
 def UVCompleteLocalQFT.definitionMode
     {Theory : Type u} (_qft : UVCompleteLocalQFT.{u, v, w, x} Theory) :
-    QFTDefinitionMode :=
+  QFTDefinitionMode :=
   QFTDefinitionMode.uvCompleteLocal
-
-theorem UVCompleteLocalQFT.spacelike_observables_commute
-    {Theory : Type u} (qft : UVCompleteLocalQFT.{u, v, w, x} Theory)
-    {obs₁ obs₂ : qft.LocalObservable} {region₁ region₂ : qft.Region}
-    (h₁ : qft.observableInRegion obs₁ region₁)
-    (h₂ : qft.observableInRegion obs₂ region₂)
-    (hsp : qft.spacelikeSeparated region₁ region₂) :
-    qft.commute obs₁ obs₂ :=
-  qft.localCommutativity obs₁ obs₂ region₁ region₂ h₁ h₂ hsp
 
 /-- A generic bridge between framework-definition modes.  More specific bridge
 records should refine this shape, but every bridge must record source mode,
@@ -139,8 +143,7 @@ structure QFTFrameworkBridge where
   target : Target
   map : Source -> Target
   map_eq_target : map source = target
-  regimeOfValidity : Source -> Target -> Prop
-  regime_holds : regimeOfValidity source target
+  validityRegime : ValidityRegimeKind
   support : SupportId
 
 end PhysicsLogic.QFT

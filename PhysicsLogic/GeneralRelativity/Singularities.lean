@@ -14,10 +14,11 @@ variable {metric : SpacetimeMetric}
 
     NOTE: In Lean, 1/0 = 0, so we CANNOT use |R| = 1/0. Instead we use
     the proper mathematical definition: unboundedness in every neighborhood. -/
-def CurvatureSingularity (curv : CurvatureTheory metric) (x : SpaceTimePoint) : Prop :=
-  ∀ C : ℝ, ∀ ε > 0, ∃ y : SpaceTimePoint, ‖y - x‖ < ε ∧
-    (|ricciScalar curv y| > C ∨
-     ∃ μ ν ρ σ, |curv.riemannTensor y μ ν ρ σ| > C)
+structure CurvatureSingularity (curv : CurvatureTheory metric) (x : SpaceTimePoint) : Prop where
+  unbounded_in_every_neighborhood :
+    ∀ C : ℝ, ∀ ε > 0, ∃ y : SpaceTimePoint, ‖y - x‖ < ε ∧
+      (|ricciScalar curv y| > C ∨
+       ∃ μ ν ρ σ, |curv.riemannTensor y μ ν ρ σ| > C)
 
 /-- Singularity set: all singular points -/
 def Singularity (curv : CurvatureTheory metric) : Set SpaceTimePoint :=
@@ -26,20 +27,25 @@ def Singularity (curv : CurvatureTheory metric) : Set SpaceTimePoint :=
 /-- Coordinate singularity: metric degenerates but curvature stays bounded.
     The metric determinant vanishes (coordinate breakdown) but curvature
     invariants remain bounded (removable by coordinate change, e.g. r=2M in Schwarzschild). -/
-def CoordinateSingularity (curv : CurvatureTheory metric) (x : SpaceTimePoint) : Prop :=
-  metric.metricDeterminant x = 0 ∧ ¬CurvatureSingularity curv x
+structure CoordinateSingularity (curv : CurvatureTheory metric) (x : SpaceTimePoint) : Prop where
+  determinant_zero : metric.metricDeterminant x = 0
+  not_curvature_singularity : ¬CurvatureSingularity curv x
 
 /-- Geodesically incomplete: some geodesic cannot be extended beyond a finite parameter -/
-def GeodesicallyIncomplete (ct : ConnectionTheory metric) : Prop :=
-  ∃ (γ : Curve), Geodesic ct γ ∧
-    ∃ t_max, ∀ t > t_max, γ t = γ t_max
+structure GeodesicallyIncomplete (ct : ConnectionTheory metric) where
+  geodesic : Curve
+  is_geodesic : Geodesic ct geodesic
+  terminalParameter : ℝ
+  constant_after_terminal : ∀ t > terminalParameter, geodesic t = geodesic terminalParameter
 
 /-- Singularity theorems require generic causal and curvature conditions. -/
-def GenericityCondition (ct : ConnectionTheory metric) : Prop :=
-  (¬∃ (γ : Curve), TimelikeGeodesic ct γ ∧
-    ∃ t₁ t₂, t₁ ≠ t₂ ∧ γ t₁ = γ t₂) ∧
-  (∀ (γ : Curve), TimelikeGeodesic ct γ →
-    ∃ t, ∃ μ ν, tangentVector γ t μ * tangentVector γ t ν ≠ 0)
+structure GenericityCondition (ct : ConnectionTheory metric) : Prop where
+  no_closed_timelike_geodesic :
+    ¬∃ (γ : Curve), TimelikeGeodesic ct γ ∧
+      ∃ t₁ t₂, t₁ ≠ t₂ ∧ γ t₁ = γ t₂
+  nonzero_tangent_component :
+    ∀ (γ : Curve), TimelikeGeodesic ct γ →
+      ∃ t, ∃ μ ν, tangentVector γ t μ * tangentVector γ t ν ≠ 0
 
 /-- The simplest displayed curvature blow-up profile, proportional to `1/r`. -/
 noncomputable def inverseRadiusInvariant (strength : ℝ) (r : ℝ) : ℝ :=

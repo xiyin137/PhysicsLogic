@@ -13,9 +13,9 @@ noncomputable def bornRule {H : Type _} [QuantumStateSpace H]
   let z := innerProduct ψ.vec φ.vec
   z.re ^ 2 + z.im ^ 2
 
-/-- Two states are orthogonal -/
-def orthogonal {H : Type _} [QuantumStateSpace H] (ψ φ : H) : Prop :=
-  innerProduct ψ φ = 0
+/-- Two states are orthogonal when their inner product vanishes. -/
+structure orthogonal {H : Type _} [QuantumStateSpace H] (ψ φ : H) : Prop where
+  inner_eq_zero : innerProduct ψ φ = 0
 
 /-- Singlet state (Bell state as a pure state) -/
 noncomputable def singlet {T : TensorProductSpace Qubit Qubit} (basis : QubitBasis)
@@ -27,8 +27,8 @@ theorem orthogonal_zero_prob {H : Type _} [QuantumStateSpace H]
     (ψ φ : PureState H)
     (h : orthogonal ψ.vec φ.vec) :
     bornRule ψ φ = 0 := by
-  unfold bornRule orthogonal innerProduct at *
-  simp [h]
+  unfold bornRule
+  simp [h.inner_eq_zero]
 
 -- ========================================
 -- OBSERVABLES AND EXPECTATION VALUES
@@ -266,11 +266,6 @@ structure MeasurementScheme (H : Type*) [QuantumStateSpace H] where
           (fun outcome =>
             outcomeValue outcome • (probabilityRule.effect outcome).apply state)
   updateKind : MeasurementUpdateKind
-  normalizationCondition : PureState H -> Prop
-  normalizationCondition_iff_probabilityTotal :
-    ∀ state,
-      normalizationCondition state ↔
-        probabilityTotal (probabilityRule.probability state) = 1
   normalizationSupport : SupportId
   updateRule : MeasurementUpdateRule H Outcome probabilityRule
   updateRule_kind : updateRule.kind = updateKind

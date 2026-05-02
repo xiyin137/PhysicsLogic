@@ -113,6 +113,17 @@ structure MirrorMultiSpeciesTBAData (Species : Type*) where
         (inverseTemperature.value : ℂ) * sourceEnergy A u +
           chemicalPotential A + convolutionTerm A u
 
+/-- Canonical T-hook index set for the AdS5 mirror `Y`-system:
+`{n >= 2, m = 0, ±1} ∪ {n = 1, m ∈ ℤ}`. -/
+def MirrorYSystemTHookIndex (n m : ℤ) : Prop :=
+  (2 ≤ n ∧ (m = 0 ∨ m = 1 ∨ m = -1)) ∨ n = 1
+
+/-- Canonical Hirota range for the AdS5 mirror `T`-system:
+`{n >= 3, m = 0, ±1, ±2} ∪ {0 <= n <= 2, m ∈ ℤ}`. -/
+def MirrorHirotaTHookIndex (n m : ℤ) : Prop :=
+  (3 ≤ n ∧ (m = 0 ∨ m = 1 ∨ m = -1 ∨ m = 2 ∨ m = -2)) ∨
+    (0 ≤ n ∧ n ≤ 2)
+
 /-- Y-system/Hirota data on a T-hook-like index set, with Y-system ratio
 equations and Hirota bilinear relations on the selected index set. -/
 structure MirrorYSystemData where
@@ -122,15 +133,14 @@ structure MirrorYSystemData where
   t : ℤ → ℤ → ComplexDimensionless
   tShiftPlus : ℤ → ℤ → ComplexDimensionless
   tShiftMinus : ℤ → ℤ → ComplexDimensionless
-  tHookIndex : ℤ → ℤ → Prop
   y_system :
-    ∀ n m : ℤ, tHookIndex n m →
+    ∀ n m : ℤ, MirrorYSystemTHookIndex n m →
       yShiftPlus n m * yShiftMinus n m /
           (y (n + 1) m * y (n - 1) m) =
         ((1 + y n (m + 1)) * (1 + y n (m - 1))) /
           ((1 + y (n + 1) m) * (1 + y (n - 1) m))
   hirota_system :
-    ∀ n m : ℤ, tHookIndex n m →
+    ∀ n m : ℤ, MirrorHirotaTHookIndex n m →
       tShiftPlus n m * tShiftMinus n m =
         t (n + 1) m * t (n - 1) m + t n (m + 1) * t n (m - 1)
 

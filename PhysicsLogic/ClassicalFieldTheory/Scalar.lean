@@ -73,15 +73,17 @@ structure ScalarFieldTheory (sfo : ScalarFieldOperators) (actTheory : ActionTheo
     StationaryAction actTheory phi →
     ∀ x, sfo.dalembertian phi x + m.value ^ (2 : ℕ) * phi x + (lambda / 6) * (phi x)^3 = 0
 
-/-- Klein-Gordon equation: (□ + m²)φ = 0 -/
-def kleinGordonEquation (sfo : ScalarFieldOperators) (phi : ScalarField) (m : MassScale) : Prop :=
-  ∀ x, sfo.dalembertian phi x + m.value ^ (2 : ℕ) * phi x = 0
+/-- Klein-Gordon equation: `(□ + m²)φ = 0`, with the displayed law named. -/
+structure kleinGordonEquation
+    (sfo : ScalarFieldOperators) (phi : ScalarField) (m : MassScale) : Prop where
+  equation_law : ∀ x, sfo.dalembertian phi x + m.value ^ (2 : ℕ) * phi x = 0
 
-/-- Sine-Gordon equation: □φ - (m²/β)sin(βφ) = 0 -/
-def sineGordonEquation
+/-- Sine-Gordon equation: `□φ - (m² / β) sin(βφ) = 0`, with the displayed law named. -/
+structure sineGordonEquation
     (sfo : ScalarFieldOperators) (phi : ScalarField)
-    (m : MassScale) (beta : DimensionlessCoupling) : Prop :=
-  ∀ x, sfo.dalembertian phi x - (m.value ^ (2 : ℕ) / beta) * Real.sin (beta * phi x) = 0
+    (m : MassScale) (beta : DimensionlessCoupling) : Prop where
+  equation_law :
+    ∀ x, sfo.dalembertian phi x - (m.value ^ (2 : ℕ) / beta) * Real.sin (beta * phi x) = 0
 
 /-- Structure for charged scalar field theory (complex) -/
 structure ChargedScalarTheory (actTheory : ActionTheory ℂ)

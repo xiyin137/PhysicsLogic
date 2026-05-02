@@ -47,8 +47,9 @@ def EventHorizon (consts : GRConstants) (bh : BlackHole consts)
 
 /-- Trapped surface: closed 2-surface where both null expansions are negative.
     Both outgoing and ingoing families of null geodesics orthogonal to S converge. -/
-def TrappedSurface (_metric : SpacetimeMetric) (S : Set SpaceTimePoint) : Prop :=
-  ∀ p ∈ S, ∃ (θ_out θ_in : SurfaceGravityScale), θ_out < 0 ∧ θ_in < 0
+structure TrappedSurface (_metric : SpacetimeMetric) (S : Set SpaceTimePoint) : Prop where
+  expansions_negative :
+    ∀ p ∈ S, ∃ (θ_out θ_in : SurfaceGravityScale), θ_out < 0 ∧ θ_in < 0
 
 /-- Apparent horizon: outermost trapped surface at given time -/
 def ApparentHorizon (consts : GRConstants) (bh : BlackHole consts) (t : TimeScale) :

@@ -38,13 +38,15 @@ structure ConstrainedLagrangianSystem (n m : ℕ) where
 /-- Constrained Euler-Lagrange equations:
     d/dt(∂L/∂q̇ᵢ) - ∂L/∂qᵢ = Σⱼ λⱼ ∂fⱼ/∂qᵢ
 -/
-def satisfiesConstrainedEulerLagrange
+structure satisfiesConstrainedEulerLagrange
   (csys : ConstrainedLagrangianSystem n m)
   (q : Trajectory n)
-  (lam : ℝ → Fin m → ℝ) : Prop :=
-  (∀ j t, csys.constraints j (q t) t = 0) ∧
-  (∀ i t, deriv (fun s => csys.lagSys.partialL_v (q s) (fun j => trajectoryDerivative q s j) s i) t =
+  (lam : ℝ → Fin m → ℝ) : Prop where
+  constraints_satisfied :
+    ∀ j t, csys.constraints j (q t) t = 0
+  constrained_euler_lagrange_law :
+    ∀ i t, deriv (fun s => csys.lagSys.partialL_v (q s) (fun j => trajectoryDerivative q s j) s i) t =
           csys.lagSys.partialL_q (q t) (fun j => trajectoryDerivative q t j) t i +
-          ∑ j, lam t j * csys.partialConstraint_q (csys.constraints j) (q t) t i)
+          ∑ j, lam t j * csys.partialConstraint_q (csys.constraints j) (q t) t i
 
 end PhysicsLogic.ClassicalMechanics

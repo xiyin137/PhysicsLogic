@@ -78,8 +78,34 @@ structure ThetaDependenceClaim
     (thetaVacuum : ThetaVacuumData.{u, v, w, x} sectors) where
   Observable : Type x
   observable : Observable
-  dependenceStatement : thetaVacuum.theta.Angle -> Observable -> Prop
+  expectationValue : thetaVacuum.theta.Angle -> Observable -> ℂ
+  expectation_periodic :
+    ∀ angle angle' observable',
+      thetaVacuum.theta.PeriodicallyEquivalent angle angle' ->
+        expectationValue angle observable' =
+          expectationValue angle' observable'
+  comparisonAngle₁ : thetaVacuum.theta.Angle
+  comparisonAngle₂ : thetaVacuum.theta.Angle
+  nontrivialDependence :
+    expectationValue comparisonAngle₁ observable ≠
+      expectationValue comparisonAngle₂ observable
   support : SupportId
   notes : String := ""
+
+namespace ThetaDependenceClaim
+
+theorem comparisonAngles_not_periodicallyEquivalent
+    {theory : YangMillsTheoryData.{u, v, w, x}}
+    {sectors : InstantonSectorData theory}
+    {thetaVacuum : ThetaVacuumData.{u, v, w, x} sectors}
+    (claim : ThetaDependenceClaim thetaVacuum) :
+    ¬ thetaVacuum.theta.PeriodicallyEquivalent
+      claim.comparisonAngle₁ claim.comparisonAngle₂ := by
+  intro hperiodic
+  exact claim.nontrivialDependence
+    (claim.expectation_periodic claim.comparisonAngle₁
+      claim.comparisonAngle₂ claim.observable hperiodic)
+
+end ThetaDependenceClaim
 
 end PhysicsLogic.QFT.GaugeTheory

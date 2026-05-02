@@ -142,8 +142,8 @@ def typeIIGSOChoice : TypeIIVariant → TypeIIGSOChoice
   | .iib => { left := .plus, right := .plus }
 
 /-- A type-II GSO choice is chiral when left and right chiralities agree. -/
-def typeIIGSOIsChiral (choice : TypeIIGSOChoice) : Prop :=
-  choice.left = choice.right
+structure typeIIGSOIsChiral (choice : TypeIIGSOChoice) : Prop where
+  chirality_eq : choice.left = choice.right
 
 /-- The canonical type-II choice is chiral exactly for IIB. -/
 theorem typeIIGSOChoice_chiral_iff_iib (variant : TypeIIVariant) :
@@ -151,14 +151,14 @@ theorem typeIIGSOChoice_chiral_iff_iib (variant : TypeIIVariant) :
   cases variant
   · constructor
     · intro h_chiral
-      simp [typeIIGSOIsChiral, typeIIGSOChoice] at h_chiral
+      cases h_chiral.chirality_eq
     · intro h_variant
       cases h_variant
   · constructor
     · intro _h_chiral
       rfl
     · intro _h_variant
-      simp [typeIIGSOIsChiral, typeIIGSOChoice]
+      exact ⟨rfl⟩
 
 /-- The canonical IIA choice uses opposite left and right chiralities. -/
 theorem typeIIGSOChoice_iia_right_is_opposite_left :
@@ -176,8 +176,8 @@ structure ClosedRNSLevel where
   deriving DecidableEq, Repr
 
 /-- Level matching for a closed RNS state. -/
-def closedRNSLevelMatched (level : ClosedRNSLevel) : Prop :=
-  level.leftOscillator = level.rightOscillator
+structure closedRNSLevelMatched (level : ClosedRNSLevel) : Prop where
+  level_eq : level.leftOscillator = level.rightOscillator
 
 /-- Closed type-II mass-squared formula `m^2 = (4/alpha') N`. -/
 noncomputable def closedRNSMassSq (alphaPrime : ℝ) (level : ClosedRNSLevel) : ℝ :=
@@ -217,7 +217,7 @@ theorem closedRNSMassSq_zero_iff_level_zero {alphaPrime : ℝ}
       · exact h_level_zero
     have h_left : level.leftOscillator = 0 := Nat.cast_eq_zero.mp h_left_cast
     have h_right : level.rightOscillator = 0 := by
-      rw [← h_match, h_left]
+      rw [← h_match.level_eq, h_left]
     exact ⟨h_left, h_right⟩
   · intro h_zero
     rcases h_zero with ⟨h_left, _h_right⟩
@@ -239,20 +239,21 @@ attribute [instance] SuperBRSTComplex.stateAdd
 attribute [instance] SuperBRSTComplex.stateModule
 
 /-- BRST-closed state. -/
-def SuperBRSTClosed (C : SuperBRSTComplex) (psi : C.State) : Prop :=
-  C.Q psi = 0
+structure SuperBRSTClosed (C : SuperBRSTComplex) (psi : C.State) : Prop where
+  closed_eq : C.Q psi = 0
 
 /-- BRST-exact state. -/
-def SuperBRSTExact (C : SuperBRSTComplex) (psi : C.State) : Prop :=
-  ∃ chi : C.State, C.Q chi = psi
+structure SuperBRSTExact (C : SuperBRSTComplex) (psi : C.State) : Prop where
+  exact : ∃ chi : C.State, C.Q chi = psi
 
 /-- Exact states are closed because the BRST charge squares to zero. -/
 theorem superBRST_exact_is_closed (C : SuperBRSTComplex) (psi : C.State)
     (h_exact : SuperBRSTExact C psi) :
     SuperBRSTClosed C psi := by
-  rcases h_exact with ⟨chi, h_chi⟩
+  rcases h_exact.exact with ⟨chi, h_chi⟩
   have h_apply : (C.Q * C.Q) chi = (0 : Endomorphism C.State) chi := by
     rw [C.nilpotent]
+  constructor
   calc
     C.Q psi = C.Q (C.Q chi) := by rw [← h_chi]
     _ = (C.Q * C.Q) chi := by rfl

@@ -40,8 +40,9 @@ def symplecticMatrix (n : ℕ) : Matrix (Fin (2*n)) (Fin (2*n)) ℝ :=
     else 0
 
 /-- Linear transformation is symplectic if MᵀΩM = Ω -/
-def isSymplectic {n : ℕ} (M : Matrix (Fin (2*n)) (Fin (2*n)) ℝ) : Prop :=
-  M.transpose * symplecticMatrix n * M = symplecticMatrix n
+structure isSymplectic {n : ℕ} (M : Matrix (Fin (2*n)) (Fin (2*n)) ℝ) : Prop where
+  symplectic_matrix_law :
+    M.transpose * symplecticMatrix n * M = symplecticMatrix n
 
 /-- Symplectic group: matrices preserving symplectic form -/
 def SymplecticGroup (n : ℕ) := {M : Matrix (Fin (2*n)) (Fin (2*n)) ℝ // isSymplectic M}

@@ -77,10 +77,11 @@ potential. -/
 theorem stagnation_is_planar_potential_flow (a : ℝ) :
     IsPlanarPotentialFlow
       (stagnationPotential a) (stagnationU a) (stagnationV a) := by
-  intro x y
   constructor
-  · rw [stagnationPotential_velocity_x]
-  · rw [stagnationPotential_velocity_y]
+  · intro x y
+    rw [stagnationPotential_velocity_x]
+  · intro x y
+    rw [stagnationPotential_velocity_y]
 
 /-- The planar scalar vorticity of the potential stagnation flow vanishes. -/
 theorem stagnation_planar_vorticity_zero (a x y : ℝ) :

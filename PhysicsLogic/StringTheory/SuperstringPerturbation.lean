@@ -265,9 +265,9 @@ abbrev BetaGammaZeroModeMatrix (pcoCount : ℕ) :=
 
 /-- PCO coordinates are nondegenerate exactly when the zero-mode evaluation
 determinant is nonzero. -/
-def PcoCoordinatesNondegenerate {pcoCount : ℕ}
-    (evaluation : BetaGammaZeroModeMatrix pcoCount) : Prop :=
-  Matrix.det evaluation ≠ 0
+structure PcoCoordinatesNondegenerate {pcoCount : ℕ}
+    (evaluation : BetaGammaZeroModeMatrix pcoCount) : Prop where
+  determinant_ne_zero : Matrix.det evaluation ≠ 0
 
 /-- Local check: for nondegenerate PCO coordinates, multiplying by the determinant recovers
 the unit Berezin integral over the beta zero modes. -/
@@ -275,8 +275,7 @@ example {pcoCount : ℕ}
     {evaluation : BetaGammaZeroModeMatrix pcoCount}
     (h_nonzero : PcoCoordinatesNondegenerate evaluation) :
     (1 / Matrix.det evaluation) * Matrix.det evaluation = 1 := by
-  unfold PcoCoordinatesNondegenerate at *
-  field_simp [h_nonzero]
+  field_simp [h_nonzero.determinant_ne_zero]
 
 /-- Regularized local PCO contribution represented as a numerator divided by the
 theta/determinant section that can vanish at spurious singularities. -/

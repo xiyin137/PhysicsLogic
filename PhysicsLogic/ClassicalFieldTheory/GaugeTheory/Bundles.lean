@@ -76,21 +76,6 @@ attribute [instance] GaugeGroupData.lieAlgebraStructure
 attribute [instance] GaugeGroupData.globalFormGroupStructure
 attribute [instance] GaugeGroupData.centerGroupStructure
 
-structure GaugeGroupPropertySupport (G : GaugeGroupData.{u, v, w, x}) where
-  propertyName : String
-  statement : Prop
-  evidence : statement
-  support : SupportId
-  notes : String := ""
-
-structure GaugeGroupSupport (G : GaugeGroupData.{u, v, w, x}) where
-  groupLaws : SupportId
-  lieAlgebraSupport : SupportId
-  centerSupport : SupportId
-  globalFormSupport : SupportId
-  propertySupports : List (GaugeGroupPropertySupport G)
-  notes : String := ""
-
 structure PrincipalBundleData (Base : Type u) (G : GaugeGroupData.{v, w, x, v}) where
   TotalSpace : Type u
   projection : TotalSpace -> Base

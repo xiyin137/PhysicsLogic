@@ -19,8 +19,8 @@ noncomputable def euclideanDistance {d : ℕ} (x y : EuclideanPoint d) : LengthS
   (sqrt (∑ μ, (x μ - y μ)^2) : ℝ)
 
 /-- Orthogonal matrix in `d` Euclidean dimensions. -/
-def IsOrthogonal {d : ℕ} (R : Fin d → Fin d → ℝ) : Prop :=
-  ∀ μ ν, ∑ ρ, R μ ρ * R ν ρ = if μ = ν then 1 else 0
+structure IsOrthogonal {d : ℕ} (R : Fin d → Fin d → ℝ) : Prop where
+  orthogonality_law : ∀ μ ν, ∑ ρ, R μ ρ * R ν ρ = if μ = ν then 1 else 0
 
 /-- Mathlib Schwartz test function on Euclidean `d`-space. -/
 abbrev EuclideanSchwartzFunction (d : ℕ) :=

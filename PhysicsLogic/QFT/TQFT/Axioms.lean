@@ -182,7 +182,7 @@ structure TQFTAxioms (n : ℕ)
   empty_manifold_unit : vectorSpace mtb.boundaryTheory.emptyManifold = target.groundField
   /-- TQFT Axiom T7: Topological invariance -/
   topological_invariance : ∀ (M N : ClosedManifold' mtb)
-    (_h : homeo.Homeomorphic M.val N.val),
+    (_h : homeo.homeomorphic M.val N.val),
     partitionFunction M = partitionFunction N
   /-- TQFT Axiom T8: Identity bordism maps to identity morphism -/
   identity_axiom : ∀ (M : mtb.boundaryTheory.Manifold),
@@ -257,9 +257,9 @@ structure StandaloneManifoldData where
   sphere : (n : ℕ) → (manifoldTheoryWithBoundaryD n).theory.Manifold
   /-- n-torus in dimension n -/
   torus : (n : ℕ) → (manifoldTheoryWithBoundaryD n).theory.Manifold
-  /-- Homeomorphic relation for 3-manifolds -/
-  Homeomorphic : (manifoldTheoryWithBoundaryD 3).theory.ManifoldWithBoundary →
-    (manifoldTheoryWithBoundaryD 3).theory.ManifoldWithBoundary → Prop
+  /-- Homeomorphism equivalence relation for 3-manifolds. -/
+  homeomorphismSetoid :
+    Setoid (manifoldTheoryWithBoundaryD 3).theory.ManifoldWithBoundary
   /-- Triangulation of a 3-manifold -/
   Triangulation : (manifoldTheoryWithBoundaryD 3).theory.Manifold → Type
   /-- Surface of genus g -/
@@ -320,7 +320,7 @@ noncomputable def StandaloneManifoldData.boundaryOf
 /-- Homeomorphic relation for 3-manifolds -/
 def StandaloneManifoldData.HomeomorphicOf :
     md.ManifoldWithBoundaryOf 3 → md.ManifoldWithBoundaryOf 3 → Prop :=
-  md.Homeomorphic
+  md.homeomorphismSetoid.r
 
 /-- Triangulation of a 3-manifold -/
 def StandaloneManifoldData.TriangulationOf : md.ManifoldOf 3 → Type :=

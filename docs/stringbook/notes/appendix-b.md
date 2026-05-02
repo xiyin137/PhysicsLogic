@@ -17,7 +17,7 @@
 - `GrassmannPathIntegralData`: Berezin integration and fermionic boundary-condition structure.
 - `InstantonSaddleData`: Euclidean saddles, action suppression, and zero-mode counting interfaces.
 - `WittenIndexTopologicalInvariance`: Q-exact deformation invariance of supersymmetric index.
-- `BorelResummationData`: Borel transform/reconstruction interface with analyticity conditions.
+- `BorelResummationData`: Borel reconstruction interface with explicit Sokal-Watson remainder control.
 - `LefschetzThimbleDecomposition`: decomposition of integration cycles into thimbles with integer intersection numbers.
 
 ## Formalization Progress
@@ -32,9 +32,9 @@
   claims on `GrassmannPathIntegralData` instead of Bool flags or detached
   package predicates.
 - Hardened in `PhysicsLogic/QFT/PathIntegral/Nonperturbative.lean`:
-  discretized/instanton/Witten-index/Borel interfaces now use claim-typed
-  fields and parameters instead of Bool flags, `= true` guard assumptions, or
-  detached package predicates.
+  discretized/instanton/Witten-index/Borel interfaces now use displayed
+  equations, law-bearing support data, and typed parameters instead of Bool
+  flags, `= true` guard assumptions, or detached package predicates.
 
 ## Assumption Candidates
 - Candidate new `AssumptionId`: `pathIntegralDiscretizedContinuumLimit`.

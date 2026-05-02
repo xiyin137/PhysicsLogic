@@ -28,29 +28,27 @@ structure PureState (H : Type _) [QuantumStateSpace H] where
   vec : H
   normalized : ‖vec‖ = 1
 
-/-- Two nonzero state vectors represent the same pure quantum state when they
-differ by a unit complex phase. This keeps the library from confusing a Hilbert
-space vector representative with the physical ray it represents. -/
-def PhaseEquivalent {H : Type _} [QuantumStateSpace H] (ψ φ : H) : Prop :=
-  ∃ phase : ℂ, ‖phase‖ = 1 ∧ φ = phase • ψ
-
-def PureState.phaseEquivalent {H : Type _} [QuantumStateSpace H]
-    (ψ φ : PureState H) : Prop :=
-  PhaseEquivalent ψ.vec φ.vec
+/-- Witness that two state-vector representatives differ by a unit complex
+phase. This keeps the library from confusing a Hilbert-space vector
+representative with the physical ray it represents. -/
+structure PhaseEquivalenceWitness {H : Type _} [QuantumStateSpace H] (ψ φ : H) where
+  phase : ℂ
+  phase_norm_one : ‖phase‖ = 1
+  equivalent_vec : φ = phase • ψ
 
 theorem PureState.phaseEquivalent_refl {H : Type _} [QuantumStateSpace H]
-    (ψ : PureState H) : ψ.phaseEquivalent ψ := by
-  exact ⟨1, norm_one, by simp⟩
+    (ψ : PureState H) : Nonempty (PhaseEquivalenceWitness ψ.vec ψ.vec) := by
+  exact ⟨⟨1, norm_one, by simp⟩⟩
 
 /-- The setoid implementing the physical ray quotient for pure states. -/
 def PureState.phaseSetoid (H : Type _) [QuantumStateSpace H] :
     Setoid (PureState H) where
-  r := PureState.phaseEquivalent
+  r := fun ψ φ => Nonempty (PhaseEquivalenceWitness ψ.vec φ.vec)
   iseqv :=
     { refl := PureState.phaseEquivalent_refl
       symm := by
         intro ψ φ h
-        rcases h with ⟨phase, hnorm, hvec⟩
+        rcases h with ⟨⟨phase, hnorm, hvec⟩⟩
         have hphase_ne : phase ≠ 0 := by
           intro hzero
           have hnorm0 : ‖phase‖ = 0 := by
@@ -58,15 +56,15 @@ def PureState.phaseSetoid (H : Type _) [QuantumStateSpace H] :
             exact norm_zero
           rw [hnorm] at hnorm0
           norm_num at hnorm0
-        refine ⟨phase⁻¹, ?_, ?_⟩
+        refine ⟨⟨phase⁻¹, ?_, ?_⟩⟩
         · simp [hnorm]
         · rw [hvec]
           simp [hphase_ne]
       trans := by
         intro ψ φ χ h₁ h₂
-        rcases h₁ with ⟨phase₁, hnorm₁, hvec₁⟩
-        rcases h₂ with ⟨phase₂, hnorm₂, hvec₂⟩
-        refine ⟨phase₂ * phase₁, ?_, ?_⟩
+        rcases h₁ with ⟨⟨phase₁, hnorm₁, hvec₁⟩⟩
+        rcases h₂ with ⟨⟨phase₂, hnorm₂, hvec₂⟩⟩
+        refine ⟨⟨phase₂ * phase₁, ?_, ?_⟩⟩
         · rw [norm_mul, hnorm₂, hnorm₁]
           norm_num
         · rw [hvec₂, hvec₁]
