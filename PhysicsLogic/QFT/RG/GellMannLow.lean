@@ -203,15 +203,15 @@ noncomputable def oneLoopRunning
 
     The coupling decreases at high energies (UV).
     Example: QCD with N_f < 33/2 flavors. -/
-def AsymptoticallyFree (beta : PerturbativeBeta) : Prop :=
-  beta.beta0 < 0
+structure AsymptoticallyFree (beta : PerturbativeBeta) : Prop where
+  beta0_negative : beta.beta0 < 0
 
 /-- Asymptotic slavery (IR freedom): β₀ > 0
 
     The coupling increases at high energies (UV).
     Example: QED (β₀ > 0 due to electron loops). -/
-def AsymptoticallySlave (beta : PerturbativeBeta) : Prop :=
-  beta.beta0 > 0
+structure AsymptoticallySlave (beta : PerturbativeBeta) : Prop where
+  beta0_positive : beta.beta0 > 0
 
 /-- Landau pole: scale where perturbative coupling diverges
 
