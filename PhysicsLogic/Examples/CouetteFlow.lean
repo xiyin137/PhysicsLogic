@@ -18,23 +18,10 @@ open PhysicsLogic.FluidMechanics
 noncomputable def couetteVelocity (U h : ℝ) (y : ℝ) : ℝ :=
   (U / h) * y
 
-/-- The first derivative of the Couette profile is the constant shear rate. -/
-theorem couetteVelocity_deriv (U h y : ℝ) :
-    deriv (couetteVelocity U h) y = U / h := by
-  simpa [couetteVelocity] using
-    (deriv_const_mul (𝕜 := ℝ) (x := y) (c := U / h)
-      (d := fun z : ℝ => z) differentiableAt_id)
-
-/-- The planar shear Laplacian of the linear Couette profile vanishes. -/
-theorem couetteVelocity_planarShearLaplacian_zero (U h y : ℝ) :
-    planarShearLaplacian (couetteVelocity U h) y = 0 := by
-  unfold planarShearLaplacian
-  rw [funext (couetteVelocity_deriv U h)]
-  simp
-
 /-- The Couette profile matches the stationary lower plate and the moving upper
-plate. -/
-theorem couetteVelocity_plate_values (U h : ℝ) (hh : h ≠ 0) :
+plate.  This boundary-value calculation is a local smoke check; the public
+physics result below is the Navier-Stokes balance. -/
+example (U h : ℝ) (hh : h ≠ 0) :
     couetteVelocity U h 0 = 0 ∧ couetteVelocity U h h = U := by
   constructor
   · simp [couetteVelocity]
@@ -50,7 +37,17 @@ theorem couette_satisfies_steady_planar_shear_navier_stokes
   constructor
   intro y _h_lower _h_upper
   unfold steadyPlanarShearResidual
-  rw [couetteVelocity_planarShearLaplacian_zero]
+  have h_deriv (z : ℝ) :
+      deriv (couetteVelocity U h) z = U / h := by
+    simpa [couetteVelocity] using
+      (deriv_const_mul (𝕜 := ℝ) (x := z) (c := U / h)
+        (d := fun z : ℝ => z) differentiableAt_id)
+  have h_laplacian :
+      planarShearLaplacian (couetteVelocity U h) y = 0 := by
+    unfold planarShearLaplacian
+    rw [funext h_deriv]
+    simp
+  rw [h_laplacian]
   ring
 
 end PhysicsLogic.Examples.CouetteFlow

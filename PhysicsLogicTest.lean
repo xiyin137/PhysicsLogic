@@ -1906,11 +1906,23 @@ example (r : LengthScale) (hr : 0 ≤ r.value) :
 example (U h y : ℝ) :
     PhysicsLogic.FluidMechanics.planarShearLaplacian
         (couetteVelocity U h) y = 0 :=
-  couetteVelocity_planarShearLaplacian_zero U h y
+  by
+    unfold PhysicsLogic.FluidMechanics.planarShearLaplacian
+    have h_deriv (z : ℝ) :
+        deriv (couetteVelocity U h) z = U / h := by
+      simpa [couetteVelocity] using
+        (deriv_const_mul (𝕜 := ℝ) (x := z) (c := U / h)
+          (d := fun z : ℝ => z) differentiableAt_id)
+    rw [funext h_deriv]
+    simp
 
 example (U h : ℝ) (hh : h ≠ 0) :
     couetteVelocity U h 0 = 0 ∧ couetteVelocity U h h = U :=
-  couetteVelocity_plate_values U h hh
+  by
+    constructor
+    · simp [couetteVelocity]
+    · unfold couetteVelocity
+      field_simp [hh]
 
 example (U h μ : ℝ) (hh : 0 < h) :
     PhysicsLogic.FluidMechanics.SatisfiesSteadyPlanarShearNavierStokes
