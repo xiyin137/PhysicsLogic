@@ -44,9 +44,6 @@ abbrev EvidencePackage := Σ statement : Prop, EvidenceRecord statement
 
 namespace EvidencePackage
 
-def statement (record : EvidencePackage) : Prop :=
-  record.1
-
 def anchor (record : EvidencePackage) : LeanAnchor :=
   record.2.statementAnchor
 
@@ -161,18 +158,23 @@ structure SelectionRule (ProcessT : Type u) where
 
 namespace SelectionRule
 
-def allowed {ProcessT : Type u} (rule : SelectionRule ProcessT) (process : ProcessT) : Prop :=
-  rule.verdict process = SelectionVerdict.allowed
+structure Allowed {ProcessT : Type u} (rule : SelectionRule ProcessT)
+    (process : ProcessT) : Prop where
+  verdict_allowed : rule.verdict process = SelectionVerdict.allowed
 
-def forbidden {ProcessT : Type u} (rule : SelectionRule ProcessT) (process : ProcessT) : Prop :=
-  rule.verdict process = SelectionVerdict.forbidden
+structure Forbidden {ProcessT : Type u} (rule : SelectionRule ProcessT)
+    (process : ProcessT) : Prop where
+  verdict_forbidden : rule.verdict process = SelectionVerdict.forbidden
 
 theorem forbidden_not_allowed
     {ProcessT : Type u} (rule : SelectionRule ProcessT) (process : ProcessT) :
-    rule.forbidden process -> ¬ rule.allowed process := by
+    rule.Forbidden process -> ¬ rule.Allowed process := by
   intro h_forbidden h_allowed
-  cases h_verdict : rule.verdict process <;>
-    simp [forbidden, allowed, h_verdict] at h_forbidden h_allowed
+  have h_contra : SelectionVerdict.forbidden = SelectionVerdict.allowed := by
+    calc
+      SelectionVerdict.forbidden = rule.verdict process := h_forbidden.verdict_forbidden.symm
+      _ = SelectionVerdict.allowed := h_allowed.verdict_allowed
+  cases h_contra
 
 end SelectionRule
 
