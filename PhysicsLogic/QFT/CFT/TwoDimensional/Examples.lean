@@ -46,23 +46,24 @@ structure NormalOrderedVertexOperators2D (VertexOp : Type*) where
 
 namespace NormalOrderedVertexOperators2D
 
-/-- Derived predicate view: an operator is normal ordered when it is denoted by
-a typed normal-ordered representative. -/
-def normalOrdered {VertexOp : Type*}
+/-- Evidence that an operator is denoted by a typed normal-ordered
+representative. -/
+inductive normalOrdered {VertexOp : Type*}
     (data : NormalOrderedVertexOperators2D VertexOp)
-    (operator : VertexOp) : Prop :=
-  ∃ witness, data.normalOrderedVertex witness = operator
+    (operator : VertexOp) : Prop
+  | represented (witness : data.NormalOrderedVertex)
+      (represented_eq : data.normalOrderedVertex witness = operator)
 
 end NormalOrderedVertexOperators2D
 
 /-- Appendix-G state/operator map interface for free-boson vertex operators. -/
-def FreeBosonVertexOperatorStateMap
+structure FreeBosonVertexOperatorStateMap
     {VertexOp State : Type*}
     (data : NormalOrderedVertexOperators2D VertexOp)
     (stateToVertex : State → VertexOp)
-    (vertexToState : VertexOp → State) : Prop :=
-  (∀ s : State, vertexToState (stateToVertex s) = s) ∧
-    (∀ α : ScalingDimension, ∃ s : State, stateToVertex s = data.vertex α)
+    (vertexToState : VertexOp → State) : Prop where
+  state_roundtrip : ∀ s : State, vertexToState (stateToVertex s) = s
+  vertex_family_surjective : ∀ α : ScalingDimension, ∃ s : State, stateToVertex s = data.vertex α
 
 /-- Free-boson correlator data on a genus-`h` Riemann surface:
 Green-function/prime-form/period-matrix ingredients plus momentum conservation. -/
@@ -75,9 +76,9 @@ structure FreeBosonGenusHCorrelatorData (Point : Type*) where
   correlator : (Fin insertionCount → Point) → ℂ
 
 /-- Appendix-G higher-genus free-boson correlator consistency marker. -/
-def FreeBosonHigherGenusCorrelatorFormula {Point : Type*}
-    (data : FreeBosonGenusHCorrelatorData Point) : Prop :=
-  (∑ i : Fin data.insertionCount, data.momenta i) = 0
+structure FreeBosonHigherGenusCorrelatorFormula {Point : Type*}
+    (data : FreeBosonGenusHCorrelatorData Point) : Prop where
+  momentum_conservation : (∑ i : Fin data.insertionCount, data.momenta i) = 0
 
 /-- Numeric normalization data for the Wick double-contraction in the
 free-boson `T(z)T(w)` OPE. -/
@@ -201,8 +202,8 @@ namespace FreeFermionSectorData2D
 
 /-- Derived mode-index predicate: NS sectors use half-integral modes and R
 sectors use integral modes, as defined by `sectorCompatible`. -/
-def modeIndexPredicate (data : FreeFermionSectorData2D) (r : ℚ) : Prop :=
-  sectorCompatible data.sector r
+structure modeIndexPredicate (data : FreeFermionSectorData2D) (r : ℚ) : Prop where
+  sector_compatible : sectorCompatible data.sector r
 
 end FreeFermionSectorData2D
 

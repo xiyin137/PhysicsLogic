@@ -86,9 +86,10 @@ namespace OPE2DTheory
 
 /-- Derived convergence predicate for the displayed local OPE channel:
 insertions converge inside their selected OPE radius. -/
-def opeConvergesInChannel (theory : OPE2DTheory)
-    {H : Type _} (insertion : PrimaryPairInsertion2D H) : Prop :=
-  ‖insertion.z - insertion.w‖ < theory.convergenceRadius insertion.pair
+structure opeConvergesInChannel (theory : OPE2DTheory)
+    {H : Type _} (insertion : PrimaryPairInsertion2D H) : Prop where
+  inside_convergence_radius :
+    ‖insertion.z - insertion.w‖ < theory.convergenceRadius insertion.pair
 
 end OPE2DTheory
 

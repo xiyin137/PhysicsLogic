@@ -133,8 +133,8 @@ namespace NarainEvenSelfDualData
 
 /-- Canonical dual-lattice membership: integral pairing with every lattice
 point. -/
-def isDual (data : NarainEvenSelfDualData) (p : data.lattice.Point) : Prop :=
-  ∀ k : data.lattice.Point, ∃ n : ℤ, data.lattice.bilinear p k = n
+structure isDual (data : NarainEvenSelfDualData) (p : data.lattice.Point) : Prop where
+  integral_pairing : ∀ k : data.lattice.Point, ∃ n : ℤ, data.lattice.bilinear p k = n
 
 end NarainEvenSelfDualData
 
