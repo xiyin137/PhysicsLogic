@@ -318,8 +318,10 @@ theorem toWittenIndexData_betaIndependent {Beta : Type v}
       (spectrum.toWittenIndexData id system positiveBeta_nonempty
         regulatorParameter definitionSupport traceSupport betaIndependenceSupport
         positiveEnergyPairingSupport) := by
-  intro beta₁ beta₂ _h₁ _h₂
-  rfl
+  exact
+    { betaIndependent := by
+        intro beta₁ beta₂ _h₁ _h₂
+        rfl }
 
 def toWittenIndexData_nonzero {Beta : Type v}
     {RegulatorParameter : Type w}

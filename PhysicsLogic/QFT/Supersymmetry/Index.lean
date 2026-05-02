@@ -50,15 +50,17 @@ structure WittenIndexSupport where
   deformationSupport : SupportId
   notes : String := ""
 
-def WittenIndexDefined (index : WittenIndexData.{u, v, w, x}) : Prop :=
-  ∀ b, 0 < index.betaValue b ->
-    index.traceValue (index.traceExpressionAt b) = index.indexValue b
+structure WittenIndexDefined (index : WittenIndexData.{u, v, w, x}) : Prop where
+  traceFormula :
+    ∀ b, 0 < index.betaValue b ->
+      index.traceValue (index.traceExpressionAt b) = index.indexValue b
 
-def WittenIndexBetaIndependent (index : WittenIndexData.{u, v, w, x}) : Prop :=
-  ∀ b₁ b₂,
-    0 < index.betaValue b₁ ->
-    0 < index.betaValue b₂ ->
-    index.indexValue b₁ = index.indexValue b₂
+structure WittenIndexBetaIndependent (index : WittenIndexData.{u, v, w, x}) : Prop where
+  betaIndependent :
+    ∀ b₁ b₂,
+      0 < index.betaValue b₁ ->
+      0 < index.betaValue b₂ ->
+      index.indexValue b₁ = index.indexValue b₂
 
 /-- Typed evidence that the Witten index is nonzero at a positive regulator
 value.  The witness records the regulator point instead of hiding it inside a
@@ -83,7 +85,7 @@ def WittenIndexDefined.nonzero_of_traceValue_ne_zero
   beta_positive := h_beta
   index_ne_zero := by
     intro h_index_zero
-    exact h_trace ((h_defined beta h_beta).trans h_index_zero)
+    exact h_trace ((h_defined.traceFormula beta h_beta).trans h_index_zero)
 
 /-- If the Witten index is beta-independent and nonzero at one positive
 regulator, then it is nonzero at every positive regulator. -/
@@ -97,7 +99,8 @@ theorem WittenIndexBetaIndependent.nonzero_at_positive
   apply h_nonzero.index_ne_zero
   calc
     index.indexValue h_nonzero.beta = index.indexValue beta :=
-      h_beta_independent h_nonzero.beta beta h_nonzero.beta_positive h_beta
+      h_beta_independent.betaIndependent h_nonzero.beta beta
+        h_nonzero.beta_positive h_beta
     _ = 0 := h_index
 
 end PhysicsLogic.QFT.Supersymmetry

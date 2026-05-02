@@ -694,14 +694,16 @@ noncomputable def pairedSpectrumWittenIndexData :
 
 theorem pairedSpectrumWittenIndex_betaIndependent :
     WittenIndexBetaIndependent pairedSpectrumWittenIndexData := by
-  intro b₁ b₂ hb₁ hb₂
-  calc
-    (pairedSpectrumTraceExpressionAt b₁).indexContribution = 1 := by
-      simp [pairedSpectrumTraceExpressionAt,
-        FiniteWittenTraceExpression.indexContribution]
-    _ = (pairedSpectrumTraceExpressionAt b₂).indexContribution := by
-      simp [pairedSpectrumTraceExpressionAt,
-        FiniteWittenTraceExpression.indexContribution]
+  exact
+    { betaIndependent := by
+        intro b₁ b₂ _hb₁ _hb₂
+        calc
+          (pairedSpectrumTraceExpressionAt b₁).indexContribution = 1 := by
+            simp [pairedSpectrumTraceExpressionAt,
+              FiniteWittenTraceExpression.indexContribution]
+          _ = (pairedSpectrumTraceExpressionAt b₂).indexContribution := by
+            simp [pairedSpectrumTraceExpressionAt,
+              FiniteWittenTraceExpression.indexContribution] }
 
 noncomputable def pairedSpectrumWittenIndex_nonzero :
     NonzeroWittenIndexWitness pairedSpectrumWittenIndexData := by
@@ -714,7 +716,8 @@ the generic trace-to-index theorem. -/
 noncomputable def pairedSpectrumWittenIndex_nonzero_from_traceValue :
     NonzeroWittenIndexWitness pairedSpectrumWittenIndexData := by
   apply WittenIndexDefined.nonzero_of_traceValue_ne_zero
-    pairedSpectrumWittenIndexData pairedSpectrumWittenIndexData.traceFormula
+    pairedSpectrumWittenIndexData
+    { traceFormula := pairedSpectrumWittenIndexData.traceFormula }
     validationBetaOne validationBetaOne.positive
   change (pairedSpectrumTraceExpressionAt validationBetaOne).signedTraceContribution ≠ 0
   rw [pairedSpectrumTraceValue_eq_one]
@@ -986,7 +989,7 @@ theorem pairedSpectrumSUSYQM_computedIndex_sound :
       WittenIndexBetaIndependent pairedSpectrumWittenIndexData ∧
       Nonempty (NonzeroWittenIndexWitness pairedSpectrumWittenIndexData) := by
   exact ⟨by simp [pairedSpectrumSUSYQMExampleAudit],
-    pairedSpectrumWittenIndexData.traceFormula,
+    { traceFormula := pairedSpectrumWittenIndexData.traceFormula },
     pairedSpectrumWittenIndex_betaIndependent,
     ⟨pairedSpectrumWittenIndex_nonzero⟩⟩
 

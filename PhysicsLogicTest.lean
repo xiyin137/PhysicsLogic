@@ -1455,7 +1455,7 @@ example (ψ χ : ℂ) :
   rfl
 
 example : WittenIndexDefined pairedSpectrumWittenIndexData :=
-  pairedSpectrumWittenIndexData.traceFormula
+  { traceFormula := pairedSpectrumWittenIndexData.traceFormula }
 
 example : PhysicsLogic.Papers.WittenConstraints.notesAudit.length = 4 :=
   rfl
@@ -1626,7 +1626,7 @@ example :
 
 example :
     WittenIndexDefined pairedSpectrumWittenIndexData :=
-  pairedSpectrumWittenIndexData.traceFormula
+  { traceFormula := pairedSpectrumWittenIndexData.traceFormula }
 
 example :
     WittenIndexBetaIndependent pairedSpectrumWittenIndexData :=
@@ -1667,13 +1667,13 @@ example (beta : ValidationBeta) :
 
 example :
     WittenIndexDefined pairedSpectrumDerivedWittenIndexData :=
-  pairedSpectrumDerivedWittenIndexData.traceFormula
+  { traceFormula := pairedSpectrumDerivedWittenIndexData.traceFormula }
 
 example :
     WittenIndexBetaIndependent pairedSpectrumDerivedWittenIndexData :=
-  by
-    intro beta₁ beta₂ _h₁ _h₂
-    rfl
+  { betaIndependent := by
+      intro beta₁ beta₂ _h₁ _h₂
+      rfl }
 
 example :
     Nonempty (NonzeroWittenIndexWitness pairedSpectrumDerivedWittenIndexData) :=

@@ -56,12 +56,32 @@ structure CompactifiedSYMRegulator where
   caveats : List String := []
   notes : String := ""
 
-def HasSupersymmetricVacuum
-    (theory : FourDimensionalN1SYMData.{u, v, w, x}) : Prop :=
-  ∃ state, theory.vacuumCriterion.isVacuum state
+structure HasSupersymmetricVacuum
+    (theory : FourDimensionalN1SYMData.{u, v, w, x}) : Prop where
+  vacuumExists : ∃ state, theory.vacuumCriterion.isVacuum state
+  selectedVacuaZeroEnergy :
+    ∀ {state}, theory.vacuumCriterion.isVacuum state ->
+      theory.vacuumCriterion.zeroEnergyCondition state
+  selectedVacuaAnnihilatedBySupercharges :
+    ∀ {state}, theory.vacuumCriterion.isVacuum state ->
+      theory.vacuumCriterion.annihilatedBySupercharges state
 
-def SupersymmetrySpontaneouslyBroken
-    (theory : FourDimensionalN1SYMData.{u, v, w, x}) : Prop :=
-  ¬ HasSupersymmetricVacuum theory
+theorem FourDimensionalN1SYMData.hasSupersymmetricVacuum
+    (theory : FourDimensionalN1SYMData.{u, v, w, x}) :
+    HasSupersymmetricVacuum theory := by
+  rcases theory.vacuumCriterion.exists_vacuum with ⟨state, h_state⟩
+  exact
+    { vacuumExists := ⟨state, h_state⟩
+      selectedVacuaZeroEnergy := by
+        intro state h_vacuum
+        exact theory.vacuumCriterion.isVacuum_zeroEnergy h_vacuum
+      selectedVacuaAnnihilatedBySupercharges := by
+        intro state h_vacuum
+        exact
+          theory.vacuumCriterion.isVacuum_annihilatedBySupercharges h_vacuum }
+
+structure SupersymmetrySpontaneouslyBroken
+    (theory : FourDimensionalN1SYMData.{u, v, w, x}) : Prop where
+  noSupersymmetricVacuum : ¬ HasSupersymmetricVacuum theory
 
 end PhysicsLogic.QFT.Supersymmetry
