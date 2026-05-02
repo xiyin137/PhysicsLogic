@@ -61,7 +61,7 @@ structure SUSYBoundaryConditionData where
     ∀ q : preservedSuperchargeWitness,
       boundaryActionOnSupercharge condition (preservedSuperchargeLabel q) =
         preservedSuperchargeLabel q
-  preservesSomeSupercharge : Nonempty preservedSuperchargeWitness
+  selectedPreservedSupercharge : preservedSuperchargeWitness
   preservedSupercharges_complete :
     ∀ q,
       boundaryActionOnSupercharge condition q = q ->
@@ -69,6 +69,26 @@ structure SUSYBoundaryConditionData where
   preservationSupport : SupportId
   caveats : List String := []
   notes : String := ""
+
+namespace SUSYBoundaryConditionData
+
+theorem preservesSomeSupercharge
+    (boundaryCondition : SUSYBoundaryConditionData.{u, v, w, x, y}) :
+    Nonempty boundaryCondition.preservedSuperchargeWitness :=
+  ⟨boundaryCondition.selectedPreservedSupercharge⟩
+
+theorem selectedPreservedSupercharge_fixed
+    (boundaryCondition : SUSYBoundaryConditionData.{u, v, w, x, y}) :
+    boundaryCondition.boundaryActionOnSupercharge
+      boundaryCondition.condition
+      (boundaryCondition.preservedSuperchargeLabel
+        boundaryCondition.selectedPreservedSupercharge) =
+      boundaryCondition.preservedSuperchargeLabel
+        boundaryCondition.selectedPreservedSupercharge :=
+  boundaryCondition.preservedSupercharge_fixed
+    boundaryCondition.selectedPreservedSupercharge
+
+end SUSYBoundaryConditionData
 
 /-- A finite paper-facing enumeration of the supercharges fixed by a selected
 supersymmetric boundary condition.  The list is useful only together with the

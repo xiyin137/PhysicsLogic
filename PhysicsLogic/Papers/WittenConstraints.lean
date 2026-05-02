@@ -221,8 +221,7 @@ def t3PeriodicSUSYBoundaryCondition : SUSYBoundaryConditionData where
   preservedSupercharge_fixed := by
     intro supercharge
     exact periodicT3SUSYBoundaryAction.actionOnSupercharge_fixed supercharge
-  preservesSomeSupercharge :=
-    ⟨FourDimensionalN1Supercharge.q 0⟩
+  selectedPreservedSupercharge := FourDimensionalN1Supercharge.q 0
   preservedSupercharges_complete := by
     intro supercharge _h_fixed
     exact ⟨supercharge, rfl⟩
@@ -512,6 +511,7 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_card_eq_two,
     `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_classical_projection_constant,
     `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSectorCount.card_pos,
+    `PhysicsLogic.QFT.Supersymmetry.SUSYBoundaryConditionData.selectedPreservedSupercharge_fixed,
     `PhysicsLogic.QFT.Supersymmetry.QuantizedVacuumSectorIndexComputation.nonzeroWitnessAt,
     `PhysicsLogic.QFT.Supersymmetry.SupersymmetricVacuumCriterion.exists_vacuum_of_label,
     `PhysicsLogic.QFT.Supersymmetry.FourDimensionalN1SYMData.hasSupersymmetricVacuum_of_label,

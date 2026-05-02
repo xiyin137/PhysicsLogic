@@ -1185,6 +1185,20 @@ example :
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
+example :
+    `PhysicsLogic.QFT.Supersymmetry.SUSYBoundaryConditionData.selectedPreservedSupercharge_fixed ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    PhysicsLogic.Papers.WittenConstraints.t3PeriodicSUSYBoundaryCondition.boundaryActionOnSupercharge
+        PhysicsLogic.Papers.WittenConstraints.t3PeriodicSUSYBoundaryCondition.condition
+        (PhysicsLogic.Papers.WittenConstraints.t3PeriodicSUSYBoundaryCondition.preservedSuperchargeLabel
+          PhysicsLogic.Papers.WittenConstraints.t3PeriodicSUSYBoundaryCondition.selectedPreservedSupercharge) =
+      PhysicsLogic.Papers.WittenConstraints.t3PeriodicSUSYBoundaryCondition.preservedSuperchargeLabel
+        PhysicsLogic.Papers.WittenConstraints.t3PeriodicSUSYBoundaryCondition.selectedPreservedSupercharge :=
+  PhysicsLogic.Papers.WittenConstraints.t3PeriodicSUSYBoundaryCondition.selectedPreservedSupercharge_fixed
+
 example (supercharge :
     PhysicsLogic.Papers.WittenConstraints.WittenPreservedSupercharge) :
     PhysicsLogic.Papers.WittenConstraints.t3PeriodicSUSYBoundaryCondition.boundaryActionOnSupercharge
