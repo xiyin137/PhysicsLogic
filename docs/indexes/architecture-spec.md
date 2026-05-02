@@ -26,7 +26,11 @@ point for contributors and agents.
 
 ## Rules
 
-- Papers do not own reusable physics definitions.
+- Papers do not own reusable physics definitions.  A satisfactory paper
+  benchmark must still be reconstructible from Lean code alone: theorem
+  signatures, typed argument-chain records, claim dependencies, support ids,
+  and faithfulness ledgers must expose the source logic without relying on
+  docstrings, summaries, notes, or prose metadata.
 - Frontier-paper content that is not a theorem should use the typed forms in
   `PaperLogic.Frontier` (`Conjecture`, `ComputedExample`, `NumericalBound`,
   `SelectionRule`, `ProposedStructure`, `NewConceptRegistration`) rather than
@@ -71,11 +75,12 @@ point for contributors and agents.
 - Reusable library files should stay at four explicit universes or fewer.
   `Papers/WittenConstraints.lean` no longer needs an explicit universe command
   after deleting the paper-local source-theory and regulated-system schemas.
-  Paper examples expose direct claim headers, theorem-name lists, support
-  ledgers, and reader-reconstruction tests rather than a generic maturity
-  wrapper. Bell and Weinberg-Witten are theorem-carrier examples;
-  WittenConstraints is a partially proved theorem-index benchmark with failing
-  full reader reconstruction.
+  Paper examples expose direct claim headers, theorem-name lists, typed
+  argument-chain records where the paper logic is multi-step, support ledgers,
+  and reader-reconstruction tests rather than a generic maturity wrapper. Bell
+  and Weinberg-Witten are theorem-carrier examples; WittenConstraints is a
+  partially proved theorem-index benchmark whose full reader reconstruction
+  must remain failing until the SU(N) and continuum bridges are theorem-bearing.
 - Misconception records may contain prose for review, but their load-bearing
   correction is a `MisconceptionFormalization` with a nonanonymous Lean anchor.
   The catalog also proves that listed corrected claims use audited claim ids.

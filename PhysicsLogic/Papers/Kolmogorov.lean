@@ -318,6 +318,280 @@ open PhysicsLogic.PaperLogic
 
 def paperId : PaperId := mkPaperId "paper.kolmogorov.1941.local_structure"
 
+def paper : PaperRecord :=
+  { id := paperId
+    citationKey := { value := "Kolmogorov1941LocalStructure" }
+    title :=
+      "The local structure of turbulence in incompressible viscous fluid for very large Reynolds numbers"
+    authors := ["A. N. Kolmogorov"]
+    year := 1941
+    summary :=
+      "Benchmark source for K41 inertial-range scaling, dimensional exponent constraints, and the two-thirds structure-function law." }
+
+def dimensionalLocator : SourceLocator :=
+  sourceSection paperId SourceRelation.normalizedFormalStatement
+    "dimensional similarity argument"
+    "The Lean substrate proves the exponent constraints forced by assigning length-time dimensions to dissipation, separation, and wavenumber monomials."
+
+def inertialRangeLocator : SourceLocator :=
+  sourceSection paperId SourceRelation.normalizedFormalStatement
+    "inertial-range structure functions"
+    "The source K41 scaling law is represented as typed inertial-range and structure-function data; the full statistical construction remains a reconstruction gap."
+
+def dimensionalSupport : SupportHeader :=
+  { id := mkSupportId "support.kolmogorov_1941.dimensional_similarity"
+    origin := SupportOrigin.mathematicalSupport
+    status := SupportStatus.active
+    source := some dimensionalLocator
+    frameworks :=
+      [ mkAdhocFrameworkId
+          "framework.fluid.turbulence.k41"
+          "K41 turbulence is not yet a canonical framework id, but this paper benchmark needs a traceable fluid-mechanics framework tag."
+          "Kolmogorov1941LocalStructure" ]
+    paradigms :=
+      [ mkCanonicalParadigmId .effectiveDescription,
+        mkCanonicalParadigmId .emergenceEffective ]
+    summary :=
+      "Dimensional analysis fixes the K41 powers once the candidate monomial and target dimensions are supplied." }
+
+def inertialRangeSupport : SupportHeader :=
+  { id := mkSupportId "support.kolmogorov_1941.inertial_range_statistics"
+    origin := SupportOrigin.sourcePremise
+    status := SupportStatus.provisional
+    source := some inertialRangeLocator
+    frameworks :=
+      [ mkAdhocFrameworkId
+          "framework.fluid.turbulence.k41"
+          "K41 turbulence is not yet a canonical framework id, but this paper benchmark needs a traceable fluid-mechanics framework tag."
+          "Kolmogorov1941LocalStructure" ]
+    paradigms :=
+      [ mkCanonicalParadigmId .effectiveDescription,
+        mkCanonicalParadigmId .thermodynamicLimit ]
+    summary :=
+      "The incompressible high-Reynolds-number limit, ensemble statistics, inertial-range separation, and universality assumptions are exposed as typed setup fields rather than derived here." }
+
+def secondOrderDimensionalHeader : ClaimHeader :=
+  { id :=
+      mkAdhocClaimId
+        "claim.kolmogorov_1941.second_order_dimensional_exponents"
+        "The K41 second-order dimensional exponent result is paper-specific and not yet canonical."
+        "Kolmogorov1941LocalStructure"
+    paper := paperId
+    source := dimensionalLocator
+    role := ClaimRole.lemma
+    status := ClaimStatus.formalized
+    faithfulness := FaithfulnessStatus.normalized
+    levels := [level_math, level_framework]
+    frameworks := [dimensionalSupport.frameworks.headD (mkFrameworkId "framework.fluid.turbulence.k41")]
+    paradigms := dimensionalSupport.paradigms
+    supports := [dimensionalSupport.id]
+    summary :=
+      "A second-order structure-function monomial in dissipation and separation has powers 2/3 and 2/3." }
+
+def thirdOrderDimensionalHeader : ClaimHeader :=
+  { id :=
+      mkAdhocClaimId
+        "claim.kolmogorov_1941.third_order_dimensional_exponents"
+        "The K41 third-order dimensional exponent result is paper-specific and not yet canonical."
+        "Kolmogorov1941LocalStructure"
+    paper := paperId
+    source := dimensionalLocator
+    role := ClaimRole.lemma
+    status := ClaimStatus.formalized
+    faithfulness := FaithfulnessStatus.normalized
+    levels := [level_math, level_framework]
+    frameworks := [dimensionalSupport.frameworks.headD (mkFrameworkId "framework.fluid.turbulence.k41")]
+    paradigms := dimensionalSupport.paradigms
+    supports := [dimensionalSupport.id]
+    summary :=
+      "A third-order longitudinal structure-function monomial in dissipation and separation has linear powers." }
+
+def spectrumDimensionalHeader : ClaimHeader :=
+  { id :=
+      mkAdhocClaimId
+        "claim.kolmogorov_1941.energy_spectrum_dimensional_exponents"
+        "The K41 energy-spectrum dimensional exponent result is paper-specific and not yet canonical."
+        "Kolmogorov1941LocalStructure"
+    paper := paperId
+    source := dimensionalLocator
+    role := ClaimRole.lemma
+    status := ClaimStatus.formalized
+    faithfulness := FaithfulnessStatus.normalized
+    levels := [level_math, level_framework]
+    frameworks := [dimensionalSupport.frameworks.headD (mkFrameworkId "framework.fluid.turbulence.k41")]
+    paradigms := dimensionalSupport.paradigms
+    supports := [dimensionalSupport.id]
+    summary :=
+      "A one-dimensional energy-spectrum monomial in dissipation and wavenumber has powers 2/3 and -5/3." }
+
+def twoThirdsHeader : ClaimHeader :=
+  { id :=
+      mkAdhocClaimId
+        "claim.kolmogorov_1941.second_order_two_thirds_law"
+        "The K41 second-order two-thirds law is paper-specific and not yet canonical."
+        "Kolmogorov1941LocalStructure"
+    paper := paperId
+    source := inertialRangeLocator
+    role := ClaimRole.mainTheorem
+    status := ClaimStatus.formalized
+    faithfulness := FaithfulnessStatus.normalized
+    levels := [level_math, level_framework]
+    frameworks := [dimensionalSupport.frameworks.headD (mkFrameworkId "framework.fluid.turbulence.k41")]
+    paradigms := inertialRangeSupport.paradigms
+    supports := [dimensionalSupport.id, inertialRangeSupport.id]
+    dependencies := [secondOrderDimensionalHeader.id]
+    summary :=
+      "Given the bundled inertial-range scaling law and exact second-order exponent, the second-order structure function obeys 2/3 scaling." }
+
+def secondOrderDimensionalClaim :
+    FormalClaim
+      (∀ {dissipationPower separationPower : ℝ},
+        dimensionMatches
+          (dissipationLengthMonomialDimension dissipationPower separationPower)
+          velocitySquaredDimension ->
+        dissipationPower = (2 : ℝ) / 3 ∧
+          separationPower = (2 : ℝ) / 3) :=
+  { header := secondOrderDimensionalHeader
+    statementAnchor :=
+      ⟨`PhysicsLogic.Turbulence.k41_second_order_dimensional_exponents_unique,
+        by decide⟩
+    justification := ClaimJustificationKind.substantiveDerivation }
+
+def thirdOrderDimensionalClaim :
+    FormalClaim
+      (∀ {dissipationPower separationPower : ℝ},
+        dimensionMatches
+          (dissipationLengthMonomialDimension dissipationPower separationPower)
+          velocityCubedDimension ->
+        dissipationPower = 1 ∧ separationPower = 1) :=
+  { header := thirdOrderDimensionalHeader
+    statementAnchor :=
+      ⟨`PhysicsLogic.Turbulence.k41_third_order_dimensional_exponents_unique,
+        by decide⟩
+    justification := ClaimJustificationKind.substantiveDerivation }
+
+def spectrumDimensionalClaim :
+    FormalClaim
+      (∀ {dissipationPower wavenumberPower : ℝ},
+        dimensionMatches
+          (dissipationWavenumberMonomialDimension dissipationPower wavenumberPower)
+          energySpectrumDimension ->
+        dissipationPower = (2 : ℝ) / 3 ∧
+          wavenumberPower = -(5 : ℝ) / 3) :=
+  { header := spectrumDimensionalHeader
+    statementAnchor :=
+      ⟨`PhysicsLogic.Turbulence.k41_energy_spectrum_dimensional_exponents_unique,
+        by decide⟩
+    justification := ClaimJustificationKind.substantiveDerivation }
+
+def twoThirdsClaim :
+    FormalClaim
+      (∀ s : TurbulenceSetup,
+        ∀ (x : SpatialPoint) (t : ℝ) (r η L : ℝ),
+          r > 0 -> s.dissipationRate x t > 0 -> inInertialRange r η L ->
+          ∃ (C : ℝ), C > 0 ∧
+            ∀ (δ : ℝ), δ > 0 ->
+              ∃ (ν_max : ℝ), ν_max > 0 ∧
+                ∀ (ν : ℝ), 0 < ν -> ν < ν_max ->
+                  |structureFunction2 s.v r x t -
+                    C * (s.dissipationRate x t * r) ^ ((2 : ℝ) / 3)| <
+                    δ * C * (s.dissipationRate x t * r) ^ ((2 : ℝ) / 3)) :=
+  { header := twoThirdsHeader
+    statementAnchor :=
+      ⟨`PhysicsLogic.Turbulence.second_order_two_thirds_law, by decide⟩
+    justification := ClaimJustificationKind.substantiveDerivation }
+
+def claimHeaders : List ClaimHeader :=
+  [ secondOrderDimensionalHeader,
+    thirdOrderDimensionalHeader,
+    spectrumDimensionalHeader,
+    twoThirdsHeader ]
+
+def theoremNames : List Lean.Name :=
+  [ `PhysicsLogic.Turbulence.k41_second_order_dimensional_exponents_unique,
+    `PhysicsLogic.Turbulence.k41_third_order_dimensional_exponents_unique,
+    `PhysicsLogic.Turbulence.k41_energy_spectrum_dimensional_exponents_unique,
+    `PhysicsLogic.Turbulence.second_order_two_thirds_law ]
+
+def dimensionalAnalysisFaithfulnessLedger : FaithfulnessLedger :=
+  { libraryTheorem :=
+      `PhysicsLogic.Turbulence.k41_energy_spectrum_dimensional_exponents_unique
+    source := paperId
+    paperLocation := "K41 dimensional similarity argument"
+    paperHypotheses :=
+      [ { description := "Candidate structure-function and spectrum laws are monomials in dissipation, scale separation, or wavenumber."
+          leanParameter := `PhysicsLogic.FluidMechanics.dissipationLengthMonomialDimension
+          paperLocation := "Dimensional similarity setup"
+          support := some dimensionalSupport.id },
+        { description := "Velocity increments and one-dimensional energy spectra are compared by length-time dimensions."
+          leanParameter := `PhysicsLogic.FluidMechanics.dimensionMatches
+          paperLocation := "Dimensional similarity setup"
+          support := some dimensionalSupport.id } ]
+    paperGaps :=
+      [ { description := "Dimensional analysis determines exponents but not universal amplitudes or the statistical existence of an inertial range."
+          capturedAs :=
+            .theoremBoundary
+              `PhysicsLogic.Turbulence.k41_energy_spectrum_dimensional_exponents_unique
+          paperLocation := "Dimensional similarity conclusion"
+          closedBy :=
+            some
+              `PhysicsLogic.Turbulence.k41_energy_spectrum_dimensional_exponents_unique } ]
+    associatedMisconceptions := []
+    siblings :=
+      [ { theoremName :=
+            `PhysicsLogic.Turbulence.k41_second_order_dimensional_exponents_unique
+          kind := SiblingKind.corollary },
+        { theoremName :=
+            `PhysicsLogic.Turbulence.k41_third_order_dimensional_exponents_unique
+          kind := SiblingKind.corollary } ] }
+
+def twoThirdsFaithfulnessLedger : FaithfulnessLedger :=
+  { libraryTheorem := `PhysicsLogic.Turbulence.second_order_two_thirds_law
+    source := paperId
+    paperLocation := "K41 inertial-range second-order structure function"
+    paperHypotheses :=
+      [ { description := "The turbulent velocity field and dissipation-rate field are supplied as setup data."
+          leanParameter := `PhysicsLogic.Turbulence.TurbulenceSetup.v
+          paperLocation := "Turbulence setup"
+          support := some inertialRangeSupport.id },
+        { description := "The second structure function agrees with the explicit velocity-increment formula."
+          leanParameter :=
+            `PhysicsLogic.Turbulence.TurbulenceSetup.structure_function_2_consistency
+          paperLocation := "Structure-function definition"
+          support := some inertialRangeSupport.id },
+        { description := "The second anomalous exponent is fixed to 2/3."
+          leanParameter := `PhysicsLogic.Turbulence.TurbulenceSetup.exact_second_order
+          paperLocation := "K41 exponent input"
+          support := some dimensionalSupport.id },
+        { description := "The inertial-range structure-function scaling law is supplied as a setup law."
+          leanParameter :=
+            `PhysicsLogic.Turbulence.TurbulenceSetup.structure_function_scaling
+          paperLocation := "Inertial-range scaling law"
+          support := some inertialRangeSupport.id } ]
+    paperGaps :=
+      [ { description := "The setup assumes the statistical construction of structure functions and the existence of an inertial-range scaling law."
+          capturedAs :=
+            .theoremBoundary
+              `PhysicsLogic.Turbulence.TurbulenceSetup.structure_function_scaling
+          paperLocation := "Inertial-range scaling law"
+          closedBy := none },
+        { description := "The exact four-fifths coefficient and third-order law are not reconstructed; only the dimensional linear powers are theorem-bearing."
+          capturedAs :=
+            .theoremBoundary
+              `PhysicsLogic.Turbulence.k41_third_order_dimensional_exponents_unique
+          paperLocation := "Third-order four-fifths-law boundary"
+          closedBy :=
+            some
+              `PhysicsLogic.Turbulence.k41_third_order_dimensional_exponents_unique } ]
+    associatedMisconceptions := []
+    siblings :=
+      [ { theoremName :=
+            `PhysicsLogic.Turbulence.k41_second_order_dimensional_exponents_unique
+          kind := SiblingKind.corollary },
+        { theoremName :=
+            `PhysicsLogic.Turbulence.k41_energy_spectrum_dimensional_exponents_unique
+          kind := SiblingKind.corollary } ] }
+
 /-- Reader-reconstruction status for the Kolmogorov turbulence benchmark.
 
 The K41 dimensional exponent computations are now theorem-bearing in the
@@ -334,7 +608,9 @@ def readerReconstruction : ReaderReconstructionTest :=
       [ `PhysicsLogic.Turbulence.TurbulenceSetup.structureFunction,
         `PhysicsLogic.Turbulence.TurbulenceSetup.structure_function_scaling,
         `PhysicsLogic.Turbulence.TurbulenceSetup.exact_second_order ]
-    requiredLedgers := [] }
+    requiredLedgers :=
+      [ `PhysicsLogic.Turbulence.Meta.dimensionalAnalysisFaithfulnessLedger,
+        `PhysicsLogic.Turbulence.Meta.twoThirdsFaithfulnessLedger ] }
 
 end Meta
 

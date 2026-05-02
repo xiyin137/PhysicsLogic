@@ -35,6 +35,11 @@ rather than more metadata.
   instance, a local proof, or a concrete regression gate.
 - Keep papers as benchmark clients.  Reusable physics definitions belong in
   domain modules.
+- A paper benchmark is not complete unless its logical flow is reconstructible
+  from Lean declarations alone.  Docstrings, summaries, notes, and prose
+  metadata do not count; the reconstruction surface must be theorem signatures,
+  typed argument-chain records, claim dependencies, support ids, and
+  faithfulness ledgers.
 - Keep free-text `notes : String` commentary-only; move semantic content into
   typed fields, support ids, anchors, or explicit laws.
 - Use `docs/indexes/mission-readiness-audit.md` as the refined mission gate:
@@ -330,8 +335,9 @@ Deliverables:
   replacing the generic `nonzero_index_input` support with computed-index and
   continuum/vacuum bridge theorems.
 - Keep paper theorem surfaces honest: theorem-carrier files expose direct theorem
-  names and claim headers; partially proved benchmark files advertise imported
-  theorem carriers and disclose support/source debt through ledgers.
+  names and claim headers; multi-step paper benchmarks expose typed argument
+  chains; partially proved benchmark files advertise imported theorem carriers
+  and disclose support/source debt through ledgers.
 - Extend Standard Model technical content: representations, covariant
   derivatives, Yukawa/Higgs data, anomaly derivations, and BRST/BV
   renormalization hooks.
@@ -339,6 +345,8 @@ Deliverables:
 Acceptance:
 
 - Paper stacks expose multi-claim structure where appropriate.
+- Active paper stacks are reconstructible from Lean declarations alone, without
+  relying on docstrings or prose metadata.
 - No reusable physics definitions are owned only by `Papers/`.
 - Every promoted benchmark passes the definition-accuracy and logical-flow
   capture gate in `mission-readiness-audit.md`.

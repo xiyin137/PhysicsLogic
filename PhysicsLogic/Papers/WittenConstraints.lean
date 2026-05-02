@@ -3,6 +3,7 @@ import PhysicsLogic.Examples.SU2T3VacuumSector
 import PhysicsLogic.Examples.SUSYHarmonicOscillator
 import PhysicsLogic.PaperLogic
 import PhysicsLogic.QFT.Supersymmetry
+import PhysicsLogic.QFT.Supersymmetry.WittenIndex
 import PhysicsLogic.SpaceTime.Tori
 
 /-!
@@ -23,6 +24,7 @@ namespace PhysicsLogic.Papers.WittenConstraints
 open PhysicsLogic.PaperLogic
 open PhysicsLogic.Examples.SU2T3VacuumSector
 open PhysicsLogic.Examples.SUSYHarmonicOscillator
+open PhysicsLogic.QFT.Supersymmetry
 
 def paperId : PaperId :=
   mkPaperId "paper.witten.constraints_susy_breaking.1982"
@@ -180,6 +182,88 @@ theorem t3PreservedSupercharges_complete
   | qBar dotAlpha =>
       fin_cases dotAlpha <;> simp [t3PreservedSupercharges]
 
+structure T3BoundarySuperchargeStep where
+  preservedSupercharges : List WittenPreservedSupercharge
+  preservedSuperchargesComplete :
+    ∀ supercharge : WittenPreservedSupercharge,
+      supercharge ∈ preservedSupercharges
+
+def t3BoundarySuperchargeStep : T3BoundarySuperchargeStep :=
+  { preservedSupercharges := t3PreservedSupercharges
+    preservedSuperchargesComplete := t3PreservedSupercharges_complete }
+
+structure FiniteCutoffWittenTraceStep
+    (beta : PositiveOscillatorBeta) (cutoff : ℕ) where
+  traceCancellation :
+    ((cutoffBlockPairedSpectrum cutoff).toFinitePairedSpectrum).gradedTraceReal beta =
+      (1 : ℝ)
+  zeroEnergyState :
+    ∃ state : CutoffOscillatorState cutoff,
+      cutoffStateEnergy state = 0 ∧
+        (CutoffBosonicSector state ∨ CutoffFermionicSector state)
+
+def finiteCutoffWittenTraceStep
+    (beta : PositiveOscillatorBeta) (cutoff : ℕ) :
+    FiniteCutoffWittenTraceStep beta cutoff :=
+  { traceCancellation := cutoffBlockPairedSpectrum_trace_eq_one beta cutoff
+    zeroEnergyState := cutoffBlockSpectrum_nonzeroTrace_zeroEnergyState beta cutoff }
+
+structure SU2T3VacuumSectorStep where
+  sectorCount :
+    ∃ inst : Fintype su2QuantizedVacuumSectorT3.Sector,
+      @Fintype.card su2QuantizedVacuumSectorT3.Sector inst = 2
+  classicalProjectionBoundary :
+    ∀ sector : su2QuantizedVacuumSectorT3.Sector,
+      su2QuantizedVacuumSectorT3.classicalFlatConnection sector =
+        trivialSU2FlatConnectionT3
+
+def su2T3VacuumSectorStep : SU2T3VacuumSectorStep :=
+  { sectorCount := su2QuantizedVacuumSectorT3_card_eq_two
+    classicalProjectionBoundary :=
+      su2QuantizedVacuumSectorT3_classical_projection_constant }
+
+structure RegulatedIndexObstructionStep where
+  data : IndexObstructionData
+  nonzeroIndex : NonzeroWittenIndexWitness data.framework.indexData
+
+def RegulatedIndexObstructionStep.notSpontaneouslyBroken
+    (step : RegulatedIndexObstructionStep) :
+    ¬ SupersymmetrySpontaneouslyBroken step.data.framework.theory :=
+  (IndexObstructionData.obstructsSUSYBreaking step.data).obstruction
+    step.nonzeroIndex
+
+structure WittenIndexPaperLogic where
+  t3BoundarySupercharges : T3BoundarySuperchargeStep
+  finiteCutoffTrace :
+    ∀ beta cutoff, FiniteCutoffWittenTraceStep beta cutoff
+  su2VacuumSector : SU2T3VacuumSectorStep
+  regulatorPreservation :
+    ∀ framework : WittenIndexFramework,
+      T3RegulatorPreservesSupersymmetry framework
+  analyticControlFromBetaIndependence :
+    ∀ framework : WittenIndexFramework,
+      WittenIndexBetaIndependent framework.indexData ->
+        RegulatedWittenIndexAnalyticControl framework
+  indexObstruction :
+    ∀ data : IndexObstructionData, IndexObstructsSUSYBreaking data
+
+def wittenIndexPaperLogic : WittenIndexPaperLogic :=
+  { t3BoundarySupercharges := t3BoundarySuperchargeStep
+    finiteCutoffTrace := finiteCutoffWittenTraceStep
+    su2VacuumSector := su2T3VacuumSectorStep
+    regulatorPreservation :=
+      WittenIndexFramework.t3RegulatorPreservesSupersymmetry
+    analyticControlFromBetaIndependence :=
+      WittenIndexFramework.regulatedAnalyticControl
+    indexObstruction := IndexObstructionData.obstructsSUSYBreaking }
+
+def argumentChainRecords : List Lean.Name :=
+  [ `PhysicsLogic.Papers.WittenConstraints.t3BoundarySuperchargeStep,
+    `PhysicsLogic.Papers.WittenConstraints.finiteCutoffWittenTraceStep,
+    `PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorStep,
+    `PhysicsLogic.Papers.WittenConstraints.RegulatedIndexObstructionStep.notSpontaneouslyBroken,
+    `PhysicsLogic.Papers.WittenConstraints.wittenIndexPaperLogic ]
+
 def indexDefinitionHeader : ClaimHeader :=
   { id := mkCanonicalClaimId .witten1982IndexDefinition
     paper := paperId
@@ -280,6 +364,7 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffBlockSpectrum_nonzeroTrace_zeroEnergyState,
     `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_card_eq_two,
     `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_classical_projection_constant,
+    `PhysicsLogic.Papers.WittenConstraints.RegulatedIndexObstructionStep.notSpontaneouslyBroken,
     `PhysicsLogic.Papers.WittenConstraints.t3PreservedSupercharges_complete ]
 
 def finiteOscillatorFaithfulnessLedger : FaithfulnessLedger :=
@@ -408,7 +493,7 @@ def indexObstructionFaithfulnessLedger : FaithfulnessLedger :=
 
 def readerReconstruction : ReaderReconstructionTest :=
   { paper := paperId
-    benchmark := `PhysicsLogic.Papers.WittenConstraints
+    benchmark := `PhysicsLogic.Papers.WittenConstraints.wittenIndexPaperLogic
     status := ReaderReconstructionStatus.fails
     blockingGaps :=
       [ `PhysicsLogic.Papers.WittenConstraints.regulatorBridgeHeader,

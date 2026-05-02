@@ -563,6 +563,109 @@ def theoremNames : List Lean.Name :=
   [ `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem,
     `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem ]
 
+def monotonicityFaithfulnessLedger : FaithfulnessLedger :=
+  { libraryTheorem :=
+      `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem
+    source := paperId
+    paperLocation := "Zamolodchikov c-function monotonicity"
+    paperHypotheses :=
+      [ { description := "The two-dimensional QFT supplies Wightman-function and trace-stress-tensor data."
+          leanParameter := `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup.theory
+          paperLocation := "2D QFT setup"
+          support := some spectralSupport.id },
+        { description := "Spectral densities are nonnegative by the unitarity/positivity input."
+          leanParameter :=
+            `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup.unitarity_positivity
+          paperLocation := "Spectral-positivity step"
+          support := some spectralSupport.id },
+        { description := "Ward identity relates the trace-trace correlator to beta-function operator insertions."
+          leanParameter := `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup.ward_identity
+          paperLocation := "Ward-identity step"
+          support := some spectralSupport.id },
+        { description := "Fourier/radial integral input supplies the momentum-space kernel used by the sign proof."
+          leanParameter :=
+            `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup.fourier_r_cubed
+          paperLocation := "Kernel transform step"
+          support := some spectralSupport.id },
+        { description := "The RG path supplies the chain rule connecting the c-function derivative to beta-function terms."
+          leanParameter := `PhysicsLogic.Papers.Zamolodchikov1986.RGFlowSetup.chain_rule
+          paperLocation := "RG-flow chain rule"
+          support := some spectralSupport.id } ]
+    paperGaps :=
+      [ { description := "Wightman spectral positivity, Ward identities, and the Fourier transform are setup fields rather than source-reconstructed theorems."
+          capturedAs :=
+            .theoremBoundary
+              `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup
+          paperLocation := "C-theorem setup"
+          closedBy := none },
+        { description := "The sign argument from the supplied spectral data is theorem-bearing in Lean."
+          capturedAs :=
+            .theoremBoundary
+              `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem
+          paperLocation := "Monotonicity proof"
+          closedBy :=
+            some
+              `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem } ]
+    associatedMisconceptions := []
+    siblings :=
+      [ { theoremName :=
+            `PhysicsLogic.Papers.Zamolodchikov1986.spectral_weighted_positive
+          kind := SiblingKind.corollary },
+        { theoremName :=
+            `PhysicsLogic.Papers.Zamolodchikov1986.sign_beta_times_derivative
+          kind := SiblingKind.corollary },
+        { theoremName :=
+            `PhysicsLogic.Papers.Zamolodchikov1986.dc_dt_nonpositive
+          kind := SiblingKind.corollary } ] }
+
+def irreversibilityFaithfulnessLedger : FaithfulnessLedger :=
+  { libraryTheorem :=
+      `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem
+    source := paperId
+    paperLocation := "UV-to-IR central-charge inequality"
+    paperHypotheses :=
+      [ { description := "The RG trajectory has continuous c-function values on the closed interval."
+          leanParameter :=
+            `PhysicsLogic.Papers.Zamolodchikov1986.RGFlowSetup.cFunctionContinuousOnUnitInterval
+          paperLocation := "RG-flow regularity"
+          support := some spectralSupport.id },
+        { description := "The RG trajectory has differentiable c-function values in the interval interior."
+          leanParameter :=
+            `PhysicsLogic.Papers.Zamolodchikov1986.RGFlowSetup.cFunctionDifferentiableOnOpenUnitInterval
+          paperLocation := "RG-flow regularity"
+          support := some spectralSupport.id },
+        { description := "Endpoint identifications tie the path endpoints to the selected UV and IR theories."
+          leanParameter := `h_UV_endpoint
+          paperLocation := "UV/IR endpoint specialization"
+          support := some spectralSupport.id },
+        { description := "Endpoint c-functions are identified with Virasoro central charges."
+          leanParameter := `h_UV_central
+          paperLocation := "CFT fixed-point identification"
+          support := some spectralSupport.id } ]
+    paperGaps :=
+      [ { description := "The theorem assumes endpoint central-charge identifications instead of deriving them from a reusable fixed-point CFT construction."
+          capturedAs :=
+            .theoremBoundary
+              `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup.fixed_point_virasoro
+          paperLocation := "CFT endpoint identification"
+          closedBy := none },
+        { description := "The UV-to-IR inequality is theorem-bearing once monotonicity, endpoint, and regularity data are supplied."
+          capturedAs :=
+            .theoremBoundary
+              `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem
+          paperLocation := "Irreversibility proof"
+          closedBy :=
+            some
+              `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem } ]
+    associatedMisconceptions := []
+    siblings :=
+      [ { theoremName :=
+            `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem
+          kind := SiblingKind.corollary },
+        { theoremName :=
+            `PhysicsLogic.Papers.Zamolodchikov1986.c_UV_greater_equal_c_IR
+          kind := SiblingKind.corollary } ] }
+
 /-- Reader-reconstruction status for the Zamolodchikov c-theorem benchmark.
 
 The monotonicity and UV-to-IR theorem chain is formalized.  The Wightman
@@ -579,7 +682,9 @@ def readerReconstruction : ReaderReconstructionTest :=
         `PhysicsLogic.Papers.Zamolodchikov1986.RGFlowSetup.chain_rule,
         `PhysicsLogic.Papers.Zamolodchikov1986.RGFlowSetup.cFunctionDifferentiableOnOpenUnitInterval,
         `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup.fixed_point_virasoro ]
-    requiredLedgers := [] }
+    requiredLedgers :=
+      [ `PhysicsLogic.Papers.Zamolodchikov1986.Meta.monotonicityFaithfulnessLedger,
+        `PhysicsLogic.Papers.Zamolodchikov1986.Meta.irreversibilityFaithfulnessLedger ] }
 
 end Meta
 

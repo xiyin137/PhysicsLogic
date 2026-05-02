@@ -89,6 +89,8 @@ check_no_matches "no direct True placeholders" '(:=|:)\s*True\s*(?:--.*)?$' Phys
 check_no_matches "no trivial True lambdas" 'fun\s+_\s*=>\s*True\b' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
 check_no_matches "no theorem pass-through naming" '^\s*theorem\s+[^:\s]*_via_assumption\b' \
   PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+check_no_matches "paper reader records require ledgers" 'requiredLedgers\s*:=\s*\[\]' \
+  PhysicsLogic/Papers --glob '*.lean'
 
 section "Sorry budget"
 sorry_count="$(count_matches '\bsorry\b' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean')"
