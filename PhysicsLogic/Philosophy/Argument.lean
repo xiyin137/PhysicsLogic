@@ -28,9 +28,17 @@ structure ArgumentStep (claim : DetailedClaim) where
   conceptsInClaimFramework :
     ∀ concept, concept ∈ usesConcepts ->
       ∃ c, c ∈ claim.framework.concepts ∧ c.id = concept
-  premise : Prop
-  conclusion : Prop
-  conclusionMatchesClaim : conclusion -> claim.statement
+  /-- Evidence required by this step, such as a proved lemma, imported result,
+  or explicitly available framework/premise datum. -/
+  PremiseEvidence : Type
+  /-- A step cannot be registered with an empty evidence carrier. -/
+  premiseEvidence_nonempty : Nonempty PremiseEvidence
+  /-- Evidence produced by this step before it is compared with the claim. -/
+  ConclusionEvidence : Type
+  /-- The displayed inference performed by this argument step. -/
+  deriveConclusion : PremiseEvidence -> ConclusionEvidence
+  /-- The step's produced evidence entails the claim statement. -/
+  conclusionMatchesClaim : ConclusionEvidence -> claim.statement
   summary : String
   summary_nonempty : summary ≠ ""
   notes : String := ""
@@ -39,8 +47,12 @@ structure ClaimArgument (claim : DetailedClaim) where
   id : ArgumentId
   steps : List (ArgumentStep claim)
   nonemptySteps : steps ≠ []
-  establishesClaim : Prop
-  soundForClaim : establishesClaim -> claim.statement
+  /-- Evidence that the whole argument has been assembled from its steps. -/
+  ArgumentEvidence : Type
+  /-- A claimed argument cannot be registered with an empty evidence carrier. -/
+  argumentEvidence_nonempty : Nonempty ArgumentEvidence
+  /-- The assembled argument evidence entails the claim statement. -/
+  soundForClaim : ArgumentEvidence -> claim.statement
   notes : String := ""
 
 end PhysicsLogic.Philosophy
