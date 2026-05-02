@@ -1269,9 +1269,9 @@ example :
   PhysicsLogic.Papers.WittenConstraints.t3RegulatorGeometry.identifiesWithUnitTorus
 
 example {G : Type} [Group G] :
-    PhysicsLogic.QFT.GaugeTheory.CommutingTuple.SimultaneouslyConjugate G 3
+    Nonempty (PhysicsLogic.QFT.GaugeTheory.CommutingTuple.SimultaneousConjugation G 3
       (PhysicsLogic.QFT.GaugeTheory.CommutingTuple.trivial G 3)
-      (PhysicsLogic.QFT.GaugeTheory.CommutingTuple.trivial G 3) :=
+      (PhysicsLogic.QFT.GaugeTheory.CommutingTuple.trivial G 3)) :=
   PhysicsLogic.QFT.GaugeTheory.CommutingTuple.simultaneouslyConjugate_refl G 3
     (PhysicsLogic.QFT.GaugeTheory.CommutingTuple.trivial G 3)
 

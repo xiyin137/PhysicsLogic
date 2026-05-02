@@ -35,44 +35,45 @@ def trivial (G : Type u) [Group G] (n : ℕ) : CommutingTuple G n where
     intro i j
     simp
 
-/-- Simultaneous conjugation of all torus holonomies. -/
-def SimultaneouslyConjugate (G : Type u) [Group G] (n : ℕ)
-    (left right : CommutingTuple G n) : Prop :=
-  ∃ g : G, ∀ i, right.generator i = g * left.generator i * g⁻¹
+/-- A displayed simultaneous conjugation between two commuting holonomy tuples. -/
+structure SimultaneousConjugation (G : Type u) [Group G] (n : ℕ)
+    (left right : CommutingTuple G n) where
+  conjugator : G
+  conjugates : ∀ i, right.generator i = conjugator * left.generator i * conjugator⁻¹
 
 theorem simultaneouslyConjugate_refl (G : Type u) [Group G] (n : ℕ)
     (tuple : CommutingTuple G n) :
-    SimultaneouslyConjugate G n tuple tuple := by
-  refine ⟨1, ?_⟩
+    Nonempty (SimultaneousConjugation G n tuple tuple) := by
+  refine ⟨⟨1, ?_⟩⟩
   intro i
   simp
 
 theorem simultaneouslyConjugate_symm (G : Type u) [Group G] (n : ℕ)
     {left right : CommutingTuple G n}
-    (h : SimultaneouslyConjugate G n left right) :
-    SimultaneouslyConjugate G n right left := by
-  rcases h with ⟨g, hg⟩
-  refine ⟨g⁻¹, ?_⟩
+    (h : Nonempty (SimultaneousConjugation G n left right)) :
+    Nonempty (SimultaneousConjugation G n right left) := by
+  rcases h with ⟨h⟩
+  refine ⟨⟨h.conjugator⁻¹, ?_⟩⟩
   intro i
-  rw [hg i]
+  rw [h.conjugates i]
   group
 
 theorem simultaneouslyConjugate_trans (G : Type u) [Group G] (n : ℕ)
     {a b c : CommutingTuple G n}
-    (hab : SimultaneouslyConjugate G n a b)
-    (hbc : SimultaneouslyConjugate G n b c) :
-    SimultaneouslyConjugate G n a c := by
-  rcases hab with ⟨g₁, hg₁⟩
-  rcases hbc with ⟨g₂, hg₂⟩
-  refine ⟨g₂ * g₁, ?_⟩
+    (hab : Nonempty (SimultaneousConjugation G n a b))
+    (hbc : Nonempty (SimultaneousConjugation G n b c)) :
+    Nonempty (SimultaneousConjugation G n a c) := by
+  rcases hab with ⟨hab⟩
+  rcases hbc with ⟨hbc⟩
+  refine ⟨⟨hbc.conjugator * hab.conjugator, ?_⟩⟩
   intro i
-  rw [hg₂ i, hg₁ i]
+  rw [hbc.conjugates i, hab.conjugates i]
   group
 
 /-- Setoid quotienting commuting holonomy tuples by simultaneous conjugation. -/
 def conjugationSetoid (G : Type u) [Group G] (n : ℕ) :
     Setoid (CommutingTuple G n) where
-  r := SimultaneouslyConjugate G n
+  r := fun left right => Nonempty (SimultaneousConjugation G n left right)
   iseqv :=
     ⟨ simultaneouslyConjugate_refl G n,
       by
