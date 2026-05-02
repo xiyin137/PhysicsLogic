@@ -1166,6 +1166,16 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
 example :
+    `PhysicsLogic.QFT.Supersymmetry.QuantizedVacuumSectorIndexComputation.nonzeroWitnessAt ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.notSpontaneouslyBroken ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
     Filter.Tendsto (fun cutoff : ℕ => cutoffSupertrace oscillatorBetaOne cutoff)
       Filter.atTop (nhds (1 : ℝ)) :=
   cutoffSupertrace_tendsto_one oscillatorBetaOne
@@ -1212,7 +1222,8 @@ example :
 example :
     ∃ gap ∈ PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger.paperGaps,
       gap.capturedAs =
-        PaperGapCapture.assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN := by
+        PaperGapCapture.theoremBoundary
+          `PhysicsLogic.Papers.WittenConstraints.SUNQuantizedVacuumIndexReduction := by
   simp [PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger]
 
 example :

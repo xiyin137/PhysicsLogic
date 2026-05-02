@@ -1,5 +1,6 @@
 import PhysicsLogic.QFT.Supersymmetry.Index
 import PhysicsLogic.QFT.Supersymmetry.SYM4d
+import PhysicsLogic.QFT.GaugeTheory.FlatConnectionsOnTori
 
 /-!
 # Reusable Witten-Index Claim Metadata
@@ -10,6 +11,9 @@ set_option autoImplicit false
 namespace PhysicsLogic.QFT.Supersymmetry
 
 open PhysicsLogic.PaperLogic
+open PhysicsLogic.QFT.GaugeTheory
+
+universe u v w x
 
 structure WittenIndexFramework where
   id : String
@@ -72,6 +76,73 @@ theorem WittenIndexFramework.regulatedAnalyticControl
             intro beta h_beta_pos
             exact framework.indexData.traceFormula beta h_beta_pos }
       betaIndependent := h_beta }
+
+/-- A theorem boundary for the finite sector-count part of Witten's index
+calculation.
+
+The sector carrier is the quantized low-energy vacuum sector associated to flat
+torus data, not the raw classical flat-moduli quotient.  The displayed equation
+requires the regulated Witten index to equal the cardinality of that carrier at
+each positive trace parameter. -/
+structure QuantizedVacuumSectorIndexComputation
+    (framework : WittenIndexFramework.{u, v, w, x})
+    {G : Type u} [Group G] (n : ℕ)
+    (sector : QuantizedVacuumSector.{u, v} G n) where
+  sectorFintype : Fintype sector.Sector
+  sectorNonempty : Nonempty sector.Sector
+  indexValue_eq_sectorCount :
+    letI : Fintype sector.Sector := sectorFintype
+    ∀ beta, 0 < framework.indexData.betaValue beta ->
+      framework.indexData.indexValue beta = (Fintype.card sector.Sector : Int)
+  sectorSupport : SupportId
+  traceReductionSupport : SupportId
+
+namespace QuantizedVacuumSectorIndexComputation
+
+theorem sector_card_pos
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    {G : Type u} [Group G] {n : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G n}
+    (computation :
+      QuantizedVacuumSectorIndexComputation framework n sector) :
+    letI : Fintype sector.Sector := computation.sectorFintype
+    0 < Fintype.card sector.Sector := by
+  letI : Fintype sector.Sector := computation.sectorFintype
+  exact Fintype.card_pos_iff.mpr computation.sectorNonempty
+
+theorem index_ne_zero_at
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    {G : Type u} [Group G] {n : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G n}
+    (computation :
+      QuantizedVacuumSectorIndexComputation framework n sector)
+    (beta : framework.indexData.Beta)
+    (h_beta : 0 < framework.indexData.betaValue beta) :
+    framework.indexData.indexValue beta ≠ 0 := by
+  letI : Fintype sector.Sector := computation.sectorFintype
+  have h_card_pos : 0 < Fintype.card sector.Sector :=
+    computation.sector_card_pos
+  have h_card_ne_zero : Fintype.card sector.Sector ≠ 0 :=
+    Nat.ne_of_gt h_card_pos
+  have h_card_cast_ne_zero : ((Fintype.card sector.Sector : Nat) : Int) ≠ 0 := by
+    exact_mod_cast h_card_ne_zero
+  rw [computation.indexValue_eq_sectorCount beta h_beta]
+  exact h_card_cast_ne_zero
+
+def nonzeroWitnessAt
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    {G : Type u} [Group G] {n : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G n}
+    (computation :
+      QuantizedVacuumSectorIndexComputation framework n sector)
+    (beta : framework.indexData.Beta)
+    (h_beta : 0 < framework.indexData.betaValue beta) :
+    NonzeroWittenIndexWitness framework.indexData :=
+  { beta := beta
+    beta_positive := h_beta
+    index_ne_zero := computation.index_ne_zero_at beta h_beta }
+
+end QuantizedVacuumSectorIndexComputation
 
 /-- Witten 1982 gap 3: continuum/vacuum bridge used by the obstruction
 argument.
