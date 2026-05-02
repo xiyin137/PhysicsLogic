@@ -26,24 +26,28 @@ parameters, but it must at least be a transitive reflexive order. -/
 structure WilsonianScaleOrder (Scale : Type w) where
   order : Preorder Scale
 
-/-- Relation view of the selected Wilsonian scale preorder. -/
-def WilsonianScaleOrder.le {Scale : Type w}
-    (scaleOrder : WilsonianScaleOrder Scale) (s t : Scale) : Prop :=
-  letI : Preorder Scale := scaleOrder.order
-  s ≤ t
+/-- Witness that two scales are ordered by the selected Wilsonian preorder. -/
+structure WilsonianScaleOrder.le {Scale : Type w}
+    (scaleOrder : WilsonianScaleOrder Scale) (s t : Scale) : Prop where
+  ordered_in_preorder :
+    letI : Preorder Scale := scaleOrder.order
+    s ≤ t
 
 theorem WilsonianScaleOrder.le_refl {Scale : Type w}
     (scaleOrder : WilsonianScaleOrder Scale) (scale : Scale) :
     scaleOrder.le scale scale := by
-  letI : Preorder Scale := scaleOrder.order
-  exact le_rfl
+  exact ⟨by
+    letI : Preorder Scale := scaleOrder.order
+    exact le_rfl⟩
 
 theorem WilsonianScaleOrder.le_trans {Scale : Type w}
     (scaleOrder : WilsonianScaleOrder Scale) {s t u : Scale}
     (hst : scaleOrder.le s t) (htu : scaleOrder.le t u) :
     scaleOrder.le s u := by
-  letI : Preorder Scale := scaleOrder.order
-  exact @Preorder.le_trans Scale scaleOrder.order s t u hst htu
+  exact ⟨by
+    letI : Preorder Scale := scaleOrder.order
+    exact @Preorder.le_trans Scale scaleOrder.order s t u
+      hst.ordered_in_preorder htu.ordered_in_preorder⟩
 
 /-- The sense in which a Wilsonian coarse-graining step is controlled. -/
 inductive WilsonianCoarseGrainingControlKind where
@@ -220,8 +224,8 @@ def WilsonianEffectiveActionFromNonperturbativeTheory.toPhilosophyRGFlow
     { order := action.scaleOrder.order }
   uvScale := action.uvScale
   irScale := action.irScale
-  uv_le_ir := action.uv_le_ir
+  uv_le_ir := action.uv_le_ir.ordered_in_preorder
   cFunction := cFunction
-  c_monotone := c_monotone
+  c_monotone := fun s t hst => c_monotone s t ⟨hst⟩
 
 end PhysicsLogic.QFT.RG
