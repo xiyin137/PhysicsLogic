@@ -33,8 +33,31 @@ private abbrev idx3 : Fin 4 := ⟨3, by decide⟩
 /-- Two fermionic modes have four occupation-number basis states. -/
 abbrev TwoModeFockState := FiniteDimQuantum 4
 
-private def evenOccupationIndex (i : Fin 4) : Prop :=
-  i = idx0 ∨ i = idx3
+private inductive evenOccupationIndex : Fin 4 -> Prop where
+  | empty : evenOccupationIndex idx0
+  | filled : evenOccupationIndex idx3
+
+private noncomputable instance evenOccupationIndex_decidable (i : Fin 4) :
+    Decidable (evenOccupationIndex i) :=
+  Classical.propDecidable (evenOccupationIndex i)
+
+@[simp] private theorem evenOccupationIndex_zero :
+    evenOccupationIndex (0 : Fin 4) :=
+  evenOccupationIndex.empty
+
+@[simp] private theorem not_evenOccupationIndex_one :
+    ¬ evenOccupationIndex (1 : Fin 4) := by
+  intro h
+  cases h
+
+@[simp] private theorem not_evenOccupationIndex_two :
+    ¬ evenOccupationIndex (2 : Fin 4) := by
+  intro h
+  cases h
+
+@[simp] private theorem evenOccupationIndex_three :
+    evenOccupationIndex (3 : Fin 4) :=
+  evenOccupationIndex.filled
 
 /-- Fermion parity: even occupation-number sectors are fixed, odd sectors pick
 up a minus sign. -/
@@ -80,8 +103,7 @@ private theorem twoModeParity_selfAdjoint :
       @inner ℂ TwoModeFockState _ ψ (twoModeParityOperator φ) =
         @inner ℂ TwoModeFockState _ (twoModeParityOperator ψ) φ := by
   intro ψ φ
-  simp [PiLp.inner_apply, twoModeParityOperator, evenOccupationIndex,
-    idx0, idx3, Fin.sum_univ_four]
+  simp [PiLp.inner_apply, twoModeParityOperator, Fin.sum_univ_four]
 
 private theorem twoModeParity_zero :
     twoModeParityOperator (0 : TwoModeFockState) = 0 := by
@@ -297,8 +319,7 @@ private theorem pairedSupercharge_odd :
   intro state
   ext i
   fin_cases i <;>
-    simp [pairedSuperchargeAction, twoModeParityOperator, evenOccupationIndex,
-      idx0, idx1, idx3]
+    simp [pairedSuperchargeAction, twoModeParityOperator, idx0, idx1]
 
 private theorem pairedSupercharge_mapsBosonsToFermions :
     ∀ state,
@@ -388,8 +409,7 @@ private theorem pairedHamiltonian_even :
   intro state
   ext i
   fin_cases i <;>
-    simp [pairedHamiltonian, twoModeParityOperator, evenOccupationIndex,
-      idx0, idx1, idx3]
+    simp [pairedHamiltonian, twoModeParityOperator, idx0, idx1]
 
 private theorem pairedHamiltonian_neg :
     ∀ state : TwoModeFockState,
@@ -577,7 +597,7 @@ theorem unpairedBosonicZeroMode_isBosonic :
   ext i
   fin_cases i <;>
     simp [unpairedBosonicZeroMode, basisState, twoModeParityOperator,
-      evenOccupationIndex, EuclideanSpace.single_apply, idx0, idx3]
+      EuclideanSpace.single_apply, idx3]
 
 theorem unpairedBosonicZeroMode_zeroEnergy :
     pairedSpectrumSUSYAlgebra.hamiltonian unpairedBosonicZeroMode = 0 := by
