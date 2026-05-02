@@ -502,8 +502,8 @@ def wwCurrentBranchHelicityBound : String := "papers.weinberg_witten.current_bra
 end AssumptionId
 
 /-- String-theory source/literature package inputs that have been migrated from
-raw `PhysicsAssumption` tokens to `StringSourceClaim` evidence. Keeping this as
-data avoids an ever-growing nested disjunction in the classifier. -/
+raw `PhysicsAssumption` tokens to aligned `SourceClaimFor` evidence. Keeping
+this as data avoids an ever-growing nested disjunction in the classifier. -/
 def importedStringTheorySourceClaimIds : List String :=
   []
 
@@ -698,9 +698,9 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
     { kind := AssumptionKind.importedPhysicsTheorem
       priority := ProofPriority.medium
       replacementTarget :=
-        some `PhysicsLogic.StringTheory.StringSourceClaim
+        some `PhysicsLogic.SourceClaimFor
       rationale :=
-        "These audited StringTheory package inputs are imported source/literature claims. The touched definitions no longer discharge raw PhysicsAssumption tokens; they require SourceClaim-aligned StringSourceClaim evidence carrying the matching support id and proposition." }
+        "These audited StringTheory package inputs are imported source/literature claims. The touched definitions no longer discharge raw PhysicsAssumption tokens; they require SourceClaimFor evidence carrying the matching support id and proposition." }
   else if entry.id = AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN then
     { kind := AssumptionKind.importedPhysicsTheorem
       priority := ProofPriority.high

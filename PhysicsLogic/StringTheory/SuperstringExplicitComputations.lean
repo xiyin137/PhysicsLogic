@@ -1,4 +1,4 @@
-import PhysicsLogic.StringTheory.SourceClaims
+import PhysicsLogic.Assumptions
 import PhysicsLogic.QFT.CFT.TwoDimensional.SuperstringVertices
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.Complex.Basic

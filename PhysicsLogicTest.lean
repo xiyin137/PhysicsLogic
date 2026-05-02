@@ -31,7 +31,6 @@ import PhysicsLogic.Papers.Coleman2D
 import PhysicsLogic.Papers.cTheorem
 import PhysicsLogic.Papers.WeinbergWitten
 import PhysicsLogic.Papers.WittenConstraints
-import PhysicsLogic.StringTheory.SourceClaims
 import PhysicsLogic.StringTheory.Backgrounds
 import PhysicsLogic.StringTheory.Prologue
 import PhysicsLogic.StringTheory.BosonicQuantization
@@ -314,27 +313,27 @@ example : (2 : Nat) = 2 :=
 example : SourceClaimAlignment sourceClaimToken sourceClaimToken :=
   ⟨rfl, Iff.rfl⟩
 
-def stringSourceSmokeClaim : SourceClaim :=
-  { id := mkSupportId "test.string_source_claim"
+def sourceClaimForSmokeClaim : SourceClaim :=
+  { id := mkSupportId "test.source_claim_for"
     statement := (4 : Nat) = 4
     evidence := rfl
-    notes := "Smoke-test string-theory source claim; not semantic content." }
+    notes := "Smoke-test aligned source claim; not semantic content." }
 
-def stringSourceSmokeToken :
-    StringSourceClaim "test.string_source_claim" ((4 : Nat) = 4) :=
-  StringSourceClaim.exact
-    "test.string_source_claim"
-    stringSourceSmokeClaim
+def sourceClaimForSmokeToken :
+    SourceClaimFor "test.source_claim_for" ((4 : Nat) = 4) :=
+  SourceClaimFor.exact
+    "test.source_claim_for"
+    sourceClaimForSmokeClaim
     rfl
     rfl
 
 example : (4 : Nat) = 4 :=
-  stringSourceSmokeToken.discharge
+  sourceClaimForSmokeToken.discharge
 
 example :
-    stringSourceSmokeToken.claim.id =
-      mkSupportId "test.string_source_claim" :=
-  stringSourceSmokeToken.support_eq
+    sourceClaimForSmokeToken.claim.id =
+      mkSupportId "test.source_claim_for" :=
+  sourceClaimForSmokeToken.support_eq
 
 example (Target : Type*) :
     PhysicsLogic.StringTheory.WeylInvariantBackground

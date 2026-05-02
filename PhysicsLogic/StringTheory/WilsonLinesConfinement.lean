@@ -1,4 +1,4 @@
-import PhysicsLogic.StringTheory.SourceClaims
+import PhysicsLogic.Assumptions
 import PhysicsLogic.QFT.PathIntegral.ActionAndMeasure
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.SpecialFunctions.Log.Basic

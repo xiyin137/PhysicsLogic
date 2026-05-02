@@ -1,4 +1,4 @@
-import PhysicsLogic.StringTheory.SourceClaims
+import PhysicsLogic.Assumptions
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Real.Sqrt

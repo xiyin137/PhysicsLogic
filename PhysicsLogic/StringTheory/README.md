@@ -160,7 +160,7 @@ Source modules currently backing those lanes:
   such as `EffectiveString.lean`, `Conventions.lean`, and `Anomalies.lean`
   retire them once explicit formulas and theorems exist.
 - Remaining source-facing string claim boundaries are discharged through
-  `StringSourceClaim` evidence with aligned support ids and statements.
+  the generic `SourceClaimFor` evidence with aligned support ids and statements.
 - Cross-lane bridge builders consume established law structures and theorems
   directly; they must not introduce raw `PhysicsAssumption` parameters.
 - Avoid hidden assumptions and raw-string assumption labels.

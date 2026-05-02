@@ -1,7 +1,6 @@
 -- Core string-theory lane aggregator (physics-first organization)
 
 import PhysicsLogic.StringTheory.QuantumGravityInterface
-import PhysicsLogic.StringTheory.SourceClaims
 import PhysicsLogic.StringTheory.Worldsheet
 import PhysicsLogic.StringTheory.Quantization
 import PhysicsLogic.StringTheory.SuperstringQuantization
