@@ -110,4 +110,39 @@ structure QuantizedVacuumSector (G : Type u) [Group G] (n : ℕ) where
   classicalFlatConnection : Sector -> FlatModuli G n
   support : PhysicsLogic.PaperLogic.SupportId
 
+/-- A finite cardinality certificate for a quantized vacuum-sector carrier.
+
+The positive count is part of the certificate, so nonzero-index arguments can
+derive sector nonemptiness from the displayed cardinality law rather than from
+an unrelated witness. -/
+structure QuantizedVacuumSectorCount {G : Type u} [Group G] {n : ℕ}
+    (sector : QuantizedVacuumSector.{u, v} G n) where
+  sectorFintype : Fintype sector.Sector
+  count : ℕ
+  count_positive : 0 < count
+  card_eq_count :
+    letI : Fintype sector.Sector := sectorFintype
+    Fintype.card sector.Sector = count
+  support : PhysicsLogic.PaperLogic.SupportId
+
+namespace QuantizedVacuumSectorCount
+
+theorem card_pos {G : Type u} [Group G] {n : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G n}
+    (certificate : QuantizedVacuumSectorCount sector) :
+    letI : Fintype sector.Sector := certificate.sectorFintype
+    0 < Fintype.card sector.Sector := by
+  letI : Fintype sector.Sector := certificate.sectorFintype
+  rw [certificate.card_eq_count]
+  exact certificate.count_positive
+
+theorem sector_nonempty {G : Type u} [Group G] {n : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G n}
+    (certificate : QuantizedVacuumSectorCount sector) :
+    Nonempty sector.Sector := by
+  letI : Fintype sector.Sector := certificate.sectorFintype
+  exact Fintype.card_pos_iff.mp certificate.card_pos
+
+end QuantizedVacuumSectorCount
+
 end PhysicsLogic.QFT.GaugeTheory

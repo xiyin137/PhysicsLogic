@@ -88,13 +88,11 @@ structure QuantizedVacuumSectorIndexComputation
     (framework : WittenIndexFramework.{u, v, w, x})
     {G : Type u} [Group G] (n : ℕ)
     (sector : QuantizedVacuumSector.{u, v} G n) where
-  sectorFintype : Fintype sector.Sector
-  sectorNonempty : Nonempty sector.Sector
+  sectorCount : QuantizedVacuumSectorCount sector
   indexValue_eq_sectorCount :
-    letI : Fintype sector.Sector := sectorFintype
+    letI : Fintype sector.Sector := sectorCount.sectorFintype
     ∀ beta, 0 < framework.indexData.betaValue beta ->
       framework.indexData.indexValue beta = (Fintype.card sector.Sector : Int)
-  sectorSupport : SupportId
   traceReductionSupport : SupportId
 
 namespace QuantizedVacuumSectorIndexComputation
@@ -105,10 +103,9 @@ theorem sector_card_pos
     {sector : QuantizedVacuumSector.{u, v} G n}
     (computation :
       QuantizedVacuumSectorIndexComputation framework n sector) :
-    letI : Fintype sector.Sector := computation.sectorFintype
+    letI : Fintype sector.Sector := computation.sectorCount.sectorFintype
     0 < Fintype.card sector.Sector := by
-  letI : Fintype sector.Sector := computation.sectorFintype
-  exact Fintype.card_pos_iff.mpr computation.sectorNonempty
+  exact computation.sectorCount.card_pos
 
 theorem index_ne_zero_at
     {framework : WittenIndexFramework.{u, v, w, x}}
@@ -119,7 +116,7 @@ theorem index_ne_zero_at
     (beta : framework.indexData.Beta)
     (h_beta : 0 < framework.indexData.betaValue beta) :
     framework.indexData.indexValue beta ≠ 0 := by
-  letI : Fintype sector.Sector := computation.sectorFintype
+  letI : Fintype sector.Sector := computation.sectorCount.sectorFintype
   have h_card_pos : 0 < Fintype.card sector.Sector :=
     computation.sector_card_pos
   have h_card_ne_zero : Fintype.card sector.Sector ≠ 0 :=

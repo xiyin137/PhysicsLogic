@@ -313,16 +313,16 @@ def finiteCutoffWittenTraceStep
     zeroEnergyState := cutoffBlockSpectrum_nonzeroTrace_zeroEnergyState beta cutoff }
 
 structure SU2T3VacuumSectorStep where
-  sectorCount :
-    ∃ inst : Fintype su2QuantizedVacuumSectorT3.Sector,
-      @Fintype.card su2QuantizedVacuumSectorT3.Sector inst = 2
+  sectorCount : QuantizedVacuumSectorCount su2QuantizedVacuumSectorT3
+  sectorCount_eq_two : sectorCount.count = 2
   classicalProjectionBoundary :
     ∀ sector : su2QuantizedVacuumSectorT3.Sector,
       su2QuantizedVacuumSectorT3.classicalFlatConnection sector =
         trivialSU2FlatConnectionT3
 
-def su2T3VacuumSectorStep : SU2T3VacuumSectorStep :=
-  { sectorCount := su2QuantizedVacuumSectorT3_card_eq_two
+noncomputable def su2T3VacuumSectorStep : SU2T3VacuumSectorStep :=
+  { sectorCount := su2QuantizedVacuumSectorT3_count
+    sectorCount_eq_two := rfl
     classicalProjectionBoundary :=
       su2QuantizedVacuumSectorT3_classical_projection_constant }
 
@@ -336,19 +336,25 @@ this package rather than merely hand over a nonzero-index predicate. -/
 structure SUNQuantizedVacuumIndexReduction
     (framework : WittenIndexFramework) where
   rank : ℕ
-  rank_positive : 0 < rank
   GaugeGroup : Type
   [gaugeGroupStructure : Group GaugeGroup]
   quantizedSector : QuantizedVacuumSector GaugeGroup 3
   indexComputation :
     QuantizedVacuumSectorIndexComputation framework 3 quantizedSector
-  sectorCard_eq_rank :
-    letI : Fintype quantizedSector.Sector := indexComputation.sectorFintype
-    Fintype.card quantizedSector.Sector = rank
+  sectorCount_eq_rank :
+    indexComputation.sectorCount.count = rank
   rankSupport : SupportId
   sectorReductionSupport : SupportId
 
 namespace SUNQuantizedVacuumIndexReduction
+
+theorem rank_positive
+    {framework : WittenIndexFramework}
+    (reduction : SUNQuantizedVacuumIndexReduction framework) :
+    0 < reduction.rank := by
+  letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
+  rw [← reduction.sectorCount_eq_rank]
+  exact reduction.indexComputation.sectorCount.count_positive
 
 theorem indexValue_eq_rank
     {framework : WittenIndexFramework}
@@ -358,13 +364,15 @@ theorem indexValue_eq_rank
     framework.indexData.indexValue beta = (reduction.rank : Int) := by
   letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
   letI : Fintype reduction.quantizedSector.Sector :=
-    reduction.indexComputation.sectorFintype
+    reduction.indexComputation.sectorCount.sectorFintype
   calc
     framework.indexData.indexValue beta =
         (Fintype.card reduction.quantizedSector.Sector : Int) :=
       reduction.indexComputation.indexValue_eq_sectorCount beta h_beta
+    _ = (reduction.indexComputation.sectorCount.count : Int) := by
+      exact_mod_cast reduction.indexComputation.sectorCount.card_eq_count
     _ = (reduction.rank : Int) := by
-      rw [reduction.sectorCard_eq_rank]
+      exact_mod_cast reduction.sectorCount_eq_rank
 
 def nonzeroIndexWitness
     {framework : WittenIndexFramework}
@@ -428,7 +436,7 @@ structure WittenIndexPaperLogic where
     ∀ step : ComputedIndexObstructionStep,
       ¬ SupersymmetrySpontaneouslyBroken step.data.framework.theory
 
-def wittenIndexPaperLogic : WittenIndexPaperLogic :=
+noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
   { t3BoundarySupercharges := t3BoundarySuperchargeStep
     finiteCutoffTrace := finiteCutoffWittenTraceStep
     su2VacuumSector := su2T3VacuumSectorStep
@@ -448,6 +456,7 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.t3PeriodicSuperchargeEnumeration,
     `PhysicsLogic.Papers.WittenConstraints.t3BoundarySuperchargeStep,
     `PhysicsLogic.Papers.WittenConstraints.finiteCutoffWittenTraceStep,
+    `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_count,
     `PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorStep,
     `PhysicsLogic.Papers.WittenConstraints.SUNQuantizedVacuumIndexReduction.nonzeroIndexWitness,
     `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.nonzeroIndex,
@@ -555,9 +564,11 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffBlockSpectrum_nonzeroTrace_zeroEnergyState,
     `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_card_eq_two,
     `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_classical_projection_constant,
+    `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSectorCount.card_pos,
     `PhysicsLogic.QFT.Supersymmetry.QuantizedVacuumSectorIndexComputation.nonzeroWitnessAt,
     `PhysicsLogic.QFT.Supersymmetry.SupersymmetricVacuumCriterion.exists_vacuum_of_label,
     `PhysicsLogic.QFT.Supersymmetry.FourDimensionalN1SYMData.hasSupersymmetricVacuum_of_label,
+    `PhysicsLogic.Papers.WittenConstraints.SUNQuantizedVacuumIndexReduction.rank_positive,
     `PhysicsLogic.Papers.WittenConstraints.SUNQuantizedVacuumIndexReduction.indexValue_eq_rank,
     `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.notSpontaneouslyBroken,
     `PhysicsLogic.Papers.WittenConstraints.RegulatedIndexObstructionStep.notSpontaneouslyBroken,

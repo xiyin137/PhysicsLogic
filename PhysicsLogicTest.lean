@@ -1175,6 +1175,16 @@ example :
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
+example :
+    `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_count ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSectorCount.card_pos ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
 example (supercharge :
     PhysicsLogic.Papers.WittenConstraints.WittenPreservedSupercharge) :
     PhysicsLogic.Papers.WittenConstraints.t3PeriodicSUSYBoundaryCondition.boundaryActionOnSupercharge
@@ -1243,6 +1253,17 @@ example :
     ∃ inst : Fintype su2QuantizedVacuumSectorT3.Sector,
       @Fintype.card su2QuantizedVacuumSectorT3.Sector inst = 2 :=
   su2QuantizedVacuumSectorT3_card_eq_two
+
+example :
+    letI : Fintype su2QuantizedVacuumSectorT3.Sector :=
+      su2QuantizedVacuumSectorT3_count.sectorFintype
+    Fintype.card su2QuantizedVacuumSectorT3.Sector =
+      su2QuantizedVacuumSectorT3_count.count :=
+  su2QuantizedVacuumSectorT3_count.card_eq_count
+
+example :
+    Nonempty su2QuantizedVacuumSectorT3.Sector :=
+  su2QuantizedVacuumSectorT3_count.sector_nonempty
 
 example (sector : su2QuantizedVacuumSectorT3.Sector) :
     su2QuantizedVacuumSectorT3.classicalFlatConnection sector =
