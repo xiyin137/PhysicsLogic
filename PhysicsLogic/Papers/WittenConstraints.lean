@@ -326,65 +326,12 @@ noncomputable def su2T3VacuumSectorStep : SU2T3VacuumSectorStep :=
     classicalProjectionBoundary :=
       su2QuantizedVacuumSectorT3_classical_projection_constant }
 
-/-- Typed boundary for the SU(N) sector-count step in Witten's compactified
-index calculation.
-
-The rank, quantized sector carrier, finite cardinality theorem, and reduction of
-the regulated Witten index to that sector count are separate fields.  This keeps
-the still-open physics step visible: a future SU(N) theorem should construct
-this package rather than merely hand over a nonzero-index predicate. -/
-structure SUNQuantizedVacuumIndexReduction
-    (framework : WittenIndexFramework) where
-  rank : ℕ
-  GaugeGroup : Type
-  [gaugeGroupStructure : Group GaugeGroup]
-  quantizedSector : QuantizedVacuumSector GaugeGroup 3
-  indexComputation :
-    QuantizedVacuumSectorIndexComputation framework 3 quantizedSector
-  sectorCount_eq_rank :
-    indexComputation.sectorCount.count = rank
-  rankSupport : SupportId
-  sectorReductionSupport : SupportId
-
-namespace SUNQuantizedVacuumIndexReduction
-
-theorem rank_positive
-    {framework : WittenIndexFramework}
-    (reduction : SUNQuantizedVacuumIndexReduction framework) :
-    0 < reduction.rank := by
-  letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
-  rw [← reduction.sectorCount_eq_rank]
-  exact reduction.indexComputation.sectorCount.count_positive
-
-theorem indexValue_eq_rank
-    {framework : WittenIndexFramework}
-    (reduction : SUNQuantizedVacuumIndexReduction framework)
-    (beta : framework.indexData.Beta)
-    (h_beta : 0 < framework.indexData.betaValue beta) :
-    framework.indexData.indexValue beta = (reduction.rank : Int) := by
-  letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
-  letI : Fintype reduction.quantizedSector.Sector :=
-    reduction.indexComputation.sectorCount.sectorFintype
-  calc
-    framework.indexData.indexValue beta =
-        (Fintype.card reduction.quantizedSector.Sector : Int) :=
-      reduction.indexComputation.indexValue_eq_sectorCount beta h_beta
-    _ = (reduction.indexComputation.sectorCount.count : Int) := by
-      exact_mod_cast reduction.indexComputation.sectorCount.card_eq_count
-    _ = (reduction.rank : Int) := by
-      exact_mod_cast reduction.sectorCount_eq_rank
-
-def nonzeroIndexWitness
-    {framework : WittenIndexFramework}
-    (reduction : SUNQuantizedVacuumIndexReduction framework)
-    (beta : framework.indexData.Beta)
-    (h_beta : 0 < framework.indexData.betaValue beta) :
-    NonzeroWittenIndexWitness framework.indexData :=
-  by
-    letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
-    exact reduction.indexComputation.nonzeroWitnessAt beta h_beta
-
-end SUNQuantizedVacuumIndexReduction
+/-- Paper-specific name for the SU(N), spatial `T^3` ranked sector-count
+reduction.  The reusable certificate and theorem boundaries live in
+`QFT.Supersymmetry.WittenIndex`; this alias fixes Witten's spatial dimension. -/
+abbrev SUNQuantizedVacuumIndexReduction
+    (framework : WittenIndexFramework) :=
+  RankedQuantizedVacuumSectorIndexReduction framework 3
 
 structure RegulatedIndexObstructionStep where
   data : IndexObstructionData
@@ -458,7 +405,7 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.finiteCutoffWittenTraceStep,
     `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_count,
     `PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorStep,
-    `PhysicsLogic.Papers.WittenConstraints.SUNQuantizedVacuumIndexReduction.nonzeroIndexWitness,
+    `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.nonzeroIndexWitness,
     `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.nonzeroIndex,
     `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.notSpontaneouslyBroken,
     `PhysicsLogic.Papers.WittenConstraints.RegulatedIndexObstructionStep.notSpontaneouslyBroken,
@@ -568,8 +515,8 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.QFT.Supersymmetry.QuantizedVacuumSectorIndexComputation.nonzeroWitnessAt,
     `PhysicsLogic.QFT.Supersymmetry.SupersymmetricVacuumCriterion.exists_vacuum_of_label,
     `PhysicsLogic.QFT.Supersymmetry.FourDimensionalN1SYMData.hasSupersymmetricVacuum_of_label,
-    `PhysicsLogic.Papers.WittenConstraints.SUNQuantizedVacuumIndexReduction.rank_positive,
-    `PhysicsLogic.Papers.WittenConstraints.SUNQuantizedVacuumIndexReduction.indexValue_eq_rank,
+    `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.rank_positive,
+    `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.indexValue_eq_rank,
     `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.notSpontaneouslyBroken,
     `PhysicsLogic.Papers.WittenConstraints.RegulatedIndexObstructionStep.notSpontaneouslyBroken,
     `PhysicsLogic.Papers.WittenConstraints.t3PeriodicBoundaryAction_fixed,

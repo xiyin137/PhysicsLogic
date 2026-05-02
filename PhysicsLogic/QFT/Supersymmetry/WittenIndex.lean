@@ -141,6 +141,66 @@ def nonzeroWitnessAt
 
 end QuantizedVacuumSectorIndexComputation
 
+/-- A reusable ranked finite vacuum-sector reduction for Witten-index
+computations.
+
+The rank is tied to the finite quantized-sector carrier by the displayed count
+equation.  This is the reusable library shape behind paper-specific SU(N)
+sector-count steps: it proves rank positivity and nonzero Witten index from the
+sector-count certificate instead of accepting either as a separate premise. -/
+structure RankedQuantizedVacuumSectorIndexReduction
+    (framework : WittenIndexFramework.{u, v, w, x}) (n : ℕ) where
+  rank : ℕ
+  GaugeGroup : Type u
+  [gaugeGroupStructure : Group GaugeGroup]
+  quantizedSector : QuantizedVacuumSector.{u, v} GaugeGroup n
+  indexComputation :
+    QuantizedVacuumSectorIndexComputation framework n quantizedSector
+  sectorCount_eq_rank :
+    indexComputation.sectorCount.count = rank
+  rankSupport : SupportId
+  sectorReductionSupport : SupportId
+
+namespace RankedQuantizedVacuumSectorIndexReduction
+
+theorem rank_positive
+    {framework : WittenIndexFramework.{u, v, w, x}} {n : ℕ}
+    (reduction : RankedQuantizedVacuumSectorIndexReduction framework n) :
+    0 < reduction.rank := by
+  letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
+  rw [← reduction.sectorCount_eq_rank]
+  exact reduction.indexComputation.sectorCount.count_positive
+
+theorem indexValue_eq_rank
+    {framework : WittenIndexFramework.{u, v, w, x}} {n : ℕ}
+    (reduction : RankedQuantizedVacuumSectorIndexReduction framework n)
+    (beta : framework.indexData.Beta)
+    (h_beta : 0 < framework.indexData.betaValue beta) :
+    framework.indexData.indexValue beta = (reduction.rank : Int) := by
+  letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
+  letI : Fintype reduction.quantizedSector.Sector :=
+    reduction.indexComputation.sectorCount.sectorFintype
+  calc
+    framework.indexData.indexValue beta =
+        (Fintype.card reduction.quantizedSector.Sector : Int) :=
+      reduction.indexComputation.indexValue_eq_sectorCount beta h_beta
+    _ = (reduction.indexComputation.sectorCount.count : Int) := by
+      exact_mod_cast reduction.indexComputation.sectorCount.card_eq_count
+    _ = (reduction.rank : Int) := by
+      exact_mod_cast reduction.sectorCount_eq_rank
+
+def nonzeroIndexWitness
+    {framework : WittenIndexFramework.{u, v, w, x}} {n : ℕ}
+    (reduction : RankedQuantizedVacuumSectorIndexReduction framework n)
+    (beta : framework.indexData.Beta)
+    (h_beta : 0 < framework.indexData.betaValue beta) :
+    NonzeroWittenIndexWitness framework.indexData :=
+  by
+    letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
+    exact reduction.indexComputation.nonzeroWitnessAt beta h_beta
+
+end RankedQuantizedVacuumSectorIndexReduction
+
 /-- Witten 1982 gap 3: continuum/vacuum bridge used by the obstruction
 argument.
 
