@@ -24,9 +24,4 @@ structure SUSYQuantumMechanics where
   vacuumCriterion : SupersymmetricVacuumCriterion.{u, v} stateSpace algebra
   notes : String := ""
 
-def SUSYQuantumMechanics.Hamiltonian
-    (system : SUSYQuantumMechanics.{u, v}) :
-    system.stateSpace.State -> system.stateSpace.State :=
-  system.algebra.hamiltonian
-
 end PhysicsLogic.QFT.Supersymmetry
