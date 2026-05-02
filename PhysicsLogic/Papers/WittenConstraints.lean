@@ -166,6 +166,81 @@ inductive FourDimensionalN1Supercharge where
 
 abbrev WittenPreservedSupercharge : Type := FourDimensionalN1Supercharge
 
+/-- Periodic spin structure on the three spatial cycles. -/
+structure PeriodicT3SpinStructure where
+  spinHolonomy : Fin 3 -> UnitAddCircle
+  spinHolonomy_periodic : ∀ cycle, spinHolonomy cycle = 0
+
+def periodicT3SpinStructure : PeriodicT3SpinStructure :=
+  { spinHolonomy := fun _ => 0
+    spinHolonomy_periodic := by intro cycle; rfl }
+
+/-- Trivial gauge twist on the three spatial cycles. -/
+structure TrivialT3GaugeTwist where
+  gaugeHolonomy : Fin 3 -> UnitAddCircle
+  gaugeHolonomy_trivial : ∀ cycle, gaugeHolonomy cycle = 0
+
+def trivialT3GaugeTwist : TrivialT3GaugeTwist :=
+  { gaugeHolonomy := fun _ => 0
+    gaugeHolonomy_trivial := by intro cycle; rfl }
+
+/-- Periodic spatial boundary data acting on four-dimensional `N = 1`
+supercharges.  The action law is the Lean-visible fixed-point equation used by
+the paper reconstruction harness. -/
+structure PeriodicT3SUSYBoundaryAction where
+  spinStructure : PeriodicT3SpinStructure
+  gaugeTwist : TrivialT3GaugeTwist
+  actionOnSupercharge :
+    WittenPreservedSupercharge -> WittenPreservedSupercharge
+  actionOnSupercharge_fixed :
+    ∀ supercharge, actionOnSupercharge supercharge = supercharge
+
+def periodicT3SUSYBoundaryAction : PeriodicT3SUSYBoundaryAction :=
+  { spinStructure := periodicT3SpinStructure
+    gaugeTwist := trivialT3GaugeTwist
+    actionOnSupercharge := fun supercharge => supercharge
+    actionOnSupercharge_fixed := by intro supercharge; rfl }
+
+def periodicT3BoundaryAction
+    (boundary : PeriodicT3SUSYBoundaryAction)
+    (supercharge : WittenPreservedSupercharge) :
+    WittenPreservedSupercharge :=
+  boundary.actionOnSupercharge supercharge
+
+/-- The periodic `T^3` supersymmetric boundary condition as a reusable
+`SUSYBoundaryConditionData` object. -/
+def t3PeriodicSUSYBoundaryCondition : SUSYBoundaryConditionData where
+  id := "witten1982.t3.periodic_susy_boundary_condition"
+  SpacetimeOrManifold := PhysicsLogic.SpaceTime.T3
+  BoundaryCondition := PeriodicT3SUSYBoundaryAction
+  SuperchargeLabel := WittenPreservedSupercharge
+  SpinStructure := PeriodicT3SpinStructure
+  GaugeTwist := TrivialT3GaugeTwist
+  spacetimeOrManifold := (0 : PhysicsLogic.SpaceTime.T3)
+  spacetimeOrManifoldLabel := "T^3"
+  condition := periodicT3SUSYBoundaryAction
+  spinStructure := periodicT3SpinStructure
+  gaugeTwist := trivialT3GaugeTwist
+  boundaryActionOnSupercharge := periodicT3BoundaryAction
+  preservedSuperchargeWitness := WittenPreservedSupercharge
+  preservedSuperchargeLabel := fun supercharge => supercharge
+  preservedSupercharge_fixed := by
+    intro supercharge
+    exact periodicT3SUSYBoundaryAction.actionOnSupercharge_fixed supercharge
+  preservesSomeSupercharge :=
+    ⟨FourDimensionalN1Supercharge.q 0⟩
+  preservedSupercharges_complete := by
+    intro supercharge _h_fixed
+    exact ⟨supercharge, rfl⟩
+  preservationSupport := boundaryConditionSupport.id
+
+theorem t3PeriodicBoundaryAction_fixed
+    (supercharge : WittenPreservedSupercharge) :
+    t3PeriodicSUSYBoundaryCondition.boundaryActionOnSupercharge
+      t3PeriodicSUSYBoundaryCondition.condition supercharge =
+      supercharge :=
+  t3PeriodicSUSYBoundaryCondition.preservedSupercharge_fixed supercharge
+
 /-- Periodic boundary conditions on every spatial `T^3` cycle preserve all four
 constant `N = 1` supercharges. -/
 def t3PreservedSupercharges : List WittenPreservedSupercharge :=
@@ -183,14 +258,36 @@ theorem t3PreservedSupercharges_complete
   | qBar dotAlpha =>
       fin_cases dotAlpha <;> simp [t3PreservedSupercharges]
 
+def t3PeriodicSuperchargeEnumeration :
+    PreservedSuperchargeEnumeration t3PeriodicSUSYBoundaryCondition :=
+  { labels := t3PreservedSupercharges
+    listed_fixed := by
+      intro supercharge _h_mem
+      exact t3PeriodicBoundaryAction_fixed supercharge
+    complete := by
+      intro supercharge _h_fixed
+      exact t3PreservedSupercharges_complete supercharge }
+
 structure T3BoundarySuperchargeStep where
-  preservedSupercharges : List WittenPreservedSupercharge
+  boundaryCondition : SUSYBoundaryConditionData
+  boundaryConditionIsPeriodic :
+    boundaryCondition = t3PeriodicSUSYBoundaryCondition
+  preservedSupercharges :
+    PreservedSuperchargeEnumeration t3PeriodicSUSYBoundaryCondition
+  everyCandidateSuperchargeFixed :
+    ∀ supercharge : WittenPreservedSupercharge,
+      t3PeriodicSUSYBoundaryCondition.boundaryActionOnSupercharge
+        t3PeriodicSUSYBoundaryCondition.condition supercharge =
+        supercharge
   preservedSuperchargesComplete :
     ∀ supercharge : WittenPreservedSupercharge,
-      supercharge ∈ preservedSupercharges
+      supercharge ∈ preservedSupercharges.labels
 
 def t3BoundarySuperchargeStep : T3BoundarySuperchargeStep :=
-  { preservedSupercharges := t3PreservedSupercharges
+  { boundaryCondition := t3PeriodicSUSYBoundaryCondition
+    boundaryConditionIsPeriodic := rfl
+    preservedSupercharges := t3PeriodicSuperchargeEnumeration
+    everyCandidateSuperchargeFixed := t3PeriodicBoundaryAction_fixed
     preservedSuperchargesComplete := t3PreservedSupercharges_complete }
 
 structure FiniteCutoffWittenTraceStep
@@ -341,7 +438,9 @@ def wittenIndexPaperLogic : WittenIndexPaperLogic :=
       ComputedIndexObstructionStep.notSpontaneouslyBroken }
 
 def argumentChainRecords : List Lean.Name :=
-  [ `PhysicsLogic.Papers.WittenConstraints.t3BoundarySuperchargeStep,
+  [ `PhysicsLogic.Papers.WittenConstraints.t3PeriodicSUSYBoundaryCondition,
+    `PhysicsLogic.Papers.WittenConstraints.t3PeriodicSuperchargeEnumeration,
+    `PhysicsLogic.Papers.WittenConstraints.t3BoundarySuperchargeStep,
     `PhysicsLogic.Papers.WittenConstraints.finiteCutoffWittenTraceStep,
     `PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorStep,
     `PhysicsLogic.Papers.WittenConstraints.SUNQuantizedVacuumIndexReduction.nonzeroIndexWitness,
@@ -454,6 +553,7 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.SUNQuantizedVacuumIndexReduction.indexValue_eq_rank,
     `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.notSpontaneouslyBroken,
     `PhysicsLogic.Papers.WittenConstraints.RegulatedIndexObstructionStep.notSpontaneouslyBroken,
+    `PhysicsLogic.Papers.WittenConstraints.t3PeriodicBoundaryAction_fixed,
     `PhysicsLogic.Papers.WittenConstraints.t3PreservedSupercharges_complete ]
 
 def finiteOscillatorFaithfulnessLedger : FaithfulnessLedger :=
@@ -582,6 +682,9 @@ def indexObstructionFaithfulnessLedger : FaithfulnessLedger :=
         `PhysicsLogic.PaperLogic.Catalog.Misconceptions.gauge_symmetry_physical_action ]
     siblings :=
       [ { theoremName :=
+            `PhysicsLogic.Papers.WittenConstraints.t3PeriodicBoundaryAction_fixed
+          kind := SiblingKind.strengthening },
+        { theoremName :=
             `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.notSpontaneouslyBroken
           kind := SiblingKind.strengthening
           closesGap :=

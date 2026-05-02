@@ -44,4 +44,22 @@ structure SUSYBoundaryConditionData where
   caveats : List String := []
   notes : String := ""
 
+/-- A finite paper-facing enumeration of the supercharges fixed by a selected
+supersymmetric boundary condition.  The list is useful only together with the
+displayed fixed-point and completeness laws tying it back to the boundary
+action. -/
+structure PreservedSuperchargeEnumeration
+    (boundaryCondition : SUSYBoundaryConditionData.{u, v, w, x, y}) where
+  labels : List boundaryCondition.SuperchargeLabel
+  listed_fixed :
+    ∀ q : boundaryCondition.SuperchargeLabel,
+      q ∈ labels ->
+        boundaryCondition.boundaryActionOnSupercharge
+          boundaryCondition.condition q = q
+  complete :
+    ∀ q : boundaryCondition.SuperchargeLabel,
+      boundaryCondition.boundaryActionOnSupercharge
+        boundaryCondition.condition q = q ->
+        q ∈ labels
+
 end PhysicsLogic.QFT.Supersymmetry

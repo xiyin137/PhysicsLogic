@@ -1166,6 +1166,37 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
 example :
+    `PhysicsLogic.Papers.WittenConstraints.t3PeriodicBoundaryAction_fixed ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.t3PeriodicSUSYBoundaryCondition ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example (supercharge :
+    PhysicsLogic.Papers.WittenConstraints.WittenPreservedSupercharge) :
+    PhysicsLogic.Papers.WittenConstraints.t3PeriodicSUSYBoundaryCondition.boundaryActionOnSupercharge
+        PhysicsLogic.Papers.WittenConstraints.t3PeriodicSUSYBoundaryCondition.condition
+        supercharge =
+      supercharge :=
+  PhysicsLogic.Papers.WittenConstraints.t3PeriodicBoundaryAction_fixed
+    supercharge
+
+example :
+    PhysicsLogic.Papers.WittenConstraints.t3BoundarySuperchargeStep.boundaryCondition =
+      PhysicsLogic.Papers.WittenConstraints.t3PeriodicSUSYBoundaryCondition :=
+  rfl
+
+example (supercharge :
+    PhysicsLogic.Papers.WittenConstraints.WittenPreservedSupercharge) :
+    supercharge ∈
+      PhysicsLogic.Papers.WittenConstraints.t3BoundarySuperchargeStep.preservedSupercharges.labels :=
+  PhysicsLogic.Papers.WittenConstraints.t3BoundarySuperchargeStep.preservedSuperchargesComplete
+    supercharge
+
+example :
     `PhysicsLogic.QFT.Supersymmetry.QuantizedVacuumSectorIndexComputation.nonzeroWitnessAt ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
