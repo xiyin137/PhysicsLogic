@@ -68,10 +68,10 @@ namespace DiscreteSpectrumSupport
 
 /-- The low-energy window is the sublevel set of the selected real energy
 value, not a supplied predicate. -/
-def lowEnergyWindow {State : Type u}
+structure lowEnergyWindow {State : Type u}
     (support : DiscreteSpectrumSupport.{u, v} State)
-    (energy : support.Energy) : Prop :=
-  support.energyValue energy ≤ support.lowEnergyCutoff
+    (energy : support.Energy) : Prop where
+  energy_le_cutoff : support.energyValue energy ≤ support.lowEnergyCutoff
 
 /-- Multiplicity is the cardinality of the finite typed eigenspace. -/
 noncomputable def multiplicity {State : Type u}
@@ -99,9 +99,10 @@ namespace SpectralGapSupport
 
 /-- A state is above the gap when its real energy is at least the positive gap
 above the ground energy. -/
-def aboveGap {State : Type u}
-    (support : SpectralGapSupport.{u, v} State) (state : State) : Prop :=
-  support.gapSize ≤
+structure aboveGap {State : Type u}
+    (support : SpectralGapSupport.{u, v} State) (state : State) : Prop where
+  gap_le_energy_sub_ground :
+    support.gapSize ≤
     support.energyValue (support.energyOf state) -
       support.energyValue support.groundEnergy
 
@@ -112,7 +113,7 @@ theorem aboveGap_energy_ne_ground {State : Type u}
     support.energyOf state ≠ support.groundEnergy := by
   intro h_ground
   have h_nonpos : support.gapSize ≤ 0 := by
-    simpa [aboveGap, h_ground] using h_gap
+    simpa [h_ground] using h_gap.gap_le_energy_sub_ground
   exact (not_le_of_gt support.gapSize_pos) h_nonpos
 
 end SpectralGapSupport
@@ -134,15 +135,16 @@ structure ZeroEnergySectorData (State : Type u) where
 namespace ZeroEnergySectorData
 
 /-- Zero energy is derived from the selected real state-energy map. -/
-def zeroEnergyState {State : Type u}
-    (sector : ZeroEnergySectorData State) (state : State) : Prop :=
-  sector.stateEnergy state = 0
+structure zeroEnergyState {State : Type u}
+    (sector : ZeroEnergySectorData State) (state : State) : Prop where
+  energy_zero : sector.stateEnergy state = 0
 
 /-- Normalizability means membership in the selected normalizable-state
 carrier. -/
-def normalizable {State : Type u}
-    (sector : ZeroEnergySectorData State) (state : State) : Prop :=
-  ∃ normalizableState,
+structure normalizable {State : Type u}
+    (sector : ZeroEnergySectorData State) (state : State) where
+  normalizableState : sector.NormalizableState
+  state_eq :
     state = sector.normalizableState normalizableState
 
 /-- The finite zero-mode carrier gives the zero-sector dimension. -/

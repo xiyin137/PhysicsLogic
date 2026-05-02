@@ -63,18 +63,20 @@ namespace TraceClassSupport
 
 /-- Predicate view of trace-class operators derived from the typed witness
 carrier. -/
-def traceClass
+structure traceClass
     {State : Type u} (support : TraceClassSupport.{u, v, w} State)
-    (operator : support.Operator) : Prop :=
-  ∃ witness : support.TraceClassOperator,
+    (operator : support.Operator) where
+  witness : support.TraceClassOperator
+  witness_eq :
     support.traceClassOperator witness = operator
 
 /-- Predicate view of heat-kernel operators whose trace existence has a typed
 witness. -/
-def heatKernelTraceExists
+structure heatKernelTraceExists
     {State : Type u} (support : TraceClassSupport.{u, v, w} State)
-    (operator : support.heatKernelOperator) : Prop :=
-  ∃ witness : support.HeatKernelTraceOperator,
+    (operator : support.heatKernelOperator) where
+  witness : support.HeatKernelTraceOperator
+  witness_eq :
     support.heatKernelTraceOperator witness = operator
 
 end TraceClassSupport
@@ -113,10 +115,11 @@ structure HeatKernelTraceSupport (State Beta : Type u) where
 
 namespace HeatKernelTraceSupport
 
-def heatKernelTraceExists {State Beta : Type u}
+structure heatKernelTraceExists {State Beta : Type u}
     (support : HeatKernelTraceSupport State Beta) (beta : Beta)
-    (_hbeta : 0 < support.betaValue beta) : Prop :=
-  ∃ parameter : support.TraceParameter, support.traceBeta parameter = beta
+    (_hbeta : 0 < support.betaValue beta) where
+  parameter : support.TraceParameter
+  parameter_beta_eq : support.traceBeta parameter = beta
 
 end HeatKernelTraceSupport
 
