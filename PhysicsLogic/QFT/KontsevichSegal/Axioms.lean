@@ -55,7 +55,7 @@ structure KS_FieldTheory (d : ℕ)
   /-- Field-theory data transported along a bordism diffeomorphism. -/
   diffeomorphismTransportData :
     ∀ {M M' : bt.Bordism},
-      bt.diffeomorphic M M' -> FieldTheoryData M -> FieldTheoryData M'
+      bt.diffeomorphismSetoid.r M M' -> FieldTheoryData M -> FieldTheoryData M'
   /-- Composition (gluing bordisms along boundary). -/
   composition : ∀ (M₁ M₂ : bt.Bordism)
     (Sig_L Sig_M Sig_R : bt_lower.Bordism)
@@ -101,7 +101,7 @@ structure KS_FieldTheory (d : ℕ)
     (Sig_in Sig_out : bt_lower.Bordism)
     (V_in : KS_StateSpace d bt_lower Sig_in)
     (V_out : KS_StateSpace d bt_lower Sig_out)
-    (h_diffeo : bt.diffeomorphic M M')
+    (h_diffeo : bt.diffeomorphismSetoid.r M M')
     (data : FieldTheoryData M)
     (ψ : V_in.carrier),
     (fieldTheoryMap M' Sig_in Sig_out V_in V_out

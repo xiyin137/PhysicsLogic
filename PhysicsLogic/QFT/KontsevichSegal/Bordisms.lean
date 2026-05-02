@@ -32,15 +32,6 @@ structure BordismTheory (d : ℕ) where
       equality: field-theory assignments should be invariant under this setoid. -/
   diffeomorphismSetoid : Setoid Bordism
 
-namespace BordismTheory
-
-/-- Predicate view of bordism diffeomorphism from the selected setoid. -/
-def diffeomorphic {d : ℕ} (bt : BordismTheory d)
-    (M M' : bt.Bordism) : Prop :=
-  bt.diffeomorphismSetoid.r M M'
-
-end BordismTheory
-
 /-- Boundary data for d-dimensional bordisms. The boundary components are
     (d-1)-dimensional bordisms/manifolds, not objects of the same dimension as
     the bulk bordism. -/

@@ -45,16 +45,6 @@ structure HomeomorphismTheory (n : ℕ) (mt : ManifoldTheory n) where
   /-- Homeomorphism equivalence relation between manifolds with boundary. -/
   homeomorphismSetoid : Setoid mt.ManifoldWithBoundary
 
-namespace HomeomorphismTheory
-
-/-- Predicate view of the selected homeomorphism setoid. -/
-def homeomorphic {n : ℕ} {mt : ManifoldTheory n}
-    (homeo : HomeomorphismTheory n mt)
-    (M N : mt.ManifoldWithBoundary) : Prop :=
-  homeo.homeomorphismSetoid.r M N
-
-end HomeomorphismTheory
-
 /-- Structure for standard manifolds (sphere, torus) -/
 structure StandardManifolds (n : ℕ) (mt : ManifoldTheory n) where
   /-- n-sphere S^n (the standard n-dimensional sphere embedded in ℝ^{n+1}) -/

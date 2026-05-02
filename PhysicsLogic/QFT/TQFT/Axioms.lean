@@ -182,7 +182,7 @@ structure TQFTAxioms (n : ℕ)
   empty_manifold_unit : vectorSpace mtb.boundaryTheory.emptyManifold = target.groundField
   /-- TQFT Axiom T7: Topological invariance -/
   topological_invariance : ∀ (M N : ClosedManifold' mtb)
-    (_h : homeo.homeomorphic M.val N.val),
+    (_h : homeo.homeomorphismSetoid.r M.val N.val),
     partitionFunction M = partitionFunction N
   /-- TQFT Axiom T8: Identity bordism maps to identity morphism -/
   identity_axiom : ∀ (M : mtb.boundaryTheory.Manifold),
