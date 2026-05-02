@@ -104,10 +104,10 @@ def localGenerator
   testFunction := f
   support_subset := hf
 
-def generatedBySmearedFields
+structure generatedBySmearedFields
     (bridge : WightmanToAQFTBridge H d wft net)
-    (O : Set (SpaceTimePointD d)) (A : net.Algebra O) : Prop :=
-  ∃ generator : GeneratedSmearedField bridge O, generator.observable = A
+    (O : Set (SpaceTimePointD d)) (A : net.Algebra O) : Prop where
+  generator_exists : ∃ generator : GeneratedSmearedField bridge O, generator.observable = A
 
 example
     {H : Type*} [QuantumStateSpace H] {d : ℕ} [NeZero d]

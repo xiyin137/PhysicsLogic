@@ -130,9 +130,9 @@ def causalComplement {d : ℕ} [NeZero d]
     - Double cones are causally complete
     - Wedge regions are causally complete
     - Half-spaces are NOT causally complete -/
-def CausallyComplete {d : ℕ} [NeZero d]
-    (O : Set (SpaceTimePointD d)) : Prop :=
-  causalComplement (causalComplement O) = O
+structure CausallyComplete {d : ℕ} [NeZero d]
+    (O : Set (SpaceTimePointD d)) : Prop where
+  double_complement_eq : causalComplement (causalComplement O) = O
 
 /- ============= EMBEDDED SUBALGEBRAS/COMMUTANTS ============= -/
 

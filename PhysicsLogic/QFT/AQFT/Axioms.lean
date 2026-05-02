@@ -60,9 +60,9 @@ noncomputable def PoincareTransformGen.compose {d : ℕ} [NeZero d]
     equivalently (Δx⁰)² < Σᵢ(Δxⁱ)² where i runs over spatial indices.
 
     With signature (-,+,+,...,+) this means the interval is positive (spacelike). -/
-def SpacelikeSeparatedD {d : ℕ} [NeZero d]
-    (O₁ O₂ : Set (SpaceTimePointD d)) : Prop :=
-  ∀ x ∈ O₁, ∀ y ∈ O₂,
+structure SpacelikeSeparatedD {d : ℕ} [NeZero d]
+    (O₁ O₂ : Set (SpaceTimePointD d)) : Prop where
+  interval_spacelike : ∀ x ∈ O₁, ∀ y ∈ O₂,
     (x 0 - y 0) ^ 2 < ∑ i : Fin d, if i.val = 0 then 0 else (x i - y i) ^ 2
 
 /- ============= HAAG-KASTLER AXIOMS ============= -/

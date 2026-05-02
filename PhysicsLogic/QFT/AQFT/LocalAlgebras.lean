@@ -88,9 +88,9 @@ def AlgebraNet.norm (net : AlgebraNet d) {O : Set (SpaceTimePointD d)}
   ‖A‖
 
 /-- Self-adjoint element: A† = A. These correspond to physical observables. -/
-def AlgebraNet.IsSelfAdjoint (net : AlgebraNet d) {O : Set (SpaceTimePointD d)}
-    (A : net.Algebra O) : Prop :=
-  star A = A
+structure AlgebraNet.IsSelfAdjoint (net : AlgebraNet d) {O : Set (SpaceTimePointD d)}
+    (A : net.Algebra O) : Prop where
+  star_eq_self : star A = A
 
 /-- Commutator [A, B] = AB - BA in a local algebra -/
 def AlgebraNet.commutator (net : AlgebraNet d) {O : Set (SpaceTimePointD d)}
@@ -98,9 +98,9 @@ def AlgebraNet.commutator (net : AlgebraNet d) {O : Set (SpaceTimePointD d)}
   A * B - B * A
 
 /-- Two elements commute: [A, B] = 0 -/
-def AlgebraNet.Commute (net : AlgebraNet d) {O : Set (SpaceTimePointD d)}
-    (A B : net.Algebra O) : Prop :=
-  A * B = B * A
+structure AlgebraNet.Commute (net : AlgebraNet d) {O : Set (SpaceTimePointD d)}
+    (A B : net.Algebra O) : Prop where
+  mul_eq_mul : A * B = B * A
 
 /-- Inclusion maps preserve multiplication because they are `StarAlgHom`s. -/
 @[simp] theorem AlgebraNet.inclusion_mul (net : AlgebraNet d)
