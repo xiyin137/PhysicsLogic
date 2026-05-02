@@ -23,10 +23,6 @@ inductive FermionParity where
   | fermionic
 deriving DecidableEq, Repr
 
-def FermionParity.opposite : FermionParity -> FermionParity
-  | .bosonic => .fermionic
-  | .fermionic => .bosonic
-
 /-- A genuinely typed `Z₂`-graded Hilbert/state space. The grading is an
 operator, not a total function assigning every vector a definite boson/fermion
 label. Bosonic and fermionic sectors are eigenspaces of the parity operator,
