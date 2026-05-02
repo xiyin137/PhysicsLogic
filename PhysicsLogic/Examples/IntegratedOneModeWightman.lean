@@ -132,8 +132,8 @@ theorem integrated_no_pointwise_regular
     (H : Type u) [QuantumStateSpace H] (d n : ℕ)
     (points : Fin n → (Fin d → ℝ)) :
     ¬ (integratedWightmanFunctionTheory H d).pointwiseRegular n points := by
-  simp [WightmanFunctionTheory.pointwiseRegular,
-    integratedWightmanFunctionTheory, noPointwiseBoundaryValueRepresentative]
+  intro hregular
+  exact hregular.in_regularity_domain
 
 /-- A concrete nonzero test input for the rank-one distribution is represented
 by a Schwartz function with nonzero integral. The existence of such a test can

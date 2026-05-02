@@ -38,10 +38,11 @@ namespace SpinStructureSupport
 
 variable {M : Type u}
 
-/-- Derived view: a base object is represented by one of the supported spin
+/-- Witness that a base object is represented by one of the supported spin
 structure witnesses. -/
-def supportsBase (support : SpinStructureSupport M) (base : M) : Prop :=
-  ∃ spin : support.SpinStructure, support.baseOf spin = base
+inductive supportsBase (support : SpinStructureSupport M) (base : M) : Prop where
+  /-- A supported spin structure whose base object is `base`. -/
+  | of_spin (spin : support.SpinStructure) (base_eq : support.baseOf spin = base)
 
 end SpinStructureSupport
 

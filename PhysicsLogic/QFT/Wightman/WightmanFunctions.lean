@@ -70,10 +70,11 @@ noncomputable def pointwiseBoundaryValue {H : Type _} [QuantumStateSpace H] {d :
 
 /-- The regularity condition required to use pointwise boundary-value notation
 as more than shorthand. -/
-def pointwiseRegular {H : Type _} [QuantumStateSpace H] {d : ℕ}
+structure pointwiseRegular {H : Type _} [QuantumStateSpace H] {d : ℕ}
     (wft : WightmanFunctionTheory H d) (n : ℕ)
-    (points : Fin n → (Fin d → ℝ)) : Prop :=
-  points ∈ wft.pointwiseBoundaryValueRep.regularityDomain n
+    (points : Fin n → (Fin d → ℝ)) : Prop where
+  /-- The selected points lie in the representative's regularity domain. -/
+  in_regularity_domain : points ∈ wft.pointwiseBoundaryValueRep.regularityDomain n
 
 /-- Pointwise boundary values are limits of the smeared/distributional primary
 object along the representative's approximation family. -/
@@ -92,7 +93,7 @@ theorem pointwiseBoundaryValue_is_distributional_limit
       Filter.atTop
       (nhds (wft.pointwiseBoundaryValue phi n points)) :=
   wft.pointwiseBoundaryValueRep.distributional_boundary_limit
-    phi n points hregular
+    phi n points hregular.in_regularity_domain
 
 /-- Evaluate the n-point Wightman distribution on a family of test functions. -/
 noncomputable def wightmanFunctional {H : Type _} [QuantumStateSpace H] {d : ℕ}
