@@ -42,14 +42,16 @@
   enhancement relations now live as typed fields on the structures rather than
   detached package predicates.
 - Physics-interface hardening pass: `N=8` SYM, ABJM, and 6D `(0,2)`
-  superconformal-algebra/moduli-space identifications are claim-typed
-  `SourceClaim` fields, while numerical and functional relations are explicit
-  Lean propositions on the law structures.
+  superconformal-algebra, symmetry, near-horizon-geometry, multiplet, and
+  moduli-space identifications are typed labels with named equality laws, while
+  numerical and functional relations remain explicit Lean propositions on the
+  law structures.
 
 ## Assumption Candidates
 - No project-level assumption identifiers are retained for this section's old
-  package layer. Future hardening should attach source support to individual
-  claim fields or replace them with imported/derived theorem content.
+  package layer. Future hardening should refine the current typed labels into
+  explicit quotient maps, representation data, superalgebra actions, or theorem
+  boundaries rather than reintroducing source-claim package fields.
 
 ## Subsections
 - [x] 21.1 The decoupling limit of M2 and M5-branes (p.484)

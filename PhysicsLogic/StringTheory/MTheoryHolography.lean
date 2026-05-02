@@ -1,4 +1,4 @@
-import PhysicsLogic.Assumptions
+import PhysicsLogic.Units
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Real.Sqrt
@@ -6,6 +6,36 @@ import Mathlib.Data.Real.Sqrt
 namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
+
+/-- Named R-symmetry/global-symmetry labels used by the M-theory holography interfaces. -/
+inductive MTheorySymmetryLabel where
+  | so7
+  | so8
+  | topologicalU1T
+
+/-- Superconformal-algebra labels appearing in the M2/ABJM/6D `(0,2)` dictionary. -/
+inductive MTheorySuperconformalAlgebra where
+  | osp84
+  | osp64
+  | osp264
+
+/-- Moduli-space presentation labels used when the quotient map itself is outside this layer. -/
+inductive MTheoryModuliSpacePresentation where
+  | s1R7Z2Quotient
+  | s1R7SymmetricQuotient
+  | c4ZkSymmetricQuotient
+  | centerOfMassTensorQuotient
+
+/-- Near-horizon geometry labels for M-theory/ABJM holographic maps. -/
+inductive MTheoryHolographicGeometry where
+  | ads4S7
+  | ads7S4
+  | ads4S7ZkOrbifold
+
+/-- Multiplet-family labels in the 6D `(0,2)` superconformal representation package. -/
+inductive SixDZeroTwoMultipletLabel where
+  | stressTensorD02
+  | kkD0k (k : ℕ)
 
 
 /-- Near-horizon law data for coincident M2-branes. -/
@@ -59,25 +89,33 @@ structure N8SymIrFixedPointData where
   gaugeCouplingScalingDimension : ScalingDimension
   gaugeCouplingScalingDimension_eq_half :
     gaugeCouplingScalingDimension = (1 : ScalingDimension) / 2
-  uvRSymmetryIsSo7 : SourceClaim
-  irRSymmetryEnhancedToSo8 : SourceClaim
-  hasOsp84SuperconformalAlgebra : SourceClaim
+  uvRSymmetry : MTheorySymmetryLabel
+  irRSymmetry : MTheorySymmetryLabel
+  superconformalAlgebra : MTheorySuperconformalAlgebra
+  uvRSymmetry_eq_so7 : uvRSymmetry = MTheorySymmetryLabel.so7
+  irRSymmetry_eq_so8 : irRSymmetry = MTheorySymmetryLabel.so8
+  superconformalAlgebra_eq_osp84 :
+    superconformalAlgebra = MTheorySuperconformalAlgebra.osp84
 
 /-- Coulomb-branch quotient law data for the `SU(2)` N=8 SYM effective theory. -/
 structure N8SymCoulombBranchSU2Data (VacuumPoint : Type*) where
   yangMillsCouplingSq : CouplingScale
   sigmaPeriod : CouplingScale
   z2Action : VacuumPoint → VacuumPoint
-  moduliSpaceMatchesS1R7Quotient : SourceClaim
+  moduliSpacePresentation : MTheoryModuliSpacePresentation
   yangMillsCouplingSq_pos : yangMillsCouplingSq > 0
   sigmaPeriod_eq_yangMillsCouplingSq : sigmaPeriod = yangMillsCouplingSq
   z2Action_involutive : ∀ x : VacuumPoint, z2Action (z2Action x) = x
+  moduliSpace_eq_s1R7Z2 :
+    moduliSpacePresentation = MTheoryModuliSpacePresentation.s1R7Z2Quotient
 
 /-- Coulomb-branch law data for `U(N)` 3D N=8 SYM. -/
 structure N8SymCoulombBranchUNData where
   rankN : ℕ
-  moduliSpaceMatchesS1R7SymmetricQuotient : SourceClaim
+  moduliSpacePresentation : MTheoryModuliSpacePresentation
   rankN_pos : rankN > 0
+  moduliSpace_eq_s1R7Symmetric :
+    moduliSpacePresentation = MTheoryModuliSpacePresentation.s1R7SymmetricQuotient
 
 /-- ABJM Chern-Simons level-quantization data. -/
 structure ABJMLevelQuantizationData where
@@ -95,13 +133,15 @@ structure ABJMHolographicMapData where
   tHooftCoupling : DimensionlessCoupling
   stringCoupling : DimensionlessCoupling
   stringLength : StringLength
-  geometryIsAdS4TimesS7Orbifold : SourceClaim
+  nearHorizonGeometry : MTheoryHolographicGeometry
   planckMass_pos : planckMass > 0
   levelK_pos : levelK > 0
   rankN_pos : rankN > 0
   curvatureRadius_pos : curvatureRadius > 0
   stringCoupling_pos : stringCoupling > 0
   stringLength_pos : stringLength > 0
+  nearHorizonGeometry_eq_ads4S7Zk :
+    nearHorizonGeometry = MTheoryHolographicGeometry.ads4S7ZkOrbifold
   radiusFluxRelation :
     curvatureRadius ^ (6 : ℕ) * planckMass ^ (6 : ℕ) =
       32 * Real.pi ^ (2 : ℕ) * (levelK : ℝ) * (rankN : ℝ)
@@ -116,26 +156,39 @@ structure ABJMHolographicMapData where
 structure ABJMVacuumModuliData where
   rankN : ℕ
   levelK : ℕ
-  moduliSpaceMatchesC4ZkSymmetricQuotient : SourceClaim
+  moduliSpacePresentation : MTheoryModuliSpacePresentation
   rankN_pos : rankN > 0
   levelK_pos : levelK > 0
+  moduliSpace_eq_c4ZkSymmetric :
+    moduliSpacePresentation =
+      MTheoryModuliSpacePresentation.c4ZkSymmetricQuotient
 
 /-- ABJM supersymmetry-enhancement data for low levels `k=1,2`. -/
 structure ABJMKOneTwoEnhancementData where
   levelK : ℕ
-  genericHasOsp64SuperconformalAlgebra : SourceClaim
-  lowLevelEnhancedToOsp84 : SourceClaim
-  hasTopologicalU1T : SourceClaim
+  genericSuperconformalAlgebra : MTheorySuperconformalAlgebra
+  lowLevelSuperconformalAlgebra : MTheorySuperconformalAlgebra
+  topologicalSymmetry : MTheorySymmetryLabel
   levelK_pos : levelK > 0
+  genericSuperconformalAlgebra_eq_osp64 :
+    genericSuperconformalAlgebra = MTheorySuperconformalAlgebra.osp64
+  topologicalSymmetry_eq_u1T : topologicalSymmetry = MTheorySymmetryLabel.topologicalU1T
   lowLevelEnhancedToOsp84_of_k_one_or_two :
-    (levelK = 1 ∨ levelK = 2) → lowLevelEnhancedToOsp84
+    (levelK = 1 ∨ levelK = 2) →
+      lowLevelSuperconformalAlgebra = MTheorySuperconformalAlgebra.osp84
 
 /-- 6D `(0,2)` superconformal representation law data. -/
 structure SixDZeroTwoSuperconformalData where
-  hasOsp264SuperconformalAlgebra : SourceClaim
-  hasStressTensorMultipletD02 : SourceClaim
-  hasKkMultipletFamilyD0kForKGeTwo : SourceClaim
+  superconformalAlgebra : MTheorySuperconformalAlgebra
+  stressTensorMultiplet : SixDZeroTwoMultipletLabel
+  kkMultipletFamily : (k : ℕ) → k ≥ 2 → SixDZeroTwoMultipletLabel
   primaryScalingDimension : ℕ → ScalingDimension
+  superconformalAlgebra_eq_osp264 :
+    superconformalAlgebra = MTheorySuperconformalAlgebra.osp264
+  stressTensorMultiplet_eq_D02 :
+    stressTensorMultiplet = SixDZeroTwoMultipletLabel.stressTensorD02
+  kkMultipletFamily_eq_D0k :
+    ∀ k : ℕ, ∀ hk : k ≥ 2, kkMultipletFamily k hk = SixDZeroTwoMultipletLabel.kkD0k k
   primaryScalingDimension_eq :
     ∀ k : ℕ, k ≥ 2 → primaryScalingDimension k = 2 * (k : ℝ)
 
@@ -164,8 +217,11 @@ structure SixDZeroTwoToFiveDData where
 structure SixDZeroTwoVacuumModuliData where
   rankN : ℕ
   effectiveTensorMultipletCount : ℕ
-  moduliSpaceMatchesCenterOfMassQuotient : SourceClaim
+  moduliSpacePresentation : MTheoryModuliSpacePresentation
   rankN_pos : rankN > 0
   effectiveTensorMultipletCount_eq : effectiveTensorMultipletCount = rankN - 1
+  moduliSpace_eq_centerOfMassTensorQuotient :
+    moduliSpacePresentation =
+      MTheoryModuliSpacePresentation.centerOfMassTensorQuotient
 
 end PhysicsLogic.StringTheory
