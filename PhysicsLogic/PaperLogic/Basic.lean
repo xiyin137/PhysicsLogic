@@ -255,9 +255,21 @@ deriving DecidableEq, Repr
 
 namespace NoteSemanticClass
 
-/-- Non-commentary notes carry formal content and therefore require a typed replacement. -/
-def RequiresTypedReplacement (classification : NoteSemanticClass) : Prop :=
-  classification ≠ .commentaryOnly
+/-- Certificate that a note class carries formal content and therefore needs a
+typed replacement declaration. Commentary-only notes deliberately have no
+constructor. -/
+inductive RequiresTypedReplacement : NoteSemanticClass -> Prop where
+  | sourceStatus : RequiresTypedReplacement .sourceStatus
+  | hiddenAssumption : RequiresTypedReplacement .hiddenAssumption
+  | conjectureStatus : RequiresTypedReplacement .conjectureStatus
+  | frameworkCommitment : RequiresTypedReplacement .frameworkCommitment
+  | validationScope : RequiresTypedReplacement .validationScope
+  | derivationStatus : RequiresTypedReplacement .derivationStatus
+
+@[simp] theorem commentaryOnly_not_requiresTypedReplacement :
+    ¬ RequiresTypedReplacement .commentaryOnly := by
+  intro h
+  cases h
 
 end NoteSemanticClass
 
@@ -312,7 +324,7 @@ def commentary (target : Lean.Name) (reviewedBy reviewedOn : String := "") :
     ClosedNotesAuditRecord :=
   { record := NotesAuditRecord.commentary target reviewedBy reviewedOn
     semanticallyClosed := by
-      simp [NotesAuditRecord.commentary, NoteSemanticClass.RequiresTypedReplacement] }
+      simp [NotesAuditRecord.commentary] }
 
 /-- Closed audit entry for substantive notes after typed migration. -/
 def withTypedReplacement

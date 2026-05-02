@@ -413,10 +413,9 @@ def commentaryNoteAudit : NotesAuditRecord :=
   NotesAuditRecord.commentary `PhysicsLogicTest.commentaryNoteAudit
 
 example :
-    ¬ commentaryNoteAudit.classification.RequiresTypedReplacement ∨
+  ¬ commentaryNoteAudit.classification.RequiresTypedReplacement ∨
       commentaryNoteAudit.typedReplacement ≠ none := by
-  simp [commentaryNoteAudit, NotesAuditRecord.commentary,
-    NoteSemanticClass.RequiresTypedReplacement]
+  simp [commentaryNoteAudit, NotesAuditRecord.commentary]
 
 def typedNoteAudit : NotesAuditRecord :=
   NotesAuditRecord.withTypedReplacement
