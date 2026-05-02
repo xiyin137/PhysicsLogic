@@ -556,6 +556,8 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_card_eq_two,
     `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_classical_projection_constant,
     `PhysicsLogic.QFT.Supersymmetry.QuantizedVacuumSectorIndexComputation.nonzeroWitnessAt,
+    `PhysicsLogic.QFT.Supersymmetry.SupersymmetricVacuumCriterion.exists_vacuum_of_label,
+    `PhysicsLogic.QFT.Supersymmetry.FourDimensionalN1SYMData.hasSupersymmetricVacuum_of_label,
     `PhysicsLogic.Papers.WittenConstraints.SUNQuantizedVacuumIndexReduction.indexValue_eq_rank,
     `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.notSpontaneouslyBroken,
     `PhysicsLogic.Papers.WittenConstraints.RegulatedIndexObstructionStep.notSpontaneouslyBroken,

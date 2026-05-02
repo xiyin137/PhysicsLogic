@@ -64,10 +64,13 @@ structure HasSupersymmetricVacuum
     ∀ {state}, theory.vacuumCriterion.isVacuum state ->
       theory.vacuumCriterion.annihilatedBySupercharges state
 
-theorem FourDimensionalN1SYMData.hasSupersymmetricVacuum
-    (theory : FourDimensionalN1SYMData.{u, v, w, x}) :
+theorem FourDimensionalN1SYMData.hasSupersymmetricVacuum_of_label
+    (theory : FourDimensionalN1SYMData.{u, v, w, x})
+    (label : theory.vacuumCriterion.VacuumLabel) :
     HasSupersymmetricVacuum theory := by
-  rcases theory.vacuumCriterion.exists_vacuum with ⟨state, h_state⟩
+  let state := theory.vacuumCriterion.vacuumState label
+  have h_state : theory.vacuumCriterion.isVacuum state :=
+    ⟨⟨label, rfl⟩⟩
   exact
     { vacuumExists := ⟨state, h_state⟩
       selectedVacuaZeroEnergy := by

@@ -1503,6 +1503,24 @@ example (ψ χ : ℂ) :
 example : WittenIndexDefined pairedSpectrumWittenIndexData :=
   { traceFormula := pairedSpectrumWittenIndexData.traceFormula }
 
+example :
+    ∃ state, trivialVacuumCriterion.isVacuum state :=
+  trivialVacuumCriterion.exists_vacuum_of_label PUnit.unit
+
+example :
+    ∃ state, pairedSpectrumVacuumCriterion.isVacuum state :=
+  pairedSpectrumVacuumCriterion.exists_vacuum_of_label PUnit.unit
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.SupersymmetricVacuumCriterion.exists_vacuum_of_label ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.FourDimensionalN1SYMData.hasSupersymmetricVacuum_of_label ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
 example : PhysicsLogic.Papers.WittenConstraints.notesAudit.length = 4 :=
   rfl
 

@@ -225,7 +225,6 @@ noncomputable def trivialVacuumCriterion :
   id := "examples.susy_qm.trivial_vacuum_criterion"
   VacuumLabel := PUnit
   vacuumState := fun _ => 0
-  vacuaNonempty := ⟨PUnit.unit⟩
   vacuumZeroEnergy := by
     intro label
     rfl
@@ -639,7 +638,6 @@ noncomputable def pairedSpectrumVacuumCriterion :
   id := "examples.susy_qm.paired_spectrum_vacuum_criterion"
   VacuumLabel := PUnit
   vacuumState := fun _ => unpairedBosonicZeroMode
-  vacuaNonempty := ⟨PUnit.unit⟩
   vacuumZeroEnergy := by
     intro label
     exact unpairedBosonicZeroMode_zeroEnergy

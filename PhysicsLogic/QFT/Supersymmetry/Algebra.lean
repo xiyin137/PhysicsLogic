@@ -98,7 +98,6 @@ structure SupersymmetricVacuumCriterion
   id : String
   VacuumLabel : Type u
   vacuumState : VacuumLabel -> space.State
-  vacuaNonempty : Nonempty VacuumLabel
   vacuumZeroEnergy :
     letI := space.quantumStateSpace
     ∀ label, algebra.hamiltonian (vacuumState label) = 0
@@ -122,6 +121,17 @@ structure VacuumStateWitness
   /-- The selected vacuum label maps to the given ambient state. -/
   state_eq : criterion.vacuumState label = state
 
+/-- Data witnessing that the criterion actually has a selected supersymmetric
+vacuum.  The criterion itself does not require this witness: a target theory
+may still be in the broken-SUSY branch until an index or dynamical argument
+constructs such a label. -/
+structure VacuumExistenceWitness
+    {space : Z2GradedStateSpace.{u}}
+    {algebra : SupersymmetryAlgebraData.{u, v} space}
+    (criterion : SupersymmetricVacuumCriterion.{u, v} space algebra) where
+  /-- A selected vacuum label satisfying the criterion's displayed laws. -/
+  label : criterion.VacuumLabel
+
 /-- Derived predicate view: a state is a selected supersymmetric vacuum when it
 has a typed vacuum-label witness. -/
 abbrev isVacuum
@@ -130,6 +140,15 @@ abbrev isVacuum
     (criterion : SupersymmetricVacuumCriterion.{u, v} space algebra)
     (state : space.State) :=
   Nonempty (VacuumStateWitness criterion state)
+
+def VacuumExistenceWitness.stateWitness
+    {space : Z2GradedStateSpace.{u}}
+    {algebra : SupersymmetryAlgebraData.{u, v} space}
+    {criterion : SupersymmetricVacuumCriterion.{u, v} space algebra}
+    (witness : VacuumExistenceWitness criterion) :
+    VacuumStateWitness criterion (criterion.vacuumState witness.label) :=
+  { label := witness.label
+    state_eq := rfl }
 
 /-- The zero-energy condition is the displayed Hamiltonian equation. -/
 structure zeroEnergyCondition
@@ -154,13 +173,32 @@ structure annihilatedBySupercharges
     letI := space.quantumStateSpace
     ∀ Q, Q ∈ algebra.supercharges -> Q.action state = 0
 
-theorem exists_vacuum
+theorem exists_vacuum_of_witness
     {space : Z2GradedStateSpace.{u}}
     {algebra : SupersymmetryAlgebraData.{u, v} space}
-    (criterion : SupersymmetricVacuumCriterion.{u, v} space algebra) :
+    (criterion : SupersymmetricVacuumCriterion.{u, v} space algebra)
+    (witness : VacuumExistenceWitness criterion) :
     ∃ state, criterion.isVacuum state := by
-  rcases criterion.vacuaNonempty with ⟨label⟩
-  exact ⟨criterion.vacuumState label, ⟨⟨label, rfl⟩⟩⟩
+  exact
+    ⟨criterion.vacuumState witness.label,
+      ⟨witness.stateWitness⟩⟩
+
+theorem exists_vacuum_of_label
+    {space : Z2GradedStateSpace.{u}}
+    {algebra : SupersymmetryAlgebraData.{u, v} space}
+    (criterion : SupersymmetricVacuumCriterion.{u, v} space algebra)
+    (label : criterion.VacuumLabel) :
+    ∃ state, criterion.isVacuum state :=
+  criterion.exists_vacuum_of_witness { label := label }
+
+theorem exists_vacuum_of_nonempty
+    {space : Z2GradedStateSpace.{u}}
+    {algebra : SupersymmetryAlgebraData.{u, v} space}
+    (criterion : SupersymmetricVacuumCriterion.{u, v} space algebra)
+    (h_nonempty : Nonempty criterion.VacuumLabel) :
+    ∃ state, criterion.isVacuum state := by
+  rcases h_nonempty with ⟨label⟩
+  exact criterion.exists_vacuum_of_label label
 
 theorem isVacuum_zeroEnergy
     {space : Z2GradedStateSpace.{u}}
