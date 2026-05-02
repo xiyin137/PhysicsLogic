@@ -74,9 +74,10 @@ structure GeodesicTheory (metric : SpacetimeMetric) where
 
 /-- The geodesic-deviation predicate is derived from the displayed curvature
 residual rather than stored as arbitrary theory data. -/
-noncomputable abbrev GeodesicTheory.geodesicDeviation (gt : GeodesicTheory metric)
-    (γ : Curve) (ξ : ℝ → Fin 4 → ℝ) (_hγ : Geodesic gt.connTheory γ) : Prop :=
-  GeodesicDeviation gt.curvTheory γ ξ
+structure GeodesicTheory.geodesicDeviation (gt : GeodesicTheory metric)
+    (γ : Curve) (ξ : ℝ → Fin 4 → ℝ) (_hγ : Geodesic gt.connTheory γ) :
+    Prop where
+  deviation_equation : GeodesicDeviation gt.curvTheory γ ξ
 
 /-- In Minkowski space, inertial observers follow geodesics -/
 theorem inertial_is_geodesic (ct : ConnectionTheory minkowskiMetric) (γ : Worldline) :

@@ -58,9 +58,10 @@ variable {metric : SpacetimeMetric}
 
     A vector is parallel transported if ∇_γ̇ V = 0
 -/
-def ParallelTransport (ct : ConnectionTheory metric) (γ : ℝ → SpaceTimePoint)
-    (V : ℝ → Fin 4 → ℝ) : Prop :=
-  ∀ t μ,
+structure ParallelTransport (ct : ConnectionTheory metric) (γ : ℝ → SpaceTimePoint)
+    (V : ℝ → Fin 4 → ℝ) : Prop where
+  covariant_derivative_zero :
+    ∀ t μ,
     deriv (fun s => V s μ) t +
     (∑ ν, ∑ ρ, ct.christoffel (γ t) μ ν ρ * V t ν * deriv (fun s => γ s ρ) t) = 0
 

@@ -41,16 +41,16 @@ structure Inextendible (γ : Curve) : Prop where
 abbrev Worldline := Curve
 
 /-- Timelike worldline (from old SpaceTime.lean for backward compatibility) -/
-abbrev TimelikeWorldline (γ : Worldline) : Prop :=
-  TimelikeCurve minkowskiMetric γ
+structure TimelikeWorldline (γ : Worldline) : Prop where
+  timelike_curve : TimelikeCurve minkowskiMetric γ
 
 /-- Spacelike worldline -/
-abbrev SpacelikeWorldline (γ : Worldline) : Prop :=
-  SpacelikeCurve minkowskiMetric γ
+structure SpacelikeWorldline (γ : Worldline) : Prop where
+  spacelike_curve : SpacelikeCurve minkowskiMetric γ
 
 /-- Null worldline -/
-abbrev NullWorldline (γ : Worldline) : Prop :=
-  NullCurve minkowskiMetric γ
+structure NullWorldline (γ : Worldline) : Prop where
+  null_curve : NullCurve minkowskiMetric γ
 
 /-- Four-velocity (tangent to worldline) -/
 noncomputable def FourVelocity (γ : Worldline) (t : ℝ) : SpaceTimePoint :=
