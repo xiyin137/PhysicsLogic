@@ -39,8 +39,6 @@ structure RegulatorBridgeData
     (effectiveQuantumMechanics : SUSYQuantumMechanics.{u, v}) where
   effectiveStateSpaceMatches :
     effectiveQuantumMechanics.stateSpace = theory.algebraStateSpace
-  preservedSuperchargeWitnessNonempty :
-    Nonempty compactification.boundaryCondition.preservedSuperchargeWitness
   finiteVolumeSupport : SupportId
   boundaryConditionSupport : SupportId
   bridgeSupport : SupportId

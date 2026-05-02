@@ -49,7 +49,7 @@ theorem WittenIndexFramework.t3RegulatorPreservesSupersymmetry
     { effectiveStateSpaceMatches :=
         framework.regulator.regulatorBridge.effectiveStateSpaceMatches
       preservedSuperchargeWitnessNonempty :=
-        framework.regulator.regulatorBridge.preservedSuperchargeWitnessNonempty }
+        framework.regulator.compactification.boundaryCondition.preservesSomeSupercharge }
 
 /-- Witten 1982 gap 2: the regulated theory has the discrete/trace-class
 analytic control needed for a well-defined, beta-independent integer index.
