@@ -110,33 +110,39 @@ structure SupersymmetricVacuumCriterion
 
 namespace SupersymmetricVacuumCriterion
 
-/-- A state is a selected supersymmetric vacuum when it is the image of a typed
-vacuum witness. -/
-def isVacuum
+/-- Witness that a state is a selected supersymmetric vacuum, via a typed
+vacuum label. -/
+inductive isVacuum
     {space : Z2GradedStateSpace.{u}}
     {algebra : SupersymmetryAlgebraData.{u, v} space}
     (criterion : SupersymmetricVacuumCriterion.{u, v} space algebra)
-    (state : space.State) : Prop :=
-  ∃ label, criterion.vacuumState label = state
+    (state : space.State) : Prop where
+  /-- The selected vacuum label whose state is the given ambient state. -/
+  | of_label (label : criterion.VacuumLabel)
+      (state_eq : criterion.vacuumState label = state)
 
 /-- The zero-energy condition is the displayed Hamiltonian equation. -/
-def zeroEnergyCondition
+structure zeroEnergyCondition
     {space : Z2GradedStateSpace.{u}}
     {algebra : SupersymmetryAlgebraData.{u, v} space}
     (_criterion : SupersymmetricVacuumCriterion.{u, v} space algebra)
-    (state : space.State) : Prop :=
-  letI := space.quantumStateSpace
-  algebra.hamiltonian state = 0
+    (state : space.State) : Prop where
+  /-- The selected Hamiltonian vanishes on the state. -/
+  hamiltonian_zero :
+    letI := space.quantumStateSpace
+    algebra.hamiltonian state = 0
 
 /-- Supercharge annihilation is the displayed vanishing of every listed
 supercharge on the state. -/
-def annihilatedBySupercharges
+structure annihilatedBySupercharges
     {space : Z2GradedStateSpace.{u}}
     {algebra : SupersymmetryAlgebraData.{u, v} space}
     (_criterion : SupersymmetricVacuumCriterion.{u, v} space algebra)
-    (state : space.State) : Prop :=
-  letI := space.quantumStateSpace
-  ∀ Q, Q ∈ algebra.supercharges -> Q.action state = 0
+    (state : space.State) : Prop where
+  /-- Every listed supercharge annihilates the state. -/
+  all_supercharges_zero :
+    letI := space.quantumStateSpace
+    ∀ Q, Q ∈ algebra.supercharges -> Q.action state = 0
 
 theorem exists_vacuum
     {space : Z2GradedStateSpace.{u}}
@@ -144,7 +150,7 @@ theorem exists_vacuum
     (criterion : SupersymmetricVacuumCriterion.{u, v} space algebra) :
     ∃ state, criterion.isVacuum state := by
   rcases criterion.vacuaNonempty with ⟨label⟩
-  exact ⟨criterion.vacuumState label, label, rfl⟩
+  exact ⟨criterion.vacuumState label, isVacuum.of_label label rfl⟩
 
 theorem isVacuum_zeroEnergy
     {space : Z2GradedStateSpace.{u}}
@@ -153,8 +159,10 @@ theorem isVacuum_zeroEnergy
     {state : space.State}
     (h_vacuum : criterion.isVacuum state) :
     criterion.zeroEnergyCondition state := by
-  rcases h_vacuum with ⟨label, rfl⟩
-  exact criterion.vacuumZeroEnergy label
+  cases h_vacuum with
+  | of_label label hstate =>
+      cases hstate
+      exact ⟨criterion.vacuumZeroEnergy label⟩
 
 theorem isVacuum_annihilatedBySupercharges
     {space : Z2GradedStateSpace.{u}}
@@ -163,9 +171,13 @@ theorem isVacuum_annihilatedBySupercharges
     {state : space.State}
     (h_vacuum : criterion.isVacuum state) :
     criterion.annihilatedBySupercharges state := by
-  rcases h_vacuum with ⟨label, rfl⟩
-  intro Q hQ
-  exact criterion.vacuumAnnihilatedBySupercharges label Q hQ
+  cases h_vacuum with
+  | of_label label hstate =>
+      cases hstate
+      exact
+        ⟨by
+          intro Q hQ
+          exact criterion.vacuumAnnihilatedBySupercharges label Q hQ⟩
 
 end SupersymmetricVacuumCriterion
 
