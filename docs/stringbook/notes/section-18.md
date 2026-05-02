@@ -3,7 +3,8 @@
 - Status: extraction complete; physics-interface hardening in progress
 - Source page start: 372
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
-- Draft Lean target: `PhysicsLogic/StringTheory/Dualities.lean`
+- Draft Lean target retired: source extraction retained here until a
+  physics-bearing duality interface is designed.
 
 ## Reading Summary
 - Extracted heterotic/type-I strong-weak duality dictionary in Einstein frame:
@@ -63,52 +64,30 @@
   (`axionmonorom`, `fzeroquant`, `iiasugraactmassive`, `sdadeights`).
 
 ## Candidate Formalization Units
-- `HeteroticTypeIDualityData`
-- `TypeIINs5BpsData`
-- `Ns5ThroatScftData`
-- `HeteroticNs5InstantonData`
-- `TypeIibSdualityData`
-- `PqStringsFiveBranesData`
-- `BlackPBraneData`
-- `D7FTheoryData`
-- `MTheoryTypeIIACircleData`
-- `M2M5DictionaryData`
-- `D6KkMonopoleData`
-- `MTheoryHigherDerivativeData`
-- `HeteroticCircleTdualityData`
-- `HeteroticStrongCouplingIntervalData`
-- `HoravaWittenBoundaryData`
-- `MassiveIiaRomansD8Data`
+- Retired the former `*Data` package names from the Lean product. They were
+  source-claim carriers rather than typed duality dictionaries, spectrum data,
+  charge maps, or boundary-action interfaces.
 
 ## Formalization Progress
-- Implemented in `PhysicsLogic/StringTheory/Dualities.lean` with all listed
-  law-bearing data structures.
+- Previous implementation in `PhysicsLogic/StringTheory/Dualities.lean` has
+  been deleted from the Lean product.
 - Physics-interface hardening pass:
   replaced checklist booleans in `*Data` structures with claim-typed fields
   (`DualityClaim := Prop`) and removed `= true` placeholders from package
   predicates.
 - Later Sprint-A hardening retired the detached Section-18 package predicates.
   Heterotic/type-I, NS5, type-IIB S-duality, `(p,q)`, black-brane, D7/F-theory,
-  M-theory, Horava-Witten, and massive-IIA/D8 laws now live as fields on the
-  corresponding data structures.
+  M-theory, Horava-Witten, and massive-IIA/D8 laws were then stored as fields
+  on the corresponding data structures.
+- Current hardening pass retired those remaining structures as source-claim
+  churn. Future Lean content for this section should introduce concrete
+  interfaces such as parameter maps, charge lattices, BPS tension equations,
+  modular-action data, or action-functional boundary laws.
 
 ## Assumption Candidates
-- Mapped `AssumptionId`: `stringDualityHeteroticTypeIStrongWeak`.
-- Mapped `AssumptionId`: `stringDualityTypeIINS5BpsSoliton`.
-- Mapped `AssumptionId`: `stringDualityNS5ThroatLittleStringScft`.
-- Mapped `AssumptionId`: `stringDualityHeteroticNS5GaugeInstantonSmallInstanton`.
-- Mapped `AssumptionId`: `stringDualityTypeIIBSdualityModularInvariantCouplings`.
-- Mapped `AssumptionId`: `stringDualityPQStringsAndFiveBranes`.
-- Mapped `AssumptionId`: `stringDualityBlackPBraneSupergravityDictionary`.
-- Mapped `AssumptionId`: `stringDualityD7BraneFTheoryEllipticMonodromy`.
-- Mapped `AssumptionId`: `stringDualityMTheoryTypeIIACircleRelation`.
-- Mapped `AssumptionId`: `stringDualityM2M5BraneTensionDictionary`.
-- Mapped `AssumptionId`: `stringDualityD6KaluzaKleinMonopoleUplift`.
-- Mapped `AssumptionId`: `stringDualityMTheoryHigherDerivativeProtectedTerms`.
-- Mapped `AssumptionId`: `stringDualityHeteroticE8SO32CircleTduality`.
-- Mapped `AssumptionId`: `stringDualityHeteroticStrongCouplingMTheoryInterval`.
-- Mapped `AssumptionId`: `stringDualityHoravaWittenBoundaryAnomalyInflow`.
-- Mapped `AssumptionId`: `stringDualityMassiveIIARomansD8System`.
+- The former `stringDuality*` assumption ids were retired with the deleted
+  Lean package. Reintroduce support ids only when attached to a concrete,
+  physics-bearing interface.
 
 ## Subsections
 - [x] 18.1 Heterotic/type I duality (p.372)
@@ -138,5 +117,6 @@
 - [x] Definitions and notation captured
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
-- [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Candidate Lean declarations drafted, then retired after interface audit
+- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`, then retired with
+  the deleted package
