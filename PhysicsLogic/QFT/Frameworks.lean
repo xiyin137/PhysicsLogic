@@ -51,11 +51,15 @@ inductive UVCompletionStatus.NonperturbativelyDefined :
 /-- Statuses whose defining presentation is perturbative.  An
 asymptotically-free sector may have a perturbative UV regime, but perturbation
 theory is not its definition, so it is intentionally absent here. -/
-inductive UVCompletionStatus.PerturbativeByDefinition :
-    UVCompletionStatus -> Prop where
-  | derivativeExpansion :
-      UVCompletionStatus.PerturbativeByDefinition
-        UVCompletionStatus.perturbativeDerivativeExpansionOnly
+structure UVCompletionStatus.PerturbativeByDefinition
+    (status : UVCompletionStatus) : Prop where
+  status_eq_derivativeExpansionOnly :
+    status = UVCompletionStatus.perturbativeDerivativeExpansionOnly
+
+def UVCompletionStatus.PerturbativeByDefinition.derivativeExpansion :
+    UVCompletionStatus.PerturbativeByDefinition
+      UVCompletionStatus.perturbativeDerivativeExpansionOnly :=
+  ⟨rfl⟩
 
 /-- Statuses that have a controlled perturbative regime, even if they are not
 perturbatively defined. -/
@@ -101,7 +105,7 @@ theorem UVCompletionStatus.NonperturbativelyDefined.not_perturbativeByDefinition
     (hstatus : UVCompletionStatus.NonperturbativelyDefined status) :
     ¬ UVCompletionStatus.PerturbativeByDefinition status := by
   intro hpert
-  cases hstatus <;> cases hpert
+  cases hstatus <;> cases hpert.status_eq_derivativeExpansionOnly
 
 /-- Coherence between UV/completion status and the broader QFT definition
 mode. -/
@@ -188,10 +192,10 @@ theorem QFTFrameworkModeAgreement.eq_perturbativeDerivativeEFT
     (hstatus : UVCompletionStatus.PerturbativeByDefinition status) :
     mode = QFTDefinitionMode.perturbativeDerivativeEFT := by
   cases agreement
-  · cases hstatus
-  · cases hstatus
+  · cases hstatus.status_eq_derivativeExpansionOnly
+  · cases hstatus.status_eq_derivativeExpansionOnly
   · rfl
-  · cases hstatus
+  · cases hstatus.status_eq_derivativeExpansionOnly
 
 theorem QFTFrameworkValidityAgreement.of_derivativeEFT_validity
     {regime : ValidityRegimeKind}
