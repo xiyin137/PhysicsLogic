@@ -56,15 +56,15 @@
   coefficient, field-equation cancellation, flat-bracket vertical-correction
   cancellation, and pp-wave residual cancellation.
 
-## Retired Assumption Candidates
-- The former `stringSuperSft*` assumption ids for Section-10 package discharge
+## Retired Source/Support Boundaries
+- The former `stringSuperSft*` source/support ids for Section-10 package discharge
   have been removed from the active registry.
 - Full NS/R Hilbert-space construction, supermoduli chain geometry, PCO
   vertical-integration independence, quantum BV master equation, RR
   supergravity matching, and all-order pp-wave construction remain future
   theorem frontiers. They must return through concrete superconformal,
   supermoduli, BV, or spacetime-field substrate, not by reintroducing package
-  assumptions.
+  source/support rows.
 
 ## Subsections
 - [x] 10.1 The space of NS and R string fields and off-shell superstring amplitudes (p.198)
@@ -81,7 +81,7 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Retired source-claim assumption mapping removed from
+- [x] Retired source-claim source/support mapping removed from
   `PhysicsLogic/Assumptions.lean`
 - [ ] Full supermoduli, BV, RR matching, and all-order pp-wave claims derived
   from concrete substrate

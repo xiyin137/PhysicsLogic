@@ -77,7 +77,7 @@
 - `typeIIBfssCenterOfMassKinetic`
 
 ## Formalization Progress
-- Replaced all Section-14 `StringSourceClaim`/`AssumptionId` package records in
+- Replaced all Section-14 `StringSourceClaim`/legacy source-support package records in
   `PhysicsLogic/StringTheory/DBraneDynamicsTypeII.lean` with finite formula
   substrate.
 - Lean now exports the boundary-supermoduli shift identity as theorem content.
@@ -91,13 +91,13 @@
 - Full kappa-symmetric DBI/WZ invariance, wrapped-brane calibration theorems,
   non-Abelian SYM derivation from string amplitudes, and the BFSS threshold
   bound-state index remain future theorem-bearing frontiers and are not active
-  assumptions.
+  source/support rows.
 
-## Assumption Candidates
+## Source/Support Boundaries
 - Retired from `PhysicsLogic/Assumptions.lean`: all
   `stringDbraneDynamicsTypeII*` support identifiers.
 - Remaining deep claims in this section must return through concrete primitives
-  and theorems, not through package-level assumptions.
+  and theorems, not through package-level source/support boundaries.
 
 ## Subsections
 - [x] 14.1 Open+closed superstring perturbation theory (p.280)
@@ -123,4 +123,4 @@
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations implemented as formula substrate, with
   arithmetic rescalings kept local unless promoted by a nontrivial derivation
-- [x] Stale package assumptions retired from `PhysicsLogic/Assumptions.lean`
+- [x] Stale package source/support boundaries retired from `PhysicsLogic/Assumptions.lean`

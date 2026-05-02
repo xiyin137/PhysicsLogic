@@ -29,7 +29,7 @@
   `stringPrologueWeinbergWittenNoLocalStressTensor`,
   `stringPrologueLargeNYmWeaklyCoupledFluxStrings`.
 
-## Assumption Candidates
+## Source/Support Boundaries
 - Full Weinberg-Witten no-go input is not re-assumed here; source-faithful
   no-go statements live in the Weinberg-Witten benchmark/QFT S-matrix lane.
 
@@ -47,4 +47,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Source/support boundaries triaged for typed Lean migration

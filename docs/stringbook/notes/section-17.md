@@ -76,9 +76,9 @@
   and full orientifold charge/tension dictionaries remain future theorem
   substrate rather than active source-claim packages.
 
-## Assumption Candidates
-- No active Section-17 package assumption is considered discharged by this
-  note.  Future gaps should return as narrow typed support boundaries only when
+## Source/Support Boundaries
+- No active Section-17 package source/support boundary is considered discharged by this
+  note.  Future gaps should return as narrow source/support boundaries only when
   a theorem-bearing Lean substrate names the missing mathematical or physical
   step.
 
@@ -102,4 +102,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Source/support boundaries triaged for typed Lean migration

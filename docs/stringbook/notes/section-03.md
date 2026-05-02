@@ -63,7 +63,7 @@
   `stringBackgroundBetaToSpacetimeEom`,
   `stringBackgroundCOneTachyonMassless`.
 
-## Assumption Candidates
+## Source/Support Boundaries
 - None active for the current Section-03 substrate.  The background layer now
   derives beta-to-EOM transport from componentwise identification and derives the
   displayed `c=1` massless relation directly from the lightlike momentum
@@ -88,4 +88,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Retired assumptions removed from `PhysicsLogic/Assumptions.lean`
+- [x] Retired source/support boundaries removed from `PhysicsLogic/Assumptions.lean`

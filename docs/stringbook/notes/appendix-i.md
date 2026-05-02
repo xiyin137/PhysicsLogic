@@ -19,9 +19,9 @@
 - `LiouvilleMarginalityData`: relation between `Q,b` and central charge.
 - `LiouvilleDozzRecursionData`: degenerate-insertion recursion constraints for Liouville structure constants.
 
-## Retired Assumption Candidates
-- The Appendix-I assumption-discharge exports and candidate
-  `AssumptionId` entries were removed from active Lean code during
+## Retired Source/Support Boundaries
+- The Appendix-I source/support-discharge exports and candidate
+  legacy source/support entries were removed from active Lean code during
   Sprint A cleanup. The typed sigma-model, Buscher-duality,
   gauged-WZW/coset, and Liouville interfaces remain as paper parsing
   surfaces; their claims should be represented by theorem statements
@@ -50,4 +50,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumption pass-through candidates retired; typed physics interfaces retained
+- [x] Source/support pass-through candidates retired; typed physics interfaces retained

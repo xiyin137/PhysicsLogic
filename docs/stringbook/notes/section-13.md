@@ -74,7 +74,7 @@
   explicit formula definitions and local Lean examples for the finite Section-13
   arithmetic substrate.
 - Removed the old source-claim package records and retired the
-  `stringDbraneDynamicsBosonic*` support ids from the active assumption
+  `stringDbraneDynamicsBosonic*` support ids from the active registry
   registry.
 - Source pass consulted `references/stringbook/string notes.tex` lines
   7526-8075 before encoding the replacement.
@@ -87,17 +87,17 @@
   tachyon condensation, derivative corrections to DBI, exact Liouville ZZ/FZZT
   bootstrap, and the matrix-model long-string duality.
 
-## Retired Assumption Candidates
-- Retired `AssumptionId`: `stringDbraneDynamicsBosonicOpenClosedPerturbation`.
-- Retired `AssumptionId`: `stringDbraneDynamicsBosonicDiscTachyonAmplitudes`.
-- Retired `AssumptionId`: `stringDbraneDynamicsBosonicDiscChanPatonGaugeStructure`.
-- Retired `AssumptionId`: `stringDbraneDynamicsBosonicCylinderOpenClosedDuality`.
-- Retired `AssumptionId`: `stringDbraneDynamicsBosonicNambuGotoTensionMatching`.
-- Retired `AssumptionId`: `stringDbraneDynamicsBosonicDilatonTDualityRelations`.
-- Retired `AssumptionId`: `stringDbraneDynamicsBosonicBornInfeldGaugeInvariance`.
-- Retired `AssumptionId`: `stringDbraneDynamicsBosonicGravitonDilatonExchange`.
-- Retired `AssumptionId`: `stringDbraneDynamicsBosonicCOneZzRollingTachyon`.
-- Retired `AssumptionId`: `stringDbraneDynamicsBosonicCOneFzztLongStrings`.
+## Retired Source/Support Boundaries
+- Retired source/support boundary: `stringDbraneDynamicsBosonicOpenClosedPerturbation`.
+- Retired source/support boundary: `stringDbraneDynamicsBosonicDiscTachyonAmplitudes`.
+- Retired source/support boundary: `stringDbraneDynamicsBosonicDiscChanPatonGaugeStructure`.
+- Retired source/support boundary: `stringDbraneDynamicsBosonicCylinderOpenClosedDuality`.
+- Retired source/support boundary: `stringDbraneDynamicsBosonicNambuGotoTensionMatching`.
+- Retired source/support boundary: `stringDbraneDynamicsBosonicDilatonTDualityRelations`.
+- Retired source/support boundary: `stringDbraneDynamicsBosonicBornInfeldGaugeInvariance`.
+- Retired source/support boundary: `stringDbraneDynamicsBosonicGravitonDilatonExchange`.
+- Retired source/support boundary: `stringDbraneDynamicsBosonicCOneZzRollingTachyon`.
+- Retired source/support boundary: `stringDbraneDynamicsBosonicCOneFzztLongStrings`.
 
 ## Subsections
 - [x] 13.1 Open+closed bosonic string perturbation theory (p.261)
@@ -118,4 +118,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean formula declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Source/support boundaries triaged for typed Lean migration

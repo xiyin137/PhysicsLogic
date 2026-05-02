@@ -1,7 +1,7 @@
 # PhysicsLogic
 
-PhysicsLogic builds a paradigm-aware Lean 4 architecture for representing the
-logical structure of theoretical physics.
+PhysicsLogic builds a paradigm-aware Lean 4 architecture for reconstructing the
+logical structure of theoretical-physics papers.
 
 The goal is physics-faithful representation with honest proof boundaries:
 - make assumptions visible,
@@ -20,7 +20,7 @@ Lean toolchain: `leanprover/lean4:v4.29.0-rc1`.
 
 ## Mission And Scope
 
-PhysicsLogic is for parsing physics logic:
+PhysicsLogic is for parsing and reconstructing physics logic:
 - which paradigm commitments determine what counts as a state, observable,
   measurement, equivalence, explanation, or physical question,
 - how broad technical concepts such as universality, phases of matter,
@@ -30,13 +30,14 @@ PhysicsLogic is for parsing physics logic:
 - how frameworks relate or conflict.
 
 `Papers/` are benchmark clients of the library. They are not the organizing
-principle of the library.
+principle of the reusable library, but they are the standard that tests whether
+the reusable interfaces actually recover paper arguments.
 
 PhysicsLogic is not:
 - a replacement for rigorous analysis/topology/operator-algebra formalization,
 - a numerical/simulation codebase.
 
-## Core Design: Tracked Physical Assumptions
+## Core Design: Typed Boundaries
 
 The intended import/definition order is:
 
@@ -47,26 +48,25 @@ The intended import/definition order is:
 
 This order is represented by `PhysicsLogic/Philosophy/`.
 
-All non-derived physical premises are tracked through:
-- `PhysicsLogic/Assumptions.lean`
-- `PhysicsAssumption` (traceability wrapper)
-- `AssumptionId.*` (stable string IDs)
-- `assumptionRegistry` (master human-readable registry)
-- `ASSUMPTIONS.md` (generated project-wide catalog)
+Non-derived inputs are tracked through typed boundaries, not through erased
+proof-token ceremony:
 
-Assumption-token theorem style:
-
-```lean
-(h_phys : PhysicsAssumption AssumptionId.someFact P) : P := by
-  exact h_phys.proof
-```
+- `PhysicsLogic/Assumptions.lean` defines stable support/source identifiers,
+  `SourceClaim`, `SourceClaimFor`, source-claim alignment, and assumption
+  classifications.
+- `PhysicsLogic/PaperLogic/Support.lean` supplies support ids, source locators,
+  support origins, and ledgers for paper-facing claims.
+- `ASSUMPTIONS.md` is a generated catalog of remaining named support/debt
+  boundaries. It is a report, not the architecture.
 
 Rules:
-- never use Lean `axiom` declarations,
-- never pass raw string literals as `PhysicsAssumption` IDs,
-- always use `AssumptionId.*`,
-- keep IDs stable after introduction.
-- classify mathematical debt separately from irreducible physics input.
+- never use Lean `axiom` declarations;
+- keep source/literature support ids stable after introduction;
+- use direct hypotheses, law-bearing fields, `SourceClaimFor`, or explicit
+  support ledgers for imported content;
+- classify mathematical debt separately from irreducible physics input;
+- do not turn a support boundary into a theorem by merely re-exporting the
+  supplied proof.
 
 ## Physics-First Modeling Conventions
 
@@ -171,17 +171,21 @@ When adding or changing Lean content:
 - keep only declarations that serve paper-parsing vocabulary, grammar,
   sentences, argument structure, or gap honesty,
 - prefer typed fields and explicit hypotheses over hidden assumptions,
-- use `PhysicsAssumption AssumptionId.*` only for explicit physical premises
-  that are not derived here,
+- use direct hypotheses, law-bearing fields, `SourceClaimFor`, source ledgers,
+  or classified support boundaries for imported premises,
 - keep signatures informative and non-vacuous,
-- avoid wrappers, source-claim ceremony, numerical-literal physics constants,
-  and public theorems that merely compute arithmetic on definitions.
+- avoid wrappers, label-only source-claim ceremony, numerical-literal physics
+  constants, and public theorems that merely compute arithmetic on definitions.
 
-When adding a new physical assumption:
-1. Add a new stable ID in `AssumptionId` (`PhysicsLogic/Assumptions.lean`).
-2. Add a concise description in `assumptionRegistry`.
-3. Use that ID at theorem/definition call sites.
-4. Build the affected targets locally before pushing.
+When adding a new support or source boundary:
+1. Prefer a direct theorem hypothesis or a law field if the premise belongs to
+   the surrounding object.
+2. Use `SourceClaim`/`SourceClaimFor` when a paper, textbook, or literature
+   source supplies a specific proposition.
+3. Add or reuse a stable support id and source locator where applicable.
+4. Record mathematical debt with a replacement target when a future local or
+   imported proof is expected.
+5. Build the affected targets locally before pushing.
 
 When touching any Lean code:
 - do not introduce `axiom`,
@@ -193,5 +197,10 @@ When touching any Lean code:
 
 `PhysicsLogic/Papers` is intentionally looser than `Core`:
 - paper modules may contain incomplete benchmark translations while arguments are being mapped,
+- a satisfactory paper benchmark must let the reader reconstruct the source
+  paper's logic from Lean declarations alone: theorem signatures, typed
+  argument chains, claim dependencies, support ids, and faithfulness ledgers,
+- docstrings, comments, notes, and prose summaries may orient a reader, but they
+  do not count as reconstruction evidence,
 - temporary benchmark debt must be explicit as support/source-review debt and must not leak into reusable library definitions,
 - `Core` remains the strict target for architecture-level soundness.

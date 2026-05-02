@@ -72,21 +72,21 @@
   claims, positivity/range conditions, and formula laws now live directly on
   the relevant data structures.
 
-## Assumption Candidates
-- Mapped `AssumptionId`: `stringHeteroticWorldsheetChiralSupersymmetry`.
-- Mapped `AssumptionId`: `stringHeteroticLambdaGsoCurrentAlgebras`.
-- Mapped `AssumptionId`: `stringHeteroticPhysicalSpectrumCohomology`.
-- Mapped `AssumptionId`: `stringHeteroticPerturbativeAmplitudePrescription`.
-- Mapped `AssumptionId`: `stringHeteroticTreeLevelEffectiveCouplings`.
-- Mapped `AssumptionId`: `stringHeteroticGreenSchwarzAnomalyCoupling`.
-- Mapped `AssumptionId`: `stringHeteroticNonBpsSpinorMassRenormalization`.
-- Mapped `AssumptionId`: `stringHeteroticBackgroundNlsmGaugeLorentzAnomaly`.
-- Mapped `AssumptionId`: `stringHeteroticCalabiYauStandardEmbedding`.
-- Mapped `AssumptionId`: `stringHeteroticStromingerSystem`.
-- Mapped `AssumptionId`: `stringHeteroticFourDEffectiveFiPotential`.
-- Mapped `AssumptionId`: `stringHeteroticOneLoopFiMassTerm`.
-- Mapped `AssumptionId`: `stringHeteroticTwoLoopVacuumEnergyFromBoundary`.
-- Mapped `AssumptionId`: `stringHeteroticShiftedVacuumSupersymmetryRestoration`.
+## Source/Support Boundaries
+- Mapped source/support boundary: `stringHeteroticWorldsheetChiralSupersymmetry`.
+- Mapped source/support boundary: `stringHeteroticLambdaGsoCurrentAlgebras`.
+- Mapped source/support boundary: `stringHeteroticPhysicalSpectrumCohomology`.
+- Mapped source/support boundary: `stringHeteroticPerturbativeAmplitudePrescription`.
+- Mapped source/support boundary: `stringHeteroticTreeLevelEffectiveCouplings`.
+- Mapped source/support boundary: `stringHeteroticGreenSchwarzAnomalyCoupling`.
+- Mapped source/support boundary: `stringHeteroticNonBpsSpinorMassRenormalization`.
+- Mapped source/support boundary: `stringHeteroticBackgroundNlsmGaugeLorentzAnomaly`.
+- Mapped source/support boundary: `stringHeteroticCalabiYauStandardEmbedding`.
+- Mapped source/support boundary: `stringHeteroticStromingerSystem`.
+- Mapped source/support boundary: `stringHeteroticFourDEffectiveFiPotential`.
+- Mapped source/support boundary: `stringHeteroticOneLoopFiMassTerm`.
+- Mapped source/support boundary: `stringHeteroticTwoLoopVacuumEnergyFromBoundary`.
+- Mapped source/support boundary: `stringHeteroticShiftedVacuumSupersymmetryRestoration`.
 
 ## Subsections
 - [x] 11.1 The worldsheet theory and string spectrum (p.209)
@@ -107,4 +107,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Source/support boundaries triaged for typed Lean migration

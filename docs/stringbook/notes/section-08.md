@@ -50,21 +50,21 @@
 - `HigherLoopVacuumVanishingData`
 - `FourGravitonCouplingFunctionData`
 
-## Assumption Candidates
-- Candidate new `AssumptionId`: `stringSuperExplicitTreeLevelPcoAmplitude`.
-- The NSNS picture-raising candidate is retired from the assumption registry;
+## Source/Support Boundaries
+- Candidate source/support boundary: `stringSuperExplicitTreeLevelPcoAmplitude`.
+- The NSNS picture-raising candidate is retired from the active registry;
   the QFT lane keeps the state/operator law structure as typed CFT data.
-- Candidate new `AssumptionId`: `stringSuperExplicitNsnsThreePointSupergravity`.
-- Candidate new `AssumptionId`: `stringSuperExplicitNsnsFourPointTreeKernel`.
-- Candidate new `AssumptionId`: `stringSuperExplicitFourPointLowEnergyExpansion`.
-- Candidate new `AssumptionId`: `stringSuperExplicitRrFourPointTreeKernel`.
-- Candidate new `AssumptionId`: `stringSuperExplicitOneLoopNsnsSpinStructure`.
-- Candidate new `AssumptionId`: `stringSuperExplicitOneLoopNsnsVanishingLowMultiplicity`.
-- Candidate new `AssumptionId`: `stringSuperExplicitOneLoopNsnsFourPointLeading`.
-- Candidate new `AssumptionId`: `stringSuperExplicitOneLoopRrFourPoint`.
-- Candidate new `AssumptionId`: `stringSuperExplicitHigherGenusGhostCorrelators`.
-- Candidate new `AssumptionId`: `stringSuperExplicitHigherLoopVacuumVanishing`.
-- Candidate new `AssumptionId`: `stringSuperExplicitFourGravitonCouplingFunction`.
+- Candidate source/support boundary: `stringSuperExplicitNsnsThreePointSupergravity`.
+- Candidate source/support boundary: `stringSuperExplicitNsnsFourPointTreeKernel`.
+- Candidate source/support boundary: `stringSuperExplicitFourPointLowEnergyExpansion`.
+- Candidate source/support boundary: `stringSuperExplicitRrFourPointTreeKernel`.
+- Candidate source/support boundary: `stringSuperExplicitOneLoopNsnsSpinStructure`.
+- Candidate source/support boundary: `stringSuperExplicitOneLoopNsnsVanishingLowMultiplicity`.
+- Candidate source/support boundary: `stringSuperExplicitOneLoopNsnsFourPointLeading`.
+- Candidate source/support boundary: `stringSuperExplicitOneLoopRrFourPoint`.
+- Candidate source/support boundary: `stringSuperExplicitHigherGenusGhostCorrelators`.
+- Candidate source/support boundary: `stringSuperExplicitHigherLoopVacuumVanishing`.
+- Candidate source/support boundary: `stringSuperExplicitFourGravitonCouplingFunction`.
 
 ## Current Formalization Mapping
 - `PhysicsLogic/QFT/CFT/TwoDimensional/SuperstringVertices.lean`:
@@ -91,5 +91,5 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumption candidates triaged; detached package predicates retired in
+- [x] Source/support boundary candidates triaged; detached package predicates retired in
   favor of typed law fields on data structures.

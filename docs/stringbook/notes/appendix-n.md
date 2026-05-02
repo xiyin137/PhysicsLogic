@@ -24,8 +24,8 @@
   package records; each needs typed differential-geometric substrate or a
   concrete theorem-bearing example.
 
-## Assumption Candidates
-- No active assumption IDs are maintained for Appendix N package summaries.
+## Source/Support Boundaries
+- No active source/support boundary IDs are maintained for Appendix N package summaries.
   The old source-claim wrappers were retired because they did not provide
   derived physics content.
 
@@ -57,4 +57,4 @@
 - [ ] Remaining geometric/form/action equations require typed substrate
 - [x] Dependency chain to prior sections identified
 - [x] Multiplet Lean declarations implemented
-- [ ] Remaining candidates deliberately not mapped to active assumptions
+- [ ] Remaining candidates deliberately not mapped to active source/support boundaries

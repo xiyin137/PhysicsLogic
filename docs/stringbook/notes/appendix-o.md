@@ -1,6 +1,6 @@
 # Appendix O: Anomalies
 
-- Status: string anomaly package assumptions retired; coefficient theorems active
+- Status: string anomaly package source/support boundaries retired; coefficient theorems active
 - Source page start: 789
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
 - Draft Lean target: `PhysicsLogic/QFT/PathIntegral/Anomalies.lean`, `PhysicsLogic/StringTheory/Anomalies.lean`
@@ -23,9 +23,9 @@
   `typeIHeteroticFactorizedPolynomial`, `greenSchwarzCounterVariation`:
   superstring anomaly-cancellation coefficient formulas.
 
-## Assumption Candidates
-- Retired the QFT-lane anomaly candidate `AssumptionId` entries and
-  assumption-discharge definitions. The coefficient, descent, and
+## Source/Support Boundaries
+- Retired the QFT-lane anomaly candidate legacy source/support entries and
+  source/support-discharge definitions. The coefficient, descent, and
   anomaly-polynomial laws now live as fields on Appendix-O data structures.
 - Retired string package ids: `stringAnomalyTypeIibCancellation`,
   `stringAnomalyTypeIHeteroticFactorization`,
@@ -67,4 +67,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] String and QFT anomaly package assumptions retired from `PhysicsLogic/Assumptions.lean`
+- [x] String and QFT anomaly package source/support boundaries retired from `PhysicsLogic/Assumptions.lean`

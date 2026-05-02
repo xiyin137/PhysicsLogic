@@ -1,6 +1,10 @@
 # PhysicsLogic Module TODO — Architectural Review & Roadmap
 
-(Formerly `Core/` — renamed to avoid confusion with rigorous formalization modules.)
+Historical working log.  Current authority lives in `AGENTS.md`,
+`agents_chat.md`, `docs/indexes/architecture-spec.md`,
+`docs/indexes/papers.md`, and `docs/indexes/next-stage-plan.md`.  The sections
+below preserve earlier audit context and may describe APIs that have since been
+retired; they are not current instructions unless confirmed by the active docs.
 
 ## Vision
 
@@ -30,8 +34,8 @@ Phase A and Phase B infrastructure work completed:
 - **Non-Papers `True` placeholders removed**: all structural `True` placeholders and vacuous `∃ ..., True` patterns removed from non-Papers modules.
 - **Historical local guards**: this period briefly used local scripts and a
   temporary automation experiment. Those files are no longer part of the
-  current design; use the documented `lake build` and `rg` commands in
-  `blueprint.md`/`agent.md` instead.
+  current design; use the documented `lake build` commands and
+  `scripts/audit_physicslogic.sh` instead.
 - **Papers aggregator added**: new `PhysicsLogic.Papers` aggregator target for
   full papers build.
 
@@ -203,10 +207,11 @@ Phase C hardening started:
 - Historical local guard scripts checked structural signature patterns
   (`: True`, `→ True`) in non-Papers modules and non-Papers `sorry`
   regressions. These scripts are no longer current repo infrastructure.
-- Added master assumptions file `PhysicsLogic/Assumptions.lean` with:
-  - `PhysicsAssumption` wrapper (no extra proof power),
-  - stable `AssumptionId.*` labels,
-  - central `assumptionRegistry`.
+- Added the historical master assumptions file `PhysicsLogic/Assumptions.lean`
+  with stable support labels and a central registry.  The old generic
+  proof-token wrapper has since been retired from the active interface; current
+  work uses direct hypotheses, law-bearing fields, `SourceClaimFor`, support
+  ledgers, and classified replacement targets.
 - Historical assumption-registry guard ensured assumption labels were defined
   and registered; current checks should be run with documented local commands
   unless scripts are deliberately restored.
@@ -377,7 +382,7 @@ Open follow-up:
 - Instantiate `HilbertTensorProductSpace` and
   `PointwiseBoundaryValueRepresentative` in canonical benchmark examples so
   the hardened tensor and Wightman interfaces are exercised concretely.
-- Replace routine mathematical `PhysicsAssumption`s, starting with
+- Replace routine mathematical support/debt boundaries, starting with
   Lorentz/Poincare group laws and finite-dimensional quantum-information
   theorems, by proofs or Mathlib imports.
 - Migrate old `Dimful` aliases to `Quantity dimension` opportunistically so

@@ -25,9 +25,9 @@
   level-central-charge relations.
 - `SmallN4SpectralFlowData`: inner spectral-flow map interface for `${\cal N}=4`.
 
-## Retired Assumption Candidates
-- The Appendix-J assumption-discharge exports and candidate
-  assumption-registry entries were removed from active Lean code during
+## Retired Source/Support Boundaries
+- The Appendix-J source/support-discharge exports and candidate
+  source/support-registry entries were removed from active Lean code during
   Sprint A cleanup. The typed `(1,1)` and `(2,2)` superspace,
   Neveu-Schwarz/Ramond, superconformal mode-algebra, and spectral-flow
   interfaces remain as paper-parsing surfaces; their claims should become
@@ -62,4 +62,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumption pass-through candidates retired; typed Appendix-J interfaces retained
+- [x] Source/support pass-through candidates retired; typed Appendix-J interfaces retained

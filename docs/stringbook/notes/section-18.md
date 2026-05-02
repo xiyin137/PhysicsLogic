@@ -84,8 +84,8 @@
   interfaces such as parameter maps, charge lattices, BPS tension equations,
   modular-action data, or action-functional boundary laws.
 
-## Assumption Candidates
-- The former `stringDuality*` assumption ids were retired with the deleted
+## Source/Support Boundaries
+- The former `stringDuality*` source/support ids were retired with the deleted
   Lean package. Reintroduce support ids only when attached to a concrete,
   physics-bearing interface.
 
@@ -118,5 +118,5 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted, then retired after interface audit
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`, then retired with
+- [x] Source/support boundaries triaged for typed Lean migration, then retired with
   the deleted package

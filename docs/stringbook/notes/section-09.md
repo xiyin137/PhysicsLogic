@@ -65,17 +65,17 @@
   kappa-symmetry variation in curved superspace, and explicit non-flat
   supergravity backgrounds remain theorem frontiers.
 
-## Retired Assumption Candidates
-- Retired `AssumptionId`: `stringSuperBackgroundNsrHilbertGsoDecomposition`.
-- Retired `AssumptionId`: `stringSuperBackgroundNsnsScftDeformation`.
-- Retired `AssumptionId`: `stringSuperBackgroundNsnsNlsmSuperspaceAction`.
-- Retired `AssumptionId`: `stringSuperBackgroundNsnsTreeEffectiveAction`.
-- Retired `AssumptionId`: `stringSuperBackgroundCalabiYau22Structure`.
-- Retired `AssumptionId`: `stringSuperBackgroundCalabiYauRicciFlatTopForm`.
-- Retired `AssumptionId`: `stringSuperBackgroundCalabiYauInstantonBFieldPhase`.
-- Retired `AssumptionId`: `stringSuperBackgroundGreenSchwarzKappaSymmetry`.
-- Retired `AssumptionId`: `stringSuperBackgroundLightConeGaugeSpectrum`.
-- Retired `AssumptionId`: `stringSuperBackgroundSuperspaceTorsionHConstraints`.
+## Retired Source/Support Boundaries
+- Retired source/support boundary: `stringSuperBackgroundNsrHilbertGsoDecomposition`.
+- Retired source/support boundary: `stringSuperBackgroundNsnsScftDeformation`.
+- Retired source/support boundary: `stringSuperBackgroundNsnsNlsmSuperspaceAction`.
+- Retired source/support boundary: `stringSuperBackgroundNsnsTreeEffectiveAction`.
+- Retired source/support boundary: `stringSuperBackgroundCalabiYau22Structure`.
+- Retired source/support boundary: `stringSuperBackgroundCalabiYauRicciFlatTopForm`.
+- Retired source/support boundary: `stringSuperBackgroundCalabiYauInstantonBFieldPhase`.
+- Retired source/support boundary: `stringSuperBackgroundGreenSchwarzKappaSymmetry`.
+- Retired source/support boundary: `stringSuperBackgroundLightConeGaugeSpectrum`.
+- Retired source/support boundary: `stringSuperBackgroundSuperspaceTorsionHConstraints`.
 
 ## Subsections
 - [x] 9.1 General (NS,NS) backgrounds (p.184)
@@ -91,4 +91,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Source/support boundaries triaged for typed Lean migration

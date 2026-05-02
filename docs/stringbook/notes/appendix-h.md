@@ -20,8 +20,8 @@
 - `NarainLatticeData`: even/self-dual modular invariance interface for Narain-lattice CFT.
 - `NarainCocycleData`: associativity condition for lattice cocycle phases in vertex-operator OPE.
 
-## Retired Assumption Candidates
-- The Appendix-H assumption-discharge exports and candidate assumption-registry
+## Retired Source/Support Boundaries
+- The Appendix-H source/support-discharge exports and candidate source/support-registry
   entries were removed from active Lean code during Sprint A cleanup. The typed
   Ising crossing, defect-fusion, orbifold, anomaly/discrete-torsion, and
   Narain-lattice interfaces remain as paper-parsing surfaces; their claims
@@ -57,4 +57,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumption pass-through candidates retired; typed Appendix-H interfaces retained
+- [x] Source/support pass-through candidates retired; typed Appendix-H interfaces retained

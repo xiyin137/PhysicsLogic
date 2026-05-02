@@ -29,11 +29,25 @@ Keep a declaration only when it serves at least one paper-parsing role:
   feasible and documented `sorry` boundaries where the mathematics is deferred;
 - argument structure: dependencies between theorem statements that mirror the
   paper's reasoning;
-- gap honesty: explicit assumptions, support ids, anchors, or docstrings that
-  say what remains unproved.
+- gap honesty: explicit assumptions, support ids, anchors, typed ledgers, or
+  source boundaries that say what remains unproved.
 
-Do not add declarations whose only purpose is catalog shape, source-claim
-ceremony, schema completeness, or arithmetic restatement of a definition.
+Do not add declarations whose only purpose is catalog shape, label-only
+source-claim ceremony, schema completeness, or arithmetic restatement of a
+definition.
+
+## Paper Benchmark Standard
+
+`PhysicsLogic/Papers/` files are satisfactory only when the paper logic can be
+reconstructed from Lean declarations alone.  A reader should be able to recover
+the essential claim sequence, dependencies, support boundaries, and derivation
+gaps by inspecting theorem signatures, typed argument-chain records, claim
+headers, support ids, and faithfulness ledgers.
+
+Docstrings, comments, notes, and summaries are allowed as orientation, but they
+do not count as reconstruction evidence.  Reusable physics definitions discovered
+while reconstructing a paper belong in domain modules; paper files may keep
+paper-specific argument maps, source locators, and gap ledgers.
 
 ## Modeling Rules
 
@@ -56,7 +70,8 @@ ceremony, schema completeness, or arithmetic restatement of a definition.
 - `axiom` declarations are forbidden.
 - `sorry` is allowed only as an explicit typed gap. A theorem or lemma using
   `sorry` must have a docstring saying what is deferred and what would close
-  the proof.
+  the proof. The docstring explains the gap; the theorem statement or support
+  boundary must still carry the formal content.
 - Public theorems named after physics content must do physics work. Pure
   definitional arithmetic should be an `example`, a private lemma, or removed.
 - Re-export wrappers such as `theorem foo := bar` are usually deleted; callers

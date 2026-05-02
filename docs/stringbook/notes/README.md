@@ -8,7 +8,7 @@ Each file in this directory corresponds to one top-level unit from the book:
 For each unit, record:
 - concise reading summary
 - candidate formalization units
-- assumptions to introduce or reuse
+- source/support boundaries to introduce or reuse
 - extraction checklist completion
 
 ## Progress Snapshot (2026-03-01)
@@ -19,8 +19,7 @@ For each unit, record:
 - Current emphasis: appendices that feed `PhysicsLogic/QFT/*` lanes.
 
 ## Naming Convention
-- When possible, list assumption candidates using prospective `AssumptionId`-style
-  keys so migration into `PhysicsLogic/Assumptions.lean` is direct.
+- When possible, list source/support boundary candidates using prospective stable source/support keys so later Lean migration names the proposition and its replacement target directly.
 
 ## Regeneration Behavior
 `./scripts/stringbook_sync_notes.sh` creates missing templates but does not

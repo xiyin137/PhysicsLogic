@@ -68,7 +68,7 @@
 
 ## Formalization Progress
 - Implemented in `PhysicsLogic/StringTheory/GeometricSingularities.lean`:
-  all listed Section-19 string units are present and assumption-wired.
+  all listed Section-19 string units are present and source/support-wired.
 - Deleted the empty `PhysicsLogic/StringTheory/SingularityCFTBridge.lean`
   compatibility boundary after its orbifold/DSLST/mirror/conifold bridge
   packages were retired. Future singularity/CFT work should strengthen the
@@ -77,37 +77,37 @@
   replaced boolean checklist fields in Section-19 string and bridge data
   structures with claim-typed fields
   (`GeometricSingularityClaim := Prop`, `SingularityBridgeClaim := Prop`) and
-  removed `= true` placeholders from package predicates and bridge assumptions.
+  removed `= true` placeholders from package predicates and bridge source/support boundaries.
 - Retired the detached Section-19 string package predicates. NS5/Taub-NUT,
   orbifold, DSLST, conifold, and M-theory singularity equations now live as
   fields on the corresponding law-bearing data structures.
 - Retained the QFT conformal-manifold interfaces in
   `PhysicsLogic/QFT/CFT/TwoDimensional/ConformalManifolds.lean`; removed the
-  corresponding QFT-lane assumption-discharge exports and registry entries.
+  corresponding QFT-lane source/support-discharge exports and registry entries.
 - Hardened the `k=2` orbifold conformal-manifold surface so the fixed-point,
   ALE triplet, and flat `B`-period counts live as laws on
   `OrbifoldKTwoConformalManifoldData`, rather than as a detached theorem-shaped
   predicate.
 
-## Assumption Candidates
-- Mapped `AssumptionId`: `stringSingularityNs5TaubNutTDuality`.
-- Mapped `AssumptionId`: `stringSingularityOrbifoldNFourTwistMarginal`.
-- Mapped `AssumptionId`: `stringSingularityOrbifoldConformalManifoldSingularPoints`.
-- Mapped `AssumptionId`: `stringSingularityOrbifoldWrappedDbraneGaugeEnhancement`.
-- Mapped `AssumptionId`: `stringSingularityOrbifoldFractionalBraneBoundaryState`.
-- Mapped `AssumptionId`: `stringDslstDoubleScalingCosetBackground`.
-- Mapped `AssumptionId`: `stringDslstSu2CosetNTwoStructure`.
-- Mapped `AssumptionId`: `stringDslstSl2CosetCigarSpectrum`.
-- Mapped `AssumptionId`: `stringDslstCigarLiouvilleMirrorDuality`.
-- Mapped `AssumptionId`: `stringDslstMasslessSpectrumSixDInterpretation`.
-- Mapped `AssumptionId`: `stringConifoldGeometryDeformedResolvedMetrics`.
-- Mapped `AssumptionId`: `stringConifoldTypeIibTransitionWrappedD3Hypermultiplet`.
-- Mapped `AssumptionId`: `stringConifoldTypeIiaTransitionWrappedD2Hypermultiplet`.
-- Mapped `AssumptionId`: `stringConifoldWorldsheetInstantonExpansion`.
-- Mapped `AssumptionId`: `stringConifoldSingularCftGlsmLiouvilleLimit`.
-- Mapped `AssumptionId`: `stringMTheoryOrbifoldSingularityGaugeSector`.
-- Mapped `AssumptionId`: `stringMTheoryGTwoConeBranchesAssociativeCycles`.
-- Mapped `AssumptionId`: `stringMTheoryQuantumModuliCurveTrialityInvariant`.
+## Source/Support Boundaries
+- Mapped source/support boundary: `stringSingularityNs5TaubNutTDuality`.
+- Mapped source/support boundary: `stringSingularityOrbifoldNFourTwistMarginal`.
+- Mapped source/support boundary: `stringSingularityOrbifoldConformalManifoldSingularPoints`.
+- Mapped source/support boundary: `stringSingularityOrbifoldWrappedDbraneGaugeEnhancement`.
+- Mapped source/support boundary: `stringSingularityOrbifoldFractionalBraneBoundaryState`.
+- Mapped source/support boundary: `stringDslstDoubleScalingCosetBackground`.
+- Mapped source/support boundary: `stringDslstSu2CosetNTwoStructure`.
+- Mapped source/support boundary: `stringDslstSl2CosetCigarSpectrum`.
+- Mapped source/support boundary: `stringDslstCigarLiouvilleMirrorDuality`.
+- Mapped source/support boundary: `stringDslstMasslessSpectrumSixDInterpretation`.
+- Mapped source/support boundary: `stringConifoldGeometryDeformedResolvedMetrics`.
+- Mapped source/support boundary: `stringConifoldTypeIibTransitionWrappedD3Hypermultiplet`.
+- Mapped source/support boundary: `stringConifoldTypeIiaTransitionWrappedD2Hypermultiplet`.
+- Mapped source/support boundary: `stringConifoldWorldsheetInstantonExpansion`.
+- Mapped source/support boundary: `stringConifoldSingularCftGlsmLiouvilleLimit`.
+- Mapped source/support boundary: `stringMTheoryOrbifoldSingularityGaugeSector`.
+- Mapped source/support boundary: `stringMTheoryGTwoConeBranchesAssociativeCycles`.
+- Mapped source/support boundary: `stringMTheoryQuantumModuliCurveTrialityInvariant`.
 
 ## Subsections
 - [x] 19.1 NS5-branes and Taub-NUT space (p.409)
@@ -139,4 +139,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] String assumptions mapped; QFT conformal-manifold pass-throughs retired
+- [x] String source/support boundaries mapped; QFT conformal-manifold pass-throughs retired

@@ -38,12 +38,12 @@
   `PhysicsLogic/QFT/TQFT/FusionInstances.lean`:
   `su24_F` is now channel-sensitive through `su24_F_phase` instead of a flat
   `1` value on all compatible channels.
-- Added assumption IDs and registry wiring:
+- Added source/support boundary IDs and registry wiring:
   `riemannSurfaceModuliPlumbingCoordinates`,
   `cftTorusOnePointModularCovariance`,
   `cftHigherGenusPantsDecompositionConsistency`.
 
-## Tracked Assumption IDs
+## Tracked Source/Support Boundaries
 - `riemannSurfaceModuliPlumbingCoordinates`
 - `cftTorusOnePointModularCovariance`
 - `cftHigherGenusPantsDecompositionConsistency`
@@ -62,4 +62,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Source/support boundaries triaged for typed Lean migration

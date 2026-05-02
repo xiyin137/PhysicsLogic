@@ -9,6 +9,11 @@ Current high-value claim lanes:
   spectrum, and vacuum data; global PCT/spin-statistics/Haag claims should
   enter as theorem statements when their paper hypotheses are modeled.
 - Witten constraints: source-reviewed regulated-system input for the Witten
-  index in 4d N=1 SYM.
+  index in 4d `N = 1` SYM, still incomplete until the paper's calculation can
+  be reconstructed from Lean declarations alone.
 - Quantum information: entropy inequalities remain mostly imported; the
   no-cloning superposition obstruction now has local Lean proof content.
+
+Claim records are not a substitute for paper logic.  A benchmark paper claim
+must be connected to typed premises, support boundaries, and reconstruction
+ledgers before it counts as part of a satisfactory paper interface.

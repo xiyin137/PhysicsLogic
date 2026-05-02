@@ -32,6 +32,6 @@ appendix extraction directly informs non-Papers core development.
 - For each appendix note in `docs/stringbook/notes/appendix-*.md`, add:
   - target module(s) from this crosswalk,
   - minimal declarations to add/update,
-  - assumption candidates (new or reused).
+  - source/support boundary candidates (new or reused).
 - Appendix D extraction is Wightman-first; AQFT is only in scope when explicitly
   requested as a separate algebraic reformulation task.

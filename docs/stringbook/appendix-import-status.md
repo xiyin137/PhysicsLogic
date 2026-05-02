@@ -4,7 +4,7 @@ This file tracks whether each appendix (`A` through `R`) is mapped to concrete
 `PhysicsLogic` modules and whether those modules are re-exported through the
 core aggregators (`PhysicsLogic.Core` -> `QuantumFieldTheory` / `StringTheory` / etc.).
 
-Last audited: 2026-03-01 (local workspace audit).
+Last audited: 2026-05-02 (documentation-standard pass).
 
 | Appendix | Primary PhysicsLogic Targets | Aggregator Path |
 |---|---|---|
@@ -31,4 +31,6 @@ Last audited: 2026-03-01 (local workspace audit).
 - Any appendix import is considered complete only if:
   1. the target module path(s) exist in the repository,
   2. each target is reachable through an aggregator imported by `PhysicsLogic/Core.lean`,
-  3. `docs/stringbook/notes/appendix-*.md` target lines match the active mapping.
+  3. `docs/stringbook/notes/appendix-*.md` target lines match the active mapping,
+  4. imported claims land as typed Lean structures, equations, laws, source/support
+     boundaries, or explicit gaps rather than prose-only package notes.

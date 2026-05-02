@@ -166,7 +166,7 @@ Source modules currently backing those lanes:
 - Remaining source-facing string claim boundaries are discharged through
   the generic `SourceClaimFor` evidence with aligned support ids and statements.
 - Cross-lane bridge builders consume established law structures and theorems
-  directly; they must not introduce raw `PhysicsAssumption` parameters.
+  directly; they must not introduce retired generic assumption-token parameters.
 - Avoid hidden assumptions and raw-string assumption labels.
 - Keep declarations composable so they can later be linked to deeper QFT/GR/CFT modules.
 - Encode worldsheet diffeomorphism/reparameterization invariance explicitly in

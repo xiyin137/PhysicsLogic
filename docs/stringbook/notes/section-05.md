@@ -44,8 +44,8 @@
 - `zeroMasslessFieldDictionary_values`
 - `identityBackgroundIndependenceMap`
 
-## Retired Assumption Candidates
-- The former `stringSft*` assumption ids for closed-SFT package discharge have
+## Retired Source/Support Boundaries
+- The former `stringSft*` source/support ids for closed-SFT package discharge have
   been removed from the active registry.
 - Full BRST-form, plumbing-cycle, geometric-master-equation, and
   background-independence derivations remain future theorem frontiers; they must
@@ -72,7 +72,7 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Retired source-claim assumption mapping removed from
+- [x] Retired source-claim source/support mapping removed from
   `PhysicsLogic/Assumptions.lean`
 - [ ] Full BRST/plumbing/background-independence claims derived from concrete
   CFT and moduli-space constructions

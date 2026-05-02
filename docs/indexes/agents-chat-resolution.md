@@ -18,7 +18,7 @@ problem.
 | Build graph let `Papers`/`StringTheory` pass independently of `Core` | Resolved at the root target. `PhysicsLogic.lean` now imports `Philosophy`, `MathSupport`, `Core`, `Papers`, and `StringTheory`, so `lake build PhysicsLogic` is the unified local health check. |
 | Triple-indirection in Philosophy/PaperLogic/Provenance IDs | Resolved in Lean. The `PhysicsLogic.Provenance` alias facade was retired; architecture code imports `PhysicsLogic.Philosophy`, and source/benchmark metadata imports `PhysicsLogic.PaperLogic` directly. |
 | Universe spaghetti | Addressed by policy and backlog. `docs/indexes/universe-policy.md` defines default universe expectations and flags files with more than four explicit universes for simplification when touched. |
-| Blueprint size/drift | Addressed by adding a concise stable spec. `blueprint.md` remains the comprehensive design log requested by the user; `docs/indexes/architecture-spec.md` is the short contributor entry point. |
+| Blueprint size/drift | Resolved by replacing the stale redesign memo. `blueprint.md` is now the active next-stage mission blueprint and defers to `AGENTS.md`, `agents_chat.md`, `architecture-spec.md`, `papers.md`, and `next-stage-plan.md`. |
 | QFT UV-complete versus EFT versus Wilsonian distinction was prose-only | Resolved in Lean. `PhysicsLogic.QFT.Frameworks` now exposes `UVCompletionStatus`, `QFTFramework`, nonperturbative/perturbative predicates, mode agreement, and validity-regime agreement. UV-complete local QFTs, derivative EFTs, Wilsonian effective actions, and QCD sectors now have `toQFTFramework` views and smoke tests in `PhysicsLogicTest`. |
 | OS reconstruction used generic physics assumption wrapper | Resolved locally. `QFT.Euclidean.WickRotation` now keeps the reconstruction conclusion as a typed predicate rather than an assumption-discharge export. |
 | AQFT axioms retained four old `net.mul` projection sites | Resolved locally. `QFT.AQFT.Axioms` now states locality using Mathlib multiplication notation on local C*-algebra carriers. |
@@ -185,7 +185,7 @@ formalization remain as visible migration work.
 | 5.7 no CategoryTheory | Resolved in Lean | The TQFT core now imports and uses Mathlib category, symmetric monoidal category, and strong monoidal functor APIs. |
 | 5.8 no MeasureTheory | Resolved in Lean | Path-integral and action interfaces import/use Mathlib measure and integral APIs. |
 | 6.1 PaperLogic/Philosophy parallel namespaces | Resolved in Lean | IDs are Philosophy-owned, `PaperLogic` aliases them for existing source/benchmark code, and the old `PhysicsLogic.Provenance` alias hop has been deleted. |
-| 6.2 blueprint too long/contradictory | Addressed by design policy | The user explicitly requested a comprehensive implementation blueprint. Contradiction risk is handled by precedence notes, this disposition ledger, and the index atlas rather than by truncating the working design record during the rewrite. |
+| 6.2 blueprint too long/contradictory | Resolved by doc rewrite | The old comprehensive redesign memo has been replaced by an active next-stage blueprint centered on paper reconstructibility, source/support boundaries, and local audits. |
 | 6.3 missing `docs/indexes` | Resolved | The promised atlas exists: `claims.md`, `papers.md`, `frameworks.md`, `paradigms.md`, `supports.md`, `bridges.md`, `conflicts.md`, `paper-coverage.md`, plus this ledger. |
 | 6.4 Mathlib pinned to `master` | Resolved | Lake files pin concrete revisions. |
 | 6.5 core build broken | Resolved | Local focused and broad builds pass; the fresh stale-cache report was cleared by rebuilding `PhysicsLogic.Core`. |
@@ -200,11 +200,9 @@ formalization remain as visible migration work.
 Some Claude recommendations were not implemented literally because they
 conflict with the user's active direction or with repository safety rules.
 
-- The blueprint was not cut to 1500-2000 lines because the user requested a
-  comprehensive rewrite-ready design document.  The mitigation is to keep
-  canonical navigation in `docs/indexes/` and to treat `blueprint.md` as a
-  detailed design log until the architecture stabilizes enough for a concise
-  spec extraction.
+- The old blueprint-length concern is superseded.  `blueprint.md` is now a
+  concise active blueprint, while `docs/indexes/blueprint-archive-2026-04-26.md`
+  remains historical context.
 - No commit was created because commits require a direct user request in this
   workspace.  The resolution artifact is therefore this tracked ledger plus
   local build/scan evidence, not a git-history boundary.
@@ -381,10 +379,9 @@ dispositions:
   owned by `Papers.WeinbergWitten` now live in
   `QFT/Smatrix/WeinbergWitten.lean`.  `PhysicsLogicTest.lean` exercises the
   direct theorem surfaces and reconstruction ledgers.
-- **Blueprint length**: the blueprint remains the comprehensive design log the
-  user requested.  The stable entry point is `architecture-spec.md`; duplicate
-  blueprint text should be trimmed after implementation stabilizes rather than
-  during a semantic rewrite.
+- **Blueprint drift**: the older comprehensive blueprint has since been
+  replaced by the active next-stage blueprint.  `architecture-spec.md` remains
+  the concise architecture entry point.
 
 ## Codex Follow-Up: 2026-04-26
 
@@ -525,8 +522,8 @@ The §29.5 and §30 residual concerns are now reflected in code and tests:
 Remaining tracked debt:
 
 - The full repo-wide assumption-discharge rename is still open.
-- FormalizationStack consumers beyond Bell remain paper-benchmark migration
-  work and must be substantive, not placeholder stacks.
+- Paper reconstruction harnesses beyond Bell remain benchmark migration work and
+  must be substantive, not placeholder stacks.
 - The `notes : String` audit remains a per-site semantic migration.
 
 Local validation:
@@ -575,7 +572,7 @@ Remaining debt:
 - continue the per-site `notes : String` semantic audit;
 - migrate source-facing QFT/CFT `Prop` fields to `SourceClaim` where provenance
   becomes part of the logical interface;
-- build substantive FormalizationStack consumers beyond Bell.
+- build substantive paper reconstruction harnesses beyond Bell.
 
 ## StringTheory Discharge And Benchmark-Stack Follow-Up: 2026-04-26
 
@@ -609,7 +606,7 @@ Remaining tracked concerns:
 - non-StringTheory `h_phys.proof` theorem-shaped pass-throughs;
 - per-site migration of physics-bearing `notes : String` content;
 - targeted audit of non-StringTheory QFT/CFT `Prop` fields;
-- deeper FormalizationStack coverage for WittenConstraints, Weinberg-Witten,
+- deeper paper reconstruction coverage for WittenConstraints, Weinberg-Witten,
   and the remaining benchmark files.
 
 ## Repo-Wide Discharge And SourceClaim Follow-Up: 2026-04-26

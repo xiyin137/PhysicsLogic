@@ -25,15 +25,16 @@
    - definition inventory
    - claim inventory (theorems/propositions/equations)
    - dependency chain to earlier units
-   - candidate assumptions and whether each should become a new `AssumptionId`.
+   - candidate support/source boundaries and whether they need a stable support id.
 4. Implement Lean artifacts:
    - minimal declarations in `PhysicsLogic/StringTheory/` (or existing topical modules)
-   - explicit assumptions via `PhysicsAssumption AssumptionId.*`
+   - explicit source/literature inputs via `SourceClaim` or `SourceClaimFor`
+     when a proposition is imported from the book rather than derived locally
 5. Run checks:
-   - `./scripts/check_nonpapers_invariants.sh`
-   - `./scripts/check_physics_assumptions_registry.sh`
-   - `./scripts/check_physics_assumption_usage.sh`
-   - `lake build PhysicsLogic.Core`
+   - `lake build PhysicsLogic.StringTheory`
+   - `lake build PhysicsLogic`
+   - `lake build PhysicsLogicTest`
+   - `scripts/audit_physicslogic.sh --skip-build` after a successful build
 6. Record completion status + unresolved blockers in the unit note.
 
 ## Delivery Phases
@@ -78,11 +79,10 @@
 
 ## Quality Gates
 - No `axiom` declarations.
-- No raw string-literal IDs for `PhysicsAssumption`.
+- No raw string-literal support IDs when a stable support id is required.
 - No non-Papers vacuous placeholders (`∃ ..., True`, `: True`, `→ True`).
 - Every appendix `A`-`R` must stay mapped to existing modules with aggregator
   reachability tracked in `docs/stringbook/appendix-import-status.md`.
-- New assumptions must be:
-  - added in `PhysicsLogic/Assumptions.lean`
-  - added to `assumptionRegistry`
-  - reflected in `ASSUMPTIONS.md`.
+- New source inputs must name the proposition they supply.  Use a direct theorem
+  hypothesis, a law-bearing field, or `SourceClaimFor` with an aligned support
+  id; do not add package wrappers that merely say a source was "used."

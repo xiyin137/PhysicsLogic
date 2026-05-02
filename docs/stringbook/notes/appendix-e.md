@@ -30,17 +30,17 @@
   `VirasoroBlockRecurrence`.
 - Weyl-anomaly and Virasoro-block recurrence laws live directly on those
   structures rather than in detached package predicates.
-- Added assumption IDs and registry wiring:
+- Added source/support boundary IDs and registry wiring:
   `cft2dStressTensorOPEDefinesVirasoro`,
   `cft2dWeylAnomalyPolyakovFunctional`,
   `cft2dCrossingAssociativity`,
   `cft2dZamolodchikovRecurrenceValidity`.
 
-## Assumption Candidates
-- Candidate new `AssumptionId`: `cft2dStressTensorOPEDefinesVirasoro`.
-- Candidate new `AssumptionId`: `cft2dWeylAnomalyPolyakovFunctional`.
-- Candidate new `AssumptionId`: `cft2dCrossingAssociativity`.
-- Candidate new `AssumptionId`: `cft2dZamolodchikovRecurrenceValidity`.
+## Source/Support Boundaries
+- Candidate source/support boundary: `cft2dStressTensorOPEDefinesVirasoro`.
+- Candidate source/support boundary: `cft2dWeylAnomalyPolyakovFunctional`.
+- Candidate source/support boundary: `cft2dCrossingAssociativity`.
+- Candidate source/support boundary: `cft2dZamolodchikovRecurrenceValidity`.
 
 ## Subsections
 - [x] E.1 2D conventions (p.682)
@@ -59,4 +59,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Source/support boundaries triaged for typed Lean migration

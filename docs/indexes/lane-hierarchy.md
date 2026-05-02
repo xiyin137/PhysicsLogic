@@ -18,6 +18,10 @@ Paper formalizations should import downward from the paradigm and technical
 framework layers before stating paper-specific claims. They should not define
 new foundational concepts merely because a paper uses them.
 
+The benchmark paper layer is held to the reconstruction standard: paper-specific
+argument chains, supports, and gaps must be visible in Lean declarations rather
+than supplied only by docstrings or notes.
+
 Paper examples should use the canonical ID constructors from
 `PhysicsLogic.PaperLogic.Basic`/`PhysicsLogic.Philosophy.Basic` directly in
 claim headers, supports, bridges, and faithfulness ledgers; for example,

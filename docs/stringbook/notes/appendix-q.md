@@ -27,14 +27,14 @@
   local counterterm-recovery check: non-singlet long-string counterterm
   formula and finite algebra sanity check.
 
-## Assumption Candidates
-- No active MQM assumption ids remain in the registry after the package cleanup.
+## Source/Support Boundaries
+- No active MQM source/support ids remain in the registry after the package cleanup.
   Future instanton, singlet-sector, reflection, and integral-equation claims
   should return only as narrow typed gaps with replacement targets, or as
   theorem-bearing Lean derivations from the matrix-model substrate.
 
 ## Current Formalization Mapping
-- Retired the old assumption-discharge package records from
+- Retired the old source/support-discharge package records from
   `PhysicsLogic/QFT/Euclidean/MatrixQuantumMechanics.lean`.
 - Current Lean content keeps local algebraic checks for diagonal canonical
   commutator coefficients, Fermi branch-density, Born-amplitude outgoing-leg
@@ -57,4 +57,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Source/support boundaries triaged for typed Lean migration

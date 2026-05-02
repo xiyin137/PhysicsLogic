@@ -31,3 +31,6 @@ organized by physics content and dependency structure.
 - Link appendices through `appendix-qft-crosswalk.md` whenever they feed QFT modules.
 - For path-integral/QFT actions, prefer complex-valued functionals unless a
   Euclidean/classical-real restriction is explicitly intended.
+- Do not let source-package rows or prose notes stand in for formal content:
+  migrate claims into typed structures, displayed equations, law-bearing
+  certificates, or explicit source/support gaps.

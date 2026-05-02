@@ -26,7 +26,7 @@
   `WightmanToEuclideanContinuation`.
 - Implemented in `PhysicsLogic/QFT/CFT/Basic.lean`:
   `StressTensorConformalCurrents`, `RadialQuantizationOPEDecomposition`.
-- Added assumption-wired interface:
+- Added source/support-wired interface:
   `RadialQuantizationOPEConvergence`
   in `PhysicsLogic/QFT/CFT/Basic.lean`.
 - Hardened `PhysicsLogic/QFT/Wightman/Operators.lean` placeholder interfaces:
@@ -38,13 +38,13 @@
   `PoincareTransformGen d -> UnitaryOp H` representation interface with explicit
   identity and composition laws (`poincare_identity`, `poincare_compose`).
 
-## Assumption Candidates
+## Source/Support Boundaries
 - Reuse existing: `wightmanTemperedness`, `wightmanSpinStatistics`, `wightmanPctTheorem`.
 - Reuse existing: `aqftGnsExistence`, `aqftReehSchlieder`.
 - The Wightman/Euclidean analytic-continuation grammar is retained through
   the forward-tube and time-ordering predicates in `WickRotation.lean`, not
   as a registry-backed discharge or standalone reconstruction target label.
-- Candidate new `AssumptionId`: `cftRadialQuantizationOpeConvergence`.
+- Candidate source/support boundary: `cftRadialQuantizationOpeConvergence`.
 
 ## Subsections
 - [x] D.1 Field operators (p.676)
@@ -60,5 +60,5 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumption candidates triaged; analytic-continuation interfaces retained
+- [x] Source/support boundary candidates triaged; analytic-continuation interfaces retained
   as typed predicates.

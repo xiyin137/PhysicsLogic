@@ -72,8 +72,8 @@
   recovery, Chan-Paton count positivity, and positive-power checks are anonymous
   local `example`s rather than public theorem exports.
 
-## Retired Assumption Candidates
-- Removed from the active assumption registry:
+## Retired Source/Support Boundaries
+- Removed from the active registry:
   `stringDinstantonTransseriesAndModuliIntegral`,
   `stringDinstantonCOneZzContributionAndNormalization`,
   `stringDinstantonTypeIIBAxioDilatonExpansion`,
@@ -102,4 +102,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Retired package assumptions removed from `PhysicsLogic/Assumptions.lean`
+- [x] Retired package source/support boundaries removed from `PhysicsLogic/Assumptions.lean`

@@ -4,8 +4,18 @@ This directory is the local navigation atlas for the repository.  It is
 manually maintained for now; generated extraction can replace individual files
 once the Lean metadata stabilizes.
 
-The indexes are descriptive, not authority.  Lean declarations remain the
-source of truth.
+The current authority order is:
+
+1. `AGENTS.md`
+2. `agents_chat.md`
+3. `architecture-spec.md`
+4. `papers.md`
+5. `next-stage-plan.md`
+6. `universe-policy.md` and `notes-policy.md`
+
+Indexes are descriptive unless they are listed above as active policy.  Lean
+declarations remain the product source of truth.  Archive and review documents
+are historical context, not current instructions.
 
 - [Agents chat resolution ledger](agents-chat-resolution.md)
 - [Stable architecture spec](architecture-spec.md)

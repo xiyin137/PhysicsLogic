@@ -27,17 +27,17 @@
 - `scalarExchangePoleLocation`
 - `mellinFlatSpaceCorrectionBound`
 
-## Retired Assumption Candidates
-- Retired `AssumptionId`: `stringHolographyScalarBoundaryCondition`.
-- Retired `AssumptionId`: `stringHolographyScalarTwoPointFunction`.
-- Retired `AssumptionId`: `stringHolographyGaugeCurrentDictionary`.
-- Retired `AssumptionId`: `stringHolographyGravityStressTensorDictionary`.
-- Retired `AssumptionId`: `stringHolographyRegulatedGravityAction`.
-- Retired `AssumptionId`: `stringHolographyWittenCubicThreePoint`.
-- Retired `AssumptionId`: `stringHolographyMellinConstraints`.
-- Retired `AssumptionId`: `stringHolographyMellinContactAmplitudeUnity`.
-- Retired `AssumptionId`: `stringHolographyMellinExchangePoleSeries`.
-- Retired `AssumptionId`: `stringHolographyMellinFlatSpaceLimit`.
+## Retired Source/Support Boundaries
+- Retired source/support boundary: `stringHolographyScalarBoundaryCondition`.
+- Retired source/support boundary: `stringHolographyScalarTwoPointFunction`.
+- Retired source/support boundary: `stringHolographyGaugeCurrentDictionary`.
+- Retired source/support boundary: `stringHolographyGravityStressTensorDictionary`.
+- Retired source/support boundary: `stringHolographyRegulatedGravityAction`.
+- Retired source/support boundary: `stringHolographyWittenCubicThreePoint`.
+- Retired source/support boundary: `stringHolographyMellinConstraints`.
+- Retired source/support boundary: `stringHolographyMellinContactAmplitudeUnity`.
+- Retired source/support boundary: `stringHolographyMellinExchangePoleSeries`.
+- Retired source/support boundary: `stringHolographyMellinFlatSpaceLimit`.
 
 ## Current Formalization Mapping
 - Implemented in `PhysicsLogic/StringTheory/Holography.lean`:
@@ -68,4 +68,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Stale assumptions removed from `PhysicsLogic/Assumptions.lean`
+- [x] Stale source/support boundaries removed from `PhysicsLogic/Assumptions.lean`

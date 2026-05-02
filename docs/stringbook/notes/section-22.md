@@ -131,37 +131,37 @@
 - `AdS3MixedFluxSemiclassicalQuantumMatchFromSecondOrderCftData` (QFT lane)
 - `ads3_mixed_flux_semiclassical_quantum_match_consistency_from_second_order_cft` (QFT lane)
 
-## Assumption Candidates
-- Candidate new `AssumptionId`: `stringAdS3D1D5InstantonChargeMap`.
-- Candidate new `AssumptionId`: `stringAdS3D1D5BranchStructure`.
-- Candidate new `AssumptionId`: `stringAdS3D1D5InstantonModuliDimension`.
-- Candidate new `AssumptionId`: `stringAdS3D1D5NearHorizonGeometry`.
-- Candidate new `AssumptionId`: `stringAdS3D1D5CentralCharge`.
-- Candidate new `AssumptionId`: `stringAdS3D1D5ConformalManifoldUduality`.
-- Candidate new `AssumptionId`: `stringAdS3D1D5SymmetricOrbifoldLocus`.
-- Candidate new `AssumptionId`: `stringAdS3BosonicWzwLevelRadius`.
-- Candidate new `AssumptionId`: `stringAdS3BosonicSpectralFlow`.
-- Candidate new `AssumptionId`: `stringAdS3BosonicPhysicalSpectrum`.
-- Candidate new `AssumptionId`: `stringAdS3BosonicMassShell`.
-- Candidate new `AssumptionId`: `stringAdS3NsnsSuperstringWorldsheet`.
-- Candidate new `AssumptionId`: `stringAdS3NsnsSuperstringMassShell`.
-- Candidate new `AssumptionId`: `stringAdS3MixedFluxParameterization`.
-- Candidate new `AssumptionId`: `stringAdS3MixedFluxMuKDefinition`.
-- Candidate new `AssumptionId`: `stringAdS3MixedFluxLongStringSpectrumTransition`.
-- Candidate new `AssumptionId`: `stringAdS3MixedFluxPulsatingTurningPoint`.
-- Candidate new `AssumptionId`: `stringAdS3MixedFluxPulsatingIntegralQuantization`.
-- Candidate new `AssumptionId`: `stringAdS3MixedFluxPulsatingBohrSommerfeld`.
-- Candidate new `AssumptionId`: `stringAdS3MixedFluxPulsatingShift`.
-- Candidate new `AssumptionId`: `stringAdS3MixedFluxPulsatingThresholdPole`.
-- Candidate new `AssumptionId`: `stringAdS3MixedFluxSftRrDeformation`.
-- Candidate new `AssumptionId`: `stringAdS3MixedFluxMassShiftFromFourPoint`.
-- Candidate new `AssumptionId`: `stringAdS3MixedFluxFiniteKWzwFourPointReduction`.
-- Candidate new `AssumptionId`: `stringAdS3MixedFluxWzwOpeStructureConstants`.
-- Candidate new `AssumptionId`: `stringAdS3MixedFluxRrTwoStringBracketStructure`.
-- Retired the QFT-lane D1-D5 conformal-manifold candidate `AssumptionId`
+## Source/Support Boundaries
+- Candidate source/support boundary: `stringAdS3D1D5InstantonChargeMap`.
+- Candidate source/support boundary: `stringAdS3D1D5BranchStructure`.
+- Candidate source/support boundary: `stringAdS3D1D5InstantonModuliDimension`.
+- Candidate source/support boundary: `stringAdS3D1D5NearHorizonGeometry`.
+- Candidate source/support boundary: `stringAdS3D1D5CentralCharge`.
+- Candidate source/support boundary: `stringAdS3D1D5ConformalManifoldUduality`.
+- Candidate source/support boundary: `stringAdS3D1D5SymmetricOrbifoldLocus`.
+- Candidate source/support boundary: `stringAdS3BosonicWzwLevelRadius`.
+- Candidate source/support boundary: `stringAdS3BosonicSpectralFlow`.
+- Candidate source/support boundary: `stringAdS3BosonicPhysicalSpectrum`.
+- Candidate source/support boundary: `stringAdS3BosonicMassShell`.
+- Candidate source/support boundary: `stringAdS3NsnsSuperstringWorldsheet`.
+- Candidate source/support boundary: `stringAdS3NsnsSuperstringMassShell`.
+- Candidate source/support boundary: `stringAdS3MixedFluxParameterization`.
+- Candidate source/support boundary: `stringAdS3MixedFluxMuKDefinition`.
+- Candidate source/support boundary: `stringAdS3MixedFluxLongStringSpectrumTransition`.
+- Candidate source/support boundary: `stringAdS3MixedFluxPulsatingTurningPoint`.
+- Candidate source/support boundary: `stringAdS3MixedFluxPulsatingIntegralQuantization`.
+- Candidate source/support boundary: `stringAdS3MixedFluxPulsatingBohrSommerfeld`.
+- Candidate source/support boundary: `stringAdS3MixedFluxPulsatingShift`.
+- Candidate source/support boundary: `stringAdS3MixedFluxPulsatingThresholdPole`.
+- Candidate source/support boundary: `stringAdS3MixedFluxSftRrDeformation`.
+- Candidate source/support boundary: `stringAdS3MixedFluxMassShiftFromFourPoint`.
+- Candidate source/support boundary: `stringAdS3MixedFluxFiniteKWzwFourPointReduction`.
+- Candidate source/support boundary: `stringAdS3MixedFluxWzwOpeStructureConstants`.
+- Candidate source/support boundary: `stringAdS3MixedFluxRrTwoStringBracketStructure`.
+- Retired the QFT-lane D1-D5 conformal-manifold candidate source/support boundary
   entries; their laws now live on typed D1-D5 data structures.
 - Retired the QFT-lane AdS3 current-algebra and mixed-flux candidate
-  assumption entries and pass-through definitions. The typed law structures
+  source/support entries and pass-through definitions. The typed law structures
   and the induced mass-shift Lean theorems remain as the active paper-parsing
   substrate.
 
@@ -190,4 +190,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped; QFT conformal-manifold and current-algebra pass-throughs retired
+- [x] Source/support boundaries mapped; QFT conformal-manifold and current-algebra pass-throughs retired

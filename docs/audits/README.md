@@ -3,6 +3,11 @@
 This directory contains tracked audit artifacts for the balanced development
 campaign.
 
+The CSV files are generated inventories used by local audits.  They count as
+rewrite deltas when regenerated, but they are not semantic review input unless
+they have been line-read end to end.  Current policy lives in `AGENTS.md`,
+`agents_chat.md`, and `docs/indexes/`.
+
 `definition_soundness.csv` is the S1 typed-declaration inventory. It is a
 first-pass mechanical scan over structures, classes, and inductives, not a
 final quality judgment. Rows marked `fix` or `needs-review` seed the human

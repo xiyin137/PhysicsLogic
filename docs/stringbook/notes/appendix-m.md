@@ -24,18 +24,18 @@
 - `N2PrepotentialData`: `${\cal N}=2` prepotential-determined `K`/`tau` data.
 - `ThreeDN2SigmaDtermData`, `ThreeDN3QuarticSuperpotentialData`: 3D supersymmetric Chern-Simons-matter reduction data.
 
-## Assumption Candidates
-- Candidate new `AssumptionId`: `symSuperPoincareAlgebra`.
-- Candidate new `AssumptionId`: `symSuperPoincareMasslessMultipletDimension`.
-- Candidate new `AssumptionId`: `symSuperPoincareBpsBound`.
-- Candidate new `AssumptionId`: `symSuperspaceN1Algebra4d`.
-- Candidate new `AssumptionId`: `symSuperspaceN1ChiralConstraint`.
-- Candidate new `AssumptionId`: `symSuperspaceN1VectorFieldStrengthGaugeInvariant`.
-- Candidate new `AssumptionId`: `qftSusyN1HolomorphicOneLoopBeta`.
-- Candidate new `AssumptionId`: `qftSusyN1NsvzBetaRelation`.
-- Candidate new `AssumptionId`: `qftSusyN2PrepotentialConstraints`.
-- Candidate new `AssumptionId`: `qftSusy3dN2SigmaDtermRelation`.
-- Candidate new `AssumptionId`: `qftSusy3dN3QuarticSuperpotential`.
+## Source/Support Boundaries
+- Candidate source/support boundary: `symSuperPoincareAlgebra`.
+- Candidate source/support boundary: `symSuperPoincareMasslessMultipletDimension`.
+- Candidate source/support boundary: `symSuperPoincareBpsBound`.
+- Candidate source/support boundary: `symSuperspaceN1Algebra4d`.
+- Candidate source/support boundary: `symSuperspaceN1ChiralConstraint`.
+- Candidate source/support boundary: `symSuperspaceN1VectorFieldStrengthGaugeInvariant`.
+- Candidate source/support boundary: `qftSusyN1HolomorphicOneLoopBeta`.
+- Candidate source/support boundary: `qftSusyN1NsvzBetaRelation`.
+- Candidate source/support boundary: `qftSusyN2PrepotentialConstraints`.
+- Candidate source/support boundary: `qftSusy3dN2SigmaDtermRelation`.
+- Candidate source/support boundary: `qftSusy3dN3QuarticSuperpotential`.
 
 ## Current Formalization Mapping
 - Implemented in `PhysicsLogic/Symmetries/SuperPoincare.lean`:
@@ -67,4 +67,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Source/support boundaries triaged for typed Lean migration

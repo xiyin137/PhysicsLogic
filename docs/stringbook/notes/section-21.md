@@ -47,8 +47,8 @@
   numerical and functional relations remain explicit Lean propositions on the
   law structures.
 
-## Assumption Candidates
-- No project-level assumption identifiers are retained for this section's old
+## Source/Support Boundaries
+- No project-level source/support identifiers are retained for this section's old
   package layer. Future hardening should refine the current typed labels into
   explicit quotient maps, representation data, superalgebra actions, or theorem
   boundaries rather than reintroducing source-claim package fields.
@@ -76,4 +76,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Old package assumption candidates retired from `PhysicsLogic/Assumptions.lean`
+- [x] Old package source/support boundary candidates retired from `PhysicsLogic/Assumptions.lean`

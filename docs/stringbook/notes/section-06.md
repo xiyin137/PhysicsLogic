@@ -47,11 +47,11 @@
   `SuperstringMasslessSectorPackage`, and
   `SpacetimeSupersymmetryAlgebraPackage` records were retired from the active
   library because they were source-claim package surfaces, not derivations.
-- Their active `AssumptionId` rows were removed.  Full super-Polyakov gauge
+- Their active legacy source/support rows were removed.  Full super-Polyakov gauge
   fixing, BRST-current OPEs, picture-changing cohomology, massless
   vertex-operator classification, and spacetime-SUSY current algebra must
   return only as typed substrates with theorem-bearing examples or as explicit
-  future support boundaries.
+  future source/support boundaries.
 
 ## Current Formalization Mapping
 - `PhysicsLogic/StringTheory/SuperstringQuantization.lean` now contains the
@@ -94,4 +94,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Retired package assumptions removed from `PhysicsLogic/Assumptions.lean`
+- [x] Retired package source/support boundaries removed from `PhysicsLogic/Assumptions.lean`

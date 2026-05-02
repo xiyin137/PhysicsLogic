@@ -21,8 +21,8 @@
 - `AbelianDualityTwistedSuperpotentialMatch`: dual twisted-superpotential matching up to linear/constant redefinitions.
 - `CigarLiouvilleMirrorDuality`: mirror-equivalence interface between cigar and Liouville SCFT descriptions.
 
-## Assumption Candidates
-- Appendix-K QFT-lane assumption candidates are retired. The Lean target keeps
+## Source/Support Boundaries
+- Appendix-K QFT-lane source/support boundary candidates are retired. The Lean target keeps
   the LG, GLSM, duality, phase-flow, and mirror-map interfaces as typed Lean
   interfaces rather than registry-backed discharge exports.
 
@@ -60,4 +60,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumption candidates triaged; typed RG-flow interfaces retained.
+- [x] Source/support boundary candidates triaged; typed RG-flow interfaces retained.

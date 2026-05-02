@@ -1,6 +1,6 @@
 # Appendix A: Frequently used formulae and conventions
 
-- Status: package assumptions retired; theorem-bearing convention formulas active
+- Status: package source/support boundaries retired; theorem-bearing convention formulas active
 - Source page start: 651
 - Source files: `references/stringbook/string notes.tex`, `references/stringbook/string notes.pdf`, `references/stringbook/stringrefs.bib`
 - Draft Lean target: `PhysicsLogic/StringTheory/Conventions.lean`
@@ -45,7 +45,7 @@
 - `TypeIIDimensionlessCouplingConventionPackage`
 - `MTheoryScaleTensionConventionPackage`
 
-The corresponding `stringConventions*` assumption ids have been removed from
+The corresponding `stringConventions*` source/support ids have been removed from
 the active registry.  Appendix-A convention formulas now live as explicit
 formula definitions with derived algebraic facts, not as source-claim packages.
 
@@ -69,4 +69,4 @@ formula definitions with derived algebraic facts, not as source-claim packages.
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations replaced by formula/theorem content
-- [x] Retired package assumptions removed from `PhysicsLogic/Assumptions.lean`
+- [x] Retired package source/support boundaries removed from `PhysicsLogic/Assumptions.lean`

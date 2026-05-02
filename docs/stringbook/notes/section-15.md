@@ -84,8 +84,8 @@
   states exact, Erler-Maccaferri intertwiners produce an idempotent projection,
   and open+closed BV residuals vanish under displayed cancellation hypotheses.
 
-## Retired Assumption Candidates
-- Removed from the active assumption registry:
+## Retired Source/Support Boundaries
+- Removed from the active registry:
   `stringOsftClassicalBvAInfinityStructure`,
   `stringOsftEquationGaugeAInfinityRelations`,
   `stringOsftWittenCubicStarAlgebra`,
@@ -123,4 +123,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Retired package assumptions removed from `PhysicsLogic/Assumptions.lean`
+- [x] Retired package source/support boundaries removed from `PhysicsLogic/Assumptions.lean`

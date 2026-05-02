@@ -60,7 +60,7 @@ rather than more metadata.
 | 7 | Free Klein-Gordon/Wightman canonical instance | Open, with scalar/AQFT pre-steps | Stage 3 milestone; affine and plane-wave massless KG substrates plus a concrete commutative AQFT load test now landed; full nonzero Wightman/KG remains open |
 | 8 | Infinite-dimensional SUSY oscillator | Open | Stage 4 milestone |
 | 9 | U(1) Maxwell canonical instance | Partial | Affine electric, magnetic, and combined constant-field computations, gauge-invariant action/energy/stress observables, and first framework realization landed; full quantized Maxwell remains open |
-| 10 | `FormalizationStack` consumers beyond Bell | Partial | Deepen WittenConstraints and Weinberg-Witten stacks |
+| 10 | Paper reconstruction harnesses beyond Bell | Partial | Deepen WittenConstraints and Weinberg-Witten with typed argument chains, claim dependencies, nonempty ledgers, and bridge/support records |
 | 11 | Standard Model as composite | Closed as first slice | Continue technical SM content |
 | 12 | Notes-policy count refresh | Closed, but stale prose remains | Keep docs synchronized to audit budget |
 | 13 | AQFT old projection cleanup | Closed | Keep scan gate |
@@ -116,9 +116,10 @@ Deliverables:
 
 - This tracked plan exists and is linked from the index atlas.
 - README root-target description matches `PhysicsLogic.lean`.
-- Stale notes-count references are corrected to the current audit budget:
-  129 default notes fields and 201 total notes declarations/assignments under
-  `PhysicsLogic/`.
+- Stale notes-count references are marked historical, and current docs state the
+  semantic rule: notes are commentary only; load-bearing content must move into
+  typed fields, laws, support ids, anchors, theorem statements, or local audit
+  data.
 - The audit script checks all forbidden forms named by the blueprint:
   `sorry`, `axiom`, `Bool`, theorem-shaped `_via_assumption`,
   `Classical.choose`, `fun _ => True`, direct `True` placeholders, and blanket
@@ -225,7 +226,7 @@ Deliverables:
 Acceptance:
 
 - The canonical Schwarzschild example no longer relies on a raw
-  `metric_well_formed : PhysicsAssumption`.
+  metric-well-formed support token in place of explicit metric/domain laws.
 - No core file exports an uninstantiated `SchwarzschildTheory` field bundle.
 - `PhysicsLogicTest.lean` checks the constructor and the resulting black-hole
   horizon fields.
@@ -318,7 +319,7 @@ Deliverables:
 
 Acceptance:
 
-- Notes budgets do not increase.
+- Note-bearing interfaces do not add load-bearing prose without typed migration.
 - New unit-facing code prefers `Quantity dimension`.
 - `IsLimitOf` has at least one nontrivial consumer.
 
@@ -328,8 +329,8 @@ Target duration: 2-4 weeks.
 
 Deliverables:
 
-- Deepen WittenConstraints and Weinberg-Witten benchmark stacks beyond singleton
-  shape where the paper content supports it.
+- Deepen WittenConstraints and Weinberg-Witten benchmark harnesses beyond
+  singleton theorem-carrier shape where the paper content supports it.
 - After the full Stage 4 SUSY oscillator and SU(N) `T^3` count land, promote
   WittenConstraints beyond its current partially-proved theorem-index role by
   replacing the generic `nonzero_index_input` support with computed-index and
@@ -373,6 +374,6 @@ lake build PhysicsLogicTest
 scripts/audit_physicslogic.sh --skip-build
 ```
 
-The week is not complete if any gate fails, notes budgets increase without an
-explicit typed migration rationale, or a new public interface lands without a
-test/example assertion.
+The week is not complete if any gate fails, note-bearing interfaces add
+load-bearing prose without typed migration, or a new public interface lands
+without a test/example assertion.

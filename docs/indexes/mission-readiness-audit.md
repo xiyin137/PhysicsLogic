@@ -1,6 +1,6 @@
 # Mission Readiness Audit
 
-Date: 2026-04-26
+Date: 2026-05-02
 
 This audit tracks the refined mission standard from `agents_chat.md`:
 PhysicsLogic should accurately define physics concepts so Lean can represent
@@ -17,7 +17,7 @@ corrections it depends on must be accurate and load-bearing.
 | Gate | Required check | Current status |
 | --- | --- | --- |
 | Definition accuracy | Concepts used by benchmark papers match the physics object they claim to model. | Ongoing; high-risk fixes for Berezinian, black holes, fermionic actions, curvature, Wightman distributions, and counterterms are closed. |
-| Logical-flow capture | Paper steps are represented as typed claims, supports, bridges, or derived theorems; hidden assumptions are explicit. | Mostly in place for current paper files; Weinberg-Witten current branch remains partial. |
+| Logical-flow capture | Paper steps are represented as typed claims, supports, bridges, argument chains, ledgers, or derived theorems; hidden assumptions are explicit. | Standard is now explicit, but paper files should not be promoted until their logic is reconstructible from Lean declarations alone. WittenConstraints and Weinberg-Witten remain partial. |
 | Misconception correction | Relevant misconceptions have typed `MisconceptionFormalization` payloads and nonanonymous anchors. | Catalog has typed payloads; benchmark-specific coverage review remains open. |
 | Bridge explicitness | Cross-lane arguments use typed bridge records rather than prose slogans. | Wightman-AQFT is the template; more bridges are needed for Lagrangian-Hamiltonian, classical-quantum, and Wightman-Schwinger flows. |
 | Canonical-instance load test | At least one concrete example exercises each major lane's definitions. | Stages 2-4 cover GR, Wightman/KG, SUSY, and Maxwell. |
@@ -30,7 +30,7 @@ corrections it depends on must be accurate and load-bearing.
 | `SUSYQuantumMechanics` | State space, algebra, trace-class support, spectrum support, and vacuum criterion are explicit. | Usable; infinite-dimensional oscillator remains open. |
 | `Z2GradedStateSpace` | Bosonic/fermionic sectors are parity eigensectors with decomposition and intersection laws. | Closed for current interface; finite validation exists. |
 | `PositiveEnergyPairingData` | Positive-energy pairing uses a supercharge, preserves positive energy, and swaps sectors. | Interface present; canonical oscillator consumer remains open. |
-| `SUSYBoundaryConditionData` | Boundary data must state preserved supercharges and completeness. | Present; source-specific WC audit remains open. |
+| `SUSYBoundaryConditionData` | Boundary data must state preserved supercharges through typed witness/action data and completeness, not an arbitrary predicate list. | Present but still a cleanup target; source-specific WC audit remains open. |
 | `CompactifiedSYMRegulator` | Regulator-to-SYM bridge must remain explicit, not identified with the physical theory. | Strengthened; WC now uses typed `T^3` geometry, finite-volume regulator data, spin-cycle data, selected preserved supercharge data, and flat gauge-twist holonomy. Concrete SU(N) quantized-sector computation remains deferred. |
 | `FlatModuli` | Classical flat connections on `T^n` should be commuting holonomy tuples modulo simultaneous conjugation, not labels. | Initial carrier landed in `QFT.GaugeTheory.FlatConnectionsOnTori`; raw classical moduli are kept distinct from Witten's quantized vacuum-sector count. |
 
@@ -79,4 +79,6 @@ Before a benchmark is promoted in maturity, it should pass:
   support/assumption with replacement target;
 - misconceptions relevant to the benchmark are covered by typed records;
 - any cross-lane step uses a bridge record or a deliberately named support
-  boundary.
+  boundary;
+- the paper's logic can be reconstructed from Lean declarations alone, without
+  relying on docstrings, comments, summaries, or prose notes as evidence.

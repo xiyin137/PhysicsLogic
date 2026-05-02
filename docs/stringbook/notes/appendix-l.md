@@ -24,15 +24,15 @@
 - `So12SpinorConventionData`: 3D real-gamma/symmetric-index convention data.
 - `D8TrialityData` and `D6Su4GammaData`: Euclidean 8D/6D convention data.
 
-## Assumption Candidates
-- Candidate new `AssumptionId`: `symSpinorCliffordAlgebraRelation`.
-- Candidate new `AssumptionId`: `symSpinorEvenCliffordFockRelation`.
-- Candidate new `AssumptionId`: `symSpinorChiralityEigenspaceDimensions`.
-- Candidate new `AssumptionId`: `symSpinorMajoranaAdmissibleEven`.
-- Candidate new `AssumptionId`: `symSpinorMajoranaWeylAdmissible`.
-- Candidate new `AssumptionId`: `symSpinorChargeConjugationRelation`.
-- Candidate new `AssumptionId`: `symSpinorEuclideanD8TrialityRelations`.
-- Candidate new `AssumptionId`: `symSpinorEuclideanD6Su4GammaIdentity`.
+## Source/Support Boundaries
+- Candidate source/support boundary: `symSpinorCliffordAlgebraRelation`.
+- Candidate source/support boundary: `symSpinorEvenCliffordFockRelation`.
+- Candidate source/support boundary: `symSpinorChiralityEigenspaceDimensions`.
+- Candidate source/support boundary: `symSpinorMajoranaAdmissibleEven`.
+- Candidate source/support boundary: `symSpinorMajoranaWeylAdmissible`.
+- Candidate source/support boundary: `symSpinorChargeConjugationRelation`.
+- Candidate source/support boundary: `symSpinorEuclideanD8TrialityRelations`.
+- Candidate source/support boundary: `symSpinorEuclideanD6Su4GammaIdentity`.
 
 ## Current Formalization Mapping
 - Implemented in `PhysicsLogic/Symmetries/Spinors.lean`:
@@ -65,5 +65,5 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions triaged; convention-package IDs retired after their laws moved
+- [x] Source/support boundaries triaged; convention-package IDs retired after their laws moved
       onto spinor convention data structures.

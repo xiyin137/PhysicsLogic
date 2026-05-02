@@ -56,22 +56,22 @@
   saddle/potential/cusp/tension/mass/rank equations, and typed witness or label
   laws now live directly on the data structures that downstream modules consume.
 
-## Assumption Candidates
-- Candidate new `AssumptionId`: `stringWilsonMaldacenaLoopSaddle`.
-- Candidate new `AssumptionId`: `stringWilsonQuarkAntiquarkPotentialStrongCoupling`.
-- Candidate new `AssumptionId`: `stringWilsonCuspLargeAngleRelation`.
-- Candidate new `AssumptionId`: `stringWilsonBremsstrahlungFunction`.
-- Candidate new `AssumptionId`: `stringWittenConfinementCircleData`.
-- Candidate new `AssumptionId`: `stringWittenConfiningStringTension`.
-- Candidate new `AssumptionId`: `stringSakaiSugimotoChiralSymmetryBreaking`.
-- Candidate new `AssumptionId`: `stringSakaiSugimotoPionSkyrmeAction`.
-- Candidate new `AssumptionId`: `stringSakaiSugimotoEtaPrimeMass`.
-- Candidate new `AssumptionId`: `stringSakaiSugimotoMesonSpectrum`.
-- Candidate new `AssumptionId`: `stringKlebanovWittenMarginalConifoldData`.
-- Candidate new `AssumptionId`: `stringKlebanovWittenAdS5T11Duality`.
-- Candidate new `AssumptionId`: `stringKlebanovTseytlinFluxRunning`.
-- Candidate new `AssumptionId`: `stringKlebanovCascadeSeibergDualStep`.
-- Candidate new `AssumptionId`: `stringKlebanovStrasslerConfinement`.
+## Source/Support Boundaries
+- Candidate source/support boundary: `stringWilsonMaldacenaLoopSaddle`.
+- Candidate source/support boundary: `stringWilsonQuarkAntiquarkPotentialStrongCoupling`.
+- Candidate source/support boundary: `stringWilsonCuspLargeAngleRelation`.
+- Candidate source/support boundary: `stringWilsonBremsstrahlungFunction`.
+- Candidate source/support boundary: `stringWittenConfinementCircleData`.
+- Candidate source/support boundary: `stringWittenConfiningStringTension`.
+- Candidate source/support boundary: `stringSakaiSugimotoChiralSymmetryBreaking`.
+- Candidate source/support boundary: `stringSakaiSugimotoPionSkyrmeAction`.
+- Candidate source/support boundary: `stringSakaiSugimotoEtaPrimeMass`.
+- Candidate source/support boundary: `stringSakaiSugimotoMesonSpectrum`.
+- Candidate source/support boundary: `stringKlebanovWittenMarginalConifoldData`.
+- Candidate source/support boundary: `stringKlebanovWittenAdS5T11Duality`.
+- Candidate source/support boundary: `stringKlebanovTseytlinFluxRunning`.
+- Candidate source/support boundary: `stringKlebanovCascadeSeibergDualStep`.
+- Candidate source/support boundary: `stringKlebanovStrasslerConfinement`.
 
 ## Subsections
 - [x] 25.1 Maldacena-Wilson lines in ${\cal N}=4$ SYM (p.604)
@@ -98,4 +98,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Source/support boundaries triaged for typed Lean migration

@@ -1,8 +1,8 @@
 # PhysicsLogic Stable Architecture Spec
 
-This is the concise navigation spec. `blueprint.md` remains the comprehensive
-design log requested during the redesign; this file is the shorter stable entry
-point for contributors and agents.
+This is the concise navigation spec. `blueprint.md` is the active next-stage
+mission blueprint; this file is the shorter stable architecture entry point for
+contributors and agents.
 
 ## Spine
 

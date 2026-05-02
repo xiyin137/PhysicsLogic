@@ -33,9 +33,9 @@
   `FreeBosonVertexOperatorStateMap`,
   `FreeBosonHigherGenusCorrelatorFormula`.
 - Removed the corresponding `*_via_assumption` discharge definitions and
-  Appendix-G `AssumptionId` entries; future hardening should add theorem
+  Appendix-G legacy source/support entries; future hardening should add theorem
   statements or concrete examples against these interfaces rather than
-  assumption pass-throughs.
+  source/support pass-throughs.
 - Tightened data semantics:
   higher-genus free-boson correlator consistency uses explicit total-momentum
   conservation, and Szego-kernel zero-mode data is tracked by zero-mode
@@ -44,8 +44,8 @@
   central-charge assignments carry their canonical `c=1` and `c=1/2` laws
   directly instead of through package predicates.
 
-## Retired Assumption Candidates
-- The Appendix-G candidate `AssumptionId` entries were removed from active
+## Retired Source/Support Boundaries
+- The Appendix-G candidate legacy source/support entries were removed from active
   Lean code during Sprint A cleanup. The named interfaces remain as paper
   parsing surfaces; their claims should be represented by theorem statements or
   concrete data when the formalization is hardened.
@@ -64,4 +64,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumption pass-through candidates retired from active Lean code
+- [x] Source/support pass-through candidates retired from active Lean code

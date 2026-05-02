@@ -12,6 +12,9 @@ is governed by `docs/indexes/notes-policy.md`.
 
 ## Modeling Rules
 - Encode unresolved physics statements as explicit claim fields (`Prop`-typed), not `Bool` checklists.
+- Do not add arbitrary predicate surfaces such as `T -> Prop` unless the
+  predicate is derived from typed witness data, displayed equations, law-bearing
+  structures, or a source/support boundary with a clear replacement target.
 - Keep object semantics correct:
   - states/operators are not scalar numbers;
   - actions are functionals (and may be complex-valued in QFT path integrals).
@@ -20,6 +23,21 @@ is governed by `docs/indexes/notes-policy.md`.
 - Do not put formal physics semantics only in `notes : String`; use typed
   fields, explicit `Prop` laws, support ids, or anchors, and keep notes as
   commentary.
+
+## Paper Reconstruction Standard
+- `PhysicsLogic/Papers/` files are benchmarks for reconstructing the logic of
+  theoretical physics papers from Lean declarations alone.
+- A paper file is satisfactory only when a reader can recover the paper's
+  argument from theorem signatures, typed argument-chain records, dependency
+  ledgers, support/source boundaries, and explicit gap records. Docstrings,
+  comments, prose summaries, and note fields may orient the reader, but they do
+  not count as reconstruction evidence.
+- `PhysicsLogic/Papers/WittenConstraints.lean` is the main stress test: it is
+  not complete until Witten's index calculation for four-dimensional `N = 1`
+  SYM can be reconstructed from the Lean interface itself.
+- Reusable physics structures discovered while formalizing a paper belong in
+  domain modules; paper files should keep paper-specific argument maps, source
+  ledgers, and reconstruction harness data.
 
 ## Line-Read Rewrite Mandate
 - The active rewrite campaign covers every tracked repository file and every

@@ -14,7 +14,9 @@ Important framework entry points:
 - `PhysicsLogic/QFT/Supersymmetry/`
 - `PhysicsLogic/MathSupport/`
 
-`PaperLogic/` is source/provenance metadata for these frameworks.
+`PaperLogic/` is the source, provenance, and reconstruction harness layer for
+paper benchmarks that use these frameworks.  It should never replace typed
+framework structure with metadata-only records.
 
 The generic load-bearing witness is
 `PhysicsLogic.Philosophy.FrameworkRealization`.  A framework instance must

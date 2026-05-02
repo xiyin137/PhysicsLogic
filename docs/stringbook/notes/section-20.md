@@ -35,13 +35,13 @@
 - Implemented in `PhysicsLogic/StringTheory/AdSCFT.lean` with all listed
   units represented as law-bearing data structures.
 - Physics-interface hardening pass: the old package/relation proposition layer
-  and project-level assumption identifiers were retired. Equations and
+  and project-level source/support identifiers were retired. Equations and
   positivity constraints now live directly as typed fields; superconformal,
   Coulomb-moduli, BPS-protection, and giant-graviton operator-dual inputs are
   now typed labels with named equality/implication laws.
 
-## Assumption Candidates
-- No project-level assumption identifiers are retained for these Section 20
+## Source/Support Boundaries
+- No project-level source/support identifiers are retained for these Section 20
   interfaces. Future hardening should refine the typed labels into explicit
   representation data, quotient maps, protected multiplet witnesses, or
   operator-dictionary maps rather than reintroducing source-claim fields.
@@ -65,4 +65,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Old package assumption candidates retired from `PhysicsLogic/Assumptions.lean`
+- [x] Old package source/support boundary candidates retired from `PhysicsLogic/Assumptions.lean`

@@ -46,11 +46,11 @@
   Bethe-root, BMN, pp-wave, magnon-dispersion, S-matrix, cusp, Bethe-Yang, and
   bound-state equations in the corresponding typed structures.
 
-## Assumption Candidates
-- No active `AssumptionId` declarations. The section remains a formula
+## Source/Support Boundaries
+- No active source/support-boundary declarations. The section remains a formula
   substrate: the source equations are represented as structure laws, and
   later paper-facing uses should introduce documented theorems or explicit
-  shared assumptions only when a paper benchmark actually consumes them.
+  shared source/support boundaries only when a paper benchmark actually consumes them.
 
 ## Subsections
 - [x] 23.1 Single-trace operators as spin chains (p.539)
@@ -78,4 +78,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Source/support boundaries triaged for typed Lean migration

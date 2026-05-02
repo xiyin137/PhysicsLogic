@@ -55,8 +55,8 @@
   duality are retained as local examples rather than exported theorem-shaped
   physics claims.
 
-## Retired Assumption Candidates
-- Removed from the active assumption registry:
+## Retired Source/Support Boundaries
+- Removed from the active registry:
   `stringPerturbativeGaugeFixedModuliAmplitude`,
   `stringPerturbativeBeltramiBInsertion`,
   `stringPerturbativeGhostNumberAnomaly`,
@@ -91,6 +91,6 @@
 - [x] Definitions and notation captured
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
-- [x] Package assumptions retired from `PhysicsLogic/Assumptions.lean`
+- [x] Package source/support boundaries retired from `PhysicsLogic/Assumptions.lean`
 - [x] Lean declarations replaced by finite formula substrate with only
   non-arithmetic reusable facts exported as theorems

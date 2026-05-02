@@ -40,7 +40,7 @@ Several non-example structures now have smoke assertions in `PhysicsLogicTest`
 so the architecture stays derivation-ready while canonical examples are built:
 
 - theorem-bearing philosophy relations in `Philosophy.Relations`;
-- assumption classification boundaries and `ClaimJustificationKind`;
+- source/support classification boundaries and `ClaimJustificationKind`;
 - Standard Model counterterm-as-term, BRST nilpotency, and physical
   coupling-definition relation hooks;
 - QFT framework status conversions for UV-complete local QFTs, derivative EFTs,

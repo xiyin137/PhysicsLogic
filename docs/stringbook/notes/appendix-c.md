@@ -26,7 +26,7 @@
   `WilsonianBVCoarseGraining`.
 - Physics-interface hardening in
   `PhysicsLogic/QFT/BV/BatalinVilkovisky.lean` now rejects Appendix-C
-  assumption-discharge exports:
+  source/support-discharge exports:
   - BV gauge-fixing independence is represented by
     `BVGaugeFixingHomotopy` plus the open
     `BVStokesGaugeIndependenceFrontier`, with exact gauge-fixed
@@ -41,8 +41,8 @@
     are fields on explicit data structures until concrete BV calculations
     derive them.
 
-## Assumption Candidates
-- Retired as assumption-discharge targets:
+## Source/Support Boundaries
+- Retired as source/support discharge targets:
   `bvGaugeIndependence`, `bvFaddeevPopovGaugeSliceRegular`,
   `bvMasterEquationClosureHierarchy`, `bvGaugeFixingFermionRecoversBrst`, and
   `bvWilsonianMasterEquationPreserved`.
@@ -59,4 +59,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Source/support boundaries triaged for typed Lean migration

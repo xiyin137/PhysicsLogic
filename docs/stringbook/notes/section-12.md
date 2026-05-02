@@ -81,7 +81,7 @@
   count, D1-D1' angle tachyonicity, D2-D2' angle-pair cancellation, and
   zero-modulus recovery are retained only as local `example`s.
 
-## Assumption Candidates
+## Source/Support Boundaries
 - Retired from the active registry:
   `stringDbraneBosonicBoundaryConditions`,
   `stringDbraneBosonicBoundaryStateNormalization`,
@@ -94,7 +94,7 @@
   `stringDbraneNonBpsConstruction`,
   `stringDbraneIntersectingNdSpectrum`,
   `stringDbraneAtAnglesStabilityBpsCondition`.
-- Remaining frontiers are explicit theorem work, not active assumptions:
+- Remaining frontiers are explicit theorem work, not active source/support boundaries:
   BRST cohomology equivalences, boundary CFT gluing construction from
   oscillator algebras, full cylinder modular crossing, Ramond spin-field
   Clifford analysis, GSO projection as a constructed Hilbert-space quotient,
@@ -121,4 +121,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Stale Section-12 assumptions retired from `PhysicsLogic/Assumptions.lean`
+- [x] Stale Section-12 source/support boundaries retired from `PhysicsLogic/Assumptions.lean`

@@ -55,12 +55,12 @@
   `oplus/ominus`, mixed level-II/III `n|yw`, and level-III `n|w` families as
   typed labels with named equality laws.
 
-## Assumption Candidates
-- No active `AssumptionId` declarations. The section remains a formula and
+## Source/Support Boundaries
+- No active source/support-boundary declarations. The section remains a formula and
   typed-label substrate: source equations are represented as structure laws,
   and later paper-facing uses should introduce concrete Bethe-string
   spectral-parameter maps, kernels, scattering phases, documented theorems, or
-  explicit shared assumptions only when a paper benchmark actually consumes
+  explicit shared source/support boundaries only when a paper benchmark actually consumes
   them.
 
 ## Subsections
@@ -91,4 +91,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Source/support boundaries triaged for typed Lean migration

@@ -20,6 +20,10 @@ materials into formalization-ready notes for `PhysicsLogic`.
 - Keep chapter order as provenance only; place Lean declarations by physics lane.
 - Treat path-integral actions with complex-valued interfaces when modeling general
   Lorentzian or contour-deformed quantum amplitudes.
+- Notes are extraction aids, not product.  Source status, hidden assumptions, or
+  physics claims discovered here must become typed Lean declarations,
+  source/support boundaries, or explicit reconstruction gaps before they matter
+  to the library.
 
 ## Regeneration
 Run:

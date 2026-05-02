@@ -6,16 +6,16 @@
 
 ## Classification Note
 
-`PhysicsAssumption` is a labeled proof-carrying premise mechanism, not a claim
-that every listed premise is irreducible physics. Lean-side classification in
-`PhysicsLogic.Assumptions` now distinguishes `mathematicalDebt` and
-`importedMathematics` from genuine physics premises.
+The old generic proof-token wrappers have been retired from the active
+interface.  Lean-side classification in `PhysicsLogic.Assumptions` now
+distinguishes `mathematicalDebt`, `importedMathematics`, `benchmarkDebt`,
+imported physics theorems, and irreducible physics premises.
 
-The code also provides two narrower proof-carrying wrappers:
-`PhysicsAxiomatization id P` for irreducible modeling/physics input and
-`MathSupportAssumption id P` for imported or deferred mathematical facts.  Both
-can feed legacy `PhysicsAssumption` APIs during migration, while the registry
-classification records priorities and replacement targets.
+Current support boundaries should appear as direct theorem hypotheses,
+law-bearing fields, `SourceClaim`/`SourceClaimFor` evidence with aligned support
+ids and propositions, or registry entries with priorities and replacement
+targets.  This report catalogs remaining named support/debt boundaries; it is
+not a license to introduce theorem-shaped assumption pass-throughs.
 
 Known mathematics-facing assumptions flagged by the current Claude audit are
 classified as mathematical support/debt, including:
@@ -50,11 +50,12 @@ LOCC monotonicity of entanglement of formation, and the inequality
 `E_D <= E_F` out of the assumption registry and into the
 `EntanglementTheory`/`LOCCTheory` interfaces as structural laws.
 
-Update 2026-04-26: the main call sites for the known mathematics-facing ids
-listed above have been migrated from generic `PhysicsAssumption` parameters to
-`MathSupportAssumption` parameters, and the registry classification names
-replacement targets for the corresponding future Lean/imported derivations.
-This does not discharge the mathematics; it makes the debt type-visible.
+Update 2026-05-02: the main call sites for the known mathematics-facing ids
+listed above no longer use the retired generic proof-token interface.  Remaining
+mathematical debts are represented by typed laws, direct hypotheses, support
+records, or registry classifications with replacement targets.  This does not
+discharge the mathematics; it keeps the debt visible and prevents it from being
+marketed as physics.
 
 | AssumptionId | Payload | Core refs | Papers refs | Total refs | Description |
 | --- | --- | ---: | ---: | ---: | --- |

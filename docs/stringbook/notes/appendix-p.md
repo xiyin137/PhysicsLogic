@@ -22,8 +22,8 @@
 - `FreeBosonBoundaryData`: free-boson N/D boundary conditions and state normalizations.
 - `FreeFermionBoundaryData`: Ising free-fermion boundary equations, coefficients, and sector identifications.
 
-## Retired Assumption Candidates
-- The Appendix-P `AssumptionId` entries and `*_via_assumption` pass-through
+## Retired Source/Support Boundaries
+- The Appendix-P legacy source/support entries and `*_via_assumption` pass-through
   definitions have been removed. The previous detached boundary-condition
   predicates now live as typed fields on the corresponding law-bearing
   structures; future progress should add theorem statements or concrete
@@ -53,4 +53,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumption-discharge wrappers retired from active Lean code
+- [x] Source/support-discharge wrappers retired from active Lean code

@@ -34,16 +34,16 @@
   `NambuGotoPolyakovEquivalenceData`: a selected worldsheet metric for each
   embedding, stationarity of the Polyakov action under metric variations, and
   equality of the two action values at that metric.
-- The former assumption IDs `stringEffectiveReggeTrajectory` and
+- The former source/support boundary IDs `stringEffectiveReggeTrajectory` and
   `stringBosonicCriticalDimension` are retired.  The NG/Polyakov equivalence
   remains a typed relation, not an active theorem, until the metric
   equation-of-motion and gauge-fixing argument are formalized.
 
-## Assumption Candidates
-- No active assumption candidate remains for the Regge trajectory or bosonic
+## Source/Support Boundaries
+- No active source/support boundary remains for the Regge trajectory or bosonic
   critical dimension in this file.
 - `NambuGotoPolyakovEquivalent` is an open derivation target over the
-  metric-stationarity data above rather than an assumption row.
+  metric-stationarity data above rather than a source/support row.
 
 ## Subsections
 - [x] 2.1 Nambu-Goto theory (p.25)
@@ -60,4 +60,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Regge and critical-dimension assumptions retired after formula proofs
+- [x] Regge and critical-dimension source/support boundaries retired after formula proofs

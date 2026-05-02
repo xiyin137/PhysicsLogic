@@ -34,14 +34,14 @@
 - Hardened in `PhysicsLogic/QFT/PathIntegral/Nonperturbative.lean`:
   discretized/instanton/Witten-index/Borel interfaces now use displayed
   equations, law-bearing support data, and typed parameters instead of Bool
-  flags, `= true` guard assumptions, or detached package predicates.
+  flags, `= true` guard conditions, or detached package predicates.
 
-## Assumption Candidates
-- Candidate new `AssumptionId`: `pathIntegralDiscretizedContinuumLimit`.
-- Candidate new `AssumptionId`: `pathIntegralInstantonSemiclassicalWeight`.
-- Candidate new `AssumptionId`: `pathIntegralWittenIndexMorseComplex`.
-- Candidate new `AssumptionId`: `pathIntegralBorelSokalWatsonCriterion`.
-- Candidate new `AssumptionId`: `pathIntegralLefschetzThimbleExpansion`.
+## Source/Support Boundaries
+- Candidate source/support boundary: `pathIntegralDiscretizedContinuumLimit`.
+- Candidate source/support boundary: `pathIntegralInstantonSemiclassicalWeight`.
+- Candidate source/support boundary: `pathIntegralWittenIndexMorseComplex`.
+- Candidate source/support boundary: `pathIntegralBorelSokalWatsonCriterion`.
+- Candidate source/support boundary: `pathIntegralLefschetzThimbleExpansion`.
 
 ## Subsections
 - [x] B.1 Path integral formulation of quantum mechanics (p.654)
@@ -59,4 +59,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Source/support boundaries triaged for typed Lean migration

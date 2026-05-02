@@ -41,7 +41,7 @@
 
 ## Formalization Progress
 - Retired the previous BFSS/DVV/matrix-string source-claim package records from
-  `PhysicsLogic/StringTheory/MatrixTheory.lean` and from the active assumption
+  `PhysicsLogic/StringTheory/MatrixTheory.lean` and from the active registry
   registry. They were source-interface scaffolding, not derivations.
 - Current Lean content is the finite BFSS bosonic matrix substrate. It defines
   finite real coordinate matrices, the matrix commutator, the quartic
@@ -54,8 +54,8 @@
   matrix-string amplitude-matching statements remain reading targets until they
   are rebuilt from typed worldsheet, D-brane, thermodynamic, or CFT substrate.
 
-## Assumption Candidates
-- No active Section-26 assumption ids remain in the registry after the
+## Source/Support Boundaries
+- No active Section-26 source/support ids remain in the registry after the
   source-package deletion. Future hard claims should re-enter either as
   theorem-bearing Lean derivations or as narrow typed gaps with replacement
   targets attached to the substrate needed to prove them.
@@ -77,4 +77,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Source/support boundaries triaged for typed Lean migration

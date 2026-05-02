@@ -60,15 +60,15 @@
   theorem, SCFT OPE derivation of the PCO, or analytic removal of all spurious
   singularities.  Those remain future theorem-bearing frontiers.
 
-## Retired Assumption Candidates
-- Retired `AssumptionId`: `stringSuperPerturbativeGaugeFixingSupermoduli`.
-- Retired `AssumptionId`: `stringSuperPerturbativeSrsReparameterization`.
-- Retired `AssumptionId`: `stringSuperPerturbativeOddModuliCounting`.
-- Retired `AssumptionId`: `stringSuperPerturbativeBerezinianIntegration`.
-- Retired `AssumptionId`: `stringSuperPerturbativePlumbingFactorization`.
-- Retired `AssumptionId`: `stringSuperPerturbativePcoFormalism`.
-- Retired `AssumptionId`: `stringSuperPerturbativeSpuriousSingularityControl`.
-- Retired `AssumptionId`: `stringSuperPerturbativeVerticalIntegration`.
+## Retired Source/Support Boundaries
+- Retired source/support boundary: `stringSuperPerturbativeGaugeFixingSupermoduli`.
+- Retired source/support boundary: `stringSuperPerturbativeSrsReparameterization`.
+- Retired source/support boundary: `stringSuperPerturbativeOddModuliCounting`.
+- Retired source/support boundary: `stringSuperPerturbativeBerezinianIntegration`.
+- Retired source/support boundary: `stringSuperPerturbativePlumbingFactorization`.
+- Retired source/support boundary: `stringSuperPerturbativePcoFormalism`.
+- Retired source/support boundary: `stringSuperPerturbativeSpuriousSingularityControl`.
+- Retired source/support boundary: `stringSuperPerturbativeVerticalIntegration`.
 
 ## Subsections
 - [x] 7.1 Superconformal gauge with supermoduli (p.137)
@@ -92,4 +92,4 @@
 - [x] Main claims and equations extracted
 - [x] Dependency chain to prior sections identified
 - [x] Candidate Lean declarations drafted
-- [x] Assumptions mapped to `PhysicsLogic/Assumptions.lean`
+- [x] Source/support boundaries triaged for typed Lean migration

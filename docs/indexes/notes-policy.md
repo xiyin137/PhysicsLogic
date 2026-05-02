@@ -26,30 +26,31 @@ the note is carrying queryable semantics.  If so, add typed fields first:
 
 - source/provenance semantics -> `SupportId`, paper id, section id, or
   `LeanAnchor`;
-- source/literature input packages -> `SourceClaim`, with a support id and an
-  explicit proposition;
+- source/literature input packages -> `SourceClaim` or `SourceClaimFor`, with a
+  support id and an explicit proposition;
 - paradigm/technical context -> `ParadigmId`, `FrameworkId`, or bridge data;
 - validation scope -> a small Lean enum or audit structure;
 - unresolved physics -> explicit `Prop` field or classified assumption token.
 
 After typed data exists, the note may remain only as explanatory text.
 
-Current audit count on 2026-04-26:
+Historical audit count on 2026-04-26:
 
 - 129 default `notes : String := ""` fields under `PhysicsLogic/`;
 - 201 total `notes` field declarations/assignments under `PhysicsLogic/`.
 
-This is migration debt, not a license to put new semantics in strings.  The
-same audit pass reduced anonymous `field : Prop` declarations under
-`PhysicsLogic/` to 14; the remaining sites are generic formal carriers
-(`statement`, `premise`, `conclusion`, rigor gates, or abstract support
-predicates), not source-facing physics flags.
+These counts are migration context, not the current product standard and not a
+license to put new semantics in strings.  The same audit era reduced anonymous
+`field : Prop` declarations under `PhysicsLogic/` to a small set of generic
+formal carriers (`statement`, `premise`, `conclusion`, rigor gates, or abstract
+support predicates), not source-facing physics flags.
 
-The local audit script treats these counts as non-increase budgets.  A later
-pass may lower the budget after migrating notes into typed fields, but new
-semantic content should not raise it.
+The current rule is semantic, not numeric: touching a note-bearing interface
+requires checking whether the prose is load-bearing and moving that content into
+typed fields, laws, support ids, anchors, theorem statements, or local audit
+data.
 
-The first notes-budget reduction removed commentary fields from the
+The first commentary-field reduction removed commentary fields from the
 renormalization and path-integral regularization core.  These structures now
 encode regulator, bare-action, scheme, coupling, and operator semantics through
 typed fields only; any future explanatory prose must point back to such typed
