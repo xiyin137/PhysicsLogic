@@ -36,14 +36,15 @@
   units represented as law-bearing data structures.
 - Physics-interface hardening pass: the old package/relation proposition layer
   and project-level assumption identifiers were retired. Equations and
-  positivity constraints now live directly as typed fields; source-facing
-  superconformal, moduli, BPS-protection, and operator-dual inputs remain
-  explicit `SourceClaim` fields.
+  positivity constraints now live directly as typed fields; superconformal,
+  Coulomb-moduli, BPS-protection, and giant-graviton operator-dual inputs are
+  now typed labels with named equality/implication laws.
 
 ## Assumption Candidates
 - No project-level assumption identifiers are retained for these Section 20
-  interfaces; the remaining source-facing inputs are carried by explicit
-  `SourceClaim` fields on the law structures.
+  interfaces. Future hardening should refine the typed labels into explicit
+  representation data, quotient maps, protected multiplet witnesses, or
+  operator-dictionary maps rather than reintroducing source-claim fields.
 
 ## Subsections
 - [x] 20.1 The decoupling limit of the black $p$-brane (p.458)

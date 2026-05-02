@@ -1,4 +1,4 @@
-import PhysicsLogic.Assumptions
+import PhysicsLogic.Units
 import PhysicsLogic.QFT.PathIntegral.ActionAndMeasure
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -13,6 +13,33 @@ open scoped BigOperators
 
 set_option autoImplicit false
 
+/-- Symmetry labels appearing in the `N=4` SYM AdS/CFT dictionary. -/
+inductive NFourSYMSymmetryLabel where
+  | fourDimensionalConformal
+  | su4RSymmetry
+  | psu224Superconformal
+deriving DecidableEq, Repr
+
+/-- Coulomb-branch presentation labels for diagonal scalar-vev data. -/
+inductive AdSCFTCoulombModuliPresentation where
+  | diagonalScalarVevs
+  | weylPermutationQuotient
+  | r6PowerNQuotient
+deriving DecidableEq, Repr
+
+/-- Protection labels for supergraviton/chiral-primary sectors. -/
+inductive AdSCFTProtectedSectorLabel where
+  | halfBpsChiralPrimary
+  | shortSuperconformalMultiplet
+  | longUnprotectedMultiplet
+deriving DecidableEq, Repr
+
+/-- Boundary-operator dual labels for giant-graviton states. -/
+inductive GiantGravitonOperatorDualLabel where
+  | determinantOperator
+  | subdeterminantOperator
+  | singleTraceOperator
+deriving DecidableEq, Repr
 
 /-- Low-energy decoupling-limit control parameters for D3-brane holography. -/
 structure D3DecouplingLimitData where
@@ -47,15 +74,19 @@ The trace of the stress tensor is represented operatorially (not as a scalar). -
 structure NFourSYMConformalData (State : Type*) [Zero State] where
   betaFunctionValue : BetaFunctionValue
   traceStressTensorOperator : (Fin 4 → ℝ) → State → State
+  symmetryLabel : NFourSYMSymmetryLabel
   betaFunctionValue_eq_zero : betaFunctionValue = 0
   traceStressTensorOperator_eq_zero :
     ∀ (x : Fin 4 → ℝ) (ψ : State), traceStressTensorOperator x ψ = 0
-  hasPsu224SuperconformalSymmetry : SourceClaim
+  hasPsu224SuperconformalSymmetry :
+    symmetryLabel = NFourSYMSymmetryLabel.psu224Superconformal
 
 /-- Coulomb-branch vacuum law data for diagonalized scalar vevs. -/
 structure CoulombBranchVacuumData (N : ℕ) where
   scalarVEV : Fin N → Fin 6 → ℝ
-  moduliSpaceMatchesR6PowerNQuotient : SourceClaim
+  moduliPresentation : AdSCFTCoulombModuliPresentation
+  moduliSpaceMatchesR6PowerNQuotient :
+    moduliPresentation = AdSCFTCoulombModuliPresentation.r6PowerNQuotient
   wBosonMass : Fin N → Fin N → MassScale
   wBosonMass_eq_separation :
     ∀ a b : Fin N, a ≠ b →
@@ -106,9 +137,11 @@ structure SupergravitonChiralPrimaryData where
   n : ℕ
   conformalWeight : ScalingDimension
   rSymmetryDynkin : ℕ × ℕ × ℕ
+  protectedSector : AdSCFTProtectedSectorLabel
   rSymmetryDynkin_eq : rSymmetryDynkin = (0, n, 0)
   conformalWeight_eq : conformalWeight = (n : ℝ)
-  halfBpsProtected : SourceClaim
+  halfBpsProtected :
+    protectedSector = AdSCFTProtectedSectorLabel.halfBpsChiralPrimary
 
 /-- Massive-string scaling law data at large 't Hooft coupling. -/
 structure MassiveStringScalingData where
@@ -139,15 +172,17 @@ structure GiantGravitonData where
   angularMomentum : ScalingDimension
   energy : ScalingDimension
   polarAngle : Angle
+  maximalOperatorDual : GiantGravitonOperatorDualLabel
+  submaximalOperatorDual : GiantGravitonOperatorDualLabel
   energy_eq_angularMomentum : energy = angularMomentum
   angularMomentum_eq_bps :
     angularMomentum = (rankN : ℝ) * (Real.sin polarAngle) ^ (2 : ℕ)
-  maximalGiantMatchesDeterminantOperator : SourceClaim
-  submaximalGiantMatchesSubdeterminantOperator : SourceClaim
   maximalGiantMatchesDeterminantOperator_of_saturates :
-    angularMomentum = (rankN : ℝ) → maximalGiantMatchesDeterminantOperator
+    angularMomentum = (rankN : ℝ) →
+      maximalOperatorDual = GiantGravitonOperatorDualLabel.determinantOperator
   submaximalGiantMatchesSubdeterminantOperator_of_below_rank :
-    angularMomentum < (rankN : ℝ) → submaximalGiantMatchesSubdeterminantOperator
+    angularMomentum < (rankN : ℝ) →
+      submaximalOperatorDual = GiantGravitonOperatorDualLabel.subdeterminantOperator
 
 /-- Hawking-Page thermodynamic saddle law data in AdS5. -/
 structure HawkingPageTransitionData where
