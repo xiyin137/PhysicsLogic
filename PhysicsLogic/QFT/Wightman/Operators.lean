@@ -159,10 +159,10 @@ structure VacuumTheory (H : Type _) [QuantumStateSpace H] where
 /-- A field is Hermitian (real scalar) if φ† = φ.
     This is a PROPERTY that some fields satisfy, not all fields.
     Complex scalar fields, spinor fields, etc. are NOT Hermitian. -/
-def IsHermitianField {H : Type _} [QuantumStateSpace H] {d : ℕ}
+structure IsHermitianField {H : Type _} [QuantumStateSpace H] {d : ℕ}
     (ops : FieldOperatorOps H d)
-    (phi : FieldDistribution H d) : Prop :=
-  ops.fieldAdjoint phi = phi
+    (phi : FieldDistribution H d) : Prop where
+  field_adjoint_eq : ops.fieldAdjoint phi = phi
 
 /-- Reality condition: for a Hermitian field, φ† = φ.
     NOTE: This is only for fields that ARE Hermitian (real scalar fields).
@@ -172,6 +172,6 @@ theorem reality_condition {H : Type _} [QuantumStateSpace H] {d : ℕ}
     (phi : FieldDistribution H d)
     (h_hermitian : IsHermitianField ops phi) :
     ops.fieldAdjoint phi = phi :=
-  h_hermitian
+  h_hermitian.field_adjoint_eq
 
 end PhysicsLogic.QFT.Wightman

@@ -21,15 +21,18 @@ structure BlackHole where
   radiatedEntropy_nonneg : radiatedEntropy ≥ 0
   radiatedEntropy_le_initial : radiatedEntropy ≤ initialEntropy
 
+namespace BlackHole
+
 /-- A black hole is old after at least half its initial entropy has radiated. -/
-def BlackHole.is_old (bh : BlackHole) : Prop :=
-  2 * bh.radiatedEntropy ≥ bh.initialEntropy
+structure is_old (bh : BlackHole) : Prop where
+  entropy_threshold : 2 * bh.radiatedEntropy ≥ bh.initialEntropy
+
+end BlackHole
 
 example (bh : BlackHole)
     (h_half : bh.radiatedEntropy ≥ bh.initialEntropy / 2) :
     bh.is_old := by
-  unfold BlackHole.is_old
-  linarith
+  exact ⟨by linarith⟩
 
 /-- Entropy data for the four-partite AMPS system `E + L + A + B`.
 
@@ -90,23 +93,23 @@ theorem mutual_info_EL_zero_and_pos
     linarith [setup.page_theorem h_old]
 
 /-- No-drama horizon condition expressed as late/interior mutual information. -/
-def equivalence_principle {bh : BlackHole} (setup : AMPSSetup bh) : Prop :=
-  mutual_info_LA setup > 0
+structure equivalence_principle {bh : BlackHole} (setup : AMPSSetup bh) : Prop where
+  late_interior_mutual_info_positive : mutual_info_LA setup > 0
 
 example {bh : BlackHole} (setup : AMPSSetup bh)
     (h_nontrivial : setup.S_L > 0) :
     equivalence_principle setup := by
-  unfold equivalence_principle
-  unfold mutual_info_LA
-  linarith [setup.schmidt_L_A setup.eft, setup.eft]
+  exact ⟨by
+    unfold mutual_info_LA
+    linarith [setup.schmidt_L_A setup.eft, setup.eft]⟩
 
 /-- Information-loss resolution: abandon global purity. -/
-def resolution_information_loss (S_total : ℝ) : Prop :=
-  S_total > 0
+structure resolution_information_loss (S_total : ℝ) : Prop where
+  total_entropy_positive : S_total > 0
 
 /-- Firewall resolution: abandon Hawking-pair purity. -/
-def resolution_firewall (S_LA : ℝ) : Prop :=
-  S_LA > 0
+structure resolution_firewall (S_LA : ℝ) : Prop where
+  late_interior_entropy_positive : S_LA > 0
 
 /-- Conditional entropy `S(L | E) = S(EL) - S(E)`. -/
 noncomputable def conditional_entropy_L_given_E {bh : BlackHole}

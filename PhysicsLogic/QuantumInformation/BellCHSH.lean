@@ -92,14 +92,13 @@ def settingConditionedDistribution (theory : LHVT) :
 
 /-- Measurement independence: the hidden-variable distribution does not depend
 on detector settings. -/
-def MeasurementIndependence (theory : LHVT) : Prop :=
-  ∀ (a b : Setting) (lam : theory.Λ),
+structure MeasurementIndependence (theory : LHVT) : Prop where
+  setting_distribution_eq : ∀ (a b : Setting) (lam : theory.Λ),
     settingConditionedDistribution theory a b lam = theory.dist.ρ lam
 
 theorem measurement_independence_structural (theory : LHVT) :
     MeasurementIndependence theory := by
-  intro _ _ _
-  rfl
+  exact ⟨fun _ _ _ => rfl⟩
 
 /-- Correlation predicted by a finite deterministic LHVT:
 `E(a,b) = sum_lambda rho(lambda) A(a,lambda) B(b,lambda)`. -/
