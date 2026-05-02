@@ -10,9 +10,10 @@ This is the canonical on-shell predicate used by the generic
 Euler-Lagrange interface.  It prevents the equation-of-motion record from
 storing an arbitrary `ClassicalField F -> Prop`; model-specific differential
 operators can still prove concrete residual equations from this predicate. -/
-def StationaryAction (actionTheory : ActionTheory F)
-    (phi : ClassicalField F) : Prop :=
-  ∀ (variation : ScalingDimension → ClassicalField F),
+structure StationaryAction (actionTheory : ActionTheory F)
+    (phi : ClassicalField F) : Prop where
+  variation_derivative_zero :
+    ∀ (variation : ScalingDimension → ClassicalField F),
     variation 0 = phi →
       deriv (fun ε => (actionTheory.Action (variation ε)).value) 0 = 0
 
@@ -34,11 +35,11 @@ structure EquationsOfMotion (F Residual : Type*) [Zero Residual]
 namespace EquationsOfMotion
 
 /-- Derived Hamilton-equation predicate: the displayed residual vanishes. -/
-def hamiltonEquations {F Residual : Type*} [Zero Residual]
+structure hamiltonEquations {F Residual : Type*} [Zero Residual]
     {actionTheory : ActionTheory F}
     (eom : EquationsOfMotion F Residual actionTheory)
-    (phi : ClassicalField F) : Prop :=
-  eom.hamiltonianResidual phi = 0
+    (phi : ClassicalField F) : Prop where
+  hamiltonian_residual_zero : eom.hamiltonianResidual phi = 0
 
 /-- Equivalence of stationary-action and Hamiltonian-residual formulations. -/
 theorem lagrangian_hamiltonian_equivalence {F Residual : Type*} [Zero Residual]
@@ -46,8 +47,12 @@ theorem lagrangian_hamiltonian_equivalence {F Residual : Type*} [Zero Residual]
     (eom : EquationsOfMotion F Residual actionTheory)
     (phi : ClassicalField F) :
     StationaryAction actionTheory phi ↔ eom.hamiltonEquations phi := by
-  simpa [hamiltonEquations] using
-    eom.stationaryAction_iff_hamiltonianResidual_zero phi
+  constructor
+  · intro hstationary
+    exact ⟨(eom.stationaryAction_iff_hamiltonianResidual_zero phi).mp hstationary⟩
+  · intro hhamilton
+    exact (eom.stationaryAction_iff_hamiltonianResidual_zero phi).mpr
+      hhamilton.hamiltonian_residual_zero
 
 end EquationsOfMotion
 

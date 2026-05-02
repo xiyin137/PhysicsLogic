@@ -34,8 +34,8 @@ structure TransonicFlowWitness (v : VelocityField) (c : ScalarField) where
 
 /-- Transonic flow: a typed witness exhibits both subsonic and supersonic
 spacetime points. -/
-abbrev isTransonic (v : VelocityField) (c : ScalarField) : Prop :=
-  Nonempty (TransonicFlowWitness v c)
+structure isTransonic (v : VelocityField) (c : ScalarField) where
+  witness : TransonicFlowWitness v c
 
 /-- Rankine-Hugoniot jump conditions across a shock, expressed as named
 normal mass-flux and normal-momentum continuity laws. -/

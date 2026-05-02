@@ -31,10 +31,10 @@ structure SpinorTypes where
 
 /-- Analytic differentiability condition for a classical field.  This is a
 Mathlib calculus condition, not model-supplied physics data. -/
-def AnalyticallyDifferentiableField
+structure AnalyticallyDifferentiableField
     (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (phi : ClassicalField F) : Prop :=
-  ∀ x : SpaceTimePoint, DifferentiableAt ℝ phi x
+    (phi : ClassicalField F) : Prop where
+  differentiable_at : ∀ x : SpaceTimePoint, DifferentiableAt ℝ phi x
 
 /-- Structure for derivative operations on fields.
 
