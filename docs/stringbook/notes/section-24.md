@@ -38,9 +38,10 @@
 - `SmallSpinExpansionData`
 
 ## Formalization Progress
-- Implemented in `PhysicsLogic/StringTheory/AdS5MirrorTBAQSC.lean` with all
-  listed equations and source claims carried as fields on law-bearing data
-  structures.
+- Implemented in `PhysicsLogic/StringTheory/AdS5MirrorTBAQSC.lean` with the
+  listed equations carried as fields on law-bearing data structures and the
+  mirror Bethe-string families represented by typed table labels rather than
+  source-claim placeholders.
 - Physics-interface hardening pass:
   retired the detached `*Package` Prop exports while preserving the
   double-Wick, mirror dispersion, one- and multi-species TBA, excited-state
@@ -50,12 +51,17 @@
 - The Y-system/Hirota interface now uses the source T-hook and Hirota index
   regions directly (`MirrorYSystemTHookIndex` and `MirrorHirotaTHookIndex`)
   instead of a supplied `tHookIndex : ℤ → ℤ → Prop` field.
+- The Bethe-string interface now exposes the level-I `bullet_n`, level-II
+  `oplus/ominus`, mixed level-II/III `n|yw`, and level-III `n|w` families as
+  typed labels with named equality laws.
 
 ## Assumption Candidates
-- No active `AssumptionId` declarations. The section remains a formula
-  substrate: source equations are represented as structure laws, and later
-  paper-facing uses should introduce documented theorems or explicit shared
-  assumptions only when a paper benchmark actually consumes them.
+- No active `AssumptionId` declarations. The section remains a formula and
+  typed-label substrate: source equations are represented as structure laws,
+  and later paper-facing uses should introduce concrete Bethe-string
+  spectral-parameter maps, kernels, scattering phases, documented theorems, or
+  explicit shared assumptions only when a paper benchmark actually consumes
+  them.
 
 ## Subsections
 - [x] 24.1 Mirror model and thermodynamic Bethe ansatz (p.573)

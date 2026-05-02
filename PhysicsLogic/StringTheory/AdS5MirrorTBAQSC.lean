@@ -1,4 +1,4 @@
-import PhysicsLogic.Assumptions
+import PhysicsLogic.Units
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -81,21 +81,36 @@ structure MirrorBetheYangFactorizationData (Excitation : Type*) where
       phaseFactor e = Complex.exp (Complex.I * momentum e * (mirrorVolume : ℂ)) ∧
         phaseFactor e = factorizedScattering e
 
+/-- Mirror Bethe-string families appearing in the thermodynamic mirror model. -/
+inductive MirrorBetheStringFamilyLabel where
+  /-- Level-I bound-state family `bullet_n`. -/
+  | levelIBulletParticle
+  /-- Elementary level-II `y`-particle family `oplus/ominus`. -/
+  | levelIIYParticle
+  /-- Mixed level-II/III `n|yw` string family. -/
+  | levelIIIIIYwString
+  /-- Level-III `n|w` string family. -/
+  | levelIIIWString
+  deriving DecidableEq, Repr
+
 /-- Mirror Bethe-string classification data, including the branch-cut Zhukovsky
-relation and level-I/II/III string-family source claims. -/
+relation and the typed string-family labels from the mirror Bethe-string table. -/
 structure MirrorBetheStringData where
   interpolatingCoupling : DimensionlessCoupling
   zhukovsky : ComplexSpectralParameter → ComplexSpectralParameter
-  hasLevelIQParticleFamily : SourceClaim
-  hasLevelIIYParticleAndYwStringFamilies : SourceClaim
-  hasLevelIIIWStringFamily : SourceClaim
+  levelIFamily : MirrorBetheStringFamilyLabel
+  levelIIYFamily : MirrorBetheStringFamilyLabel
+  levelIIIIIYwFamily : MirrorBetheStringFamilyLabel
+  levelIIIFamily : MirrorBetheStringFamilyLabel
   interpolatingCoupling_pos : interpolatingCoupling > 0
   zhukovsky_branch_relation :
     ∀ u : ComplexSpectralParameter,
       zhukovsky u + 1 / zhukovsky u = u / (interpolatingCoupling : ℂ)
-  levelI_q_particle_family : hasLevelIQParticleFamily
-  levelII_y_yw_string_families : hasLevelIIYParticleAndYwStringFamilies
-  levelIII_w_string_family : hasLevelIIIWStringFamily
+  levelI_family_eq : levelIFamily = MirrorBetheStringFamilyLabel.levelIBulletParticle
+  levelII_y_particle_family_eq : levelIIYFamily = MirrorBetheStringFamilyLabel.levelIIYParticle
+  levelII_III_yw_string_family_eq :
+    levelIIIIIYwFamily = MirrorBetheStringFamilyLabel.levelIIIIIYwString
+  levelIII_family_eq : levelIIIFamily = MirrorBetheStringFamilyLabel.levelIIIWString
 
 /-- Multi-species mirror-TBA data, with
 `zeta_A = beta epsilon_A + mu_A + sum_B K_AB * log(1 + exp(-zeta_B))`
