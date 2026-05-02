@@ -256,28 +256,30 @@ instance : PhysicsLogic.Philosophy.FrameworkToTheory
 
 /-- The framework carries a nonperturbative definition in the sense selected
 by its status. -/
-def QFTFramework.IsNonPerturbativelyDefined
-    (framework : QFTFramework.{u, v, w, x}) : Prop :=
-  UVCompletionStatus.NonperturbativelyDefined framework.uvStatus
+structure QFTFramework.IsNonPerturbativelyDefined
+    (framework : QFTFramework.{u, v, w, x}) : Prop where
+  status_nonperturbative :
+    UVCompletionStatus.NonperturbativelyDefined framework.uvStatus
 
 /-- The framework's defining presentation is perturbative.  This is stronger
 than merely having a perturbative regime. -/
-def QFTFramework.IsPerturbative
-    (framework : QFTFramework.{u, v, w, x}) : Prop :=
-  UVCompletionStatus.PerturbativeByDefinition framework.uvStatus
+structure QFTFramework.IsPerturbative
+    (framework : QFTFramework.{u, v, w, x}) : Prop where
+  status_perturbative :
+    UVCompletionStatus.PerturbativeByDefinition framework.uvStatus
 
 theorem QFTFramework.nonperturbative_of_status
     (framework : QFTFramework.{u, v, w, x})
     (hstatus :
       UVCompletionStatus.NonperturbativelyDefined framework.uvStatus) :
     framework.IsNonPerturbativelyDefined :=
-  hstatus
+  ⟨hstatus⟩
 
 theorem QFTFramework.perturbative_of_status
     (framework : QFTFramework.{u, v, w, x})
     (hstatus : UVCompletionStatus.PerturbativeByDefinition framework.uvStatus) :
     framework.IsPerturbative :=
-  hstatus
+  ⟨hstatus⟩
 
 theorem QFTFramework.mode_ne_perturbativeDerivativeEFT_of_nonperturbativeStatus
     (framework : QFTFramework.{u, v, w, x})
@@ -305,7 +307,7 @@ theorem QFTFramework.not_IsPerturbative_of_nonperturbativeStatus
   intro hpert
   exact
     (framework.not_perturbativeByDefinition_of_nonperturbativeStatus hstatus)
-      hpert
+      hpert.status_perturbative
 
 /-- Forget a fully specified UV-complete local QFT to its public framework
 classification. -/
