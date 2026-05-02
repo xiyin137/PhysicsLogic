@@ -390,6 +390,12 @@ structure WittenIndexPaperLogic where
     ∀ framework : WittenIndexFramework,
       WittenIndexBetaIndependent framework.indexData ->
         RegulatedWittenIndexAnalyticControl framework
+  nonzeroIndexPersistsByAnalyticControl :
+    ∀ {framework : WittenIndexFramework},
+      RegulatedWittenIndexAnalyticControl framework ->
+        NonzeroWittenIndexWitness framework.indexData ->
+          ∀ beta, 0 < framework.indexData.betaValue beta ->
+            framework.indexData.indexValue beta ≠ 0
   indexObstruction :
     ∀ data : IndexObstructionData, IndexObstructsSUSYBreaking data
   computedIndexObstruction :
@@ -417,6 +423,9 @@ noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
         (WittenIndexFramework.t3RegulatorPreservesSupersymmetry framework).selectedBoundarySuperchargeMapsToIndexSupercharge
     analyticControlFromBetaIndependence :=
       WittenIndexFramework.regulatedAnalyticControl
+    nonzeroIndexPersistsByAnalyticControl := by
+      intro framework control witness beta h_beta
+      exact control.nonzero_at_positive witness beta h_beta
     indexObstruction := IndexObstructionData.obstructsSUSYBreaking
     computedIndexObstruction :=
       ComputedIndexObstructionStep.notSpontaneouslyBroken }
@@ -435,6 +444,8 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.selectedBoundarySuperchargeMapsToSelectedIndexSupercharge,
     `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.selectedBoundarySuperchargeMapsToIndexSupercharge,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.preservedBoundarySuperchargeFeedsIndex,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzero_at_positive,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.nonzeroIndexPersistsByAnalyticControl,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.nonzeroIndexWitness,
     `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.nonzeroIndex,
     `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.notSpontaneouslyBroken,
@@ -549,6 +560,7 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.QFT.Supersymmetry.QuantizedVacuumSectorIndexComputation.nonzeroWitnessAt,
     `PhysicsLogic.QFT.Supersymmetry.SupersymmetricVacuumCriterion.exists_vacuum_of_label,
     `PhysicsLogic.QFT.Supersymmetry.FourDimensionalN1SYMData.hasSupersymmetricVacuum_of_label,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzero_at_positive,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.rank_positive,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.indexValue_eq_rank,
     `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.notSpontaneouslyBroken,
@@ -689,6 +701,9 @@ def indexObstructionFaithfulnessLedger : FaithfulnessLedger :=
     siblings :=
       [ { theoremName :=
             `PhysicsLogic.Papers.WittenConstraints.t3PeriodicBoundaryAction_fixed
+          kind := SiblingKind.strengthening },
+        { theoremName :=
+            `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzero_at_positive
           kind := SiblingKind.strengthening },
         { theoremName :=
             `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.notSpontaneouslyBroken

@@ -109,6 +109,23 @@ theorem WittenIndexFramework.regulatedAnalyticControl
             exact framework.indexData.traceFormula beta h_beta_pos }
       betaIndependent := h_beta }
 
+namespace RegulatedWittenIndexAnalyticControl
+
+/-- Analytic control includes the β-independence needed to move a nonzero
+index witness from one positive trace parameter to any other positive trace
+parameter. -/
+theorem nonzero_at_positive
+    {framework : WittenIndexFramework}
+    (control : RegulatedWittenIndexAnalyticControl framework)
+    (h_nonzero : NonzeroWittenIndexWitness framework.indexData)
+    (beta : framework.indexData.Beta)
+    (h_beta : 0 < framework.indexData.betaValue beta) :
+    framework.indexData.indexValue beta ≠ 0 :=
+  control.betaIndependent.nonzero_at_positive
+    framework.indexData h_nonzero beta h_beta
+
+end RegulatedWittenIndexAnalyticControl
+
 /-- A theorem boundary for the finite sector-count part of Witten's index
 calculation.
 
