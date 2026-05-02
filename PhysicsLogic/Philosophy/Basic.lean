@@ -155,12 +155,24 @@ def CanonicalFrameworkId.value : CanonicalFrameworkId -> String
   | .quantumGravityLocality => "framework.quantum_gravity.locality"
   | .dualityFramework => "framework.duality"
 
-inductive CanonicalBridgeId where
-  | witten1982RegulatorToSym
+/-- Canonical bridge identifiers carry the paper-logic interface they connect,
+not only a one-element label enum. -/
+structure CanonicalBridgeId where
+  value : String
+  sourceFramework : Option CanonicalFrameworkId := none
+  targetFramework : Option CanonicalFrameworkId := none
+  description : String := ""
 deriving DecidableEq, Repr
 
-def CanonicalBridgeId.value : CanonicalBridgeId -> String
-  | .witten1982RegulatorToSym => "bridge.witten1982.regulator_to_sym"
+namespace CanonicalBridgeId
+
+def witten1982RegulatorToSym : CanonicalBridgeId :=
+  { value := "bridge.witten1982.regulator_to_sym"
+    sourceFramework := some .susyQuantumMechanics
+    targetFramework := some .qftFourDN1SYM
+    description := "Witten-index regulator bridge to four-dimensional N=1 SYM data" }
+
+end CanonicalBridgeId
 
 inductive CanonicalClaimId where
   | qftRenormalizationCountertermsAreBareLagrangianTerms
