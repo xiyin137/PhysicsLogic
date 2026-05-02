@@ -167,18 +167,16 @@ inductive FourDimensionalN1Supercharge where
 abbrev WittenPreservedSupercharge : Type := FourDimensionalN1Supercharge
 
 /-- Periodic spin structure on the three spatial cycles. -/
-structure PeriodicT3SpinStructure where
-  spinHolonomy : Fin 3 -> UnitAddCircle
-  spinHolonomy_periodic : ∀ cycle, spinHolonomy cycle = 0
+abbrev PeriodicT3SpinStructure : Type :=
+  PeriodicSpinStructureData (Fin 3) UnitAddCircle
 
 def periodicT3SpinStructure : PeriodicT3SpinStructure :=
   { spinHolonomy := fun _ => 0
     spinHolonomy_periodic := by intro cycle; rfl }
 
 /-- Trivial gauge twist on the three spatial cycles. -/
-structure TrivialT3GaugeTwist where
-  gaugeHolonomy : Fin 3 -> UnitAddCircle
-  gaugeHolonomy_trivial : ∀ cycle, gaugeHolonomy cycle = 0
+abbrev TrivialT3GaugeTwist : Type :=
+  TrivialGaugeTwistData (Fin 3) UnitAddCircle
 
 def trivialT3GaugeTwist : TrivialT3GaugeTwist :=
   { gaugeHolonomy := fun _ => 0
@@ -187,13 +185,9 @@ def trivialT3GaugeTwist : TrivialT3GaugeTwist :=
 /-- Periodic spatial boundary data acting on four-dimensional `N = 1`
 supercharges.  The action law is the Lean-visible fixed-point equation used by
 the paper reconstruction harness. -/
-structure PeriodicT3SUSYBoundaryAction where
-  spinStructure : PeriodicT3SpinStructure
-  gaugeTwist : TrivialT3GaugeTwist
-  actionOnSupercharge :
-    WittenPreservedSupercharge -> WittenPreservedSupercharge
-  actionOnSupercharge_fixed :
-    ∀ supercharge, actionOnSupercharge supercharge = supercharge
+abbrev PeriodicT3SUSYBoundaryAction : Type :=
+  PeriodicSpatialSUSYBoundaryActionData
+    (Fin 3) UnitAddCircle UnitAddCircle WittenPreservedSupercharge
 
 def periodicT3SUSYBoundaryAction : PeriodicT3SUSYBoundaryAction :=
   { spinStructure := periodicT3SpinStructure
@@ -272,6 +266,14 @@ structure T3BoundarySuperchargeStep where
   boundaryCondition : SUSYBoundaryConditionData
   boundaryConditionIsPeriodic :
     boundaryCondition = t3PeriodicSUSYBoundaryCondition
+  spinHolonomyPeriodic :
+    ∀ cycle,
+      t3PeriodicSUSYBoundaryCondition.condition.spinStructure.spinHolonomy
+        cycle = 0
+  gaugeHolonomyTrivial :
+    ∀ cycle,
+      t3PeriodicSUSYBoundaryCondition.condition.gaugeTwist.gaugeHolonomy
+        cycle = 0
   preservedSupercharges :
     PreservedSuperchargeEnumeration t3PeriodicSUSYBoundaryCondition
   everyCandidateSuperchargeFixed :
@@ -286,6 +288,10 @@ structure T3BoundarySuperchargeStep where
 def t3BoundarySuperchargeStep : T3BoundarySuperchargeStep :=
   { boundaryCondition := t3PeriodicSUSYBoundaryCondition
     boundaryConditionIsPeriodic := rfl
+    spinHolonomyPeriodic :=
+      periodicT3SpinStructure.spinHolonomy_periodic
+    gaugeHolonomyTrivial :=
+      trivialT3GaugeTwist.gaugeHolonomy_trivial
     preservedSupercharges := t3PeriodicSuperchargeEnumeration
     everyCandidateSuperchargeFixed := t3PeriodicBoundaryAction_fixed
     preservedSuperchargesComplete := t3PreservedSupercharges_complete }

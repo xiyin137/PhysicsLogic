@@ -1189,6 +1189,18 @@ example :
       PhysicsLogic.Papers.WittenConstraints.t3PeriodicSUSYBoundaryCondition :=
   rfl
 
+example (cycle : Fin 3) :
+    (PhysicsLogic.Papers.WittenConstraints.t3PeriodicSUSYBoundaryCondition.condition).spinStructure.spinHolonomy
+        cycle = 0 :=
+  PhysicsLogic.Papers.WittenConstraints.t3BoundarySuperchargeStep.spinHolonomyPeriodic
+    cycle
+
+example (cycle : Fin 3) :
+    (PhysicsLogic.Papers.WittenConstraints.t3PeriodicSUSYBoundaryCondition.condition).gaugeTwist.gaugeHolonomy
+        cycle = 0 :=
+  PhysicsLogic.Papers.WittenConstraints.t3BoundarySuperchargeStep.gaugeHolonomyTrivial
+    cycle
+
 example (supercharge :
     PhysicsLogic.Papers.WittenConstraints.WittenPreservedSupercharge) :
     supercharge ∈

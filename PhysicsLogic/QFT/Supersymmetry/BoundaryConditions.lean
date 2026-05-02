@@ -12,6 +12,32 @@ open PhysicsLogic.PaperLogic
 
 universe u v w x y
 
+/-- A periodic spin structure on a selected family of spatial cycles, displayed
+as zero spin holonomy on every cycle. -/
+structure PeriodicSpinStructureData
+    (Cycle : Type u) (SpinHolonomy : Type v) [Zero SpinHolonomy] where
+  spinHolonomy : Cycle -> SpinHolonomy
+  spinHolonomy_periodic : ∀ cycle, spinHolonomy cycle = 0
+
+/-- A trivial gauge twist on a selected family of spatial cycles, displayed as
+zero gauge holonomy on every cycle. -/
+structure TrivialGaugeTwistData
+    (Cycle : Type u) (GaugeHolonomy : Type v) [Zero GaugeHolonomy] where
+  gaugeHolonomy : Cycle -> GaugeHolonomy
+  gaugeHolonomy_trivial : ∀ cycle, gaugeHolonomy cycle = 0
+
+/-- Periodic spatial SUSY boundary data: periodic spin structure, trivial gauge
+twist, and the induced boundary action fixing every selected supercharge. -/
+structure PeriodicSpatialSUSYBoundaryActionData
+    (Cycle : Type u) (SpinHolonomy : Type v) (GaugeHolonomy : Type w)
+    (SuperchargeLabel : Type x)
+    [Zero SpinHolonomy] [Zero GaugeHolonomy] where
+  spinStructure : PeriodicSpinStructureData Cycle SpinHolonomy
+  gaugeTwist : TrivialGaugeTwistData Cycle GaugeHolonomy
+  actionOnSupercharge : SuperchargeLabel -> SuperchargeLabel
+  actionOnSupercharge_fixed :
+    ∀ supercharge, actionOnSupercharge supercharge = supercharge
+
 structure SUSYBoundaryConditionData where
   id : String
   SpacetimeOrManifold : Type u
