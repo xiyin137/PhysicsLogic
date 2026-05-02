@@ -110,16 +110,26 @@ structure SupersymmetricVacuumCriterion
 
 namespace SupersymmetricVacuumCriterion
 
-/-- Witness that a state is a selected supersymmetric vacuum, via a typed
-vacuum label. -/
-inductive isVacuum
+/-- Data witnessing that a state is a selected supersymmetric vacuum, via a
+typed vacuum label. -/
+structure VacuumStateWitness
     {space : Z2GradedStateSpace.{u}}
     {algebra : SupersymmetryAlgebraData.{u, v} space}
     (criterion : SupersymmetricVacuumCriterion.{u, v} space algebra)
-    (state : space.State) : Prop where
+    (state : space.State) where
   /-- The selected vacuum label whose state is the given ambient state. -/
-  | of_label (label : criterion.VacuumLabel)
-      (state_eq : criterion.vacuumState label = state)
+  label : criterion.VacuumLabel
+  /-- The selected vacuum label maps to the given ambient state. -/
+  state_eq : criterion.vacuumState label = state
+
+/-- Derived predicate view: a state is a selected supersymmetric vacuum when it
+has a typed vacuum-label witness. -/
+abbrev isVacuum
+    {space : Z2GradedStateSpace.{u}}
+    {algebra : SupersymmetryAlgebraData.{u, v} space}
+    (criterion : SupersymmetricVacuumCriterion.{u, v} space algebra)
+    (state : space.State) :=
+  Nonempty (VacuumStateWitness criterion state)
 
 /-- The zero-energy condition is the displayed Hamiltonian equation. -/
 structure zeroEnergyCondition
@@ -150,7 +160,7 @@ theorem exists_vacuum
     (criterion : SupersymmetricVacuumCriterion.{u, v} space algebra) :
     ∃ state, criterion.isVacuum state := by
   rcases criterion.vacuaNonempty with ⟨label⟩
-  exact ⟨criterion.vacuumState label, isVacuum.of_label label rfl⟩
+  exact ⟨criterion.vacuumState label, ⟨⟨label, rfl⟩⟩⟩
 
 theorem isVacuum_zeroEnergy
     {space : Z2GradedStateSpace.{u}}
@@ -159,10 +169,9 @@ theorem isVacuum_zeroEnergy
     {state : space.State}
     (h_vacuum : criterion.isVacuum state) :
     criterion.zeroEnergyCondition state := by
-  cases h_vacuum with
-  | of_label label hstate =>
-      cases hstate
-      exact ⟨criterion.vacuumZeroEnergy label⟩
+  rcases h_vacuum with ⟨witness⟩
+  exact ⟨by
+    simpa [witness.state_eq] using criterion.vacuumZeroEnergy witness.label⟩
 
 theorem isVacuum_annihilatedBySupercharges
     {space : Z2GradedStateSpace.{u}}
@@ -171,13 +180,12 @@ theorem isVacuum_annihilatedBySupercharges
     {state : space.State}
     (h_vacuum : criterion.isVacuum state) :
     criterion.annihilatedBySupercharges state := by
-  cases h_vacuum with
-  | of_label label hstate =>
-      cases hstate
-      exact
-        ⟨by
-          intro Q hQ
-          exact criterion.vacuumAnnihilatedBySupercharges label Q hQ⟩
+  rcases h_vacuum with ⟨witness⟩
+  exact
+    ⟨by
+      intro Q hQ
+      simpa [witness.state_eq] using
+        criterion.vacuumAnnihilatedBySupercharges witness.label Q hQ⟩
 
 end SupersymmetricVacuumCriterion
 

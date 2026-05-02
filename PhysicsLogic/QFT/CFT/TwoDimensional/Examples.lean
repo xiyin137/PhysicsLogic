@@ -46,13 +46,20 @@ structure NormalOrderedVertexOperators2D (VertexOp : Type*) where
 
 namespace NormalOrderedVertexOperators2D
 
-/-- Evidence that an operator is denoted by a typed normal-ordered
+/-- Data witnessing that an operator is denoted by a typed normal-ordered
 representative. -/
-inductive normalOrdered {VertexOp : Type*}
+structure NormalOrderedWitness {VertexOp : Type*}
     (data : NormalOrderedVertexOperators2D VertexOp)
-    (operator : VertexOp) : Prop
-  | represented (witness : data.NormalOrderedVertex)
-      (represented_eq : data.normalOrderedVertex witness = operator)
+    (operator : VertexOp) where
+  witness : data.NormalOrderedVertex
+  represented_eq : data.normalOrderedVertex witness = operator
+
+/-- Derived predicate view: an operator is normal ordered when a typed
+representative denotes it. -/
+abbrev normalOrdered {VertexOp : Type*}
+    (data : NormalOrderedVertexOperators2D VertexOp)
+    (operator : VertexOp) :=
+  Nonempty (NormalOrderedWitness data operator)
 
 end NormalOrderedVertexOperators2D
 

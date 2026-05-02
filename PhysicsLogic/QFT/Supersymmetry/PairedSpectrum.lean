@@ -452,21 +452,35 @@ structure zeroEnergyCondition {Beta : Type v}
 
 /-- A state lies in the typed bosonic zero-mode image when it is one of the
 selected bosonic zero-mode representatives. -/
-inductive IsBosonicZeroModeState {Beta : Type v}
+structure BosonicZeroModeStateWitness {Beta : Type v}
     (spectrum : FiniteBlockGroundStateSpectrum.{u, v} Beta)
-    (state : spectrum.State) : Prop where
+    (state : spectrum.State) where
   /-- A bosonic zero-mode representative whose state is the selected state. -/
-  | of_mode (mode : spectrum.BosonicZeroMode)
-      (state_eq : state = spectrum.bosonicZeroModeState mode)
+  mode : spectrum.BosonicZeroMode
+  /-- The selected state is the state representative of this zero mode. -/
+  state_eq : state = spectrum.bosonicZeroModeState mode
+
+/-- Derived predicate view for the image of typed bosonic zero modes. -/
+abbrev IsBosonicZeroModeState {Beta : Type v}
+    (spectrum : FiniteBlockGroundStateSpectrum.{u, v} Beta)
+    (state : spectrum.State) :=
+  Nonempty (BosonicZeroModeStateWitness spectrum state)
 
 /-- A state lies in the typed fermionic zero-mode image when it is one of the
 selected fermionic zero-mode representatives. -/
-inductive IsFermionicZeroModeState {Beta : Type v}
+structure FermionicZeroModeStateWitness {Beta : Type v}
     (spectrum : FiniteBlockGroundStateSpectrum.{u, v} Beta)
-    (state : spectrum.State) : Prop where
+    (state : spectrum.State) where
   /-- A fermionic zero-mode representative whose state is the selected state. -/
-  | of_mode (mode : spectrum.FermionicZeroMode)
-      (state_eq : state = spectrum.fermionicZeroModeState mode)
+  mode : spectrum.FermionicZeroMode
+  /-- The selected state is the state representative of this zero mode. -/
+  state_eq : state = spectrum.fermionicZeroModeState mode
+
+/-- Derived predicate view for the image of typed fermionic zero modes. -/
+abbrev IsFermionicZeroModeState {Beta : Type v}
+    (spectrum : FiniteBlockGroundStateSpectrum.{u, v} Beta)
+    (state : spectrum.State) :=
+  Nonempty (FermionicZeroModeStateWitness spectrum state)
 
 /-- A finite ground state is not accepted via a free predicate: it must be one
 of the selected bosonic or fermionic zero-mode representatives. -/
@@ -497,13 +511,13 @@ theorem zeroModeIndex_nonzero_implies_zeroEnergyState {Beta : Type v}
       exact
         ⟨spectrum.bosonicZeroModeState mode,
           ⟨spectrum.bosonicZeroMode_zeroEnergy mode⟩,
-          IsZeroModeState.bosonic (IsBosonicZeroModeState.of_mode mode rfl)⟩
+          IsZeroModeState.bosonic ⟨⟨mode, rfl⟩⟩⟩
   | inr h_fermion =>
       rcases h_fermion with ⟨mode⟩
       exact
         ⟨spectrum.fermionicZeroModeState mode,
           ⟨spectrum.fermionicZeroMode_zeroEnergy mode⟩,
-          IsZeroModeState.fermionic (IsFermionicZeroModeState.of_mode mode rfl)⟩
+          IsZeroModeState.fermionic ⟨⟨mode, rfl⟩⟩⟩
 
 /-- A nonzero finite graded trace produces an actual zero-energy state in one
 of the graded sectors.  This composes the finite trace-cancellation theorem

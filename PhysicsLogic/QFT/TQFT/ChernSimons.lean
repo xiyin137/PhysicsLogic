@@ -64,14 +64,21 @@ structure GaugeFieldData (G : Type) where
 namespace GaugeFieldData
 
 /-- Witness that a gauge transformation lies in the identity component. -/
-inductive gaugeConnectedToIdentity {G : Type} (gf : GaugeFieldData G) (g : gf.GaugeGroup) : Prop where
+structure IdentityComponentWitness {G : Type} (gf : GaugeFieldData G) (g : gf.GaugeGroup) where
   /-- A small gauge transformation whose image is the selected gauge element. -/
-  | of_small (small : gf.SmallGaugeTransformation) (element_eq : gf.smallGaugeElement small = g)
+  small : gf.SmallGaugeTransformation
+  /-- The small gauge transformation maps to the selected full gauge element. -/
+  element_eq : gf.smallGaugeElement small = g
+
+/-- Derived predicate view: the gauge transformation lies in the identity
+component when it has a typed small-gauge representative. -/
+abbrev gaugeConnectedToIdentity {G : Type} (gf : GaugeFieldData G) (g : gf.GaugeGroup) :=
+  Nonempty (IdentityComponentWitness gf g)
 
 /-- The group identity is in the identity component. -/
 theorem gaugeConnectedToIdentity_one {G : Type} (gf : GaugeFieldData G) :
     gf.gaugeConnectedToIdentity gf.gaugeGroupData.one :=
-  ⟨gf.identitySmallGauge, gf.identitySmallGauge_element⟩
+  ⟨⟨gf.identitySmallGauge, gf.identitySmallGauge_element⟩⟩
 
 end GaugeFieldData
 
@@ -141,24 +148,43 @@ def representativeCochain {G : Type} {n : ℕ} (H : GroupCohomologyClass G n) : 
   H.cocycleCochain (H.normalizedCocycle H.representative)
 
 /-- Witness that a cochain is represented by a typed cocycle. -/
-inductive isCocycle {G : Type} {n : ℕ} (H : GroupCohomologyClass G n) (c : H.Cochain) : Prop where
+structure CocycleCochainWitness {G : Type} {n : ℕ} (H : GroupCohomologyClass G n)
+    (c : H.Cochain) where
   /-- A cocycle witness whose underlying cochain is `c`. -/
-  | of_cocycle (z : H.Cocycle) (cochain_eq : H.cocycleCochain z = c)
+  z : H.Cocycle
+  /-- The cocycle witness has the selected underlying cochain. -/
+  cochain_eq : H.cocycleCochain z = c
+
+/-- Derived predicate view: a cochain is represented by a typed cocycle. -/
+abbrev isCocycle {G : Type} {n : ℕ} (H : GroupCohomologyClass G n) (c : H.Cochain) :=
+  Nonempty (CocycleCochainWitness H c)
 
 /-- Witness that two cochains represent cohomologous cocycles. -/
-inductive cohomologous {G : Type} {n : ℕ} (H : GroupCohomologyClass G n)
-    (c d : H.Cochain) : Prop where
+structure CohomologousWitness {G : Type} {n : ℕ} (H : GroupCohomologyClass G n)
+    (c d : H.Cochain) where
   /-- Cocycle representatives related by the selected cohomology setoid. -/
-  | of_cocycles (z w : H.Cocycle)
-      (left_eq : H.cocycleCochain z = c)
-      (right_eq : H.cocycleCochain w = d)
-      (related : H.cohomologySetoid.r z w)
+  z : H.Cocycle
+  w : H.Cocycle
+  left_eq : H.cocycleCochain z = c
+  right_eq : H.cocycleCochain w = d
+  related : H.cohomologySetoid.r z w
+
+/-- Derived predicate view: two cochains represent cohomologous cocycles. -/
+abbrev cohomologous {G : Type} {n : ℕ} (H : GroupCohomologyClass G n)
+    (c d : H.Cochain) :=
+  Nonempty (CohomologousWitness H c d)
 
 /-- Witness that a cochain has a normalized cocycle representative. -/
-inductive normalized {G : Type} {n : ℕ} (H : GroupCohomologyClass G n) (c : H.Cochain) : Prop where
+structure NormalizedCocycleWitness {G : Type} {n : ℕ} (H : GroupCohomologyClass G n)
+    (c : H.Cochain) where
   /-- A normalized cocycle representative whose underlying cochain is `c`. -/
-  | of_normalized (z : H.NormalizedCocycle)
-      (cochain_eq : H.cocycleCochain (H.normalizedCocycle z) = c)
+  z : H.NormalizedCocycle
+  /-- The normalized representative has the selected underlying cochain. -/
+  cochain_eq : H.cocycleCochain (H.normalizedCocycle z) = c
+
+/-- Derived predicate view: a cochain has a normalized cocycle representative. -/
+abbrev normalized {G : Type} {n : ℕ} (H : GroupCohomologyClass G n) (c : H.Cochain) :=
+  Nonempty (NormalizedCocycleWitness H c)
 
 end GroupCohomologyClass
 

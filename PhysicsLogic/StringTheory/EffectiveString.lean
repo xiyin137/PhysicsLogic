@@ -76,11 +76,14 @@ structure NambuGotoPolyakovEquivalenceData {D : ℕ}
 /-- On-shell equivalence relation between NG and Polyakov actions.
     This remains a derivation target, but the witness must now provide the
     metric equation-of-motion condition rather than an arbitrary predicate. -/
-inductive NambuGotoPolyakovEquivalent {D : ℕ}
-    (ng : NambuGotoData D) (poly : PolyakovData D) : Prop where
-  | witness :
-      NambuGotoPolyakovEquivalenceData ng poly ->
-      NambuGotoPolyakovEquivalent ng poly
+structure NambuGotoPolyakovEquivalenceWitness {D : ℕ}
+    (ng : NambuGotoData D) (poly : PolyakovData D) where
+  witness : NambuGotoPolyakovEquivalenceData ng poly
+
+/-- Derived predicate view for the NG/Polyakov equivalence target. -/
+abbrev NambuGotoPolyakovEquivalent {D : ℕ}
+    (ng : NambuGotoData D) (poly : PolyakovData D) :=
+  Nonempty (NambuGotoPolyakovEquivalenceWitness ng poly)
 
 /-- Regge trajectory relation for rotating closed strings. -/
 structure ReggeTrajectory (tension : TensionScale) (energy : Energy)

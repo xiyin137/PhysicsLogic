@@ -915,15 +915,13 @@ theorem pairedSpectrum_nonzeroIndex_zeroEnergyState :
   refine ⟨state, norm_eq_zero.mp hzero.state_energy_zero, ?_⟩
   cases hmode with
   | bosonic h_boson =>
-      cases h_boson with
-      | of_mode mode hstate =>
-          cases mode
-          rw [hstate]
-          exact Or.inl unpairedBosonicZeroMode_isBosonic
+      rcases h_boson with ⟨witness⟩
+      cases witness.mode
+      rw [witness.state_eq]
+      exact Or.inl unpairedBosonicZeroMode_isBosonic
   | fermionic h_fermion =>
-      cases h_fermion with
-      | of_mode mode hstate =>
-          exact Fin.elim0 mode
+      rcases h_fermion with ⟨witness⟩
+      exact Fin.elim0 witness.mode
 
 /-- Capabilities that a SUSY-QM validation example may exercise.  This keeps
 the scope of concrete examples queryable in Lean instead of burying it in a

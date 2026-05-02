@@ -345,11 +345,16 @@ structure BlockDInverse {G : GrassmannAlgebra} {m n : ℕ}
   right_inverse :
     ops.evenMatrixMul inverse M.oddOddBlock = ops.identityMatrix n
 
-/-- Predicate form of block-`D` invertibility, for interfaces that only need
+/-- Data form of block-`D` invertibility, for interfaces that only need
 existence.  Computations use the bundled `BlockDInverse` witness. -/
-inductive Supermatrix.isBlockDInvertible {G : GrassmannAlgebra} {m n : ℕ}
-    (ops : BerezinianFormulaOps G) (M : Supermatrix G m n) : Prop where
-  | witness : BlockDInverse ops M -> Supermatrix.isBlockDInvertible ops M
+structure Supermatrix.BlockDInvertibleWitness {G : GrassmannAlgebra} {m n : ℕ}
+    (ops : BerezinianFormulaOps G) (M : Supermatrix G m n) where
+  witness : BlockDInverse ops M
+
+/-- Derived predicate view: the odd-odd block has a displayed two-sided inverse. -/
+abbrev Supermatrix.isBlockDInvertible {G : GrassmannAlgebra} {m n : ℕ}
+    (ops : BerezinianFormulaOps G) (M : Supermatrix G m n) :=
+  Nonempty (Supermatrix.BlockDInvertibleWitness ops M)
 
 /-- The proper Berezinian value of a block-`D`-invertible supermatrix:
 `Ber(M) = det(A - B D⁻¹ C) * det(D)⁻¹`.

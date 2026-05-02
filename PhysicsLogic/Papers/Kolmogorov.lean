@@ -94,12 +94,20 @@ noncomputable def structureFunction2
 
 /- ============= INERTIAL RANGE ============= -/
 
-/-- Inertial range: scales r satisfying η ≪ r ≪ L with explicit separation
-parameters. -/
-inductive inInertialRange (r η L : ℝ) : Prop where
-  | witness (c₁ c₂ : ℝ) (c₁_gt_one : c₁ > 1) (c₂_gt_one : c₂ > 1)
-      (lower_separation : r > c₁ * η) (upper_separation : L > c₂ * r) :
-      inInertialRange r η L
+/-- Data witnessing that a scale lies in the inertial range `η ≪ r ≪ L` via
+explicit separation parameters. -/
+structure InertialRangeWitness (r η L : ℝ) where
+  c₁ : ℝ
+  c₂ : ℝ
+  c₁_gt_one : c₁ > 1
+  c₂_gt_one : c₂ > 1
+  lower_separation : r > c₁ * η
+  upper_separation : L > c₂ * r
+
+/-- Inertial range: scales `r` satisfying `η ≪ r ≪ L` with explicit separation
+witnesses. -/
+abbrev inInertialRange (r η L : ℝ) :=
+  Nonempty (InertialRangeWitness r η L)
 
 /- ============= DIMENSIONAL CORE ============= -/
 
