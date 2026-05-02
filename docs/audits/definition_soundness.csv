@@ -840,6 +840,10 @@ PhysicsLogic/QFT/PathIntegral/Symmetries.lean,286,PhysicsLogic.QFT.PathIntegral.
 PhysicsLogic/QFT/RG/Basic.lean,31,PhysicsLogic.QFT.RG.Cutoff,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/QFT/RG/Basic.lean,42,PhysicsLogic.QFT.RG.CutoffFunction,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/QFT/RG/Basic.lean,58,PhysicsLogic.QFT.RG.RGFramework,structure,needs-review,needs-review,yes,yes,needs-review,fix,contains Type carrier needing laws or intended-instance documentation
+PhysicsLogic/QFT/RG/Basic.lean,130,PhysicsLogic.QFT.RG.Relevant,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
+PhysicsLogic/QFT/RG/Basic.lean,135,PhysicsLogic.QFT.RG.Marginal,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
+PhysicsLogic/QFT/RG/Basic.lean,140,PhysicsLogic.QFT.RG.Irrelevant,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
+PhysicsLogic/QFT/RG/Basic.lean,144,PhysicsLogic.QFT.RG.Renormalizable,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/QFT/RG/Basic.lean,150,PhysicsLogic.QFT.RG.Coupling,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/QFT/RG/Basic.lean,168,PhysicsLogic.QFT.RG.FixedPoint,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/QFT/RG/Basic.lean,176,PhysicsLogic.QFT.RG.ScaleInvarianceCertificate,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete

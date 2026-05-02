@@ -127,22 +127,22 @@ abbrev CouplingConfig {d : ℕ} (rg : RGFramework d) :=
 /-- Engineering/classical relevance: the classical mass dimension is below
 `d`.  At an interacting fixed point, prefer `RelevantAtFixedPoint`, which uses
 the full scaling dimension including anomalous dimensions. -/
-def Relevant {d : ℕ} (rg : RGFramework d) (O : rg.Operator) : Prop :=
-  rg.massDimension O < d
+structure Relevant {d : ℕ} (rg : RGFramework d) (O : rg.Operator) : Prop where
+  massDimension_lt : rg.massDimension O < d
 
 /-- Engineering/classical marginality. At an interacting fixed point, prefer
 `MarginalAtFixedPoint`. -/
-def Marginal {d : ℕ} (rg : RGFramework d) (O : rg.Operator) : Prop :=
-  rg.massDimension O = d
+structure Marginal {d : ℕ} (rg : RGFramework d) (O : rg.Operator) : Prop where
+  massDimension_eq : rg.massDimension O = d
 
 /-- Engineering/classical irrelevance. At an interacting fixed point, prefer
 `IrrelevantAtFixedPoint`. -/
-def Irrelevant {d : ℕ} (rg : RGFramework d) (O : rg.Operator) : Prop :=
-  rg.massDimension O > d
+structure Irrelevant {d : ℕ} (rg : RGFramework d) (O : rg.Operator) : Prop where
+  massDimension_gt : rg.massDimension O > d
 
 /-- Renormalizable interaction: Δ ≤ d -/
-def Renormalizable {d : ℕ} (rg : RGFramework d) (O : rg.Operator) : Prop :=
-  rg.massDimension O ≤ d
+structure Renormalizable {d : ℕ} (rg : RGFramework d) (O : rg.Operator) : Prop where
+  massDimension_le : rg.massDimension O ≤ d
 
 /- ============= COUPLINGS ============= -/
 
