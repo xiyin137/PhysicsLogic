@@ -48,13 +48,13 @@
 - Implemented in `PhysicsLogic/StringTheory/WilsonLinesConfinement.lean` with
   all listed Section-25 laws carried by the corresponding data structures.
 - Physics-interface hardening pass:
-  replaced residual string-tag placeholders (Witten circle fermion boundary
-  condition, Sakai-Sugimoto unbroken subgroup label, Klebanov-Witten marginal
-  family label, and cascade UV/IR rank-pair labels) with claim-typed fields
-  (`SourceClaim`) and removed literal tag equalities from exported predicates.
+  replaced residual string-tag placeholders and later claim-typed fields with
+  typed Section-25 interfaces: Witten circle fermion boundary-condition labels,
+  Sakai-Sugimoto chiral-breaking fixed-vacuum laws, Klebanov-Witten SCFT branch
+  labels, and explicit UV/IR conifold gauge-rank pairs for cascade steps.
 - Detached `*Package` predicates have been retired. Positivity conditions,
-  saddle/potential/cusp/tension/mass/rank equations, and source-claim evidence
-  now live directly on the data structures that downstream modules consume.
+  saddle/potential/cusp/tension/mass/rank equations, and typed witness or label
+  laws now live directly on the data structures that downstream modules consume.
 
 ## Assumption Candidates
 - Candidate new `AssumptionId`: `stringWilsonMaldacenaLoopSaddle`.

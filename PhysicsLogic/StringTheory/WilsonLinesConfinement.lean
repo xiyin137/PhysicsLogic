@@ -10,6 +10,29 @@ namespace PhysicsLogic.StringTheory
 
 set_option autoImplicit false
 
+/-- Spin-structure choice for fermions around the Witten compactification circle. -/
+inductive CircleFermionBoundaryCondition where
+  | periodic
+  | antiperiodic
+deriving DecidableEq, Repr
+
+/-- Chiral flavor symmetry-breaking pattern visible in the D8 holonomy. -/
+inductive ChiralFlavorBreakingPattern where
+  | leftRightFlavor
+  | diagonalFlavor
+deriving DecidableEq, Repr
+
+/-- Label for the Klebanov-Witten conformal-family branch being modeled. -/
+inductive KlebanovWittenSCFTBranch where
+  | exactlyMarginalSuperpotential
+  | orbifoldMassFlowEndpoint
+deriving DecidableEq, Repr
+
+/-- Gauge-rank pair for the two conifold quiver factors in a cascade step. -/
+structure ConifoldGaugeRankPair where
+  leftRank : ℕ
+  rightRank : ℕ
+
 
 /-- Maldacena-Wilson loop saddle-point data at strong coupling. -/
 structure MaldacenaWilsonLoopSaddleData where
@@ -92,7 +115,7 @@ structure WittenCompactificationData where
   gaugeCoupling5d : CouplingScale
   gaugeCoupling4d : DimensionlessCoupling
   kkMass : InvariantMass
-  fermionsAreAntiperiodicOnCircle : SourceClaim
+  circleFermionBoundaryCondition : CircleFermionBoundaryCondition
   ads_scale_pos : adsScale > 0
   cap_radius_pos : capRadius > 0
   circle_length_pos : circleLength > 0
@@ -101,7 +124,8 @@ structure WittenCompactificationData where
       (4 * Real.pi / 3) * adsScale * Real.sqrt adsScale / Real.sqrt capRadius
   four_dimensional_coupling_eq : gaugeCoupling4d = gaugeCoupling5d / Real.sqrt circleLength
   kk_mass_eq : kkMass = 2 * Real.pi / circleLength
-  fermions_antiperiodic_on_circle : fermionsAreAntiperiodicOnCircle
+  fermions_antiperiodic_on_circle :
+    circleFermionBoundaryCondition = CircleFermionBoundaryCondition.antiperiodic
 
 /-- Confining-string data in Witten's holographic model. -/
 structure WittenConfiningStringData where
@@ -135,10 +159,14 @@ structure D8HolonomyChiralData (G : Type*) [Group G] where
   leftBoundaryElement : G
   rightBoundaryElement : G
   transformedHolonomy : G
-  hasDiagonalUNfUnbrokenSubgroup : SourceClaim
+  vacuumHolonomy : G
+  chiralFlavorBreakingPattern : ChiralFlavorBreakingPattern
   chiral_holonomy_transformation :
     transformedHolonomy = leftBoundaryElement * holonomy * rightBoundaryElement⁻¹
-  diagonal_unbroken_flavor_subgroup : hasDiagonalUNfUnbrokenSubgroup
+  diagonal_flavor_breaking_pattern :
+    chiralFlavorBreakingPattern = ChiralFlavorBreakingPattern.diagonalFlavor
+  diagonal_flavor_fixes_vacuum :
+    ∀ g : G, g * vacuumHolonomy * g⁻¹ = vacuumHolonomy
 
 /-- Pion/Skyrme effective-action coefficient data in Sakai-Sugimoto. -/
 structure SakaiSugimotoPionActionData where
@@ -204,12 +232,13 @@ structure KlebanovWittenConifoldData where
   operatorScalingDimension : ScalingDimension
   superpotentialRCharge : ScalingDimension
   superpotentialScalingDimension : ScalingDimension
-  liesOnKlebanovWittenExactlyMarginalFamily : SourceClaim
+  scftBranch : KlebanovWittenSCFTBranch
   anomalous_dimension_ab_eq : anomalousDimensionAB = -(1 / 2 : ℝ)
   operator_scaling_dimension_eq : operatorScalingDimension = 3
   superpotential_r_charge_eq : superpotentialRCharge = 2
   superpotential_scaling_dimension_eq : superpotentialScalingDimension = 3
-  exactly_marginal_family : liesOnKlebanovWittenExactlyMarginalFamily
+  exactly_marginal_family :
+    scftBranch = KlebanovWittenSCFTBranch.exactlyMarginalSuperpotential
 
 /-- AdS5 x T^{1,1} dual-geometry data for Klebanov-Witten theory. -/
 structure KlebanovWittenAdSDualData where
@@ -248,13 +277,17 @@ structure CascadeSeibergDualStepData where
   initialLargeRank : ℕ
   initialSmallRank : ℕ
   rankShift : ℕ
-  uvTheoryHasRankPairNplusMAndN : SourceClaim
-  irTheoryHasRankPairNAndNminusM : SourceClaim
+  uvRankPair : ConifoldGaugeRankPair
+  irRankPair : ConifoldGaugeRankPair
+  finalSmallRank : ℕ
   rank_shift_pos : rankShift > 0
   initial_small_rank_exceeds_shift : initialSmallRank > rankShift
   initial_large_rank_eq : initialLargeRank = initialSmallRank + rankShift
-  uv_rank_pair : uvTheoryHasRankPairNplusMAndN
-  ir_rank_pair : irTheoryHasRankPairNAndNminusM
+  final_small_rank_after_duality : initialSmallRank = finalSmallRank + rankShift
+  uv_left_rank_eq : uvRankPair.leftRank = initialLargeRank
+  uv_right_rank_eq : uvRankPair.rightRank = initialSmallRank
+  ir_left_rank_eq : irRankPair.leftRank = initialSmallRank
+  ir_right_rank_eq : irRankPair.rightRank = finalSmallRank
 
 /-- Warped-deformed-conifold confinement-scale data. -/
 structure KlebanovStrasslerConfinementData where
