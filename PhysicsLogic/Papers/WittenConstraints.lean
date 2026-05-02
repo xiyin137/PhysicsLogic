@@ -363,6 +363,12 @@ structure WittenIndexPaperLogic where
   t3BoundarySupercharges : T3BoundarySuperchargeStep
   finiteCutoffTrace :
     ∀ beta cutoff, FiniteCutoffWittenTraceStep beta cutoff
+  finitePairedSpectrumTraceCancellation :
+    ∀ {Beta : Type*} (spectrum : FinitePairedSpectrum Beta) (beta : Beta),
+      spectrum.gradedTraceReal beta = (spectrum.zeroModeIndex : ℝ)
+  finitePairedSpectrumTraceBetaIndependent :
+    ∀ {Beta : Type*} (spectrum : FinitePairedSpectrum Beta) (beta₁ beta₂ : Beta),
+      spectrum.gradedTraceReal beta₁ = spectrum.gradedTraceReal beta₂
   su2VacuumSector : SU2T3VacuumSectorStep
   sectorReductionNonzero :
     ∀ {framework : WittenIndexFramework},
@@ -393,6 +399,12 @@ structure WittenIndexPaperLogic where
 noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
   { t3BoundarySupercharges := t3BoundarySuperchargeStep
     finiteCutoffTrace := finiteCutoffWittenTraceStep
+    finitePairedSpectrumTraceCancellation := by
+      intro Beta spectrum beta
+      exact spectrum.gradedTraceReal_eq_zeroModeIndex beta
+    finitePairedSpectrumTraceBetaIndependent := by
+      intro Beta spectrum beta₁ beta₂
+      exact spectrum.gradedTraceReal_betaIndependent beta₁ beta₂
     su2VacuumSector := su2T3VacuumSectorStep
     sectorReductionNonzero := by
       intro framework reduction beta h_beta
@@ -414,6 +426,10 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.t3PeriodicSuperchargeEnumeration,
     `PhysicsLogic.Papers.WittenConstraints.t3BoundarySuperchargeStep,
     `PhysicsLogic.Papers.WittenConstraints.finiteCutoffWittenTraceStep,
+    `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.gradedTraceReal_eq_zeroModeIndex,
+    `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.gradedTraceReal_betaIndependent,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.finitePairedSpectrumTraceCancellation,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.finitePairedSpectrumTraceBetaIndependent,
     `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_count,
     `PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorStep,
     `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.selectedBoundarySuperchargeMapsToSelectedIndexSupercharge,
@@ -523,6 +539,9 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffZeroEnergy_unique,
     `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffBlockPairedSpectrum_trace_eq_one,
     `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffBlockSpectrum_nonzeroTrace_zeroEnergyState,
+    `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.gradedTraceReal_eq_zeroModeIndex,
+    `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.gradedTraceReal_betaIndependent,
+    `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.toWittenIndexData_betaIndependent,
     `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_card_eq_two,
     `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_classical_projection_constant,
     `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSectorCount.card_pos,
@@ -573,6 +592,12 @@ def finiteOscillatorFaithfulnessLedger : FaithfulnessLedger :=
           kind := SiblingKind.corollary },
         { theoremName :=
             `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffBlockPairedSpectrum_trace_eq_one
+          kind := SiblingKind.strengthening },
+        { theoremName :=
+            `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.gradedTraceReal_eq_zeroModeIndex
+          kind := SiblingKind.strengthening },
+        { theoremName :=
+            `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.gradedTraceReal_betaIndependent
           kind := SiblingKind.strengthening },
         { theoremName :=
             `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffBlockSpectrum_nonzeroTrace_zeroEnergyState
