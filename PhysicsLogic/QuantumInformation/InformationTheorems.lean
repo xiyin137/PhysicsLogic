@@ -75,17 +75,19 @@ structure BlackHoleInformation where
     ∀ t, evaporationTime ≤ t → radiationEntropy t = 0
 
 /-- Early branch of a Page curve, derived from the displayed Page time. -/
-def BlackHoleInformation.earlyTime (info : BlackHoleInformation) (t : TimeScale) : Prop :=
-  t ≤ info.pageTime
+structure BlackHoleInformation.earlyTime (info : BlackHoleInformation)
+    (t : TimeScale) : Prop where
+  time_le_pageTime : t ≤ info.pageTime
 
 /-- Late branch of a Page curve, derived from the displayed Page time. -/
-def BlackHoleInformation.lateTime (info : BlackHoleInformation) (t : TimeScale) : Prop :=
-  info.pageTime ≤ t
+structure BlackHoleInformation.lateTime (info : BlackHoleInformation)
+    (t : TimeScale) : Prop where
+  pageTime_le_time : info.pageTime ≤ t
 
 /-- Completion regime derived from the displayed evaporation endpoint. -/
-def BlackHoleInformation.evaporationComplete
-    (info : BlackHoleInformation) (t : TimeScale) : Prop :=
-  info.evaporationTime ≤ t
+structure BlackHoleInformation.evaporationComplete
+    (info : BlackHoleInformation) (t : TimeScale) : Prop where
+  evaporationTime_le_time : info.evaporationTime ≤ t
 
 variable {H : Type _} [QuantumStateSpace H]
 

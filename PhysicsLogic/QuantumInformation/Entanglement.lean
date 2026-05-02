@@ -52,10 +52,11 @@ structure SeparableEnsemble {H1 H2 : Type _}
 
 /-- A bipartite density operator is separable when it admits a finite
 separable-ensemble presentation. -/
-def SeparableDensity {H1 H2 : Type _}
+structure SeparableDensity {H1 H2 : Type _}
     [QuantumStateSpace H1] [QuantumStateSpace H2]
-    (T : TensorProductSpace H1 H2) (rho : DensityOperator T.carrier) : Prop :=
-  ∃ ensemble : SeparableEnsemble T, ensemble.presentedDensity = rho
+    (T : TensorProductSpace H1 H2) (rho : DensityOperator T.carrier) where
+  ensemble : SeparableEnsemble T
+  presented_eq : ensemble.presentedDensity = rho
 
 /-- Structure for entanglement theory on bipartite systems -/
 structure EntanglementTheory {H1 H2 : Type _}
@@ -104,14 +105,15 @@ variable {T : TensorProductSpace H1 H2}
 
 /-- Derived separability view for callers: separability means admitting a
 finite separable-ensemble presentation. -/
-def Separable (_et : EntanglementTheory T) (rho : DensityOperator T.carrier) : Prop :=
-  SeparableDensity T rho
+structure Separable (_et : EntanglementTheory T) (rho : DensityOperator T.carrier) :
+    Prop where
+  density_witness_nonempty : Nonempty (SeparableDensity T rho)
 
 theorem separable_zero_entanglement_of_separable
     (et : EntanglementTheory T) {rho : DensityOperator T.carrier}
     (h : et.Separable rho) :
     et.entanglementOfFormation rho = 0 := by
-  rcases h with ⟨ensemble, rfl⟩
+  rcases h.density_witness_nonempty with ⟨⟨ensemble, rfl⟩⟩
   exact et.separable_zero_entanglement ensemble
 
 end EntanglementTheory
@@ -162,7 +164,8 @@ theorem locc_preserves_separability
   (h : et.Separable rho)
   (locc_op : lt.LOCC) :
   et.Separable (lt.applyLOCC locc_op rho) := by
-  rcases h with ⟨ensemble, hρ⟩
+  rcases h.density_witness_nonempty with ⟨⟨ensemble, hρ⟩⟩
+  refine ⟨Nonempty.intro ?_⟩
   refine ⟨lt.separableImage locc_op ensemble, ?_⟩
   calc
     (lt.separableImage locc_op ensemble).presentedDensity =
