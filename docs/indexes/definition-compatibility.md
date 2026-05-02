@@ -14,18 +14,19 @@ core library must continue to build without those repositories.
 
 | PhysicsLogic structure | Reference shape | Boundary |
 | --- | --- | --- |
-| `WightmanFunctionTheory`, `WightmanQFT` | OS reconstruction/Wightman formalizations | Self-contained axioms; deep theorems imported via support tokens |
-| `SchwingerFunctionalTheory`, `FunctionalOSAxioms` | OS reconstruction formalizations | Self-contained Euclidean axioms; reconstruction theorem tokenized |
+| `WightmanFunctionTheory`, `WightmanQFT` | OS reconstruction/Wightman formalizations | Self-contained axioms; deep theorems exposed as named support boundaries |
+| `SchwingerFunctionalTheory`, `FunctionalOSAxioms` | OS reconstruction formalizations | Self-contained Euclidean axioms; reconstruction theorem kept as a named theorem boundary |
 | `GrassmannAlgebra`, `EvenSubalgebra`, `OddSubalgebra` | Superalgebra/supermanifold formalizations | Self-contained homogeneous algebra interface |
-| `Supermatrix`, `Berezinian` | Superdeterminant formalizations | Self-contained `Λ⁰`-valued definition; multiplicativity tokenized |
+| `Supermatrix`, `Berezinian` | Superdeterminant formalizations | Self-contained `Λ⁰`-valued definition; multiplicativity stated as law-bearing theorem data |
 | `BerezinianWeightProjection` | Augmentation/body map of even Grassmann elements | Explicit projection before complex-valued measure weights |
 | `GradedActionFunctional`, `GradedPathIntegralData` | Fermionic functional-integral formalizations | Actions, insertions, and integrands remain `Λ⁰`-valued until explicit projection |
 
 ## Migration Rule
 
 Definitions in PhysicsLogic must have the correct mathematical type and
-semantic structure.  Theorems about those definitions may be discharged by
-`MathSupportAssumption` while the rigorous proof lives elsewhere.
+semantic structure.  Theorems about those definitions should be represented as
+named law/data statements or explicit hypotheses while the rigorous proof lives
+elsewhere; do not add a generic proof-token wrapper merely to discharge them.
 
 When a theorem is expected to mature into a proof, record the target as a local
 PhysicsLogic declaration through `replacementTarget : Option Lean.Name`.

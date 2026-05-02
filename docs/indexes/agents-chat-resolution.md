@@ -24,9 +24,9 @@ problem.
 | AQFT axioms retained four old `net.mul` projection sites | Resolved locally. `QFT.AQFT.Axioms` now states locality using Mathlib multiplication notation on local C*-algebra carriers. |
 | Notes-policy count was stale | Refreshed to the current local audit budget of 129 default `notes : String := ""` fields and 201 total notes declarations/assignments under `PhysicsLogic/` on 2026-04-26. The per-site semantic migration remains open. |
 | SUSY-QM example header made zero-supercharge smoke path look primary | Resolved locally. The module header now distinguishes the retained zero-smoke example from the substantive paired-spectrum validation model. |
-| No Lean test infrastructure | Resolved without CI. `PhysicsLogicTest` is a local Lean test library, with `PhysicsLogicTest.lean` checking audit-sensitive assumption classifications, the math/physics assumption-wrapper split, concrete validation examples, and benchmark theorem availability. |
+| No Lean test infrastructure | Resolved without CI. `PhysicsLogicTest` is a local Lean test library, with `PhysicsLogicTest.lean` checking audit-sensitive assumption classifications, source/support boundaries, concrete validation examples, and benchmark theorem availability. |
 | Contributor documentation drift | Addressed by precedence. `AGENTS.md` is now marked canonical; `agent.md` and `.claude/CLAUDE.md` defer to it. |
-| Mathematical facts were still mixed into `PhysicsAssumption` | Addressed in Lean classification and proof-carrying math support. `MathSupportAssumption` is the distinct imported/deferred-mathematics token, and known mathematics-facing ids classify as `mathematicalDebt` or `importedMathematics`. |
+| Mathematical facts were still mixed into `PhysicsAssumption` | Addressed in Lean classification and law/data theorem boundaries. The generic proof-token wrappers were retired; known mathematics-facing ids classify as `mathematicalDebt` or `importedMathematics` and point at typed replacement targets. |
 | Major structures still need canonical concrete examples | Initial Lean validation examples added. `PhysicsLogic.Examples.WightmanZero` instantiates `WightmanFunctionTheory`; `Examples.SchwarzschildBlackHole` instantiates `BlackHole` from `SchwarzschildTheory`; `Examples.SUSYQuantumMechanics` instantiates `Z2GradedStateSpace`, `SUSYQuantumMechanics`, and `WittenIndexData`. Full free Klein-Gordon and source-faithful Witten `T^3` examples remain later content work. |
 
 ## Semantic Hardening Follow-Up: 2026-04-25
@@ -190,7 +190,7 @@ formalization remain as visible migration work.
 | 6.4 Mathlib pinned to `master` | Resolved | Lake files pin concrete revisions. |
 | 6.5 core build broken | Resolved | Local focused and broad builds pass; the fresh stale-cache report was cleared by rebuilding `PhysicsLogic.Core`. |
 | 6.6 linter masking | Resolved | Blanket unused-variable linter suppressions under `PhysicsLogic/` were removed. |
-| 6.7 `PhysicsAssumption` admits math facts | Addressed by assumption governance | Assumptions are proof-carrying, classified, searchable, and zero-reference active assumptions were removed; remaining abbreviation-style discharge sites were replaced by direct proof extraction. `MathSupportAssumption` separates imported/deferred mathematics from physics premises, while the registry records replacement targets and priorities. |
+| 6.7 `PhysicsAssumption` admits math facts | Addressed by assumption governance | Generic proof-token wrappers were retired. Remaining support/debt boundaries are named source claims, law-bearing statements, direct hypotheses, and registry entries with replacement targets and priorities. |
 | 6.8 decorative imports | Addressed by import governance | Key Mathlib imports now feed real structures in Schwartz, Clifford, Lie, tensor, category, measure, and derivative APIs; remaining import hygiene is cleanup, not a blocker to the physics architecture. |
 | 6.9 working tree uncommitted | Addressed by user-instruction policy | No commit was made because the user has not requested one and the worktree contains broad ongoing edits. This is an operational policy item, not an unresolved library-design flaw. |
 | 6.10 contributor-doc drift | Addressed by live ledgers | `TODO`, `blueprint.md`, `agents_chat.md`, and this ledger now point to the current Claude-audit disposition. Further doc consolidation is normal maintenance. |
@@ -344,9 +344,9 @@ dispositions:
   the Claude report were migrated to canonical constructors, and local tests
   assert the new audited canonical lookup behavior.
 - **Math/physics assumption split**: the known mathematics-facing call sites
-  from the Claude list now use `MathSupportAssumption` rather than generic
-  `PhysicsAssumption`, and `AssumptionEntry.classification` names replacement
-  targets for those mathematical debts or imported mathematical theorems.
+  from the Claude list no longer use generic physics assumption tokens, and
+  `AssumptionEntry.classification` names replacement targets for those
+  mathematical debts or imported mathematical theorems.
 - **SUSY-QM validation scope**: `Examples.SUSYQuantumMechanics` now carries a
   Lean `SUSYQMExampleAudit`.  It records both the older zero-interface smoke
   path and the newer finite paired-spectrum validation model, which has a
@@ -402,10 +402,11 @@ follows:
   math-facing debts and imported mathematics, rather than hiding them inside
   grouped conditional expressions. The scan for direct replacement targets now
   reports more than the six-entry acceptance threshold.
-- **MathSupport migration check**: the specific Claude-listed math-flavored ids
+- **Math-support migration check**: the specific Claude-listed math-flavored ids
   no longer have generic `PhysicsAssumption AssumptionId.*` call sites under
-  `PhysicsLogic/`; they use `MathSupportAssumption` where the fact is
-  mathematical support/debt.
+  `PhysicsLogic/`; mathematical support/debt is exposed through named
+  law-bearing statements, direct theorem hypotheses, or registry replacement
+  targets rather than a generic proof-token wrapper.
 - **Universe debt**: the reusable high-universe targets from the Claude report
   have been collapsed to the four-universe reusable-library budget:
   renormalization, classical gauge bundles/flat connections/Yang-Mills,

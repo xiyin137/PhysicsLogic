@@ -3,31 +3,6 @@ import PhysicsLogic.PaperLogic.Support
 
 namespace PhysicsLogic
 
-/-- Explicit, labeled imported mathematical support or mathematical debt.
-
-Use this wrapper for theorem-like facts that should eventually be proved or
-imported from the mathematical layer.  Its classification and replacement
-target are tracked in `AssumptionEntry.classification`, keeping the Lean token
-itself proof-carrying while the registry carries audit metadata. -/
-structure MathSupportAssumption (_id : String) (P : Prop) : Prop where
-  /-- The proposition supplied by mathematical support. -/
-  proof : P
-
-namespace MathSupportAssumption
-
-instance {id : String} {P : Prop} : CoeOut (MathSupportAssumption id P) P where
-  coe h := h.proof
-
-@[simp] theorem proof_coe {id : String} {P : Prop}
-    (h : MathSupportAssumption id P) : (h : P) = h.proof :=
-  rfl
-
-/-- Discharge mathematical support into the proposition it supports. -/
-def discharge {id : String} {P : Prop} (h : MathSupportAssumption id P) : P :=
-  h.proof
-
-end MathSupportAssumption
-
 /-- Proof-carrying source or literature claim.
 
 This is for source-facing packages, especially benchmark/string-theory lanes,

@@ -50,7 +50,7 @@ rather than more metadata.
 | 2 | Lambda-zero-valued action functionals for fermions | Closed for core boundary | Keep `FermionicActionBoundaryAudit` in downstream consumers |
 | 3 | `BlackHole` must enforce event horizon | Closed in Lean | Keep regression tests |
 | 4 | QFT UV-completion framework typing | Closed in Lean | Use in canonical examples |
-| 5 | QFT theorem assumptions should use `MathSupportAssumption` | Closed for named sites | Keep scan gate |
+| 5 | QFT theorem assumptions should avoid generic physics tokens | Closed for named sites | Keep scan gate |
 | 6 | Schwarzschild from explicit metric | Partial | Coordinate lapse, diagonal metric symmetry, and explicit lapse-zero horizon axis point landed; Stage 2 still needs connection/curvature/EFE derivation |
 | 7 | Free Klein-Gordon/Wightman canonical instance | Open, with scalar/AQFT pre-steps | Stage 3 milestone; affine and plane-wave massless KG substrates plus a concrete commutative AQFT load test now landed; full nonzero Wightman/KG remains open |
 | 8 | Infinite-dimensional SUSY oscillator | Open | Stage 4 milestone |
@@ -225,9 +225,8 @@ Acceptance:
 - `PhysicsLogicTest.lean` checks the constructor and the resulting black-hole
   horizon fields.
 - If the vacuum-EFE coordinate calculation exceeds one focused week, isolate it
-  as a single named `MathSupportAssumption`
-  `AssumptionId.grSchwarzschildVacuumEFE` with a replacement target to the
-  future local theorem.
+  as a single named theorem/data boundary with a stable support id and a
+  replacement target to the future local theorem.
 
 ## Stage 3: Free Klein-Gordon/Wightman
 
@@ -249,7 +248,7 @@ Deliverables:
 - Define a nonzero smeared two-point Wightman distribution.
 - Add Wick-style higher-point data where feasible.
 - Represent positivity, spectrum, covariance, and clustering as local proofs or
-  named `MathSupportAssumption` theorem boundaries.
+  named law-bearing theorem boundaries recorded in the support registry.
 - Provide pointwise boundary representatives only through the existing
   distributional representative interface.
 - Exercise `QFT.Bridges.WightmanAQFT` with this nontrivial example.
@@ -260,8 +259,8 @@ Acceptance:
 - `PhysicsLogicTest.lean` checks nonzero two-point behavior and bridge
   reachability.
 - If spectral-representation positivity is not locally proved in the first
-  pass, use a single named `MathSupportAssumption` boundary while keeping the
-  nonzero distributional theory and bridge wiring concrete.
+  pass, use a single named support boundary while keeping the nonzero
+  distributional theory and bridge wiring concrete.
 
 ## Stage 4: Second Canonical-Instance Wave
 

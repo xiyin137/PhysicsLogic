@@ -1,12 +1,11 @@
 file,line,name,kind,faithful,non_vacuous,coherent,honest_gaps,reader_useful,verdict,reason
-PhysicsLogic/Assumptions.lean,12,PhysicsLogic.MathSupportAssumption,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
-PhysicsLogic/Assumptions.lean,38,PhysicsLogic.SourceClaim,structure,needs-review,needs-review,needs-review,yes,needs-review,fix,Prop/law fields require coherence review
-PhysicsLogic/Assumptions.lean,78,PhysicsLogic.SourceClaimFor,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
-PhysicsLogic/Assumptions.lean,106,PhysicsLogic.SourceClaimAlignment,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
-PhysicsLogic/Assumptions.lean,110,PhysicsLogic.AssumptionKind,inductive,needs-review,yes,needs-review,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
-PhysicsLogic/Assumptions.lean,118,PhysicsLogic.ProofPriority,inductive,needs-review,yes,needs-review,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
-PhysicsLogic/Assumptions.lean,125,PhysicsLogic.AssumptionClassification,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
-PhysicsLogic/Assumptions.lean,485,PhysicsLogic.AssumptionEntry,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
+PhysicsLogic/Assumptions.lean,13,PhysicsLogic.SourceClaim,structure,needs-review,needs-review,needs-review,yes,needs-review,fix,Prop/law fields require coherence review
+PhysicsLogic/Assumptions.lean,53,PhysicsLogic.SourceClaimFor,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
+PhysicsLogic/Assumptions.lean,81,PhysicsLogic.SourceClaimAlignment,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
+PhysicsLogic/Assumptions.lean,85,PhysicsLogic.AssumptionKind,inductive,needs-review,yes,needs-review,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
+PhysicsLogic/Assumptions.lean,93,PhysicsLogic.ProofPriority,inductive,needs-review,yes,needs-review,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
+PhysicsLogic/Assumptions.lean,100,PhysicsLogic.AssumptionClassification,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
+PhysicsLogic/Assumptions.lean,460,PhysicsLogic.AssumptionEntry,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/ClassicalFieldTheory/Action.lean,19,PhysicsLogic.ClassicalFieldTheory.LegendreTransformPresentation,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/ClassicalFieldTheory/Action.lean,27,PhysicsLogic.ClassicalFieldTheory.ActionTheory,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/ClassicalFieldTheory/Action.lean,52,PhysicsLogic.ClassicalFieldTheory.PoissonStructure,structure,needs-review,needs-review,yes,yes,needs-review,fix,contains Type carrier needing laws or intended-instance documentation
@@ -881,7 +880,7 @@ PhysicsLogic/QFT/PathIntegral/Supergeometry.lean,321,PhysicsLogic.QFT.PathIntegr
 PhysicsLogic/QFT/PathIntegral/Supergeometry.lean,340,PhysicsLogic.QFT.PathIntegral.BlockDInverse,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/QFT/PathIntegral/Supergeometry.lean,350,PhysicsLogic.QFT.PathIntegral.Supermatrix.BlockDInvertibleWitness,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/QFT/PathIntegral/Supergeometry.lean,387,PhysicsLogic.QFT.PathIntegral.BerezinianMultiplicativityStatement,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
-PhysicsLogic/QFT/PathIntegral/Supergeometry.lean,426,PhysicsLogic.QFT.PathIntegral.BerezinianWeightProjection,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
+PhysicsLogic/QFT/PathIntegral/Supergeometry.lean,412,PhysicsLogic.QFT.PathIntegral.BerezinianWeightProjection,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/QFT/PathIntegral/Symmetries.lean,24,PhysicsLogic.QFT.PathIntegral.SymmetryTransform,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/QFT/PathIntegral/Symmetries.lean,29,PhysicsLogic.QFT.PathIntegral.SymmetryGroup,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete
 PhysicsLogic/QFT/PathIntegral/Symmetries.lean,56,PhysicsLogic.QFT.PathIntegral.ActionInvariant,structure,needs-review,needs-review,yes,yes,needs-review,fix,first-pass soundness audit requires human review before keep/delete

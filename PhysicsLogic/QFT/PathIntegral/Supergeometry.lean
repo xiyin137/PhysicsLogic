@@ -393,20 +393,6 @@ structure BerezinianMultiplicativityStatement {G : GrassmannAlgebra} {m n : ℕ}
     Berezinian ops (ops.supermatrixMul M N) hMN =
       ops.evenMul (Berezinian ops M hM) (Berezinian ops N hN)
 
-/-- Assumption-discharge interface for Berezinian multiplicativity.  The
-statement is now against the proper `Λ⁰`-valued supermatrix definition; the
-proof may be imported later from a dedicated supergeometry formalization. -/
-def berezinian_multiplicative_via_math_support
-    {G : GrassmannAlgebra} {m n : ℕ}
-    (ops : BerezinianFormulaOps G) (M N : Supermatrix G m n)
-    (hM : BlockDInverse ops M) (hN : BlockDInverse ops N)
-    (hMN : BlockDInverse ops (ops.supermatrixMul M N))
-    (h_math : MathSupportAssumption
-      AssumptionId.pathIntegralBerezinianMultiplicativity
-      (BerezinianMultiplicativityStatement ops M N hM hN hMN)) :
-    BerezinianMultiplicativityStatement ops M N hM hN hMN :=
-  h_math.proof
-
 /-- Purely bosonic determinant special case.  This is the old complex-valued
 behavior, now explicitly named as the bosonic limit rather than the Berezinian
 itself. -/

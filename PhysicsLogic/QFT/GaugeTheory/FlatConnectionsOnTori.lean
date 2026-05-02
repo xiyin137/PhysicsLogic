@@ -110,22 +110,4 @@ structure QuantizedVacuumSector (G : Type u) [Group G] (n : ℕ) where
   classicalFlatConnection : Sector -> FlatModuli G n
   support : PhysicsLogic.PaperLogic.SupportId
 
-namespace QuantizedVacuumSector
-
-/-- Deferred support boundary for Witten's SU(N) T3 vacuum-sector count.
-
-This packages the count as imported mathematical-physics support until the
-Lie-theoretic/semi-classical derivation is formalized locally.  The statement
-is about `QuantizedVacuumSector`, not raw `FlatModuli`. -/
-def SUN_card_eq_N_claim {G : Type u} [Group G]
-    (sector : QuantizedVacuumSector.{u, v} G 3) (N : ℕ) (_hN : 0 < N)
-    (support :
-      MathSupportAssumption
-        AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN
-        (∃ inst : Fintype sector.Sector, @Fintype.card sector.Sector inst = N)) :
-    ∃ inst : Fintype sector.Sector, @Fintype.card sector.Sector inst = N :=
-  support.proof
-
-end QuantizedVacuumSector
-
 end PhysicsLogic.QFT.GaugeTheory

@@ -295,17 +295,11 @@ example (ρ : QubitMatrixKernel) :
     qubitKernelDephase (qubitKernelDephase ρ) = qubitKernelDephase ρ :=
   qubitKernelDephase_idempotent ρ
 
-def mathSupportToken : MathSupportAssumption "test.math_support" ((1 : Nat) = 1) :=
-  ⟨rfl⟩
-
 def sourceClaimToken : SourceClaim :=
   { id := PhysicsLogic.PaperLogic.mkSupportId "test.source_claim"
     statement := (2 : Nat) = 2
     evidence := rfl
     notes := "Smoke-test source claim; not semantic content." }
-
-example : (1 : Nat) = 1 :=
-  MathSupportAssumption.discharge mathSupportToken
 
 example : (2 : Nat) = 2 :=
   SourceClaim.discharge sourceClaimToken
