@@ -1216,6 +1216,16 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
 example :
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.vacuumFromNonzeroIndex ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.indexVacuumFromNonzero ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
     `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.selectedBoundarySuperchargeMapsToIndexSupercharge ∈
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
@@ -1301,7 +1311,37 @@ example {framework : WittenIndexFramework}
   control.nonzero_at_positive witness beta h_beta
 
 example :
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.vacuumFromNonzeroIndex ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.RegulatedIndexObstructionStep.supersymmetricVacuum ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.supersymmetricVacuum ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example (data : IndexObstructionData)
+    (witness : NonzeroWittenIndexWitness data.framework.indexData) :
+    HasSupersymmetricVacuum data.framework.theory :=
+  IndexObstructionData.vacuumFromNonzeroIndex data witness
+
+example :
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.nonzeroIndexWitness ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.supersymmetricVacuum ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSupersymmetricVacuum ∈
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
@@ -1319,6 +1359,11 @@ example :
     `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.notSpontaneouslyBroken ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example (step : PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep) :
+    HasSupersymmetricVacuum step.data.framework.theory :=
+  PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.supersymmetricVacuum
+    step
 
 example :
     Filter.Tendsto (fun cutoff : ℕ => cutoffSupertrace oscillatorBetaOne cutoff)
@@ -1391,6 +1436,13 @@ example :
     ∃ gap ∈ PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger.paperGaps,
       gap.capturedAs =
         PaperGapCapture.assumption AssumptionId.wittenT3RegulatorPreservesSUSY := by
+  simp [PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
+
+example :
+    ∃ gap ∈ PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger.paperGaps,
+      gap.capturedAs =
+        PaperGapCapture.theoremBoundary
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.preservedBoundarySuperchargeFeedsIndex := by
   simp [PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
 
 example :

@@ -336,11 +336,16 @@ structure RegulatedIndexObstructionStep where
   data : IndexObstructionData
   nonzeroIndex : NonzeroWittenIndexWitness data.framework.indexData
 
+def RegulatedIndexObstructionStep.supersymmetricVacuum
+    (step : RegulatedIndexObstructionStep) :
+    HasSupersymmetricVacuum step.data.framework.theory :=
+  IndexObstructionData.vacuumFromNonzeroIndex step.data step.nonzeroIndex
+
 def RegulatedIndexObstructionStep.notSpontaneouslyBroken
     (step : RegulatedIndexObstructionStep) :
     ¬ SupersymmetrySpontaneouslyBroken step.data.framework.theory :=
-  (IndexObstructionData.obstructsSUSYBreaking step.data).obstruction
-    step.nonzeroIndex
+  fun h_broken =>
+    h_broken.noSupersymmetricVacuum step.supersymmetricVacuum
 
 structure ComputedIndexObstructionStep where
   data : IndexObstructionData
@@ -353,11 +358,16 @@ def ComputedIndexObstructionStep.nonzeroIndex
     NonzeroWittenIndexWitness step.data.framework.indexData :=
   step.sectorReduction.nonzeroIndexWitness step.beta step.betaPositive
 
+def ComputedIndexObstructionStep.supersymmetricVacuum
+    (step : ComputedIndexObstructionStep) :
+    HasSupersymmetricVacuum step.data.framework.theory :=
+  IndexObstructionData.vacuumFromNonzeroIndex step.data step.nonzeroIndex
+
 def ComputedIndexObstructionStep.notSpontaneouslyBroken
     (step : ComputedIndexObstructionStep) :
     ¬ SupersymmetrySpontaneouslyBroken step.data.framework.theory :=
-  (IndexObstructionData.obstructsSUSYBreaking step.data).obstruction
-    step.nonzeroIndex
+  fun h_broken =>
+    h_broken.noSupersymmetricVacuum step.supersymmetricVacuum
 
 structure WittenIndexPaperLogic where
   t3BoundarySupercharges : T3BoundarySuperchargeStep
@@ -396,8 +406,15 @@ structure WittenIndexPaperLogic where
         NonzeroWittenIndexWitness framework.indexData ->
           ∀ beta, 0 < framework.indexData.betaValue beta ->
             framework.indexData.indexValue beta ≠ 0
+  indexVacuumFromNonzero :
+    ∀ data : IndexObstructionData,
+      NonzeroWittenIndexWitness data.framework.indexData ->
+        HasSupersymmetricVacuum data.framework.theory
   indexObstruction :
     ∀ data : IndexObstructionData, IndexObstructsSUSYBreaking data
+  computedSupersymmetricVacuum :
+    ∀ step : ComputedIndexObstructionStep,
+      HasSupersymmetricVacuum step.data.framework.theory
   computedIndexObstruction :
     ∀ step : ComputedIndexObstructionStep,
       ¬ SupersymmetrySpontaneouslyBroken step.data.framework.theory
@@ -426,7 +443,11 @@ noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
     nonzeroIndexPersistsByAnalyticControl := by
       intro framework control witness beta h_beta
       exact control.nonzero_at_positive witness beta h_beta
+    indexVacuumFromNonzero :=
+      IndexObstructionData.vacuumFromNonzeroIndex
     indexObstruction := IndexObstructionData.obstructsSUSYBreaking
+    computedSupersymmetricVacuum :=
+      ComputedIndexObstructionStep.supersymmetricVacuum
     computedIndexObstruction :=
       ComputedIndexObstructionStep.notSpontaneouslyBroken }
 
@@ -446,8 +467,12 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.preservedBoundarySuperchargeFeedsIndex,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzero_at_positive,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.nonzeroIndexPersistsByAnalyticControl,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.vacuumFromNonzeroIndex,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.indexVacuumFromNonzero,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.nonzeroIndexWitness,
     `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.nonzeroIndex,
+    `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.supersymmetricVacuum,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSupersymmetricVacuum,
     `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.notSpontaneouslyBroken,
     `PhysicsLogic.Papers.WittenConstraints.RegulatedIndexObstructionStep.notSpontaneouslyBroken,
     `PhysicsLogic.Papers.WittenConstraints.wittenIndexPaperLogic ]
@@ -563,6 +588,9 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzero_at_positive,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.rank_positive,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.indexValue_eq_rank,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.vacuumFromNonzeroIndex,
+    `PhysicsLogic.Papers.WittenConstraints.RegulatedIndexObstructionStep.supersymmetricVacuum,
+    `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.supersymmetricVacuum,
     `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.notSpontaneouslyBroken,
     `PhysicsLogic.Papers.WittenConstraints.RegulatedIndexObstructionStep.notSpontaneouslyBroken,
     `PhysicsLogic.Papers.WittenConstraints.t3PeriodicBoundaryAction_fixed,
@@ -679,7 +707,15 @@ def indexObstructionFaithfulnessLedger : FaithfulnessLedger :=
               (mkSupportId
                 AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent) } ]
     paperGaps :=
-      [ { description := "The T3 regulator preserves the relevant boundary supercharge and identifies it with the selected index-system supercharge used to pair nonzero modes."
+      [ { description := "The periodic T3 boundary condition selects a preserved four-dimensional supercharge and maps it to the selected index-system supercharge used in the trace algebra."
+          capturedAs :=
+            .theoremBoundary
+              `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.preservedBoundarySuperchargeFeedsIndex
+          paperLocation := "Compactification and regulator bridge"
+          closedBy :=
+            some
+              `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.preservedBoundarySuperchargeFeedsIndex },
+        { description := "The full T3 regulator preserves the relevant supersymmetry of the compactified four-dimensional theory beyond the displayed boundary-supercharge fixed-point equation."
           capturedAs :=
             .assumption AssumptionId.wittenT3RegulatorPreservesSUSY
           paperLocation := "Compactification and regulator bridge"
@@ -704,6 +740,12 @@ def indexObstructionFaithfulnessLedger : FaithfulnessLedger :=
           kind := SiblingKind.strengthening },
         { theoremName :=
             `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzero_at_positive
+          kind := SiblingKind.strengthening },
+        { theoremName :=
+            `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.vacuumFromNonzeroIndex
+          kind := SiblingKind.strengthening },
+        { theoremName :=
+            `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.supersymmetricVacuum
           kind := SiblingKind.strengthening },
         { theoremName :=
             `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.notSpontaneouslyBroken

@@ -293,6 +293,19 @@ def IndexObstructionData.supportDependencies
     data.analyticControlSupport,
     data.continuumBridgeSupport ]
 
+/-- The Lean-visible intermediate in Witten's obstruction argument: once the
+regulator preservation, analytic control, and continuum/vacuum bridge are part
+of the obstruction datum, a nonzero regulated index produces a supersymmetric
+vacuum of the target four-dimensional theory. -/
+theorem IndexObstructionData.vacuumFromNonzeroIndex
+    (data : IndexObstructionData)
+    (h_nonzero : NonzeroWittenIndexWitness data.framework.indexData) :
+    HasSupersymmetricVacuum data.framework.theory :=
+  data.continuumBridge.vacuumFromNonzeroIndex
+    data.framework.t3RegulatorPreservesSupersymmetry
+    data.analyticControl
+    h_nonzero
+
 structure IndexObstructsSUSYBreaking
     (data : IndexObstructionData) : Prop where
   obstruction :
@@ -306,9 +319,6 @@ theorem IndexObstructionData.obstructsSUSYBreaking
     { obstruction := by
         intro h_nonzero h_broken
         exact h_broken.noSupersymmetricVacuum
-          (data.continuumBridge.vacuumFromNonzeroIndex
-            data.framework.t3RegulatorPreservesSupersymmetry
-            data.analyticControl
-            h_nonzero) }
+          (data.vacuumFromNonzeroIndex h_nonzero) }
 
 end PhysicsLogic.QFT.Supersymmetry
