@@ -63,9 +63,10 @@ structure GaugeFieldData (G : Type) where
 
 namespace GaugeFieldData
 
-/-- Predicate view of the identity component of the gauge-transformation group. -/
-def gaugeConnectedToIdentity {G : Type} (gf : GaugeFieldData G) (g : gf.GaugeGroup) : Prop :=
-  ∃ small : gf.SmallGaugeTransformation, gf.smallGaugeElement small = g
+/-- Witness that a gauge transformation lies in the identity component. -/
+inductive gaugeConnectedToIdentity {G : Type} (gf : GaugeFieldData G) (g : gf.GaugeGroup) : Prop where
+  /-- A small gauge transformation whose image is the selected gauge element. -/
+  | of_small (small : gf.SmallGaugeTransformation) (element_eq : gf.smallGaugeElement small = g)
 
 /-- The group identity is in the identity component. -/
 theorem gaugeConnectedToIdentity_one {G : Type} (gf : GaugeFieldData G) :
@@ -139,19 +140,25 @@ namespace GroupCohomologyClass
 def representativeCochain {G : Type} {n : ℕ} (H : GroupCohomologyClass G n) : H.Cochain :=
   H.cocycleCochain (H.normalizedCocycle H.representative)
 
-/-- Predicate view: a cochain is a cocycle when it has a cocycle witness. -/
-def isCocycle {G : Type} {n : ℕ} (H : GroupCohomologyClass G n) (c : H.Cochain) : Prop :=
-  ∃ z : H.Cocycle, H.cocycleCochain z = c
+/-- Witness that a cochain is represented by a typed cocycle. -/
+inductive isCocycle {G : Type} {n : ℕ} (H : GroupCohomologyClass G n) (c : H.Cochain) : Prop where
+  /-- A cocycle witness whose underlying cochain is `c`. -/
+  | of_cocycle (z : H.Cocycle) (cochain_eq : H.cocycleCochain z = c)
 
-/-- Predicate view: two cochains represent cohomologous cocycles. -/
-def cohomologous {G : Type} {n : ℕ} (H : GroupCohomologyClass G n)
-    (c d : H.Cochain) : Prop :=
-  ∃ z w : H.Cocycle,
-    H.cocycleCochain z = c ∧ H.cocycleCochain w = d ∧ H.cohomologySetoid.r z w
+/-- Witness that two cochains represent cohomologous cocycles. -/
+inductive cohomologous {G : Type} {n : ℕ} (H : GroupCohomologyClass G n)
+    (c d : H.Cochain) : Prop where
+  /-- Cocycle representatives related by the selected cohomology setoid. -/
+  | of_cocycles (z w : H.Cocycle)
+      (left_eq : H.cocycleCochain z = c)
+      (right_eq : H.cocycleCochain w = d)
+      (related : H.cohomologySetoid.r z w)
 
-/-- Predicate view: a cochain has a normalized cocycle representative. -/
-def normalized {G : Type} {n : ℕ} (H : GroupCohomologyClass G n) (c : H.Cochain) : Prop :=
-  ∃ z : H.NormalizedCocycle, H.cocycleCochain (H.normalizedCocycle z) = c
+/-- Witness that a cochain has a normalized cocycle representative. -/
+inductive normalized {G : Type} {n : ℕ} (H : GroupCohomologyClass G n) (c : H.Cochain) : Prop where
+  /-- A normalized cocycle representative whose underlying cochain is `c`. -/
+  | of_normalized (z : H.NormalizedCocycle)
+      (cochain_eq : H.cocycleCochain (H.normalizedCocycle z) = c)
 
 end GroupCohomologyClass
 
@@ -283,14 +290,5 @@ structure ChernSimonsData (md : StandaloneManifoldData) where
   wrt_computable : ∀ (k : ℤ) (M : md.ClosedManifoldOf 3)
     (tri : md.TriangulationOf (md.toManifoldOf 3 M.val)),
     WRTinvariant k M = runAlgorithm (wrtAlgorithm k M tri)
-
-namespace ChernSimonsData
-
-/-- Predicate view of Kirby equivalence from the selected Kirby-move setoid. -/
-def kirbyEquivalent {md : StandaloneManifoldData} (cs : ChernSimonsData md)
-    (L L' : cs.Link) : Prop :=
-  cs.kirbyMoveSetoid.r L L'
-
-end ChernSimonsData
 
 end PhysicsLogic.QFT.TQFT
