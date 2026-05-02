@@ -224,8 +224,8 @@ def WilsonianEffectiveActionFromNonperturbativeTheory.toPhilosophyRGFlow
     { order := action.scaleOrder.order }
   uvScale := action.uvScale
   irScale := action.irScale
-  uv_le_ir := action.uv_le_ir.ordered_in_preorder
+  uv_le_ir := ⟨action.uv_le_ir.ordered_in_preorder⟩
   cFunction := cFunction
-  c_monotone := fun s t hst => c_monotone s t ⟨hst⟩
+  c_monotone := fun s t hst => c_monotone s t ⟨hst.ordered_in_preorder⟩
 
 end PhysicsLogic.QFT.RG

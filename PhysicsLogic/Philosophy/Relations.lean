@@ -247,24 +247,28 @@ theorem accessible_spacelike_commute
 structure RGScaleOrder (Scale : Type v) where
   order : Preorder Scale
 
-/-- Relation view of the selected RG-scale preorder. -/
-def RGScaleOrder.le {Scale : Type v}
-    (scaleOrder : RGScaleOrder Scale) (s t : Scale) : Prop :=
-  letI : Preorder Scale := scaleOrder.order
-  s ≤ t
+/-- Witness that two RG scales are ordered by the selected preorder. -/
+structure RGScaleOrder.le {Scale : Type v}
+    (scaleOrder : RGScaleOrder Scale) (s t : Scale) : Prop where
+  ordered_in_preorder :
+    letI : Preorder Scale := scaleOrder.order
+    s ≤ t
 
 theorem RGScaleOrder.le_refl {Scale : Type v}
     (scaleOrder : RGScaleOrder Scale) (scale : Scale) :
     scaleOrder.le scale scale := by
-  letI : Preorder Scale := scaleOrder.order
-  exact le_rfl
+  exact ⟨by
+    letI : Preorder Scale := scaleOrder.order
+    exact le_rfl⟩
 
 theorem RGScaleOrder.le_trans {Scale : Type v}
     (scaleOrder : RGScaleOrder Scale) {s t u : Scale}
     (hst : scaleOrder.le s t) (htu : scaleOrder.le t u) :
     scaleOrder.le s u := by
-  letI : Preorder Scale := scaleOrder.order
-  exact @Preorder.le_trans Scale scaleOrder.order s t u hst htu
+  exact ⟨by
+    letI : Preorder Scale := scaleOrder.order
+    exact @Preorder.le_trans Scale scaleOrder.order s t u
+      hst.ordered_in_preorder htu.ordered_in_preorder⟩
 
 /-- A monotone RG trajectory between two theories, with a chosen c-like
 quantity.  The ordering on scales is explicit so UV-to-IR conventions cannot be
@@ -296,25 +300,29 @@ is at least as refined as the threshold cutoff. -/
 structure CutoffRefinementOrder (Cutoff : Type u) where
   order : Preorder Cutoff
 
-/-- Relation view of the selected cutoff-refinement preorder. -/
-def CutoffRefinementOrder.small {Cutoff : Type u}
+/-- Witness that a cutoff is refined enough in the selected preorder. -/
+structure CutoffRefinementOrder.small {Cutoff : Type u}
     (cutoffOrder : CutoffRefinementOrder Cutoff)
-    (cutoff threshold : Cutoff) : Prop :=
-  letI : Preorder Cutoff := cutoffOrder.order
-  cutoff ≤ threshold
+    (cutoff threshold : Cutoff) : Prop where
+  ordered_in_preorder :
+    letI : Preorder Cutoff := cutoffOrder.order
+    cutoff ≤ threshold
 
 theorem CutoffRefinementOrder.small_refl {Cutoff : Type u}
     (cutoffOrder : CutoffRefinementOrder Cutoff) (cutoff : Cutoff) :
     cutoffOrder.small cutoff cutoff := by
-  letI : Preorder Cutoff := cutoffOrder.order
-  exact le_rfl
+  exact ⟨by
+    letI : Preorder Cutoff := cutoffOrder.order
+    exact le_rfl⟩
 
 theorem CutoffRefinementOrder.small_trans {Cutoff : Type u}
     (cutoffOrder : CutoffRefinementOrder Cutoff) {a b c : Cutoff}
     (hab : cutoffOrder.small a b) (hbc : cutoffOrder.small b c) :
     cutoffOrder.small a c := by
-  letI : Preorder Cutoff := cutoffOrder.order
-  exact @Preorder.le_trans Cutoff cutoffOrder.order a b c hab hbc
+  exact ⟨by
+    letI : Preorder Cutoff := cutoffOrder.order
+    exact @Preorder.le_trans Cutoff cutoffOrder.order a b c
+      hab.ordered_in_preorder hbc.ordered_in_preorder⟩
 
 /-- A continuum limit states that lattice predictions approach continuum
 predictions with an explicit error function. -/
