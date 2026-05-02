@@ -55,14 +55,17 @@ structure HasMasslessMode (theory : QFT2D) where
 
 /-- Long-range order in the normalized Coleman benchmark: the two-point
 function remains uniformly close to the square of the order parameter. -/
-def hasLongRangeOrder (theory : QFT2D) : Prop :=
-  ∃ c > 0, ∀ x : EuclideanPoint 2,
-    |correlationFunction theory x (euclideanOrigin 2) - (orderParameter theory)^2| < c
+inductive hasLongRangeOrder (theory : QFT2D) : Prop where
+  | witness (tolerance : ℝ) (tolerance_pos : tolerance > 0)
+      (uniformly_close : ∀ x : EuclideanPoint 2,
+        |correlationFunction theory x (euclideanOrigin 2) - (orderParameter theory)^2| <
+          tolerance) : hasLongRangeOrder theory
 
 /-- Spontaneous symmetry breaking as nonzero order parameter plus long-range
 order in the infinite-volume two-dimensional theory. -/
-def HasSSB (theory : QFT2D) : Prop :=
-  orderParameter theory ≠ 0 ∧ hasLongRangeOrder theory
+structure HasSSB (theory : QFT2D) : Prop where
+  order_parameter_nonzero : orderParameter theory ≠ 0
+  long_range_order : hasLongRangeOrder theory
 
 /-- Mean-square fluctuation `⟨(φ(x)-φ(0))²⟩` in the pointwise Schwinger
 representative used by the Coleman benchmark. -/
@@ -107,7 +110,8 @@ lemma unbounded_fluctuations_no_long_range_order
     (h_unbounded :
       ∀ M : ℝ, ∃ x : EuclideanPoint 2, meanSquareFluctuation theory x > M) :
     ¬ hasLongRangeOrder theory := by
-  intro ⟨c, _hc_pos, hc⟩
+  intro h_lro
+  rcases h_lro with ⟨c, _hc_pos, hc⟩
   let φ_sq := correlationFunction theory (euclideanOrigin 2) (euclideanOrigin 2)
   let v₀ := (orderParameter theory)^2
   let upper_bound := 2 * φ_sq - 2 * (v₀ - c)
@@ -129,11 +133,10 @@ two-dimensional massless-fluctuation divergence are supplied explicitly, a
 continuous symmetry cannot be spontaneously broken with long-range order. -/
 theorem coleman_no_goldstone_2d (setup : Coleman2DSetup) :
     ¬ HasSSB setup.theory := by
-  intro ⟨h_order, has_lro⟩
-  have h_ssb : HasSSB setup.theory := ⟨h_order, has_lro⟩
+  intro h_ssb
   have massless := setup.goldstone h_ssb
   have no_lro := unbounded_fluctuations_no_long_range_order setup.theory
     (setup.massless_fluctuations_unbounded massless)
-  exact no_lro has_lro
+  exact no_lro h_ssb.long_range_order
 
 end PhysicsLogic.QFT.Euclidean.Coleman2D

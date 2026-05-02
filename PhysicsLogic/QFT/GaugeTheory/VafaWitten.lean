@@ -85,9 +85,9 @@ structure VectorSymmetry (setup : VafaWittenSetup) where
 
 /-- SSB in the massless theory, represented by a nonzero order-parameter
 expectation value. -/
-def hasSpontaneousSymmetryBreaking (setup : VafaWittenSetup)
-    (O : OrderParameter setup) : Prop :=
-  setup.expect O.observable ≠ 0
+structure hasSpontaneousSymmetryBreaking (setup : VafaWittenSetup)
+    (O : OrderParameter setup) : Prop where
+  expectation_nonzero : setup.expect O.observable ≠ 0
 
 /-- Vafa-Witten vector-symmetry cancellation for non-singlet condensates.
 
@@ -99,8 +99,7 @@ theorem vafaWitten_no_vector_SSB_nonsinglet_chiral_limit
     (setup : VafaWittenSetup) (_V : VectorSymmetry setup)
     (a : FlavorIndex setup.Nf) (R : setup.Reflection) :
     ¬ hasSpontaneousSymmetryBreaking setup (condensateNonSinglet setup a) := by
-  unfold hasSpontaneousSymmetryBreaking condensateNonSinglet
-  simp only
+  intro h_breaking
   have h_massive_zero : ∀ m : FermionMass, m > 0 ->
       setup.expectMassive (setup.condensate a) m = 0 := by
     intro m _hm
@@ -129,7 +128,6 @@ theorem vafaWitten_no_vector_SSB_nonsinglet_chiral_limit
       linarith
     simpa [x, O] using h_zero
   have h_zero := setup.massless_limit a h_massive_zero
-  rw [h_zero]
-  simp
+  exact h_breaking.expectation_nonzero (by simpa [condensateNonSinglet] using h_zero)
 
 end PhysicsLogic.QFT.GaugeTheory.VafaWitten

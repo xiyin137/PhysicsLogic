@@ -28,10 +28,11 @@ structure ParityOddOrderParameter (setup : VafaWittenSetup) where
       orderParameter.observable (setup.reflectField reflection A) =
         -(orderParameter.observable A)
 
-/-- Parity breaking is represented by a nonzero parity-odd expectation value. -/
-def hasParityBreaking (setup : VafaWittenSetup)
-    (P : ParityOddOrderParameter setup) : Prop :=
-  setup.expect P.orderParameter.observable ≠ 0
+/-- Parity breaking is represented by a named nonzero parity-odd expectation
+value witness. -/
+structure hasParityBreaking (setup : VafaWittenSetup)
+    (P : ParityOddOrderParameter setup) : Prop where
+  expectation_nonzero : setup.expect P.orderParameter.observable ≠ 0
 
 /-- Paper-specific hypotheses for the Vafa-Witten parity-at-theta-zero argument. -/
 structure ParityAtThetaZeroHypotheses where
@@ -62,7 +63,7 @@ theorem vafaWitten_parity_unbroken_at_theta_zero
     ∀ P : ParityOddOrderParameter hyp.setup,
       ¬ hasParityBreaking hyp.setup P := by
   intro P h_breaking
-  exact h_breaking
+  exact h_breaking.expectation_nonzero
     (hyp.parityOddOnePointVanishesAtThetaZero
       hyp.positiveEuclideanWeight.totalWeight_pos
       hyp.selectedTheta_eq_zero P)
