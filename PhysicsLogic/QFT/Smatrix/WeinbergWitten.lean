@@ -88,9 +88,10 @@ abbrev CurrentMatrixElementFunctional (H : Type _) [QuantumStateSpace H] :=
 
 /-- The back-to-back frame used in Weinberg-Witten-style rotation arguments:
 equal energies and opposite spatial momenta. -/
-def BackToBackSpatialMomenta
-    (p p' : OnShellMomentum (0 : InvariantMass)) : Prop :=
-  p'.p 0 = p.p 0 ∧ ∀ i : Fin 3, p'.p i.succ = -p.p i.succ
+structure BackToBackSpatialMomenta
+    (p p' : OnShellMomentum (0 : InvariantMass)) : Prop where
+  energy_eq : p'.p 0 = p.p 0
+  spatial_eq_neg : ∀ i : Fin 3, p'.p i.succ = -p.p i.succ
 
 /-- Concrete relation between a charge functional and the zero component of a
 stored current distribution, via a chosen smearing profile. -/
@@ -160,23 +161,24 @@ structure CurrentMatrixElementFromField
 
 /-- Conservation equation for a concrete off-forward stress-tensor matrix
 element. -/
-def ConservedStressMatrixElement
+structure ConservedStressMatrixElement
     (H : Type _) [QuantumStateSpace H]
     (stressMatrixElement : StressMatrixElementFunctional H)
     (braMomentum ketMomentum : OnShellMomentum (0 : InvariantMass))
-    (bra ket : PureState H) : Prop :=
-  ∀ ν : Fin 4,
+    (bra ket : PureState H) : Prop where
+  stress_divergence_zero : ∀ ν : Fin 4,
     ∑ μ : Fin 4,
       ((((braMomentum.p μ - ketMomentum.p μ : ℝ) : ℂ)) *
         stressMatrixElement μ ν bra ket) = 0
 
 /-- Conservation equation for a concrete off-forward current matrix element. -/
-def ConservedCurrentMatrixElement
+structure ConservedCurrentMatrixElement
     (H : Type _) [QuantumStateSpace H]
     (currentMatrixElement : CurrentMatrixElementFunctional H)
     (braMomentum ketMomentum : OnShellMomentum (0 : InvariantMass))
-    (bra ket : PureState H) : Prop :=
-  ∑ μ : Fin 4,
+    (bra ket : PureState H) : Prop where
+  current_divergence_zero :
+    ∑ μ : Fin 4,
     ((((braMomentum.p μ - ketMomentum.p μ : ℝ) : ℂ)) *
       currentMatrixElement μ bra ket) = 0
 
@@ -625,10 +627,11 @@ structure CarriesNonzeroCurrentCharge
   chargeNonzero : setup.chargeFunctional setup.state.ket ≠ 0
 
 /-- Hard current-branch Weinberg-Witten step, kept as a traceable assumption. -/
-def CurrentWeinbergWittenNoGo
-    {H : Type _} [QuantumStateSpace H] (setup : CurrentBranchSetup H) : Prop :=
-  (1 / 2 : ℝ) < |setup.state.helicity| →
-    setup.chargeFunctional setup.state.ket = 0
+structure CurrentWeinbergWittenNoGo
+    {H : Type _} [QuantumStateSpace H] (setup : CurrentBranchSetup H) : Prop where
+  charge_zero_of_high_helicity :
+    (1 / 2 : ℝ) < |setup.state.helicity| →
+      setup.chargeFunctional setup.state.ket = 0
 
 /-- Current-branch rotation-frame data for the Weinberg-Witten vector
 argument.
