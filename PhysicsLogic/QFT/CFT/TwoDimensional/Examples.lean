@@ -170,7 +170,7 @@ structure FreeBosonCFT (H : Type _) where
 /-- T-duality map: exchange R ↔ 1/R -/
 noncomputable def t_dual {H : Type _} (fb : FreeBosonCFT H)
     (h_phys :
-        PhysicsLogic.PhysicsAssumption
+        PhysicsLogic.SourceClaimFor
         PhysicsLogic.AssumptionId.cftTDualWeightSymmetry
         (∀ (n m : ℤ),
           let (h_val, h_bar_val) :=
@@ -185,7 +185,7 @@ noncomputable def t_dual {H : Type _} (fb : FreeBosonCFT H)
   primary := fun n m => fb.primary m n  -- T-duality swaps momentum and winding
   primary_weights := by
     intro n m
-    simpa using h_phys.proof n m
+    simpa using h_phys.discharge n m
 
 /- ============= FREE FERMION ============= -/
 

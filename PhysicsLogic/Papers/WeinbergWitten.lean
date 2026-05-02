@@ -51,7 +51,7 @@ The structures connect to the project's QFT library:
 - `FieldDistribution H 4` for operator-valued current/stress distributions
 - `WightmanQFT`, `NoetherCurrentData`, and `ContinuousSymmetry` for the operator
   and path-integral interfaces
-- `PhysicsAssumption` with `AssumptionId` for traceable unresolved inputs
+- `SourceClaimFor` with `AssumptionId` for traceable unresolved source inputs
 -/
 
 namespace PhysicsLogic.Paper.WeinbergWitten
@@ -328,20 +328,20 @@ theorem current_branch_helicity_bound
     {H : Type _} [QuantumStateSpace H]
     (setup : CurrentBranchSetup H)
     (h_charge : CarriesNonzeroCurrentCharge setup)
-    (h_no_go : PhysicsAssumption
+    (h_no_go : SourceClaimFor
       AssumptionId.wwCurrentBranchHelicityBound
       (CurrentWeinbergWittenNoGo setup)) :
     |setup.state.helicity| ≤ (1 / 2 : ℝ) := by
   by_contra h_not_bound
   have h_high : (1 / 2 : ℝ) < |setup.state.helicity| := lt_of_not_ge h_not_bound
-  exact h_charge.chargeNonzero (h_no_go.proof.charge_zero_of_high_helicity h_high)
+  exact h_charge.chargeNonzero (h_no_go.discharge.charge_zero_of_high_helicity h_high)
 
 /-- Under the current-branch no-go claim, spin is bounded by `1/2`. -/
 theorem current_branch_spin_bound
     {H : Type _} [QuantumStateSpace H]
     (setup : CurrentBranchSetup H)
     (h_charge : CarriesNonzeroCurrentCharge setup)
-    (h_no_go : PhysicsAssumption
+    (h_no_go : SourceClaimFor
       AssumptionId.wwCurrentBranchHelicityBound
       (CurrentWeinbergWittenNoGo setup)) :
     setup.state.spin ≤ (1 / 2 : ℝ) := by
@@ -356,7 +356,7 @@ theorem no_current_charge_for_spin_gt_half
     {H : Type _} [QuantumStateSpace H]
     (setup : CurrentBranchSetup H)
     (h_spin : setup.state.spin > (1 / 2 : ℝ))
-    (h_no_go : PhysicsAssumption
+    (h_no_go : SourceClaimFor
       AssumptionId.wwCurrentBranchHelicityBound
       (CurrentWeinbergWittenNoGo setup)) :
     ¬ CarriesNonzeroCurrentCharge setup := by
@@ -370,7 +370,7 @@ theorem spin_one_no_current_charge
     {H : Type _} [QuantumStateSpace H]
     (setup : CurrentBranchSetup H)
     (h_spin_one : setup.state.spin = 1)
-    (h_no_go : PhysicsAssumption
+    (h_no_go : SourceClaimFor
       AssumptionId.wwCurrentBranchHelicityBound
       (CurrentWeinbergWittenNoGo setup)) :
     ¬ CarriesNonzeroCurrentCharge setup :=

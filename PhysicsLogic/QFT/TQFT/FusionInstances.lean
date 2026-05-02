@@ -96,7 +96,7 @@ structure Z3ModularAssumptions : Prop where
     Physically: Z₃ topological order arises as the residual topological
     order after condensation of the charge-4e boson in SU(2)₄. -/
 noncomputable def z3_modular
-    (h_phys : PhysicsAssumption AssumptionId.tqftZ3ModularAxioms Z3ModularAssumptions) :
+    (h_phys : SourceClaimFor AssumptionId.tqftZ3ModularAxioms Z3ModularAssumptions) :
     ModularCategoryData 3 (by omega) where
   -- Fusion rules
   N := z3_N
@@ -136,7 +136,7 @@ noncomputable def z3_modular
       · omega
       · omega
     · rfl
-  pentagon := h_phys.proof.pentagon
+  pentagon := h_phys.discharge.pentagon
   -- R-symbols
   R := z3_R
   R_support := by
@@ -146,24 +146,24 @@ noncomputable def z3_modular
     intro a b c h
     simp only [z3_R, h, ↓reduceIte]
     exact pow_ne_zero _ (exp_ne_zero _)
-  hexagon_I := h_phys.proof.hexagon_I
-  hexagon_II := h_phys.proof.hexagon_II
+  hexagon_I := h_phys.discharge.hexagon_I
+  hexagon_II := h_phys.discharge.hexagon_II
   -- Twist
   theta := z3_theta
   theta_unit := by simp [z3_theta, pow_zero]
-  theta_phase := h_phys.proof.theta_phase
-  theta_dual := h_phys.proof.theta_dual
-  twist_braiding := h_phys.proof.twist_braiding
+  theta_phase := h_phys.discharge.theta_phase
+  theta_dual := h_phys.discharge.theta_dual
+  twist_braiding := h_phys.discharge.twist_braiding
   -- S-matrix
   S := z3_S
   S_symm := by
     intro i j
     simp [z3_S, mul_comm i.val j.val]
-  S_qdim := h_phys.proof.S_qdim
-  S_00_pos := h_phys.proof.S_00_pos
-  S_unitary := h_phys.proof.S_unitary
-  S_nondegenerate := h_phys.proof.S_nondegenerate
-  verlinde := h_phys.proof.verlinde
+  S_qdim := h_phys.discharge.S_qdim
+  S_00_pos := h_phys.discharge.S_00_pos
+  S_unitary := h_phys.discharge.S_unitary
+  S_nondegenerate := h_phys.discharge.S_nondegenerate
+  verlinde := h_phys.discharge.verlinde
   -- Total dimension
   total_dim_sq := 3
   total_dim_sq_pos := by norm_num
@@ -234,7 +234,7 @@ structure SU24FusionAssumptions : Prop where
     ∑ h : Fin 5, su24_F a b c k f h * su24_F a h d e k l * su24_F b c d l h k
 
 noncomputable def su24_fusion
-    (h_phys : PhysicsAssumption AssumptionId.tqftSu24FusionAxioms SU24FusionAssumptions) :
+    (h_phys : SourceClaimFor AssumptionId.tqftSu24FusionAxioms SU24FusionAssumptions) :
     FusionCategoryData 5 (by omega) where
   N := su24_N
   N_unit_left := by native_decide
@@ -252,7 +252,7 @@ noncomputable def su24_fusion
     all_goals (try norm_num)
   qdim_unit := by simp [su24_qdim]
   qdim_dual := fun _ => rfl
-  fusion_qdim := h_phys.proof.fusion_qdim
+  fusion_qdim := h_phys.discharge.fusion_qdim
   -- F-symbols: quantum 6j-symbols of SU(2) at q = e^{iπ/6}
   -- These have known closed-form expressions (Racah-Wigner formula)
   -- but require dedicated quantum group infrastructure to compute.
@@ -260,7 +260,7 @@ noncomputable def su24_fusion
   F_support := by
     intro a b c d e f h
     simp [su24_F, h]
-  pentagon := h_phys.proof.pentagon
+  pentagon := h_phys.discharge.pentagon
 
 /- ============= ISING MODULAR CATEGORY ============= -/
 
@@ -409,7 +409,7 @@ structure IsingModularAssumptions : Prop where
   total_dim_sq_eq : (4 : ℝ) = ∑ i : Fin 3, ising_qdim i ^ 2
 
 noncomputable def ising_modular
-    (h_phys : PhysicsAssumption AssumptionId.tqftIsingModularAxioms IsingModularAssumptions) :
+    (h_phys : SourceClaimFor AssumptionId.tqftIsingModularAxioms IsingModularAssumptions) :
     ModularCategoryData 3 (by omega) where
   N := ising_N
   N_unit_left := by native_decide
@@ -427,32 +427,32 @@ noncomputable def ising_modular
     all_goals (try norm_num)
   qdim_unit := by simp [ising_qdim]
   qdim_dual := fun _ => rfl
-  fusion_qdim := h_phys.proof.fusion_qdim
+  fusion_qdim := h_phys.discharge.fusion_qdim
   F := ising_F
   F_support := by
     intro a b c d e f h
     simp only [ising_F]
     rcases h with h1 | h2 | h3 | h4 <;> simp_all
-  pentagon := h_phys.proof.pentagon
+  pentagon := h_phys.discharge.pentagon
   R := ising_R
   R_support := by intro a b c h; simp [ising_R, h]
-  R_nonzero := h_phys.proof.R_nonzero
-  hexagon_I := h_phys.proof.hexagon_I
-  hexagon_II := h_phys.proof.hexagon_II
+  R_nonzero := h_phys.discharge.R_nonzero
+  hexagon_I := h_phys.discharge.hexagon_I
+  hexagon_II := h_phys.discharge.hexagon_II
   theta := ising_theta
   theta_unit := by simp [ising_theta]
-  theta_phase := h_phys.proof.theta_phase
+  theta_phase := h_phys.discharge.theta_phase
   theta_dual := fun _ => rfl
-  twist_braiding := h_phys.proof.twist_braiding
+  twist_braiding := h_phys.discharge.twist_braiding
   S := ising_S
-  S_symm := h_phys.proof.S_symm
-  S_qdim := h_phys.proof.S_qdim
-  S_00_pos := h_phys.proof.S_00_pos
-  S_unitary := h_phys.proof.S_unitary
-  S_nondegenerate := h_phys.proof.S_nondegenerate
-  verlinde := h_phys.proof.verlinde
+  S_symm := h_phys.discharge.S_symm
+  S_qdim := h_phys.discharge.S_qdim
+  S_00_pos := h_phys.discharge.S_00_pos
+  S_unitary := h_phys.discharge.S_unitary
+  S_nondegenerate := h_phys.discharge.S_nondegenerate
+  verlinde := h_phys.discharge.verlinde
   total_dim_sq := 4
   total_dim_sq_pos := by norm_num
-  total_dim_sq_eq := h_phys.proof.total_dim_sq_eq
+  total_dim_sq_eq := h_phys.discharge.total_dim_sq_eq
 
 end PhysicsLogic.QFT.TQFT

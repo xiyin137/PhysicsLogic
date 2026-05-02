@@ -3,32 +3,6 @@ import PhysicsLogic.PaperLogic.Support
 
 namespace PhysicsLogic
 
-/-- Explicit, labeled physics assumption.
-
-Unlike the earlier compatibility abbreviation, this is a real proof-carrying
-token.  The proposition still has no extra proof power: a token contains only a
-proof of `P`.  The assumption id nevertheless remains part of the elaborated
-type, so two different assumption labels are no longer definitionally the same
-object after compilation. -/
-structure PhysicsAssumption (_id : String) (P : Prop) : Prop where
-  /-- The proposition justified by this labeled assumption. -/
-  proof : P
-
-namespace PhysicsAssumption
-
-instance {id : String} {P : Prop} : CoeOut (PhysicsAssumption id P) P where
-  coe h := h.proof
-
-@[simp] theorem proof_coe {id : String} {P : Prop}
-    (h : PhysicsAssumption id P) : (h : P) = h.proof :=
-  rfl
-
-/-- Discharge a labeled assumption into the proposition it supports. -/
-def discharge {id : String} {P : Prop} (h : PhysicsAssumption id P) : P :=
-  h.proof
-
-end PhysicsAssumption
-
 /-- Explicit, labeled imported mathematical support or mathematical debt.
 
 Use this wrapper for theorem-like facts that should eventually be proved or
@@ -502,8 +476,8 @@ def wwCurrentBranchHelicityBound : String := "papers.weinberg_witten.current_bra
 end AssumptionId
 
 /-- String-theory source/literature package inputs that have been migrated from
-raw `PhysicsAssumption` tokens to aligned `SourceClaimFor` evidence. Keeping
-this as data avoids an ever-growing nested disjunction in the classifier. -/
+raw assumption tokens to aligned `SourceClaimFor` evidence. Keeping this as
+data avoids an ever-growing nested disjunction in the classifier. -/
 def importedStringTheorySourceClaimIds : List String :=
   []
 
@@ -700,7 +674,7 @@ def AssumptionEntry.classification (entry : AssumptionEntry) :
       replacementTarget :=
         some `PhysicsLogic.SourceClaimFor
       rationale :=
-        "These audited StringTheory package inputs are imported source/literature claims. The touched definitions no longer discharge raw PhysicsAssumption tokens; they require SourceClaimFor evidence carrying the matching support id and proposition." }
+        "These audited StringTheory package inputs are imported source/literature claims. The touched definitions require SourceClaimFor evidence carrying the matching support id and proposition." }
   else if entry.id = AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN then
     { kind := AssumptionKind.importedPhysicsTheorem
       priority := ProofPriority.high

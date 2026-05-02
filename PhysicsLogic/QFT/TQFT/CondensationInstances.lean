@@ -66,8 +66,8 @@ structure SU24RibbonAssumptions : Prop where
     su24_theta c = su24_R a b c * su24_R b a c * su24_theta a * su24_theta b
 
 noncomputable def su24_ribbon
-    (h_fusion : PhysicsAssumption AssumptionId.tqftSu24FusionAxioms SU24FusionAssumptions)
-    (h_phys : PhysicsAssumption AssumptionId.tqftSu24RibbonAxioms SU24RibbonAssumptions) :
+    (h_fusion : SourceClaimFor AssumptionId.tqftSu24FusionAxioms SU24FusionAssumptions)
+    (h_phys : SourceClaimFor AssumptionId.tqftSu24RibbonAxioms SU24RibbonAssumptions) :
     RibbonCategoryData 5 (by omega) where
   toFusionCategoryData := su24_fusion h_fusion
   -- R-symbols: assumption-backed channel profile at this abstraction layer.
@@ -81,14 +81,14 @@ noncomputable def su24_ribbon
     change su24_N a b c ≥ 1 at h
     have hne : su24_N a b c ≠ 0 := by omega
     simpa [su24_R, hne] using su24_R_phase_ne_zero a b c
-  hexagon_I := h_phys.proof.hexagon_I
-  hexagon_II := h_phys.proof.hexagon_II
+  hexagon_I := h_phys.discharge.hexagon_I
+  hexagon_II := h_phys.discharge.hexagon_II
   -- Topological twist
   theta := su24_theta
   theta_unit := by simp [su24_theta]
-  theta_phase := h_phys.proof.theta_phase
+  theta_phase := h_phys.discharge.theta_phase
   theta_dual := fun _ => rfl  -- dual = id for SU(2)
-  twist_braiding := h_phys.proof.twist_braiding
+  twist_braiding := h_phys.discharge.twist_braiding
 
 /- ============= Z₂ ACTION ON Z₃ ============= -/
 
@@ -105,7 +105,7 @@ def z2_rho_on_z3 (g : Fin 2) (a : Fin 3) : Fin 3 :=
     (since Z₃ fusion is symmetric under charge conjugation) and
     quantum dimensions (all equal to 1). -/
 noncomputable def z2_action_on_z3
-    (h_z3 : PhysicsAssumption AssumptionId.tqftZ3ModularAxioms Z3ModularAssumptions) :
+    (h_z3 : SourceClaimFor AssumptionId.tqftZ3ModularAxioms Z3ModularAssumptions) :
     GActionOnCategory 3 (by omega) 2 (by omega) (z3_modular h_z3).toFusionCategoryData where
   rho := z2_rho_on_z3
   rho_id := by
@@ -127,7 +127,7 @@ noncomputable def z2_action_on_z3
 
 /-- Helper: z3_modular.qdim is identically 1. -/
 private lemma z3_qdim_eq_one
-    (h_z3 : PhysicsAssumption AssumptionId.tqftZ3ModularAxioms Z3ModularAssumptions)
+    (h_z3 : SourceClaimFor AssumptionId.tqftZ3ModularAxioms Z3ModularAssumptions)
     (i : Fin 3) : (z3_modular h_z3).qdim i = 1 := rfl
 
 /-- Z₂-crossed braided extension of Z₃ (Tambara-Yamagami / parafermion).
@@ -142,7 +142,7 @@ private lemma z3_qdim_eq_one
 
     Gauging this Z₂ symmetry produces SU(2)₄ (or its time-reversal). -/
 noncomputable def z2_gcrossed_z3
-    (h_z3 : PhysicsAssumption AssumptionId.tqftZ3ModularAxioms Z3ModularAssumptions) :
+    (h_z3 : SourceClaimFor AssumptionId.tqftZ3ModularAxioms Z3ModularAssumptions) :
     GCrossedBraidedData 3 (by omega) 2 (by omega)
       (z3_modular h_z3).toFusionCategoryData (z2_action_on_z3 h_z3) where
   defect_count := 1
@@ -215,9 +215,9 @@ def su24_deconfine_map (a : Fin 5) : Option (Fin 3) :=
     - Splitting: spin-1 (d=2) → two Z₃ anyons (d=1 each)
     - Dimension ratio: D²(SU(2)₄) = 12 = 2² · 3 = |ℤ₂|² · D²(Z₃) -/
 noncomputable def su24_to_z3_condensation
-    (h_fusion : PhysicsAssumption AssumptionId.tqftSu24FusionAxioms SU24FusionAssumptions)
-    (h_ribbon : PhysicsAssumption AssumptionId.tqftSu24RibbonAxioms SU24RibbonAssumptions)
-    (h_z3 : PhysicsAssumption AssumptionId.tqftZ3ModularAxioms Z3ModularAssumptions) :
+    (h_fusion : SourceClaimFor AssumptionId.tqftSu24FusionAxioms SU24FusionAssumptions)
+    (h_ribbon : SourceClaimFor AssumptionId.tqftSu24RibbonAxioms SU24RibbonAssumptions)
+    (h_z3 : SourceClaimFor AssumptionId.tqftZ3ModularAxioms Z3ModularAssumptions) :
     CondensableAlgebraData 5 (by omega) (su24_ribbon h_fusion h_ribbon) 3 (by omega)
       (z3_modular h_z3).toFusionCategoryData where
   condensing := ⟨4, by omega⟩
