@@ -64,15 +64,18 @@ structure Z2GradedStateSpace where
 namespace Z2GradedStateSpace
 
 /-- The bosonic sector is the `+1` eigenspace of fermion parity. -/
-def bosonicSector (space : Z2GradedStateSpace.{u})
-    (state : space.State) : Prop :=
-  space.parityOperator state = state
+structure bosonicSector (space : Z2GradedStateSpace.{u})
+    (state : space.State) : Prop where
+  /-- The selected state is fixed by fermion parity. -/
+  parity_eq_self : space.parityOperator state = state
 
 /-- The fermionic sector is the `-1` eigenspace of fermion parity. -/
-def fermionicSector (space : Z2GradedStateSpace.{u})
-    (state : space.State) : Prop :=
-  letI := space.quantumStateSpace
-  space.parityOperator state = -state
+structure fermionicSector (space : Z2GradedStateSpace.{u})
+    (state : space.State) : Prop where
+  /-- The selected state is negated by fermion parity. -/
+  parity_eq_neg :
+    letI := space.quantumStateSpace
+    space.parityOperator state = -state
 
 end Z2GradedStateSpace
 

@@ -166,12 +166,16 @@ noncomputable def zeroOddSupercharge :
     simpa using twoModeParity_zero
   mapsBosonsToFermions := by
     intro state hstate
-    change twoModeParityOperator (0 : TwoModeFockState) = -(0 : TwoModeFockState)
-    simpa using twoModeParity_zero
+    exact
+      ⟨by
+        change twoModeParityOperator (0 : TwoModeFockState) = -(0 : TwoModeFockState)
+        simpa using twoModeParity_zero⟩
   mapsFermionsToBosons := by
     intro state hstate
-    change twoModeParityOperator (0 : TwoModeFockState) = (0 : TwoModeFockState)
-    exact twoModeParity_zero
+    exact
+      ⟨by
+        change twoModeParityOperator (0 : TwoModeFockState) = (0 : TwoModeFockState)
+        exact twoModeParity_zero⟩
   domainSupport := mkSupportId "examples.susy_qm.zero_supercharge"
   notes := "Zero odd supercharge used only as a structural validation model."
 
@@ -193,12 +197,16 @@ noncomputable def twoModeSUSYAlgebra :
     exact twoModeParity_zero
   hamiltonianPreservesBosons := by
     intro state hstate
-    change twoModeParityOperator (0 : TwoModeFockState) = (0 : TwoModeFockState)
-    exact twoModeParity_zero
+    exact
+      ⟨by
+        change twoModeParityOperator (0 : TwoModeFockState) = (0 : TwoModeFockState)
+        exact twoModeParity_zero⟩
   hamiltonianPreservesFermions := by
     intro state hstate
-    change twoModeParityOperator (0 : TwoModeFockState) = -(0 : TwoModeFockState)
-    simpa using twoModeParity_zero
+    exact
+      ⟨by
+        change twoModeParityOperator (0 : TwoModeFockState) = -(0 : TwoModeFockState)
+        simpa using twoModeParity_zero⟩
   anticommutator := fun Q₁ Q₂ state => Q₁.action (Q₂.action state) + Q₂.action (Q₁.action state)
   anticommutatorFormula := by simp
   closureRhs := fun _ _ _ => 0
@@ -326,25 +334,29 @@ private theorem pairedSupercharge_mapsBosonsToFermions :
       twoModeFockGrading.bosonicSector state ->
         twoModeFockGrading.fermionicSector (pairedSuperchargeAction state) := by
   intro state hstate
-  change twoModeParityOperator (pairedSuperchargeAction state) =
-    -pairedSuperchargeAction state
-  have hparity : twoModeParityOperator state = state := hstate
-  rw [pairedSupercharge_odd, hparity]
+  exact
+    ⟨by
+      change twoModeParityOperator (pairedSuperchargeAction state) =
+        -pairedSuperchargeAction state
+      have hparity : twoModeParityOperator state = state := hstate.parity_eq_self
+      rw [pairedSupercharge_odd, hparity]⟩
 
 private theorem pairedSupercharge_mapsFermionsToBosons :
     ∀ state,
       twoModeFockGrading.fermionicSector state ->
         twoModeFockGrading.bosonicSector (pairedSuperchargeAction state) := by
   intro state hstate
-  change twoModeParityOperator (pairedSuperchargeAction state) =
-    pairedSuperchargeAction state
-  have hparity : twoModeParityOperator state = -state := hstate
-  rw [pairedSupercharge_odd, hparity]
-  have hneg :
-      pairedSuperchargeAction (-state) = -pairedSuperchargeAction state :=
-    pairedSupercharge_neg state
-  rw [hneg]
-  simp
+  exact
+    ⟨by
+      change twoModeParityOperator (pairedSuperchargeAction state) =
+        pairedSuperchargeAction state
+      have hparity : twoModeParityOperator state = -state := hstate.parity_eq_neg
+      rw [pairedSupercharge_odd, hparity]
+      have hneg :
+          pairedSuperchargeAction (-state) = -pairedSuperchargeAction state :=
+        pairedSupercharge_neg state
+      rw [hneg]
+      simp⟩
 
 /-- Nonzero odd supercharge for the finite paired-spectrum validation model. -/
 noncomputable def pairedOddSupercharge :
@@ -424,19 +436,23 @@ private theorem pairedHamiltonian_preservesBosons :
       twoModeFockGrading.bosonicSector state ->
         twoModeFockGrading.bosonicSector (pairedHamiltonian state) := by
   intro state hstate
-  change twoModeParityOperator (pairedHamiltonian state) = pairedHamiltonian state
-  have hparity : twoModeParityOperator state = state := hstate
-  rw [pairedHamiltonian_even, hparity]
+  exact
+    ⟨by
+      change twoModeParityOperator (pairedHamiltonian state) = pairedHamiltonian state
+      have hparity : twoModeParityOperator state = state := hstate.parity_eq_self
+      rw [pairedHamiltonian_even, hparity]⟩
 
 private theorem pairedHamiltonian_preservesFermions :
     ∀ state,
       twoModeFockGrading.fermionicSector state ->
         twoModeFockGrading.fermionicSector (pairedHamiltonian state) := by
   intro state hstate
-  change twoModeParityOperator (pairedHamiltonian state) = -pairedHamiltonian state
-  have hparity : twoModeParityOperator state = -state := hstate
-  rw [pairedHamiltonian_even, hparity]
-  exact pairedHamiltonian_neg state
+  exact
+    ⟨by
+      change twoModeParityOperator (pairedHamiltonian state) = -pairedHamiltonian state
+      have hparity : twoModeParityOperator state = -state := hstate.parity_eq_neg
+      rw [pairedHamiltonian_even, hparity]
+      exact pairedHamiltonian_neg state⟩
 
 /-- Nontrivial finite-dimensional SUSY algebra. The closure relation computes
 the Hamiltonian from the displayed nonzero odd supercharge. -/
@@ -593,11 +609,13 @@ noncomputable def unpairedBosonicZeroMode : TwoModeFockState :=
 
 theorem unpairedBosonicZeroMode_isBosonic :
     twoModeFockGrading.bosonicSector unpairedBosonicZeroMode := by
-  change twoModeParityOperator unpairedBosonicZeroMode = unpairedBosonicZeroMode
-  ext i
-  fin_cases i <;>
-    simp [unpairedBosonicZeroMode, basisState, twoModeParityOperator,
-      EuclideanSpace.single_apply, idx3]
+  exact
+    ⟨by
+      change twoModeParityOperator unpairedBosonicZeroMode = unpairedBosonicZeroMode
+      ext i
+      fin_cases i <;>
+        simp [unpairedBosonicZeroMode, basisState, twoModeParityOperator,
+          EuclideanSpace.single_apply, idx3]⟩
 
 theorem unpairedBosonicZeroMode_zeroEnergy :
     pairedSpectrumSUSYAlgebra.hamiltonian unpairedBosonicZeroMode = 0 := by

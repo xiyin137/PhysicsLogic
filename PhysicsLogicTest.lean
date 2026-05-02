@@ -1602,15 +1602,17 @@ example (beta : ValidationBeta) :
   pairedSpectrumFiniteBlockPairedSpectrum.gradedTraceReal_eq_zeroModeIndex_from_blocks beta
 
 example : ∃ state, twoModeFockGrading.bosonicSector state :=
-  twoModeFockGrading.bosonicSector_substantive
+  let ⟨state, hstate⟩ := twoModeFockGrading.bosonicSector_substantive
+  ⟨state, ⟨hstate⟩⟩
 
 example : ∃ state, twoModeFockGrading.fermionicSector state :=
-  twoModeFockGrading.fermionicSector_substantive
+  let ⟨state, hstate⟩ := twoModeFockGrading.fermionicSector_substantive
+  ⟨state, ⟨hstate⟩⟩
 
 example (state : twoModeFockGrading.State) :
     twoModeFockGrading.bosonicSector state ↔
       twoModeFockGrading.parityOperator state = state :=
-  Iff.rfl
+  ⟨fun hstate => hstate.parity_eq_self, fun hstate => ⟨hstate⟩⟩
 
 example : pairedOddSupercharge.action
     (PhysicsLogic.Examples.SUSYQuantumMechanics.unpairedBosonicZeroMode) = 0 :=
