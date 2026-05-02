@@ -757,8 +757,8 @@ example {FieldConfiguration : Type u}
     (eft : PerturbativeDerivativeEFT.{u, v, w, x} FieldConfiguration)
     {op : eft.OperatorBasis}
     (h : eft.includedAtTruncation op eft.truncationOrder) :
-    (eft.operator op).symmetryAllowed :=
-  eft.included_operator_symmetryAllowed h
+    Nonempty (eft.operator op).SymmetryCertificate :=
+  eft.included_operator_symmetryCertificate h
 
 example {FieldConfiguration : Type u}
     (eft : PerturbativeDerivativeEFT.{u, v, w, x} FieldConfiguration) :

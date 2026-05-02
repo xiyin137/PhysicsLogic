@@ -27,7 +27,12 @@ structure DerivativeExpansionOperator (FieldConfiguration : Type u) where
   derivativeOrder : Nat
   powerCountingOrder : Nat
   massDimension : ScalingDimension
-  symmetryAllowed : Prop
+  /-- Evidence type certifying that this operator is allowed by the EFT symmetry
+  selection rule. Operators without such evidence should not inhabit the basis. -/
+  SymmetryCertificate : Type
+  /-- Selected evidence that the operator satisfies the symmetry selection rule. -/
+  symmetryCertificate : SymmetryCertificate
+  symmetryCertificateSupport : SupportId
   support : SupportId
 
 /-- A perturbative derivative-expansion EFT: cutoff/validity scale, operator
@@ -52,7 +57,7 @@ structure PerturbativeDerivativeEFT (FieldConfiguration : Type u) where
   matchingResidual_vanishes_for_included :
     ∀ op,
       (operator op).powerCountingOrder ≤ truncationOrder ->
-        (operator op).symmetryAllowed ->
+        (operator op).SymmetryCertificate ->
           matchingResidual selectedMatchingDatum op = 0
   ExpansionParameter : Type x
   expansionValue : ExpansionParameter -> ℝ
@@ -62,14 +67,22 @@ structure PerturbativeDerivativeEFT (FieldConfiguration : Type u) where
       expansionValue selectedExpansionParameter < 1
   expansionSupport : SupportId
 
-structure PerturbativeDerivativeEFT.includedAtTruncation
+structure PerturbativeDerivativeEFT.IncludedAtTruncationWitness
     {FieldConfiguration : Type u}
     (eft : PerturbativeDerivativeEFT.{u, v, w, x} FieldConfiguration)
-    (op : eft.OperatorBasis) (order : Nat) : Prop where
+    (op : eft.OperatorBasis) (order : Nat) where
   /-- The operator lies within the selected derivative/power-counting order. -/
   within_truncation : (eft.operator op).powerCountingOrder ≤ order
-  /-- The operator is allowed by the EFT symmetries used to define the basis. -/
-  symmetry_allowed : (eft.operator op).symmetryAllowed
+  /-- The operator carries a symmetry-admissibility certificate. -/
+  symmetry_certificate : (eft.operator op).SymmetryCertificate
+
+/-- Derived predicate view: an operator is included at a truncation when it has
+both a power-counting bound and a typed symmetry-admissibility certificate. -/
+abbrev PerturbativeDerivativeEFT.includedAtTruncation
+    {FieldConfiguration : Type u}
+    (eft : PerturbativeDerivativeEFT.{u, v, w, x} FieldConfiguration)
+    (op : eft.OperatorBasis) (order : Nat) :=
+  Nonempty (PerturbativeDerivativeEFT.IncludedAtTruncationWitness eft op order)
 
 def PerturbativeDerivativeEFT.definitionMode
     {FieldConfiguration : Type u}
@@ -77,29 +90,33 @@ def PerturbativeDerivativeEFT.definitionMode
     QFTDefinitionMode :=
   QFTDefinitionMode.perturbativeDerivativeEFT
 
-theorem PerturbativeDerivativeEFT.included_operator_symmetryAllowed
+theorem PerturbativeDerivativeEFT.included_operator_symmetryCertificate
     {FieldConfiguration : Type u}
     (eft : PerturbativeDerivativeEFT.{u, v, w, x} FieldConfiguration)
     {op : eft.OperatorBasis}
     (h : eft.includedAtTruncation op eft.truncationOrder) :
-    (eft.operator op).symmetryAllowed :=
-  h.symmetry_allowed
+    Nonempty (eft.operator op).SymmetryCertificate := by
+  rcases h with ⟨witness⟩
+  exact ⟨witness.symmetry_certificate⟩
 
 theorem PerturbativeDerivativeEFT.included_operator_within_truncation
     {FieldConfiguration : Type u}
     (eft : PerturbativeDerivativeEFT.{u, v, w, x} FieldConfiguration)
     {op : eft.OperatorBasis}
     (h : eft.includedAtTruncation op eft.truncationOrder) :
-    (eft.operator op).powerCountingOrder ≤ eft.truncationOrder :=
-  h.within_truncation
+    (eft.operator op).powerCountingOrder ≤ eft.truncationOrder := by
+  rcases h with ⟨witness⟩
+  exact witness.within_truncation
 
 theorem PerturbativeDerivativeEFT.matchingResidual_vanishes
     {FieldConfiguration : Type u}
     (eft : PerturbativeDerivativeEFT.{u, v, w, x} FieldConfiguration)
     {op : eft.OperatorBasis}
     (h : eft.includedAtTruncation op eft.truncationOrder) :
-    eft.matchingResidual eft.selectedMatchingDatum op = 0 :=
-  eft.matchingResidual_vanishes_for_included op h.within_truncation h.symmetry_allowed
+    eft.matchingResidual eft.selectedMatchingDatum op = 0 := by
+  rcases h with ⟨witness⟩
+  exact eft.matchingResidual_vanishes_for_included op witness.within_truncation
+    witness.symmetry_certificate
 
 /-- Forget a derivative-expansion EFT to the public QFT-framework
 classification.  The EFT's operators serve as observables and field
