@@ -62,12 +62,14 @@ structure PerturbativeDerivativeEFT (FieldConfiguration : Type u) where
       expansionValue selectedExpansionParameter < 1
   expansionSupport : SupportId
 
-def PerturbativeDerivativeEFT.includedAtTruncation
+structure PerturbativeDerivativeEFT.includedAtTruncation
     {FieldConfiguration : Type u}
     (eft : PerturbativeDerivativeEFT.{u, v, w, x} FieldConfiguration)
-    (op : eft.OperatorBasis) (order : Nat) : Prop :=
-  (eft.operator op).powerCountingOrder ≤ order ∧
-    (eft.operator op).symmetryAllowed
+    (op : eft.OperatorBasis) (order : Nat) : Prop where
+  /-- The operator lies within the selected derivative/power-counting order. -/
+  within_truncation : (eft.operator op).powerCountingOrder ≤ order
+  /-- The operator is allowed by the EFT symmetries used to define the basis. -/
+  symmetry_allowed : (eft.operator op).symmetryAllowed
 
 def PerturbativeDerivativeEFT.definitionMode
     {FieldConfiguration : Type u}
@@ -81,7 +83,7 @@ theorem PerturbativeDerivativeEFT.included_operator_symmetryAllowed
     {op : eft.OperatorBasis}
     (h : eft.includedAtTruncation op eft.truncationOrder) :
     (eft.operator op).symmetryAllowed :=
-  h.2
+  h.symmetry_allowed
 
 theorem PerturbativeDerivativeEFT.included_operator_within_truncation
     {FieldConfiguration : Type u}
@@ -89,7 +91,7 @@ theorem PerturbativeDerivativeEFT.included_operator_within_truncation
     {op : eft.OperatorBasis}
     (h : eft.includedAtTruncation op eft.truncationOrder) :
     (eft.operator op).powerCountingOrder ≤ eft.truncationOrder :=
-  h.1
+  h.within_truncation
 
 theorem PerturbativeDerivativeEFT.matchingResidual_vanishes
     {FieldConfiguration : Type u}
@@ -97,7 +99,7 @@ theorem PerturbativeDerivativeEFT.matchingResidual_vanishes
     {op : eft.OperatorBasis}
     (h : eft.includedAtTruncation op eft.truncationOrder) :
     eft.matchingResidual eft.selectedMatchingDatum op = 0 :=
-  eft.matchingResidual_vanishes_for_included op h.1 h.2
+  eft.matchingResidual_vanishes_for_included op h.within_truncation h.symmetry_allowed
 
 /-- Forget a derivative-expansion EFT to the public QFT-framework
 classification.  The EFT's operators serve as observables and field
