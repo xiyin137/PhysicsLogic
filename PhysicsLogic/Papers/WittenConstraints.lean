@@ -372,6 +372,14 @@ structure WittenIndexPaperLogic where
   regulatorPreservation :
     ∀ framework : WittenIndexFramework,
       T3RegulatorPreservesSupersymmetry framework
+  preservedBoundarySuperchargeFeedsIndex :
+    ∀ framework : WittenIndexFramework,
+      let preservation :=
+        WittenIndexFramework.t3RegulatorPreservesSupersymmetry framework
+      preservation.boundarySuperchargeToIndexSupercharge
+        (framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
+          preservation.preservedSupercharge) =
+        framework.indexData.system.algebra.selectedSupercharge
   analyticControlFromBetaIndependence :
     ∀ framework : WittenIndexFramework,
       WittenIndexBetaIndependent framework.indexData ->
@@ -391,6 +399,10 @@ noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
       exact reduction.nonzeroIndexWitness beta h_beta
     regulatorPreservation :=
       WittenIndexFramework.t3RegulatorPreservesSupersymmetry
+    preservedBoundarySuperchargeFeedsIndex := by
+      intro framework
+      exact
+        (WittenIndexFramework.t3RegulatorPreservesSupersymmetry framework).selectedBoundarySuperchargeMapsToIndexSupercharge
     analyticControlFromBetaIndependence :=
       WittenIndexFramework.regulatedAnalyticControl
     indexObstruction := IndexObstructionData.obstructsSUSYBreaking
@@ -404,6 +416,9 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.finiteCutoffWittenTraceStep,
     `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_count,
     `PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorStep,
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.selectedBoundarySuperchargeMapsToSelectedIndexSupercharge,
+    `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.selectedBoundarySuperchargeMapsToIndexSupercharge,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.preservedBoundarySuperchargeFeedsIndex,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.nonzeroIndexWitness,
     `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.nonzeroIndex,
     `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.notSpontaneouslyBroken,
@@ -610,7 +625,7 @@ def indexObstructionFaithfulnessLedger : FaithfulnessLedger :=
           leanParameter := `sectorReduction
           paperLocation := "Index obstruction and sector-count argument"
           support := some nonzeroIndexSupport.id },
-        { description := "T3 regulator preserves the supercharge used by the index argument."
+        { description := "T3 regulator preserves the boundary supercharge that maps to the selected index-system supercharge."
           leanParameter := `regulatorPreservesSUSY
           paperLocation := "Compactification and regulator bridge"
           support :=
@@ -627,7 +642,7 @@ def indexObstructionFaithfulnessLedger : FaithfulnessLedger :=
               (mkSupportId
                 AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent) } ]
     paperGaps :=
-      [ { description := "The T3 regulator preserves the relevant supercharge used to pair nonzero modes."
+      [ { description := "The T3 regulator preserves the relevant boundary supercharge and identifies it with the selected index-system supercharge used to pair nonzero modes."
           capturedAs :=
             .assumption AssumptionId.wittenT3RegulatorPreservesSUSY
           paperLocation := "Compactification and regulator bridge"

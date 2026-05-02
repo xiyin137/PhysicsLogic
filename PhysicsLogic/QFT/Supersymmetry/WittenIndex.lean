@@ -27,6 +27,18 @@ structure WittenIndexFramework where
       mechanics produced by the regulator bridge. -/
   index_system_matches_effectiveQuantumMechanics :
     indexData.system = regulator.effectiveQuantumMechanics
+  /-- Preserved four-dimensional boundary supercharge labels are interpreted as
+      actual supercharge operators of the regulated index system. -/
+  boundarySuperchargeToIndexSupercharge :
+    regulator.compactification.boundaryCondition.SuperchargeLabel ->
+      SuperchargeData indexData.system.stateSpace
+  /-- The selected boundary-preserved supercharge is the selected supercharge
+      whose algebra enters the Witten-index trace. -/
+  selectedBoundarySuperchargeMapsToSelectedIndexSupercharge :
+    boundarySuperchargeToIndexSupercharge
+      (regulator.compactification.boundaryCondition.preservedSuperchargeLabel
+        regulator.compactification.boundaryCondition.selectedPreservedSupercharge) =
+      indexData.system.algebra.selectedSupercharge
   support : WittenIndexSupport
   /-- The support package refers to this exact index datum. -/
   support_index_matches : support.index = indexData
@@ -48,6 +60,14 @@ structure T3RegulatorPreservesSupersymmetry
         preservedSupercharge) =
       framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
         preservedSupercharge
+  boundarySuperchargeToIndexSupercharge :
+    framework.regulator.compactification.boundaryCondition.SuperchargeLabel ->
+      SuperchargeData framework.indexData.system.stateSpace
+  selectedBoundarySuperchargeMapsToIndexSupercharge :
+    boundarySuperchargeToIndexSupercharge
+      (framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
+        preservedSupercharge) =
+      framework.indexData.system.algebra.selectedSupercharge
 
 /-- The selected compactified regulator preserves the relevant supersymmetry
 whenever its bridge data identifies the effective state space and supplies a
@@ -61,7 +81,11 @@ def WittenIndexFramework.t3RegulatorPreservesSupersymmetry
       preservedSupercharge :=
         framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge
       preservedSuperchargeFixed :=
-        framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge_fixed }
+        framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge_fixed
+      boundarySuperchargeToIndexSupercharge :=
+        framework.boundarySuperchargeToIndexSupercharge
+      selectedBoundarySuperchargeMapsToIndexSupercharge :=
+        framework.selectedBoundarySuperchargeMapsToSelectedIndexSupercharge }
 
 /-- Witten 1982 gap 2: the regulated theory has the discrete/trace-class
 analytic control needed for a well-defined, beta-independent integer index.

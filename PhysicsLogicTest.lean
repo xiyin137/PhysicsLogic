@@ -1181,6 +1181,26 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
 example :
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.selectedBoundarySuperchargeMapsToSelectedIndexSupercharge ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.selectedBoundarySuperchargeMapsToIndexSupercharge ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example (framework : WittenIndexFramework) :
+    (WittenIndexFramework.t3RegulatorPreservesSupersymmetry
+      framework).boundarySuperchargeToIndexSupercharge
+        (framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
+          (WittenIndexFramework.t3RegulatorPreservesSupersymmetry
+            framework).preservedSupercharge) =
+      framework.indexData.system.algebra.selectedSupercharge :=
+  (WittenIndexFramework.t3RegulatorPreservesSupersymmetry
+    framework).selectedBoundarySuperchargeMapsToIndexSupercharge
+
+example :
     `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSectorCount.card_pos ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
