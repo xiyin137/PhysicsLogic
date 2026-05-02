@@ -115,14 +115,17 @@ structure MirrorMultiSpeciesTBAData (Species : Type*) where
 
 /-- Canonical T-hook index set for the AdS5 mirror `Y`-system:
 `{n >= 2, m = 0, ±1} ∪ {n = 1, m ∈ ℤ}`. -/
-def MirrorYSystemTHookIndex (n m : ℤ) : Prop :=
-  (2 ≤ n ∧ (m = 0 ∨ m = 1 ∨ m = -1)) ∨ n = 1
+structure MirrorYSystemTHookIndex (n m : ℤ) : Prop where
+  /-- Displayed Y-system T-hook domain law. -/
+  in_t_hook : (2 ≤ n ∧ (m = 0 ∨ m = 1 ∨ m = -1)) ∨ n = 1
 
 /-- Canonical Hirota range for the AdS5 mirror `T`-system:
 `{n >= 3, m = 0, ±1, ±2} ∪ {0 <= n <= 2, m ∈ ℤ}`. -/
-def MirrorHirotaTHookIndex (n m : ℤ) : Prop :=
-  (3 ≤ n ∧ (m = 0 ∨ m = 1 ∨ m = -1 ∨ m = 2 ∨ m = -2)) ∨
-    (0 ≤ n ∧ n ≤ 2)
+structure MirrorHirotaTHookIndex (n m : ℤ) : Prop where
+  /-- Displayed Hirota T-hook domain law. -/
+  in_t_hook :
+    (3 ≤ n ∧ (m = 0 ∨ m = 1 ∨ m = -1 ∨ m = 2 ∨ m = -2)) ∨
+      (0 ≤ n ∧ n ≤ 2)
 
 /-- Y-system/Hirota data on a T-hook-like index set, with Y-system ratio
 equations and Hirota bilinear relations on the selected index set. -/
