@@ -68,8 +68,8 @@ abbrev ScalingDimension := PhysicsLogic.ScalingDimension
 abbrev SpinLabel := ℚ
 
 /-- Physical spin quantization condition: `s ∈ (1/2)ℤ`. -/
-def IsPhysicalSpin (s : SpinLabel) : Prop :=
-  ∃ n : ℤ, s = (n : ℚ) / 2
+structure IsPhysicalSpin (s : SpinLabel) : Prop where
+  half_integer : ∃ n : ℤ, s = (n : ℚ) / 2
 
 /- ============= QUASI-PRIMARY OPERATORS ============= -/
 
@@ -232,10 +232,10 @@ namespace OPETheory
 
 /-- Derived OPE convergence predicate for a displayed channel and its other
 insertions: the two OPE insertions are separated from every other insertion. -/
-def opeConvergesInConfiguration {d : ℕ} (_theory : OPETheory d)
+structure opeConvergesInConfiguration {d : ℕ} (_theory : OPETheory d)
     {H : Type _} (channel : OPEPairConfiguration d H)
-    (otherInsertions : List (Fin d → ℝ)) : Prop :=
-  ∀ z ∈ otherInsertions,
+    (otherInsertions : List (Fin d → ℝ)) : Prop where
+  separated_from_other_insertions : ∀ z ∈ otherInsertions,
     euclideanDistance channel.leftPoint channel.rightPoint <
       euclideanDistance channel.rightPoint z
 
@@ -374,9 +374,9 @@ namespace UnitarityTheory
 
 /-- Derived predicate view: a quasi-primary is a free scalar when it is the
 image of a typed free-scalar witness. -/
-def IsFreeScalar {d : ℕ} (theory : UnitarityTheory d)
-    {H : Type _} (φ : QuasiPrimary d H) : Prop :=
-  ∃ witness, theory.freeScalarPrimary witness = φ
+structure IsFreeScalar {d : ℕ} (theory : UnitarityTheory d)
+    {H : Type _} (φ : QuasiPrimary d H) : Prop where
+  witness_exists : ∃ witness, theory.freeScalarPrimary witness = φ
 
 end UnitarityTheory
 
@@ -500,11 +500,13 @@ structure RadialQuantizationOPEDecomposition (d : ℕ) where
 
 /-- Appendix-D convergence interface:
 the radial-quantization OPE converges in the standard separated-insertions domain. -/
-def RadialQuantizationOPEConvergence {d : ℕ}
-    (data : RadialQuantizationOPEDecomposition d) : Prop :=
-  ∀ (H : Type)
-    (domain : OPESeparatedConfiguration d H),
-    data.ope.opeConvergesInConfiguration domain.channel domain.otherInsertions ∧
+structure RadialQuantizationOPEConvergence {d : ℕ}
+    (data : RadialQuantizationOPEDecomposition d) : Prop where
+  separated_domain :
+    ∀ (H : Type) (domain : OPESeparatedConfiguration d H),
+      data.ope.opeConvergesInConfiguration domain.channel domain.otherInsertions
+  positive_radius :
+    ∀ (H : Type) (domain : OPESeparatedConfiguration d H),
       ∃ (radius : LengthScale), radius > 0 ∧
         euclideanDistance domain.channel.leftPoint domain.channel.rightPoint < radius
 

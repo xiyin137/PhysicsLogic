@@ -90,13 +90,15 @@ structure ShorteningConditionsTheory where
 
 /-- Long multiplet: Δ > ℓ + (d-2)/2
     Generic case, full descendant tower -/
-def long_multiplet (d : ℕ) {H : Type _} (O : QuasiPrimary d H) (ℓ : ℕ) : Prop :=
-  O.scaling_dim > ℓ + (d - 2 : ℝ) / 2
+structure long_multiplet (d : ℕ) {H : Type _} (O : QuasiPrimary d H) (ℓ : ℕ) : Prop where
+  dimension_gt_unitarity_bound :
+    O.scaling_dim > ℓ + (d - 2 : ℝ) / 2
 
 /-- Short multiplet: Δ = ℓ + (d-2)/2
     Special case with null states, truncated tower -/
-def short_multiplet (d : ℕ) {H : Type _} (O : QuasiPrimary d H) (ℓ : ℕ) : Prop :=
-  O.scaling_dim = ℓ + (d - 2 : ℝ) / 2
+structure short_multiplet (d : ℕ) {H : Type _} (O : QuasiPrimary d H) (ℓ : ℕ) : Prop where
+  dimension_eq_unitarity_bound :
+    O.scaling_dim = ℓ + (d - 2 : ℝ) / 2
 
 /- ============= REFLECTION POSITIVITY ============= -/
 

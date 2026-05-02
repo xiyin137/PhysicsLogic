@@ -296,9 +296,9 @@ structure BootstrapPhilosophyTheory where
 
 /-- A candidate CFT data package satisfies the selected bootstrap constraints
 exactly when every residual selected by the theory vanishes. -/
-def BootstrapPhilosophyTheory.IsBootstrapConsistent
-    (theory : BootstrapPhilosophyTheory) (data : BootstrapData) : Prop :=
-  ∀ r ∈ theory.bootstrapResiduals data, r = 0
+structure BootstrapPhilosophyTheory.IsBootstrapConsistent
+    (theory : BootstrapPhilosophyTheory) (data : BootstrapData) : Prop where
+  residuals_vanish : ∀ r ∈ theory.bootstrapResiduals data, r = 0
 
 /-- The displayed inconsistent candidate is excluded by its nonzero residual. -/
 theorem BootstrapPhilosophyTheory.inconsistent_candidate_excluded
@@ -306,6 +306,6 @@ theorem BootstrapPhilosophyTheory.inconsistent_candidate_excluded
     ¬ theory.IsBootstrapConsistent theory.inconsistentCandidate := by
   intro hconsistent
   rcases theory.inconsistent_candidate_nonzero_residual with ⟨r, hr, hne⟩
-  exact hne (hconsistent r hr)
+  exact hne (hconsistent.residuals_vanish r hr)
 
 end PhysicsLogic.QFT.CFT.Bootstrap

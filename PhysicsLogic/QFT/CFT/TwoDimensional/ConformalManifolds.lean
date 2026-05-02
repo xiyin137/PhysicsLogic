@@ -12,24 +12,26 @@ structure OrbifoldConformalManifoldData where
   exactlyMarginalCount : Nat
 
 /-- Twisted-sector count `(k-1)` and exactly-marginal count `4(k-1)` for `C^2/Z_k`. -/
-def OrbifoldConformalManifoldDimensionFormula
-    (data : OrbifoldConformalManifoldData) : Prop :=
-  data.orbifoldOrder > 1 /\
-  data.twistedSectorCount = data.orbifoldOrder - 1 /\
-  data.exactlyMarginalCount = 4 * data.twistedSectorCount
+structure OrbifoldConformalManifoldDimensionFormula
+    (data : OrbifoldConformalManifoldData) : Prop where
+  orbifold_order_gt_one : data.orbifoldOrder > 1
+  twisted_sector_count_eq : data.twistedSectorCount = data.orbifoldOrder - 1
+  exactly_marginal_count_eq :
+    data.exactlyMarginalCount = 4 * data.twistedSectorCount
 
 /-- Squared complex distance `|z₁-z₂|²` used in two-point normalization formulas. -/
 def squaredDistance (z₁ z₂ : ℂ) : ℝ :=
   Complex.normSq (z₁ - z₂)
 
 /-- Zamolodchikov metric/two-point function package for exactly marginal operators. -/
-def ZamolodchikovMetricTwoPointNormalization {I : Type*}
-    (G : I → I → ℝ) (twoPoint : I → I → ℂ → ℂ → ℂ) : Prop :=
-  (∀ i j : I, G i j = G j i) /\
-  (∀ i : I, 0 ≤ G i i) /\
-  (∀ i j : I, ∀ z₁ z₂ : ℂ, z₁ ≠ z₂ ->
-    twoPoint i j z₁ z₂ =
-      ((G i j : ℂ) / ((squaredDistance z₁ z₂ : ℂ) ^ (2 : Nat))))
+structure ZamolodchikovMetricTwoPointNormalization {I : Type*}
+    (G : I → I → ℝ) (twoPoint : I → I → ℂ → ℂ → ℂ) : Prop where
+  metric_symmetric : ∀ i j : I, G i j = G j i
+  metric_diagonal_nonnegative : ∀ i : I, 0 ≤ G i i
+  twoPoint_eq_metric_over_distance :
+    ∀ i j : I, ∀ z₁ z₂ : ℂ, z₁ ≠ z₂ ->
+      twoPoint i j z₁ z₂ =
+        ((G i j : ℂ) / ((squaredDistance z₁ z₂ : ℂ) ^ (2 : Nat)))
 
 /-- Distinguishing regular/singular fixed points on the `k=2` orbifold conformal manifold. -/
 structure OrbifoldKTwoConformalManifoldData where

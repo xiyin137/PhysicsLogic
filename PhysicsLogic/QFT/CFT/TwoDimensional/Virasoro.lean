@@ -69,10 +69,10 @@ structure StressTensorPrimaryOPEData where
 
 /-- Virasoro commutator extracted from the stress-tensor OPE:
 `[L_n, L_m] = (n-m)L_{n+m} + (c/12)(n^3-n)δ_{n,-m}`. -/
-def VirasoroFromStressTensorOPE {H : Type _} [AddCommGroup H] [Module ℂ H]
+structure VirasoroFromStressTensorOPE {H : Type _} [AddCommGroup H] [Module ℂ H]
     (centralCharge : ℂ)
-    (L : ℤ → H → H) : Prop :=
-  ∀ n m : ℤ, ∀ ψ : H,
+    (L : ℤ → H → H) : Prop where
+  commutator_eq_central_extension : ∀ n m : ℤ, ∀ ψ : H,
     L n (L m ψ) - L m (L n ψ) =
       ((n - m : ℤ) : ℂ) • L (n + m) ψ +
       ((centralCharge / 12) * ((n ^ (3 : ℕ) - n : ℤ) : ℂ) *
@@ -142,9 +142,9 @@ structure TwoDCrossRatios where
 
 /-- Crossing/associativity interface for sphere four-point conformal-block
 decompositions (equality of distinct OPE-channel reconstructions). -/
-def CrossingAssociativity
-    (sChannelValue tChannelValue : TwoDCrossRatios → ℂ) : Prop :=
-  ∀ uv : TwoDCrossRatios, sChannelValue uv = tChannelValue uv
+structure CrossingAssociativity
+    (sChannelValue tChannelValue : TwoDCrossRatios → ℂ) : Prop where
+  channels_eq : ∀ uv : TwoDCrossRatios, sChannelValue uv = tChannelValue uv
 
 /- ============= VIRASORO ALGEBRA ============= -/
 
