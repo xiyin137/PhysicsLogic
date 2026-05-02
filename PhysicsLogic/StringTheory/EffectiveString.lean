@@ -53,11 +53,14 @@ structure PolyakovData (D : ℕ) where
 /-- On-shell equivalence relation between NG and Polyakov actions.
     The metric is on shell when the Polyakov action is stationary under
     arbitrary one-parameter metric variations with the embedding fixed. -/
-def PolyakovMetricStationary {D : ℕ}
-    (poly : PolyakovData D) (h : WorldsheetMetric) (X : Embedding D) : Prop :=
-  ∀ metricVariation : ℝ → WorldsheetMetric,
-    metricVariation 0 = h →
-      deriv (fun ε => poly.action.eval (metricVariation ε, X)) 0 = 0
+structure PolyakovMetricStationary {D : ℕ}
+    (poly : PolyakovData D) (h : WorldsheetMetric) (X : Embedding D) : Prop where
+  /-- First variation of the Polyakov action vanishes for every metric
+  variation through the selected worldsheet metric. -/
+  first_variation_zero :
+    ∀ metricVariation : ℝ → WorldsheetMetric,
+      metricVariation 0 = h →
+        deriv (fun ε => poly.action.eval (metricVariation ε, X)) 0 = 0
 
 /-- Classical equivalence data between the Nambu-Goto and Polyakov
     presentations.  For each embedding it chooses a metric solving the
@@ -73,9 +76,11 @@ structure NambuGotoPolyakovEquivalenceData {D : ℕ}
 /-- On-shell equivalence relation between NG and Polyakov actions.
     This remains a derivation target, but the witness must now provide the
     metric equation-of-motion condition rather than an arbitrary predicate. -/
-def NambuGotoPolyakovEquivalent {D : ℕ}
-    (ng : NambuGotoData D) (poly : PolyakovData D) : Prop :=
-  Nonempty (NambuGotoPolyakovEquivalenceData ng poly)
+inductive NambuGotoPolyakovEquivalent {D : ℕ}
+    (ng : NambuGotoData D) (poly : PolyakovData D) : Prop where
+  | witness :
+      NambuGotoPolyakovEquivalenceData ng poly ->
+      NambuGotoPolyakovEquivalent ng poly
 
 /-- Regge trajectory relation for rotating closed strings. -/
 structure ReggeTrajectory (tension : TensionScale) (energy : Energy)
