@@ -51,7 +51,8 @@ structure SupersymmetryAlgebraData (space : Z2GradedStateSpace.{u}) where
   spacetimeDimension : Nat
   numberOfSupercharges : Nat
   supercharges : List (SuperchargeData space)
-  superchargesNonempty : supercharges ≠ []
+  selectedSupercharge : SuperchargeData space
+  selectedSupercharge_mem : selectedSupercharge ∈ supercharges
   /-- The declared supercharge count is not a prose label; it is tied to the
       supplied algebra generators. Conventions about real versus complex
       components should be reflected in the list itself. -/
@@ -86,6 +87,21 @@ structure SupersymmetryAlgebraData (space : Z2GradedStateSpace.{u}) where
   centralChargeSlots : List CentralChargeSlot
   centralChargeSupport : SupportId
   notes : String := ""
+
+namespace SupersymmetryAlgebraData
+
+theorem superchargesNonempty
+    {space : Z2GradedStateSpace.{u}}
+    (algebra : SupersymmetryAlgebraData.{u, v} space) :
+    algebra.supercharges ≠ [] := by
+  intro h_empty
+  have h_mem_nil :
+      algebra.selectedSupercharge ∈
+        ([] : List (SuperchargeData space)) := by
+    simpa [h_empty] using algebra.selectedSupercharge_mem
+  simp at h_mem_nil
+
+end SupersymmetryAlgebraData
 
 /-- Vacuum data for a typed supersymmetry algebra.
 

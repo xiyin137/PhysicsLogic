@@ -1664,6 +1664,14 @@ example :
       twoModeSUSYAlgebra.supercharges.length :=
   twoModeSUSYAlgebra.numberOfSupercharges_eq_length
 
+example :
+    twoModeSUSYAlgebra.selectedSupercharge = zeroOddSupercharge :=
+  by simp [twoModeSUSYAlgebra]
+
+example :
+    twoModeSUSYAlgebra.supercharges ≠ [] :=
+  twoModeSUSYAlgebra.superchargesNonempty
+
 example : twoModeSUSYAlgebra.supercharges.length = 1 :=
   rfl
 
@@ -1685,6 +1693,10 @@ example
 example :
     pairedPositiveEnergyBlock.energy = 2 :=
   rfl
+
+example :
+    pairedSpectrumSUSYAlgebra.selectedSupercharge = pairedOddSupercharge :=
+  by simp [pairedSpectrumSUSYAlgebra]
 
 example (mode : PositiveBosonicMode) :
     pairedOddSupercharge.action (positiveBosonicModeState mode) =

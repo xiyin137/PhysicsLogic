@@ -187,7 +187,8 @@ noncomputable def twoModeSUSYAlgebra :
   spacetimeDimension := 1
   numberOfSupercharges := 1
   supercharges := [zeroOddSupercharge]
-  superchargesNonempty := by simp
+  selectedSupercharge := zeroOddSupercharge
+  selectedSupercharge_mem := by simp
   numberOfSupercharges_eq_length := rfl
   hamiltonian := fun _ => 0
   hamiltonianLinear := by simp
@@ -462,7 +463,8 @@ noncomputable def pairedSpectrumSUSYAlgebra :
   spacetimeDimension := 1
   numberOfSupercharges := 1
   supercharges := [pairedOddSupercharge]
-  superchargesNonempty := by simp
+  selectedSupercharge := pairedOddSupercharge
+  selectedSupercharge_mem := by simp
   numberOfSupercharges_eq_length := rfl
   hamiltonian := pairedHamiltonian
   hamiltonianLinear := pairedHamiltonian_linear
