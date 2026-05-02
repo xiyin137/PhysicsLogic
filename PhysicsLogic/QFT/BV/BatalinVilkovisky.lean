@@ -201,10 +201,11 @@ structure BVSliceResidual where
   residual_length :
     ∀ s : ExtendedFieldConfiguration, (residual s).length = s.antifieldValues.length
 
-/-- The slice cut out by a residual equation. -/
-def BVSliceResidual.zeroSet (data : BVSliceResidual)
-    (s : ExtendedFieldConfiguration) : Prop :=
-  data.residual s = List.replicate s.antifieldValues.length 0
+/-- Evidence that a configuration lies in the slice cut out by a residual
+equation. -/
+structure BVSliceResidual.zeroSet (data : BVSliceResidual)
+    (s : ExtendedFieldConfiguration) : Prop where
+  residual_eq_zero : data.residual s = List.replicate s.antifieldValues.length 0
 
 /-- Lagrangian submanifold with respect to odd symplectic form
 
@@ -233,12 +234,6 @@ structure LagrangianSubmanifoldBV where
       candidateResidual.zeroSet s₁ → candidateResidual.zeroSet s₂ →
         omega.pairing s₁ s₂ = 0) →
     (∀ s, candidateResidual.zeroSet s → sliceResidual.zeroSet s)
-
-/-- The predicate view of a Lagrangian submanifold is derived from its
-residual equation. -/
-def LagrangianSubmanifoldBV.constraint (L : LagrangianSubmanifoldBV)
-    (s : ExtendedFieldConfiguration) : Prop :=
-  L.sliceResidual.zeroSet s
 
 /- ============= ANTIBRACKET ============= -/
 
@@ -499,12 +494,6 @@ structure LagrangianFromGF where
     antifieldResidual.zeroSet s₁ → antifieldResidual.zeroSet s₂ →
       omega.pairing s₁ s₂ = 0
 
-/-- The predicate view of a gauge-fixing Lagrangian is the zero set of its
-antifield residual equation. -/
-def LagrangianFromGF.constraint (L : LagrangianFromGF)
-    (s : ExtendedFieldConfiguration) : Prop :=
-  L.antifieldResidual.zeroSet s
-
 /-- Legacy alias for backward compatibility -/
 abbrev LagrangianSubmanifold := LagrangianFromGF
 
@@ -579,16 +568,11 @@ structure FaddeevPopovGaugeSliceData (F : Type*) where
   gaugeSliceResidual : F → ℝ
   fpJacobian : F → ℝ
 
-/-- The Faddeev-Popov slice is the zero set of its gauge-condition residual. -/
-def FaddeevPopovGaugeSliceData.gaugeSlice {F : Type*}
-    (data : FaddeevPopovGaugeSliceData F) (φ : F) : Prop :=
-  data.gaugeSliceResidual φ = 0
-
 /-- Regular gauge-slice condition: no FP-Jacobian degeneracy along the slice. -/
 structure FaddeevPopovGaugeSliceRegular {F : Type*}
     (data : FaddeevPopovGaugeSliceData F) : Prop where
   fpJacobian_ne_zero_on_slice :
-    ∀ φ : F, data.gaugeSlice φ → data.fpJacobian φ ≠ 0
+    ∀ φ : F, data.gaugeSliceResidual φ = 0 → data.fpJacobian φ ≠ 0
 
 /-- Faddeev-Popov data whose non-degeneracy has already been proved. -/
 structure RegularFaddeevPopovGaugeSliceData (F : Type*) where
@@ -989,12 +973,6 @@ structure TrivialLagrangian where
   isotropic : ∀ s₁ s₂,
     zeroAntifieldResidual.zeroSet s₁ → zeroAntifieldResidual.zeroSet s₂ →
       omega.pairing s₁ s₂ = 0
-
-/-- The predicate view of the trivial Lagrangian is the zero-antifield
-residual equation. -/
-def TrivialLagrangian.constraint (_L : TrivialLagrangian)
-    (s : ExtendedFieldConfiguration) : Prop :=
-  zeroAntifieldResidual.zeroSet s
 
 /-- BRST gauge-fixed action equals BV action restricted to φ* = 0
 

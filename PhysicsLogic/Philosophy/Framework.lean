@@ -44,24 +44,26 @@ structure TechnicalConcept where
   summary_nonempty : summary ≠ ""
   notes : String := ""
 
-/-- Derived predicate view: a carrier element is meaningful when it is realized
-by one of the concept's typed meaning witnesses. -/
-def TechnicalConcept.meaning (concept : TechnicalConcept.{u})
-    (x : concept.carrier) : Prop :=
-  ∃ witness : concept.MeaningWitness, concept.meaningRealization witness = x
+/-- Evidence that a carrier element is meaningful because it is realized by
+one of the concept's typed meaning witnesses. -/
+structure TechnicalConcept.meaning (concept : TechnicalConcept.{u})
+    (x : concept.carrier) : Prop where
+  realized_by_witness :
+    ∃ witness : concept.MeaningWitness, concept.meaningRealization witness = x
 
 theorem TechnicalConcept.nonemptyMeaning (concept : TechnicalConcept.{u}) :
     ∃ x, concept.meaning x := by
   rcases concept.meaningWitness_nonempty with ⟨witness⟩
-  exact ⟨concept.meaningRealization witness, witness, rfl⟩
+  exact ⟨concept.meaningRealization witness, ⟨⟨witness, rfl⟩⟩⟩
 
-/-- Derived compatibility predicate: every premise required by the concept is
-present among the commitments of the paradigm context. -/
-def TechnicalConcept.compatibleWithParadigm
-    (concept : TechnicalConcept.{u}) (context : ParadigmContext) : Prop :=
-  ∀ premise,
-    premise ∈ concept.paradigmPremisesUsed ->
-      ∃ p, p ∈ context.commitments ∧ p.id = premise
+/-- Evidence that every premise required by the concept is present among the
+commitments of the paradigm context. -/
+structure TechnicalConcept.compatibleWithParadigm
+    (concept : TechnicalConcept.{u}) (context : ParadigmContext) : Prop where
+  premise_in_context :
+    ∀ premise,
+      premise ∈ concept.paradigmPremisesUsed ->
+        ∃ p, p ∈ context.commitments ∧ p.id = premise
 
 theorem TechnicalConcept.paradigmPremisesInContext
     (concept : TechnicalConcept.{u})
@@ -69,7 +71,7 @@ theorem TechnicalConcept.paradigmPremisesInContext
     (hcompat : concept.compatibleWithParadigm context)
     (hpremise : premise ∈ concept.paradigmPremisesUsed) :
     ∃ p, p ∈ context.commitments ∧ p.id = premise :=
-  hcompat premise hpremise
+  hcompat.premise_in_context premise hpremise
 
 structure TechnicalFramework where
   id : FrameworkId
@@ -98,14 +100,16 @@ structure TheoryView where
   selected_eq : validTheory selectedValidTheory = theory
   notes : String := ""
 
-/-- Derived predicate view of the typed validity carrier. -/
-def TheoryView.validity (view : TheoryView.{u}) (candidate : view.Theory) :
-    Prop :=
-  ∃ witness : view.ValidTheory, view.validTheory witness = candidate
+/-- Evidence that a candidate theory is represented by the typed validity
+carrier. -/
+structure TheoryView.validity (view : TheoryView.{u}) (candidate : view.Theory) :
+    Prop where
+  valid_witness :
+    ∃ witness : view.ValidTheory, view.validTheory witness = candidate
 
 theorem TheoryView.validity_holds (view : TheoryView.{u}) :
     view.validity view.theory :=
-  ⟨view.selectedValidTheory, view.selected_eq⟩
+  ⟨⟨view.selectedValidTheory, view.selected_eq⟩⟩
 
 /-- A concrete object realizes a framework view when it has an interpretation
 as the selected theory object and each typed admissible concrete witness maps
@@ -131,25 +135,27 @@ structure FrameworkRealization
 
 namespace FrameworkRealization
 
-/-- Derived predicate view of typed admissible concrete witnesses. -/
-def admissible
+/-- Evidence that a concrete object is represented by a typed admissible
+concrete witness. -/
+structure admissible
     {view : TheoryView.{u}} {Concrete : Type v}
     (realization : FrameworkRealization view Concrete)
-    (object : Concrete) : Prop :=
-  ∃ witness : realization.AdmissibleConcrete,
-    realization.admissibleObject witness = object
+    (object : Concrete) : Prop where
+  admissible_witness :
+    ∃ witness : realization.AdmissibleConcrete,
+      realization.admissibleObject witness = object
 
 theorem concrete_admissible
     {view : TheoryView.{u}} {Concrete : Type v}
     (realization : FrameworkRealization view Concrete) :
     realization.admissible realization.concrete :=
-  ⟨realization.selectedAdmissible, realization.concrete_eq⟩
+  ⟨⟨realization.selectedAdmissible, realization.concrete_eq⟩⟩
 
 theorem selected_validity
     {view : TheoryView.{u}} {Concrete : Type v}
     (realization : FrameworkRealization view Concrete) :
     view.validity view.theory := by
-  refine ⟨realization.validTheoryOf realization.selectedAdmissible, ?_⟩
+  refine ⟨⟨realization.validTheoryOf realization.selectedAdmissible, ?_⟩⟩
   calc
     view.validTheory (realization.validTheoryOf realization.selectedAdmissible) =
         realization.toTheory
