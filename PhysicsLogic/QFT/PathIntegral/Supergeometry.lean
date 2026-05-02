@@ -345,11 +345,11 @@ structure BlockDInverse {G : GrassmannAlgebra} {m n : ℕ}
   right_inverse :
     ops.evenMatrixMul inverse M.oddOddBlock = ops.identityMatrix n
 
-/-- Predicate form of block-`D` invertibility, for interfaces that only need to
-state existence.  Computations use the bundled `BlockDInverse` witness. -/
-def Supermatrix.isBlockDInvertible {G : GrassmannAlgebra} {m n : ℕ}
-    (ops : BerezinianFormulaOps G) (M : Supermatrix G m n) : Prop :=
-  Nonempty (BlockDInverse ops M)
+/-- Predicate form of block-`D` invertibility, for interfaces that only need
+existence.  Computations use the bundled `BlockDInverse` witness. -/
+inductive Supermatrix.isBlockDInvertible {G : GrassmannAlgebra} {m n : ℕ}
+    (ops : BerezinianFormulaOps G) (M : Supermatrix G m n) : Prop where
+  | witness : BlockDInverse ops M -> Supermatrix.isBlockDInvertible ops M
 
 /-- The proper Berezinian value of a block-`D`-invertible supermatrix:
 `Ber(M) = det(A - B D⁻¹ C) * det(D)⁻¹`.
@@ -379,12 +379,14 @@ theorem berezinian_formula {G : GrassmannAlgebra} {m n : ℕ}
 /-- Multiplicativity statement for the proper Berezinian.  This is a
 mathematical theorem about the superdeterminant, not a definitional unwrapping
 of complex numbers. -/
-def BerezinianMultiplicativityStatement {G : GrassmannAlgebra} {m n : ℕ}
+structure BerezinianMultiplicativityStatement {G : GrassmannAlgebra} {m n : ℕ}
     (ops : BerezinianFormulaOps G) (M N : Supermatrix G m n)
     (hM : BlockDInverse ops M) (hN : BlockDInverse ops N)
-    (hMN : BlockDInverse ops (ops.supermatrixMul M N)) : Prop :=
-  Berezinian ops (ops.supermatrixMul M N) hMN =
-    ops.evenMul (Berezinian ops M hM) (Berezinian ops N hN)
+    (hMN : BlockDInverse ops (ops.supermatrixMul M N)) : Prop where
+  /-- Displayed multiplicativity law for the `Λ⁰`-valued Berezinian. -/
+  multiplicative :
+    Berezinian ops (ops.supermatrixMul M N) hMN =
+      ops.evenMul (Berezinian ops M hM) (Berezinian ops N hN)
 
 /-- Assumption-discharge interface for Berezinian multiplicativity.  The
 statement is now against the proper `Λ⁰`-valued supermatrix definition; the
