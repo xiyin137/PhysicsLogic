@@ -378,6 +378,17 @@ structure WittenIndexPaperLogic where
   regulatorPreservation :
     ∀ framework : WittenIndexFramework,
       T3RegulatorPreservesSupersymmetry framework
+  regulatorTheoryMatches :
+    ∀ framework : WittenIndexFramework,
+      framework.regulator.theory = framework.theory
+  indexSystemMatchesEffectiveQuantumMechanics :
+    ∀ framework : WittenIndexFramework,
+      framework.indexData.system =
+        framework.regulator.effectiveQuantumMechanics
+  indexSystemStateSpaceMatchesTargetTheory :
+    ∀ framework : WittenIndexFramework,
+      framework.indexData.system.stateSpace =
+        framework.theory.algebraStateSpace
   regulatorSelectedSuperchargeFixed :
     ∀ framework : WittenIndexFramework,
       framework.regulator.compactification.boundaryCondition.boundaryActionOnSupercharge
@@ -478,6 +489,21 @@ noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
       exact step.indexNonzeroAtPositive beta h_beta
     regulatorPreservation :=
       WittenIndexFramework.t3RegulatorPreservesSupersymmetry
+    regulatorTheoryMatches := by
+      intro framework
+      exact
+        (WittenIndexFramework.t3RegulatorPreservesSupersymmetry
+          framework).regulatorTheoryMatches
+    indexSystemMatchesEffectiveQuantumMechanics := by
+      intro framework
+      exact
+        (WittenIndexFramework.t3RegulatorPreservesSupersymmetry
+          framework).indexSystemMatchesEffectiveQuantumMechanics
+    indexSystemStateSpaceMatchesTargetTheory := by
+      intro framework
+      exact
+        (WittenIndexFramework.t3RegulatorPreservesSupersymmetry
+          framework).indexSystemStateSpaceMatchesTargetTheory
     regulatorSelectedSuperchargeFixed := by
       intro framework
       exact
@@ -549,6 +575,12 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSectorReductionNonzeroWitness,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedIndexNonzeroAtPositive,
     `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.selectedBoundarySuperchargeMapsToSelectedIndexSupercharge,
+    `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.regulatorTheoryMatches,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorTheoryMatches,
+    `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.indexSystemMatchesEffectiveQuantumMechanics,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.indexSystemMatchesEffectiveQuantumMechanics,
+    `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.indexSystemStateSpaceMatchesTargetTheory,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.indexSystemStateSpaceMatchesTargetTheory,
     `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.selectedPreservedSuperchargeFixed,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorSelectedSuperchargeFixed,
     `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.selectedBoundarySuperchargeMapsToIndexSupercharge,
@@ -681,6 +713,9 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.QFT.Supersymmetry.QuantizedVacuumSectorIndexComputation.nonzeroWitnessAt,
     `PhysicsLogic.QFT.Supersymmetry.SupersymmetricVacuumCriterion.exists_vacuum_of_label,
     `PhysicsLogic.QFT.Supersymmetry.FourDimensionalN1SYMData.hasSupersymmetricVacuum_of_label,
+    `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.regulatorTheoryMatches,
+    `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.indexSystemMatchesEffectiveQuantumMechanics,
+    `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.indexSystemStateSpaceMatchesTargetTheory,
     `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.selectedPreservedSuperchargeFixed,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzero_at_positive,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedSupersymmetricVacuumWitness.zeroEnergy,
@@ -840,6 +875,14 @@ def indexObstructionFaithfulnessLedger : FaithfulnessLedger :=
           closedBy :=
             some
               `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.preservedBoundarySuperchargeFeedsIndex },
+        { description := "The compactified regulator's four-dimensional theory and effective quantum-mechanics system are identified with the Witten-index framework used in the trace calculation."
+          capturedAs :=
+            .theoremBoundary
+              `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.indexSystemStateSpaceMatchesTargetTheory
+          paperLocation := "Regulator-to-SYM bridge"
+          closedBy :=
+            some
+              `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.indexSystemStateSpaceMatchesTargetTheory },
         { description := "The full T3 regulator preserves the relevant supersymmetry of the compactified four-dimensional theory beyond the displayed boundary-supercharge fixed-point equation."
           capturedAs :=
             .assumption AssumptionId.wittenT3RegulatorPreservesSUSY
@@ -863,6 +906,9 @@ def indexObstructionFaithfulnessLedger : FaithfulnessLedger :=
       [ { theoremName :=
             `PhysicsLogic.Papers.WittenConstraints.t3PeriodicBoundaryAction_fixed
           kind := SiblingKind.strengthening },
+        { theoremName :=
+            `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.indexSystemStateSpaceMatchesTargetTheory
+          kind := SiblingKind.gapClosure },
         { theoremName :=
             `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.index_ne_zero_at
           kind := SiblingKind.strengthening },
