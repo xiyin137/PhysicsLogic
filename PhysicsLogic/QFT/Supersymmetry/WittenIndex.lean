@@ -313,19 +313,88 @@ def nonzeroIndexWitness
 
 end SUNQuantizedVacuumSectorIndexReduction
 
+/-- A typed regulated-vacuum witness produced on the compactified effective
+supersymmetric quantum mechanics side of the Witten-index argument. -/
+structure RegulatedSupersymmetricVacuumWitness
+    (framework : WittenIndexFramework) where
+  label :
+    framework.regulator.effectiveQuantumMechanics.vacuumCriterion.VacuumLabel
+
+namespace RegulatedSupersymmetricVacuumWitness
+
+def state
+    {framework : WittenIndexFramework}
+    (witness : RegulatedSupersymmetricVacuumWitness framework) :
+    framework.regulator.effectiveQuantumMechanics.stateSpace.State :=
+  framework.regulator.effectiveQuantumMechanics.vacuumCriterion.vacuumState
+    witness.label
+
+def stateWitness
+    {framework : WittenIndexFramework}
+    (witness : RegulatedSupersymmetricVacuumWitness framework) :
+    framework.regulator.effectiveQuantumMechanics.vacuumCriterion.VacuumStateWitness
+      witness.state :=
+  { label := witness.label
+    state_eq := rfl }
+
+def isRegulatedVacuum
+    {framework : WittenIndexFramework}
+    (witness : RegulatedSupersymmetricVacuumWitness framework) :
+    framework.regulator.effectiveQuantumMechanics.vacuumCriterion.isVacuum
+      witness.state :=
+  ⟨witness.stateWitness⟩
+
+theorem zeroEnergy
+    {framework : WittenIndexFramework}
+    (witness : RegulatedSupersymmetricVacuumWitness framework) :
+    framework.regulator.effectiveQuantumMechanics.vacuumCriterion.zeroEnergyCondition
+      witness.state :=
+  framework.regulator.effectiveQuantumMechanics.vacuumCriterion.isVacuum_zeroEnergy
+    witness.isRegulatedVacuum
+
+theorem annihilatedBySupercharges
+    {framework : WittenIndexFramework}
+    (witness : RegulatedSupersymmetricVacuumWitness framework) :
+    framework.regulator.effectiveQuantumMechanics.vacuumCriterion.annihilatedBySupercharges
+      witness.state :=
+  framework.regulator.effectiveQuantumMechanics.vacuumCriterion.isVacuum_annihilatedBySupercharges
+    witness.isRegulatedVacuum
+
+end RegulatedSupersymmetricVacuumWitness
+
 /-- Witten 1982 gap 3: continuum/vacuum bridge used by the obstruction
 argument.
 
-This is intentionally conditional on the regulator and analytic-control
-statements, so a paper benchmark cannot hide those obligations inside a single
-"nonzero index gives a vacuum" function. -/
+This bridge is intentionally split into two Lean-visible obligations.  The
+nonzero regulated index first produces a regulated supersymmetric-vacuum
+witness for the compactified effective quantum mechanics, and a separate
+transfer law turns that witness into a vacuum of the target four-dimensional
+theory. -/
 structure ContinuumIndexVacuumBridge
-    (framework : WittenIndexFramework) : Prop where
-  vacuumFromNonzeroIndex :
+    (framework : WittenIndexFramework) where
+  regulatedVacuumFromNonzeroIndex :
     T3RegulatorPreservesSupersymmetry framework ->
     RegulatedWittenIndexAnalyticControl framework ->
       NonzeroWittenIndexWitness framework.indexData ->
-        HasSupersymmetricVacuum framework.theory
+        RegulatedSupersymmetricVacuumWitness framework
+  targetVacuumFromRegulated :
+    RegulatedSupersymmetricVacuumWitness framework ->
+      HasSupersymmetricVacuum framework.theory
+
+namespace ContinuumIndexVacuumBridge
+
+theorem vacuumFromNonzeroIndex
+    {framework : WittenIndexFramework}
+    (bridge : ContinuumIndexVacuumBridge framework)
+    (h_regulator : T3RegulatorPreservesSupersymmetry framework)
+    (h_analytic : RegulatedWittenIndexAnalyticControl framework)
+    (h_nonzero : NonzeroWittenIndexWitness framework.indexData) :
+    HasSupersymmetricVacuum framework.theory :=
+  bridge.targetVacuumFromRegulated
+    (bridge.regulatedVacuumFromNonzeroIndex
+      h_regulator h_analytic h_nonzero)
+
+end ContinuumIndexVacuumBridge
 
 structure IndexObstructionData where
   id : String

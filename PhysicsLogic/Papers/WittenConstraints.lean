@@ -402,6 +402,24 @@ structure WittenIndexPaperLogic where
         NonzeroWittenIndexWitness framework.indexData ->
           ∀ beta, 0 < framework.indexData.betaValue beta ->
             framework.indexData.indexValue beta ≠ 0
+  regulatedVacuumFromNonzero :
+    ∀ data : IndexObstructionData,
+      NonzeroWittenIndexWitness data.framework.indexData ->
+        RegulatedSupersymmetricVacuumWitness data.framework
+  regulatedVacuumZeroEnergy :
+    ∀ {framework : WittenIndexFramework},
+      (witness : RegulatedSupersymmetricVacuumWitness framework) ->
+        framework.regulator.effectiveQuantumMechanics.vacuumCriterion.zeroEnergyCondition
+          witness.state
+  regulatedVacuumAnnihilatedBySupercharges :
+    ∀ {framework : WittenIndexFramework},
+      (witness : RegulatedSupersymmetricVacuumWitness framework) ->
+        framework.regulator.effectiveQuantumMechanics.vacuumCriterion.annihilatedBySupercharges
+          witness.state
+  targetVacuumFromRegulated :
+    ∀ data : IndexObstructionData,
+      RegulatedSupersymmetricVacuumWitness data.framework ->
+        HasSupersymmetricVacuum data.framework.theory
   indexVacuumFromNonzero :
     ∀ data : IndexObstructionData,
       NonzeroWittenIndexWitness data.framework.indexData ->
@@ -473,6 +491,19 @@ noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
     nonzeroIndexPersistsByAnalyticControl := by
       intro framework control witness beta h_beta
       exact control.nonzero_at_positive witness beta h_beta
+    regulatedVacuumFromNonzero := by
+      intro data witness
+      exact data.continuumBridge.regulatedVacuumFromNonzeroIndex
+        data.framework.t3RegulatorPreservesSupersymmetry
+        data.analyticControl
+        witness
+    regulatedVacuumZeroEnergy :=
+      RegulatedSupersymmetricVacuumWitness.zeroEnergy
+    regulatedVacuumAnnihilatedBySupercharges :=
+      RegulatedSupersymmetricVacuumWitness.annihilatedBySupercharges
+    targetVacuumFromRegulated := by
+      intro data witness
+      exact data.continuumBridge.targetVacuumFromRegulated witness
     indexVacuumFromNonzero :=
       IndexObstructionData.vacuumFromNonzeroIndex
     indexObstruction := IndexObstructionData.obstructsSUSYBreaking
@@ -524,6 +555,15 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.preservedBoundarySuperchargeFeedsIndex,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzero_at_positive,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.nonzeroIndexPersistsByAnalyticControl,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedSupersymmetricVacuumWitness,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedSupersymmetricVacuumWitness.isRegulatedVacuum,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedSupersymmetricVacuumWitness.zeroEnergy,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedSupersymmetricVacuumWitness.annihilatedBySupercharges,
+    `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge.regulatedVacuumFromNonzeroIndex,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatedVacuumFromNonzero,
+    `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge.targetVacuumFromRegulated,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.targetVacuumFromRegulated,
+    `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge.vacuumFromNonzeroIndex,
     `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.vacuumFromNonzeroIndex,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.indexVacuumFromNonzero,
     `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.obstructsSUSYBreaking,
@@ -643,6 +683,11 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.QFT.Supersymmetry.FourDimensionalN1SYMData.hasSupersymmetricVacuum_of_label,
     `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.selectedPreservedSuperchargeFixed,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzero_at_positive,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedSupersymmetricVacuumWitness.zeroEnergy,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedSupersymmetricVacuumWitness.annihilatedBySupercharges,
+    `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge.regulatedVacuumFromNonzeroIndex,
+    `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge.targetVacuumFromRegulated,
+    `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge.vacuumFromNonzeroIndex,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.rank_positive,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.indexValue_eq_rank,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.index_ne_zero_at,
@@ -825,6 +870,12 @@ def indexObstructionFaithfulnessLedger : FaithfulnessLedger :=
             `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzero_at_positive
           kind := SiblingKind.strengthening },
         { theoremName :=
+            `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge.regulatedVacuumFromNonzeroIndex
+          kind := SiblingKind.strengthening },
+        { theoremName :=
+            `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge.targetVacuumFromRegulated
+          kind := SiblingKind.strengthening },
+        { theoremName :=
             `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedIndexNonzeroAtPositive
           kind := SiblingKind.strengthening },
         { theoremName :=
@@ -854,6 +905,7 @@ def readerReconstruction : ReaderReconstructionTest :=
       [ `PhysicsLogic.Papers.WittenConstraints.regulatorBridgeHeader,
         `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry,
         `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl,
+        `PhysicsLogic.QFT.Supersymmetry.RegulatedSupersymmetricVacuumWitness,
         `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge,
         `PhysicsLogic.QFT.Supersymmetry.QuantizedVacuumSectorIndexComputation,
         `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction ]
