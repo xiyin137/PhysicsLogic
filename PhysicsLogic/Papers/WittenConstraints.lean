@@ -353,10 +353,19 @@ structure ComputedIndexObstructionStep where
   beta : data.framework.indexData.Beta
   betaPositive : 0 < data.framework.indexData.betaValue beta
 
+theorem ComputedIndexObstructionStep.indexValue_eq_rank
+    (step : ComputedIndexObstructionStep) :
+    step.data.framework.indexData.indexValue step.beta =
+      (step.sectorReduction.rank : Int) :=
+  step.sectorReduction.indexValue_eq_rank step.beta step.betaPositive
+
 def ComputedIndexObstructionStep.nonzeroIndex
     (step : ComputedIndexObstructionStep) :
     NonzeroWittenIndexWitness step.data.framework.indexData :=
-  step.sectorReduction.nonzeroIndexWitness step.beta step.betaPositive
+  { beta := step.beta
+    beta_positive := step.betaPositive
+    index_ne_zero :=
+      step.sectorReduction.index_ne_zero_at step.beta step.betaPositive }
 
 def ComputedIndexObstructionStep.supersymmetricVacuum
     (step : ComputedIndexObstructionStep) :
@@ -399,6 +408,16 @@ structure WittenIndexPaperLogic where
       SUNQuantizedVacuumIndexReduction framework ->
         ∀ beta, 0 < framework.indexData.betaValue beta ->
           NonzeroWittenIndexWitness framework.indexData
+  computedSectorReductionRankPositive :
+    ∀ step : ComputedIndexObstructionStep,
+      0 < step.sectorReduction.rank
+  computedSectorReductionIndexValueEqRank :
+    ∀ step : ComputedIndexObstructionStep,
+      step.data.framework.indexData.indexValue step.beta =
+        (step.sectorReduction.rank : Int)
+  computedSectorReductionIndexNonzero :
+    ∀ step : ComputedIndexObstructionStep,
+      step.data.framework.indexData.indexValue step.beta ≠ 0
   regulatorPreservation :
     ∀ framework : WittenIndexFramework,
       T3RegulatorPreservesSupersymmetry framework
@@ -455,6 +474,14 @@ noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
     sectorReductionNonzero := by
       intro framework reduction beta h_beta
       exact reduction.nonzeroIndexWitness beta h_beta
+    computedSectorReductionRankPositive := by
+      intro step
+      exact step.sectorReduction.rank_positive
+    computedSectorReductionIndexValueEqRank :=
+      ComputedIndexObstructionStep.indexValue_eq_rank
+    computedSectorReductionIndexNonzero := by
+      intro step
+      exact step.sectorReduction.index_ne_zero_at step.beta step.betaPositive
     regulatorPreservation :=
       WittenIndexFramework.t3RegulatorPreservesSupersymmetry
     preservedBoundarySuperchargeFeedsIndex := by
@@ -493,6 +520,10 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexNonzero,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.nonzeroIndexWitness,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionNonzero,
+    `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.indexValue_eq_rank,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSectorReductionRankPositive,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSectorReductionIndexValueEqRank,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSectorReductionIndexNonzero,
     `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.selectedBoundarySuperchargeMapsToSelectedIndexSupercharge,
     `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.selectedBoundarySuperchargeMapsToIndexSupercharge,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.preservedBoundarySuperchargeFeedsIndex,
@@ -619,6 +650,7 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.rank_positive,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.indexValue_eq_rank,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.index_ne_zero_at,
+    `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.indexValue_eq_rank,
     `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.vacuumFromNonzeroIndex,
     `PhysicsLogic.Papers.WittenConstraints.RegulatedIndexObstructionStep.supersymmetricVacuum,
     `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.supersymmetricVacuum,

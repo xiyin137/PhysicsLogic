@@ -1226,6 +1226,11 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
 example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSectorReductionIndexNonzero ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
     `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.gradedTraceReal_eq_zeroModeIndex ∈
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
@@ -1390,6 +1395,11 @@ example :
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
+example :
+    `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.indexValue_eq_rank ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
 example {framework : WittenIndexFramework}
     (reduction :
       PhysicsLogic.Papers.WittenConstraints.SUNQuantizedVacuumIndexReduction framework)
@@ -1397,6 +1407,20 @@ example {framework : WittenIndexFramework}
     (h_beta : 0 < framework.indexData.betaValue beta) :
     framework.indexData.indexValue beta ≠ 0 :=
   reduction.index_ne_zero_at beta h_beta
+
+example (step : PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep) :
+    0 < step.sectorReduction.rank :=
+  step.sectorReduction.rank_positive
+
+example (step : PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep) :
+    step.data.framework.indexData.indexValue step.beta =
+      (step.sectorReduction.rank : Int) :=
+  PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.indexValue_eq_rank
+    step
+
+example (step : PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep) :
+    step.data.framework.indexData.indexValue step.beta ≠ 0 :=
+  step.sectorReduction.index_ne_zero_at step.beta step.betaPositive
 
 example :
     `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.notSpontaneouslyBroken ∈
