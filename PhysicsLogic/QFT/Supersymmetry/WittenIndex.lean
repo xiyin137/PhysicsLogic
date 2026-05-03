@@ -443,40 +443,47 @@ end RankedIndexObstructionStep
 /-- A Witten obstruction step whose finite-sector input is explicitly the
 SU(N) `T^3` sector-count boundary. -/
 structure SUNIndexObstructionStep where
-  data : IndexObstructionData
+  rankedStep : RankedIndexObstructionStep 3
   sectorReduction :
-    SUNQuantizedVacuumSectorIndexReduction data.framework
-  beta : data.framework.indexData.Beta
-  betaPositive : 0 < data.framework.indexData.betaValue beta
+    SUNQuantizedVacuumSectorIndexReduction rankedStep.data.framework
+  sectorReduction_matches_rankedStep :
+    sectorReduction.t3Reduction = rankedStep.sectorReduction
 
 namespace SUNIndexObstructionStep
 
 theorem indexValue_eq_gaugeRank
     (step : SUNIndexObstructionStep) :
-    step.data.framework.indexData.indexValue step.beta =
-      (step.sectorReduction.gaugeRank : Int) :=
-  step.sectorReduction.indexValue_eq_gaugeRank step.beta step.betaPositive
+    step.rankedStep.data.framework.indexData.indexValue step.rankedStep.beta =
+      (step.sectorReduction.gaugeRank : Int) := by
+  calc
+    step.rankedStep.data.framework.indexData.indexValue step.rankedStep.beta =
+        (step.rankedStep.sectorReduction.rank : Int) :=
+      step.rankedStep.indexValue_eq_rank
+    _ = (step.sectorReduction.t3Reduction.rank : Int) := by
+      rw [← step.sectorReduction_matches_rankedStep]
+    _ = (step.sectorReduction.gaugeRank : Int) := by
+      exact_mod_cast step.sectorReduction.sectorRank_eq_gaugeRank
 
 def nonzeroIndex
     (step : SUNIndexObstructionStep) :
-    NonzeroWittenIndexWitness step.data.framework.indexData :=
-  step.sectorReduction.nonzeroIndexWitness step.beta step.betaPositive
+    NonzeroWittenIndexWitness step.rankedStep.data.framework.indexData :=
+  step.rankedStep.nonzeroIndex
 
 theorem indexNonzeroAtPositive
     (step : SUNIndexObstructionStep)
-    (beta : step.data.framework.indexData.Beta)
-    (h_beta : 0 < step.data.framework.indexData.betaValue beta) :
-    step.data.framework.indexData.indexValue beta ≠ 0 :=
-  step.data.analyticControl.nonzero_at_positive step.nonzeroIndex beta h_beta
+    (beta : step.rankedStep.data.framework.indexData.Beta)
+    (h_beta : 0 < step.rankedStep.data.framework.indexData.betaValue beta) :
+    step.rankedStep.data.framework.indexData.indexValue beta ≠ 0 :=
+  step.rankedStep.indexNonzeroAtPositive beta h_beta
 
 def supersymmetricVacuum
     (step : SUNIndexObstructionStep) :
-    HasSupersymmetricVacuum step.data.framework.theory :=
-  IndexObstructionData.vacuumFromNonzeroIndex step.data step.nonzeroIndex
+    HasSupersymmetricVacuum step.rankedStep.data.framework.theory :=
+  step.rankedStep.supersymmetricVacuum
 
 def notSpontaneouslyBroken
     (step : SUNIndexObstructionStep) :
-    ¬ SupersymmetrySpontaneouslyBroken step.data.framework.theory :=
+    ¬ SupersymmetrySpontaneouslyBroken step.rankedStep.data.framework.theory :=
   fun h_broken =>
     h_broken.noSupersymmetricVacuum step.supersymmetricVacuum
 
