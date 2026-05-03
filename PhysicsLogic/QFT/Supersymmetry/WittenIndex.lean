@@ -238,6 +238,19 @@ theorem indexValue_eq_rank
     _ = (reduction.rank : Int) := by
       exact_mod_cast reduction.sectorCount_eq_rank
 
+theorem index_ne_zero_at
+    {framework : WittenIndexFramework.{u, v, w, x}} {n : ℕ}
+    (reduction : RankedQuantizedVacuumSectorIndexReduction framework n)
+    (beta : framework.indexData.Beta)
+    (h_beta : 0 < framework.indexData.betaValue beta) :
+    framework.indexData.indexValue beta ≠ 0 := by
+  have h_rank_ne_zero : reduction.rank ≠ 0 :=
+    Nat.ne_of_gt reduction.rank_positive
+  have h_rank_cast_ne_zero : ((reduction.rank : ℤ) ≠ 0) := by
+    exact_mod_cast h_rank_ne_zero
+  rw [reduction.indexValue_eq_rank beta h_beta]
+  exact h_rank_cast_ne_zero
+
 def nonzeroIndexWitness
     {framework : WittenIndexFramework.{u, v, w, x}} {n : ℕ}
     (reduction : RankedQuantizedVacuumSectorIndexReduction framework n)
@@ -245,8 +258,10 @@ def nonzeroIndexWitness
     (h_beta : 0 < framework.indexData.betaValue beta) :
     NonzeroWittenIndexWitness framework.indexData :=
   by
-    letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
-    exact reduction.indexComputation.nonzeroWitnessAt beta h_beta
+    exact
+      { beta := beta
+        beta_positive := h_beta
+        index_ne_zero := reduction.index_ne_zero_at beta h_beta }
 
 end RankedQuantizedVacuumSectorIndexReduction
 

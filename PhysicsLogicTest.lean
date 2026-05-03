@@ -1196,6 +1196,36 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
 example :
+    `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.rank_positive ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.indexValue_eq_rank ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.index_ne_zero_at ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionRankPositive ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexValueEqRank ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexNonzero ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
     `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.gradedTraceReal_eq_zeroModeIndex ∈
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
@@ -1356,6 +1386,19 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
 example :
+    `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.index_ne_zero_at ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example {framework : WittenIndexFramework}
+    (reduction :
+      PhysicsLogic.Papers.WittenConstraints.SUNQuantizedVacuumIndexReduction framework)
+    (beta : framework.indexData.Beta)
+    (h_beta : 0 < framework.indexData.betaValue beta) :
+    framework.indexData.indexValue beta ≠ 0 :=
+  reduction.index_ne_zero_at beta h_beta
+
+example :
     `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.notSpontaneouslyBroken ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
@@ -1428,6 +1471,12 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger]
 
 example :
+    ∃ sibling ∈ PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger.siblings,
+      sibling.theoremName =
+        `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.index_ne_zero_at := by
+  simp [PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger]
+
+example :
     `PhysicsLogic.PaperLogic.Catalog.Misconceptions.witten_index_zero_implies_breaking ∈
       PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger.associatedMisconceptions := by
   simp [PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
@@ -1456,6 +1505,12 @@ example :
       gap.capturedAs =
         PaperGapCapture.assumption
           AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent := by
+  simp [PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
+
+example :
+    ∃ sibling ∈ PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger.siblings,
+      sibling.theoremName =
+        `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.index_ne_zero_at := by
   simp [PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
 
 example :

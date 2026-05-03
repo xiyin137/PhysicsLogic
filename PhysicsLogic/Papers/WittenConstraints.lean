@@ -380,6 +380,20 @@ structure WittenIndexPaperLogic where
     ∀ {Beta : Type*} (spectrum : FinitePairedSpectrum Beta) (beta₁ beta₂ : Beta),
       spectrum.gradedTraceReal beta₁ = spectrum.gradedTraceReal beta₂
   su2VacuumSector : SU2T3VacuumSectorStep
+  sectorReductionRankPositive :
+    ∀ {framework : WittenIndexFramework},
+      (reduction : SUNQuantizedVacuumIndexReduction framework) ->
+        0 < reduction.rank
+  sectorReductionIndexValueEqRank :
+    ∀ {framework : WittenIndexFramework},
+      (reduction : SUNQuantizedVacuumIndexReduction framework) ->
+        ∀ beta, 0 < framework.indexData.betaValue beta ->
+          framework.indexData.indexValue beta = (reduction.rank : Int)
+  sectorReductionIndexNonzero :
+    ∀ {framework : WittenIndexFramework},
+      (reduction : SUNQuantizedVacuumIndexReduction framework) ->
+        ∀ beta, 0 < framework.indexData.betaValue beta ->
+          framework.indexData.indexValue beta ≠ 0
   sectorReductionNonzero :
     ∀ {framework : WittenIndexFramework},
       SUNQuantizedVacuumIndexReduction framework ->
@@ -429,6 +443,15 @@ noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
       intro Beta spectrum beta₁ beta₂
       exact spectrum.gradedTraceReal_betaIndependent beta₁ beta₂
     su2VacuumSector := su2T3VacuumSectorStep
+    sectorReductionRankPositive := by
+      intro framework reduction
+      exact reduction.rank_positive
+    sectorReductionIndexValueEqRank := by
+      intro framework reduction beta h_beta
+      exact reduction.indexValue_eq_rank beta h_beta
+    sectorReductionIndexNonzero := by
+      intro framework reduction beta h_beta
+      exact reduction.index_ne_zero_at beta h_beta
     sectorReductionNonzero := by
       intro framework reduction beta h_beta
       exact reduction.nonzeroIndexWitness beta h_beta
@@ -462,6 +485,14 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.finitePairedSpectrumTraceBetaIndependent,
     `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_count,
     `PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorStep,
+    `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.rank_positive,
+    `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.indexValue_eq_rank,
+    `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.index_ne_zero_at,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionRankPositive,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexValueEqRank,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexNonzero,
+    `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.nonzeroIndexWitness,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionNonzero,
     `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.selectedBoundarySuperchargeMapsToSelectedIndexSupercharge,
     `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.selectedBoundarySuperchargeMapsToIndexSupercharge,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.preservedBoundarySuperchargeFeedsIndex,
@@ -469,7 +500,6 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.nonzeroIndexPersistsByAnalyticControl,
     `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.vacuumFromNonzeroIndex,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.indexVacuumFromNonzero,
-    `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.nonzeroIndexWitness,
     `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.nonzeroIndex,
     `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.supersymmetricVacuum,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSupersymmetricVacuum,
@@ -588,6 +618,7 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzero_at_positive,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.rank_positive,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.indexValue_eq_rank,
+    `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.index_ne_zero_at,
     `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.vacuumFromNonzeroIndex,
     `PhysicsLogic.Papers.WittenConstraints.RegulatedIndexObstructionStep.supersymmetricVacuum,
     `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.supersymmetricVacuum,
@@ -674,7 +705,16 @@ def su2T3VacuumSectorFaithfulnessLedger : FaithfulnessLedger :=
     siblings :=
       [ { theoremName :=
             `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_classical_projection_constant
-          kind := SiblingKind.gapClosure } ] }
+          kind := SiblingKind.gapClosure },
+        { theoremName :=
+            `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.rank_positive
+          kind := SiblingKind.strengthening },
+        { theoremName :=
+            `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.indexValue_eq_rank
+          kind := SiblingKind.strengthening },
+        { theoremName :=
+            `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.index_ne_zero_at
+          kind := SiblingKind.strengthening } ] }
 
 def indexObstructionFaithfulnessLedger : FaithfulnessLedger :=
   { libraryTheorem :=
@@ -737,6 +777,9 @@ def indexObstructionFaithfulnessLedger : FaithfulnessLedger :=
     siblings :=
       [ { theoremName :=
             `PhysicsLogic.Papers.WittenConstraints.t3PeriodicBoundaryAction_fixed
+          kind := SiblingKind.strengthening },
+        { theoremName :=
+            `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.index_ne_zero_at
           kind := SiblingKind.strengthening },
         { theoremName :=
             `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzero_at_positive
