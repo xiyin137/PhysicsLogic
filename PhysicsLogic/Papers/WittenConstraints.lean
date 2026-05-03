@@ -378,13 +378,19 @@ structure WittenIndexPaperLogic where
   regulatorPreservation :
     ∀ framework : WittenIndexFramework,
       T3RegulatorPreservesSupersymmetry framework
+  regulatorSelectedSuperchargeFixed :
+    ∀ framework : WittenIndexFramework,
+      framework.regulator.compactification.boundaryCondition.boundaryActionOnSupercharge
+        framework.regulator.compactification.boundaryCondition.condition
+        (framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
+          framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge) =
+        framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
+          framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge
   preservedBoundarySuperchargeFeedsIndex :
     ∀ framework : WittenIndexFramework,
-      let preservation :=
-        WittenIndexFramework.t3RegulatorPreservesSupersymmetry framework
-      preservation.boundarySuperchargeToIndexSupercharge
+      framework.boundarySuperchargeToIndexSupercharge
         (framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
-          preservation.preservedSupercharge) =
+          framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge) =
         framework.indexData.system.algebra.selectedSupercharge
   analyticControlFromBetaIndependence :
     ∀ framework : WittenIndexFramework,
@@ -454,6 +460,10 @@ noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
       exact step.indexNonzeroAtPositive beta h_beta
     regulatorPreservation :=
       WittenIndexFramework.t3RegulatorPreservesSupersymmetry
+    regulatorSelectedSuperchargeFixed := by
+      intro framework
+      exact
+        (WittenIndexFramework.t3RegulatorPreservesSupersymmetry framework).selectedPreservedSuperchargeFixed
     preservedBoundarySuperchargeFeedsIndex := by
       intro framework
       exact
@@ -508,6 +518,8 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSectorReductionNonzeroWitness,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedIndexNonzeroAtPositive,
     `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.selectedBoundarySuperchargeMapsToSelectedIndexSupercharge,
+    `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.selectedPreservedSuperchargeFixed,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorSelectedSuperchargeFixed,
     `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.selectedBoundarySuperchargeMapsToIndexSupercharge,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.preservedBoundarySuperchargeFeedsIndex,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzero_at_positive,
@@ -629,6 +641,7 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.QFT.Supersymmetry.QuantizedVacuumSectorIndexComputation.nonzeroWitnessAt,
     `PhysicsLogic.QFT.Supersymmetry.SupersymmetricVacuumCriterion.exists_vacuum_of_label,
     `PhysicsLogic.QFT.Supersymmetry.FourDimensionalN1SYMData.hasSupersymmetricVacuum_of_label,
+    `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.selectedPreservedSuperchargeFixed,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzero_at_positive,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.rank_positive,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.indexValue_eq_rank,

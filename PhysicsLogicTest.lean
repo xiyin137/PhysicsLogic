@@ -1300,15 +1300,33 @@ example :
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
+example :
+    `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.selectedPreservedSuperchargeFixed ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorSelectedSuperchargeFixed ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
 example (framework : WittenIndexFramework) :
-    (WittenIndexFramework.t3RegulatorPreservesSupersymmetry
-      framework).boundarySuperchargeToIndexSupercharge
+    framework.boundarySuperchargeToIndexSupercharge
         (framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
-          (WittenIndexFramework.t3RegulatorPreservesSupersymmetry
-            framework).preservedSupercharge) =
+          framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge) =
       framework.indexData.system.algebra.selectedSupercharge :=
   (WittenIndexFramework.t3RegulatorPreservesSupersymmetry
     framework).selectedBoundarySuperchargeMapsToIndexSupercharge
+
+example (framework : WittenIndexFramework) :
+    framework.regulator.compactification.boundaryCondition.boundaryActionOnSupercharge
+        framework.regulator.compactification.boundaryCondition.condition
+        (framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
+          framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge) =
+      framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
+        framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge :=
+  (WittenIndexFramework.t3RegulatorPreservesSupersymmetry
+    framework).selectedPreservedSuperchargeFixed
 
 example :
     `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSectorCount.card_pos ∈
@@ -1317,6 +1335,11 @@ example :
 
 example :
     `PhysicsLogic.QFT.Supersymmetry.SUSYBoundaryConditionData.selectedPreservedSupercharge_fixed ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.selectedPreservedSuperchargeFixed ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 

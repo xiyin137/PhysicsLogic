@@ -50,22 +50,17 @@ structure T3RegulatorPreservesSupersymmetry
   effectiveStateSpaceMatches :
     framework.regulator.effectiveQuantumMechanics.stateSpace =
       framework.regulator.theory.algebraStateSpace
-  preservedSupercharge :
-    framework.regulator.compactification.boundaryCondition.preservedSuperchargeWitness
-  preservedSuperchargeFixed :
+  selectedPreservedSuperchargeFixed :
     framework.regulator.compactification.boundaryCondition.boundaryActionOnSupercharge
       framework.regulator.compactification.boundaryCondition.condition
       (framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
-        preservedSupercharge) =
+        framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge) =
       framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
-        preservedSupercharge
-  boundarySuperchargeToIndexSupercharge :
-    framework.regulator.compactification.boundaryCondition.SuperchargeLabel ->
-      SuperchargeData framework.indexData.system.stateSpace
+        framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge
   selectedBoundarySuperchargeMapsToIndexSupercharge :
-    boundarySuperchargeToIndexSupercharge
+    framework.boundarySuperchargeToIndexSupercharge
       (framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
-        preservedSupercharge) =
+        framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge) =
       framework.indexData.system.algebra.selectedSupercharge
 
 /-- The selected compactified regulator preserves the relevant supersymmetry
@@ -77,12 +72,8 @@ def WittenIndexFramework.t3RegulatorPreservesSupersymmetry
   exact
     { effectiveStateSpaceMatches :=
         framework.regulator.regulatorBridge.effectiveStateSpaceMatches
-      preservedSupercharge :=
-        framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge
-      preservedSuperchargeFixed :=
+      selectedPreservedSuperchargeFixed :=
         framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge_fixed
-      boundarySuperchargeToIndexSupercharge :=
-        framework.boundarySuperchargeToIndexSupercharge
       selectedBoundarySuperchargeMapsToIndexSupercharge :=
         framework.selectedBoundarySuperchargeMapsToSelectedIndexSupercharge }
 
