@@ -264,6 +264,64 @@ def nonzeroIndexWitness
 
 end RankedQuantizedVacuumSectorIndexReduction
 
+/-- SU(N)-specific ranked sector reduction for Witten-index computations on
+the spatial three-torus.
+
+The `gaugeRank` field is the paper's `N`: the law
+`sectorRank_eq_gaugeRank` states that the finite quantized vacuum-sector
+reduction has exactly that rank.  This keeps the SU(N) sector-count boundary
+separate from the generic fact that a positive finite sector count gives a
+nonzero index. -/
+structure SUNQuantizedVacuumSectorIndexReduction
+    (framework : WittenIndexFramework.{u, v, w, x}) where
+  gaugeRank : ℕ
+  t3Reduction : RankedQuantizedVacuumSectorIndexReduction framework 3
+  sectorRank_eq_gaugeRank : t3Reduction.rank = gaugeRank
+  rankSupport : SupportId
+
+namespace SUNQuantizedVacuumSectorIndexReduction
+
+theorem gaugeRank_positive
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    (reduction : SUNQuantizedVacuumSectorIndexReduction framework) :
+    0 < reduction.gaugeRank := by
+  rw [← reduction.sectorRank_eq_gaugeRank]
+  exact reduction.t3Reduction.rank_positive
+
+theorem indexValue_eq_gaugeRank
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    (reduction : SUNQuantizedVacuumSectorIndexReduction framework)
+    (beta : framework.indexData.Beta)
+    (h_beta : 0 < framework.indexData.betaValue beta) :
+    framework.indexData.indexValue beta = (reduction.gaugeRank : Int) := by
+  rw [reduction.t3Reduction.indexValue_eq_rank beta h_beta]
+  exact_mod_cast reduction.sectorRank_eq_gaugeRank
+
+theorem index_ne_zero_at
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    (reduction : SUNQuantizedVacuumSectorIndexReduction framework)
+    (beta : framework.indexData.Beta)
+    (h_beta : 0 < framework.indexData.betaValue beta) :
+    framework.indexData.indexValue beta ≠ 0 := by
+  have h_rank_ne_zero : reduction.gaugeRank ≠ 0 :=
+    Nat.ne_of_gt reduction.gaugeRank_positive
+  have h_rank_cast_ne_zero : ((reduction.gaugeRank : ℤ) ≠ 0) := by
+    exact_mod_cast h_rank_ne_zero
+  rw [reduction.indexValue_eq_gaugeRank beta h_beta]
+  exact h_rank_cast_ne_zero
+
+def nonzeroIndexWitness
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    (reduction : SUNQuantizedVacuumSectorIndexReduction framework)
+    (beta : framework.indexData.Beta)
+    (h_beta : 0 < framework.indexData.betaValue beta) :
+    NonzeroWittenIndexWitness framework.indexData :=
+  { beta := beta
+    beta_positive := h_beta
+    index_ne_zero := reduction.index_ne_zero_at beta h_beta }
+
+end SUNQuantizedVacuumSectorIndexReduction
+
 /-- Witten 1982 gap 3: continuum/vacuum bridge used by the obstruction
 argument.
 
@@ -381,5 +439,47 @@ def notSpontaneouslyBroken {n : ℕ}
     h_broken.noSupersymmetricVacuum step.supersymmetricVacuum
 
 end RankedIndexObstructionStep
+
+/-- A Witten obstruction step whose finite-sector input is explicitly the
+SU(N) `T^3` sector-count boundary. -/
+structure SUNIndexObstructionStep where
+  data : IndexObstructionData
+  sectorReduction :
+    SUNQuantizedVacuumSectorIndexReduction data.framework
+  beta : data.framework.indexData.Beta
+  betaPositive : 0 < data.framework.indexData.betaValue beta
+
+namespace SUNIndexObstructionStep
+
+theorem indexValue_eq_gaugeRank
+    (step : SUNIndexObstructionStep) :
+    step.data.framework.indexData.indexValue step.beta =
+      (step.sectorReduction.gaugeRank : Int) :=
+  step.sectorReduction.indexValue_eq_gaugeRank step.beta step.betaPositive
+
+def nonzeroIndex
+    (step : SUNIndexObstructionStep) :
+    NonzeroWittenIndexWitness step.data.framework.indexData :=
+  step.sectorReduction.nonzeroIndexWitness step.beta step.betaPositive
+
+theorem indexNonzeroAtPositive
+    (step : SUNIndexObstructionStep)
+    (beta : step.data.framework.indexData.Beta)
+    (h_beta : 0 < step.data.framework.indexData.betaValue beta) :
+    step.data.framework.indexData.indexValue beta ≠ 0 :=
+  step.data.analyticControl.nonzero_at_positive step.nonzeroIndex beta h_beta
+
+def supersymmetricVacuum
+    (step : SUNIndexObstructionStep) :
+    HasSupersymmetricVacuum step.data.framework.theory :=
+  IndexObstructionData.vacuumFromNonzeroIndex step.data step.nonzeroIndex
+
+def notSpontaneouslyBroken
+    (step : SUNIndexObstructionStep) :
+    ¬ SupersymmetrySpontaneouslyBroken step.data.framework.theory :=
+  fun h_broken =>
+    h_broken.noSupersymmetricVacuum step.supersymmetricVacuum
+
+end SUNIndexObstructionStep
 
 end PhysicsLogic.QFT.Supersymmetry

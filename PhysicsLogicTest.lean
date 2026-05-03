@@ -1221,12 +1221,17 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
 example :
-    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionRankPositive ∈
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.gaugeRank_positive ∈
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
 example :
-    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexValueEqRank ∈
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionGaugeRankPositive ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexValueEqGaugeRank ∈
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
@@ -1381,7 +1386,7 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
 example :
-    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.supersymmetricVacuum ∈
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.supersymmetricVacuum ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
@@ -1401,7 +1406,7 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
 example :
-    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.supersymmetricVacuum ∈
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.supersymmetricVacuum ∈
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
@@ -1426,60 +1431,65 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
 example :
-    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.indexValue_eq_rank ∈
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.gaugeRank_positive ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
 example :
-    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.nonzeroIndex ∈
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.indexValue_eq_gaugeRank ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
 example :
-    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.indexNonzeroAtPositive ∈
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.nonzeroIndex ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.indexNonzeroAtPositive ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
 example {framework : WittenIndexFramework}
     (reduction :
-      PhysicsLogic.Papers.WittenConstraints.SUNQuantizedVacuumIndexReduction framework)
+      PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction framework)
     (beta : framework.indexData.Beta)
     (h_beta : 0 < framework.indexData.betaValue beta) :
     framework.indexData.indexValue beta ≠ 0 :=
   reduction.index_ne_zero_at beta h_beta
 
-example (step : PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep 3) :
-    0 < step.sectorReduction.rank :=
-  step.sectorReduction.rank_positive
+example (step : PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep) :
+    0 < step.sectorReduction.gaugeRank :=
+  step.sectorReduction.gaugeRank_positive
 
-example (step : PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep 3) :
+example (step : PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep) :
     step.data.framework.indexData.indexValue step.beta =
-      (step.sectorReduction.rank : Int) :=
-  PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.indexValue_eq_rank
+      (step.sectorReduction.gaugeRank : Int) :=
+  PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.indexValue_eq_gaugeRank
     step
 
-example (step : PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep 3) :
+example (step : PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep) :
     step.data.framework.indexData.indexValue step.beta ≠ 0 :=
   step.sectorReduction.index_ne_zero_at step.beta step.betaPositive
 
-example (step : PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep 3) :
+example (step : PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep) :
     NonzeroWittenIndexWitness step.data.framework.indexData :=
   step.nonzeroIndex
 
-example (step : PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep 3)
+example (step : PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep)
     (beta : step.data.framework.indexData.Beta)
     (h_beta : 0 < step.data.framework.indexData.betaValue beta) :
     step.data.framework.indexData.indexValue beta ≠ 0 :=
   step.indexNonzeroAtPositive beta h_beta
 
 example :
-    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.notSpontaneouslyBroken ∈
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.notSpontaneouslyBroken ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
-example (step : PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep 3) :
+example (step : PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep) :
     HasSupersymmetricVacuum step.data.framework.theory :=
-  PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.supersymmetricVacuum
+  PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.supersymmetricVacuum
     step
 
 example :
@@ -1541,7 +1551,7 @@ example :
     ∃ gap ∈ PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger.paperGaps,
       gap.capturedAs =
         PaperGapCapture.theoremBoundary
-          `PhysicsLogic.Papers.WittenConstraints.SUNQuantizedVacuumIndexReduction := by
+          `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction := by
   simp [PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger]
 
 example :

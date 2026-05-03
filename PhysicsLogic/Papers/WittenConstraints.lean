@@ -325,13 +325,6 @@ noncomputable def su2T3VacuumSectorStep : SU2T3VacuumSectorStep :=
     classicalProjectionBoundary :=
       su2QuantizedVacuumSectorT3_classical_projection_constant }
 
-/-- Paper-specific name for the SU(N), spatial `T^3` ranked sector-count
-reduction.  The reusable certificate and theorem boundaries live in
-`QFT.Supersymmetry.WittenIndex`; this alias fixes Witten's spatial dimension. -/
-abbrev SUNQuantizedVacuumIndexReduction
-    (framework : WittenIndexFramework) :=
-  RankedQuantizedVacuumSectorIndexReduction framework 3
-
 structure WittenIndexPaperLogic where
   t3BoundarySupercharges : T3BoundarySuperchargeStep
   finiteCutoffTrace :
@@ -343,40 +336,40 @@ structure WittenIndexPaperLogic where
     ∀ {Beta : Type*} (spectrum : FinitePairedSpectrum Beta) (beta₁ beta₂ : Beta),
       spectrum.gradedTraceReal beta₁ = spectrum.gradedTraceReal beta₂
   su2VacuumSector : SU2T3VacuumSectorStep
-  sectorReductionRankPositive :
+  sectorReductionGaugeRankPositive :
     ∀ {framework : WittenIndexFramework},
-      (reduction : SUNQuantizedVacuumIndexReduction framework) ->
-        0 < reduction.rank
-  sectorReductionIndexValueEqRank :
+      (reduction : SUNQuantizedVacuumSectorIndexReduction framework) ->
+        0 < reduction.gaugeRank
+  sectorReductionIndexValueEqGaugeRank :
     ∀ {framework : WittenIndexFramework},
-      (reduction : SUNQuantizedVacuumIndexReduction framework) ->
+      (reduction : SUNQuantizedVacuumSectorIndexReduction framework) ->
         ∀ beta, 0 < framework.indexData.betaValue beta ->
-          framework.indexData.indexValue beta = (reduction.rank : Int)
+          framework.indexData.indexValue beta = (reduction.gaugeRank : Int)
   sectorReductionIndexNonzero :
     ∀ {framework : WittenIndexFramework},
-      (reduction : SUNQuantizedVacuumIndexReduction framework) ->
+      (reduction : SUNQuantizedVacuumSectorIndexReduction framework) ->
         ∀ beta, 0 < framework.indexData.betaValue beta ->
           framework.indexData.indexValue beta ≠ 0
   sectorReductionNonzero :
     ∀ {framework : WittenIndexFramework},
-      SUNQuantizedVacuumIndexReduction framework ->
+      SUNQuantizedVacuumSectorIndexReduction framework ->
         ∀ beta, 0 < framework.indexData.betaValue beta ->
           NonzeroWittenIndexWitness framework.indexData
-  computedSectorReductionRankPositive :
-    ∀ step : RankedIndexObstructionStep 3,
-      0 < step.sectorReduction.rank
-  computedSectorReductionIndexValueEqRank :
-    ∀ step : RankedIndexObstructionStep 3,
+  computedSectorReductionGaugeRankPositive :
+    ∀ step : SUNIndexObstructionStep,
+      0 < step.sectorReduction.gaugeRank
+  computedSectorReductionIndexValueEqGaugeRank :
+    ∀ step : SUNIndexObstructionStep,
       step.data.framework.indexData.indexValue step.beta =
-        (step.sectorReduction.rank : Int)
+        (step.sectorReduction.gaugeRank : Int)
   computedSectorReductionIndexNonzero :
-    ∀ step : RankedIndexObstructionStep 3,
+    ∀ step : SUNIndexObstructionStep,
       step.data.framework.indexData.indexValue step.beta ≠ 0
   computedSectorReductionNonzeroWitness :
-    ∀ step : RankedIndexObstructionStep 3,
+    ∀ step : SUNIndexObstructionStep,
       NonzeroWittenIndexWitness step.data.framework.indexData
   computedIndexNonzeroAtPositive :
-    ∀ step : RankedIndexObstructionStep 3,
+    ∀ step : SUNIndexObstructionStep,
       ∀ beta, 0 < step.data.framework.indexData.betaValue beta ->
         step.data.framework.indexData.indexValue beta ≠ 0
   regulatorPreservation :
@@ -411,10 +404,10 @@ structure WittenIndexPaperLogic where
       NonzeroWittenIndexWitness data.framework.indexData ->
         ¬ SupersymmetrySpontaneouslyBroken data.framework.theory
   computedSupersymmetricVacuum :
-    ∀ step : RankedIndexObstructionStep 3,
+    ∀ step : SUNIndexObstructionStep,
       HasSupersymmetricVacuum step.data.framework.theory
   computedIndexObstruction :
-    ∀ step : RankedIndexObstructionStep 3,
+    ∀ step : SUNIndexObstructionStep,
       ¬ SupersymmetrySpontaneouslyBroken step.data.framework.theory
 
 noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
@@ -427,28 +420,28 @@ noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
       intro Beta spectrum beta₁ beta₂
       exact spectrum.gradedTraceReal_betaIndependent beta₁ beta₂
     su2VacuumSector := su2T3VacuumSectorStep
-    sectorReductionRankPositive := by
+    sectorReductionGaugeRankPositive := by
       intro framework reduction
-      exact reduction.rank_positive
-    sectorReductionIndexValueEqRank := by
+      exact reduction.gaugeRank_positive
+    sectorReductionIndexValueEqGaugeRank := by
       intro framework reduction beta h_beta
-      exact reduction.indexValue_eq_rank beta h_beta
+      exact reduction.indexValue_eq_gaugeRank beta h_beta
     sectorReductionIndexNonzero := by
       intro framework reduction beta h_beta
       exact reduction.index_ne_zero_at beta h_beta
     sectorReductionNonzero := by
       intro framework reduction beta h_beta
       exact reduction.nonzeroIndexWitness beta h_beta
-    computedSectorReductionRankPositive := by
+    computedSectorReductionGaugeRankPositive := by
       intro step
-      exact step.sectorReduction.rank_positive
-    computedSectorReductionIndexValueEqRank :=
-      RankedIndexObstructionStep.indexValue_eq_rank
+      exact step.sectorReduction.gaugeRank_positive
+    computedSectorReductionIndexValueEqGaugeRank :=
+      SUNIndexObstructionStep.indexValue_eq_gaugeRank
     computedSectorReductionIndexNonzero := by
       intro step
       exact step.sectorReduction.index_ne_zero_at step.beta step.betaPositive
     computedSectorReductionNonzeroWitness :=
-      RankedIndexObstructionStep.nonzeroIndex
+      SUNIndexObstructionStep.nonzeroIndex
     computedIndexNonzeroAtPositive := by
       intro step beta h_beta
       exact step.indexNonzeroAtPositive beta h_beta
@@ -470,9 +463,9 @@ noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
       intro data witness
       exact (IndexObstructionData.obstructsSUSYBreaking data).obstruction witness
     computedSupersymmetricVacuum :=
-      RankedIndexObstructionStep.supersymmetricVacuum
+      SUNIndexObstructionStep.supersymmetricVacuum
     computedIndexObstruction :=
-      RankedIndexObstructionStep.notSpontaneouslyBroken }
+      SUNIndexObstructionStep.notSpontaneouslyBroken }
 
 def argumentChainRecords : List Lean.Name :=
   [ `PhysicsLogic.Papers.WittenConstraints.t3PeriodicSUSYBoundaryCondition,
@@ -488,16 +481,20 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.rank_positive,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.indexValue_eq_rank,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.index_ne_zero_at,
-    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionRankPositive,
-    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexValueEqRank,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.gaugeRank_positive,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.indexValue_eq_gaugeRank,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.index_ne_zero_at,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionGaugeRankPositive,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexValueEqGaugeRank,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexNonzero,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.nonzeroIndexWitness,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.nonzeroIndexWitness,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionNonzero,
-    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.indexValue_eq_rank,
-    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.nonzeroIndex,
-    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.indexNonzeroAtPositive,
-    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSectorReductionRankPositive,
-    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSectorReductionIndexValueEqRank,
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.indexValue_eq_gaugeRank,
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.nonzeroIndex,
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.indexNonzeroAtPositive,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSectorReductionGaugeRankPositive,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSectorReductionIndexValueEqGaugeRank,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSectorReductionIndexNonzero,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSectorReductionNonzeroWitness,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedIndexNonzeroAtPositive,
@@ -510,9 +507,9 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.indexVacuumFromNonzero,
     `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.obstructsSUSYBreaking,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.indexObstructionFromNonzero,
-    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.supersymmetricVacuum,
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.supersymmetricVacuum,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSupersymmetricVacuum,
-    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.notSpontaneouslyBroken,
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.notSpontaneouslyBroken,
     `PhysicsLogic.Papers.WittenConstraints.wittenIndexPaperLogic ]
 
 def indexDefinitionHeader : ClaimHeader :=
@@ -627,14 +624,17 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.rank_positive,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.indexValue_eq_rank,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.index_ne_zero_at,
-    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.indexValue_eq_rank,
-    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.nonzeroIndex,
-    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.indexNonzeroAtPositive,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.gaugeRank_positive,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.indexValue_eq_gaugeRank,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.index_ne_zero_at,
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.indexValue_eq_gaugeRank,
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.nonzeroIndex,
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.indexNonzeroAtPositive,
     `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.vacuumFromNonzeroIndex,
     `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.obstructsSUSYBreaking,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.indexObstructionFromNonzero,
-    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.supersymmetricVacuum,
-    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.notSpontaneouslyBroken,
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.supersymmetricVacuum,
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.notSpontaneouslyBroken,
     `PhysicsLogic.Papers.WittenConstraints.t3PeriodicBoundaryAction_fixed,
     `PhysicsLogic.Papers.WittenConstraints.t3PreservedSupercharges_complete ]
 
@@ -696,10 +696,10 @@ def su2T3VacuumSectorFaithfulnessLedger : FaithfulnessLedger :=
           paperLocation := "SU(2) T^3 vacuum-sector boundary"
           support := some nonzeroIndexSupport.id } ]
     paperGaps :=
-      [ { description := "The SU(N) quantized vacuum-sector count is not yet derived; the repo only has the SU(2) finite carrier boundary."
+      [ { description := "The SU(N) quantized vacuum-sector count-equals-rank theorem is not yet derived; the repo only has the SU(2) finite carrier boundary."
           capturedAs :=
             .theoremBoundary
-              `PhysicsLogic.Papers.WittenConstraints.SUNQuantizedVacuumIndexReduction
+              `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction
           paperLocation := "Semiclassical flat-sector count"
           closedBy := none },
         { description := "The two SU(2) quantum sectors both project to the trivial classical flat connection, so this is not a raw classical-moduli cardinality theorem."
@@ -725,6 +725,12 @@ def su2T3VacuumSectorFaithfulnessLedger : FaithfulnessLedger :=
           kind := SiblingKind.strengthening },
         { theoremName :=
             `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.index_ne_zero_at
+          kind := SiblingKind.strengthening },
+        { theoremName :=
+            `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.indexValue_eq_gaugeRank
+          kind := SiblingKind.strengthening },
+        { theoremName :=
+            `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.index_ne_zero_at
           kind := SiblingKind.strengthening } ] }
 
 def indexObstructionFaithfulnessLedger : FaithfulnessLedger :=
@@ -799,21 +805,21 @@ def indexObstructionFaithfulnessLedger : FaithfulnessLedger :=
             `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedIndexNonzeroAtPositive
           kind := SiblingKind.strengthening },
         { theoremName :=
-            `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.indexNonzeroAtPositive
+            `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.indexNonzeroAtPositive
           kind := SiblingKind.strengthening },
         { theoremName :=
             `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.vacuumFromNonzeroIndex
           kind := SiblingKind.strengthening },
         { theoremName :=
-            `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.supersymmetricVacuum
+            `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.supersymmetricVacuum
           kind := SiblingKind.strengthening },
         { theoremName :=
-            `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.notSpontaneouslyBroken
+            `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.notSpontaneouslyBroken
           kind := SiblingKind.strengthening
           closesGap :=
             some
               (.theoremBoundary
-                `PhysicsLogic.Papers.WittenConstraints.SUNQuantizedVacuumIndexReduction) } ] }
+                `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction) } ] }
 
 def readerReconstruction : ReaderReconstructionTest :=
   { paper := paperId
@@ -827,7 +833,7 @@ def readerReconstruction : ReaderReconstructionTest :=
         `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl,
         `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge,
         `PhysicsLogic.QFT.Supersymmetry.QuantizedVacuumSectorIndexComputation,
-        `PhysicsLogic.Papers.WittenConstraints.SUNQuantizedVacuumIndexReduction ]
+        `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction ]
     requiredLedgers :=
       [ `PhysicsLogic.Papers.WittenConstraints.finiteOscillatorFaithfulnessLedger,
         `PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger,
