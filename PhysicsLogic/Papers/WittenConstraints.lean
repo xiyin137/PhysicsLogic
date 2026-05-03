@@ -418,6 +418,10 @@ structure WittenIndexPaperLogic where
   computedSectorReductionIndexNonzero :
     ∀ step : ComputedIndexObstructionStep,
       step.data.framework.indexData.indexValue step.beta ≠ 0
+  computedIndexNonzeroAtPositive :
+    ∀ step : ComputedIndexObstructionStep,
+      ∀ beta, 0 < step.data.framework.indexData.betaValue beta ->
+        step.data.framework.indexData.indexValue beta ≠ 0
   regulatorPreservation :
     ∀ framework : WittenIndexFramework,
       T3RegulatorPreservesSupersymmetry framework
@@ -482,6 +486,10 @@ noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
     computedSectorReductionIndexNonzero := by
       intro step
       exact step.sectorReduction.index_ne_zero_at step.beta step.betaPositive
+    computedIndexNonzeroAtPositive := by
+      intro step beta h_beta
+      exact step.data.analyticControl.nonzero_at_positive
+        step.nonzeroIndex beta h_beta
     regulatorPreservation :=
       WittenIndexFramework.t3RegulatorPreservesSupersymmetry
     preservedBoundarySuperchargeFeedsIndex := by
@@ -524,6 +532,7 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSectorReductionRankPositive,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSectorReductionIndexValueEqRank,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSectorReductionIndexNonzero,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedIndexNonzeroAtPositive,
     `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.selectedBoundarySuperchargeMapsToSelectedIndexSupercharge,
     `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.selectedBoundarySuperchargeMapsToIndexSupercharge,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.preservedBoundarySuperchargeFeedsIndex,
@@ -815,6 +824,9 @@ def indexObstructionFaithfulnessLedger : FaithfulnessLedger :=
           kind := SiblingKind.strengthening },
         { theoremName :=
             `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzero_at_positive
+          kind := SiblingKind.strengthening },
+        { theoremName :=
+            `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedIndexNonzeroAtPositive
           kind := SiblingKind.strengthening },
         { theoremName :=
             `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.vacuumFromNonzeroIndex

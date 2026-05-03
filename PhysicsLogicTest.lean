@@ -1231,6 +1231,11 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
 example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedIndexNonzeroAtPositive ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
     `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.gradedTraceReal_eq_zeroModeIndex ∈
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
@@ -1422,6 +1427,12 @@ example (step : PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionSt
     step.data.framework.indexData.indexValue step.beta ≠ 0 :=
   step.sectorReduction.index_ne_zero_at step.beta step.betaPositive
 
+example (step : PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep)
+    (beta : step.data.framework.indexData.Beta)
+    (h_beta : 0 < step.data.framework.indexData.betaValue beta) :
+    step.data.framework.indexData.indexValue beta ≠ 0 :=
+  step.data.analyticControl.nonzero_at_positive step.nonzeroIndex beta h_beta
+
 example :
     `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.notSpontaneouslyBroken ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
@@ -1535,6 +1546,12 @@ example :
     ∃ sibling ∈ PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger.siblings,
       sibling.theoremName =
         `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.index_ne_zero_at := by
+  simp [PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
+
+example :
+    ∃ sibling ∈ PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger.siblings,
+      sibling.theoremName =
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedIndexNonzeroAtPositive := by
   simp [PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
 
 example :
