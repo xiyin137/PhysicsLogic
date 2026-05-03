@@ -1241,6 +1241,11 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
 example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSectorReductionNonzeroWitness ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedIndexNonzeroAtPositive ∈
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
@@ -1371,7 +1376,7 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
 example :
-    `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.supersymmetricVacuum ∈
+    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.supersymmetricVacuum ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
@@ -1386,7 +1391,7 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
 example :
-    `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.supersymmetricVacuum ∈
+    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.supersymmetricVacuum ∈
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
@@ -1411,7 +1416,17 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
 example :
-    `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.indexValue_eq_rank ∈
+    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.indexValue_eq_rank ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.nonzeroIndex ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.indexNonzeroAtPositive ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
@@ -1423,34 +1438,38 @@ example {framework : WittenIndexFramework}
     framework.indexData.indexValue beta ≠ 0 :=
   reduction.index_ne_zero_at beta h_beta
 
-example (step : PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep) :
+example (step : PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep 3) :
     0 < step.sectorReduction.rank :=
   step.sectorReduction.rank_positive
 
-example (step : PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep) :
+example (step : PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep 3) :
     step.data.framework.indexData.indexValue step.beta =
       (step.sectorReduction.rank : Int) :=
-  PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.indexValue_eq_rank
+  PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.indexValue_eq_rank
     step
 
-example (step : PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep) :
+example (step : PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep 3) :
     step.data.framework.indexData.indexValue step.beta ≠ 0 :=
   step.sectorReduction.index_ne_zero_at step.beta step.betaPositive
 
-example (step : PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep)
+example (step : PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep 3) :
+    NonzeroWittenIndexWitness step.data.framework.indexData :=
+  step.nonzeroIndex
+
+example (step : PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep 3)
     (beta : step.data.framework.indexData.Beta)
     (h_beta : 0 < step.data.framework.indexData.betaValue beta) :
     step.data.framework.indexData.indexValue beta ≠ 0 :=
-  step.data.analyticControl.nonzero_at_positive step.nonzeroIndex beta h_beta
+  step.indexNonzeroAtPositive beta h_beta
 
 example :
-    `PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.notSpontaneouslyBroken ∈
+    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.notSpontaneouslyBroken ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
-example (step : PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep) :
+example (step : PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep 3) :
     HasSupersymmetricVacuum step.data.framework.theory :=
-  PhysicsLogic.Papers.WittenConstraints.ComputedIndexObstructionStep.supersymmetricVacuum
+  PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.supersymmetricVacuum
     step
 
 example :

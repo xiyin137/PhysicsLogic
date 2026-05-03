@@ -336,4 +336,52 @@ theorem IndexObstructionData.obstructsSUSYBreaking
         exact h_broken.noSupersymmetricVacuum
           (data.vacuumFromNonzeroIndex h_nonzero) }
 
+/-- A reusable computed Witten-index obstruction step.
+
+The finite/ranked vacuum-sector calculation supplies the selected positive-β
+nonzero index.  Analytic control transports that nonzero index to every
+positive β, and the continuum bridge turns the nonzero regulated index into a
+supersymmetric vacuum of the target four-dimensional theory. -/
+structure RankedIndexObstructionStep (n : ℕ) where
+  data : IndexObstructionData
+  sectorReduction : RankedQuantizedVacuumSectorIndexReduction data.framework n
+  beta : data.framework.indexData.Beta
+  betaPositive : 0 < data.framework.indexData.betaValue beta
+
+namespace RankedIndexObstructionStep
+
+theorem indexValue_eq_rank {n : ℕ}
+    (step : RankedIndexObstructionStep n) :
+    step.data.framework.indexData.indexValue step.beta =
+      (step.sectorReduction.rank : Int) :=
+  step.sectorReduction.indexValue_eq_rank step.beta step.betaPositive
+
+def nonzeroIndex {n : ℕ}
+    (step : RankedIndexObstructionStep n) :
+    NonzeroWittenIndexWitness step.data.framework.indexData :=
+  { beta := step.beta
+    beta_positive := step.betaPositive
+    index_ne_zero :=
+      step.sectorReduction.index_ne_zero_at step.beta step.betaPositive }
+
+theorem indexNonzeroAtPositive {n : ℕ}
+    (step : RankedIndexObstructionStep n)
+    (beta : step.data.framework.indexData.Beta)
+    (h_beta : 0 < step.data.framework.indexData.betaValue beta) :
+    step.data.framework.indexData.indexValue beta ≠ 0 :=
+  step.data.analyticControl.nonzero_at_positive step.nonzeroIndex beta h_beta
+
+def supersymmetricVacuum {n : ℕ}
+    (step : RankedIndexObstructionStep n) :
+    HasSupersymmetricVacuum step.data.framework.theory :=
+  IndexObstructionData.vacuumFromNonzeroIndex step.data step.nonzeroIndex
+
+def notSpontaneouslyBroken {n : ℕ}
+    (step : RankedIndexObstructionStep n) :
+    ¬ SupersymmetrySpontaneouslyBroken step.data.framework.theory :=
+  fun h_broken =>
+    h_broken.noSupersymmetricVacuum step.supersymmetricVacuum
+
+end RankedIndexObstructionStep
+
 end PhysicsLogic.QFT.Supersymmetry
