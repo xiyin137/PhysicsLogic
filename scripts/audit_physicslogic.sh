@@ -87,10 +87,15 @@ check_no_matches "no Bool checklist fields" '\bBool\b' PhysicsLogic PhysicsLogic
 check_no_matches "no Classical.choose escapes" '\bClassical\.choose\b' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
 check_no_matches "no direct True placeholders" '(:=|:)\s*True\s*(?:--.*)?$' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
 check_no_matches "no trivial True lambdas" 'fun\s+_\s*=>\s*True\b' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
-check_no_matches "no theorem pass-through naming" '^\s*theorem\s+[^:\s]*_via_assumption\b' \
-  PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
-check_no_matches "paper reader records require ledgers" 'requiredLedgers\s*:=\s*\[\]' \
-  PhysicsLogic/Papers --glob '*.lean'
+check_no_matches "no theorem pass-through naming" '^\s*theorem\s+[^:\s]*_via_assumption\b' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
+ruby <<'RUBY' || failures=1
+bad = []
+fields = { "argumentChain" => "argument chain", "theoremInventory" => "theorem inventory", "requiredLedgers" => "required ledger" }
+Dir.glob("PhysicsLogic/Papers/*.lean").each do |path|
+  File.read(path).scan(/def readerReconstruction : ReaderReconstructionTest :=\s*\{(.*?)\n\s*\}/m).each { |body| fields.each { |field, label| bad << "#{path}: readerReconstruction missing #{label}" unless body.first.include?("#{field} :=") && body.first !~ /#{field}\s*:=\s*\[\s*\]/m } }
+end
+bad.empty? ? puts("[ok] paper reader records expose reconstruction inventories") : (puts(bad); abort("[fail] paper reader reconstruction inventories"))
+RUBY
 
 section "Sorry budget"
 sorry_count="$(count_matches '\bsorry\b' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean')"

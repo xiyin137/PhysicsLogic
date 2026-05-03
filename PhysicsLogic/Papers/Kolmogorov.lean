@@ -604,6 +604,15 @@ def readerReconstruction : ReaderReconstructionTest :=
   { paper := paperId
     benchmark := `PhysicsLogic.Turbulence.k41_energy_spectrum_dimensional_exponents_unique
     status := ReaderReconstructionStatus.partiallyReconstructible
+    argumentChain :=
+      [ `PhysicsLogic.Turbulence.k41_second_order_dimensional_exponents_unique,
+        `PhysicsLogic.Turbulence.k41_third_order_dimensional_exponents_unique,
+        `PhysicsLogic.Turbulence.k41_energy_spectrum_dimensional_exponents_unique,
+        `PhysicsLogic.Turbulence.TurbulenceSetup.structure_function_2_consistency,
+        `PhysicsLogic.Turbulence.TurbulenceSetup.exact_second_order,
+        `PhysicsLogic.Turbulence.TurbulenceSetup.structure_function_scaling,
+        `PhysicsLogic.Turbulence.second_order_two_thirds_law ]
+    theoremInventory := theoremNames
     blockingGaps :=
       [ `PhysicsLogic.Turbulence.TurbulenceSetup.structureFunction,
         `PhysicsLogic.Turbulence.TurbulenceSetup.structure_function_scaling,

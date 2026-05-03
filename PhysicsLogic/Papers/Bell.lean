@@ -81,6 +81,8 @@ def readerReconstruction : ReaderReconstructionTest :=
   { paper := paperId
     benchmark := `PhysicsLogic.QuantumInformation.BellCHSH.bell_theorem
     status := ReaderReconstructionStatus.passes
+    argumentChain := absorbedTheorems
+    theoremInventory := absorbedTheorems
     blockingGaps := []
     requiredLedgers := [`Bell.Meta.finiteCHSHFaithfulnessLedger] }
 

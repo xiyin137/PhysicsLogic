@@ -786,6 +786,26 @@ def readerReconstruction : ReaderReconstructionTest :=
   { paper := paperId
     benchmark := `PhysicsLogic.Paper.WeinbergWitten
     status := ReaderReconstructionStatus.partiallyReconstructible
+    argumentChain :=
+      [ `PhysicsLogic.Paper.WeinbergWitten.current_branch_matrix_element_helicity_phase,
+        `PhysicsLogic.Paper.WeinbergWitten.current_branch_rotation_mode_helicity_phase,
+        `PhysicsLogic.Paper.WeinbergWitten.current_branch_double_helicity_weight,
+        `PhysicsLogic.Paper.WeinbergWitten.current_branch_rotation_helicity_bound,
+        `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge,
+        `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half,
+        `PhysicsLogic.Paper.WeinbergWitten.stress_branch_matrix_element_helicity_phase,
+        `PhysicsLogic.Paper.WeinbergWitten.stress_branch_rotation_mode_helicity_phase,
+        `PhysicsLogic.Paper.WeinbergWitten.stress_branch_double_helicity_weight,
+        `PhysicsLogic.Paper.WeinbergWitten.stress_branch_helicity_bound,
+        `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one ]
+    theoremInventory :=
+      [ `PhysicsLogic.Paper.WeinbergWitten.current_branch_rotation_helicity_bound,
+        `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge,
+        `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half,
+        `PhysicsLogic.Paper.WeinbergWitten.spin_one_no_current_charge,
+        `PhysicsLogic.Paper.WeinbergWitten.stress_branch_helicity_bound,
+        `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one,
+        `PhysicsLogic.Paper.WeinbergWitten.spin_two_no_local_stress_tensor ]
     blockingGaps :=
       [ `PhysicsLogic.QFT.Smatrix.CurrentRotationNoGoBridge,
         `PhysicsLogic.QFT.Smatrix.StressForwardLimitBridge ]

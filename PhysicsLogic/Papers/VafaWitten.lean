@@ -278,6 +278,17 @@ def readerReconstruction : ReaderReconstructionTest :=
     benchmark :=
       `PhysicsLogic.QFT.GaugeTheory.VafaWitten.vafaWitten_no_vector_SSB_nonsinglet_chiral_limit
     status := ReaderReconstructionStatus.partiallyReconstructible
+    argumentChain :=
+      [ `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.selectedTheta_eq_zero,
+        `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.positiveEuclideanWeight,
+        `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.parityOddOnePointVanishesAtThetaZero,
+        `PhysicsLogic.Paper.VafaWitten.vafaWitten_parity_unbroken_at_theta_zero,
+        `PhysicsLogic.QFT.GaugeTheory.VafaWitten.VafaWittenSetup.measure_reflection_inv,
+        `PhysicsLogic.QFT.GaugeTheory.VafaWitten.VafaWittenSetup.expect_linear,
+        `PhysicsLogic.QFT.GaugeTheory.VafaWitten.VafaWittenSetup.condensate_reflection_odd,
+        `PhysicsLogic.QFT.GaugeTheory.VafaWitten.VafaWittenSetup.massless_limit,
+        `PhysicsLogic.QFT.GaugeTheory.VafaWitten.vafaWitten_no_vector_SSB_nonsinglet_chiral_limit ]
+    theoremInventory := absorbedTheorems
     blockingGaps :=
       [ `PhysicsLogic.QFT.GaugeTheory.VafaWitten.VafaWittenSetup.measure_reflection_inv,
         `PhysicsLogic.QFT.GaugeTheory.VafaWitten.VafaWittenSetup.expect_linear,

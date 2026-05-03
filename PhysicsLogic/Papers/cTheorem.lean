@@ -676,6 +676,22 @@ def readerReconstruction : ReaderReconstructionTest :=
   { paper := paperId
     benchmark := `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem
     status := ReaderReconstructionStatus.partiallyReconstructible
+    argumentChain :=
+      [ `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup.unitarity_positivity,
+        `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup.ward_identity,
+        `PhysicsLogic.Papers.Zamolodchikov1986.spectral_weighted_positive,
+        `PhysicsLogic.Papers.Zamolodchikov1986.sign_beta_times_derivative,
+        `PhysicsLogic.Papers.Zamolodchikov1986.dc_dt_nonpositive,
+        `PhysicsLogic.Papers.Zamolodchikov1986.RGFlowSetup.chain_rule,
+        `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem,
+        `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem ]
+    theoremInventory :=
+      [ `PhysicsLogic.Papers.Zamolodchikov1986.spectral_weighted_positive,
+        `PhysicsLogic.Papers.Zamolodchikov1986.sign_beta_times_derivative,
+        `PhysicsLogic.Papers.Zamolodchikov1986.dc_dt_nonpositive,
+        `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem,
+        `PhysicsLogic.Papers.Zamolodchikov1986.c_UV_greater_equal_c_IR,
+        `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem ]
     blockingGaps :=
       [ `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup.unitarity_positivity,
         `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup.ward_identity,

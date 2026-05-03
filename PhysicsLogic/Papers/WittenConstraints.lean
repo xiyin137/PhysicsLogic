@@ -846,6 +846,8 @@ def readerReconstruction : ReaderReconstructionTest :=
   { paper := paperId
     benchmark := `PhysicsLogic.Papers.WittenConstraints.wittenIndexPaperLogic
     status := ReaderReconstructionStatus.fails
+    argumentChain := argumentChainRecords
+    theoremInventory := theoremNames
     blockingGaps :=
       [ `PhysicsLogic.Papers.WittenConstraints.regulatorBridgeHeader,
         `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry,

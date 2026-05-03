@@ -182,6 +182,14 @@ def readerReconstruction : ReaderReconstructionTest :=
   { paper := paperId
     benchmark := `AMPS.amps_firewall_paradox
     status := ReaderReconstructionStatus.partiallyReconstructible
+    argumentChain :=
+      [ `AMPS.AMPSSetup.unitarity,
+        `AMPS.AMPSSetup.eft,
+        `AMPS.AMPSSetup.product_from_purity,
+        `AMPS.AMPSSetup.page_theorem,
+        `AMPS.mutual_info_EL_zero_and_pos,
+        `AMPS.amps_firewall_paradox ]
+    theoremInventory := absorbedTheorems
     blockingGaps :=
       [ `AMPS.AMPSSetup.page_theorem,
         `AMPS.AMPSSetup.product_from_purity,

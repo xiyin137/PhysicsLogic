@@ -568,6 +568,11 @@ example :
   simp [Bell.Meta.readerReconstruction]
 
 example :
+    Bell.Meta.readerReconstruction.argumentChain =
+      Bell.Meta.absorbedTheorems :=
+  rfl
+
+example :
     PhysicsLogic.Papers.Coleman2D.Meta.absorbedTheorems =
       [ `PhysicsLogic.QFT.Euclidean.Coleman2D.coleman_no_goldstone_2d,
         `PhysicsLogic.Papers.Coleman2D.coleman_no_continuous_ssb_in_2d ] :=
@@ -645,6 +650,11 @@ example :
     `AMPS.Meta.firewallFaithfulnessLedger ∈
       _root_.AMPS.Meta.readerReconstruction.requiredLedgers := by
   simp [_root_.AMPS.Meta.readerReconstruction]
+
+example :
+    `AMPS.amps_firewall_paradox ∈
+      _root_.AMPS.Meta.readerReconstruction.theoremInventory := by
+  simp [_root_.AMPS.Meta.readerReconstruction, _root_.AMPS.Meta.absorbedTheorems]
 
 example {bh : _root_.AMPS.BlackHole}
     (setup : _root_.AMPS.AMPSSetup bh) (h_old : bh.is_old) :
@@ -1569,6 +1579,17 @@ example :
       PhysicsLogic.Papers.WittenConstraints.readerReconstruction.requiredLedgers := by
   simp [PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
 
+example :
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction.argumentChain =
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords :=
+  rfl
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.t3PeriodicBoundaryAction_fixed ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.theoremInventory := by
+  simp [PhysicsLogic.Papers.WittenConstraints.readerReconstruction,
+    PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
 example : CompactSpace PhysicsLogic.SpaceTime.T3 := inferInstance
 
 example :
@@ -1835,6 +1856,11 @@ example :
     PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.status =
       ReaderReconstructionStatus.partiallyReconstructible :=
   rfl
+
+example :
+    `PhysicsLogic.Paper.WeinbergWitten.stress_branch_helicity_bound ∈
+      PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.theoremInventory := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
 
 example (p : PhysicsLogic.QFT.Smatrix.OnShellMomentum (0 : InvariantMass)) :
     PhysicsLogic.QFT.Smatrix.forwardStressTensorEntry p 0 0 ≠ 0 :=

@@ -85,6 +85,12 @@ structure ReaderReconstructionTest where
   paper : PaperId
   benchmark : Lean.Name
   status : ReaderReconstructionStatus
+  /-- Lean declarations that let a reader recover the paper's argument chain
+      without relying on docstrings or external memory of the source. -/
+  argumentChain : List Lean.Name := []
+  /-- Theorem-bearing declarations available to support the reconstruction
+      benchmark; metadata-only declarations should not be counted here. -/
+  theoremInventory : List Lean.Name := []
   blockingGaps : List Lean.Name
   requiredLedgers : List Lean.Name
 deriving Repr

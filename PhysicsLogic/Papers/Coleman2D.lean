@@ -162,6 +162,12 @@ def readerReconstruction : ReaderReconstructionTest :=
     benchmark :=
       `PhysicsLogic.Papers.Coleman2D.coleman_no_continuous_ssb_in_2d
     status := ReaderReconstructionStatus.partiallyReconstructible
+    argumentChain :=
+      [ `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.ward_identity_goldstone,
+        `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.infrared_massless_fluctuation_divergence,
+        `PhysicsLogic.QFT.Euclidean.Coleman2D.coleman_no_goldstone_2d,
+        `PhysicsLogic.Papers.Coleman2D.coleman_no_continuous_ssb_in_2d ]
+    theoremInventory := absorbedTheorems
     blockingGaps :=
       [ `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.ward_identity_goldstone,
         `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.infrared_massless_fluctuation_divergence ]
