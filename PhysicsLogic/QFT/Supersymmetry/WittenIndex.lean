@@ -42,7 +42,6 @@ structure WittenIndexFramework where
   support : WittenIndexSupport
   /-- The support package refers to this exact index datum. -/
   support_index_matches : support.index = indexData
-  notes : String := ""
 
 /-- The compact spatial regulator used for the Witten-index computation
 preserves the supersymmetry needed by the target four-dimensional theory. -/
@@ -297,7 +296,6 @@ structure IndexObstructionData where
   /-- The paper/library claim whose supersymmetry-breaking branch is obstructed.
       This must be a typed claim id, not a prose-only target statement. -/
   targetClaim : ClaimId
-  notes : String := ""
 
 def IndexObstructionData.supportDependencies
     (data : IndexObstructionData) :

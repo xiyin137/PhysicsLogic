@@ -332,21 +332,6 @@ abbrev SUNQuantizedVacuumIndexReduction
     (framework : WittenIndexFramework) :=
   RankedQuantizedVacuumSectorIndexReduction framework 3
 
-structure RegulatedIndexObstructionStep where
-  data : IndexObstructionData
-  nonzeroIndex : NonzeroWittenIndexWitness data.framework.indexData
-
-def RegulatedIndexObstructionStep.supersymmetricVacuum
-    (step : RegulatedIndexObstructionStep) :
-    HasSupersymmetricVacuum step.data.framework.theory :=
-  IndexObstructionData.vacuumFromNonzeroIndex step.data step.nonzeroIndex
-
-def RegulatedIndexObstructionStep.notSpontaneouslyBroken
-    (step : RegulatedIndexObstructionStep) :
-    ¬ SupersymmetrySpontaneouslyBroken step.data.framework.theory :=
-  fun h_broken =>
-    h_broken.noSupersymmetricVacuum step.supersymmetricVacuum
-
 structure WittenIndexPaperLogic where
   t3BoundarySupercharges : T3BoundarySuperchargeStep
   finiteCutoffTrace :
@@ -421,6 +406,10 @@ structure WittenIndexPaperLogic where
         HasSupersymmetricVacuum data.framework.theory
   indexObstruction :
     ∀ data : IndexObstructionData, IndexObstructsSUSYBreaking data
+  indexObstructionFromNonzero :
+    ∀ data : IndexObstructionData,
+      NonzeroWittenIndexWitness data.framework.indexData ->
+        ¬ SupersymmetrySpontaneouslyBroken data.framework.theory
   computedSupersymmetricVacuum :
     ∀ step : RankedIndexObstructionStep 3,
       HasSupersymmetricVacuum step.data.framework.theory
@@ -477,6 +466,9 @@ noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
     indexVacuumFromNonzero :=
       IndexObstructionData.vacuumFromNonzeroIndex
     indexObstruction := IndexObstructionData.obstructsSUSYBreaking
+    indexObstructionFromNonzero := by
+      intro data witness
+      exact (IndexObstructionData.obstructsSUSYBreaking data).obstruction witness
     computedSupersymmetricVacuum :=
       RankedIndexObstructionStep.supersymmetricVacuum
     computedIndexObstruction :=
@@ -516,10 +508,11 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.nonzeroIndexPersistsByAnalyticControl,
     `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.vacuumFromNonzeroIndex,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.indexVacuumFromNonzero,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.obstructsSUSYBreaking,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.indexObstructionFromNonzero,
     `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.supersymmetricVacuum,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSupersymmetricVacuum,
     `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.notSpontaneouslyBroken,
-    `PhysicsLogic.Papers.WittenConstraints.RegulatedIndexObstructionStep.notSpontaneouslyBroken,
     `PhysicsLogic.Papers.WittenConstraints.wittenIndexPaperLogic ]
 
 def indexDefinitionHeader : ClaimHeader :=
@@ -638,10 +631,10 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.nonzeroIndex,
     `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.indexNonzeroAtPositive,
     `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.vacuumFromNonzeroIndex,
-    `PhysicsLogic.Papers.WittenConstraints.RegulatedIndexObstructionStep.supersymmetricVacuum,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.obstructsSUSYBreaking,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.indexObstructionFromNonzero,
     `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.supersymmetricVacuum,
     `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.notSpontaneouslyBroken,
-    `PhysicsLogic.Papers.WittenConstraints.RegulatedIndexObstructionStep.notSpontaneouslyBroken,
     `PhysicsLogic.Papers.WittenConstraints.t3PeriodicBoundaryAction_fixed,
     `PhysicsLogic.Papers.WittenConstraints.t3PreservedSupercharges_complete ]
 

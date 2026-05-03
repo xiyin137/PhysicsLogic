@@ -1371,7 +1371,12 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
 example :
-    `PhysicsLogic.Papers.WittenConstraints.RegulatedIndexObstructionStep.supersymmetricVacuum ∈
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.obstructsSUSYBreaking ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.indexObstructionFromNonzero ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
@@ -1384,6 +1389,11 @@ example (data : IndexObstructionData)
     (witness : NonzeroWittenIndexWitness data.framework.indexData) :
     HasSupersymmetricVacuum data.framework.theory :=
   IndexObstructionData.vacuumFromNonzeroIndex data witness
+
+example (data : IndexObstructionData)
+    (witness : NonzeroWittenIndexWitness data.framework.indexData) :
+    ¬ SupersymmetrySpontaneouslyBroken data.framework.theory :=
+  (IndexObstructionData.obstructsSUSYBreaking data).obstruction witness
 
 example :
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.nonzeroIndexWitness ∈
