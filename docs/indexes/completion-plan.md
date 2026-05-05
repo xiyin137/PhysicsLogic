@@ -17,12 +17,26 @@ harness also now requires flat inventories, typed argument ledgers, and
 explicit derivation-theorem slots for active paper reconstructions.
 
 The repo is not complete.  The priority has changed from structural polish to
-content honesty.  Every paper benchmark must now separate argument shape from
-paper content: locally derived Lean results, supplied parameters, source
-boundaries, physics assumptions, and external mathematics must be named in the
-reader record.  `WittenConstraints.lean` must stay marked as a failing
-reconstruction until the Lean declarations derive Witten's index calculation
-itself, not merely the consequence of a supplied `gaugeRank`.
+content honesty.  The current artifact should be described as typed scaffolding
+for paper arguments plus selected proof-bearing islands, not as a
+proof-complete encoding of the active papers.  Every paper benchmark must now
+separate argument shape from paper content: locally derived Lean results,
+supplied parameters, source boundaries, physics assumptions, and external
+mathematics must be named in the reader record.  `WittenConstraints.lean` must
+stay marked as a failing reconstruction until the Lean declarations derive
+Witten's index calculation itself, not merely the consequence of a supplied
+`gaugeRank`.
+
+There are two completion horizons:
+
+- Scope-corrected completion: the repository is honest and useful as a typed
+  shape/scaffolding catalog for physics-paper arguments.  This requires
+  documentation, content-boundary ledgers, and audit gates to prevent
+  proof-content overclaims.
+- Content-bearing completion: selected paper benchmarks actually compute or
+  prove the paper content they advertise.  Bell/CHSH is the current exemplar;
+  Weinberg-Witten is the next plausible target; Witten 1982 remains a long-term
+  flagship project.
 
 ## Completion Definition
 
@@ -44,6 +58,9 @@ The overhaul is complete only when all of the following hold:
   boundaries, physics assumptions, external mathematics, and
   argument-shape-only composition; supplied parameters, physics assumptions,
   and external mathematics must carry supports or gap captures.
+- Documentation never treats zero Lean `axiom` declarations, zero `sorry`
+  bodies, or audit-green structural checks as proof that paper computations are
+  encoded.
 - `WittenConstraints.readerReconstruction.status` can honestly be `passes`.
 - Active paper coverage is restored or explicitly archived with soundness
   justification; deleted unsound paper experiments are not silently counted as
@@ -68,6 +85,9 @@ Tasks:
   lists.
 - Enforce that every active paper reader-reconstruction record exposes a
   nonempty content-boundary ledger, not only a dependency ledger.
+- Keep top-level documentation aligned with the scope-corrected framing:
+  PhysicsLogic verifies paper-argument shape automatically, while
+  paper-content faithfulness requires derived theorem content and human review.
 - Enforce a lightweight derivation-theorem shape check: docstring, tactic
   block, visible non-hidden parameters where applicable, named `have` proof
   steps, and references back to reader-theorem or ledger names.
@@ -93,6 +113,9 @@ Acceptance:
   or empty.
 - Paper records fail the local audit if a listed derivation theorem is not
   represented by an `argumentShape` content-boundary entry.
+- Public documentation fails review if it presents source/support tokens as
+  discharged proofs or presents shape-only benchmarks as proof-bearing paper
+  encodings.
 - A paper record marked `passes` fails the local audit if it still contains
   supplied parameters, physics assumptions, or external mathematics in its
   content-boundary ledger.
@@ -140,8 +163,8 @@ Tasks:
 - Run a cold reader reconstruction test: a reviewer should be able to recover
   the Witten argument from Lean declarations without docstrings or prose notes.
 - Use `docs/indexes/physicist-quickstart.md` as the protocol for external
-  paper-encoding tests; the result must be recorded before mission-ready
-  completion is claimed.
+  paper-shape and paper-content tests; the result must be recorded before
+  mission-ready completion is claimed.
 
 Acceptance:
 

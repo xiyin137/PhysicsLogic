@@ -15,11 +15,18 @@ useful context only when they agree with the current governing docs.
 
 ## Mission
 
-PhysicsLogic is a Lean library for parsing and reconstructing the logic of
-theoretical-physics papers.  Its product is not metadata, theorem count, or a
-generic formalization stack.  Its product is a set of typed physics interfaces
-that let a reader recover the essential objects, hypotheses, derivation
-boundaries, and argument flow of a paper from Lean declarations.
+PhysicsLogic is a Lean library for parsing and reconstructing the typed shape of
+theoretical-physics paper arguments.  Its product is not metadata, theorem
+count, or a generic formalization stack.  Its current product is a set of typed
+physics interfaces that let a reader recover the essential objects, hypotheses,
+derivation boundaries, and argument flow of a paper from Lean declarations,
+while seeing exactly which content is derived and which content is supplied.
+
+This is a scope correction.  The current artifact is not a proof-bearing library
+that encodes every active paper's computation.  It is typed scaffolding plus
+selected proof-bearing islands.  A benchmark is content-bearing only where its
+`contentBoundaries` classify the relevant computation as `derivedInLean` and
+the Lean declarations actually perform that computation.
 
 The library should make the paper logic visible:
 
@@ -28,6 +35,10 @@ The library should make the paper logic visible:
 - which steps are derived locally;
 - which steps are imported support or source/literature input;
 - which gaps block a faithful reconstruction.
+
+The first obligation is epistemic honesty: a source boundary, paper assumption,
+or typed structure field must remain visible as unproved content even when the
+surrounding derivation theorem composes cleanly.
 
 ## Non-Goals
 
@@ -56,6 +67,12 @@ A declaration belongs when it serves one of these paper-parsing roles:
   targets when a local proof is deferred;
 - validation: concrete examples or tests showing the interface is load-bearing.
 
+Proof-bearing paper content is a stricter category than useful scaffolding.  It
+requires the library to compute or prove the paper step locally, or to cite an
+imported theorem that does so.  A theorem that propagates a supplied
+`PhysicsAssumption`, `SourceClaimFor`, structure field, or arbitrary parameter
+is useful argument shape, not paper-content completion.
+
 The following are rejected as product:
 
 - vacuous wrapper structures;
@@ -70,9 +87,12 @@ The following are rejected as product:
 ## Paper Benchmark Standard
 
 `PhysicsLogic/Papers/` files are benchmark clients of the reusable library.  A
-paper file is satisfactory only when the source paper's logic can be
-reconstructed from Lean declarations alone.  Docstrings, comments, notes, and
-summaries may orient a reader, but they do not count as reconstruction evidence.
+paper file is satisfactory as an argument-shape benchmark only when the source
+paper's logical flow can be reconstructed from Lean declarations alone.
+Docstrings, comments, notes, and summaries may orient a reader, but they do not
+count as reconstruction evidence.  It is satisfactory as a content-bearing
+benchmark only when the paper's relevant mathematical or physical computation is
+also derived in Lean or imported from theorem-bearing support.
 
 An active paper benchmark should expose, as appropriate:
 
@@ -82,7 +102,10 @@ An active paper benchmark should expose, as appropriate:
 - nonempty support and faithfulness ledgers;
 - source locators and anchors for imported paper inputs;
 - bridge records for cross-framework moves;
-- explicit gap records saying what theorem or interface would close the gap.
+- explicit gap records saying what theorem or interface would close the gap;
+- a nonempty `contentBoundaries` ledger separating derived content from supplied
+  parameters, source boundaries, physics assumptions, external mathematics, and
+  argument-shape-only compositions.
 
 Reusable definitions discovered during paper reconstruction belong in domain
 modules such as `QFT/`, `ClassicalFieldTheory/`, `GeneralRelativity/`,
@@ -152,19 +175,22 @@ The comprehensive order of work is maintained in
 2. **Witten reconstruction hardening.**  Make `WittenConstraints` recover
    Witten's index argument from Lean declarations alone before changing its
    reconstruction status to passing.
-3. **Weinberg-Witten and paper corpus.**  Complete the current branch and
+3. **Content-bearing exemplar.**  Treat Bell/CHSH as the current exemplar and
+   extend Bell or Weinberg-Witten until at least one paper benchmark is
+   unambiguously content-bearing end to end.
+4. **Weinberg-Witten and paper corpus.**  Complete the current branch and
    forward-limit bridge, then restore paper coverage only with sound ledgers.
-4. **Canonical instances.**  Build the free Klein-Gordon/Wightman example,
+5. **Canonical instances.**  Build the free Klein-Gordon/Wightman example,
    explicit Schwarzschild coordinate derivation, true SUSY harmonic oscillator,
    Maxwell/U(1), QCD/SM, and Wilsonian examples needed to validate interfaces.
-5. **Predicate-cluster cleanup.**  Replace arbitrary predicates with typed
+6. **Predicate-cluster cleanup.**  Replace arbitrary predicates with typed
    witnesses, equations over displayed maps, setoids/preorders, finite carriers,
    or law-bearing records.
-6. **Source-boundary cleanup.**  Replace generic support packages with
+7. **Source-boundary cleanup.**  Replace generic support packages with
    `SourceClaimFor`, direct hypotheses, derived theorems, or typed gaps.
-7. **Notes and unit migration.**  Keep notes commentary-only and prefer
+8. **Notes and unit migration.**  Keep notes commentary-only and prefer
    dimension-aware `Quantity dimension` interfaces in new unit-facing code.
-8. **Audit synchronization.**  Keep generated audit CSVs fresh when Lean
+9. **Audit synchronization.**  Keep generated audit CSVs fresh when Lean
    declarations change and keep docs synchronized with the audit script.
 
 ## Acceptance Gates
@@ -187,13 +213,18 @@ scripts/audit_declaration_classification.sh > docs/audits/declaration_classifica
 
 No paper benchmark should be promoted by docs alone.  Promotion requires Lean
 declarations that expose the paper logic and local verification that the
-benchmark still builds.
+benchmark still builds.  Promotion to content-bearing status additionally
+requires the relevant `contentBoundaries` entries to be `derivedInLean`, not
+supplied parameters, source boundaries, physics assumptions, or external
+mathematics.
 
 ## Failure Modes
 
 The common failure modes to watch for are:
 
 - a paper file that reads like a bibliography but does not expose the argument;
+- a derivation theorem that composes supplied fields while the docs imply that
+  the paper's computation was proved;
 - a domain module that stores physics as labels rather than typed maps/laws;
 - a support boundary that has no proposition or replacement target;
 - a public theorem whose proof is only definitional arithmetic;

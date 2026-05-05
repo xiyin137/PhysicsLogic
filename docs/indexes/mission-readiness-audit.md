@@ -1,23 +1,34 @@
 # Mission Readiness Audit
 
-Date: 2026-05-03
+Date: 2026-05-05
 
 This audit tracks the refined mission standard from `agents_chat.md`:
 PhysicsLogic should accurately define physics concepts so Lean can represent
-the logical content and flow of essential physics papers, with sound
-architecture and explicit misconception correction.
+the typed shape of essential physics-paper arguments, with sound architecture,
+explicit misconception correction, and honest content-boundary classifications.
+It is not mission-ready as a proof-bearing paper-computation library until at
+least one nontrivial exemplar beyond the current Bell/CHSH island demonstrates
+that workflow end to end.
 
 The purpose is not to count theorem density for its own sake.  A paper benchmark
 may remain an argument map when the source mathematics is out of local scope,
 but the definitions, hidden assumptions, bridge interfaces, and misconception
 corrections it depends on must be accurate and load-bearing.
 
+Readiness has two tiers:
+
+- **Scope-corrected readiness:** the library is honest typed scaffolding for
+  paper arguments, with source/content boundaries visible and audited for shape.
+- **Content-bearing readiness:** benchmark papers actually prove or import the
+  mathematical/physical computations they advertise.
+
 ## Gates
 
 | Gate | Required check | Current status |
 | --- | --- | --- |
 | Definition accuracy | Concepts used by benchmark papers match the physics object they claim to model. | Ongoing; high-risk fixes for Berezinian, black holes, fermionic actions, curvature, Wightman distributions, and counterterms are closed. |
-| Logical-flow capture | Paper steps are represented as typed claims, supports, bridges, argument chains, dependency-aware ledgers, or derived theorems; hidden assumptions are explicit. | The reader harness now requires typed ledgers and inventories, but paper files should not be promoted until their logic is reconstructible from Lean declarations alone. WittenConstraints and Weinberg-Witten remain partial. |
+| Logical-flow capture | Paper steps are represented as typed claims, supports, bridges, argument chains, dependency-aware ledgers, or derived theorems; hidden assumptions are explicit. | Shape capture is now audited for active papers. Content capture remains uneven: Bell is the clearest proof-bearing paper benchmark, Weinberg-Witten is partial, and most other active papers are shape-only. |
+| Content-boundary honesty | Reader records distinguish `derivedInLean` content from supplied parameters, source boundaries, physics assumptions, external mathematics, and argument shape. | Local audit enforces nonempty content-boundary ledgers and blocks passing records with supplied/assumed/external content. Human review is still required to judge whether a `derivedInLean` classification is physically faithful. |
 | Misconception correction | Relevant misconceptions have typed `MisconceptionFormalization` payloads and nonanonymous anchors. | Catalog has typed payloads; benchmark-specific coverage review remains open. |
 | Bridge explicitness | Cross-lane arguments use typed bridge records rather than prose slogans. | Wightman-AQFT is the template; more bridges are needed for Lagrangian-Hamiltonian, classical-quantum, and Wightman-Schwinger flows. |
 | Canonical-instance load test | At least one concrete example exercises each major lane's definitions. | Stages 2-4 cover GR, Wightman/KG, SUSY, and Maxwell. |
@@ -84,6 +95,9 @@ Before a benchmark is promoted in maturity, it should pass:
 - every dependent concept has a row in this audit or a more specific lane audit;
 - each hidden theorem is either locally derived or represented by a named
   support/assumption with replacement target;
+- any paper promoted as content-bearing has the relevant computation classified
+  as `derivedInLean`, with no supplied parameter or source-boundary shortcut for
+  that computation;
 - misconceptions relevant to the benchmark are covered by typed records;
 - any cross-lane step uses a bridge record or a deliberately named support
   boundary;

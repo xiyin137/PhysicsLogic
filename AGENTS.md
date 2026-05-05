@@ -37,6 +37,18 @@ is governed by `docs/indexes/notes-policy.md`.
   locally derived Lean content, supplied parameters, source boundaries, physics
   assumptions, external mathematics, and argument-shape-only composition must
   not be conflated.
+- Current PhysicsLogic should be framed honestly as typed paper-argument
+  scaffolding plus selected proof-bearing islands, not as a proof-complete
+  library of paper computations.  A green audit, zero Lean `axiom`
+  declarations, or zero `sorry` bodies is a structural-health signal only.
+  `PhysicsAssumption`, `MathSupportAssumption`, `SourceClaim`, and
+  `SourceClaimFor` inputs are axiom-equivalent paper/source boundaries until a
+  local or imported theorem replaces them.
+- Do not claim that a paper's computation is encoded unless the relevant
+  `contentBoundaries` entries are classified as `derivedInLean` and the Lean
+  declarations actually perform the computation.  The immediate roadmap is:
+  first keep the scope honest, then build one or two content-bearing exemplar
+  papers that others can imitate.
 - `PhysicsLogic/Papers/WittenConstraints.lean` is the main stress test: it is
   not complete until Witten's index calculation for four-dimensional `N = 1`
   SYM can be reconstructed from the Lean interface itself.  Deriving the final

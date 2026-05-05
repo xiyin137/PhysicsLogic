@@ -1,7 +1,10 @@
 # PhysicsLogic
 
-PhysicsLogic builds a paradigm-aware Lean 4 architecture for reconstructing the
-logical structure of theoretical-physics papers.
+PhysicsLogic builds a paradigm-aware Lean 4 architecture for typed scaffolding
+around theoretical-physics paper arguments.  Its current deliverable is honest
+paper-argument shape, explicit source/content boundaries, and selected
+proof-bearing islands, not a proof-complete encoding of every benchmark
+paper's computation.
 
 The goal is physics-faithful representation with honest proof boundaries:
 - make assumptions visible,
@@ -15,12 +18,27 @@ geometric, operator-algebraic, and constructive-QFT theorems should be imported
 from Mathlib or specialist formalization projects when available; routine
 mathematical consequences should not be disguised as physics postulates.
 
+Current honesty snapshot:
+- The repository has no Lean `axiom` declarations, but it intentionally carries
+  paper/source inputs through `PhysicsAssumption`, `MathSupportAssumption`,
+  `SourceClaim`, and `SourceClaimFor`.  Those tokens are axiom-equivalent until
+  replaced by local or imported theorem content.
+- A zero-`sorry` build is not a claim that every paper computation has been
+  proved.  Several retired paper experiments were removed as scope or soundness
+  debt, and many active paper files expose argument shape while accepting key
+  paper content as typed boundaries.
+- Bell/CHSH is the strongest current content-bearing paper benchmark.
+  Weinberg-Witten has real reusable S-matrix theorem content but still has open
+  boundaries.  Witten, AMPS, Coleman2D, Vafa-Witten, c-theorem, and Kolmogorov
+  should be read as typed argument-shape benchmarks unless their
+  `contentBoundaries` say otherwise.
+
 Built on [Mathlib](https://github.com/leanprover-community/mathlib4).  
 Lean toolchain: `leanprover/lean4:v4.29.0-rc1`.
 
 ## Mission And Scope
 
-PhysicsLogic is for parsing and reconstructing physics logic:
+PhysicsLogic is for parsing and reconstructing the shape of physics logic:
 - which paradigm commitments determine what counts as a state, observable,
   measurement, equivalence, explanation, or physical question,
 - how broad technical concepts such as universality, phases of matter,
@@ -31,7 +49,8 @@ PhysicsLogic is for parsing and reconstructing physics logic:
 
 `Papers/` are benchmark clients of the library. They are not the organizing
 principle of the reusable library, but they are the standard that tests whether
-the reusable interfaces actually recover paper arguments.
+the reusable interfaces recover paper argument shape and whether any claimed
+paper content is actually derived rather than supplied.
 
 PhysicsLogic is not:
 - a replacement for rigorous analysis/topology/operator-algebra formalization,
@@ -61,6 +80,9 @@ proof-token ceremony:
 
 Rules:
 - never use Lean `axiom` declarations;
+- never use "no Lean axioms" as shorthand for "no assumptions": source and
+  support tokens remain explicit paper inputs until discharged by theorem
+  content;
 - keep source/literature support ids stable after introduction;
 - use direct hypotheses, law-bearing fields, `SourceClaimFor`, or explicit
   support ledgers for imported content;
@@ -203,9 +225,12 @@ When touching any Lean code:
 `PhysicsLogic/Papers` is intentionally looser than `Core`:
 - paper modules may contain incomplete benchmark translations while arguments are being mapped,
 - a satisfactory paper benchmark must let the reader reconstruct the source
-  paper's logic from Lean declarations alone: theorem signatures, typed
-  argument chains, dependency-aware argument ledgers, claim dependencies,
-  support ids, theorem inventories, and faithfulness ledgers,
+  paper's argument shape from Lean declarations alone: theorem signatures,
+  typed argument chains, dependency-aware argument ledgers, claim dependencies,
+  support ids, theorem inventories, faithfulness ledgers, and content-boundary
+  classifications,
+- a content-bearing paper benchmark must go further: the relevant computation
+  must be performed by Lean declarations and classified as `derivedInLean`,
 - docstrings, comments, notes, and prose summaries may orient a reader, but they
   do not count as reconstruction evidence,
 - temporary benchmark debt must be explicit as support/source-review debt and must not leak into reusable library definitions,

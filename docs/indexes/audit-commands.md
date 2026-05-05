@@ -72,8 +72,12 @@ audits cheap during large rewrites.
 
 ## Physics Review Intent
 
-The audit script is not a substitute for physics review.  Its job is to keep
-the repository from drifting back into known failure modes:
+The audit script is not a substitute for physics review.  It checks structural
+health: names resolve, ledgers are nonempty, derivation theorems have the right
+shape, and content-boundary records expose supplied inputs.  It cannot decide
+whether a paper's computation has really been derived or whether a
+`derivedInLean` classification is physically faithful.  Its job is to keep the
+repository from drifting back into known failure modes:
 
 - theorem declarations that merely rename assumptions;
 - Boolean checklists where unresolved physics claims should be `Prop`-typed;

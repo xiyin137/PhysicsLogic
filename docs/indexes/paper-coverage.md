@@ -1,10 +1,11 @@
 # Paper Coverage Index
 
-Date: 2026-05-03
+Date: 2026-05-05
 
 Coverage is intentionally conservative.  A paper benchmark is mature only when
-the Lean file captures the logical structure of the argument, not merely a list
-of section claims.  Current paper records must expose nonempty
+the Lean file captures the logical structure of the argument and honestly says
+whether the paper's computation is proved or supplied.  Current paper records
+must expose nonempty
 `argumentChain`, `argumentLedger`, `mainConclusionTheorem`,
 `derivationTheorems`, `contentBoundaries`, `theoremInventory`, and
 `requiredLedgers`.  Coverage status must distinguish proof-bearing content
@@ -12,19 +13,21 @@ from typed argument shape.
 
 Current status:
 
-| Paper file | Status | Main blocker before promotion |
-| --- | --- | --- |
-| `Bell.lean` | Strongest proof-bearing benchmark. | Keep the CHSH theorem surface reconstructible from Lean signatures, premises, and typed ledger entries. |
-| `WittenConstraints.lean` | Argument-shape benchmark with explicit supplied-content boundaries. | Must reconstruct Witten's index calculation from Lean declarations: true SUSY oscillator/index data, SU(N) `T^3` sector count, regulator preservation, analytic control, and continuum/vacuum bridge. The current `gaugeRank` route is classified as supplied content. |
-| `WeinbergWitten.lean` | Theorem-carrier benchmark with reusable S-matrix content split into QFT. | Current branch derivations, selected current/tensor modes, and forward-limit bridge use still need to be completed. |
-| `AMPS.lean` | Theorem-carrier stress test for black-hole information logic. | Needs full misconception/source coverage review before being called source-faithful. |
-| `Coleman2D.lean` | Builds without `sorry`; theorem-carrier benchmark with ledger. | Logical coverage remains narrower than a full source-paper reconstruction. |
-| `cTheorem.lean` | Builds without `sorry`; theorem-carrier benchmark with ledger. | Logical coverage remains narrower than a full source-paper reconstruction. |
-| `Kolmogorov.lean` | Paper-logic harness and theorem-carrier surface. | Needs source-faithful dependency review and stronger source-to-theorem coverage. |
-| `VafaWitten.lean` | Useful gauge/SUSY stress test with ledger. | Needs fuller typed source argument map and positivity-to-parity bridge review. |
+| Paper file | Content status | Shape status | Main blocker before promotion |
+| --- | --- | --- | --- |
+| `Bell.lean` | Content-bearing for the finite CHSH benchmark. | Passing reader record. | Keep the CHSH theorem surface reconstructible from Lean signatures, premises, typed ledger entries, and `derivedInLean` content boundaries. |
+| `WeinbergWitten.lean` | Partly content-bearing: reusable S-matrix/helicity theorem substrate exists, with open source boundaries. | Partially reconstructible. | Complete current/tensor branch derivations, selected modes, and forward-limit bridge use before promoting beyond partial. |
+| `WittenConstraints.lean` | Shape-only for Witten's no-breaking consequence; the SU(N) index computation is not derived. | Failing reader record with explicit supplied-content boundaries. | Must reconstruct Witten's index calculation from Lean declarations: true SUSY oscillator/index data, SU(N) `T^3` sector count, regulator preservation, analytic control, and continuum/vacuum bridge. The current `gaugeRank` route is supplied content. |
+| `AMPS.lean` | Shape-only: Page theorem, EFT/no-drama, and information-theoretic premises are supplied setup fields or assumptions. | Partially reconstructible. | Needs theorem-bearing Page/information content or explicit long-term source-boundary status before any content-bearing claim. |
+| `Coleman2D.lean` | Mostly shape-only, with a real library reduction over supplied Goldstone/IR hypotheses. | Partially reconstructible. | Needs theorem-bearing Goldstone/IR-fluctuation content for a full Coleman/Mermin-Wagner reconstruction. |
+| `cTheorem.lean` | Shape-only for monotonicity content. | Partially reconstructible. | Needs theorem-bearing RG monotonicity or a stable external-mathematics boundary before promotion. |
+| `Kolmogorov.lean` | Shape-only for K41 scaling content. | Partially reconstructible. | Needs source-faithful dependency review and stronger source-to-theorem coverage for dimensional/scaling claims. |
+| `VafaWitten.lean` | Shape-only for parity/positivity content. | Partially reconstructible. | Needs fuller typed source argument map and theorem-bearing positivity-to-parity bridge review. |
 
 No row above should be read as "paper complete" unless the Lean declarations
-alone expose the argument chain and nonempty ledgers required by `papers.md`.
+alone expose both the argument chain and the relevant computation.  A benchmark
+with good ledgers but non-derived content boundaries is useful scaffolding, not
+a proof-bearing paper encoding.
 
 Coverage debt:
 
