@@ -100,7 +100,19 @@ def currentBranchSupport : SupportHeader :=
         mkCanonicalFrameworkId .qftSmatrix ]
     paradigms := [mkCanonicalParadigmId .localityMicrocausality]
     summary :=
-      "Current-branch boost/scaling input used as an explicit, traceable assumption in the source-faithful theorem; a vector-rotation bridge sibling now isolates the algebraic weight argument." }
+      "Current-branch boost/scaling input used as an explicit, traceable assumption in the source-faithful theorem; the active path now factors it through typed forward-limit and vector-rotation bridge data." }
+
+def currentForwardLimitSupport : SupportHeader :=
+  { id := mkSupportId "support.weinberg_witten.current_forward_limit_bridge"
+    origin := SupportOrigin.technicalFramework
+    status := SupportStatus.provisional
+    source := some currentBranchLocator
+    frameworks :=
+      [ mkCanonicalFrameworkId .qftWightman,
+        mkCanonicalFrameworkId .qftSmatrix ]
+    paradigms := [mkCanonicalParadigmId .localityMicrocausality]
+    summary :=
+      "Forward-limit continuity and charge-normalization bridge for promoting a nonzero current charge to a nonzero off-forward vector-current rotation mode." }
 
 def stressRotationSupport : SupportHeader :=
   { id := mkSupportId "support.weinberg_witten.stress_rotation_argument"
@@ -347,6 +359,59 @@ theorem spin_one_no_current_charge_from_rotation_bridge
     (bridge : CurrentRotationNoGoBridge setup) :
     ¬ CarriesNonzeroCurrentCharge setup :=
   no_current_charge_for_spin_gt_half_from_rotation_bridge
+    setup (by linarith) bridge
+
+/-- The current forward-limit bridge produces the current no-go carrier by
+extracting a nonzero off-forward vector-current rotation mode from nonzero
+charge and the energy-current forward limit. -/
+theorem current_weinberg_witten_no_go_from_forward_limit_bridge
+    {H : Type _} [QuantumStateSpace H]
+    (setup : CurrentBranchSetup H)
+    (h_charge : CarriesNonzeroCurrentCharge setup)
+    (bridge : CurrentForwardLimitBridge setup) :
+    CurrentWeinbergWittenNoGo setup := by
+  rcases bridge.exists_nonzero_offForwardMode h_charge with ⟨n, h_nonzero⟩
+  exact
+    current_weinberg_witten_no_go_from_rotation_bridge setup
+      (bridge.rotationNoGoBridgeAt n h_nonzero)
+
+/-- Current-branch helicity bound discharged from the sequence-based
+forward-limit bridge. -/
+theorem current_branch_helicity_bound_from_forward_limit_bridge
+    {H : Type _} [QuantumStateSpace H]
+    (setup : CurrentBranchSetup H)
+    (h_charge : CarriesNonzeroCurrentCharge setup)
+    (bridge : CurrentForwardLimitBridge setup) :
+    |setup.state.helicity| ≤ (1 / 2 : ℝ) := by
+  rcases bridge.exists_nonzero_offForwardMode h_charge with ⟨n, h_nonzero⟩
+  exact
+    current_branch_helicity_bound_from_rotation_bridge
+      setup h_charge (bridge.rotationNoGoBridgeAt n h_nonzero)
+
+/-- No-go form discharged from the sequence-based current forward-limit bridge. -/
+theorem no_current_charge_for_spin_gt_half_from_forward_limit_bridge
+    {H : Type _} [QuantumStateSpace H]
+    (setup : CurrentBranchSetup H)
+    (h_spin : setup.state.spin > (1 / 2 : ℝ))
+    (bridge : CurrentForwardLimitBridge setup) :
+    ¬ CarriesNonzeroCurrentCharge setup := by
+  intro h_charge
+  have h_bound :
+      |setup.state.helicity| ≤ (1 / 2 : ℝ) :=
+    current_branch_helicity_bound_from_forward_limit_bridge setup h_charge bridge
+  have h_spin_abs : setup.state.spin = |setup.state.helicity| :=
+    setup.state.spin_eq_abs_helicity
+  linarith
+
+/-- Spin-1 corollary discharged from the sequence-based current forward-limit
+bridge. -/
+theorem spin_one_no_current_charge_from_forward_limit_bridge
+    {H : Type _} [QuantumStateSpace H]
+    (setup : CurrentBranchSetup H)
+    (h_spin_one : setup.state.spin = 1)
+    (bridge : CurrentForwardLimitBridge setup) :
+    ¬ CarriesNonzeroCurrentCharge setup :=
+  no_current_charge_for_spin_gt_half_from_forward_limit_bridge
     setup (by linarith) bridge
 
 /-- Under the current-branch no-go claim, helicity is bounded by `1/2`. -/
@@ -619,24 +684,30 @@ theorem spin_two_no_local_stress_tensor
 /-- Main Lean-visible derivation for the Weinberg-Witten paper benchmark.
 
 The theorem displays both branches in one composed object: the current branch
-derives the `|h| ≤ 1/2` bound from a nonzero-current bridge, and the
+derives the `|h| ≤ 1/2` bound from nonzero charge plus a sequence-based
+current forward-limit bridge, and the
 stress-tensor branch derives the spin-greater-than-one contradiction from the
 off-forward rotation proof plus the forward-limit bridge. -/
 theorem weinbergWittenMainDerivation
     {H : Type _} [QuantumStateSpace H]
     (currentSetup : CurrentBranchSetup H)
     (currentCharge : CarriesNonzeroCurrentCharge currentSetup)
-    (currentBridge : CurrentRotationNoGoBridge currentSetup)
+    (currentForwardBridge : CurrentForwardLimitBridge currentSetup)
     (stressBridge : StressForwardLimitBridge H)
     (stressSpinHigh : stressBridge.targetState.spin > (1 : ℝ)) :
     |currentSetup.state.helicity| ≤ (1 / 2 : ℝ) ∧ False := by
+  rcases currentForwardBridge.exists_nonzero_offForwardMode currentCharge with
+    ⟨currentForwardIndex, currentForwardModeNonzero⟩
+  let currentBridge :=
+    currentForwardBridge.rotationNoGoBridgeAt
+      currentForwardIndex currentForwardModeNonzero
   have currentRotationBound :=
     current_branch_rotation_helicity_bound currentBridge.rotationBranch
   have currentBridgeMatchesPaperState :=
     currentBridge.helicity_matches
   have currentHelicityBound :=
-    current_branch_helicity_bound_from_rotation_bridge
-      currentSetup currentCharge currentBridge
+    current_branch_helicity_bound_from_forward_limit_bridge
+      currentSetup currentCharge currentForwardBridge
   have stressForwardLimitWitness :=
     stressBridge.exists_nonzero_offForwardMode
   have stressBranchObstruction :=
@@ -656,7 +727,7 @@ def noCurrentChargeHeader : ClaimHeader :=
       [ mkCanonicalFrameworkId .qftWightman,
         mkCanonicalFrameworkId .qftSmatrix ]
     paradigms := [mkCanonicalParadigmId .localityMicrocausality]
-    supports := [currentBranchSupport.id]
+    supports := [currentBranchSupport.id, currentForwardLimitSupport.id]
     summary :=
       "Massless particles with spin greater than 1/2 cannot carry a nonzero Lorentz-covariant conserved current charge." }
 
@@ -672,7 +743,7 @@ def spinOneNoCurrentChargeHeader : ClaimHeader :=
       [ mkCanonicalFrameworkId .qftWightman,
         mkCanonicalFrameworkId .qftSmatrix ]
     paradigms := [mkCanonicalParadigmId .localityMicrocausality]
-    supports := [currentBranchSupport.id]
+    supports := [currentBranchSupport.id, currentForwardLimitSupport.id]
     dependencies := [noCurrentChargeHeader.id]
     summary :=
       "Massless spin-one particles cannot carry the nonzero current charge described by the current branch." }
@@ -717,7 +788,9 @@ def claimHeaders : List ClaimHeader :=
     spinTwoNoLocalStressTensorHeader ]
 
 def theoremNames : List Lean.Name :=
-  [ `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_rotation_bridge,
+  [ `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_forward_limit_bridge,
+    `PhysicsLogic.Paper.WeinbergWitten.spin_one_no_current_charge_from_forward_limit_bridge,
+    `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_rotation_bridge,
     `PhysicsLogic.Paper.WeinbergWitten.spin_one_no_current_charge_from_rotation_bridge,
     `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half,
     `PhysicsLogic.Paper.WeinbergWitten.spin_one_no_current_charge,
@@ -726,13 +799,14 @@ def theoremNames : List Lean.Name :=
 
 /-- Faithfulness ledger for the current branch.
 
-The active benchmark path now proves the no-charge obstruction from the
-vector-rotation bridge.  The remaining undischarged content is the bridge from
-current-charge/forward-limit data to a nonzero vector-current rotation mode, not
-the algebraic `{-1,0,1}` weight argument or the final contradiction. -/
+The active benchmark path now proves the no-charge obstruction from a
+sequence-based current forward-limit bridge.  The remaining undischarged content
+is the analytic/local-QFT construction of that bridge data, not the algebraic
+`{-1,0,1}` weight argument, the nonzero energy-current extraction, or the final
+contradiction. -/
 def currentBranchFaithfulnessLedger : FaithfulnessLedger :=
   { libraryTheorem :=
-      `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_rotation_bridge
+      `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_forward_limit_bridge
     source := paperId
     paperLocation := "Current branch, normalized Section II locator"
     paperHypotheses :=
@@ -744,10 +818,10 @@ def currentBranchFaithfulnessLedger : FaithfulnessLedger :=
           leanParameter := `h_spin
           paperLocation := "Current branch high-spin target"
           support := some currentBranchSupport.id },
-        { description := "Typed bridge to a nonzero vector-current rotation eigenmode with matching helicity."
+        { description := "Typed sequence-based forward-limit bridge for the current branch."
           leanParameter := `bridge
-          paperLocation := "Current branch off-forward/forward bridge"
-          support := some currentBranchSupport.id } ]
+          paperLocation := "Current branch forward-limit bridge"
+          support := some currentForwardLimitSupport.id } ]
     paperGaps :=
       [ { description := "The vector representation weight argument is a Lean theorem using allowed current weights {-1,0,1}."
           capturedAs :=
@@ -757,24 +831,38 @@ def currentBranchFaithfulnessLedger : FaithfulnessLedger :=
           closedBy :=
             some
               `PhysicsLogic.Paper.WeinbergWitten.current_branch_rotation_helicity_bound },
-        { description := "The remaining bridge from nonzero current charge and forward-limit control to a nonzero vector-current rotation eigenmode is explicit typed data."
+        { description := "The current forward-limit bridge records the off-forward sequence, energy-current mode continuity, and charge normalization as explicit typed data."
+          capturedAs :=
+            .theoremBoundary
+              `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge
+          paperLocation := "Current branch forward-limit bridge"
+          closedBy := none },
+        { description := "From nonzero charge and the energy-current forward limit, Lean extracts a nonzero off-forward vector-current mode."
+          capturedAs :=
+            .theoremBoundary
+              `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge.exists_nonzero_offForwardMode
+          paperLocation := "Current branch forward-limit bridge"
+          closedBy :=
+            some
+              `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge.exists_nonzero_offForwardMode },
+        { description := "The compact current rotation bridge remains visible as the exact interface consumed by the rotation-weight theorem."
           capturedAs :=
             .theoremBoundary
               `PhysicsLogic.QFT.Smatrix.CurrentRotationNoGoBridge
-          paperLocation := "Current branch off-forward/forward bridge"
+          paperLocation := "Current branch rotation bridge"
           closedBy := none },
         { description := "The older source-faithful absorbed current no-go assumption remains tracked as the replacement target for the rotation-bridge path."
           capturedAs := .assumption AssumptionId.wwCurrentBranchHelicityBound
           paperLocation := "Current branch boost/scaling argument"
           closedBy := none },
-        { description := "The high-spin no-current-charge contradiction is proved once the current rotation bridge is supplied."
+        { description := "The high-spin no-current-charge contradiction is proved once the current forward-limit bridge is supplied."
           capturedAs :=
             .theoremBoundary
-              `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_rotation_bridge
+              `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_forward_limit_bridge
           paperLocation := "Current branch obstruction"
           closedBy :=
             some
-              `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_rotation_bridge } ]
+              `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_forward_limit_bridge } ]
     associatedMisconceptions :=
       [ `PhysicsLogic.PaperLogic.Catalog.Misconceptions.smatrix_primary_observable_universal ]
     siblings :=
@@ -788,6 +876,19 @@ def currentBranchFaithfulnessLedger : FaithfulnessLedger :=
         { theoremName :=
             `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge
           kind := SiblingKind.strengthening },
+        { theoremName :=
+            `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_forward_limit_bridge
+          kind := SiblingKind.strengthening },
+        { theoremName :=
+            `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_forward_limit_bridge
+          kind := SiblingKind.gapClosure
+          closesGap :=
+            some
+              (.theoremBoundary
+                `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_forward_limit_bridge) },
+        { theoremName :=
+            `PhysicsLogic.Paper.WeinbergWitten.spin_one_no_current_charge_from_forward_limit_bridge
+          kind := SiblingKind.corollary },
         { theoremName :=
             `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_rotation_bridge
           kind := SiblingKind.gapClosure
@@ -847,9 +948,9 @@ def stressBranchFaithfulnessLedger : FaithfulnessLedger :=
 /-- Reader-reconstruction status for the current benchmark file.
 
 The stress branch is theorem-bearing, and the current branch now proves the
-no-charge consequence from an explicit vector-rotation bridge.  The benchmark
-remains partial because the current bridge and stress forward-limit bridge are
-still source/content boundaries. -/
+no-charge consequence from a sequence-based forward-limit bridge.  The benchmark
+remains partial because the current and stress forward-limit bridges still
+package analytic/local-QFT boundary data. -/
 def readerReconstruction : ReaderReconstructionTest :=
   { paper := paperId
     benchmark := `PhysicsLogic.Paper.WeinbergWitten
@@ -859,8 +960,10 @@ def readerReconstruction : ReaderReconstructionTest :=
         `PhysicsLogic.Paper.WeinbergWitten.current_branch_rotation_mode_helicity_phase,
         `PhysicsLogic.Paper.WeinbergWitten.current_branch_double_helicity_weight,
         `PhysicsLogic.Paper.WeinbergWitten.current_branch_rotation_helicity_bound,
+        `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge.exists_nonzero_offForwardMode,
         `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge,
-        `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_rotation_bridge,
+        `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_forward_limit_bridge,
+        `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_forward_limit_bridge,
         `PhysicsLogic.Paper.WeinbergWitten.stress_branch_matrix_element_helicity_phase,
         `PhysicsLogic.Paper.WeinbergWitten.stress_branch_rotation_mode_helicity_phase,
         `PhysicsLogic.Paper.WeinbergWitten.stress_branch_double_helicity_weight,
@@ -902,16 +1005,40 @@ def readerReconstruction : ReaderReconstructionTest :=
             [ .theoremBoundary
                 `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge ] },
         { step :=
-            `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_rotation_bridge
-          kind := .obstruction
+            `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge.exists_nonzero_offForwardMode
+          kind := .bridge
           dependsOn :=
-            [ `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge ]
+            [ `PhysicsLogic.QFT.Smatrix.forwardVectorModeValue_energyCurrent_nonzero,
+              `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge.chargeNormalization_nonzero ]
           produces :=
-            [ `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_rotation_bridge ]
-          supports := [currentBranchSupport.id]
+            [ `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge.exists_nonzero_offForwardMode ]
+          supports := [currentForwardLimitSupport.id]
           closes :=
             [ .theoremBoundary
-                `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_rotation_bridge ] },
+                `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge.exists_nonzero_offForwardMode ] },
+        { step :=
+            `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_forward_limit_bridge
+          kind := .bridge
+          dependsOn :=
+            [ `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge,
+              `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge.exists_nonzero_offForwardMode ]
+          produces :=
+            [ `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_forward_limit_bridge ]
+          supports := [currentBranchSupport.id, currentForwardLimitSupport.id]
+          closes :=
+            [ .theoremBoundary
+                `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_forward_limit_bridge ] },
+        { step :=
+            `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_forward_limit_bridge
+          kind := .obstruction
+          dependsOn :=
+            [ `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_forward_limit_bridge ]
+          produces :=
+            [ `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_forward_limit_bridge ]
+          supports := [currentBranchSupport.id, currentForwardLimitSupport.id]
+          closes :=
+            [ .theoremBoundary
+                `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_forward_limit_bridge ] },
         { step :=
             `PhysicsLogic.Paper.WeinbergWitten.stress_branch_matrix_element_helicity_phase
           kind := .derivation
@@ -965,6 +1092,25 @@ def readerReconstruction : ReaderReconstructionTest :=
             [ .theoremBoundary
                 `PhysicsLogic.QFT.Smatrix.CurrentRotationNoGoBridge,
               .assumption AssumptionId.wwCurrentBranchHelicityBound ] },
+        { item := `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge
+          kind := .sourceBoundary
+          supports := [currentForwardLimitSupport.id]
+          captures :=
+            [ .theoremBoundary
+                `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge,
+              .sourceClaim currentForwardLimitSupport.id,
+              .assumption AssumptionId.wwCurrentBranchHelicityBound ] },
+        { item :=
+            `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge.exists_nonzero_offForwardMode
+          kind := .derivedInLean
+          dependsOn :=
+            [ `PhysicsLogic.QFT.Smatrix.forwardVectorModeValue_energyCurrent_nonzero,
+              `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge.chargeNormalization_nonzero ]
+          supports := [currentForwardLimitSupport.id] },
+        { item :=
+            `PhysicsLogic.QFT.Smatrix.forwardVectorModeValue_energyCurrent_nonzero
+          kind := .derivedInLean
+          supports := [currentForwardLimitSupport.id] },
         { item :=
             `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge
           kind := .derivedInLean
@@ -978,6 +1124,19 @@ def readerReconstruction : ReaderReconstructionTest :=
           dependsOn :=
             [ `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge ]
           supports := [currentBranchSupport.id] },
+        { item :=
+            `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_forward_limit_bridge
+          kind := .derivedInLean
+          dependsOn :=
+            [ `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge,
+              `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge.exists_nonzero_offForwardMode ]
+          supports := [currentBranchSupport.id, currentForwardLimitSupport.id] },
+        { item :=
+            `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_forward_limit_bridge
+          kind := .derivedInLean
+          dependsOn :=
+            [ `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_forward_limit_bridge ]
+          supports := [currentBranchSupport.id, currentForwardLimitSupport.id] },
         { item := `PhysicsLogic.QFT.Smatrix.StressForwardLimitBridge
           kind := .sourceBoundary
           supports := [stressForwardLimitSupport.id]
@@ -993,11 +1152,17 @@ def readerReconstruction : ReaderReconstructionTest :=
         { item := `PhysicsLogic.Paper.WeinbergWitten.weinbergWittenMainDerivation
           kind := .argumentShape
           dependsOn :=
-            [ `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_rotation_bridge,
+            [ `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_forward_limit_bridge,
               `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one ] } ]
     theoremInventory :=
       [ `PhysicsLogic.Paper.WeinbergWitten.current_branch_rotation_helicity_bound,
+        `PhysicsLogic.QFT.Smatrix.forwardVectorModeValue_energyCurrent_nonzero,
+        `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge.chargeNormalization_nonzero,
+        `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge.exists_nonzero_offForwardMode,
         `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge,
+        `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_forward_limit_bridge,
+        `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_forward_limit_bridge,
+        `PhysicsLogic.Paper.WeinbergWitten.spin_one_no_current_charge_from_forward_limit_bridge,
         `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_rotation_bridge,
         `PhysicsLogic.Paper.WeinbergWitten.spin_one_no_current_charge_from_rotation_bridge,
         `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half,
@@ -1006,13 +1171,16 @@ def readerReconstruction : ReaderReconstructionTest :=
         `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one,
         `PhysicsLogic.Paper.WeinbergWitten.spin_two_no_local_stress_tensor ]
     blockingGaps :=
-      [ `PhysicsLogic.QFT.Smatrix.CurrentRotationNoGoBridge,
+      [ `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge,
+        `PhysicsLogic.QFT.Smatrix.CurrentRotationNoGoBridge,
         `PhysicsLogic.QFT.Smatrix.StressForwardLimitBridge ]
     blockingGapCaptures :=
-      [ .theoremBoundary `PhysicsLogic.QFT.Smatrix.CurrentRotationNoGoBridge,
+      [ .theoremBoundary `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge,
+        .theoremBoundary `PhysicsLogic.QFT.Smatrix.CurrentRotationNoGoBridge,
         .theoremBoundary `PhysicsLogic.QFT.Smatrix.StressForwardLimitBridge,
         .assumption AssumptionId.wwCurrentBranchHelicityBound,
         .sourceClaim currentBranchSupport.id,
+        .sourceClaim currentForwardLimitSupport.id,
         .sourceClaim stressForwardLimitSupport.id ]
     requiredLedgers :=
       [ `PhysicsLogic.Paper.WeinbergWitten.currentBranchFaithfulnessLedger,

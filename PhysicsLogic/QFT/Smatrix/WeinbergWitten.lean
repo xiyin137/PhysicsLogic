@@ -694,9 +694,10 @@ structure CurrentRotationBranchSetup (H : Type _) [QuantumStateSpace H]
     vectorModeValue vectorMode.coeff currentMatrixElement statePrime.ket state.ket ≠ 0
 
 /-- Bridge from the paper-level current-branch setup to a nonzero vector
-rotation branch with the same helicity.  This is the current analogue of the
-stress forward-limit bridge, but it is deliberately smaller: it only states
-the output needed by the rotation-weight theorem. -/
+rotation branch with the same helicity.  The sequence-based
+`CurrentForwardLimitBridge` below is the preferred content-bearing way to
+produce this object from forward-limit data; this compact structure remains as
+the exact interface consumed by the rotation-weight theorem. -/
 structure CurrentRotationNoGoBridge
     {H : Type _} [QuantumStateSpace H] (setup : CurrentBranchSetup H) where
   /-- A nonzero off-forward vector-current rotation eigenmode. -/
@@ -722,6 +723,146 @@ noncomputable def CurrentRotationBranchSetup.rotatedCurrentMatrixElement
     (setup : CurrentRotationBranchSetup H) (μ : Fin 4) (θ : ℝ) :
     ComplexAmplitude :=
   setup.toCurrentRotationFrameSetup.rotatedCurrentMatrixElement μ θ
+
+/-! ## Current forward-limit bridge -/
+
+/-- Sequence-based forward-limit bridge for the current branch.
+
+This packages the analytic step that promotes a nonzero current charge to a
+nonzero off-forward vector-current rotation mode:
+
+1. choose a fixed charged incoming state `|p,h⟩`,
+2. choose off-forward rotation-frame data `|p'_n,h⟩` with `p'_n → p`,
+3. use the energy-current mode coefficients throughout the sequence,
+4. identify the forward limit with the charge-normalized current value
+   `q p_μ / ((2π)^3 p^0)` projected onto that same mode.
+
+The QFT locality/wave-packet argument supplying the sequence and continuity is
+still boundary data, but the nonzero forward mode and extraction of a rotation
+branch are theorem-bearing consequences of the typed fields below. -/
+structure CurrentForwardLimitBridge
+    {H : Type _} [QuantumStateSpace H] (setup : CurrentBranchSetup H) where
+  /-- Real charge normalization used in the forward current matrix element. -/
+  chargeNormalization : ℝ
+  /-- The real charge normalization agrees with the displayed charge functional. -/
+  chargeNormalization_eq :
+    setup.chargeFunctional setup.state.ket = ((chargeNormalization : ℝ) : ℂ)
+  /-- A sequence of off-forward rotation-frame setups approaching the forward limit. -/
+  offForward : ℕ → CurrentRotationFrameSetup H
+  /-- Each off-forward setup uses the same incoming state `|p,h⟩`. -/
+  incomingState_eq : ∀ n, (offForward n).state = setup.state
+  /-- Each off-forward setup uses the same operator-valued current. -/
+  currentField_eq : ∀ n, (offForward n).currentField = setup.currentField
+  /-- The selected mode is the energy-current component along the sequence. -/
+  energyModeCoeff_eq : ∀ n, (offForward n).vectorMode.coeff = energyCurrentModeCoeff
+  /-- The outgoing momentum approaches the incoming momentum componentwise. -/
+  outgoingMomentum_tendsto :
+    ∀ μ : Fin 4,
+      Filter.Tendsto
+        (fun n => (offForward n).statePrime.momentum.p μ)
+        Filter.atTop
+        (nhds (setup.state.momentum.p μ))
+  /-- Continuity of the chosen energy-current mode along `p'_n → p`. -/
+  modeValue_tendsto :
+    Filter.Tendsto
+      (fun n =>
+        vectorModeValue
+          energyCurrentModeCoeff
+          (offForward n).currentMatrixElement
+          (offForward n).statePrime.ket
+          (offForward n).state.ket)
+      Filter.atTop
+      (nhds
+        (forwardVectorModeValue
+          energyCurrentModeCoeff
+          chargeNormalization
+          setup.state.momentum))
+
+/-- The chosen off-forward energy-current mode along the forward-limit
+sequence. -/
+noncomputable def CurrentForwardLimitBridge.offForwardModeValue
+    {H : Type _} [QuantumStateSpace H] {setup : CurrentBranchSetup H}
+    (bridge : CurrentForwardLimitBridge setup) (n : ℕ) : ComplexAmplitude :=
+  vectorModeValue
+    energyCurrentModeCoeff
+    (bridge.offForward n).currentMatrixElement
+    (bridge.offForward n).statePrime.ket
+    (bridge.offForward n).state.ket
+
+/-- A nonzero current charge makes the real forward-limit charge normalization
+nonzero. -/
+theorem CurrentForwardLimitBridge.chargeNormalization_nonzero
+    {H : Type _} [QuantumStateSpace H] {setup : CurrentBranchSetup H}
+    (bridge : CurrentForwardLimitBridge setup)
+    (h_charge : CarriesNonzeroCurrentCharge setup) :
+    bridge.chargeNormalization ≠ 0 := by
+  intro h_zero
+  apply h_charge.chargeNonzero
+  calc
+    setup.chargeFunctional setup.state.ket =
+        ((bridge.chargeNormalization : ℝ) : ℂ) :=
+      bridge.chargeNormalization_eq
+    _ = 0 := by simp [h_zero]
+
+/-- A nonzero current charge forces some genuinely off-forward term in the
+current forward-limit sequence to have a nonzero energy-current mode. -/
+theorem CurrentForwardLimitBridge.exists_nonzero_offForwardMode
+    {H : Type _} [QuantumStateSpace H] {setup : CurrentBranchSetup H}
+    (bridge : CurrentForwardLimitBridge setup)
+    (h_charge : CarriesNonzeroCurrentCharge setup) :
+    ∃ n, bridge.offForwardModeValue n ≠ 0 := by
+  by_contra h_none
+  have h_zero : ∀ n, bridge.offForwardModeValue n = 0 := by
+    simpa [CurrentForwardLimitBridge.offForwardModeValue] using not_exists.mp h_none
+  have h_tendsto_zero :
+      Filter.Tendsto bridge.offForwardModeValue Filter.atTop (nhds (0 : ℂ)) := by
+    have h_eq :
+        bridge.offForwardModeValue = fun _ : ℕ => (0 : ℂ) := by
+      funext n
+      exact h_zero n
+    rw [h_eq]
+    exact tendsto_const_nhds
+  have h_unique :
+      (0 : ℂ) =
+        forwardVectorModeValue
+          energyCurrentModeCoeff
+          bridge.chargeNormalization
+          setup.state.momentum :=
+    tendsto_nhds_unique h_tendsto_zero bridge.modeValue_tendsto
+  have h_forward_nonzero :
+      forwardVectorModeValue
+        energyCurrentModeCoeff
+        bridge.chargeNormalization
+        setup.state.momentum ≠ 0 :=
+    forwardVectorModeValue_energyCurrent_nonzero
+      bridge.chargeNormalization
+      setup.state.momentum
+      (bridge.chargeNormalization_nonzero h_charge)
+  exact h_forward_nonzero h_unique.symm
+
+/-- Upgrade one nonzero term of the current forward-limit sequence to a genuine
+current rotation branch setup. -/
+def CurrentForwardLimitBridge.branchSetupAt
+    {H : Type _} [QuantumStateSpace H] {setup : CurrentBranchSetup H}
+    (bridge : CurrentForwardLimitBridge setup) (n : ℕ)
+    (h_nonzero : bridge.offForwardModeValue n ≠ 0) :
+    CurrentRotationBranchSetup H where
+  toCurrentRotationFrameSetup := bridge.offForward n
+  vectorMode_nonzero := by
+    rw [bridge.energyModeCoeff_eq n]
+    simpa [CurrentForwardLimitBridge.offForwardModeValue] using h_nonzero
+
+/-- Upgrade one nonzero term of the current forward-limit sequence to the
+rotation-bridge interface consumed by the current no-go theorem. -/
+def CurrentForwardLimitBridge.rotationNoGoBridgeAt
+    {H : Type _} [QuantumStateSpace H] {setup : CurrentBranchSetup H}
+    (bridge : CurrentForwardLimitBridge setup) (n : ℕ)
+    (h_nonzero : bridge.offForwardModeValue n ≠ 0) :
+    CurrentRotationNoGoBridge setup where
+  rotationBranch := bridge.branchSetupAt n h_nonzero
+  helicity_matches := by
+    simpa [CurrentForwardLimitBridge.branchSetupAt] using
+      congrArg MasslessOneParticleState.helicity (bridge.incomingState_eq n)
 
 /-! ## Stress-tensor branch setup -/
 
