@@ -110,6 +110,38 @@ structure QuantizedVacuumSector (G : Type u) [Group G] (n : ℕ) where
   classicalFlatConnection : Sector -> FlatModuli G n
   support : PhysicsLogic.PaperLogic.SupportId
 
+/-- Gauge-rank labels for a finite quantized flat-torus vacuum sector.
+
+The equivalence records the paper-facing assertion that the relevant quantum
+sector carrier is indexed by the `N` labels of an `SU(N)`-type rank count.  It
+is intentionally separate from the raw classical flat-connection quotient. -/
+structure GaugeRankSectorLabeling {G : Type u} [Group G] {n : ℕ}
+    (sector : QuantizedVacuumSector.{u, v} G n) (gaugeRank : ℕ) where
+  sectorEquivGaugeLabels : sector.Sector ≃ Fin gaugeRank
+  gaugeRank_positive : 0 < gaugeRank
+  support : PhysicsLogic.PaperLogic.SupportId
+
+namespace GaugeRankSectorLabeling
+
+noncomputable def sectorFintype {G : Type u} [Group G] {n gaugeRank : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G n}
+    (labeling : GaugeRankSectorLabeling sector gaugeRank) :
+    Fintype sector.Sector :=
+  Fintype.ofEquiv (Fin gaugeRank) labeling.sectorEquivGaugeLabels.symm
+
+theorem card_eq_gaugeRank {G : Type u} [Group G] {n gaugeRank : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G n}
+    (labeling : GaugeRankSectorLabeling sector gaugeRank) :
+    letI : Fintype sector.Sector := labeling.sectorFintype
+    Fintype.card sector.Sector = gaugeRank := by
+  letI : Fintype sector.Sector := labeling.sectorFintype
+  calc
+    Fintype.card sector.Sector = Fintype.card (Fin gaugeRank) :=
+      Fintype.card_congr labeling.sectorEquivGaugeLabels
+    _ = gaugeRank := Fintype.card_fin gaugeRank
+
+end GaugeRankSectorLabeling
+
 /-- A finite cardinality certificate for a quantized vacuum-sector carrier.
 
 The positive count is part of the certificate, so nonzero-index arguments can
@@ -124,6 +156,20 @@ structure QuantizedVacuumSectorCount {G : Type u} [Group G] {n : ℕ}
     letI : Fintype sector.Sector := sectorFintype
     Fintype.card sector.Sector = count
   support : PhysicsLogic.PaperLogic.SupportId
+
+namespace GaugeRankSectorLabeling
+
+noncomputable def toCount {G : Type u} [Group G] {n gaugeRank : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G n}
+    (labeling : GaugeRankSectorLabeling sector gaugeRank) :
+    QuantizedVacuumSectorCount sector where
+  sectorFintype := labeling.sectorFintype
+  count := gaugeRank
+  count_positive := labeling.gaugeRank_positive
+  card_eq_count := labeling.card_eq_gaugeRank
+  support := labeling.support
+
+end GaugeRankSectorLabeling
 
 namespace QuantizedVacuumSectorCount
 
@@ -144,5 +190,64 @@ theorem sector_nonempty {G : Type u} [Group G] {n : ℕ}
   exact Fintype.card_pos_iff.mp certificate.card_pos
 
 end QuantizedVacuumSectorCount
+
+/-- A rank-indexed model for a quantized torus vacuum-sector carrier.
+
+This records the paper-facing situation in which a finite quantum sector is
+identified with `Fin gaugeRank`, while all quantum sectors may project to the
+same classical flat-connection point.  The classical projection law prevents a
+rank count from being confused with a cardinality statement about the raw
+classical flat-moduli quotient. -/
+structure GaugeRankQuantizedVacuumSectorModel {G : Type u} [Group G] {n : ℕ}
+    (sector : QuantizedVacuumSector.{u, v} G n) (gaugeRank : ℕ) where
+  labeling : GaugeRankSectorLabeling sector gaugeRank
+  classicalBase : FlatModuli G n
+  classicalProjection_eq_base :
+    ∀ sectorLabel : sector.Sector,
+      sector.classicalFlatConnection sectorLabel = classicalBase
+  support : PhysicsLogic.PaperLogic.SupportId
+  labelingSupportMatches : labeling.support = support
+
+namespace GaugeRankQuantizedVacuumSectorModel
+
+noncomputable def toCount {G : Type u} [Group G] {n gaugeRank : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G n}
+    (model : GaugeRankQuantizedVacuumSectorModel sector gaugeRank) :
+    QuantizedVacuumSectorCount sector :=
+  model.labeling.toCount
+
+theorem rank_positive {G : Type u} [Group G] {n gaugeRank : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G n}
+    (model : GaugeRankQuantizedVacuumSectorModel sector gaugeRank) :
+    0 < gaugeRank :=
+  model.labeling.gaugeRank_positive
+
+theorem card_eq_gaugeRank {G : Type u} [Group G] {n gaugeRank : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G n}
+    (model : GaugeRankQuantizedVacuumSectorModel sector gaugeRank) :
+    letI : Fintype sector.Sector := model.toCount.sectorFintype
+    Fintype.card sector.Sector = gaugeRank := by
+  letI : Fintype sector.Sector := model.toCount.sectorFintype
+  exact model.labeling.card_eq_gaugeRank
+
+theorem count_eq_gaugeRank {G : Type u} [Group G] {n gaugeRank : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G n}
+    (model : GaugeRankQuantizedVacuumSectorModel sector gaugeRank) :
+    model.toCount.count = gaugeRank :=
+  rfl
+
+theorem count_support_eq_model {G : Type u} [Group G] {n gaugeRank : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G n}
+    (model : GaugeRankQuantizedVacuumSectorModel sector gaugeRank) :
+    model.toCount.support = model.support :=
+  model.labelingSupportMatches
+
+theorem sector_nonempty {G : Type u} [Group G] {n gaugeRank : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G n}
+    (model : GaugeRankQuantizedVacuumSectorModel sector gaugeRank) :
+    Nonempty sector.Sector :=
+  model.toCount.sector_nonempty
+
+end GaugeRankQuantizedVacuumSectorModel
 
 end PhysicsLogic.QFT.GaugeTheory

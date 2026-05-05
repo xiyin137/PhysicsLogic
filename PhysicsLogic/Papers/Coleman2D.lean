@@ -167,10 +167,44 @@ def readerReconstruction : ReaderReconstructionTest :=
         `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.infrared_massless_fluctuation_divergence,
         `PhysicsLogic.QFT.Euclidean.Coleman2D.coleman_no_goldstone_2d,
         `PhysicsLogic.Papers.Coleman2D.coleman_no_continuous_ssb_in_2d ]
+    argumentLedger :=
+      [ { step := `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.ward_identity_goldstone
+          kind := .hypothesis
+          produces :=
+            [ `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.ward_identity_goldstone ]
+          supports := [analyticSupport.id] },
+        { step :=
+            `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.infrared_massless_fluctuation_divergence
+          kind := .hypothesis
+          produces :=
+            [ `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.infrared_massless_fluctuation_divergence ]
+          supports := [analyticSupport.id] },
+        { step := `PhysicsLogic.QFT.Euclidean.Coleman2D.coleman_no_goldstone_2d
+          kind := .theorem
+          dependsOn :=
+            [ `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.ward_identity_goldstone,
+              `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.infrared_massless_fluctuation_divergence ]
+          produces := [`PhysicsLogic.QFT.Euclidean.Coleman2D.coleman_no_goldstone_2d]
+          supports := [analyticSupport.id] },
+        { step := `PhysicsLogic.Papers.Coleman2D.coleman_no_continuous_ssb_in_2d
+          kind := .corollary
+          dependsOn :=
+            [ `PhysicsLogic.QFT.Euclidean.Coleman2D.coleman_no_goldstone_2d ]
+          produces :=
+            [ `PhysicsLogic.Papers.Coleman2D.coleman_no_continuous_ssb_in_2d ]
+          supports := [analyticSupport.id]
+          closes :=
+            [ .theoremBoundary
+                `PhysicsLogic.Papers.Coleman2D.coleman_no_continuous_ssb_in_2d ] } ]
     theoremInventory := absorbedTheorems
     blockingGaps :=
       [ `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.ward_identity_goldstone,
         `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.infrared_massless_fluctuation_divergence ]
+    blockingGapCaptures :=
+      [ .theoremBoundary
+          `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.ward_identity_goldstone,
+        .theoremBoundary
+          `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.infrared_massless_fluctuation_divergence ]
     requiredLedgers :=
       [ `PhysicsLogic.Papers.Coleman2D.Meta.noContinuousSSBFaithfulnessLedger ] }
 

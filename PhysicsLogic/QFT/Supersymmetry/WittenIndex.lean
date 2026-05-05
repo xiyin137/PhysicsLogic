@@ -98,14 +98,85 @@ def WittenIndexFramework.t3RegulatorPreservesSupersymmetry
       selectedBoundarySuperchargeMapsToIndexSupercharge :=
         framework.selectedBoundarySuperchargeMapsToSelectedIndexSupercharge }
 
+/-- Support alignment for the analytic part of a regulated Witten-index
+calculation.
+
+The trace-class/discrete-spectrum, beta-deformation, and positive-energy
+pairing inputs are distinct paper obligations.  This record prevents the
+analytic-control step from silently replacing those obligations by a single
+undifferentiated proposition. -/
+structure WittenIndexAnalyticSupportBoundary
+    (framework : WittenIndexFramework) where
+  definitionSupportMatches :
+    framework.indexData.definitionSupport =
+      framework.support.definitionSupport
+  traceSupportMatches :
+    framework.indexData.traceSupport =
+      framework.support.spectralSupport
+  betaIndependenceSupportMatches :
+    framework.indexData.betaIndependenceSupport =
+      framework.support.deformationSupport
+  positiveEnergyPairingSupportMatches :
+    framework.indexData.positiveEnergyPairingSupport =
+      framework.support.pairingSupport
+
+/-- Trace-definition plus beta-independence together with the explicit support
+boundary for the regulated analytic step. -/
+structure RegulatedWittenIndexAnalyticData
+    (framework : WittenIndexFramework) where
+  supportBoundary : WittenIndexAnalyticSupportBoundary framework
+  indexDefined : WittenIndexDefined framework.indexData
+  betaIndependent : WittenIndexBetaIndependent framework.indexData
+
 /-- Witten 1982 gap 2: the regulated theory has the discrete/trace-class
-analytic control needed for a well-defined, beta-independent integer index.
-The trace-class and discrete-spectrum support ids live in the regulated
-quantum-mechanics datum that this proposition ranges over. -/
+analytic control needed for a well-defined, beta-independent integer index. -/
 structure RegulatedWittenIndexAnalyticControl
     (framework : WittenIndexFramework) : Prop where
   indexDefined : WittenIndexDefined framework.indexData
   betaIndependent : WittenIndexBetaIndependent framework.indexData
+
+namespace RegulatedWittenIndexAnalyticData
+
+def toAnalyticControl
+    {framework : WittenIndexFramework}
+    (data : RegulatedWittenIndexAnalyticData framework) :
+    RegulatedWittenIndexAnalyticControl framework :=
+  { indexDefined := data.indexDefined
+    betaIndependent := data.betaIndependent }
+
+theorem traceFormula
+    {framework : WittenIndexFramework}
+    (data : RegulatedWittenIndexAnalyticData framework)
+    (beta : framework.indexData.Beta)
+    (h_beta : 0 < framework.indexData.betaValue beta) :
+    framework.indexData.traceValue
+        (framework.indexData.traceExpressionAt beta) =
+      framework.indexData.indexValue beta :=
+  data.indexDefined.traceFormula beta h_beta
+
+def nonzeroWitnessFromTraceValue
+    {framework : WittenIndexFramework}
+    (data : RegulatedWittenIndexAnalyticData framework)
+    (beta : framework.indexData.Beta)
+    (h_beta : 0 < framework.indexData.betaValue beta)
+    (h_trace :
+      framework.indexData.traceValue
+          (framework.indexData.traceExpressionAt beta) ≠ 0) :
+    NonzeroWittenIndexWitness framework.indexData :=
+  WittenIndexDefined.nonzero_of_traceValue_ne_zero
+    framework.indexData data.indexDefined beta h_beta h_trace
+
+theorem nonzero_at_positive
+    {framework : WittenIndexFramework}
+    (data : RegulatedWittenIndexAnalyticData framework)
+    (h_nonzero : NonzeroWittenIndexWitness framework.indexData)
+    (beta : framework.indexData.Beta)
+    (h_beta : 0 < framework.indexData.betaValue beta) :
+    framework.indexData.indexValue beta ≠ 0 :=
+  data.betaIndependent.nonzero_at_positive
+    framework.indexData h_nonzero beta h_beta
+
+end RegulatedWittenIndexAnalyticData
 
 /-- Trace-definition plus beta-independence data give the analytic-control
 predicate used by the obstruction theorem. -/
@@ -121,6 +192,28 @@ theorem WittenIndexFramework.regulatedAnalyticControl
       betaIndependent := h_beta }
 
 namespace RegulatedWittenIndexAnalyticControl
+
+theorem traceFormula
+    {framework : WittenIndexFramework}
+    (control : RegulatedWittenIndexAnalyticControl framework)
+    (beta : framework.indexData.Beta)
+    (h_beta : 0 < framework.indexData.betaValue beta) :
+    framework.indexData.traceValue
+        (framework.indexData.traceExpressionAt beta) =
+      framework.indexData.indexValue beta :=
+  control.indexDefined.traceFormula beta h_beta
+
+def nonzeroWitnessFromTraceValue
+    {framework : WittenIndexFramework}
+    (control : RegulatedWittenIndexAnalyticControl framework)
+    (beta : framework.indexData.Beta)
+    (h_beta : 0 < framework.indexData.betaValue beta)
+    (h_trace :
+      framework.indexData.traceValue
+          (framework.indexData.traceExpressionAt beta) ≠ 0) :
+    NonzeroWittenIndexWitness framework.indexData :=
+  WittenIndexDefined.nonzero_of_traceValue_ne_zero
+    framework.indexData control.indexDefined beta h_beta h_trace
 
 /-- Analytic control includes the β-independence needed to move a nonzero
 index witness from one positive trace parameter to any other positive trace
@@ -276,29 +369,215 @@ def nonzeroIndexWitness
 
 end RankedQuantizedVacuumSectorIndexReduction
 
+/-- SU(N)-specific finite sector-count certificate.
+
+This is the source-facing `N`-vacua boundary: the reusable ranked reduction
+already ties the Witten index to a finite sector count, while this certificate
+uses the reusable gauge-domain model that identifies the finite
+quantized-sector carrier with the gauge-rank label set in the SU(N) statement
+and records the common classical flat-connection projection boundary.  The
+count-equals-rank result is derived from that model rather than stored as a
+bare equation. -/
+structure SUNQuantizedVacuumSectorCountCertificate
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    (reduction : RankedQuantizedVacuumSectorIndexReduction framework 3)
+    (gaugeRank : ℕ) where
+  sectorModel :
+    letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
+    GaugeRankQuantizedVacuumSectorModel reduction.quantizedSector gaugeRank
+  support : SupportId
+  sectorModelSupportMatches :
+    letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
+    sectorModel.support = support
+
+namespace SUNQuantizedVacuumSectorCountCertificate
+
+def sectorModelWitness
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    {reduction : RankedQuantizedVacuumSectorIndexReduction framework 3}
+    {gaugeRank : ℕ}
+    (certificate :
+      SUNQuantizedVacuumSectorCountCertificate reduction gaugeRank) :
+    letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
+    GaugeRankQuantizedVacuumSectorModel reduction.quantizedSector gaugeRank := by
+  rcases certificate with ⟨sectorModel, _support, _supportMatches⟩
+  exact sectorModel
+
+def sectorLabelingWitness
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    {reduction : RankedQuantizedVacuumSectorIndexReduction framework 3}
+    {gaugeRank : ℕ}
+    (certificate :
+      SUNQuantizedVacuumSectorCountCertificate reduction gaugeRank) :
+    letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
+    GaugeRankSectorLabeling reduction.quantizedSector gaugeRank := by
+  letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
+  exact (sectorModelWitness certificate).labeling
+
+theorem sectorModelSupport_eq_support
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    {reduction : RankedQuantizedVacuumSectorIndexReduction framework 3}
+    {gaugeRank : ℕ}
+    (certificate :
+      SUNQuantizedVacuumSectorCountCertificate reduction gaugeRank) :
+    letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
+    (sectorModelWitness certificate).support = certificate.support := by
+  rcases certificate with ⟨sectorModel, support, supportMatches⟩
+  exact supportMatches
+
+def sectorEquivGaugeLabelsWitness
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    {reduction : RankedQuantizedVacuumSectorIndexReduction framework 3}
+    {gaugeRank : ℕ}
+    (certificate :
+      SUNQuantizedVacuumSectorCountCertificate reduction gaugeRank) :
+    letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
+    reduction.quantizedSector.Sector ≃ Fin gaugeRank := by
+  letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
+  exact (sectorLabelingWitness certificate).sectorEquivGaugeLabels
+
+theorem sectorModel_card_eq_gaugeRank
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    {reduction : RankedQuantizedVacuumSectorIndexReduction framework 3}
+    {gaugeRank : ℕ}
+    (certificate :
+      SUNQuantizedVacuumSectorCountCertificate reduction gaugeRank) :
+    letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
+    letI : Fintype reduction.quantizedSector.Sector :=
+      (sectorModelWitness certificate).toCount.sectorFintype
+    Fintype.card reduction.quantizedSector.Sector = gaugeRank := by
+  letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
+  exact (sectorModelWitness certificate).card_eq_gaugeRank
+
+theorem sectorModel_classicalProjection_eq_base
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    {reduction : RankedQuantizedVacuumSectorIndexReduction framework 3}
+    {gaugeRank : ℕ}
+    (certificate :
+      SUNQuantizedVacuumSectorCountCertificate reduction gaugeRank) :
+    letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
+    ∀ sector : reduction.quantizedSector.Sector,
+      reduction.quantizedSector.classicalFlatConnection sector =
+        (sectorModelWitness certificate).classicalBase := by
+  letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
+  intro sector
+  exact (sectorModelWitness certificate).classicalProjection_eq_base sector
+
+theorem sectorCount_eq_gaugeRank
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    {reduction : RankedQuantizedVacuumSectorIndexReduction framework 3}
+    {gaugeRank : ℕ}
+    (certificate :
+      SUNQuantizedVacuumSectorCountCertificate reduction gaugeRank) :
+    letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
+    reduction.indexComputation.sectorCount.count = gaugeRank := by
+  letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
+  letI : Fintype reduction.quantizedSector.Sector :=
+    reduction.indexComputation.sectorCount.sectorFintype
+  calc
+    reduction.indexComputation.sectorCount.count =
+        Fintype.card reduction.quantizedSector.Sector := by
+      exact Eq.symm reduction.indexComputation.sectorCount.card_eq_count
+    _ = Fintype.card (Fin gaugeRank) :=
+      Fintype.card_congr (sectorEquivGaugeLabelsWitness certificate)
+    _ = gaugeRank := Fintype.card_fin gaugeRank
+
+theorem sectorRank_eq_gaugeRank
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    {reduction : RankedQuantizedVacuumSectorIndexReduction framework 3}
+    {gaugeRank : ℕ}
+    (certificate :
+      SUNQuantizedVacuumSectorCountCertificate reduction gaugeRank) :
+    reduction.rank = gaugeRank := by
+  letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
+  rw [← reduction.sectorCount_eq_rank]
+  exact certificate.sectorCount_eq_gaugeRank
+
+theorem sector_card_eq_gaugeRank
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    {reduction : RankedQuantizedVacuumSectorIndexReduction framework 3}
+    {gaugeRank : ℕ}
+    (certificate :
+      SUNQuantizedVacuumSectorCountCertificate reduction gaugeRank) :
+    letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
+    letI : Fintype reduction.quantizedSector.Sector :=
+      reduction.indexComputation.sectorCount.sectorFintype
+    Fintype.card reduction.quantizedSector.Sector = gaugeRank := by
+  letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
+  letI : Fintype reduction.quantizedSector.Sector :=
+    reduction.indexComputation.sectorCount.sectorFintype
+  calc
+    Fintype.card reduction.quantizedSector.Sector =
+        reduction.indexComputation.sectorCount.count :=
+      reduction.indexComputation.sectorCount.card_eq_count
+    _ = gaugeRank := certificate.sectorCount_eq_gaugeRank
+
+theorem gaugeRank_positive
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    {reduction : RankedQuantizedVacuumSectorIndexReduction framework 3}
+    {gaugeRank : ℕ}
+    (certificate :
+      SUNQuantizedVacuumSectorCountCertificate reduction gaugeRank) :
+    0 < gaugeRank := by
+  letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
+  exact (sectorLabelingWitness certificate).gaugeRank_positive
+
+end SUNQuantizedVacuumSectorCountCertificate
+
 /-- SU(N)-specific ranked sector reduction for Witten-index computations on
 the spatial three-torus.
 
 The `gaugeRank` field is the paper's `N`: the law
-`sectorRank_eq_gaugeRank` states that the finite quantized vacuum-sector
-reduction has exactly that rank.  This keeps the SU(N) sector-count boundary
-separate from the generic fact that a positive finite sector count gives a
-nonzero index. -/
+`sectorCountCertificate` identifies the finite quantized vacuum-sector count
+with that rank.  This keeps the SU(N) sector-count boundary separate from the
+generic fact that a positive finite sector count gives a nonzero index. -/
 structure SUNQuantizedVacuumSectorIndexReduction
     (framework : WittenIndexFramework.{u, v, w, x}) where
   gaugeRank : ℕ
   t3Reduction : RankedQuantizedVacuumSectorIndexReduction framework 3
-  sectorRank_eq_gaugeRank : t3Reduction.rank = gaugeRank
+  sectorCountCertificate :
+    SUNQuantizedVacuumSectorCountCertificate t3Reduction gaugeRank
   rankSupport : SupportId
 
 namespace SUNQuantizedVacuumSectorIndexReduction
+
+theorem sectorCount_eq_gaugeRank
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    (reduction : SUNQuantizedVacuumSectorIndexReduction framework) :
+    letI : Group reduction.t3Reduction.GaugeGroup :=
+      reduction.t3Reduction.gaugeGroupStructure
+    reduction.t3Reduction.indexComputation.sectorCount.count =
+      reduction.gaugeRank :=
+  by
+    letI : Group reduction.t3Reduction.GaugeGroup :=
+      reduction.t3Reduction.gaugeGroupStructure
+    exact reduction.sectorCountCertificate.sectorCount_eq_gaugeRank
+
+theorem sectorRank_eq_gaugeRank
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    (reduction : SUNQuantizedVacuumSectorIndexReduction framework) :
+    reduction.t3Reduction.rank = reduction.gaugeRank :=
+  reduction.sectorCountCertificate.sectorRank_eq_gaugeRank
+
+theorem sector_card_eq_gaugeRank
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    (reduction : SUNQuantizedVacuumSectorIndexReduction framework) :
+    letI : Group reduction.t3Reduction.GaugeGroup :=
+      reduction.t3Reduction.gaugeGroupStructure
+    letI : Fintype reduction.t3Reduction.quantizedSector.Sector :=
+      reduction.t3Reduction.indexComputation.sectorCount.sectorFintype
+    Fintype.card reduction.t3Reduction.quantizedSector.Sector =
+      reduction.gaugeRank :=
+  by
+    letI : Group reduction.t3Reduction.GaugeGroup :=
+      reduction.t3Reduction.gaugeGroupStructure
+    exact reduction.sectorCountCertificate.sector_card_eq_gaugeRank
 
 theorem gaugeRank_positive
     {framework : WittenIndexFramework.{u, v, w, x}}
     (reduction : SUNQuantizedVacuumSectorIndexReduction framework) :
     0 < reduction.gaugeRank := by
-  rw [← reduction.sectorRank_eq_gaugeRank]
-  exact reduction.t3Reduction.rank_positive
+  exact reduction.sectorCountCertificate.gaugeRank_positive
 
 theorem indexValue_eq_gaugeRank
     {framework : WittenIndexFramework.{u, v, w, x}}
@@ -383,14 +662,85 @@ theorem annihilatedBySupercharges
 
 end RegulatedSupersymmetricVacuumWitness
 
+/-- Typed transfer data for the last continuum step in Witten's obstruction
+argument.
+
+The regulated compactified system may produce a supersymmetric-vacuum witness,
+but the target claim is a vacuum of the four-dimensional theory.  This record
+keeps that transfer as a source-supported map into the target theory's own
+vacuum-label carrier, with the framework identities that make the transfer
+applicable. -/
+structure RegulatedToTargetVacuumTransfer
+    (framework : WittenIndexFramework) where
+  regulatorTheoryMatches :
+    framework.regulator.theory = framework.theory
+  effectiveStateSpaceMatchesTargetTheory :
+    framework.regulator.effectiveQuantumMechanics.stateSpace =
+      framework.theory.algebraStateSpace
+  targetVacuumLabel :
+    RegulatedSupersymmetricVacuumWitness framework ->
+      framework.theory.vacuumCriterion.VacuumLabel
+  targetVacuumStateMatchesRegulated :
+    ∀ witness,
+      (effectiveStateSpaceMatchesTargetTheory ▸ witness.state) =
+        framework.theory.vacuumCriterion.vacuumState
+          (targetVacuumLabel witness)
+  regulatedVacuumSupport : SupportId
+  continuumTransferSupport : SupportId
+
+namespace RegulatedToTargetVacuumTransfer
+
+def supportDependencies
+    {framework : WittenIndexFramework}
+    (transfer : RegulatedToTargetVacuumTransfer framework) :
+    List SupportId :=
+  [transfer.regulatedVacuumSupport, transfer.continuumTransferSupport]
+
+def targetVacuumStateWitness
+    {framework : WittenIndexFramework}
+    (transfer : RegulatedToTargetVacuumTransfer framework)
+    (witness : RegulatedSupersymmetricVacuumWitness framework) :
+    framework.theory.vacuumCriterion.VacuumStateWitness
+      (transfer.effectiveStateSpaceMatchesTargetTheory ▸ witness.state) :=
+  { label := transfer.targetVacuumLabel witness
+    state_eq :=
+      (transfer.targetVacuumStateMatchesRegulated witness).symm }
+
+def targetVacuumIsVacuum
+    {framework : WittenIndexFramework}
+    (transfer : RegulatedToTargetVacuumTransfer framework)
+    (witness : RegulatedSupersymmetricVacuumWitness framework) :
+    framework.theory.vacuumCriterion.isVacuum
+      (transfer.effectiveStateSpaceMatchesTargetTheory ▸ witness.state) :=
+  ⟨transfer.targetVacuumStateWitness witness⟩
+
+def targetVacuumFromRegulated
+    {framework : WittenIndexFramework}
+    (transfer : RegulatedToTargetVacuumTransfer framework)
+    (witness : RegulatedSupersymmetricVacuumWitness framework) :
+    HasSupersymmetricVacuum framework.theory :=
+  { vacuumExists :=
+      ⟨transfer.effectiveStateSpaceMatchesTargetTheory ▸ witness.state,
+        transfer.targetVacuumIsVacuum witness⟩
+    selectedVacuaZeroEnergy := by
+      intro state h_vacuum
+      exact framework.theory.vacuumCriterion.isVacuum_zeroEnergy h_vacuum
+    selectedVacuaAnnihilatedBySupercharges := by
+      intro state h_vacuum
+      exact
+        framework.theory.vacuumCriterion.isVacuum_annihilatedBySupercharges
+          h_vacuum }
+
+end RegulatedToTargetVacuumTransfer
+
 /-- Witten 1982 gap 3: continuum/vacuum bridge used by the obstruction
 argument.
 
 This bridge is intentionally split into two Lean-visible obligations.  The
 nonzero regulated index first produces a regulated supersymmetric-vacuum
 witness for the compactified effective quantum mechanics, and a separate
-transfer law turns that witness into a vacuum of the target four-dimensional
-theory. -/
+typed transfer law turns that witness into a vacuum label of the target
+four-dimensional theory. -/
 structure ContinuumIndexVacuumBridge
     (framework : WittenIndexFramework) where
   regulatedVacuumFromNonzeroIndex :
@@ -398,11 +748,16 @@ structure ContinuumIndexVacuumBridge
     RegulatedWittenIndexAnalyticControl framework ->
       NonzeroWittenIndexWitness framework.indexData ->
         RegulatedSupersymmetricVacuumWitness framework
-  targetVacuumFromRegulated :
-    RegulatedSupersymmetricVacuumWitness framework ->
-      HasSupersymmetricVacuum framework.theory
+  targetVacuumTransfer : RegulatedToTargetVacuumTransfer framework
 
 namespace ContinuumIndexVacuumBridge
+
+def targetVacuumFromRegulated
+    {framework : WittenIndexFramework}
+    (bridge : ContinuumIndexVacuumBridge framework)
+    (witness : RegulatedSupersymmetricVacuumWitness framework) :
+    HasSupersymmetricVacuum framework.theory :=
+  bridge.targetVacuumTransfer.targetVacuumFromRegulated witness
 
 theorem vacuumFromNonzeroIndex
     {framework : WittenIndexFramework}
@@ -420,9 +775,9 @@ end ContinuumIndexVacuumBridge
 structure IndexObstructionData where
   id : String
   framework : WittenIndexFramework
-  /-- The regulated trace has the analytic control needed for an integer
-      beta-independent Witten index. -/
-  analyticControl : RegulatedWittenIndexAnalyticControl framework
+  /-- The regulated trace has the support-boundary, trace-definition, and
+      beta-independence data needed for an integer Witten index. -/
+  analyticData : RegulatedWittenIndexAnalyticData framework
   /-- The nonzero regulated index implies a supersymmetric vacuum only through
       the explicit continuum/vacuum bridge, conditional on the regulator and
       analytic-control obligations. -/
@@ -445,6 +800,65 @@ def IndexObstructionData.supportDependencies
     data.analyticControlSupport,
     data.continuumBridgeSupport ]
 
+def IndexObstructionData.analyticSupportBoundary
+    (data : IndexObstructionData) :
+    WittenIndexAnalyticSupportBoundary data.framework :=
+  data.analyticData.supportBoundary
+
+def IndexObstructionData.analyticControl
+    (data : IndexObstructionData) :
+    RegulatedWittenIndexAnalyticControl data.framework :=
+  data.analyticData.toAnalyticControl
+
+theorem IndexObstructionData.analyticTraceSupportMatches
+    (data : IndexObstructionData) :
+    data.framework.indexData.traceSupport =
+      data.framework.support.spectralSupport :=
+  data.analyticSupportBoundary.traceSupportMatches
+
+theorem IndexObstructionData.analyticTraceFormula
+    (data : IndexObstructionData)
+    (beta : data.framework.indexData.Beta)
+    (h_beta : 0 < data.framework.indexData.betaValue beta) :
+    data.framework.indexData.traceValue
+        (data.framework.indexData.traceExpressionAt beta) =
+      data.framework.indexData.indexValue beta :=
+  data.analyticData.traceFormula beta h_beta
+
+/-- The regulated-vacuum intermediate in Witten's obstruction argument.
+
+This is the compactified effective-quantum-mechanics vacuum produced before
+the final transfer to a vacuum of the target four-dimensional theory. -/
+def IndexObstructionData.regulatedVacuumFromNonzeroIndex
+    (data : IndexObstructionData)
+    (h_nonzero : NonzeroWittenIndexWitness data.framework.indexData) :
+    RegulatedSupersymmetricVacuumWitness data.framework :=
+  data.continuumBridge.regulatedVacuumFromNonzeroIndex
+    data.framework.t3RegulatorPreservesSupersymmetry
+    data.analyticControl
+    h_nonzero
+
+theorem IndexObstructionData.regulatedVacuumFromNonzeroIndex_zeroEnergy
+    (data : IndexObstructionData)
+    (h_nonzero : NonzeroWittenIndexWitness data.framework.indexData) :
+    data.framework.regulator.effectiveQuantumMechanics.vacuumCriterion.zeroEnergyCondition
+      (data.regulatedVacuumFromNonzeroIndex h_nonzero).state :=
+  (data.regulatedVacuumFromNonzeroIndex h_nonzero).zeroEnergy
+
+theorem IndexObstructionData.regulatedVacuumFromNonzeroIndex_annihilatedBySupercharges
+    (data : IndexObstructionData)
+    (h_nonzero : NonzeroWittenIndexWitness data.framework.indexData) :
+    data.framework.regulator.effectiveQuantumMechanics.vacuumCriterion.annihilatedBySupercharges
+      (data.regulatedVacuumFromNonzeroIndex h_nonzero).state :=
+  (data.regulatedVacuumFromNonzeroIndex h_nonzero).annihilatedBySupercharges
+
+theorem IndexObstructionData.regulatedVacuumFromNonzeroIndex_isRegulatedVacuum
+    (data : IndexObstructionData)
+    (h_nonzero : NonzeroWittenIndexWitness data.framework.indexData) :
+    data.framework.regulator.effectiveQuantumMechanics.vacuumCriterion.isVacuum
+      (data.regulatedVacuumFromNonzeroIndex h_nonzero).state :=
+  (data.regulatedVacuumFromNonzeroIndex h_nonzero).isRegulatedVacuum
+
 /-- The Lean-visible intermediate in Witten's obstruction argument: once the
 regulator preservation, analytic control, and continuum/vacuum bridge are part
 of the obstruction datum, a nonzero regulated index produces a supersymmetric
@@ -453,10 +867,8 @@ theorem IndexObstructionData.vacuumFromNonzeroIndex
     (data : IndexObstructionData)
     (h_nonzero : NonzeroWittenIndexWitness data.framework.indexData) :
     HasSupersymmetricVacuum data.framework.theory :=
-  data.continuumBridge.vacuumFromNonzeroIndex
-    data.framework.t3RegulatorPreservesSupersymmetry
-    data.analyticControl
-    h_nonzero
+  data.continuumBridge.targetVacuumFromRegulated
+    (data.regulatedVacuumFromNonzeroIndex h_nonzero)
 
 structure IndexObstructsSUSYBreaking
     (data : IndexObstructionData) : Prop where
@@ -508,10 +920,71 @@ theorem indexNonzeroAtPositive {n : ℕ}
     step.data.framework.indexData.indexValue beta ≠ 0 :=
   step.data.analyticControl.nonzero_at_positive step.nonzeroIndex beta h_beta
 
+def regulatedVacuumFromNonzero {n : ℕ}
+    (step : RankedIndexObstructionStep n)
+    (witness : NonzeroWittenIndexWitness step.data.framework.indexData) :
+    RegulatedSupersymmetricVacuumWitness step.data.framework :=
+  step.data.regulatedVacuumFromNonzeroIndex witness
+
+def regulatedVacuum {n : ℕ}
+    (step : RankedIndexObstructionStep n) :
+    RegulatedSupersymmetricVacuumWitness step.data.framework :=
+  step.regulatedVacuumFromNonzero step.nonzeroIndex
+
+theorem regulatedVacuumFromNonzero_zeroEnergy {n : ℕ}
+    (step : RankedIndexObstructionStep n)
+    (witness : NonzeroWittenIndexWitness step.data.framework.indexData) :
+    step.data.framework.regulator.effectiveQuantumMechanics.vacuumCriterion.zeroEnergyCondition
+      (step.regulatedVacuumFromNonzero witness).state :=
+  (step.regulatedVacuumFromNonzero witness).zeroEnergy
+
+theorem regulatedVacuumFromNonzero_annihilatedBySupercharges {n : ℕ}
+    (step : RankedIndexObstructionStep n)
+    (witness : NonzeroWittenIndexWitness step.data.framework.indexData) :
+    step.data.framework.regulator.effectiveQuantumMechanics.vacuumCriterion.annihilatedBySupercharges
+      (step.regulatedVacuumFromNonzero witness).state :=
+  (step.regulatedVacuumFromNonzero witness).annihilatedBySupercharges
+
+theorem regulatedVacuumFromNonzero_isRegulatedVacuum {n : ℕ}
+    (step : RankedIndexObstructionStep n)
+    (witness : NonzeroWittenIndexWitness step.data.framework.indexData) :
+    step.data.framework.regulator.effectiveQuantumMechanics.vacuumCriterion.isVacuum
+      (step.regulatedVacuumFromNonzero witness).state :=
+  (step.regulatedVacuumFromNonzero witness).isRegulatedVacuum
+
+theorem regulatedVacuum_zeroEnergy {n : ℕ}
+    (step : RankedIndexObstructionStep n) :
+    step.data.framework.regulator.effectiveQuantumMechanics.vacuumCriterion.zeroEnergyCondition
+      step.regulatedVacuum.state :=
+  step.regulatedVacuum.zeroEnergy
+
+theorem regulatedVacuum_annihilatedBySupercharges {n : ℕ}
+    (step : RankedIndexObstructionStep n) :
+    step.data.framework.regulator.effectiveQuantumMechanics.vacuumCriterion.annihilatedBySupercharges
+      step.regulatedVacuum.state :=
+  step.regulatedVacuum.annihilatedBySupercharges
+
+theorem regulatedVacuum_isRegulatedVacuum {n : ℕ}
+    (step : RankedIndexObstructionStep n) :
+    step.data.framework.regulator.effectiveQuantumMechanics.vacuumCriterion.isVacuum
+      step.regulatedVacuum.state :=
+  step.regulatedVacuum.isRegulatedVacuum
+
+def targetVacuumFromRegulatedWitness {n : ℕ}
+    (step : RankedIndexObstructionStep n)
+    (witness : RegulatedSupersymmetricVacuumWitness step.data.framework) :
+    HasSupersymmetricVacuum step.data.framework.theory :=
+  step.data.continuumBridge.targetVacuumFromRegulated witness
+
+def targetVacuumFromRegulated {n : ℕ}
+    (step : RankedIndexObstructionStep n) :
+    HasSupersymmetricVacuum step.data.framework.theory :=
+  step.targetVacuumFromRegulatedWitness step.regulatedVacuum
+
 def supersymmetricVacuum {n : ℕ}
     (step : RankedIndexObstructionStep n) :
     HasSupersymmetricVacuum step.data.framework.theory :=
-  IndexObstructionData.vacuumFromNonzeroIndex step.data step.nonzeroIndex
+  step.targetVacuumFromRegulated
 
 def notSpontaneouslyBroken {n : ℕ}
     (step : RankedIndexObstructionStep n) :
@@ -545,10 +1018,27 @@ theorem indexValue_eq_gaugeRank
     _ = (step.sectorReduction.gaugeRank : Int) := by
       exact_mod_cast step.sectorReduction.sectorRank_eq_gaugeRank
 
+theorem selectedIndex_ne_zero
+    (step : SUNIndexObstructionStep) :
+    step.rankedStep.data.framework.indexData.indexValue step.rankedStep.beta ≠ 0 := by
+  have h_rank_ne_zero : step.sectorReduction.gaugeRank ≠ 0 :=
+    Nat.ne_of_gt step.sectorReduction.gaugeRank_positive
+  have h_rank_cast_ne_zero : ((step.sectorReduction.gaugeRank : ℤ) ≠ 0) := by
+    exact_mod_cast h_rank_ne_zero
+  rw [step.indexValue_eq_gaugeRank]
+  exact h_rank_cast_ne_zero
+
 def nonzeroIndex
     (step : SUNIndexObstructionStep) :
     NonzeroWittenIndexWitness step.rankedStep.data.framework.indexData :=
   step.rankedStep.nonzeroIndex
+
+def nonzeroIndexFromGaugeRank
+    (step : SUNIndexObstructionStep) :
+    NonzeroWittenIndexWitness step.rankedStep.data.framework.indexData :=
+  { beta := step.rankedStep.beta
+    beta_positive := step.rankedStep.betaPositive
+    index_ne_zero := step.selectedIndex_ne_zero }
 
 theorem indexNonzeroAtPositive
     (step : SUNIndexObstructionStep)
@@ -557,16 +1047,64 @@ theorem indexNonzeroAtPositive
     step.rankedStep.data.framework.indexData.indexValue beta ≠ 0 :=
   step.rankedStep.indexNonzeroAtPositive beta h_beta
 
+theorem indexNonzeroAtPositiveFromGaugeRank
+    (step : SUNIndexObstructionStep)
+    (beta : step.rankedStep.data.framework.indexData.Beta)
+    (h_beta : 0 < step.rankedStep.data.framework.indexData.betaValue beta) :
+    step.rankedStep.data.framework.indexData.indexValue beta ≠ 0 :=
+  step.rankedStep.data.analyticControl.nonzero_at_positive
+    step.nonzeroIndexFromGaugeRank beta h_beta
+
+def regulatedVacuumFromGaugeRank
+    (step : SUNIndexObstructionStep) :
+    RegulatedSupersymmetricVacuumWitness step.rankedStep.data.framework :=
+  step.rankedStep.regulatedVacuumFromNonzero step.nonzeroIndexFromGaugeRank
+
+theorem regulatedVacuumFromGaugeRank_zeroEnergy
+    (step : SUNIndexObstructionStep) :
+    step.rankedStep.data.framework.regulator.effectiveQuantumMechanics.vacuumCriterion.zeroEnergyCondition
+      step.regulatedVacuumFromGaugeRank.state :=
+  step.regulatedVacuumFromGaugeRank.zeroEnergy
+
+theorem regulatedVacuumFromGaugeRank_annihilatedBySupercharges
+    (step : SUNIndexObstructionStep) :
+    step.rankedStep.data.framework.regulator.effectiveQuantumMechanics.vacuumCriterion.annihilatedBySupercharges
+      step.regulatedVacuumFromGaugeRank.state :=
+  step.regulatedVacuumFromGaugeRank.annihilatedBySupercharges
+
+theorem regulatedVacuumFromGaugeRank_isRegulatedVacuum
+    (step : SUNIndexObstructionStep) :
+    step.rankedStep.data.framework.regulator.effectiveQuantumMechanics.vacuumCriterion.isVacuum
+      step.regulatedVacuumFromGaugeRank.state :=
+  step.regulatedVacuumFromGaugeRank.isRegulatedVacuum
+
+def targetVacuumFromRegulatedGaugeRank
+    (step : SUNIndexObstructionStep) :
+    HasSupersymmetricVacuum step.rankedStep.data.framework.theory :=
+  step.rankedStep.targetVacuumFromRegulatedWitness
+    step.regulatedVacuumFromGaugeRank
+
 def supersymmetricVacuum
     (step : SUNIndexObstructionStep) :
     HasSupersymmetricVacuum step.rankedStep.data.framework.theory :=
   step.rankedStep.supersymmetricVacuum
+
+def supersymmetricVacuumFromGaugeRank
+    (step : SUNIndexObstructionStep) :
+    HasSupersymmetricVacuum step.rankedStep.data.framework.theory :=
+  step.targetVacuumFromRegulatedGaugeRank
 
 def notSpontaneouslyBroken
     (step : SUNIndexObstructionStep) :
     ¬ SupersymmetrySpontaneouslyBroken step.rankedStep.data.framework.theory :=
   fun h_broken =>
     h_broken.noSupersymmetricVacuum step.supersymmetricVacuum
+
+def notSpontaneouslyBrokenFromGaugeRank
+    (step : SUNIndexObstructionStep) :
+    ¬ SupersymmetrySpontaneouslyBroken step.rankedStep.data.framework.theory :=
+  fun h_broken =>
+    h_broken.noSupersymmetricVacuum step.supersymmetricVacuumFromGaugeRank
 
 end SUNIndexObstructionStep
 

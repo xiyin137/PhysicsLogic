@@ -18,7 +18,14 @@ This runs:
   active rewrite policy
 - placeholder scans for `axiom`, `Bool`, `Classical.choose`, direct `True`
   placeholders, trivial `True` lambdas, theorem-shaped `_via_assumption`, and
-  paper reader records with empty `requiredLedgers`
+  stale theorem pass-through names
+- `bash scripts/audit_semantic_patterns.sh --self-test` plus
+  `bash scripts/audit_semantic_patterns.sh`; the self-test checks in-memory
+  negative fixtures for empty paper ledgers, unresolved theorem/support
+  anchors, unconstrained `Prop` or function-to-`Prop` fields, redundant
+  proposition-plus-iff field pairs, raw assumption closures, and decorative
+  theorem parameters, and the repo audit applies those checks to the active
+  Lean sources
 - a `sorry` budget check plus a docstring requirement for theorem/lemma
   declarations that still contain `sorry`
 - generated CSV freshness checks for `docs/audits/definition_soundness.csv`
@@ -66,6 +73,17 @@ the repository from drifting back into known failure modes:
 - Boolean checklists where unresolved physics claims should be `Prop`-typed;
 - `True` placeholders or existential-choice escapes standing in for content;
 - paper reconstruction records with empty ledgers;
+- paper reconstruction records missing explicit argument chains, typed argument
+  ledgers, theorem inventories, or required ledgers;
+- unresolved paper `libraryTheorem` anchors;
+- unresolved paper argument-ledger dependencies, produced claims, support ids,
+  and closed theorem/source gaps;
+- paper argument ledgers that claim to close a raw `AssumptionId` instead of
+  keeping that assumption as support or discharging it through a theorem
+  boundary;
+- arbitrary `Prop` or `T -> Prop` fields outside explicit source/claim
+  boundaries;
+- theorem parameters that hide decorative assumptions behind underscore names;
 - prose-only notes carrying hidden source status, assumptions, validation
   restrictions, or derivational content;
 - accidental placeholder declarations in library code.

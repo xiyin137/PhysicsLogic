@@ -82,8 +82,35 @@ def readerReconstruction : ReaderReconstructionTest :=
     benchmark := `PhysicsLogic.QuantumInformation.BellCHSH.bell_theorem
     status := ReaderReconstructionStatus.passes
     argumentChain := absorbedTheorems
+    argumentLedger :=
+      [ { step := `PhysicsLogic.QuantumInformation.BellCHSH.chsh_inequality
+          kind := .theorem
+          produces := [`PhysicsLogic.QuantumInformation.BellCHSH.chsh_inequality] },
+        { step := `PhysicsLogic.QuantumInformation.BellCHSH.quantum_chsh_equals
+          kind := .theorem
+          produces := [`PhysicsLogic.QuantumInformation.BellCHSH.quantum_chsh_equals] },
+        { step := `PhysicsLogic.QuantumInformation.BellCHSH.quantum_chsh_greater
+          kind := .corollary
+          dependsOn := [`PhysicsLogic.QuantumInformation.BellCHSH.quantum_chsh_equals]
+          produces := [`PhysicsLogic.QuantumInformation.BellCHSH.quantum_chsh_greater] },
+        { step := `PhysicsLogic.QuantumInformation.BellCHSH.bell_theorem
+          kind := .obstruction
+          dependsOn :=
+            [ `PhysicsLogic.QuantumInformation.BellCHSH.chsh_inequality,
+              `PhysicsLogic.QuantumInformation.BellCHSH.quantum_chsh_greater ]
+          produces := [`PhysicsLogic.QuantumInformation.BellCHSH.bell_theorem]
+          closes :=
+            [ .theoremBoundary
+                `PhysicsLogic.QuantumInformation.BellCHSH.bell_theorem ] },
+        { step :=
+            `PhysicsLogic.QuantumInformation.BellCHSH.quantum_mechanics_violates_local_realism
+          kind := .corollary
+          dependsOn := [`PhysicsLogic.QuantumInformation.BellCHSH.bell_theorem]
+          produces :=
+            [ `PhysicsLogic.QuantumInformation.BellCHSH.quantum_mechanics_violates_local_realism ] } ]
     theoremInventory := absorbedTheorems
     blockingGaps := []
+    blockingGapCaptures := []
     requiredLedgers := [`Bell.Meta.finiteCHSHFaithfulnessLedger] }
 
 end Meta

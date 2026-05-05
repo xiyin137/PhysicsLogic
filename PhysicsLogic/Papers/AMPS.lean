@@ -189,12 +189,52 @@ def readerReconstruction : ReaderReconstructionTest :=
         `AMPS.AMPSSetup.page_theorem,
         `AMPS.mutual_info_EL_zero_and_pos,
         `AMPS.amps_firewall_paradox ]
+    argumentLedger :=
+      [ { step := `AMPS.AMPSSetup.unitarity
+          kind := .hypothesis
+          produces := [`AMPS.AMPSSetup.unitarity]
+          supports := [postulateSupport.id] },
+        { step := `AMPS.AMPSSetup.eft
+          kind := .hypothesis
+          produces := [`AMPS.AMPSSetup.eft]
+          supports := [postulateSupport.id] },
+        { step := `AMPS.AMPSSetup.product_from_purity
+          kind := .hypothesis
+          dependsOn := [`AMPS.AMPSSetup.unitarity]
+          produces := [`AMPS.AMPSSetup.product_from_purity]
+          supports := [postulateSupport.id] },
+        { step := `AMPS.AMPSSetup.page_theorem
+          kind := .hypothesis
+          dependsOn := [`AMPS.AMPSSetup.unitarity]
+          produces := [`AMPS.AMPSSetup.page_theorem]
+          supports := [pageSupport.id] },
+        { step := `AMPS.mutual_info_EL_zero_and_pos
+          kind := .derivation
+          dependsOn :=
+            [ `AMPS.AMPSSetup.product_from_purity,
+              `AMPS.AMPSSetup.page_theorem ]
+          produces := [`AMPS.mutual_info_EL_zero_and_pos]
+          supports := [postulateSupport.id, pageSupport.id] },
+        { step := `AMPS.amps_firewall_paradox
+          kind := .obstruction
+          dependsOn :=
+            [ `AMPS.AMPSSetup.unitarity,
+              `AMPS.AMPSSetup.eft,
+              `AMPS.mutual_info_EL_zero_and_pos ]
+          produces := [`AMPS.amps_firewall_paradox]
+          supports := [postulateSupport.id, pageSupport.id]
+          closes := [.theoremBoundary `AMPS.amps_firewall_paradox] } ]
     theoremInventory := absorbedTheorems
     blockingGaps :=
       [ `AMPS.AMPSSetup.page_theorem,
         `AMPS.AMPSSetup.product_from_purity,
         `AMPS.AMPSSetup.eft,
         `AMPS.AMPSSetup.unitarity ]
+    blockingGapCaptures :=
+      [ .theoremBoundary `AMPS.AMPSSetup.page_theorem,
+        .theoremBoundary `AMPS.AMPSSetup.product_from_purity,
+        .theoremBoundary `AMPS.AMPSSetup.eft,
+        .theoremBoundary `AMPS.AMPSSetup.unitarity ]
     requiredLedgers := [`AMPS.Meta.firewallFaithfulnessLedger] }
 
 end Meta

@@ -1145,6 +1145,8 @@ example {d : Nat} (net : AlgebraNet d)
     ρ.endo (star A) = star (ρ.endo A) := by
   simpa using map_star ρ.endo A
 
+set_option maxRecDepth 40000
+
 example :
     `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffSupertrace_eq_one ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
@@ -1157,6 +1159,46 @@ example :
 
 example :
     `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffBlockSpectrum_nonzeroTrace_zeroEnergyState ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.groundStateSpectrum ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.traceEqualsZeroModeIndex ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.zeroModeIndex_eq_one ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.zeroModeIndex_ne_zero ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.trace_ne_zero ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.groundStateFromTrace ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.traceCancellation ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.zeroEnergyState ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
@@ -1176,12 +1218,57 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
 example :
+    `PhysicsLogic.QFT.Supersymmetry.FiniteBlockPairedSpectrum.zeroModeIndex_nonzero_implies_zeroMode_present ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.FiniteBlockPairedSpectrum.zeroModeIndex_nonzero_implies_zeroMode_nonempty ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.FiniteBlockGroundStateSpectrum.zeroModeIndex_nonzero_implies_zeroEnergyState ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.FiniteBlockGroundStateSpectrum.zeroEnergyState_of_gradedTraceReal_ne_zero ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
     `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_card_eq_two ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
 example :
     `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_classical_projection_constant ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_gaugeRankLabeling ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_rankModel ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_rankModel_card_eq_two ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.SU2T3VacuumSectorStep.sectorGaugeRankLabeling ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.SU2T3VacuumSectorStep.sectorRankModel ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
@@ -1195,13 +1282,70 @@ example :
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
+set_option maxRecDepth 20000
+
 example :
     `PhysicsLogic.Papers.WittenConstraints.t3PeriodicSUSYBoundaryCondition ∈
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
 example :
+    `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_gaugeRankLabeling ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
     `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_count ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_rankModel ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.SU2T3VacuumSectorStep.sectorGaugeRankLabeling ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.SU2T3VacuumSectorStep.sectorRankModel ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModelSupport_eq_assumption ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateLabeling_eq_model ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateSupport_eq_assumption ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryToReduction ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundarySectorModel ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel.card_eq_gaugeRank ∈
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
@@ -1217,6 +1361,46 @@ example :
 
 example :
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.index_ne_zero_at ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.GaugeTheory.GaugeRankSectorLabeling.card_eq_gaugeRank ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorLabelingWitness ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorEquivGaugeLabelsWitness ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.sectorRank_eq_gaugeRank ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorEquivGaugeLabels ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionGaugeRankLabeling ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionCountEqGaugeRank ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorRankEqGaugeRank ∈
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
@@ -1256,12 +1440,72 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
 example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSelectedIndexNonzeroFromGaugeRank ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSectorReductionNonzeroWitness ∈
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
 example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedNonzeroWitnessFromGaugeRank ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedIndexNonzeroAtPositive ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedIndexNonzeroAtPositiveFromGaugeRank ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.assumptionSupport_eq_assumption ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryToPreservation ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.traceSupport_eq_assumption ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryToControl ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.transferContinuumSupport_eq_assumption ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryToTransfer ∈
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
@@ -1286,12 +1530,57 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
 example :
+    `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.effectiveStateSpaceMatches ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.effectiveStateSpaceMatches ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
     `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.indexSystemStateSpaceMatchesTargetTheory ∈
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
 example :
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.indexSystemStateSpaceMatchesTargetTheory ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.groundStateSpectrum ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.traceEqualsZeroModeIndex ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.zeroModeIndex_eq_one ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.zeroModeIndex_ne_zero ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.trace_ne_zero ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.groundStateFromTrace ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.zeroEnergyState ∈
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
@@ -1306,12 +1595,107 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
 example :
+    `PhysicsLogic.QFT.Supersymmetry.FiniteBlockPairedSpectrum.zeroModeIndex_nonzero_implies_zeroMode_present ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.FiniteBlockPairedSpectrum.zeroModeIndex_nonzero_implies_zeroMode_nonempty ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.FiniteBlockGroundStateSpectrum.zeroModeIndex_nonzero_implies_zeroEnergyState ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.FiniteBlockGroundStateSpectrum.zeroEnergyState_of_gradedTraceReal_ne_zero ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
     `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.selectedBoundarySuperchargeMapsToSelectedIndexSupercharge ∈
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
 example :
     `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzero_at_positive ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary.definitionSupportMatches ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary.traceSupportMatches ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary.betaIndependenceSupportMatches ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary.positiveEnergyPairingSupportMatches ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.nonzero_at_positive ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.traceFormula ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.traceFormula ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.nonzeroWitnessFromTraceValue ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzeroWitnessFromTraceValue ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticDataTraceFormula ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlTraceFormula ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticDataNonzeroWitnessFromTraceValue ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlNonzeroWitnessFromTraceValue ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedSupersymmetricVacuumWitness.isRegulatedVacuum ∈
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
@@ -1326,12 +1710,137 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
 example :
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.regulatedVacuumFromNonzeroIndex ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.regulatedVacuumFromNonzeroIndex_isRegulatedVacuum ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.regulatedVacuumFromNonzeroIndex_zeroEnergy ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.regulatedVacuumFromNonzeroIndex_annihilatedBySupercharges ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.regulatedVacuumFromNonzero ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.regulatedVacuumFromNonzero_isRegulatedVacuum ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.regulatedVacuum_isRegulatedVacuum ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatedVacuumIsVacuum ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.targetVacuumFromRegulatedWitness ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatedVacuumFromNonzero ∈
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
 example :
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.regulatedVacuumFromGaugeRank ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedRegulatedVacuumFromGaugeRank ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.regulatedVacuumFromGaugeRank_isRegulatedVacuum ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedRegulatedVacuumFromGaugeRankIsVacuum ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.regulatedVacuumFromGaugeRank_zeroEnergy ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedRegulatedVacuumFromGaugeRankAnnihilated ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
     `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge.targetVacuumFromRegulated ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumStateMatchesRegulated ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumStateWitness ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumIsVacuum ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumFromRegulated ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge.targetVacuumTransfer ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.targetVacuumLabelFromRegulated ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.targetVacuumStateMatchesRegulated ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.targetVacuumFromRegulatedGaugeRank ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedTargetVacuumFromRegulatedGaugeRank ∈
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
@@ -1395,6 +1904,12 @@ example (framework : WittenIndexFramework) :
     framework).indexSystemMatchesEffectiveQuantumMechanics
 
 example (framework : WittenIndexFramework) :
+    framework.regulator.effectiveQuantumMechanics.stateSpace =
+      framework.regulator.theory.algebraStateSpace :=
+  (WittenIndexFramework.t3RegulatorPreservesSupersymmetry
+    framework).effectiveStateSpaceMatches
+
+example (framework : WittenIndexFramework) :
     framework.indexData.system.stateSpace =
       framework.theory.algebraStateSpace :=
   (WittenIndexFramework.t3RegulatorPreservesSupersymmetry
@@ -1411,6 +1926,111 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
 example :
+    `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.toPreservation ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.assumptionSupport_eq_assumption ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryAssumptionSupport ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    PhysicsLogic.Papers.WittenConstraints.t3RegulatorPreservationSupport.id =
+      mkSupportId AssumptionId.wittenT3RegulatorPreservesSUSY :=
+  rfl
+
+example {framework : WittenIndexFramework}
+    (boundary :
+      PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary
+        framework) :
+    T3RegulatorPreservesSupersymmetry framework :=
+  boundary.toPreservation
+
+example {framework : WittenIndexFramework}
+    (boundary :
+      PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary
+        framework) :
+    boundary.assumptionSupport =
+      mkSupportId AssumptionId.wittenT3RegulatorPreservesSUSY :=
+  boundary.assumptionSupport_eq_assumption
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.toAnalyticControl ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticControlSupport_eq_assumption ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryTraceSupport ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    PhysicsLogic.Papers.WittenConstraints.t3SpectrumDiscreteSupport.id =
+      mkSupportId AssumptionId.wittenT3SpectrumDiscrete :=
+  rfl
+
+example {data : IndexObstructionData}
+    (boundary :
+      PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary
+        data) :
+    RegulatedWittenIndexAnalyticControl data.framework :=
+  boundary.toAnalyticControl
+
+example {data : IndexObstructionData}
+    (boundary :
+      PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary
+        data) :
+    data.analyticControlSupport =
+      mkSupportId AssumptionId.wittenT3SpectrumDiscrete :=
+  boundary.analyticControlSupport_eq_assumption
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.toTargetVacuumTransfer ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.continuumBridgeSupport_eq_assumption ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryTransferSupport ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    PhysicsLogic.Papers.WittenConstraints.continuumVacuumBridgeSupport.id =
+      mkSupportId AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent :=
+  rfl
+
+example {data : IndexObstructionData}
+    (boundary :
+      PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary
+        data) :
+    RegulatedToTargetVacuumTransfer data.framework :=
+  boundary.toTargetVacuumTransfer
+
+example {data : IndexObstructionData}
+    (boundary :
+      PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary
+        data) :
+    data.continuumBridgeSupport =
+      mkSupportId AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent :=
+  boundary.continuumBridgeSupport_eq_assumption
+
+example :
     `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.selectedPreservedSuperchargeFixed ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
@@ -1422,6 +2042,21 @@ example :
 
 example :
     `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.indexSystemMatchesEffectiveQuantumMechanics ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.indexSystemMatchesEffectiveQuantumMechanics ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.effectiveStateSpaceMatches ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.effectiveStateSpaceMatches ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
@@ -1482,6 +2117,96 @@ example :
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
+example :
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary.definitionSupportMatches ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary.traceSupportMatches ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary.betaIndependenceSupportMatches ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary.positiveEnergyPairingSupportMatches ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.toAnalyticControl ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticData ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticTraceSupportMatches ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticControl ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.traceFormula ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.traceFormula ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.nonzeroWitnessFromTraceValue ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzeroWitnessFromTraceValue ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticDataTraceFormula ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlTraceFormula ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticDataNonzeroWitnessFromTraceValue ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlNonzeroWitnessFromTraceValue ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.nonzero_at_positive ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
 example {framework : WittenIndexFramework}
     (control : RegulatedWittenIndexAnalyticControl framework)
     (witness : NonzeroWittenIndexWitness framework.indexData)
@@ -1489,6 +2214,99 @@ example {framework : WittenIndexFramework}
     (h_beta : 0 < framework.indexData.betaValue beta) :
     framework.indexData.indexValue beta ≠ 0 :=
   control.nonzero_at_positive witness beta h_beta
+
+example {framework : WittenIndexFramework}
+    (data : RegulatedWittenIndexAnalyticData framework) :
+    RegulatedWittenIndexAnalyticControl framework :=
+  data.toAnalyticControl
+
+example (data : IndexObstructionData) :
+    RegulatedWittenIndexAnalyticData data.framework :=
+  data.analyticData
+
+example (data : IndexObstructionData) :
+    WittenIndexAnalyticSupportBoundary data.framework :=
+  data.analyticSupportBoundary
+
+example (data : IndexObstructionData) :
+    RegulatedWittenIndexAnalyticControl data.framework :=
+  data.analyticControl
+
+example (data : IndexObstructionData) :
+    data.framework.indexData.traceSupport =
+      data.framework.support.spectralSupport :=
+  data.analyticTraceSupportMatches
+
+example {framework : WittenIndexFramework}
+    (data : RegulatedWittenIndexAnalyticData framework)
+    (beta : framework.indexData.Beta)
+    (h_beta : 0 < framework.indexData.betaValue beta) :
+    framework.indexData.traceValue
+        (framework.indexData.traceExpressionAt beta) =
+      framework.indexData.indexValue beta :=
+  data.traceFormula beta h_beta
+
+example {framework : WittenIndexFramework}
+    (control : RegulatedWittenIndexAnalyticControl framework)
+    (beta : framework.indexData.Beta)
+    (h_beta : 0 < framework.indexData.betaValue beta) :
+    framework.indexData.traceValue
+        (framework.indexData.traceExpressionAt beta) =
+      framework.indexData.indexValue beta :=
+  control.traceFormula beta h_beta
+
+example {framework : WittenIndexFramework}
+    (data : RegulatedWittenIndexAnalyticData framework)
+    (beta : framework.indexData.Beta)
+    (h_beta : 0 < framework.indexData.betaValue beta)
+    (h_trace :
+      framework.indexData.traceValue
+          (framework.indexData.traceExpressionAt beta) ≠ 0) :
+    NonzeroWittenIndexWitness framework.indexData :=
+  data.nonzeroWitnessFromTraceValue beta h_beta h_trace
+
+example {framework : WittenIndexFramework}
+    (control : RegulatedWittenIndexAnalyticControl framework)
+    (beta : framework.indexData.Beta)
+    (h_beta : 0 < framework.indexData.betaValue beta)
+    (h_trace :
+      framework.indexData.traceValue
+          (framework.indexData.traceExpressionAt beta) ≠ 0) :
+    NonzeroWittenIndexWitness framework.indexData :=
+  control.nonzeroWitnessFromTraceValue beta h_beta h_trace
+
+example {framework : WittenIndexFramework}
+    (boundary : WittenIndexAnalyticSupportBoundary framework) :
+    framework.indexData.definitionSupport = framework.support.definitionSupport :=
+  boundary.definitionSupportMatches
+
+example {framework : WittenIndexFramework}
+    (boundary : WittenIndexAnalyticSupportBoundary framework) :
+    framework.indexData.traceSupport = framework.support.spectralSupport :=
+  boundary.traceSupportMatches
+
+example {framework : WittenIndexFramework}
+    (boundary : WittenIndexAnalyticSupportBoundary framework) :
+    framework.indexData.betaIndependenceSupport = framework.support.deformationSupport :=
+  boundary.betaIndependenceSupportMatches
+
+example {framework : WittenIndexFramework}
+    (boundary : WittenIndexAnalyticSupportBoundary framework) :
+    framework.indexData.positiveEnergyPairingSupport = framework.support.pairingSupport :=
+  boundary.positiveEnergyPairingSupportMatches
+
+example {framework : WittenIndexFramework}
+    (data : RegulatedWittenIndexAnalyticData framework)
+    (witness : NonzeroWittenIndexWitness framework.indexData)
+    (beta : framework.indexData.Beta)
+    (h_beta : 0 < framework.indexData.betaValue beta) :
+    framework.indexData.indexValue beta ≠ 0 :=
+  data.nonzero_at_positive witness beta h_beta
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedSupersymmetricVacuumWitness.isRegulatedVacuum ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
 example :
     `PhysicsLogic.QFT.Supersymmetry.RegulatedSupersymmetricVacuumWitness.zeroEnergy ∈
@@ -1506,7 +2324,72 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
 example :
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.regulatedVacuumFromNonzeroIndex ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.regulatedVacuumFromNonzeroIndex_isRegulatedVacuum ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.regulatedVacuumFromNonzeroIndex_zeroEnergy ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.regulatedVacuumFromNonzeroIndex_annihilatedBySupercharges ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
     `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge.targetVacuumFromRegulated ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumStateMatchesRegulated ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumStateWitness ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumIsVacuum ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumFromRegulated ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge.targetVacuumTransfer ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumTransfer ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.targetVacuumLabelFromRegulated ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.targetVacuumStateMatchesRegulated ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
@@ -1514,6 +2397,42 @@ example :
     `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge.vacuumFromNonzeroIndex ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.regulatedVacuumFromNonzero ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.regulatedVacuumFromNonzero_isRegulatedVacuum ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.regulatedVacuum_isRegulatedVacuum ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatedVacuumIsVacuum ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.regulatedVacuumFromNonzero_zeroEnergy ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.targetVacuumFromRegulatedWitness ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example {framework : WittenIndexFramework}
+    (witness : RegulatedSupersymmetricVacuumWitness framework) :
+    framework.regulator.effectiveQuantumMechanics.vacuumCriterion.isVacuum
+      witness.state :=
+  witness.isRegulatedVacuum
 
 example {framework : WittenIndexFramework}
     (witness : RegulatedSupersymmetricVacuumWitness framework) :
@@ -1524,10 +2443,25 @@ example {framework : WittenIndexFramework}
 example (data : IndexObstructionData)
     (witness : NonzeroWittenIndexWitness data.framework.indexData) :
     RegulatedSupersymmetricVacuumWitness data.framework :=
-  data.continuumBridge.regulatedVacuumFromNonzeroIndex
-    data.framework.t3RegulatorPreservesSupersymmetry
-    data.analyticControl
-    witness
+  data.regulatedVacuumFromNonzeroIndex witness
+
+example (data : IndexObstructionData)
+    (witness : NonzeroWittenIndexWitness data.framework.indexData) :
+    data.framework.regulator.effectiveQuantumMechanics.vacuumCriterion.isVacuum
+      (data.regulatedVacuumFromNonzeroIndex witness).state :=
+  data.regulatedVacuumFromNonzeroIndex_isRegulatedVacuum witness
+
+example (data : IndexObstructionData)
+    (witness : NonzeroWittenIndexWitness data.framework.indexData) :
+    data.framework.regulator.effectiveQuantumMechanics.vacuumCriterion.zeroEnergyCondition
+      (data.regulatedVacuumFromNonzeroIndex witness).state :=
+  data.regulatedVacuumFromNonzeroIndex_zeroEnergy witness
+
+example (data : IndexObstructionData)
+    (witness : NonzeroWittenIndexWitness data.framework.indexData) :
+    data.framework.regulator.effectiveQuantumMechanics.vacuumCriterion.annihilatedBySupercharges
+      (data.regulatedVacuumFromNonzeroIndex witness).state :=
+  data.regulatedVacuumFromNonzeroIndex_annihilatedBySupercharges witness
 
 example :
     `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.vacuumFromNonzeroIndex ∈
@@ -1590,6 +2524,191 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
 example :
+    `PhysicsLogic.QFT.GaugeTheory.GaugeRankSectorLabeling.card_eq_gaugeRank ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel.card_eq_gaugeRank ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel.count_support_eq_model ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.toIndexReduction ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateSupport_eq_assumption ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModelSupport_eq_assumption ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateLabeling_eq_model ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel_classicalProjection_eq_base ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryAssumptionSupport ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorLabelingWitness ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorEquivGaugeLabelsWitness ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorRank_eq_gaugeRank ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example {framework : WittenIndexFramework}
+    (reduction :
+      PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction framework)
+    : letI : Group reduction.t3Reduction.GaugeGroup :=
+        reduction.t3Reduction.gaugeGroupStructure
+      PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel
+        reduction.t3Reduction.quantizedSector reduction.gaugeRank :=
+  PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelWitness
+    reduction.sectorCountCertificate
+
+example {framework : WittenIndexFramework}
+    (reduction :
+      PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction framework)
+    : letI : Group reduction.t3Reduction.GaugeGroup :=
+        reduction.t3Reduction.gaugeGroupStructure
+      reduction.sectorCountCertificate.sectorModel.support =
+        reduction.sectorCountCertificate.support :=
+  PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelSupport_eq_support
+    reduction.sectorCountCertificate
+
+example {framework : WittenIndexFramework}
+    (reduction :
+      PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction framework)
+    : letI : Group reduction.t3Reduction.GaugeGroup :=
+        reduction.t3Reduction.gaugeGroupStructure
+      PhysicsLogic.QFT.GaugeTheory.GaugeRankSectorLabeling
+        reduction.t3Reduction.quantizedSector reduction.gaugeRank :=
+  PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorLabelingWitness
+    reduction.sectorCountCertificate
+
+example {framework : WittenIndexFramework}
+    (reduction :
+      PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction framework)
+    : letI : Group reduction.t3Reduction.GaugeGroup :=
+        reduction.t3Reduction.gaugeGroupStructure
+      reduction.t3Reduction.quantizedSector.Sector ≃ Fin reduction.gaugeRank :=
+  PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorEquivGaugeLabelsWitness
+    reduction.sectorCountCertificate
+
+example :
+    PhysicsLogic.Papers.WittenConstraints.sunVacuumSectorCountSupport.id =
+      mkSupportId AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN :=
+  rfl
+
+example {framework : WittenIndexFramework}
+    (boundary : PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary framework) :
+    PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction framework :=
+  boundary.toIndexReduction
+
+example {framework : WittenIndexFramework}
+    (boundary : PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary framework) :
+    boundary.sectorCountCertificate.support =
+      mkSupportId AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN :=
+  boundary.certificateSupport_eq_assumption
+
+example {framework : WittenIndexFramework}
+    (boundary : PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary framework) :
+    letI : Group boundary.t3Reduction.GaugeGroup :=
+      boundary.t3Reduction.gaugeGroupStructure
+    boundary.sectorModel.support =
+      mkSupportId AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN :=
+  boundary.sectorModelSupport_eq_assumption
+
+example {framework : WittenIndexFramework}
+    (boundary : PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary framework) :
+    letI : Group boundary.t3Reduction.GaugeGroup :=
+      boundary.t3Reduction.gaugeGroupStructure
+    boundary.sectorCountCertificate.sectorModel = boundary.sectorModel :=
+  boundary.certificateModel_eq_boundaryModel
+
+example {framework : WittenIndexFramework}
+    (boundary : PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary framework) :
+    letI : Group boundary.t3Reduction.GaugeGroup :=
+      boundary.t3Reduction.gaugeGroupStructure
+    boundary.sectorCountCertificate.sectorModel.support =
+      mkSupportId AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN :=
+  boundary.certificateModelSupport_eq_assumption
+
+example {framework : WittenIndexFramework}
+    (boundary : PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary framework) :
+    letI : Group boundary.t3Reduction.GaugeGroup :=
+      boundary.t3Reduction.gaugeGroupStructure
+    PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorLabelingWitness
+      boundary.sectorCountCertificate =
+      boundary.sectorModel.labeling :=
+  boundary.certificateLabeling_eq_model
+
+example {framework : WittenIndexFramework}
+    (boundary : PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary framework) :
+    letI : Group boundary.t3Reduction.GaugeGroup :=
+      boundary.t3Reduction.gaugeGroupStructure
+    letI : Fintype boundary.t3Reduction.quantizedSector.Sector :=
+      boundary.sectorCountCertificate.sectorModel.toCount.sectorFintype
+    Fintype.card boundary.t3Reduction.quantizedSector.Sector =
+      boundary.gaugeRank :=
+  boundary.certificateModel_card_eq_gaugeRank
+
+example {framework : WittenIndexFramework}
+    (boundary : PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary framework) :
+    letI : Group boundary.t3Reduction.GaugeGroup :=
+      boundary.t3Reduction.gaugeGroupStructure
+    ∀ sector : boundary.t3Reduction.quantizedSector.Sector,
+      boundary.t3Reduction.quantizedSector.classicalFlatConnection sector =
+        boundary.sectorCountCertificate.sectorModel.classicalBase :=
+  boundary.certificateModel_classicalProjection_eq_base
+
+example {framework : WittenIndexFramework}
+    (boundary : PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary framework) :
+    letI : Group boundary.t3Reduction.GaugeGroup :=
+      boundary.t3Reduction.gaugeGroupStructure
+    ∀ sector : boundary.t3Reduction.quantizedSector.Sector,
+      boundary.t3Reduction.quantizedSector.classicalFlatConnection sector =
+        boundary.sectorModel.classicalBase :=
+  boundary.sectorModel_classicalProjection_eq_base
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.sectorCount_eq_gaugeRank ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.sectorRank_eq_gaugeRank ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.gaugeRank_positive ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
@@ -1610,9 +2729,69 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
 example :
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.selectedIndex_ne_zero ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.nonzeroIndexFromGaugeRank ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
     `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.indexNonzeroAtPositive ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.indexNonzeroAtPositiveFromGaugeRank ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.regulatedVacuumFromGaugeRank ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.regulatedVacuumFromGaugeRank_isRegulatedVacuum ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedRegulatedVacuumFromGaugeRankIsVacuum ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.regulatedVacuumFromGaugeRank_zeroEnergy ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.regulatedVacuumFromGaugeRank_annihilatedBySupercharges ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.targetVacuumFromRegulatedGaugeRank ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example {framework : WittenIndexFramework}
+    (reduction :
+      PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction framework)
+    : letI : Group reduction.t3Reduction.GaugeGroup :=
+        reduction.t3Reduction.gaugeGroupStructure
+      reduction.t3Reduction.indexComputation.sectorCount.count =
+        reduction.gaugeRank :=
+  reduction.sectorCount_eq_gaugeRank
+
+example {framework : WittenIndexFramework}
+    (reduction :
+      PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction framework)
+    : reduction.t3Reduction.rank = reduction.gaugeRank :=
+  reduction.sectorRank_eq_gaugeRank
 
 example {framework : WittenIndexFramework}
     (reduction :
@@ -1642,8 +2821,16 @@ example (step : PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep) :
     step.rankedStep.beta step.rankedStep.betaPositive
 
 example (step : PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep) :
+    step.rankedStep.data.framework.indexData.indexValue step.rankedStep.beta ≠ 0 :=
+  step.selectedIndex_ne_zero
+
+example (step : PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep) :
     NonzeroWittenIndexWitness step.rankedStep.data.framework.indexData :=
   step.nonzeroIndex
+
+example (step : PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep) :
+    NonzeroWittenIndexWitness step.rankedStep.data.framework.indexData :=
+  step.nonzeroIndexFromGaugeRank
 
 example (step : PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep)
     (beta : step.rankedStep.data.framework.indexData.Beta)
@@ -1651,8 +2838,117 @@ example (step : PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep)
     step.rankedStep.data.framework.indexData.indexValue beta ≠ 0 :=
   step.indexNonzeroAtPositive beta h_beta
 
+example (step : PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep)
+    (beta : step.rankedStep.data.framework.indexData.Beta)
+    (h_beta : 0 < step.rankedStep.data.framework.indexData.betaValue beta) :
+    step.rankedStep.data.framework.indexData.indexValue beta ≠ 0 :=
+  step.indexNonzeroAtPositiveFromGaugeRank beta h_beta
+
+example (step : PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep) :
+    RegulatedSupersymmetricVacuumWitness step.rankedStep.data.framework :=
+  step.regulatedVacuumFromGaugeRank
+
+example {n : ℕ}
+    (step : PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep n)
+    (witness : NonzeroWittenIndexWitness step.data.framework.indexData) :
+    RegulatedSupersymmetricVacuumWitness step.data.framework :=
+  step.regulatedVacuumFromNonzero witness
+
+example {n : ℕ}
+    (step : PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep n)
+    (witness : NonzeroWittenIndexWitness step.data.framework.indexData) :
+    step.data.framework.regulator.effectiveQuantumMechanics.vacuumCriterion.isVacuum
+      (step.regulatedVacuumFromNonzero witness).state :=
+  step.regulatedVacuumFromNonzero_isRegulatedVacuum witness
+
+example {n : ℕ}
+    (step : PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep n) :
+    step.data.framework.regulator.effectiveQuantumMechanics.vacuumCriterion.isVacuum
+      step.regulatedVacuum.state :=
+  step.regulatedVacuum_isRegulatedVacuum
+
+example {n : ℕ}
+    (step : PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep n)
+    (witness : NonzeroWittenIndexWitness step.data.framework.indexData) :
+    step.data.framework.regulator.effectiveQuantumMechanics.vacuumCriterion.zeroEnergyCondition
+      (step.regulatedVacuumFromNonzero witness).state :=
+  step.regulatedVacuumFromNonzero_zeroEnergy witness
+
+example {n : ℕ}
+    (step : PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep n) :
+    HasSupersymmetricVacuum step.data.framework.theory :=
+  step.targetVacuumFromRegulated
+
+example {framework : WittenIndexFramework}
+    (transfer :
+      PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer framework)
+    (witness : RegulatedSupersymmetricVacuumWitness framework) :
+    framework.theory.vacuumCriterion.VacuumLabel :=
+  transfer.targetVacuumLabel witness
+
+example {framework : WittenIndexFramework}
+    (transfer :
+      PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer framework)
+    (witness : RegulatedSupersymmetricVacuumWitness framework) :
+    (transfer.effectiveStateSpaceMatchesTargetTheory ▸ witness.state) =
+      framework.theory.vacuumCriterion.vacuumState
+        (transfer.targetVacuumLabel witness) :=
+  transfer.targetVacuumStateMatchesRegulated witness
+
+example {framework : WittenIndexFramework}
+    (transfer :
+      PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer framework)
+    (witness : RegulatedSupersymmetricVacuumWitness framework) :
+    framework.theory.vacuumCriterion.VacuumStateWitness
+      (transfer.effectiveStateSpaceMatchesTargetTheory ▸ witness.state) :=
+  transfer.targetVacuumStateWitness witness
+
+example {framework : WittenIndexFramework}
+    (transfer :
+      PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer framework)
+    (witness : RegulatedSupersymmetricVacuumWitness framework) :
+    framework.theory.vacuumCriterion.isVacuum
+      (transfer.effectiveStateSpaceMatchesTargetTheory ▸ witness.state) :=
+  transfer.targetVacuumIsVacuum witness
+
+example {framework : WittenIndexFramework}
+    (transfer :
+      PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer framework)
+    (witness : RegulatedSupersymmetricVacuumWitness framework) :
+    HasSupersymmetricVacuum framework.theory :=
+  transfer.targetVacuumFromRegulated witness
+
+example {framework : WittenIndexFramework}
+    (bridge : PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge framework) :
+    PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer framework :=
+  bridge.targetVacuumTransfer
+
+example (step : PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep) :
+    step.rankedStep.data.framework.regulator.effectiveQuantumMechanics.vacuumCriterion.isVacuum
+      step.regulatedVacuumFromGaugeRank.state :=
+  step.regulatedVacuumFromGaugeRank_isRegulatedVacuum
+
+example (step : PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep) :
+    step.rankedStep.data.framework.regulator.effectiveQuantumMechanics.vacuumCriterion.zeroEnergyCondition
+      step.regulatedVacuumFromGaugeRank.state :=
+  step.regulatedVacuumFromGaugeRank_zeroEnergy
+
+example (step : PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep) :
+    step.rankedStep.data.framework.regulator.effectiveQuantumMechanics.vacuumCriterion.annihilatedBySupercharges
+      step.regulatedVacuumFromGaugeRank.state :=
+  step.regulatedVacuumFromGaugeRank_annihilatedBySupercharges
+
+example (step : PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep) :
+    HasSupersymmetricVacuum step.rankedStep.data.framework.theory :=
+  step.targetVacuumFromRegulatedGaugeRank
+
 example :
     `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.notSpontaneouslyBroken ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.notSpontaneouslyBrokenFromGaugeRank ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 
@@ -1660,6 +2956,20 @@ example (step : PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep) :
     HasSupersymmetricVacuum step.rankedStep.data.framework.theory :=
   PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.supersymmetricVacuum
     step
+
+example :
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.supersymmetricVacuumFromGaugeRank ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example (step : PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep) :
+    HasSupersymmetricVacuum step.rankedStep.data.framework.theory :=
+  PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.supersymmetricVacuumFromGaugeRank
+    step
+
+example (step : PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep) :
+    ¬ SupersymmetrySpontaneouslyBroken step.rankedStep.data.framework.theory :=
+  step.notSpontaneouslyBrokenFromGaugeRank
 
 example :
     Filter.Tendsto (fun cutoff : ℕ => cutoffSupertrace oscillatorBetaOne cutoff)
@@ -1686,6 +2996,22 @@ example :
     ∃ inst : Fintype su2QuantizedVacuumSectorT3.Sector,
       @Fintype.card su2QuantizedVacuumSectorT3.Sector inst = 2 :=
   su2QuantizedVacuumSectorT3_card_eq_two
+
+noncomputable example :
+    PhysicsLogic.QFT.GaugeTheory.GaugeRankSectorLabeling
+      su2QuantizedVacuumSectorT3 2 :=
+  su2QuantizedVacuumSectorT3_gaugeRankLabeling
+
+noncomputable example :
+    PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorStep.sectorGaugeRankLabeling =
+      su2QuantizedVacuumSectorT3_gaugeRankLabeling :=
+  rfl
+
+noncomputable example :
+    letI : Fintype su2QuantizedVacuumSectorT3.Sector :=
+      su2QuantizedVacuumSectorT3_gaugeRankLabeling.sectorFintype
+    Fintype.card su2QuantizedVacuumSectorT3.Sector = 2 :=
+  su2QuantizedVacuumSectorT3_gaugeRankLabeling.card_eq_gaugeRank
 
 example :
     letI : Fintype su2QuantizedVacuumSectorT3.Sector :=
@@ -1719,14 +3045,37 @@ example :
 example :
     ∃ gap ∈ PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger.paperGaps,
       gap.capturedAs =
-        PaperGapCapture.theoremBoundary
-          `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction := by
+        PaperGapCapture.assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN := by
+  simp [PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger]
+
+example :
+    ∃ sibling ∈ PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger.siblings,
+      sibling.theoremName =
+        `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_gaugeRankLabeling := by
   simp [PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger]
 
 example :
     ∃ sibling ∈ PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger.siblings,
       sibling.theoremName =
         `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.index_ne_zero_at := by
+  simp [PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger]
+
+example :
+    ∃ sibling ∈ PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger.siblings,
+      sibling.theoremName =
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateSupport_eq_assumption := by
+  simp [PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger]
+
+example :
+    ∃ sibling ∈ PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger.siblings,
+      sibling.theoremName =
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateLabeling_eq_model := by
+  simp [PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger]
+
+example :
+    ∃ sibling ∈ PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger.siblings,
+      sibling.theoremName =
+        `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_rankModel := by
   simp [PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorFaithfulnessLedger]
 
 example :
@@ -1780,6 +3129,24 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
 
 example :
+    ∃ sibling ∈ PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger.siblings,
+      sibling.theoremName =
+        `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.assumptionSupport_eq_assumption := by
+  simp [PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
+
+example :
+    ∃ sibling ∈ PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger.siblings,
+      sibling.theoremName =
+        `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticControlSupport_eq_assumption := by
+  simp [PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
+
+example :
+    ∃ sibling ∈ PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger.siblings,
+      sibling.theoremName =
+        `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.continuumBridgeSupport_eq_assumption := by
+  simp [PhysicsLogic.Papers.WittenConstraints.indexObstructionFaithfulnessLedger]
+
+example :
     PhysicsLogic.Papers.WittenConstraints.readerReconstruction.status =
       ReaderReconstructionStatus.fails :=
   rfl
@@ -1795,9 +3162,700 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
 
 example :
+    `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.blockingGaps := by
+  simp [PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.blockingGaps := by
+  simp [PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
+
+example :
+    `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.blockingGaps := by
+  simp [PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
+
+example :
     PhysicsLogic.Papers.WittenConstraints.readerReconstruction.argumentChain =
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords :=
   rfl
+
+example :
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction.argumentLedger =
+      PhysicsLogic.Papers.WittenConstraints.argumentLedger :=
+  rfl
+
+example :
+    PaperGapCapture.assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.blockingGapCaptures := by
+  simp [PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
+
+example :
+    PaperGapCapture.sourceClaim
+        PhysicsLogic.Papers.WittenConstraints.sunVacuumSectorCountSupport.id ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.blockingGapCaptures := by
+  simp [PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
+
+example :
+    PaperGapCapture.theoremBoundary
+        `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.blockingGapCaptures := by
+  simp [PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
+
+example :
+    PaperGapCapture.assumption AssumptionId.wittenT3RegulatorPreservesSUSY ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.blockingGapCaptures := by
+  simp [PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
+
+example :
+    PaperGapCapture.sourceClaim
+        PhysicsLogic.Papers.WittenConstraints.t3RegulatorPreservationSupport.id ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.blockingGapCaptures := by
+  simp [PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
+
+example :
+    PaperGapCapture.assumption AssumptionId.wittenT3SpectrumDiscrete ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.blockingGapCaptures := by
+  simp [PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
+
+example :
+    PaperGapCapture.sourceClaim
+        PhysicsLogic.Papers.WittenConstraints.t3SpectrumDiscreteSupport.id ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.blockingGapCaptures := by
+  simp [PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
+
+example :
+    PaperGapCapture.assumption
+        AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.blockingGapCaptures := by
+  simp [PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
+
+example :
+    PaperGapCapture.sourceClaim
+        PhysicsLogic.Papers.WittenConstraints.continuumVacuumBridgeSupport.id ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.blockingGapCaptures := by
+  simp [PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
+
+def wittenFiniteCutoffTraceLedgerTestStep : PaperArgumentStep :=
+  { step := `PhysicsLogic.Papers.WittenConstraints.finiteCutoffWittenTraceStep
+    kind := PaperArgumentStepKind.setup
+    produces :=
+      [ `PhysicsLogic.Papers.WittenConstraints.finiteCutoffWittenTraceStep,
+        `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.groundStateSpectrum,
+        `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.groundStateSpectrum_eq_cutoff,
+        `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.traceEqualsZeroModeIndex,
+        `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.zeroModeIndex_eq_one,
+        `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.zeroModeIndex_ne_zero,
+        `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.trace_ne_zero,
+        `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.groundStateFromTrace,
+        `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.traceCancellation,
+        `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.zeroEnergyState ]
+    supports :=
+      [ PhysicsLogic.Papers.WittenConstraints.indexDefinitionSupport.id,
+        PhysicsLogic.Papers.WittenConstraints.positiveEnergyPairingSupport.id ] }
+
+example :
+    wittenFiniteCutoffTraceLedgerTestStep ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.argumentLedger := by
+  simp [wittenFiniteCutoffTraceLedgerTestStep,
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction,
+    PhysicsLogic.Papers.WittenConstraints.argumentLedger]
+
+def wittenSU2GaugeRankLabelingLedgerTestStep : PaperArgumentStep :=
+  { step := `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_gaugeRankLabeling
+    kind := PaperArgumentStepKind.setup
+    produces :=
+      [ `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_gaugeRankLabeling,
+        `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_count,
+        `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_rankModel,
+        `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_rankModel_card_eq_two,
+        `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel,
+        `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel.card_eq_gaugeRank,
+        `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel.count_support_eq_model ]
+    supports := [PhysicsLogic.Papers.WittenConstraints.nonzeroIndexSupport.id] }
+
+example :
+    wittenSU2GaugeRankLabelingLedgerTestStep ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.argumentLedger := by
+  simp [wittenSU2GaugeRankLabelingLedgerTestStep,
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction,
+    PhysicsLogic.Papers.WittenConstraints.argumentLedger]
+
+def wittenSUNSectorCountSourceBoundaryLedgerTestStep : PaperArgumentStep :=
+  { step := `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary
+    kind := PaperArgumentStepKind.hypothesis
+    dependsOn :=
+      [ `PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorStep,
+        `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_gaugeRankLabeling,
+        `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel ]
+    produces :=
+      [ `PhysicsLogic.Papers.WittenConstraints.sunVacuumSectorCountSupport,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModelSupportMatches,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateSupportMatches,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModelMatchesBoundary,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.toIndexReduction,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.toIndexReduction_rankSupport,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateSupport_eq_assumption,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModelSupport_eq_assumption,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModel_eq_boundaryModel,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModelSupport_eq_assumption,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateLabeling_eq_model,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel_card_eq_gaugeRank,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModel_card_eq_gaugeRank,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel_classicalProjection_eq_base,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModel_classicalProjection_eq_base,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryToReduction,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundarySectorModel,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryModelSupport,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryModelAssumptionSupport,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateModelMatchesBoundary,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateModelSupport,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateLabelingMatchesModel,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryModelCardEqGaugeRank,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateModelCardEqGaugeRank,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryClassicalProjectionBoundary,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateClassicalProjectionBoundary,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateSupport,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryAssumptionSupport ]
+    supports := [PhysicsLogic.Papers.WittenConstraints.sunVacuumSectorCountSupport.id] }
+
+example :
+    wittenSUNSectorCountSourceBoundaryLedgerTestStep ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.argumentLedger := by
+  simp [wittenSUNSectorCountSourceBoundaryLedgerTestStep,
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction,
+    PhysicsLogic.Papers.WittenConstraints.argumentLedger]
+
+def wittenSUNSectorCountLedgerTestStep : PaperArgumentStep :=
+  { step :=
+      `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.sectorRank_eq_gaugeRank
+    kind := PaperArgumentStepKind.bridge
+    dependsOn :=
+      [ `PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorStep,
+        `PhysicsLogic.Papers.WittenConstraints.SU2T3VacuumSectorStep.sectorGaugeRankLabeling,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.toIndexReduction,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateSupport_eq_assumption,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModel_eq_boundaryModel,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModelSupport_eq_assumption,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateLabeling_eq_model,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel_card_eq_gaugeRank,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModel_card_eq_gaugeRank,
+        `PhysicsLogic.QFT.GaugeTheory.GaugeRankSectorLabeling.card_eq_gaugeRank,
+        `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel.card_eq_gaugeRank,
+        `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelWitness,
+        `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelSupport_eq_support,
+        `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorLabelingWitness,
+        `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorEquivGaugeLabelsWitness,
+        `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModel_card_eq_gaugeRank,
+        `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorCount_eq_gaugeRank ]
+    produces :=
+      [ `PhysicsLogic.QFT.GaugeTheory.GaugeRankSectorLabeling,
+        `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel,
+        `PhysicsLogic.QFT.GaugeTheory.GaugeRankSectorLabeling.card_eq_gaugeRank,
+        `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelWitness,
+        `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelSupport_eq_support,
+        `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorLabelingWitness,
+        `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorEquivGaugeLabelsWitness,
+        `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModel_card_eq_gaugeRank,
+        `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModel_classicalProjection_eq_base,
+        `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorCount_eq_gaugeRank,
+        `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorRank_eq_gaugeRank,
+        `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.sectorCount_eq_gaugeRank,
+        `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.sectorRank_eq_gaugeRank,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModel_eq_boundaryModel,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModelSupport_eq_assumption,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateLabeling_eq_model,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel_card_eq_gaugeRank,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModel_card_eq_gaugeRank,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel_classicalProjection_eq_base,
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModel_classicalProjection_eq_base,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionGaugeRankLabeling,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorModel,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorModelSupport,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorModelCardEqGaugeRank,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionClassicalProjectionBoundary,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorEquivGaugeLabels,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionCountEqGaugeRank,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorRankEqGaugeRank,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryToReduction,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundarySectorModel,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryModelCardEqGaugeRank,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateModelCardEqGaugeRank,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryClassicalProjectionBoundary,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateClassicalProjectionBoundary,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateSupport,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryAssumptionSupport ]
+    supports :=
+      [ PhysicsLogic.Papers.WittenConstraints.nonzeroIndexSupport.id,
+        PhysicsLogic.Papers.WittenConstraints.sunVacuumSectorCountSupport.id ]
+    closes :=
+      [ PaperGapCapture.theoremBoundary
+          `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate ] }
+
+example :
+    wittenSUNSectorCountLedgerTestStep ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.argumentLedger := by
+  simp [wittenSUNSectorCountLedgerTestStep,
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction,
+    PhysicsLogic.Papers.WittenConstraints.argumentLedger]
+
+def wittenSUNSelectedIndexNonzeroLedgerTestStep : PaperArgumentStep :=
+  { step :=
+      `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.selectedIndex_ne_zero
+    kind := PaperArgumentStepKind.theorem
+    dependsOn :=
+      [ `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.indexValue_eq_gaugeRank,
+        `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.gaugeRank_positive ]
+    produces :=
+      [ `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.selectedIndex_ne_zero,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSelectedIndexNonzeroFromGaugeRank ]
+    supports := [PhysicsLogic.Papers.WittenConstraints.nonzeroIndexSupport.id] }
+
+example :
+    wittenSUNSelectedIndexNonzeroLedgerTestStep ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.argumentLedger := by
+  simp [wittenSUNSelectedIndexNonzeroLedgerTestStep,
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction,
+    PhysicsLogic.Papers.WittenConstraints.argumentLedger]
+
+def wittenSUNNonzeroWitnessLedgerTestStep : PaperArgumentStep :=
+  { step :=
+      `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.nonzeroIndexFromGaugeRank
+    kind := PaperArgumentStepKind.theorem
+    dependsOn :=
+      [ `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.selectedIndex_ne_zero ]
+    produces :=
+      [ `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.nonzeroIndexFromGaugeRank,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedNonzeroWitnessFromGaugeRank ]
+    supports := [PhysicsLogic.Papers.WittenConstraints.nonzeroIndexSupport.id] }
+
+example :
+    wittenSUNNonzeroWitnessLedgerTestStep ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.argumentLedger := by
+  simp [wittenSUNNonzeroWitnessLedgerTestStep,
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction,
+    PhysicsLogic.Papers.WittenConstraints.argumentLedger]
+
+def wittenFiniteGroundStateBridgeLedgerTestStep : PaperArgumentStep :=
+  { step :=
+      `PhysicsLogic.QFT.Supersymmetry.FiniteBlockGroundStateSpectrum.zeroModeIndex_nonzero_implies_zeroEnergyState
+    kind := PaperArgumentStepKind.bridge
+    dependsOn :=
+      [ `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.gradedTraceReal_eq_zeroModeIndex,
+        `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.gradedTraceReal_betaIndependent ]
+    produces :=
+      [ `PhysicsLogic.QFT.Supersymmetry.FiniteBlockPairedSpectrum.zeroModeIndex_nonzero_implies_zeroMode_present,
+        `PhysicsLogic.QFT.Supersymmetry.FiniteBlockPairedSpectrum.zeroModeIndex_nonzero_implies_zeroMode_nonempty,
+        `PhysicsLogic.QFT.Supersymmetry.FiniteBlockGroundStateSpectrum.zeroModeIndex_nonzero_implies_zeroEnergyState,
+        `PhysicsLogic.QFT.Supersymmetry.FiniteBlockGroundStateSpectrum.zeroEnergyState_of_gradedTraceReal_ne_zero,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.finiteZeroModeSectorPresent,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.finiteZeroModeSectorNonempty,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.finiteGroundStateBridge,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.finiteTraceGroundStateBridge ]
+    supports :=
+      [ PhysicsLogic.Papers.WittenConstraints.positiveEnergyPairingSupport.id,
+        PhysicsLogic.Papers.WittenConstraints.indexDefinitionSupport.id ]
+    closes :=
+      [ PaperGapCapture.theoremBoundary
+          `PhysicsLogic.QFT.Supersymmetry.FiniteBlockGroundStateSpectrum.zeroModeIndex_nonzero_implies_zeroEnergyState ] }
+
+example :
+    wittenFiniteGroundStateBridgeLedgerTestStep ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.argumentLedger := by
+  simp [wittenFiniteGroundStateBridgeLedgerTestStep,
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction,
+    PhysicsLogic.Papers.WittenConstraints.argumentLedger]
+
+def wittenT3AnalyticControlSourceBoundaryLedgerTestStep : PaperArgumentStep :=
+  { step :=
+      `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary
+    kind := PaperArgumentStepKind.hypothesis
+    dependsOn :=
+      [ `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary,
+        `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData,
+        `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticData ]
+    produces :=
+      [ `PhysicsLogic.Papers.WittenConstraints.t3SpectrumDiscreteSupport,
+        `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary,
+        `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.toAnalyticData,
+        `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.toAnalyticControl,
+        `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.definitionSupport_eq_indexDefinition,
+        `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.traceSupport_eq_assumption,
+        `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.betaSupport_eq_betaIndependence,
+        `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.pairingSupport_eq_positiveEnergyPairing,
+        `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticControlSupport_eq_assumption,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryToAnalyticData,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryToControl,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryTraceSupport,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundarySupport ]
+    supports :=
+      [ PhysicsLogic.Papers.WittenConstraints.indexDefinitionSupport.id,
+        PhysicsLogic.Papers.WittenConstraints.t3SpectrumDiscreteSupport.id,
+        PhysicsLogic.Papers.WittenConstraints.betaIndependenceSupport.id,
+        PhysicsLogic.Papers.WittenConstraints.positiveEnergyPairingSupport.id ] }
+
+example :
+    wittenT3AnalyticControlSourceBoundaryLedgerTestStep ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.argumentLedger := by
+  simp [wittenT3AnalyticControlSourceBoundaryLedgerTestStep,
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction,
+    PhysicsLogic.Papers.WittenConstraints.argumentLedger]
+
+def wittenObstructionAnalyticDataLedgerTestStep : PaperArgumentStep :=
+  { step :=
+      `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticControl
+    kind := PaperArgumentStepKind.bridge
+    dependsOn :=
+      [ `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary,
+        `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData,
+        `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.toAnalyticControl,
+        `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary,
+        `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.traceSupport_eq_assumption,
+        `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticControlSupport_eq_assumption ]
+    produces :=
+      [ `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticData,
+        `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticSupportBoundary,
+        `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticControl,
+        `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticTraceSupportMatches,
+        `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticTraceFormula,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticData,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticSupportBoundary,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticControl,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticTraceSupportMatches,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticTraceFormula ]
+    supports :=
+      [ PhysicsLogic.Papers.WittenConstraints.indexDefinitionSupport.id,
+        PhysicsLogic.Papers.WittenConstraints.betaIndependenceSupport.id,
+        PhysicsLogic.Papers.WittenConstraints.positiveEnergyPairingSupport.id,
+        PhysicsLogic.Papers.WittenConstraints.t3SpectrumDiscreteSupport.id ]
+    closes :=
+      [ PaperGapCapture.theoremBoundary
+          `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticTraceSupportMatches ] }
+
+example :
+    wittenObstructionAnalyticDataLedgerTestStep ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.argumentLedger := by
+  simp [wittenObstructionAnalyticDataLedgerTestStep,
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction,
+    PhysicsLogic.Papers.WittenConstraints.argumentLedger]
+
+def wittenAnalyticControlLedgerTestStep : PaperArgumentStep :=
+  { step :=
+      `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzero_at_positive
+    kind := PaperArgumentStepKind.bridge
+    dependsOn :=
+      [ `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.nonzeroIndexFromGaugeRank,
+        `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.gradedTraceReal_betaIndependent,
+        `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary,
+        `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData,
+        `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticControl,
+        `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary,
+        `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.toAnalyticControl ]
+    produces :=
+      [ `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.toAnalyticControl,
+        `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary.definitionSupportMatches,
+        `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary.traceSupportMatches,
+        `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary.betaIndependenceSupportMatches,
+        `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary.positiveEnergyPairingSupportMatches,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlFromAnalyticData,
+        `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.traceFormula,
+        `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.traceFormula,
+        `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.nonzeroWitnessFromTraceValue,
+        `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzeroWitnessFromTraceValue,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticDataTraceFormula,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlTraceFormula,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticDataNonzeroWitnessFromTraceValue,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlNonzeroWitnessFromTraceValue,
+        `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.nonzero_at_positive,
+        `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzero_at_positive,
+        `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.indexNonzeroAtPositiveFromGaugeRank,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.nonzeroIndexPersistsByAnalyticControl,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.nonzeroIndexPersistsByAnalyticData,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedIndexNonzeroAtPositiveFromGaugeRank ]
+    supports :=
+      [ PhysicsLogic.Papers.WittenConstraints.indexDefinitionSupport.id,
+        PhysicsLogic.Papers.WittenConstraints.betaIndependenceSupport.id,
+        PhysicsLogic.Papers.WittenConstraints.positiveEnergyPairingSupport.id,
+        PhysicsLogic.Papers.WittenConstraints.nonzeroIndexSupport.id,
+        PhysicsLogic.Papers.WittenConstraints.t3SpectrumDiscreteSupport.id ] }
+
+example :
+    wittenAnalyticControlLedgerTestStep ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.argumentLedger := by
+  simp [wittenAnalyticControlLedgerTestStep,
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction,
+    PhysicsLogic.Papers.WittenConstraints.argumentLedger]
+
+def wittenT3RegulatorPreservationSourceBoundaryLedgerTestStep : PaperArgumentStep :=
+  { step :=
+      `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary
+    kind := PaperArgumentStepKind.hypothesis
+    dependsOn :=
+      [ `PhysicsLogic.Papers.WittenConstraints.t3BoundarySuperchargeStep,
+        `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.selectedBoundarySuperchargeMapsToSelectedIndexSupercharge ]
+    produces :=
+      [ `PhysicsLogic.Papers.WittenConstraints.t3RegulatorPreservationSupport,
+        `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary,
+        `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.toPreservation,
+        `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.bridgeSupport_eq_regulatorToSYM,
+        `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.assumptionSupport_eq_assumption,
+        `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.regulatorTheoryMatches,
+        `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.indexSystemMatchesEffectiveQuantumMechanics,
+        `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.effectiveStateSpaceMatches,
+        `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.indexSystemStateSpaceMatchesTargetTheory,
+        `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.selectedBoundarySuperchargeMapsToIndexSupercharge,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryToPreservation,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryBridgeSupport,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryAssumptionSupport ]
+    supports :=
+      [ PhysicsLogic.Papers.WittenConstraints.regulatorToSYMSupport.id,
+        PhysicsLogic.Papers.WittenConstraints.t3RegulatorPreservationSupport.id ] }
+
+example :
+    wittenT3RegulatorPreservationSourceBoundaryLedgerTestStep ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.argumentLedger := by
+  simp [wittenT3RegulatorPreservationSourceBoundaryLedgerTestStep,
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction,
+    PhysicsLogic.Papers.WittenConstraints.argumentLedger]
+
+def wittenIndexSystemEffectiveLedgerTestStep : PaperArgumentStep :=
+  { step :=
+      `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.indexSystemMatchesEffectiveQuantumMechanics
+    kind := PaperArgumentStepKind.bridge
+    dependsOn :=
+      [ `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.regulatorTheoryMatches,
+        `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary,
+        `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.indexSystemMatchesEffectiveQuantumMechanics ]
+    produces :=
+      [ `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.indexSystemMatchesEffectiveQuantumMechanics,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.indexSystemMatchesEffectiveQuantumMechanics ]
+    supports :=
+      [ PhysicsLogic.Papers.WittenConstraints.regulatorToSYMSupport.id,
+        PhysicsLogic.Papers.WittenConstraints.t3RegulatorPreservationSupport.id ]
+    closes :=
+      [ PaperGapCapture.theoremBoundary
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.indexSystemMatchesEffectiveQuantumMechanics ] }
+
+example :
+    wittenIndexSystemEffectiveLedgerTestStep ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.argumentLedger := by
+  simp [wittenIndexSystemEffectiveLedgerTestStep,
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction,
+    PhysicsLogic.Papers.WittenConstraints.argumentLedger]
+
+def wittenEffectiveStateSpaceLedgerTestStep : PaperArgumentStep :=
+  { step :=
+      `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.effectiveStateSpaceMatches
+    kind := PaperArgumentStepKind.bridge
+    dependsOn :=
+      [ `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.regulatorTheoryMatches,
+        `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.indexSystemMatchesEffectiveQuantumMechanics,
+        `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary,
+        `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.effectiveStateSpaceMatches ]
+    produces :=
+      [ `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.effectiveStateSpaceMatches,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.effectiveStateSpaceMatches ]
+    supports :=
+      [ PhysicsLogic.Papers.WittenConstraints.regulatorToSYMSupport.id,
+        PhysicsLogic.Papers.WittenConstraints.t3RegulatorPreservationSupport.id ]
+    closes :=
+      [ PaperGapCapture.theoremBoundary
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.effectiveStateSpaceMatches ] }
+
+example :
+    wittenEffectiveStateSpaceLedgerTestStep ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.argumentLedger := by
+  simp [wittenEffectiveStateSpaceLedgerTestStep,
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction,
+    PhysicsLogic.Papers.WittenConstraints.argumentLedger]
+
+def wittenRegulatedVacuumFromGaugeRankLedgerTestStep : PaperArgumentStep :=
+  { step :=
+      `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.regulatedVacuumFromGaugeRank
+    kind := PaperArgumentStepKind.bridge
+    dependsOn :=
+      [ `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzero_at_positive,
+        `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.regulatorTheoryMatches,
+        `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.regulatedVacuumFromNonzero,
+        `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.nonzeroIndexFromGaugeRank ]
+    produces :=
+      [ `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge.regulatedVacuumFromNonzeroIndex,
+        `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.regulatedVacuumFromNonzeroIndex,
+        `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.regulatedVacuumFromNonzero,
+        `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.regulatedVacuumFromGaugeRank,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatedVacuumFromNonzero,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedRegulatedVacuumFromGaugeRank ]
+    supports :=
+      [ PhysicsLogic.Papers.WittenConstraints.regulatorToSYMSupport.id,
+        PhysicsLogic.Papers.WittenConstraints.obstructionSupport.id ] }
+
+example :
+    wittenRegulatedVacuumFromGaugeRankLedgerTestStep ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.argumentLedger := by
+  simp [wittenRegulatedVacuumFromGaugeRankLedgerTestStep,
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction,
+    PhysicsLogic.Papers.WittenConstraints.argumentLedger]
+
+def wittenRegulatedVacuumCriterionLedgerTestStep : PaperArgumentStep :=
+  { step :=
+      `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.regulatedVacuumFromGaugeRank_isRegulatedVacuum
+    kind := PaperArgumentStepKind.theorem
+    dependsOn :=
+      [ `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.regulatedVacuumFromGaugeRank ]
+    produces :=
+      [ `PhysicsLogic.QFT.Supersymmetry.RegulatedSupersymmetricVacuumWitness.isRegulatedVacuum,
+        `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.regulatedVacuumFromNonzeroIndex_isRegulatedVacuum,
+        `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.regulatedVacuumFromNonzero_isRegulatedVacuum,
+        `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.regulatedVacuum_isRegulatedVacuum,
+        `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.regulatedVacuumFromGaugeRank_isRegulatedVacuum,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatedVacuumIsVacuum,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedRegulatedVacuumFromGaugeRankIsVacuum ]
+    supports := [ PhysicsLogic.Papers.WittenConstraints.obstructionSupport.id ]
+    closes :=
+      [ PaperGapCapture.theoremBoundary
+          `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.regulatedVacuumFromGaugeRank_isRegulatedVacuum ] }
+
+example :
+    wittenRegulatedVacuumCriterionLedgerTestStep ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.argumentLedger := by
+  simp [wittenRegulatedVacuumCriterionLedgerTestStep,
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction,
+    PhysicsLogic.Papers.WittenConstraints.argumentLedger]
+
+def wittenContinuumVacuumBridgeSourceBoundaryLedgerTestStep : PaperArgumentStep :=
+  { step :=
+      `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary
+    kind := PaperArgumentStepKind.hypothesis
+    dependsOn :=
+      [ `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge,
+        `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer,
+        `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.regulatedVacuumFromGaugeRank,
+        `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.indexSystemStateSpaceMatchesTargetTheory ]
+    produces :=
+      [ `PhysicsLogic.Papers.WittenConstraints.continuumVacuumBridgeSupport,
+        `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary,
+        `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.toContinuumBridge,
+        `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.toTargetVacuumTransfer,
+        `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.continuumBridge_eq_data,
+        `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.targetVacuumTransfer_eq_data,
+        `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.continuumBridgeSupport_eq_assumption,
+        `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.transferContinuumSupport_eq_assumption,
+        `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.transferRegulatedVacuumSupport_eq_obstruction,
+        `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.targetVacuumFromRegulated,
+        `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.vacuumFromNonzeroIndex,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryToBridge,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryToTransfer,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundarySupport,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryTransferSupport,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryVacuumFromNonzero ]
+    supports :=
+      [ PhysicsLogic.Papers.WittenConstraints.continuumVacuumBridgeSupport.id,
+        PhysicsLogic.Papers.WittenConstraints.obstructionSupport.id,
+        PhysicsLogic.Papers.WittenConstraints.regulatorToSYMSupport.id ] }
+
+example :
+    wittenContinuumVacuumBridgeSourceBoundaryLedgerTestStep ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.argumentLedger := by
+  simp [wittenContinuumVacuumBridgeSourceBoundaryLedgerTestStep,
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction,
+    PhysicsLogic.Papers.WittenConstraints.argumentLedger]
+
+def wittenTargetVacuumFromRegulatedGaugeRankLedgerTestStep : PaperArgumentStep :=
+  { step :=
+      `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.targetVacuumFromRegulatedGaugeRank
+    kind := PaperArgumentStepKind.bridge
+    dependsOn :=
+      [ `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.regulatedVacuumFromGaugeRank,
+        `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.targetVacuumFromRegulatedWitness,
+        `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer,
+        `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.indexSystemStateSpaceMatchesTargetTheory,
+        `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary,
+        `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.toTargetVacuumTransfer,
+        `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.transferContinuumSupport_eq_assumption ]
+    produces :=
+      [ `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer,
+        `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumStateMatchesRegulated,
+        `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumStateWitness,
+        `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumIsVacuum,
+        `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumFromRegulated,
+        `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge.targetVacuumTransfer,
+        `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge.targetVacuumFromRegulated,
+        `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.targetVacuumFromRegulatedWitness,
+        `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.targetVacuumFromRegulatedGaugeRank,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumTransfer,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryToTransfer,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryTransferSupport,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.targetVacuumLabelFromRegulated,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.targetVacuumStateMatchesRegulated,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.targetVacuumFromRegulated,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedTargetVacuumFromRegulatedGaugeRank ]
+    supports :=
+      [ PhysicsLogic.Papers.WittenConstraints.regulatorToSYMSupport.id,
+        PhysicsLogic.Papers.WittenConstraints.obstructionSupport.id,
+        PhysicsLogic.Papers.WittenConstraints.continuumVacuumBridgeSupport.id ] }
+
+example :
+    wittenTargetVacuumFromRegulatedGaugeRankLedgerTestStep ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.argumentLedger := by
+  simp [wittenTargetVacuumFromRegulatedGaugeRankLedgerTestStep,
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction,
+    PhysicsLogic.Papers.WittenConstraints.argumentLedger]
+
+def wittenRegulatorBridgeLedgerTestStep : PaperArgumentStep :=
+  { step :=
+      `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.selectedBoundarySuperchargeMapsToIndexSupercharge
+    kind := PaperArgumentStepKind.bridge
+    dependsOn :=
+      [ `PhysicsLogic.Papers.WittenConstraints.t3BoundarySuperchargeStep,
+        `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.indexSystemStateSpaceMatchesTargetTheory,
+        `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary,
+        `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.selectedBoundarySuperchargeMapsToIndexSupercharge ]
+    produces :=
+      [ `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.selectedBoundarySuperchargeMapsToIndexSupercharge,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.preservedBoundarySuperchargeFeedsIndex ]
+    supports :=
+      [ PhysicsLogic.Papers.WittenConstraints.boundaryConditionSupport.id,
+        PhysicsLogic.Papers.WittenConstraints.regulatorToSYMSupport.id,
+        PhysicsLogic.Papers.WittenConstraints.t3RegulatorPreservationSupport.id ]
+    closes :=
+      [ PaperGapCapture.theoremBoundary
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.preservedBoundarySuperchargeFeedsIndex ] }
+
+example :
+    wittenRegulatorBridgeLedgerTestStep ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.argumentLedger := by
+  simp [wittenRegulatorBridgeLedgerTestStep,
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction,
+    PhysicsLogic.Papers.WittenConstraints.argumentLedger]
+
+def wittenObstructionLedgerTestStep : PaperArgumentStep :=
+  { step :=
+      `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.notSpontaneouslyBrokenFromGaugeRank
+    kind := PaperArgumentStepKind.obstruction
+    dependsOn :=
+      [ `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.supersymmetricVacuumFromGaugeRank,
+        `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.nonzeroIndexFromGaugeRank,
+        `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.obstructsSUSYBreaking ]
+    produces :=
+      [ `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.notSpontaneouslyBrokenFromGaugeRank,
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedIndexObstructionFromGaugeRank ]
+    supports :=
+      [ PhysicsLogic.Papers.WittenConstraints.nonzeroIndexSupport.id,
+        PhysicsLogic.Papers.WittenConstraints.obstructionSupport.id ]
+    closes :=
+      [ PaperGapCapture.theoremBoundary
+          `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.notSpontaneouslyBrokenFromGaugeRank ] }
+
+example :
+    wittenObstructionLedgerTestStep ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.argumentLedger := by
+  simp [wittenObstructionLedgerTestStep,
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction,
+    PhysicsLogic.Papers.WittenConstraints.argumentLedger]
 
 example :
     `PhysicsLogic.Papers.WittenConstraints.t3PeriodicBoundaryAction_fixed ∈
@@ -2275,6 +4333,22 @@ example :
   rw [pairedSpectrumFinitePairedSpectrum_zeroModeIndex_eq_one]
   norm_num
 
+example {Beta : Type*}
+    (spectrum : FiniteBlockGroundStateSpectrum Beta)
+    (h_nonzero :
+      (spectrum.toFiniteBlockPairedSpectrum.toFinitePairedSpectrum).zeroModeIndex ≠ 0) :
+    ∃ state : spectrum.State,
+      spectrum.zeroEnergyCondition state ∧ spectrum.IsZeroModeState state :=
+  spectrum.zeroModeIndex_nonzero_implies_zeroEnergyState h_nonzero
+
+example {Beta : Type*}
+    (spectrum : FiniteBlockGroundStateSpectrum Beta) (beta : Beta)
+    (h_trace :
+      (spectrum.toFiniteBlockPairedSpectrum.toFinitePairedSpectrum).gradedTraceReal beta ≠ 0) :
+    ∃ state : spectrum.State,
+      spectrum.zeroEnergyCondition state ∧ spectrum.IsZeroModeState state :=
+  spectrum.zeroEnergyState_of_gradedTraceReal_ne_zero beta h_trace
+
 example :
     ∃ state : TwoModeFockState,
       pairedSpectrumSUSYAlgebra.hamiltonian state = 0 ∧
@@ -2303,6 +4377,55 @@ example (cutoff : ℕ) :
       oscillatorBetaOne =
       (1 : ℝ) :=
   cutoffBlockPairedSpectrum_trace_eq_one oscillatorBetaOne cutoff
+
+example (cutoff : ℕ) :
+    (PhysicsLogic.Papers.WittenConstraints.finiteCutoffWittenTraceStep
+        oscillatorBetaOne cutoff).groundStateSpectrum =
+      cutoffGroundStateSpectrum cutoff :=
+  (PhysicsLogic.Papers.WittenConstraints.finiteCutoffWittenTraceStep
+    oscillatorBetaOne cutoff).groundStateSpectrum_eq_cutoff
+
+example (cutoff : ℕ) :
+    ((PhysicsLogic.Papers.WittenConstraints.finiteCutoffWittenTraceStep
+        oscillatorBetaOne cutoff).groundStateSpectrum.toFiniteBlockPairedSpectrum.toFinitePairedSpectrum).gradedTraceReal
+        oscillatorBetaOne =
+      (((PhysicsLogic.Papers.WittenConstraints.finiteCutoffWittenTraceStep
+        oscillatorBetaOne cutoff).groundStateSpectrum.toFiniteBlockPairedSpectrum.toFinitePairedSpectrum).zeroModeIndex : ℝ) :=
+  (PhysicsLogic.Papers.WittenConstraints.finiteCutoffWittenTraceStep
+    oscillatorBetaOne cutoff).traceEqualsZeroModeIndex
+
+example (cutoff : ℕ) :
+    ((PhysicsLogic.Papers.WittenConstraints.finiteCutoffWittenTraceStep
+        oscillatorBetaOne cutoff).groundStateSpectrum.toFiniteBlockPairedSpectrum.toFinitePairedSpectrum).zeroModeIndex =
+      (1 : Int) :=
+  (PhysicsLogic.Papers.WittenConstraints.finiteCutoffWittenTraceStep
+    oscillatorBetaOne cutoff).zeroModeIndex_eq_one
+
+example (cutoff : ℕ) :
+    ((PhysicsLogic.Papers.WittenConstraints.finiteCutoffWittenTraceStep
+        oscillatorBetaOne cutoff).groundStateSpectrum.toFiniteBlockPairedSpectrum.toFinitePairedSpectrum).zeroModeIndex ≠
+      0 :=
+  (PhysicsLogic.Papers.WittenConstraints.finiteCutoffWittenTraceStep
+    oscillatorBetaOne cutoff).zeroModeIndex_ne_zero
+
+example (cutoff : ℕ) :
+    ((PhysicsLogic.Papers.WittenConstraints.finiteCutoffWittenTraceStep
+        oscillatorBetaOne cutoff).groundStateSpectrum.toFiniteBlockPairedSpectrum.toFinitePairedSpectrum).gradedTraceReal
+        oscillatorBetaOne ≠
+      0 :=
+  (PhysicsLogic.Papers.WittenConstraints.finiteCutoffWittenTraceStep
+    oscillatorBetaOne cutoff).trace_ne_zero
+
+example (cutoff : ℕ) :
+    ∃ state :
+      (PhysicsLogic.Papers.WittenConstraints.finiteCutoffWittenTraceStep
+        oscillatorBetaOne cutoff).groundStateSpectrum.State,
+      (PhysicsLogic.Papers.WittenConstraints.finiteCutoffWittenTraceStep
+        oscillatorBetaOne cutoff).groundStateSpectrum.zeroEnergyCondition state ∧
+        (PhysicsLogic.Papers.WittenConstraints.finiteCutoffWittenTraceStep
+          oscillatorBetaOne cutoff).groundStateSpectrum.IsZeroModeState state :=
+  (PhysicsLogic.Papers.WittenConstraints.finiteCutoffWittenTraceStep
+    oscillatorBetaOne cutoff).groundStateFromTrace
 
 example :
     Filter.Tendsto

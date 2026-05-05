@@ -167,6 +167,11 @@ Important:
 Start with `CONTRIBUTING.md`, `AGENTS.md`, and `agents_chat.md`; those files
 carry the current rewrite contract.
 
+For the current completion roadmap, use
+`docs/indexes/completion-plan.md`.  The older stage plan in
+`docs/indexes/next-stage-plan.md` remains useful for detailed workstream
+history, but the completion plan is the compact end-to-end checklist.
+
 When adding or changing Lean content:
 - keep only declarations that serve paper-parsing vocabulary, grammar,
   sentences, argument structure, or gap honesty,
@@ -199,7 +204,8 @@ When touching any Lean code:
 - paper modules may contain incomplete benchmark translations while arguments are being mapped,
 - a satisfactory paper benchmark must let the reader reconstruct the source
   paper's logic from Lean declarations alone: theorem signatures, typed
-  argument chains, claim dependencies, support ids, and faithfulness ledgers,
+  argument chains, dependency-aware argument ledgers, claim dependencies,
+  support ids, theorem inventories, and faithfulness ledgers,
 - docstrings, comments, notes, and prose summaries may orient a reader, but they
   do not count as reconstruction evidence,
 - temporary benchmark debt must be explicit as support/source-review debt and must not leak into reusable library definitions,

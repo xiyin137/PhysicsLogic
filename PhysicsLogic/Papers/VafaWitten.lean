@@ -288,6 +288,50 @@ def readerReconstruction : ReaderReconstructionTest :=
         `PhysicsLogic.QFT.GaugeTheory.VafaWitten.VafaWittenSetup.condensate_reflection_odd,
         `PhysicsLogic.QFT.GaugeTheory.VafaWitten.VafaWittenSetup.massless_limit,
         `PhysicsLogic.QFT.GaugeTheory.VafaWitten.vafaWitten_no_vector_SSB_nonsinglet_chiral_limit ]
+    argumentLedger :=
+      [ { step :=
+            `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.selectedTheta_eq_zero
+          kind := .hypothesis
+          produces :=
+            [ `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.selectedTheta_eq_zero ]
+          supports := [positivitySupport.id] },
+        { step :=
+            `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.positiveEuclideanWeight
+          kind := .hypothesis
+          produces :=
+            [ `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.positiveEuclideanWeight ]
+          supports := [positivitySupport.id] },
+        { step :=
+            `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.parityOddOnePointVanishesAtThetaZero
+          kind := .bridge
+          dependsOn :=
+            [ `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.selectedTheta_eq_zero,
+              `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.positiveEuclideanWeight ]
+          produces :=
+            [ `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.parityOddOnePointVanishesAtThetaZero ]
+          supports := [positivitySupport.id] },
+        { step :=
+            `PhysicsLogic.Paper.VafaWitten.vafaWitten_parity_unbroken_at_theta_zero
+          kind := .theorem
+          dependsOn :=
+            [ `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.parityOddOnePointVanishesAtThetaZero ]
+          produces :=
+            [ `PhysicsLogic.Paper.VafaWitten.vafaWitten_parity_unbroken_at_theta_zero ]
+          supports := [positivitySupport.id] },
+        { step :=
+            `PhysicsLogic.QFT.GaugeTheory.VafaWitten.vafaWitten_no_vector_SSB_nonsinglet_chiral_limit
+          kind := .obstruction
+          dependsOn :=
+            [ `PhysicsLogic.QFT.GaugeTheory.VafaWitten.VafaWittenSetup.measure_reflection_inv,
+              `PhysicsLogic.QFT.GaugeTheory.VafaWitten.VafaWittenSetup.expect_linear,
+              `PhysicsLogic.QFT.GaugeTheory.VafaWitten.VafaWittenSetup.condensate_reflection_odd,
+              `PhysicsLogic.QFT.GaugeTheory.VafaWitten.VafaWittenSetup.massless_limit ]
+          produces :=
+            [ `PhysicsLogic.QFT.GaugeTheory.VafaWitten.vafaWitten_no_vector_SSB_nonsinglet_chiral_limit ]
+          supports := [reflectionSupport.id]
+          closes :=
+            [ .theoremBoundary
+                `PhysicsLogic.QFT.GaugeTheory.VafaWitten.vafaWitten_no_vector_SSB_nonsinglet_chiral_limit ] } ]
     theoremInventory := absorbedTheorems
     blockingGaps :=
       [ `PhysicsLogic.QFT.GaugeTheory.VafaWitten.VafaWittenSetup.measure_reflection_inv,
@@ -296,6 +340,19 @@ def readerReconstruction : ReaderReconstructionTest :=
         `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.positiveEuclideanWeight,
         `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.parityOddOnePointVanishesAtThetaZero,
         `PhysicsLogic.QFT.PathIntegral ]
+    blockingGapCaptures :=
+      [ .theoremBoundary
+          `PhysicsLogic.QFT.GaugeTheory.VafaWitten.VafaWittenSetup.measure_reflection_inv,
+        .theoremBoundary
+          `PhysicsLogic.QFT.GaugeTheory.VafaWitten.VafaWittenSetup.expect_linear,
+        .theoremBoundary
+          `PhysicsLogic.QFT.GaugeTheory.VafaWitten.VafaWittenSetup.massless_limit,
+        .theoremBoundary
+          `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.positiveEuclideanWeight,
+        .theoremBoundary
+          `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.parityOddOnePointVanishesAtThetaZero,
+        .sourceClaim positivitySupport.id,
+        .sourceClaim reflectionSupport.id ]
     requiredLedgers :=
       [ `PhysicsLogic.Paper.VafaWitten.Meta.parityFaithfulnessLedger,
         `PhysicsLogic.Paper.VafaWitten.Meta.vectorFaithfulnessLedger ] }

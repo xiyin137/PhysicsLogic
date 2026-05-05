@@ -730,7 +730,8 @@ def currentBranchFaithfulnessLedger : FaithfulnessLedger :=
           kind := SiblingKind.gapClosure
           closesGap :=
             some
-              (.assumption AssumptionId.wwCurrentBranchHelicityBound) } ] }
+              (.theoremBoundary
+                `PhysicsLogic.QFT.Smatrix.CurrentRotationNoGoBridge) } ] }
 
 /-- Faithfulness ledger for the theorem-bearing stress-tensor branch.
 
@@ -798,6 +799,86 @@ def readerReconstruction : ReaderReconstructionTest :=
         `PhysicsLogic.Paper.WeinbergWitten.stress_branch_double_helicity_weight,
         `PhysicsLogic.Paper.WeinbergWitten.stress_branch_helicity_bound,
         `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one ]
+    argumentLedger :=
+      [ { step :=
+            `PhysicsLogic.Paper.WeinbergWitten.current_branch_matrix_element_helicity_phase
+          kind := .derivation
+          produces :=
+            [ `PhysicsLogic.Paper.WeinbergWitten.current_branch_matrix_element_helicity_phase ]
+          supports := [currentBranchSupport.id] },
+        { step :=
+            `PhysicsLogic.Paper.WeinbergWitten.current_branch_rotation_mode_helicity_phase
+          kind := .bridge
+          dependsOn :=
+            [ `PhysicsLogic.Paper.WeinbergWitten.current_branch_matrix_element_helicity_phase ]
+          produces :=
+            [ `PhysicsLogic.Paper.WeinbergWitten.current_branch_rotation_mode_helicity_phase ]
+          supports := [currentBranchSupport.id] },
+        { step :=
+            `PhysicsLogic.Paper.WeinbergWitten.current_branch_double_helicity_weight
+          kind := .derivation
+          dependsOn :=
+            [ `PhysicsLogic.Paper.WeinbergWitten.current_branch_rotation_mode_helicity_phase ]
+          produces :=
+            [ `PhysicsLogic.Paper.WeinbergWitten.current_branch_double_helicity_weight ]
+          supports := [currentBranchSupport.id] },
+        { step :=
+            `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge
+          kind := .bridge
+          dependsOn :=
+            [ `PhysicsLogic.Paper.WeinbergWitten.current_branch_rotation_helicity_bound,
+              `PhysicsLogic.Paper.WeinbergWitten.current_branch_double_helicity_weight ]
+          produces :=
+            [ `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge ]
+          supports := [currentBranchSupport.id]
+          closes :=
+            [ .theoremBoundary
+                `PhysicsLogic.QFT.Smatrix.CurrentRotationNoGoBridge ] },
+        { step :=
+            `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half
+          kind := .obstruction
+          dependsOn :=
+            [ `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge ]
+          produces :=
+            [ `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half ]
+          supports := [currentBranchSupport.id] },
+        { step :=
+            `PhysicsLogic.Paper.WeinbergWitten.stress_branch_matrix_element_helicity_phase
+          kind := .derivation
+          produces :=
+            [ `PhysicsLogic.Paper.WeinbergWitten.stress_branch_matrix_element_helicity_phase ]
+          supports := [stressRotationSupport.id, stressForwardLimitSupport.id] },
+        { step :=
+            `PhysicsLogic.Paper.WeinbergWitten.stress_branch_rotation_mode_helicity_phase
+          kind := .bridge
+          dependsOn :=
+            [ `PhysicsLogic.Paper.WeinbergWitten.stress_branch_matrix_element_helicity_phase ]
+          produces :=
+            [ `PhysicsLogic.Paper.WeinbergWitten.stress_branch_rotation_mode_helicity_phase ]
+          supports := [stressRotationSupport.id, stressForwardLimitSupport.id] },
+        { step :=
+            `PhysicsLogic.Paper.WeinbergWitten.stress_branch_helicity_bound
+          kind := .theorem
+          dependsOn :=
+            [ `PhysicsLogic.Paper.WeinbergWitten.stress_branch_rotation_mode_helicity_phase,
+              `PhysicsLogic.Paper.WeinbergWitten.stress_branch_double_helicity_weight ]
+          produces :=
+            [ `PhysicsLogic.Paper.WeinbergWitten.stress_branch_helicity_bound ]
+          supports := [stressRotationSupport.id]
+          closes :=
+            [ .theoremBoundary
+                `PhysicsLogic.Paper.WeinbergWitten.stress_branch_helicity_bound ] },
+        { step :=
+            `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one
+          kind := .obstruction
+          dependsOn :=
+            [ `PhysicsLogic.Paper.WeinbergWitten.stress_branch_helicity_bound ]
+          produces :=
+            [ `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one ]
+          supports := [stressRotationSupport.id, stressForwardLimitSupport.id]
+          closes :=
+            [ .theoremBoundary
+                `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one ] } ]
     theoremInventory :=
       [ `PhysicsLogic.Paper.WeinbergWitten.current_branch_rotation_helicity_bound,
         `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge,
@@ -809,6 +890,12 @@ def readerReconstruction : ReaderReconstructionTest :=
     blockingGaps :=
       [ `PhysicsLogic.QFT.Smatrix.CurrentRotationNoGoBridge,
         `PhysicsLogic.QFT.Smatrix.StressForwardLimitBridge ]
+    blockingGapCaptures :=
+      [ .theoremBoundary `PhysicsLogic.QFT.Smatrix.CurrentRotationNoGoBridge,
+        .theoremBoundary `PhysicsLogic.QFT.Smatrix.StressForwardLimitBridge,
+        .assumption AssumptionId.wwCurrentBranchHelicityBound,
+        .sourceClaim currentBranchSupport.id,
+        .sourceClaim stressForwardLimitSupport.id ]
     requiredLedgers :=
       [ `PhysicsLogic.Paper.WeinbergWitten.currentBranchFaithfulnessLedger,
         `PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger ] }

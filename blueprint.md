@@ -1,10 +1,13 @@
 # PhysicsLogic Next-Stage Blueprint
 
 **Status:** active development blueprint
-**Date:** 2026-05-02
+**Date:** 2026-05-03
 **Authority:** this file defers to `AGENTS.md`, `agents_chat.md`,
 `docs/indexes/architecture-spec.md`, `docs/indexes/papers.md`, and
 `docs/indexes/next-stage-plan.md`.
+
+For the current end-to-end completion roadmap, use
+`docs/indexes/completion-plan.md`.
 
 This blueprint replaces the older thin-wrapper and theorem-density redesign
 notes.  It is not an archive of every discussion.  Historical review files are
@@ -140,20 +143,28 @@ data before updating the prose.
 
 ## Next Workstreams
 
-1. **Paper reconstruction hardening.**  Make `WittenConstraints`,
-   `WeinbergWitten`, and other paper files reconstructible from Lean
-   declarations alone.
-2. **Canonical instances.**  Build the free Klein-Gordon/Wightman example,
+The comprehensive order of work is maintained in
+`docs/indexes/completion-plan.md`.  In short:
+
+1. **Audit and ledger gates.**  Keep semantic-pattern checks active for paper
+   inventories, typed ledgers, theorem anchors, raw predicate fields, and
+   decorative theorem parameters.
+2. **Witten reconstruction hardening.**  Make `WittenConstraints` recover
+   Witten's index argument from Lean declarations alone before changing its
+   reconstruction status to passing.
+3. **Weinberg-Witten and paper corpus.**  Complete the current branch and
+   forward-limit bridge, then restore paper coverage only with sound ledgers.
+4. **Canonical instances.**  Build the free Klein-Gordon/Wightman example,
    explicit Schwarzschild coordinate derivation, true SUSY harmonic oscillator,
    Maxwell/U(1), QCD/SM, and Wilsonian examples needed to validate interfaces.
-3. **Predicate-cluster cleanup.**  Replace arbitrary predicates with typed
+5. **Predicate-cluster cleanup.**  Replace arbitrary predicates with typed
    witnesses, equations over displayed maps, setoids/preorders, finite carriers,
    or law-bearing records.
-4. **Source-boundary cleanup.**  Replace generic support packages with
+6. **Source-boundary cleanup.**  Replace generic support packages with
    `SourceClaimFor`, direct hypotheses, derived theorems, or typed gaps.
-5. **Notes and unit migration.**  Keep notes commentary-only and prefer
+7. **Notes and unit migration.**  Keep notes commentary-only and prefer
    dimension-aware `Quantity dimension` interfaces in new unit-facing code.
-6. **Audit synchronization.**  Keep generated audit CSVs fresh when Lean
+8. **Audit synchronization.**  Keep generated audit CSVs fresh when Lean
    declarations change and keep docs synchronized with the audit script.
 
 ## Acceptance Gates

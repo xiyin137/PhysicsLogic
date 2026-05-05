@@ -41,17 +41,21 @@ noncomputable def su2QuantizedVacuumSectorT3 :
   classicalFlatConnection := fun _ => trivialSU2FlatConnectionT3
   support := mkSupportId "examples.su2_t3.quantized_vacuum_sector"
 
+/-- Concrete gauge-rank labeling for the SU(2) T3 quantized vacuum sector.
+
+This is the SU(2) benchmark instance of the reusable gauge-domain interface:
+the two quantum sectors are explicitly labeled by `Fin 2`. -/
+noncomputable def su2QuantizedVacuumSectorT3_gaugeRankLabeling :
+    GaugeRankSectorLabeling su2QuantizedVacuumSectorT3 2 where
+  sectorEquivGaugeLabels := Equiv.refl (Fin 2)
+  gaugeRank_positive := by norm_num
+  support := su2QuantizedVacuumSectorT3.support
+
 /-- Finite count certificate for the concrete SU(2) T3 quantized vacuum
 sector used by the Witten-index reconstruction harness. -/
 noncomputable def su2QuantizedVacuumSectorT3_count :
-    QuantizedVacuumSectorCount su2QuantizedVacuumSectorT3 where
-  sectorFintype := inferInstanceAs (Fintype (Fin 2))
-  count := 2
-  count_positive := by norm_num
-  card_eq_count := by
-    change Fintype.card (Fin 2) = 2
-    simp
-  support := su2QuantizedVacuumSectorT3.support
+    QuantizedVacuumSectorCount su2QuantizedVacuumSectorT3 :=
+  su2QuantizedVacuumSectorT3_gaugeRankLabeling.toCount
 
 /-- The concrete SU(2) quantized vacuum carrier has two sectors. -/
 theorem su2QuantizedVacuumSectorT3_card_eq_two :
@@ -68,5 +72,24 @@ theorem su2QuantizedVacuumSectorT3_classical_projection_constant
     su2QuantizedVacuumSectorT3.classicalFlatConnection sector =
       trivialSU2FlatConnectionT3 :=
   rfl
+
+/-- The SU(2) benchmark as a rank-indexed quantized sector model.
+
+This packages the `Fin 2` labeling together with the fact that both quantum
+sectors project to the same classical flat connection. -/
+noncomputable def su2QuantizedVacuumSectorT3_rankModel :
+    GaugeRankQuantizedVacuumSectorModel su2QuantizedVacuumSectorT3 2 where
+  labeling := su2QuantizedVacuumSectorT3_gaugeRankLabeling
+  classicalBase := trivialSU2FlatConnectionT3
+  classicalProjection_eq_base :=
+    su2QuantizedVacuumSectorT3_classical_projection_constant
+  support := su2QuantizedVacuumSectorT3.support
+  labelingSupportMatches := rfl
+
+theorem su2QuantizedVacuumSectorT3_rankModel_card_eq_two :
+    letI : Fintype su2QuantizedVacuumSectorT3.Sector :=
+      su2QuantizedVacuumSectorT3_rankModel.toCount.sectorFintype
+    Fintype.card su2QuantizedVacuumSectorT3.Sector = 2 :=
+  su2QuantizedVacuumSectorT3_rankModel.card_eq_gaugeRank
 
 end PhysicsLogic.Examples.SU2T3VacuumSector

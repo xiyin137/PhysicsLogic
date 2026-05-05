@@ -685,6 +685,60 @@ def readerReconstruction : ReaderReconstructionTest :=
         `PhysicsLogic.Papers.Zamolodchikov1986.RGFlowSetup.chain_rule,
         `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem,
         `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem ]
+    argumentLedger :=
+      [ { step :=
+            `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup.unitarity_positivity
+          kind := .hypothesis
+          produces :=
+            [ `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup.unitarity_positivity ]
+          supports := [spectralSupport.id] },
+        { step := `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup.ward_identity
+          kind := .hypothesis
+          produces :=
+            [ `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup.ward_identity ]
+          supports := [spectralSupport.id] },
+        { step := `PhysicsLogic.Papers.Zamolodchikov1986.spectral_weighted_positive
+          kind := .theorem
+          dependsOn :=
+            [ `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup.unitarity_positivity ]
+          produces :=
+            [ `PhysicsLogic.Papers.Zamolodchikov1986.spectral_weighted_positive ]
+          supports := [spectralSupport.id] },
+        { step := `PhysicsLogic.Papers.Zamolodchikov1986.sign_beta_times_derivative
+          kind := .derivation
+          dependsOn :=
+            [ `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup.ward_identity,
+              `PhysicsLogic.Papers.Zamolodchikov1986.spectral_weighted_positive ]
+          produces :=
+            [ `PhysicsLogic.Papers.Zamolodchikov1986.sign_beta_times_derivative ]
+          supports := [spectralSupport.id] },
+        { step := `PhysicsLogic.Papers.Zamolodchikov1986.dc_dt_nonpositive
+          kind := .derivation
+          dependsOn :=
+            [ `PhysicsLogic.Papers.Zamolodchikov1986.sign_beta_times_derivative ]
+          produces := [`PhysicsLogic.Papers.Zamolodchikov1986.dc_dt_nonpositive]
+          supports := [spectralSupport.id] },
+        { step := `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem
+          kind := .theorem
+          dependsOn :=
+            [ `PhysicsLogic.Papers.Zamolodchikov1986.dc_dt_nonpositive,
+              `PhysicsLogic.Papers.Zamolodchikov1986.RGFlowSetup.chain_rule ]
+          produces :=
+            [ `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem ]
+          supports := [spectralSupport.id]
+          closes :=
+            [ .theoremBoundary
+                `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem ] },
+        { step := `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem
+          kind := .corollary
+          dependsOn :=
+            [ `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem ]
+          produces :=
+            [ `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem ]
+          supports := [spectralSupport.id]
+          closes :=
+            [ .theoremBoundary
+                `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem ] } ]
     theoremInventory :=
       [ `PhysicsLogic.Papers.Zamolodchikov1986.spectral_weighted_positive,
         `PhysicsLogic.Papers.Zamolodchikov1986.sign_beta_times_derivative,
@@ -698,6 +752,18 @@ def readerReconstruction : ReaderReconstructionTest :=
         `PhysicsLogic.Papers.Zamolodchikov1986.RGFlowSetup.chain_rule,
         `PhysicsLogic.Papers.Zamolodchikov1986.RGFlowSetup.cFunctionDifferentiableOnOpenUnitInterval,
         `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup.fixed_point_virasoro ]
+    blockingGapCaptures :=
+      [ .theoremBoundary
+          `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup.unitarity_positivity,
+        .theoremBoundary
+          `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup.ward_identity,
+        .theoremBoundary
+          `PhysicsLogic.Papers.Zamolodchikov1986.RGFlowSetup.chain_rule,
+        .theoremBoundary
+          `PhysicsLogic.Papers.Zamolodchikov1986.RGFlowSetup.cFunctionDifferentiableOnOpenUnitInterval,
+        .theoremBoundary
+          `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup.fixed_point_virasoro,
+        .sourceClaim spectralSupport.id ]
     requiredLedgers :=
       [ `PhysicsLogic.Papers.Zamolodchikov1986.Meta.monotonicityFaithfulnessLedger,
         `PhysicsLogic.Papers.Zamolodchikov1986.Meta.irreversibilityFaithfulnessLedger ] }

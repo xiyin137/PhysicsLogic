@@ -612,11 +612,66 @@ def readerReconstruction : ReaderReconstructionTest :=
         `PhysicsLogic.Turbulence.TurbulenceSetup.exact_second_order,
         `PhysicsLogic.Turbulence.TurbulenceSetup.structure_function_scaling,
         `PhysicsLogic.Turbulence.second_order_two_thirds_law ]
+    argumentLedger :=
+      [ { step := `PhysicsLogic.Turbulence.k41_second_order_dimensional_exponents_unique
+          kind := .theorem
+          produces :=
+            [ `PhysicsLogic.Turbulence.k41_second_order_dimensional_exponents_unique ]
+          supports := [dimensionalSupport.id] },
+        { step := `PhysicsLogic.Turbulence.k41_third_order_dimensional_exponents_unique
+          kind := .theorem
+          produces :=
+            [ `PhysicsLogic.Turbulence.k41_third_order_dimensional_exponents_unique ]
+          supports := [dimensionalSupport.id] },
+        { step := `PhysicsLogic.Turbulence.k41_energy_spectrum_dimensional_exponents_unique
+          kind := .theorem
+          dependsOn :=
+            [ `PhysicsLogic.Turbulence.k41_second_order_dimensional_exponents_unique,
+              `PhysicsLogic.Turbulence.k41_third_order_dimensional_exponents_unique ]
+          produces :=
+            [ `PhysicsLogic.Turbulence.k41_energy_spectrum_dimensional_exponents_unique ]
+          supports := [dimensionalSupport.id] },
+        { step :=
+            `PhysicsLogic.Turbulence.TurbulenceSetup.structure_function_2_consistency
+          kind := .hypothesis
+          produces :=
+            [ `PhysicsLogic.Turbulence.TurbulenceSetup.structure_function_2_consistency ]
+          supports := [inertialRangeSupport.id] },
+        { step := `PhysicsLogic.Turbulence.TurbulenceSetup.exact_second_order
+          kind := .hypothesis
+          dependsOn :=
+            [ `PhysicsLogic.Turbulence.TurbulenceSetup.structure_function_2_consistency ]
+          produces := [`PhysicsLogic.Turbulence.TurbulenceSetup.exact_second_order]
+          supports := [inertialRangeSupport.id] },
+        { step := `PhysicsLogic.Turbulence.TurbulenceSetup.structure_function_scaling
+          kind := .hypothesis
+          dependsOn :=
+            [ `PhysicsLogic.Turbulence.TurbulenceSetup.structure_function_2_consistency ]
+          produces :=
+            [ `PhysicsLogic.Turbulence.TurbulenceSetup.structure_function_scaling ]
+          supports := [dimensionalSupport.id, inertialRangeSupport.id] },
+        { step := `PhysicsLogic.Turbulence.second_order_two_thirds_law
+          kind := .corollary
+          dependsOn :=
+            [ `PhysicsLogic.Turbulence.TurbulenceSetup.exact_second_order,
+              `PhysicsLogic.Turbulence.TurbulenceSetup.structure_function_scaling ]
+          produces := [`PhysicsLogic.Turbulence.second_order_two_thirds_law]
+          supports := [dimensionalSupport.id, inertialRangeSupport.id]
+          closes :=
+            [ .theoremBoundary
+                `PhysicsLogic.Turbulence.second_order_two_thirds_law ] } ]
     theoremInventory := theoremNames
     blockingGaps :=
       [ `PhysicsLogic.Turbulence.TurbulenceSetup.structureFunction,
         `PhysicsLogic.Turbulence.TurbulenceSetup.structure_function_scaling,
         `PhysicsLogic.Turbulence.TurbulenceSetup.exact_second_order ]
+    blockingGapCaptures :=
+      [ .theoremBoundary
+          `PhysicsLogic.Turbulence.TurbulenceSetup.structureFunction,
+        .theoremBoundary
+          `PhysicsLogic.Turbulence.TurbulenceSetup.structure_function_scaling,
+        .theoremBoundary
+          `PhysicsLogic.Turbulence.TurbulenceSetup.exact_second_order ]
     requiredLedgers :=
       [ `PhysicsLogic.Turbulence.Meta.dimensionalAnalysisFaithfulnessLedger,
         `PhysicsLogic.Turbulence.Meta.twoThirdsFaithfulnessLedger ] }

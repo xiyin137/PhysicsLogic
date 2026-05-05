@@ -80,6 +80,33 @@ inductive ReaderReconstructionStatus where
   | fails
 deriving DecidableEq, Repr
 
+/-- Role played by one entry of a typed paper-reconstruction ledger. -/
+inductive PaperArgumentStepKind where
+  | setup
+  | definition
+  | hypothesis
+  | derivation
+  | theorem
+  | bridge
+  | obstruction
+  | corollary
+  | gap
+deriving DecidableEq, Repr
+
+/-- Dependency-aware reconstruction step for a paper argument.
+
+Each entry names the Lean declaration carrying the step, records what kind of
+paper move it represents, lists earlier declarations it depends on, and exposes
+the claims, support records, and gap captures it produces or closes. -/
+structure PaperArgumentStep where
+  step : Lean.Name
+  kind : PaperArgumentStepKind
+  dependsOn : List Lean.Name := []
+  produces : List Lean.Name := []
+  supports : List SupportId := []
+  closes : List PaperGapCapture := []
+deriving DecidableEq, Repr
+
 /-- Reader-reconstruction audit record for a paper benchmark. -/
 structure ReaderReconstructionTest where
   paper : PaperId
@@ -88,10 +115,16 @@ structure ReaderReconstructionTest where
   /-- Lean declarations that let a reader recover the paper's argument chain
       without relying on docstrings or external memory of the source. -/
   argumentChain : List Lean.Name := []
+  /-- Typed dependency-aware ledger carrying the reconstruction argument. -/
+  argumentLedger : List PaperArgumentStep := []
   /-- Theorem-bearing declarations available to support the reconstruction
       benchmark; metadata-only declarations should not be counted here. -/
   theoremInventory : List Lean.Name := []
   blockingGaps : List Lean.Name
+  /-- Typed captures for unresolved reader-reconstruction blockers.  Raw
+      assumptions are allowed here because these are still open gaps, unlike
+      the gap closures in `argumentLedger`. -/
+  blockingGapCaptures : List PaperGapCapture := []
   requiredLedgers : List Lean.Name
 deriving Repr
 

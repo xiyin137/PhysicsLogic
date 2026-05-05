@@ -1,6 +1,6 @@
 # Next Stage Development Plan
 
-Date: 2026-04-28
+Date: 2026-05-03
 
 This is the tracked execution mirror for the audit and coordination record.
 The historical `agents_chat.md` audit thread has been archived locally as
@@ -8,6 +8,11 @@ The historical `agents_chat.md` audit thread has been archived locally as
 the concise active coordination line.  Both are taken seriously regardless of
 whether they are tracked by git; this file makes the current executable plan
 easy to find, review, and keep in sync with repository docs.
+
+For the current end-to-end completion roadmap, use
+`docs/indexes/completion-plan.md`.  This file keeps the staged execution plan
+and historical issue disposition; the completion plan is the compact checklist
+for finishing the overhaul.
 
 ## Vision
 
@@ -46,6 +51,26 @@ rather than more metadata.
   accurate definitions, logical-flow capture, typed misconception correction,
   bridge explicitness, and canonical-instance load tests.
 - Every stage must pass `scripts/audit_physicslogic.sh`.
+
+## Current Immediate Queue
+
+The next production slices should run in this order unless a build or audit
+failure forces a narrower repair:
+
+1. Extend `scripts/audit_semantic_patterns.sh` so typed paper ledger
+   dependencies, produced claims, supports, theorem anchors, and closed gaps
+   resolve structurally.
+2. Keep hardening `PhysicsLogic/Papers/WittenConstraints.lean`, but move every
+   reusable object or theorem boundary into the SUSY, gauge-theory, or
+   math-support domain modules.
+3. Finish Witten's missing theorem-bearing inputs: true SUSY spectral/index
+   data, SU(N) `T^3` quantized-sector count, regulator preservation,
+   beta/analytic control, and continuum-vacuum transfer.
+4. Run a cold paper-reconstruction review before changing Witten's
+   reconstruction status from failing to passing.
+5. Complete Weinberg-Witten current-branch and forward-limit bridge work.
+6. Restore paper-corpus coverage only with files that satisfy the typed ledger
+   standard from the start.
 
 ## Agents-Chat Issue Disposition
 
@@ -332,13 +357,15 @@ Deliverables:
 - Deepen WittenConstraints and Weinberg-Witten benchmark harnesses beyond
   singleton theorem-carrier shape where the paper content supports it.
 - After the full Stage 4 SUSY oscillator and SU(N) `T^3` count land, promote
-  WittenConstraints beyond its current partially-proved theorem-index role by
-  replacing the generic `nonzero_index_input` support with computed-index and
-  continuum/vacuum bridge theorems.
+  WittenConstraints beyond its current partial argument-map role by replacing
+  remaining support-only links with theorem-bearing computed-index,
+  regulator-preservation, analytic-control, and continuum/vacuum bridge
+  declarations.
 - Keep paper theorem surfaces honest: theorem-carrier files expose direct theorem
   names and claim headers; multi-step paper benchmarks expose typed argument
-  chains; partially proved benchmark files advertise imported theorem carriers
-  and disclose support/source debt through ledgers.
+  chains and dependency-aware argument ledgers; partially proved benchmark
+  files advertise imported theorem carriers and disclose support/source debt
+  through ledgers.
 - Extend Standard Model technical content: representations, covariant
   derivatives, Yukawa/Higgs data, anomaly derivations, and BRST/BV
   renormalization hooks.
@@ -348,6 +375,8 @@ Acceptance:
 - Paper stacks expose multi-claim structure where appropriate.
 - Active paper stacks are reconstructible from Lean declarations alone, without
   relying on docstrings or prose metadata.
+- Paper argument ledgers have no orphan dependencies, produced claims, support
+  ids, theorem anchors, or closed gaps.
 - No reusable physics definitions are owned only by `Papers/`.
 - Every promoted benchmark passes the definition-accuracy and logical-flow
   capture gate in `mission-readiness-audit.md`.
