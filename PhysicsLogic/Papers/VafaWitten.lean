@@ -68,6 +68,52 @@ theorem vafaWitten_parity_unbroken_at_theta_zero
       hyp.positiveEuclideanWeight.totalWeight_pos
       hyp.selectedTheta_eq_zero P)
 
+/-- Main Lean-visible derivation for the Vafa-Witten paper benchmark.
+
+The theorem presents the two branches in one signature: the zero-theta
+positive-measure/free-energy bridge rules out parity-odd order parameters, and
+the reusable reflection-cancellation theorem rules out non-singlet vector order
+parameters in the massless limit. -/
+theorem vafaWittenMainDerivation
+    (setup : VafaWittenSetup)
+    (theta : ThetaAngleData)
+    (selectedTheta : theta.Angle)
+    (selectedTheta_eq_zero :
+      theta.PeriodicTranslation selectedTheta theta.zeroAngle)
+    (positiveEuclideanWeight : PositiveEuclideanWeight)
+    (parityOddOnePointVanishesAtThetaZero :
+      0 < positiveEuclideanWeight.totalWeight ->
+        theta.PeriodicTranslation selectedTheta theta.zeroAngle ->
+          ∀ P : ParityOddOrderParameter setup,
+            setup.expect P.orderParameter.observable = 0)
+    (vectorSymmetry : VectorSymmetry setup)
+    (a : FlavorIndex setup.Nf)
+    (R : setup.Reflection) :
+    (∀ P : ParityOddOrderParameter setup,
+      ¬ hasParityBreaking setup P) ∧
+      ¬ hasSpontaneousSymmetryBreaking setup (condensateNonSinglet setup a) := by
+  let parityHypotheses : ParityAtThetaZeroHypotheses :=
+    { setup := setup
+      theta := theta
+      selectedTheta := selectedTheta
+      selectedTheta_eq_zero := selectedTheta_eq_zero
+      positiveEuclideanWeight := positiveEuclideanWeight
+      parityOddOnePointVanishesAtThetaZero :=
+        parityOddOnePointVanishesAtThetaZero }
+  have zeroThetaSector :=
+    parityHypotheses.selectedTheta_eq_zero
+  have positiveMeasure :=
+    parityHypotheses.positiveEuclideanWeight.totalWeight_pos
+  have parityOnePointBridge :=
+    parityHypotheses.parityOddOnePointVanishesAtThetaZero
+      positiveMeasure zeroThetaSector
+  have parityNoBreaking :=
+    vafaWitten_parity_unbroken_at_theta_zero parityHypotheses
+  have vectorReflectionCancellation :=
+    vafaWitten_no_vector_SSB_nonsinglet_chiral_limit
+      setup vectorSymmetry a R
+  exact ⟨parityNoBreaking, vectorReflectionCancellation⟩
+
 namespace Meta
 
 open PhysicsLogic.PaperLogic
@@ -332,6 +378,36 @@ def readerReconstruction : ReaderReconstructionTest :=
           closes :=
             [ .theoremBoundary
                 `PhysicsLogic.QFT.GaugeTheory.VafaWitten.vafaWitten_no_vector_SSB_nonsinglet_chiral_limit ] } ]
+    mainConclusionTheorem :=
+      some `PhysicsLogic.Paper.VafaWitten.vafaWittenMainDerivation
+    derivationTheorems :=
+      [ `PhysicsLogic.Paper.VafaWitten.vafaWittenMainDerivation ]
+    contentBoundaries :=
+      [ { item :=
+            `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.positiveEuclideanWeight
+          kind := .physicsAssumption
+          supports := [positivitySupport.id]
+          captures :=
+            [ .theoremBoundary
+                `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.positiveEuclideanWeight ] },
+        { item :=
+            `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.parityOddOnePointVanishesAtThetaZero
+          kind := .sourceBoundary
+          dependsOn :=
+            [ `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.positiveEuclideanWeight ]
+          supports := [positivitySupport.id]
+          captures :=
+            [ .theoremBoundary
+                `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.parityOddOnePointVanishesAtThetaZero ] },
+        { item :=
+            `PhysicsLogic.QFT.GaugeTheory.VafaWitten.vafaWitten_no_vector_SSB_nonsinglet_chiral_limit
+          kind := .derivedInLean
+          supports := [reflectionSupport.id] },
+        { item := `PhysicsLogic.Paper.VafaWitten.vafaWittenMainDerivation
+          kind := .argumentShape
+          dependsOn :=
+            [ `PhysicsLogic.Paper.VafaWitten.ParityAtThetaZeroHypotheses.parityOddOnePointVanishesAtThetaZero,
+              `PhysicsLogic.QFT.GaugeTheory.VafaWitten.vafaWitten_no_vector_SSB_nonsinglet_chiral_limit ] } ]
     theoremInventory := absorbedTheorems
     blockingGaps :=
       [ `PhysicsLogic.QFT.GaugeTheory.VafaWitten.VafaWittenSetup.measure_reflection_inv,

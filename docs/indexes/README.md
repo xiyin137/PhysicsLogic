@@ -28,6 +28,7 @@ are historical context, not current instructions.
 - [Concrete instance program](concrete-instance-program.md)
 - [Claims](claims.md)
 - [Papers](papers.md)
+- [Physicist quickstart](physicist-quickstart.md)
 - [Frameworks](frameworks.md)
 - [Paradigms](paradigms.md)
 - [Supports](supports.md)

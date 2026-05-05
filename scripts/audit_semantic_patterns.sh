@@ -155,10 +155,78 @@ def nonpassing_reader_record?(body)
     body.include?("ReaderReconstructionStatus.fails")
 end
 
+def passing_reader_record?(body)
+  body.include?("ReaderReconstructionStatus.passes")
+end
+
 def name_resolves?(name, decl_names, source_field_names)
   return true if decl_names[name]
   parts = name.split(".")
   parts.length >= 2 && source_field_names.key?(parts.last(2).join("."))
+end
+
+def local_decl_name(name)
+  name.split(".").last
+end
+
+def theorem_block(content, name)
+  local = Regexp.escape(local_decl_name(name))
+  match = content.match(/^\s*theorem\s+#{local}\b/m)
+  return nil unless match
+
+  next_decl = content.match(
+    /^\s*(?:\/--|theorem|lemma|def|noncomputable\s+def|structure|class|inductive|abbrev|namespace|end)\b/m,
+    match.end(0)
+  )
+  content[match.begin(0)...(next_decl&.begin(0) || content.length)]
+end
+
+def theorem_docstring_present?(content, name)
+  local = Regexp.escape(local_decl_name(name))
+  match = content.match(/^\s*theorem\s+#{local}\b/m)
+  return false unless match
+
+  prefix = content[0...match.begin(0)]
+  !!prefix.match(/\/--.*?-\/\s*\z/m)
+end
+
+def named_haves(block)
+  return [] unless block
+  block.scan(/^\s*have\s+([A-Za-z][A-Za-z0-9_']*)\b/m).flatten
+end
+
+def theorem_header(block)
+  block.to_s.split(":= by", 2).first
+end
+
+def theorem_parameter_prefix(block)
+  header = theorem_header(block)
+  depth = 0
+  header.chars.each_with_index do |char, index|
+    depth += 1 if "([{".include?(char)
+    depth -= 1 if ")]}".include?(char)
+    return header[0...index] if char == ":" && depth.zero?
+  end
+  header
+end
+
+def theorem_proof_body(block)
+  block.to_s.split(":= by", 2)[1].to_s
+end
+
+def visible_theorem_params(block)
+  theorem_parameter_prefix(block).scan(/\(\s*([A-Za-z][A-Za-z0-9_']*)\s*:/).flatten
+end
+
+def hidden_theorem_params(block)
+  theorem_parameter_prefix(block).scan(/\(\s*(_[A-Za-z0-9_']+)\s*:/).flatten
+end
+
+def unused_visible_params(block)
+  proof = theorem_proof_body(block)
+  visible_theorem_params(block).reject do |param|
+    proof.match?(/\b#{Regexp.escape(param)}\b/)
+  end
 end
 
 def ok(message)
@@ -200,6 +268,36 @@ if mode == "--self-test"
     nonpassing_reader_record?(missing_gap_capture_body) &&
       field_value(missing_gap_capture_body, "blockingGapCaptures") == "[]",
     "non-passing empty blockingGapCaptures fixture should be rejected")
+
+  passing_without_derivation_body =
+    "{ status := ReaderReconstructionStatus.passes, " \
+    "mainConclusionTheorem := none, derivationTheorems := [] }"
+  assert.call(
+    passing_reader_record?(passing_without_derivation_body) &&
+      !passing_without_derivation_body.match?(/mainConclusionTheorem\s*:=\s*some\s+`/) &&
+      lean_names(field_value(passing_without_derivation_body, "derivationTheorems")).empty?,
+    "passing reader record without derivation theorem fixture should be rejected")
+
+  derivation_body =
+    "/-- Paper theorem. -/\n" \
+    "theorem paperMain (setup : Setup) (bridge : Bridge) : Claim := by\n" \
+    "  have firstStep := libraryStep setup\n" \
+    "  have secondStep := bridgeStep bridge\n" \
+    "  exact finalStep firstStep secondStep\n"
+  assert.call(theorem_docstring_present?(derivation_body, "paperMain"),
+    "derivation theorem docstring fixture should be accepted")
+  assert.call(named_haves(theorem_block(derivation_body, "paperMain")).length == 2,
+    "derivation theorem named-have fixture should be counted")
+  assert.call(unused_visible_params(theorem_block(derivation_body, "paperMain")).empty?,
+    "derivation theorem visible-parameter fixture should be used")
+  unused_param_body =
+    "/-- Paper theorem. -/\n" \
+    "theorem paperMain (setup : Setup) (bridge : Bridge) : Claim := by\n" \
+    "  have firstStep := libraryStep setup\n" \
+    "  exact finalStep firstStep\n"
+  assert.call(
+    unused_visible_params(theorem_block(unused_param_body, "paperMain")).include?("bridge"),
+    "unused derivation theorem parameter fixture should be detected")
 
   assert.call(!name_resolves?("Missing.Theorem", { "Good.Theorem" => true }, {}),
     "bad theorem anchor fixture should be unresolved")
@@ -260,6 +358,12 @@ Dir.glob("PhysicsLogic/Papers/*.lean").sort.each do |path|
     if captures.nil? || captures =~ /\A\[\s*\]\z/m
       paper_inventory_failures << "#{path}: non-passing readerReconstruction missing typed blocking gap captures"
     end
+  end
+  unless body.match?(/mainConclusionTheorem\s*:=\s*some\s+`[A-Za-z0-9_.]+/)
+    paper_inventory_failures << "#{path}: readerReconstruction missing main conclusion theorem"
+  end
+  if lean_names(list_value(content, body, "derivationTheorems")).empty?
+    paper_inventory_failures << "#{path}: readerReconstruction missing derivation theorem inventory"
   end
 end
 
@@ -422,14 +526,20 @@ Dir.glob("PhysicsLogic/Papers/*.lean").sort.each do |path|
 
   argument_chain = lean_names(list_value(content, body, "argumentChain"))
   theorem_inventory = lean_names(list_value(content, body, "theoremInventory"))
+  main_conclusion =
+    body.scan(/mainConclusionTheorem\s*:=\s*some\s+`([A-Za-z0-9_.]+)/m).flatten
+  derivation_theorems = lean_names(list_value(content, body, "derivationTheorems"))
   blocking_gaps = lean_names(list_value(content, body, "blockingGaps"))
   blocking_gap_capture_text = list_value(content, body, "blockingGapCaptures")
   blocking_gap_capture_theorems = lean_names(blocking_gap_capture_text)
   required_ledgers = lean_names(list_value(content, body, "requiredLedgers"))
   ledger_text = list_value(content, body, "argumentLedger")
+  ledger_steps = record_blocks(ledger_text)
 
   {
     "argumentChain" => argument_chain,
+    "mainConclusionTheorem" => main_conclusion,
+    "derivationTheorems" => derivation_theorems,
     "theoremInventory" => theorem_inventory,
     "requiredLedgers" => required_ledgers,
   }.each do |field, names|
@@ -455,9 +565,51 @@ Dir.glob("PhysicsLogic/Papers/*.lean").sort.each do |path|
   end
 
   declared_reader_names =
-    argument_chain + theorem_inventory + blocking_gaps + blocking_gap_capture_theorems
+    argument_chain + theorem_inventory + main_conclusion +
+      derivation_theorems + blocking_gaps + blocking_gap_capture_theorems
   previous_names = []
-  record_blocks(ledger_text).each do |record|
+  derivation_shape_names = (main_conclusion + derivation_theorems).uniq
+  declared_local_names =
+    (argument_chain + theorem_inventory + blocking_gaps + derivation_shape_names)
+      .map { |name| local_decl_name(name) }
+  derivation_shape_names.each do |name|
+    block = theorem_block(content, name)
+    if block.nil?
+      ledger_resolution_failures << "#{path}: derivation theorem `#{name} has no theorem declaration in this file"
+      next
+    end
+    unless theorem_docstring_present?(content, name)
+      ledger_resolution_failures << "#{path}: derivation theorem `#{name} is missing a docstring"
+    end
+    unless block.include?(":= by")
+      ledger_resolution_failures << "#{path}: derivation theorem `#{name} is not a tactic-block proof"
+    end
+    visible_params = visible_theorem_params(block)
+    hidden_params = hidden_theorem_params(block)
+    if visible_params.length == 1 &&
+        block.split(":= by", 2).first.match?(/\b(?:Hypotheses|Assumptions|Setup|Boundary|Bridge)\b/)
+      ledger_resolution_failures << "#{path}: derivation theorem `#{name} exposes only one bundled paper parameter"
+    end
+    unless hidden_params.empty?
+      ledger_resolution_failures << "#{path}: derivation theorem `#{name} hides parameters #{hidden_params.join(", ")}"
+    end
+    unused_params = unused_visible_params(block)
+    unless unused_params.empty?
+      ledger_resolution_failures << "#{path}: derivation theorem `#{name} does not use visible parameters #{unused_params.join(", ")}"
+    end
+    haves = named_haves(block)
+    if haves.length < 2
+      ledger_resolution_failures << "#{path}: derivation theorem `#{name} has fewer than two named proof steps"
+    end
+    unless declared_local_names.any? { |decl| block.include?(decl) }
+      ledger_resolution_failures << "#{path}: derivation theorem `#{name} does not reference reader theorem or ledger names"
+    end
+    if ledger_steps.length >= 4 && haves.empty?
+      ledger_resolution_failures << "#{path}: derivation theorem `#{name} has no named proof steps for a multi-step ledger"
+    end
+  end
+
+  ledger_steps.each do |record|
     step = record.match(/step\s*:=\s*`([A-Za-z0-9_.]+)/)&.[](1)
     if step.nil?
       ledger_resolution_failures << "#{path}: argumentLedger entry without step"

@@ -54,6 +54,58 @@ structure CompactifiedSYMRegulator where
   caveats : List String := []
   notes : String := ""
 
+namespace RegulatorBridgeData
+
+def supportDependencies
+    {theory : FourDimensionalN1SYMData.{u, v, w, x}}
+    {compactification : SupersymmetricCompactification}
+    {effectiveQuantumMechanics : SUSYQuantumMechanics.{u, v}}
+    (bridge :
+      RegulatorBridgeData theory compactification effectiveQuantumMechanics) :
+    List SupportId :=
+  [bridge.finiteVolumeSupport, bridge.boundaryConditionSupport,
+    bridge.bridgeSupport]
+
+theorem supportDependencies_eq
+    {theory : FourDimensionalN1SYMData.{u, v, w, x}}
+    {compactification : SupersymmetricCompactification}
+    {effectiveQuantumMechanics : SUSYQuantumMechanics.{u, v}}
+    (bridge :
+      RegulatorBridgeData theory compactification effectiveQuantumMechanics) :
+    bridge.supportDependencies =
+      [bridge.finiteVolumeSupport, bridge.boundaryConditionSupport,
+        bridge.bridgeSupport] :=
+  rfl
+
+theorem finiteVolumeSupport_mem_supportDependencies
+    {theory : FourDimensionalN1SYMData.{u, v, w, x}}
+    {compactification : SupersymmetricCompactification}
+    {effectiveQuantumMechanics : SUSYQuantumMechanics.{u, v}}
+    (bridge :
+      RegulatorBridgeData theory compactification effectiveQuantumMechanics) :
+    bridge.finiteVolumeSupport ∈ bridge.supportDependencies := by
+  simp [supportDependencies]
+
+theorem boundaryConditionSupport_mem_supportDependencies
+    {theory : FourDimensionalN1SYMData.{u, v, w, x}}
+    {compactification : SupersymmetricCompactification}
+    {effectiveQuantumMechanics : SUSYQuantumMechanics.{u, v}}
+    (bridge :
+      RegulatorBridgeData theory compactification effectiveQuantumMechanics) :
+    bridge.boundaryConditionSupport ∈ bridge.supportDependencies := by
+  simp [supportDependencies]
+
+theorem bridgeSupport_mem_supportDependencies
+    {theory : FourDimensionalN1SYMData.{u, v, w, x}}
+    {compactification : SupersymmetricCompactification}
+    {effectiveQuantumMechanics : SUSYQuantumMechanics.{u, v}}
+    (bridge :
+      RegulatorBridgeData theory compactification effectiveQuantumMechanics) :
+    bridge.bridgeSupport ∈ bridge.supportDependencies := by
+  simp [supportDependencies]
+
+end RegulatorBridgeData
+
 structure HasSupersymmetricVacuum
     (theory : FourDimensionalN1SYMData.{u, v, w, x}) : Prop where
   vacuumExists : ∃ state, theory.vacuumCriterion.isVacuum state

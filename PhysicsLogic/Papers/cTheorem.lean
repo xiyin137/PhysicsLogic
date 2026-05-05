@@ -470,6 +470,44 @@ theorem irreversibility_theorem
   · exact flow.cFunctionDifferentiableOnOpenUnitInterval
   · intro t _; exact zamolodchikov_c_theorem flow t
 
+/-- Main Lean-visible derivation for Zamolodchikov's 1986 c-theorem benchmark.
+
+The theorem keeps the spectral-positivity sign step, the nonpositive
+c-function derivative, the RG monotonicity theorem, the endpoint transport, and
+the UV-to-IR Virasoro-central-charge inequality as named proof steps. -/
+theorem zamolodchikov1986MainDerivation
+  {H : Type _} [QuantumStateSpace H]
+  (flow : RGFlowSetup H)
+  (theory_UV theory_IR : CTheoremSetup H)
+  (h_UV_endpoint : flow.path 0 = theory_UV)
+  (h_IR_endpoint : flow.path 1 = theory_IR)
+  (c_virasoro_UV : VirasoroCentralCharge)
+  (c_virasoro_IR : VirasoroCentralCharge)
+  (h_UV_central : centralChargeValue c_virasoro_UV = theory_UV.c_function)
+  (h_IR_central : centralChargeValue c_virasoro_IR = theory_IR.c_function) :
+  centralChargeValue c_virasoro_UV ≥ centralChargeValue c_virasoro_IR := by
+  have spectralPositivityStep :
+      ∀ i : Fin (flow.path 0).theory.n_couplings,
+        (flow.path 0).spectral_weighted_integral i ≥ 0 :=
+    fun i => spectral_weighted_positive (flow.path 0) i
+  have betaSignStep :
+      ∀ i : Fin (flow.path 0).theory.n_couplings,
+        (flow.path 0).theory.beta_functions i *
+            (flow.path 0).coupling_derivative i ≤ 0 :=
+    fun i => sign_beta_times_derivative (flow.path 0) i
+  have cFunctionDerivativeNonpositiveAtStart :=
+    dc_dt_nonpositive (flow.path 0)
+  have rgMonotonicityStep :=
+    zamolodchikov_c_theorem flow 0
+  have endpointTransport :=
+    c_UV_greater_equal_c_IR
+      theory_UV.c_function theory_IR.c_function
+  have uvIrCentralChargeInequality :=
+    irreversibility_theorem
+      flow theory_UV theory_IR h_UV_endpoint h_IR_endpoint
+      c_virasoro_UV c_virasoro_IR h_UV_central h_IR_central
+  exact uvIrCentralChargeInequality
+
 namespace Meta
 
 open PhysicsLogic.PaperLogic
@@ -739,6 +777,43 @@ def readerReconstruction : ReaderReconstructionTest :=
           closes :=
             [ .theoremBoundary
                 `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem ] } ]
+    mainConclusionTheorem :=
+      some
+        `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov1986MainDerivation
+    derivationTheorems :=
+      [ `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov1986MainDerivation ]
+    contentBoundaries :=
+      [ { item := `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup.unitarity_positivity
+          kind := .sourceBoundary
+          supports := [spectralSupport.id]
+          captures :=
+            [ .theoremBoundary
+                `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup.unitarity_positivity ] },
+        { item := `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup.ward_identity
+          kind := .sourceBoundary
+          supports := [spectralSupport.id]
+          captures :=
+            [ .theoremBoundary
+                `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup.ward_identity ] },
+        { item := `PhysicsLogic.Papers.Zamolodchikov1986.RGFlowSetup.chain_rule
+          kind := .externalMathematics
+          captures :=
+            [ .theoremBoundary
+                `PhysicsLogic.Papers.Zamolodchikov1986.RGFlowSetup.chain_rule ] },
+        { item := `PhysicsLogic.Papers.Zamolodchikov1986.spectral_weighted_positive
+          kind := .derivedInLean
+          dependsOn :=
+            [ `PhysicsLogic.Papers.Zamolodchikov1986.CTheoremSetup.unitarity_positivity ]
+          supports := [spectralSupport.id] },
+        { item := `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem
+          kind := .derivedInLean
+          dependsOn :=
+            [ `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov_c_theorem ] },
+        { item :=
+            `PhysicsLogic.Papers.Zamolodchikov1986.zamolodchikov1986MainDerivation
+          kind := .argumentShape
+          dependsOn :=
+            [ `PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem ] } ]
     theoremInventory :=
       [ `PhysicsLogic.Papers.Zamolodchikov1986.spectral_weighted_positive,
         `PhysicsLogic.Papers.Zamolodchikov1986.sign_beta_times_derivative,

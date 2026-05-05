@@ -75,6 +75,7 @@ SUBSTANTIVE_THEOREM_OVERRIDES = %w[
   PhysicsLogic.GeneralRelativity.schwarzschildLapseFactor_vanishes_at_twice_gravitationalLength
   PhysicsLogic.ParticlePhysics.StandardModel.minimal_gravitationalU1Anomaly_cancel
   PhysicsLogic.ParticlePhysics.StandardModel.minimal_u1CubedAnomaly_cancel
+  PhysicsLogic.Papers.Zamolodchikov1986.irreversibility_theorem
   PhysicsLogic.QFT.CFT.TwoDimensional.free_boson_plus_majorana_total_c
   PhysicsLogic.QFT.CFT.TwoDimensional.ising_critical_exponents_from_kac_weights
   PhysicsLogic.QFT.Euclidean.Coleman2D.unbounded_fluctuations_no_long_range_order

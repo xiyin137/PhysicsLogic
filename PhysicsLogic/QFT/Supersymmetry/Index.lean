@@ -48,6 +48,14 @@ structure WittenIndexSupport where
   spectralSupport : SupportId
   pairingSupport : SupportId
   deformationSupport : SupportId
+  definitionSupportMatches :
+    index.definitionSupport = definitionSupport
+  spectralSupportMatches :
+    index.traceSupport = spectralSupport
+  pairingSupportMatches :
+    index.positiveEnergyPairingSupport = pairingSupport
+  deformationSupportMatches :
+    index.betaIndependenceSupport = deformationSupport
   notes : String := ""
 
 structure WittenIndexDefined (index : WittenIndexData.{u, v, w, x}) : Prop where

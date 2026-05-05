@@ -21,11 +21,13 @@ This runs:
   stale theorem pass-through names
 - `bash scripts/audit_semantic_patterns.sh --self-test` plus
   `bash scripts/audit_semantic_patterns.sh`; the self-test checks in-memory
-  negative fixtures for empty paper ledgers, unresolved theorem/support
-  anchors, unconstrained `Prop` or function-to-`Prop` fields, redundant
-  proposition-plus-iff field pairs, raw assumption closures, and decorative
-  theorem parameters, and the repo audit applies those checks to the active
-  Lean sources
+	  negative fixtures for empty paper ledgers, unresolved theorem/support
+	  anchors, unconstrained `Prop` or function-to-`Prop` fields, redundant
+	  proposition-plus-iff field pairs, raw assumption closures, and decorative
+	  theorem parameters, plus derivation-theorem shape fixtures; the repo audit
+	  applies those checks to the active Lean sources
+- `bash scripts/audit_paper_content_boundaries.sh`, which requires every active
+  paper reader record to expose a nonempty content-boundary ledger
 - a `sorry` budget check plus a docstring requirement for theorem/lemma
   declarations that still contain `sorry`
 - generated CSV freshness checks for `docs/audits/definition_soundness.csv`
@@ -74,7 +76,13 @@ the repository from drifting back into known failure modes:
 - `True` placeholders or existential-choice escapes standing in for content;
 - paper reconstruction records with empty ledgers;
 - paper reconstruction records missing explicit argument chains, typed argument
-  ledgers, theorem inventories, or required ledgers;
+  ledgers, theorem inventories, required ledgers, main conclusion theorem, or
+  derivation theorem inventory;
+- paper reconstruction records missing content-boundary ledgers that separate
+  derived Lean content from supplied parameters, source boundaries, physics
+  assumptions, external mathematics, and argument-shape-only composition;
+- paper derivation theorems without docstrings, tactic blocks, visible
+  parameters, named `have` proof steps, or reader-ledger references;
 - unresolved paper `libraryTheorem` anchors;
 - unresolved paper argument-ledger dependencies, produced claims, support ids,
   and closed theorem/source gaps;

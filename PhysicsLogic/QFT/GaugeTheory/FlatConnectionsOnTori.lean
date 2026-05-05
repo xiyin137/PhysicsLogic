@@ -110,6 +110,41 @@ structure QuantizedVacuumSector (G : Type u) [Group G] (n : ℕ) where
   classicalFlatConnection : Sector -> FlatModuli G n
   support : PhysicsLogic.PaperLogic.SupportId
 
+namespace QuantizedVacuumSector
+
+/-- A concrete rank-labeled quantum sector carrier over one classical flat
+connection.
+
+This construction is deliberately modest: it supplies the finite quantum label
+set `Fin gaugeRank` and records that every such quantum label projects to the
+same displayed classical flat-connection point.  A paper-specific source
+boundary must still justify that this is the physically relevant sector model. -/
+def rankLabeledAt {G : Type u} [Group G] {n : ℕ}
+    (classicalBase : FlatModuli G n) (gaugeRank : ℕ)
+    (support : PhysicsLogic.PaperLogic.SupportId) :
+    QuantizedVacuumSector.{u, 0} G n where
+  Sector := Fin gaugeRank
+  classicalFlatConnection := fun _ => classicalBase
+  support := support
+
+theorem rankLabeledAt_support {G : Type u} [Group G] {n : ℕ}
+    (classicalBase : FlatModuli G n) (gaugeRank : ℕ)
+    (support : PhysicsLogic.PaperLogic.SupportId) :
+    (rankLabeledAt (G := G) (n := n) classicalBase gaugeRank support).support =
+      support :=
+  rfl
+
+theorem rankLabeledAt_classicalFlatConnection {G : Type u} [Group G] {n : ℕ}
+    (classicalBase : FlatModuli G n) (gaugeRank : ℕ)
+    (support : PhysicsLogic.PaperLogic.SupportId)
+    (sector : Fin gaugeRank) :
+    (rankLabeledAt (G := G) (n := n) classicalBase gaugeRank support).classicalFlatConnection
+        sector =
+      classicalBase :=
+  rfl
+
+end QuantizedVacuumSector
+
 /-- Gauge-rank labels for a finite quantized flat-torus vacuum sector.
 
 The equivalence records the paper-facing assertion that the relevant quantum
@@ -209,6 +244,26 @@ structure GaugeRankQuantizedVacuumSectorModel {G : Type u} [Group G] {n : ℕ}
   labelingSupportMatches : labeling.support = support
 
 namespace GaugeRankQuantizedVacuumSectorModel
+
+def rankLabeledAt {G : Type u} [Group G] {n gaugeRank : ℕ}
+    (classicalBase : FlatModuli G n)
+    (support : PhysicsLogic.PaperLogic.SupportId)
+    (h_rank : 0 < gaugeRank) :
+    GaugeRankQuantizedVacuumSectorModel
+      (QuantizedVacuumSector.rankLabeledAt
+        (G := G) (n := n) classicalBase gaugeRank support)
+      gaugeRank where
+  labeling :=
+    { sectorEquivGaugeLabels := Equiv.refl (Fin gaugeRank)
+      gaugeRank_positive := h_rank
+      support := support }
+  classicalBase := classicalBase
+  classicalProjection_eq_base := by
+    intro sector
+    exact QuantizedVacuumSector.rankLabeledAt_classicalFlatConnection
+      classicalBase gaugeRank support sector
+  support := support
+  labelingSupportMatches := rfl
 
 noncomputable def toCount {G : Type u} [Group G] {n gaugeRank : ℕ}
     {sector : QuantizedVacuumSector.{u, v} G n}

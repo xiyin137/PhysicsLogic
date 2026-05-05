@@ -47,6 +47,41 @@ theorem coleman_no_continuous_ssb_in_2d
         hypotheses.infrared_massless_fluctuation_divergence
       goldstone := hypotheses.ward_identity_goldstone }
 
+/-- Main Lean-visible derivation for Coleman's two-dimensional no-Goldstone
+theorem.
+
+The proof names the OS setup, continuous-symmetry input, Ward/Goldstone bridge,
+infrared fluctuation bridge, normalized Coleman setup, and final no-SSB
+conclusion so the paper benchmark is readable as a composed derivation rather
+than only as a source-hypothesis package. -/
+theorem colemanNoContinuousSSBMainDerivation
+    (theory : QFT2D)
+    (os_axioms : OSAxioms theory)
+    (symmetry : ContinuousSymmetry theory)
+    (ward_identity_goldstone : HasSSB theory → HasMasslessMode theory)
+    (infrared_massless_fluctuation_divergence :
+      ∀ (_ : HasMasslessMode theory),
+        ∀ M : ℝ, ∃ x : EuclideanPoint 2, meanSquareFluctuation theory x > M) :
+    ¬ HasSSB theory := by
+  have osReconstructionInput := os_axioms
+  have continuousSymmetryInput := symmetry
+  have goldstoneBridge := ward_identity_goldstone
+  have infraredDivergenceBridge := infrared_massless_fluctuation_divergence
+  let hypotheses : ColemanSourceHypotheses theory :=
+    { os_axioms := osReconstructionInput
+      symmetry := continuousSymmetryInput
+      ward_identity_goldstone := goldstoneBridge
+      infrared_massless_fluctuation_divergence := infraredDivergenceBridge }
+  have normalizedColemanSetup : Coleman2DSetup :=
+    { theory := theory
+      symmetry := hypotheses.symmetry
+      massless_fluctuations_unbounded :=
+        hypotheses.infrared_massless_fluctuation_divergence
+      goldstone := hypotheses.ward_identity_goldstone }
+  have noGoldstoneFromInfrared :=
+    coleman_no_goldstone_2d normalizedColemanSetup
+  exact coleman_no_continuous_ssb_in_2d theory hypotheses
+
 namespace Meta
 
 open PhysicsLogic.PaperLogic
@@ -196,6 +231,37 @@ def readerReconstruction : ReaderReconstructionTest :=
           closes :=
             [ .theoremBoundary
                 `PhysicsLogic.Papers.Coleman2D.coleman_no_continuous_ssb_in_2d ] } ]
+    mainConclusionTheorem :=
+      some
+        `PhysicsLogic.Papers.Coleman2D.colemanNoContinuousSSBMainDerivation
+    derivationTheorems :=
+      [ `PhysicsLogic.Papers.Coleman2D.colemanNoContinuousSSBMainDerivation ]
+    contentBoundaries :=
+      [ { item :=
+            `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.ward_identity_goldstone
+          kind := .sourceBoundary
+          supports := [analyticSupport.id]
+          captures :=
+            [ .theoremBoundary
+                `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.ward_identity_goldstone ] },
+        { item :=
+            `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.infrared_massless_fluctuation_divergence
+          kind := .externalMathematics
+          supports := [analyticSupport.id]
+          captures :=
+            [ .theoremBoundary
+                `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.infrared_massless_fluctuation_divergence ] },
+        { item := `PhysicsLogic.QFT.Euclidean.Coleman2D.coleman_no_goldstone_2d
+          kind := .derivedInLean
+          dependsOn :=
+            [ `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.ward_identity_goldstone,
+              `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.infrared_massless_fluctuation_divergence ]
+          supports := [analyticSupport.id] },
+        { item :=
+            `PhysicsLogic.Papers.Coleman2D.colemanNoContinuousSSBMainDerivation
+          kind := .argumentShape
+          dependsOn :=
+            [ `PhysicsLogic.QFT.Euclidean.Coleman2D.coleman_no_goldstone_2d ] } ]
     theoremInventory := absorbedTheorems
     blockingGaps :=
       [ `PhysicsLogic.Papers.Coleman2D.ColemanSourceHypotheses.ward_identity_goldstone,

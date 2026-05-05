@@ -1,10 +1,11 @@
 # PhysicsLogic Completion Plan
 
-Date: 2026-05-03
+Date: 2026-05-05
 
 This is the canonical roadmap for finishing the current overhaul.  It should be
 read with `AGENTS.md`, `blueprint.md`, `docs/indexes/next-stage-plan.md`,
-`docs/indexes/mission-readiness-audit.md`, and `docs/indexes/paper-coverage.md`.
+`docs/indexes/mission-readiness-audit.md`, `docs/indexes/paper-coverage.md`,
+and `docs/indexes/physicist-quickstart.md`.
 
 ## Current State
 
@@ -12,13 +13,16 @@ PhysicsLogic has moved past the first cleanup phase.  The active branch no
 longer has paper `sorry` bodies, wrapper classifications, raw
 `PropStatementDef` declarations, arithmetic-on-definition public theorems, or
 single-constructor witness shells in the generated audits.  The paper reader
-harness also now requires flat inventories plus typed argument ledgers.
+harness also now requires flat inventories, typed argument ledgers, and
+explicit derivation-theorem slots for active paper reconstructions.
 
-The repo is not complete.  The remaining work is semantic: prove that the
-interfaces are load-bearing by completing paper reconstructions, canonical
-instances, bridge checks, and non-vacuity review.  `WittenConstraints.lean`
-must stay marked as a failing reconstruction until the Lean declarations alone
-recover Witten's index argument.
+The repo is not complete.  The priority has changed from structural polish to
+content honesty.  Every paper benchmark must now separate argument shape from
+paper content: locally derived Lean results, supplied parameters, source
+boundaries, physics assumptions, and external mathematics must be named in the
+reader record.  `WittenConstraints.lean` must stay marked as a failing
+reconstruction until the Lean declarations derive Witten's index calculation
+itself, not merely the consequence of a supplied `gaugeRank`.
 
 ## Completion Definition
 
@@ -31,6 +35,14 @@ The overhaul is complete only when all of the following hold:
 - All public paper reader records have nonempty typed argument ledgers whose
   dependencies, produced claims, support ids, theorem anchors, and closed gaps
   resolve to Lean declarations or explicit source/support boundaries.
+- Every active paper reader record exposes a `mainConclusionTheorem` and
+  nonempty `derivationTheorems`; each derivation theorem states the benchmark
+  conclusion and has visible named hypotheses and proof steps composing the
+  paper argument.
+- Every active paper reader record exposes nonempty `contentBoundaries` that
+  distinguish derived Lean content from supplied parameters, source
+  boundaries, physics assumptions, external mathematics, and
+  argument-shape-only composition.
 - `WittenConstraints.readerReconstruction.status` can honestly be `passes`.
 - Active paper coverage is restored or explicitly archived with soundness
   justification; deleted unsound paper experiments are not silently counted as
@@ -50,6 +62,14 @@ Tasks:
 - Extend it so paper ledger dependencies, produced claims, support ids,
   closed-gap ids, and theorem anchors resolve structurally, not only by name
   presence.
+- Enforce that every active paper reader-reconstruction record exposes a main
+  conclusion theorem and derivation-theorem inventory, not only flat theorem
+  lists.
+- Enforce that every active paper reader-reconstruction record exposes a
+  nonempty content-boundary ledger, not only a dependency ledger.
+- Enforce a lightweight derivation-theorem shape check: docstring, tactic
+  block, visible non-hidden parameters where applicable, named `have` proof
+  steps, and references back to reader-theorem or ledger names.
 - Add regression fixtures or small negative examples for:
   - empty `argumentLedger`;
   - bad `libraryTheorem` anchors;
@@ -66,6 +86,12 @@ Acceptance:
 - A paper `libraryTheorem` not present in the declaration CSV fails the audit.
 - All active paper records expose nonempty `argumentChain`,
   `argumentLedger`, `theoremInventory`, and `requiredLedgers`.
+- Paper records fail the semantic audit if their derivation-theorem fields are
+  missing or empty.
+- Paper records fail the local audit if their content-boundary field is missing
+  or empty.
+- Derivation theorem records fail the semantic audit if they collapse back to a
+  docstring-free or proof-step-free theorem wrapper.
 
 ## Phase 2: Witten Reconstruction To Passing
 
@@ -73,6 +99,9 @@ Purpose: finish the main paper benchmark.
 
 Tasks:
 
+- Treat the current Witten file as an argument-shape encoding until the
+  SU(N) index count is genuinely constructed or explicitly replaced by a
+  documented long-term content project.
 - Keep paper-specific ordering and source ledgers in
   `PhysicsLogic/Papers/WittenConstraints.lean`.
 - Keep reusable machinery in domain modules, primarily
@@ -88,15 +117,30 @@ Tasks:
   - beta-independence and analytic-control transport;
   - continuum regulated-vacuum to target-theory vacuum bridge;
   - nonzero-index obstruction to spontaneous SUSY breaking.
+- Prioritize the SU(N) `T^3` flat-sector count: the current
+  `rankLabeledAt` route accepts `gaugeRank` and uses a constant projection to a
+  classical base, so it must remain classified as supplied content rather than
+  a derivation of Witten's dual-Coxeter-number computation.
 - Make every Witten argument-ledger dependency point to a previous step, a
   support id, or a theorem inventory entry.
+- Keep the conditional Witten main derivation theorem in sync with the typed
+  ledger: its hypotheses must expose the remaining source boundaries, and its
+  named `have` steps must compose the T3 boundary setup, finite paired-spectrum
+  trace cancellation, SU(N) sector reduction, regulator bridge, analytic
+  control, continuum-vacuum transfer, and final obstruction.
 - Run a cold reader reconstruction test: a reviewer should be able to recover
   the Witten argument from Lean declarations without docstrings or prose notes.
+- Use `docs/indexes/physicist-quickstart.md` as the protocol for external
+  paper-encoding tests; the result must be recorded before mission-ready
+  completion is claimed.
 
 Acceptance:
 
 - `WittenConstraints.readerReconstruction.status = passes` only after the
   cold reconstruction test succeeds.
+- The content-boundary ledger for Witten no longer classifies the SU(N) sector
+  count, regulator preservation, analytic control, or continuum-vacuum bridge
+  as derived unless the corresponding Lean theorem actually derives it.
 - The Witten ledger has no orphan dependency, produced claim, support id, or
   closed gap.
 - The paper file owns no reusable physics definition that belongs in a domain

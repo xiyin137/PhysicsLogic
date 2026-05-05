@@ -523,6 +523,46 @@ theorem certificateLabeling_eq_model
   exact congrArg GaugeRankQuantizedVacuumSectorModel.labeling
     boundary.certificateModelMatchesBoundary
 
+theorem certificateModelCount_eq_indexComputationCount
+    {framework : WittenIndexFramework}
+    (boundary : SUNSectorCountSourceBoundary framework) :
+    letI : Group boundary.t3Reduction.GaugeGroup :=
+      boundary.t3Reduction.gaugeGroupStructure
+    boundary.sectorCountCertificate.sectorModel.toCount =
+      boundary.t3Reduction.indexComputation.sectorCount := by
+  letI : Group boundary.t3Reduction.GaugeGroup :=
+    boundary.t3Reduction.gaugeGroupStructure
+  exact
+    boundary.sectorCountCertificate.sectorModel_toCount_eq_indexComputationCount
+
+theorem sectorModelCount_eq_indexComputationCount
+    {framework : WittenIndexFramework}
+    (boundary : SUNSectorCountSourceBoundary framework) :
+    letI : Group boundary.t3Reduction.GaugeGroup :=
+      boundary.t3Reduction.gaugeGroupStructure
+    boundary.sectorModel.toCount =
+      boundary.t3Reduction.indexComputation.sectorCount := by
+  letI : Group boundary.t3Reduction.GaugeGroup :=
+    boundary.t3Reduction.gaugeGroupStructure
+  rw [← boundary.certificateModel_eq_boundaryModel]
+  exact boundary.certificateModelCount_eq_indexComputationCount
+
+theorem indexComputationSectorCountSupport_eq_assumption
+    {framework : WittenIndexFramework}
+    (boundary : SUNSectorCountSourceBoundary framework) :
+    letI : Group boundary.t3Reduction.GaugeGroup :=
+      boundary.t3Reduction.gaugeGroupStructure
+    boundary.t3Reduction.indexComputation.sectorCount.support =
+      mkSupportId AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN := by
+  letI : Group boundary.t3Reduction.GaugeGroup :=
+    boundary.t3Reduction.gaugeGroupStructure
+  calc
+    boundary.t3Reduction.indexComputation.sectorCount.support =
+        boundary.sectorCountCertificate.support :=
+      boundary.sectorCountCertificate.indexComputationSectorCountSupport_eq_support
+    _ = mkSupportId AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN :=
+      boundary.certificateSupport_eq_assumption
+
 theorem sectorModel_card_eq_gaugeRank
     {framework : WittenIndexFramework}
     (boundary : SUNSectorCountSourceBoundary framework) :
@@ -601,11 +641,41 @@ structure T3RegulatorPreservationSourceBoundary
   bridgeSupport : SupportId
   bridgeSupportMatches :
     bridgeSupport = regulatorToSYMSupport.id
+  regulatorBridgeSupportMatches :
+    framework.regulator.regulatorBridge.bridgeSupport = bridgeSupport
+  finiteVolumeSupportMatches :
+    framework.regulator.regulatorBridge.finiteVolumeSupport =
+      finiteVolumeRegulatorSupport.id
+  boundaryConditionSupportMatches :
+    framework.regulator.regulatorBridge.boundaryConditionSupport =
+      boundaryConditionSupport.id
   assumptionSupport : SupportId
   assumptionSupportMatches :
     assumptionSupport = t3RegulatorPreservationSupport.id
 
 namespace T3RegulatorPreservationSourceBoundary
+
+def fromFrameworkSupport
+    {framework : WittenIndexFramework}
+    (bridgeSupportMatches :
+      framework.regulator.regulatorBridge.bridgeSupport =
+        regulatorToSYMSupport.id)
+    (finiteVolumeSupportMatches :
+      framework.regulator.regulatorBridge.finiteVolumeSupport =
+        finiteVolumeRegulatorSupport.id)
+    (boundaryConditionSupportMatches :
+      framework.regulator.regulatorBridge.boundaryConditionSupport =
+        boundaryConditionSupport.id) :
+    T3RegulatorPreservationSourceBoundary framework :=
+  { preservation :=
+      WittenIndexFramework.t3RegulatorPreservesSupersymmetry framework
+    bridgeSupport := framework.regulator.regulatorBridge.bridgeSupport
+    bridgeSupportMatches := bridgeSupportMatches
+    regulatorBridgeSupportMatches := rfl
+    finiteVolumeSupportMatches := finiteVolumeSupportMatches
+    boundaryConditionSupportMatches := boundaryConditionSupportMatches
+    assumptionSupport := t3RegulatorPreservationSupport.id
+    assumptionSupportMatches := rfl }
 
 def toPreservation
     {framework : WittenIndexFramework}
@@ -613,11 +683,84 @@ def toPreservation
     T3RegulatorPreservesSupersymmetry framework :=
   boundary.preservation
 
+theorem fromFrameworkSupport_toPreservation
+    {framework : WittenIndexFramework}
+    (bridgeSupportMatches :
+      framework.regulator.regulatorBridge.bridgeSupport =
+        regulatorToSYMSupport.id)
+    (finiteVolumeSupportMatches :
+      framework.regulator.regulatorBridge.finiteVolumeSupport =
+        finiteVolumeRegulatorSupport.id)
+    (boundaryConditionSupportMatches :
+      framework.regulator.regulatorBridge.boundaryConditionSupport =
+        boundaryConditionSupport.id) :
+    (fromFrameworkSupport bridgeSupportMatches finiteVolumeSupportMatches
+      boundaryConditionSupportMatches).toPreservation =
+      WittenIndexFramework.t3RegulatorPreservesSupersymmetry framework :=
+  rfl
+
 theorem bridgeSupport_eq_regulatorToSYM
     {framework : WittenIndexFramework}
     (boundary : T3RegulatorPreservationSourceBoundary framework) :
     boundary.bridgeSupport = regulatorToSYMSupport.id :=
   boundary.bridgeSupportMatches
+
+theorem regulatorBridgeSupport_eq_boundary
+    {framework : WittenIndexFramework}
+    (boundary : T3RegulatorPreservationSourceBoundary framework) :
+    framework.regulator.regulatorBridge.bridgeSupport =
+      boundary.bridgeSupport :=
+  boundary.regulatorBridgeSupportMatches
+
+theorem regulatorBridgeSupport_eq_regulatorToSYM
+    {framework : WittenIndexFramework}
+    (boundary : T3RegulatorPreservationSourceBoundary framework) :
+    framework.regulator.regulatorBridge.bridgeSupport =
+      regulatorToSYMSupport.id := by
+  rw [boundary.regulatorBridgeSupport_eq_boundary,
+    boundary.bridgeSupport_eq_regulatorToSYM]
+
+theorem finiteVolumeSupport_eq_regulator
+    {framework : WittenIndexFramework}
+    (boundary : T3RegulatorPreservationSourceBoundary framework) :
+    framework.regulator.regulatorBridge.finiteVolumeSupport =
+      finiteVolumeRegulatorSupport.id :=
+  boundary.finiteVolumeSupportMatches
+
+theorem boundaryConditionSupport_eq_t3Boundary
+    {framework : WittenIndexFramework}
+    (boundary : T3RegulatorPreservationSourceBoundary framework) :
+    framework.regulator.regulatorBridge.boundaryConditionSupport =
+      boundaryConditionSupport.id :=
+  boundary.boundaryConditionSupportMatches
+
+theorem regulatorBridgeSupportDependencies_eq_paperSupports
+    {framework : WittenIndexFramework}
+    (boundary : T3RegulatorPreservationSourceBoundary framework) :
+    framework.regulator.regulatorBridge.supportDependencies =
+      [finiteVolumeRegulatorSupport.id, boundaryConditionSupport.id,
+        regulatorToSYMSupport.id] := by
+  simp [RegulatorBridgeData.supportDependencies,
+    boundary.finiteVolumeSupport_eq_regulator,
+    boundary.boundaryConditionSupport_eq_t3Boundary,
+    boundary.regulatorBridgeSupport_eq_regulatorToSYM]
+
+theorem fromFrameworkSupport_supportDependencies_eq_paperSupports
+    {framework : WittenIndexFramework}
+    (bridgeSupportMatches :
+      framework.regulator.regulatorBridge.bridgeSupport =
+        regulatorToSYMSupport.id)
+    (finiteVolumeSupportMatches :
+      framework.regulator.regulatorBridge.finiteVolumeSupport =
+        finiteVolumeRegulatorSupport.id)
+    (boundaryConditionSupportMatches :
+      framework.regulator.regulatorBridge.boundaryConditionSupport =
+        boundaryConditionSupport.id) :
+    framework.regulator.regulatorBridge.supportDependencies =
+      [finiteVolumeRegulatorSupport.id, boundaryConditionSupport.id,
+        regulatorToSYMSupport.id] :=
+  (fromFrameworkSupport bridgeSupportMatches finiteVolumeSupportMatches
+    boundaryConditionSupportMatches).regulatorBridgeSupportDependencies_eq_paperSupports
 
 theorem assumptionSupport_eq_assumption
     {framework : WittenIndexFramework}
@@ -625,6 +768,22 @@ theorem assumptionSupport_eq_assumption
     boundary.assumptionSupport =
       mkSupportId AssumptionId.wittenT3RegulatorPreservesSUSY := by
   rw [boundary.assumptionSupportMatches]
+  rfl
+
+theorem fromFrameworkSupport_assumptionSupport_eq_assumption
+    {framework : WittenIndexFramework}
+    (bridgeSupportMatches :
+      framework.regulator.regulatorBridge.bridgeSupport =
+        regulatorToSYMSupport.id)
+    (finiteVolumeSupportMatches :
+      framework.regulator.regulatorBridge.finiteVolumeSupport =
+        finiteVolumeRegulatorSupport.id)
+    (boundaryConditionSupportMatches :
+      framework.regulator.regulatorBridge.boundaryConditionSupport =
+        boundaryConditionSupport.id) :
+    (fromFrameworkSupport bridgeSupportMatches finiteVolumeSupportMatches
+      boundaryConditionSupportMatches).assumptionSupport =
+      mkSupportId AssumptionId.wittenT3RegulatorPreservesSUSY :=
   rfl
 
 theorem regulatorTheoryMatches
@@ -653,6 +812,17 @@ theorem indexSystemStateSpaceMatchesTargetTheory
     framework.indexData.system.stateSpace =
       framework.theory.algebraStateSpace :=
   boundary.preservation.indexSystemStateSpaceMatchesTargetTheory
+
+theorem selectedPreservedSuperchargeFixed
+    {framework : WittenIndexFramework}
+    (boundary : T3RegulatorPreservationSourceBoundary framework) :
+    framework.regulator.compactification.boundaryCondition.boundaryActionOnSupercharge
+      framework.regulator.compactification.boundaryCondition.condition
+      (framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
+        framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge) =
+      framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
+        framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge :=
+  boundary.preservation.selectedPreservedSuperchargeFixed
 
 theorem selectedBoundarySuperchargeMapsToIndexSupercharge
     {framework : WittenIndexFramework}
@@ -693,6 +863,34 @@ def toAnalyticControl
     (boundary : T3AnalyticControlSourceBoundary data) :
     RegulatedWittenIndexAnalyticControl data.framework :=
   boundary.analyticData.toAnalyticControl
+
+theorem analyticData_eq_data
+    {data : IndexObstructionData}
+    (boundary : T3AnalyticControlSourceBoundary data) :
+    boundary.toAnalyticData = data.analyticData :=
+  boundary.analyticDataMatches
+
+theorem analyticControl_eq_data
+    {data : IndexObstructionData}
+    (boundary : T3AnalyticControlSourceBoundary data) :
+    boundary.toAnalyticControl = data.analyticControl := by
+  unfold toAnalyticControl IndexObstructionData.analyticControl
+  rw [boundary.analyticDataMatches]
+
+theorem analyticSupportBoundary_eq_data
+    {data : IndexObstructionData}
+    (boundary : T3AnalyticControlSourceBoundary data) :
+    boundary.toAnalyticData.supportBoundary =
+      data.analyticSupportBoundary := by
+  unfold IndexObstructionData.analyticSupportBoundary
+  rw [boundary.analyticData_eq_data]
+
+theorem analyticSupportBoundary_eq_framework
+    {data : IndexObstructionData}
+    (boundary : T3AnalyticControlSourceBoundary data) :
+    boundary.toAnalyticData.supportBoundary =
+      data.framework.analyticSupportBoundary := by
+  rw [boundary.analyticData_eq_data]
 
 theorem definitionSupport_eq_indexDefinition
     {data : IndexObstructionData}
@@ -754,6 +952,69 @@ theorem traceFormula
 
 end T3AnalyticControlSourceBoundary
 
+structure IndexObstructionSupportSourceBoundary
+    (data : IndexObstructionData) where
+  nonzeroIndexSupportMatches :
+    data.nonzeroIndexSupport = nonzeroIndexSupport.id
+  obstructionSupportMatches :
+    data.obstructionSupport = obstructionSupport.id
+  regulatorPreservesSupportMatches :
+    data.regulatorPreservesSupport = t3RegulatorPreservationSupport.id
+  analyticControlSupportMatches :
+    data.analyticControlSupport = t3SpectrumDiscreteSupport.id
+  continuumBridgeSupportMatches :
+    data.continuumBridgeSupport = continuumVacuumBridgeSupport.id
+
+namespace IndexObstructionSupportSourceBoundary
+
+theorem nonzeroIndexSupport_eq_source
+    {data : IndexObstructionData}
+    (boundary : IndexObstructionSupportSourceBoundary data) :
+    data.nonzeroIndexSupport = nonzeroIndexSupport.id :=
+  boundary.nonzeroIndexSupportMatches
+
+theorem obstructionSupport_eq_source
+    {data : IndexObstructionData}
+    (boundary : IndexObstructionSupportSourceBoundary data) :
+    data.obstructionSupport = obstructionSupport.id :=
+  boundary.obstructionSupportMatches
+
+theorem regulatorPreservesSupport_eq_assumption
+    {data : IndexObstructionData}
+    (boundary : IndexObstructionSupportSourceBoundary data) :
+    data.regulatorPreservesSupport = t3RegulatorPreservationSupport.id :=
+  boundary.regulatorPreservesSupportMatches
+
+theorem analyticControlSupport_eq_assumption
+    {data : IndexObstructionData}
+    (boundary : IndexObstructionSupportSourceBoundary data) :
+    data.analyticControlSupport = t3SpectrumDiscreteSupport.id :=
+  boundary.analyticControlSupportMatches
+
+theorem continuumBridgeSupport_eq_assumption
+    {data : IndexObstructionData}
+    (boundary : IndexObstructionSupportSourceBoundary data) :
+    data.continuumBridgeSupport = continuumVacuumBridgeSupport.id :=
+  boundary.continuumBridgeSupportMatches
+
+theorem supportDependencies_eq_paperSupports
+    {data : IndexObstructionData}
+    (boundary : IndexObstructionSupportSourceBoundary data) :
+    data.supportDependencies =
+      [ nonzeroIndexSupport.id,
+        obstructionSupport.id,
+        t3RegulatorPreservationSupport.id,
+        t3SpectrumDiscreteSupport.id,
+        continuumVacuumBridgeSupport.id ] := by
+  simp [IndexObstructionData.supportDependencies,
+    boundary.nonzeroIndexSupport_eq_source,
+    boundary.obstructionSupport_eq_source,
+    boundary.regulatorPreservesSupport_eq_assumption,
+    boundary.analyticControlSupport_eq_assumption,
+    boundary.continuumBridgeSupport_eq_assumption]
+
+end IndexObstructionSupportSourceBoundary
+
 structure ContinuumVacuumBridgeSourceBoundary
     (data : IndexObstructionData) where
   continuumBridge : ContinuumIndexVacuumBridge data.framework
@@ -796,6 +1057,13 @@ theorem targetVacuumTransfer_eq_data
       data.continuumBridge.targetVacuumTransfer :=
   boundary.transferMatches
 
+theorem transferSupportDependencies_eq_data
+    {data : IndexObstructionData}
+    (boundary : ContinuumVacuumBridgeSourceBoundary data) :
+    boundary.toTargetVacuumTransfer.supportDependencies =
+      data.continuumBridge.targetVacuumTransfer.supportDependencies := by
+  rw [boundary.targetVacuumTransfer_eq_data]
+
 theorem continuumBridgeSupport_eq_assumption
     {data : IndexObstructionData}
     (boundary : ContinuumVacuumBridgeSourceBoundary data) :
@@ -820,12 +1088,49 @@ theorem transferRegulatedVacuumSupport_eq_obstruction
   rw [← boundary.transferMatches]
   exact boundary.transferRegulatedVacuumSupportMatches
 
+theorem transferSupportDependencies_eq_obstructionContinuum
+    {data : IndexObstructionData}
+    (boundary : ContinuumVacuumBridgeSourceBoundary data) :
+    data.continuumBridge.targetVacuumTransfer.supportDependencies =
+      [obstructionSupport.id, continuumVacuumBridgeSupport.id] := by
+  simp [RegulatedToTargetVacuumTransfer.supportDependencies,
+    boundary.transferRegulatedVacuumSupport_eq_obstruction,
+    boundary.transferContinuumSupport_eq_assumption]
+
 def targetVacuumFromRegulated
     {data : IndexObstructionData}
     (boundary : ContinuumVacuumBridgeSourceBoundary data)
     (witness : RegulatedSupersymmetricVacuumWitness data.framework) :
     HasSupersymmetricVacuum data.framework.theory :=
   boundary.regulatedVacuumTransfer.targetVacuumFromRegulated witness
+
+theorem targetVacuumStateMatchesRegulated
+    {data : IndexObstructionData}
+    (boundary : ContinuumVacuumBridgeSourceBoundary data)
+    (witness : RegulatedSupersymmetricVacuumWitness data.framework) :
+    (boundary.toTargetVacuumTransfer.effectiveStateSpaceMatchesTargetTheory ▸
+        witness.state) =
+      data.framework.theory.vacuumCriterion.vacuumState
+        (boundary.toTargetVacuumTransfer.targetVacuumLabel witness) :=
+  boundary.toTargetVacuumTransfer.targetVacuumStateMatchesRegulated witness
+
+def targetVacuumStateWitnessFromRegulated
+    {data : IndexObstructionData}
+    (boundary : ContinuumVacuumBridgeSourceBoundary data)
+    (witness : RegulatedSupersymmetricVacuumWitness data.framework) :
+    data.framework.theory.vacuumCriterion.VacuumStateWitness
+      (boundary.toTargetVacuumTransfer.effectiveStateSpaceMatchesTargetTheory ▸
+        witness.state) :=
+  boundary.toTargetVacuumTransfer.targetVacuumStateWitness witness
+
+def targetVacuumIsVacuumFromRegulated
+    {data : IndexObstructionData}
+    (boundary : ContinuumVacuumBridgeSourceBoundary data)
+    (witness : RegulatedSupersymmetricVacuumWitness data.framework) :
+    data.framework.theory.vacuumCriterion.isVacuum
+      (boundary.toTargetVacuumTransfer.effectiveStateSpaceMatchesTargetTheory ▸
+        witness.state) :=
+  boundary.toTargetVacuumTransfer.targetVacuumIsVacuum witness
 
 theorem vacuumFromNonzeroIndex
     {data : IndexObstructionData}
@@ -870,6 +1175,14 @@ structure WittenIndexPaperLogic where
   su2VacuumSector : SU2T3VacuumSectorStep
   su2VacuumSectorRankModel :
     GaugeRankQuantizedVacuumSectorModel su2QuantizedVacuumSectorT3 2
+  rankLabeledSectorModelConstruction :
+    ∀ {G : Type*} [Group G] {n gaugeRank : ℕ}
+      (classicalBase : FlatModuli G n) (support : SupportId),
+        0 < gaugeRank ->
+          GaugeRankQuantizedVacuumSectorModel
+            (QuantizedVacuumSector.rankLabeledAt
+              (G := G) (n := n) classicalBase gaugeRank support)
+            gaugeRank
   sectorReductionGaugeRankLabeling :
     ∀ {framework : WittenIndexFramework},
       (reduction : SUNQuantizedVacuumSectorIndexReduction framework) ->
@@ -889,6 +1202,20 @@ structure WittenIndexPaperLogic where
         letI : Group reduction.t3Reduction.GaugeGroup :=
           reduction.t3Reduction.gaugeGroupStructure
         reduction.sectorCountCertificate.sectorModel.support =
+          reduction.sectorCountCertificate.support
+  sectorReductionSectorModelCountMatchesComputation :
+    ∀ {framework : WittenIndexFramework},
+      (reduction : SUNQuantizedVacuumSectorIndexReduction framework) ->
+        letI : Group reduction.t3Reduction.GaugeGroup :=
+          reduction.t3Reduction.gaugeGroupStructure
+        reduction.sectorCountCertificate.sectorModel.toCount =
+          reduction.t3Reduction.indexComputation.sectorCount
+  sectorReductionIndexComputationSectorCountSupport :
+    ∀ {framework : WittenIndexFramework},
+      (reduction : SUNQuantizedVacuumSectorIndexReduction framework) ->
+        letI : Group reduction.t3Reduction.GaugeGroup :=
+          reduction.t3Reduction.gaugeGroupStructure
+        reduction.t3Reduction.indexComputation.sectorCount.support =
           reduction.sectorCountCertificate.support
   sectorReductionSectorModelCardEqGaugeRank :
     ∀ {framework : WittenIndexFramework},
@@ -973,6 +1300,27 @@ structure WittenIndexPaperLogic where
       letI : Group boundary.t3Reduction.GaugeGroup :=
         boundary.t3Reduction.gaugeGroupStructure
       boundary.sectorCountCertificate.sectorModel = boundary.sectorModel
+  sectorCountSourceBoundaryCertificateModelCountMatchesComputation :
+    ∀ {framework : WittenIndexFramework}
+      (boundary : SUNSectorCountSourceBoundary framework),
+      letI : Group boundary.t3Reduction.GaugeGroup :=
+        boundary.t3Reduction.gaugeGroupStructure
+      boundary.sectorCountCertificate.sectorModel.toCount =
+        boundary.t3Reduction.indexComputation.sectorCount
+  sectorCountSourceBoundaryModelCountMatchesComputation :
+    ∀ {framework : WittenIndexFramework}
+      (boundary : SUNSectorCountSourceBoundary framework),
+      letI : Group boundary.t3Reduction.GaugeGroup :=
+        boundary.t3Reduction.gaugeGroupStructure
+      boundary.sectorModel.toCount =
+        boundary.t3Reduction.indexComputation.sectorCount
+  sectorCountSourceBoundaryIndexComputationSectorCountSupport :
+    ∀ {framework : WittenIndexFramework}
+      (boundary : SUNSectorCountSourceBoundary framework),
+      letI : Group boundary.t3Reduction.GaugeGroup :=
+        boundary.t3Reduction.gaugeGroupStructure
+      boundary.t3Reduction.indexComputation.sectorCount.support =
+        mkSupportId AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN
   sectorCountSourceBoundaryCertificateModelSupport :
     ∀ {framework : WittenIndexFramework}
       (boundary : SUNSectorCountSourceBoundary framework),
@@ -1077,9 +1425,73 @@ structure WittenIndexPaperLogic where
   computedTargetVacuumFromRegulatedGaugeRank :
     ∀ step : SUNIndexObstructionStep,
       HasSupersymmetricVacuum step.rankedStep.data.framework.theory
+  rankedTargetVacuumFromRegulatedWitnessUsesData :
+    ∀ {n : ℕ} (step : RankedIndexObstructionStep n)
+      (witness : RegulatedSupersymmetricVacuumWitness step.data.framework),
+        step.targetVacuumFromRegulatedWitness witness =
+          step.data.targetVacuumFromRegulated witness
+  rankedTargetVacuumFromRegulatedUsesData :
+    ∀ {n : ℕ} (step : RankedIndexObstructionStep n),
+      step.targetVacuumFromRegulated =
+        step.data.targetVacuumFromRegulated step.regulatedVacuum
+  computedTargetVacuumFromRegulatedGaugeRankUsesData :
+    ∀ step : SUNIndexObstructionStep,
+      step.targetVacuumFromRegulatedGaugeRank =
+        step.rankedStep.data.targetVacuumFromRegulated
+          step.regulatedVacuumFromGaugeRank
+  computedSupersymmetricVacuumFromGaugeRankEqualsTargetVacuum :
+    ∀ step : SUNIndexObstructionStep,
+      step.supersymmetricVacuumFromGaugeRank =
+        step.targetVacuumFromRegulatedGaugeRank
+  computedSupersymmetricVacuumFromGaugeRankUsesData :
+    ∀ step : SUNIndexObstructionStep,
+      step.supersymmetricVacuumFromGaugeRank =
+        step.rankedStep.data.targetVacuumFromRegulated
+          step.regulatedVacuumFromGaugeRank
   regulatorPreservation :
     ∀ framework : WittenIndexFramework,
       T3RegulatorPreservesSupersymmetry framework
+  regulatorPreservationSourceBoundaryFromFrameworkSupport :
+    ∀ {framework : WittenIndexFramework}
+      (_bridgeSupportMatches :
+        framework.regulator.regulatorBridge.bridgeSupport =
+          regulatorToSYMSupport.id)
+      (_finiteVolumeSupportMatches :
+        framework.regulator.regulatorBridge.finiteVolumeSupport =
+          finiteVolumeRegulatorSupport.id)
+      (_boundaryConditionSupportMatches :
+        framework.regulator.regulatorBridge.boundaryConditionSupport =
+          boundaryConditionSupport.id),
+        T3RegulatorPreservationSourceBoundary framework
+  regulatorPreservationSourceBoundaryFromFrameworkSupportToPreservation :
+    ∀ {framework : WittenIndexFramework}
+      (bridgeSupportMatches :
+        framework.regulator.regulatorBridge.bridgeSupport =
+          regulatorToSYMSupport.id)
+      (finiteVolumeSupportMatches :
+        framework.regulator.regulatorBridge.finiteVolumeSupport =
+          finiteVolumeRegulatorSupport.id)
+      (boundaryConditionSupportMatches :
+        framework.regulator.regulatorBridge.boundaryConditionSupport =
+          boundaryConditionSupport.id),
+        (T3RegulatorPreservationSourceBoundary.fromFrameworkSupport
+          bridgeSupportMatches finiteVolumeSupportMatches
+          boundaryConditionSupportMatches).toPreservation =
+          WittenIndexFramework.t3RegulatorPreservesSupersymmetry framework
+  regulatorPreservationSourceBoundaryFromFrameworkSupportDependencies :
+    ∀ {framework : WittenIndexFramework}
+      (_bridgeSupportMatches :
+        framework.regulator.regulatorBridge.bridgeSupport =
+          regulatorToSYMSupport.id)
+      (_finiteVolumeSupportMatches :
+        framework.regulator.regulatorBridge.finiteVolumeSupport =
+          finiteVolumeRegulatorSupport.id)
+      (_boundaryConditionSupportMatches :
+        framework.regulator.regulatorBridge.boundaryConditionSupport =
+          boundaryConditionSupport.id),
+        framework.regulator.regulatorBridge.supportDependencies =
+          [finiteVolumeRegulatorSupport.id, boundaryConditionSupport.id,
+            regulatorToSYMSupport.id]
   regulatorPreservationSourceBoundaryToPreservation :
     ∀ {framework : WittenIndexFramework},
       T3RegulatorPreservationSourceBoundary framework ->
@@ -1088,10 +1500,66 @@ structure WittenIndexPaperLogic where
     ∀ {framework : WittenIndexFramework},
       (boundary : T3RegulatorPreservationSourceBoundary framework) ->
         boundary.bridgeSupport = regulatorToSYMSupport.id
+  regulatorPreservationSourceBoundaryRegulatorBridgeSupport :
+    ∀ {framework : WittenIndexFramework},
+      (boundary : T3RegulatorPreservationSourceBoundary framework) ->
+        framework.regulator.regulatorBridge.bridgeSupport =
+          regulatorToSYMSupport.id
+  regulatorPreservationSourceBoundaryFiniteVolumeSupport :
+    ∀ {framework : WittenIndexFramework},
+      (boundary : T3RegulatorPreservationSourceBoundary framework) ->
+        framework.regulator.regulatorBridge.finiteVolumeSupport =
+          finiteVolumeRegulatorSupport.id
+  regulatorPreservationSourceBoundaryBoundaryConditionSupport :
+    ∀ {framework : WittenIndexFramework},
+      (boundary : T3RegulatorPreservationSourceBoundary framework) ->
+        framework.regulator.regulatorBridge.boundaryConditionSupport =
+          boundaryConditionSupport.id
+  regulatorPreservationSourceBoundarySupportDependencies :
+    ∀ {framework : WittenIndexFramework},
+      (boundary : T3RegulatorPreservationSourceBoundary framework) ->
+        framework.regulator.regulatorBridge.supportDependencies =
+          [finiteVolumeRegulatorSupport.id, boundaryConditionSupport.id,
+            regulatorToSYMSupport.id]
   regulatorPreservationSourceBoundaryAssumptionSupport :
     ∀ {framework : WittenIndexFramework},
       (boundary : T3RegulatorPreservationSourceBoundary framework) ->
         boundary.assumptionSupport = t3RegulatorPreservationSupport.id
+  regulatorPreservationSourceBoundarySelectedSuperchargeFixed :
+    ∀ {framework : WittenIndexFramework},
+      (boundary : T3RegulatorPreservationSourceBoundary framework) ->
+        framework.regulator.compactification.boundaryCondition.boundaryActionOnSupercharge
+          framework.regulator.compactification.boundaryCondition.condition
+          (framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
+            framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge) =
+          framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
+            framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge
+  regulatorPreservationSourceBoundaryRegulatorTheoryMatches :
+    ∀ {framework : WittenIndexFramework},
+      T3RegulatorPreservationSourceBoundary framework ->
+        framework.regulator.theory = framework.theory
+  regulatorPreservationSourceBoundaryIndexSystemMatchesEffectiveQuantumMechanics :
+    ∀ {framework : WittenIndexFramework},
+      T3RegulatorPreservationSourceBoundary framework ->
+        framework.indexData.system =
+          framework.regulator.effectiveQuantumMechanics
+  regulatorPreservationSourceBoundaryEffectiveStateSpaceMatches :
+    ∀ {framework : WittenIndexFramework},
+      T3RegulatorPreservationSourceBoundary framework ->
+        framework.regulator.effectiveQuantumMechanics.stateSpace =
+          framework.regulator.theory.algebraStateSpace
+  regulatorPreservationSourceBoundaryIndexSystemStateSpaceMatchesTargetTheory :
+    ∀ {framework : WittenIndexFramework},
+      T3RegulatorPreservationSourceBoundary framework ->
+        framework.indexData.system.stateSpace =
+          framework.theory.algebraStateSpace
+  regulatorPreservationSourceBoundarySelectedBoundarySuperchargeMapsToIndex :
+    ∀ {framework : WittenIndexFramework},
+      T3RegulatorPreservationSourceBoundary framework ->
+        framework.boundarySuperchargeToIndexSupercharge
+          (framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
+            framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge) =
+          framework.indexData.system.algebra.selectedSupercharge
   regulatorTheoryMatches :
     ∀ framework : WittenIndexFramework,
       framework.regulator.theory = framework.theory
@@ -1125,23 +1593,50 @@ structure WittenIndexPaperLogic where
     ∀ framework : WittenIndexFramework,
       WittenIndexBetaIndependent framework.indexData ->
         RegulatedWittenIndexAnalyticControl framework
+  analyticSupportBoundaryFromFramework :
+    ∀ framework : WittenIndexFramework,
+      WittenIndexAnalyticSupportBoundary framework
+  analyticDataFromBetaIndependence :
+    ∀ framework : WittenIndexFramework,
+      WittenIndexBetaIndependent framework.indexData ->
+        RegulatedWittenIndexAnalyticData framework
   analyticControlFromAnalyticData :
     ∀ {framework : WittenIndexFramework},
       RegulatedWittenIndexAnalyticData framework ->
         RegulatedWittenIndexAnalyticControl framework
+  analyticDataSupportBoundaryMatchesFramework :
+    ∀ {framework : WittenIndexFramework},
+      (data : RegulatedWittenIndexAnalyticData framework) ->
+        data.supportBoundary = framework.analyticSupportBoundary
   obstructionAnalyticData :
     ∀ data : IndexObstructionData,
       RegulatedWittenIndexAnalyticData data.framework
   obstructionAnalyticSupportBoundary :
     ∀ data : IndexObstructionData,
       WittenIndexAnalyticSupportBoundary data.framework
+  obstructionAnalyticSupportBoundaryMatchesFramework :
+    ∀ data : IndexObstructionData,
+      data.analyticSupportBoundary =
+        data.framework.analyticSupportBoundary
   obstructionAnalyticControl :
     ∀ data : IndexObstructionData,
       RegulatedWittenIndexAnalyticControl data.framework
+  obstructionAnalyticDefinitionSupportMatches :
+    ∀ data : IndexObstructionData,
+      data.framework.indexData.definitionSupport =
+        data.framework.support.definitionSupport
   obstructionAnalyticTraceSupportMatches :
     ∀ data : IndexObstructionData,
       data.framework.indexData.traceSupport =
         data.framework.support.spectralSupport
+  obstructionAnalyticBetaIndependenceSupportMatches :
+    ∀ data : IndexObstructionData,
+      data.framework.indexData.betaIndependenceSupport =
+        data.framework.support.deformationSupport
+  obstructionAnalyticPositiveEnergyPairingSupportMatches :
+    ∀ data : IndexObstructionData,
+      data.framework.indexData.positiveEnergyPairingSupport =
+        data.framework.support.pairingSupport
   obstructionAnalyticTraceFormula :
     ∀ data : IndexObstructionData,
       ∀ beta, 0 < data.framework.indexData.betaValue beta ->
@@ -1156,6 +1651,37 @@ structure WittenIndexPaperLogic where
     ∀ {data : IndexObstructionData},
       T3AnalyticControlSourceBoundary data ->
         RegulatedWittenIndexAnalyticControl data.framework
+  analyticControlSourceBoundaryAnalyticDataMatchesData :
+    ∀ {data : IndexObstructionData},
+      (boundary : T3AnalyticControlSourceBoundary data) ->
+        boundary.toAnalyticData = data.analyticData
+  analyticControlSourceBoundaryAnalyticControlMatchesData :
+    ∀ {data : IndexObstructionData},
+      (boundary : T3AnalyticControlSourceBoundary data) ->
+        boundary.toAnalyticControl = data.analyticControl
+  analyticControlSourceBoundarySupportBoundaryMatchesData :
+    ∀ {data : IndexObstructionData},
+      (boundary : T3AnalyticControlSourceBoundary data) ->
+        boundary.toAnalyticData.supportBoundary = data.analyticSupportBoundary
+  analyticControlSourceBoundarySupportBoundaryMatchesFramework :
+    ∀ {data : IndexObstructionData},
+      (boundary : T3AnalyticControlSourceBoundary data) ->
+        boundary.toAnalyticData.supportBoundary =
+          data.framework.analyticSupportBoundary
+  analyticControlSourceBoundaryDefinitionSupport :
+    ∀ {data : IndexObstructionData},
+      (boundary : T3AnalyticControlSourceBoundary data) ->
+        data.framework.indexData.definitionSupport = indexDefinitionSupport.id
+  analyticControlSourceBoundaryBetaSupport :
+    ∀ {data : IndexObstructionData},
+      (boundary : T3AnalyticControlSourceBoundary data) ->
+        data.framework.indexData.betaIndependenceSupport =
+          betaIndependenceSupport.id
+  analyticControlSourceBoundaryPairingSupport :
+    ∀ {data : IndexObstructionData},
+      (boundary : T3AnalyticControlSourceBoundary data) ->
+        data.framework.indexData.positiveEnergyPairingSupport =
+          positiveEnergyPairingSupport.id
   analyticControlSourceBoundaryTraceSupport :
     ∀ {data : IndexObstructionData},
       (boundary : T3AnalyticControlSourceBoundary data) ->
@@ -1164,6 +1690,13 @@ structure WittenIndexPaperLogic where
     ∀ {data : IndexObstructionData},
       (boundary : T3AnalyticControlSourceBoundary data) ->
         data.analyticControlSupport = t3SpectrumDiscreteSupport.id
+  analyticControlSourceBoundaryTraceFormula :
+    ∀ {data : IndexObstructionData},
+      (boundary : T3AnalyticControlSourceBoundary data) ->
+        ∀ beta, 0 < data.framework.indexData.betaValue beta ->
+          data.framework.indexData.traceValue
+              (data.framework.indexData.traceExpressionAt beta) =
+            data.framework.indexData.indexValue beta
   analyticDataTraceFormula :
     ∀ {framework : WittenIndexFramework},
       RegulatedWittenIndexAnalyticData framework ->
@@ -1204,6 +1737,35 @@ structure WittenIndexPaperLogic where
         NonzeroWittenIndexWitness framework.indexData ->
           ∀ beta, 0 < framework.indexData.betaValue beta ->
             framework.indexData.indexValue beta ≠ 0
+  obstructionSupportSourceBoundaryNonzeroIndexSupport :
+    ∀ {data : IndexObstructionData},
+      IndexObstructionSupportSourceBoundary data ->
+        data.nonzeroIndexSupport = nonzeroIndexSupport.id
+  obstructionSupportSourceBoundaryObstructionSupport :
+    ∀ {data : IndexObstructionData},
+      IndexObstructionSupportSourceBoundary data ->
+        data.obstructionSupport = obstructionSupport.id
+  obstructionSupportSourceBoundaryRegulatorSupport :
+    ∀ {data : IndexObstructionData},
+      IndexObstructionSupportSourceBoundary data ->
+        data.regulatorPreservesSupport = t3RegulatorPreservationSupport.id
+  obstructionSupportSourceBoundaryAnalyticSupport :
+    ∀ {data : IndexObstructionData},
+      IndexObstructionSupportSourceBoundary data ->
+        data.analyticControlSupport = t3SpectrumDiscreteSupport.id
+  obstructionSupportSourceBoundaryContinuumSupport :
+    ∀ {data : IndexObstructionData},
+      IndexObstructionSupportSourceBoundary data ->
+        data.continuumBridgeSupport = continuumVacuumBridgeSupport.id
+  obstructionSupportSourceBoundarySupportDependencies :
+    ∀ {data : IndexObstructionData},
+      IndexObstructionSupportSourceBoundary data ->
+        data.supportDependencies =
+          [ nonzeroIndexSupport.id,
+            obstructionSupport.id,
+            t3RegulatorPreservationSupport.id,
+            t3SpectrumDiscreteSupport.id,
+            continuumVacuumBridgeSupport.id ]
   regulatedVacuumFromNonzero :
     ∀ data : IndexObstructionData,
       NonzeroWittenIndexWitness data.framework.indexData ->
@@ -1226,6 +1788,10 @@ structure WittenIndexPaperLogic where
   continuumTransfer :
     ∀ data : IndexObstructionData,
       RegulatedToTargetVacuumTransfer data.framework
+  continuumTransferStateSpaceMatchesFramework :
+    ∀ data : IndexObstructionData,
+      data.targetVacuumTransfer.effectiveStateSpaceMatchesTargetTheory =
+        data.framework.effectiveStateSpaceMatchesTargetTheory
   continuumVacuumBridgeSourceBoundaryToBridge :
     ∀ {data : IndexObstructionData},
       ContinuumVacuumBridgeSourceBoundary data ->
@@ -1234,6 +1800,15 @@ structure WittenIndexPaperLogic where
     ∀ {data : IndexObstructionData},
       ContinuumVacuumBridgeSourceBoundary data ->
         RegulatedToTargetVacuumTransfer data.framework
+  continuumVacuumBridgeSourceBoundaryBridgeMatchesData :
+    ∀ {data : IndexObstructionData},
+      (boundary : ContinuumVacuumBridgeSourceBoundary data) ->
+        boundary.toContinuumBridge = data.continuumBridge
+  continuumVacuumBridgeSourceBoundaryTransferMatchesData :
+    ∀ {data : IndexObstructionData},
+      (boundary : ContinuumVacuumBridgeSourceBoundary data) ->
+        boundary.toTargetVacuumTransfer =
+          data.continuumBridge.targetVacuumTransfer
   continuumVacuumBridgeSourceBoundarySupport :
     ∀ {data : IndexObstructionData},
       (boundary : ContinuumVacuumBridgeSourceBoundary data) ->
@@ -1243,6 +1818,33 @@ structure WittenIndexPaperLogic where
       (boundary : ContinuumVacuumBridgeSourceBoundary data) ->
         data.continuumBridge.targetVacuumTransfer.continuumTransferSupport =
           continuumVacuumBridgeSupport.id
+  continuumVacuumBridgeSourceBoundaryTransferSupportDependencies :
+    ∀ {data : IndexObstructionData},
+      (boundary : ContinuumVacuumBridgeSourceBoundary data) ->
+        data.continuumBridge.targetVacuumTransfer.supportDependencies =
+          [obstructionSupport.id, continuumVacuumBridgeSupport.id]
+  continuumVacuumBridgeSourceBoundaryTargetVacuumStateMatches :
+    ∀ {data : IndexObstructionData},
+      (boundary : ContinuumVacuumBridgeSourceBoundary data) ->
+        (witness : RegulatedSupersymmetricVacuumWitness data.framework) ->
+          (boundary.toTargetVacuumTransfer.effectiveStateSpaceMatchesTargetTheory ▸
+              witness.state) =
+            data.framework.theory.vacuumCriterion.vacuumState
+              (boundary.toTargetVacuumTransfer.targetVacuumLabel witness)
+  continuumVacuumBridgeSourceBoundaryTargetVacuumStateWitness :
+    ∀ {data : IndexObstructionData},
+      (boundary : ContinuumVacuumBridgeSourceBoundary data) ->
+        (witness : RegulatedSupersymmetricVacuumWitness data.framework) ->
+          data.framework.theory.vacuumCriterion.VacuumStateWitness
+            (boundary.toTargetVacuumTransfer.effectiveStateSpaceMatchesTargetTheory ▸
+              witness.state)
+  continuumVacuumBridgeSourceBoundaryTargetVacuumIsVacuum :
+    ∀ {data : IndexObstructionData},
+      (boundary : ContinuumVacuumBridgeSourceBoundary data) ->
+        (witness : RegulatedSupersymmetricVacuumWitness data.framework) ->
+          data.framework.theory.vacuumCriterion.isVacuum
+            (boundary.toTargetVacuumTransfer.effectiveStateSpaceMatchesTargetTheory ▸
+              witness.state)
   continuumVacuumBridgeSourceBoundaryVacuumFromNonzero :
     ∀ {data : IndexObstructionData},
       ContinuumVacuumBridgeSourceBoundary data ->
@@ -1255,10 +1857,22 @@ structure WittenIndexPaperLogic where
   targetVacuumStateMatchesRegulated :
     ∀ (data : IndexObstructionData)
       (witness : RegulatedSupersymmetricVacuumWitness data.framework),
-      (data.continuumBridge.targetVacuumTransfer.effectiveStateSpaceMatchesTargetTheory ▸
+      (data.targetVacuumTransfer.effectiveStateSpaceMatchesTargetTheory ▸
           witness.state) =
         data.framework.theory.vacuumCriterion.vacuumState
-          (data.continuumBridge.targetVacuumTransfer.targetVacuumLabel witness)
+          (data.targetVacuumLabelFromRegulated witness)
+  targetVacuumStateWitnessFromRegulated :
+    ∀ (data : IndexObstructionData)
+      (witness : RegulatedSupersymmetricVacuumWitness data.framework),
+      data.framework.theory.vacuumCriterion.VacuumStateWitness
+        (data.targetVacuumTransfer.effectiveStateSpaceMatchesTargetTheory ▸
+          witness.state)
+  targetVacuumIsVacuumFromRegulated :
+    ∀ (data : IndexObstructionData)
+      (witness : RegulatedSupersymmetricVacuumWitness data.framework),
+      data.framework.theory.vacuumCriterion.isVacuum
+        (data.targetVacuumTransfer.effectiveStateSpaceMatchesTargetTheory ▸
+          witness.state)
   targetVacuumFromRegulated :
     ∀ data : IndexObstructionData,
       RegulatedSupersymmetricVacuumWitness data.framework ->
@@ -1309,6 +1923,10 @@ noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
       exact spectrum.zeroEnergyState_of_gradedTraceReal_ne_zero beta h_trace
     su2VacuumSector := su2T3VacuumSectorStep
     su2VacuumSectorRankModel := su2QuantizedVacuumSectorT3_rankModel
+    rankLabeledSectorModelConstruction := by
+      intro G inst n gaugeRank classicalBase support h_rank
+      exact GaugeRankQuantizedVacuumSectorModel.rankLabeledAt
+        classicalBase support h_rank
     sectorReductionGaugeRankLabeling := by
       intro framework reduction
       exact
@@ -1323,6 +1941,16 @@ noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
       intro framework reduction
       exact
         SUNQuantizedVacuumSectorCountCertificate.sectorModelSupport_eq_support
+          reduction.sectorCountCertificate
+    sectorReductionSectorModelCountMatchesComputation := by
+      intro framework reduction
+      exact
+        SUNQuantizedVacuumSectorCountCertificate.sectorModel_toCount_eq_indexComputationCount
+          reduction.sectorCountCertificate
+    sectorReductionIndexComputationSectorCountSupport := by
+      intro framework reduction
+      exact
+        SUNQuantizedVacuumSectorCountCertificate.indexComputationSectorCountSupport_eq_support
           reduction.sectorCountCertificate
     sectorReductionSectorModelCardEqGaugeRank := by
       intro framework reduction
@@ -1371,6 +1999,15 @@ noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
     sectorCountSourceBoundaryCertificateModelMatchesBoundary := by
       intro framework boundary
       exact boundary.certificateModel_eq_boundaryModel
+    sectorCountSourceBoundaryCertificateModelCountMatchesComputation := by
+      intro framework boundary
+      exact boundary.certificateModelCount_eq_indexComputationCount
+    sectorCountSourceBoundaryModelCountMatchesComputation := by
+      intro framework boundary
+      exact boundary.sectorModelCount_eq_indexComputationCount
+    sectorCountSourceBoundaryIndexComputationSectorCountSupport := by
+      intro framework boundary
+      exact boundary.indexComputationSectorCountSupport_eq_assumption
     sectorCountSourceBoundaryCertificateModelSupport := by
       intro framework boundary
       exact boundary.certificateModelSupport_eq_assumption
@@ -1427,15 +2064,51 @@ noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
       SUNIndexObstructionStep.regulatedVacuumFromGaugeRank_annihilatedBySupercharges
     computedTargetVacuumFromRegulatedGaugeRank :=
       SUNIndexObstructionStep.targetVacuumFromRegulatedGaugeRank
+    rankedTargetVacuumFromRegulatedWitnessUsesData :=
+      RankedIndexObstructionStep.targetVacuumFromRegulatedWitness_eq_data
+    rankedTargetVacuumFromRegulatedUsesData :=
+      RankedIndexObstructionStep.targetVacuumFromRegulated_eq_data
+    computedTargetVacuumFromRegulatedGaugeRankUsesData :=
+      SUNIndexObstructionStep.targetVacuumFromRegulatedGaugeRank_eq_data
+    computedSupersymmetricVacuumFromGaugeRankEqualsTargetVacuum :=
+      SUNIndexObstructionStep.supersymmetricVacuumFromGaugeRank_eq_targetVacuum
+    computedSupersymmetricVacuumFromGaugeRankUsesData :=
+      SUNIndexObstructionStep.supersymmetricVacuumFromGaugeRank_eq_data
     regulatorPreservation :=
       WittenIndexFramework.t3RegulatorPreservesSupersymmetry
+    regulatorPreservationSourceBoundaryFromFrameworkSupport :=
+      T3RegulatorPreservationSourceBoundary.fromFrameworkSupport
+    regulatorPreservationSourceBoundaryFromFrameworkSupportToPreservation :=
+      T3RegulatorPreservationSourceBoundary.fromFrameworkSupport_toPreservation
+    regulatorPreservationSourceBoundaryFromFrameworkSupportDependencies :=
+      T3RegulatorPreservationSourceBoundary.fromFrameworkSupport_supportDependencies_eq_paperSupports
     regulatorPreservationSourceBoundaryToPreservation :=
       T3RegulatorPreservationSourceBoundary.toPreservation
     regulatorPreservationSourceBoundaryBridgeSupport :=
       T3RegulatorPreservationSourceBoundary.bridgeSupport_eq_regulatorToSYM
+    regulatorPreservationSourceBoundaryRegulatorBridgeSupport :=
+      T3RegulatorPreservationSourceBoundary.regulatorBridgeSupport_eq_regulatorToSYM
+    regulatorPreservationSourceBoundaryFiniteVolumeSupport :=
+      T3RegulatorPreservationSourceBoundary.finiteVolumeSupport_eq_regulator
+    regulatorPreservationSourceBoundaryBoundaryConditionSupport :=
+      T3RegulatorPreservationSourceBoundary.boundaryConditionSupport_eq_t3Boundary
+    regulatorPreservationSourceBoundarySupportDependencies :=
+      T3RegulatorPreservationSourceBoundary.regulatorBridgeSupportDependencies_eq_paperSupports
     regulatorPreservationSourceBoundaryAssumptionSupport := by
       intro framework boundary
       exact boundary.assumptionSupportMatches
+    regulatorPreservationSourceBoundarySelectedSuperchargeFixed :=
+      T3RegulatorPreservationSourceBoundary.selectedPreservedSuperchargeFixed
+    regulatorPreservationSourceBoundaryRegulatorTheoryMatches :=
+      T3RegulatorPreservationSourceBoundary.regulatorTheoryMatches
+    regulatorPreservationSourceBoundaryIndexSystemMatchesEffectiveQuantumMechanics :=
+      T3RegulatorPreservationSourceBoundary.indexSystemMatchesEffectiveQuantumMechanics
+    regulatorPreservationSourceBoundaryEffectiveStateSpaceMatches :=
+      T3RegulatorPreservationSourceBoundary.effectiveStateSpaceMatches
+    regulatorPreservationSourceBoundaryIndexSystemStateSpaceMatchesTargetTheory :=
+      T3RegulatorPreservationSourceBoundary.indexSystemStateSpaceMatchesTargetTheory
+    regulatorPreservationSourceBoundarySelectedBoundarySuperchargeMapsToIndex :=
+      T3RegulatorPreservationSourceBoundary.selectedBoundarySuperchargeMapsToIndexSupercharge
     regulatorTheoryMatches := by
       intro framework
       exact
@@ -1466,25 +2139,55 @@ noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
         (WittenIndexFramework.t3RegulatorPreservesSupersymmetry framework).selectedBoundarySuperchargeMapsToIndexSupercharge
     analyticControlFromBetaIndependence :=
       WittenIndexFramework.regulatedAnalyticControl
+    analyticSupportBoundaryFromFramework :=
+      WittenIndexFramework.analyticSupportBoundary
+    analyticDataFromBetaIndependence :=
+      WittenIndexFramework.regulatedAnalyticData
     analyticControlFromAnalyticData :=
       RegulatedWittenIndexAnalyticData.toAnalyticControl
+    analyticDataSupportBoundaryMatchesFramework :=
+      RegulatedWittenIndexAnalyticData.supportBoundary_eq_framework
     obstructionAnalyticData := IndexObstructionData.analyticData
     obstructionAnalyticSupportBoundary :=
       IndexObstructionData.analyticSupportBoundary
+    obstructionAnalyticSupportBoundaryMatchesFramework :=
+      IndexObstructionData.analyticSupportBoundary_eq_framework
     obstructionAnalyticControl :=
       IndexObstructionData.analyticControl
+    obstructionAnalyticDefinitionSupportMatches :=
+      IndexObstructionData.analyticDefinitionSupportMatches
     obstructionAnalyticTraceSupportMatches :=
       IndexObstructionData.analyticTraceSupportMatches
+    obstructionAnalyticBetaIndependenceSupportMatches :=
+      IndexObstructionData.analyticBetaIndependenceSupportMatches
+    obstructionAnalyticPositiveEnergyPairingSupportMatches :=
+      IndexObstructionData.analyticPositiveEnergyPairingSupportMatches
     obstructionAnalyticTraceFormula :=
       IndexObstructionData.analyticTraceFormula
     analyticControlSourceBoundaryToAnalyticData :=
       T3AnalyticControlSourceBoundary.toAnalyticData
     analyticControlSourceBoundaryToControl :=
       T3AnalyticControlSourceBoundary.toAnalyticControl
+    analyticControlSourceBoundaryAnalyticDataMatchesData :=
+      T3AnalyticControlSourceBoundary.analyticData_eq_data
+    analyticControlSourceBoundaryAnalyticControlMatchesData :=
+      T3AnalyticControlSourceBoundary.analyticControl_eq_data
+    analyticControlSourceBoundarySupportBoundaryMatchesData :=
+      T3AnalyticControlSourceBoundary.analyticSupportBoundary_eq_data
+    analyticControlSourceBoundarySupportBoundaryMatchesFramework :=
+      T3AnalyticControlSourceBoundary.analyticSupportBoundary_eq_framework
+    analyticControlSourceBoundaryDefinitionSupport :=
+      T3AnalyticControlSourceBoundary.definitionSupport_eq_indexDefinition
+    analyticControlSourceBoundaryBetaSupport :=
+      T3AnalyticControlSourceBoundary.betaSupport_eq_betaIndependence
+    analyticControlSourceBoundaryPairingSupport :=
+      T3AnalyticControlSourceBoundary.pairingSupport_eq_positiveEnergyPairing
     analyticControlSourceBoundaryTraceSupport :=
       T3AnalyticControlSourceBoundary.traceSupport_eq_assumption
     analyticControlSourceBoundarySupport :=
       T3AnalyticControlSourceBoundary.analyticControlSupport_eq_assumption
+    analyticControlSourceBoundaryTraceFormula :=
+      T3AnalyticControlSourceBoundary.traceFormula
     analyticDataTraceFormula := by
       intro framework data beta h_beta
       exact data.traceFormula beta h_beta
@@ -1503,6 +2206,18 @@ noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
     nonzeroIndexPersistsByAnalyticData := by
       intro framework data witness beta h_beta
       exact data.nonzero_at_positive witness beta h_beta
+    obstructionSupportSourceBoundaryNonzeroIndexSupport :=
+      IndexObstructionSupportSourceBoundary.nonzeroIndexSupport_eq_source
+    obstructionSupportSourceBoundaryObstructionSupport :=
+      IndexObstructionSupportSourceBoundary.obstructionSupport_eq_source
+    obstructionSupportSourceBoundaryRegulatorSupport :=
+      IndexObstructionSupportSourceBoundary.regulatorPreservesSupport_eq_assumption
+    obstructionSupportSourceBoundaryAnalyticSupport :=
+      IndexObstructionSupportSourceBoundary.analyticControlSupport_eq_assumption
+    obstructionSupportSourceBoundaryContinuumSupport :=
+      IndexObstructionSupportSourceBoundary.continuumBridgeSupport_eq_assumption
+    obstructionSupportSourceBoundarySupportDependencies :=
+      IndexObstructionSupportSourceBoundary.supportDependencies_eq_paperSupports
     regulatedVacuumFromNonzero := by
       intro data witness
       exact data.regulatedVacuumFromNonzeroIndex witness
@@ -1514,29 +2229,48 @@ noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
       RegulatedSupersymmetricVacuumWitness.annihilatedBySupercharges
     continuumTransfer := by
       intro data
-      exact data.continuumBridge.targetVacuumTransfer
+      exact data.targetVacuumTransfer
+    continuumTransferStateSpaceMatchesFramework := by
+      intro data
+      rfl
     continuumVacuumBridgeSourceBoundaryToBridge :=
       ContinuumVacuumBridgeSourceBoundary.toContinuumBridge
     continuumVacuumBridgeSourceBoundaryToTransfer :=
       ContinuumVacuumBridgeSourceBoundary.toTargetVacuumTransfer
+    continuumVacuumBridgeSourceBoundaryBridgeMatchesData :=
+      ContinuumVacuumBridgeSourceBoundary.continuumBridge_eq_data
+    continuumVacuumBridgeSourceBoundaryTransferMatchesData :=
+      ContinuumVacuumBridgeSourceBoundary.targetVacuumTransfer_eq_data
     continuumVacuumBridgeSourceBoundarySupport := by
       intro data boundary
       exact boundary.continuumBridgeSupportMatches
     continuumVacuumBridgeSourceBoundaryTransferSupport :=
       ContinuumVacuumBridgeSourceBoundary.transferContinuumSupport_eq_assumption
+    continuumVacuumBridgeSourceBoundaryTransferSupportDependencies :=
+      ContinuumVacuumBridgeSourceBoundary.transferSupportDependencies_eq_obstructionContinuum
+    continuumVacuumBridgeSourceBoundaryTargetVacuumStateMatches :=
+      ContinuumVacuumBridgeSourceBoundary.targetVacuumStateMatchesRegulated
+    continuumVacuumBridgeSourceBoundaryTargetVacuumStateWitness :=
+      ContinuumVacuumBridgeSourceBoundary.targetVacuumStateWitnessFromRegulated
+    continuumVacuumBridgeSourceBoundaryTargetVacuumIsVacuum :=
+      ContinuumVacuumBridgeSourceBoundary.targetVacuumIsVacuumFromRegulated
     continuumVacuumBridgeSourceBoundaryVacuumFromNonzero :=
       ContinuumVacuumBridgeSourceBoundary.vacuumFromNonzeroIndex
     targetVacuumLabelFromRegulated := by
       intro data witness
-      exact data.continuumBridge.targetVacuumTransfer.targetVacuumLabel witness
+      exact data.targetVacuumLabelFromRegulated witness
     targetVacuumStateMatchesRegulated := by
       intro data witness
-      exact
-        data.continuumBridge.targetVacuumTransfer.targetVacuumStateMatchesRegulated
-          witness
+      exact data.targetVacuumStateMatchesRegulated witness
+    targetVacuumStateWitnessFromRegulated := by
+      intro data witness
+      exact data.targetVacuumStateWitnessFromRegulated witness
+    targetVacuumIsVacuumFromRegulated := by
+      intro data witness
+      exact data.targetVacuumIsVacuumFromRegulated witness
     targetVacuumFromRegulated := by
       intro data witness
-      exact data.continuumBridge.targetVacuumFromRegulated witness
+      exact data.targetVacuumFromRegulated witness
     indexVacuumFromNonzero :=
       IndexObstructionData.vacuumFromNonzeroIndex
     indexObstruction := IndexObstructionData.obstructsSUSYBreaking
@@ -1551,6 +2285,142 @@ noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
       SUNIndexObstructionStep.notSpontaneouslyBroken
     computedIndexObstructionFromGaugeRank :=
       SUNIndexObstructionStep.notSpontaneouslyBrokenFromGaugeRank }
+
+/-- Conditional Lean-visible reconstruction of Witten's four-dimensional
+`SU(N)` index obstruction argument.
+
+The theorem deliberately keeps the source-boundary inputs explicit because the
+paper benchmark still has open reconstruction gaps.  The named proof steps
+show the intended argument order: `T^3` boundary setup, finite paired-spectrum
+trace cancellation, `SU(2)`/`SU(N)` sector reduction, regulator preservation,
+analytic trace control, continuum vacuum transfer, and the final nonzero-index
+obstruction to spontaneous supersymmetry breaking. -/
+theorem witten1982SUNIndexObstructionDerivation
+    (step : SUNIndexObstructionStep)
+    (sectorBoundary :
+      SUNSectorCountSourceBoundary step.rankedStep.data.framework)
+    (regulatorBoundary :
+      T3RegulatorPreservationSourceBoundary step.rankedStep.data.framework)
+    (analyticBoundary :
+      T3AnalyticControlSourceBoundary step.rankedStep.data)
+    (continuumBoundary :
+      ContinuumVacuumBridgeSourceBoundary step.rankedStep.data)
+    (supportBoundary :
+      IndexObstructionSupportSourceBoundary step.rankedStep.data) :
+    ¬ SupersymmetrySpontaneouslyBroken
+      step.rankedStep.data.framework.theory := by
+  let data := step.rankedStep.data
+  let framework := data.framework
+  have t3BoundarySetup : T3BoundarySuperchargeStep :=
+    t3BoundarySuperchargeStep
+  have boundarySuperchargeFixed :
+      framework.regulator.compactification.boundaryCondition.boundaryActionOnSupercharge
+          framework.regulator.compactification.boundaryCondition.condition
+          (framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
+            framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge) =
+        framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
+          framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge :=
+    T3RegulatorPreservationSourceBoundary.selectedPreservedSuperchargeFixed
+      regulatorBoundary
+  have boundarySuperchargeFeedsIndex :
+      framework.boundarySuperchargeToIndexSupercharge
+          (framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
+            framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge) =
+        framework.indexData.system.algebra.selectedSupercharge :=
+    T3RegulatorPreservationSourceBoundary.selectedBoundarySuperchargeMapsToIndexSupercharge
+      regulatorBoundary
+  have oscillatorBeta : PositiveOscillatorBeta := ⟨1, by norm_num⟩
+  have finiteCutoffTraceStep :
+      FiniteCutoffWittenTraceStep oscillatorBeta 1 :=
+    finiteCutoffWittenTraceStep oscillatorBeta 1
+  have pairedSpectrumTraceCancellation :
+      ((cutoffBlockPairedSpectrum 1).toFinitePairedSpectrum).gradedTraceReal
+          oscillatorBeta =
+        (1 : ℝ) :=
+    finiteCutoffTraceStep.traceCancellation
+  have finiteZeroModeBridge :
+      ∃ state : CutoffOscillatorState 1,
+        cutoffStateEnergy state = 0 ∧
+          (CutoffBosonicSector state ∨ CutoffFermionicSector state) :=
+    finiteCutoffTraceStep.zeroEnergyState
+  have su2VacuumSectors : SU2T3VacuumSectorStep :=
+    su2T3VacuumSectorStep
+  have su2RankModel :
+      GaugeRankQuantizedVacuumSectorModel su2QuantizedVacuumSectorT3 2 :=
+    su2QuantizedVacuumSectorT3_rankModel
+  have sunSectorReduction :
+      SUNQuantizedVacuumSectorIndexReduction framework :=
+    SUNSectorCountSourceBoundary.toIndexReduction sectorBoundary
+  have sunSectorCardinality :
+      letI : Group sectorBoundary.t3Reduction.GaugeGroup :=
+        sectorBoundary.t3Reduction.gaugeGroupStructure
+      letI : Fintype sectorBoundary.t3Reduction.quantizedSector.Sector :=
+        sectorBoundary.sectorModel.toCount.sectorFintype
+      Fintype.card sectorBoundary.t3Reduction.quantizedSector.Sector =
+        sectorBoundary.gaugeRank :=
+    SUNSectorCountSourceBoundary.sectorModel_card_eq_gaugeRank sectorBoundary
+  have sunIndexValue :
+      framework.indexData.indexValue step.rankedStep.beta =
+        (step.sectorReduction.gaugeRank : Int) :=
+    SUNIndexObstructionStep.indexValue_eq_gaugeRank step
+  have nonzeroIndex :
+      NonzeroWittenIndexWitness framework.indexData :=
+    SUNIndexObstructionStep.nonzeroIndexFromGaugeRank step
+  have regulatorPreserves :
+      T3RegulatorPreservesSupersymmetry framework :=
+    T3RegulatorPreservationSourceBoundary.toPreservation regulatorBoundary
+  have regulatorIdentifiesTarget :
+      framework.indexData.system.stateSpace =
+        framework.theory.algebraStateSpace :=
+    T3RegulatorPreservationSourceBoundary.indexSystemStateSpaceMatchesTargetTheory
+      regulatorBoundary
+  have analyticTraceFormula :
+      framework.indexData.traceValue
+          (framework.indexData.traceExpressionAt step.rankedStep.beta) =
+        framework.indexData.indexValue step.rankedStep.beta :=
+    T3AnalyticControlSourceBoundary.traceFormula
+      analyticBoundary step.rankedStep.beta step.rankedStep.betaPositive
+  have analyticNonzeroPersistence :
+      framework.indexData.indexValue step.rankedStep.beta ≠ 0 :=
+    SUNIndexObstructionStep.indexNonzeroAtPositiveFromGaugeRank
+      step step.rankedStep.beta step.rankedStep.betaPositive
+  have supportDependenciesClose :
+      data.supportDependencies =
+        [ nonzeroIndexSupport.id,
+          obstructionSupport.id,
+          t3RegulatorPreservationSupport.id,
+          t3SpectrumDiscreteSupport.id,
+          continuumVacuumBridgeSupport.id ] :=
+    IndexObstructionSupportSourceBoundary.supportDependencies_eq_paperSupports
+      supportBoundary
+  have regulatedVacuum :
+      RegulatedSupersymmetricVacuumWitness framework :=
+    SUNIndexObstructionStep.regulatedVacuumFromGaugeRank step
+  have regulatedVacuumIsVacuum :
+      framework.regulator.effectiveQuantumMechanics.vacuumCriterion.isVacuum
+        (SUNIndexObstructionStep.regulatedVacuumFromGaugeRank step).state :=
+    SUNIndexObstructionStep.regulatedVacuumFromGaugeRank_isRegulatedVacuum step
+  have analyticControlFromBoundary :
+      RegulatedWittenIndexAnalyticControl framework :=
+    T3AnalyticControlSourceBoundary.toAnalyticControl analyticBoundary
+  have continuumBridgeFromBoundary :
+      ContinuumIndexVacuumBridge framework :=
+    ContinuumVacuumBridgeSourceBoundary.toContinuumBridge continuumBoundary
+  have targetVacuumFromContinuum :
+      HasSupersymmetricVacuum framework.theory :=
+    ContinuumIndexVacuumBridge.vacuumFromNonzeroIndex
+      continuumBridgeFromBoundary
+      regulatorPreserves
+      analyticControlFromBoundary
+      nonzeroIndex
+  have targetVacuumFromRegulatedGaugeRank :
+      HasSupersymmetricVacuum framework.theory :=
+    SUNIndexObstructionStep.targetVacuumFromRegulatedGaugeRank step
+  have obstructionFromContinuumVacuum :
+      ¬ SupersymmetrySpontaneouslyBroken framework.theory :=
+    fun h_broken =>
+      h_broken.noSupersymmetricVacuum targetVacuumFromContinuum
+  exact obstructionFromContinuumVacuum
 
 def argumentChainRecords : List Lean.Name :=
   [ `PhysicsLogic.Papers.WittenConstraints.t3PeriodicSUSYBoundaryCondition,
@@ -1598,6 +2468,9 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModel_eq_boundaryModel,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModelSupport_eq_assumption,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateLabeling_eq_model,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModelCount_eq_indexComputationCount,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModelCount_eq_indexComputationCount,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.indexComputationSectorCountSupport_eq_assumption,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel_card_eq_gaugeRank,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModel_card_eq_gaugeRank,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel_classicalProjection_eq_base,
@@ -1610,6 +2483,9 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryModelSupport,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryModelAssumptionSupport,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateModelMatchesBoundary,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateModelCountMatchesComputation,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryModelCountMatchesComputation,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryIndexComputationSectorCountSupport,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateModelSupport,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateLabelingMatchesModel,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryModelCardEqGaugeRank,
@@ -1618,7 +2494,11 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateClassicalProjectionBoundary,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateSupport,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryAssumptionSupport,
+    `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt,
+    `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt_support,
+    `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt_classicalFlatConnection,
     `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel,
+    `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel.rankLabeledAt,
     `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel.toCount,
     `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel.rank_positive,
     `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel.card_eq_gaugeRank,
@@ -1633,6 +2513,11 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.index_ne_zero_at,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelWitness,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelSupport_eq_support,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModel_toCount_eq_indexComputationCount,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelWitness_toCount_eq_indexComputationCount,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelCountSupport_eq_indexComputationSupport,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelCount_count_eq_indexComputationCount,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.indexComputationSectorCountSupport_eq_support,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorLabelingWitness,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorEquivGaugeLabelsWitness,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModel_card_eq_gaugeRank,
@@ -1650,6 +2535,8 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionGaugeRankLabeling,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorModel,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorModelSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorModelCountMatchesComputation,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexComputationSectorCountSupport,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorModelCardEqGaugeRank,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionClassicalProjectionBoundary,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorEquivGaugeLabels,
@@ -1658,6 +2545,7 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionGaugeRankPositive,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexValueEqGaugeRank,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexNonzero,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.rankLabeledSectorModelConstruction,
     `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.sectorReduction_matches_rankedStep,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSectorReductionMatchesRankedStep,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.nonzeroIndexWitness,
@@ -1677,20 +2565,49 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedNonzeroWitnessFromGaugeRank,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedIndexNonzeroAtPositive,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedIndexNonzeroAtPositiveFromGaugeRank,
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.t3RegulatorPreservesSupersymmetry,
     `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.selectedBoundarySuperchargeMapsToSelectedIndexSupercharge,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatorBridgeData.supportDependencies,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatorBridgeData.supportDependencies_eq,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatorBridgeData.finiteVolumeSupport_mem_supportDependencies,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatorBridgeData.boundaryConditionSupport_mem_supportDependencies,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatorBridgeData.bridgeSupport_mem_supportDependencies,
     `PhysicsLogic.Papers.WittenConstraints.t3RegulatorPreservationSupport,
     `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary,
+    `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.fromFrameworkSupport,
     `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.toPreservation,
+    `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.fromFrameworkSupport_toPreservation,
     `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.bridgeSupport_eq_regulatorToSYM,
+    `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.regulatorBridgeSupport_eq_boundary,
+    `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.regulatorBridgeSupport_eq_regulatorToSYM,
+    `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.finiteVolumeSupport_eq_regulator,
+    `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.boundaryConditionSupport_eq_t3Boundary,
+    `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.regulatorBridgeSupportDependencies_eq_paperSupports,
+    `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.fromFrameworkSupport_supportDependencies_eq_paperSupports,
     `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.assumptionSupport_eq_assumption,
+    `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.fromFrameworkSupport_assumptionSupport_eq_assumption,
     `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.regulatorTheoryMatches,
     `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.indexSystemMatchesEffectiveQuantumMechanics,
     `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.effectiveStateSpaceMatches,
     `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.indexSystemStateSpaceMatchesTargetTheory,
+    `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.selectedPreservedSuperchargeFixed,
     `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.selectedBoundarySuperchargeMapsToIndexSupercharge,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryFromFrameworkSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryFromFrameworkSupportToPreservation,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryFromFrameworkSupportDependencies,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryToPreservation,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryBridgeSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryRegulatorBridgeSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryFiniteVolumeSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryBoundaryConditionSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundarySupportDependencies,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryAssumptionSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundarySelectedSuperchargeFixed,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryRegulatorTheoryMatches,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryIndexSystemMatchesEffectiveQuantumMechanics,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryEffectiveStateSpaceMatches,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryIndexSystemStateSpaceMatchesTargetTheory,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundarySelectedBoundarySuperchargeMapsToIndex,
     `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.regulatorTheoryMatches,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorTheoryMatches,
     `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.indexSystemMatchesEffectiveQuantumMechanics,
@@ -1707,28 +2624,59 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary,
     `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.toAnalyticData,
     `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.toAnalyticControl,
+    `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticData_eq_data,
+    `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticControl_eq_data,
+    `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticSupportBoundary_eq_data,
     `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.traceSupport_eq_assumption,
     `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticControlSupport_eq_assumption,
+    `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.traceFormula,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryToAnalyticData,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryToControl,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryAnalyticDataMatchesData,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryAnalyticControlMatchesData,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundarySupportBoundaryMatchesData,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundarySupportBoundaryMatchesFramework,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryDefinitionSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryBetaSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryPairingSupport,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryTraceSupport,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundarySupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryTraceFormula,
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexSupport.definitionSupportMatches,
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexSupport.spectralSupportMatches,
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexSupport.deformationSupportMatches,
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexSupport.pairingSupportMatches,
     `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary,
     `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary.definitionSupportMatches,
     `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary.traceSupportMatches,
     `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary.betaIndependenceSupportMatches,
     `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary.positiveEnergyPairingSupportMatches,
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.analyticSupportBoundary,
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.regulatedAnalyticData,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.toAnalyticControl,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.supportBoundary_eq_framework,
     `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticData,
     `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticSupportBoundary,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticSupportBoundary_eq_framework,
     `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticControl,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticDefinitionSupportMatches,
     `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticTraceSupportMatches,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticBetaIndependenceSupportMatches,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticPositiveEnergyPairingSupportMatches,
     `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticTraceFormula,
+    `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticSupportBoundary_eq_framework,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticSupportBoundaryFromFramework,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticDataFromBetaIndependence,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticDataSupportBoundaryMatchesFramework,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticData,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticSupportBoundary,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticSupportBoundaryMatchesFramework,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticControl,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticDefinitionSupportMatches,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticTraceSupportMatches,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticBetaIndependenceSupportMatches,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticPositiveEnergyPairingSupportMatches,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticTraceFormula,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.traceFormula,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.traceFormula,
@@ -1743,6 +2691,21 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzero_at_positive,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.nonzeroIndexPersistsByAnalyticControl,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.nonzeroIndexPersistsByAnalyticData,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.supportDependencies,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.supportDependencies_eq,
+    `PhysicsLogic.Papers.WittenConstraints.IndexObstructionSupportSourceBoundary,
+    `PhysicsLogic.Papers.WittenConstraints.IndexObstructionSupportSourceBoundary.nonzeroIndexSupport_eq_source,
+    `PhysicsLogic.Papers.WittenConstraints.IndexObstructionSupportSourceBoundary.obstructionSupport_eq_source,
+    `PhysicsLogic.Papers.WittenConstraints.IndexObstructionSupportSourceBoundary.regulatorPreservesSupport_eq_assumption,
+    `PhysicsLogic.Papers.WittenConstraints.IndexObstructionSupportSourceBoundary.analyticControlSupport_eq_assumption,
+    `PhysicsLogic.Papers.WittenConstraints.IndexObstructionSupportSourceBoundary.continuumBridgeSupport_eq_assumption,
+    `PhysicsLogic.Papers.WittenConstraints.IndexObstructionSupportSourceBoundary.supportDependencies_eq_paperSupports,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionSupportSourceBoundaryNonzeroIndexSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionSupportSourceBoundaryObstructionSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionSupportSourceBoundaryRegulatorSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionSupportSourceBoundaryAnalyticSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionSupportSourceBoundaryContinuumSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionSupportSourceBoundarySupportDependencies,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedSupersymmetricVacuumWitness,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedSupersymmetricVacuumWitness.isRegulatedVacuum,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedSupersymmetricVacuumWitness.zeroEnergy,
@@ -1776,33 +2739,71 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.toTargetVacuumTransfer,
     `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.continuumBridge_eq_data,
     `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.targetVacuumTransfer_eq_data,
+    `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.transferSupportDependencies_eq_data,
     `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.continuumBridgeSupport_eq_assumption,
     `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.transferContinuumSupport_eq_assumption,
     `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.transferRegulatedVacuumSupport_eq_obstruction,
+    `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.transferSupportDependencies_eq_obstructionContinuum,
     `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.targetVacuumFromRegulated,
+    `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.targetVacuumStateMatchesRegulated,
+    `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.targetVacuumStateWitnessFromRegulated,
+    `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.targetVacuumIsVacuumFromRegulated,
     `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.vacuumFromNonzeroIndex,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryToBridge,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryToTransfer,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumTransferStateSpaceMatchesFramework,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryBridgeMatchesData,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryTransferMatchesData,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundarySupport,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryTransferSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryTransferSupportDependencies,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryTargetVacuumStateMatches,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryTargetVacuumStateWitness,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryTargetVacuumIsVacuum,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryVacuumFromNonzero,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer,
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.effectiveStateSpaceMatchesTargetTheory,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.effectiveStateSpaceMatchesTargetTheory,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.supportDependencies,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.supportDependencies_eq,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.regulatedVacuumSupport_mem_supportDependencies,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.continuumTransferSupport_mem_supportDependencies,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumStateMatchesRegulated,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumStateWitness,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumIsVacuum,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumFromRegulated,
     `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge.targetVacuumTransfer,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumTransfer,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumTransfer_eq_continuumBridge,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumTransferSupportDependencies_eq,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumLabelFromRegulated,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumStateMatchesRegulated,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumStateWitnessFromRegulated,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumIsVacuumFromRegulated,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumFromRegulated,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumTransfer,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryToTransfer,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryTransferSupport,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.targetVacuumLabelFromRegulated,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.targetVacuumStateMatchesRegulated,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.targetVacuumStateWitnessFromRegulated,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.targetVacuumIsVacuumFromRegulated,
     `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge.targetVacuumFromRegulated,
     `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.targetVacuumFromRegulatedWitness,
+    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.targetVacuumFromRegulatedWitness_eq_data,
+    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.targetVacuumFromRegulated_eq_data,
     `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.targetVacuumFromRegulated,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.targetVacuumFromRegulated,
     `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.targetVacuumFromRegulatedGaugeRank,
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.targetVacuumFromRegulatedGaugeRank_eq_data,
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.supersymmetricVacuumFromGaugeRank_eq_targetVacuum,
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.supersymmetricVacuumFromGaugeRank_eq_data,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedTargetVacuumFromRegulatedGaugeRank,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.rankedTargetVacuumFromRegulatedWitnessUsesData,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.rankedTargetVacuumFromRegulatedUsesData,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedTargetVacuumFromRegulatedGaugeRankUsesData,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSupersymmetricVacuumFromGaugeRankEqualsTargetVacuum,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSupersymmetricVacuumFromGaugeRankUsesData,
     `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge.vacuumFromNonzeroIndex,
     `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.vacuumFromNonzeroIndex,
     `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.supersymmetricVacuum,
@@ -1817,7 +2818,8 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.notSpontaneouslyBrokenFromGaugeRank,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedIndexObstruction,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedIndexObstructionFromGaugeRank,
-    `PhysicsLogic.Papers.WittenConstraints.wittenIndexPaperLogic ]
+    `PhysicsLogic.Papers.WittenConstraints.wittenIndexPaperLogic,
+    `PhysicsLogic.Papers.WittenConstraints.witten1982SUNIndexObstructionDerivation ]
 
 def argumentLedger : List PaperArgumentStep :=
   [ { step := `PhysicsLogic.Papers.WittenConstraints.t3PeriodicSUSYBoundaryCondition
@@ -1901,9 +2903,14 @@ def argumentLedger : List PaperArgumentStep :=
           `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_count,
           `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_rankModel,
           `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_rankModel_card_eq_two,
+          `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt,
+          `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt_support,
+          `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt_classicalFlatConnection,
           `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel,
+          `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel.rankLabeledAt,
           `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel.card_eq_gaugeRank,
-          `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel.count_support_eq_model ]
+          `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel.count_support_eq_model,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.rankLabeledSectorModelConstruction ]
       supports := [nonzeroIndexSupport.id] },
     { step := `PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorStep
       kind := .bridge
@@ -1922,7 +2929,9 @@ def argumentLedger : List PaperArgumentStep :=
       dependsOn :=
         [ `PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorStep,
           `PhysicsLogic.Examples.SU2T3VacuumSector.su2QuantizedVacuumSectorT3_gaugeRankLabeling,
-          `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel ]
+          `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt,
+          `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel,
+          `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel.rankLabeledAt ]
       produces :=
         [ `PhysicsLogic.Papers.WittenConstraints.sunVacuumSectorCountSupport,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary,
@@ -1937,6 +2946,9 @@ def argumentLedger : List PaperArgumentStep :=
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModel_eq_boundaryModel,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModelSupport_eq_assumption,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateLabeling_eq_model,
+          `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModelCount_eq_indexComputationCount,
+          `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModelCount_eq_indexComputationCount,
+          `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.indexComputationSectorCountSupport_eq_assumption,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel_card_eq_gaugeRank,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModel_card_eq_gaugeRank,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel_classicalProjection_eq_base,
@@ -1946,6 +2958,9 @@ def argumentLedger : List PaperArgumentStep :=
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryModelSupport,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryModelAssumptionSupport,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateModelMatchesBoundary,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateModelCountMatchesComputation,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryModelCountMatchesComputation,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryIndexComputationSectorCountSupport,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateModelSupport,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateLabelingMatchesModel,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryModelCardEqGaugeRank,
@@ -1953,7 +2968,8 @@ def argumentLedger : List PaperArgumentStep :=
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryClassicalProjectionBoundary,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateClassicalProjectionBoundary,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateSupport,
-          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryAssumptionSupport ]
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryAssumptionSupport,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.rankLabeledSectorModelConstruction ]
       supports := [sunVacuumSectorCountSupport.id] },
     { step :=
         `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.sectorRank_eq_gaugeRank
@@ -1967,12 +2983,22 @@ def argumentLedger : List PaperArgumentStep :=
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModel_eq_boundaryModel,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModelSupport_eq_assumption,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateLabeling_eq_model,
+          `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModelCount_eq_indexComputationCount,
+          `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModelCount_eq_indexComputationCount,
+          `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.indexComputationSectorCountSupport_eq_assumption,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel_card_eq_gaugeRank,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModel_card_eq_gaugeRank,
+          `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt,
+          `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel.rankLabeledAt,
           `PhysicsLogic.QFT.GaugeTheory.GaugeRankSectorLabeling.card_eq_gaugeRank,
           `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel.card_eq_gaugeRank,
           `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelWitness,
           `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelSupport_eq_support,
+          `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModel_toCount_eq_indexComputationCount,
+          `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelWitness_toCount_eq_indexComputationCount,
+          `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelCountSupport_eq_indexComputationSupport,
+          `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelCount_count_eq_indexComputationCount,
+          `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.indexComputationSectorCountSupport_eq_support,
           `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorLabelingWitness,
           `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorEquivGaugeLabelsWitness,
           `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModel_card_eq_gaugeRank,
@@ -1980,9 +3006,17 @@ def argumentLedger : List PaperArgumentStep :=
       produces :=
         [ `PhysicsLogic.QFT.GaugeTheory.GaugeRankSectorLabeling,
           `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel,
+          `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt,
+          `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt_classicalFlatConnection,
+          `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel.rankLabeledAt,
           `PhysicsLogic.QFT.GaugeTheory.GaugeRankSectorLabeling.card_eq_gaugeRank,
           `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelWitness,
           `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelSupport_eq_support,
+          `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModel_toCount_eq_indexComputationCount,
+          `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelWitness_toCount_eq_indexComputationCount,
+          `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelCountSupport_eq_indexComputationSupport,
+          `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelCount_count_eq_indexComputationCount,
+          `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.indexComputationSectorCountSupport_eq_support,
           `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorLabelingWitness,
           `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorEquivGaugeLabelsWitness,
           `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModel_card_eq_gaugeRank,
@@ -1994,6 +3028,9 @@ def argumentLedger : List PaperArgumentStep :=
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModel_eq_boundaryModel,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModelSupport_eq_assumption,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateLabeling_eq_model,
+          `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModelCount_eq_indexComputationCount,
+          `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModelCount_eq_indexComputationCount,
+          `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.indexComputationSectorCountSupport_eq_assumption,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel_card_eq_gaugeRank,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModel_card_eq_gaugeRank,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel_classicalProjection_eq_base,
@@ -2001,6 +3038,8 @@ def argumentLedger : List PaperArgumentStep :=
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionGaugeRankLabeling,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorModel,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorModelSupport,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorModelCountMatchesComputation,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexComputationSectorCountSupport,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorModelCardEqGaugeRank,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionClassicalProjectionBoundary,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorEquivGaugeLabels,
@@ -2008,6 +3047,9 @@ def argumentLedger : List PaperArgumentStep :=
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorRankEqGaugeRank,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryToReduction,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundarySectorModel,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateModelCountMatchesComputation,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryModelCountMatchesComputation,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryIndexComputationSectorCountSupport,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryModelCardEqGaugeRank,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateModelCardEqGaugeRank,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryClassicalProjectionBoundary,
@@ -2055,23 +3097,51 @@ def argumentLedger : List PaperArgumentStep :=
       kind := .hypothesis
       dependsOn :=
         [ `PhysicsLogic.Papers.WittenConstraints.t3BoundarySuperchargeStep,
-          `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.selectedBoundarySuperchargeMapsToSelectedIndexSupercharge ]
+          `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.t3RegulatorPreservesSupersymmetry,
+          `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.selectedBoundarySuperchargeMapsToSelectedIndexSupercharge,
+          `PhysicsLogic.QFT.Supersymmetry.RegulatorBridgeData.supportDependencies,
+          `PhysicsLogic.QFT.Supersymmetry.RegulatorBridgeData.supportDependencies_eq ]
       produces :=
         [ `PhysicsLogic.Papers.WittenConstraints.t3RegulatorPreservationSupport,
           `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary,
+          `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.fromFrameworkSupport,
           `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.toPreservation,
+          `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.fromFrameworkSupport_toPreservation,
           `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.bridgeSupport_eq_regulatorToSYM,
+          `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.regulatorBridgeSupport_eq_boundary,
+          `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.regulatorBridgeSupport_eq_regulatorToSYM,
+          `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.finiteVolumeSupport_eq_regulator,
+          `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.boundaryConditionSupport_eq_t3Boundary,
+          `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.regulatorBridgeSupportDependencies_eq_paperSupports,
+          `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.fromFrameworkSupport_supportDependencies_eq_paperSupports,
           `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.assumptionSupport_eq_assumption,
+          `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.fromFrameworkSupport_assumptionSupport_eq_assumption,
           `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.regulatorTheoryMatches,
           `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.indexSystemMatchesEffectiveQuantumMechanics,
           `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.effectiveStateSpaceMatches,
           `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.indexSystemStateSpaceMatchesTargetTheory,
+          `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.selectedPreservedSuperchargeFixed,
           `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.selectedBoundarySuperchargeMapsToIndexSupercharge,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryFromFrameworkSupport,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryFromFrameworkSupportToPreservation,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryFromFrameworkSupportDependencies,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryToPreservation,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryBridgeSupport,
-          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryAssumptionSupport ]
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryRegulatorBridgeSupport,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryFiniteVolumeSupport,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryBoundaryConditionSupport,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundarySupportDependencies,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryAssumptionSupport,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundarySelectedSuperchargeFixed,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryRegulatorTheoryMatches,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryIndexSystemMatchesEffectiveQuantumMechanics,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryEffectiveStateSpaceMatches,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryIndexSystemStateSpaceMatchesTargetTheory,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundarySelectedBoundarySuperchargeMapsToIndex ]
       supports :=
-        [ regulatorToSYMSupport.id,
+        [ finiteVolumeRegulatorSupport.id,
+          boundaryConditionSupport.id,
+          regulatorToSYMSupport.id,
           t3RegulatorPreservationSupport.id ] },
     { step :=
         `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.regulatorTheoryMatches
@@ -2143,10 +3213,16 @@ def argumentLedger : List PaperArgumentStep :=
       dependsOn :=
         [ `PhysicsLogic.Papers.WittenConstraints.t3BoundarySuperchargeStep,
           `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.indexSystemStateSpaceMatchesTargetTheory,
+          `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.selectedPreservedSuperchargeFixed,
           `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary,
+          `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.selectedPreservedSuperchargeFixed,
           `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.selectedBoundarySuperchargeMapsToIndexSupercharge ]
       produces :=
-        [ `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.selectedBoundarySuperchargeMapsToIndexSupercharge,
+        [ `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.selectedPreservedSuperchargeFixed,
+          `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.selectedBoundarySuperchargeMapsToIndexSupercharge,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundarySelectedSuperchargeFixed,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundarySelectedBoundarySuperchargeMapsToIndex,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorSelectedSuperchargeFixed,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.preservedBoundarySuperchargeFeedsIndex ]
       supports :=
         [ boundaryConditionSupport.id,
@@ -2154,28 +3230,45 @@ def argumentLedger : List PaperArgumentStep :=
           t3RegulatorPreservationSupport.id ]
       closes :=
         [ .theoremBoundary
+            `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundarySelectedBoundarySuperchargeMapsToIndex,
+          .theoremBoundary
             `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.preservedBoundarySuperchargeFeedsIndex ] },
     { step :=
         `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary
       kind := .hypothesis
       dependsOn :=
         [ `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary,
+          `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.analyticSupportBoundary,
           `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData,
+          `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.supportBoundary_eq_framework,
           `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticData ]
       produces :=
         [ `PhysicsLogic.Papers.WittenConstraints.t3SpectrumDiscreteSupport,
           `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary,
           `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.toAnalyticData,
           `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.toAnalyticControl,
+          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticData_eq_data,
+          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticControl_eq_data,
+          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticSupportBoundary_eq_data,
+          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticSupportBoundary_eq_framework,
           `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.definitionSupport_eq_indexDefinition,
           `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.traceSupport_eq_assumption,
           `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.betaSupport_eq_betaIndependence,
           `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.pairingSupport_eq_positiveEnergyPairing,
           `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticControlSupport_eq_assumption,
+          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.traceFormula,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryToAnalyticData,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryToControl,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryAnalyticDataMatchesData,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryAnalyticControlMatchesData,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundarySupportBoundaryMatchesData,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundarySupportBoundaryMatchesFramework,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryDefinitionSupport,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryBetaSupport,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryPairingSupport,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryTraceSupport,
-          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundarySupport ]
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundarySupport,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryTraceFormula ]
       supports :=
         [ indexDefinitionSupport.id,
           t3SpectrumDiscreteSupport.id,
@@ -2186,21 +3279,45 @@ def argumentLedger : List PaperArgumentStep :=
       kind := .bridge
       dependsOn :=
         [ `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary,
+          `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.analyticSupportBoundary,
           `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData,
           `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.toAnalyticControl,
+          `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.supportBoundary_eq_framework,
           `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary,
+          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticData_eq_data,
+          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticControl_eq_data,
+          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticSupportBoundary_eq_data,
+          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticSupportBoundary_eq_framework,
+          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.definitionSupport_eq_indexDefinition,
+          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.betaSupport_eq_betaIndependence,
+          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.pairingSupport_eq_positiveEnergyPairing,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryDefinitionSupport,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryBetaSupport,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryPairingSupport,
           `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.traceSupport_eq_assumption,
           `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticControlSupport_eq_assumption ]
       produces :=
         [ `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticData,
           `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticSupportBoundary,
+          `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticSupportBoundary_eq_framework,
           `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticControl,
+          `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticDefinitionSupportMatches,
           `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticTraceSupportMatches,
+          `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticBetaIndependenceSupportMatches,
+          `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticPositiveEnergyPairingSupportMatches,
           `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticTraceFormula,
+          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticData_eq_data,
+          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticControl_eq_data,
+          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticSupportBoundary_eq_data,
+          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticSupportBoundary_eq_framework,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticData,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticSupportBoundary,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticSupportBoundaryMatchesFramework,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticControl,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticDefinitionSupportMatches,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticTraceSupportMatches,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticBetaIndependenceSupportMatches,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticPositiveEnergyPairingSupportMatches,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticTraceFormula ]
       supports :=
         [ indexDefinitionSupport.id,
@@ -2209,20 +3326,44 @@ def argumentLedger : List PaperArgumentStep :=
           t3SpectrumDiscreteSupport.id ]
       closes :=
         [ .theoremBoundary
-            `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticTraceSupportMatches ] },
+            `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticDefinitionSupportMatches,
+          .theoremBoundary
+            `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticTraceSupportMatches,
+          .theoremBoundary
+            `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticBetaIndependenceSupportMatches,
+          .theoremBoundary
+            `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticPositiveEnergyPairingSupportMatches ] },
     { step :=
         `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzero_at_positive
       kind := .bridge
       dependsOn :=
         [ `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.nonzeroIndexFromGaugeRank,
           `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.gradedTraceReal_betaIndependent,
+          `PhysicsLogic.QFT.Supersymmetry.WittenIndexSupport.definitionSupportMatches,
+          `PhysicsLogic.QFT.Supersymmetry.WittenIndexSupport.spectralSupportMatches,
+          `PhysicsLogic.QFT.Supersymmetry.WittenIndexSupport.deformationSupportMatches,
+          `PhysicsLogic.QFT.Supersymmetry.WittenIndexSupport.pairingSupportMatches,
           `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary,
+          `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.analyticSupportBoundary,
           `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData,
+          `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.supportBoundary_eq_framework,
           `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticControl,
           `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary,
-          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.toAnalyticControl ]
+          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.toAnalyticControl,
+          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticControl_eq_data,
+          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.definitionSupport_eq_indexDefinition,
+          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.betaSupport_eq_betaIndependence,
+          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.pairingSupport_eq_positiveEnergyPairing,
+          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.traceFormula,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryDefinitionSupport,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryBetaSupport,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryPairingSupport,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryTraceFormula ]
       produces :=
         [ `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.toAnalyticControl,
+          `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.analyticSupportBoundary,
+          `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.regulatedAnalyticData,
+          `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.supportBoundary_eq_framework,
           `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary.definitionSupportMatches,
           `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary.traceSupportMatches,
           `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary.betaIndependenceSupportMatches,
@@ -2232,6 +3373,10 @@ def argumentLedger : List PaperArgumentStep :=
           `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.traceFormula,
           `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.nonzeroWitnessFromTraceValue,
           `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzeroWitnessFromTraceValue,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticSupportBoundaryFromFramework,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticDataFromBetaIndependence,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticDataSupportBoundaryMatchesFramework,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryTraceFormula,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticDataTraceFormula,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlTraceFormula,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticDataNonzeroWitnessFromTraceValue,
@@ -2248,6 +3393,35 @@ def argumentLedger : List PaperArgumentStep :=
           positiveEnergyPairingSupport.id,
           nonzeroIndexSupport.id,
           t3SpectrumDiscreteSupport.id ] },
+    { step :=
+        `PhysicsLogic.Papers.WittenConstraints.IndexObstructionSupportSourceBoundary
+      kind := .hypothesis
+      dependsOn :=
+        [ `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.supportDependencies,
+          `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.assumptionSupport_eq_assumption,
+          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticControlSupport_eq_assumption,
+          `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.continuumBridgeSupport_eq_assumption ]
+      produces :=
+        [ `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.supportDependencies_eq,
+          `PhysicsLogic.Papers.WittenConstraints.IndexObstructionSupportSourceBoundary,
+          `PhysicsLogic.Papers.WittenConstraints.IndexObstructionSupportSourceBoundary.nonzeroIndexSupport_eq_source,
+          `PhysicsLogic.Papers.WittenConstraints.IndexObstructionSupportSourceBoundary.obstructionSupport_eq_source,
+          `PhysicsLogic.Papers.WittenConstraints.IndexObstructionSupportSourceBoundary.regulatorPreservesSupport_eq_assumption,
+          `PhysicsLogic.Papers.WittenConstraints.IndexObstructionSupportSourceBoundary.analyticControlSupport_eq_assumption,
+          `PhysicsLogic.Papers.WittenConstraints.IndexObstructionSupportSourceBoundary.continuumBridgeSupport_eq_assumption,
+          `PhysicsLogic.Papers.WittenConstraints.IndexObstructionSupportSourceBoundary.supportDependencies_eq_paperSupports,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionSupportSourceBoundaryNonzeroIndexSupport,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionSupportSourceBoundaryObstructionSupport,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionSupportSourceBoundaryRegulatorSupport,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionSupportSourceBoundaryAnalyticSupport,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionSupportSourceBoundaryContinuumSupport,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionSupportSourceBoundarySupportDependencies ]
+      supports :=
+        [ nonzeroIndexSupport.id,
+          obstructionSupport.id,
+          t3RegulatorPreservationSupport.id,
+          t3SpectrumDiscreteSupport.id,
+          continuumVacuumBridgeSupport.id ] },
     { step :=
         `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.regulatedVacuumFromGaugeRank
       kind := .bridge
@@ -2304,7 +3478,13 @@ def argumentLedger : List PaperArgumentStep :=
       dependsOn :=
         [ `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge,
           `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer,
+          `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.supportDependencies,
+          `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.supportDependencies_eq,
+          `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumStateWitness,
+          `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumIsVacuum,
           `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.regulatedVacuumFromGaugeRank,
+          `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.effectiveStateSpaceMatchesTargetTheory,
+          `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.effectiveStateSpaceMatchesTargetTheory,
           `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.indexSystemStateSpaceMatchesTargetTheory ]
       produces :=
         [ `PhysicsLogic.Papers.WittenConstraints.continuumVacuumBridgeSupport,
@@ -2313,16 +3493,35 @@ def argumentLedger : List PaperArgumentStep :=
           `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.toTargetVacuumTransfer,
           `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.continuumBridge_eq_data,
           `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.targetVacuumTransfer_eq_data,
+          `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.transferSupportDependencies_eq_data,
           `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.continuumBridgeSupport_eq_assumption,
           `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.transferContinuumSupport_eq_assumption,
           `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.transferRegulatedVacuumSupport_eq_obstruction,
+          `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.transferSupportDependencies_eq_obstructionContinuum,
           `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.targetVacuumFromRegulated,
+          `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.targetVacuumStateMatchesRegulated,
+          `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.targetVacuumStateWitnessFromRegulated,
+          `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.targetVacuumIsVacuumFromRegulated,
           `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.vacuumFromNonzeroIndex,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryToBridge,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryToTransfer,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumTransferStateSpaceMatchesFramework,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryBridgeMatchesData,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryTransferMatchesData,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundarySupport,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryTransferSupport,
-          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryVacuumFromNonzero ]
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryTransferSupportDependencies,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryTargetVacuumStateMatches,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryTargetVacuumStateWitness,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryTargetVacuumIsVacuum,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryVacuumFromNonzero,
+          `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.regulatedVacuumSupport_mem_supportDependencies,
+          `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.continuumTransferSupport_mem_supportDependencies,
+          `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.effectiveStateSpaceMatchesTargetTheory,
+          `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.effectiveStateSpaceMatchesTargetTheory,
+          `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumTransfer,
+          `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumTransfer_eq_continuumBridge,
+          `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumTransferSupportDependencies_eq ]
       supports :=
         [ continuumVacuumBridgeSupport.id,
           obstructionSupport.id,
@@ -2333,11 +3532,23 @@ def argumentLedger : List PaperArgumentStep :=
       dependsOn :=
         [ `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.regulatedVacuumFromGaugeRank,
           `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.targetVacuumFromRegulatedWitness,
+          `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.targetVacuumFromRegulatedWitness_eq_data,
+          `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.targetVacuumFromRegulated_eq_data,
           `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer,
+          `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.supportDependencies_eq,
+          `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumStateWitness,
+          `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumIsVacuum,
+          `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumTransfer,
+          `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumTransfer_eq_continuumBridge,
+          `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumTransferSupportDependencies_eq,
+          `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.effectiveStateSpaceMatchesTargetTheory,
+          `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.effectiveStateSpaceMatchesTargetTheory,
           `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.indexSystemStateSpaceMatchesTargetTheory,
           `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary,
           `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.toTargetVacuumTransfer,
-          `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.transferContinuumSupport_eq_assumption ]
+          `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.targetVacuumStateMatchesRegulated,
+          `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.transferContinuumSupport_eq_assumption,
+          `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.transferSupportDependencies_eq_obstructionContinuum ]
       produces :=
         [ `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer,
           `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumStateMatchesRegulated,
@@ -2345,16 +3556,35 @@ def argumentLedger : List PaperArgumentStep :=
           `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumIsVacuum,
           `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumFromRegulated,
           `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge.targetVacuumTransfer,
+          `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumTransfer,
+          `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumTransfer_eq_continuumBridge,
+          `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumTransferSupportDependencies_eq,
+          `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumLabelFromRegulated,
+          `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumStateMatchesRegulated,
+          `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumStateWitnessFromRegulated,
+          `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumIsVacuumFromRegulated,
+          `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumFromRegulated,
           `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge.targetVacuumFromRegulated,
           `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.targetVacuumFromRegulatedWitness,
+          `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.targetVacuumFromRegulatedWitness_eq_data,
+          `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.targetVacuumFromRegulated_eq_data,
           `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.targetVacuumFromRegulatedGaugeRank,
+          `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.targetVacuumFromRegulatedGaugeRank_eq_data,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumTransfer,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryToTransfer,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumTransferStateSpaceMatchesFramework,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryTransferSupport,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryTransferSupportDependencies,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryTargetVacuumStateMatches,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.targetVacuumLabelFromRegulated,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.targetVacuumStateMatchesRegulated,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.targetVacuumStateWitnessFromRegulated,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.targetVacuumIsVacuumFromRegulated,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.targetVacuumFromRegulated,
-          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedTargetVacuumFromRegulatedGaugeRank ]
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedTargetVacuumFromRegulatedGaugeRank,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.rankedTargetVacuumFromRegulatedWitnessUsesData,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.rankedTargetVacuumFromRegulatedUsesData,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedTargetVacuumFromRegulatedGaugeRankUsesData ]
       supports :=
         [ regulatorToSYMSupport.id,
           obstructionSupport.id,
@@ -2364,11 +3594,18 @@ def argumentLedger : List PaperArgumentStep :=
       kind := .theorem
       dependsOn :=
         [ `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.targetVacuumFromRegulatedGaugeRank,
+          `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.targetVacuumFromRegulatedGaugeRank_eq_data,
+          `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.supersymmetricVacuumFromGaugeRank_eq_targetVacuum,
+          `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.supersymmetricVacuumFromGaugeRank_eq_data,
           `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.nonzeroIndexFromGaugeRank ]
       produces :=
         [ `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.targetVacuumFromRegulated,
           `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.supersymmetricVacuumFromGaugeRank,
-          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSupersymmetricVacuumFromGaugeRank ]
+          `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.supersymmetricVacuumFromGaugeRank_eq_targetVacuum,
+          `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.supersymmetricVacuumFromGaugeRank_eq_data,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSupersymmetricVacuumFromGaugeRank,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSupersymmetricVacuumFromGaugeRankEqualsTargetVacuum,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSupersymmetricVacuumFromGaugeRankUsesData ]
       supports := [obstructionSupport.id] },
     { step :=
         `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.obstructsSUSYBreaking
@@ -2388,6 +3625,7 @@ def argumentLedger : List PaperArgumentStep :=
       kind := .obstruction
       dependsOn :=
         [ `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.supersymmetricVacuumFromGaugeRank,
+          `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.supersymmetricVacuumFromGaugeRank_eq_data,
           `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.nonzeroIndexFromGaugeRank,
           `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.obstructsSUSYBreaking ]
       produces :=
@@ -2396,7 +3634,38 @@ def argumentLedger : List PaperArgumentStep :=
       supports := [nonzeroIndexSupport.id, obstructionSupport.id]
       closes :=
         [ .theoremBoundary
-            `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.notSpontaneouslyBrokenFromGaugeRank ] } ]
+            `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.notSpontaneouslyBrokenFromGaugeRank ] },
+    { step :=
+        `PhysicsLogic.Papers.WittenConstraints.witten1982SUNIndexObstructionDerivation
+      kind := .theorem
+      dependsOn :=
+        [ `PhysicsLogic.Papers.WittenConstraints.t3BoundarySuperchargeStep,
+          `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.gradedTraceReal_eq_zeroModeIndex,
+          `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.gradedTraceReal_betaIndependent,
+          `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary,
+          `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.nonzeroIndexFromGaugeRank,
+          `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary,
+          `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.selectedBoundarySuperchargeMapsToIndexSupercharge,
+          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary,
+          `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.traceFormula,
+          `PhysicsLogic.Papers.WittenConstraints.IndexObstructionSupportSourceBoundary,
+          `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary,
+          `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.vacuumFromNonzeroIndex,
+          `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.obstructsSUSYBreaking,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.indexObstructionFromNonzero ]
+      produces :=
+        [ `PhysicsLogic.Papers.WittenConstraints.witten1982SUNIndexObstructionDerivation ]
+      supports :=
+        [ boundaryConditionSupport.id,
+          nonzeroIndexSupport.id,
+          regulatorToSYMSupport.id,
+          t3RegulatorPreservationSupport.id,
+          t3SpectrumDiscreteSupport.id,
+          continuumVacuumBridgeSupport.id,
+          obstructionSupport.id ]
+      closes :=
+        [ .theoremBoundary
+            `PhysicsLogic.Papers.WittenConstraints.witten1982SUNIndexObstructionDerivation ] } ]
 
 def indexDefinitionHeader : ClaimHeader :=
   { id := mkCanonicalClaimId .witten1982IndexDefinition
@@ -2533,6 +3802,9 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModel_eq_boundaryModel,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModelSupport_eq_assumption,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateLabeling_eq_model,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModelCount_eq_indexComputationCount,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModelCount_eq_indexComputationCount,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.indexComputationSectorCountSupport_eq_assumption,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel_card_eq_gaugeRank,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModel_card_eq_gaugeRank,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel_classicalProjection_eq_base,
@@ -2545,6 +3817,9 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryModelSupport,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryModelAssumptionSupport,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateModelMatchesBoundary,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateModelCountMatchesComputation,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryModelCountMatchesComputation,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryIndexComputationSectorCountSupport,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateModelSupport,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateLabelingMatchesModel,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryModelCardEqGaugeRank,
@@ -2556,6 +3831,8 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionGaugeRankLabeling,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorModel,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorModelSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorModelCountMatchesComputation,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexComputationSectorCountSupport,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorModelCardEqGaugeRank,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionClassicalProjectionBoundary,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorEquivGaugeLabels,
@@ -2564,6 +3841,11 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionGaugeRankPositive,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexValueEqGaugeRank,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexNonzero,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.rankLabeledSectorModelConstruction,
+    `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt,
+    `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt_support,
+    `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt_classicalFlatConnection,
+    `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel.rankLabeledAt,
     `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel.toCount,
     `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel.rank_positive,
     `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel.card_eq_gaugeRank,
@@ -2575,18 +3857,47 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.QFT.Supersymmetry.QuantizedVacuumSectorIndexComputation.nonzeroWitnessAt,
     `PhysicsLogic.QFT.Supersymmetry.SupersymmetricVacuumCriterion.exists_vacuum_of_label,
     `PhysicsLogic.QFT.Supersymmetry.FourDimensionalN1SYMData.hasSupersymmetricVacuum_of_label,
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.t3RegulatorPreservesSupersymmetry,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatorBridgeData.supportDependencies,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatorBridgeData.supportDependencies_eq,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatorBridgeData.finiteVolumeSupport_mem_supportDependencies,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatorBridgeData.boundaryConditionSupport_mem_supportDependencies,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatorBridgeData.bridgeSupport_mem_supportDependencies,
     `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary,
+    `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.fromFrameworkSupport,
     `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.toPreservation,
+    `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.fromFrameworkSupport_toPreservation,
     `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.bridgeSupport_eq_regulatorToSYM,
+    `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.regulatorBridgeSupport_eq_boundary,
+    `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.regulatorBridgeSupport_eq_regulatorToSYM,
+    `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.finiteVolumeSupport_eq_regulator,
+    `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.boundaryConditionSupport_eq_t3Boundary,
+    `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.regulatorBridgeSupportDependencies_eq_paperSupports,
+    `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.fromFrameworkSupport_supportDependencies_eq_paperSupports,
     `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.assumptionSupport_eq_assumption,
+    `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.fromFrameworkSupport_assumptionSupport_eq_assumption,
     `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.regulatorTheoryMatches,
     `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.indexSystemMatchesEffectiveQuantumMechanics,
     `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.effectiveStateSpaceMatches,
     `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.indexSystemStateSpaceMatchesTargetTheory,
+    `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.selectedPreservedSuperchargeFixed,
     `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary.selectedBoundarySuperchargeMapsToIndexSupercharge,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryFromFrameworkSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryFromFrameworkSupportToPreservation,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryFromFrameworkSupportDependencies,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryToPreservation,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryBridgeSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryRegulatorBridgeSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryFiniteVolumeSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryBoundaryConditionSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundarySupportDependencies,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryAssumptionSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundarySelectedSuperchargeFixed,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryRegulatorTheoryMatches,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryIndexSystemMatchesEffectiveQuantumMechanics,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryEffectiveStateSpaceMatches,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundaryIndexSystemStateSpaceMatchesTargetTheory,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorPreservationSourceBoundarySelectedBoundarySuperchargeMapsToIndex,
     `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.regulatorTheoryMatches,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.regulatorTheoryMatches,
     `PhysicsLogic.QFT.Supersymmetry.T3RegulatorPreservesSupersymmetry.indexSystemMatchesEffectiveQuantumMechanics,
@@ -2601,31 +3912,62 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary,
     `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.toAnalyticData,
     `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.toAnalyticControl,
+    `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticData_eq_data,
+    `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticControl_eq_data,
+    `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticSupportBoundary_eq_data,
     `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.definitionSupport_eq_indexDefinition,
     `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.traceSupport_eq_assumption,
     `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.betaSupport_eq_betaIndependence,
     `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.pairingSupport_eq_positiveEnergyPairing,
     `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticControlSupport_eq_assumption,
+    `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.traceFormula,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryToAnalyticData,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryToControl,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryAnalyticDataMatchesData,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryAnalyticControlMatchesData,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundarySupportBoundaryMatchesData,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundarySupportBoundaryMatchesFramework,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryDefinitionSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryBetaSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryPairingSupport,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryTraceSupport,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundarySupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlSourceBoundaryTraceFormula,
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexSupport.definitionSupportMatches,
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexSupport.spectralSupportMatches,
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexSupport.deformationSupportMatches,
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexSupport.pairingSupportMatches,
     `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary,
     `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary.definitionSupportMatches,
     `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary.traceSupportMatches,
     `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary.betaIndependenceSupportMatches,
     `PhysicsLogic.QFT.Supersymmetry.WittenIndexAnalyticSupportBoundary.positiveEnergyPairingSupportMatches,
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.analyticSupportBoundary,
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.regulatedAnalyticData,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.toAnalyticControl,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.supportBoundary_eq_framework,
     `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticData,
     `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticSupportBoundary,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticSupportBoundary_eq_framework,
     `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticControl,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticDefinitionSupportMatches,
     `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticTraceSupportMatches,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticBetaIndependenceSupportMatches,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticPositiveEnergyPairingSupportMatches,
     `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.analyticTraceFormula,
+    `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary.analyticSupportBoundary_eq_framework,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticSupportBoundaryFromFramework,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticDataFromBetaIndependence,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticDataSupportBoundaryMatchesFramework,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticData,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticSupportBoundary,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticSupportBoundaryMatchesFramework,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticControl,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticDefinitionSupportMatches,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticTraceSupportMatches,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticBetaIndependenceSupportMatches,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticPositiveEnergyPairingSupportMatches,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionAnalyticTraceFormula,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.traceFormula,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.traceFormula,
@@ -2637,6 +3979,21 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.analyticControlNonzeroWitnessFromTraceValue,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticData.nonzero_at_positive,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedWittenIndexAnalyticControl.nonzero_at_positive,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.supportDependencies,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.supportDependencies_eq,
+    `PhysicsLogic.Papers.WittenConstraints.IndexObstructionSupportSourceBoundary,
+    `PhysicsLogic.Papers.WittenConstraints.IndexObstructionSupportSourceBoundary.nonzeroIndexSupport_eq_source,
+    `PhysicsLogic.Papers.WittenConstraints.IndexObstructionSupportSourceBoundary.obstructionSupport_eq_source,
+    `PhysicsLogic.Papers.WittenConstraints.IndexObstructionSupportSourceBoundary.regulatorPreservesSupport_eq_assumption,
+    `PhysicsLogic.Papers.WittenConstraints.IndexObstructionSupportSourceBoundary.analyticControlSupport_eq_assumption,
+    `PhysicsLogic.Papers.WittenConstraints.IndexObstructionSupportSourceBoundary.continuumBridgeSupport_eq_assumption,
+    `PhysicsLogic.Papers.WittenConstraints.IndexObstructionSupportSourceBoundary.supportDependencies_eq_paperSupports,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionSupportSourceBoundaryNonzeroIndexSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionSupportSourceBoundaryObstructionSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionSupportSourceBoundaryRegulatorSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionSupportSourceBoundaryAnalyticSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionSupportSourceBoundaryContinuumSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.obstructionSupportSourceBoundarySupportDependencies,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedSupersymmetricVacuumWitness.isRegulatedVacuum,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedSupersymmetricVacuumWitness.zeroEnergy,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedSupersymmetricVacuumWitness.annihilatedBySupercharges,
@@ -2661,26 +4018,56 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.toTargetVacuumTransfer,
     `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.continuumBridge_eq_data,
     `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.targetVacuumTransfer_eq_data,
+    `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.transferSupportDependencies_eq_data,
     `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.continuumBridgeSupport_eq_assumption,
     `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.transferContinuumSupport_eq_assumption,
     `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.transferRegulatedVacuumSupport_eq_obstruction,
+    `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.transferSupportDependencies_eq_obstructionContinuum,
     `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.targetVacuumFromRegulated,
+    `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.targetVacuumStateMatchesRegulated,
+    `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.targetVacuumStateWitnessFromRegulated,
+    `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.targetVacuumIsVacuumFromRegulated,
     `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.vacuumFromNonzeroIndex,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer,
+    `PhysicsLogic.QFT.Supersymmetry.WittenIndexFramework.effectiveStateSpaceMatchesTargetTheory,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.effectiveStateSpaceMatchesTargetTheory,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.supportDependencies,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.supportDependencies_eq,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.regulatedVacuumSupport_mem_supportDependencies,
+    `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.continuumTransferSupport_mem_supportDependencies,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumStateMatchesRegulated,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumStateWitness,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumIsVacuum,
     `PhysicsLogic.QFT.Supersymmetry.RegulatedToTargetVacuumTransfer.targetVacuumFromRegulated,
     `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge.targetVacuumTransfer,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumTransfer,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumTransfer_eq_continuumBridge,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumTransferSupportDependencies_eq,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumLabelFromRegulated,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumStateMatchesRegulated,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumStateWitnessFromRegulated,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumIsVacuumFromRegulated,
+    `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.targetVacuumFromRegulated,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumTransfer,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumTransferStateSpaceMatchesFramework,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryToBridge,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryToTransfer,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryBridgeMatchesData,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryTransferMatchesData,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundarySupport,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryTransferSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryTransferSupportDependencies,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryTargetVacuumStateMatches,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryTargetVacuumStateWitness,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryTargetVacuumIsVacuum,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.continuumVacuumBridgeSourceBoundaryVacuumFromNonzero,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.targetVacuumLabelFromRegulated,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.targetVacuumStateMatchesRegulated,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.targetVacuumStateWitnessFromRegulated,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.targetVacuumIsVacuumFromRegulated,
     `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.targetVacuumFromRegulatedWitness,
+    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.targetVacuumFromRegulatedWitness_eq_data,
+    `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.targetVacuumFromRegulated_eq_data,
     `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.targetVacuumFromRegulated,
     `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.supersymmetricVacuum,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.rank_positive,
@@ -2690,6 +4077,11 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.QFT.GaugeTheory.GaugeRankSectorLabeling.toCount,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelWitness,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelSupport_eq_support,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModel_toCount_eq_indexComputationCount,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelWitness_toCount_eq_indexComputationCount,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelCountSupport_eq_indexComputationSupport,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelCount_count_eq_indexComputationCount,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.indexComputationSectorCountSupport_eq_support,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorLabelingWitness,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorEquivGaugeLabelsWitness,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModel_card_eq_gaugeRank,
@@ -2717,6 +4109,14 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.regulatedVacuumFromGaugeRank_zeroEnergy,
     `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.regulatedVacuumFromGaugeRank_annihilatedBySupercharges,
     `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.targetVacuumFromRegulatedGaugeRank,
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.targetVacuumFromRegulatedGaugeRank_eq_data,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.rankedTargetVacuumFromRegulatedWitnessUsesData,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.rankedTargetVacuumFromRegulatedUsesData,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedTargetVacuumFromRegulatedGaugeRankUsesData,
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.supersymmetricVacuumFromGaugeRank_eq_targetVacuum,
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.supersymmetricVacuumFromGaugeRank_eq_data,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSupersymmetricVacuumFromGaugeRankEqualsTargetVacuum,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedSupersymmetricVacuumFromGaugeRankUsesData,
     `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.vacuumFromNonzeroIndex,
     `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.obstructsSUSYBreaking,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.indexObstructionFromNonzero,
@@ -2724,6 +4124,7 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.supersymmetricVacuumFromGaugeRank,
     `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.notSpontaneouslyBroken,
     `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.notSpontaneouslyBrokenFromGaugeRank,
+    `PhysicsLogic.Papers.WittenConstraints.witten1982SUNIndexObstructionDerivation,
     `PhysicsLogic.Papers.WittenConstraints.t3PeriodicBoundaryAction_fixed,
     `PhysicsLogic.Papers.WittenConstraints.t3PreservedSupercharges_complete ]
 
@@ -2855,6 +4256,21 @@ def su2T3VacuumSectorFaithfulnessLedger : FaithfulnessLedger :=
             `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelSupport_eq_support
           kind := SiblingKind.strengthening },
         { theoremName :=
+            `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModel_toCount_eq_indexComputationCount
+          kind := SiblingKind.strengthening },
+        { theoremName :=
+            `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelWitness_toCount_eq_indexComputationCount
+          kind := SiblingKind.strengthening },
+        { theoremName :=
+            `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelCountSupport_eq_indexComputationSupport
+          kind := SiblingKind.strengthening },
+        { theoremName :=
+            `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelCount_count_eq_indexComputationCount
+          kind := SiblingKind.strengthening },
+        { theoremName :=
+            `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.indexComputationSectorCountSupport_eq_support
+          kind := SiblingKind.strengthening },
+        { theoremName :=
             `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModel_card_eq_gaugeRank
           kind := SiblingKind.strengthening },
         { theoremName :=
@@ -2886,6 +4302,15 @@ def su2T3VacuumSectorFaithfulnessLedger : FaithfulnessLedger :=
           kind := SiblingKind.strengthening },
         { theoremName :=
             `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateLabeling_eq_model
+          kind := SiblingKind.strengthening },
+        { theoremName :=
+            `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModelCount_eq_indexComputationCount
+          kind := SiblingKind.strengthening },
+        { theoremName :=
+            `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModelCount_eq_indexComputationCount
+          kind := SiblingKind.strengthening },
+        { theoremName :=
+            `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.indexComputationSectorCountSupport_eq_assumption
           kind := SiblingKind.strengthening },
         { theoremName :=
             `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModel_card_eq_gaugeRank
@@ -3009,6 +4434,12 @@ def indexObstructionFaithfulnessLedger : FaithfulnessLedger :=
             `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.targetVacuumFromRegulatedWitness
           kind := SiblingKind.strengthening },
         { theoremName :=
+            `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.targetVacuumFromRegulatedWitness_eq_data
+          kind := SiblingKind.strengthening },
+        { theoremName :=
+            `PhysicsLogic.QFT.Supersymmetry.RankedIndexObstructionStep.targetVacuumFromRegulated_eq_data
+          kind := SiblingKind.strengthening },
+        { theoremName :=
             `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary.continuumBridgeSupport_eq_assumption
           kind := SiblingKind.strengthening },
         { theoremName :=
@@ -3054,6 +4485,15 @@ def indexObstructionFaithfulnessLedger : FaithfulnessLedger :=
             `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.targetVacuumFromRegulatedGaugeRank
           kind := SiblingKind.strengthening },
         { theoremName :=
+            `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.targetVacuumFromRegulatedGaugeRank_eq_data
+          kind := SiblingKind.strengthening },
+        { theoremName :=
+            `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.supersymmetricVacuumFromGaugeRank_eq_targetVacuum
+          kind := SiblingKind.strengthening },
+        { theoremName :=
+            `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.supersymmetricVacuumFromGaugeRank_eq_data
+          kind := SiblingKind.strengthening },
+        { theoremName :=
             `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedIndexNonzeroAtPositive
           kind := SiblingKind.strengthening },
         { theoremName :=
@@ -3085,6 +4525,99 @@ def readerReconstruction : ReaderReconstructionTest :=
     status := ReaderReconstructionStatus.fails
     argumentChain := argumentChainRecords
     argumentLedger := argumentLedger
+    mainConclusionTheorem :=
+      some
+        `PhysicsLogic.Papers.WittenConstraints.witten1982SUNIndexObstructionDerivation
+    derivationTheorems :=
+      [ `PhysicsLogic.Papers.WittenConstraints.witten1982SUNIndexObstructionDerivation ]
+    contentBoundaries :=
+      [ { item :=
+            `PhysicsLogic.QFT.Supersymmetry.FinitePairedSpectrum.gradedTraceReal_eq_zeroModeIndex
+          kind := .derivedInLean
+          supports := [indexDefinitionSupport.id, positiveEnergyPairingSupport.id] },
+        { item :=
+            `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt
+          kind := .suppliedParameter
+          supports := [nonzeroIndexSupport.id, sunVacuumSectorCountSupport.id]
+          captures :=
+            [ .assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN ] },
+        { item :=
+            `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary
+          kind := .sourceBoundary
+          dependsOn :=
+            [ `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt,
+              `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate ]
+          supports := [sunVacuumSectorCountSupport.id]
+          captures :=
+            [ .assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN,
+              .sourceClaim sunVacuumSectorCountSupport.id,
+              .theoremBoundary
+                `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate ] },
+        { item :=
+            `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep
+          kind := .suppliedParameter
+          dependsOn :=
+            [ `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction ]
+          supports := [nonzeroIndexSupport.id, obstructionSupport.id]
+          captures :=
+            [ .assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN ] },
+        { item :=
+            `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary
+          kind := .physicsAssumption
+          supports :=
+            [ finiteVolumeRegulatorSupport.id,
+              boundaryConditionSupport.id,
+              regulatorToSYMSupport.id,
+              t3RegulatorPreservationSupport.id ]
+          captures :=
+            [ .assumption AssumptionId.wittenT3RegulatorPreservesSUSY,
+              .sourceClaim t3RegulatorPreservationSupport.id ] },
+        { item :=
+            `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary
+          kind := .physicsAssumption
+          supports :=
+            [ indexDefinitionSupport.id,
+              t3SpectrumDiscreteSupport.id,
+              betaIndependenceSupport.id,
+              positiveEnergyPairingSupport.id ]
+          captures :=
+            [ .assumption AssumptionId.wittenT3SpectrumDiscrete,
+              .sourceClaim t3SpectrumDiscreteSupport.id ] },
+        { item :=
+            `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary
+          kind := .physicsAssumption
+          supports :=
+            [ continuumVacuumBridgeSupport.id,
+              obstructionSupport.id,
+              regulatorToSYMSupport.id ]
+          captures :=
+            [ .assumption
+                AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent,
+              .sourceClaim continuumVacuumBridgeSupport.id ] },
+        { item :=
+            `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.obstructsSUSYBreaking
+          kind := .derivedInLean
+          dependsOn :=
+            [ `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.vacuumFromNonzeroIndex ]
+          supports := [obstructionSupport.id] },
+        { item :=
+            `PhysicsLogic.Papers.WittenConstraints.witten1982SUNIndexObstructionDerivation
+          kind := .argumentShape
+          dependsOn :=
+            [ `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary,
+              `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep,
+              `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary,
+              `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary,
+              `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary,
+              `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.obstructsSUSYBreaking ]
+          supports :=
+            [ boundaryConditionSupport.id,
+              nonzeroIndexSupport.id,
+              regulatorToSYMSupport.id,
+              t3RegulatorPreservationSupport.id,
+              t3SpectrumDiscreteSupport.id,
+              continuumVacuumBridgeSupport.id,
+              obstructionSupport.id ] } ]
     theoremInventory := theoremNames
     blockingGaps :=
       [ `PhysicsLogic.Papers.WittenConstraints.regulatorBridgeHeader,

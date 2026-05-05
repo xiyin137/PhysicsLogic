@@ -32,9 +32,16 @@ is governed by `docs/indexes/notes-policy.md`.
   ledgers, support/source boundaries, and explicit gap records. Docstrings,
   comments, prose summaries, and note fields may orient the reader, but they do
   not count as reconstruction evidence.
+- Paper reconstruction has two separate axes: argument shape and paper content.
+  Every active paper reader record must classify content boundaries explicitly:
+  locally derived Lean content, supplied parameters, source boundaries, physics
+  assumptions, external mathematics, and argument-shape-only composition must
+  not be conflated.
 - `PhysicsLogic/Papers/WittenConstraints.lean` is the main stress test: it is
   not complete until Witten's index calculation for four-dimensional `N = 1`
-  SYM can be reconstructed from the Lean interface itself.
+  SYM can be reconstructed from the Lean interface itself.  Deriving the final
+  no-breaking conclusion from a supplied `gaugeRank` or sector-count boundary
+  is an argument-shape encoding, not completion of Witten's computation.
 - Reusable physics structures discovered while formalizing a paper belong in
   domain modules; paper files should keep paper-specific argument maps, source
   ledgers, and reconstruction harness data.

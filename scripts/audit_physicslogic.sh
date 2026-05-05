@@ -88,12 +88,8 @@ check_no_matches "no Classical.choose escapes" '\bClassical\.choose\b' PhysicsLo
 check_no_matches "no direct True placeholders" '(:=|:)\s*True\s*(?:--.*)?$' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
 check_no_matches "no trivial True lambdas" 'fun\s+_\s*=>\s*True\b' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
 check_no_matches "no theorem pass-through naming" '^\s*theorem\s+[^:\s]*_via_assumption\b' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean'
-if bash scripts/audit_semantic_patterns.sh --self-test &&
-    bash scripts/audit_semantic_patterns.sh; then
-  note_ok "semantic pattern audit"
-else
-  note_fail "semantic pattern audit"
-fi
+if bash scripts/audit_semantic_patterns.sh --self-test && bash scripts/audit_semantic_patterns.sh; then note_ok "semantic pattern audit"; else note_fail "semantic pattern audit"; fi
+if bash scripts/audit_paper_content_boundaries.sh; then note_ok "paper content-boundary audit"; else note_fail "paper content-boundary audit"; fi
 
 section "Sorry budget"
 sorry_count="$(count_matches '\bsorry\b' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean')"

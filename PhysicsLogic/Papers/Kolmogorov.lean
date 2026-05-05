@@ -312,6 +312,50 @@ theorem second_order_two_thirds_law (s : TurbulenceSetup) :
   rw [← h_cons]
   exact hν ν hν_pos hν_small
 
+/-- Main Lean-visible derivation for the Kolmogorov 1941 K41 benchmark.
+
+The theorem names the dimensional-similarity inputs for the second-order
+structure function and one-dimensional energy spectrum, then composes them with
+the inertial-range scaling setup to expose the two-thirds structure-function
+law and the five-thirds spectrum exponent result in one reader-facing object. -/
+theorem kolmogorov1941MainDerivation
+    (s : TurbulenceSetup)
+    (x : SpatialPoint) (t : ℝ) (r η L : ℝ)
+    (hr : r > 0)
+    (hε : s.dissipationRate x t > 0)
+    (h_inertial : inInertialRange r η L)
+    {secondDissipationPower secondSeparationPower : ℝ}
+    (h_second_dim :
+      dimensionMatches
+        (dissipationLengthMonomialDimension
+          secondDissipationPower secondSeparationPower)
+        velocitySquaredDimension)
+    {spectrumDissipationPower spectrumWavenumberPower : ℝ}
+    (h_spectrum_dim :
+      dimensionMatches
+        (dissipationWavenumberMonomialDimension
+          spectrumDissipationPower spectrumWavenumberPower)
+        energySpectrumDimension) :
+    (secondDissipationPower = (2 : ℝ) / 3 ∧
+      secondSeparationPower = (2 : ℝ) / 3) ∧
+      (spectrumDissipationPower = (2 : ℝ) / 3 ∧
+        spectrumWavenumberPower = -(5 : ℝ) / 3) ∧
+      ∃ (C : ℝ), C > 0 ∧
+        ∀ (δ : ℝ), δ > 0 →
+          ∃ (ν_max : ℝ), ν_max > 0 ∧
+            ∀ (ν : ℝ), 0 < ν → ν < ν_max →
+              |structureFunction2 s.v r x t -
+                C * (s.dissipationRate x t * r) ^ ((2 : ℝ) / 3)| <
+                δ * C * (s.dissipationRate x t * r) ^ ((2 : ℝ) / 3) := by
+  have secondOrderDimensionalPowers :=
+    k41_second_order_dimensional_exponents_unique h_second_dim
+  have spectrumDimensionalPowers :=
+    k41_energy_spectrum_dimensional_exponents_unique h_spectrum_dim
+  have inertialRangeScaling :=
+    second_order_two_thirds_law s x t r η L hr hε h_inertial
+  exact ⟨secondOrderDimensionalPowers, spectrumDimensionalPowers,
+    inertialRangeScaling⟩
+
 namespace Meta
 
 open PhysicsLogic.PaperLogic
@@ -660,6 +704,40 @@ def readerReconstruction : ReaderReconstructionTest :=
           closes :=
             [ .theoremBoundary
                 `PhysicsLogic.Turbulence.second_order_two_thirds_law ] } ]
+    mainConclusionTheorem :=
+      some `PhysicsLogic.Turbulence.kolmogorov1941MainDerivation
+    derivationTheorems :=
+      [ `PhysicsLogic.Turbulence.kolmogorov1941MainDerivation ]
+    contentBoundaries :=
+      [ { item := `PhysicsLogic.Turbulence.k41_second_order_dimensional_exponents_unique
+          kind := .derivedInLean
+          supports := [dimensionalSupport.id] },
+        { item := `PhysicsLogic.Turbulence.k41_third_order_dimensional_exponents_unique
+          kind := .derivedInLean
+          supports := [dimensionalSupport.id] },
+        { item := `PhysicsLogic.Turbulence.k41_energy_spectrum_dimensional_exponents_unique
+          kind := .derivedInLean
+          dependsOn :=
+            [ `PhysicsLogic.Turbulence.k41_second_order_dimensional_exponents_unique,
+              `PhysicsLogic.Turbulence.k41_third_order_dimensional_exponents_unique ]
+          supports := [dimensionalSupport.id] },
+        { item := `PhysicsLogic.Turbulence.TurbulenceSetup.structure_function_scaling
+          kind := .sourceBoundary
+          supports := [dimensionalSupport.id, inertialRangeSupport.id]
+          captures :=
+            [ .theoremBoundary
+                `PhysicsLogic.Turbulence.TurbulenceSetup.structure_function_scaling ] },
+        { item := `PhysicsLogic.Turbulence.TurbulenceSetup.exact_second_order
+          kind := .sourceBoundary
+          supports := [inertialRangeSupport.id]
+          captures :=
+            [ .theoremBoundary
+                `PhysicsLogic.Turbulence.TurbulenceSetup.exact_second_order ] },
+        { item := `PhysicsLogic.Turbulence.kolmogorov1941MainDerivation
+          kind := .argumentShape
+          dependsOn :=
+            [ `PhysicsLogic.Turbulence.k41_energy_spectrum_dimensional_exponents_unique,
+              `PhysicsLogic.Turbulence.second_order_two_thirds_law ] } ]
     theoremInventory := theoremNames
     blockingGaps :=
       [ `PhysicsLogic.Turbulence.TurbulenceSetup.structureFunction,

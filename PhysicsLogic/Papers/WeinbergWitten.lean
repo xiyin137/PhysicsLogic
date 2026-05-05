@@ -590,6 +590,33 @@ theorem spin_two_no_local_stress_tensor
     False :=
   no_local_stress_tensor_for_spin_gt_one bridge (by linarith)
 
+/-- Main Lean-visible derivation for the Weinberg-Witten paper benchmark.
+
+The theorem displays both branches in one composed object: the current branch
+derives the `|h| ≤ 1/2` bound from a nonzero-current bridge, and the
+stress-tensor branch derives the spin-greater-than-one contradiction from the
+off-forward rotation proof plus the forward-limit bridge. -/
+theorem weinbergWittenMainDerivation
+    {H : Type _} [QuantumStateSpace H]
+    (currentSetup : CurrentBranchSetup H)
+    (currentCharge : CarriesNonzeroCurrentCharge currentSetup)
+    (currentBridge : CurrentRotationNoGoBridge currentSetup)
+    (stressBridge : StressForwardLimitBridge H)
+    (stressSpinHigh : stressBridge.targetState.spin > (1 : ℝ)) :
+    |currentSetup.state.helicity| ≤ (1 / 2 : ℝ) ∧ False := by
+  have currentRotationBound :=
+    current_branch_rotation_helicity_bound currentBridge.rotationBranch
+  have currentBridgeMatchesPaperState :=
+    currentBridge.helicity_matches
+  have currentHelicityBound :=
+    current_branch_helicity_bound_from_rotation_bridge
+      currentSetup currentCharge currentBridge
+  have stressForwardLimitWitness :=
+    stressBridge.exists_nonzero_offForwardMode
+  have stressBranchObstruction :=
+    no_local_stress_tensor_for_spin_gt_one stressBridge stressSpinHigh
+  exact ⟨currentHelicityBound, stressBranchObstruction⟩
+
 /-- Claim header for the current-branch spin bound no-go form. -/
 def noCurrentChargeHeader : ClaimHeader :=
   { id := mkCanonicalClaimId .weinbergWittenNoCurrentChargeSpinGtHalf
@@ -879,6 +906,39 @@ def readerReconstruction : ReaderReconstructionTest :=
           closes :=
             [ .theoremBoundary
                 `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one ] } ]
+    mainConclusionTheorem :=
+      some `PhysicsLogic.Paper.WeinbergWitten.weinbergWittenMainDerivation
+    derivationTheorems :=
+      [ `PhysicsLogic.Paper.WeinbergWitten.weinbergWittenMainDerivation ]
+    contentBoundaries :=
+      [ { item :=
+            `PhysicsLogic.Paper.WeinbergWitten.current_branch_rotation_helicity_bound
+          kind := .derivedInLean
+          supports := [currentBranchSupport.id] },
+        { item := `PhysicsLogic.QFT.Smatrix.CurrentRotationNoGoBridge
+          kind := .sourceBoundary
+          supports := [currentBranchSupport.id]
+          captures :=
+            [ .theoremBoundary
+                `PhysicsLogic.QFT.Smatrix.CurrentRotationNoGoBridge,
+              .assumption AssumptionId.wwCurrentBranchHelicityBound ] },
+        { item := `PhysicsLogic.QFT.Smatrix.StressForwardLimitBridge
+          kind := .sourceBoundary
+          supports := [stressForwardLimitSupport.id]
+          captures :=
+            [ .theoremBoundary
+                `PhysicsLogic.QFT.Smatrix.StressForwardLimitBridge ] },
+        { item :=
+            `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one
+          kind := .derivedInLean
+          dependsOn :=
+            [ `PhysicsLogic.Paper.WeinbergWitten.stress_branch_helicity_bound ]
+          supports := [stressRotationSupport.id, stressForwardLimitSupport.id] },
+        { item := `PhysicsLogic.Paper.WeinbergWitten.weinbergWittenMainDerivation
+          kind := .argumentShape
+          dependsOn :=
+            [ `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half,
+              `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one ] } ]
     theoremInventory :=
       [ `PhysicsLogic.Paper.WeinbergWitten.current_branch_rotation_helicity_bound,
         `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge,

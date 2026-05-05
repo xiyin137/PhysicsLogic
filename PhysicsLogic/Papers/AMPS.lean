@@ -132,6 +132,27 @@ def absorbedTheorems : List Lean.Name :=
   [ `AMPS.amps_firewall_paradox,
     `AMPS.mutual_info_EL_zero_and_pos ]
 
+/-- Main Lean-visible derivation for the AMPS entropy contradiction.
+
+The theorem exposes the old-black-hole assumption, the AMPS entropy setup, the
+Page-time correlation, the no-drama Hawking-pair purity input, and the resulting
+mutual-information contradiction as named proof steps rather than leaving the
+paper benchmark as a metadata list over the reusable theorem. -/
+theorem ampsFirewallMainDerivation
+    (bh : BlackHole)
+    (setup : AMPSSetup bh)
+    (h_old : bh.is_old) :
+    False := by
+  have oldBlackHoleRegime : bh.is_old := h_old
+  have globalPurity := setup.unitarity
+  have noDramaPairPurity := setup.eft
+  have lateEarlyFactorization :=
+    setup.product_from_purity globalPurity noDramaPairPurity
+  have pageTimeCorrelation := setup.page_theorem oldBlackHoleRegime
+  have mutualInformationConflict :=
+    mutual_info_EL_zero_and_pos setup oldBlackHoleRegime
+  exact amps_firewall_paradox setup oldBlackHoleRegime
+
 /-- Faithfulness ledger for the AMPS benchmark: the normalized theorem proves
 the entropy contradiction, while the ledger records the source assumptions that
 still require a reusable black-hole Hilbert-space and Page-theorem
@@ -224,6 +245,38 @@ def readerReconstruction : ReaderReconstructionTest :=
           produces := [`AMPS.amps_firewall_paradox]
           supports := [postulateSupport.id, pageSupport.id]
           closes := [.theoremBoundary `AMPS.amps_firewall_paradox] } ]
+    mainConclusionTheorem := some `AMPS.Meta.ampsFirewallMainDerivation
+    derivationTheorems := [`AMPS.Meta.ampsFirewallMainDerivation]
+    contentBoundaries :=
+      [ { item := `AMPS.AMPSSetup.unitarity
+          kind := .physicsAssumption
+          supports := [postulateSupport.id]
+          captures := [.theoremBoundary `AMPS.AMPSSetup.unitarity] },
+        { item := `AMPS.AMPSSetup.eft
+          kind := .physicsAssumption
+          supports := [postulateSupport.id]
+          captures := [.theoremBoundary `AMPS.AMPSSetup.eft] },
+        { item := `AMPS.AMPSSetup.product_from_purity
+          kind := .suppliedParameter
+          dependsOn := [`AMPS.AMPSSetup.unitarity]
+          supports := [postulateSupport.id]
+          captures := [.theoremBoundary `AMPS.AMPSSetup.product_from_purity] },
+        { item := `AMPS.AMPSSetup.page_theorem
+          kind := .externalMathematics
+          dependsOn := [`AMPS.AMPSSetup.unitarity]
+          supports := [pageSupport.id]
+          captures := [.theoremBoundary `AMPS.AMPSSetup.page_theorem] },
+        { item := `AMPS.amps_firewall_paradox
+          kind := .derivedInLean
+          dependsOn :=
+            [ `AMPS.AMPSSetup.unitarity,
+              `AMPS.AMPSSetup.eft,
+              `AMPS.AMPSSetup.product_from_purity,
+              `AMPS.AMPSSetup.page_theorem ]
+          supports := [postulateSupport.id, pageSupport.id] },
+        { item := `AMPS.Meta.ampsFirewallMainDerivation
+          kind := .argumentShape
+          dependsOn := [`AMPS.amps_firewall_paradox] } ]
     theoremInventory := absorbedTheorems
     blockingGaps :=
       [ `AMPS.AMPSSetup.page_theorem,

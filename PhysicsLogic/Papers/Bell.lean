@@ -35,6 +35,27 @@ def absorbedTheorems : List Lean.Name :=
     `PhysicsLogic.QuantumInformation.BellCHSH.bell_theorem,
     `PhysicsLogic.QuantumInformation.BellCHSH.quantum_mechanics_violates_local_realism ]
 
+/-- Main Lean-visible derivation for the finite deterministic CHSH benchmark.
+
+The proof keeps the local-realistic bound, the quantum singlet value, the
+strict violation, and the no-local-realism conclusion as named proof steps so a
+reader can recover the absorbed Bell argument without treating the reader
+record as a flat theorem list. -/
+theorem finiteCHSHMainDerivation :
+    ¬∃ (theory : PhysicsLogic.QuantumInformation.BellCHSH.LHVT),
+      ∀ (a b : PhysicsLogic.QuantumInformation.BellCHSH.Setting),
+        PhysicsLogic.QuantumInformation.BellCHSH.lhvt_correlation theory a b =
+          PhysicsLogic.QuantumInformation.BellCHSH.quantum_correlation_singlet a b := by
+  intro h_model
+  rcases h_model with ⟨theory, h_match⟩
+  have localBound :=
+    PhysicsLogic.QuantumInformation.BellCHSH.chsh_inequality theory
+      (0 : ℝ) (-Real.pi / 2) (3 * Real.pi / 4) (-3 * Real.pi / 4)
+  have quantumValue := PhysicsLogic.QuantumInformation.BellCHSH.quantum_chsh_equals
+  have quantumViolation := PhysicsLogic.QuantumInformation.BellCHSH.quantum_chsh_greater
+  have noLocalRealistModel := PhysicsLogic.QuantumInformation.BellCHSH.bell_theorem
+  exact noLocalRealistModel ⟨theory, h_match⟩
+
 /-- Faithfulness ledger for the finite deterministic CHSH benchmark absorbed
 into the reusable BellCHSH library.  The ledger is deliberately scoped to the
 finite CHSH specialization, not to the full measure-theoretic Bell theorem. -/
@@ -108,6 +129,23 @@ def readerReconstruction : ReaderReconstructionTest :=
           dependsOn := [`PhysicsLogic.QuantumInformation.BellCHSH.bell_theorem]
           produces :=
             [ `PhysicsLogic.QuantumInformation.BellCHSH.quantum_mechanics_violates_local_realism ] } ]
+    mainConclusionTheorem := some `Bell.Meta.finiteCHSHMainDerivation
+    derivationTheorems := [`Bell.Meta.finiteCHSHMainDerivation]
+    contentBoundaries :=
+      [ { item := `PhysicsLogic.QuantumInformation.BellCHSH.LHVT
+          kind := .sourceBoundary },
+        { item := `PhysicsLogic.QuantumInformation.BellCHSH.chsh_inequality
+          kind := .derivedInLean },
+        { item := `PhysicsLogic.QuantumInformation.BellCHSH.quantum_chsh_equals
+          kind := .derivedInLean },
+        { item := `PhysicsLogic.QuantumInformation.BellCHSH.bell_theorem
+          kind := .derivedInLean
+          dependsOn :=
+            [ `PhysicsLogic.QuantumInformation.BellCHSH.chsh_inequality,
+              `PhysicsLogic.QuantumInformation.BellCHSH.quantum_chsh_greater ] },
+        { item := `Bell.Meta.finiteCHSHMainDerivation
+          kind := .argumentShape
+          dependsOn := [`PhysicsLogic.QuantumInformation.BellCHSH.bell_theorem] } ]
     theoremInventory := absorbedTheorems
     blockingGaps := []
     blockingGapCaptures := []

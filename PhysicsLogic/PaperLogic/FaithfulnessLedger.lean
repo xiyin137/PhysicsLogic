@@ -107,6 +107,37 @@ structure PaperArgumentStep where
   closes : List PaperGapCapture := []
 deriving DecidableEq, Repr
 
+/-- Whether a paper-reconstruction item is proved content or an accepted
+boundary.
+
+This classification is deliberately separate from `PaperArgumentStepKind`.
+Argument-step kinds describe the role a declaration plays in the paper's
+logical shape; content-boundary kinds describe whether the underlying physics
+or mathematics is actually derived in Lean or supplied by the paper interface. -/
+inductive PaperContentBoundaryKind where
+  | derivedInLean
+  | suppliedParameter
+  | sourceBoundary
+  | physicsAssumption
+  | externalMathematics
+  | argumentShape
+deriving DecidableEq, Repr
+
+/-- Reader-facing content classification for a declaration named by a paper
+benchmark.
+
+`item` names the declaration being classified.  Dependencies and supports
+record why the classification is legitimate; captures point at the explicit
+assumption, source claim, or theorem boundary that keeps non-derived content
+visible. -/
+structure PaperContentBoundary where
+  item : Lean.Name
+  kind : PaperContentBoundaryKind
+  dependsOn : List Lean.Name := []
+  supports : List SupportId := []
+  captures : List PaperGapCapture := []
+deriving DecidableEq, Repr
+
 /-- Reader-reconstruction audit record for a paper benchmark. -/
 structure ReaderReconstructionTest where
   paper : PaperId
@@ -117,6 +148,16 @@ structure ReaderReconstructionTest where
   argumentChain : List Lean.Name := []
   /-- Typed dependency-aware ledger carrying the reconstruction argument. -/
   argumentLedger : List PaperArgumentStep := []
+  /-- Distinguished theorem that states the paper benchmark's main conclusion,
+      with the paper argument exposed by its hypotheses and proof steps. -/
+  mainConclusionTheorem : Option Lean.Name := none
+  /-- Theorem declarations whose proof terms compose the reconstruction steps,
+      rather than merely listing source anchors or support metadata. -/
+  derivationTheorems : List Lean.Name := []
+  /-- Content-boundary ledger distinguishing derived paper content from
+      supplied parameters, source boundaries, physics assumptions, external
+      mathematics, and argument-shape-only compositions. -/
+  contentBoundaries : List PaperContentBoundary
   /-- Theorem-bearing declarations available to support the reconstruction
       benchmark; metadata-only declarations should not be counted here. -/
   theoremInventory : List Lean.Name := []
