@@ -42,7 +42,8 @@ The overhaul is complete only when all of the following hold:
 - Every active paper reader record exposes nonempty `contentBoundaries` that
   distinguish derived Lean content from supplied parameters, source
   boundaries, physics assumptions, external mathematics, and
-  argument-shape-only composition.
+  argument-shape-only composition; supplied parameters, physics assumptions,
+  and external mathematics must carry supports or gap captures.
 - `WittenConstraints.readerReconstruction.status` can honestly be `passes`.
 - Active paper coverage is restored or explicitly archived with soundness
   justification; deleted unsound paper experiments are not silently counted as
@@ -90,6 +91,14 @@ Acceptance:
   missing or empty.
 - Paper records fail the local audit if their content-boundary field is missing
   or empty.
+- Paper records fail the local audit if a listed derivation theorem is not
+  represented by an `argumentShape` content-boundary entry.
+- A paper record marked `passes` fails the local audit if it still contains
+  supplied parameters, physics assumptions, or external mathematics in its
+  content-boundary ledger.
+- Witten cannot be marked `passes` while the current `rankLabeledAt`,
+  SU(N)-sector-count, regulator-preservation, analytic-control, or
+  continuum-vacuum source boundaries remain classified as non-derived content.
 - Derivation theorem records fail the semantic audit if they collapse back to a
   docstring-free or proof-step-free theorem wrapper.
 

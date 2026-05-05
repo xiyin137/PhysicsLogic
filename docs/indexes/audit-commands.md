@@ -27,7 +27,11 @@ This runs:
 	  theorem parameters, plus derivation-theorem shape fixtures; the repo audit
 	  applies those checks to the active Lean sources
 - `bash scripts/audit_paper_content_boundaries.sh`, which requires every active
-  paper reader record to expose a nonempty content-boundary ledger
+  paper reader record to expose a nonempty content-boundary ledger with derived
+  content, argument-shape coverage for listed derivation theorems, explicit
+  supports/captures for supplied or assumed content, and a Witten-specific guard
+  against marking the benchmark as passing while its known source boundaries
+  remain open
 - a `sorry` budget check plus a docstring requirement for theorem/lemma
   declarations that still contain `sorry`
 - generated CSV freshness checks for `docs/audits/definition_soundness.csv`
@@ -81,6 +85,10 @@ the repository from drifting back into known failure modes:
 - paper reconstruction records missing content-boundary ledgers that separate
   derived Lean content from supplied parameters, source boundaries, physics
   assumptions, external mathematics, and argument-shape-only composition;
+- paper reconstruction records whose content-boundary ledger omits an
+  argument-shape entry for a listed derivation theorem, or whose passing status
+  still relies on supplied parameters, physics assumptions, or external
+  mathematics;
 - paper derivation theorems without docstrings, tactic blocks, visible
   parameters, named `have` proof steps, or reader-ledger references;
 - unresolved paper `libraryTheorem` anchors;
