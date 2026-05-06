@@ -4811,6 +4811,54 @@ def readerReconstruction : ReaderReconstructionTest :=
               .theoremBoundary
                 `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate ] },
         { item :=
+            `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel_classicalProjection_eq_base
+          kind := .argumentShape
+          dependsOn :=
+            [ `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary,
+              `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt,
+              `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt_classicalFlatConnection,
+              `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel.classicalProjection_eq_base ]
+          supports :=
+            [ t3FlatSectorQuantizationSupport.id,
+              sunVacuumSectorCountSupport.id ]
+          captures :=
+            [ .assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN,
+              .sourceClaim t3FlatSectorQuantizationSupport.id,
+              .sourceClaim sunVacuumSectorCountSupport.id ] },
+        { item :=
+            `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorCount_eq_gaugeRank
+          kind := .argumentShape
+          dependsOn :=
+            [ `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary,
+              `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorCount_eq_gaugeRank,
+              `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel.card_eq_gaugeRank ]
+          supports := [sunVacuumSectorCountSupport.id]
+          captures :=
+            [ .assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN,
+              .sourceClaim sunVacuumSectorCountSupport.id ] },
+        { item :=
+            `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexValueEqGaugeRank
+          kind := .argumentShape
+          dependsOn :=
+            [ `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary,
+              `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.indexValue_eq_gaugeRank,
+              `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.sectorRank_eq_gaugeRank ]
+          supports := [sunVacuumSectorCountSupport.id, nonzeroIndexSupport.id]
+          captures :=
+            [ .assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN,
+              .sourceClaim sunVacuumSectorCountSupport.id ] },
+        { item :=
+            `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedIndexNonzeroAtPositiveFromGaugeRank
+          kind := .argumentShape
+          dependsOn :=
+            [ `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep,
+              `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.indexNonzeroAtPositiveFromGaugeRank,
+              `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexValueEqGaugeRank ]
+          supports := [sunVacuumSectorCountSupport.id, nonzeroIndexSupport.id]
+          captures :=
+            [ .assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN,
+              .sourceClaim sunVacuumSectorCountSupport.id ] },
+        { item :=
             `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep
           kind := .suppliedParameter
           dependsOn :=

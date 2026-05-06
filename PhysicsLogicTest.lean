@@ -4429,6 +4429,55 @@ example :
     ∃ boundary ∈
       PhysicsLogic.Papers.WittenConstraints.readerReconstruction.contentBoundaries,
       boundary.item =
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel_classicalProjection_eq_base ∧
+        boundary.kind = PaperContentBoundaryKind.argumentShape ∧
+        `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt_classicalFlatConnection ∈
+          boundary.dependsOn ∧
+        PaperGapCapture.sourceClaim
+            PhysicsLogic.Papers.WittenConstraints.t3FlatSectorQuantizationSupport.id ∈
+          boundary.captures := by
+  simp [PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
+
+example :
+    ∃ boundary ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.contentBoundaries,
+      boundary.item =
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorCount_eq_gaugeRank ∧
+        boundary.kind = PaperContentBoundaryKind.argumentShape ∧
+        PaperGapCapture.assumption
+            AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN ∈
+          boundary.captures := by
+  simp [PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
+
+example :
+    ∃ boundary ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.contentBoundaries,
+      boundary.item =
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexValueEqGaugeRank ∧
+        boundary.kind = PaperContentBoundaryKind.argumentShape ∧
+        `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.indexValue_eq_gaugeRank ∈
+          boundary.dependsOn ∧
+        PhysicsLogic.Papers.WittenConstraints.sunVacuumSectorCountSupport.id ∈
+          boundary.supports := by
+  simp [PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
+
+example :
+    ∃ boundary ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.contentBoundaries,
+      boundary.item =
+        `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.computedIndexNonzeroAtPositiveFromGaugeRank ∧
+        boundary.kind = PaperContentBoundaryKind.argumentShape ∧
+        `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.indexNonzeroAtPositiveFromGaugeRank ∈
+          boundary.dependsOn ∧
+        PaperGapCapture.sourceClaim
+            PhysicsLogic.Papers.WittenConstraints.sunVacuumSectorCountSupport.id ∈
+          boundary.captures := by
+  simp [PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
+
+example :
+    ∃ boundary ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.contentBoundaries,
+      boundary.item =
         `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary ∧
         boundary.kind = PaperContentBoundaryKind.physicsAssumption ∧
         PhysicsLogic.Papers.WittenConstraints.t3RegulatorPreservationSupport.id ∈
