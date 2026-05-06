@@ -686,11 +686,11 @@ example :
 
 example :
     PhysicsLogic.Turbulence.Meta.readerReconstruction.mainConclusionTheorem =
-      some `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromDimensionalSimilarity :=
+      some `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationWithFourFifthsBalance :=
   rfl
 
 example :
-    `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromDimensionalSimilarity ∈
+    `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationWithFourFifthsBalance ∈
       PhysicsLogic.Turbulence.Meta.readerReconstruction.derivationTheorems := by
   simp [PhysicsLogic.Turbulence.Meta.readerReconstruction]
 
@@ -709,13 +709,31 @@ example :
   simp [PhysicsLogic.Turbulence.Meta.readerReconstruction]
 
 example :
+    ∃ boundary ∈ PhysicsLogic.Turbulence.Meta.readerReconstruction.contentBoundaries,
+      boundary.item =
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthBalance.coefficient_balance ∧
+        boundary.kind = PaperContentBoundaryKind.sourceBoundary := by
+  simp [PhysicsLogic.Turbulence.Meta.readerReconstruction]
+
+example :
     ∃ step ∈ PhysicsLogic.Turbulence.Meta.readerReconstruction.argumentLedger,
       step.step =
-        `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromDimensionalSimilarity ∧
+        `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationWithFourFifthsBalance ∧
         step.kind = PaperArgumentStepKind.derivation ∧
         `PhysicsLogic.Turbulence.second_order_two_thirds_law_from_dimensional_similarity ∈
           step.dependsOn ∧
         `PhysicsLogic.Turbulence.energy_spectrum_five_thirds_law_from_dimensional_similarity ∈
+          step.dependsOn ∧
+        `PhysicsLogic.Turbulence.third_order_four_fifths_law_from_karman_howarth_balance ∈
+          step.dependsOn := by
+  simp [PhysicsLogic.Turbulence.Meta.readerReconstruction]
+
+example :
+    ∃ step ∈ PhysicsLogic.Turbulence.Meta.readerReconstruction.argumentLedger,
+      step.step =
+        `PhysicsLogic.Turbulence.four_fifths_coefficient_from_karman_howarth_balance ∧
+        step.kind = PaperArgumentStepKind.theorem ∧
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthBalance.coefficient_balance ∈
           step.dependsOn := by
   simp [PhysicsLogic.Turbulence.Meta.readerReconstruction]
 
