@@ -83,6 +83,61 @@ def conjugationSetoid (G : Type u) [Group G] (n : ℕ) :
         intro a b c hab hbc
         exact simultaneouslyConjugate_trans G n hab hbc ⟩
 
+@[ext]
+theorem generator_ext {G : Type u} [Group G] {n : ℕ}
+    {left right : CommutingTuple G n}
+    (h : ∀ i, left.generator i = right.generator i) :
+    left = right := by
+  cases left with
+  | mk leftGenerator leftCommutes =>
+    cases right with
+    | mk rightGenerator rightCommutes =>
+      simp only at h
+      have hgenerator : leftGenerator = rightGenerator := funext h
+      subst hgenerator
+      rfl
+
+/-- In an abelian gauge group every tuple of holonomies is a commuting tuple. -/
+def ofGenerators {G : Type u} [CommGroup G] {n : ℕ}
+    (generator : Fin n -> G) : CommutingTuple G n where
+  generator := generator
+  commutes := by
+    intro i j
+    exact mul_comm _ _
+
+/-- For an abelian gauge group, commuting holonomy tuples are just `n` group
+elements. -/
+noncomputable def abelianTupleEquiv (G : Type u) [CommGroup G] (n : ℕ) :
+    CommutingTuple G n ≃ (Fin n -> G) where
+  toFun := fun tuple => tuple.generator
+  invFun := fun generator => ofGenerators generator
+  left_inv := by
+    intro tuple
+    apply generator_ext
+    intro i
+    rfl
+  right_inv := by
+    intro generator
+    rfl
+
+/-- For abelian gauge groups, simultaneous conjugation does not identify
+distinct holonomy tuples. -/
+theorem simultaneouslyConjugate_eq_of_commGroup {G : Type u} [CommGroup G]
+    {n : ℕ} {left right : CommutingTuple G n}
+    (h : Nonempty (SimultaneousConjugation G n left right)) :
+    left = right := by
+  rcases h with ⟨h⟩
+  apply generator_ext
+  intro i
+  symm
+  rw [h.conjugates i]
+  calc
+    h.conjugator * left.generator i * h.conjugator⁻¹ =
+        left.generator i * h.conjugator * h.conjugator⁻¹ := by
+      rw [mul_comm h.conjugator (left.generator i)]
+    _ = left.generator i := by
+      rw [mul_assoc, mul_inv_cancel, mul_one]
+
 end CommutingTuple
 
 /-- Classical flat-connection moduli on `Tⁿ` at the holonomy level. -/
@@ -98,6 +153,63 @@ def FlatModuli.fromGaugeGroup (gaugeGroup : GaugeGroupData.{u, v, w, x})
     (n : ℕ) : Type u :=
   letI : Group gaugeGroup.Carrier := gaugeGroup.groupStructure
   FlatModuli gaugeGroup.Carrier n
+
+namespace FlatModuli
+
+/-- The quotient map from a commuting holonomy tuple to the classical
+flat-connection moduli carrier. -/
+def ofCommutingTuple {G : Type u} [Group G] {n : ℕ}
+    (tuple : CommutingTuple G n) : FlatModuli G n :=
+  Quotient.mk (CommutingTuple.conjugationSetoid G n) tuple
+
+/-- For abelian gauge groups, a flat-moduli point has a canonical holonomy
+tuple representative because the simultaneous-conjugation relation is equality. -/
+noncomputable def abelianRepresentative (G : Type u) [CommGroup G] (n : ℕ) :
+    FlatModuli G n -> CommutingTuple G n :=
+  Quotient.lift id (by
+    intro left right h
+    exact CommutingTuple.simultaneouslyConjugate_eq_of_commGroup h)
+
+/-- For abelian gauge groups, classical flat connections on `Tⁿ` are equivalent
+to commuting holonomy tuples without any further quotient identification. -/
+noncomputable def abelianEquiv (G : Type u) [CommGroup G] (n : ℕ) :
+    FlatModuli G n ≃ CommutingTuple G n where
+  toFun := abelianRepresentative G n
+  invFun := ofCommutingTuple
+  left_inv := by
+    intro moduli
+    refine Quotient.inductionOn moduli ?_
+    intro tuple
+    rfl
+  right_inv := by
+    intro tuple
+    rfl
+
+/-- For abelian gauge groups, the classical `Tⁿ` flat-moduli carrier is
+equivalent to one group element per fundamental cycle. -/
+noncomputable def abelianHolonomyEquiv (G : Type u) [CommGroup G] (n : ℕ) :
+    FlatModuli G n ≃ (Fin n -> G) :=
+  (abelianEquiv G n).trans (CommutingTuple.abelianTupleEquiv G n)
+
+theorem abelianHolonomyEquiv_ofGenerators {G : Type u} [CommGroup G] {n : ℕ}
+    (generators : Fin n -> G) :
+    abelianHolonomyEquiv G n
+        (ofCommutingTuple (CommutingTuple.ofGenerators generators)) =
+      generators :=
+  rfl
+
+theorem ofCommutingTuple_eq_iff_eq_of_commGroup {G : Type u} [CommGroup G]
+    {n : ℕ} {left right : CommutingTuple G n} :
+    ofCommutingTuple left = ofCommutingTuple right ↔ left = right := by
+  constructor
+  · intro h
+    have hrepresentatives :=
+      congrArg (abelianRepresentative G n) h
+    simpa [ofCommutingTuple, abelianRepresentative] using hrepresentatives
+  · intro h
+    rw [h]
+
+end FlatModuli
 
 /-- Quantized vacuum sectors associated to flat torus moduli.
 
