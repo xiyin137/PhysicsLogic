@@ -170,6 +170,16 @@ Implementation status:
   expectation, composite/product expectation records, coarse-graining
   tolerance records, finite microcanonical and canonical records, and static
   and Duhamel/Kubo-Mori response boundaries.
+- `PhysicsLogic/StatisticalMechanics/Dynamics.lean`,
+  `PhysicsLogic/StatisticalMechanics/Thermodynamics.lean`, and
+  `PhysicsLogic/StatisticalMechanics/IdealMatterCorrelations.lean` have landed
+  as the second substrate slice.  They add state evolution, stationarity,
+  equilibration, thermalization, ergodicity, mixing, Markov effective dynamics,
+  dephasing channels, convex trial families, variational principles,
+  Legendre-Fenchel pairs, thermodynamic representations, thermal-contact
+  records, derivative/limit interchange boundaries, ideal finite-mode
+  benchmarks, density-of-states approximations, correlation diagnostics,
+  virial expansions, and cluster-expansion regimes.
 
 Planned module spine:
 
