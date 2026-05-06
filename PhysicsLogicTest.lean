@@ -1576,6 +1576,11 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
 example :
+    `PhysicsLogic.QFT.GaugeTheory.FlatModuli.card_abelian ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.flatTorusQuantizationBoundarySupportDependencies_eq_paperSupports ∈
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
@@ -4429,6 +4434,18 @@ example :
     ∃ boundary ∈
       PhysicsLogic.Papers.WittenConstraints.readerReconstruction.contentBoundaries,
       boundary.item =
+        `PhysicsLogic.QFT.GaugeTheory.FlatModuli.card_abelian ∧
+        boundary.kind = PaperContentBoundaryKind.derivedInLean ∧
+        `PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianHolonomyEquiv ∈
+          boundary.dependsOn ∧
+        PhysicsLogic.Papers.WittenConstraints.t3FlatHolonomyModuliSupport.id ∈
+          boundary.supports := by
+  simp [PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
+
+example :
+    ∃ boundary ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.contentBoundaries,
+      boundary.item =
         `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel_classicalProjection_eq_base ∧
         boundary.kind = PaperContentBoundaryKind.argumentShape ∧
         `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt_classicalFlatConnection ∈
@@ -5583,6 +5600,13 @@ example {G : Type} [Group G] :
     PhysicsLogic.QFT.GaugeTheory.FlatModuliT3 G =
       PhysicsLogic.QFT.GaugeTheory.FlatModuli G 3 :=
   rfl
+
+example {G : Type} [CommGroup G] [Fintype G] (n : ℕ) :
+    letI : Fintype (PhysicsLogic.QFT.GaugeTheory.FlatModuli G n) :=
+      PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianFintype G n
+    Fintype.card (PhysicsLogic.QFT.GaugeTheory.FlatModuli G n) =
+      Fintype.card G ^ n :=
+  PhysicsLogic.QFT.GaugeTheory.FlatModuli.card_abelian G n
 
 example :
     ∃ inst : Fintype su2QuantizedVacuumSectorT3.Sector,

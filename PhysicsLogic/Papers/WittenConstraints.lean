@@ -2588,6 +2588,8 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.t3FlatSectorQuantizationSupport,
     `PhysicsLogic.QFT.GaugeTheory.CommutingTuple,
     `PhysicsLogic.QFT.GaugeTheory.FlatModuli,
+    `PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianHolonomyEquiv,
+    `PhysicsLogic.QFT.GaugeTheory.FlatModuli.card_abelian,
     `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary,
     `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary.classicalHolonomyCarrier_eq_commutingTuple,
     `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary.classicalModuliCarrier_eq_flatModuli,
@@ -3985,6 +3987,7 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.SU2T3VacuumSectorStep.sectorRankModel,
     `PhysicsLogic.QFT.GaugeTheory.CommutingTuple,
     `PhysicsLogic.QFT.GaugeTheory.FlatModuli,
+    `PhysicsLogic.QFT.GaugeTheory.FlatModuli.card_abelian,
     `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary,
     `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary.classicalHolonomyCarrier_eq_commutingTuple,
     `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary.classicalModuliCarrier_eq_flatModuli,
@@ -4789,6 +4792,14 @@ def readerReconstruction : ReaderReconstructionTest :=
             [ .assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN,
               .sourceClaim t3FlatSectorQuantizationSupport.id,
               .sourceClaim sunVacuumSectorCountSupport.id ] },
+        { item :=
+            `PhysicsLogic.QFT.GaugeTheory.FlatModuli.card_abelian
+          kind := .derivedInLean
+          dependsOn :=
+            [ `PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianHolonomyEquiv,
+              `PhysicsLogic.QFT.GaugeTheory.CommutingTuple.abelianTupleEquiv,
+              `PhysicsLogic.QFT.GaugeTheory.CommutingTuple.simultaneouslyConjugate_eq_of_commGroup ]
+          supports := [t3FlatHolonomyModuliSupport.id] },
         { item :=
             `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary
           kind := .sourceBoundary

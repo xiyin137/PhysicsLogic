@@ -1,6 +1,7 @@
 import PhysicsLogic.Assumptions
 import PhysicsLogic.ClassicalFieldTheory.GaugeTheory.Bundles
 import PhysicsLogic.SpaceTime.Tori
+import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.Group
 
 /-!
@@ -197,6 +198,24 @@ theorem abelianHolonomyEquiv_ofGenerators {G : Type u} [CommGroup G] {n : ℕ}
         (ofCommutingTuple (CommutingTuple.ofGenerators generators)) =
       generators :=
   rfl
+
+/-- Fintype instance for finite abelian flat-torus moduli, transported from
+one holonomy label per torus cycle. -/
+noncomputable def abelianFintype (G : Type u) [CommGroup G] [Fintype G]
+    (n : ℕ) : Fintype (FlatModuli G n) :=
+  Fintype.ofEquiv (Fin n -> G) (abelianHolonomyEquiv G n).symm
+
+/-- For a finite abelian gauge group, raw classical flat connections on `Tⁿ`
+are counted by one group element per fundamental cycle. -/
+theorem card_abelian (G : Type u) [CommGroup G] [Fintype G] (n : ℕ) :
+    letI : Fintype (FlatModuli G n) := abelianFintype G n
+    Fintype.card (FlatModuli G n) = Fintype.card G ^ n := by
+  letI : Fintype (FlatModuli G n) := abelianFintype G n
+  calc
+    Fintype.card (FlatModuli G n) = Fintype.card (Fin n -> G) :=
+      Fintype.card_congr (abelianHolonomyEquiv G n)
+    _ = Fintype.card G ^ Fintype.card (Fin n) := Fintype.card_fun
+    _ = Fintype.card G ^ n := by rw [Fintype.card_fin]
 
 theorem ofCommutingTuple_eq_iff_eq_of_commGroup {G : Type u} [CommGroup G]
     {n : ℕ} {left right : CommutingTuple G n} :
