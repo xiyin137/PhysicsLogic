@@ -83,6 +83,14 @@ configuration, path, action, variation, boundary data, and then Hamiltonian,
 rigid-body, perturbative, celestial, continuum, gauge-frame, and fluid
 specializations.  PhysicsLogic should follow that order.
 
+Implementation status:
+
+- `PhysicsLogic/ClassicalMechanics/Variational.lean` has landed as the first
+  source-aligned mechanics slice.  It adds fixed-endpoint boundary data,
+  admissible variations, stationary-action records, the theorem boundary from
+  stationary action to Euler-Lagrange residuals, regular Legendre-transform
+  data, Legendre-lifted trajectories, and a Lagrangian-Hamiltonian bridge.
+
 Planned module spine:
 
 - `PhysicsLogic/ClassicalMechanics/Variational.lean`
@@ -152,6 +160,16 @@ probability, coarse graining, dynamics, variational principles, ensembles,
 thermodynamics, response theory, and ideal/correlation benchmarks.  The Lean
 library should preserve those distinctions instead of collapsing them into one
 entropy or equilibrium predicate.
+
+Implementation status:
+
+- `PhysicsLogic/StatisticalMechanics/Foundations.lean` has landed as the first
+  source-aligned statistical-mechanics slice.  It adds algebraic states as
+  positive normalized expectation functionals, density representations as
+  trace-pairing theorem boundaries, entropy-kind tagging, finite probability
+  expectation, composite/product expectation records, coarse-graining
+  tolerance records, finite microcanonical and canonical records, and static
+  and Duhamel/Kubo-Mori response boundaries.
 
 Planned module spine:
 

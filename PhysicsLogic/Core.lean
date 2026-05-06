@@ -5,6 +5,7 @@ import PhysicsLogic.MathSupport
 import PhysicsLogic.SpaceTime
 import PhysicsLogic.Symmetries
 import PhysicsLogic.ClassicalMechanics
+import PhysicsLogic.StatisticalMechanics
 import PhysicsLogic.ClassicalFieldTheory
 import PhysicsLogic.FluidMechanics
 import PhysicsLogic.GeneralRelativity

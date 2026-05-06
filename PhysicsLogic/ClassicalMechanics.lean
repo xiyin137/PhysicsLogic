@@ -4,6 +4,7 @@
 import PhysicsLogic.ClassicalMechanics.PhaseSpace
 import PhysicsLogic.ClassicalMechanics.Lagrangian
 import PhysicsLogic.ClassicalMechanics.Hamiltonian
+import PhysicsLogic.ClassicalMechanics.Variational
 import PhysicsLogic.ClassicalMechanics.CanonicalTransforms
 import PhysicsLogic.ClassicalMechanics.Constraints
 import PhysicsLogic.ClassicalMechanics.Symmetries
