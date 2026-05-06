@@ -29,9 +29,10 @@ Current honesty snapshot:
   paper content as typed boundaries.
 - Bell/CHSH is the strongest current content-bearing paper benchmark.
   Weinberg-Witten has real reusable S-matrix theorem content but still has open
-  boundaries.  Witten, AMPS, Coleman2D, Vafa-Witten, c-theorem, and Kolmogorov
-  should be read as typed argument-shape benchmarks unless their
-  `contentBoundaries` say otherwise.
+  boundaries.  Kolmogorov now has theorem-bearing dimensional exponent
+  computations while its statistical similarity laws remain source boundaries.
+  Witten, AMPS, Coleman2D, Vafa-Witten, and c-theorem should be read as typed
+  argument-shape benchmarks unless their `contentBoundaries` say otherwise.
 
 Built on [Mathlib](https://github.com/leanprover-community/mathlib4).  
 Lean toolchain: `leanprover/lean4:v4.29.0-rc1`.

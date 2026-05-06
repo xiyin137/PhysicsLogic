@@ -686,11 +686,11 @@ example :
 
 example :
     PhysicsLogic.Turbulence.Meta.readerReconstruction.mainConclusionTheorem =
-      some `PhysicsLogic.Turbulence.kolmogorov1941MainDerivation :=
+      some `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromDimensionalSimilarity :=
   rfl
 
 example :
-    `PhysicsLogic.Turbulence.kolmogorov1941MainDerivation ∈
+    `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromDimensionalSimilarity ∈
       PhysicsLogic.Turbulence.Meta.readerReconstruction.derivationTheorems := by
   simp [PhysicsLogic.Turbulence.Meta.readerReconstruction]
 
@@ -699,6 +699,24 @@ example :
       boundary.item =
         `PhysicsLogic.Turbulence.k41_energy_spectrum_dimensional_exponents_unique ∧
         boundary.kind = PaperContentBoundaryKind.derivedInLean := by
+  simp [PhysicsLogic.Turbulence.Meta.readerReconstruction]
+
+example :
+    ∃ boundary ∈ PhysicsLogic.Turbulence.Meta.readerReconstruction.contentBoundaries,
+      boundary.item =
+        `PhysicsLogic.Turbulence.SecondOrderDimensionalScalingLaw.scaling_law ∧
+        boundary.kind = PaperContentBoundaryKind.sourceBoundary := by
+  simp [PhysicsLogic.Turbulence.Meta.readerReconstruction]
+
+example :
+    ∃ step ∈ PhysicsLogic.Turbulence.Meta.readerReconstruction.argumentLedger,
+      step.step =
+        `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromDimensionalSimilarity ∧
+        step.kind = PaperArgumentStepKind.derivation ∧
+        `PhysicsLogic.Turbulence.second_order_two_thirds_law_from_dimensional_similarity ∈
+          step.dependsOn ∧
+        `PhysicsLogic.Turbulence.energy_spectrum_five_thirds_law_from_dimensional_similarity ∈
+          step.dependsOn := by
   simp [PhysicsLogic.Turbulence.Meta.readerReconstruction]
 
 example :
