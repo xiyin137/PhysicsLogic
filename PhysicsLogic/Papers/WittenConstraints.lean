@@ -2587,13 +2587,23 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.t3FlatHolonomyModuliSupport,
     `PhysicsLogic.Papers.WittenConstraints.t3FlatSectorQuantizationSupport,
     `PhysicsLogic.QFT.GaugeTheory.CommutingTuple,
+    `PhysicsLogic.QFT.GaugeTheory.CommutingTuple.conjugationSetoid,
     `PhysicsLogic.QFT.GaugeTheory.CommutingTriple,
     `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.toTuple,
     `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.ofTuple,
     `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.equivCommutingTuple,
     `PhysicsLogic.QFT.GaugeTheory.CommutingTuple.t3EquivCommutingTriple,
     `PhysicsLogic.QFT.GaugeTheory.CommutingTuple.t3EquivCommutingTriple_apply,
+    `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.SimultaneousConjugation,
+    `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.SimultaneousConjugation.toTuple,
+    `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.SimultaneousConjugation.ofTuple,
+    `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.simultaneousConjugation_toTuple_nonempty_iff,
+    `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.conjugationSetoid,
+    `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3Triple,
+    `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3Triple.ofCommutingTriple,
+    `PhysicsLogic.QFT.GaugeTheory.FlatModuli.t3TripleQuotientEquiv,
     `PhysicsLogic.QFT.GaugeTheory.FlatModuli,
+    `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3,
     `PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianHolonomyEquiv,
     `PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianT3HolonomyTripleEquiv,
     `PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianT3HolonomyTripleEquiv_ofGenerators,
@@ -3105,6 +3115,36 @@ def argumentLedger : List PaperArgumentStep :=
       closes :=
         [ .theoremBoundary
             `PhysicsLogic.QFT.GaugeTheory.CommutingTuple.t3EquivCommutingTriple_apply ] },
+    { step :=
+        `PhysicsLogic.QFT.GaugeTheory.FlatModuli.t3TripleQuotientEquiv
+      kind := .bridge
+      dependsOn :=
+        [ `PhysicsLogic.QFT.GaugeTheory.CommutingTuple,
+          `PhysicsLogic.QFT.GaugeTheory.CommutingTriple,
+          `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.toTuple,
+          `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.ofTuple,
+          `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.SimultaneousConjugation,
+          `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.SimultaneousConjugation.toTuple,
+          `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.SimultaneousConjugation.ofTuple,
+          `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.simultaneousConjugation_toTuple_nonempty_iff,
+          `PhysicsLogic.QFT.GaugeTheory.CommutingTuple.conjugationSetoid,
+          `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.conjugationSetoid,
+          `PhysicsLogic.QFT.GaugeTheory.FlatModuli,
+          `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3,
+          `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3Triple ]
+      produces :=
+        [ `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.SimultaneousConjugation,
+          `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.SimultaneousConjugation.toTuple,
+          `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.SimultaneousConjugation.ofTuple,
+          `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.simultaneousConjugation_toTuple_nonempty_iff,
+          `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.conjugationSetoid,
+          `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3Triple,
+          `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3Triple.ofCommutingTriple,
+          `PhysicsLogic.QFT.GaugeTheory.FlatModuli.t3TripleQuotientEquiv ]
+      supports := [t3FlatHolonomyModuliSupport.id]
+      closes :=
+        [ .theoremBoundary
+            `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.simultaneousConjugation_toTuple_nonempty_iff ] },
     { step := `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary
       kind := .hypothesis
       dependsOn :=
@@ -3113,7 +3153,10 @@ def argumentLedger : List PaperArgumentStep :=
           `PhysicsLogic.QFT.GaugeTheory.CommutingTuple,
           `PhysicsLogic.QFT.GaugeTheory.CommutingTriple,
           `PhysicsLogic.QFT.GaugeTheory.CommutingTuple.t3EquivCommutingTriple_apply,
+          `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.conjugationSetoid,
           `PhysicsLogic.QFT.GaugeTheory.FlatModuli,
+          `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3Triple,
+          `PhysicsLogic.QFT.GaugeTheory.FlatModuli.t3TripleQuotientEquiv,
           `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary,
           `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt,
           `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel,
@@ -3124,6 +3167,9 @@ def argumentLedger : List PaperArgumentStep :=
           `PhysicsLogic.Papers.WittenConstraints.sunVacuumSectorCountSupport,
           `PhysicsLogic.QFT.GaugeTheory.CommutingTriple,
           `PhysicsLogic.QFT.GaugeTheory.CommutingTuple.t3EquivCommutingTriple_apply,
+          `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.conjugationSetoid,
+          `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3Triple,
+          `PhysicsLogic.QFT.GaugeTheory.FlatModuli.t3TripleQuotientEquiv,
           `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary,
           `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary.classicalHolonomyCarrier_eq_commutingTuple,
           `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary.classicalModuliCarrier_eq_flatModuli,
@@ -4020,13 +4066,23 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.SU2T3VacuumSectorStep.sectorGaugeRankLabeling,
     `PhysicsLogic.Papers.WittenConstraints.SU2T3VacuumSectorStep.sectorRankModel,
     `PhysicsLogic.QFT.GaugeTheory.CommutingTuple,
+    `PhysicsLogic.QFT.GaugeTheory.CommutingTuple.conjugationSetoid,
     `PhysicsLogic.QFT.GaugeTheory.CommutingTriple,
     `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.toTuple,
     `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.ofTuple,
     `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.equivCommutingTuple,
     `PhysicsLogic.QFT.GaugeTheory.CommutingTuple.t3EquivCommutingTriple,
     `PhysicsLogic.QFT.GaugeTheory.CommutingTuple.t3EquivCommutingTriple_apply,
+    `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.SimultaneousConjugation,
+    `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.SimultaneousConjugation.toTuple,
+    `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.SimultaneousConjugation.ofTuple,
+    `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.simultaneousConjugation_toTuple_nonempty_iff,
+    `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.conjugationSetoid,
     `PhysicsLogic.QFT.GaugeTheory.FlatModuli,
+    `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3,
+    `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3Triple,
+    `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3Triple.ofCommutingTriple,
+    `PhysicsLogic.QFT.GaugeTheory.FlatModuli.t3TripleQuotientEquiv,
     `PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianT3HolonomyTripleEquiv,
     `PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianT3HolonomyTripleEquiv_ofGenerators,
     `PhysicsLogic.QFT.GaugeTheory.FlatModuli.card_abelian,
@@ -4829,7 +4885,10 @@ def readerReconstruction : ReaderReconstructionTest :=
             [ `PhysicsLogic.QFT.GaugeTheory.CommutingTuple,
               `PhysicsLogic.QFT.GaugeTheory.CommutingTriple,
               `PhysicsLogic.QFT.GaugeTheory.CommutingTuple.t3EquivCommutingTriple,
+              `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.conjugationSetoid,
               `PhysicsLogic.QFT.GaugeTheory.FlatModuli,
+              `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3Triple,
+              `PhysicsLogic.QFT.GaugeTheory.FlatModuli.t3TripleQuotientEquiv,
               `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector,
               `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel ]
           supports :=
@@ -4849,6 +4908,18 @@ def readerReconstruction : ReaderReconstructionTest :=
               `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.ofTuple,
               `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.equivCommutingTuple,
               `PhysicsLogic.QFT.GaugeTheory.CommutingTuple.t3EquivCommutingTriple ]
+          supports := [t3FlatHolonomyModuliSupport.id] },
+        { item :=
+            `PhysicsLogic.QFT.GaugeTheory.FlatModuli.t3TripleQuotientEquiv
+          kind := .derivedInLean
+          dependsOn :=
+            [ `PhysicsLogic.QFT.GaugeTheory.CommutingTuple.conjugationSetoid,
+              `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.conjugationSetoid,
+              `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.SimultaneousConjugation.toTuple,
+              `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.SimultaneousConjugation.ofTuple,
+              `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.simultaneousConjugation_toTuple_nonempty_iff,
+              `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3Triple,
+              `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3 ]
           supports := [t3FlatHolonomyModuliSupport.id] },
         { item :=
             `PhysicsLogic.QFT.GaugeTheory.FlatModuli.card_abelian
@@ -4880,7 +4951,10 @@ def readerReconstruction : ReaderReconstructionTest :=
             [ `PhysicsLogic.QFT.GaugeTheory.CommutingTuple,
               `PhysicsLogic.QFT.GaugeTheory.CommutingTriple,
               `PhysicsLogic.QFT.GaugeTheory.CommutingTuple.t3EquivCommutingTriple_apply,
+              `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.conjugationSetoid,
               `PhysicsLogic.QFT.GaugeTheory.FlatModuli,
+              `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3Triple,
+              `PhysicsLogic.QFT.GaugeTheory.FlatModuli.t3TripleQuotientEquiv,
               `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary,
               `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt,
               `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate ]

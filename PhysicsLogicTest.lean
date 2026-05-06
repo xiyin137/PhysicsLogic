@@ -4464,6 +4464,20 @@ example :
     ∃ boundary ∈
       PhysicsLogic.Papers.WittenConstraints.readerReconstruction.contentBoundaries,
       boundary.item =
+        `PhysicsLogic.QFT.GaugeTheory.FlatModuli.t3TripleQuotientEquiv ∧
+        boundary.kind = PaperContentBoundaryKind.derivedInLean ∧
+        `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.conjugationSetoid ∈
+          boundary.dependsOn ∧
+        `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3Triple ∈
+          boundary.dependsOn ∧
+        PhysicsLogic.Papers.WittenConstraints.t3FlatHolonomyModuliSupport.id ∈
+          boundary.supports := by
+  simp [PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
+
+example :
+    ∃ boundary ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.contentBoundaries,
+      boundary.item =
         `PhysicsLogic.QFT.GaugeTheory.FlatModuli.card_abelian ∧
         boundary.kind = PaperContentBoundaryKind.derivedInLean ∧
         `PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianHolonomyEquiv ∈
@@ -4748,6 +4762,46 @@ example :
     PhysicsLogic.Papers.WittenConstraints.readerReconstruction,
     PhysicsLogic.Papers.WittenConstraints.argumentLedger]
 
+def wittenT3TripleQuotientLedgerTestStep : PaperArgumentStep :=
+  { step :=
+      `PhysicsLogic.QFT.GaugeTheory.FlatModuli.t3TripleQuotientEquiv
+    kind := PaperArgumentStepKind.bridge
+    dependsOn :=
+      [ `PhysicsLogic.QFT.GaugeTheory.CommutingTuple,
+        `PhysicsLogic.QFT.GaugeTheory.CommutingTriple,
+        `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.toTuple,
+        `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.ofTuple,
+        `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.SimultaneousConjugation,
+        `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.SimultaneousConjugation.toTuple,
+        `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.SimultaneousConjugation.ofTuple,
+        `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.simultaneousConjugation_toTuple_nonempty_iff,
+        `PhysicsLogic.QFT.GaugeTheory.CommutingTuple.conjugationSetoid,
+        `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.conjugationSetoid,
+        `PhysicsLogic.QFT.GaugeTheory.FlatModuli,
+        `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3,
+        `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3Triple ]
+    produces :=
+      [ `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.SimultaneousConjugation,
+        `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.SimultaneousConjugation.toTuple,
+        `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.SimultaneousConjugation.ofTuple,
+        `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.simultaneousConjugation_toTuple_nonempty_iff,
+        `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.conjugationSetoid,
+        `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3Triple,
+        `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3Triple.ofCommutingTriple,
+        `PhysicsLogic.QFT.GaugeTheory.FlatModuli.t3TripleQuotientEquiv ]
+    supports :=
+      [ PhysicsLogic.Papers.WittenConstraints.t3FlatHolonomyModuliSupport.id ]
+    closes :=
+      [ PaperGapCapture.theoremBoundary
+          `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.simultaneousConjugation_toTuple_nonempty_iff ] }
+
+example :
+    wittenT3TripleQuotientLedgerTestStep ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.argumentLedger := by
+  simp [wittenT3TripleQuotientLedgerTestStep,
+    PhysicsLogic.Papers.WittenConstraints.readerReconstruction,
+    PhysicsLogic.Papers.WittenConstraints.argumentLedger]
+
 def wittenSUNSectorCountSourceBoundaryLedgerTestStep : PaperArgumentStep :=
   { step := `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary
     kind := PaperArgumentStepKind.hypothesis
@@ -4757,7 +4811,10 @@ def wittenSUNSectorCountSourceBoundaryLedgerTestStep : PaperArgumentStep :=
         `PhysicsLogic.QFT.GaugeTheory.CommutingTuple,
         `PhysicsLogic.QFT.GaugeTheory.CommutingTriple,
         `PhysicsLogic.QFT.GaugeTheory.CommutingTuple.t3EquivCommutingTriple_apply,
+        `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.conjugationSetoid,
         `PhysicsLogic.QFT.GaugeTheory.FlatModuli,
+        `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3Triple,
+        `PhysicsLogic.QFT.GaugeTheory.FlatModuli.t3TripleQuotientEquiv,
         `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary,
         `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt,
         `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel,
@@ -4768,6 +4825,9 @@ def wittenSUNSectorCountSourceBoundaryLedgerTestStep : PaperArgumentStep :=
         `PhysicsLogic.Papers.WittenConstraints.sunVacuumSectorCountSupport,
         `PhysicsLogic.QFT.GaugeTheory.CommutingTriple,
         `PhysicsLogic.QFT.GaugeTheory.CommutingTuple.t3EquivCommutingTriple_apply,
+        `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.conjugationSetoid,
+        `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3Triple,
+        `PhysicsLogic.QFT.GaugeTheory.FlatModuli.t3TripleQuotientEquiv,
         `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary,
         `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary.classicalHolonomyCarrier_eq_commutingTuple,
         `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary.classicalModuliCarrier_eq_flatModuli,
@@ -5701,8 +5761,34 @@ example {G : Type} [Group G]
   PhysicsLogic.QFT.GaugeTheory.CommutingTuple.t3EquivCommutingTriple_apply
     tuple
 
+example {G : Type} [Group G]
+    (left right : PhysicsLogic.QFT.GaugeTheory.CommutingTriple G) :
+    Nonempty
+        (PhysicsLogic.QFT.GaugeTheory.CommutingTriple.SimultaneousConjugation
+          G left right) ↔
+      Nonempty
+        (PhysicsLogic.QFT.GaugeTheory.CommutingTuple.SimultaneousConjugation
+          G 3 left.toTuple right.toTuple) :=
+  PhysicsLogic.QFT.GaugeTheory.CommutingTriple.simultaneousConjugation_toTuple_nonempty_iff
+    left right
+
+noncomputable example {G : Type} [Group G] :
+    PhysicsLogic.QFT.GaugeTheory.FlatModuliT3Triple G ≃
+      PhysicsLogic.QFT.GaugeTheory.FlatModuliT3 G :=
+  PhysicsLogic.QFT.GaugeTheory.FlatModuli.t3TripleQuotientEquiv G
+
 example :
     `PhysicsLogic.QFT.GaugeTheory.CommutingTuple.t3EquivCommutingTriple_apply ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.simultaneousConjugation_toTuple_nonempty_iff ∈
+      PhysicsLogic.Papers.WittenConstraints.theoremNames := by
+  simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
+
+example :
+    `PhysicsLogic.QFT.GaugeTheory.FlatModuli.t3TripleQuotientEquiv ∈
       PhysicsLogic.Papers.WittenConstraints.theoremNames := by
   simp [PhysicsLogic.Papers.WittenConstraints.theoremNames]
 

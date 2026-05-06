@@ -217,6 +217,105 @@ noncomputable def equivCommutingTuple (G : Type u) [Group G] :
   left_inv := ofTuple_toTuple
   right_inv := toTuple_ofTuple
 
+/-- A displayed simultaneous conjugation between two three-torus holonomy
+triples. -/
+structure SimultaneousConjugation (G : Type u) [Group G]
+    (left right : CommutingTriple G) where
+  conjugator : G
+  conjugates_first : right.first = conjugator * left.first * conjugator⁻¹
+  conjugates_second : right.second = conjugator * left.second * conjugator⁻¹
+  conjugates_third : right.third = conjugator * left.third * conjugator⁻¹
+
+/-- Convert displayed triple conjugation into the uniform `Fin 3` tuple
+conjugation relation. -/
+def SimultaneousConjugation.toTuple {G : Type u} [Group G]
+    {left right : CommutingTriple G}
+    (h : SimultaneousConjugation G left right) :
+    CommutingTuple.SimultaneousConjugation G 3 (toTuple left) (toTuple right) where
+  conjugator := h.conjugator
+  conjugates := by
+    intro i
+    fin_cases i <;>
+      simp [CommutingTriple.toTuple, h.conjugates_first, h.conjugates_second,
+        h.conjugates_third]
+
+/-- Convert a uniform `Fin 3` tuple conjugation into displayed triple
+conjugation. -/
+def SimultaneousConjugation.ofTuple {G : Type u} [Group G]
+    {left right : CommutingTuple G 3}
+    (h : CommutingTuple.SimultaneousConjugation G 3 left right) :
+    SimultaneousConjugation G (ofTuple left) (ofTuple right) where
+  conjugator := h.conjugator
+  conjugates_first := by
+    simpa [CommutingTriple.ofTuple] using h.conjugates 0
+  conjugates_second := by
+    simpa [CommutingTriple.ofTuple] using h.conjugates 1
+  conjugates_third := by
+    simpa [CommutingTriple.ofTuple] using h.conjugates 2
+
+/-- Displayed triple conjugation and uniform `Fin 3` tuple conjugation carry the
+same nonabelian gauge equivalence relation. -/
+theorem simultaneousConjugation_toTuple_nonempty_iff {G : Type u} [Group G]
+    (left right : CommutingTriple G) :
+    Nonempty (SimultaneousConjugation G left right) ↔
+      Nonempty
+        (CommutingTuple.SimultaneousConjugation G 3 (toTuple left) (toTuple right)) := by
+  constructor
+  · intro h
+    rcases h with ⟨h⟩
+    exact ⟨h.toTuple⟩
+  · intro h
+    rcases h with ⟨h⟩
+    exact ⟨by
+      simpa using SimultaneousConjugation.ofTuple h⟩
+
+theorem simultaneouslyConjugate_refl (G : Type u) [Group G]
+    (triple : CommutingTriple G) :
+    Nonempty (SimultaneousConjugation G triple triple) := by
+  refine ⟨⟨1, ?_, ?_, ?_⟩⟩ <;> simp
+
+theorem simultaneouslyConjugate_symm (G : Type u) [Group G]
+    {left right : CommutingTriple G}
+    (h : Nonempty (SimultaneousConjugation G left right)) :
+    Nonempty (SimultaneousConjugation G right left) := by
+  rcases h with ⟨h⟩
+  refine ⟨⟨h.conjugator⁻¹, ?_, ?_, ?_⟩⟩
+  · rw [h.conjugates_first]
+    group
+  · rw [h.conjugates_second]
+    group
+  · rw [h.conjugates_third]
+    group
+
+theorem simultaneouslyConjugate_trans (G : Type u) [Group G]
+    {a b c : CommutingTriple G}
+    (hab : Nonempty (SimultaneousConjugation G a b))
+    (hbc : Nonempty (SimultaneousConjugation G b c)) :
+    Nonempty (SimultaneousConjugation G a c) := by
+  rcases hab with ⟨hab⟩
+  rcases hbc with ⟨hbc⟩
+  refine ⟨⟨hbc.conjugator * hab.conjugator, ?_, ?_, ?_⟩⟩
+  · rw [hbc.conjugates_first, hab.conjugates_first]
+    group
+  · rw [hbc.conjugates_second, hab.conjugates_second]
+    group
+  · rw [hbc.conjugates_third, hab.conjugates_third]
+    group
+
+/-- Setoid quotienting displayed three-torus holonomy triples by simultaneous
+conjugation. -/
+def conjugationSetoid (G : Type u) [Group G] :
+    Setoid (CommutingTriple G) where
+  r := fun left right => Nonempty (SimultaneousConjugation G left right)
+  iseqv :=
+    ⟨ simultaneouslyConjugate_refl G,
+      by
+        intro left right h
+        exact simultaneouslyConjugate_symm G h,
+      by
+        intro a b c hab hbc
+        exact simultaneouslyConjugate_trans G hab hbc ⟩
+
 end CommutingTriple
 
 namespace CommutingTuple
@@ -246,6 +345,21 @@ def FlatModuli (G : Type u) [Group G] (n : ℕ) : Type u :=
 abbrev FlatModuliT3 (G : Type u) [Group G] : Type u :=
   FlatModuli G 3
 
+/-- Classical flat-connection moduli on `T³`, presented with displayed
+holonomy triples before quotienting by simultaneous conjugation. -/
+def FlatModuliT3Triple (G : Type u) [Group G] : Type u :=
+  Quotient (CommutingTriple.conjugationSetoid G)
+
+namespace FlatModuliT3Triple
+
+/-- The quotient map from a displayed commuting holonomy triple to the
+three-torus flat-moduli carrier. -/
+def ofCommutingTriple {G : Type u} [Group G]
+    (triple : CommutingTriple G) : FlatModuliT3Triple G :=
+  Quotient.mk (CommutingTriple.conjugationSetoid G) triple
+
+end FlatModuliT3Triple
+
 /-- Bridge from project gauge-group records to the flat-torus moduli carrier. -/
 def FlatModuli.fromGaugeGroup (gaugeGroup : GaugeGroupData.{u, v, w, x})
     (n : ℕ) : Type u :=
@@ -259,6 +373,39 @@ flat-connection moduli carrier. -/
 def ofCommutingTuple {G : Type u} [Group G] {n : ℕ}
     (tuple : CommutingTuple G n) : FlatModuli G n :=
   Quotient.mk (CommutingTuple.conjugationSetoid G n) tuple
+
+/-- The displayed `T³` triple quotient is equivalent to the uniform `Fin 3`
+flat-moduli quotient. -/
+noncomputable def t3TripleQuotientEquiv (G : Type u) [Group G] :
+    FlatModuliT3Triple G ≃ FlatModuliT3 G where
+  toFun :=
+    Quotient.map CommutingTriple.toTuple (by
+      intro left right h
+      rcases h with ⟨h⟩
+      exact ⟨h.toTuple⟩)
+  invFun :=
+    Quotient.map CommutingTriple.ofTuple (by
+      intro left right h
+      rcases h with ⟨h⟩
+      exact ⟨CommutingTriple.SimultaneousConjugation.ofTuple h⟩)
+  left_inv := by
+    intro moduli
+    refine Quotient.inductionOn moduli ?_
+    intro triple
+    change
+      Quotient.mk (CommutingTriple.conjugationSetoid G)
+          (CommutingTriple.ofTuple (CommutingTriple.toTuple triple)) =
+        Quotient.mk (CommutingTriple.conjugationSetoid G) triple
+    simp
+  right_inv := by
+    intro moduli
+    refine Quotient.inductionOn moduli ?_
+    intro tuple
+    change
+      Quotient.mk (CommutingTuple.conjugationSetoid G 3)
+          (CommutingTriple.toTuple (CommutingTriple.ofTuple tuple)) =
+        Quotient.mk (CommutingTuple.conjugationSetoid G 3) tuple
+    simp
 
 /-- For abelian gauge groups, a flat-moduli point has a canonical holonomy
 tuple representative because the simultaneous-conjugation relation is equality. -/
