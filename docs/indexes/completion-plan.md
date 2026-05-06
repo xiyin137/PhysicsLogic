@@ -1,9 +1,10 @@
 # PhysicsLogic Completion Plan
 
-Date: 2026-05-05
+Date: 2026-05-06
 
 This is the canonical roadmap for finishing the current overhaul.  It should be
 read with `AGENTS.md`, `blueprint.md`, `docs/indexes/next-stage-plan.md`,
+`docs/indexes/foundational-source-design.md`,
 `docs/indexes/mission-readiness-audit.md`, `docs/indexes/paper-coverage.md`,
 and `docs/indexes/physicist-quickstart.md`.
 
@@ -26,6 +27,12 @@ mathematics must be named in the reader record.  `WittenConstraints.lean` must
 stay marked as a failing reconstruction until the Lean declarations derive
 Witten's index calculation itself, not merely the consequence of a supplied
 `gaugeRank`.
+
+The latest review shifts the production center of gravity.  Paper-harness
+work remains necessary, but it is no longer sufficient.  The next stage must
+build mechanics and statistical-mechanics foundations from the local lecture
+notes recorded in `docs/indexes/foundational-source-design.md`, then refactor
+paper benchmarks onto those source-aligned domain modules.
 
 There are two completion horizons:
 
@@ -69,6 +76,47 @@ The overhaul is complete only when all of the following hold:
   validating only metadata.
 - Remaining support/source boundaries have stable ids, propositions, source
   locators where applicable, and replacement targets for future local proofs.
+
+## Phase 0: Foundational Source Alignment
+
+Purpose: make the library substrate physically faithful before promoting more
+paper benchmarks.
+
+Tasks:
+
+- Continue the line-read source study of `/Users/xiyin/mechanics` and
+  `/Users/xiyin/statmech`; the tracked study state and pending source corpus
+  are recorded in `docs/indexes/foundational-source-design.md`.
+- Land a minimal `ClassicalMechanics` root whose first public records follow
+  the mechanics notes: configuration spaces, paths, action functionals,
+  admissible variations, boundary data, Euler-Lagrange residuals, regular
+  Legendre transforms, Hamiltonian systems, symplectic forms, Poisson brackets,
+  and canonical transformations.
+- Land the continuum and fluids records needed by Kolmogorov-style paper
+  clients: material/spatial fields, balance laws, constitutive closures,
+  weak forms, correlation diagnostics, and limiting residual records.
+- Land a minimal `StatisticalMechanics` root whose first public records follow
+  the statistical mechanics notes: algebraic states, finite density
+  representations, tensor factorizations, partial-trace expectation
+  identities, entropy taxonomy, coarse-graining records, finite ensemble
+  calculations, thermodynamic representation records, and response forms.
+- Treat unread statistical mechanics Volume II material as a blocker before
+  claiming phase-transition, renormalization, critical-phenomena, topological
+  matter, or nonequilibrium coverage.
+- Refactor active papers to consume these domain modules instead of owning
+  reusable mechanics, fluids, entropy, ensemble, or response definitions.
+
+Acceptance:
+
+- `docs/indexes/foundational-source-design.md` is current about which source
+  notes have been read and which remain pending.
+- Mechanics and statistical-mechanics roots expose typed structures with laws,
+  supports, and theorem boundaries, not scalar labels or theorem-shaped
+  wrappers.
+- Paper coverage rows identify which source-aligned substrate each promoted
+  benchmark depends on.
+- No paper is promoted to content-bearing status merely because its argument
+  shape ledger is nonempty.
 
 ## Phase 1: Audit And Ledger Gates
 

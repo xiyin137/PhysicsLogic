@@ -15,6 +15,11 @@ may remain an argument map when the source mathematics is out of local scope,
 but the definitions, hidden assumptions, bridge interfaces, and misconception
 corrections it depends on must be accurate and load-bearing.
 
+The current development priority is source-aligned foundations.  Mechanics and
+statistical mechanics should be built from the local lecture-note sources
+tracked in `docs/indexes/foundational-source-design.md`; paper files should
+then consume those domain modules instead of recreating paper-local substitutes.
+
 Readiness has two tiers:
 
 - **Scope-corrected readiness:** the library is honest typed scaffolding for
@@ -29,6 +34,7 @@ Readiness has two tiers:
 | Definition accuracy | Concepts used by benchmark papers match the physics object they claim to model. | Ongoing; high-risk fixes for Berezinian, black holes, fermionic actions, curvature, Wightman distributions, and counterterms are closed. |
 | Logical-flow capture | Paper steps are represented as typed claims, supports, bridges, argument chains, dependency-aware ledgers, or derived theorems; hidden assumptions are explicit. | Shape capture is now audited for active papers. Content capture remains uneven: Bell is the clearest proof-bearing paper benchmark, Weinberg-Witten is partial, Kolmogorov now derives its dimensional exponent computations and four-fifths coefficient extraction from an explicit Karman-Howarth radial flux balance, mean-dissipation normalization, and inertial-limit residual ledger while keeping statistical similarity laws, flux-balance derivation, residual-vanishing assumptions, and high-Reynolds limiting hypotheses as source boundaries, and most other active papers are shape-only. |
 | Content-boundary honesty | Reader records distinguish `derivedInLean` content from supplied parameters, source boundaries, physics assumptions, external mathematics, and argument shape. | Local audit enforces nonempty content-boundary ledgers and blocks passing records with supplied/assumed/external content. Human review is still required to judge whether a `derivedInLean` classification is physically faithful. |
+| Source-aligned foundations | Mechanics and statistical-mechanics records preserve the source-note object semantics, hypotheses, limiting regimes, and support boundaries needed by paper clients. | New gate. Mechanics core chapters 00-08 and statistical mechanics Volume I chapters 01-11 have been line-read; mechanics auxiliary TeX and statistical mechanics Volume II remain pending before phase-transition/RG/topological/nonequilibrium claims are promoted. |
 | Misconception correction | Relevant misconceptions have typed `MisconceptionFormalization` payloads and nonanonymous anchors. | Catalog has typed payloads; benchmark-specific coverage review remains open. |
 | Bridge explicitness | Cross-lane arguments use typed bridge records rather than prose slogans. | Wightman-AQFT is the template; more bridges are needed for Lagrangian-Hamiltonian, classical-quantum, and Wightman-Schwinger flows. |
 | Canonical-instance load test | At least one concrete example exercises each major lane's definitions. | Stages 2-4 cover GR, Wightman/KG, SUSY, and Maxwell. |
@@ -48,9 +54,12 @@ Readiness has two tiers:
 ## Completion Roadmap
 
 The end-to-end completion plan is maintained in
-`docs/indexes/completion-plan.md`.  Mission readiness is reached only when the
-paper reconstruction gates, canonical instance gates, bridge-explicitness gates,
-and source-boundary gates in that roadmap are all satisfied.
+`docs/indexes/completion-plan.md`; the mechanics/statistical-mechanics source
+alignment plan is maintained in
+`docs/indexes/foundational-source-design.md`.  Mission readiness is reached
+only when the paper reconstruction gates, source-aligned foundation gates,
+canonical instance gates, bridge-explicitness gates, and source-boundary gates
+in that roadmap are all satisfied.
 
 ## Weinberg-Witten Dependency Accuracy
 

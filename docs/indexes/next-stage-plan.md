@@ -1,6 +1,6 @@
 # Next Stage Development Plan
 
-Date: 2026-05-03
+Date: 2026-05-06
 
 This is the tracked execution mirror for the audit and coordination record.
 The historical `agents_chat.md` audit thread has been archived locally as
@@ -10,9 +10,10 @@ whether they are tracked by git; this file makes the current executable plan
 easy to find, review, and keep in sync with repository docs.
 
 For the current end-to-end completion roadmap, use
-`docs/indexes/completion-plan.md`.  This file keeps the staged execution plan
-and historical issue disposition; the completion plan is the compact checklist
-for finishing the overhaul.
+`docs/indexes/completion-plan.md` and
+`docs/indexes/foundational-source-design.md`.  This file keeps the staged
+execution plan and historical issue disposition; the completion plan is the
+compact checklist for finishing the overhaul.
 
 ## Vision
 
@@ -26,6 +27,13 @@ The next stage should answer the central criticism from the archived
 agents-chat audit: the architecture has become substantially sound, but it must
 now prove that it is load-bearing by producing canonical physics instances
 rather than more metadata.
+
+The latest Witten review sharpens that criticism.  A typed derivation from
+supplied paper parameters is useful argument-shape scaffolding, but it is not
+the paper computation.  The near-term rewrite must therefore prioritize
+source-aligned mechanics and statistical-mechanics foundations, using the local
+lecture notes under `/Users/xiyin/mechanics` and `/Users/xiyin/statmech`, then
+make papers consume those foundations.
 
 ## Planning Rules
 
@@ -57,20 +65,27 @@ rather than more metadata.
 The next production slices should run in this order unless a build or audit
 failure forces a narrower repair:
 
-1. Extend `scripts/audit_semantic_patterns.sh` so typed paper ledger
-   dependencies, produced claims, supports, theorem anchors, and closed gaps
-   resolve structurally.
-2. Keep hardening `PhysicsLogic/Papers/WittenConstraints.lean`, but move every
-   reusable object or theorem boundary into the SUSY, gauge-theory, or
-   math-support domain modules.
-3. Finish Witten's missing theorem-bearing inputs: true SUSY spectral/index
-   data, SU(N) `T^3` quantized-sector count, regulator preservation,
-   beta/analytic control, and continuum-vacuum transfer.
-4. Run a cold paper-reconstruction review before changing Witten's
-   reconstruction status from failing to passing.
-5. Complete Weinberg-Witten current-branch and forward-limit bridge work.
-6. Restore paper-corpus coverage only with files that satisfy the typed ledger
-   standard from the start.
+1. Extend `scripts/audit_semantic_patterns.sh` after the new substrate exists
+   so source-study claims, paper-ledger dependencies, produced claims,
+   supports, theorem anchors, and closed gaps resolve structurally.
+2. Finish the source-study ledger for the mechanics and statistical mechanics
+   notes.  The current studied/pending split is tracked in
+   `docs/indexes/foundational-source-design.md`.
+3. Land the first `ClassicalMechanics` substrate slice from the mechanics
+   notes: variational mechanics, regular Legendre transform boundaries,
+   Hamiltonian systems, symplectic/Poisson data, continuum balance laws, and
+   fluids records needed by paper clients.
+4. Land the first `StatisticalMechanics` substrate slice from the statistical
+   mechanics notes: algebraic states, finite density representations,
+   composites/partial trace, entropy taxonomy, coarse graining, finite
+   ensembles, thermodynamic representations, and response forms.
+5. Refactor Kolmogorov, AMPS, Coleman2D, cTheorem, Weinberg-Witten, and
+   WittenConstraints to consume those domain modules and to classify any
+   remaining supplied content honestly.
+6. Keep hardening WittenConstraints, but keep its reconstruction status failing
+   until the `SU(N)` index computation, regulator preservation, analytic
+   control, and continuum-vacuum bridge are theorem-bearing rather than
+   supplied through `gaugeRank` or sector-count parameters.
 
 ## Agents-Chat Issue Disposition
 

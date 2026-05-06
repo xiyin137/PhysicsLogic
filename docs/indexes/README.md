@@ -9,9 +9,10 @@ The current authority order is:
 1. `AGENTS.md`
 2. `agents_chat.md`
 3. `architecture-spec.md`
-4. `papers.md`
-5. `next-stage-plan.md`
-6. `universe-policy.md` and `notes-policy.md`
+4. `foundational-source-design.md`
+5. `papers.md`
+6. `next-stage-plan.md`
+7. `universe-policy.md` and `notes-policy.md`
 
 Indexes are descriptive unless they are listed above as active policy.  Lean
 declarations remain the product source of truth.  Archive and review documents
@@ -19,6 +20,7 @@ are historical context, not current instructions.
 
 - [Agents chat resolution ledger](agents-chat-resolution.md)
 - [Stable architecture spec](architecture-spec.md)
+- [Foundational source design plan](foundational-source-design.md)
 - [Next stage development plan](next-stage-plan.md)
 - [Universe policy](universe-policy.md)
 - [Notes field policy](notes-policy.md)

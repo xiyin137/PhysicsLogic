@@ -10,11 +10,12 @@ contributors and agents.
    conflict vocabulary.
 2. `PhysicsLogic.MathSupport`: imported or deferred mathematical interfaces.
 3. Domain libraries: `SpaceTime`, `Symmetries`, `Quantum`,
-   `ClassicalFieldTheory`, `GeneralRelativity`, `QuantumFieldTheory`, and
-   `StringTheory`. `QuantumFieldTheory` now exposes `QFT.Frameworks` as the
-   public status API for UV-complete/local QFT, perturbative derivative EFT,
-   QCD-style UV-complete sectors inside a larger EFT, and nonperturbative
-   Wilsonian effective actions.
+   `ClassicalMechanics`, `StatisticalMechanics`, `ClassicalFieldTheory`,
+   `GeneralRelativity`, `QuantumFieldTheory`, and `StringTheory`.
+   `QuantumFieldTheory` now exposes `QFT.Frameworks` as the public status API
+   for UV-complete/local QFT, perturbative derivative EFT, QCD-style
+   UV-complete sectors inside a larger EFT, and nonperturbative Wilsonian
+   effective actions.
 4. `PhysicsLogic.ParticlePhysics`: particle-physics objects that should not be
    hidden inside paper benchmarks. The Standard Model slice now includes
    hypercharge/anomaly data, bare-Lagrangian term taxonomy, gauge-action hooks,
@@ -31,6 +32,12 @@ contributors and agents.
   signatures, typed argument-chain records, claim dependencies, support ids,
   and faithfulness ledgers must expose the source logic without relying on
   docstrings, summaries, notes, or prose metadata.
+- Mechanics and statistical-mechanics definitions should be source-aligned
+  with the local lecture notes indexed by
+  `docs/indexes/foundational-source-design.md`.  Source alignment means the
+  Lean interfaces preserve object semantics, hypotheses, limiting regimes,
+  support boundaries, and derivation targets from the notes; it does not mean
+  copying prose into docstrings or note fields.
 - Frontier-paper content that is not a theorem should use the typed forms in
   `PaperLogic.Frontier` (`Conjecture`, `ComputedExample`, `NumericalBound`,
   `SelectionRule`, `ProposedStructure`, `NewConceptRegistration`) rather than
@@ -70,6 +77,12 @@ contributors and agents.
   infinite-dimensional SUSY oscillator/Witten index, and fermionic Fock
   grading. A finite paired-spectrum SUSY-QM validation model now exists, but it
   is not the canonical oscillator.
+- Mechanics and statistical-mechanics foundations are now validation blockers
+  for paper promotion.  Variational/Hamiltonian mechanics, continuum/fluid
+  balance laws, algebraic states, entropy taxonomy, finite ensembles,
+  thermodynamic representations, and response forms should land before
+  Kolmogorov, AMPS, Coleman2D, cTheorem, or Witten are advertised as
+  content-bearing benchmarks.
 - Mathematical-debt assumptions should monotonically move toward imported
   Mathlib facts or local proofs.
 - Reusable library files should stay at four explicit universes or fewer.

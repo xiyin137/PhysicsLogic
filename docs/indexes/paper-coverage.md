@@ -13,6 +13,13 @@ from typed argument shape.
 
 Current status:
 
+Paper promotion now also depends on the source-aligned foundation plan in
+`docs/indexes/foundational-source-design.md`.  A benchmark that needs
+mechanics, fluids, entropy, ensembles, response, phase-transition, or RG
+content should consume domain interfaces built from the local lecture notes,
+or it must keep the relevant computation classified as supplied, external, or
+shape-only.
+
 | Paper file | Content status | Shape status | Main blocker before promotion |
 | --- | --- | --- | --- |
 | `Bell.lean` | Content-bearing for the finite CHSH benchmark. | Passing reader record. | Keep the CHSH theorem surface reconstructible from Lean signatures, premises, typed ledger entries, and `derivedInLean` content boundaries. |
