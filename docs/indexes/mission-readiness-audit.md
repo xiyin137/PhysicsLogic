@@ -58,7 +58,7 @@ and source-boundary gates in that roadmap are all satisfied.
 | --- | --- | --- |
 | `MasslessOneParticleState` | Momentum/helicity eigenstate data with positive-energy on-shell momentum. | Present. |
 | `StressBranchSetup` | Rotation modes are selected tensor modes with allowed weights. | Stress branch has real algebraic derivations. |
-| `StressForwardLimitBridge` | Off-forward convergence and forward normalization are explicit. | Partly closed; `T^{00}` nonzero forward-mode lemma exists, bridge-wide use remains open. |
+| `EnergyStressForwardLimitBridge` / `StressForwardLimitBridge` | Off-forward convergence and forward normalization are explicit. | Partly closed: the active paper path now uses the `T^{00}` bridge and derives a nonzero off-forward tensor mode from on-shell momentum normalization; analytic/local-QFT construction of the bridge remains open. |
 | `CurrentBranchSetup` | Mirror vector-current branch should derive the helicity/no-charge bound from explicit rotation and forward-limit data. | Partly closed: `CurrentForwardLimitBridge` now records charge normalization, an off-forward sequence, energy-current mode continuity, and extraction of a nonzero rotation mode; the analytic/local-QFT construction of that bridge remains open. |
 | `WightmanQFT` | Operator-distribution and locality data are distributional/smeared. | Present; free KG canonical instance remains open. |
 | `NoetherCurrentData` | Current data must be tied to action symmetry, not a bare label. | Present, but benchmark consumers need further review. |

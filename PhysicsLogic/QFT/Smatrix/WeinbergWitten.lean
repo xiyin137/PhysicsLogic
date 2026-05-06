@@ -1043,5 +1043,109 @@ def StressForwardLimitBridge.branchSetupAt
     rw [bridge.modeCoeff_eq n]
     simpa [StressForwardLimitBridge.offForwardModeValue] using h_nonzero
 
+/-- Stress forward-limit bridge specialized to the energy-energy tensor mode.
+
+The general `StressForwardLimitBridge` still permits an arbitrary tensor mode
+whose nonzero forward value is supplied directly.  This interface fixes the
+mode to the displayed `T^{00}` coefficient and derives the forward nonzero
+claim from the positive-energy on-shell momentum normalization theorem. -/
+structure EnergyStressForwardLimitBridge (H : Type _) [QuantumStateSpace H] where
+  /-- Incoming massless one-particle state whose stress tensor is being tested. -/
+  targetState : MasslessOneParticleState H
+  /-- The local stress tensor shared across the off-forward family. -/
+  stressTensor : RankTwoTensorDistribution H
+  /-- A sequence of off-forward rotation-frame setups approaching the forward limit. -/
+  offForward : ℕ → StressRotationFrameSetup H
+  /-- Each off-forward setup uses the same incoming state `|p,h⟩`. -/
+  incomingState_eq : ∀ n, (offForward n).state = targetState
+  /-- Each off-forward setup uses the same local stress tensor. -/
+  stressTensor_eq : ∀ n, (offForward n).stressTensor = stressTensor
+  /-- The selected tensor mode is the energy-energy coefficient along the sequence. -/
+  energyModeCoeff_eq :
+    ∀ n, (offForward n).tensorMode.coeff = energyEnergyTensorModeCoeff
+  /-- The outgoing momentum approaches the incoming momentum componentwise. -/
+  outgoingMomentum_tendsto :
+    ∀ μ : Fin 4,
+      Filter.Tendsto
+        (fun n => (offForward n).statePrime.momentum.p μ)
+        Filter.atTop
+        (nhds (targetState.momentum.p μ))
+  /-- Continuity of the energy-energy tensor mode along `p'_n → p`. -/
+  modeValue_tendsto :
+    Filter.Tendsto
+      (fun n =>
+        tensorModeValue
+          energyEnergyTensorModeCoeff
+          (offForward n).stressMatrixElement
+          (offForward n).statePrime.ket
+          (offForward n).state.ket)
+      Filter.atTop
+      (nhds (forwardTensorModeValue energyEnergyTensorModeCoeff targetState.momentum))
+
+/-- Forget the energy-energy specialization to the generic stress forward-limit
+bridge. -/
+noncomputable def EnergyStressForwardLimitBridge.toStressForwardLimitBridge
+    {H : Type _} [QuantumStateSpace H]
+    (bridge : EnergyStressForwardLimitBridge H) :
+    StressForwardLimitBridge H where
+  targetState := bridge.targetState
+  stressTensor := bridge.stressTensor
+  modeCoeff := energyEnergyTensorModeCoeff
+  offForward := bridge.offForward
+  incomingState_eq := bridge.incomingState_eq
+  stressTensor_eq := bridge.stressTensor_eq
+  modeCoeff_eq := bridge.energyModeCoeff_eq
+  outgoingMomentum_tendsto := bridge.outgoingMomentum_tendsto
+  modeValue_tendsto := bridge.modeValue_tendsto
+  forwardMode_nonzero :=
+    forwardTensorModeValue_energyEnergy_nonzero bridge.targetState.momentum
+
+/-- The selected energy-energy tensor mode along the forward-limit sequence. -/
+noncomputable def EnergyStressForwardLimitBridge.offForwardModeValue
+    {H : Type _} [QuantumStateSpace H]
+    (bridge : EnergyStressForwardLimitBridge H) (n : ℕ) : ComplexAmplitude :=
+  tensorModeValue
+    energyEnergyTensorModeCoeff
+    (bridge.offForward n).stressMatrixElement
+    (bridge.offForward n).statePrime.ket
+    (bridge.offForward n).state.ket
+
+/-- A nonzero energy-energy forward limit forces a nonzero off-forward tensor
+mode somewhere in the sequence. -/
+theorem EnergyStressForwardLimitBridge.exists_nonzero_offForwardMode
+    {H : Type _} [QuantumStateSpace H]
+    (bridge : EnergyStressForwardLimitBridge H) :
+    ∃ n, bridge.offForwardModeValue n ≠ 0 := by
+  by_contra h_none
+  have h_zero : ∀ n, bridge.offForwardModeValue n = 0 := by
+    simpa [EnergyStressForwardLimitBridge.offForwardModeValue] using not_exists.mp h_none
+  have h_tendsto_zero :
+      Filter.Tendsto bridge.offForwardModeValue Filter.atTop (nhds (0 : ℂ)) := by
+    have h_eq :
+        bridge.offForwardModeValue = fun _ : ℕ => (0 : ℂ) := by
+      funext n
+      exact h_zero n
+    rw [h_eq]
+    exact tendsto_const_nhds
+  have h_unique :
+      (0 : ℂ) =
+        forwardTensorModeValue energyEnergyTensorModeCoeff bridge.targetState.momentum :=
+    tendsto_nhds_unique h_tendsto_zero bridge.modeValue_tendsto
+  exact
+    (forwardTensorModeValue_energyEnergy_nonzero bridge.targetState.momentum)
+      h_unique.symm
+
+/-- Upgrade one nonzero term of the energy-energy forward-limit sequence to a
+stress-branch setup. -/
+def EnergyStressForwardLimitBridge.branchSetupAt
+    {H : Type _} [QuantumStateSpace H]
+    (bridge : EnergyStressForwardLimitBridge H) (n : ℕ)
+    (h_nonzero : bridge.offForwardModeValue n ≠ 0) :
+    StressBranchSetup H where
+  toStressRotationFrameSetup := bridge.offForward n
+  tensorMode_nonzero := by
+    rw [bridge.energyModeCoeff_eq n]
+    simpa [EnergyStressForwardLimitBridge.offForwardModeValue] using h_nonzero
+
 
 end PhysicsLogic.QFT.Smatrix
