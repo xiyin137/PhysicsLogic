@@ -740,11 +740,54 @@ example :
       step.step =
         `PhysicsLogic.Turbulence.inertial_radial_balance_from_karman_howarth_flux_balance ∧
         step.kind = PaperArgumentStepKind.theorem ∧
-        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.navierStokes_radial_flux_balance ∈
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.toFluidFluxBoundary ∈
           step.dependsOn ∧
-        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.meanDissipationFlux_eq_radialDissipation ∈
+        `PhysicsLogic.FluidMechanics.KarmanHowarthFluxBalanceBoundary.inertial_radial_balance ∈
           step.dependsOn := by
   simp [PhysicsLogic.Turbulence.Meta.readerReconstruction]
+
+example :
+    `PhysicsLogic.FluidMechanics.KarmanHowarthFluxBalanceBoundary.coefficient_balance ∈
+      PhysicsLogic.Turbulence.Meta.theoremNames := by
+  simp [PhysicsLogic.Turbulence.Meta.theoremNames]
+
+example :
+    ∃ step ∈ PhysicsLogic.Turbulence.Meta.readerReconstruction.argumentLedger,
+      step.step =
+        `PhysicsLogic.FluidMechanics.KarmanHowarthFluxBalanceBoundary.coefficient_balance ∧
+        step.kind = PaperArgumentStepKind.theorem ∧
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.toFluidFluxBoundary ∈
+          step.dependsOn ∧
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.fluid_fourFifthsResidual_eq_coefficient_balance ∈
+          step.dependsOn := by
+  simp [PhysicsLogic.Turbulence.Meta.readerReconstruction]
+
+example :
+    ∃ boundary ∈ PhysicsLogic.Turbulence.Meta.readerReconstruction.contentBoundaries,
+      boundary.item =
+        `PhysicsLogic.FluidMechanics.KarmanHowarthFluxBalanceBoundary.coefficient_eq_four_fifths ∧
+        boundary.kind = PaperContentBoundaryKind.argumentShape ∧
+        `PhysicsLogic.FluidMechanics.KarmanHowarthFluxBalanceBoundary.coefficient_balance ∈
+          boundary.dependsOn := by
+  simp [PhysicsLogic.Turbulence.Meta.readerReconstruction]
+
+example (boundary :
+    PhysicsLogic.FluidMechanics.KarmanHowarthFluxBalanceBoundary) :
+    5 * boundary.coefficient = -4 :=
+  PhysicsLogic.FluidMechanics.KarmanHowarthFluxBalanceBoundary.coefficient_balance
+    boundary
+
+example (boundary :
+    PhysicsLogic.FluidMechanics.KarmanHowarthFluxBalanceBoundary) :
+    boundary.coefficient = -(4 : ℝ) / 5 :=
+  PhysicsLogic.FluidMechanics.KarmanHowarthFluxBalanceBoundary.coefficient_eq_four_fifths
+    boundary
+
+example (s : PhysicsLogic.Turbulence.TurbulenceSetup)
+    (kh :
+      PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance s) :
+    kh.toFluidFluxBoundary.coefficient = kh.coefficient :=
+  rfl
 
 example (s : PhysicsLogic.Turbulence.TurbulenceSetup)
     (kh :

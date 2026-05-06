@@ -304,6 +304,115 @@ structure InertialRangeKarmanHowarthLimit
     ∀ r : ℝ, lowerScale < r → r < upperScale →
       fourFifthsResidual r = 0
 
+/-- Reusable fluid-domain boundary for reading a selected Karman-Howarth
+radial flux balance into the four-fifths coefficient algebra.
+
+Paper files should point to this record when they are using a displayed
+Karman-Howarth flux identity and an inertial-window residual law, instead of
+rebuilding the cancellation argument locally.  The record is still a boundary:
+the Navier-Stokes radial reduction, dissipation normalization, inertial-window
+selection, and residual law are supplied fields until a stronger fluid
+formalization derives them. -/
+structure KarmanHowarthFluxBalanceBoundary where
+  /-- Fluid-domain radial balance carrying the displayed residuals. -/
+  radialBalance : KarmanHowarthRadialBalanceRecord
+  /-- Inertial-window limit for the displayed radial balance. -/
+  inertialLimit : InertialRangeKarmanHowarthLimit radialBalance
+  /-- Radius at which the coefficient equation is read. -/
+  selectedRadius : ℝ
+  /-- The selected radius lies in the inertial window. -/
+  selectedRadius_in_window :
+    inertialLimit.lowerScale < selectedRadius ∧
+      selectedRadius < inertialLimit.upperScale
+  /-- Unknown third-order longitudinal coefficient. -/
+  coefficient : ℝ
+  /-- Nonzero radial scale common to the coefficient equation. -/
+  radialDissipationScale : ℝ
+  /-- The common radial scale can be cancelled. -/
+  radialDissipationScale_ne_zero : radialDissipationScale ≠ 0
+  /-- Mean-dissipation flux contribution before normalization. -/
+  meanDissipationFlux : ℝ
+  /-- Residual for anisotropy or inhomogeneity in the radial reduction. -/
+  anisotropyInhomogeneityResidual : ℝ
+  /-- Viscous residual at the selected scale. -/
+  viscousResidual : ℝ
+  /-- Forcing or large-scale leakage residual at the selected scale. -/
+  forcingResidual : ℝ
+  /-- Integration constant from the radial integration. -/
+  integrationConstant : ℝ
+  /-- Karman-Howarth radial flux balance before dissipation normalization. -/
+  navierStokes_radial_flux_balance :
+    5 * coefficient * radialDissipationScale =
+      meanDissipationFlux + anisotropyInhomogeneityResidual +
+        viscousResidual + forcingResidual + integrationConstant
+  /-- Mean-dissipation flux normalizes to the three-dimensional `-4 ε r`
+  contribution at the selected scale. -/
+  meanDissipationFlux_eq_radialDissipation :
+    meanDissipationFlux = -4 * radialDissipationScale
+  /-- The inertial-window four-fifths residual reads as the selected
+  coefficient equation. -/
+  fourFifthsResidual_eq_coefficient_balance :
+    inertialLimit.fourFifthsResidual selectedRadius =
+      (5 * coefficient + 4) * radialDissipationScale
+  /-- Homogeneity/isotropy remove the corresponding residual. -/
+  anisotropyInhomogeneityResidual_eq_zero :
+    anisotropyInhomogeneityResidual = 0
+  /-- Viscosity is negligible in the selected inertial-window limit. -/
+  viscousResidual_eq_zero : viscousResidual = 0
+  /-- Forcing is negligible at the selected inertial-window scale. -/
+  forcingResidual_eq_zero : forcingResidual = 0
+  /-- Regularity removes the radial integration constant. -/
+  integrationConstant_eq_zero : integrationConstant = 0
+
+namespace KarmanHowarthFluxBalanceBoundary
+
+/-- Substituting the dissipation normalization into the displayed
+Karman-Howarth flux identity gives the inertial radial balance with residuals. -/
+theorem inertial_radial_balance
+    (boundary : KarmanHowarthFluxBalanceBoundary) :
+    5 * boundary.coefficient * boundary.radialDissipationScale =
+      -4 * boundary.radialDissipationScale +
+        boundary.anisotropyInhomogeneityResidual + boundary.viscousResidual +
+        boundary.forcingResidual + boundary.integrationConstant := by
+  simpa [boundary.meanDissipationFlux_eq_radialDissipation] using
+    boundary.navierStokes_radial_flux_balance
+
+/-- The selected radius inherits the vanishing four-fifths residual from the
+inertial-window law. -/
+theorem fourFifthsResidual_zero
+    (boundary : KarmanHowarthFluxBalanceBoundary) :
+    boundary.inertialLimit.fourFifthsResidual boundary.selectedRadius = 0 :=
+  boundary.inertialLimit.four_fifths_law boundary.selectedRadius
+    boundary.selectedRadius_in_window.1 boundary.selectedRadius_in_window.2
+
+/-- The selected four-fifths residual equation cancels the common nonzero
+radial scale and forces the normalized coefficient balance. -/
+theorem coefficient_balance
+    (boundary : KarmanHowarthFluxBalanceBoundary) :
+    5 * boundary.coefficient = -4 := by
+  have h_residual_zero :
+      boundary.inertialLimit.fourFifthsResidual boundary.selectedRadius = 0 :=
+    boundary.fourFifthsResidual_zero
+  have h_scaled :
+      (5 * boundary.coefficient + 4) * boundary.radialDissipationScale =
+        0 * boundary.radialDissipationScale := by
+    rw [← boundary.fourFifthsResidual_eq_coefficient_balance,
+      h_residual_zero]
+    ring
+  have h_sum : 5 * boundary.coefficient + 4 = 0 :=
+    mul_right_cancel₀ boundary.radialDissipationScale_ne_zero h_scaled
+  linarith
+
+/-- The forced normalized coefficient balance gives the four-fifths
+coefficient. -/
+theorem coefficient_eq_four_fifths
+    (boundary : KarmanHowarthFluxBalanceBoundary) :
+    boundary.coefficient = -(4 : ℝ) / 5 := by
+  have h := boundary.coefficient_balance
+  linarith
+
+end KarmanHowarthFluxBalanceBoundary
+
 /-- Orr-Sommerfeld eigenvalue problem data for a parallel shear flow. -/
 structure OrrSommerfeldProblem where
   /-- Base streamwise velocity profile. -/
