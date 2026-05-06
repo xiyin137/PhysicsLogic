@@ -686,11 +686,11 @@ example :
 
 example :
     PhysicsLogic.Turbulence.Meta.readerReconstruction.mainConclusionTheorem =
-      some `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromKarmanHowarthInertialLimit :=
+      some `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromKarmanHowarthFluxBalance :=
   rfl
 
 example :
-    `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromKarmanHowarthInertialLimit ∈
+    `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromKarmanHowarthFluxBalance ∈
       PhysicsLogic.Turbulence.Meta.readerReconstruction.derivationTheorems := by
   simp [PhysicsLogic.Turbulence.Meta.readerReconstruction]
 
@@ -711,35 +711,57 @@ example :
 example :
     ∃ boundary ∈ PhysicsLogic.Turbulence.Meta.readerReconstruction.contentBoundaries,
       boundary.item =
-        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthInertialLimit.inertial_radial_balance ∧
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.navierStokes_radial_flux_balance ∧
+        boundary.kind = PaperContentBoundaryKind.sourceBoundary := by
+  simp [PhysicsLogic.Turbulence.Meta.readerReconstruction]
+
+example :
+    ∃ boundary ∈ PhysicsLogic.Turbulence.Meta.readerReconstruction.contentBoundaries,
+      boundary.item =
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.meanDissipationFlux_eq_radialDissipation ∧
         boundary.kind = PaperContentBoundaryKind.sourceBoundary := by
   simp [PhysicsLogic.Turbulence.Meta.readerReconstruction]
 
 example :
     ∃ step ∈ PhysicsLogic.Turbulence.Meta.readerReconstruction.argumentLedger,
       step.step =
-        `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromKarmanHowarthInertialLimit ∧
+        `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromKarmanHowarthFluxBalance ∧
         step.kind = PaperArgumentStepKind.derivation ∧
         `PhysicsLogic.Turbulence.second_order_two_thirds_law_from_dimensional_similarity ∈
           step.dependsOn ∧
         `PhysicsLogic.Turbulence.energy_spectrum_five_thirds_law_from_dimensional_similarity ∈
           step.dependsOn ∧
-        `PhysicsLogic.Turbulence.third_order_four_fifths_law_from_karman_howarth_inertial_limit ∈
+        `PhysicsLogic.Turbulence.third_order_four_fifths_law_from_karman_howarth_flux_balance ∈
           step.dependsOn := by
   simp [PhysicsLogic.Turbulence.Meta.readerReconstruction]
 
 example :
     ∃ step ∈ PhysicsLogic.Turbulence.Meta.readerReconstruction.argumentLedger,
       step.step =
-        `PhysicsLogic.Turbulence.radial_balance_from_karman_howarth_inertial_limit ∧
+        `PhysicsLogic.Turbulence.inertial_radial_balance_from_karman_howarth_flux_balance ∧
         step.kind = PaperArgumentStepKind.theorem ∧
-        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthInertialLimit.inertial_radial_balance ∈
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.navierStokes_radial_flux_balance ∈
           step.dependsOn ∧
-        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthInertialLimit.viscousResidual_eq_zero ∈
-          step.dependsOn ∧
-        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthInertialLimit.integrationConstant_eq_zero ∈
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.meanDissipationFlux_eq_radialDissipation ∈
           step.dependsOn := by
   simp [PhysicsLogic.Turbulence.Meta.readerReconstruction]
+
+example (s : PhysicsLogic.Turbulence.TurbulenceSetup)
+    (kh :
+      PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance s) :
+    5 * kh.coefficient * kh.radialDissipationScale =
+      -4 * kh.radialDissipationScale +
+        kh.anisotropyInhomogeneityResidual + kh.viscousResidual +
+        kh.forcingResidual + kh.integrationConstant :=
+  PhysicsLogic.Turbulence.inertial_radial_balance_from_karman_howarth_flux_balance
+    s kh
+
+example (s : PhysicsLogic.Turbulence.TurbulenceSetup)
+    (kh :
+      PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance s) :
+    kh.coefficient = -(4 : ℝ) / 5 :=
+  PhysicsLogic.Turbulence.four_fifths_coefficient_from_karman_howarth_flux_balance
+    s kh
 
 example (s : PhysicsLogic.Turbulence.TurbulenceSetup)
     (kh :

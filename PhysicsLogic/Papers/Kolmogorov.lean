@@ -335,6 +335,62 @@ structure EnergySpectrumDimensionalScalingLaw (s : TurbulenceSetup) where
               δ * s.CK * rpow (s.dissipationRate x t) dissipationPower *
                 rpow k wavenumberPower
 
+/-- Source-facing Karman-Howarth radial flux balance before the inertial-limit
+residual ledger.
+
+This record separates two parts of the paper boundary that were previously
+bundled together: the Navier-Stokes/Karman-Howarth radial flux identity and the
+normalization of its mean-dissipation contribution.  The residual and
+zero-residual fields are still source-boundary content, but the Lean interface
+now shows how they feed the inertial radial balance used by the four-fifths
+coefficient extraction. -/
+structure ThirdOrderKarmanHowarthFluxBalance (s : TurbulenceSetup) where
+  /-- Unknown coefficient in the longitudinal third-order similarity law. -/
+  coefficient : ℝ
+  /-- Nonzero scale carried by the radial balance before normalization. -/
+  radialDissipationScale : ℝ
+  /-- The radial balance is cancellable at the selected inertial-range scale. -/
+  radialDissipationScale_ne_zero : radialDissipationScale ≠ 0
+  /-- Mean-dissipation contribution in the integrated radial flux equation. -/
+  meanDissipationFlux : ℝ
+  /-- Residual for departures from homogeneity/isotropy in the radial reduction. -/
+  anisotropyInhomogeneityResidual : ℝ
+  /-- Residual from the viscous term before the high-Reynolds inertial limit. -/
+  viscousResidual : ℝ
+  /-- Residual from forcing/large-scale flux leakage at the selected scale. -/
+  forcingResidual : ℝ
+  /-- Integration constant left by the radial integration step. -/
+  integrationConstant : ℝ
+  /-- Karman-Howarth radial flux balance before substituting the dissipation
+  normalization. -/
+  navierStokes_radial_flux_balance :
+    5 * coefficient * radialDissipationScale =
+      meanDissipationFlux + anisotropyInhomogeneityResidual +
+        viscousResidual + forcingResidual + integrationConstant
+  /-- The mean-dissipation contribution normalizes to the three-dimensional
+  `-4 ε r` term at the selected radial scale. -/
+  meanDissipationFlux_eq_radialDissipation :
+    meanDissipationFlux = -4 * radialDissipationScale
+  /-- Homogeneity/isotropy remove the corresponding residual in the paper limit. -/
+  anisotropyInhomogeneityResidual_eq_zero :
+    anisotropyInhomogeneityResidual = 0
+  /-- The viscous residual vanishes in the inertial-range high-Reynolds limit. -/
+  viscousResidual_eq_zero : viscousResidual = 0
+  /-- Forcing is negligible at the inertial-range separation represented here. -/
+  forcingResidual_eq_zero : forcingResidual = 0
+  /-- Regularity at the origin removes the radial integration constant. -/
+  integrationConstant_eq_zero : integrationConstant = 0
+  /-- Third-order longitudinal inertial-range similarity before solving the
+  coefficient. -/
+  third_order_similarity :
+    ∀ (x : SpatialPoint) (t : ℝ) (r η L : ℝ),
+      r > 0 → s.dissipationRate x t > 0 → inInertialRange r η L →
+      ∀ (δ : ℝ), δ > 0 →
+        ∃ (ν_max : ℝ), ν_max > 0 ∧
+          ∀ (ν : ℝ), 0 < ν → ν < ν_max →
+            |s.structureFunction 3 r x t - coefficient * s.dissipationRate x t * r| <
+              δ * |coefficient * s.dissipationRate x t * r|
+
 /-- Source-facing inertial-limit Karman-Howarth residual decomposition behind
 the K41 four-fifths law.
 
@@ -494,6 +550,40 @@ theorem energy_spectrum_five_thirds_law_from_dimensional_similarity
   specialize hν ν hν_pos hν_small
   simpa [h_dissipation, h_wavenumber] using hν
 
+/-- Substituting the mean-dissipation normalization into the Karman-Howarth
+radial flux balance gives the inertial radial balance with residual terms. -/
+theorem inertial_radial_balance_from_karman_howarth_flux_balance
+    (s : TurbulenceSetup)
+    (kh : ThirdOrderKarmanHowarthFluxBalance s) :
+    5 * kh.coefficient * kh.radialDissipationScale =
+      -4 * kh.radialDissipationScale +
+        kh.anisotropyInhomogeneityResidual + kh.viscousResidual +
+        kh.forcingResidual + kh.integrationConstant := by
+  simpa [kh.meanDissipationFlux_eq_radialDissipation] using
+    kh.navierStokes_radial_flux_balance
+
+/-- The source-facing radial flux balance induces the inertial-limit residual
+ledger used by the active four-fifths-law derivation. -/
+def ThirdOrderKarmanHowarthFluxBalance.toInertialLimit
+    {s : TurbulenceSetup}
+    (kh : ThirdOrderKarmanHowarthFluxBalance s) :
+    ThirdOrderKarmanHowarthInertialLimit s where
+  coefficient := kh.coefficient
+  radialDissipationScale := kh.radialDissipationScale
+  radialDissipationScale_ne_zero := kh.radialDissipationScale_ne_zero
+  anisotropyInhomogeneityResidual := kh.anisotropyInhomogeneityResidual
+  viscousResidual := kh.viscousResidual
+  forcingResidual := kh.forcingResidual
+  integrationConstant := kh.integrationConstant
+  anisotropyInhomogeneityResidual_eq_zero :=
+    kh.anisotropyInhomogeneityResidual_eq_zero
+  viscousResidual_eq_zero := kh.viscousResidual_eq_zero
+  forcingResidual_eq_zero := kh.forcingResidual_eq_zero
+  integrationConstant_eq_zero := kh.integrationConstant_eq_zero
+  inertial_radial_balance :=
+    inertial_radial_balance_from_karman_howarth_flux_balance s kh
+  third_order_similarity := kh.third_order_similarity
+
 /-- Removing the inertial-limit residual terms gives the displayed radial
 Karman-Howarth balance. -/
 theorem radial_balance_from_karman_howarth_inertial_limit
@@ -548,6 +638,17 @@ theorem coefficient_balance_from_karman_howarth_inertial_limit
     coefficient_balance_from_karman_howarth_radial_balance s
       kh.toRadialBalance
 
+/-- The source-facing radial flux balance gives the normalized coefficient
+equation after its mean-dissipation term is substituted, residuals are removed,
+and the nonzero radial scale is cancelled. -/
+theorem coefficient_balance_from_karman_howarth_flux_balance
+    (s : TurbulenceSetup)
+    (kh : ThirdOrderKarmanHowarthFluxBalance s) :
+    5 * kh.coefficient = -4 := by
+  simpa [ThirdOrderKarmanHowarthFluxBalance.toInertialLimit] using
+    coefficient_balance_from_karman_howarth_inertial_limit s
+      kh.toInertialLimit
+
 /-- The coefficient in the K41 four-fifths law is forced by the typed
 Kármán-Howarth radial-balance normalization. -/
 theorem four_fifths_coefficient_from_karman_howarth_balance
@@ -575,6 +676,16 @@ theorem four_fifths_coefficient_from_karman_howarth_inertial_limit
   simpa [ThirdOrderKarmanHowarthInertialLimit.toRadialBalance] using
     four_fifths_coefficient_from_karman_howarth_radial_balance s
       kh.toRadialBalance
+
+/-- The coefficient in the K41 four-fifths law is forced from the
+source-facing radial flux balance. -/
+theorem four_fifths_coefficient_from_karman_howarth_flux_balance
+    (s : TurbulenceSetup)
+    (kh : ThirdOrderKarmanHowarthFluxBalance s) :
+    kh.coefficient = -(4 : ℝ) / 5 := by
+  simpa [ThirdOrderKarmanHowarthFluxBalance.toInertialLimit] using
+    four_fifths_coefficient_from_karman_howarth_inertial_limit s
+      kh.toInertialLimit
 
 /-- The third-order K41 four-fifths law follows from the typed inertial-range
 balance plus the algebraic coefficient extraction above.  The Kármán-Howarth
@@ -634,6 +745,24 @@ theorem third_order_four_fifths_law_from_karman_howarth_inertial_limit
   simpa [ThirdOrderKarmanHowarthInertialLimit.toRadialBalance] using
     third_order_four_fifths_law_from_karman_howarth_radial_balance
       s kh.toRadialBalance
+
+/-- The K41 four-fifths law follows from the source-facing radial flux balance
+once the mean-dissipation normalization, residual removals, and radial-scale
+cancellation are made explicit. -/
+theorem third_order_four_fifths_law_from_karman_howarth_flux_balance
+    (s : TurbulenceSetup)
+    (kh : ThirdOrderKarmanHowarthFluxBalance s) :
+  ∀ (x : SpatialPoint) (t : ℝ) (r η L : ℝ),
+    r > 0 → s.dissipationRate x t > 0 → inInertialRange r η L →
+    ∀ (δ : ℝ), δ > 0 →
+      ∃ (ν_max : ℝ), ν_max > 0 ∧
+        ∀ (ν : ℝ), 0 < ν → ν < ν_max →
+          |s.structureFunction 3 r x t -
+            (-(4 : ℝ) / 5) * s.dissipationRate x t * r| <
+            δ * |(-(4 : ℝ) / 5) * s.dissipationRate x t * r| := by
+  simpa [ThirdOrderKarmanHowarthFluxBalance.toInertialLimit] using
+    third_order_four_fifths_law_from_karman_howarth_inertial_limit
+      s kh.toInertialLimit
 
 /-- Second-order structure function satisfies 2/3 law.
 
@@ -947,6 +1076,66 @@ theorem kolmogorov1941MainDerivationFromKarmanHowarthInertialLimit
     fourFifthsCoefficient, secondOrderScaling, spectrumScaling,
     fourFifthsScaling⟩
 
+/-- Active K41 reader-facing derivation with the dimensional exponent
+computations and four-fifths coefficient extraction both visible from the
+source-facing Karman-Howarth radial flux balance. -/
+theorem kolmogorov1941MainDerivationFromKarmanHowarthFluxBalance
+    (s : TurbulenceSetup)
+    (secondLaw : SecondOrderDimensionalScalingLaw s)
+    (spectrumLaw : EnergySpectrumDimensionalScalingLaw s)
+    (kh : ThirdOrderKarmanHowarthFluxBalance s)
+    (x : SpatialPoint) (t : ℝ) (r η L : ℝ)
+    (hr : r > 0)
+    (hε : s.dissipationRate x t > 0)
+    (h_inertial : inInertialRange r η L)
+    (k k_η k_L : ℝ)
+    (hk : k > 0)
+    (hk_η : k > 10 * k_η)
+    (hk_L : k_L > 10 * k) :
+    (secondLaw.dissipationPower = (2 : ℝ) / 3 ∧
+      secondLaw.separationPower = (2 : ℝ) / 3) ∧
+      (spectrumLaw.dissipationPower = (2 : ℝ) / 3 ∧
+        spectrumLaw.wavenumberPower = -(5 : ℝ) / 3) ∧
+      kh.coefficient = -(4 : ℝ) / 5 ∧
+      (∃ (C : ℝ), C > 0 ∧
+        ∀ (δ : ℝ), δ > 0 →
+          ∃ (ν_max : ℝ), ν_max > 0 ∧
+            ∀ (ν : ℝ), 0 < ν → ν < ν_max →
+              |structureFunction2 s.v r x t -
+                C * rpow (s.dissipationRate x t) ((2 : ℝ) / 3) *
+                  rpow r ((2 : ℝ) / 3)| <
+                δ * C * rpow (s.dissipationRate x t) ((2 : ℝ) / 3) *
+                  rpow r ((2 : ℝ) / 3)) ∧
+      (∀ (δ : ℝ), δ > 0 →
+        ∃ (ν_max : ℝ), ν_max > 0 ∧
+          ∀ (ν : ℝ), 0 < ν → ν < ν_max →
+            |s.energySpectrum k x t -
+              s.CK * rpow (s.dissipationRate x t) ((2 : ℝ) / 3) *
+                rpow k (-(5 : ℝ) / 3)| <
+              δ * s.CK * rpow (s.dissipationRate x t) ((2 : ℝ) / 3) *
+                rpow k (-(5 : ℝ) / 3)) ∧
+      (∀ (δ : ℝ), δ > 0 →
+        ∃ (ν_max : ℝ), ν_max > 0 ∧
+          ∀ (ν : ℝ), 0 < ν → ν < ν_max →
+            |s.structureFunction 3 r x t -
+              (-(4 : ℝ) / 5) * s.dissipationRate x t * r| <
+              δ * |(-(4 : ℝ) / 5) * s.dissipationRate x t * r|) := by
+  have dimensionalDerivation :=
+    kolmogorov1941MainDerivationFromDimensionalSimilarity
+      s secondLaw spectrumLaw x t r η L hr hε h_inertial k k_η k_L
+      hk hk_η hk_L
+  rcases dimensionalDerivation with
+    ⟨secondOrderDimensionalPowers, spectrumDimensionalPowers,
+      secondOrderScaling, spectrumScaling⟩
+  have fourFifthsCoefficient :=
+    four_fifths_coefficient_from_karman_howarth_flux_balance s kh
+  have fourFifthsScaling :=
+    third_order_four_fifths_law_from_karman_howarth_flux_balance
+      s kh x t r η L hr hε h_inertial
+  exact ⟨secondOrderDimensionalPowers, spectrumDimensionalPowers,
+    fourFifthsCoefficient, secondOrderScaling, spectrumScaling,
+    fourFifthsScaling⟩
+
 namespace Meta
 
 open PhysicsLogic.PaperLogic
@@ -1168,18 +1357,24 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.Turbulence.k41_energy_spectrum_dimensional_exponents_unique,
     `PhysicsLogic.Turbulence.second_order_two_thirds_law_from_dimensional_similarity,
     `PhysicsLogic.Turbulence.energy_spectrum_five_thirds_law_from_dimensional_similarity,
+    `PhysicsLogic.Turbulence.inertial_radial_balance_from_karman_howarth_flux_balance,
+    `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.toInertialLimit,
     `PhysicsLogic.Turbulence.radial_balance_from_karman_howarth_inertial_limit,
     `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthInertialLimit.toRadialBalance,
+    `PhysicsLogic.Turbulence.coefficient_balance_from_karman_howarth_flux_balance,
     `PhysicsLogic.Turbulence.coefficient_balance_from_karman_howarth_inertial_limit,
     `PhysicsLogic.Turbulence.coefficient_balance_from_karman_howarth_radial_balance,
     `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthRadialBalance.toBalance,
     `PhysicsLogic.Turbulence.four_fifths_coefficient_from_karman_howarth_balance,
+    `PhysicsLogic.Turbulence.four_fifths_coefficient_from_karman_howarth_flux_balance,
     `PhysicsLogic.Turbulence.four_fifths_coefficient_from_karman_howarth_inertial_limit,
     `PhysicsLogic.Turbulence.four_fifths_coefficient_from_karman_howarth_radial_balance,
     `PhysicsLogic.Turbulence.third_order_four_fifths_law_from_karman_howarth_balance,
+    `PhysicsLogic.Turbulence.third_order_four_fifths_law_from_karman_howarth_flux_balance,
     `PhysicsLogic.Turbulence.third_order_four_fifths_law_from_karman_howarth_inertial_limit,
     `PhysicsLogic.Turbulence.third_order_four_fifths_law_from_karman_howarth_radial_balance,
     `PhysicsLogic.Turbulence.second_order_two_thirds_law,
+    `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromKarmanHowarthFluxBalance,
     `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromKarmanHowarthInertialLimit,
     `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromRadialKarmanHowarthBalance,
     `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationWithFourFifthsBalance,
@@ -1264,53 +1459,67 @@ def twoThirdsFaithfulnessLedger : FaithfulnessLedger :=
 
 def fourFifthsFaithfulnessLedger : FaithfulnessLedger :=
   { libraryTheorem :=
-      `PhysicsLogic.Turbulence.third_order_four_fifths_law_from_karman_howarth_inertial_limit
+      `PhysicsLogic.Turbulence.third_order_four_fifths_law_from_karman_howarth_flux_balance
     source := paperId
     paperLocation := "K41 third-order four-fifths law"
     paperHypotheses :=
-      [ { description := "The Karman-Howarth inertial-range balance supplies a nonzero radial scale before normalization."
+      [ { description := "The Karman-Howarth radial flux balance supplies a nonzero radial scale before normalization."
           leanParameter :=
-            `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthInertialLimit.radialDissipationScale_ne_zero
+            `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.radialDissipationScale_ne_zero
           paperLocation := "Karman-Howarth inertial-range balance"
           support := some inertialRangeSupport.id },
-        { description := "The Karman-Howarth inertial-range balance is exposed with viscous, forcing, anisotropy/inhomogeneity, and integration-constant residuals."
+        { description := "The Navier-Stokes/Karman-Howarth radial flux identity is exposed before the mean-dissipation term is normalized."
           leanParameter :=
-            `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthInertialLimit.inertial_radial_balance
-          paperLocation := "Karman-Howarth inertial-range balance"
+            `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.navierStokes_radial_flux_balance
+          paperLocation := "Karman-Howarth radial flux balance"
+          support := some inertialRangeSupport.id },
+        { description := "The mean-dissipation contribution is normalized to the three-dimensional `-4 ε r` radial term."
+          leanParameter :=
+            `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.meanDissipationFlux_eq_radialDissipation
+          paperLocation := "Karman-Howarth dissipation normalization"
           support := some inertialRangeSupport.id },
         { description := "The paper limit supplies the vanishing residual equations used to recover the radial coefficient balance."
           leanParameter :=
-            `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthInertialLimit.viscousResidual_eq_zero
+            `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.viscousResidual_eq_zero
           paperLocation := "Karman-Howarth inertial-range balance"
           support := some inertialRangeSupport.id },
         { description := "The third-order longitudinal similarity law is supplied before the coefficient is solved."
           leanParameter :=
-            `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthInertialLimit.third_order_similarity
+            `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.third_order_similarity
           paperLocation := "Third-order longitudinal structure function"
           support := some inertialRangeSupport.id } ]
     paperGaps :=
-      [ { description := "The Navier-Stokes/Karman-Howarth derivation is still source-boundary content, but its residual and zero-residual interfaces are now named separately."
+      [ { description := "The Navier-Stokes/Karman-Howarth derivation of the radial flux balance is still source-boundary content."
           capturedAs :=
             .theoremBoundary
-              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthInertialLimit.inertial_radial_balance
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.navierStokes_radial_flux_balance
           paperLocation := "Karman-Howarth derivation boundary"
+          closedBy := none },
+        { description := "The normalization of the mean-dissipation flux to the `-4` radial term is still a source-boundary input."
+          capturedAs :=
+            .theoremBoundary
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.meanDissipationFlux_eq_radialDissipation
+          paperLocation := "Karman-Howarth dissipation normalization"
           closedBy := none },
         { description := "The inertial-limit vanishing of anisotropy/inhomogeneity, viscosity, forcing, and integration-constant residuals is not derived here."
           capturedAs :=
             .theoremBoundary
-              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthInertialLimit.viscousResidual_eq_zero
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.viscousResidual_eq_zero
           paperLocation := "Karman-Howarth derivation boundary"
           closedBy := none } ]
     associatedMisconceptions := []
     siblings :=
       [ { theoremName :=
+            `PhysicsLogic.Turbulence.inertial_radial_balance_from_karman_howarth_flux_balance
+          kind := SiblingKind.corollary },
+        { theoremName :=
             `PhysicsLogic.Turbulence.radial_balance_from_karman_howarth_inertial_limit
           kind := SiblingKind.corollary },
         { theoremName :=
-            `PhysicsLogic.Turbulence.coefficient_balance_from_karman_howarth_inertial_limit
+            `PhysicsLogic.Turbulence.coefficient_balance_from_karman_howarth_flux_balance
           kind := SiblingKind.corollary },
         { theoremName :=
-            `PhysicsLogic.Turbulence.four_fifths_coefficient_from_karman_howarth_inertial_limit
+            `PhysicsLogic.Turbulence.four_fifths_coefficient_from_karman_howarth_flux_balance
           kind := SiblingKind.corollary },
         { theoremName :=
             `PhysicsLogic.Turbulence.k41_third_order_dimensional_exponents_unique
@@ -1322,14 +1531,16 @@ The K41 dimensional exponent computations are now theorem-bearing in the
 FluidMechanics substrate and exposed here.  The active derivation keeps the
 second-order structure-function and one-dimensional spectrum exponents free in
 the source similarity laws, solves the dimension equations in Lean, and also
-solves the four-fifths coefficient by first removing explicitly named
-Karman-Howarth inertial-limit residuals and then cancelling a nonzero radial
-scale.  The incompressible-turbulence construction, statistical existence of
-the similarity laws, Karman-Howarth derivation, and residual-vanishing limits
-are not yet represented as reusable Lean interfaces. -/
+solves the four-fifths coefficient by deriving the inertial radial balance from
+a Karman-Howarth radial flux equation, substituting the mean-dissipation
+normalization, removing explicitly named residuals, and then cancelling a
+nonzero radial scale.  The incompressible-turbulence construction, statistical
+existence of the similarity laws, Karman-Howarth flux-balance derivation,
+mean-dissipation normalization, and residual-vanishing limits are still source
+boundaries. -/
 def readerReconstruction : ReaderReconstructionTest :=
   { paper := paperId
-    benchmark := `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromKarmanHowarthInertialLimit
+    benchmark := `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromKarmanHowarthFluxBalance
     status := ReaderReconstructionStatus.partiallyReconstructible
     argumentChain :=
       [ `PhysicsLogic.Turbulence.k41_second_order_dimensional_exponents_unique,
@@ -1341,6 +1552,16 @@ def readerReconstruction : ReaderReconstructionTest :=
         `PhysicsLogic.Turbulence.EnergySpectrumDimensionalScalingLaw.dimension_match,
         `PhysicsLogic.Turbulence.EnergySpectrumDimensionalScalingLaw.scaling_law,
         `PhysicsLogic.Turbulence.energy_spectrum_five_thirds_law_from_dimensional_similarity,
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.radialDissipationScale_ne_zero,
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.navierStokes_radial_flux_balance,
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.meanDissipationFlux_eq_radialDissipation,
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.anisotropyInhomogeneityResidual_eq_zero,
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.viscousResidual_eq_zero,
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.forcingResidual_eq_zero,
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.integrationConstant_eq_zero,
+        `PhysicsLogic.Turbulence.inertial_radial_balance_from_karman_howarth_flux_balance,
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.third_order_similarity,
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.toInertialLimit,
         `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthInertialLimit.radialDissipationScale_ne_zero,
         `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthInertialLimit.inertial_radial_balance,
         `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthInertialLimit.anisotropyInhomogeneityResidual_eq_zero,
@@ -1357,11 +1578,15 @@ def readerReconstruction : ReaderReconstructionTest :=
         `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthRadialBalance.toBalance,
         `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthBalance.coefficient_balance,
         `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthBalance.third_order_similarity,
+        `PhysicsLogic.Turbulence.coefficient_balance_from_karman_howarth_flux_balance,
         `PhysicsLogic.Turbulence.coefficient_balance_from_karman_howarth_inertial_limit,
+        `PhysicsLogic.Turbulence.four_fifths_coefficient_from_karman_howarth_flux_balance,
         `PhysicsLogic.Turbulence.four_fifths_coefficient_from_karman_howarth_inertial_limit,
         `PhysicsLogic.Turbulence.four_fifths_coefficient_from_karman_howarth_radial_balance,
+        `PhysicsLogic.Turbulence.third_order_four_fifths_law_from_karman_howarth_flux_balance,
         `PhysicsLogic.Turbulence.third_order_four_fifths_law_from_karman_howarth_inertial_limit,
         `PhysicsLogic.Turbulence.third_order_four_fifths_law_from_karman_howarth_radial_balance,
+        `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromKarmanHowarthFluxBalance,
         `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromKarmanHowarthInertialLimit,
         `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromRadialKarmanHowarthBalance ]
     argumentLedger :=
@@ -1429,6 +1654,91 @@ def readerReconstruction : ReaderReconstructionTest :=
           closes :=
             [ .theoremBoundary
                 `PhysicsLogic.Turbulence.energy_spectrum_five_thirds_law_from_dimensional_similarity ] },
+        { step :=
+            `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.radialDissipationScale_ne_zero
+          kind := .hypothesis
+          produces :=
+            [ `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.radialDissipationScale_ne_zero ]
+          supports := [inertialRangeSupport.id] },
+        { step :=
+            `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.navierStokes_radial_flux_balance
+          kind := .hypothesis
+          dependsOn :=
+            [ `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.radialDissipationScale_ne_zero ]
+          produces :=
+            [ `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.navierStokes_radial_flux_balance ]
+          supports := [inertialRangeSupport.id] },
+        { step :=
+            `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.meanDissipationFlux_eq_radialDissipation
+          kind := .hypothesis
+          dependsOn :=
+            [ `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.navierStokes_radial_flux_balance ]
+          produces :=
+            [ `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.meanDissipationFlux_eq_radialDissipation ]
+          supports := [inertialRangeSupport.id] },
+        { step :=
+            `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.anisotropyInhomogeneityResidual_eq_zero
+          kind := .hypothesis
+          produces :=
+            [ `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.anisotropyInhomogeneityResidual_eq_zero,
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.viscousResidual_eq_zero,
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.forcingResidual_eq_zero,
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.integrationConstant_eq_zero ]
+          supports := [inertialRangeSupport.id] },
+        { step :=
+            `PhysicsLogic.Turbulence.inertial_radial_balance_from_karman_howarth_flux_balance
+          kind := .theorem
+          dependsOn :=
+            [ `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.navierStokes_radial_flux_balance,
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.meanDissipationFlux_eq_radialDissipation ]
+          produces :=
+            [ `PhysicsLogic.Turbulence.inertial_radial_balance_from_karman_howarth_flux_balance,
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthInertialLimit.inertial_radial_balance ]
+          supports := [inertialRangeSupport.id]
+          closes :=
+            [ .theoremBoundary
+                `PhysicsLogic.Turbulence.inertial_radial_balance_from_karman_howarth_flux_balance ] },
+        { step :=
+            `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.third_order_similarity
+          kind := .hypothesis
+          dependsOn :=
+            [ `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.navierStokes_radial_flux_balance ]
+          produces :=
+            [ `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.third_order_similarity ]
+          supports := [inertialRangeSupport.id] },
+        { step :=
+            `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.toInertialLimit
+          kind := .bridge
+          dependsOn :=
+            [ `PhysicsLogic.Turbulence.inertial_radial_balance_from_karman_howarth_flux_balance,
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.radialDissipationScale_ne_zero,
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.anisotropyInhomogeneityResidual_eq_zero,
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.viscousResidual_eq_zero,
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.forcingResidual_eq_zero,
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.integrationConstant_eq_zero,
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.third_order_similarity ]
+          produces :=
+            [ `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.toInertialLimit,
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthInertialLimit.radialDissipationScale_ne_zero,
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthInertialLimit.inertial_radial_balance,
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthInertialLimit.third_order_similarity ]
+          supports := [inertialRangeSupport.id]
+          closes :=
+            [ .theoremBoundary
+                `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.toInertialLimit ] },
+        { step :=
+            `PhysicsLogic.Turbulence.coefficient_balance_from_karman_howarth_flux_balance
+          kind := .theorem
+          dependsOn :=
+            [ `PhysicsLogic.Turbulence.inertial_radial_balance_from_karman_howarth_flux_balance,
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.toInertialLimit,
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.radialDissipationScale_ne_zero ]
+          produces :=
+            [ `PhysicsLogic.Turbulence.coefficient_balance_from_karman_howarth_flux_balance ]
+          supports := [inertialRangeSupport.id]
+          closes :=
+            [ .theoremBoundary
+                `PhysicsLogic.Turbulence.coefficient_balance_from_karman_howarth_flux_balance ] },
         { step :=
             `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthInertialLimit.radialDissipationScale_ne_zero
           kind := .hypothesis
@@ -1553,6 +1863,30 @@ def readerReconstruction : ReaderReconstructionTest :=
             [ .theoremBoundary
                 `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthRadialBalance.toBalance ] },
         { step :=
+            `PhysicsLogic.Turbulence.four_fifths_coefficient_from_karman_howarth_flux_balance
+          kind := .theorem
+          dependsOn :=
+            [ `PhysicsLogic.Turbulence.coefficient_balance_from_karman_howarth_flux_balance,
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.toInertialLimit ]
+          produces :=
+            [ `PhysicsLogic.Turbulence.four_fifths_coefficient_from_karman_howarth_flux_balance ]
+          supports := [inertialRangeSupport.id]
+          closes :=
+            [ .theoremBoundary
+                `PhysicsLogic.Turbulence.four_fifths_coefficient_from_karman_howarth_flux_balance ] },
+        { step :=
+            `PhysicsLogic.Turbulence.third_order_four_fifths_law_from_karman_howarth_flux_balance
+          kind := .theorem
+          dependsOn :=
+            [ `PhysicsLogic.Turbulence.four_fifths_coefficient_from_karman_howarth_flux_balance,
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.third_order_similarity ]
+          produces :=
+            [ `PhysicsLogic.Turbulence.third_order_four_fifths_law_from_karman_howarth_flux_balance ]
+          supports := [inertialRangeSupport.id]
+          closes :=
+            [ .theoremBoundary
+                `PhysicsLogic.Turbulence.third_order_four_fifths_law_from_karman_howarth_flux_balance ] },
+        { step :=
             `PhysicsLogic.Turbulence.four_fifths_coefficient_from_karman_howarth_inertial_limit
           kind := .theorem
           dependsOn :=
@@ -1601,6 +1935,19 @@ def readerReconstruction : ReaderReconstructionTest :=
             [ .theoremBoundary
                 `PhysicsLogic.Turbulence.third_order_four_fifths_law_from_karman_howarth_radial_balance ] },
         { step :=
+            `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromKarmanHowarthFluxBalance
+          kind := .derivation
+          dependsOn :=
+            [ `PhysicsLogic.Turbulence.second_order_two_thirds_law_from_dimensional_similarity,
+              `PhysicsLogic.Turbulence.energy_spectrum_five_thirds_law_from_dimensional_similarity,
+              `PhysicsLogic.Turbulence.third_order_four_fifths_law_from_karman_howarth_flux_balance ]
+          produces :=
+            [ `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromKarmanHowarthFluxBalance ]
+          supports := [dimensionalSupport.id, inertialRangeSupport.id]
+          closes :=
+            [ .theoremBoundary
+                `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromKarmanHowarthFluxBalance ] },
+        { step :=
             `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromKarmanHowarthInertialLimit
           kind := .derivation
           dependsOn :=
@@ -1626,9 +1973,10 @@ def readerReconstruction : ReaderReconstructionTest :=
             [ .theoremBoundary
                 `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromRadialKarmanHowarthBalance ] } ]
     mainConclusionTheorem :=
-      some `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromKarmanHowarthInertialLimit
+      some `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromKarmanHowarthFluxBalance
     derivationTheorems :=
-      [ `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromKarmanHowarthInertialLimit,
+      [ `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromKarmanHowarthFluxBalance,
+        `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromKarmanHowarthInertialLimit,
         `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromRadialKarmanHowarthBalance,
         `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationWithFourFifthsBalance,
         `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromDimensionalSimilarity,
@@ -1658,6 +2006,62 @@ def readerReconstruction : ReaderReconstructionTest :=
           captures :=
             [ .theoremBoundary
                 `PhysicsLogic.Turbulence.EnergySpectrumDimensionalScalingLaw.scaling_law ] },
+        { item :=
+            `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.radialDissipationScale_ne_zero
+          kind := .sourceBoundary
+          supports := [inertialRangeSupport.id]
+          captures :=
+            [ .theoremBoundary
+                `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.radialDissipationScale_ne_zero ] },
+        { item :=
+            `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.navierStokes_radial_flux_balance
+          kind := .sourceBoundary
+          supports := [inertialRangeSupport.id]
+          captures :=
+            [ .theoremBoundary
+                `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.navierStokes_radial_flux_balance ] },
+        { item :=
+            `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.meanDissipationFlux_eq_radialDissipation
+          kind := .sourceBoundary
+          supports := [inertialRangeSupport.id]
+          captures :=
+            [ .theoremBoundary
+                `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.meanDissipationFlux_eq_radialDissipation ] },
+        { item :=
+            `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.anisotropyInhomogeneityResidual_eq_zero
+          kind := .sourceBoundary
+          supports := [inertialRangeSupport.id]
+          captures :=
+            [ .theoremBoundary
+                `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.anisotropyInhomogeneityResidual_eq_zero ] },
+        { item :=
+            `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.viscousResidual_eq_zero
+          kind := .sourceBoundary
+          supports := [inertialRangeSupport.id]
+          captures :=
+            [ .theoremBoundary
+                `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.viscousResidual_eq_zero ] },
+        { item :=
+            `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.forcingResidual_eq_zero
+          kind := .sourceBoundary
+          supports := [inertialRangeSupport.id]
+          captures :=
+            [ .theoremBoundary
+                `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.forcingResidual_eq_zero ] },
+        { item :=
+            `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.integrationConstant_eq_zero
+          kind := .sourceBoundary
+          supports := [inertialRangeSupport.id]
+          captures :=
+            [ .theoremBoundary
+                `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.integrationConstant_eq_zero ] },
+        { item :=
+            `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.third_order_similarity
+          kind := .sourceBoundary
+          supports := [inertialRangeSupport.id]
+          captures :=
+            [ .theoremBoundary
+                `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.third_order_similarity ] },
         { item :=
             `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthInertialLimit.radialDissipationScale_ne_zero
           kind := .sourceBoundary
@@ -1747,6 +2151,36 @@ def readerReconstruction : ReaderReconstructionTest :=
             [ .theoremBoundary
                 `PhysicsLogic.Turbulence.EnergySpectrumDimensionalScalingLaw.scaling_law ] },
         { item :=
+            `PhysicsLogic.Turbulence.inertial_radial_balance_from_karman_howarth_flux_balance
+          kind := .argumentShape
+          dependsOn :=
+            [ `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.navierStokes_radial_flux_balance,
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.meanDissipationFlux_eq_radialDissipation ]
+          supports := [inertialRangeSupport.id]
+          captures :=
+            [ .theoremBoundary
+                `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.navierStokes_radial_flux_balance ] },
+        { item :=
+            `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.toInertialLimit
+          kind := .argumentShape
+          dependsOn :=
+            [ `PhysicsLogic.Turbulence.inertial_radial_balance_from_karman_howarth_flux_balance,
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.third_order_similarity ]
+          supports := [inertialRangeSupport.id]
+          captures :=
+            [ .theoremBoundary
+                `PhysicsLogic.Turbulence.inertial_radial_balance_from_karman_howarth_flux_balance ] },
+        { item :=
+            `PhysicsLogic.Turbulence.coefficient_balance_from_karman_howarth_flux_balance
+          kind := .argumentShape
+          dependsOn :=
+            [ `PhysicsLogic.Turbulence.inertial_radial_balance_from_karman_howarth_flux_balance,
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.radialDissipationScale_ne_zero ]
+          supports := [inertialRangeSupport.id]
+          captures :=
+            [ .theoremBoundary
+                `PhysicsLogic.Turbulence.inertial_radial_balance_from_karman_howarth_flux_balance ] },
+        { item :=
             `PhysicsLogic.Turbulence.radial_balance_from_karman_howarth_inertial_limit
           kind := .argumentShape
           dependsOn :=
@@ -1789,6 +2223,26 @@ def readerReconstruction : ReaderReconstructionTest :=
           captures :=
             [ .theoremBoundary
                 `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthRadialBalance.radial_balance ] },
+        { item :=
+            `PhysicsLogic.Turbulence.four_fifths_coefficient_from_karman_howarth_flux_balance
+          kind := .argumentShape
+          dependsOn :=
+            [ `PhysicsLogic.Turbulence.coefficient_balance_from_karman_howarth_flux_balance,
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.toInertialLimit ]
+          supports := [inertialRangeSupport.id]
+          captures :=
+            [ .theoremBoundary
+                `PhysicsLogic.Turbulence.inertial_radial_balance_from_karman_howarth_flux_balance ] },
+        { item :=
+            `PhysicsLogic.Turbulence.third_order_four_fifths_law_from_karman_howarth_flux_balance
+          kind := .argumentShape
+          dependsOn :=
+            [ `PhysicsLogic.Turbulence.four_fifths_coefficient_from_karman_howarth_flux_balance,
+              `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.third_order_similarity ]
+          supports := [inertialRangeSupport.id]
+          captures :=
+            [ .theoremBoundary
+                `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.third_order_similarity ] },
         { item :=
             `PhysicsLogic.Turbulence.four_fifths_coefficient_from_karman_howarth_inertial_limit
           kind := .argumentShape
@@ -1867,6 +2321,13 @@ def readerReconstruction : ReaderReconstructionTest :=
               `PhysicsLogic.Turbulence.energy_spectrum_five_thirds_law_from_dimensional_similarity,
               `PhysicsLogic.Turbulence.third_order_four_fifths_law_from_karman_howarth_balance ] },
         { item :=
+            `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromKarmanHowarthFluxBalance
+          kind := .argumentShape
+          dependsOn :=
+            [ `PhysicsLogic.Turbulence.second_order_two_thirds_law_from_dimensional_similarity,
+              `PhysicsLogic.Turbulence.energy_spectrum_five_thirds_law_from_dimensional_similarity,
+              `PhysicsLogic.Turbulence.third_order_four_fifths_law_from_karman_howarth_flux_balance ] },
+        { item :=
             `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromKarmanHowarthInertialLimit
           kind := .argumentShape
           dependsOn :=
@@ -1885,6 +2346,14 @@ def readerReconstruction : ReaderReconstructionTest :=
       [ `PhysicsLogic.Turbulence.TurbulenceSetup.structureFunction,
         `PhysicsLogic.Turbulence.SecondOrderDimensionalScalingLaw.scaling_law,
         `PhysicsLogic.Turbulence.EnergySpectrumDimensionalScalingLaw.scaling_law,
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.radialDissipationScale_ne_zero,
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.navierStokes_radial_flux_balance,
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.meanDissipationFlux_eq_radialDissipation,
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.anisotropyInhomogeneityResidual_eq_zero,
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.viscousResidual_eq_zero,
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.forcingResidual_eq_zero,
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.integrationConstant_eq_zero,
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.third_order_similarity,
         `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthInertialLimit.radialDissipationScale_ne_zero,
         `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthInertialLimit.inertial_radial_balance,
         `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthInertialLimit.anisotropyInhomogeneityResidual_eq_zero,
@@ -1902,6 +2371,22 @@ def readerReconstruction : ReaderReconstructionTest :=
           `PhysicsLogic.Turbulence.SecondOrderDimensionalScalingLaw.scaling_law,
         .theoremBoundary
           `PhysicsLogic.Turbulence.EnergySpectrumDimensionalScalingLaw.scaling_law,
+        .theoremBoundary
+          `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.radialDissipationScale_ne_zero,
+        .theoremBoundary
+          `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.navierStokes_radial_flux_balance,
+        .theoremBoundary
+          `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.meanDissipationFlux_eq_radialDissipation,
+        .theoremBoundary
+          `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.anisotropyInhomogeneityResidual_eq_zero,
+        .theoremBoundary
+          `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.viscousResidual_eq_zero,
+        .theoremBoundary
+          `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.forcingResidual_eq_zero,
+        .theoremBoundary
+          `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.integrationConstant_eq_zero,
+        .theoremBoundary
+          `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthFluxBalance.third_order_similarity,
         .theoremBoundary
           `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthInertialLimit.radialDissipationScale_ne_zero,
         .theoremBoundary

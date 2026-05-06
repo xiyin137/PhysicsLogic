@@ -31,9 +31,10 @@ Current honesty snapshot:
   Weinberg-Witten has real reusable S-matrix theorem content but still has open
   boundaries.  Kolmogorov now has theorem-bearing dimensional exponent
   computations and four-fifths coefficient extraction from an explicit
-  Karman-Howarth inertial-limit residual ledger while its statistical
-  similarity laws, residual-vanishing assumptions, and high-Reynolds limiting
-  hypotheses remain source boundaries.  Witten,
+  Karman-Howarth radial flux balance, mean-dissipation normalization, and
+  inertial-limit residual ledger while its statistical similarity laws,
+  flux-balance derivation, residual-vanishing assumptions, and high-Reynolds
+  limiting hypotheses remain source boundaries.  Witten,
   AMPS, Coleman2D, Vafa-Witten, and c-theorem should be read as typed
   argument-shape benchmarks unless their `contentBoundaries` say otherwise.
 
