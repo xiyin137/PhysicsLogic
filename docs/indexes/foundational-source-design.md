@@ -90,6 +90,16 @@ Implementation status:
   admissible variations, stationary-action records, the theorem boundary from
   stationary action to Euler-Lagrange residuals, regular Legendre-transform
   data, Legendre-lifted trajectories, and a Lagrangian-Hamiltonian bridge.
+- `PhysicsLogic/ClassicalMechanics/RigidBody.lean`,
+  `PhysicsLogic/ClassicalMechanics/Celestial.lean`, and
+  `PhysicsLogic/ClassicalMechanics/Continuum.lean` have landed as the second
+  mechanics substrate slice.  They add finite Lie-algebra bracket data,
+  `SO(3)` rotation-path laws, rigid-body inertia/energy/Euler residual
+  records, Euler-Poincare and Lie-Poisson reduction interfaces, finite
+  three-body Newtonian force models, finite-time ensemble experiment and
+  escape/capture estimator records, continuum body/motion/deformation-gradient
+  interfaces, objective strain, constitutive/stress bridges, weak balance
+  laws, and material-frame gauge curvature/torsion records.
 
 Planned module spine:
 
@@ -98,6 +108,7 @@ Planned module spine:
 - `PhysicsLogic/ClassicalMechanics/RigidBody.lean`
 - `PhysicsLogic/ClassicalMechanics/Perturbation.lean`
 - `PhysicsLogic/ClassicalMechanics/Celestial.lean`
+- `PhysicsLogic/ClassicalMechanics/Continuum.lean`
 - `PhysicsLogic/ClassicalMechanics/Continuum/Elasticity.lean`
 - `PhysicsLogic/ClassicalMechanics/Continuum/DeformingBodyGauge.lean`
 - `PhysicsLogic/ClassicalMechanics/Continuum/Fluids.lean`
@@ -295,9 +306,10 @@ Immediate paper implications:
 1. Finish the source-study ledger for mechanics and statistical mechanics,
    especially the unread mechanics auxiliary TeX files and statistical
    mechanics Volume II.
-2. Land a minimal `ClassicalMechanics` root and the variational/Hamiltonian
-   spine with one small finite-dimensional canonical example.
-3. Land continuum mechanics and fluids records needed by Kolmogorov, including
+2. Extend `ClassicalMechanics` from the landed variational, rigid-body,
+   celestial, and continuum records toward concrete canonical examples and
+   theorem-bearing replacement targets for each reduction boundary.
+3. Land fluids records needed by Kolmogorov, including
    balance laws, constitutive closure, correlation diagnostics, and limiting
    residual records.
 4. Land finite statistical-mechanics foundations: algebraic states, density

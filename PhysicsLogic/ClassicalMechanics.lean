@@ -12,3 +12,6 @@ import PhysicsLogic.ClassicalMechanics.HamiltonJacobi
 import PhysicsLogic.ClassicalMechanics.Integrable
 import PhysicsLogic.ClassicalMechanics.Perturbation
 import PhysicsLogic.ClassicalMechanics.Chaos
+import PhysicsLogic.ClassicalMechanics.RigidBody
+import PhysicsLogic.ClassicalMechanics.Celestial
+import PhysicsLogic.ClassicalMechanics.Continuum
