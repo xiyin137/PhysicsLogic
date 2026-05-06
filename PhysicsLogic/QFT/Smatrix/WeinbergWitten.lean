@@ -963,6 +963,15 @@ noncomputable def ExactCurrentForwardLimitClient.toCurrentForwardLimitBridge
     rw [h_eq]
     exact tendsto_const_nhds
 
+/-- Construct the sequence-based current bridge directly from component-level
+`J^0` forward-limit data. -/
+noncomputable def EnergyCurrentComponentForwardLimitClient.toCurrentForwardLimitBridge
+    {H : Type _} [QuantumStateSpace H] {setup : CurrentBranchSetup H}
+    (client : EnergyCurrentComponentForwardLimitClient setup) :
+    CurrentForwardLimitBridge setup :=
+  ExactCurrentForwardLimitClient.toCurrentForwardLimitBridge
+    (EnergyCurrentComponentForwardLimitClient.toExactCurrentForwardLimitClient client)
+
 /-- The chosen off-forward energy-current mode along the forward-limit
 sequence. -/
 noncomputable def CurrentForwardLimitBridge.offForwardModeValue
@@ -1024,6 +1033,17 @@ theorem CurrentForwardLimitBridge.exists_nonzero_offForwardMode
       setup.state.momentum
       (bridge.chargeNormalization_nonzero h_charge)
   exact h_forward_nonzero h_unique.symm
+
+/-- Component-level `J^0` data already contains enough information to extract a
+nonzero off-forward energy-current mode after Lean constructs the bridge. -/
+theorem EnergyCurrentComponentForwardLimitClient.exists_nonzero_offForwardMode
+    {H : Type _} [QuantumStateSpace H] {setup : CurrentBranchSetup H}
+    (client : EnergyCurrentComponentForwardLimitClient setup)
+    (h_charge : CarriesNonzeroCurrentCharge setup) :
+    ∃ n,
+      (EnergyCurrentComponentForwardLimitClient.toCurrentForwardLimitBridge client).offForwardModeValue n ≠ 0 :=
+  (EnergyCurrentComponentForwardLimitClient.toCurrentForwardLimitBridge client).exists_nonzero_offForwardMode
+    h_charge
 
 /-- Upgrade one nonzero term of the current forward-limit sequence to a genuine
 current rotation branch setup. -/
@@ -1422,6 +1442,24 @@ noncomputable def EnergyStressForwardLimitBridge.toStressForwardLimitBridge
   forwardMode_nonzero :=
     forwardTensorModeValue_energyEnergy_nonzero bridge.targetState.momentum
 
+/-- Construct the energy-energy stress bridge directly from component-level
+`T^{00}` forward-limit data. -/
+noncomputable def EnergyStressComponentForwardLimitClient.toEnergyStressForwardLimitBridge
+    {H : Type _} [QuantumStateSpace H]
+    (client : EnergyStressComponentForwardLimitClient H) :
+    EnergyStressForwardLimitBridge H :=
+  ExactEnergyStressForwardLimitClient.toEnergyStressForwardLimitBridge
+    (EnergyStressComponentForwardLimitClient.toExactEnergyStressForwardLimitClient client)
+
+/-- Forget a component-level energy-stress client to the generic stress
+forward-limit bridge through the derived energy-energy bridge. -/
+noncomputable def EnergyStressComponentForwardLimitClient.toStressForwardLimitBridge
+    {H : Type _} [QuantumStateSpace H]
+    (client : EnergyStressComponentForwardLimitClient H) :
+    StressForwardLimitBridge H :=
+  EnergyStressForwardLimitBridge.toStressForwardLimitBridge
+    (EnergyStressComponentForwardLimitClient.toEnergyStressForwardLimitBridge client)
+
 /-- The selected energy-energy tensor mode along the forward-limit sequence. -/
 noncomputable def EnergyStressForwardLimitBridge.offForwardModeValue
     {H : Type _} [QuantumStateSpace H]
@@ -1456,6 +1494,16 @@ theorem EnergyStressForwardLimitBridge.exists_nonzero_offForwardMode
   exact
     (forwardTensorModeValue_energyEnergy_nonzero bridge.targetState.momentum)
       h_unique.symm
+
+/-- Component-level `T^{00}` data already contains enough information to
+extract a nonzero off-forward energy-energy tensor mode after Lean constructs
+the bridge. -/
+theorem EnergyStressComponentForwardLimitClient.exists_nonzero_offForwardMode
+    {H : Type _} [QuantumStateSpace H]
+    (client : EnergyStressComponentForwardLimitClient H) :
+    ∃ n,
+      (EnergyStressComponentForwardLimitClient.toEnergyStressForwardLimitBridge client).offForwardModeValue n ≠ 0 :=
+  (EnergyStressComponentForwardLimitClient.toEnergyStressForwardLimitBridge client).exists_nonzero_offForwardMode
 
 /-- Upgrade one nonzero term of the energy-energy forward-limit sequence to a
 stress-branch setup. -/

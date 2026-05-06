@@ -467,10 +467,12 @@ theorem current_weinberg_witten_no_go_from_component_forward_limit_client
     (setup : CurrentBranchSetup H)
     (h_charge : CarriesNonzeroCurrentCharge setup)
     (client : EnergyCurrentComponentForwardLimitClient setup) :
-    CurrentWeinbergWittenNoGo setup :=
-  current_weinberg_witten_no_go_from_exact_forward_limit_client
-    setup h_charge
-      (EnergyCurrentComponentForwardLimitClient.toExactCurrentForwardLimitClient client)
+    CurrentWeinbergWittenNoGo setup := by
+  rcases client.exists_nonzero_offForwardMode h_charge with ⟨n, h_nonzero⟩
+  exact
+    current_weinberg_witten_no_go_from_rotation_bridge setup
+      ((EnergyCurrentComponentForwardLimitClient.toCurrentForwardLimitBridge client).rotationNoGoBridgeAt
+        n h_nonzero)
 
 /-- Current-branch helicity bound from component-level `J^0` forward-limit data. -/
 theorem current_branch_helicity_bound_from_component_forward_limit_client
@@ -478,10 +480,12 @@ theorem current_branch_helicity_bound_from_component_forward_limit_client
     (setup : CurrentBranchSetup H)
     (h_charge : CarriesNonzeroCurrentCharge setup)
     (client : EnergyCurrentComponentForwardLimitClient setup) :
-    |setup.state.helicity| ≤ (1 / 2 : ℝ) :=
-  current_branch_helicity_bound_from_exact_forward_limit_client
-    setup h_charge
-      (EnergyCurrentComponentForwardLimitClient.toExactCurrentForwardLimitClient client)
+    |setup.state.helicity| ≤ (1 / 2 : ℝ) := by
+  rcases client.exists_nonzero_offForwardMode h_charge with ⟨n, h_nonzero⟩
+  exact
+    current_branch_helicity_bound_from_rotation_bridge setup h_charge
+      ((EnergyCurrentComponentForwardLimitClient.toCurrentForwardLimitBridge client).rotationNoGoBridgeAt
+        n h_nonzero)
 
 /-- No-go form discharged from component-level `J^0` forward-limit data. -/
 theorem no_current_charge_for_spin_gt_half_from_component_forward_limit_client
@@ -489,10 +493,15 @@ theorem no_current_charge_for_spin_gt_half_from_component_forward_limit_client
     (setup : CurrentBranchSetup H)
     (h_spin : setup.state.spin > (1 / 2 : ℝ))
     (client : EnergyCurrentComponentForwardLimitClient setup) :
-    ¬ CarriesNonzeroCurrentCharge setup :=
-  no_current_charge_for_spin_gt_half_from_exact_forward_limit_client
-    setup h_spin
-      (EnergyCurrentComponentForwardLimitClient.toExactCurrentForwardLimitClient client)
+    ¬ CarriesNonzeroCurrentCharge setup := by
+  intro h_charge
+  have h_bound :
+      |setup.state.helicity| ≤ (1 / 2 : ℝ) :=
+    current_branch_helicity_bound_from_component_forward_limit_client
+      setup h_charge client
+  have h_spin_abs : setup.state.spin = |setup.state.helicity| :=
+    setup.state.spin_eq_abs_helicity
+  linarith
 
 /-- Spin-1 corollary from component-level `J^0` forward-limit data. -/
 theorem spin_one_no_current_charge_from_component_forward_limit_client
@@ -823,10 +832,19 @@ theorem no_local_stress_tensor_for_spin_gt_one_from_component_forward_limit_clie
     {H : Type _} [QuantumStateSpace H]
     (client : EnergyStressComponentForwardLimitClient H)
     (h_spin : client.targetState.spin > (1 : ℝ)) :
-    False :=
-  no_local_stress_tensor_for_spin_gt_one_from_exact_forward_limit_client
-    (EnergyStressComponentForwardLimitClient.toExactEnergyStressForwardLimitClient client)
-    h_spin
+    False := by
+  let bridge :=
+    EnergyStressComponentForwardLimitClient.toEnergyStressForwardLimitBridge client
+  rcases client.exists_nonzero_offForwardMode with ⟨n, h_nonzero⟩
+  let setup := bridge.branchSetupAt n h_nonzero
+  have h_setup_spin : setup.state.spin > (1 : ℝ) := by
+    have h_state : (bridge.offForward n).state = bridge.targetState :=
+      bridge.incomingState_eq n
+    have h_target : bridge.targetState = client.targetState := rfl
+    dsimp [setup, EnergyStressForwardLimitBridge.branchSetupAt]
+    rw [h_state, h_target]
+    exact h_spin
+  exact no_stress_rotation_eigenmode_for_spin_gt_one setup h_setup_spin
 
 /-- Spin-2 corollary from component-level `T^{00}` forward-limit data. -/
 theorem spin_two_no_local_stress_tensor_from_component_forward_limit_client
@@ -910,21 +928,21 @@ theorem weinbergWittenMainDerivationFromComponentClients
     (stressClient : EnergyStressComponentForwardLimitClient H)
     (stressSpinHigh : stressClient.targetState.spin > (1 : ℝ)) :
     |currentSetup.state.helicity| ≤ (1 / 2 : ℝ) ∧ False := by
-  have currentExactClient :=
-    EnergyCurrentComponentForwardLimitClient.toExactCurrentForwardLimitClient
+  have currentBridge :=
+    EnergyCurrentComponentForwardLimitClient.toCurrentForwardLimitBridge
       currentClient
-  let stressExactClient :=
-    EnergyStressComponentForwardLimitClient.toExactEnergyStressForwardLimitClient
+  let stressBridge :=
+    EnergyStressComponentForwardLimitClient.toEnergyStressForwardLimitBridge
       stressClient
-  have stressSpinHighExact :
-      stressExactClient.targetState.spin > (1 : ℝ) := by
-    simpa [stressExactClient,
+  have stressSpinHighBridge :
+      stressBridge.targetState.spin > (1 : ℝ) := by
+    simpa [stressBridge,
+      EnergyStressComponentForwardLimitClient.toEnergyStressForwardLimitBridge,
       EnergyStressComponentForwardLimitClient.toExactEnergyStressForwardLimitClient]
       using stressSpinHigh
   exact
-    weinbergWittenMainDerivationFromExactClients
-      currentSetup currentCharge currentExactClient stressExactClient
-      stressSpinHighExact
+    weinbergWittenMainDerivation
+      currentSetup currentCharge currentBridge stressBridge stressSpinHighBridge
 
 /-- Claim header for the current-branch spin bound no-go form. -/
 def noCurrentChargeHeader : ClaimHeader :=
@@ -1027,8 +1045,8 @@ The active benchmark path now proves the no-charge obstruction from a
 component-level `J^0` current forward-limit client.  The remaining
 undischarged content is the analytic/local-QFT construction of that component
 data, not the algebraic `{-1,0,1}` weight argument, the selector-to-mode
-conversion, the exact-client-to-bridge conversion, the nonzero energy-current
-extraction, or the final contradiction. -/
+conversion, the component-client-to-bridge conversion, the nonzero
+energy-current extraction, or the final contradiction. -/
 def currentBranchFaithfulnessLedger : FaithfulnessLedger :=
   { libraryTheorem :=
       `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_component_forward_limit_client
@@ -1092,6 +1110,14 @@ def currentBranchFaithfulnessLedger : FaithfulnessLedger :=
           closedBy :=
             some
               `PhysicsLogic.QFT.Smatrix.ExactCurrentForwardLimitClient.toCurrentForwardLimitBridge },
+        { description := "Lean composes the component J0 client directly into the sequence-based current bridge, avoiding an externally supplied exact-mode client in the active path."
+          capturedAs :=
+            .theoremBoundary
+              `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.toCurrentForwardLimitBridge
+          paperLocation := "Current branch forward-limit bridge"
+          closedBy :=
+            some
+              `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.toCurrentForwardLimitBridge },
         { description := "From nonzero charge and the energy-current forward limit, Lean extracts a nonzero off-forward vector-current mode."
           capturedAs :=
             .theoremBoundary
@@ -1100,6 +1126,14 @@ def currentBranchFaithfulnessLedger : FaithfulnessLedger :=
           closedBy :=
             some
               `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge.exists_nonzero_offForwardMode },
+        { description := "For component-level J0 clients, Lean performs the same nonzero off-forward extraction after constructing the current bridge."
+          capturedAs :=
+            .theoremBoundary
+              `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.exists_nonzero_offForwardMode
+          paperLocation := "Current branch forward-limit bridge"
+          closedBy :=
+            some
+              `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.exists_nonzero_offForwardMode },
         { description := "The compact current rotation bridge remains visible as the exact interface consumed by the rotation-weight theorem."
           capturedAs :=
             .theoremBoundary
@@ -1248,6 +1282,14 @@ def stressBranchFaithfulnessLedger : FaithfulnessLedger :=
           closedBy :=
             some
               `PhysicsLogic.QFT.Smatrix.ExactEnergyStressForwardLimitClient.toEnergyStressForwardLimitBridge },
+        { description := "Lean composes the component T00 client directly into the energy-energy stress bridge used by the active stress obstruction."
+          capturedAs :=
+            .theoremBoundary
+              `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.toEnergyStressForwardLimitBridge
+          paperLocation := "Stress-tensor branch forward-limit argument"
+          closedBy :=
+            some
+              `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.toEnergyStressForwardLimitBridge },
         { description := "From the `T^{00}` on-shell momentum normalization, Lean extracts a nonzero off-forward tensor mode."
           capturedAs :=
             .theoremBoundary
@@ -1256,6 +1298,14 @@ def stressBranchFaithfulnessLedger : FaithfulnessLedger :=
           closedBy :=
             some
               `PhysicsLogic.QFT.Smatrix.EnergyStressForwardLimitBridge.exists_nonzero_offForwardMode },
+        { description := "For component-level T00 clients, Lean performs the nonzero off-forward tensor-mode extraction after constructing the energy-stress bridge."
+          capturedAs :=
+            .theoremBoundary
+              `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.exists_nonzero_offForwardMode
+          paperLocation := "Stress-tensor branch forward-limit argument"
+          closedBy :=
+            some
+              `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.exists_nonzero_offForwardMode },
         { description := "The high-spin stress-tensor contradiction is proved once the component-level energy-stress client is supplied."
           capturedAs :=
             .theoremBoundary
@@ -1322,6 +1372,8 @@ def readerReconstruction : ReaderReconstructionTest :=
         `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.toExactCurrentForwardLimitClient,
         `PhysicsLogic.QFT.Smatrix.ExactCurrentForwardLimitClient.toCurrentForwardLimitBridge,
         `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge.exists_nonzero_offForwardMode,
+        `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.toCurrentForwardLimitBridge,
+        `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.exists_nonzero_offForwardMode,
         `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge,
         `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_forward_limit_bridge,
         `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_exact_forward_limit_client,
@@ -1336,6 +1388,8 @@ def readerReconstruction : ReaderReconstructionTest :=
         `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.toExactEnergyStressForwardLimitClient,
         `PhysicsLogic.QFT.Smatrix.ExactEnergyStressForwardLimitClient.toEnergyStressForwardLimitBridge,
         `PhysicsLogic.QFT.Smatrix.EnergyStressForwardLimitBridge.exists_nonzero_offForwardMode,
+        `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.toEnergyStressForwardLimitBridge,
+        `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.exists_nonzero_offForwardMode,
         `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one_from_energy_forward_limit_bridge,
         `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one_from_exact_forward_limit_client,
         `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one_from_component_forward_limit_client,
@@ -1415,6 +1469,33 @@ def readerReconstruction : ReaderReconstructionTest :=
             [ .theoremBoundary
                 `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge.exists_nonzero_offForwardMode ] },
         { step :=
+            `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.toCurrentForwardLimitBridge
+          kind := .bridge
+          dependsOn :=
+            [ `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.toExactCurrentForwardLimitClient,
+              `PhysicsLogic.QFT.Smatrix.ExactCurrentForwardLimitClient.toCurrentForwardLimitBridge ]
+          produces :=
+            [ `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.toCurrentForwardLimitBridge,
+              `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge ]
+          supports := [currentForwardLimitSupport.id]
+          closes :=
+            [ .theoremBoundary
+                `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.toCurrentForwardLimitBridge ] },
+        { step :=
+            `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.exists_nonzero_offForwardMode
+          kind := .bridge
+          dependsOn :=
+            [ `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.toCurrentForwardLimitBridge,
+              `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge.exists_nonzero_offForwardMode,
+              `PhysicsLogic.QFT.Smatrix.forwardVectorModeValue_energyCurrent_nonzero,
+              `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge.chargeNormalization_nonzero ]
+          produces :=
+            [ `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.exists_nonzero_offForwardMode ]
+          supports := [currentForwardLimitSupport.id]
+          closes :=
+            [ .theoremBoundary
+                `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.exists_nonzero_offForwardMode ] },
+        { step :=
             `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_forward_limit_bridge
           kind := .bridge
           dependsOn :=
@@ -1442,8 +1523,8 @@ def readerReconstruction : ReaderReconstructionTest :=
             `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_component_forward_limit_client
           kind := .bridge
           dependsOn :=
-            [ `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.toExactCurrentForwardLimitClient,
-              `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_exact_forward_limit_client ]
+            [ `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.exists_nonzero_offForwardMode,
+              `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge ]
           produces :=
             [ `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_component_forward_limit_client ]
           supports := [currentBranchSupport.id, currentForwardLimitSupport.id]
@@ -1477,8 +1558,7 @@ def readerReconstruction : ReaderReconstructionTest :=
             `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_component_forward_limit_client
           kind := .obstruction
           dependsOn :=
-            [ `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.toExactCurrentForwardLimitClient,
-              `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_exact_forward_limit_client ]
+            [ `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_component_forward_limit_client ]
           produces :=
             [ `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_component_forward_limit_client ]
           supports := [currentBranchSupport.id, currentForwardLimitSupport.id]
@@ -1558,6 +1638,32 @@ def readerReconstruction : ReaderReconstructionTest :=
             [ .theoremBoundary
                 `PhysicsLogic.QFT.Smatrix.EnergyStressForwardLimitBridge.exists_nonzero_offForwardMode ] },
         { step :=
+            `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.toEnergyStressForwardLimitBridge
+          kind := .bridge
+          dependsOn :=
+            [ `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.toExactEnergyStressForwardLimitClient,
+              `PhysicsLogic.QFT.Smatrix.ExactEnergyStressForwardLimitClient.toEnergyStressForwardLimitBridge ]
+          produces :=
+            [ `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.toEnergyStressForwardLimitBridge,
+              `PhysicsLogic.QFT.Smatrix.EnergyStressForwardLimitBridge ]
+          supports := [stressForwardLimitSupport.id]
+          closes :=
+            [ .theoremBoundary
+                `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.toEnergyStressForwardLimitBridge ] },
+        { step :=
+            `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.exists_nonzero_offForwardMode
+          kind := .bridge
+          dependsOn :=
+            [ `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.toEnergyStressForwardLimitBridge,
+              `PhysicsLogic.QFT.Smatrix.EnergyStressForwardLimitBridge.exists_nonzero_offForwardMode,
+              `PhysicsLogic.QFT.Smatrix.forwardTensorModeValue_energyEnergy_nonzero ]
+          produces :=
+            [ `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.exists_nonzero_offForwardMode ]
+          supports := [stressForwardLimitSupport.id]
+          closes :=
+            [ .theoremBoundary
+                `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.exists_nonzero_offForwardMode ] },
+        { step :=
             `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one_from_energy_forward_limit_bridge
           kind := .obstruction
           dependsOn :=
@@ -1585,8 +1691,8 @@ def readerReconstruction : ReaderReconstructionTest :=
             `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one_from_component_forward_limit_client
           kind := .obstruction
           dependsOn :=
-            [ `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.toExactEnergyStressForwardLimitClient,
-              `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one_from_exact_forward_limit_client ]
+            [ `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.exists_nonzero_offForwardMode,
+              `PhysicsLogic.Paper.WeinbergWitten.stress_branch_helicity_bound ]
           produces :=
             [ `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one_from_component_forward_limit_client ]
           supports := [stressRotationSupport.id, stressForwardLimitSupport.id]
@@ -1682,6 +1788,13 @@ def readerReconstruction : ReaderReconstructionTest :=
             [ `PhysicsLogic.QFT.Smatrix.ExactCurrentForwardLimitClient ]
           supports := [currentForwardLimitSupport.id] },
         { item :=
+            `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.toCurrentForwardLimitBridge
+          kind := .derivedInLean
+          dependsOn :=
+            [ `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.toExactCurrentForwardLimitClient,
+              `PhysicsLogic.QFT.Smatrix.ExactCurrentForwardLimitClient.toCurrentForwardLimitBridge ]
+          supports := [currentForwardLimitSupport.id] },
+        { item :=
             `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge.exists_nonzero_offForwardMode
           kind := .derivedInLean
           dependsOn :=
@@ -1692,6 +1805,15 @@ def readerReconstruction : ReaderReconstructionTest :=
         { item :=
             `PhysicsLogic.QFT.Smatrix.forwardVectorModeValue_energyCurrent_nonzero
           kind := .derivedInLean
+          supports := [currentForwardLimitSupport.id] },
+        { item :=
+            `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.exists_nonzero_offForwardMode
+          kind := .derivedInLean
+          dependsOn :=
+            [ `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.toCurrentForwardLimitBridge,
+              `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge.exists_nonzero_offForwardMode,
+              `PhysicsLogic.QFT.Smatrix.forwardVectorModeValue_energyCurrent_nonzero,
+              `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge.chargeNormalization_nonzero ]
           supports := [currentForwardLimitSupport.id] },
         { item :=
             `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge
@@ -1730,8 +1852,8 @@ def readerReconstruction : ReaderReconstructionTest :=
             `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_component_forward_limit_client
           kind := .derivedInLean
           dependsOn :=
-            [ `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.toExactCurrentForwardLimitClient,
-              `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_exact_forward_limit_client ]
+            [ `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.exists_nonzero_offForwardMode,
+              `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge ]
           supports := [currentBranchSupport.id, currentForwardLimitSupport.id] },
         { item :=
             `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_exact_forward_limit_client
@@ -1744,8 +1866,7 @@ def readerReconstruction : ReaderReconstructionTest :=
             `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_component_forward_limit_client
           kind := .derivedInLean
           dependsOn :=
-            [ `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.toExactCurrentForwardLimitClient,
-              `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_exact_forward_limit_client ]
+            [ `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_component_forward_limit_client ]
           supports := [currentBranchSupport.id, currentForwardLimitSupport.id] },
         { item := `PhysicsLogic.QFT.Smatrix.StressForwardLimitBridge
           kind := .sourceBoundary
@@ -1797,6 +1918,13 @@ def readerReconstruction : ReaderReconstructionTest :=
             [ `PhysicsLogic.QFT.Smatrix.ExactEnergyStressForwardLimitClient ]
           supports := [stressForwardLimitSupport.id] },
         { item :=
+            `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.toEnergyStressForwardLimitBridge
+          kind := .derivedInLean
+          dependsOn :=
+            [ `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.toExactEnergyStressForwardLimitClient,
+              `PhysicsLogic.QFT.Smatrix.ExactEnergyStressForwardLimitClient.toEnergyStressForwardLimitBridge ]
+          supports := [stressForwardLimitSupport.id] },
+        { item :=
             `PhysicsLogic.QFT.Smatrix.forwardTensorModeValue_energyEnergy_nonzero
           kind := .derivedInLean
           supports := [stressForwardLimitSupport.id] },
@@ -1805,6 +1933,14 @@ def readerReconstruction : ReaderReconstructionTest :=
           kind := .derivedInLean
           dependsOn :=
             [ `PhysicsLogic.QFT.Smatrix.ExactEnergyStressForwardLimitClient.toEnergyStressForwardLimitBridge,
+              `PhysicsLogic.QFT.Smatrix.forwardTensorModeValue_energyEnergy_nonzero ]
+          supports := [stressForwardLimitSupport.id] },
+        { item :=
+            `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.exists_nonzero_offForwardMode
+          kind := .derivedInLean
+          dependsOn :=
+            [ `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.toEnergyStressForwardLimitBridge,
+              `PhysicsLogic.QFT.Smatrix.EnergyStressForwardLimitBridge.exists_nonzero_offForwardMode,
               `PhysicsLogic.QFT.Smatrix.forwardTensorModeValue_energyEnergy_nonzero ]
           supports := [stressForwardLimitSupport.id] },
         { item :=
@@ -1831,8 +1967,8 @@ def readerReconstruction : ReaderReconstructionTest :=
             `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one_from_component_forward_limit_client
           kind := .derivedInLean
           dependsOn :=
-            [ `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.toExactEnergyStressForwardLimitClient,
-              `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one_from_exact_forward_limit_client ]
+            [ `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.exists_nonzero_offForwardMode,
+              `PhysicsLogic.Paper.WeinbergWitten.stress_branch_helicity_bound ]
           supports := [stressRotationSupport.id, stressForwardLimitSupport.id] },
         { item := `PhysicsLogic.Paper.WeinbergWitten.weinbergWittenMainDerivation
           kind := .argumentShape
@@ -1854,10 +1990,13 @@ def readerReconstruction : ReaderReconstructionTest :=
         `PhysicsLogic.QFT.Smatrix.vectorModeValue_energyCurrent_eq_component,
         `PhysicsLogic.QFT.Smatrix.forwardVectorModeValue_energyCurrent_eq_component,
         `PhysicsLogic.QFT.Smatrix.forwardVectorModeValue_energyCurrent_nonzero,
+        `PhysicsLogic.QFT.Smatrix.ExactCurrentForwardLimitClient,
         `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.toExactCurrentForwardLimitClient,
         `PhysicsLogic.QFT.Smatrix.ExactCurrentForwardLimitClient.toCurrentForwardLimitBridge,
         `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge.chargeNormalization_nonzero,
         `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge.exists_nonzero_offForwardMode,
+        `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.toCurrentForwardLimitBridge,
+        `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.exists_nonzero_offForwardMode,
         `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_rotation_bridge,
         `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_forward_limit_bridge,
         `PhysicsLogic.Paper.WeinbergWitten.current_branch_helicity_bound_from_exact_forward_limit_client,
@@ -1877,9 +2016,12 @@ def readerReconstruction : ReaderReconstructionTest :=
         `PhysicsLogic.QFT.Smatrix.tensorModeValue_energyEnergy_eq_component,
         `PhysicsLogic.QFT.Smatrix.forwardTensorModeValue_energyEnergy_eq_component,
         `PhysicsLogic.QFT.Smatrix.forwardTensorModeValue_energyEnergy_nonzero,
+        `PhysicsLogic.QFT.Smatrix.ExactEnergyStressForwardLimitClient,
         `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.toExactEnergyStressForwardLimitClient,
         `PhysicsLogic.QFT.Smatrix.ExactEnergyStressForwardLimitClient.toEnergyStressForwardLimitBridge,
         `PhysicsLogic.QFT.Smatrix.EnergyStressForwardLimitBridge.exists_nonzero_offForwardMode,
+        `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.toEnergyStressForwardLimitBridge,
+        `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.exists_nonzero_offForwardMode,
         `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one_from_energy_forward_limit_bridge,
         `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one_from_exact_forward_limit_client,
         `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one_from_component_forward_limit_client,
@@ -1893,20 +2035,16 @@ def readerReconstruction : ReaderReconstructionTest :=
     blockingGaps :=
       [ `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge,
         `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient,
-        `PhysicsLogic.QFT.Smatrix.ExactCurrentForwardLimitClient,
         `PhysicsLogic.QFT.Smatrix.CurrentRotationNoGoBridge,
         `PhysicsLogic.QFT.Smatrix.EnergyStressForwardLimitBridge,
         `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient,
-        `PhysicsLogic.QFT.Smatrix.ExactEnergyStressForwardLimitClient,
         `PhysicsLogic.QFT.Smatrix.StressForwardLimitBridge ]
     blockingGapCaptures :=
       [ .theoremBoundary `PhysicsLogic.QFT.Smatrix.CurrentForwardLimitBridge,
         .theoremBoundary `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient,
-        .theoremBoundary `PhysicsLogic.QFT.Smatrix.ExactCurrentForwardLimitClient,
         .theoremBoundary `PhysicsLogic.QFT.Smatrix.CurrentRotationNoGoBridge,
         .theoremBoundary `PhysicsLogic.QFT.Smatrix.EnergyStressForwardLimitBridge,
         .theoremBoundary `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient,
-        .theoremBoundary `PhysicsLogic.QFT.Smatrix.ExactEnergyStressForwardLimitClient,
         .theoremBoundary `PhysicsLogic.QFT.Smatrix.StressForwardLimitBridge,
         .assumption AssumptionId.wwCurrentBranchHelicityBound,
         .sourceClaim currentBranchSupport.id,
