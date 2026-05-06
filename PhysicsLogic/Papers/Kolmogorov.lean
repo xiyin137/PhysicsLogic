@@ -2164,13 +2164,13 @@ def readerReconstruction : ReaderReconstructionTest :=
               `PhysicsLogic.Turbulence.k41_third_order_dimensional_exponents_unique ]
           supports := [dimensionalSupport.id] },
         { item := `PhysicsLogic.Turbulence.SecondOrderDimensionalScalingLaw.scaling_law
-          kind := .sourceBoundary
+          kind := .physicsAssumption
           supports := [dimensionalSupport.id, inertialRangeSupport.id]
           captures :=
             [ .theoremBoundary
                 `PhysicsLogic.Turbulence.SecondOrderDimensionalScalingLaw.scaling_law ] },
         { item := `PhysicsLogic.Turbulence.EnergySpectrumDimensionalScalingLaw.scaling_law
-          kind := .sourceBoundary
+          kind := .physicsAssumption
           supports := [dimensionalSupport.id, inertialRangeSupport.id]
           captures :=
             [ .theoremBoundary

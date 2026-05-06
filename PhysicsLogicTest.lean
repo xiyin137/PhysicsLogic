@@ -705,7 +705,14 @@ example :
     ∃ boundary ∈ PhysicsLogic.Turbulence.Meta.readerReconstruction.contentBoundaries,
       boundary.item =
         `PhysicsLogic.Turbulence.SecondOrderDimensionalScalingLaw.scaling_law ∧
-        boundary.kind = PaperContentBoundaryKind.sourceBoundary := by
+        boundary.kind = PaperContentBoundaryKind.physicsAssumption := by
+  simp [PhysicsLogic.Turbulence.Meta.readerReconstruction]
+
+example :
+    ∃ boundary ∈ PhysicsLogic.Turbulence.Meta.readerReconstruction.contentBoundaries,
+      boundary.item =
+        `PhysicsLogic.Turbulence.EnergySpectrumDimensionalScalingLaw.scaling_law ∧
+        boundary.kind = PaperContentBoundaryKind.physicsAssumption := by
   simp [PhysicsLogic.Turbulence.Meta.readerReconstruction]
 
 example :
