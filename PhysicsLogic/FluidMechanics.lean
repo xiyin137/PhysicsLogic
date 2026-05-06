@@ -4,3 +4,4 @@ import PhysicsLogic.FluidMechanics.Euler
 import PhysicsLogic.FluidMechanics.NavierStokes
 import PhysicsLogic.FluidMechanics.Vorticity
 import PhysicsLogic.FluidMechanics.Compressible
+import PhysicsLogic.FluidMechanics.Turbulence

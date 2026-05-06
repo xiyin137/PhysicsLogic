@@ -100,6 +100,15 @@ Implementation status:
   escape/capture estimator records, continuum body/motion/deformation-gradient
   interfaces, objective strain, constitutive/stress bridges, weak balance
   laws, and material-frame gauge curvature/torsion records.
+- `PhysicsLogic/FluidMechanics/Turbulence.lean` has landed as the first
+  fluids/Kolmogorov-facing substrate slice in the existing standalone
+  `PhysicsLogic.FluidMechanics` lane.  It adds finite flow ensembles,
+  Reynolds-transport theorem boundaries, Cauchy momentum balance records,
+  Newtonian stress closures, incompressible Navier-Stokes problem data,
+  pressure-projection records, viscous energy identities, velocity-increment
+  and structure-function diagnostics, radial Karman-Howarth balance records,
+  inertial-range/four-fifths limit records, Orr-Sommerfeld problem data, and
+  point-vortex Hamiltonian systems.
 
 Planned module spine:
 
@@ -112,6 +121,7 @@ Planned module spine:
 - `PhysicsLogic/ClassicalMechanics/Continuum/Elasticity.lean`
 - `PhysicsLogic/ClassicalMechanics/Continuum/DeformingBodyGauge.lean`
 - `PhysicsLogic/ClassicalMechanics/Continuum/Fluids.lean`
+- `PhysicsLogic/FluidMechanics/Turbulence.lean`
 
 Core interfaces to land:
 
@@ -309,9 +319,10 @@ Immediate paper implications:
 2. Extend `ClassicalMechanics` from the landed variational, rigid-body,
    celestial, and continuum records toward concrete canonical examples and
    theorem-bearing replacement targets for each reduction boundary.
-3. Land fluids records needed by Kolmogorov, including
-   balance laws, constitutive closure, correlation diagnostics, and limiting
-   residual records.
+3. Refactor Kolmogorov through the landed fluid records, replacing paper-local
+   balance objects with domain objects where the content is genuinely shared,
+   and keeping statistical similarity, Karman-Howarth derivation, and
+   high-Reynolds limits as explicit theorem/support boundaries until proved.
 4. Land finite statistical-mechanics foundations: algebraic states, density
    representations, composite systems, partial trace identities, entropy
    taxonomy, and finite ensemble calculations.
