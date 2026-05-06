@@ -108,7 +108,10 @@ Implementation status:
   pressure-projection records, viscous energy identities, velocity-increment
   and structure-function diagnostics, radial Karman-Howarth balance records,
   inertial-range/four-fifths limit records, Orr-Sommerfeld problem data, and
-  point-vortex Hamiltonian systems.
+  point-vortex Hamiltonian systems.  The Kolmogorov reader now consumes the
+  radial-balance/inertial-limit records in its four-fifths coefficient
+  extraction path, while the paper-specific residual identification and
+  statistical limiting hypotheses remain explicit source boundaries.
 
 Planned module spine:
 
@@ -295,10 +298,10 @@ thinner, not richer, as the mechanics/statistical-mechanics substrate improves.
 Immediate paper implications:
 
 - Bell remains the current proof-bearing exemplar.
-- Kolmogorov should be refactored through the fluids and statistical
-  asymptotics substrate: Karman-Howarth balance, inertial-range residuals,
-  correlation diagnostics, ensemble hypotheses, and high-Reynolds limits should
-  be explicit domain objects.
+- Kolmogorov has started moving through the fluids substrate: its four-fifths
+  coefficient extraction consumes shared Karman-Howarth radial-balance and
+  inertial-limit records.  The next pass should move correlation diagnostics,
+  ensemble hypotheses, and high-Reynolds limits into shared domain objects.
 - AMPS should be refactored through finite quantum information and entropy
   interfaces before any Page-theorem content claim is made.
 - Coleman2D should depend on theorem-bearing infrared fluctuation and
@@ -319,10 +322,11 @@ Immediate paper implications:
 2. Extend `ClassicalMechanics` from the landed variational, rigid-body,
    celestial, and continuum records toward concrete canonical examples and
    theorem-bearing replacement targets for each reduction boundary.
-3. Refactor Kolmogorov through the landed fluid records, replacing paper-local
-   balance objects with domain objects where the content is genuinely shared,
-   and keeping statistical similarity, Karman-Howarth derivation, and
-   high-Reynolds limits as explicit theorem/support boundaries until proved.
+3. Continue the Kolmogorov refactor through the landed fluid records, replacing
+   remaining paper-local correlation, ensemble, and asymptotic objects with
+   domain objects where the content is genuinely shared, and keeping
+   statistical similarity, Karman-Howarth derivation, and high-Reynolds limits
+   as explicit theorem/support boundaries until proved.
 4. Land finite statistical-mechanics foundations: algebraic states, density
    representations, composite systems, partial trace identities, entropy
    taxonomy, and finite ensemble calculations.
