@@ -5499,10 +5499,32 @@ example :
   simp [PhysicsLogic.Paper.WeinbergWitten.theoremNames]
 
 example :
+    `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one_from_energy_forward_limit_bridge ∈
+      PhysicsLogic.Paper.WeinbergWitten.theoremNames := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.theoremNames]
+
+example :
+    `PhysicsLogic.Paper.WeinbergWitten.spin_two_no_local_stress_tensor_from_energy_forward_limit_bridge ∈
+      PhysicsLogic.Paper.WeinbergWitten.theoremNames := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.theoremNames]
+
+example :
+    PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger.libraryTheorem =
+      `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one_from_energy_forward_limit_bridge := by
+  rfl
+
+example :
     ∃ gap ∈ PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger.paperGaps,
       gap.capturedAs =
         PaperGapCapture.sourceClaim
           PhysicsLogic.Paper.WeinbergWitten.stressForwardLimitSupport.id := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger]
+
+example :
+    ∃ gap ∈ PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger.paperGaps,
+      gap.capturedAs =
+        PaperGapCapture.theoremBoundary
+          `PhysicsLogic.QFT.Smatrix.EnergyStressForwardLimitBridge.exists_nonzero_offForwardMode := by
   simp [PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger]
 
 example :
@@ -5554,12 +5576,67 @@ example :
   simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
 
 example :
+    `PhysicsLogic.QFT.Smatrix.EnergyStressForwardLimitBridge.exists_nonzero_offForwardMode ∈
+      PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.argumentChain := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
+
+example :
+    ∃ step ∈ PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.argumentLedger,
+      step.step =
+          `PhysicsLogic.QFT.Smatrix.EnergyStressForwardLimitBridge.exists_nonzero_offForwardMode ∧
+        `PhysicsLogic.QFT.Smatrix.forwardTensorModeValue_energyEnergy_nonzero ∈ step.dependsOn ∧
+        PhysicsLogic.Paper.WeinbergWitten.stressForwardLimitSupport.id ∈ step.supports ∧
+        PaperGapCapture.theoremBoundary
+            `PhysicsLogic.QFT.Smatrix.EnergyStressForwardLimitBridge.exists_nonzero_offForwardMode ∈
+          step.closes := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
+
+example :
     ∃ boundary ∈
       PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.contentBoundaries,
       boundary.item = `PhysicsLogic.QFT.Smatrix.CurrentRotationNoGoBridge ∧
         boundary.kind = PaperContentBoundaryKind.sourceBoundary ∧
         PaperGapCapture.assumption AssumptionId.wwCurrentBranchHelicityBound ∈
           boundary.captures := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
+
+example :
+    ∃ boundary ∈
+      PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.contentBoundaries,
+      boundary.item = `PhysicsLogic.QFT.Smatrix.EnergyStressForwardLimitBridge ∧
+        boundary.kind = PaperContentBoundaryKind.sourceBoundary ∧
+        PaperGapCapture.sourceClaim
+            PhysicsLogic.Paper.WeinbergWitten.stressForwardLimitSupport.id ∈
+          boundary.captures := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
+
+example :
+    ∃ boundary ∈
+      PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.contentBoundaries,
+      boundary.item =
+          `PhysicsLogic.QFT.Smatrix.forwardTensorModeValue_energyEnergy_nonzero ∧
+        boundary.kind = PaperContentBoundaryKind.derivedInLean := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
+
+example :
+    ∃ boundary ∈
+      PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.contentBoundaries,
+      boundary.item =
+          `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one_from_energy_forward_limit_bridge ∧
+        boundary.kind = PaperContentBoundaryKind.derivedInLean ∧
+        `PhysicsLogic.QFT.Smatrix.EnergyStressForwardLimitBridge.exists_nonzero_offForwardMode ∈
+          boundary.dependsOn := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
+
+example :
+    `PhysicsLogic.QFT.Smatrix.EnergyStressForwardLimitBridge ∈
+      PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.blockingGaps := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
+
+example :
+    PaperGapCapture.theoremBoundary
+        `PhysicsLogic.QFT.Smatrix.EnergyStressForwardLimitBridge ∈
+      PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.blockingGapCaptures := by
   simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
 
 example (p : PhysicsLogic.QFT.Smatrix.OnShellMomentum (0 : InvariantMass)) :
