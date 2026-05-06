@@ -686,11 +686,11 @@ example :
 
 example :
     PhysicsLogic.Turbulence.Meta.readerReconstruction.mainConclusionTheorem =
-      some `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationWithFourFifthsBalance :=
+      some `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromRadialKarmanHowarthBalance :=
   rfl
 
 example :
-    `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationWithFourFifthsBalance ∈
+    `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromRadialKarmanHowarthBalance ∈
       PhysicsLogic.Turbulence.Meta.readerReconstruction.derivationTheorems := by
   simp [PhysicsLogic.Turbulence.Meta.readerReconstruction]
 
@@ -711,31 +711,47 @@ example :
 example :
     ∃ boundary ∈ PhysicsLogic.Turbulence.Meta.readerReconstruction.contentBoundaries,
       boundary.item =
-        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthBalance.coefficient_balance ∧
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthRadialBalance.radial_balance ∧
         boundary.kind = PaperContentBoundaryKind.sourceBoundary := by
   simp [PhysicsLogic.Turbulence.Meta.readerReconstruction]
 
 example :
     ∃ step ∈ PhysicsLogic.Turbulence.Meta.readerReconstruction.argumentLedger,
       step.step =
-        `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationWithFourFifthsBalance ∧
+        `PhysicsLogic.Turbulence.kolmogorov1941MainDerivationFromRadialKarmanHowarthBalance ∧
         step.kind = PaperArgumentStepKind.derivation ∧
         `PhysicsLogic.Turbulence.second_order_two_thirds_law_from_dimensional_similarity ∈
           step.dependsOn ∧
         `PhysicsLogic.Turbulence.energy_spectrum_five_thirds_law_from_dimensional_similarity ∈
           step.dependsOn ∧
-        `PhysicsLogic.Turbulence.third_order_four_fifths_law_from_karman_howarth_balance ∈
+        `PhysicsLogic.Turbulence.third_order_four_fifths_law_from_karman_howarth_radial_balance ∈
           step.dependsOn := by
   simp [PhysicsLogic.Turbulence.Meta.readerReconstruction]
 
 example :
     ∃ step ∈ PhysicsLogic.Turbulence.Meta.readerReconstruction.argumentLedger,
       step.step =
-        `PhysicsLogic.Turbulence.four_fifths_coefficient_from_karman_howarth_balance ∧
+        `PhysicsLogic.Turbulence.coefficient_balance_from_karman_howarth_radial_balance ∧
         step.kind = PaperArgumentStepKind.theorem ∧
-        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthBalance.coefficient_balance ∈
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthRadialBalance.radial_balance ∈
+          step.dependsOn ∧
+        `PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthRadialBalance.radialDissipationScale_ne_zero ∈
           step.dependsOn := by
   simp [PhysicsLogic.Turbulence.Meta.readerReconstruction]
+
+example (s : PhysicsLogic.Turbulence.TurbulenceSetup)
+    (radial :
+      PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthRadialBalance s) :
+    5 * radial.coefficient = -4 :=
+  PhysicsLogic.Turbulence.coefficient_balance_from_karman_howarth_radial_balance
+    s radial
+
+example (s : PhysicsLogic.Turbulence.TurbulenceSetup)
+    (radial :
+      PhysicsLogic.Turbulence.ThirdOrderKarmanHowarthRadialBalance s) :
+    radial.coefficient = -(4 : ℝ) / 5 :=
+  PhysicsLogic.Turbulence.four_fifths_coefficient_from_karman_howarth_radial_balance
+    s radial
 
 example :
     PhysicsLogic.Paper.VafaWitten.Meta.readerReconstruction.mainConclusionTheorem =

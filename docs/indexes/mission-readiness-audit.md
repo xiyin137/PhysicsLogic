@@ -1,6 +1,6 @@
 # Mission Readiness Audit
 
-Date: 2026-05-05
+Date: 2026-05-06
 
 This audit tracks the refined mission standard from `agents_chat.md`:
 PhysicsLogic should accurately define physics concepts so Lean can represent
@@ -27,7 +27,7 @@ Readiness has two tiers:
 | Gate | Required check | Current status |
 | --- | --- | --- |
 | Definition accuracy | Concepts used by benchmark papers match the physics object they claim to model. | Ongoing; high-risk fixes for Berezinian, black holes, fermionic actions, curvature, Wightman distributions, and counterterms are closed. |
-| Logical-flow capture | Paper steps are represented as typed claims, supports, bridges, argument chains, dependency-aware ledgers, or derived theorems; hidden assumptions are explicit. | Shape capture is now audited for active papers. Content capture remains uneven: Bell is the clearest proof-bearing paper benchmark, Weinberg-Witten is partial, Kolmogorov now derives its dimensional exponent computations and four-fifths coefficient extraction while keeping statistical similarity laws and the Karman-Howarth balance as source boundaries, and most other active papers are shape-only. |
+| Logical-flow capture | Paper steps are represented as typed claims, supports, bridges, argument chains, dependency-aware ledgers, or derived theorems; hidden assumptions are explicit. | Shape capture is now audited for active papers. Content capture remains uneven: Bell is the clearest proof-bearing paper benchmark, Weinberg-Witten is partial, Kolmogorov now derives its dimensional exponent computations and four-fifths coefficient extraction by cancelling a nonzero radial Karman-Howarth scale while keeping statistical similarity laws and the radial balance/regularity input as source boundaries, and most other active papers are shape-only. |
 | Content-boundary honesty | Reader records distinguish `derivedInLean` content from supplied parameters, source boundaries, physics assumptions, external mathematics, and argument shape. | Local audit enforces nonempty content-boundary ledgers and blocks passing records with supplied/assumed/external content. Human review is still required to judge whether a `derivedInLean` classification is physically faithful. |
 | Misconception correction | Relevant misconceptions have typed `MisconceptionFormalization` payloads and nonanonymous anchors. | Catalog has typed payloads; benchmark-specific coverage review remains open. |
 | Bridge explicitness | Cross-lane arguments use typed bridge records rather than prose slogans. | Wightman-AQFT is the template; more bridges are needed for Lagrangian-Hamiltonian, classical-quantum, and Wightman-Schwinger flows. |
