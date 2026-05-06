@@ -395,6 +395,44 @@ noncomputable def energyCurrentModeCoeff :
     Fin 4 → ComplexAmplitude :=
   energyCurrentComponentSelector.coeff
 
+/-- The energy-current selector really extracts the `J^0` component. -/
+theorem vectorModeValue_energyCurrent_eq_component
+    {H : Type _} [QuantumStateSpace H]
+    (currentMatrixElement : CurrentMatrixElementFunctional H)
+    (bra ket : PureState H) :
+    vectorModeValue energyCurrentModeCoeff currentMatrixElement bra ket =
+      currentMatrixElement 0 bra ket := by
+  simp [vectorModeValue, energyCurrentModeCoeff,
+    energyCurrentComponentSelector, VectorComponentSelector.coeff]
+
+/-- The energy-current forward-mode selector really extracts the displayed
+`J^0` forward-limit entry. -/
+theorem forwardVectorModeValue_energyCurrent_eq_component
+    (charge : ℝ) (p : OnShellMomentum (0 : InvariantMass)) :
+    forwardVectorModeValue energyCurrentModeCoeff charge p =
+      forwardCurrentEntry charge p 0 := by
+  simp [forwardVectorModeValue, energyCurrentModeCoeff,
+    energyCurrentComponentSelector, VectorComponentSelector.coeff]
+
+/-- The energy-energy tensor selector really extracts the `T^{00}` component. -/
+theorem tensorModeValue_energyEnergy_eq_component
+    {H : Type _} [QuantumStateSpace H]
+    (stressMatrixElement : StressMatrixElementFunctional H)
+    (bra ket : PureState H) :
+    tensorModeValue energyEnergyTensorModeCoeff stressMatrixElement bra ket =
+      stressMatrixElement 0 0 bra ket := by
+  simp [tensorModeValue, energyEnergyTensorModeCoeff,
+    energyEnergyTensorComponentSelector, RankTwoComponentSelector.coeff]
+
+/-- The energy-energy forward-mode selector really extracts the displayed
+`T^{00}` forward-limit entry. -/
+theorem forwardTensorModeValue_energyEnergy_eq_component
+    (p : OnShellMomentum (0 : InvariantMass)) :
+    forwardTensorModeValue energyEnergyTensorModeCoeff p =
+      forwardStressTensorEntry p 0 0 := by
+  simp [forwardTensorModeValue, energyEnergyTensorModeCoeff,
+    energyEnergyTensorComponentSelector, RankTwoComponentSelector.coeff]
+
 /-- The momentum-normalized `T^{00}` forward-limit entry is nonzero for a
 positive-energy on-shell momentum. -/
 theorem forwardStressTensorEntry_energy_energy_nonzero
@@ -821,6 +859,80 @@ structure ExactCurrentForwardLimitClient
         chargeNormalization
         setup.state.momentum
 
+/-- Component-level client for the current forward-limit bridge.
+
+This is stricter than the exact-mode client: the source-facing field identifies
+the actual `J^0` matrix element along the off-forward family.  The selected
+energy-current mode law is then derived from the component selector in Lean. -/
+structure EnergyCurrentComponentForwardLimitClient
+    {H : Type _} [QuantumStateSpace H] (setup : CurrentBranchSetup H) where
+  /-- Real charge normalization used in the forward current matrix element. -/
+  chargeNormalization : ℝ
+  /-- The real charge normalization agrees with the displayed charge functional. -/
+  chargeNormalization_eq :
+    setup.chargeFunctional setup.state.ket = ((chargeNormalization : ℝ) : ℂ)
+  /-- A sequence of off-forward rotation-frame setups approaching the forward limit. -/
+  offForward : ℕ → CurrentRotationFrameSetup H
+  /-- Each off-forward setup uses the same incoming state `|p,h⟩`. -/
+  incomingState_eq : ∀ n, (offForward n).state = setup.state
+  /-- Each off-forward setup uses the same operator-valued current. -/
+  currentField_eq : ∀ n, (offForward n).currentField = setup.currentField
+  /-- The selected mode is the energy-current component along the sequence. -/
+  energyModeCoeff_eq : ∀ n, (offForward n).vectorMode.coeff = energyCurrentModeCoeff
+  /-- The outgoing momentum approaches the incoming momentum componentwise. -/
+  outgoingMomentum_tendsto :
+    ∀ μ : Fin 4,
+      Filter.Tendsto
+        (fun n => (offForward n).statePrime.momentum.p μ)
+        Filter.atTop
+        (nhds (setup.state.momentum.p μ))
+  /-- Along the chosen family, the actual `J^0` component is the displayed
+  charge-normalized forward-limit entry. -/
+  energyCurrentComponent_eq :
+    ∀ n,
+      (offForward n).currentMatrixElement 0
+        (offForward n).statePrime.ket
+        (offForward n).state.ket =
+      forwardCurrentEntry chargeNormalization setup.state.momentum 0
+
+/-- Derive the exact selected-mode current client from component-level `J^0`
+forward-limit data. -/
+noncomputable def EnergyCurrentComponentForwardLimitClient.toExactCurrentForwardLimitClient
+    {H : Type _} [QuantumStateSpace H] {setup : CurrentBranchSetup H}
+    (client : EnergyCurrentComponentForwardLimitClient setup) :
+    ExactCurrentForwardLimitClient setup where
+  chargeNormalization := client.chargeNormalization
+  chargeNormalization_eq := client.chargeNormalization_eq
+  offForward := client.offForward
+  incomingState_eq := client.incomingState_eq
+  currentField_eq := client.currentField_eq
+  energyModeCoeff_eq := client.energyModeCoeff_eq
+  outgoingMomentum_tendsto := client.outgoingMomentum_tendsto
+  modeValue_eq_forward := by
+    intro n
+    calc
+      vectorModeValue
+          energyCurrentModeCoeff
+          (client.offForward n).currentMatrixElement
+          (client.offForward n).statePrime.ket
+          (client.offForward n).state.ket =
+        (client.offForward n).currentMatrixElement 0
+          (client.offForward n).statePrime.ket
+          (client.offForward n).state.ket :=
+          vectorModeValue_energyCurrent_eq_component
+            (client.offForward n).currentMatrixElement
+            (client.offForward n).statePrime.ket
+            (client.offForward n).state.ket
+      _ = forwardCurrentEntry
+            client.chargeNormalization setup.state.momentum 0 :=
+          client.energyCurrentComponent_eq n
+      _ = forwardVectorModeValue
+            energyCurrentModeCoeff
+            client.chargeNormalization
+            setup.state.momentum :=
+          (forwardVectorModeValue_energyCurrent_eq_component
+            client.chargeNormalization setup.state.momentum).symm
+
 /-- Construct the sequence-based current bridge from an exact-mode client. -/
 noncomputable def ExactCurrentForwardLimitClient.toCurrentForwardLimitBridge
     {H : Type _} [QuantumStateSpace H] {setup : CurrentBranchSetup H}
@@ -1192,6 +1304,76 @@ structure ExactEnergyStressForwardLimitClient (H : Type _) [QuantumStateSpace H]
         (offForward n).statePrime.ket
         (offForward n).state.ket =
       forwardTensorModeValue energyEnergyTensorModeCoeff targetState.momentum
+
+/-- Component-level client for the energy-energy stress forward-limit bridge.
+
+This asks source data for the actual `T^{00}` matrix-element identity along the
+off-forward family.  The selected tensor-mode equality required by the exact
+client is then derived from the component selector. -/
+structure EnergyStressComponentForwardLimitClient (H : Type _) [QuantumStateSpace H] where
+  /-- Incoming massless one-particle state whose stress tensor is being tested. -/
+  targetState : MasslessOneParticleState H
+  /-- The local stress tensor shared across the off-forward family. -/
+  stressTensor : RankTwoTensorDistribution H
+  /-- A sequence of off-forward rotation-frame setups approaching the forward limit. -/
+  offForward : ℕ → StressRotationFrameSetup H
+  /-- Each off-forward setup uses the same incoming state `|p,h⟩`. -/
+  incomingState_eq : ∀ n, (offForward n).state = targetState
+  /-- Each off-forward setup uses the same local stress tensor. -/
+  stressTensor_eq : ∀ n, (offForward n).stressTensor = stressTensor
+  /-- The selected tensor mode is the energy-energy coefficient along the sequence. -/
+  energyModeCoeff_eq :
+    ∀ n, (offForward n).tensorMode.coeff = energyEnergyTensorModeCoeff
+  /-- The outgoing momentum approaches the incoming momentum componentwise. -/
+  outgoingMomentum_tendsto :
+    ∀ μ : Fin 4,
+      Filter.Tendsto
+        (fun n => (offForward n).statePrime.momentum.p μ)
+        Filter.atTop
+        (nhds (targetState.momentum.p μ))
+  /-- Along the chosen family, the actual `T^{00}` component is the displayed
+  momentum-normalized forward-limit entry. -/
+  energyStressComponent_eq :
+    ∀ n,
+      (offForward n).stressMatrixElement 0 0
+        (offForward n).statePrime.ket
+        (offForward n).state.ket =
+      forwardStressTensorEntry targetState.momentum 0 0
+
+/-- Derive the exact selected-mode stress client from component-level `T^{00}`
+forward-limit data. -/
+noncomputable def EnergyStressComponentForwardLimitClient.toExactEnergyStressForwardLimitClient
+    {H : Type _} [QuantumStateSpace H]
+    (client : EnergyStressComponentForwardLimitClient H) :
+    ExactEnergyStressForwardLimitClient H where
+  targetState := client.targetState
+  stressTensor := client.stressTensor
+  offForward := client.offForward
+  incomingState_eq := client.incomingState_eq
+  stressTensor_eq := client.stressTensor_eq
+  energyModeCoeff_eq := client.energyModeCoeff_eq
+  outgoingMomentum_tendsto := client.outgoingMomentum_tendsto
+  modeValue_eq_forward := by
+    intro n
+    calc
+      tensorModeValue
+          energyEnergyTensorModeCoeff
+          (client.offForward n).stressMatrixElement
+          (client.offForward n).statePrime.ket
+          (client.offForward n).state.ket =
+        (client.offForward n).stressMatrixElement 0 0
+          (client.offForward n).statePrime.ket
+          (client.offForward n).state.ket :=
+          tensorModeValue_energyEnergy_eq_component
+            (client.offForward n).stressMatrixElement
+            (client.offForward n).statePrime.ket
+            (client.offForward n).state.ket
+      _ = forwardStressTensorEntry client.targetState.momentum 0 0 :=
+          client.energyStressComponent_eq n
+      _ = forwardTensorModeValue
+            energyEnergyTensorModeCoeff client.targetState.momentum :=
+          (forwardTensorModeValue_energyEnergy_eq_component
+            client.targetState.momentum).symm
 
 /-- Construct the energy-energy stress bridge from an exact-mode client. -/
 noncomputable def ExactEnergyStressForwardLimitClient.toEnergyStressForwardLimitBridge

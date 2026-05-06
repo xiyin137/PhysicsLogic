@@ -5509,8 +5509,23 @@ example :
   simp [PhysicsLogic.Paper.WeinbergWitten.theoremNames]
 
 example :
+    `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_component_forward_limit_client ∈
+      PhysicsLogic.Paper.WeinbergWitten.theoremNames := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.theoremNames]
+
+example :
+    `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one_from_component_forward_limit_client ∈
+      PhysicsLogic.Paper.WeinbergWitten.theoremNames := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.theoremNames]
+
+example :
     PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger.libraryTheorem =
-      `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one_from_exact_forward_limit_client := by
+      `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one_from_component_forward_limit_client := by
+  rfl
+
+example :
+    PhysicsLogic.Paper.WeinbergWitten.currentBranchFaithfulnessLedger.libraryTheorem =
+      `PhysicsLogic.Paper.WeinbergWitten.no_current_charge_for_spin_gt_half_from_component_forward_limit_client := by
   rfl
 
 example :
@@ -5567,7 +5582,7 @@ example :
 
 example :
     PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.mainConclusionTheorem =
-      some `PhysicsLogic.Paper.WeinbergWitten.weinbergWittenMainDerivationFromExactClients :=
+      some `PhysicsLogic.Paper.WeinbergWitten.weinbergWittenMainDerivationFromComponentClients :=
   rfl
 
 example :
@@ -5581,7 +5596,22 @@ example :
   simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
 
 example :
+    `PhysicsLogic.Paper.WeinbergWitten.weinbergWittenMainDerivationFromComponentClients ∈
+      PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.derivationTheorems := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
+
+example :
+    `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.toExactCurrentForwardLimitClient ∈
+      PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.argumentChain := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
+
+example :
     `PhysicsLogic.QFT.Smatrix.ExactCurrentForwardLimitClient.toCurrentForwardLimitBridge ∈
+      PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.argumentChain := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
+
+example :
+    `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.toExactEnergyStressForwardLimitClient ∈
       PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.argumentChain := by
   simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
 
@@ -5593,6 +5623,30 @@ example :
 example :
     `PhysicsLogic.QFT.Smatrix.EnergyStressForwardLimitBridge.exists_nonzero_offForwardMode ∈
       PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.argumentChain := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
+
+example :
+    ∃ step ∈ PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.argumentLedger,
+      step.step =
+          `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.toExactCurrentForwardLimitClient ∧
+        `PhysicsLogic.QFT.Smatrix.vectorModeValue_energyCurrent_eq_component ∈ step.dependsOn ∧
+        `PhysicsLogic.QFT.Smatrix.forwardVectorModeValue_energyCurrent_eq_component ∈ step.dependsOn ∧
+        PhysicsLogic.Paper.WeinbergWitten.currentForwardLimitSupport.id ∈ step.supports ∧
+        PaperGapCapture.theoremBoundary
+            `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient.toExactCurrentForwardLimitClient ∈
+          step.closes := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
+
+example :
+    ∃ step ∈ PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.argumentLedger,
+      step.step =
+          `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.toExactEnergyStressForwardLimitClient ∧
+        `PhysicsLogic.QFT.Smatrix.tensorModeValue_energyEnergy_eq_component ∈ step.dependsOn ∧
+        `PhysicsLogic.QFT.Smatrix.forwardTensorModeValue_energyEnergy_eq_component ∈ step.dependsOn ∧
+        PhysicsLogic.Paper.WeinbergWitten.stressForwardLimitSupport.id ∈ step.supports ∧
+        PaperGapCapture.theoremBoundary
+            `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient.toExactEnergyStressForwardLimitClient ∈
+          step.closes := by
   simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
 
 example :
@@ -5618,11 +5672,39 @@ example :
 example :
     ∃ boundary ∈
       PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.contentBoundaries,
+      boundary.item = `PhysicsLogic.QFT.Smatrix.EnergyCurrentComponentForwardLimitClient ∧
+        boundary.kind = PaperContentBoundaryKind.sourceBoundary ∧
+        PaperGapCapture.sourceClaim
+            PhysicsLogic.Paper.WeinbergWitten.currentForwardLimitSupport.id ∈
+          boundary.captures := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
+
+example :
+    ∃ boundary ∈
+      PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.contentBoundaries,
       boundary.item = `PhysicsLogic.QFT.Smatrix.EnergyStressForwardLimitBridge ∧
         boundary.kind = PaperContentBoundaryKind.sourceBoundary ∧
         PaperGapCapture.sourceClaim
             PhysicsLogic.Paper.WeinbergWitten.stressForwardLimitSupport.id ∈
           boundary.captures := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
+
+example :
+    ∃ boundary ∈
+      PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.contentBoundaries,
+      boundary.item = `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient ∧
+        boundary.kind = PaperContentBoundaryKind.sourceBoundary ∧
+        PaperGapCapture.sourceClaim
+            PhysicsLogic.Paper.WeinbergWitten.stressForwardLimitSupport.id ∈
+          boundary.captures := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
+
+example :
+    ∃ boundary ∈
+      PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.contentBoundaries,
+      boundary.item =
+          `PhysicsLogic.QFT.Smatrix.tensorModeValue_energyEnergy_eq_component ∧
+        boundary.kind = PaperContentBoundaryKind.derivedInLean := by
   simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
 
 example :
@@ -5645,6 +5727,11 @@ example :
 
 example :
     `PhysicsLogic.QFT.Smatrix.EnergyStressForwardLimitBridge ∈
+      PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.blockingGaps := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
+
+example :
+    `PhysicsLogic.QFT.Smatrix.EnergyStressComponentForwardLimitClient ∈
       PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.blockingGaps := by
   simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
 
