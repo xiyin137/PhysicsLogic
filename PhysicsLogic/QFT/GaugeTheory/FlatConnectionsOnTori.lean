@@ -141,6 +141,103 @@ theorem simultaneouslyConjugate_eq_of_commGroup {G : Type u} [CommGroup G]
 
 end CommutingTuple
 
+/-- Displayed holonomy data for a flat connection on the spatial three-torus.
+
+This is the nonabelian raw input before simultaneous conjugation: three
+holonomies, one for each fundamental cycle of `T³`, with explicit pairwise
+commutation laws. -/
+structure CommutingTriple (G : Type u) [Group G] where
+  first : G
+  second : G
+  third : G
+  first_second_commutes : first * second = second * first
+  first_third_commutes : first * third = third * first
+  second_third_commutes : second * third = third * second
+
+namespace CommutingTriple
+
+/-- Forget the displayed names of the three `T³` cycles and recover the
+uniform `Fin 3` commuting-tuple carrier. -/
+def toTuple {G : Type u} [Group G]
+    (triple : CommutingTriple G) : CommutingTuple G 3 where
+  generator := fun i : Fin 3 =>
+    if i = (0 : Fin 3) then triple.first
+    else if i = (1 : Fin 3) then triple.second
+    else triple.third
+  commutes := by
+    intro i j
+    fin_cases i <;> fin_cases j <;>
+      simp [triple.first_second_commutes, triple.first_third_commutes,
+        triple.second_third_commutes]
+
+/-- Display the three generators of a `Fin 3` commuting holonomy tuple. -/
+def ofTuple {G : Type u} [Group G]
+    (tuple : CommutingTuple G 3) : CommutingTriple G where
+  first := tuple.generator 0
+  second := tuple.generator 1
+  third := tuple.generator 2
+  first_second_commutes := tuple.commutes 0 1
+  first_third_commutes := tuple.commutes 0 2
+  second_third_commutes := tuple.commutes 1 2
+
+@[simp] theorem toTuple_generator_zero {G : Type u} [Group G]
+    (triple : CommutingTriple G) :
+    (toTuple triple).generator 0 = triple.first := by
+  simp [toTuple]
+
+@[simp] theorem toTuple_generator_one {G : Type u} [Group G]
+    (triple : CommutingTriple G) :
+    (toTuple triple).generator 1 = triple.second := by
+  simp [toTuple]
+
+@[simp] theorem toTuple_generator_two {G : Type u} [Group G]
+    (triple : CommutingTriple G) :
+    (toTuple triple).generator 2 = triple.third := by
+  simp [toTuple]
+
+@[simp] theorem ofTuple_toTuple {G : Type u} [Group G]
+    (triple : CommutingTriple G) :
+    ofTuple (toTuple triple) = triple := by
+  cases triple
+  simp [ofTuple, toTuple]
+
+@[simp] theorem toTuple_ofTuple {G : Type u} [Group G]
+    (tuple : CommutingTuple G 3) :
+    toTuple (ofTuple tuple) = tuple := by
+  apply CommutingTuple.generator_ext
+  intro i
+  fin_cases i <;> simp [ofTuple, toTuple]
+
+/-- The spatial three-torus tuple carrier is exactly a displayed commuting
+holonomy triple. -/
+noncomputable def equivCommutingTuple (G : Type u) [Group G] :
+    CommutingTriple G ≃ CommutingTuple G 3 where
+  toFun := toTuple
+  invFun := ofTuple
+  left_inv := ofTuple_toTuple
+  right_inv := toTuple_ofTuple
+
+end CommutingTriple
+
+namespace CommutingTuple
+
+/-- Equivalence from uniform `Fin 3` commuting tuples to displayed holonomy
+triples for the three spatial cycles of `T³`. -/
+noncomputable def t3EquivCommutingTriple (G : Type u) [Group G] :
+    CommutingTuple G 3 ≃ CommutingTriple G :=
+  (CommutingTriple.equivCommutingTuple G).symm
+
+theorem t3EquivCommutingTriple_apply {G : Type u} [Group G]
+    (tuple : CommutingTuple G 3) :
+    let triple := (t3EquivCommutingTriple G) tuple
+    triple.first = tuple.generator 0 ∧
+      triple.second = tuple.generator 1 ∧
+        triple.third = tuple.generator 2 := by
+  simp [t3EquivCommutingTriple, CommutingTriple.equivCommutingTuple,
+    CommutingTriple.ofTuple]
+
+end CommutingTuple
+
 /-- Classical flat-connection moduli on `Tⁿ` at the holonomy level. -/
 def FlatModuli (G : Type u) [Group G] (n : ℕ) : Type u :=
   Quotient (CommutingTuple.conjugationSetoid G n)
