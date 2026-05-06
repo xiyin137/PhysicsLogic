@@ -463,6 +463,13 @@ structure SUNSectorCountSourceBoundary
   sectorModelSupportMatches :
     letI : Group t3Reduction.GaugeGroup := t3Reduction.gaugeGroupStructure
     sectorModel.support = sunVacuumSectorCountSupport.id
+  t3RepresentativeModel :
+    letI : Group t3Reduction.GaugeGroup := t3Reduction.gaugeGroupStructure
+    GaugeRankT3ClassicalRepresentativeModel
+      t3Reduction.quantizedSector gaugeRank
+  t3RepresentativeModelSupportMatches :
+    letI : Group t3Reduction.GaugeGroup := t3Reduction.gaugeGroupStructure
+    t3RepresentativeModel.support = sunVacuumSectorCountSupport.id
   flatTorusQuantizationBoundary :
     letI : Group t3Reduction.GaugeGroup := t3Reduction.gaugeGroupStructure
     PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary
@@ -521,6 +528,48 @@ theorem sectorModelSupport_eq_assumption
     boundary.t3Reduction.gaugeGroupStructure
   rw [boundary.sectorModelSupportMatches]
   rfl
+
+theorem t3RepresentativeModelSupport_eq_assumption
+    {framework : WittenIndexFramework}
+    (boundary : SUNSectorCountSourceBoundary framework) :
+    letI : Group boundary.t3Reduction.GaugeGroup :=
+      boundary.t3Reduction.gaugeGroupStructure
+    boundary.t3RepresentativeModel.support =
+      mkSupportId AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN := by
+  letI : Group boundary.t3Reduction.GaugeGroup :=
+    boundary.t3Reduction.gaugeGroupStructure
+  rw [boundary.t3RepresentativeModelSupportMatches]
+  rfl
+
+theorem t3RepresentativeModel_card_eq_gaugeRank
+    {framework : WittenIndexFramework}
+    (boundary : SUNSectorCountSourceBoundary framework) :
+    letI : Group boundary.t3Reduction.GaugeGroup :=
+      boundary.t3Reduction.gaugeGroupStructure
+    letI : Fintype boundary.t3Reduction.quantizedSector.Sector :=
+      boundary.t3RepresentativeModel.toCount.sectorFintype
+    Fintype.card boundary.t3Reduction.quantizedSector.Sector =
+      boundary.gaugeRank := by
+  letI : Group boundary.t3Reduction.GaugeGroup :=
+    boundary.t3Reduction.gaugeGroupStructure
+  exact boundary.t3RepresentativeModel.card_eq_gaugeRank
+
+theorem classicalProjection_eq_t3Representative
+    {framework : WittenIndexFramework}
+    (boundary : SUNSectorCountSourceBoundary framework) :
+    letI : Group boundary.t3Reduction.GaugeGroup :=
+      boundary.t3Reduction.gaugeGroupStructure
+    ∀ sector : boundary.t3Reduction.quantizedSector.Sector,
+      boundary.t3Reduction.quantizedSector.classicalFlatConnection sector =
+        FlatModuli.t3TripleQuotientEquiv boundary.t3Reduction.GaugeGroup
+          (boundary.t3RepresentativeModel.representative
+            (boundary.t3RepresentativeModel.labeling.sectorEquivGaugeLabels sector)) := by
+  letI : Group boundary.t3Reduction.GaugeGroup :=
+    boundary.t3Reduction.gaugeGroupStructure
+  intro sector
+  exact
+    boundary.t3RepresentativeModel.classicalProjection_eq_tripleRepresentative
+      sector
 
 theorem flatTorusQuantizationBoundaryModel_eq_sectorModel
     {framework : WittenIndexFramework}
@@ -2609,6 +2658,17 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianT3HolonomyTripleEquiv_ofGenerators,
     `PhysicsLogic.QFT.GaugeTheory.FlatModuli.card_abelian,
     `PhysicsLogic.QFT.GaugeTheory.FlatModuli.card_abelianT3,
+    `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector,
+    `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledByT3TripleModuli,
+    `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledByT3TripleModuli_support,
+    `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledByT3TripleModuli_classicalFlatConnection,
+    `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel,
+    `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.ofRepresentatives,
+    `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.toCount,
+    `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.rank_positive,
+    `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.card_eq_gaugeRank,
+    `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.count_support_eq_model,
+    `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.classicalProjection_eq_tripleRepresentative,
     `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary,
     `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary.classicalHolonomyCarrier_eq_commutingTuple,
     `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary.classicalModuliCarrier_eq_flatModuli,
@@ -2618,6 +2678,8 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModelSupportMatches,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.t3RepresentativeModel,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.t3RepresentativeModelSupportMatches,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.flatTorusQuantizationBoundary,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.flatTorusQuantizationModelMatches,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.flatTorusQuantizationSupportDependencies,
@@ -2627,6 +2689,9 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.toIndexReduction_rankSupport,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateSupport_eq_assumption,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModelSupport_eq_assumption,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.t3RepresentativeModelSupport_eq_assumption,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.t3RepresentativeModel_card_eq_gaugeRank,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.classicalProjection_eq_t3Representative,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.flatTorusQuantizationBoundaryModel_eq_sectorModel,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.flatTorusQuantizationBoundarySupportDependencies_eq_paperSupports,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.flatTorusQuantizationBoundaryClassicalHolonomyCarrier_eq_commutingTuple,
@@ -3145,6 +3210,36 @@ def argumentLedger : List PaperArgumentStep :=
       closes :=
         [ .theoremBoundary
             `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.simultaneousConjugation_toTuple_nonempty_iff ] },
+    { step :=
+        `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.classicalProjection_eq_tripleRepresentative
+      kind := .bridge
+      dependsOn :=
+        [ `PhysicsLogic.QFT.GaugeTheory.CommutingTuple,
+          `PhysicsLogic.QFT.GaugeTheory.CommutingTriple,
+          `PhysicsLogic.QFT.GaugeTheory.CommutingTriple.conjugationSetoid,
+          `PhysicsLogic.QFT.GaugeTheory.FlatModuli,
+          `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3Triple,
+          `PhysicsLogic.QFT.GaugeTheory.FlatModuli.t3TripleQuotientEquiv,
+          `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector,
+          `PhysicsLogic.QFT.GaugeTheory.GaugeRankSectorLabeling ]
+      produces :=
+        [ `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledByT3TripleModuli,
+          `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledByT3TripleModuli_support,
+          `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledByT3TripleModuli_classicalFlatConnection,
+          `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel,
+          `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.ofRepresentatives,
+          `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.toCount,
+          `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.rank_positive,
+          `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.card_eq_gaugeRank,
+          `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.count_support_eq_model,
+          `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.classicalProjection_eq_tripleRepresentative ]
+      supports :=
+        [ t3FlatHolonomyModuliSupport.id,
+          t3FlatSectorQuantizationSupport.id,
+          sunVacuumSectorCountSupport.id ]
+      closes :=
+        [ .theoremBoundary
+            `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.classicalProjection_eq_tripleRepresentative ] },
     { step := `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary
       kind := .hypothesis
       dependsOn :=
@@ -3157,6 +3252,9 @@ def argumentLedger : List PaperArgumentStep :=
           `PhysicsLogic.QFT.GaugeTheory.FlatModuli,
           `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3Triple,
           `PhysicsLogic.QFT.GaugeTheory.FlatModuli.t3TripleQuotientEquiv,
+          `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledByT3TripleModuli,
+          `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel,
+          `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.classicalProjection_eq_tripleRepresentative,
           `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary,
           `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt,
           `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel,
@@ -3179,6 +3277,8 @@ def argumentLedger : List PaperArgumentStep :=
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModelSupportMatches,
+          `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.t3RepresentativeModel,
+          `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.t3RepresentativeModelSupportMatches,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.flatTorusQuantizationBoundary,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.flatTorusQuantizationModelMatches,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.flatTorusQuantizationSupportDependencies,
@@ -3188,6 +3288,9 @@ def argumentLedger : List PaperArgumentStep :=
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.toIndexReduction_rankSupport,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateSupport_eq_assumption,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModelSupport_eq_assumption,
+          `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.t3RepresentativeModelSupport_eq_assumption,
+          `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.t3RepresentativeModel_card_eq_gaugeRank,
+          `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.classicalProjection_eq_t3Representative,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.flatTorusQuantizationBoundaryModel_eq_sectorModel,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.flatTorusQuantizationBoundarySupportDependencies_eq_paperSupports,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.flatTorusQuantizationBoundaryClassicalHolonomyCarrier_eq_commutingTuple,
@@ -3248,6 +3351,12 @@ def argumentLedger : List PaperArgumentStep :=
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.indexComputationSectorCountSupport_eq_assumption,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel_card_eq_gaugeRank,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModel_card_eq_gaugeRank,
+          `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.t3RepresentativeModel_card_eq_gaugeRank,
+          `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.classicalProjection_eq_t3Representative,
+          `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledByT3TripleModuli,
+          `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel,
+          `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.card_eq_gaugeRank,
+          `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.classicalProjection_eq_tripleRepresentative,
           `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt,
           `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel.rankLabeledAt,
           `PhysicsLogic.QFT.GaugeTheory.GaugeRankSectorLabeling.card_eq_gaugeRank,
@@ -3298,6 +3407,8 @@ def argumentLedger : List PaperArgumentStep :=
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.flatTorusQuantizationBoundarySupportDependencies_eq_paperSupports,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel_card_eq_gaugeRank,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModel_card_eq_gaugeRank,
+          `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.t3RepresentativeModel_card_eq_gaugeRank,
+          `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.classicalProjection_eq_t3Representative,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel_classicalProjection_eq_base,
           `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModel_classicalProjection_eq_base,
           `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionGaugeRankLabeling,
@@ -4093,7 +4204,21 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary.rankModel_card_eq_gaugeRank,
     `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary.rankModel_classicalProjection_eq_base,
     `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary.supportDependencies_eq_declared,
+    `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector,
+    `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledByT3TripleModuli,
+    `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledByT3TripleModuli_support,
+    `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledByT3TripleModuli_classicalFlatConnection,
+    `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel,
+    `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.ofRepresentatives,
+    `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.toCount,
+    `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.rank_positive,
+    `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.card_eq_gaugeRank,
+    `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.count_support_eq_model,
+    `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.classicalProjection_eq_tripleRepresentative,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.t3RepresentativeModelSupport_eq_assumption,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.t3RepresentativeModel_card_eq_gaugeRank,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.classicalProjection_eq_t3Representative,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.flatTorusQuantizationBoundaryModel_eq_sectorModel,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.flatTorusQuantizationBoundarySupportDependencies_eq_paperSupports,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.flatTorusQuantizationBoundaryClassicalHolonomyCarrier_eq_commutingTuple,
@@ -4879,6 +5004,38 @@ def readerReconstruction : ReaderReconstructionTest :=
           captures :=
             [ .assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN ] },
         { item :=
+            `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledByT3TripleModuli
+          kind := .suppliedParameter
+          dependsOn :=
+            [ `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3Triple,
+              `PhysicsLogic.QFT.GaugeTheory.FlatModuli.t3TripleQuotientEquiv ]
+          supports :=
+            [ t3FlatHolonomyModuliSupport.id,
+              t3FlatSectorQuantizationSupport.id,
+              sunVacuumSectorCountSupport.id ]
+          captures :=
+            [ .assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN,
+              .sourceClaim t3FlatSectorQuantizationSupport.id,
+              .sourceClaim sunVacuumSectorCountSupport.id ] },
+        { item :=
+            `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel
+          kind := .sourceBoundary
+          dependsOn :=
+            [ `PhysicsLogic.QFT.GaugeTheory.GaugeRankSectorLabeling,
+              `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3Triple,
+              `PhysicsLogic.QFT.GaugeTheory.FlatModuli.t3TripleQuotientEquiv,
+              `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledByT3TripleModuli ]
+          supports :=
+            [ t3FlatHolonomyModuliSupport.id,
+              t3FlatSectorQuantizationSupport.id,
+              sunVacuumSectorCountSupport.id ]
+          captures :=
+            [ .assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN,
+              .sourceClaim t3FlatSectorQuantizationSupport.id,
+              .sourceClaim sunVacuumSectorCountSupport.id,
+              .theoremBoundary
+                `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.classicalProjection_eq_tripleRepresentative ] },
+        { item :=
             `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary
           kind := .sourceBoundary
           dependsOn :=
@@ -4890,7 +5047,8 @@ def readerReconstruction : ReaderReconstructionTest :=
               `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3Triple,
               `PhysicsLogic.QFT.GaugeTheory.FlatModuli.t3TripleQuotientEquiv,
               `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector,
-              `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel ]
+              `PhysicsLogic.QFT.GaugeTheory.GaugeRankQuantizedVacuumSectorModel,
+              `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel ]
           supports :=
             [ t3FlatHolonomyModuliSupport.id,
               t3FlatSectorQuantizationSupport.id,
@@ -4956,6 +5114,7 @@ def readerReconstruction : ReaderReconstructionTest :=
               `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3Triple,
               `PhysicsLogic.QFT.GaugeTheory.FlatModuli.t3TripleQuotientEquiv,
               `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary,
+              `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel,
               `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt,
               `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate ]
           supports :=
@@ -4970,6 +5129,23 @@ def readerReconstruction : ReaderReconstructionTest :=
                 `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary,
               .theoremBoundary
                 `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate ] },
+        { item :=
+            `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.classicalProjection_eq_t3Representative
+          kind := .argumentShape
+          dependsOn :=
+            [ `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary,
+              `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledByT3TripleModuli,
+              `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel,
+              `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.classicalProjection_eq_tripleRepresentative,
+              `PhysicsLogic.QFT.GaugeTheory.FlatModuli.t3TripleQuotientEquiv ]
+          supports :=
+            [ t3FlatHolonomyModuliSupport.id,
+              t3FlatSectorQuantizationSupport.id,
+              sunVacuumSectorCountSupport.id ]
+          captures :=
+            [ .assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN,
+              .sourceClaim t3FlatSectorQuantizationSupport.id,
+              .sourceClaim sunVacuumSectorCountSupport.id ] },
         { item :=
             `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel_classicalProjection_eq_base
           kind := .argumentShape
@@ -5096,6 +5272,7 @@ def readerReconstruction : ReaderReconstructionTest :=
         `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary,
         `PhysicsLogic.QFT.Supersymmetry.ContinuumIndexVacuumBridge,
         `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary,
+        `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel,
         `PhysicsLogic.QFT.Supersymmetry.QuantizedVacuumSectorIndexComputation,
         `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary,
         `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate,
@@ -5106,6 +5283,8 @@ def readerReconstruction : ReaderReconstructionTest :=
         .sourceClaim sunVacuumSectorCountSupport.id,
         .theoremBoundary
           `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary,
+        .theoremBoundary
+          `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.classicalProjection_eq_tripleRepresentative,
         .theoremBoundary
           `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate,
         .theoremBoundary

@@ -567,6 +567,41 @@ theorem rankLabeledAt_classicalFlatConnection {G : Type u} [Group G] {n : ℕ}
       classicalBase :=
   rfl
 
+/-- A rank-labeled sector whose classical projection is supplied by displayed
+`T³` triple-quotient representatives.
+
+Unlike `rankLabeledAt`, this construction does not collapse every quantum
+sector to one classical point.  It is still a boundary-facing construction:
+the representative list and its physical interpretation must be justified by a
+paper-specific sector-count or quantization theorem. -/
+noncomputable def rankLabeledByT3TripleModuli {G : Type u} [Group G]
+    {gaugeRank : ℕ}
+    (representative : Fin gaugeRank -> FlatModuliT3Triple G)
+    (support : PhysicsLogic.PaperLogic.SupportId) :
+    QuantizedVacuumSector.{u, 0} G 3 where
+  Sector := Fin gaugeRank
+  classicalFlatConnection :=
+    fun label => FlatModuli.t3TripleQuotientEquiv G (representative label)
+  support := support
+
+theorem rankLabeledByT3TripleModuli_support {G : Type u} [Group G]
+    {gaugeRank : ℕ}
+    (representative : Fin gaugeRank -> FlatModuliT3Triple G)
+    (support : PhysicsLogic.PaperLogic.SupportId) :
+    (rankLabeledByT3TripleModuli
+      (G := G) representative support).support = support :=
+  rfl
+
+theorem rankLabeledByT3TripleModuli_classicalFlatConnection
+    {G : Type u} [Group G] {gaugeRank : ℕ}
+    (representative : Fin gaugeRank -> FlatModuliT3Triple G)
+    (support : PhysicsLogic.PaperLogic.SupportId)
+    (sector : Fin gaugeRank) :
+    (rankLabeledByT3TripleModuli
+      (G := G) representative support).classicalFlatConnection sector =
+      FlatModuli.t3TripleQuotientEquiv G (representative sector) :=
+  rfl
+
 end QuantizedVacuumSector
 
 /-- Gauge-rank labels for a finite quantized flat-torus vacuum sector.
@@ -728,6 +763,84 @@ theorem sector_nonempty {G : Type u} [Group G] {n gaugeRank : ℕ}
   model.toCount.sector_nonempty
 
 end GaugeRankQuantizedVacuumSectorModel
+
+/-- A rank-indexed `T³` sector model with displayed representatives in the raw
+commuting-triple quotient.
+
+This is the interface needed before a Witten-style `SU(N)` count can become
+contentful: labels are tied to points of `FlatModuliT3Triple`, rather than only
+to a bare cardinality or a constant classical projection. -/
+structure GaugeRankT3ClassicalRepresentativeModel {G : Type u} [Group G]
+    (sector : QuantizedVacuumSector.{u, v} G 3) (gaugeRank : ℕ) where
+  labeling : GaugeRankSectorLabeling sector gaugeRank
+  representative : Fin gaugeRank -> FlatModuliT3Triple G
+  classicalProjection_eq_representative :
+    ∀ sectorLabel : sector.Sector,
+      sector.classicalFlatConnection sectorLabel =
+        FlatModuli.t3TripleQuotientEquiv G
+          (representative (labeling.sectorEquivGaugeLabels sectorLabel))
+  support : PhysicsLogic.PaperLogic.SupportId
+  labelingSupportMatches : labeling.support = support
+
+namespace GaugeRankT3ClassicalRepresentativeModel
+
+noncomputable def ofRepresentatives {G : Type u} [Group G] {gaugeRank : ℕ}
+    (representative : Fin gaugeRank -> FlatModuliT3Triple G)
+    (support : PhysicsLogic.PaperLogic.SupportId)
+    (h_rank : 0 < gaugeRank) :
+    GaugeRankT3ClassicalRepresentativeModel
+      (QuantizedVacuumSector.rankLabeledByT3TripleModuli
+        (G := G) representative support)
+      gaugeRank where
+  labeling :=
+    { sectorEquivGaugeLabels := Equiv.refl (Fin gaugeRank)
+      gaugeRank_positive := h_rank
+      support := support }
+  representative := representative
+  classicalProjection_eq_representative := by
+    intro sector
+    exact QuantizedVacuumSector.rankLabeledByT3TripleModuli_classicalFlatConnection
+      representative support sector
+  support := support
+  labelingSupportMatches := rfl
+
+noncomputable def toCount {G : Type u} [Group G] {gaugeRank : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G 3}
+    (model : GaugeRankT3ClassicalRepresentativeModel sector gaugeRank) :
+    QuantizedVacuumSectorCount sector :=
+  model.labeling.toCount
+
+theorem rank_positive {G : Type u} [Group G] {gaugeRank : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G 3}
+    (model : GaugeRankT3ClassicalRepresentativeModel sector gaugeRank) :
+    0 < gaugeRank :=
+  model.labeling.gaugeRank_positive
+
+theorem card_eq_gaugeRank {G : Type u} [Group G] {gaugeRank : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G 3}
+    (model : GaugeRankT3ClassicalRepresentativeModel sector gaugeRank) :
+    letI : Fintype sector.Sector := model.toCount.sectorFintype
+    Fintype.card sector.Sector = gaugeRank := by
+  letI : Fintype sector.Sector := model.toCount.sectorFintype
+  exact model.labeling.card_eq_gaugeRank
+
+theorem count_support_eq_model {G : Type u} [Group G] {gaugeRank : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G 3}
+    (model : GaugeRankT3ClassicalRepresentativeModel sector gaugeRank) :
+    model.toCount.support = model.support :=
+  model.labelingSupportMatches
+
+theorem classicalProjection_eq_tripleRepresentative {G : Type u} [Group G]
+    {gaugeRank : ℕ} {sector : QuantizedVacuumSector.{u, v} G 3}
+    (model : GaugeRankT3ClassicalRepresentativeModel sector gaugeRank)
+    (sectorLabel : sector.Sector) :
+    sector.classicalFlatConnection sectorLabel =
+      FlatModuli.t3TripleQuotientEquiv G
+        (model.representative
+          (model.labeling.sectorEquivGaugeLabels sectorLabel)) :=
+  model.classicalProjection_eq_representative sectorLabel
+
+end GaugeRankT3ClassicalRepresentativeModel
 
 /-- Boundary between raw flat-torus holonomy moduli and a finite quantized
 vacuum-sector rank model.
