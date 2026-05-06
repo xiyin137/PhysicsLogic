@@ -1586,6 +1586,11 @@ example :
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
 
 example :
+    `PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianT3HolonomyTripleEquiv_ofGenerators ∈
+      PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
+  simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
+
+example :
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.flatTorusQuantizationBoundarySupportDependencies_eq_paperSupports ∈
       PhysicsLogic.Papers.WittenConstraints.argumentChainRecords := by
   simp [PhysicsLogic.Papers.WittenConstraints.argumentChainRecords]
@@ -4463,6 +4468,18 @@ example :
     ∃ boundary ∈
       PhysicsLogic.Papers.WittenConstraints.readerReconstruction.contentBoundaries,
       boundary.item =
+        `PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianT3HolonomyTripleEquiv_ofGenerators ∧
+        boundary.kind = PaperContentBoundaryKind.derivedInLean ∧
+        `PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianT3HolonomyTripleEquiv ∈
+          boundary.dependsOn ∧
+        PhysicsLogic.Papers.WittenConstraints.t3FlatHolonomyModuliSupport.id ∈
+          boundary.supports := by
+  simp [PhysicsLogic.Papers.WittenConstraints.readerReconstruction]
+
+example :
+    ∃ boundary ∈
+      PhysicsLogic.Papers.WittenConstraints.readerReconstruction.contentBoundaries,
+      boundary.item =
         `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel_classicalProjection_eq_base ∧
         boundary.kind = PaperContentBoundaryKind.argumentShape ∧
         `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt_classicalFlatConnection ∈
@@ -5631,6 +5648,18 @@ example {G : Type} [CommGroup G] [Fintype G] :
     Fintype.card (PhysicsLogic.QFT.GaugeTheory.FlatModuliT3 G) =
       Fintype.card G ^ 3 :=
   PhysicsLogic.QFT.GaugeTheory.FlatModuli.card_abelianT3 G
+
+example {G : Type} [CommGroup G] (g0 g1 g2 : G) :
+    PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianT3HolonomyTripleEquiv G
+        (PhysicsLogic.QFT.GaugeTheory.FlatModuli.ofCommutingTuple
+          (PhysicsLogic.QFT.GaugeTheory.CommutingTuple.ofGenerators
+            (fun i : Fin 3 =>
+              if i = (0 : Fin 3) then g0
+              else if i = (1 : Fin 3) then g1
+              else g2))) =
+      (g0, g1, g2) :=
+  PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianT3HolonomyTripleEquiv_ofGenerators
+    g0 g1 g2
 
 example :
     ∃ inst : Fintype su2QuantizedVacuumSectorT3.Sector,

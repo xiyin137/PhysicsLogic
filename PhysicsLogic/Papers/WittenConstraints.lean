@@ -2589,6 +2589,8 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.QFT.GaugeTheory.CommutingTuple,
     `PhysicsLogic.QFT.GaugeTheory.FlatModuli,
     `PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianHolonomyEquiv,
+    `PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianT3HolonomyTripleEquiv,
+    `PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianT3HolonomyTripleEquiv_ofGenerators,
     `PhysicsLogic.QFT.GaugeTheory.FlatModuli.card_abelian,
     `PhysicsLogic.QFT.GaugeTheory.FlatModuli.card_abelianT3,
     `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary,
@@ -3988,6 +3990,8 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.SU2T3VacuumSectorStep.sectorRankModel,
     `PhysicsLogic.QFT.GaugeTheory.CommutingTuple,
     `PhysicsLogic.QFT.GaugeTheory.FlatModuli,
+    `PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianT3HolonomyTripleEquiv,
+    `PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianT3HolonomyTripleEquiv_ofGenerators,
     `PhysicsLogic.QFT.GaugeTheory.FlatModuli.card_abelian,
     `PhysicsLogic.QFT.GaugeTheory.FlatModuli.card_abelianT3,
     `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary,
@@ -4808,6 +4812,14 @@ def readerReconstruction : ReaderReconstructionTest :=
           dependsOn :=
             [ `PhysicsLogic.QFT.GaugeTheory.FlatModuli.card_abelian,
               `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3 ]
+          supports := [t3FlatHolonomyModuliSupport.id] },
+        { item :=
+            `PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianT3HolonomyTripleEquiv_ofGenerators
+          kind := .derivedInLean
+          dependsOn :=
+            [ `PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianT3HolonomyTripleEquiv,
+              `PhysicsLogic.QFT.GaugeTheory.FlatModuli.fin3FunctionEquivTriple,
+              `PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianHolonomyEquiv_ofGenerators ]
           supports := [t3FlatHolonomyModuliSupport.id] },
         { item :=
             `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary

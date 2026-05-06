@@ -228,6 +228,44 @@ theorem card_abelianT3 (G : Type u) [CommGroup G] [Fintype G] :
     _ = Fintype.card G ^ Fintype.card (Fin 3) := Fintype.card_fun
     _ = Fintype.card G ^ 3 := by rw [Fintype.card_fin]
 
+/-- Functions from the three torus cycles are equivalent to displayed
+holonomy triples. -/
+noncomputable def fin3FunctionEquivTriple (G : Type u) :
+    (Fin 3 -> G) ≃ G × G × G where
+  toFun := fun holonomy => (holonomy 0, holonomy 1, holonomy 2)
+  invFun := fun triple i =>
+    if i = (0 : Fin 3) then triple.1
+    else if i = (1 : Fin 3) then triple.2.1
+    else triple.2.2
+  left_inv := by
+    intro holonomy
+    funext i
+    fin_cases i <;> simp
+  right_inv := by
+    intro triple
+    rcases triple with ⟨g0, g1, g2⟩
+    simp
+
+/-- For abelian gauge groups, raw flat moduli on `T³` are equivalent to a
+displayed triple of commuting holonomies. -/
+noncomputable def abelianT3HolonomyTripleEquiv (G : Type u) [CommGroup G] :
+    FlatModuliT3 G ≃ G × G × G :=
+  (abelianHolonomyEquiv G 3).trans (fin3FunctionEquivTriple G)
+
+/-- The displayed abelian `T³` holonomy tuple maps to its three generators. -/
+theorem abelianT3HolonomyTripleEquiv_ofGenerators {G : Type u} [CommGroup G]
+    (g0 g1 g2 : G) :
+    abelianT3HolonomyTripleEquiv G
+        (ofCommutingTuple
+          (CommutingTuple.ofGenerators
+            (fun i : Fin 3 =>
+              if i = (0 : Fin 3) then g0
+              else if i = (1 : Fin 3) then g1
+              else g2))) =
+      (g0, g1, g2) := by
+  simp [abelianT3HolonomyTripleEquiv, fin3FunctionEquivTriple,
+    abelianHolonomyEquiv_ofGenerators]
+
 theorem ofCommutingTuple_eq_iff_eq_of_commGroup {G : Type u} [CommGroup G]
     {n : ℕ} {left right : CommutingTuple G n} :
     ofCommutingTuple left = ofCommutingTuple right ↔ left = right := by
