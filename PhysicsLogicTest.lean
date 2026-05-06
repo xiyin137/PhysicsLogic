@@ -5510,7 +5510,7 @@ example :
 
 example :
     PhysicsLogic.Paper.WeinbergWitten.stressBranchFaithfulnessLedger.libraryTheorem =
-      `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one_from_energy_forward_limit_bridge := by
+      `PhysicsLogic.Paper.WeinbergWitten.no_local_stress_tensor_for_spin_gt_one_from_exact_forward_limit_client := by
   rfl
 
 example :
@@ -5567,12 +5567,27 @@ example :
 
 example :
     PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.mainConclusionTheorem =
-      some `PhysicsLogic.Paper.WeinbergWitten.weinbergWittenMainDerivation :=
+      some `PhysicsLogic.Paper.WeinbergWitten.weinbergWittenMainDerivationFromExactClients :=
   rfl
 
 example :
     `PhysicsLogic.Paper.WeinbergWitten.weinbergWittenMainDerivation ∈
       PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.derivationTheorems := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
+
+example :
+    `PhysicsLogic.Paper.WeinbergWitten.weinbergWittenMainDerivationFromExactClients ∈
+      PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.derivationTheorems := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
+
+example :
+    `PhysicsLogic.QFT.Smatrix.ExactCurrentForwardLimitClient.toCurrentForwardLimitBridge ∈
+      PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.argumentChain := by
+  simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
+
+example :
+    `PhysicsLogic.QFT.Smatrix.ExactEnergyStressForwardLimitClient.toEnergyStressForwardLimitBridge ∈
+      PhysicsLogic.Paper.WeinbergWitten.readerReconstruction.argumentChain := by
   simp [PhysicsLogic.Paper.WeinbergWitten.readerReconstruction]
 
 example :

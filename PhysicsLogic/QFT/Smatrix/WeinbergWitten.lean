@@ -778,6 +778,79 @@ structure CurrentForwardLimitBridge
           chargeNormalization
           setup.state.momentum))
 
+/-- Exact-mode client for constructing a current forward-limit bridge.
+
+This is a stricter source-facing interface than `CurrentForwardLimitBridge`:
+instead of supplying mode-value continuity directly, a client supplies an
+off-forward family whose selected energy-current mode is pointwise equal to the
+displayed forward-limit normalization.  Lean then derives the bridge
+convergence field. -/
+structure ExactCurrentForwardLimitClient
+    {H : Type _} [QuantumStateSpace H] (setup : CurrentBranchSetup H) where
+  /-- Real charge normalization used in the forward current matrix element. -/
+  chargeNormalization : ℝ
+  /-- The real charge normalization agrees with the displayed charge functional. -/
+  chargeNormalization_eq :
+    setup.chargeFunctional setup.state.ket = ((chargeNormalization : ℝ) : ℂ)
+  /-- A sequence of off-forward rotation-frame setups approaching the forward limit. -/
+  offForward : ℕ → CurrentRotationFrameSetup H
+  /-- Each off-forward setup uses the same incoming state `|p,h⟩`. -/
+  incomingState_eq : ∀ n, (offForward n).state = setup.state
+  /-- Each off-forward setup uses the same operator-valued current. -/
+  currentField_eq : ∀ n, (offForward n).currentField = setup.currentField
+  /-- The selected mode is the energy-current component along the sequence. -/
+  energyModeCoeff_eq : ∀ n, (offForward n).vectorMode.coeff = energyCurrentModeCoeff
+  /-- The outgoing momentum approaches the incoming momentum componentwise. -/
+  outgoingMomentum_tendsto :
+    ∀ μ : Fin 4,
+      Filter.Tendsto
+        (fun n => (offForward n).statePrime.momentum.p μ)
+        Filter.atTop
+        (nhds (setup.state.momentum.p μ))
+  /-- Along the chosen family, the selected energy-current mode is already the
+  displayed forward-limit normalization. -/
+  modeValue_eq_forward :
+    ∀ n,
+      vectorModeValue
+        energyCurrentModeCoeff
+        (offForward n).currentMatrixElement
+        (offForward n).statePrime.ket
+        (offForward n).state.ket =
+      forwardVectorModeValue
+        energyCurrentModeCoeff
+        chargeNormalization
+        setup.state.momentum
+
+/-- Construct the sequence-based current bridge from an exact-mode client. -/
+noncomputable def ExactCurrentForwardLimitClient.toCurrentForwardLimitBridge
+    {H : Type _} [QuantumStateSpace H] {setup : CurrentBranchSetup H}
+    (client : ExactCurrentForwardLimitClient setup) :
+    CurrentForwardLimitBridge setup where
+  chargeNormalization := client.chargeNormalization
+  chargeNormalization_eq := client.chargeNormalization_eq
+  offForward := client.offForward
+  incomingState_eq := client.incomingState_eq
+  currentField_eq := client.currentField_eq
+  energyModeCoeff_eq := client.energyModeCoeff_eq
+  outgoingMomentum_tendsto := client.outgoingMomentum_tendsto
+  modeValue_tendsto := by
+    have h_eq :
+        (fun n =>
+          vectorModeValue
+            energyCurrentModeCoeff
+            (client.offForward n).currentMatrixElement
+            (client.offForward n).statePrime.ket
+            (client.offForward n).state.ket) =
+          fun _ : ℕ =>
+            forwardVectorModeValue
+              energyCurrentModeCoeff
+              client.chargeNormalization
+              setup.state.momentum := by
+      funext n
+      exact client.modeValue_eq_forward n
+    rw [h_eq]
+    exact tendsto_const_nhds
+
 /-- The chosen off-forward energy-current mode along the forward-limit
 sequence. -/
 noncomputable def CurrentForwardLimitBridge.offForwardModeValue
@@ -1081,6 +1154,73 @@ structure EnergyStressForwardLimitBridge (H : Type _) [QuantumStateSpace H] wher
           (offForward n).state.ket)
       Filter.atTop
       (nhds (forwardTensorModeValue energyEnergyTensorModeCoeff targetState.momentum))
+
+/-- Exact-mode client for constructing an energy-energy stress forward-limit bridge.
+
+This strengthens the source boundary for clients that can identify the selected
+`T^{00}` off-forward mode pointwise with the displayed momentum-normalized
+forward value.  The generic bridge continuity field is then derived in Lean
+from this exact law. -/
+structure ExactEnergyStressForwardLimitClient (H : Type _) [QuantumStateSpace H] where
+  /-- Incoming massless one-particle state whose stress tensor is being tested. -/
+  targetState : MasslessOneParticleState H
+  /-- The local stress tensor shared across the off-forward family. -/
+  stressTensor : RankTwoTensorDistribution H
+  /-- A sequence of off-forward rotation-frame setups approaching the forward limit. -/
+  offForward : ℕ → StressRotationFrameSetup H
+  /-- Each off-forward setup uses the same incoming state `|p,h⟩`. -/
+  incomingState_eq : ∀ n, (offForward n).state = targetState
+  /-- Each off-forward setup uses the same local stress tensor. -/
+  stressTensor_eq : ∀ n, (offForward n).stressTensor = stressTensor
+  /-- The selected tensor mode is the energy-energy coefficient along the sequence. -/
+  energyModeCoeff_eq :
+    ∀ n, (offForward n).tensorMode.coeff = energyEnergyTensorModeCoeff
+  /-- The outgoing momentum approaches the incoming momentum componentwise. -/
+  outgoingMomentum_tendsto :
+    ∀ μ : Fin 4,
+      Filter.Tendsto
+        (fun n => (offForward n).statePrime.momentum.p μ)
+        Filter.atTop
+        (nhds (targetState.momentum.p μ))
+  /-- Along the chosen family, the selected energy-energy tensor mode is already
+  the displayed momentum-normalized forward value. -/
+  modeValue_eq_forward :
+    ∀ n,
+      tensorModeValue
+        energyEnergyTensorModeCoeff
+        (offForward n).stressMatrixElement
+        (offForward n).statePrime.ket
+        (offForward n).state.ket =
+      forwardTensorModeValue energyEnergyTensorModeCoeff targetState.momentum
+
+/-- Construct the energy-energy stress bridge from an exact-mode client. -/
+noncomputable def ExactEnergyStressForwardLimitClient.toEnergyStressForwardLimitBridge
+    {H : Type _} [QuantumStateSpace H]
+    (client : ExactEnergyStressForwardLimitClient H) :
+    EnergyStressForwardLimitBridge H where
+  targetState := client.targetState
+  stressTensor := client.stressTensor
+  offForward := client.offForward
+  incomingState_eq := client.incomingState_eq
+  stressTensor_eq := client.stressTensor_eq
+  energyModeCoeff_eq := client.energyModeCoeff_eq
+  outgoingMomentum_tendsto := client.outgoingMomentum_tendsto
+  modeValue_tendsto := by
+    have h_eq :
+        (fun n =>
+          tensorModeValue
+            energyEnergyTensorModeCoeff
+            (client.offForward n).stressMatrixElement
+            (client.offForward n).statePrime.ket
+            (client.offForward n).state.ket) =
+          fun _ : ℕ =>
+            forwardTensorModeValue
+              energyEnergyTensorModeCoeff
+              client.targetState.momentum := by
+      funext n
+      exact client.modeValue_eq_forward n
+    rw [h_eq]
+    exact tendsto_const_nhds
 
 /-- Forget the energy-energy specialization to the generic stress forward-limit
 bridge. -/
