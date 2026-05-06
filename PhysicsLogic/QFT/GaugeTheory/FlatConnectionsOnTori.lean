@@ -217,6 +217,17 @@ theorem card_abelian (G : Type u) [CommGroup G] [Fintype G] (n : ℕ) :
     _ = Fintype.card G ^ Fintype.card (Fin n) := Fintype.card_fun
     _ = Fintype.card G ^ n := by rw [Fintype.card_fin]
 
+/-- Three-torus specialization of the finite abelian flat-moduli count. -/
+theorem card_abelianT3 (G : Type u) [CommGroup G] [Fintype G] :
+    letI : Fintype (FlatModuliT3 G) := abelianFintype G 3
+    Fintype.card (FlatModuliT3 G) = Fintype.card G ^ 3 := by
+  letI : Fintype (FlatModuliT3 G) := abelianFintype G 3
+  calc
+    Fintype.card (FlatModuliT3 G) = Fintype.card (Fin 3 -> G) :=
+      Fintype.card_congr (abelianHolonomyEquiv G 3)
+    _ = Fintype.card G ^ Fintype.card (Fin 3) := Fintype.card_fun
+    _ = Fintype.card G ^ 3 := by rw [Fintype.card_fin]
+
 theorem ofCommutingTuple_eq_iff_eq_of_commGroup {G : Type u} [CommGroup G]
     {n : ℕ} {left right : CommutingTuple G n} :
     ofCommutingTuple left = ofCommutingTuple right ↔ left = right := by

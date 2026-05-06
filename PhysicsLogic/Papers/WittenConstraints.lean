@@ -2590,6 +2590,7 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.QFT.GaugeTheory.FlatModuli,
     `PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianHolonomyEquiv,
     `PhysicsLogic.QFT.GaugeTheory.FlatModuli.card_abelian,
+    `PhysicsLogic.QFT.GaugeTheory.FlatModuli.card_abelianT3,
     `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary,
     `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary.classicalHolonomyCarrier_eq_commutingTuple,
     `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary.classicalModuliCarrier_eq_flatModuli,
@@ -3988,6 +3989,7 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.QFT.GaugeTheory.CommutingTuple,
     `PhysicsLogic.QFT.GaugeTheory.FlatModuli,
     `PhysicsLogic.QFT.GaugeTheory.FlatModuli.card_abelian,
+    `PhysicsLogic.QFT.GaugeTheory.FlatModuli.card_abelianT3,
     `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary,
     `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary.classicalHolonomyCarrier_eq_commutingTuple,
     `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary.classicalModuliCarrier_eq_flatModuli,
@@ -4799,6 +4801,13 @@ def readerReconstruction : ReaderReconstructionTest :=
             [ `PhysicsLogic.QFT.GaugeTheory.FlatModuli.abelianHolonomyEquiv,
               `PhysicsLogic.QFT.GaugeTheory.CommutingTuple.abelianTupleEquiv,
               `PhysicsLogic.QFT.GaugeTheory.CommutingTuple.simultaneouslyConjugate_eq_of_commGroup ]
+          supports := [t3FlatHolonomyModuliSupport.id] },
+        { item :=
+            `PhysicsLogic.QFT.GaugeTheory.FlatModuli.card_abelianT3
+          kind := .derivedInLean
+          dependsOn :=
+            [ `PhysicsLogic.QFT.GaugeTheory.FlatModuli.card_abelian,
+              `PhysicsLogic.QFT.GaugeTheory.FlatModuliT3 ]
           supports := [t3FlatHolonomyModuliSupport.id] },
         { item :=
             `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary
