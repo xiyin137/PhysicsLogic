@@ -2,8 +2,31 @@
 set -euo pipefail
 
 ruby <<'RUBY'
+require "csv"
+
 files = Dir.glob("PhysicsLogic/Papers/*.lean").sort
 failures = []
+classification_by_name = {}
+
+CSV.foreach("docs/audits/declaration_classification.csv", headers: true) do |row|
+  classification_by_name[row.fetch("name")] = row.fetch("classification")
+end
+
+required_boundaries = {
+  "PhysicsLogic/Papers/AMPS.lean" => [
+    ["AMPS.AMPSSetup.page_theorem", "physicsAssumption"],
+  ],
+  "PhysicsLogic/Papers/Bell.lean" => [
+    ["PhysicsLogic.QuantumInformation.BellCHSH.chsh_inequality", "derivedInLean"],
+    ["PhysicsLogic.QuantumInformation.BellCHSH.bell_theorem", "derivedInLean"],
+  ],
+  "PhysicsLogic/Papers/WittenConstraints.lean" => [
+    ["PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt", "suppliedParameter"],
+    ["PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep", "suppliedParameter"],
+    ["PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary", "sourceBoundary"],
+    ["PhysicsLogic.Papers.WittenConstraints.witten1982SUNIndexObstructionDerivation", "argumentShape"],
+  ],
+}
 
 def names_from(block)
   block.scan(/`([^\s,\]\}]+)/).flatten
@@ -40,6 +63,9 @@ files.each do |path|
   end
 
   kinds = entries.map { |entry| entry[/kind\s*:=\s*\.([A-Za-z]+)/, 1] }.compact
+  entries_by_item = entries.to_h do |entry|
+    [entry[/item\s*:=\s*`([^\s]+)/m, 1], entry]
+  end
   if kinds.length != entries.length
     failures << "#{path}: content-boundary entry without kind"
   end
@@ -58,12 +84,32 @@ files.each do |path|
 
   entries.each do |entry|
     kind = entry[/kind\s*:=\s*\.([A-Za-z]+)/, 1]
+    item = entry[/item\s*:=\s*`([^\s]+)/m, 1] || "<unknown item>"
+    if kind == "derivedInLean" && !classification_by_name.key?(item)
+      failures << "#{path}: derivedInLean boundary #{item} is not a declaration in the classification audit; use a source/physics/supplied boundary for structure fields or projections"
+    end
+    if kind == "derivedInLean" &&
+        %w[Wrapper Theatre ArithmeticOnDefinition PropStatementDef SorryStub GapDischarge LiteralPhysicsResult MetadataSupport PrimitiveType SingleConstructorType].include?(classification_by_name[item])
+      failures << "#{path}: derivedInLean boundary #{item} has non-derived declaration classification #{classification_by_name[item]}"
+    end
     next unless %w[suppliedParameter physicsAssumption externalMathematics].include?(kind)
 
     unless nonempty_field?(entry, "supports") || nonempty_field?(entry, "captures")
-      item = entry[/item\s*:=\s*`([^\s]+)/m, 1] || "<unknown item>"
       failures << "#{path}: #{kind} boundary #{item} lacks supports/captures"
     end
+  end
+
+  Array(required_boundaries[path]).each do |item, expected_kind|
+    entry = entries_by_item[item]
+    if entry.nil?
+      failures << "#{path}: missing required spot-check boundary #{item}"
+      next
+    end
+
+    actual_kind = entry[/kind\s*:=\s*\.([A-Za-z]+)/, 1]
+    next if actual_kind == expected_kind
+
+    failures << "#{path}: required spot-check boundary #{item} is #{actual_kind}, expected #{expected_kind}"
   end
 
   status = record[/status\s*:=\s*ReaderReconstructionStatus\.([A-Za-z]+)/, 1]

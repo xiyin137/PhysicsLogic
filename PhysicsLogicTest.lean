@@ -854,7 +854,7 @@ example :
 example :
     ∃ boundary ∈ _root_.AMPS.Meta.readerReconstruction.contentBoundaries,
       boundary.item = `AMPS.AMPSSetup.page_theorem ∧
-        boundary.kind = PaperContentBoundaryKind.externalMathematics := by
+        boundary.kind = PaperContentBoundaryKind.physicsAssumption := by
   simp [_root_.AMPS.Meta.readerReconstruction]
 
 example {bh : _root_.AMPS.BlackHole}
