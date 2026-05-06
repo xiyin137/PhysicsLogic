@@ -305,4 +305,73 @@ theorem sector_nonempty {G : Type u} [Group G] {n gaugeRank : ℕ}
 
 end GaugeRankQuantizedVacuumSectorModel
 
+/-- Boundary between raw flat-torus holonomy moduli and a finite quantized
+vacuum-sector rank model.
+
+The raw classical carrier is the quotient of commuting holonomy tuples by
+simultaneous conjugation.  The finite `gaugeRank` count belongs to the
+quantized sector model and must be supported by a separate quantization/count
+boundary. -/
+structure FlatTorusQuantizedVacuumSectorBoundary {G : Type u} [Group G] {n : ℕ}
+    (sector : QuantizedVacuumSector.{u, v} G n) (gaugeRank : ℕ) where
+  classicalHolonomyCarrier : Type u
+  classicalHolonomyCarrier_eq :
+    classicalHolonomyCarrier = CommutingTuple G n
+  classicalModuliCarrier : Type u
+  classicalModuliCarrier_eq :
+    classicalModuliCarrier = FlatModuli G n
+  rankModel : GaugeRankQuantizedVacuumSectorModel sector gaugeRank
+  rawClassicalModuliSupport : PhysicsLogic.PaperLogic.SupportId
+  quantizationSupport : PhysicsLogic.PaperLogic.SupportId
+  rankCountSupport : PhysicsLogic.PaperLogic.SupportId
+  supportDependencies : List PhysicsLogic.PaperLogic.SupportId
+  supportDependencies_eq :
+    supportDependencies =
+      [rawClassicalModuliSupport, quantizationSupport, rankCountSupport]
+
+namespace FlatTorusQuantizedVacuumSectorBoundary
+
+theorem classicalHolonomyCarrier_eq_commutingTuple
+    {G : Type u} [Group G] {n gaugeRank : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G n}
+    (boundary : FlatTorusQuantizedVacuumSectorBoundary sector gaugeRank) :
+    boundary.classicalHolonomyCarrier = CommutingTuple G n :=
+  boundary.classicalHolonomyCarrier_eq
+
+theorem classicalModuliCarrier_eq_flatModuli
+    {G : Type u} [Group G] {n gaugeRank : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G n}
+    (boundary : FlatTorusQuantizedVacuumSectorBoundary sector gaugeRank) :
+    boundary.classicalModuliCarrier = FlatModuli G n :=
+  boundary.classicalModuliCarrier_eq
+
+theorem rankModel_card_eq_gaugeRank
+    {G : Type u} [Group G] {n gaugeRank : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G n}
+    (boundary : FlatTorusQuantizedVacuumSectorBoundary sector gaugeRank) :
+    letI : Fintype sector.Sector := boundary.rankModel.toCount.sectorFintype
+    Fintype.card sector.Sector = gaugeRank :=
+  boundary.rankModel.card_eq_gaugeRank
+
+theorem rankModel_classicalProjection_eq_base
+    {G : Type u} [Group G] {n gaugeRank : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G n}
+    (boundary : FlatTorusQuantizedVacuumSectorBoundary sector gaugeRank) :
+    ∀ sectorLabel : sector.Sector,
+      sector.classicalFlatConnection sectorLabel =
+        boundary.rankModel.classicalBase :=
+  boundary.rankModel.classicalProjection_eq_base
+
+theorem supportDependencies_eq_declared
+    {G : Type u} [Group G] {n gaugeRank : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G n}
+    (boundary : FlatTorusQuantizedVacuumSectorBoundary sector gaugeRank) :
+    boundary.supportDependencies =
+      [ boundary.rawClassicalModuliSupport,
+        boundary.quantizationSupport,
+        boundary.rankCountSupport ] :=
+  boundary.supportDependencies_eq
+
+end FlatTorusQuantizedVacuumSectorBoundary
+
 end PhysicsLogic.QFT.GaugeTheory

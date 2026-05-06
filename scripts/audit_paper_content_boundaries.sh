@@ -22,6 +22,7 @@ required_boundaries = {
   ],
   "PhysicsLogic/Papers/WittenConstraints.lean" => [
     ["PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt", "suppliedParameter"],
+    ["PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary", "sourceBoundary"],
     ["PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep", "suppliedParameter"],
     ["PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary", "sourceBoundary"],
     ["PhysicsLogic.Papers.WittenConstraints.witten1982SUNIndexObstructionDerivation", "argumentShape"],
@@ -110,6 +111,32 @@ files.each do |path|
     next if actual_kind == expected_kind
 
     failures << "#{path}: required spot-check boundary #{item} is #{actual_kind}, expected #{expected_kind}"
+  end
+
+  if path.end_with?("WittenConstraints.lean")
+    flat_boundary = entries_by_item["PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary"]
+    if flat_boundary
+      unless flat_boundary.include?("PhysicsLogic.QFT.GaugeTheory.CommutingTuple") &&
+          flat_boundary.include?("PhysicsLogic.QFT.GaugeTheory.FlatModuli")
+        failures << "#{path}: flat-torus quantization boundary does not depend on raw holonomy/moduli carriers"
+      end
+      unless flat_boundary.include?("t3FlatSectorQuantizationSupport.id") &&
+          flat_boundary.include?(".sourceClaim t3FlatSectorQuantizationSupport.id")
+        failures << "#{path}: flat-torus quantization boundary lacks quantization support/capture"
+      end
+    end
+
+    sun_boundary =
+      entries_by_item["PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary"]
+    if sun_boundary
+      unless sun_boundary.include?("PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary")
+        failures << "#{path}: SUN sector-count boundary no longer depends on the flat-torus quantization boundary"
+      end
+      unless sun_boundary.include?("t3FlatSectorQuantizationSupport.id") &&
+          sun_boundary.include?(".theoremBoundary\n                `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary")
+        failures << "#{path}: SUN sector-count boundary lacks flat-torus support/capture"
+      end
+    end
   end
 
   status = record[/status\s*:=\s*ReaderReconstructionStatus\.([A-Za-z]+)/, 1]
