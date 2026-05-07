@@ -38,6 +38,11 @@ THEOREMISH_NAME_RE = /
   invariant|equal|_eq|count|card|fixed|derive|forces|unique
 /x
 
+STRUCTURE_COHERENCE_NAME_RE = /
+  matches|support|dependencies|carrier|projection|boundary|framework|
+  _eq_|_to_|classical|model|labeling|witness
+/x
+
 SUBSTANTIVE_PROOF_RE = /
   \b(calc|have|suffices|linarith|nlinarith|ring_nf|ring|field_simp|
   induction|cases|fin_cases|by_cases|constructor|ext|rw|nth_rewrite|
@@ -269,6 +274,17 @@ def theatre_theorem?(text)
   false
 end
 
+def structure_coherence_theorem?(name, text)
+  down = name.downcase
+  return false unless down =~ STRUCTURE_COHERENCE_NAME_RE
+  body = compact_body(body_after_assignment(text))
+  return false if body.empty?
+  return true if short_block?(text) &&
+    body =~ /\A(?:by\s+)?(?:exact\s+)?[A-Za-z_][A-Za-z0-9_'.]*(?:\.[A-Za-z_][A-Za-z0-9_']*)+\s*\z/
+  return true if body =~ /\Aby\s+(?:rw|simp)\s*\[[^\]]+\]\s*(?:rfl|exact\s+[A-Za-z_][A-Za-z0-9_'.]*(?:\.[A-Za-z_][A-Za-z0-9_']*)+)?\s*\z/
+  false
+end
+
 def arithmetic_on_definition_theorem?(text)
   body = compact_body(body_after_assignment(text))
   return false if body.empty?
@@ -408,6 +424,13 @@ Dir.glob("PhysicsLogic/**/*.lean").sort.each do |file|
           layer_violation = "review"
           action = "review-gap-honesty"
           reason = "theorem consumes an explicit support/assumption boundary; verify it is not advertised as derived physics"
+        elsif structure_coherence_theorem?(fq, text)
+          layer = "L4-coherence"
+          proof_or_def_kind = "structure-field-projection"
+          classification = "StructureCoherenceTheorem"
+          layer_violation = "no"
+          action = "keep-as-bookkeeping-or-move-out-of-reader-path"
+          reason = "single-field projection/coherence theorem; keep out of substantive paper-logic counts"
         elsif theatre_theorem?(text)
           layer = "Theatre"
           proof_or_def_kind = "literal-or-simple-tactic"
