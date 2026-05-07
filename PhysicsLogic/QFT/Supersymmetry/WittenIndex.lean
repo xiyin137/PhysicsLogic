@@ -449,6 +449,8 @@ structure SUNQuantizedVacuumSectorCountCertificate
     {framework : WittenIndexFramework.{u, v, w, x}}
     (reduction : RankedQuantizedVacuumSectorIndexReduction framework 3)
     (gaugeRank : ℕ) where
+  dualCoxeterNumber : ℕ
+  dualCoxeterNumberMatchesGaugeRank : dualCoxeterNumber = gaugeRank
   sectorModel :
     letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
     GaugeRankQuantizedVacuumSectorModel reduction.quantizedSector gaugeRank
@@ -470,8 +472,7 @@ def sectorModelWitness
       SUNQuantizedVacuumSectorCountCertificate reduction gaugeRank) :
     letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
     GaugeRankQuantizedVacuumSectorModel reduction.quantizedSector gaugeRank := by
-  rcases certificate with ⟨sectorModel, _support, _supportMatches, _countMatches⟩
-  exact sectorModel
+  exact certificate.sectorModel
 
 def sectorLabelingWitness
     {framework : WittenIndexFramework.{u, v, w, x}}
@@ -492,8 +493,7 @@ theorem sectorModelSupport_eq_support
       SUNQuantizedVacuumSectorCountCertificate reduction gaugeRank) :
     letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
     (sectorModelWitness certificate).support = certificate.support := by
-  rcases certificate with ⟨sectorModel, support, supportMatches, _countMatches⟩
-  exact supportMatches
+  exact certificate.sectorModelSupportMatches
 
 theorem sectorModel_toCount_eq_indexComputationCount
     {framework : WittenIndexFramework.{u, v, w, x}}
@@ -515,8 +515,16 @@ theorem sectorModelWitness_toCount_eq_indexComputationCount
     letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
     (sectorModelWitness certificate).toCount =
       reduction.indexComputation.sectorCount := by
-  rcases certificate with ⟨sectorModel, _support, _supportMatches, countMatches⟩
-  exact countMatches
+  exact certificate.sectorModelCountMatchesComputation
+
+theorem dualCoxeterNumber_eq_gaugeRank
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    {reduction : RankedQuantizedVacuumSectorIndexReduction framework 3}
+    {gaugeRank : ℕ}
+    (certificate :
+      SUNQuantizedVacuumSectorCountCertificate reduction gaugeRank) :
+    certificate.dualCoxeterNumber = gaugeRank :=
+  certificate.dualCoxeterNumberMatchesGaugeRank
 
 theorem sectorModelCountSupport_eq_indexComputationSupport
     {framework : WittenIndexFramework.{u, v, w, x}}
@@ -631,6 +639,35 @@ theorem sectorRank_eq_gaugeRank
   rw [← reduction.sectorCount_eq_rank]
   exact certificate.sectorCount_eq_gaugeRank
 
+theorem sectorCount_eq_dualCoxeterNumber
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    {reduction : RankedQuantizedVacuumSectorIndexReduction framework 3}
+    {gaugeRank : ℕ}
+    (certificate :
+      SUNQuantizedVacuumSectorCountCertificate reduction gaugeRank) :
+    letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
+    reduction.indexComputation.sectorCount.count =
+      certificate.dualCoxeterNumber := by
+  letI : Group reduction.GaugeGroup := reduction.gaugeGroupStructure
+  calc
+    reduction.indexComputation.sectorCount.count = gaugeRank :=
+      certificate.sectorCount_eq_gaugeRank
+    _ = certificate.dualCoxeterNumber :=
+      Eq.symm certificate.dualCoxeterNumber_eq_gaugeRank
+
+theorem sectorRank_eq_dualCoxeterNumber
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    {reduction : RankedQuantizedVacuumSectorIndexReduction framework 3}
+    {gaugeRank : ℕ}
+    (certificate :
+      SUNQuantizedVacuumSectorCountCertificate reduction gaugeRank) :
+    reduction.rank = certificate.dualCoxeterNumber := by
+  calc
+    reduction.rank = gaugeRank :=
+      certificate.sectorRank_eq_gaugeRank
+    _ = certificate.dualCoxeterNumber :=
+      Eq.symm certificate.dualCoxeterNumber_eq_gaugeRank
+
 theorem sector_card_eq_gaugeRank
     {framework : WittenIndexFramework.{u, v, w, x}}
     {reduction : RankedQuantizedVacuumSectorIndexReduction framework 3}
@@ -717,6 +754,31 @@ theorem gaugeRank_positive
     0 < reduction.gaugeRank := by
   exact reduction.sectorCountCertificate.gaugeRank_positive
 
+theorem dualCoxeterNumber_eq_gaugeRank
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    (reduction : SUNQuantizedVacuumSectorIndexReduction framework) :
+    reduction.sectorCountCertificate.dualCoxeterNumber =
+      reduction.gaugeRank :=
+  reduction.sectorCountCertificate.dualCoxeterNumber_eq_gaugeRank
+
+theorem sectorCount_eq_dualCoxeterNumber
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    (reduction : SUNQuantizedVacuumSectorIndexReduction framework) :
+    letI : Group reduction.t3Reduction.GaugeGroup :=
+      reduction.t3Reduction.gaugeGroupStructure
+    reduction.t3Reduction.indexComputation.sectorCount.count =
+      reduction.sectorCountCertificate.dualCoxeterNumber := by
+  letI : Group reduction.t3Reduction.GaugeGroup :=
+    reduction.t3Reduction.gaugeGroupStructure
+  exact reduction.sectorCountCertificate.sectorCount_eq_dualCoxeterNumber
+
+theorem sectorRank_eq_dualCoxeterNumber
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    (reduction : SUNQuantizedVacuumSectorIndexReduction framework) :
+    reduction.t3Reduction.rank =
+      reduction.sectorCountCertificate.dualCoxeterNumber :=
+  reduction.sectorCountCertificate.sectorRank_eq_dualCoxeterNumber
+
 theorem indexValue_eq_gaugeRank
     {framework : WittenIndexFramework.{u, v, w, x}}
     (reduction : SUNQuantizedVacuumSectorIndexReduction framework)
@@ -725,6 +787,16 @@ theorem indexValue_eq_gaugeRank
     framework.indexData.indexValue beta = (reduction.gaugeRank : Int) := by
   rw [reduction.t3Reduction.indexValue_eq_rank beta h_beta]
   exact_mod_cast reduction.sectorRank_eq_gaugeRank
+
+theorem indexValue_eq_dualCoxeterNumber
+    {framework : WittenIndexFramework.{u, v, w, x}}
+    (reduction : SUNQuantizedVacuumSectorIndexReduction framework)
+    (beta : framework.indexData.Beta)
+    (h_beta : 0 < framework.indexData.betaValue beta) :
+    framework.indexData.indexValue beta =
+      (reduction.sectorCountCertificate.dualCoxeterNumber : Int) := by
+  rw [reduction.indexValue_eq_gaugeRank beta h_beta]
+  exact_mod_cast Eq.symm reduction.dualCoxeterNumber_eq_gaugeRank
 
 theorem index_ne_zero_at
     {framework : WittenIndexFramework.{u, v, w, x}}
@@ -1290,6 +1362,13 @@ theorem selectedIndex_ne_zero
     exact_mod_cast h_rank_ne_zero
   rw [step.indexValue_eq_gaugeRank]
   exact h_rank_cast_ne_zero
+
+theorem indexValue_eq_dualCoxeterNumber
+    (step : SUNIndexObstructionStep) :
+    step.rankedStep.data.framework.indexData.indexValue step.rankedStep.beta =
+      (step.sectorReduction.sectorCountCertificate.dualCoxeterNumber : Int) := by
+  rw [step.indexValue_eq_gaugeRank]
+  exact_mod_cast Eq.symm step.sectorReduction.dualCoxeterNumber_eq_gaugeRank
 
 def nonzeroIndex
     (step : SUNIndexObstructionStep) :

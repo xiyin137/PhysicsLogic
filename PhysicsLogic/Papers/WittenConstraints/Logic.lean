@@ -443,14 +443,31 @@ structure WittenIndexPaperLogic where
   sectorReductionCountEqGaugeRank :
     ∀ {framework : WittenIndexFramework},
       (reduction : SUNQuantizedVacuumSectorIndexReduction framework) ->
-        letI : Group reduction.t3Reduction.GaugeGroup :=
-          reduction.t3Reduction.gaugeGroupStructure
-        reduction.t3Reduction.indexComputation.sectorCount.count =
+      letI : Group reduction.t3Reduction.GaugeGroup :=
+        reduction.t3Reduction.gaugeGroupStructure
+      reduction.t3Reduction.indexComputation.sectorCount.count =
+        reduction.gaugeRank
+  sectorReductionDualCoxeterNumberEqGaugeRank :
+    ∀ {framework : WittenIndexFramework},
+      (reduction : SUNQuantizedVacuumSectorIndexReduction framework) ->
+        reduction.sectorCountCertificate.dualCoxeterNumber =
           reduction.gaugeRank
+  sectorReductionCountEqDualCoxeterNumber :
+    ∀ {framework : WittenIndexFramework},
+      (reduction : SUNQuantizedVacuumSectorIndexReduction framework) ->
+      letI : Group reduction.t3Reduction.GaugeGroup :=
+        reduction.t3Reduction.gaugeGroupStructure
+      reduction.t3Reduction.indexComputation.sectorCount.count =
+        reduction.sectorCountCertificate.dualCoxeterNumber
   sectorReductionSectorRankEqGaugeRank :
     ∀ {framework : WittenIndexFramework},
       (reduction : SUNQuantizedVacuumSectorIndexReduction framework) ->
         reduction.t3Reduction.rank = reduction.gaugeRank
+  sectorReductionSectorRankEqDualCoxeterNumber :
+    ∀ {framework : WittenIndexFramework},
+      (reduction : SUNQuantizedVacuumSectorIndexReduction framework) ->
+        reduction.t3Reduction.rank =
+          reduction.sectorCountCertificate.dualCoxeterNumber
   sectorReductionGaugeRankPositive :
     ∀ {framework : WittenIndexFramework},
       (reduction : SUNQuantizedVacuumSectorIndexReduction framework) ->
@@ -460,6 +477,12 @@ structure WittenIndexPaperLogic where
       (reduction : SUNQuantizedVacuumSectorIndexReduction framework) ->
         ∀ beta, 0 < framework.indexData.betaValue beta ->
           framework.indexData.indexValue beta = (reduction.gaugeRank : Int)
+  sectorReductionIndexValueEqDualCoxeterNumber :
+    ∀ {framework : WittenIndexFramework},
+      (reduction : SUNQuantizedVacuumSectorIndexReduction framework) ->
+        ∀ beta, 0 < framework.indexData.betaValue beta ->
+          framework.indexData.indexValue beta =
+            (reduction.sectorCountCertificate.dualCoxeterNumber : Int)
   sectorReductionIndexNonzero :
     ∀ {framework : WittenIndexFramework},
       (reduction : SUNQuantizedVacuumSectorIndexReduction framework) ->
@@ -603,6 +626,27 @@ structure WittenIndexPaperLogic where
     ∀ {framework : WittenIndexFramework}
       (boundary : SUNSectorCountSourceBoundary framework),
       boundary.sectorCountCertificate.support = sunVacuumSectorCountSupport.id
+  sectorCountSourceBoundaryDualCoxeterNumberEqGaugeRank :
+    ∀ {framework : WittenIndexFramework}
+      (boundary : SUNSectorCountSourceBoundary framework),
+      boundary.dualCoxeterNumber = boundary.gaugeRank
+  sectorCountSourceBoundaryCertificateDualCoxeterNumberMatchesBoundary :
+    ∀ {framework : WittenIndexFramework}
+      (boundary : SUNSectorCountSourceBoundary framework),
+      boundary.sectorCountCertificate.dualCoxeterNumber =
+        boundary.dualCoxeterNumber
+  sectorCountSourceBoundaryCertificateDualCoxeterNumberEqGaugeRank :
+    ∀ {framework : WittenIndexFramework}
+      (boundary : SUNSectorCountSourceBoundary framework),
+      boundary.sectorCountCertificate.dualCoxeterNumber =
+        boundary.gaugeRank
+  sectorCountSourceBoundarySectorCountEqDualCoxeterNumber :
+    ∀ {framework : WittenIndexFramework}
+      (boundary : SUNSectorCountSourceBoundary framework),
+      letI : Group boundary.t3Reduction.GaugeGroup :=
+        boundary.t3Reduction.gaugeGroupStructure
+      boundary.t3Reduction.indexComputation.sectorCount.count =
+        boundary.dualCoxeterNumber
   sectorCountSourceBoundaryAssumptionSupport :
     sunVacuumSectorCountSupport.id =
       mkSupportId AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN
@@ -1200,15 +1244,27 @@ noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
     sectorReductionCountEqGaugeRank := by
       intro framework reduction
       exact reduction.sectorCount_eq_gaugeRank
+    sectorReductionDualCoxeterNumberEqGaugeRank := by
+      intro framework reduction
+      exact reduction.dualCoxeterNumber_eq_gaugeRank
+    sectorReductionCountEqDualCoxeterNumber := by
+      intro framework reduction
+      exact reduction.sectorCount_eq_dualCoxeterNumber
     sectorReductionSectorRankEqGaugeRank := by
       intro framework reduction
       exact reduction.sectorRank_eq_gaugeRank
+    sectorReductionSectorRankEqDualCoxeterNumber := by
+      intro framework reduction
+      exact reduction.sectorRank_eq_dualCoxeterNumber
     sectorReductionGaugeRankPositive := by
       intro framework reduction
       exact reduction.gaugeRank_positive
     sectorReductionIndexValueEqGaugeRank := by
       intro framework reduction beta h_beta
       exact reduction.indexValue_eq_gaugeRank beta h_beta
+    sectorReductionIndexValueEqDualCoxeterNumber := by
+      intro framework reduction beta h_beta
+      exact reduction.indexValue_eq_dualCoxeterNumber beta h_beta
     sectorReductionIndexNonzero := by
       intro framework reduction beta h_beta
       exact reduction.index_ne_zero_at beta h_beta
@@ -1273,6 +1329,18 @@ noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
     sectorCountSourceBoundaryCertificateSupport := by
       intro framework boundary
       exact boundary.certificateSupportMatches
+    sectorCountSourceBoundaryDualCoxeterNumberEqGaugeRank := by
+      intro framework boundary
+      exact boundary.dualCoxeterNumber_eq_gaugeRank
+    sectorCountSourceBoundaryCertificateDualCoxeterNumberMatchesBoundary := by
+      intro framework boundary
+      exact boundary.certificateDualCoxeterNumber_eq_boundary
+    sectorCountSourceBoundaryCertificateDualCoxeterNumberEqGaugeRank := by
+      intro framework boundary
+      exact boundary.certificateDualCoxeterNumber_eq_gaugeRank
+    sectorCountSourceBoundarySectorCountEqDualCoxeterNumber := by
+      intro framework boundary
+      exact boundary.sectorCount_eq_dualCoxeterNumber
     sectorCountSourceBoundaryAssumptionSupport := rfl
     computedSectorReductionGaugeRankPositive := by
       intro step

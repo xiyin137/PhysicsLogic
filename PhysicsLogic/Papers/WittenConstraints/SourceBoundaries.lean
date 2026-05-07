@@ -14,6 +14,9 @@ open PhysicsLogic.QFT.Supersymmetry
 structure SUNSectorCountSourceBoundary
     (framework : WittenIndexFramework) where
   gaugeRank : ℕ
+  dualCoxeterNumber : ℕ
+  dualCoxeterNumberMatchesGaugeRank :
+    dualCoxeterNumber = gaugeRank
   t3Reduction :
     RankedQuantizedVacuumSectorIndexReduction framework 3
   sectorModel :
@@ -44,6 +47,8 @@ structure SUNSectorCountSourceBoundary
         sunVacuumSectorCountSupport.id ]
   sectorCountCertificate :
     SUNQuantizedVacuumSectorCountCertificate t3Reduction gaugeRank
+  certificateDualCoxeterMatchesBoundary :
+    sectorCountCertificate.dualCoxeterNumber = dualCoxeterNumber
   certificateModelMatchesBoundary :
     letI : Group t3Reduction.GaugeGroup := t3Reduction.gaugeGroupStructure
     sectorCountCertificate.sectorModel = sectorModel
@@ -75,6 +80,27 @@ theorem certificateSupport_eq_assumption
       mkSupportId AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN := by
   rw [boundary.certificateSupportMatches]
   rfl
+
+theorem dualCoxeterNumber_eq_gaugeRank
+    {framework : WittenIndexFramework}
+    (boundary : SUNSectorCountSourceBoundary framework) :
+    boundary.dualCoxeterNumber = boundary.gaugeRank :=
+  boundary.dualCoxeterNumberMatchesGaugeRank
+
+theorem certificateDualCoxeterNumber_eq_boundary
+    {framework : WittenIndexFramework}
+    (boundary : SUNSectorCountSourceBoundary framework) :
+    boundary.sectorCountCertificate.dualCoxeterNumber =
+      boundary.dualCoxeterNumber :=
+  boundary.certificateDualCoxeterMatchesBoundary
+
+theorem certificateDualCoxeterNumber_eq_gaugeRank
+    {framework : WittenIndexFramework}
+    (boundary : SUNSectorCountSourceBoundary framework) :
+    boundary.sectorCountCertificate.dualCoxeterNumber =
+      boundary.gaugeRank := by
+  rw [boundary.certificateDualCoxeterNumber_eq_boundary]
+  exact boundary.dualCoxeterNumber_eq_gaugeRank
 
 theorem sectorModelSupport_eq_assumption
     {framework : WittenIndexFramework}
@@ -318,6 +344,22 @@ theorem sectorCount_eq_gaugeRank
   letI : Group boundary.t3Reduction.GaugeGroup :=
     boundary.t3Reduction.gaugeGroupStructure
   exact boundary.sectorCountCertificate.sectorCount_eq_gaugeRank
+
+theorem sectorCount_eq_dualCoxeterNumber
+    {framework : WittenIndexFramework}
+    (boundary : SUNSectorCountSourceBoundary framework) :
+    letI : Group boundary.t3Reduction.GaugeGroup :=
+      boundary.t3Reduction.gaugeGroupStructure
+    boundary.t3Reduction.indexComputation.sectorCount.count =
+      boundary.dualCoxeterNumber := by
+  letI : Group boundary.t3Reduction.GaugeGroup :=
+    boundary.t3Reduction.gaugeGroupStructure
+  calc
+    boundary.t3Reduction.indexComputation.sectorCount.count =
+        boundary.sectorCountCertificate.dualCoxeterNumber :=
+      boundary.sectorCountCertificate.sectorCount_eq_dualCoxeterNumber
+    _ = boundary.dualCoxeterNumber :=
+      boundary.certificateDualCoxeterNumber_eq_boundary
 
 theorem sectorRank_eq_gaugeRank
     {framework : WittenIndexFramework}

@@ -86,6 +86,8 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary.rankModel_classicalProjection_eq_base,
     `PhysicsLogic.QFT.GaugeTheory.FlatTorusQuantizedVacuumSectorBoundary.supportDependencies_eq_declared,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.dualCoxeterNumber,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.dualCoxeterNumberMatchesGaugeRank,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModelSupportMatches,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.t3RepresentativeModel,
@@ -94,10 +96,14 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.flatTorusQuantizationModelMatches,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.flatTorusQuantizationSupportDependencies,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateSupportMatches,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateDualCoxeterMatchesBoundary,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModelMatchesBoundary,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.toIndexReduction,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.toIndexReduction_rankSupport,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateSupport_eq_assumption,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.dualCoxeterNumber_eq_gaugeRank,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateDualCoxeterNumber_eq_boundary,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateDualCoxeterNumber_eq_gaugeRank,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModelSupport_eq_assumption,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.t3RepresentativeModelSupport_eq_assumption,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.t3RepresentativeModel_card_eq_gaugeRank,
@@ -117,6 +123,7 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel_classicalProjection_eq_base,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModel_classicalProjection_eq_base,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorCount_eq_gaugeRank,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorCount_eq_dualCoxeterNumber,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorRank_eq_gaugeRank,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.su2VacuumSectorRankModel,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryToReduction,
@@ -138,6 +145,10 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryClassicalProjectionBoundary,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateClassicalProjectionBoundary,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateSupport,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryDualCoxeterNumberEqGaugeRank,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateDualCoxeterNumberMatchesBoundary,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateDualCoxeterNumberEqGaugeRank,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundarySectorCountEqDualCoxeterNumber,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryAssumptionSupport,
     `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt,
     `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt_support,
@@ -156,26 +167,35 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.rank_positive,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.indexValue_eq_rank,
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.index_ne_zero_at,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.dualCoxeterNumber,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.dualCoxeterNumberMatchesGaugeRank,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelWitness,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelSupport_eq_support,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModel_toCount_eq_indexComputationCount,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelWitness_toCount_eq_indexComputationCount,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelCountSupport_eq_indexComputationSupport,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelCount_count_eq_indexComputationCount,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.dualCoxeterNumber_eq_gaugeRank,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.indexComputationSectorCountSupport_eq_support,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorLabelingWitness,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorEquivGaugeLabelsWitness,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModel_card_eq_gaugeRank,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModel_classicalProjection_eq_base,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorCount_eq_gaugeRank,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorCount_eq_dualCoxeterNumber,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorRank_eq_gaugeRank,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorRank_eq_dualCoxeterNumber,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sector_card_eq_gaugeRank,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.gaugeRank_positive,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.sectorCount_eq_gaugeRank,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.dualCoxeterNumber_eq_gaugeRank,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.sectorCount_eq_dualCoxeterNumber,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.sectorRank_eq_gaugeRank,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.sectorRank_eq_dualCoxeterNumber,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.sector_card_eq_gaugeRank,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.gaugeRank_positive,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.indexValue_eq_gaugeRank,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.indexValue_eq_dualCoxeterNumber,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.index_ne_zero_at,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionGaugeRankLabeling,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorModel,
@@ -186,9 +206,13 @@ def argumentChainRecords : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionClassicalProjectionBoundary,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorEquivGaugeLabels,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionCountEqGaugeRank,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionDualCoxeterNumberEqGaugeRank,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionCountEqDualCoxeterNumber,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorRankEqGaugeRank,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorRankEqDualCoxeterNumber,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionGaugeRankPositive,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexValueEqGaugeRank,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexValueEqDualCoxeterNumber,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexNonzero,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.rankLabeledSectorModelConstruction,
     `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.sectorReduction_matches_rankedStep,
@@ -853,15 +877,47 @@ def argumentLedger : List PaperArgumentStep :=
         [ .theoremBoundary
             `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate ] },
     { step :=
+        `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorCount_eq_dualCoxeterNumber
+      kind := .bridge
+      dependsOn :=
+        [ `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary,
+          `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.dualCoxeterNumber,
+          `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.dualCoxeterNumberMatchesGaugeRank,
+          `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateDualCoxeterMatchesBoundary,
+          `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.dualCoxeterNumber_eq_gaugeRank,
+          `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateDualCoxeterNumber_eq_boundary,
+          `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateDualCoxeterNumber_eq_gaugeRank,
+          `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.dualCoxeterNumber,
+          `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.dualCoxeterNumberMatchesGaugeRank,
+          `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.dualCoxeterNumber_eq_gaugeRank,
+          `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorCount_eq_dualCoxeterNumber,
+          `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorRank_eq_dualCoxeterNumber ]
+      produces :=
+        [ `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorCount_eq_dualCoxeterNumber,
+          `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.dualCoxeterNumber_eq_gaugeRank,
+          `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.sectorCount_eq_dualCoxeterNumber,
+          `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.sectorRank_eq_dualCoxeterNumber,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionDualCoxeterNumberEqGaugeRank,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionCountEqDualCoxeterNumber,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorRankEqDualCoxeterNumber,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryDualCoxeterNumberEqGaugeRank,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateDualCoxeterNumberMatchesBoundary,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateDualCoxeterNumberEqGaugeRank,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundarySectorCountEqDualCoxeterNumber ]
+      supports := [sunVacuumSectorCountSupport.id] },
+    { step :=
         `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.indexValue_eq_gaugeRank
       kind := .theorem
       dependsOn :=
         [ `PhysicsLogic.Papers.WittenConstraints.su2T3VacuumSectorStep,
           `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.indexValue_eq_rank,
-          `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.sectorRank_eq_gaugeRank ]
+          `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.sectorRank_eq_gaugeRank,
+          `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.sectorRank_eq_dualCoxeterNumber ]
       produces :=
         [ `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.indexValue_eq_gaugeRank,
-          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexValueEqGaugeRank ]
+          `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.indexValue_eq_dualCoxeterNumber,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexValueEqGaugeRank,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexValueEqDualCoxeterNumber ]
       supports := [nonzeroIndexSupport.id]
       closes :=
         [ .theoremBoundary
@@ -1629,6 +1685,9 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.count_support_eq_model,
     `PhysicsLogic.QFT.GaugeTheory.GaugeRankT3ClassicalRepresentativeModel.classicalProjection_eq_tripleRepresentative,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.dualCoxeterNumber,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.dualCoxeterNumberMatchesGaugeRank,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateDualCoxeterMatchesBoundary,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.t3RepresentativeModelSupport_eq_assumption,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.t3RepresentativeModel_card_eq_gaugeRank,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.classicalProjection_eq_t3Representative,
@@ -1639,6 +1698,9 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.toIndexReduction,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.toIndexReduction_rankSupport,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateSupport_eq_assumption,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.dualCoxeterNumber_eq_gaugeRank,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateDualCoxeterNumber_eq_boundary,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateDualCoxeterNumber_eq_gaugeRank,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModelSupport_eq_assumption,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModel_eq_boundaryModel,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModelSupport_eq_assumption,
@@ -1651,6 +1713,7 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorModel_classicalProjection_eq_base,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateModel_classicalProjection_eq_base,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorCount_eq_gaugeRank,
+    `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorCount_eq_dualCoxeterNumber,
     `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorRank_eq_gaugeRank,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.su2VacuumSectorRankModel,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryToReduction,
@@ -1669,10 +1732,10 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateLabelingMatchesModel,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryModelCardEqGaugeRank,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateModelCardEqGaugeRank,
-    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryClassicalProjectionBoundary,
-    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateClassicalProjectionBoundary,
-    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateSupport,
-    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryAssumptionSupport,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryClassicalProjectionBoundary,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateClassicalProjectionBoundary,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryCertificateSupport,
+          `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorCountSourceBoundaryAssumptionSupport,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionGaugeRankLabeling,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorModel,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorModelSupport,
@@ -1682,9 +1745,13 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionClassicalProjectionBoundary,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorEquivGaugeLabels,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionCountEqGaugeRank,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionDualCoxeterNumberEqGaugeRank,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionCountEqDualCoxeterNumber,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorRankEqGaugeRank,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionSectorRankEqDualCoxeterNumber,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionGaugeRankPositive,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexValueEqGaugeRank,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexValueEqDualCoxeterNumber,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexNonzero,
     `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.rankLabeledSectorModelConstruction,
     `PhysicsLogic.QFT.GaugeTheory.QuantizedVacuumSector.rankLabeledAt,
@@ -1920,29 +1987,39 @@ def theoremNames : List Lean.Name :=
     `PhysicsLogic.QFT.Supersymmetry.RankedQuantizedVacuumSectorIndexReduction.index_ne_zero_at,
     `PhysicsLogic.QFT.GaugeTheory.GaugeRankSectorLabeling.card_eq_gaugeRank,
     `PhysicsLogic.QFT.GaugeTheory.GaugeRankSectorLabeling.toCount,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.dualCoxeterNumber,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.dualCoxeterNumberMatchesGaugeRank,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelWitness,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelSupport_eq_support,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModel_toCount_eq_indexComputationCount,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelWitness_toCount_eq_indexComputationCount,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelCountSupport_eq_indexComputationSupport,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModelCount_count_eq_indexComputationCount,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.dualCoxeterNumber_eq_gaugeRank,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.indexComputationSectorCountSupport_eq_support,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorLabelingWitness,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorEquivGaugeLabelsWitness,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModel_card_eq_gaugeRank,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorModel_classicalProjection_eq_base,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorCount_eq_gaugeRank,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorCount_eq_dualCoxeterNumber,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorRank_eq_gaugeRank,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorRank_eq_dualCoxeterNumber,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sector_card_eq_gaugeRank,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.gaugeRank_positive,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.sectorCount_eq_gaugeRank,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.dualCoxeterNumber_eq_gaugeRank,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.sectorCount_eq_dualCoxeterNumber,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.sectorRank_eq_gaugeRank,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.sectorRank_eq_dualCoxeterNumber,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.sector_card_eq_gaugeRank,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.gaugeRank_positive,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.indexValue_eq_gaugeRank,
+    `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.indexValue_eq_dualCoxeterNumber,
     `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.index_ne_zero_at,
     `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.sectorReduction_matches_rankedStep,
     `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.indexValue_eq_gaugeRank,
+    `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.indexValue_eq_dualCoxeterNumber,
     `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.selectedIndex_ne_zero,
     `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.nonzeroIndex,
     `PhysicsLogic.QFT.Supersymmetry.SUNIndexObstructionStep.nonzeroIndexFromGaugeRank,
@@ -2586,6 +2663,19 @@ def readerReconstruction : ReaderReconstructionTest :=
             [ .assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN,
               .sourceClaim sunVacuumSectorCountSupport.id ] },
         { item :=
+            `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.sectorCount_eq_dualCoxeterNumber
+          kind := .argumentShape
+          dependsOn :=
+            [ `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary,
+              `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.dualCoxeterNumber_eq_gaugeRank,
+              `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary.certificateDualCoxeterNumber_eq_boundary,
+              `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.sectorCount_eq_dualCoxeterNumber,
+              `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorCountCertificate.dualCoxeterNumber_eq_gaugeRank ]
+          supports := [sunVacuumSectorCountSupport.id]
+          captures :=
+            [ .assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN,
+              .sourceClaim sunVacuumSectorCountSupport.id ] },
+        { item :=
             `PhysicsLogic.Papers.WittenConstraints.wittenIndexPaperArgument
           kind := .argumentShape
           dependsOn :=
@@ -2623,6 +2713,18 @@ def readerReconstruction : ReaderReconstructionTest :=
             [ `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary,
               `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.indexValue_eq_gaugeRank,
               `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.sectorRank_eq_gaugeRank ]
+          supports := [sunVacuumSectorCountSupport.id, nonzeroIndexSupport.id]
+          captures :=
+            [ .assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN,
+              .sourceClaim sunVacuumSectorCountSupport.id ] },
+        { item :=
+            `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexValueEqDualCoxeterNumber
+          kind := .argumentShape
+          dependsOn :=
+            [ `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary,
+              `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.indexValue_eq_dualCoxeterNumber,
+              `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.dualCoxeterNumber_eq_gaugeRank,
+              `PhysicsLogic.QFT.Supersymmetry.SUNQuantizedVacuumSectorIndexReduction.sectorRank_eq_dualCoxeterNumber ]
           supports := [sunVacuumSectorCountSupport.id, nonzeroIndexSupport.id]
           captures :=
             [ .assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN,
