@@ -1,4 +1,5 @@
 import PhysicsLogic.StatisticalMechanics.Foundations
+import PhysicsLogic.StatisticalMechanics.CompositeEntropy
 import PhysicsLogic.StatisticalMechanics.Dynamics
 import PhysicsLogic.StatisticalMechanics.Thermodynamics
 import PhysicsLogic.StatisticalMechanics.IdealMatterCorrelations

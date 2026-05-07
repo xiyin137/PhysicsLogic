@@ -194,6 +194,13 @@ Implementation status:
   expectation, composite/product expectation records, coarse-graining
   tolerance records, finite microcanonical and canonical records, and static
   and Duhamel/Kubo-Mori response boundaries.
+- `PhysicsLogic/StatisticalMechanics/CompositeEntropy.lean` has landed as the
+  first composite-entropy refinement.  It adds bipartite entropy profiles,
+  product, strict-correlation, and pure-pair entropy certificates, mutual
+  information algebra, and algebraic-state reduction records for future partial
+  trace/conditional-expectation instantiations.  The reusable AMPS entropy model
+  now consumes these certificates while keeping Page-time correlation and
+  product-from-purity as explicit source-boundary inputs.
 - `PhysicsLogic/StatisticalMechanics/Dynamics.lean`,
   `PhysicsLogic/StatisticalMechanics/Thermodynamics.lean`, and
   `PhysicsLogic/StatisticalMechanics/IdealMatterCorrelations.lean` have landed
