@@ -90,7 +90,7 @@ files.each do |path|
       failures << "#{path}: derivedInLean boundary #{item} is not a declaration in the classification audit; use a source/physics/supplied boundary for structure fields or projections"
     end
     if kind == "derivedInLean" &&
-        %w[Wrapper Theatre ArithmeticOnDefinition PropStatementDef SorryStub GapDischarge LiteralPhysicsResult MetadataSupport PrimitiveType SingleConstructorType].include?(classification_by_name[item])
+        %w[Wrapper Theatre ArithmeticOnDefinition PropStatementDef SorryStub GapDischarge LiteralPhysicsResult MetadataSupport PrimitiveType SingleConstructorType StructureCoherenceTheorem].include?(classification_by_name[item])
       failures << "#{path}: derivedInLean boundary #{item} has non-derived declaration classification #{classification_by_name[item]}"
     end
     next unless %w[suppliedParameter physicsAssumption externalMathematics].include?(kind)
