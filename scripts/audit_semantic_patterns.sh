@@ -143,6 +143,16 @@ def closed_assumption_ids(record)
   closes.scan(/\.assumption\s+AssumptionId\.([A-Za-z_][A-Za-z0-9_']*)/m).flatten
 end
 
+def paper_module_sources(path)
+  split_dir = path.sub(/\.lean\z/, "")
+  extra_sources = Dir.exist?(split_dir) ? Dir.glob("#{split_dir}/*.lean").sort : []
+  [path, *extra_sources]
+end
+
+def paper_module_content(path)
+  paper_module_sources(path).map { |source| File.read(source) }.join("\n\n")
+end
+
 def reader_record_body(content)
   start = content.index("def readerReconstruction : ReaderReconstructionTest")
   return nil unless start
@@ -344,7 +354,7 @@ end
 
 paper_inventory_failures = []
 Dir.glob("PhysicsLogic/Papers/*.lean").sort.each do |path|
-  content = File.read(path)
+  content = paper_module_content(path)
   start = content.index("def readerReconstruction : ReaderReconstructionTest")
   if start.nil?
     paper_inventory_failures << "#{path}: missing readerReconstruction record"
@@ -509,7 +519,7 @@ end
 
 anchor_failures = []
 Dir.glob("PhysicsLogic/Papers/*.lean").sort.each do |path|
-  File.read(path).scan(/(?:libraryTheorem|theoremName|closedBy\s*:=\s*some|statementAnchor\s*:=\s*⟨)\s*`([A-Za-z0-9_.]+)/m) do |match|
+  paper_module_content(path).scan(/(?:libraryTheorem|theoremName|closedBy\s*:=\s*some|statementAnchor\s*:=\s*⟨)\s*`([A-Za-z0-9_.]+)/m) do |match|
     name = match.first
     unless name_resolves?(name, decl_names, source_field_names)
       anchor_failures << "#{path}: unresolved theorem anchor `#{name}"
@@ -525,7 +535,7 @@ end
 
 ledger_resolution_failures = []
 Dir.glob("PhysicsLogic/Papers/*.lean").sort.each do |path|
-  content = File.read(path)
+  content = paper_module_content(path)
   body = reader_record_body(content)
   next unless body
 
