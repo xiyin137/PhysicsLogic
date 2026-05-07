@@ -303,6 +303,8 @@ if mode == "--self-test"
     "bad theorem anchor fixture should be unresolved")
   assert.call(!support_expr_ok?("missingSupport.id", {}, {}),
     "bad support id fixture should be unresolved")
+  assert.call(support_expr_ok?("importedSupport.id", { "importedSupport" => true }, {}),
+    "imported support id fixture should resolve")
   assert.call(
     support_expr_ok?("mkSupportId AssumptionId.wittenT3SpectrumDiscrete", {},
       { "wittenT3SpectrumDiscrete" => true }),
@@ -477,6 +479,14 @@ File.read("PhysicsLogic/Assumptions.lean")
     assumption_ids[match.first] = true
   end
 
+support_defs = {}
+lean_files.each do |path|
+  File.read(path)
+    .scan(/^\s*def\s+([A-Za-z_][A-Za-z0-9_']*)\s*:\s*SupportHeader\b/m) do |match|
+      support_defs[match.first] = true
+    end
+end
+
 source_field_names = {}
 lean_files.each do |path|
   current = nil
@@ -518,11 +528,6 @@ Dir.glob("PhysicsLogic/Papers/*.lean").sort.each do |path|
   content = File.read(path)
   body = reader_record_body(content)
   next unless body
-
-  support_defs = {}
-  content.scan(/^\s*def\s+([A-Za-z_][A-Za-z0-9_']*)\s*:\s*SupportHeader\b/m) do |match|
-    support_defs[match.first] = true
-  end
 
   argument_chain = lean_names(list_value(content, body, "argumentChain"))
   theorem_inventory = lean_names(list_value(content, body, "theoremInventory"))
