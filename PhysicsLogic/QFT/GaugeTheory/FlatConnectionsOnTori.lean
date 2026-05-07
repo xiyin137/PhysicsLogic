@@ -842,6 +842,84 @@ theorem classicalProjection_eq_tripleRepresentative {G : Type u} [Group G]
 
 end GaugeRankT3ClassicalRepresentativeModel
 
+/-- A refined sector model for paper arguments that explicitly claim the
+quantum labels are resolved by distinct classical flat-connection supports.
+
+This is intentionally separate from `QuantizedVacuumSector` and from the
+rank-labeled constant-projection helper: many legitimate quantum sector
+models have degeneracies or supplied labels over the same classical point. -/
+structure ClassicallyResolvedQuantizedVacuumSectorModel
+    {G : Type u} [Group G] {n : ℕ}
+    (sector : QuantizedVacuumSector.{u, v} G n) (gaugeRank : ℕ) where
+  labeling : GaugeRankSectorLabeling sector gaugeRank
+  representative : Fin gaugeRank -> FlatModuli G n
+  classicalProjection_eq_representative :
+    ∀ sectorLabel : sector.Sector,
+      sector.classicalFlatConnection sectorLabel =
+        representative (labeling.sectorEquivGaugeLabels sectorLabel)
+  representative_injective : Function.Injective representative
+  support : PhysicsLogic.PaperLogic.SupportId
+  labelingSupportMatches : labeling.support = support
+
+namespace ClassicallyResolvedQuantizedVacuumSectorModel
+
+noncomputable def toCount {G : Type u} [Group G] {n gaugeRank : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G n}
+    (model : ClassicallyResolvedQuantizedVacuumSectorModel sector gaugeRank) :
+    QuantizedVacuumSectorCount sector :=
+  model.labeling.toCount
+
+theorem card_eq_gaugeRank {G : Type u} [Group G] {n gaugeRank : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G n}
+    (model : ClassicallyResolvedQuantizedVacuumSectorModel sector gaugeRank) :
+    letI : Fintype sector.Sector := model.toCount.sectorFintype
+    Fintype.card sector.Sector = gaugeRank := by
+  letI : Fintype sector.Sector := model.toCount.sectorFintype
+  exact model.labeling.card_eq_gaugeRank
+
+theorem classicalProjection_eq_representative_label
+    {G : Type u} [Group G] {n gaugeRank : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G n}
+    (model : ClassicallyResolvedQuantizedVacuumSectorModel sector gaugeRank)
+    (sectorLabel : sector.Sector) :
+    sector.classicalFlatConnection sectorLabel =
+      model.representative
+        (model.labeling.sectorEquivGaugeLabels sectorLabel) :=
+  model.classicalProjection_eq_representative sectorLabel
+
+theorem label_eq_of_classicalProjection_eq
+    {G : Type u} [Group G] {n gaugeRank : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G n}
+    (model : ClassicallyResolvedQuantizedVacuumSectorModel sector gaugeRank)
+    {left right : sector.Sector}
+    (h :
+      sector.classicalFlatConnection left =
+        sector.classicalFlatConnection right) :
+    model.labeling.sectorEquivGaugeLabels left =
+      model.labeling.sectorEquivGaugeLabels right := by
+  apply model.representative_injective
+  calc
+    model.representative (model.labeling.sectorEquivGaugeLabels left) =
+        sector.classicalFlatConnection left :=
+      (model.classicalProjection_eq_representative left).symm
+    _ = sector.classicalFlatConnection right := h
+    _ = model.representative (model.labeling.sectorEquivGaugeLabels right) :=
+      model.classicalProjection_eq_representative right
+
+theorem sector_eq_of_classicalProjection_eq
+    {G : Type u} [Group G] {n gaugeRank : ℕ}
+    {sector : QuantizedVacuumSector.{u, v} G n}
+    (model : ClassicallyResolvedQuantizedVacuumSectorModel sector gaugeRank)
+    {left right : sector.Sector}
+    (h :
+      sector.classicalFlatConnection left =
+        sector.classicalFlatConnection right) :
+    left = right :=
+  model.labeling.sectorEquivGaugeLabels.injective
+    (model.label_eq_of_classicalProjection_eq h)
+
+end ClassicallyResolvedQuantizedVacuumSectorModel
+
 /-- Boundary between raw flat-torus holonomy moduli and a finite quantized
 vacuum-sector rank model.
 

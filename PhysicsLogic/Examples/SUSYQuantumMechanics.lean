@@ -242,6 +242,15 @@ noncomputable def trivialSUSYQuantumMechanics : SUSYQuantumMechanics where
   id := "examples.susy_qm.trivial_system"
   stateSpace := twoModeFockGrading
   algebra := twoModeSUSYAlgebra
+  fermionParityOperator := twoModeParityOperator
+  fermionParityOperator_eq_grading := rfl
+  selectedAdjointSupercharge := zeroOddSupercharge
+  selectedAdjointSupercharge_mem := by
+    simp [twoModeSUSYAlgebra]
+  selectedAnticommutatorScale := 1
+  selectedAnticommutator_eq_scaledHamiltonian := by
+    intro state
+    simp [twoModeSUSYAlgebra, zeroOddSupercharge]
   traceClassSupport := mkSupportId "examples.susy_qm.finite_dimensional_trace"
   discreteSpectrumSupport := mkSupportId "examples.susy_qm.finite_dimensional_spectrum"
   vacuumCriterion := trivialVacuumCriterion
@@ -272,6 +281,9 @@ noncomputable def trivialWittenIndexData : WittenIndexData.{0, 0, 0, 0} where
   traceValue := fun _ => 1
   traceFormula := by
     intro b hb
+    rfl
+  betaIndependent := by
+    intro b₁ b₂ _hb₁ _hb₂
     rfl
   regulatorParameter := PUnit.unit
   definitionSupport := mkSupportId "examples.susy_qm.trivial_index_definition"
@@ -656,6 +668,19 @@ noncomputable def pairedSpectrumSUSYQuantumMechanics : SUSYQuantumMechanics wher
   id := "examples.susy_qm.paired_spectrum_system"
   stateSpace := twoModeFockGrading
   algebra := pairedSpectrumSUSYAlgebra
+  fermionParityOperator := twoModeParityOperator
+  fermionParityOperator_eq_grading := rfl
+  selectedAdjointSupercharge := pairedOddSupercharge
+  selectedAdjointSupercharge_mem := by
+    simp [pairedSpectrumSUSYAlgebra]
+  selectedAnticommutatorScale := 1
+  selectedAnticommutator_eq_scaledHamiltonian := by
+    intro state
+    change
+      pairedSpectrumSUSYAlgebra.anticommutator
+          pairedSpectrumSUSYAlgebra.selectedSupercharge pairedOddSupercharge state =
+        (1 : ℂ) • pairedSpectrumSUSYAlgebra.hamiltonian state
+    simpa [pairedSpectrumSUSYAlgebra] using pairedHamiltonian_eq_anticommutator state
   traceClassSupport := mkSupportId "examples.susy_qm.finite_dimensional_trace"
   discreteSpectrumSupport := mkSupportId "examples.susy_qm.finite_dimensional_spectrum"
   vacuumCriterion := pairedSpectrumVacuumCriterion
@@ -723,6 +748,15 @@ noncomputable def pairedSpectrumWittenIndexData :
     intro b hb
     exact FiniteWittenTraceExpression.positivePairs_cancel
       (pairedSpectrumTraceExpressionAt b)
+  betaIndependent := by
+    intro b₁ b₂ _hb₁ _hb₂
+    calc
+      (pairedSpectrumTraceExpressionAt b₁).indexContribution = 1 := by
+        simp [pairedSpectrumTraceExpressionAt,
+          FiniteWittenTraceExpression.indexContribution]
+      _ = (pairedSpectrumTraceExpressionAt b₂).indexContribution := by
+        simp [pairedSpectrumTraceExpressionAt,
+          FiniteWittenTraceExpression.indexContribution]
   regulatorParameter := PUnit.unit
   definitionSupport := mkSupportId "examples.susy_qm.paired_spectrum_index_definition"
   traceSupport := mkSupportId "examples.susy_qm.paired_spectrum_trace_evaluation"

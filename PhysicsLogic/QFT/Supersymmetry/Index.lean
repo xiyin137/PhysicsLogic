@@ -35,6 +35,13 @@ structure WittenIndexData where
   traceFormula :
     (b : Beta) -> (h : 0 < betaValue b) ->
       traceValue (traceExpressionAt b) = indexValue b
+  /-- The Witten index is independent of the positive regulator parameter.
+      This is structural paper data, not just a downstream support label. -/
+  betaIndependent :
+    ∀ b₁ b₂,
+      0 < betaValue b₁ ->
+      0 < betaValue b₂ ->
+      indexValue b₁ = indexValue b₂
   regulatorParameter : RegulatorParameter
   definitionSupport : SupportId
   traceSupport : SupportId
@@ -69,6 +76,13 @@ structure WittenIndexBetaIndependent (index : WittenIndexData.{u, v, w, x}) : Pr
       0 < index.betaValue b₁ ->
       0 < index.betaValue b₂ ->
       index.indexValue b₁ = index.indexValue b₂
+
+/-- The structural β-independence law on `WittenIndexData` supplies the
+standalone proposition view used by older derivation interfaces. -/
+def WittenIndexData.toBetaIndependent
+    (index : WittenIndexData.{u, v, w, x}) :
+    WittenIndexBetaIndependent index where
+  betaIndependent := index.betaIndependent
 
 /-- Typed evidence that the Witten index is nonzero at a positive regulator
 value.  The witness records the regulator point instead of hiding it inside a

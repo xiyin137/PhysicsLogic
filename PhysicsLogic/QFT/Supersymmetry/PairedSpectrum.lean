@@ -304,6 +304,9 @@ noncomputable def toWittenIndexData {Beta : Type v} {RegulatorParameter : Type w
   traceFormula := by
     intro beta _h_beta
     rfl
+  betaIndependent := by
+    intro beta₁ beta₂ _h₁ _h₂
+    rfl
   regulatorParameter := regulatorParameter
   definitionSupport := definitionSupport
   traceSupport := traceSupport
