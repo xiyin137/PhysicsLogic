@@ -32,6 +32,10 @@ This runs:
   supports/captures for supplied or assumed content, and a Witten-specific guard
   against marking the benchmark as passing while its known source boundaries
   remain open
+- `bash scripts/audit_opaque_type_fields.sh`, which requires opaque
+  universe-typed structure fields to be law-bearing, boundary-backed, or
+  explicitly named as paper-level input carriers rather than anonymous type
+  placeholders
 - a `sorry` budget check plus a docstring requirement for theorem/lemma
   declarations that still contain `sorry`
 - generated CSV freshness checks for `docs/audits/definition_soundness.csv`
@@ -93,6 +97,8 @@ repository from drifting back into known failure modes:
   argument-shape entry for a listed derivation theorem, or whose passing status
   still relies on supplied parameters, physics assumptions, or external
   mathematics;
+- opaque `Type` fields without local laws, support/source-boundary vocabulary,
+  or explicit paper-input carrier naming;
 - paper derivation theorems without docstrings, tactic blocks, visible
   parameters, named `have` proof steps, or reader-ledger references;
 - unresolved paper `libraryTheorem` anchors;

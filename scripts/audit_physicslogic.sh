@@ -91,6 +91,7 @@ check_no_matches "no theorem pass-through naming" '^\s*theorem\s+[^:\s]*_via_ass
 if bash scripts/audit_semantic_patterns.sh --self-test && bash scripts/audit_semantic_patterns.sh; then note_ok "semantic pattern audit"; else note_fail "semantic pattern audit"; fi
 if bash scripts/audit_paper_content_boundaries.sh; then note_ok "paper content-boundary audit"; else note_fail "paper content-boundary audit"; fi
 if bash scripts/audit_paper_readability.sh; then note_ok "paper readability soft audit"; else note_fail "paper readability soft audit"; fi
+if bash scripts/audit_opaque_type_fields.sh; then note_ok "opaque type field audit"; else note_fail "opaque type field audit"; fi
 
 section "Sorry budget"
 sorry_count="$(count_matches '\bsorry\b' PhysicsLogic PhysicsLogicTest.lean --glob '*.lean')"
