@@ -54,6 +54,25 @@ structure SUNSectorCountSourceBoundary
     sectorCountCertificate.sectorModel = sectorModel
   certificateSupportMatches :
     sectorCountCertificate.support = sunVacuumSectorCountSupport.id
+  /-- Paper-level source claim: the quantized `T^3` sectors are resolved by
+  the displayed classical flat-torus representatives. -/
+  paperClaim_classicalProjectionResolvedByT3Representatives :
+    letI : Group t3Reduction.GaugeGroup := t3Reduction.gaugeGroupStructure
+    ∀ sector : t3Reduction.quantizedSector.Sector,
+      t3Reduction.quantizedSector.classicalFlatConnection sector =
+        FlatModuli.t3TripleQuotientEquiv t3Reduction.GaugeGroup
+          (t3RepresentativeModel.representative
+            (t3RepresentativeModel.labeling.sectorEquivGaugeLabels sector))
+  /-- Paper-level source claim: Witten's `SU(N)` sector count is the gauge
+  rank `N`, not merely an aligned support id. -/
+  paperClaim_sectorCountEqualsGaugeRank :
+    letI : Group t3Reduction.GaugeGroup := t3Reduction.gaugeGroupStructure
+    t3Reduction.indexComputation.sectorCount.count = gaugeRank
+  /-- Paper-level source claim: for `SU(N)`, the same count is the dual
+  Coxeter number used by the paper's index formula. -/
+  paperClaim_sectorCountEqualsDualCoxeterNumber :
+    letI : Group t3Reduction.GaugeGroup := t3Reduction.gaugeGroupStructure
+    t3Reduction.indexComputation.sectorCount.count = dualCoxeterNumber
 
 namespace SUNSectorCountSourceBoundary
 
@@ -153,7 +172,7 @@ theorem classicalProjection_eq_t3Representative
     boundary.t3Reduction.gaugeGroupStructure
   intro sector
   exact
-    boundary.t3RepresentativeModel.classicalProjection_eq_tripleRepresentative
+    boundary.paperClaim_classicalProjectionResolvedByT3Representatives
       sector
 
 theorem flatTorusQuantizationBoundaryModel_eq_sectorModel
@@ -343,7 +362,7 @@ theorem sectorCount_eq_gaugeRank
       boundary.gaugeRank := by
   letI : Group boundary.t3Reduction.GaugeGroup :=
     boundary.t3Reduction.gaugeGroupStructure
-  exact boundary.sectorCountCertificate.sectorCount_eq_gaugeRank
+  exact boundary.paperClaim_sectorCountEqualsGaugeRank
 
 theorem sectorCount_eq_dualCoxeterNumber
     {framework : WittenIndexFramework}
@@ -354,12 +373,7 @@ theorem sectorCount_eq_dualCoxeterNumber
       boundary.dualCoxeterNumber := by
   letI : Group boundary.t3Reduction.GaugeGroup :=
     boundary.t3Reduction.gaugeGroupStructure
-  calc
-    boundary.t3Reduction.indexComputation.sectorCount.count =
-        boundary.sectorCountCertificate.dualCoxeterNumber :=
-      boundary.sectorCountCertificate.sectorCount_eq_dualCoxeterNumber
-    _ = boundary.dualCoxeterNumber :=
-      boundary.certificateDualCoxeterNumber_eq_boundary
+  exact boundary.paperClaim_sectorCountEqualsDualCoxeterNumber
 
 theorem sectorRank_eq_gaugeRank
     {framework : WittenIndexFramework}
@@ -373,6 +387,31 @@ structure T3RegulatorPreservationSourceBoundary
     (framework : WittenIndexFramework) where
   preservation :
     T3RegulatorPreservesSupersymmetry framework
+  /-- Paper-level source claim: the compact regulator is attached to the same
+  four-dimensional theory whose breaking is being obstructed. -/
+  paperClaim_regulatorTheoryMatches :
+    framework.regulator.theory = framework.theory
+  /-- Paper-level source claim: the regulated index is computed in the
+  effective supersymmetric quantum mechanics produced by the compactifier. -/
+  paperClaim_indexSystemMatchesEffectiveQuantumMechanics :
+    framework.indexData.system =
+      framework.regulator.effectiveQuantumMechanics
+  /-- Paper-level source claim: the selected boundary supercharge is fixed by
+  the `T^3` boundary action. -/
+  paperClaim_selectedPreservedSuperchargeFixed :
+    framework.regulator.compactification.boundaryCondition.boundaryActionOnSupercharge
+      framework.regulator.compactification.boundaryCondition.condition
+      (framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
+        framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge) =
+      framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
+        framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge
+  /-- Paper-level source claim: the preserved boundary supercharge is the
+  selected supercharge in the Witten-index quantum mechanics. -/
+  paperClaim_selectedBoundarySuperchargeFeedsIndex :
+    framework.boundarySuperchargeToIndexSupercharge
+      (framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
+        framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge) =
+      framework.indexData.system.algebra.selectedSupercharge
   bridgeSupport : SupportId
   bridgeSupportMatches :
     bridgeSupport = regulatorToSYMSupport.id
@@ -404,6 +443,14 @@ def fromFrameworkSupport
     T3RegulatorPreservationSourceBoundary framework :=
   { preservation :=
       WittenIndexFramework.t3RegulatorPreservesSupersymmetry framework
+    paperClaim_regulatorTheoryMatches :=
+      framework.regulator_theory_matches
+    paperClaim_indexSystemMatchesEffectiveQuantumMechanics :=
+      framework.index_system_matches_effectiveQuantumMechanics
+    paperClaim_selectedPreservedSuperchargeFixed :=
+      framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge_fixed
+    paperClaim_selectedBoundarySuperchargeFeedsIndex :=
+      framework.selectedBoundarySuperchargeMapsToSelectedIndexSupercharge
     bridgeSupport := framework.regulator.regulatorBridge.bridgeSupport
     bridgeSupportMatches := bridgeSupportMatches
     regulatorBridgeSupportMatches := rfl
@@ -525,14 +572,14 @@ theorem regulatorTheoryMatches
     {framework : WittenIndexFramework}
     (boundary : T3RegulatorPreservationSourceBoundary framework) :
     framework.regulator.theory = framework.theory :=
-  boundary.preservation.regulatorTheoryMatches
+  boundary.paperClaim_regulatorTheoryMatches
 
 theorem indexSystemMatchesEffectiveQuantumMechanics
     {framework : WittenIndexFramework}
     (boundary : T3RegulatorPreservationSourceBoundary framework) :
     framework.indexData.system =
       framework.regulator.effectiveQuantumMechanics :=
-  boundary.preservation.indexSystemMatchesEffectiveQuantumMechanics
+  boundary.paperClaim_indexSystemMatchesEffectiveQuantumMechanics
 
 theorem effectiveStateSpaceMatches
     {framework : WittenIndexFramework}
@@ -557,7 +604,7 @@ theorem selectedPreservedSuperchargeFixed
         framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge) =
       framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
         framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge :=
-  boundary.preservation.selectedPreservedSuperchargeFixed
+  boundary.paperClaim_selectedPreservedSuperchargeFixed
 
 theorem selectedBoundarySuperchargeMapsToIndexSupercharge
     {framework : WittenIndexFramework}
@@ -566,7 +613,7 @@ theorem selectedBoundarySuperchargeMapsToIndexSupercharge
       (framework.regulator.compactification.boundaryCondition.preservedSuperchargeLabel
         framework.regulator.compactification.boundaryCondition.selectedPreservedSupercharge) =
       framework.indexData.system.algebra.selectedSupercharge :=
-  boundary.preservation.selectedBoundarySuperchargeMapsToIndexSupercharge
+  boundary.paperClaim_selectedBoundarySuperchargeFeedsIndex
 
 end T3RegulatorPreservationSourceBoundary
 
@@ -574,6 +621,21 @@ structure T3AnalyticControlSourceBoundary
     (data : IndexObstructionData) where
   analyticData : RegulatedWittenIndexAnalyticData data.framework
   analyticDataMatches : analyticData = data.analyticData
+  /-- Paper-level source claim: the regulated trace is defined by the Witten
+  index data under the analytic hypotheses. -/
+  paperClaim_indexDefined :
+    WittenIndexDefined data.framework.indexData
+  /-- Paper-level source claim: the regulated Witten index is beta-independent
+  under the analytic hypotheses. -/
+  paperClaim_betaIndependent :
+    WittenIndexBetaIndependent data.framework.indexData
+  /-- Paper-level source claim: the regulated trace expression computes the
+  integer index for every positive trace parameter. -/
+  paperClaim_traceFormula :
+    ∀ beta, 0 < data.framework.indexData.betaValue beta ->
+      data.framework.indexData.traceValue
+          (data.framework.indexData.traceExpressionAt beta) =
+        data.framework.indexData.indexValue beta
   definitionSupportMatches :
     data.framework.support.definitionSupport = indexDefinitionSupport.id
   spectralSupportMatches :
@@ -683,7 +745,7 @@ theorem traceFormula
     data.framework.indexData.traceValue
         (data.framework.indexData.traceExpressionAt beta) =
       data.framework.indexData.indexValue beta :=
-  boundary.analyticData.traceFormula beta h_beta
+  boundary.paperClaim_traceFormula beta h_beta
 
 end T3AnalyticControlSourceBoundary
 
@@ -699,6 +761,19 @@ structure IndexObstructionSupportSourceBoundary
     data.analyticControlSupport = t3SpectrumDiscreteSupport.id
   continuumBridgeSupportMatches :
     data.continuumBridgeSupport = continuumVacuumBridgeSupport.id
+  /-- Paper-level source/support claim: the obstruction datum has exactly the
+  support dependencies used by Witten's nonzero-index obstruction chain. -/
+  paperClaim_supportDependenciesComplete :
+    data.supportDependencies =
+      [ nonzeroIndexSupport.id,
+        obstructionSupport.id,
+        t3RegulatorPreservationSupport.id,
+        t3SpectrumDiscreteSupport.id,
+        continuumVacuumBridgeSupport.id ]
+  /-- Paper-level claim: once the stated boundaries are supplied, a nonzero
+  Witten index obstructs spontaneous supersymmetry breaking. -/
+  paperClaim_nonzeroIndexObstructsBreaking :
+    IndexObstructsSUSYBreaking data
 
 namespace IndexObstructionSupportSourceBoundary
 
@@ -741,12 +816,13 @@ theorem supportDependencies_eq_paperSupports
         t3RegulatorPreservationSupport.id,
         t3SpectrumDiscreteSupport.id,
         continuumVacuumBridgeSupport.id ] := by
-  simp [IndexObstructionData.supportDependencies,
-    boundary.nonzeroIndexSupport_eq_source,
-    boundary.obstructionSupport_eq_source,
-    boundary.regulatorPreservesSupport_eq_assumption,
-    boundary.analyticControlSupport_eq_assumption,
-    boundary.continuumBridgeSupport_eq_assumption]
+  exact boundary.paperClaim_supportDependenciesComplete
+
+theorem nonzeroIndexObstructsBreaking
+    {data : IndexObstructionData}
+    (boundary : IndexObstructionSupportSourceBoundary data) :
+    IndexObstructsSUSYBreaking data :=
+  boundary.paperClaim_nonzeroIndexObstructsBreaking
 
 end IndexObstructionSupportSourceBoundary
 
@@ -764,6 +840,24 @@ structure ContinuumVacuumBridgeSourceBoundary
       continuumVacuumBridgeSupport.id
   transferRegulatedVacuumSupportMatches :
     regulatedVacuumTransfer.regulatedVacuumSupport = obstructionSupport.id
+  /-- Paper-level source claim: a nonzero regulated index produces a regulated
+  supersymmetric-vacuum witness once regulator preservation and analytic
+  control are supplied. -/
+  paperClaim_regulatedVacuumFromNonzeroIndex :
+    T3RegulatorPreservesSupersymmetry data.framework ->
+    RegulatedWittenIndexAnalyticControl data.framework ->
+      NonzeroWittenIndexWitness data.framework.indexData ->
+        RegulatedSupersymmetricVacuumWitness data.framework
+  /-- Paper-level source claim: a regulated supersymmetric-vacuum witness
+  transfers to a vacuum of the target four-dimensional theory. -/
+  paperClaim_targetVacuumFromRegulated :
+    RegulatedSupersymmetricVacuumWitness data.framework ->
+      HasSupersymmetricVacuum data.framework.theory
+  /-- Paper-level source claim: the full continuum bridge turns a nonzero
+  regulated index into a target-theory supersymmetric vacuum. -/
+  paperClaim_vacuumFromNonzeroIndex :
+    NonzeroWittenIndexWitness data.framework.indexData ->
+      HasSupersymmetricVacuum data.framework.theory
 
 namespace ContinuumVacuumBridgeSourceBoundary
 
@@ -837,7 +931,7 @@ def targetVacuumFromRegulated
     (boundary : ContinuumVacuumBridgeSourceBoundary data)
     (witness : RegulatedSupersymmetricVacuumWitness data.framework) :
     HasSupersymmetricVacuum data.framework.theory :=
-  boundary.regulatedVacuumTransfer.targetVacuumFromRegulated witness
+  boundary.paperClaim_targetVacuumFromRegulated witness
 
 theorem targetVacuumStateMatchesRegulated
     {data : IndexObstructionData}
@@ -872,10 +966,7 @@ theorem vacuumFromNonzeroIndex
     (boundary : ContinuumVacuumBridgeSourceBoundary data)
     (witness : NonzeroWittenIndexWitness data.framework.indexData) :
     HasSupersymmetricVacuum data.framework.theory :=
-  boundary.continuumBridge.vacuumFromNonzeroIndex
-    data.framework.t3RegulatorPreservesSupersymmetry
-    data.analyticControl
-    witness
+  boundary.paperClaim_vacuumFromNonzeroIndex witness
 
 end ContinuumVacuumBridgeSourceBoundary
 
