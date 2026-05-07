@@ -64,11 +64,13 @@ theorem paperMainDerivation
 ## External Encoding Test Protocol
 
 Give this file, `AGENTS.md`, `docs/indexes/papers.md`, and one mature paper
-benchmark to a physicist who has not contributed to the repo.  The test passes
-for argument-shape usability only if they can encode a new paper claim and
-explain which assumptions remain source boundaries without relying on private
-project memory.  It passes for content-bearing usability only if they can also
-identify or add the theorem content that performs the paper's computation.
+benchmark to a physicist who has not contributed to the repo.  Use
+`docs/indexes/external-encoding-test.md` as the run worksheet.  The test
+passes for argument-shape usability only if they can encode a new paper claim
+and explain which assumptions remain source boundaries without relying on
+private project memory.  It passes for content-bearing usability only if they
+can also identify or add the theorem content that performs the paper's
+computation.
 
 Record:
 

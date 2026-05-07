@@ -31,6 +31,7 @@ are historical context, not current instructions.
 - [Claims](claims.md)
 - [Papers](papers.md)
 - [Physicist quickstart](physicist-quickstart.md)
+- [External encoding test worksheet](external-encoding-test.md)
 - [Frameworks](frameworks.md)
 - [Paradigms](paradigms.md)
 - [Supports](supports.md)
