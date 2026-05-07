@@ -37,8 +37,18 @@ def nonempty_field?(entry, field)
   entry.match?(/#{field}\s*:=\s*\[\s*[^\]\s]/m)
 end
 
+def paper_module_sources(path)
+  split_dir = path.sub(/\.lean\z/, "")
+  extra_sources = Dir.exist?(split_dir) ? Dir.glob("#{split_dir}/*.lean").sort : []
+  [path, *extra_sources]
+end
+
+def paper_module_content(path)
+  paper_module_sources(path).map { |source| File.read(source) }.join("\n\n")
+end
+
 files.each do |path|
-  text = File.read(path)
+  text = paper_module_content(path)
   next unless text.include?("def readerReconstruction : ReaderReconstructionTest :=")
 
   record = text.split("def readerReconstruction : ReaderReconstructionTest :=", 2).fetch(1)

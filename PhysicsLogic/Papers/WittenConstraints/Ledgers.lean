@@ -10,6 +10,9 @@ def argumentChainRecords : List Lean.Name :=
   [ `PhysicsLogic.Papers.WittenConstraints.t3PeriodicSUSYBoundaryCondition,
     `PhysicsLogic.Papers.WittenConstraints.t3PeriodicSuperchargeEnumeration,
     `PhysicsLogic.Papers.WittenConstraints.t3BoundarySuperchargeStep,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperArgument,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.paperArgument,
+    `PhysicsLogic.Papers.WittenConstraints.wittenIndexPaperArgument,
     `PhysicsLogic.Papers.WittenConstraints.finiteCutoffWittenTraceStep,
     `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.groundStateSpectrum,
     `PhysicsLogic.Papers.WittenConstraints.FiniteCutoffWittenTraceStep.groundStateSpectrum_eq_cutoff,
@@ -1552,7 +1555,10 @@ def bridgeHeaders : List BridgeHeader :=
   [regulatorBridgeHeader]
 
 def theoremNames : List Lean.Name :=
-  [ `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffSupertrace_eq_one,
+  [ `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperArgument,
+    `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.paperArgument,
+    `PhysicsLogic.Papers.WittenConstraints.wittenIndexPaperArgument,
+    `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffSupertrace_eq_one,
     `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffSupertrace_tendsto_one,
     `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffZeroEnergy_unique,
     `PhysicsLogic.Examples.SUSYHarmonicOscillator.cutoffBlockPairedSpectrum_trace_eq_one,
@@ -2390,7 +2396,7 @@ def indexObstructionFaithfulnessLedger : FaithfulnessLedger :=
 
 def readerReconstruction : ReaderReconstructionTest :=
   { paper := paperId
-    benchmark := `PhysicsLogic.Papers.WittenConstraints.wittenIndexPaperLogic
+    benchmark := `PhysicsLogic.Papers.WittenConstraints.wittenIndexPaperArgument
     status := ReaderReconstructionStatus.fails
     argumentChain := argumentChainRecords
     argumentLedger := argumentLedger
@@ -2579,6 +2585,37 @@ def readerReconstruction : ReaderReconstructionTest :=
           captures :=
             [ .assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN,
               .sourceClaim sunVacuumSectorCountSupport.id ] },
+        { item :=
+            `PhysicsLogic.Papers.WittenConstraints.wittenIndexPaperArgument
+          kind := .argumentShape
+          dependsOn :=
+            [ `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperArgument,
+              `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.paperArgument,
+              `PhysicsLogic.Papers.WittenConstraints.SUNSectorCountSourceBoundary,
+              `PhysicsLogic.Papers.WittenConstraints.T3RegulatorPreservationSourceBoundary,
+              `PhysicsLogic.Papers.WittenConstraints.T3AnalyticControlSourceBoundary,
+              `PhysicsLogic.Papers.WittenConstraints.ContinuumVacuumBridgeSourceBoundary,
+              `PhysicsLogic.QFT.Supersymmetry.IndexObstructionData.obstructsSUSYBreaking ]
+          supports :=
+            [ boundaryConditionSupport.id,
+              nonzeroIndexSupport.id,
+              regulatorToSYMSupport.id,
+              t3FlatHolonomyModuliSupport.id,
+              t3FlatSectorQuantizationSupport.id,
+              t3RegulatorPreservationSupport.id,
+              t3SpectrumDiscreteSupport.id,
+              continuumVacuumBridgeSupport.id,
+              obstructionSupport.id ]
+          captures :=
+            [ .assumption AssumptionId.wittenSUNQuantizedVacuumSectorCardEqN,
+              .assumption AssumptionId.wittenT3RegulatorPreservesSUSY,
+              .assumption AssumptionId.wittenT3SpectrumDiscrete,
+              .assumption
+                AssumptionId.wittenContinuumLimitFromIntegerBetaIndependent,
+              .sourceClaim sunVacuumSectorCountSupport.id,
+              .sourceClaim t3RegulatorPreservationSupport.id,
+              .sourceClaim t3SpectrumDiscreteSupport.id,
+              .sourceClaim continuumVacuumBridgeSupport.id ] },
         { item :=
             `PhysicsLogic.Papers.WittenConstraints.WittenIndexPaperLogic.sectorReductionIndexValueEqGaugeRank
           kind := .argumentShape

@@ -259,8 +259,92 @@ noncomputable def su2T3VacuumSectorStep : SU2T3VacuumSectorStep :=
     classicalProjectionBoundary :=
       su2QuantizedVacuumSectorT3_classical_projection_constant }
 
+/-- Reader-facing spine of Witten's index obstruction argument.
+
+The large `WittenIndexPaperLogic` record below still exposes detailed ledger
+and source-boundary projections for audits.  This compact record is the paper
+argument a reader should inspect first: paired-spectrum cancellation,
+β-independence, zero-mode survival, the SU(N) source boundary, regulator and
+analytic source boundaries, continuum transfer, and the final obstruction. -/
+structure WittenIndexPaperArgument where
+  t3BoundarySetup : T3BoundarySuperchargeStep
+  finiteCutoffTrace :
+    ∀ beta cutoff, FiniteCutoffWittenTraceStep beta cutoff
+  pairedSpectrumTraceCancellation :
+    ∀ {Beta : Type*} (spectrum : FinitePairedSpectrum Beta) (beta : Beta),
+      spectrum.gradedTraceReal beta = (spectrum.zeroModeIndex : ℝ)
+  betaIndependence :
+    ∀ {Beta : Type*} (spectrum : FinitePairedSpectrum Beta) (beta₁ beta₂ : Beta),
+      spectrum.gradedTraceReal beta₁ = spectrum.gradedTraceReal beta₂
+  zeroEnergyFromNonzeroIndex :
+    ∀ {Beta : Type*} (spectrum : FiniteBlockGroundStateSpectrum Beta),
+      (spectrum.toFiniteBlockPairedSpectrum.toFinitePairedSpectrum).zeroModeIndex ≠ 0 ->
+        ∃ state : spectrum.State,
+          spectrum.zeroEnergyCondition state ∧ spectrum.IsZeroModeState state
+  suNSectorReductionFromSource :
+    ∀ {framework : WittenIndexFramework},
+      SUNSectorCountSourceBoundary framework ->
+        SUNQuantizedVacuumSectorIndexReduction framework
+  suNIndexNonzeroFromReduction :
+    ∀ {framework : WittenIndexFramework},
+      SUNQuantizedVacuumSectorIndexReduction framework ->
+        ∀ beta, 0 < framework.indexData.betaValue beta ->
+          NonzeroWittenIndexWitness framework.indexData
+  regulatorPreservationFromSource :
+    ∀ {framework : WittenIndexFramework},
+      T3RegulatorPreservationSourceBoundary framework ->
+        T3RegulatorPreservesSupersymmetry framework
+  analyticControlFromSource :
+    ∀ {data : IndexObstructionData},
+      T3AnalyticControlSourceBoundary data ->
+        RegulatedWittenIndexAnalyticControl data.framework
+  regulatedVacuumFromNonzero :
+    ∀ data : IndexObstructionData,
+      NonzeroWittenIndexWitness data.framework.indexData ->
+        RegulatedSupersymmetricVacuumWitness data.framework
+  targetVacuumFromContinuum :
+    ∀ {data : IndexObstructionData},
+      ContinuumVacuumBridgeSourceBoundary data ->
+        NonzeroWittenIndexWitness data.framework.indexData ->
+          HasSupersymmetricVacuum data.framework.theory
+  obstructionFromNonzero :
+    ∀ data : IndexObstructionData,
+      NonzeroWittenIndexWitness data.framework.indexData ->
+        ¬ SupersymmetrySpontaneouslyBroken data.framework.theory
+
+noncomputable def wittenIndexPaperArgument : WittenIndexPaperArgument :=
+  { t3BoundarySetup := t3BoundarySuperchargeStep
+    finiteCutoffTrace := finiteCutoffWittenTraceStep
+    pairedSpectrumTraceCancellation := by
+      intro Beta spectrum beta
+      exact spectrum.gradedTraceReal_eq_zeroModeIndex beta
+    betaIndependence := by
+      intro Beta spectrum beta₁ beta₂
+      exact spectrum.gradedTraceReal_betaIndependent beta₁ beta₂
+    zeroEnergyFromNonzeroIndex := by
+      intro Beta spectrum h_nonzero
+      exact spectrum.zeroModeIndex_nonzero_implies_zeroEnergyState h_nonzero
+    suNSectorReductionFromSource :=
+      SUNSectorCountSourceBoundary.toIndexReduction
+    suNIndexNonzeroFromReduction := by
+      intro framework reduction beta h_beta
+      exact reduction.nonzeroIndexWitness beta h_beta
+    regulatorPreservationFromSource :=
+      T3RegulatorPreservationSourceBoundary.toPreservation
+    analyticControlFromSource :=
+      T3AnalyticControlSourceBoundary.toAnalyticControl
+    regulatedVacuumFromNonzero := by
+      intro data witness
+      exact data.regulatedVacuumFromNonzeroIndex witness
+    targetVacuumFromContinuum :=
+      ContinuumVacuumBridgeSourceBoundary.vacuumFromNonzeroIndex
+    obstructionFromNonzero := by
+      intro data witness
+      exact (IndexObstructionData.obstructsSUSYBreaking data).obstruction witness }
+
 
 structure WittenIndexPaperLogic where
+  paperArgument : WittenIndexPaperArgument
   t3BoundarySupercharges : T3BoundarySuperchargeStep
   finiteCutoffTrace :
     ∀ beta cutoff, FiniteCutoffWittenTraceStep beta cutoff
@@ -1046,7 +1130,8 @@ structure WittenIndexPaperLogic where
       ¬ SupersymmetrySpontaneouslyBroken step.rankedStep.data.framework.theory
 
 noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
-  { t3BoundarySupercharges := t3BoundarySuperchargeStep
+  { paperArgument := wittenIndexPaperArgument
+    t3BoundarySupercharges := t3BoundarySuperchargeStep
     finiteCutoffTrace := finiteCutoffWittenTraceStep
     finitePairedSpectrumTraceCancellation := by
       intro Beta spectrum beta
