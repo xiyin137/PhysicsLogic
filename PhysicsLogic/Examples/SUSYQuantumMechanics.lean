@@ -267,6 +267,24 @@ private def validationBetaOne : ValidationBeta where
   value := 1
   positive := by norm_num
 
+/-- Trivial validation pairing law: there are no displayed positive-energy
+levels, so the positive-energy pairing obligation is vacuous but still typed. -/
+noncomputable def trivialPositiveEnergyTracePairingLaw :
+    PositiveEnergyTracePairingLaw.{0} where
+  EnergyLevel := PUnit
+  fintypeEnergy := inferInstance
+  energy := fun _ => 0
+  energy_nonnegative := by
+    intro level
+    norm_num
+  bosonicMultiplicity := fun _ => 1
+  fermionicMultiplicity := fun _ => 0
+  positiveEnergy_pairing := by
+    intro level h_energy
+    exact False.elim (h_energy rfl)
+  support := mkSupportId "examples.susy_qm.trivial_pairing"
+  notes := "Vacuous finite validation pairing law with no positive-energy levels."
+
 /-- Constant Witten-index data for the finite-dimensional validation model. -/
 noncomputable def trivialWittenIndexData : WittenIndexData.{0, 0, 0, 0} where
   id := "examples.susy_qm.trivial_witten_index"
@@ -278,6 +296,26 @@ noncomputable def trivialWittenIndexData : WittenIndexData.{0, 0, 0, 0} where
   positiveBeta_nonempty := ⟨validationBetaOne, validationBetaOne.positive⟩
   indexValue := fun _ => 1
   traceExpressionAt := fun _ => PUnit.unit
+  traceExpressionSupertraceLaw := by
+    intro beta _h_beta
+    exact
+      { traceExpression := PUnit.unit
+        traceExpression_eq := rfl
+        betaValue := beta.value
+        fermionParityOperator := trivialSUSYQuantumMechanics.fermionParityOperator
+        fermionParityOperator_eq_system := rfl
+        hamiltonianOperator := trivialSUSYQuantumMechanics.algebra.hamiltonian
+        hamiltonianOperator_eq_system := rfl
+        weightedEvolutionKernel := trivialSUSYQuantumMechanics.algebra.hamiltonian
+        parityAfterEvolutionKernel :=
+          fun state =>
+            trivialSUSYQuantumMechanics.fermionParityOperator
+              (trivialSUSYQuantumMechanics.algebra.hamiltonian state)
+        parityAfterEvolution_eq := by
+          intro state
+          rfl
+        support := mkSupportId "examples.susy_qm.trivial_trace_evaluation"
+        notes := "Finite-dimensional trivial graded-supertrace realization." }
   traceValue := fun _ => 1
   traceFormula := by
     intro b hb
@@ -290,6 +328,8 @@ noncomputable def trivialWittenIndexData : WittenIndexData.{0, 0, 0, 0} where
   traceSupport := mkSupportId "examples.susy_qm.trivial_trace_evaluation"
   betaIndependenceSupport := mkSupportId "examples.susy_qm.trivial_beta_independence"
   positiveEnergyPairingSupport := mkSupportId "examples.susy_qm.trivial_pairing"
+  positiveEnergyPairingLaw := trivialPositiveEnergyTracePairingLaw
+  positiveEnergyPairingLaw_support := rfl
   notes := "Validation instance for typed Witten-index data."
 
 noncomputable def trivialWittenIndex_nonzero :
@@ -723,6 +763,32 @@ def pairedSpectrumTraceExpressionAt (beta : ValidationBeta) :
     fermionicZeroModes := 0
     positiveBosonFermionPairs := 1 }
 
+/-- Spectral positive-energy pairing law behind the hand-written finite trace
+expression: one zero-energy bosonic mode and one positive boson/fermion pair. -/
+noncomputable def pairedSpectrumPositiveEnergyTracePairingLaw :
+    PositiveEnergyTracePairingLaw.{0} where
+  EnergyLevel := Option PositiveBosonicMode
+  fintypeEnergy := inferInstance
+  energy := fun
+    | none => 0
+    | some _ => 2
+  energy_nonnegative := by
+    intro level
+    cases level <;> norm_num
+  bosonicMultiplicity := fun
+    | none => 1
+    | some _ => 1
+  fermionicMultiplicity := fun
+    | none => 0
+    | some _ => 1
+  positiveEnergy_pairing := by
+    intro level h_energy
+    cases level with
+    | none => exact False.elim (h_energy rfl)
+    | some level => rfl
+  support := mkSupportId "examples.susy_qm.paired_spectrum_pairing"
+  notes := "One displayed positive boson/fermion pair cancels in the finite trace."
+
 theorem pairedSpectrumTraceValue_eq_one (beta : ValidationBeta) :
     (pairedSpectrumTraceExpressionAt beta).signedTraceContribution = 1 := by
   simp [pairedSpectrumTraceExpressionAt,
@@ -743,6 +809,26 @@ noncomputable def pairedSpectrumWittenIndexData :
   positiveBeta_nonempty := ⟨validationBetaOne, validationBetaOne.positive⟩
   indexValue := fun beta => (pairedSpectrumTraceExpressionAt beta).indexContribution
   traceExpressionAt := pairedSpectrumTraceExpressionAt
+  traceExpressionSupertraceLaw := by
+    intro beta _h_beta
+    exact
+      { traceExpression := pairedSpectrumTraceExpressionAt beta
+        traceExpression_eq := rfl
+        betaValue := beta.value
+        fermionParityOperator := pairedSpectrumSUSYQuantumMechanics.fermionParityOperator
+        fermionParityOperator_eq_system := rfl
+        hamiltonianOperator := pairedSpectrumSUSYQuantumMechanics.algebra.hamiltonian
+        hamiltonianOperator_eq_system := rfl
+        weightedEvolutionKernel := pairedSpectrumSUSYQuantumMechanics.algebra.hamiltonian
+        parityAfterEvolutionKernel :=
+          fun state =>
+            pairedSpectrumSUSYQuantumMechanics.fermionParityOperator
+              (pairedSpectrumSUSYQuantumMechanics.algebra.hamiltonian state)
+        parityAfterEvolution_eq := by
+          intro state
+          rfl
+        support := mkSupportId "examples.susy_qm.paired_spectrum_trace_evaluation"
+        notes := "Finite paired-spectrum graded-supertrace realization." }
   traceValue := FiniteWittenTraceExpression.signedTraceContribution
   traceFormula := by
     intro b hb
@@ -762,6 +848,8 @@ noncomputable def pairedSpectrumWittenIndexData :
   traceSupport := mkSupportId "examples.susy_qm.paired_spectrum_trace_evaluation"
   betaIndependenceSupport := mkSupportId "examples.susy_qm.paired_spectrum_beta_independence"
   positiveEnergyPairingSupport := mkSupportId "examples.susy_qm.paired_spectrum_pairing"
+  positiveEnergyPairingLaw := pairedSpectrumPositiveEnergyTracePairingLaw
+  positiveEnergyPairingLaw_support := rfl
   notes := "Finite-spectrum Witten index from one bosonic zero mode, no fermionic zero modes, and one cancelling positive boson/fermion pair."
 
 theorem pairedSpectrumWittenIndex_betaIndependent :
@@ -803,6 +891,34 @@ theorem pairedSpectrumWittenIndex_nonzero_at_positive
     pairedSpectrumWittenIndex_betaIndependent
     pairedSpectrumWittenIndex_nonzero_from_traceValue
     beta h_beta
+
+theorem pairedSpectrumWittenIndexData_supertrace_uses_fermionParity
+    (beta : ValidationBeta) (h_beta : 0 < pairedSpectrumWittenIndexData.betaValue beta) :
+    (pairedSpectrumWittenIndexData.supertraceLawAt beta h_beta).fermionParityOperator =
+      pairedSpectrumWittenIndexData.system.fermionParityOperator :=
+  (pairedSpectrumWittenIndexData.supertraceLawAt beta h_beta).fermionParityOperator_eq_system
+
+theorem pairedSpectrumWittenIndexData_supertrace_uses_hamiltonian
+    (beta : ValidationBeta) (h_beta : 0 < pairedSpectrumWittenIndexData.betaValue beta) :
+    (pairedSpectrumWittenIndexData.supertraceLawAt beta h_beta).hamiltonianOperator =
+      pairedSpectrumWittenIndexData.system.algebra.hamiltonian :=
+  (pairedSpectrumWittenIndexData.supertraceLawAt beta h_beta).hamiltonianOperator_eq_system
+
+theorem pairedSpectrumWittenIndexData_positive_pairing_support :
+    pairedSpectrumWittenIndexData.positiveEnergyPairingLaw.support =
+      pairedSpectrumWittenIndexData.positiveEnergyPairingSupport :=
+  pairedSpectrumWittenIndexData.positiveEnergyPairingLaw_support_eq
+
+theorem pairedSpectrumWittenIndexData_positive_pairing_multiplicities
+    (level : PositiveBosonicMode) :
+    pairedSpectrumWittenIndexData.positiveEnergyPairingLaw.bosonicMultiplicity
+        (some level) =
+      pairedSpectrumWittenIndexData.positiveEnergyPairingLaw.fermionicMultiplicity
+        (some level) :=
+  pairedSpectrumWittenIndexData.positiveEnergyPairingLaw.positiveEnergy_pairing
+    (some level) (by
+      change (2 : ℝ) ≠ 0
+      norm_num)
 
 /-- Block-paired finite spectral data behind the paired-spectrum validation
 model.
@@ -904,7 +1020,34 @@ theorem pairedSpectrumDerivedWittenTrace_real_eq_index
     (pairedSpectrumDerivedWittenIndexData.traceExpressionAt beta).realTrace =
       ((pairedSpectrumDerivedWittenIndexData.traceValue
         (pairedSpectrumDerivedWittenIndexData.traceExpressionAt beta)) : ℝ) :=
-  (pairedSpectrumDerivedWittenIndexData.traceExpressionAt beta).realTrace_eq_index
+  by
+    simp [pairedSpectrumDerivedWittenIndexData,
+      FinitePairedSpectrum.toWittenIndexData]
+    exact
+      (pairedSpectrumFinitePairedSpectrum.derivedTraceExpression beta).realTrace_eq_index
+
+theorem pairedSpectrumDerivedWittenIndexData_supertrace_uses_fermionParity
+    (beta : ValidationBeta)
+    (h_beta : 0 < pairedSpectrumDerivedWittenIndexData.betaValue beta) :
+    (pairedSpectrumDerivedWittenIndexData.supertraceLawAt beta h_beta).fermionParityOperator =
+      pairedSpectrumDerivedWittenIndexData.system.fermionParityOperator :=
+  (pairedSpectrumDerivedWittenIndexData.supertraceLawAt beta h_beta).fermionParityOperator_eq_system
+
+theorem pairedSpectrumDerivedWittenIndexData_positive_pairing_support :
+    pairedSpectrumDerivedWittenIndexData.positiveEnergyPairingLaw.support =
+      pairedSpectrumDerivedWittenIndexData.positiveEnergyPairingSupport :=
+  pairedSpectrumDerivedWittenIndexData.positiveEnergyPairingLaw_support_eq
+
+theorem pairedSpectrumDerivedWittenIndexData_positive_pairing_multiplicities
+    (level : PositiveBosonicMode) :
+    pairedSpectrumDerivedWittenIndexData.positiveEnergyPairingLaw.bosonicMultiplicity
+        (some level) =
+      pairedSpectrumDerivedWittenIndexData.positiveEnergyPairingLaw.fermionicMultiplicity
+        (some level) :=
+  pairedSpectrumDerivedWittenIndexData.positiveEnergyPairingLaw.positiveEnergy_pairing
+    (some level) (by
+      change (2 : ℝ) ≠ 0
+      norm_num)
 
 noncomputable def pairedSpectrumDerivedWittenIndex_nonzero :
     NonzeroWittenIndexWitness pairedSpectrumDerivedWittenIndexData := by

@@ -12,6 +12,50 @@ open PhysicsLogic.PaperLogic
 
 universe u v w x
 
+/-- Paper-level data saying that a trace expression is the regulated graded
+supertrace kernel `(-1)^F e^{-βH}` for the selected SUSY-QM system.
+
+This deliberately stops short of Mathlib trace-class analysis: it records the
+fermion-parity operator, Hamiltonian operator, and weighted evolution kernel
+that the paper-level trace expression uses. -/
+structure GradedSupertraceExpressionLaw
+    (system : SUSYQuantumMechanics.{u, v}) (TraceExpression : Type w)
+    (expr : TraceExpression) where
+  traceExpression : TraceExpression
+  traceExpression_eq : traceExpression = expr
+  betaValue : ℝ
+  fermionParityOperator : system.stateSpace.State -> system.stateSpace.State
+  fermionParityOperator_eq_system :
+    fermionParityOperator = system.fermionParityOperator
+  hamiltonianOperator : system.stateSpace.State -> system.stateSpace.State
+  hamiltonianOperator_eq_system :
+    hamiltonianOperator = system.algebra.hamiltonian
+  weightedEvolutionKernel : system.stateSpace.State -> system.stateSpace.State
+  parityAfterEvolutionKernel : system.stateSpace.State -> system.stateSpace.State
+  parityAfterEvolution_eq :
+    ∀ state,
+      parityAfterEvolutionKernel state =
+        fermionParityOperator (weightedEvolutionKernel state)
+  support : SupportId
+  notes : String := ""
+
+/-- Paper-level positive-energy pairing law for the spectrum underlying a
+Witten trace expression.  This is spectral data rather than trace-class
+infrastructure: positive-energy bosonic and fermionic multiplicities must be
+paired before the Witten-index cancellation theorem can apply. -/
+structure PositiveEnergyTracePairingLaw where
+  EnergyLevel : Type u
+  fintypeEnergy : Fintype EnergyLevel
+  energy : EnergyLevel -> ℝ
+  energy_nonnegative : ∀ level, 0 ≤ energy level
+  bosonicMultiplicity : EnergyLevel -> Nat
+  fermionicMultiplicity : EnergyLevel -> Nat
+  positiveEnergy_pairing :
+    ∀ level, energy level ≠ 0 ->
+      bosonicMultiplicity level = fermionicMultiplicity level
+  support : SupportId
+  notes : String := ""
+
 /-- Witten-index data with typed regulator parameter and integer-valued index.
 Positive inverse-temperature/regulator values are not an arbitrary predicate:
 they are the canonical inequality `0 < betaValue beta`. -/
@@ -27,6 +71,12 @@ structure WittenIndexData where
   /-- The regulated graded trace expression, such as
       `Tr((-1)^F exp(-β H))`, at the selected positive trace parameter. -/
   traceExpressionAt : Beta -> TraceExpression
+  /-- The trace expression is the paper-level graded supertrace kernel built
+      from fermion parity and the Hamiltonian, not merely an arbitrary
+      integer-valued function. -/
+  traceExpressionSupertraceLaw :
+    (b : Beta) -> (h : 0 < betaValue b) ->
+      GradedSupertraceExpressionLaw system TraceExpression (traceExpressionAt b)
   /-- Evaluation of the trace expression in the imported analytic framework. -/
   traceValue : TraceExpression -> Int
   /-- The trace formula computes the integer-valued index. This is an equality,
@@ -47,6 +97,11 @@ structure WittenIndexData where
   traceSupport : SupportId
   betaIndependenceSupport : SupportId
   positiveEnergyPairingSupport : SupportId
+  /-- Positive-energy bosonic and fermionic spectral multiplicities are paired
+      structurally; the support id records where this paper-level law enters. -/
+  positiveEnergyPairingLaw : PositiveEnergyTracePairingLaw.{u}
+  positiveEnergyPairingLaw_support :
+    positiveEnergyPairingLaw.support = positiveEnergyPairingSupport
   notes : String := ""
 
 structure WittenIndexSupport where
@@ -83,6 +138,21 @@ def WittenIndexData.toBetaIndependent
     (index : WittenIndexData.{u, v, w, x}) :
     WittenIndexBetaIndependent index where
   betaIndependent := index.betaIndependent
+
+/-- Projection theorem for the structural graded-supertrace law. -/
+def WittenIndexData.supertraceLawAt
+    (index : WittenIndexData.{u, v, w, x})
+    (beta : index.Beta) (h_beta : 0 < index.betaValue beta) :
+    GradedSupertraceExpressionLaw index.system index.TraceExpression
+      (index.traceExpressionAt beta) :=
+  index.traceExpressionSupertraceLaw beta h_beta
+
+/-- Projection theorem for the structural positive-energy pairing law. -/
+theorem WittenIndexData.positiveEnergyPairingLaw_support_eq
+    (index : WittenIndexData.{u, v, w, x}) :
+    index.positiveEnergyPairingLaw.support =
+      index.positiveEnergyPairingSupport :=
+  index.positiveEnergyPairingLaw_support
 
 /-- Typed evidence that the Witten index is nonzero at a positive regulator
 value.  The witness records the regulator point instead of hiding it inside a

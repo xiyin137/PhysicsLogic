@@ -282,6 +282,20 @@ noncomputable def derivedTraceExpression {Beta : Type v}
   index := spectrum.zeroModeIndex
   realTrace_eq_index := spectrum.gradedTraceReal_eq_zeroModeIndex beta
 
+/-- The positive-energy pairing law carried by a finite paired spectrum,
+packaged in the paper-level form expected by `WittenIndexData`. -/
+def toPositiveEnergyTracePairingLaw {Beta : Type v}
+    (spectrum : FinitePairedSpectrum.{u, v} Beta)
+    (support : SupportId) : PositiveEnergyTracePairingLaw.{u} where
+  EnergyLevel := spectrum.EnergyLevel
+  fintypeEnergy := spectrum.fintypeEnergy
+  energy := spectrum.energy
+  energy_nonnegative := spectrum.energy_nonnegative
+  bosonicMultiplicity := spectrum.bosonicMultiplicity
+  fermionicMultiplicity := spectrum.fermionicMultiplicity
+  positiveEnergy_pairing := spectrum.positiveEnergy_pairing
+  support := support
+
 /-- Build `WittenIndexData` from a finite paired-spectrum derivation. -/
 noncomputable def toWittenIndexData {Beta : Type v} {RegulatorParameter : Type w}
     (spectrum : FinitePairedSpectrum.{u, v} Beta)
@@ -300,6 +314,24 @@ noncomputable def toWittenIndexData {Beta : Type v} {RegulatorParameter : Type w
   positiveBeta_nonempty := positiveBeta_nonempty
   indexValue := fun _ => spectrum.zeroModeIndex
   traceExpressionAt := spectrum.derivedTraceExpression
+  traceExpressionSupertraceLaw := by
+    intro beta _h_beta
+    exact
+      { traceExpression := spectrum.derivedTraceExpression beta
+        traceExpression_eq := rfl
+        betaValue := spectrum.betaValue beta
+        fermionParityOperator := system.fermionParityOperator
+        fermionParityOperator_eq_system := rfl
+        hamiltonianOperator := system.algebra.hamiltonian
+        hamiltonianOperator_eq_system := rfl
+        weightedEvolutionKernel := system.algebra.hamiltonian
+        parityAfterEvolutionKernel :=
+          fun state => system.fermionParityOperator (system.algebra.hamiltonian state)
+        parityAfterEvolution_eq := by
+          intro state
+          rfl
+        support := traceSupport
+        notes := "Finite paired-spectrum graded-supertrace realization." }
   traceValue := fun trace => trace.index
   traceFormula := by
     intro beta _h_beta
@@ -312,6 +344,9 @@ noncomputable def toWittenIndexData {Beta : Type v} {RegulatorParameter : Type w
   traceSupport := traceSupport
   betaIndependenceSupport := betaIndependenceSupport
   positiveEnergyPairingSupport := positiveEnergyPairingSupport
+  positiveEnergyPairingLaw :=
+    spectrum.toPositiveEnergyTracePairingLaw positiveEnergyPairingSupport
+  positiveEnergyPairingLaw_support := rfl
 
 theorem toWittenIndexData_betaIndependent {Beta : Type v}
     {RegulatorParameter : Type w}

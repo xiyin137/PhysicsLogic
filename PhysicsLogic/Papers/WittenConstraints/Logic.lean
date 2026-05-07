@@ -270,6 +270,17 @@ structure WittenIndexPaperArgument where
   t3BoundarySetup : T3BoundarySuperchargeStep
   finiteCutoffTrace :
     ∀ beta cutoff, FiniteCutoffWittenTraceStep beta cutoff
+  traceExpressionSupertraceLaw :
+    ∀ (index : WittenIndexData) (beta : index.Beta),
+      0 < index.betaValue beta ->
+        GradedSupertraceExpressionLaw index.system index.TraceExpression
+          (index.traceExpressionAt beta)
+  positiveEnergyTracePairingLaw :
+    WittenIndexData -> PositiveEnergyTracePairingLaw
+  positiveEnergyTracePairingSupport :
+    ∀ index : WittenIndexData,
+      index.positiveEnergyPairingLaw.support =
+        index.positiveEnergyPairingSupport
   pairedSpectrumTraceCancellation :
     ∀ {Beta : Type*} (spectrum : FinitePairedSpectrum Beta) (beta : Beta),
       spectrum.gradedTraceReal beta = (spectrum.zeroModeIndex : ℝ)
@@ -315,6 +326,15 @@ structure WittenIndexPaperArgument where
 noncomputable def wittenIndexPaperArgument : WittenIndexPaperArgument :=
   { t3BoundarySetup := t3BoundarySuperchargeStep
     finiteCutoffTrace := finiteCutoffWittenTraceStep
+    traceExpressionSupertraceLaw := by
+      intro index beta h_beta
+      exact index.supertraceLawAt beta h_beta
+    positiveEnergyTracePairingLaw := by
+      intro index
+      exact index.positiveEnergyPairingLaw
+    positiveEnergyTracePairingSupport := by
+      intro index
+      exact index.positiveEnergyPairingLaw_support_eq
     pairedSpectrumTraceCancellation := by
       intro Beta spectrum beta
       exact spectrum.gradedTraceReal_eq_zeroModeIndex beta
@@ -348,6 +368,17 @@ structure WittenIndexPaperLogic where
   t3BoundarySupercharges : T3BoundarySuperchargeStep
   finiteCutoffTrace :
     ∀ beta cutoff, FiniteCutoffWittenTraceStep beta cutoff
+  indexDataTraceExpressionSupertraceLaw :
+    ∀ (index : WittenIndexData) (beta : index.Beta),
+      0 < index.betaValue beta ->
+        GradedSupertraceExpressionLaw index.system index.TraceExpression
+          (index.traceExpressionAt beta)
+  indexDataPositiveEnergyTracePairingLaw :
+    WittenIndexData -> PositiveEnergyTracePairingLaw
+  indexDataPositiveEnergyTracePairingSupport :
+    ∀ index : WittenIndexData,
+      index.positiveEnergyPairingLaw.support =
+        index.positiveEnergyPairingSupport
   finitePairedSpectrumTraceCancellation :
     ∀ {Beta : Type*} (spectrum : FinitePairedSpectrum Beta) (beta : Beta),
       spectrum.gradedTraceReal beta = (spectrum.zeroModeIndex : ℝ)
@@ -1177,6 +1208,15 @@ noncomputable def wittenIndexPaperLogic : WittenIndexPaperLogic :=
   { paperArgument := wittenIndexPaperArgument
     t3BoundarySupercharges := t3BoundarySuperchargeStep
     finiteCutoffTrace := finiteCutoffWittenTraceStep
+    indexDataTraceExpressionSupertraceLaw := by
+      intro index beta h_beta
+      exact index.supertraceLawAt beta h_beta
+    indexDataPositiveEnergyTracePairingLaw := by
+      intro index
+      exact index.positiveEnergyPairingLaw
+    indexDataPositiveEnergyTracePairingSupport := by
+      intro index
+      exact index.positiveEnergyPairingLaw_support_eq
     finitePairedSpectrumTraceCancellation := by
       intro Beta spectrum beta
       exact spectrum.gradedTraceReal_eq_zeroModeIndex beta
